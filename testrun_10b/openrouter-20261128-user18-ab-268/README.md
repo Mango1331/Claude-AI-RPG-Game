@@ -1,0 +1,7 @@
+# Natürliche User18-Fortsetzungen .266 und .268
+
+[Vergleichender Fachbericht](../../recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) · [Kosten und Wartezeiten](summary.json) · [Einzelmessungen](metrics.json) · [Ursprünglicher persönlicher Run](../user-20261128-163231-265/README.md)
+
+AStory enthält zehn, BStory elf neue Spielerzüge. Die Dateien im jeweiligen tar.gz enthalten den tatsächlichen Startchat, jeden gespeicherten Zwischenchat, den Endchat, die gefalteten Weltzustände, den Eventexport, die Spieleraktionen, die Browserzeitmessungen und die verifizierte Profilkonfiguration. In requests.jsonl verbindet die physische ID jeden tatsächlich gesendeten Request mit Status, Generation-ID, Usage und Kosten. Unter responses/ liegt der ursprüngliche HTTP-Antwortinhalt, bei Streaming einschließlich der einzelnen SSE-Frames. Das Archiv enthält weder den Schlüssel noch Authentifizierungsheader oder das private ST-Profil.
+
+A.txt und B.txt sind die installierten Descriptions, endpoints.json die vor dem Start geladene Preis- und Routenauskunft. campaign.json enthält die geplanten Beispieltexte. Die wirklich gespielten Eingaben stehen in actions.jsonl. Beide Arme begannen am gleichen gespeicherten M28-Präfix und liefen mit frisch erzeugten Antworten weiter. Die Zuordnung der Archive und ihrer Einzeldateien steht im [Manifest](MANIFEST.json). Die äußeren Dateien können mit `sha256sum -c SHA256SUMS` geprüft werden.

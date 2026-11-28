@@ -1,5 +1,8 @@
 # Avereth – aktuelle Testbasis
 
+[Natürlicher A/B-Vergleich .266/.268, User18-Fortsetzungen vor User19](openrouter-20261128-user18-ab-268/README.md)
+
+
 | Quelle | Status |
 |---|---|
 | [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |

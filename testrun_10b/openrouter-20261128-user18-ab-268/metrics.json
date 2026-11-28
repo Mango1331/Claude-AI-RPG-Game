@@ -1,0 +1,1541 @@
+[
+  {
+    "arm": "AStory",
+    "turn": 1,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14317,
+        "out": 58,
+        "usd": "0.000611986"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 11842,
+        "out": 518,
+        "usd": "0.000592676"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15224,
+        "out": 506,
+        "usd": "0.000732512"
+      }
+    },
+    "first_ms": 4390,
+    "narrator_end_ms": 6325,
+    "extractor_end_ms": 9939,
+    "ready_ms": 10086,
+    "saved_ms": 10083,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "seq": 1,
+          "type": "coordinate",
+          "who": "npc.sera",
+          "priority": "target",
+          "target": "mon.creaturegnashers_small_1",
+          "evidence": "Say when you're moving. I'll take the far one in the water, left side."
+        },
+        "rule": "schema",
+        "reason": "$.deltas[0]: unknown type \"coordinate\""
+      },
+      {
+        "item": {
+          "seq": 2,
+          "type": "coordinate",
+          "who": "npc.npcwiry_adventurer",
+          "priority": "front",
+          "evidence": "\"Close ones.\" Dann was already low, angling along the ditch toward the sluice... \"Anything that runs for the reeds is mine.\""
+        },
+        "rule": "schema",
+        "reason": "$.deltas[1]: unknown type \"coordinate\""
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41383,
+    "outputs": 1082,
+    "usd": "0.001937174",
+    "elapsed_ms": 11336,
+    "provider_ms": 8947,
+    "host": {
+      "id": 30,
+      "committed_at_ms": 22101.29999999702,
+      "persisted_at_ms": 22262.70000000298,
+      "extraction_validation_wait_ms": 3388,
+      "save_readback_ms": 161,
+      "total_ms": 3550,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 2,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14316,
+        "out": 12,
+        "usd": "0.0005894"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 11874,
+        "out": 369,
+        "usd": "0.0005579"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15126,
+        "out": 224,
+        "usd": "0.000662684"
+      }
+    },
+    "first_ms": 2592,
+    "narrator_end_ms": 3764,
+    "extractor_end_ms": 5947,
+    "ready_ms": 6052,
+    "saved_ms": 6049,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41316,
+    "outputs": 605,
+    "usd": "0.001809984",
+    "elapsed_ms": 7357,
+    "provider_ms": 5098,
+    "host": {
+      "id": 32,
+      "committed_at_ms": 29958.90000000596,
+      "persisted_at_ms": 30076.20000000298,
+      "extraction_validation_wait_ms": 1959,
+      "save_readback_ms": 117,
+      "total_ms": 2076,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 3,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14316,
+        "out": 66,
+        "usd": "0.000599336"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12321,
+        "out": 507,
+        "usd": "0.00061077"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15566,
+        "out": 544,
+        "usd": "0.000753868"
+      }
+    },
+    "first_ms": 3044,
+    "narrator_end_ms": 5668,
+    "extractor_end_ms": 9054,
+    "ready_ms": 9190,
+    "saved_ms": 9184,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 8,
+          "type": "fact",
+          "s": "npc.npcguild_counter_woman",
+          "p": "voice",
+          "o": "brisk, procedural about payout rules"
+        },
+        "rule": "guild_canon",
+        "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42203,
+    "outputs": 1117,
+    "usd": "0.001963974",
+    "elapsed_ms": 10762,
+    "provider_ms": 8168,
+    "host": {
+      "id": 34,
+      "committed_at_ms": 40933.79999999702,
+      "persisted_at_ms": 41076.90000000596,
+      "extraction_validation_wait_ms": 3190,
+      "save_readback_ms": 143,
+      "total_ms": 3333,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 4,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14720,
+        "out": 79,
+        "usd": "0.000632776"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12346,
+        "out": 446,
+        "usd": "0.000600596"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15656,
+        "out": 292,
+        "usd": "0.00071128"
+      }
+    },
+    "first_ms": 2942,
+    "narrator_end_ms": 5264,
+    "extractor_end_ms": 8075,
+    "ready_ms": 8232,
+    "saved_ms": 8229,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42722,
+    "outputs": 817,
+    "usd": "0.001944652",
+    "elapsed_ms": 10090,
+    "provider_ms": 7233,
+    "host": {
+      "id": 36,
+      "committed_at_ms": 51364.79999999702,
+      "persisted_at_ms": 51540.10000000894,
+      "extraction_validation_wait_ms": 2601,
+      "save_readback_ms": 175,
+      "total_ms": 2777,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 5,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14743,
+        "out": 123,
+        "usd": "0.00062955"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12321,
+        "out": 454,
+        "usd": "0.000600506"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15915,
+        "out": 476,
+        "usd": "0.000743726"
+      }
+    },
+    "first_ms": 3110,
+    "narrator_end_ms": 4768,
+    "extractor_end_ms": 7979,
+    "ready_ms": 8156,
+    "saved_ms": 8146,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 2,
+          "type": "creature.new",
+          "ref": "creature.gnasher_pair",
+          "species": "gnasher lizard",
+          "anchor": "aquatic",
+          "desc": [
+            "long, low bodies half out of the water on the near bank, tails trailing in the current, jaws open to the sun"
+          ],
+          "count": 2,
+          "present": true,
+          "band": "MEDIUM",
+          "population": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+          "life_stage": "adult",
+          "cluster": null,
+          "stronger": null,
+          "threat": null,
+          "more": null,
+          "armed": null
+        },
+        "rule": "group_unclear",
+        "reason": "2 gnasher lizard: 4 of this kind were left here a short while ago; the reply does not say which"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42979,
+    "outputs": 1053,
+    "usd": "0.001973782",
+    "elapsed_ms": 10214,
+    "provider_ms": 7044,
+    "host": {
+      "id": 38,
+      "committed_at_ms": 81654.60000000894,
+      "persisted_at_ms": 81837.5,
+      "extraction_validation_wait_ms": 3010,
+      "save_readback_ms": 183,
+      "total_ms": 3193,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 6,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14186,
+        "out": 60,
+        "usd": "0.000594564"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12571,
+        "out": 492,
+        "usd": "0.000609294"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15370,
+        "out": 280,
+        "usd": "0.000684772"
+      }
+    },
+    "first_ms": 2476,
+    "narrator_end_ms": 4874,
+    "extractor_end_ms": 7336,
+    "ready_ms": 7538,
+    "saved_ms": 7533,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 3,
+          "type": "fact",
+          "s": "obj.slip.cull_the_millpond_gnashers",
+          "p": "status",
+          "o": "seal still grey; contract not yet complete, clerk waiting"
+        },
+        "rule": "engine_owned_fact",
+        "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42127,
+    "outputs": 832,
+    "usd": "0.001888630",
+    "elapsed_ms": 9639,
+    "provider_ms": 6389,
+    "host": {
+      "id": 40,
+      "committed_at_ms": 91975,
+      "persisted_at_ms": 92191.60000000894,
+      "extraction_validation_wait_ms": 2233,
+      "save_readback_ms": 217,
+      "total_ms": 2449,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 7,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14618,
+        "out": 232,
+        "usd": "0.000644356"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12371,
+        "out": 417,
+        "usd": "0.000587094"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15510,
+        "out": 615,
+        "usd": "0.000752292"
+      }
+    },
+    "first_ms": 3243,
+    "narrator_end_ms": 5422,
+    "extractor_end_ms": 8980,
+    "ready_ms": 9107,
+    "saved_ms": 9104,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42499,
+    "outputs": 1264,
+    "usd": "0.001983742",
+    "elapsed_ms": 10934,
+    "provider_ms": 8003,
+    "host": {
+      "id": 42,
+      "committed_at_ms": 104229.20000000298,
+      "persisted_at_ms": 104361.29999999702,
+      "extraction_validation_wait_ms": 3360,
+      "save_readback_ms": 132,
+      "total_ms": 3492,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 8,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14631,
+        "out": 90,
+        "usd": "0.000618774"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12304,
+        "out": 445,
+        "usd": "0.000589432"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15437,
+        "out": 851,
+        "usd": "0.00079265"
+      }
+    },
+    "first_ms": 2694,
+    "narrator_end_ms": 4644,
+    "extractor_end_ms": 8770,
+    "ready_ms": 8965,
+    "saved_ms": 8959,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 6,
+          "type": "fact",
+          "s": "npc.drover",
+          "p": "sheep_missing",
+          "o": "sheep gone missing off the Well Road past the shrine, three days now, taken near the water path"
+        },
+        "rule": "engine_owned_fact",
+        "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42372,
+    "outputs": 1386,
+    "usd": "0.002000856",
+    "elapsed_ms": 11271,
+    "provider_ms": 7844,
+    "host": {
+      "id": 44,
+      "committed_at_ms": 115903.29999999702,
+      "persisted_at_ms": 116115.5,
+      "extraction_validation_wait_ms": 3865,
+      "save_readback_ms": 212,
+      "total_ms": 4078,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 9,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14337,
+        "out": 66,
+        "usd": "0.00060201"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12527,
+        "out": 455,
+        "usd": "0.000609854"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15126,
+        "out": 217,
+        "usd": "0.000662932"
+      }
+    },
+    "first_ms": 3076,
+    "narrator_end_ms": 4450,
+    "extractor_end_ms": 6363,
+    "ready_ms": 6582,
+    "saved_ms": 6577,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41990,
+    "outputs": 738,
+    "usd": "0.001874796",
+    "elapsed_ms": 8955,
+    "provider_ms": 5231,
+    "host": {
+      "id": 46,
+      "committed_at_ms": 125616.70000000298,
+      "persisted_at_ms": 125850.40000000596,
+      "extraction_validation_wait_ms": 1560,
+      "save_readback_ms": 234,
+      "total_ms": 1793,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "AStory",
+    "turn": 10,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14358,
+        "out": 129,
+        "usd": "0.000614484"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12168,
+        "out": 429,
+        "usd": "0.000580776"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15316,
+        "out": 366,
+        "usd": "0.000698328"
+      }
+    },
+    "first_ms": 2678,
+    "narrator_end_ms": 4762,
+    "extractor_end_ms": 7306,
+    "ready_ms": 7517,
+    "saved_ms": 7512,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.alderwatch_market_square",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41842,
+    "outputs": 924,
+    "usd": "0.001893588",
+    "elapsed_ms": 9876,
+    "provider_ms": 6192,
+    "host": {
+      "id": 48,
+      "committed_at_ms": 136544.70000000298,
+      "persisted_at_ms": 136768.79999999702,
+      "extraction_validation_wait_ms": 2188,
+      "save_readback_ms": 224,
+      "total_ms": 2412,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 1,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14331,
+        "out": 215,
+        "usd": "0.000641462"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 11973,
+        "out": 426,
+        "usd": "0.00058125"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15271,
+        "out": 730,
+        "usd": "0.000775702"
+      }
+    },
+    "first_ms": 3890,
+    "narrator_end_ms": 5416,
+    "extractor_end_ms": 9112,
+    "ready_ms": 9211,
+    "saved_ms": 9208,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 3,
+          "type": "party",
+          "act": "coordinate",
+          "who": "npc.sera",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": "independent",
+          "target": null,
+          "agreement": "Alaric starts the ambush; Sera takes whichever lizard breaks first and Dann closes on anything still moving",
+          "quest": null,
+          "combat": true,
+          "share": null,
+          "amount": null,
+          "money": null,
+          "quote": "Big fellow's your opening,\" she breathed, barely louder than the spillway. \"I'll take whichever breaks first. Dann closes on anything still moving."
+        },
+        "rule": "party_decision",
+        "reason": "Quote the tactical request or decision."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 4,
+          "type": "party",
+          "act": "coordinate",
+          "who": "npc.npcwiry_adventurer",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": "independent",
+          "target": null,
+          "agreement": "Dann will close on anything still moving once Alaric springs the ambush",
+          "quest": null,
+          "combat": true,
+          "share": null,
+          "amount": null,
+          "money": null,
+          "quote": "Dann, crouched now at the edge of the stones where the shallows ran clear, glanced back at Alaric once and nodded. Ready."
+        },
+        "rule": "party_decision",
+        "reason": "The decision needs words from the identified speaker."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 5,
+          "type": "party",
+          "act": "wait",
+          "who": "npc.sera",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": "watch",
+          "target": "mon.creaturegnasher_scarred",
+          "agreement": null,
+          "quest": null,
+          "combat": null,
+          "share": null,
+          "amount": null,
+          "money": null,
+          "quote": "and watched the scarred one on the dry stone"
+        },
+        "rule": "party_decision",
+        "reason": "Quote the change of travel arrangement."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 6,
+          "type": "fact",
+          "s": "npc.npcwiry_adventurer",
+          "p": "voice/manner",
+          "o": "moves quiet and unhurried, an old hand at stalking quarry",
+          "at": null
+        },
+        "rule": "schema",
+        "reason": "$.deltas[5] (fact): : unexpected property \"at\""
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41575,
+    "outputs": 1371,
+    "usd": "0.001998414",
+    "elapsed_ms": 10731,
+    "provider_ms": 8226,
+    "host": {
+      "id": 30,
+      "committed_at_ms": 21205.70000000298,
+      "persisted_at_ms": 21306.20000000298,
+      "extraction_validation_wait_ms": 3511,
+      "save_readback_ms": 101,
+      "total_ms": 3611,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 2,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14339,
+        "out": 322,
+        "usd": "0.000647406"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12146,
+        "out": 444,
+        "usd": "0.000591572"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15507,
+        "out": 182,
+        "usd": "0.000682734"
+      }
+    },
+    "first_ms": 3344,
+    "narrator_end_ms": 6745,
+    "extractor_end_ms": 9277,
+    "ready_ms": 9470,
+    "saved_ms": 9467,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41992,
+    "outputs": 948,
+    "usd": "0.001921712",
+    "elapsed_ms": 10900,
+    "provider_ms": 8387,
+    "host": {
+      "id": 32,
+      "committed_at_ms": 32740.40000000596,
+      "persisted_at_ms": 32960.29999999702,
+      "extraction_validation_wait_ms": 2303,
+      "save_readback_ms": 220,
+      "total_ms": 2523,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 3,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14238,
+        "out": 6,
+        "usd": "0.0005991"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12101,
+        "out": 308,
+        "usd": "0.00055621"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15313,
+        "out": 144,
+        "usd": "0.000657098"
+      }
+    },
+    "first_ms": 2814,
+    "narrator_end_ms": 4428,
+    "extractor_end_ms": 6509,
+    "ready_ms": 6618,
+    "saved_ms": 6616,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41652,
+    "outputs": 458,
+    "usd": "0.001812408",
+    "elapsed_ms": 8259,
+    "provider_ms": 5599,
+    "host": {
+      "id": 34,
+      "committed_at_ms": 41618.20000000298,
+      "persisted_at_ms": 41742.70000000298,
+      "extraction_validation_wait_ms": 1874,
+      "save_readback_ms": 125,
+      "total_ms": 1999,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 4,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14228,
+        "out": 75,
+        "usd": "0.000599088"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12849,
+        "out": 515,
+        "usd": "0.000634418"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15915,
+        "out": 2508,
+        "usd": "0.001116846"
+      }
+    },
+    "first_ms": 2893,
+    "narrator_end_ms": 6031,
+    "extractor_end_ms": 19678,
+    "ready_ms": 19868,
+    "saved_ms": 19863,
+    "from": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+    "to": "loc.alderwatch.alderwatch_east_gate",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 5,
+          "type": "party",
+          "act": "offer",
+          "who": "npc.npcwiry_adventurer",
+          "quote": "Same crowd next time, if the pickings suit you",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": null,
+          "target": null,
+          "agreement": null,
+          "quest": null,
+          "combat": null,
+          "share": null,
+          "amount": null,
+          "money": null
+        },
+        "rule": "party_decision",
+        "reason": "The decision needs words from the identified speaker."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 9,
+          "type": "aware",
+          "who": "npc.ambush_leader",
+          "evidence": "looked the three of them over, lingering on the lizards and the Guild plate at Alaric's belt",
+          "scope": null
+        },
+        "rule": "schema",
+        "reason": "$.deltas[8] (aware): : missing required \"level\""
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42992,
+    "outputs": 3098,
+    "usd": "0.002350352",
+    "elapsed_ms": 21926,
+    "provider_ms": 18758,
+    "host": {
+      "id": 36,
+      "committed_at_ms": 63985.70000000298,
+      "persisted_at_ms": 64156.20000000298,
+      "extraction_validation_wait_ms": 13471,
+      "save_readback_ms": 171,
+      "total_ms": 13641,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 5,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14311,
+        "out": 38,
+        "usd": "0.000595766"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12903,
+        "out": 671,
+        "usd": "0.00066539"
+      },
+      "extractor": {
+        "calls": 2,
+        "in": 31678,
+        "out": 1089,
+        "usd": "0.001513444"
+      }
+    },
+    "first_ms": 3795,
+    "narrator_end_ms": 6008,
+    "extractor_end_ms": 11499,
+    "ready_ms": 11668,
+    "saved_ms": 11665,
+    "from": "loc.alderwatch.alderwatch_east_gate",
+    "to": "loc.alderwatch.alderwatch_east_gate",
+    "status": "applied",
+    "repaired": true,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 2,
+          "type": "learn",
+          "from": "npc.npcambush_leader",
+          "who": "npc.npcambush_leader",
+          "s": "the leader",
+          "p": "knows",
+          "o": "Alaric culled four gnashers at Crowan's Mill this morning and expects a sixty-five-copper Guild payout, plus the value of the scales",
+          "how": "inferred"
+        },
+        "rule": "knowledge_source",
+        "reason": "A direct report needs its speaker and listener here."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 3,
+          "type": "fact",
+          "s": "npc.npcambush_leader",
+          "p": "manner",
+          "o": "patient, agreeable toll-man's talk"
+        },
+        "rule": "anchor_first_contact",
+        "reason": "manner of npc.npcambush_leader: a lasting trait only from a later encounter (nothing shared with Alaric before this presence began)"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 2
+    },
+    "inputs": 58892,
+    "outputs": 1798,
+    "usd": "0.002774600",
+    "elapsed_ms": 13553,
+    "provider_ms": 10373,
+    "host": {
+      "id": 38,
+      "committed_at_ms": 78315.10000000894,
+      "persisted_at_ms": 78508.20000000298,
+      "extraction_validation_wait_ms": 5206,
+      "save_readback_ms": 193,
+      "total_ms": 5399,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 6,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14310,
+        "out": 40,
+        "usd": "0.000596092"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12694,
+        "out": 550,
+        "usd": "0.000632556"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15525,
+        "out": 716,
+        "usd": "0.000771506"
+      }
+    },
+    "first_ms": 3593,
+    "narrator_end_ms": 5667,
+    "extractor_end_ms": 9793,
+    "ready_ms": 9986,
+    "saved_ms": 9983,
+    "from": "loc.alderwatch.alderwatch_east_gate",
+    "to": "loc.alderwatch.alderwatch_east_gate",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42529,
+    "outputs": 1306,
+    "usd": "0.002000154",
+    "elapsed_ms": 11831,
+    "provider_ms": 8769,
+    "host": {
+      "id": 40,
+      "committed_at_ms": 91157,
+      "persisted_at_ms": 91374.70000000298,
+      "extraction_validation_wait_ms": 3877,
+      "save_readback_ms": 218,
+      "total_ms": 4094,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 7,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14330,
+        "out": 91,
+        "usd": "0.000606316"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12770,
+        "out": 483,
+        "usd": "0.000615996"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15560,
+        "out": 572,
+        "usd": "0.000746224"
+      }
+    },
+    "first_ms": 3542,
+    "narrator_end_ms": 5575,
+    "extractor_end_ms": 8799,
+    "ready_ms": 8985,
+    "saved_ms": 8982,
+    "from": "loc.alderwatch.alderwatch_east_gate",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 4,
+          "type": "person.new",
+          "ref": "npc.guild_hall_clerk",
+          "name": null,
+          "role": "clerk",
+          "desc": [
+            "sits behind the counter with a ledger, pen in hand"
+          ],
+          "armed": null,
+          "present": true,
+          "relevant": false,
+          "threat": false,
+          "at": "loc.alderwatch.guild_hall",
+          "band": null,
+          "distinct_from": null
+        },
+        "rule": "scene_context",
+        "reason": "the narrative setting is not the location reached at this step"
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42660,
+    "outputs": 1146,
+    "usd": "0.001968536",
+    "elapsed_ms": 11301,
+    "provider_ms": 7774,
+    "host": {
+      "id": 42,
+      "committed_at_ms": 109166.70000000298,
+      "persisted_at_ms": 109374.70000000298,
+      "extraction_validation_wait_ms": 3037,
+      "save_readback_ms": 208,
+      "total_ms": 3245,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 8,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14665,
+        "out": 67,
+        "usd": "0.00061597"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12411,
+        "out": 346,
+        "usd": "0.00057571"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15594,
+        "out": 1002,
+        "usd": "0.000827028"
+      }
+    },
+    "first_ms": 2210,
+    "narrator_end_ms": 4159,
+    "extractor_end_ms": 8307,
+    "ready_ms": 8498,
+    "saved_ms": 8496,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 4,
+          "type": "party",
+          "act": "leave",
+          "who": "npc.sera",
+          "quote": "Sera tucked her copper away and was already moving toward the contract board",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": null,
+          "target": null,
+          "agreement": null,
+          "quest": null,
+          "combat": null,
+          "share": null,
+          "amount": null,
+          "money": null
+        },
+        "rule": "party_decision",
+        "reason": "Quote the change of travel arrangement."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 5,
+          "type": "party",
+          "act": "leave",
+          "who": "npc.npcwiry_adventurer",
+          "quote": "Dann trailed her, then stopped, turned back",
+          "object": null,
+          "qty": null,
+          "loot": null,
+          "goods": null,
+          "claim": null,
+          "due": null,
+          "priority": null,
+          "target": null,
+          "agreement": null,
+          "quest": null,
+          "combat": null,
+          "share": null,
+          "amount": null,
+          "money": null
+        },
+        "rule": "party_decision",
+        "reason": "The decision needs words from the identified speaker."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 8,
+          "type": "fact",
+          "s": "npc.npcwiry_adventurer",
+          "p": "manner",
+          "o": "loose, easy talker; flips a coin and shrugs off setbacks with a grunt",
+          "voice_or_not_needed": "known person returning"
+        },
+        "rule": "schema",
+        "reason": "$.deltas[7] (fact): : unexpected property \"voice_or_not_needed\""
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 42670,
+    "outputs": 1415,
+    "usd": "0.002018708",
+    "elapsed_ms": 10658,
+    "provider_ms": 7292,
+    "host": {
+      "id": 44,
+      "committed_at_ms": 127170.90000000596,
+      "persisted_at_ms": 127369.29999999702,
+      "extraction_validation_wait_ms": 3918,
+      "save_readback_ms": 198,
+      "total_ms": 4116,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 9,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 14727,
+        "out": 10,
+        "usd": "0.000608086"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12660,
+        "out": 463,
+        "usd": "0.000616912"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15731,
+        "out": 1075,
+        "usd": "0.000846214"
+      }
+    },
+    "first_ms": 2457,
+    "narrator_end_ms": 4417,
+    "extractor_end_ms": 11297,
+    "ready_ms": 11540,
+    "saved_ms": 11536,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 5,
+          "type": "learn",
+          "from": "npc.npcwiry_adventurer",
+          "who": "npc.npcwiry_adventurer",
+          "s": "npc.npcwiry_adventurer",
+          "p": "well road serpent payout",
+          "o": "says the Well Road serpent cull pays fifty-five copper — at odds with the board's 150",
+          "how": "rumor"
+        },
+        "rule": "knowledge_source",
+        "reason": "A direct report needs its speaker and listener here."
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 43118,
+    "outputs": 1548,
+    "usd": "0.002071212",
+    "elapsed_ms": 14043,
+    "provider_ms": 10249,
+    "host": {
+      "id": 46,
+      "committed_at_ms": 145723.40000000596,
+      "persisted_at_ms": 145979.90000000596,
+      "extraction_validation_wait_ms": 6629,
+      "save_readback_ms": 257,
+      "total_ms": 6886,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 10,
+    "roles": {
+      "planner": {
+        "calls": 2,
+        "in": 29826,
+        "out": 629,
+        "usd": "0.001341548"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12369,
+        "out": 478,
+        "usd": "0.000598234"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15830,
+        "out": 477,
+        "usd": "0.000740084"
+      }
+    },
+    "first_ms": 6043,
+    "narrator_end_ms": 8726,
+    "extractor_end_ms": 11889,
+    "ready_ms": 12082,
+    "saved_ms": 12077,
+    "from": "loc.alderwatch.guild_hall",
+    "to": "loc.alderwatch.alderwatch_market_square",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [],
+    "physical": {
+      "planner": 2,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 58025,
+    "outputs": 1584,
+    "usd": "0.002679866",
+    "elapsed_ms": 14643,
+    "provider_ms": 10688,
+    "host": {
+      "id": 48,
+      "committed_at_ms": 161435.10000000894,
+      "persisted_at_ms": 161633.40000000596,
+      "extraction_validation_wait_ms": 2867,
+      "save_readback_ms": 198,
+      "total_ms": 3066,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  },
+  {
+    "arm": "BStory",
+    "turn": 11,
+    "roles": {
+      "planner": {
+        "calls": 1,
+        "in": 13817,
+        "out": 45,
+        "usd": "0.000576306"
+      },
+      "narrator": {
+        "calls": 1,
+        "in": 12227,
+        "out": 362,
+        "usd": "0.000570926"
+      },
+      "extractor": {
+        "calls": 1,
+        "in": 15132,
+        "out": 491,
+        "usd": "0.0007136"
+      }
+    },
+    "first_ms": 2876,
+    "narrator_end_ms": 4168,
+    "extractor_end_ms": 6816,
+    "ready_ms": 7099,
+    "saved_ms": 7093,
+    "from": "loc.alderwatch.alderwatch_market_square",
+    "to": "loc.alderwatch.guild_hall",
+    "status": "applied",
+    "repaired": false,
+    "rejected": [
+      {
+        "item": {
+          "scene": null,
+          "seq": 4,
+          "type": "learn",
+          "from": "npc.npcguild_counter_woman",
+          "who": "npc.npcguild_counter_woman",
+          "s": "Alaric",
+          "p": "asks",
+          "o": "whether anyone has reported the men on Cooper's Row",
+          "how": "witnessed"
+        },
+        "rule": "knowledge_source",
+        "reason": "A direct report needs its speaker and listener here."
+      },
+      {
+        "item": {
+          "scene": null,
+          "seq": 6,
+          "type": "learn",
+          "from": "npc.npcguild_counter_woman",
+          "who": "npc.npcguild_counter_woman",
+          "s": "Alaric",
+          "p": "has not said",
+          "o": "which men he means or who told him of them",
+          "how": "witnessed"
+        },
+        "rule": "knowledge_source",
+        "reason": "A direct report needs its speaker and listener here."
+      }
+    ],
+    "physical": {
+      "planner": 1,
+      "narrator": 1,
+      "extractor": 1
+    },
+    "inputs": 41176,
+    "outputs": 898,
+    "usd": "0.001860832",
+    "elapsed_ms": 9356,
+    "provider_ms": 5567,
+    "host": {
+      "id": 50,
+      "committed_at_ms": 172306.79999999702,
+      "persisted_at_ms": 172599.60000000894,
+      "extraction_validation_wait_ms": 2309,
+      "save_readback_ms": 293,
+      "total_ms": 2602,
+      "record_changed": true,
+      "persisted": true,
+      "extraction_status": "applied"
+    }
+  }
+]

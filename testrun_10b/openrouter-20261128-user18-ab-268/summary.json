@@ -1,0 +1,119 @@
+{
+  "AStory": {
+    "roles": {
+      "extractor": {
+        "calls": 10,
+        "in": 154246,
+        "out": 4371,
+        "usd": "0.007195044"
+      },
+      "narrator": {
+        "calls": 10,
+        "in": 122645,
+        "out": 4532,
+        "usd": "0.005938898"
+      },
+      "planner": {
+        "calls": 10,
+        "in": 144542,
+        "out": 915,
+        "usd": "0.006137236"
+      }
+    },
+    "timings": {
+      "first_ms": [
+        10,
+        3.024,
+        2.993
+      ],
+      "narrator_end_ms": [
+        10,
+        4.994,
+        4.821
+      ],
+      "extractor_end_ms": [
+        10,
+        7.975,
+        8.027
+      ],
+      "ready_ms": [
+        10,
+        8.143,
+        8.194
+      ],
+      "after_n_ms": [
+        10,
+        3.148,
+        3.178
+      ]
+    },
+    "total": "0.019271178",
+    "per_turn": "0.0019271178",
+    "extractor_repaired_turns": 0,
+    "repairs": []
+  },
+  "BStory": {
+    "roles": {
+      "extractor": {
+        "calls": 12,
+        "in": 187056,
+        "out": 8986,
+        "usd": "0.009390480"
+      },
+      "narrator": {
+        "calls": 11,
+        "in": 137103,
+        "out": 5046,
+        "usd": "0.006639174"
+      },
+      "planner": {
+        "calls": 12,
+        "in": 173122,
+        "out": 1538,
+        "usd": "0.007427140"
+      }
+    },
+    "timings": {
+      "first_ms": [
+        11,
+        3.405,
+        3.344
+      ],
+      "narrator_end_ms": [
+        11,
+        5.576,
+        5.575
+      ],
+      "extractor_end_ms": [
+        11,
+        10.271,
+        9.277
+      ],
+      "ready_ms": [
+        11,
+        10.457,
+        9.47
+      ],
+      "after_n_ms": [
+        11,
+        4.88,
+        3.795
+      ]
+    },
+    "total": "0.023456794",
+    "per_turn": "0.002132435818181818181818181818",
+    "extractor_repaired_turns": 1,
+    "repairs": [
+      {
+        "turn": 5,
+        "request": 46,
+        "role": "extractor"
+      },
+      {
+        "turn": 10,
+        "request": 60,
+        "role": "planner"
+      }
+    ]
+  }
+}

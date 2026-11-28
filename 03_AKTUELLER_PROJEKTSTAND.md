@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**28.11.2026 · Build 4.3.0-c.6.6.268 · Abschlussgegenproben zum GPT-/Claude-Review · natürliche A/B-Probe wartet auf Kostenfreigabe.**
+**28.11.2026 · Build 4.3.0-c.6.6.268 · Abschlussgegenproben zum GPT-/Claude-Review · natürlicher A/B-Vergleich abgeschlossen.**
 
 User18 endete auf .266 nach T36/M92. Die Fortsetzung umfasste den ersten natürlichen Partykampf mit gemeinsamer Questabgabe und den Solo-Dungeon Old Crown F1 bis Level 6. Ausschlaggebend für den Abbruch waren wiederholt unplausible erzählte Folgen.
 
@@ -30,7 +30,7 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Der GPT-/Claude-Gegenreview zu .267 ist abgeschlossen. Der vorbereitete natürliche Vergleich .266 → .268 benötigt eine separate Kostenfreigabe. Anschließend entscheidet der Nutzer über User19 als neue Kampagne. [Abnahme .267](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
+1. Der GPT-/Claude-Gegenreview zu .267 ist abgeschlossen. Der natürliche A/B-Vergleich .266/.268 liegt zum unabhängigen GPT-Gegenreview vor. [Verläufe und Empfehlung](recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) Anschließend entscheidet der Nutzer über User19 als neue Kampagne. [Abnahme .267](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
 2. Natürliches F→E-Spiel, Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Einzelheiten ausschließlich im [Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
 3. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
 

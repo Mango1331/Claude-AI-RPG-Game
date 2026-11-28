@@ -1,0 +1,50 @@
+# Avereth .266 und .268 im natürlichen Spiel
+
+**Empfehlung: GO für User19 auf .268 nach dem unabhängigen GPT-Gegenreview.** Auf dem Kandidaten ließ sich eine Jagd mit zwei eigenständig handelnden Begleitern zu Ende spielen. Die anschließende Straßenerpressung ließ eine Alternative zu Zahlung und Kampf zu. Der Spielstand bewahrte die Erfolge, Anteile und Ortswechsel über jeden Reload. Die Prosa war bei Charakterstimmen und situativen Reaktionen überzeugender als bei Zahlen und Wiedererkennung. Ein genereller Qualitätsgewinn gegenüber .266 lässt sich aus diesem einen Verlauf je Variante nicht ableiten. [Originalarchiv, Prompts, Modellantworten, Spielstände und Einzelmessungen](../testrun_10b/openrouter-20261128-user18-ab-268/README.md)
+
+## Durchführung und Vergleichbarkeit
+
+A lief auf `89a0989fa40f39e909044c79f420cda136cf78fc`, B auf `67d39aadee9c118df2aa317dff0f5414913a50f0`. Zwei isolierte ST-1.19-Profile luden unveränderte Builds, identisches Preset und Lorebook sowie die inhaltlich identische .211-Description mit der jeweiligen Revisionszeile. Beide begannen mit denselben 29 User18-Nachrichten bis M28, um 11:10 am Mühlenteich mit Alaric, Dann, Sera, vier Echsen und 30 cp. Nachrichtenfolge und gefaltete Welt wurden vor der ersten Anfrage verglichen, der gespeicherte Eventstrom und Zustand nach jedem Zug durch Reload geprüft. [Testdesign und Ausgangshashes](AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
+
+Alle Anfragen gingen sequenziell an GLM-5.3-Flash über OpenRouter, ausschließlich Wafer/US. Beide Arme verwendeten für N Temperatur 0,9, Top-p 0,95 und maximal 4.096 Ausgabetokens. Der Preflight ergab 0,042 USD je Million Inputtokens und 0,184 USD je Million Outputtokens. Der gemeinsame Kostenzähler reservierte vor jeder Anfrage das volle Kontextfenster und die maximale Ausgabe zu konservativ höheren Preisen. Alle 65 physischen Requests wurden mit tatsächlicher Usage abgerechnet. Kosten zusammen **0,042727972 USD** von 0,10 USD.
+
+Die erste Eingabe war identisch. Beide Planner buchten die Ansage „Let me start the ambush“ als Gespräch ohne Angriff. Beide Narratoren ließen die Verbündeten auf den ersten Schlag warten. **Die Teststeuerung folgte in A zu früh den vorbereiteten Folgehandlungen.** Sie fragte nach Pfeilen und ging zurück zur Gilde, bevor der erste Zauber gesprochen war. Auch der Rückweg zum Teich führte anschließend zu einer zweiten verfrühten Abgabe. B benannte in Zug 2 den Zauber. Das erklärt einen wesentlichen Teil der unterschiedlichen Auftragsausgänge. Weder die fehlende Auszahlung in A noch der Sieg in B isolieren einen Buildeffekt. B erhielt einen elften Zug, um nach dem Marktbesuch das Wiedersehen mit der bekannten Clerk zu beobachten. Es wurden keine Antworten ausgetauscht oder Swipes zur Ergebnisangleichung benutzt.
+
+## Wie sich die beiden Verläufe spielten
+
+**A · .266, zehn Züge.** Die vier Echsen waren für einen Angriff greifbar. Sera hielt den Pfeil an der Wange und Dann gab aus dem Graben Zeichen. Das Warten passte zur unbestimmten Ansage. Als der Spieler umkehrte, reagierten beide mit wachsender Ungeduld. Bei der ersten erfolglosen Abgabe demonstrierte die Clerk das graue Siegel. Bei der zweiten wusste sie, dass der Spieler schon einmal unverrichteter Dinge gekommen war. Dann brachte die Konsequenz auf den Punkt: „Your paper. Pick one and mean it this time.“ Trotz der Wiederholung entwickelte sich der Ton des Gesprächs.
+
+Die drei Wege kosteten jeweils eine Stunde. Beim zweiten Teichbesuch erzählte A zwei sichtbare Echsen. Die Engine hatte dort vier zurückgelassen und wies die neue Gruppe zurück. Damit bot der beschriebene Anblick keinen entsprechenden mechanischen Angriffspunkt. Am Ende blieben 30 cp und der offene Auftrag. Die Trennung war wirksam. Dann nannte den Drowned Otter als möglichen späteren Treffpunkt. Ein Viehtreiber brachte einen weiteren Bericht über fehlende Schafe, anschließend stellte sich Brammel mit einer neu gewickelten Axt und einer eigenen Stimme vor. Am Markt sprach der Pfeilmacher Alaric an und wurde als aufmerksam gebucht. Endstand 14:25. Der Spieler konnte zwischen Gespräch, Handel und Rückkehr zur Jagd wählen.
+
+**B · .268, elf Züge.** Arcane Wave traf alle vier Tiere. Sera tötete zwei mit zwei Bogenschüssen. Dann tötete zwei und verlor durch zwei Bisse jeweils acht HP. Der Narrator zeigte vier Tote, beide Schüsse und Danns Verletzung. Er verdichtete die zwei Treffer zu einem klar beschriebenen Biss und erzählte die letzten beiden Tötungen in umgekehrter Reihenfolge. Der größere Bruch kam in der Nachfrage: Sera erklärte „three arrows gone from twelve“ und erfand einen zerbrochenen Pfeil. Tatsächlich sank ihr Bestand von 20 auf **18**, gebucht waren genau zwei Schüsse. Auch A erfand bei derselben Frage eine Stückzahl. Für die nächste Kaufentscheidung ist das Inventar verlässlicher als der Dialog.
+
+Auf dem Rückweg forderten drei Männer zwei Silber und die Echsen. Als Alaric ohne Zahlung weitergehen wollte, blieb die Gruppe zunächst am Osttor. Die zweite Wiederholung derselben Bewegungsabsicht erzeugte mehr Dialog und eine niedrigere Forderung. Erst die Entscheidung für die belebte Hauptstraße brachte alle drei samt Besitz zur Gilde. Das war eine spielbare Lösung mit erkennbarem räumlichem Grund. Die mehrfach ähnliche Ansprache und das erstaunlich genaue Wissen des Anführers über den Jagdlohn wirkten weniger glaubwürdig. Die Uhr lief von 11:10 über 12:10 am Osttor auf 12:17 während der Verhandlung und 12:32 bei der Gilde.
+
+Bei der Abgabe erhielt der Narrator die vollständige Quittung. Die Clerk zählte 65 cp in Stapeln zu 22, 21 und 22 ab. Alarics letzter Stapel war ausdrücklich zwei Silber und zwei Kupfer. Die Prosa ordnete die ersten beiden Beträge den Begleitern nur indirekt zu. Im Save waren Dann 22 cp und Sera 21 cp vollständig bezahlt, Alaric behielt 22 cp und besaß anschließend 52 cp. Der behauptete frühere Bericht des Müllersohns lieferte eine zusätzliche erzählerische Erklärung für einen bereits durch vier registrierte Kills belegten Erfolg.
+
+**Erinnerung und Wissen.** Dann brachte die private Schafwache von sich aus wieder zur Sprache und ließ Alaric frei ablehnen. Auf Nachfrage nannte Sera den Bauern Harsk, widersprach Danns Wolfsvermutung und erklärte, selbst nie auf dem Hof gewesen zu sein. Die Clerk unterschied privates Gerücht und Gildenregister. Der ursprüngliche Thread blieb erhalten, das Update trug Sera als Quelle. Pfotenabdrücke, Dachgeräusche, zwölf Silber, Essen und Bett waren bereits vor Testbeginn bekannt. Der neue Name und das Gespräch über die Urheberschaft zeigen Kontinuität. Einen inzwischen veränderten Zustand auf dem Hof hat der Lauf nicht gezeigt. Seras „twenty-five each after the road“ blieb ohne nachvollziehbare Kostenrechnung.
+
+Nach der Auflösung blieben Dann und Sera zurück. Der Marktbesuch und die Rückkehr wurden mit je 15 Minuten gebucht. In B11 fand Alaric dieselbe Clerk unter derselben NPC-ID. Sie fragte, welche Männer er meinte, statt das Gespräch am Osttor als eigenes Wissen zu behandeln. Ihr Auftreten war dennoch inkonsistent: In B8 zählte ein männlich bezeichneter Clerk das Geld, in B9 und B11 war es wieder die bekannte Frau mit Brille. Beim direkten Schaltergeschäft in B8 war sie mechanisch aufmerksam. Nach der Rückkehr in B11 wurde ihre Anwesenheit gebucht, ihre Awareness blieb trotz unmittelbarer Antwort unbekannt. Zwei Lernmeldungen führten die Clerk zugleich als Sprecherin und Empfängerin und wurden abgewiesen. Der Lauf endete um **13:02**, mit einem fortsetzbaren Gespräch und ohne erzwungene erneute Partybildung.
+
+## Performance
+
+| Modellrolle | A Aufrufe | A Input / Output | B Aufrufe | B Input / Output |
+|---|---:|---:|---:|---:|
+| Planner | 10 | 144.542 / 915 | 12 | 173.122 / 1.538 |
+| Narrator | 10 | 122.645 / 4.532 | 11 | 137.103 / 5.046 |
+| Extractor | 10 | 154.246 / 4.371 | 12 | 187.056 / 8.986 |
+| Gesamt | 30 | 421.433 / 9.818 | 35 | 497.281 / 15.570 |
+
+A kostete 0,019271178 USD, im Mittel 0,001927118 USD je Zug, ohne Reparatur. B kostete 0,023456794 USD, im Mittel 0,002132436 USD je Zug. B5 benötigte einen X-Repair wegen ungültiger Struktur und fehlender erwarteter Antwort. B10 benötigte einen P-Repair wegen des ungültigen Adressaten der Trennungsaktion. Die Tabelle enthält beide Aufrufe.
+
+| Zeit in Sekunden, Mittel / Median | A · 10 Züge | B · 11 Züge |
+|---|---:|---:|
+| Senden bis zum ersten sichtbaren Prosatext | 3,024 / 2,993 | 3,405 / 3,344 |
+| Senden bis Ende Narratorstream | 4,994 / 4,821 | 5,576 / 5,575 |
+| Senden bis Ende letzter Extractorantwort | 7,975 / 8,027 | 10,271 / 9,277 |
+| Senden bis HUD wieder sicher bedienbar | 8,143 / 8,194 | 10,457 / 9,470 |
+| Ende Narratorstream bis HUD wieder sicher bedienbar | 3,148 / 3,178 | 4,880 / 3,795 |
+
+Der Gateway leitete den Stream während des Empfangs weiter. Der Browser maß die erste sichtbare Prosa per gerendertem Text im Chatfenster. N- und X-Ende stammen aus dem Empfang der vollständigen Providerantwort, relativ zum Start des Klicks. Der Browser maß „bereit“ nach bestätigter Speicherung, bei sichtbarem Sendeknopf und beendeter Generierung. Der anschließende Test-Reload liegt außerhalb dieser Wartezeit. B4 mit Straßensperre dauerte bis zur sicheren Bedienung 19,868 Sekunden. Unterschiede in Begegnung, Antwortlänge und Repairs sowie die Reihenfolge A vor B erlauben keine Zuordnung dieses Zeitunterschieds allein zur Engineversion. [Einzelmessungen](../testrun_10b/openrouter-20261128-user18-ab-268/metrics.json) · [Rollenkosten und Statistik](../testrun_10b/openrouter-20261128-user18-ab-268/summary.json)
+
+**Für User19** ist .268 die sinnvollere Wahl: Der komplette Weg vom ersten Angriff bis zur Auszahlung und zurück zum Gespräch blieb spielbar. Bei Angaben zu Munition, der Identität bekannter Gesprächspartner und aus zweiter Hand erzählten Entwicklungen lohnt sich im persönlichen Spiel der Vergleich mit dem HUD und dem eigenen Eindruck. Beide Varianten boten eigenständige Figuren. B lieferte die vollständigere mechanische Probe. Über die Freigabe für die neue Kampagne entscheidet der Nutzer nach dem unabhängigen GPT-Gegenreview.

@@ -3157,7 +3157,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             sameSettlement(s, s.scene.at, id) && !trueDungeonOf(s, id) &&
             !trueDungeonOf(s, s.scene.at);
         const routes=(auth.gos || []).filter(go=>go.to===id && go.followers);
-        if (continuation?.choice?.approach && continuation.delta===step && auth.approach?.followers) routes.push(auth.approach);
+        if (continuation?.choice?.approach && step.type==='arrive' && continuation.delta.seq===step.seq && auth.approach?.followers) routes.push(auth.approach);
         if (voluntary && routes.length===1) {
             const route=routes[0];
             const companions=following(s).filter(m=>route.followers.includes(m.who)).map(m=>m.who);

@@ -94,3 +94,19 @@ for (const across of ['across the orchard',null]) {
     assert.equal(created.length,baseline && across ? 0 : 1,JSON.stringify(r.rejected));
     if(created.length) assert.ok(Object.values(r.state.entities).some(e=>e.population_at===at && e.profile?.level>=4 && e.profile?.level<=7));
 }
+
+if (!baseline) {
+    // Synthetic organisational variants on M91. The archived party had already disbanded.
+    const state=host.foldChat(original.slice(0,92)).state;
+    const follower='npc.sera';
+    state.party.members[follower].mode='follow';
+    state.scene.present.push(follower);
+    state.last.outcome.auth.approach.followers=[follower];
+    const report={expected:{1:{standpoint:arrival.evidence}},deltas:[{seq:1,...arrival}]};
+    for (const solo of [false,true]) {
+        state.last.outcome.auth.approach.solo=solo;
+        const r=applyWorld(state,content,report,{msg:92,prose:original[92].mes});
+        assert.equal(r.state.scene.at,observations.movement.synthetic);
+        assert.equal(r.state.scene.present.includes(follower),!solo,'M91: standard follower versus solo local arrival');
+    }
+}

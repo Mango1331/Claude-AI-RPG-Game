@@ -211,8 +211,7 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     // NPC E3 (R10/B1): V4 detail cards keep anchors before the look; compact heads select whole fields below.
     // The V3 card keeps its order (look, voice).
     const fields = v4 && cues ? ['voice', 'manner', 'interest'].filter((k) => cues[k]).map((k) => ({ key: k, value: cues[k] })) : [];
-    const named = v4 && e.kind==='npc' && e.name ? (e.known_name==='' ? '; name unknown to Alaric' : '; Alaric knows '+(e.known_name ?? e.name)) : '';
-    const identity = `• ${display} — ${kind}${named}`;
+    const identity = `• ${display} — ${kind}`;
     const tail = `${look ? `; ${look}` : ''}${!v4 && cues?.voice ? `; voice: ${cues.voice}` : ''}${hp ? `; ${hp}` : ''}${band ? `; ${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : ''}`;
     lines.push(compact ? compactNpcHead(identity, fields, tail, focusWords, absent)
         : `${identity}${fields.map(({ key, value }) => `; ${key}: ${value}`).join('')}${tail}${absent ? '; NOT PRESENT' : ''}`);
@@ -823,7 +822,8 @@ export function buildContext(state, content, opts = {}) {
     if (v4 && others.length && !state.encounter) {
         const roster=others.map(id => {
             const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
-            return `${sceneHandle(state,content,id)} [${id}] ${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
+            const name = e.kind==='npc' ? (e.known_name ?? e.name) : null;
+            return `${sceneHandle(state,content,id)} [${id}] ${e.kind==='npc' ? (name ? '(known name: '+name+') ' : '(not introduced) ') : ''}${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
         });
         add('roster','HERE NOW — '+roster.join(' · '),0);
     }
@@ -1032,7 +1032,7 @@ export function buildContext(state, content, opts = {}) {
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
     }
-    const order = ['header', 'where', 'pc', 'creation', 'roster', 'npc_compact', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
+    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
     const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
     const text = final.map((s) => s.text).join('\n\n');
     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,

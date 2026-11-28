@@ -194,7 +194,7 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     const id = cur?.id || newThreadId(state);
     // a resolution keeps the matter's words and adds how it ended; an update may say it better, an agreement's never
     // (D1: its words are what was agreed; a later report's wording is not taken over)
-    const report = reported ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report;
+    const report = reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report;
     if (cur?.status==='resolved' && reported) return {events:[]};
     const text = (status === 'resolved' || agreement || reported) && cur ? cur.text : String(th.text);
     // NPC E2-B (R7): the parties of an agreement stay with it: an update adds parties, never drops one; a resolution

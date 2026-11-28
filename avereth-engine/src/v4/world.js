@@ -5,7 +5,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
+import { GATE_WORDS, journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { sceneSteps, localSceneDelta } from './extract.js';
@@ -1524,7 +1524,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'creature.new': {
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
-                const root = interior || (reserved && d.ref === reserved.ref ? s.scene.approaching : null);
+                const standpoint = auth.approach?.at===s.scene.at && expected[auth.approach.seq]?.standpoint;
+                const door = standpoint && GATE_WORDS.test(standpoint) && narratedEvent(prose,standpoint).ok;
+                const root = interior || (reserved && (d.ref===reserved.ref || door && reserved.anchor===d.anchor && d.population==='independent') ? s.scene.approaching : null);
                 const dungeon = livingOf(s,root);
                 if (d.across == null || !dungeon) {
                     if (d.ref && d.ref === thresholdSlot(s)?.ref) {

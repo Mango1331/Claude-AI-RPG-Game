@@ -96,6 +96,12 @@ export function makeResolver(state, newRefs, content = null, created = null) {
         if (newRefs.has(r)) return newRefs.get(r);
         if (newRefs.has(r.replace(/_/g, ' '))) return newRefs.get(r.replace(/_/g, ' ')); // "lean_guard" for "Lean Guard"
         if (state.entities[ref]) return ref;
+        // Archived replies may use the former allocated ID. Match only the technical
+        // reference actually recorded for this person, after checking real IDs.
+        if (r.startsWith('npc.')) {
+            const matches=Object.values(state.entities).filter(e=>e.source_ref && (e.source_ref===r || 'npc.'+slug(e.source_ref)===r));
+            if (matches.length===1) return matches[0].id;
+        }
         // a name written like an id counts as the name ("alaric_red" for Alaric Red, live run 26.09. 23:09)
         const idName = /^[a-z]+(?:_[a-z]+)+$/.test(r) ? r.replace(/_/g, ' ') : null;
         if (['pc', 'alaric', 'player', 'you', 'the player'].includes(idName || r)) return 'pc';
@@ -384,15 +390,18 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             continue;
         }
         const npcRef = kind === 'npc' && String(n.ref).startsWith('npc.');
+        // Older campaigns retain their published allocator for newly reconstructed
+        // turns. A ref already in that namespace must never acquire another prefix.
+        const npcKey = npcRef && (state.meta.canonical_npc_refs || n.ref.startsWith('npc.npc')) ? n.ref.slice(4) : n.ref;
         const desc = uniq([...(Array.isArray(n.desc) ? n.desc : []), ...(npcRef ? [] : [n.ref])].map((x) => String(x).toLowerCase().slice(0, 40)));
-        const id = uniqueId(state, kind === 'npc' ? 'npc' : 'mon', n.name || (npcRef ? n.ref.slice(4) : n.ref), taken);
+        const id = uniqueId(state, kind === 'npc' ? 'npc' : 'mon', n.name || npcKey, taken);
         // Runtime V4 says explicitly when the story gave no name (person.new name:null): no name is read from the ref
         const name = n.anonymous ? null : n.name ? String(n.name).slice(0, 60) : kind === 'npc' ? nameFromRef(n, prose) : null;
         // Build .184 (Monster A1, plan §3.1 Nr. 8): a creature keeps its whole reported description as its look (240
         // characters, as a person's traits), so a body part told after the 40 characters of a descriptor ("…, a heavy rack
         // of antlers") is still its own; the short descriptors stay as they are for its identity
         const look = n.traits ? String(n.traits) : kind === 'creature' && Array.isArray(n.desc) ? n.desc.filter((x) => typeof x === 'string' && x.trim()).join(', ') : '';
-        const entity = { id, kind, name, descriptors: desc, traits: look ? look.slice(0, 240) : '', status: 'alive', location: state.scene.location, created: at, source: src, card: {} };
+        const entity = { id, kind, name, ...(npcRef ? {source_ref:n.ref} : {}), descriptors: desc, traits: look ? look.slice(0, 240) : '', status: 'alive', location: state.scene.location, created: at, source: src, card: {} };
         // Test 5 run: "Sergeant Hobb" and "Wick" came in "new" a reply before the story said their names (Testrun 2:
         // "Bram" was said five turns before "Fenn"); the player's views (combat target labels, HUD) show only the
         // part said so far, or the look (knowledge.js playerLabel). Only a person's proper name: a creature's "name"

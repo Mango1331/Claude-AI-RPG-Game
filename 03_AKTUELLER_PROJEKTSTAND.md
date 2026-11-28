@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**28.11.2026 · Build 4.3.0-c.6.6.267 · bereit für den unabhängigen GPT-Diffreview.**
+**28.11.2026 · Build 4.3.0-c.6.6.268 · Abschlussgegenproben zum GPT-/Claude-Review · natürliche A/B-Probe wartet auf Kostenfreigabe.**
 
 User18 endete auf .266 nach T36/M92. Die Fortsetzung umfasste den ersten natürlichen Partykampf mit gemeinsamer Questabgabe und den Solo-Dungeon Old Crown F1 bis Level 6. Ausschlaggebend für den Abbruch waren wiederholt unplausible erzählte Folgen.
 
@@ -16,7 +16,7 @@ Erste spielbare E-Erweiterung seit .263: gemischte F/E-Welt, Proven-Jagden, indi
 
 | Zweck | Stand |
 |---|---|
-| Aktiver Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [cabc318d](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cabc318d82e8386a23a3f1378585cdb5d3e24806) |
+| Aktiver Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [67d39aad](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/67d39aadee9c118df2aa317dff0f5414913a50f0) |
 | Fester Kontinuitätsvergleich | `experiment/211-scene-continuity` · [c2ddc780](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d) |
 | Eingefrorenes Produkt .200 | `claude/c-planner-prototype-2026-10-02-gpt-c666` · [0cd14806](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0cd14806cd0c7fe2ab0d54b8463c486ee572714b) |
 
@@ -30,7 +30,7 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Unabhängiger GPT-Diffreview .266 → .267. Der vorbereitete natürliche Vergleich benötigt eine separate Kostenfreigabe. Anschließend entscheidet der Nutzer über User19 als neue Kampagne. [Abnahme .267](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
+1. Der GPT-/Claude-Gegenreview zu .267 ist abgeschlossen. Der vorbereitete natürliche Vergleich .266 → .268 benötigt eine separate Kostenfreigabe. Anschließend entscheidet der Nutzer über User19 als neue Kampagne. [Abnahme .267](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
 2. Natürliches F→E-Spiel, Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Einzelheiten ausschließlich im [Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
 3. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
 

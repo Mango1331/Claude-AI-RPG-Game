@@ -4,7 +4,7 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| .267 User18 · Auszahlung, Szene, Weltkontinuität und NPC-Kampf | [Abnahme und A/B-Testdesign](AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) |
+| .267–.268 User18 · Auszahlung, Szene, Weltkontinuität und NPC-Kampf | [Abnahme und A/B-Testdesign](AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) |
 | User18 abgeschlossen auf .266, Grundlage für .267 | [GPT-Reviews 04–06](../testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Claude-Gegenreview .266](AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) |
 | User18, Party-HUD und Wiederaufnahme am Mühlenteich | [Abnahme .266](AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [Claude-Gegenreview .265](AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md) |
 | Spielerhoheit, Reise und Narrator Contract | [Abnahme .265](AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md) |

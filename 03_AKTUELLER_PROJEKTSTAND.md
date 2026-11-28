@@ -1,16 +1,12 @@
 # Avereth Engine – aktueller Projektstand
 
-**28.11.2026 · Build 4.3.0-c.6.6.268 · Abschlussgegenproben zum GPT-/Claude-Review · natürlicher A/B-Vergleich abgeschlossen.**
+**28.11.2026 · Build 4.3.0-c.6.6.268 · technische Gegenreviews und natürlicher A/B-Vergleich abgeschlossen · GPT-Empfehlung: GO für User19 als neue Kampagne.**
 
-User18 endete auf .266 nach T36/M92. Die Fortsetzung umfasste den ersten natürlichen Partykampf mit gemeinsamer Questabgabe und den Solo-Dungeon Old Crown F1 bis Level 6. Ausschlaggebend für den Abbruch waren wiederholt unplausible erzählte Folgen.
+User18 endete auf .266 nach T36/M92 wegen kumulierter Immersionsfehler, nicht wegen eines vollständigen mechanischen Abbruchs. .267/.268 konsolidieren Auszahlungskontext, tatsächliche Anwesenheit, lokale Ortsübernahme, Zeit, Wahrnehmung, Threadkontinuität, NPC-Waffenkompatibilität und HUD. Die drei abschließenden Gegenproben zu Ankunft, Sondervergütung und Dungeon-Schwellensichtung sind auf .268 bestanden (Codex-Abnahme). Die zugrunde liegenden Share-, XP- und Progressionsregeln bleiben unverändert.
 
-Auf .267 erhält der Narrator die gebuchten Geldanteile und die aktuell anwesenden Gesprächspartner. Der ursprüngliche Treffpunkt bleibt neben den späteren Berichten greifbar. Bei einer gewählten lokalen Bewegung kann X einen tatsächlich erreichten neuen Schauplatz bestätigen. Die unveränderte alte Antwort zum Mühltor enthält diese Bestätigung weiterhin nicht. [Umsetzung, Abnahme, Installationshinweise und geplanter A/B-Vergleich](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
+Der natürliche Vergleich .266/.268 umfasst 10/11 Züge mit GLM-5.3-Flash (Wafer/US). .268 ist spielbar; ein kausaler allgemeiner Narrationsqualitäts- oder Performancegewinn ist wegen unterschiedlicher Spielhandlungen nicht belegt. Die unabhängige GPT-Empfehlung lautet, keine weitere Pflichtpatchrunde vor User19 einzuschieben. Die endgültige persönliche Freigabe bleibt beim Nutzer.
 
-[GPT-Reviews 04–06](testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Claude-Gegenreview .266 mit Ursachen, Gegenproben und .267-Vorschlag](recherche/AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) · [Abnahme .266](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md)
-
-User17 brach auf .263 am bekannten Dungeonzugang ab. Die korrigierte Kette erreicht auf .264 den ersten Abschnitt mit regulärer Begegnung. [Abnahme und Restrisiken](recherche/AVERETH_264_ORTSIDENTITAET_USER17_KONSOLIDIERUNG_ABNAHME.md)
-
-Erste spielbare E-Erweiterung seit .263: gemischte F/E-Welt, Proven-Jagden, individuelle Rangprofile, E-Ausrüstung, Lernquellen und Rank-Evolution, O1 und HUD. Keine vollständige D–S-Implementierung.
+[Technische Abnahme .267/.268](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [Natürlicher A/B-Fachbericht](recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) · **[GPT-Gegenreview und offene Beobachtungs-/Patchkandidaten](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md)** · [User18-Quellen und Reviews](testrun_10b/user-20261128-163231-265/README.md)
 
 ## Verifizierte Referenzen
 
@@ -30,10 +26,11 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Der GPT-/Claude-Gegenreview zu .267 ist abgeschlossen. Der natürliche A/B-Vergleich .266/.268 liegt zum unabhängigen GPT-Gegenreview vor. [Verläufe und Empfehlung](recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) Anschließend entscheidet der Nutzer über User19 als neue Kampagne. [Abnahme .267](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)
-2. Natürliches F→E-Spiel, Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Einzelheiten ausschließlich im [Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
-3. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
+1. User19 nach Nutzerfreigabe auf unverändertem .268 als vollständig neue Kampagne beginnen. Vollständigen Extensionordner ersetzen und Description aus `avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt` übernehmen (nur Revisionszeile gegenüber .211 geändert); Preset, Lorebook, Regex und übrige Kartenfelder bleiben. Kein .269 vor dem persönlichen Test vorgesehen.
+2. Die [offenen Befunde und Beobachtungskriterien](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) im freien Spiel berücksichtigen, ohne einen festen Testpfad zu erzwingen. Noch keine Implementierungsfreigabe für spätere Patchkandidaten.
+3. Natürliches F→E-Spiel, Handel/Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Details: [E-Rank-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md). Die erste spielbare E-Erweiterung seit .263 ist keine vollständige D–S-Implementierung.
+4. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
 
-Ein .264-Wirtschaftspaket wurde erwogen, aber nicht beauftragt. Keine automatische Budgetübertragung oder Produktmerge. Nutzer entscheidet über Kanon, Prioritäten und Freigaben.
+Ein .264-Wirtschaftspaket wurde erwogen, aber nicht beauftragt. Keine automatische Budgetübertragung, weiteren Providerrequests oder Produktmerge. Nutzer entscheidet über Kanon, Prioritäten und Freigaben.
 
-[Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) · [GPT-Startnachricht](README.md#einstieg-eines-neuen-gpt-chats) · [Historischer Projektstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/03_AKTUELLER_PROJEKTSTAND.md)
+[Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) · [GPT-Startnachricht](README.md#einstieg-eines-neuen-gpt-chats) · [Vorheriger Projektstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/e63dffa373a353073cbe5fe364a28c3279855371/03_AKTUELLER_PROJEKTSTAND.md)

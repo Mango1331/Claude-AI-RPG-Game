@@ -10,7 +10,7 @@ Unterschiedliche Endpunkte, Builds, Provider und Stichproben getrennt halten. Ke
 | [.263 E-Abnahme](../openrouter-20261128-e-rank-263/README.md) | 55 Eingaben, 170 Aufrufe; 53 Extraktions-/Validierungs- und Readbackintervalle | Median X/Validierung 4,352 s, Save-Readback 0,283 s. Nicht identisch mit Narrator-Ende → bereit. Kosten 0,108486740 USD; mehrere Zwischencommits. |
 | [.262 Skalierung und Progression](../../recherche/AVERETH_262_RANGFAEHIGES_FUNDAMENT_ABNAHME.md) | Synthetische Zustände und Auszahlungsprojektion | [Einzelmessungen](../../recherche/abnahme_262/). Bytes ≠ Tokens; XP-Rechnung ≠ Spielzeit. |
 
-Usertest 17 ausstehend. Persönliche Messungen separat mit Build, Route, Streaming, Stichprobe und tatsächlichen Endpunkten dokumentieren.
+User19 auf .268 als neue Kampagne vorgesehen; persönliche Messungen noch ausstehend. Messungen separat mit Build, Route, Streaming, Stichprobe und tatsächlichen Endpunkten dokumentieren. Der natürliche .266/.268-Vergleich belegt wegen unterschiedlicher Spielverläufe keinen kausalen Performanceunterschied. [Unabhängiger GPT-Gegenreview](../../recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md).
 
 ## Historische Vergleichsbasis
 

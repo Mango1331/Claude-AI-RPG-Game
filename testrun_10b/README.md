@@ -2,6 +2,7 @@
 
 | Quelle | Status |
 |---|---|
+| [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |
 | [.264 Modellserie](openrouter-20261128-ortsidentitaet-264/README.md) | Fünf natürliche Gegenproben der User17-Reise. |
 | [Usertest 17](user-20261128-051828-263/README.md) | Persönlicher Lauf auf .263, Abbruch am Dungeonzugang; Kettenabnahme auf .264. |
 | [.263 E-Rank-Modellserie](openrouter-20261128-e-rank-263/README.md) | Natürliche E-Abnahme, E-Fixture separat ausgewiesen. |

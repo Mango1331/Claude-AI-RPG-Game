@@ -1,8 +1,15 @@
 # Avereth Engine – aktueller Projektstand
 
-**28.11.2026 · Build 4.3.0-c.6.6.266 · bereit für den unabhängigen GPT-Diffreview.**
+**28.11.2026 · Build 4.3.0-c.6.6.266 · User18 abgeschlossen · nächster Schritt: Patchpaket .267, danach User19 als neue Kampagne.**
 
-User18 lässt sich ab der Ankunft am Mühlenteich mit Dann, Sera und vier anwählbaren Echsen fortsetzen. Die isolierte Hostprüfung verwendet die archivierte Originalantwort. [Abnahme und Anleitung](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md)
+User18 lief nach der Wiederaufnahme auf .266 bis T36/M92 weiter: erster natürlicher Partykampf mit Questabgabe und Gleichteilung, kompletter Solo-Dungeon Old Crown F1 mit Stealth-Ambush, Level 6. Der Spieler beendete den Run bewusst wegen sich häufender Immersionsfehler. Mechanisch abgebrochen ist er nicht. Die Fehler liegen vor allem im Narratorprompt:
+- Auszahlungsbeträge
+- Anwesende fehlen im Prompt
+- lokale Annäherung statt Ortswechsel
+- fehlende Zeit und Wahrnehmung
+- Threadüberschreibung
+
+[GPT-Reviews 04–06](testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Claude-Gegenreview .266 mit Ursachen, Gegenproben und .267-Vorschlag](recherche/AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) · [Abnahme .266](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md)
 
 User17 brach auf .263 am bekannten Dungeonzugang ab. Die korrigierte Kette erreicht auf .264 den ersten Abschnitt mit regulärer Begegnung. [Abnahme und Restrisiken](recherche/AVERETH_264_ORTSIDENTITAET_USER17_KONSOLIDIERUNG_ABNAHME.md)
 
@@ -26,7 +33,7 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Unabhängiger GPT-Diffreview .265 → .266, danach Nutzerentscheidung über die persönliche Fortsetzung von User18. [Installation und Wiederaufnahme](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md)
+1. Gemeinsame Patchentscheidung .267 aus GPT R9–R16 und dem [Claude-Gegenreview .266](recherche/AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md#6-empfehlung-für-267), danach Codex-Auftrag. Vorrang haben Geld im Narratorprompt, Anwesende vor abwesender Erinnerung und Ortswechsel bei lokaler Annäherung. Den Umbau von Shares, XP, Dungeon und Progression sowie neue pauschale Validierung schließt der Gegenreview aus. Echte Narrationsproben nur nach separater Freigabe. Anschließend User19 als neue Kampagne.
 2. Natürliches F→E-Spiel, Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Einzelheiten ausschließlich im [Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
 3. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
 

@@ -1,0 +1,48 @@
+{
+  "build": "4.3.0-c.6.6.266",
+  "product_reference": "89a0989fa40f39e909044c79f420cda136cf78fc",
+  "narrator_card": ".211 (revision line), content identical to .266",
+  "continuation_of": "originals/ (.265 final, chat lines 1-28 byte-identical, M29+ deleted and M28 re-extracted on .266)",
+  "files": [
+    {
+      "original_name": "Avereth Engine Test v4 - 2026-11-28@16h32m31s415ms (6).jsonl",
+      "path": "originals_266/chat.jsonl.gz",
+      "bytes": 140803,
+      "sha256": "071c8a0514609d1fe2e49bba4e3cc421ab896bb8f96d264e8a28d162817ce513",
+      "uncompressed_bytes": 1657699,
+      "uncompressed_sha256": "9562724307d6832c419d857515986cf947347fc03646ba3dc0878cd66e09dc60",
+      "original_sha256": "9562724307d6832c419d857515986cf947347fc03646ba3dc0878cd66e09dc60"
+    },
+    {
+      "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-28@16h32m31s415ms_] (6).json",
+      "path": "originals_266/avereth-events.json.gz",
+      "bytes": 51366,
+      "sha256": "499fba69109323e6a5ab1c2d368eca957d2bd7bf6d1e92cfa5f209ce291a7dfc",
+      "uncompressed_bytes": 418509,
+      "uncompressed_sha256": "e5737c746e88223ac5066adfa884c681c102c9a5948e8d2fa63a33719063f0cd",
+      "original_sha256": "e5737c746e88223ac5066adfa884c681c102c9a5948e8d2fa63a33719063f0cd"
+    },
+    {
+      "original_name": "ST_2026-11-28_20-30-27(2).txt",
+      "path": "originals_266/st-log.txt.gz",
+      "bytes": 1859007,
+      "sha256": "05e0c6b60b6b9234cb2cf08c02fcaaa34d568189750cbfc3fe01c1755f343c0d",
+      "uncompressed_bytes": 9138862,
+      "uncompressed_sha256": "5f8daad683a174ec0ddd77ad44914f64e39a0a6de789960c7a6603970958d70f",
+      "redaction": "one local path: Windows user name replaced by <redacted> (UTF-16LE, BOM kept, +10 bytes)",
+      "private_original_bytes": 9138852,
+      "private_original_sha256": "78772a7ee704e43dd39bde159bb7d99f0150c084ad34e98ce7cc798c47ecfebb",
+      "contains_earlier_logs_as_byte_prefix": {
+        "ST_2026-11-28_20-30-27.txt": {
+          "bytes": 1600120,
+          "sha256": "f0e240f672c548c6d527333dce7fc290e170f2648f310a09627d9295136be1f0"
+        },
+        "ST_2026-11-28_20-30-27(1).txt": {
+          "bytes": 7807246,
+          "sha256": "2f66db1bcc021a1d1bf793e7f1015df1acdde39b80411f8b751ff7462e46b6d8"
+        }
+      }
+    }
+  ],
+  "not_archived_separately": "Intermediate .266 chat/event exports (4) and (5) keep their hashes in REVIEW_04_266.md and REVIEW_05_266.md; the final exports (6) contain all their messages and records (event entries 1-71 identical per REVIEW_06)."
+}

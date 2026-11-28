@@ -1,0 +1,16 @@
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 1d75b3d9..fbc7f185 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -1658,7 +1658,10 @@ const HANDLERS = {
+             if (!r.ok) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk refuses it, ${r.reason}.` };
+             ctx.booked.turnIns.push(q.id);
+             deskStep(s, c, ctx, envx, q, 'turn_in');
+-            return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${q.payout_cp} cp.${hands}` };
++            // analysis (U18_FIX): the shares settleQuest booked in this same step, from the party claims of this contract
++            const paid = process.env.U18_FIX === '1' ? Object.values(s.party?.claims || {}).filter(r => r.source === q.id && r.paid > 0) : [];
++            const shares = paid.length ? ` Shares paid on the spot from it: ${paid.map(r => `${s.entities[r.who]?.name || r.who} ${r.paid} cp`).join(', ')}; Alaric keeps ${q.payout_cp - paid.reduce((n, r) => n + r.paid, 0)} cp and now carries ${s.entities.pc.sheet?.coin_cp} cp. Nothing is left to divide.` : '';
++            return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${q.payout_cp} cp.${shares || hands}` };
+         }
+         const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);
+         if (go) {

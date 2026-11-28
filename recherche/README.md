@@ -4,14 +4,15 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| User18, Party-HUD und Wiederaufnahme am Mühlenteich | [Abnahme .266](AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [Claude-Gegenreview](AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md) |
+| User18 abgeschlossen auf .266, Grundlage für .267 | [GPT-Reviews 04–06](../testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Claude-Gegenreview .266](AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) |
+| User18, Party-HUD und Wiederaufnahme am Mühlenteich | [Abnahme .266](AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [Claude-Gegenreview .265](AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md) |
 | Spielerhoheit, Reise und Narrator Contract | [Abnahme .265](AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md) |
 | Ortsidentität, Dungeonzugänge und User17 | [Abnahme .264](AVERETH_264_ORTSIDENTITAET_USER17_KONSOLIDIERUNG_ABNAHME.md) |
 | Verabschiedete Regeln | [E-Fachentscheidungen](AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) |
 | Umsetzung, Balance, Tests und Installation | [Abnahme .263](AVERETH_263_E_RANK_IMPLEMENTIERUNG_ABNAHME.md) |
 | Unabhängige Bewertung und offene Fragen | [Gegenreview](AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) |
 | Ortsidentität / Reise (User17) | [GPT-Erstreview](../testrun_10b/user-20261128-051828-263/REVIEW.md) · [Claude-Gegenreview](AVERETH_USER17_263_CLAUDE_GEGENREVIEW_ORTSIDENTITAET.md) |
-| Usertest 18 (.265, Party, Sichtung, Board) | [GPT-Reviews](../testrun_10b/user-20261128-163231-265/README.md) · [Claude-Gegenreview](AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md) |
+| Usertest 18 (.265/.266, Party, Sichtung, Board, Fortsetzung) | [GPT-Reviews](../testrun_10b/user-20261128-163231-265/README.md) · [Claude .265](AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md) · [Claude .266](AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) |
 | Weitere Rangentwicklung | [GPT-Konsolidierung](AVERETH_261_E_BIS_S_SPIELDESIGN_BALANCE_WELT_FACHGRUNDLAGE_GPT.md) · [Claude-Vertiefung](AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) |
 | Originale / Messwerte | [Modellserie](../testrun_10b/openrouter-20261128-e-rank-263/README.md) · [Balance .263](avereth_263_abnahme/) · [Messvergleich](../testrun_10b/durchschnittsmessungen/README.md) |
 

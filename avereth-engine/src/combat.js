@@ -1110,7 +1110,10 @@ function npcTurn(ctx, npcId) {
     if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId])) {
         const anchor=ctx.state?.entities[npcId]?.profile?.anchor;
         const traits=ctx.content.monsters?.loot?.anchors?.[anchor];
-        const target=lineTarget(ctx.enc,npcId,{instinctive:!!traits && !traits.humanoid});
+        // Ordinary fauna already have a disposition and a natural attack. Humanoid
+        // equipment profiles and creatures without an established bias keep retaliation.
+        const instinctive = !!traits && !traits.humanoid && !!me.fixed.temperament && me.fixed.attack?.damage_type === 'physical';
+        const target=lineTarget(ctx.enc,npcId,{instinctive});
         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
             // The call is shared. This actor's existing commitment and the person they
             // guard still matter when their own initiative slot actually arrives.

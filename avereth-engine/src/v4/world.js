@@ -3795,7 +3795,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // the next reply knows it is done (the narrator showed no hand-over in this one)
     function boughtAfter(what, price, seller) {
         system.push(`BOUGHT — ${what} for ${price} cp from ${entityLabel(s, seller)} (booked after the reply, within the price he had agreed to)`);
-        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} cp for ${what} (paid ${formatCoin(price,content)}; the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
+        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} cp${price >= 10 ? ' ('+formatCoin(price,content)+')' : ''} for ${what} (the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
         if (!corrections.includes(fact)) corrections.push(fact);
     }
 

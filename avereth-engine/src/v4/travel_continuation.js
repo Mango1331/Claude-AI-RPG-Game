@@ -78,22 +78,27 @@ export function ordinaryChoice(s, input, boundary = null) {
 
 export function reportedContinuation(s, content, answer, prose) {
     const o = s.last?.outcome;
-    if (o?.auth?.approach && !o.auth.gos?.length) return null;
+    const approach = o?.auth?.approach;
     const boundary = o?.auth?.continuation;
-    const frame = ordinaryChoice(s,s.last?.input,boundary) ?? boundary;
+    const frame = approach && boundary !== 'stay' && !holdPosition.test(s.last?.input || '') ?
+        {to:approach.focus, approach:true} : ordinaryChoice(s,s.last?.input,boundary) ?? boundary;
     const arrivals = (answer.deltas || []).filter(d => d.type === 'arrive');
     if (arrivals.length !== 1 || !o?.auth?.c || o.auth.go || o.auth.gos?.length || o.auth.roam || o.interp_failed || o.camp ||
         !frame || frame === 'stay' || s.mode !== 'story' || s.encounter || s.pending_combat?.length || s.scene.threats?.length ||
         s.entities.pc?.status === 'dead' || o.auth.pulse?.interrupt || o.conditionals?.some(r => r.kind === 'go') ||
-        [...(o.resolutions || []), ...(o.dropped || [])].some(r => ['go', 'journey.continue', 'attack', 'skill', 'flee'].includes(r?.type)
+        [...(o.resolutions || []), ...(o.dropped || [])].some(r => (['go', 'journey.continue', 'attack', 'skill', 'flee'].includes(r?.type) && !(frame.approach && r.type==='go' && r.seq===approach.seq && r.status==='authorized'))
             || r.type === 'activity' && r.kind === 'wait')) return null;
     const d = arrivals[0];
-    if (d.forced_by || !samePlace(s, answer.scene, d.at, content) || (d.with || []).some(id => !s.scene.present.includes(id))) return null;
+    if (d.forced_by || (!frame.approach && !samePlace(s, answer.scene, d.at, content)) || (d.with || []).some(id => !s.scene.present.includes(id))) return null;
     // 'local' records only the absence of an explicit limit. An older/missing assessment cannot clear a limit.
     // The current X still has to report a real arrival inside an ordinary site, checked after place resolution.
     const label = typeof d.at === 'string' ? s.places[d.at]?.name : d.at?.new?.name;
-    if (frame.to && !has(label, frame.to) || frame.with && !d.with?.includes(frame.with)
+    if (frame.to && !has(label, frame.approach ? frame.to.replace(/^(?:the|a|an) /i,'') : frame.to) || frame.with && !d.with?.includes(frame.with)
         || frame.companion && !d.with?.length) return null;
+    if (frame.approach) {
+        if (approach.at!==s.scene.at || !narratedEvent(prose,d.evidence).ok || !label || !has(d.evidence,label.replace(/^(?:the|a|an) /i,''))) return null;
+        return {delta:d,choice:frame,detail:false};
+    }
     const names = [s.entities.pc?.name?.split(' ')[0], 'you'].filter(Boolean);
     // X identifies the stop. A literal quote about a different scene cannot establish presence at that stop.
     const placeWords = normText(label || '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !['the', 'and', 'above', 'below', 'behind', 'near'].includes(w));

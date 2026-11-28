@@ -351,7 +351,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .190 (place book): the known place this turn's GO set off for, told with other words, is that place
         if (cPath && ref?.new?.name) {
             const known = resolvePlaceRef(s, { new: { name: ref.new.name } }, { from: s.scene.at });
-            if (known.existing && (auth.gos || []).some((g) => g.to === known.existing)) return { id: known.existing };
+            if (known.existing && (auth.approach || (auth.gos || []).some((g) => g.to === known.existing))) return { id: known.existing };
         }
         // .190 (B1): no level of its own from the reply's words here; a new room's level is the topology's (levelVia
         // with the Dungeon's levels), a level its name gives that does not exist is refused where it is made
@@ -1318,7 +1318,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const chosenTarget = continuation.choice.to;
                     const nearby = lineage(s, at.id).some(id => ['site','interior'].includes(s.places[id]?.kind)
                         && lineage(s, s.scene.at).includes(id));
-                    if (((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
+                    if ((continuation.choice.approach && (!settlementOf(s,s.scene.at) || settlementOf(s,at.id)!==settlementOf(s,s.scene.at))) ||
+                        ((!chosenTarget || continuation.choice.lodging || continuation.choice.within) && !nearby) || restricted(s.scene.at) || restricted(at.id) || !realmOf(s, s.scene.at)
                         || realmOf(s, s.scene.at) !== realmOf(s, at.id) || ['realm','region','settlement'].includes(s.places[at.id]?.kind)
                         || (settlementOf(s, at.id) && settlementOf(s, at.id) !== settlementOf(s, s.scene.at))) {
                         unmake(); reject(d, 'passage', 'this route requires a travel action'); refusedArrival(d); break;
@@ -1522,7 +1523,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'creature.new': {
                 const interior = trueDungeonOf(s,s.scene.at);
-                const root = interior || s.scene.approaching;
+                const reserved = thresholdSlot(s);
+                const root = interior || (reserved && d.ref === reserved.ref ? s.scene.approaching : null);
                 const dungeon = livingOf(s,root);
                 if (d.across == null || !dungeon) {
                     if (d.ref && d.ref === thresholdSlot(s)?.ref) {
@@ -1642,6 +1644,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // such known moment-to-moment predicates, and never a lasting mark ("lost two fingers", a scar): anything
                 // else said during a fight keeps its lifetime, as everything said outside one (review of 4.2.0)
                 const subject = mapRef(d.s);
+                if (d.p === 'share_terms' && s.entities[subject]?.kind==='npc' && s.party?.members[subject]) {
+                    reject(d,'party_agreement','Only a booked party agreement establishes binding shares.'); break;
+                }
                 if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s`); break; }
                 // An encounter/group reference is not an individual Entity (Run 9).
                 if (missingEntityRef(subject)) {
@@ -1687,7 +1692,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     break;
                 }
                 if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
-                v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how }] }, d);
+                const from = d.from ? mapRef(d.from) : null;
+                if (from && (d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
+                    reject(d,'knowledge_source','A direct report needs its speaker and listener here.'); break;
+                }
+                v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how, from }] }, d);
+                const observer = who==='pc' ? from : from==='pc' ? who : null;
+                if (observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
+                    emit({t:'scene.awareness',d:{id:observer,level:'aware'}});
                 break;
             }
             case 'attitude':
@@ -1765,7 +1777,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     const faceToFace = npcs.some((x) => s.scene.present.includes(x));
                     if (npcs.length) who = ids.filter((x) => x !== 'pc' || faceToFace).slice(0, 3);
                 }
-                v3({ threads: [{ id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(who ? { who } : {}) }] }, d);
+                const reporter=d.reporter ? mapRef(d.reporter) : null;
+                if (reporter && (s.entities[reporter]?.kind!=='npc' || !s.scene.present.includes(reporter))) {
+                    reject(d,'thread_source','The named speaker must be present for this report.'); break;
+                }
+                v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(who ? { who } : {}) }] }, d);
                 break;
             }
             case 'guild.branch': {
@@ -2581,6 +2597,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 && statusOf(s,who) !== 'dead' && isGuildPerson(who));
             const ref = expected[k]?.handled_by;
             const who = staff.length === 1 ? staff[0] : idOf(ref?.who ?? ref);
+            if (who && staff.includes(who) && s.scene.awareness[who]!=='aware' && ref && idOf(ref?.who ?? ref)===who)
+                emit({t:'scene.awareness',d:{id:who,level:'aware'}});
             if (who && staff.includes(who) && !knows(s,who,fact))
                 emit({t:'knowledge.gained',d:{who,about:fact,stance:'knows',source:'witnessed',turn:s.turn,minute:s.clock.minute}});
         }

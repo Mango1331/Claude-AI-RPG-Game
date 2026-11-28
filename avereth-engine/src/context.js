@@ -211,7 +211,8 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     // NPC E3 (R10/B1): V4 detail cards keep anchors before the look; compact heads select whole fields below.
     // The V3 card keeps its order (look, voice).
     const fields = v4 && cues ? ['voice', 'manner', 'interest'].filter((k) => cues[k]).map((k) => ({ key: k, value: cues[k] })) : [];
-    const identity = `• ${display} — ${kind}`;
+    const named = v4 && e.kind==='npc' && e.name ? (e.known_name==='' ? '; name unknown to Alaric' : '; Alaric knows '+(e.known_name ?? e.name)) : '';
+    const identity = `• ${display} — ${kind}${named}`;
     const tail = `${look ? `; ${look}` : ''}${!v4 && cues?.voice ? `; voice: ${cues.voice}` : ''}${hp ? `; ${hp}` : ''}${band ? `; ${band}${cover && cover !== 'none' ? `, ${cover} cover` : ''}` : ''}`;
     lines.push(compact ? compactNpcHead(identity, fields, tail, focusWords, absent)
         : `${identity}${fields.map(({ key, value }) => `; ${key}: ${value}`).join('')}${tail}${absent ? '; NOT PRESENT' : ''}`);
@@ -563,7 +564,7 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
         const place = t.at && (isLocationId(state, content, t.at) || state.places?.[t.at]) ? t.at : null;
         // NPC E2-B: an agreement is about its parties (retrieval by person)
         const parties = (t.who || []).filter((x) => x !== 'pc');
-        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}` });
+        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'}): ${t.report.text}` : ''}` });
         else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
     }
     return mergeIdentical(items);
@@ -819,11 +820,18 @@ export function buildContext(state, content, opts = {}) {
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     if (focusNpcIds.length) add('npc_compact', 'CURRENT INTERLOCUTORS — preserve recognition/experience; invitations alone authorize no movement or purchases:\n' + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
     if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there; NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
+    if (v4 && others.length && !state.encounter) {
+        const roster=others.map(id => {
+            const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
+            return `${sceneHandle(state,content,id)} [${id}] ${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
+        });
+        add('roster','HERE NOW — '+roster.join(' · '),0);
+    }
     const detailOthers = others;
     if (detailOthers.length) add('present', `${presentHead}\n${detailOthers.map((id) => { const card=npcCard(state,content,id,focusWords); if (!focusNpcIds.includes(id)) return card; const rows=card.split('\n').filter(row=>/agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) || (/^ {2}(?:open|settled) between you:/.test(row) && !compactCards.get(id).includes('; between you: '))); return rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : ''; }).filter(Boolean).join('\n')}`, 1);
     else if (state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
     const continuity = v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
-    if (continuity.length) add('npc_continuity', `KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:\n${continuity.map(x => x.text).join('\n')}`, 0);
+    if (continuity.length) add('npc_continuity', `KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:\n${continuity.map(x => x.text).join('\n')}`, 1);
     const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText));
     if (absent.length) add('named', `NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):\n${absent.map((id) => npcCard(state, content, id, focusWords, { absent: true })).join('\n')}`, 2);
     add('combat', combatBlock(state, content, opts), 0);
@@ -849,6 +857,12 @@ export function buildContext(state, content, opts = {}) {
     // .185 (Z1.2; natural batch 13.11.2026, Rogue T40–T43: the innkeeper asked four times for the room paid in T39):
     // what the engine booked here that stays paid
     const paid = v4 && (opts.outcome?.c || opts.outcome?.auth?.c) && state.mode !== 'creation' ? paidLodging(state) : [];
+    const lastReward=state.credits?.findLast(c=>c.quest && c.at===state.scene.at && state.turn-c.turn<=3 && c.turn<state.turn);
+    if (lastReward) {
+        const claims=Object.values(state.party?.claims || {}).filter(a=>a.source===lastReward.quest);
+        const history=claims.map(a=>`${sceneHandle(state,content,a.who)}: ${formatCoin(a.paid,content)} paid to date${a.amount>a.paid?', '+formatCoin(a.amount-a.paid,content)+' outstanding'+(state.entities[a.who]?.status==='dead'?' (blocked)':''):''}`);
+        add('settled_reward',`RECENT GUILD SETTLEMENT: ${lastReward.for}, ${formatCoin(lastReward.cp,content)} already received.${history.length?' '+history.join(' · '):''}`,0);
+    }
     if (paid.length) add('paid_here', `PAID HERE (booked by the engine): ${paid.map((p) => `${p.what || 'a bed here'}${p.cp !== null ? `, ${p.cp} cp` : ''} to ${anyLabel(state, content, p.by)}`).join(' · ')}. Settled: nobody asks for it, quotes it or charges it again; a price named now is for something else.`, 0, true);
 
     // Prototype C (4.3.0-c.6.6.5): the settlement around Alaric lives (crowd by time of day, everyday trades by size)
@@ -1018,7 +1032,7 @@ export function buildContext(state, content, opts = {}) {
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
     }
-    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
+    const order = ['header', 'where', 'pc', 'creation', 'roster', 'npc_compact', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
     const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
     const text = final.map((s) => s.text).join('\n\n');
     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,

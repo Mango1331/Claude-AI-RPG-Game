@@ -32,9 +32,8 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
                 const close=document.querySelector('#avereth-party-panel > summary');
                 const status=document.querySelector('#avereth-action-status');
                 const home=document.querySelector('#avereth-action-home');
-                const contrast=el=>getComputedStyle(el).color==='rgb(255, 255, 255)' &&
-                    getComputedStyle(el).backgroundColor==='rgb(0, 0, 0)';
-                return {contrast:contrast(button)&&contrast(close),statusFirst:!!(status.compareDocumentPosition(home)&Node.DOCUMENT_POSITION_FOLLOWING),
+                const peer=document.querySelector('#avereth-rest > summary');
+                return {theme:getComputedStyle(close).backgroundColor===getComputedStyle(peer).backgroundColor,statusFirst:!!(status.compareDocumentPosition(home)&Node.DOCUMENT_POSITION_FOLLOWING),
                     single:[...document.querySelectorAll('[data-avereth-party]')].filter(el=>el.checkVisibility()).length===1,
                     route:document.querySelector('#avereth-rest').classList.contains('avereth-shop') &&
                         [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent==='Bekannte Wege')};

@@ -61,10 +61,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     });
     await panel.screenshot({path:out+'/trade-cart-narrow.png'});
     await page.setViewportSize({width:1280,height:900});
-    const stats=page.locator('#avereth-assign');
-    if (!await stats.evaluate(e=>e.open)) await stats.locator('summary').click();
-    checks.independentSelectors=await first.inputValue()==='2';
-    await stats.locator('summary').click();
+    checks.noAllocationPanel=await page.locator('#avereth-assign').count()===0;
     await page.fill('#send_textarea','Only if the bandages are clean.');
     const buy=panel.getByRole('button',{name:'Kaufen · 21 cp',exact:true});
     await buy.click();
@@ -134,14 +131,8 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     checks.guildSameView=await primers.count()===5 && (await source.inputValue()).includes('manuals')
         && (await panel.innerText()).includes('Primer of Strike') && (await panel.innerText()).includes('1 for 80 cp');
     await seed(27);
-    if (!await stats.evaluate(e=>e.open)) await stats.locator('summary').click();
-    const before=await world(), assign=stats.getByRole('button',{name:'Verteilung vorbereiten'});
-    await stats.locator('[data-row="INT"]').fill('3');await stats.locator('[data-row="WIL"]').fill('2');
-    await page.fill('#send_textarea','Keep my draft.');await assign.click();
-    checks.keepExistingDraft=(await page.inputValue('#send_textarea'))==='Keep my draft.';
-    await page.fill('#send_textarea','');await assign.click();
-    checks.assignDraft=await page.inputValue('#send_textarea')==='#assign INT 3 WIL 2'
-        && calls.length===afterTrade && JSON.stringify(await world())===JSON.stringify(before);
+    const before=await world();
+    await page.fill('#send_textarea','#assign INT 3 WIL 2');
     await page.click('#send_but');await idle();
     await page.evaluate(()=>SillyTavern.getContext().reloadCurrentChat());onReload();await idle();
     const assigned=await world();

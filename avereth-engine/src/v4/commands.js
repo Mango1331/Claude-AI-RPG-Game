@@ -689,7 +689,7 @@ const HANDLERS = {
             ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
                 focus, stealth:c.manner?.kind === 'stealth' || !!c.sneak};
             ctx.expectedKeys[String(c.seq)] = 'approach';
-            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Carry out this movement within the scene to the extent possible. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
+            return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
         }
         const wordsFor = typeof c.to?.new === 'string' ? c.to.new : ''; // his words for the place, before any resolution
         const guildTown = envx?.c && rulesetOf(s) >= 2 && guildJourney(s, c);
@@ -1534,7 +1534,7 @@ const HANDLERS = {
         if (!o.canon) ctx.booked.sellers.push(o.seller);
         for (const d of s.decisions.filter((x) => x.offer === o.id || (reg && x.kind === 'registration') || purchaseDecisionMatches(x, o, pick.picks))) emit({ t: 'decision.closed', d: { id: d.id, status: 'accepted' } });
         if (o.gate) return { status: 'resolved', line: `PAYS — the entry fee of ${placeName(s, o.gate)}, ${cpText(price, content)}: he may pass the gate (until he comes out again).` };
-        if (reg) return { status: 'resolved', line: `PAYS — the Guild registration fee, ${price} cp: registered at Guild Rank ${content.rules.guild.ranks[0]}; the crystal reads his Power Rank: ${power} (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it.` };
+        if (reg) return { status: 'resolved', line: `PAYS — the Guild registration fee, ${cpText(price,content)}: registered at Guild Rank ${content.rules.guild.ranks[0]}; the crystal reads his Power Rank: ${power} (his measured strength, a separate scale from the Guild's ranks); he receives his Guild plate. Desk, crystal measurement and handover are one service inside the Guild hall. Describe the routine in place; only actual witnesses know it.` };
         return { status: 'resolved', line: `ACCEPTS the offer — ${picksText(pick.picks)} for ${cpText(price, content)}; he pays ${who(s, o.seller)}.` };
     },
     // Patch 9C-2c (src/v4/passive_growth.js): his answer to a development the engine offers him (a POSSIBLE PASSIVE);
@@ -1658,7 +1658,10 @@ const HANDLERS = {
             if (!r.ok) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk refuses it, ${r.reason}.` };
             ctx.booked.turnIns.push(q.id);
             deskStep(s, c, ctx, envx, q, 'turn_in');
-            return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${q.payout_cp} cp.${hands}` };
+            const shared = r.transfers.map(t => `${who(s,t.to)} ${cpText(t.cp,content)}`);
+            const unpaid = Object.values(s.party?.claims || {}).filter(a=>a.source===q.id && a.paid<a.amount);
+            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. Alaric retains ${cpText(r.pay-r.transfers.reduce((sum,t)=>sum+t.cp,0),content)} from the payout; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.' : 'No outstanding shares.'}` : '';
+            return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${cpText(r.pay,content)}.${split}${hands}` };
         }
         const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);
         if (go) {
@@ -1669,7 +1672,7 @@ const HANDLERS = {
             deskStep(s, c, ctx, envx, q, 'turn_in');
             return {
                 status: 'conditional', condition: 'arrive_guild_hall',
-                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok ? `the achieved outcome is ready for desk acceptance; the Guild pays ${q.payout_cp} cp` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
+                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok ? `the achieved outcome is ready for desk acceptance; on actual arrival the Guild will pay ${cpText(q.payout_cp,content)}` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
             };
         }
         return { status: 'refused', reason: 'not at a Guild hall', line: `CANNOT TURN IN — ${questLine(q)}: contracts are turned in at a Guild hall.` };

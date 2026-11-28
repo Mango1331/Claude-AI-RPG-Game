@@ -162,7 +162,7 @@ function deliveredReport(state, agreement, resolution, prose) {
 
 export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     if (!th || !th.text) return { events: [], reject: 'thread needs text' };
-    const status = th.status === 'resolved' ? 'resolved' : 'open';
+    const status = th.status === 'resolved' && !th.reporter ? 'resolved' : 'open';
     let cur = null;
     if (th.id) {
         cur = threadById(state, th.id);
@@ -180,7 +180,8 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     // and a copy of its parties are no proof). What cannot be told apart deterministically (another matter of the same
     // people) stays the extractor's.
     const agreement = cur && AGREEMENTS.has(cur.kind);
-    if (agreement && th.id) {
+    const reported = !!th.reporter || th.kind==='rumor';
+    if (agreement && th.id && !reported) {
         const stored = (cur.who || []).filter((x) => x !== 'pc');
         const reported = (Array.isArray(th.who) ? th.who : []).filter((x) => x !== 'pc');
         const others = reported.filter((x) => !stored.includes(x));
@@ -193,10 +194,12 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     const id = cur?.id || newThreadId(state);
     // a resolution keeps the matter's words and adds how it ended; an update may say it better, an agreement's never
     // (D1: its words are what was agreed; a later report's wording is not taken over)
-    const text = (status === 'resolved' || agreement) && cur ? cur.text : String(th.text);
+    const report = reported ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report;
+    if (cur?.status==='resolved' && reported) return {events:[]};
+    const text = (status === 'resolved' || agreement || reported) && cur ? cur.text : String(th.text);
     // NPC E2-B (R7): the parties of an agreement stay with it: an update adds parties, never drops one; a resolution
     // keeps them; a thread without parties gets them by its id or its exact words only (matchThread)
-    const parties = Array.isArray(th.who) && th.who.length ? th.who : null;
+    const parties = !(reported && cur) && Array.isArray(th.who) && th.who.length ? th.who : null;
     const who = cur?.who ? [...new Set([...cur.who, ...(parties || [])])].slice(0, 3) : parties ? [...new Set(parties)].slice(0, 3) : null;
     const thread = {
         id, text, kind: cur?.kind || th.kind || 'mystery', status, since: cur?.since || at, updated: at, source: cur?.source || src,
@@ -205,6 +208,7 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
         ...(cur?.player_words || th.player_words ? { player_words: cur?.player_words || th.player_words } : {}),
         ...(status === 'resolved' ? { resolution: String(th.resolution || th.text) } : {}),
         ...(who ? { who } : {}),
+        ...(report ? { report } : {}),
     };
     return { events: [{ t: 'thread.set', d: { thread } }], accepted: `thread ${status}: ${text}` };
 }

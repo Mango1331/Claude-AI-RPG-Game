@@ -42,17 +42,6 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
     const companion = element('input'); companion.type = 'checkbox'; companionLabel.append(companion);
     buttons.append(confirm,ask,free,companionLabel); trade.append(title,party,source,purse,rows,output,buttons); parent.append(trade);
 
-    const stats = element('details'), statsTitle = element('summary','Attributpunkte'), points = element('div');
-    stats.id = 'avereth-assign'; stats.className = 'avereth-shop'; points.className = 'avereth-quantity-list';
-    const allocation = element('output');
-    const assign = button('Verteilung vorbereiten', () => {
-        if (stamp !== revision()) return notice('Die Welt hat sich geändert. Verteilung erneut wählen.');
-        updatePoints(); if (assign.disabled) return;
-        const args = quantities(points).map(p => p.id + ' ' + p.units).join(' ');
-        draftText('#assign ' + args, true);
-    });
-    stats.append(statsTitle,points,allocation,assign); parent.append(stats);
-
     let s, content, stamp, offers = [], selectedLot = false;
     const offer = () => offers.find(o => o.id === source.value);
     function choice(renegotiate) {
@@ -123,15 +112,9 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         source.value = offers.find(o=>o.bid)?.id || offers[0]?.id || 'inventory';
         drawRows();
     }
-    function updatePoints() {
-        const entries = quantities(points), total = entries.reduce((n,p)=>n+p.units,0), budget = s.entities.pc.sheet.free_points;
-        const valid = entries.every(p=>Number.isSafeInteger(p.units) && p.units>0) && total<=budget;
-        allocation.textContent = valid ? (budget-total) + ' Punkte übrig' : 'Ungültige Verteilung';
-        assign.disabled = !valid || !entries.length;
-    }
-    function draw(trading = trade.open, allocating = stats.open) {
+    function draw(trading = trade.open) {
         const now = revision();
-        if (now !== stamp) { trading = trade.open; allocating = stats.open; }
+        if (now !== stamp) trading = trade.open;
         stamp = now; s = live();
         if (trading) {
             const prev = party.value;
@@ -141,26 +124,16 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
             purse.textContent = 'Guthaben ' + s.entities.pc.sheet.coin_cp + ' cp';
             drawSources();
         }
-        if (allocating) {
-            points.replaceChildren();
-            for (const stat of content.rules.stats) numberField(points,stat,stat,s.entities.pc.sheet.free_points);
-            updatePoints();
-        }
     }
-    trade.ontoggle = () => { if (trade.open && !trade.hidden) draw(true,false); };
-    stats.ontoggle = () => { if (stats.open && !stats.hidden) draw(false,true); };
-    party.onchange = drawSources; source.onchange = drawRows; rows.oninput = updatePrice; points.oninput = updatePoints;
+    trade.ontoggle = () => { if (trade.open && !trade.hidden) draw(true); };
+    party.onchange = drawSources; source.onchange = drawRows; rows.oninput = updatePrice;
     return function refresh(state, data) {
         content = data; s = state;
         const partners = tradePartners(s);
         trade.hidden = !partners.length;
-        const freePoints = s.entities.pc?.sheet?.free_points || 0;
-        stats.hidden = !freePoints || s.mode === 'creation' || s.entities.pc.status === 'dead';
         if (trade.hidden) trade.open = false;
-        if (stats.hidden) stats.open = false;
         const count = Object.values(s.offers || {}).filter(o=>partners.includes(o.seller) && o.status==='open' && !o.gate && !offerLocationWhy(s,o)).length;
         title.textContent = count ? 'Handel · ' + count + (count === 1 ? ' Angebot' : ' Angebote') : 'Handel';
-        statsTitle.textContent = 'Attributpunkte · ' + freePoints + ' frei';
-        if ((trade.open || stats.open) && stamp !== revision()) draw();
+        if (trade.open && stamp !== revision()) draw();
     };
 }

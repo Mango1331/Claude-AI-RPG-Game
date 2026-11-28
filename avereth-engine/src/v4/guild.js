@@ -469,7 +469,7 @@ export function proofTerms(q, content) {
 /** The TURNS IN line's word on what changes hands (Prototype C). */
 export function handoverTerms(q, content) {
     if (goodsOf(q).length) return ` He hands over ${goodsText(q)}; the Guild keeps them.`;
-    if (isHunt(q, content)) return ' The slip\'s READY seal is the proof: nothing else is handed over, and what he carries stays his unless he gives it away himself.';
+    if (isHunt(q, content)) return ' The slip\'s READY seal is the proof: no trophies are handed over; his hunting loot stays his.';
     return '';
 }
 /** What the quest memory and the catalog say about proof (Prototype C), instead of the verification examples. */
@@ -576,10 +576,14 @@ export function completeContract(s, content, q, emit, { step, c = false } = {}) 
     for (const [id, amount] of Object.entries(splitPool(xp,participants))) if (amount)
         awardXp(s.entities[id].sheet, amount, content, `Quest XP: ${q.title}`, id).forEach(e =>
             emit(e.t === 'xp.changed' ? { ...e, d: { ...e.d, quest: q.id } } : e));
-    if (s.party) settleQuest(s, emit, q);
+    const transfers = [];
+    if (s.party) settleQuest(s, e => {
+        emit(e);
+        if (e.t === 'transaction.completed') transfers.push(e.d);
+    }, q);
     emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step } });
     recordFact(s, emit, { p: 'completed_contract', o: q.title, id: `f.pc.completed.${q.id}` });
-    return { ok: true, pay, xp, ready: !!q.ready, verification: q.ready_note || null };
+    return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null };
 }
 
 // ------------------------------------------------------------------------------------------------ board

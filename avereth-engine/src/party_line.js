@@ -57,7 +57,12 @@ export function lineTarget(enc,actor) {
     const harm=who=>enc.log?.findLast(r=>targets.includes(r.actor) && r.strikes?.some(k=>k.target===who))?.actor;
     if(p?.kind==='target' && targets.includes(p.target)) return p.target;
     if(p?.kind==='protect' && harm(p.target)) return harm(p.target);
-    if(harm(actor)) return harm(actor);
+    const attacker=harm(actor);
+    if (attacker && c.model==='creature' && c.fixed?.sapient===false) {
+        const engaged=targets.filter(id=>lineBand(enc.line,actor,id)==='ENGAGED');
+        if (engaged.length && !engaged.includes(attacker)) return engaged[0];
+    }
+    if (attacker) return attacker;
     const ref=p?.kind==='protect' && enc.combatants[p.target] ? p.target : actor;
     return targets.sort((a,b)=>Math.abs(enc.line.x[a]-enc.line.x[ref])-Math.abs(enc.line.x[b]-enc.line.x[ref]))[0];
 }

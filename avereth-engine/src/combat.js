@@ -1027,13 +1027,19 @@ export function npcDecide(ctx, npcId, target='pc') {
 
 const hasAmmo = (me, s) => (me.current.ammo?.[s.ammo.item] || 0) >= s.ammo.qty;
 
+function npcWeaponAllows(me, skill) {
+    if (skill.ammo) return me.fixed.weapon_family === 'bow' && hasAmmo(me, skill);
+    if (me.fixed.weapon_family === 'bow' && skill.attack?.uses === 'ATK' && skill.type_text?.includes('Melee')) return false;
+    return true;
+}
+
 function npcReach(ctx, me) {
     if (me.model !== 'character') return 'ENGAGED';
     let best = 'ENGAGED';
     for (const sid of Object.keys(me.fixed.actions)) {
         const s = resolveSkill(ctx.content, sid, ctx.state);
         if (s && s.attack && s.range && !s.range.extra_band && bandIndex(s.range.band) > bandIndex(best)) {
-            if (s.ammo && (me.fixed.weapon_family !== 'bow' || !hasAmmo(me, s))) continue;
+            if (!npcWeaponAllows(me,s)) continue;
             best = s.range.band;
         }
     }
@@ -1047,7 +1053,7 @@ function npcAttackSkill(ctx, me, target='pc') {
     for (const sid of Object.keys(me.fixed.actions)) {
         const s = resolveSkill(ctx.content, sid, ctx.state);
         if (!s || !s.attack) continue;
-        if (s.ammo && (me.fixed.weapon_family !== 'bow' || !hasAmmo(me, s))) continue;
+        if (!npcWeaponAllows(me,s)) continue;
         // review of 9B-2: the cost its execution books (its Proficiency, its Passives' reductions)
         const cost = skillCostAmount(ctx.content, s, me.fixed.actions[s.id].prof, me.fixed.passive?.cost, true);
         if (s.cost && me.current[s.cost.resource] < cost) continue;

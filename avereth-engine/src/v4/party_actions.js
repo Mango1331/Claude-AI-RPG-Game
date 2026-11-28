@@ -6,7 +6,7 @@ import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipm
 import { payClaim, vestQuest } from '../party_rewards.js';
 import { contractReady } from './guild.js';
 import {canFight} from '../party_line.js';
-import { tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
+import { sceneHandle, tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
 import { trueDungeonOf } from './dungeon.js';
 import { hash32, normText } from '../util.js';
 
@@ -23,7 +23,7 @@ function activeCombatant(enc,id) {
     return c && !c.defeated && !c.escaped && !c.surrendered;
 }
 
-export function tacticOptions(s,who) {
+export function tacticOptions(s,who,content) {
     const member=s.party?.members[who];
     if (!available(s,who) || member?.mode!=='follow') return [];
     return Object.entries(tacticLabels).flatMap(([kind,label])=>{
@@ -32,7 +32,7 @@ export function tacticOptions(s,who) {
         if (!member.combat && !['watch','rest'].includes(kind)) return [];
         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :
             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.entities[target]?.name || target):'')}));
+        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
     });
 }
 
@@ -94,7 +94,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     if (act==='tactic') {
         const [who,kind,target=null,...extra]=ref.split(/\s+/);
-        const option=!extra.length && tacticOptions(s,who).find(o=>o.kind===kind && o.target===target);
+        const option=!extra.length && tacticOptions(s,who,content).find(o=>o.kind===kind && o.target===target);
         if (!option) return result('Select an available companion and tactical request.');
         const id='tactic.'+hash32(revision+'|'+ref);
         const person=s.entities[who], member=s.party.members[who];

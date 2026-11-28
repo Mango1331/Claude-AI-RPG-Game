@@ -54,7 +54,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             const detail=el('details',body), lines=partyView(s,content(),false,m.who);
             el('summary',detail,lines.shift() || m.who);
             for (const line of lines) el('div',detail,line);
-            const options=tacticOptions(s,m.who);
+            const options=tacticOptions(s,m.who,content());
             if (!options.length) continue;
             const tactics=el('details',detail);tactics.dataset.partyTactics='';
             el('summary',tactics,'Taktik anfragen');

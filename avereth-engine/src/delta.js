@@ -383,8 +383,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             reject(n, `new creature "${String(n.ref).slice(0, 40)}" during the fight: the creatures fighting are named by their labels (as in the engine block), and a creature that joins is introduced in "new" and named in "combat"`);
             continue;
         }
-        const desc = uniq([...(Array.isArray(n.desc) ? n.desc : []), n.ref].map((x) => String(x).toLowerCase().slice(0, 40)));
-        const id = uniqueId(state, kind === 'npc' ? 'npc' : 'mon', n.name || n.ref, taken);
+        const npcRef = kind === 'npc' && String(n.ref).startsWith('npc.');
+        const desc = uniq([...(Array.isArray(n.desc) ? n.desc : []), ...(npcRef ? [] : [n.ref])].map((x) => String(x).toLowerCase().slice(0, 40)));
+        const id = uniqueId(state, kind === 'npc' ? 'npc' : 'mon', n.name || (npcRef ? n.ref.slice(4) : n.ref), taken);
         // Runtime V4 says explicitly when the story gave no name (person.new name:null): no name is read from the ref
         const name = n.anonymous ? null : n.name ? String(n.name).slice(0, 60) : kind === 'npc' ? nameFromRef(n, prose) : null;
         // Build .184 (Monster A1, plan §3.1 Nr. 8): a creature keeps its whole reported description as its look (240

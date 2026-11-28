@@ -817,19 +817,26 @@ export function buildContext(state, content, opts = {}) {
     // The signed line and its resolved actions already identify the party. Reserve social dossiers for dialogue.
     if (groupResolution) focusNpcIds = [];
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
-    if (focusNpcIds.length) add('npc_compact', 'CURRENT INTERLOCUTORS — preserve recognition/experience; invitations alone authorize no movement or purchases:\n' + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
-    if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there; NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
+    const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
+    if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
+    if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
     if (v4 && others.length && !state.encounter) {
         const roster=others.map(id => {
             const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
             const name = e.kind==='npc' ? (e.known_name ?? e.name) : null;
-            return `${sceneHandle(state,content,id)} [${id}] ${e.kind==='npc' ? (name ? '(known name: '+name+') ' : '(not introduced) ') : ''}${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
+            return `${sceneHandle(state,content,id)} [${id}] ${e.kind==='npc' && !focusNpcIds.includes(id) ? (name ? '(known name: '+name+') ' : '(not introduced) ') : ''}${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
         });
         add('roster','HERE NOW — '+roster.join(' · '),0);
     }
-    const detailOthers = others;
-    if (detailOthers.length) add('present', `${presentHead}\n${detailOthers.map((id) => { const card=npcCard(state,content,id,focusWords); if (!focusNpcIds.includes(id)) return card; const rows=card.split('\n').filter(row=>/agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) || (/^ {2}(?:open|settled) between you:/.test(row) && !compactCards.get(id).includes('; between you: '))); return rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : ''; }).filter(Boolean).join('\n')}`, 1);
-    else if (state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
+    const details = others.map(id => {
+        const card = npcCard(state, content, id, focusWords);
+        if (!focusNpcIds.includes(id)) return card;
+        const rows = card.split('\n').filter(row => /agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) ||
+            (/^ {2}(?:open|settled) between you:/.test(row) && !compactCards.get(id).includes('; between you: ')));
+        return rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : '';
+    }).filter(Boolean);
+    if (details.length) add('present', [presentHead, ...details].join('\n'), 1);
+    else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
     const continuity = v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
     if (continuity.length) add('npc_continuity', `KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:\n${continuity.map(x => x.text).join('\n')}`, 1);
     const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText));
@@ -1183,7 +1190,7 @@ function whereLines(state, input, opts, content) {
         && normText(e.name).split(' ').filter((w) => w.length >= 4).some((w) => words.includes(` ${w} `))).slice(0, 3);
     const frame = opts.outcome?.auth?.continuation;
     const ordinary = ordinaryChoice(state,input,frame);
-    const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} within ${here}`
+    const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
         : ordinary?.assisted ? `he asks to be carried: ${ordinary.choice}. If an available helper agrees and can reach the destination, carry it out as voluntary assistance`
         : frame === 'stay' ? `he stays at ${here} as requested`
         : frame && frame !== 'local' ? `chosen continuation: ${frame.choice}; ${frame.with ? 'only if '+entityLabel(state,frame.with)+' agrees; ' : ''}${frame.after ? 'only once '+frame.after+' is fulfilled; ' : ''}no trip is booked yet`

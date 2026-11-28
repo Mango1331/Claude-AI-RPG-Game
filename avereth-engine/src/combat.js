@@ -1108,7 +1108,9 @@ function asideTurn(ctx, npcId) {
 function npcTurn(ctx, npcId) {
     const me = ctx.enc.combatants[npcId];
     if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId])) {
-        const target=lineTarget(ctx.enc,npcId);
+        const anchor=ctx.state?.entities[npcId]?.profile?.anchor;
+        const traits=ctx.content.monsters?.loot?.anchors?.[anchor];
+        const target=lineTarget(ctx.enc,npcId,{instinctive:!!traits && !traits.humanoid});
         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
             // The call is shared. This actor's existing commitment and the person they
             // guard still matter when their own initiative slot actually arrives.

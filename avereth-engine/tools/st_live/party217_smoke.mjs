@@ -238,6 +238,16 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
         checks.wireQuest=wire.includes('Cull the Millpond Gnashers') && !wire.includes('OFFICIAL GUILD OFFERS — ENGINE AUTHORITY');
         checks.wireHistory=!!n && !wire.includes(messages[21].mes) && !wire.includes('NOT EXECUTED — planner failed');
         checks.observation=foes((await snap()).state).length===4;
+        if (process.env.AVERETH_USER18_CONTINUATION) {
+            const continuation=fs.readFileSync(process.env.AVERETH_USER18_CONTINUATION,'utf8').trim().split('\n').slice(1,84).map(JSON.parse);
+            await seed(continuation);
+            const message=page.locator('.mes[mesid="82"]');
+            const rows=message.locator('.avereth-system-state');
+            checks.twoAdventurers=(await rows.allTextContents()).filter(t=>/ACTIVE SCENE — Adventurer [AB] · SHORT/.test(t)).length===2 && await rows.first().isVisible();
+            const shop=message.locator('details.avereth-offer-history');
+            checks.shopFolded=await shop.count()===1 && !await shop.evaluate(el=>el.open) && await shop.locator('div').count()===5;
+            await message.screenshot({path:path.join(out,'user18-guild-pair.png')});
+        }
         return checks;
     } finally {replies=null;fs.writeFileSync(path.join(out,'party217.json'),JSON.stringify({checks,measures},null,2));}
 }

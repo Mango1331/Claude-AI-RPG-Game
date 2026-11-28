@@ -162,7 +162,6 @@ function deliveredReport(state, agreement, resolution, prose) {
 
 export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     if (!th || !th.text) return { events: [], reject: 'thread needs text' };
-    const status = th.status === 'resolved' && !th.reporter ? 'resolved' : 'open';
     let cur = null;
     if (th.id) {
         cur = threadById(state, th.id);
@@ -173,6 +172,9 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
         if (found.ambiguous) return { events: [], reject: `ambiguous thread: ${found.ambiguous.length} open threads fit these words (${found.ambiguous.join(', ')}); give its id` };
         cur = found.thread;
     }
+    // Hearsay can update the situation without settling the underlying matter.
+    const reported = !!th.reporter || (th.kind === 'rumor' && cur && cur.kind !== 'rumor');
+    const status = th.status === 'resolved' && !reported ? 'resolved' : 'open';
     if (!cur && status === 'resolved') return { events: [], reject: 'cannot resolve an unknown thread' };
     // K5 / D1 (pilot 01 B3/B4, .177): an agreement keeps what it was agreed as. Its id reports it, never another matter:
     // a report naming someone else as its party is none of it (T58: Muller's debt to Hesse under the id of his promised
@@ -180,7 +182,6 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     // and a copy of its parties are no proof). What cannot be told apart deterministically (another matter of the same
     // people) stays the extractor's.
     const agreement = cur && AGREEMENTS.has(cur.kind);
-    const reported = !!th.reporter || th.kind==='rumor';
     if (agreement && th.id && !reported) {
         const stored = (cur.who || []).filter((x) => x !== 'pc');
         const reported = (Array.isArray(th.who) ? th.who : []).filter((x) => x !== 'pc');

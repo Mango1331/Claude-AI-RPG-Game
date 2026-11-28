@@ -83,7 +83,7 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
             private_quests: false,
             // Patch 7.2: a V4 campaign keeps the path it started on (c: the semantic planner, the product path; a: the
             // interpreter of Runtime V4-A), whatever the setting says later (src/v4/runtime.js campaignPath)
-            ...(v4 ? { runtime: 'v4', canonical_npc_refs:true, ...(typeof planner === 'boolean' ? { path: planner ? 'c' : 'a' } : {}), places: v4.places, at: v4.at } : {}),
+            ...(v4 ? { runtime: 'v4', ...(planner === true ? {canonical_npc_refs:true} : {}), ...(typeof planner === 'boolean' ? { path: planner ? 'c' : 'a' } : {}), places: v4.places, at: v4.at } : {}),
         },
     }];
 }

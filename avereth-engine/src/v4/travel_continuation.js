@@ -80,7 +80,7 @@ export function reportedContinuation(s, content, answer, prose) {
     const o = s.last?.outcome;
     const approach = o?.auth?.approach;
     const boundary = o?.auth?.continuation;
-    const frame = approach && boundary !== 'stay' && !holdPosition.test(s.last?.input || '') ?
+    const frame = approach && (!boundary || typeof boundary !== 'object') && boundary !== 'stay' && !holdPosition.test(s.last?.input || '') ?
         {to:approach.focus, approach:true} : ordinaryChoice(s,s.last?.input,boundary) ?? boundary;
     const arrivals = (answer.deltas || []).filter(d => d.type === 'arrive');
     if (arrivals.length !== 1 || !o?.auth?.c || o.auth.go || o.auth.gos?.length || o.auth.roam || o.interp_failed || o.camp ||

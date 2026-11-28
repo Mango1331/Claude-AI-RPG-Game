@@ -303,6 +303,8 @@ function abandonGuild(s, content, q, c, ctx, emit) {
  * Patch 5: whom a quest journey under way takes along on a GO or a "continue": its charge, while he or she is with him
  * (an escort is not left at the roadside because the extractor did not list the charge again). Nobody else.
  */
+const travelsAlone = c => /\b(?:alone|on my own|by myself)\b/i.test(c.quote || '');
+
 function companionOf(s, envx) {
     if (!envx?.c) return {};
     const ready = journeyReady(s, { c: !!envx?.c });
@@ -687,7 +689,7 @@ const HANDLERS = {
             if (ctx.auth.approach) delete ctx.expectedKeys[String(ctx.auth.approach.seq)];
             const previous = ctx.auth.gos.at(-1);
             ctx.auth.approach = {seq:c.seq, at:previous ? previous.to : s.scene.at,
-                focus, stealth:c.manner?.kind === 'stealth' || !!c.sneak};
+                focus, ...(following(s).some(m=>m.standard) ? {followers:following(s).filter(m=>m.standard).map(m=>m.who), solo:travelsAlone(c)} : {}), stealth:c.manner?.kind === 'stealth' || !!c.sneak};
             ctx.expectedKeys[String(c.seq)] = 'approach';
             return {status:'authorized', line:`LOCAL APPROACH — ${focus}. Follow the chosen movement. A change of standpoint stays within the scene; if the route takes him out to the selected local site, show his actual arrival. Describe his standpoint and what he can perceive from it. Passage, attacks and mechanical cover are separate.${ctx.auth.approach.stealth ? ' Detection awaits actual observers. Do not decide concealment.' : ''}`};
         }
@@ -829,7 +831,7 @@ const HANDLERS = {
             const followers = following(s).filter(m=>m.standard).map(m=>m.who);
             if (go.mode==='local' && followers.length) {
                 go.followers=followers;
-                go.solo=/\b(?:alone|on my own|by myself)\b/i.test(c.quote || '');
+                go.solo=travelsAlone(c);
             }
         }
         ctx.auth.go = go;
@@ -1660,7 +1662,7 @@ const HANDLERS = {
             deskStep(s, c, ctx, envx, q, 'turn_in');
             const shared = r.transfers.map(t => `${who(s,t.to)} ${cpText(t.cp,content)}`);
             const unpaid = Object.values(s.party?.claims || {}).filter(a=>a.source===q.id && a.paid<a.amount);
-            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. Alaric retains ${cpText(r.pay-r.transfers.reduce((sum,t)=>sum+t.cp,0),content)} from the payout; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.' : 'No outstanding shares.'}` : '';
+            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. Alaric retains ${cpText(r.pay-r.transfers.reduce((sum,t)=>sum+t.cp,0),content)} from the payout; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.'  : 'No outstanding shares.'}` : ` Wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}.`;
             return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${cpText(r.pay,content)}.${split}${hands}` };
         }
         const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);

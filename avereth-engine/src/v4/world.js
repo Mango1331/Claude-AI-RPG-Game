@@ -1,3 +1,4 @@
+import { formatCoin } from '../economy.js';
 import { recordWork, vestQuest } from '../party_rewards.js';
 import { following, partyDecision, bindPartyEquipment } from '../party.js';
 import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
@@ -1525,8 +1526,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
                 const standpoint = auth.approach?.at===s.scene.at && expected[auth.approach.seq]?.standpoint;
-                const door = standpoint && GATE_WORDS.test(standpoint) && narratedEvent(prose,standpoint).ok;
-                const root = interior || (reserved && (d.ref===reserved.ref || door && reserved.anchor===d.anchor && d.population==='independent') ? s.scene.approaching : null);
+                const atThreshold = GATE_WORDS.test(s.scene.focus || '') ||
+                    (standpoint && GATE_WORDS.test(standpoint) && narratedEvent(prose,standpoint).ok) ||
+                    (d.ref === reserved?.ref && d.across && GATE_WORDS.test(d.across) && narratedEvent(prose,d.across).ok);
+                const threshold = reserved && atThreshold && (d.ref === reserved.ref ||
+                    (reserved.anchor === d.anchor && d.population === 'independent'));
+                const root = interior || (threshold ? s.scene.approaching : null);
                 const dungeon = livingOf(s,root);
                 if (d.across == null || !dungeon) {
                     if (d.ref && d.ref === thresholdSlot(s)?.ref) {
@@ -1695,12 +1700,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
                 const from = d.from ? mapRef(d.from) : null;
-                if (from && (d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
+                if (from && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
                     reject(d,'knowledge_source','A direct report needs its speaker and listener here.'); break;
                 }
-                v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how, from }] }, d);
+                const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how, from }] }, d);
                 const observer = who==='pc' ? from : from==='pc' ? who : null;
-                if (observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
+                if (!learned.rejected.length && observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
                     emit({t:'scene.awareness',d:{id:observer,level:'aware'}});
                 break;
             }
@@ -3152,6 +3157,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             sameSettlement(s, s.scene.at, id) && !trueDungeonOf(s, id) &&
             !trueDungeonOf(s, s.scene.at);
         const routes=(auth.gos || []).filter(go=>go.to===id && go.followers);
+        if (continuation?.choice?.approach && continuation.delta===step && auth.approach?.followers) routes.push(auth.approach);
         if (voluntary && routes.length===1) {
             const route=routes[0];
             const companions=following(s).filter(m=>route.followers.includes(m.who)).map(m=>m.who);
@@ -3789,7 +3795,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // the next reply knows it is done (the narrator showed no hand-over in this one)
     function boughtAfter(what, price, seller) {
         system.push(`BOUGHT — ${what} for ${price} cp from ${entityLabel(s, seller)} (booked after the reply, within the price he had agreed to)`);
-        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} cp for ${what} (the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
+        const fact = `BOUGHT AFTER THE LAST REPLY — Alaric paid ${entityLabel(s, seller)} ${price} cp for ${what} (paid ${formatCoin(price,content)}; the engine booked it after that reply, within the price he had agreed to): it is done. Show the hand-over now if the last reply did not; he pays nothing more for it and does not buy it again.`;
         if (!corrections.includes(fact)) corrections.push(fact);
     }
 

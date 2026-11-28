@@ -51,14 +51,14 @@ export function stepLine(enc,actor,dir,target) {
     projectBands(enc);
     return {...step,change:step.from+' → '+step.to};
 }
-export function lineTarget(enc,actor) {
+export function lineTarget(enc,actor,{instinctive=false}={}) {
     const c=enc.combatants[actor], p=c.current.priority;
     const targets=enc.order.filter(id=>canFight(enc,actor,id) && enc.combatants[id].current.cover!=='full');
     const harm=who=>enc.log?.findLast(r=>targets.includes(r.actor) && r.strikes?.some(k=>k.target===who))?.actor;
     if(p?.kind==='target' && targets.includes(p.target)) return p.target;
     if(p?.kind==='protect' && harm(p.target)) return harm(p.target);
     const attacker=harm(actor);
-    if (attacker && c.model==='creature' && c.fixed?.sapient===false) {
+    if (attacker && instinctive && c.model==='creature' && !c.fixed.sapient && c.fixed.attack?.range==='ENGAGED') {
         const engaged=targets.filter(id=>lineBand(enc.line,actor,id)==='ENGAGED');
         if (engaged.length && !engaged.includes(attacker)) return engaged[0];
     }

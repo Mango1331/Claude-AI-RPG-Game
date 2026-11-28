@@ -6,7 +6,7 @@ import { encounterHumanLevel } from '../npcgen.js';
 import { floorRefusal, namedLevel, goesFrom, otherEnd } from './dungeon.js';
 import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
 import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
-import { GATE_WORDS, journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
+import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
 import { reportedContinuation } from './travel_continuation.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { sceneSteps, localSceneDelta } from './extract.js';
@@ -1525,12 +1525,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'creature.new': {
                 const interior = trueDungeonOf(s,s.scene.at);
                 const reserved = thresholdSlot(s);
-                const standpoint = auth.approach?.at===s.scene.at && expected[auth.approach.seq]?.standpoint;
-                const atThreshold = GATE_WORDS.test(s.scene.focus || '') ||
-                    (standpoint && GATE_WORDS.test(standpoint) && narratedEvent(prose,standpoint).ok) ||
-                    (d.ref === reserved?.ref && d.across && GATE_WORDS.test(d.across) && narratedEvent(prose,d.across).ok);
-                const threshold = reserved && atThreshold && (d.ref === reserved.ref ||
-                    (reserved.anchor === d.anchor && d.population === 'independent'));
+                // An across report can identify the reserved group by its ref, or
+                // by its independent population and matching body plan at this approach.
+                // The slot below verifies the actual individuals, count and quoted view.
+                const threshold = reserved && (d.ref === reserved.ref ||
+                    (d.across && d.population === 'independent' && reserved.anchor === d.anchor));
                 const root = interior || (threshold ? s.scene.approaching : null);
                 const dungeon = livingOf(s,root);
                 if (d.across == null || !dungeon) {

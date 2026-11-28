@@ -95,15 +95,33 @@ export function reportedContinuation(s, content, answer, prose) {
     const label = typeof d.at === 'string' ? s.places[d.at]?.name : d.at?.new?.name;
     if (frame.to && !has(label, frame.approach ? frame.to.replace(/^(?:the|a|an) /i,'') : frame.to) || frame.with && !d.with?.includes(frame.with)
         || frame.companion && !d.with?.length) return null;
-    if (frame.approach) {
-        if (approach.at!==s.scene.at || !narratedEvent(prose,d.evidence).ok || !label || !has(d.evidence,label.replace(/^(?:the|a|an) /i,''))) return null;
-        return {delta:d,choice:frame,detail:false};
-    }
     const names = [s.entities.pc?.name?.split(' ')[0], 'you'].filter(Boolean);
     // X identifies the stop. A literal quote about a different scene cannot establish presence at that stop.
     const placeWords = normText(label || '').split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3 && !['the', 'and', 'above', 'below', 'behind', 'near'].includes(w));
     const storyClauses = String(prose).split(/[.!?…\n]+/);
     const atStop = /\b(?:walked|reached|arrived|entered|returned|stood|stepped|crossed|emerged|carried|led|brought|settled|lay|sat|leaving)\b/i;
+    if (frame.approach) {
+        const target = words(label).replace(/^(?:the|a|an) /,'');
+        if (approach.at !== s.scene.at || !target || !has(d.evidence,target) || !narratedEvent(prose,d.evidence).ok) return null;
+        const index = storyClauses.findIndex(clause => has(clause,d.evidence));
+        const clause = words(storyClauses[index]);
+        const offset = (' '+clause+' ').indexOf(' '+target+' ');
+        if (offset < 0) return null;
+        const before = clause.slice(0,offset).trim().replace(/\bthe$/,'').trim();
+        // A stop or locative phrase must attach to the destination itself. Standing
+        // at the exit while looking toward the target still places him at the exit.
+        const lead = before.replace(/(?:^| )(?:at|inside|in|beside|to|into)$/, '').trim();
+        const verb = lead.split(' ').at(-1) || '';
+        const located = (atStop.test(verb) || /^(?:at|inside|in|beside)$/.test(before) || /\b(?:he|you|alaric) (?:was|were|is|are)$/.test(lead)) &&
+            (narratedPresence(prose,storyClauses[index],names).ok ||
+                (/\bhe\b/i.test(storyClauses[index]) && narratedEvent(prose,storyClauses[index]).ok));
+        // Scenic narration can leave the origin behind and introduce the destination
+        // as the new setting without naming Alaric in that establishing clause.
+        const setting = storyClauses[index]?.split(/[,;—]/).some(part => words(part).replace(/^(?:(?:but|and) )?(?:the )?/,'').startsWith(target+' '));
+        const departed = storyClauses.slice(0,index).some(part => /\bbehind (?:him|you)\b/i.test(part) &&
+            words(s.places[s.scene.at]?.name).split(' ').some(w=>w.length>3 && has(part,w)) && narratedEvent(prose,part).ok);
+        return located || (setting && departed) ? {delta:d,choice:frame,detail:false} : null;
+    }
     const clauses = [d.evidence, ...storyClauses.filter(c => has(c, label)
         && (movementEvidence(c) || frame.assisted && /\b(?:carried|led|brought)\b/i.test(c)))].filter(Boolean);
     const landed = clauses.find(clause => atStop.test(clause) && placeWords.some(w => has(clause, w))

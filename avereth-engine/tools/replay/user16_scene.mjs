@@ -142,6 +142,27 @@ assert.equal(away.next.scene.focus,movement);
 const enter = 'I step inside the passage.';
 const entry = 'Alaric steps through the doorway and enters the first tunnel of the Mossback Warrens.';
 const room = {new:{name:'First tunnel',kind:'interior',parent:dungeon}};
+// Repeat the approach and entry with neutral spatial descriptions. Neither the
+// previous focus nor X's fresh standpoint contains an entrance keyword.
+for (const explicitRef of [false,true]) {
+    const prefix=structuredClone(chat.slice(0,37));
+    const focus=host.rec(prefix[36]).events.find(e=>e.t==='scene.focus');
+    focus.d.text='in the shadow of the slab';
+    const slot=current.dungeons[dungeon].run.floors[1].slots[0];
+    const standpoint='Alaric crouched beside the blackened stone';
+    const across='Two goblins sat at a crate beyond the stone';
+    const sight={seq:1,type:'creature.new',ref:explicitRef ? slot.ref : 'lookouts',species:'goblin',anchor:slot.anchor,
+        count:2,desc:['a crooked knife','a stone maul'],present:true,band:'SHORT',population:'independent',across,life_stage:'adult'};
+    const step=await branch(prefix,original[37].mes,adapted(37,JSON.parse(answers[37][0].content)).commands,
+        standpoint+'. '+across+', one holding a crooked knife and one holding a stone maul.',
+        {expected:{1:{standpoint}},deltas:[sight]});
+    const seen=step.next.dungeons[dungeon].run.floors[1].slots[0].entities;
+    assert.equal(seen.length,2,'wordless threshold: '+sight.ref);
+    const inside=await branch(step.run,enter,go(dungeon,enter),entry,{scene:room,expected:{1:{arrived:true}},deltas:[
+        {seq:1,type:'arrive',at:room,evidence:entry,with:null}]});
+    assert.deepEqual(inside.next.scene.present.filter(id=>id!=='pc').sort(),[...seen].sort());
+    assert.equal(inside.events.filter(e=>e.t==='entity.created' && e.d.entity.kind==='creature').length,0);
+}
 const crossed = await branch(chat,enter,go(dungeon,enter),entry,{scene:room,expected:{1:{arrived:true,at:room,with:null,met:null}},deltas:[
     {seq:1,type:'arrive',at:room,evidence:entry,with:null}]});
 assert.notEqual(crossed.next.scene.at,outside,JSON.stringify(crossed.events));

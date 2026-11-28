@@ -1662,7 +1662,9 @@ const HANDLERS = {
             deskStep(s, c, ctx, envx, q, 'turn_in');
             const shared = r.transfers.map(t => `${who(s,t.to)} ${cpText(t.cp,content)}`);
             const unpaid = Object.values(s.party?.claims || {}).filter(a=>a.source===q.id && a.paid<a.amount);
-            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. Alaric retains ${cpText(r.pay-r.transfers.reduce((sum,t)=>sum+t.cp,0),content)} from the payout; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.'  : 'No outstanding shares.'}` : ` Wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}.`;
+            const net = r.pay - r.transfers.reduce((sum,t)=>sum+t.cp,0);
+            const retained = net < 0 ? `Alaric contributes ${cpText(-net,content)} from his own funds` : `Alaric retains ${cpText(net,content)} from the payout`;
+            const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.'  : 'No outstanding shares.'}` : ` Wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}.`;
             return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${cpText(r.pay,content)}.${split}${hands}` };
         }
         const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);

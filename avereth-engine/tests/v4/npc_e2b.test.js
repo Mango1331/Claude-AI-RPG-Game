@@ -56,7 +56,7 @@ test('E2-B B1: User01 I61 – the GO back to the Guild hall (authorized) brings 
     const ctx = hostContext(u1, 61, p);
     const arrival = section(ctx, 'npc_arrival');
     assert.ok(arrival && arrival.npcIds.includes(BRENNA), 'E0 names the arrival card ids');
-    assert.match(ctx.text, /ARRIVING AT Adventurers' Guild hall, Glassmere — people known there; NOT YET SHOWN/);
+    assert.match(ctx.text, /ARRIVING AT Adventurers' Guild hall, Glassmere — people known there \(names Alaric knows: Brenna, Doran\); NOT YET SHOWN/);
     const card = compactOf(ctx, BRENNA);
     assert.ok(card[0].includes('NOT YET SHOWN') && !card[0].includes('NOT PRESENT'));
     assert.ok(card.some((l) => /knows him by name/.test(l)), 'her identity level');

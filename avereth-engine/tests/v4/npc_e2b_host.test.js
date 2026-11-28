@@ -46,7 +46,7 @@ test('E2-B host: the agreement is bound to {pc, clerk} through the parser; the G
     assert.deepEqual(t.who, ['pc', id]);
     assert.deepEqual(outcomeOf(g).known_at, { 1: [id] });
     const text = r.context.text;
-    assert.match(text, /ARRIVING AT [^\n]* — people known there; NOT YET SHOWN: present only if the story shows them there/);
+    assert.match(text, /ARRIVING AT [^\n]* — people known there \(names Alaric knows: none\); NOT YET SHOWN: present only if the story shows them there/);
     const lines = text.split('\n');
     const head = lines.findIndex((l) => l.startsWith('• ') && l.includes(`[${id}]`) && l.endsWith('; NOT YET SHOWN'));
     assert.ok(head >= 0, 'her card is marked NOT YET SHOWN');

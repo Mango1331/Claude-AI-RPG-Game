@@ -242,11 +242,24 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
             const continuation=fs.readFileSync(process.env.AVERETH_USER18_CONTINUATION,'utf8').trim().split('\n').slice(1,84).map(JSON.parse);
             await seed(continuation);
             const message=page.locator('.mes[mesid="82"]');
-            const rows=message.locator('.avereth-system-state');
+            const rows=message.locator('[class*="avereth-system-state"]');
             checks.twoAdventurers=(await rows.allTextContents()).filter(t=>/ACTIVE SCENE — Adventurer [AB] · SHORT/.test(t)).length===2 && await rows.first().isVisible();
-            const shop=message.locator('details.avereth-offer-history');
+            const shop=message.locator('details[class*="avereth-offer-history"]');
             checks.shopFolded=await shop.count()===1 && !await shop.evaluate(el=>el.open) && await shop.locator('div').count()===5;
-            await message.screenshot({path:path.join(out,'user18-guild-pair.png')});
+            await rows.first().scrollIntoViewIfNeeded();
+            await message.locator('[class*="avereth-system-panel"]').screenshot({path:path.join(out,'user18-guild-pair.png')});
+            if (process.env.AVERETH_USER18_ANSWERS) {
+                const story=fs.readFileSync(process.env.AVERETH_USER18_CONTINUATION,'utf8').trim().split('\n').slice(1).map(JSON.parse);
+                const {answers}=JSON.parse(fs.readFileSync(process.env.AVERETH_USER18_ANSWERS,'utf8'));
+                replies={plan:answers[83][0].content,narrator:story[84].mes,extract:answers[84][0].content};
+                const start=calls.length;
+                await send(story[83].mes);await idle();
+                const recorded=calls.slice(start);
+                const n=recorded.find(c=>c.purpose==='narrator')?.messages.find(m=>m.content.includes('HERE NOW — '));
+                const row=n?.content.split('\n').find(l=>l.startsWith('HERE NOW —'));
+                checks.pairWire=!!row && row.includes('Adventurer A') && row.includes('Adventurer B');
+                checks.pairCalls=recorded.map(c=>c.purpose).join('/')==='plan/narrator/extract';
+            }
         }
         return checks;
     } finally {replies=null;fs.writeFileSync(path.join(out,'party217.json'),JSON.stringify({checks,measures},null,2));}

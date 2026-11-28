@@ -33,7 +33,7 @@ for(const i of [37,41,79,83,85,87,89,91]) {
     const result=await runtime.prepareGenerationAsync(chat,content,{llm:async()=>queue.shift().content});
     const ctx=result.context;
     const {state}=host.foldChat(chat);
-    observations['M'+i]={action:state.last.outcome.actions[0],chars:ctx?.text.length,tokens:ctx?.tokens,
+    observations['M'+i]={action:state.last.outcome.actions[0],chars:ctx?.text.length,tokens:ctx?.tokens,overflow:ctx?.diagnostics?.overflow ?? ctx?.overflow,
         roster:ctx?.text.split('\n').find(l=>l.startsWith('HERE NOW')),dropped:ctx?.dropped};
 }
 const plain=await extract(92);
@@ -46,6 +46,10 @@ const spoken=await extract(90,r=>{
         {seq:2,type:'time',minutes:3,during:'scene'}];
 });
 observations.directReport={minutes:spoken.after.clock.minute-spoken.before.clock.minute,awareness:spoken.after.scene.awareness,events:spoken.events.map(e=>e.t)};
+const account=await extract(90,r=>{
+    r.deltas = r.deltas.filter(d=>d.type==='thread').map(d=>({...d,seq:1,reporter:'npc.npcnpcbarman'}));
+});
+observations.strap={status:account.after.threads['thread.t34.1']?.status,report:account.after.threads['thread.t34.1']?.report};
 const thread=await extract(84);
 observations.thread={prior:thread.before.threads['thread.t5.1']?.text,after:thread.after.threads['thread.t5.1']};
 console.log(JSON.stringify(observations,null,2));
@@ -61,6 +65,8 @@ if (!baseline) {
     assert.equal(observations.directReport.minutes,3);
     assert.equal(observations.thread.prior,observations.thread.after.text);
     assert.match(observations.thread.after.report.text,/sheep/i);
+    assert.equal(observations.strap.status,'open');
+    assert.equal(observations.strap.report.by,'npc.npcnpcbarman');
 }
 
 const moduleAt = file => import(pathToFileURL(path.resolve(root,file)));

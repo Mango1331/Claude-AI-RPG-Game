@@ -15,8 +15,8 @@ Einzeln: `node tools/st_live/isolated.mjs --mode standard|failsoft|base`. Andere
 
 | | Wert |
 |---|---|
-| SillyTavern | **1.19.0** (Tag, Commit `7e8663c`), aus `github.com/SillyTavern/SillyTavern`, `npm ci` im Sandbox-Checkout |
-| Node.js | ≥ 20 (ST 1.19.0); geprüft mit Node 22 |
+| SillyTavern | **1.19.1** (Tag, Commit `82b64a4`; seit E0 des UI-Masterplans technische Testbasis), aus `github.com/SillyTavern/SillyTavern`, `npm ci` im Sandbox-Checkout. `AVERETH_ST_VERSION=1.19.0` (Commit `7e8663c`) wählt für einen Vergleichslauf die frühere abgenommene Pinnung; andere Werte werden abgelehnt (`tools/st_live/sandbox.mjs` `ST_PINS`). Eine Sandbox gehört zu genau einer Version: für die andere `AVERETH_ST_SANDBOX` auf einen neuen Ordner setzen |
+| Node.js | ≥ 20 (ST 1.19.x); geprüft mit Node 22 |
 | git, npm | im Pfad |
 | Playwright + Chromium | vorhandenes Playwright wird genutzt; fehlt es, installiert der Lauf `playwright@1.49.1` **in die Sandbox** und lädt Chromium (`playwright install chromium`) |
 | Ports | 8123 (SillyTavern), 5001 (Mockprovider) frei |
@@ -34,6 +34,7 @@ Die Engine ist immer der aktuelle Checkout: `run_c.mjs` kopiert `index.js`, `src
    - **Standard:** alle Modulprüfungen (`AVERETH_SMOKE_FINANCE, SAVE_RECOVERY, FETCH, STEALTH, UI, CONTINUITY, BOARD159, QOL160, UI161, PULSE162, PULSE164, PULSE167, NPC169, NPC172, PILOT01`).
    - **Failsoft:** dieselben plus `AVERETH_SMOKE_FAILSOFT=1` (sichtbar nicht ausgeführter Planner, gespeicherter Fehlerrecord, terminaler Extractorfehler, keine doppelte Kampfbuchung, erkannter verschluckter Speicherfehler).
    - `base`: nur der Grundlauf (Kampf, Alias, Tippfehler, Weltnutzung, Swipe, Suche, Flächenangriff).
+   - `host_contract` (seit E0): die Host-Vertragsprobe `tools/st_live/host_contract_smoke.mjs` über den Grundlauf: Kontextfunktionen und -felder, Ereignisnamen, DOM-Anker, native Module, Generate-Interceptor, Anzeige von `extra.display_text` und die aufgezeichnete Ereignisfolge eines erzählten Zuges und eines Swipes (`host_contract.json`, zum Zeilenvergleich zweier ST-Versionen). Sie ist auch Teil von Standard und Failsoft.
 6. **Bericht.**
 
 Ein erneuter Aufruf baut nichts neu auf, was schon da ist, und beginnt jeden Smoke mit einem frischen Testchat in der Sandbox.

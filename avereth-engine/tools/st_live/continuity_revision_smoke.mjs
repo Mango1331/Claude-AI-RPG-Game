@@ -11,13 +11,12 @@ import { createInstance, writeConfig, seedProfile } from './live/profile.mjs';
 import { startServer } from './live/server.mjs';
 import { startStub, STUB_MODEL } from './live/stub_provider.mjs';
 import { handoverCase, checkHandover } from './live/revision_handover.mjs';
+import { ST_COMMIT } from './sandbox.mjs';
 
 const st = process.env.AVERETH_ST_DIR;
 assert(st, 'Set AVERETH_ST_DIR to the pinned SillyTavern checkout.');
-assert.equal(
-    execFileSync('git', ['-C', st, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
-    '7e8663cd9c184a550b37238218bdd32c6efc68e9'
-);
+// the accepted pin of tools/st_live/sandbox.mjs (1.19.1 since E0; AVERETH_ST_VERSION=1.19.0 for a comparison run)
+assert.equal(execFileSync('git', ['-C', st, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), ST_COMMIT);
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avereth-revision-check-'));
 const file = (name) => path.join(dir, name);
 console.log('Artifacts:', dir);

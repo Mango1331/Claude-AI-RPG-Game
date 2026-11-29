@@ -8,9 +8,11 @@ import {createInstance,writeConfig,seedProfile} from './profile.mjs';
 import {freePort,startServer} from './server.mjs';
 import {startStub,STUB_MODEL} from './stub_provider.mjs';
 import {foldChat} from '../../../src/host.js';
+import {ST_PINS} from '../sandbox.mjs';
 // Arguments: original User13 chat.jsonl and an installed SillyTavern 1.19 tree.
 const [archive,st]=process.argv.slice(2);
-assert.equal(JSON.parse(fs.readFileSync(path.join(st,'package.json'))).version,'1.19.0');
+// an accepted SillyTavern pin of tools/st_live/sandbox.mjs (1.19.0 or, since E0, 1.19.1)
+assert.ok(Object.hasOwn(ST_PINS,JSON.parse(fs.readFileSync(path.join(st,'package.json'))).version));
 const src=fileURLToPath(new URL('../../../',import.meta.url));
 const original=fs.readFileSync(archive,'utf8').trim().split('\n').slice(1).map(JSON.parse);
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'avereth214-wire-'));

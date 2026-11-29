@@ -4,7 +4,8 @@
 //   npm run smoke:st:clean               remove the sandbox (only a marked one, never while a run holds it)
 //   node tools/st_live/isolated.mjs --mode standard|failsoft|base
 // The sandbox (tools/st_live/sandbox.mjs) is a marked directory of its own (default: <tmp>/avereth-st-sandbox,
-// AVERETH_ST_SANDBOX for another new or marked one) with SillyTavern 1.19.0 checked out and installed by npm. The
+// AVERETH_ST_SANDBOX for another new or marked one) with the pinned SillyTavern (1.19.1 since E0; AVERETH_ST_VERSION
+// for another accepted pin) checked out and installed by npm. The
 // smoke itself is the existing tools/st_live/run_c.mjs with its mock provider (no API key); the engine is this checkout.
 // Nothing outside the sandbox is written, no process but our own is stopped, a busy port stops the run.
 import fs from 'node:fs';
@@ -24,9 +25,11 @@ const flag = (f) => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 
 // the module smokes of run_c.mjs: "standard" is all of them, "failsoft" the same with the failsoft probes
-const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP'];
+const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP', 'HOST_CONTRACT'];
 const MODES = {
     party217: {AVERETH_SMOKE_PARTY217:'1'},
+    // UI-0 (E0): the host contract over the base turns (tools/st_live/host_contract_smoke.mjs)
+    host_contract: { AVERETH_SMOKE_HOST_CONTRACT: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

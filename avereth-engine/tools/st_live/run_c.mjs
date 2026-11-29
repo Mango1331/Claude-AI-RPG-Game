@@ -1,4 +1,5 @@
 import { partySmoke, partyResponse } from './party217_smoke.mjs';
+import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -504,6 +505,9 @@ try {
         };
         fetchProbeMode = false;
     }
+    // UI-0 (E0): the host contract, observed over the base turns (a narrated turn and a swipe), nothing changed
+    const hostContract = process.env.AVERETH_SMOKE_HOST_CONTRACT === '1';
+    if (hostContract) await hostContractStart({ page });
     for (const t of TURNS) {
         await send(t.player);
         const view = await driver.view();
@@ -516,6 +520,12 @@ try {
             await idle();
             steps.swipe = { look: await look(t.player), state: await fold(), plans: calls.filter((c) => c.purpose === 'plan').length };
         }
+    }
+    let hostContractChecks = null;
+    if (hostContract) {
+        const contractResult = await hostContractFinish({ page, turn: TURNS[0].player, swiped: TURNS.find((t) => t.key === 'world').player });
+        fs.writeFileSync(path.join(HERE, 'host_contract.json'), JSON.stringify(contractResult, null, 1));
+        hostContractChecks = contractResult.checks;
     }
     // This probe reuses the base Barkscorpion prefix, before later modules replace the chat with historical fixtures.
     let nativeWorldChecks=null;
@@ -596,7 +606,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -627,6 +637,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
         emptyReportRecovered: sentEmptyExtraction && S('alias').look.next?.extraction?.status === 'applied' &&
             S('alias').look.next.extraction.llm.map(c => c.purpose).join() === 'extract,extract_repair',
     } : {}),
+    ...Object.fromEntries(Object.entries(result.hostContractChecks || {}).map(([k,v]) => [`hostContract_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

@@ -8,9 +8,20 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-/** The SillyTavern the ST smokes were run and accepted with (tag and its commit; ST 1.19.0 asks Node >= 20). */
-export const ST_VERSION = '1.19.0';
-export const ST_COMMIT = '7e8663cd9c184a550b37238218bdd32c6efc68e9';
+/**
+ * The SillyTavern versions the ST smokes were run and accepted with (tag → commit; both ask Node >= 20). E0 of the UI
+ * master plan accepted 1.19.1 against the unchanged .270 (recherche/abnahme_271/E0_ST_1191.md); it is the technical
+ * test base since. AVERETH_ST_VERSION picks another accepted pin for a comparison run (only these, never a branch).
+ */
+export const ST_PINS = Object.freeze({ '1.19.0': '7e8663cd9c184a550b37238218bdd32c6efc68e9', '1.19.1': '82b64a45c34facbc98ff4b9f33c067d3ccab6a17' });
+export const ST_DEFAULT_VERSION = '1.19.1';
+export function stPin(requested = process.env.AVERETH_ST_VERSION) {
+    const version = requested || ST_DEFAULT_VERSION;
+    // a plain Error with the preflight stage: this runs while the module loads, before SandboxError is declared
+    if (!Object.hasOwn(ST_PINS, version)) throw Object.assign(new Error(`AVERETH_ST_VERSION=${version} is not an accepted SillyTavern pin (${Object.keys(ST_PINS).join(', ')})`), { stage: 'preflight' });
+    return { version, commit: ST_PINS[version] };
+}
+export const { version: ST_VERSION, commit: ST_COMMIT } = stPin();
 export const ST_REPO = 'https://github.com/SillyTavern/SillyTavern.git';
 export const ST_NODE_MAJOR = 20;
 /** The ports run_c.mjs uses: SillyTavern and the mock provider in front of it. */

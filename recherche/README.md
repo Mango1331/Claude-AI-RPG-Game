@@ -4,6 +4,7 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
+| UI-1: getroffene Designentscheidung, Gegenreview der GPT-Diffbefunde, Abnahmeplan | [Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) |
 | UI-01: Designsystem, Layout A/B, Wege & Ziele, Zugkarte, Hintergrund (Prototyp und Entscheidungsvorlage) | [Bericht](AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) · [Screenshots, Diff, Werkzeuge](ui01_design/README.md) |
 | SillyTavern-UI und HUD: Reisen, Bedienflächen, Entlastung von Planner/Narrator/Extractor | [Analyse und Entwurf 29.11.2026](ST_UI_HUD_REISEN_ANALYSE_20261129.md) |
 | .270 G2/G3 begrenzte Szenenautorität | [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](abnahme_270/diff_269_270.diff) |

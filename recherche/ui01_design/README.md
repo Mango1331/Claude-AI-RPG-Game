@@ -13,6 +13,8 @@ Gehört zu [AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md](../AVERETH_UI01_DESI
 | `tools/ui01_screens.mjs` | Screenshot-Treiber im isolierten ST (`--engine --scenarios --out --layout a\|b --bg`) |
 | `tools/make_bg.py` | erzeugt prozedurale Testhintergründe (keine privaten Bilder) |
 | `tools/probe_travel.mjs` | gibt die Zielmenge von Wege & Ziele je Zustand aus |
+| `tools/probe_ui1_binding.mjs` | UI-R1: Planner-Bindung einer typisierten GO in `hud_free` (Prototyp-Engine) |
+| `tools/probe_ui1_inside.mjs` | UI-R3: Reiseziele tief im Dungeon (User20 M48), archiviert und mit synthetischem Reiseziel |
 | `tools/make_test_fixture.py` | packt die Spielstände zur Testfixture `tests/ui01/scenarios.json.gz` |
 
 Die Szenen s01 bis s15:

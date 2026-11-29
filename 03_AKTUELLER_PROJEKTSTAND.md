@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-01 als lokaler Prototyp mit Entscheidungsvorlage veröffentlicht, nicht freigegeben.**
+**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-1 entschieden und abnahmeplanreif, Implementierung nicht freigegeben.**
 
 **Übergabestand für einen neuen GPT-Chat** (der vorherige Chat ist an der Maximallänge):
 - Der Produktbranch steht unverändert auf .270 und bleibt während User20 so.
@@ -10,12 +10,19 @@
   - Der [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md) bestätigt R3 mit drei allgemeinen Ursachen: widersprüchliche Narrator-Anweisungen beim Halt, Reisezeit über den Halt hinaus gebucht, eine per ID benannte Falle eines anderen Orts kopiert. Eine lokale Probekorrektur für die letzten beiden lässt die Testsuite vollständig bestehen.
   - Offene Designfrage: Soll der Weg auch bei einer vermiedenen Falle anhalten?
   - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) gehört in UI-01. R2 (Rast und PULSE) ist kein Defekt.
+- **UI-1 entschieden** ([Entscheidung und Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md)):
+  - nur Layout A; erstes Produktpaket UI-1 (Wege & Ziele) plus User20 R1;
+  - `#go` auf alle zulässigen IDs;
+  - Zugkarte nur bei Änderungen;
+  - Hintergründe mit manuellem Vorrang.
+  - Die sechs GPT-Diffbefunde UI-R1 bis UI-R6 sind von Claude bestätigt. UI-R3 ist bestätigt, aber ohne Teleport: die GO von innen läuft über die bekannten Räume. Für jeden Befund gibt es eine Lösung im bestehenden Pfad.
+  - Die Implementierung braucht eine gesonderte Freigabe.
 - [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) (Claude):
   - Inhalt: Designsystem, Layout A/B, typisierte Reiseauswahl „Wege & Ziele“, Zugkarte, Hintergrund je Ort.
   - Beleg: Screenshots aus isoliertem ST, Prototyp-Diff gegen .270.
   - ST 1.19.1 ist mit unverändertem .270 geprüft (UI-0).
   - Empfehlung: Layout A als Standard, zuerst UI-1 (Wege & Ziele).
-  - Die offenen Designentscheidungen stehen in §14. Sie werden gemeinsam von Nutzer, GPT und Claude getroffen. Ein unabhängiger GPT-Gegenreview steht aus.
+  - Die Designentscheidungen sind getroffen (§14), der GPT-Gegenreview ist abgeschlossen.
 - Grundlage ist die [ST-UI/HUD-Analyse](recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) mit GPT-Gegenreview §7 und Paketplan §8.
 
 .270 setzt die begrenzte Szenenautorität G2/G3 um und schließt die Architekturuntersuchung „Engine bucht zuerst“ ab:
@@ -55,7 +62,9 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
    Kein Patch während des laufenden Tests ohne Freigabe.
 2. User20 fortsetzen, ohne M50 zu editieren: von s2 über bekannte Abschnitte zum Eingang, dann zur Guild hall, dort den Auftrag abgeben.
-3. Für UI-01 kommt zuerst der unabhängige GPT-Gegenreview des [Berichts](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md), dann die gemeinsame Designentscheidung (§14). Ein erster Produktpatch wäre UI-1, ein späteres eigenes Paket UI-D. Beide brauchen eine gesonderte Freigabe.
+3. UI-1 nach dem [Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) umsetzen, sobald freigegeben.
+   - Vorher offen: kombinierter Rückweg aus dem Dungeon vor oder nach dem R3-Paket, Beschriftung von Stealth.
+   - Folgepakete: UI-D, UI-H, UI-2, UI-4 (jeweils eigene Freigabe).
    - User20 R1 und R3 gehören in die Reisefallmatrix.
    - Vor einer Umsetzung fehlen noch Gegenproben: hud_free, Torgebühr, Party warten/folgen, Stealth, Rückweg und ein Revisions-Smoke mit Prototyp.
 4. Offen bleibt die Wirkung von .270 im echten Modell:

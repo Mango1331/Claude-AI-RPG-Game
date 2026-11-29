@@ -4,6 +4,8 @@ Produktbasis: .270 ([5ae062b9](https://github.com/Mango1331/Claude-AI-RPG-Game/c
 
 Grundlage: [ST-UI/HUD-Analyse mit GPT-Gegenreview §7/§8](ST_UI_HUD_REISEN_ANALYSE_20261129.md), Design-Kanon, `docs/HUD_STYLE.md`.
 
+**Stand 29.11.2026:** Die Designentscheidungen sind getroffen (§14). Layout B entfällt. Maßgeblich für das erste Paket ist [UI-1 – Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md).
+
 **Rahmen der Arbeit:**
 - Gearbeitet wurde in einer lokalen, isolierten Kopie von .270. Es gab keinen Remote-Branch, keine neue Version und keine Produktänderung.
 - Das persönliche ST-Profil wurde nicht berührt, es gab keine Modellaufrufe.
@@ -347,15 +349,17 @@ Die Pinnung wurde dafür nur in einer temporären Kopie umgestellt. Die übrigen
 5. UI-3: Aufträge, Inventar, Anwesende in kleinen Schritten.
 6. Später: Layout B als Option, Dungeon-Karte, Charaktererstellung als Karten.
 
-## 14. Offene Nutzerentscheidungen
+## 14. Entscheidungen (getroffen am 29.11.2026)
 
-1. Layout A als Standard? B als Option auf breiten Bildschirmen?
-2. Farbwelt und Typografie wie gezeigt (Bronze/Gold auf warmem Dunkel, Serifen nur für Titel)?
-3. Sollen Rasten, Party-Buttons und „Annehmen“ künftig auch erst einen Entwurf erzeugen, oder bleiben sie Sofortaktionen?
-4. `#go` für alle angebotenen Ziele freigeben?
-5. Zugkarte: immer sichtbar oder nur bei Änderungen? Wie viele Antworten zurück?
-6. Hintergrund: Vorrang manueller Bilder, Nachtfassungen, Funktions-Tags (Taverne/Laden) als spätere Engine-Erweiterung?
-7. Welche HUDs zuerst modernisiert werden, und was in den ersten Produktpatch kommt.
+Der Nutzer hat entschieden, GPT stimmt zu. Gegenreview der GPT-Diffbefunde und Abnahmeplan: [UI-1 – Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md).
+
+1. Nur Layout A. Layout B entfällt aus der aktiven Planung, die Bilder bleiben als Archiv.
+2. Bronze-/Gold-Farbwelt und Designsystem wie gezeigt.
+3. Sofortaktion oder Entwurf nach Art der Handlung, keine pauschalen zusätzlichen Bestätigungen.
+4. `#go` für alle zulässigen bekannten Ziel-IDs.
+5. Zugkarte nur bei tatsächlichen Änderungen oder wichtigen Hinweisen.
+6. Automatische Hintergrundbilder mit manuellem Vorrang.
+7. Erstes Produktpaket: UI-1 (Wege & Ziele) mit den dafür nötigen Designbausteinen und User20 R1 („Kampf beginnen“). Tab-Hub, Statusleiste und vollständiges Restyle sind eigene Folgepakete.
 
 ## 15. Prototyp-Diff und Anleitung
 

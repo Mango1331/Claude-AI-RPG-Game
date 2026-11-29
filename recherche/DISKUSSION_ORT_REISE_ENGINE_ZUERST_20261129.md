@@ -153,6 +153,18 @@ Schritt 1 ist ausgeführt: [Planner und räumliche Autorität – Auswertung und
 
 - **Planner:** 92,9 % richtig im aktuellen Band, falsch positiv 1 von 82.
 - **Nachträgliche Ankunftsverluste:** seit .241 null.
-- **Szenenzuordnung:** größter Restfehler; 8 der 14 Ablehnungen sind vorab bestimmbar.
+- **Szenenzuordnung:** größter Restfehler; 6 der 14 Ablehnungen sind durch die Engine bestimmbar (nach der AP1-Präzisierung, zuerst hieß es 8).
 
 Empfehlung: kein Prototyp für B; vorerst kein vollständiger C-Prototyp und keine Kanonänderung. Stattdessen begrenzte Grundlagenarbeit G1–G3 mit festen Abbruchkriterien. Die Entscheidung treffen Nutzer, GPT und Claude gemeinsam.
+
+## Abschluss: G2/G3 (29.11.2026)
+
+Fachentscheidung des Nutzers: Architektur A bleibt; keine Vorabbuchung, keine Kanonänderung; G1 zurückgestellt.
+
+Die [G2/G3-Entscheidungsvorlage](AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) zeigt:
+- Halteidentität bei offenem PULSE und Szenenzuordnung vor dem `arrive` sind als kleiner Patch ohne Sonderregeln machbar (+38/−8 Zeilen).
+- 6 von 6 bestimmbaren Zielpersonen werden übernommen; die zwei Wächterfälle bleiben zu Recht verworfen.
+- Keine unbegründete Regression.
+
+Empfehlung: Umsetzung als .270 nach Nutzerfreigabe; danach endet die Architekturuntersuchung.
+

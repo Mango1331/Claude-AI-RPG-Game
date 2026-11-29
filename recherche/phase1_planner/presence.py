@@ -7,7 +7,7 @@ seen = set(); stats = collections.defaultdict(collections.Counter)
 def band(b):
     try: v = int(str(b).rsplit('.', 1)[-1])
     except Exception: return None
-    return '.205-.211' if v <= 211 else '.213-.235' if v <= 235 else '.241-.251' if v <= 251 else '.261-.269'
+    return '.205-.211' if v <= 211 else '.213-.235' if v <= 235 else '.241-.251' if v <= 251 else '.261-.268'
 for run, src, data in chats(sys.argv[1]):
     try: msgs = [json.loads(l) for l in data.decode('utf-8').splitlines() if l.strip()]
     except Exception: continue

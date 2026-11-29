@@ -1,4 +1,4 @@
-"""Phase 1: the replies of .261-.269 whose new people/things were refused for scene reasons, with the player's input,
+"""Phase 1: the replies of .261-.268 whose new people/things were refused for scene reasons, with the player's input,
 the planner movement and the arrival result of the same reply (dedup by reply text)."""
 import json, sys, os, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

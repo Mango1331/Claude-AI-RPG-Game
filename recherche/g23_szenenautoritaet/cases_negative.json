@@ -1,0 +1,10 @@
+[
+ {"id": "N1 Z2, Personen nur entfernt gesichtet (present:false, ohne aware/position)", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"person": {"present": false}, "drop": ["aware", "position"]}},
+ {"id": "N2 Z2, nur Geruecht: Personen entfernt, Ortsangabe nur in Fakten", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": null, "drop": ["person.new", "aware", "position"]}},
+ {"id": "N3 Z2, Personen in der Gildenhalle der Stadt", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": "loc.alderwatch.guild_hall", "person": {"at": "loc.alderwatch.guild_hall"}}},
+ {"id": "N4 Z2, Personen am Dungeontor", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": "loc.old_crown_catacombs", "person": {"at": "loc.old_crown_catacombs"}}},
+ {"id": "N5 Z2, Personen in einem Dungeonraum", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": "loc.old_crown_catacombs.l1_s1", "person": {"at": "loc.old_crown_catacombs.l1_s1"}}},
+ {"id": "N6 Z2, unbekannte Orts-ID", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": "loc.unheard_of_dip", "person": {"at": "loc.unheard_of_dip"}}},
+ {"id": "N7 Z2, neuer Ort ohne Reichsbezug (Elternort Alderwatch)", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": null, "person": {"at": {"new": {"name": "Cooper's Yard", "kind": "site", "parent": "loc.alderwatch"}}}}},
+ {"id": "N8 Z2, Personen am Ausgangsort (Schrein)", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "patch": {"scene": "here", "person": {"at": "here"}}}
+]

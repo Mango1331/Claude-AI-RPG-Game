@@ -33,7 +33,7 @@ lab(C[56], 'false_go', 'planner', 'entered the first section although he stops o
 lab(N[66], 'missing_go', 'planner'); lab(N[70], 'missing_go', 'planner')
 def band(b):
     v = int(str(b).rsplit('.', 1)[-1]) if b else 0
-    return '.205-.211' if v <= 211 else '.213-.235' if v <= 235 else '.241-.251' if v <= 251 else '.261-.269'
+    return '.205-.211' if v <= 211 else '.213-.235' if v <= 235 else '.241-.251' if v <= 251 else '.261-.268'
 for x in r:
     cls = L.get(id(x))
     if cls: x['cls'], x['cause'], x['note'] = cls
@@ -47,7 +47,7 @@ def table(rows, title):
     print(f"\n### {title}")
     print('| Band | Planner-Züge | Bewegungsabsicht | Planner korrekt | fehlender GO | Zugang/Eintritt | falsche Identität | lokal statt Wechsel | Wechsel statt lokal | falsch positiv | nach Engine/Extraktion nicht angekommen | Narrator |')
     print('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
-    for b in ['.205-.211', '.213-.235', '.241-.251', '.261-.269', 'alle']:
+    for b in ['.205-.211', '.213-.235', '.241-.251', '.261-.268', 'alle']:
         rs = [x for x in rows if b == 'alle' or x['band'] == b]
         intent = [x for x in rs if x['cls'] in MOVE_INTENT]
         cnt = collections.Counter(x['cls'] for x in rs)

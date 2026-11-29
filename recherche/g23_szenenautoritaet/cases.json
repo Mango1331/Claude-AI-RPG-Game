@@ -1,0 +1,10 @@
+[
+ {"id": "Z1 Reisehalt mit neuem Ort im person.new (head west)", "archive": "openrouter-20261128-narrator-ab-265/AStory.tar.gz", "member": "chat.jsonl", "index": 22, "target": 1},
+ {"id": "Z2 Reisehalt mit unbekannter Szenen-ID (ford road, vier Personen)", "archive": "openrouter-20261128-narrator-ab-265/BCase07.tar.gz", "member": "chat.jsonl", "index": 24, "target": 4},
+ {"id": "Z3 Person am Ziel vor dem arrive gemeldet (Gildenschreiber)", "archive": "openrouter-20261128-user18-ab-268/BStory.tar.gz", "member": "chat-10.jsonl", "index": 42, "target": 1},
+ {"id": "Z4 lokale Annaeherung, Narration verlaesst den Dungeon (Waechter)", "archive": "openrouter-20261128-narrator-ab-265/BRepeat04.tar.gz", "member": "chat.jsonl", "index": 28, "target": 2},
+ {"id": "K1 Kontrolle: gleicher Zug wie Z1 mit arrive {new}", "archive": "openrouter-20261128-narrator-ab-265/ARepeat01.tar.gz", "member": "chat.jsonl", "index": 22, "target": 0},
+ {"id": "K2 Kontrolle: gleicher Zug wie Z2 mit arrive {new}", "archive": "openrouter-20261128-narrator-ab-265/ACase07.tar.gz", "member": "chat.jsonl", "index": 24, "target": 0},
+ {"id": "K3 Kontrolle: fehlender GO, Hargun (keine Bewegung erlaubt)", "archive": "openrouter-20261128-narrator-ab-265/ACase03.tar.gz", "member": "chat.jsonl", "index": 112, "target": 0},
+ {"id": "K4 Kontrolle: fehlender GO, Hargun (B)", "archive": "openrouter-20261128-narrator-ab-265/BCase03.tar.gz", "member": "chat.jsonl", "index": 112, "target": 0}
+]

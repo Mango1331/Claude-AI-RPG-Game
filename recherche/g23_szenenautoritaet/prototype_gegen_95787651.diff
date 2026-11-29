@@ -1,0 +1,104 @@
+diff --git a/avereth-engine/src/v4/extract.js b/avereth-engine/src/v4/extract.js
+index d614a035..1bdd0b60 100644
+--- a/avereth-engine/src/v4/extract.js
++++ b/avereth-engine/src/v4/extract.js
+@@ -439,8 +439,10 @@ export function sceneSteps(deltas, start, state, content, explicit) {
+         let first = i;
+         while (first > 0) {
+             const d = steps[first - 1].d;
+-            if (!arrivalObservations.has(d.type) || d.present === false || d.scene == null || d.scene === 'here'
+-                || placeKey(state, d.scene, content) !== at) break;
++            // G3 prototype: a new person's place is its at (as the World reads it, sceneOf), else its scene
++            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
++            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
++                || placeKey(state, told, content) !== at) break;
+             first--;
+         }
+         if (first < i) {
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index e0a5b824..095c16ff 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -3,7 +3,7 @@ import { recordWork, vestQuest } from '../party_rewards.js';
+ import { following, partyDecision, bindPartyEquipment } from '../party.js';
+ import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
+ import { encounterHumanLevel } from '../npcgen.js';
+-import { floorRefusal, namedLevel, goesFrom, otherEnd } from './dungeon.js';
++import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
+ import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
+ import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
+ import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
+@@ -427,7 +427,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     let refusedScene = false;
+     let sceneUnreached = null; // K6a: the first refused step of a scene not reached (its place then)
+     let localDetail = null;
++    let stopAlias = null; // G2 prototype: the reply's reference of the engine's materialized road stop
+     const sceneMatches = ref => ref === 'here' || gateAlias(state, ref) === s.scene.at
++        || (stopAlias && stopAlias.id === s.scene.at && JSON.stringify(ref) === stopAlias.key)
+         || (localDetail?.at === s.scene.at && samePlace(s,ref,localDetail.ref,content))
+         || samePlace(s, ref, s.scene.at, content);
+     const readied = []; // the contracts this reply made READY (their open deliveries are told after the deltas)
+@@ -1141,7 +1143,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway ? realmOf(s, startAt) : null;
+     let roadStop = !!stopRoad && stopRoad !== startAt && s.places[stopRoad]?.kind === 'realm' && !auth.gos.some((g) => g.to === stopRoad);
+     const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
+-    const bookRoadStop = () => {
++    // G2 prototype: the stop the engine reserved for an open travel PULSE window (.181) is the place the first local
++    // step of the reply off the start names for it, when that place is out on the land of the road: a known place the
++    // movement proof (.190 allowedArrival) lets this step end at short of its target, or a new site or wild place in
++    // that realm. Created only then; anything else (no place named, a place in a town, a room, the target itself, an
++    // unknown id) keeps .181's stop on the realm road. The reply's later steps told at that reference are at that stop.
++    const stopPlaceFor = (ref, destination) => {
++        if (!cPath || ref == null || ref === 'here') return stopRoad;
++        const dest = destination.to || null;
++        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === stopRoad;
++        let id = null;
++        if (typeof ref === 'string') {
++            id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
++        } else if (ref?.new && typeof ref.new === 'object' && ['site', 'wilderness'].includes(ref.new.kind)
++            && (ref.new.parent == null ? stopRoad : placeIdentity(s, ref.new.parent, content)) === stopRoad) {
++            const n = { ...ref.new, parent: stopRoad };
++            const known = placeIdentity(s, { new: n }, content);
++            if (known) id = open(known) ? known : null;
++            else { const p = place({ new: n }); id = !p.error && open(p.id) ? p.id : null; }
++        }
++        if (!id) return stopRoad;
++        stopAlias = { key: JSON.stringify(ref), id };
++        return id;
++    };
++    const bookRoadStop = (ref = null) => {
+         roadStop = false;
+         if (s.encounter || s.scene.at !== startAt) return;
+         const previousStep = step;
+@@ -1150,8 +1175,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
+         const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
+         perceiveAll(s, emit, seeing());
+-        arrive(stopRoad, party);
+-        transit = stopRoad;
++        const stopAt = stopPlaceFor(ref, destination);
++        arrive(stopAt, party);
++        transit = stopAt;
+         emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
+         step = previousStep;
+     };
+@@ -1178,7 +1204,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         rejectThrough(d.seq);
+         if (!allowed.has(d)) continue;
+         const nextScene = d.scene ?? answer.scene;
+-        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop();
++        // G2 prototype: only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
++        // sighting told with another place names none)
++        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
+             const next = implicitArrivals[0];
+             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
+@@ -1496,7 +1524,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     if (known && s.entities[known]) { refs.set(normText(d.ref), known); break; }
+                     let where = null;
+                     if (d.at) {
+-                        const p = place(d.at);
++                        const p = stopAlias && JSON.stringify(d.at) === stopAlias.key ? { id: stopAlias.id } : place(d.at);
+                         if (!p.error) where = p.id;
+                     }
+                     // .190 place book: the known person of that place by a shorter name stays who he is

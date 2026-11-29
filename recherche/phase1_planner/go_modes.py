@@ -21,7 +21,7 @@ for k, x in idx.items():
     for g in x['gos']:
         if g.get('to') is None and not g.get('newName') and g.get('mode') != 'continue': continue
         arrived = bool(x['moved']) and (g.get('to') in x['moved'] or g.get('to') is None)
-        key = (x['band'] if x['band'] == '.261-.269' else 'vor .261', g.get('mode') or '?', pulse.get(k, 'none'))
+        key = (x['band'] if x['band'] == '.261-.268' else 'vor .261', g.get('mode') or '?', pulse.get(k, 'none'))
         tab[key]['GO'] += 1; tab[key]['Ziel' if arrived else ('Zwischenhalt' if x['moved'] else 'kein Wechsel')] += 1
 print('| Band | Schrittart | PULSE | GO-Schritte | Ziel erreicht | Zwischenhalt | kein Wechsel |')
 print('|---|---|---|---:|---:|---:|---:|')
@@ -29,7 +29,7 @@ for key in sorted(tab):
     c = tab[key]; print(f"| {key[0]} | {key[1]} | {key[2]} | {c['GO']} | {c['Ziel']} | {c['Zwischenhalt']} | {c['kein Wechsel']} |")
 if len(sys.argv) > 3:
     for k, x in idx.items():
-        if x['band'] != '.261-.269' or pulse.get(k) == 'open': continue
+        if x['band'] != '.261-.268' or pulse.get(k) == 'open': continue
         for g in x['gos']:
             if g.get('to') is None and not g.get('newName') and g.get('mode') != 'continue': continue
             if not (bool(x['moved']) and (g.get('to') in x['moved'] or g.get('to') is None)):

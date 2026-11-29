@@ -49,7 +49,7 @@ import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
-import { featureNamed, featureEvent, applySpring } from './features.js';
+import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
 import { freeObjectId, itemTraits, useOf, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
 import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
@@ -1355,6 +1355,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
                 if (at.error) { unmake(); reject(d, 'place', at.error); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
+                // R3b (UI-1, User20): the minutes the reply gave the way beyond the engine's stop are not the walk to the
+                // stop; the minutes before it and the turn's minimum travel time stay as they were (no time per room)
+                if (at.cut) for (const x of pendingRoadTime.filter((y) => y.end === d.seq)) {
+                    reject(x.delta, 'past_stop', `${x.minutes} min told for the way beyond ${placeName(s, at.id)}, where the walk stopped`);
+                    pendingRoadTime = pendingRoadTime.filter((y) => y !== x);
+                }
                 if (continuation?.delta === d && at.id !== s.scene.at) {
                     const restricted = id => trueDungeonOf(s, id) || lineage(s, id).some(p => s.places[p]?.population);
                     const chosenTarget = continuation.choice.to;
@@ -1865,8 +1871,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // one (no copy). What it takes, how hard and whether it hurts is fixed when the story establishes it; what
                 // Alaric achieves on it (got past, made harmless, found) is the engine's; the world itself may destroy it
                 const here = s.scene.at;
-                const known = (typeof d.feature === 'string' && s.features?.[d.feature]?.at === here ? s.features[d.feature] : null)
-                    || featureNamed(s, here, d.feature) || featureNamed(s, here, d.name);
+                // R3c (UI-1, User20 feat.2): an existing feature named by its id is that one; one of another place is
+                // never copied here
+                const byId = typeof d.feature === 'string' ? s.features?.[d.feature] || null : null;
+                const local = !!byId && featuresAt(s, here, { hidden: true }).some((f) => f.id === byId.id); // its room or a way of it
+                if (byId && !local) { reject(d, 'elsewhere', `${byId.id} is a feature of ${placeName(s, byId.at)}, not of ${placeName(s, here)}; not copied`); break; }
+                const known = byId || featureNamed(s, here, d.feature) || featureNamed(s, here, d.name);
                 if (known) {
                     if (d.status === 'destroyed' && known.status !== 'destroyed') { emit(featureEvent({ ...known, status: 'destroyed', history: [...(known.history || []), { turn: s.turn, minute: s.clock.minute, what: 'destroyed (the story)' }] })); break; }
                     const fixed = ['kind', 'trigger', 'stat', 'difficulty', 'harm'].filter((k) => d[k] != null && d[k] !== known[k]);
@@ -1874,6 +1884,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (fixed.length) reject(d, 'engine_owned', `${known.id}: ${fixed.join(', ')} of a known feature stay as established (found, passed and made harmless only by the engine)`);
                     break;
                 }
+                // R3c: a trap of this turn's way by its name (the room it stopped him in or one he passed) is that trap;
+                // a new one of the same name in a room of no trap of this turn may still be told (two rooms, two plates)
+                const trapRooms = [...new Set(conditionals.filter((k) => k.kind === 'spring' && k.at && k.at !== here).map((k) => k.at))];
+                const there = trapRooms.map((r) => featureNamed(s, r, d.feature) || featureNamed(s, r, d.name)).find(Boolean);
+                if (there) { reject(d, 'elsewhere', `${there.id} is a feature of ${placeName(s, there.at)}, not of ${placeName(s, here)}; not copied`); break; }
                 if (!kindOk(d)) { reject(d, 'world_rule', 'a feature needs a name and a kind'); break; }
                 const id = `feat.${Object.keys(s.features || {}).length + 1}`;
                 const harm = d.harm || (d.kind === 'hazard' ? 'hp' : null);
@@ -2886,7 +2901,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function viaStop(at) {
         const stop = (auth.gos || []).map((g) => g.stop).find(Boolean);
         if (at.error || !stop || at.id === stop || s.scene.at === stop) return at;
-        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop } : at;
+        // cut: the place the report named beyond the stop (R3b: its told minutes are refused)
+        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop, cut: at.id } : at;
     }
 
     function wayRefused(to, d, { forced = false } = {}) {
@@ -3333,8 +3349,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             else if (explicitTravel && dec.destination && dec.turn === s.turn) continue;
             else emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
         }
-        // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js)
-        for (const k of conditionals.filter((x) => !x.done && x.kind === 'spring' && x.at === id)) {
+        // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js).
+        // D9 (UI-1, GPR1): a trap he avoided on the way springs once a confirmed arrival lies on or beyond its room on
+        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone
+        const passedOn = (k) => {
+            if (!k.passed || !Array.isArray(k.path) || !Number.isInteger(k.index)) return false;
+            const a = k.path.indexOf(from), b = k.path.indexOf(id);
+            return a >= 0 && b >= 0 && a < k.index && b >= k.index;
+        };
+        for (const k of conditionals.filter((x) => !x.done && x.kind === 'spring' && (x.at === id || passedOn(x)))) {
             k.done = true;
             grant('conditional');
             applySpring(s, content, emit, k);

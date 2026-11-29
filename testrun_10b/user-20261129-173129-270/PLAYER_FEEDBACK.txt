@@ -1,0 +1,5 @@
+das attack HUD ist als "Weiter Aktionen/Ziele" benannt. wirkt irreführend. sollte aber mit dem großen UI umbau bereinigt werden.
+
+Kann es sein das PULSE bei Rast nicht unterbricht sondern am ende der rast einfach macht?
+
+unser lieblingsfehler mit reise wieder am ende. das sollte hoffentlich so viel besser werden mit Buttons für reisen.

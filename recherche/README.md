@@ -4,7 +4,7 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| Craft (craftrpgs.com) – Plattformvergleich, was wir abschauen können | [Recherche 29.11.2026](CRAFT_RPG_RECHERCHE_20261129.md) |
+| SillyTavern-UI und HUD: Reisen, Bedienflächen, Entlastung von Planner/Narrator/Extractor | [Analyse und Entwurf 29.11.2026](ST_UI_HUD_REISEN_ANALYSE_20261129.md) |
 | .270 G2/G3 begrenzte Szenenautorität | [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](abnahme_270/diff_269_270.diff) |
 | G2/G3: begrenzte Szenenautorität (Abschluss der Architekturuntersuchung) | [Machbarkeit und Entscheidungsvorlage](AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Skripte und Prototyp-Diff](g23_szenenautoritaet/README.md) |
 | Phase 1: Planner und räumliche Autorität (Offline-Messung zu „Engine bucht zuerst“) | [Auswertung und Entscheidungsvorlage](AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [Skripte](phase1_planner/README.md) |

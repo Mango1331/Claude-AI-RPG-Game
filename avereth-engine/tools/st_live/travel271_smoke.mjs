@@ -71,7 +71,7 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
             await page.locator('[data-avereth-travel="go:loc.alderwatch.guild_hall:"]').click();
             await page.waitForSelector('#avereth-action-chip:not([hidden])');
         });
-        const chosen = await page.evaluate(() => ({ chip: document.querySelector('#avereth-action-chip span')?.textContent || '',
+        const chosen = await page.evaluate(() => ({ chip: document.querySelector('#avereth-action-chip > span[role="status"]')?.textContent || '',
             stealth: document.querySelector('#avereth-travel-stealth')?.hidden === false ? document.querySelector('#avereth-travel-stealth span').textContent : null,
             pressed: document.querySelector('[data-avereth-travel="go:loc.alderwatch.guild_hall:"]')?.getAttribute('aria-pressed'),
             mode: document.querySelector('#avereth-action-mode')?.value }));

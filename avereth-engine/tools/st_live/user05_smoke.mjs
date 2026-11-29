@@ -94,7 +94,7 @@ export async function user05Smoke({page,idle,calls,onReload,out,saveFailure,worl
   checks.targetAloneNoAction=await page.locator('#avereth-action-chip').isHidden();
   await choose();
   const swap=page.getByRole('button',{name:'Reihenfolge umkehren'}), minor=page.locator('#avereth-minor');
-  const preview=()=>page.locator('#avereth-action-chip span').innerText(), initialCalls=calls.length;
+  const preview=()=>page.locator('#avereth-action-chip > span[role="status"]').innerText(), initialCalls=calls.length;
   checks.soloNeedsNoOrder=await swap.isHidden() && await minor.inputValue()==='';
   await minor.selectOption('sidestep');await swap.press('Enter');
   checks.minorBeforeMajor=(await preview()).startsWith('Ausweichen') && (await preview()).includes('Flame Lance');

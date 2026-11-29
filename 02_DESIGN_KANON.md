@@ -156,6 +156,8 @@ Dungeons sind gemeinsame persistente Weltorte, keine privaten MMO-Instanzen. Gat
 
 Andere Abenteurer können dieselben Gegner/Ressourcen nutzen; fremde Siege geben keinen PC-Credit. Clear folgt vorher festgelegten Bedingungen, nicht zwingend der Tötung aller Lebewesen. Gefahren dürfen tödlich sein, müssen nachvollziehbar werden. Sichere bekannte Rückwege dürfen kompakt erzählt werden, keine universellen Teleports. Gewöhnliche Höhlen sind nicht automatisch System-Dungeons. [Fachgrundlagen](patch_plans_10b/PATCH_RUN12_DUNGEON_GUILD_WORLD.md).
 
+**[GEPLANT · am 29.11.2026 beschlossen, noch nicht umgesetzt] Fallen auf einem bekannten Weg (UI-Entscheidung D9).** Weicht Alaric auf einem autorisierten Weg einer verborgenen Falle erfolgreich aus, geht die Reise weiter, sofern keine neue Spielerentscheidung nötig ist. Weitere Gefahren auf dem Weg bleiben wirksam; eine Falle, die ihn trifft, hält ihn wie bisher an. Bis zur Umsetzung im freigegebenen Produktpaket gilt unverändert die Regel aus Patch 7: Ein Weg durch mehrere Räume endet an der ersten verborgenen Falle. [Fachplan der Etappe 1 §4.4](recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md#44-d9-fallen-auf-dem-weg)
+
 **[VERBINDLICH seit .190] Living Dungeons als Abschnittsfolge (D1 = B5)** ([Patchnote .190](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/9635f722e8fb843ae65a7b271cfd3b73241e98b3/avereth-engine/docs/BUILD_190_LOCATION.md)):
 - **Abschnitte:** Jede Ebene ist eine feste, endliche, lineare Folge von Abschnitten der Engine, so viele wie ihre Begegnungen und deren ruhige Teile. Die Länge variiert je Dungeon und Ebene. Ein Abschnitt entsteht mit der bestätigten Ankunft, wird von der Erzählung einmal benannt und bleibt derselbe Ort bei jedem Besuch.
 - **Begegnungen:** Sie liegen in jedem Zyklus im selben Abschnitt.
@@ -193,6 +195,8 @@ Skill-/Evolutionbedingungen stehen zusammen in §5. **F→E bei Level 15:** Powe
 ## 9. UI und technische Komfortprinzipien
 
 Lesbare System-/Combat-Karten statt Narratortracker; vorhandenes CSS/QoL erhalten. Bodenfunde, Dungeonetage und Awareness aus bestehenden bekannten Engine-Fakten projizieren; kein Autoloot, neue Buchung oder Spoiler. Boardkarten schaffen keine neuen Quests/Etagen/Gegner. Seit .161 dürfen Quest- und Bodenfundkarten editierbare Spielersätze im normalen ST-Eingabefeld vorbereiten; kein automatisches Senden, keine Buchung oder Modellabfrage durch den Button. Annahme und TAKE bleiben im normalen Planner-/Enginepfad. Native Board-/Handels-, Rast- und bekannte Wege-Aktionen sowie .263-Skill-/Ziel-/Gefahren-/Ausrüstungsanzeigen sind vorhandener Besitzstand. Weitere Bedienwege und AoE-Geometrie erst bei konkretem Bedarf; [Ideenarchiv](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md).
+
+**[GEPLANT]** Der Ausbau der Bedienflächen folgt dem [UI-Masterplan](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) mit den Nutzerentscheidungen D1–D11 vom 29.11.2026 (nur Layout A, ein Designsystem, typisierte Reiseauswahl, `#go` für alle zulässigen bekannten Ziele, Zugkarte, Hintergründe je Ort). Jede Etappe braucht eine eigene Produktfreigabe; bis dahin gilt der oben genannte Besitzstand.
 
 ## 10. Explizit unerwünschte Auswüchse
 

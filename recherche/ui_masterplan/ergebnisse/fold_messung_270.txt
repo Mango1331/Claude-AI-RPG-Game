@@ -1,0 +1,70 @@
+archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 843 | records 791 | events active/stored 5641/5641 | inactive 0 | start 4.3.0-c.6.6.154 | supported | fold failures 0 | turn 371
+  full fold 20.47 ms (min 19.56, max 24.41) | gates only 2.15 | replica pass 21.23
+  12 prefix folds (after) 294.24 ms | 24 prefix folds (before+after) 552.4 ms | replies 808,842
+  one pass + 17 snapshots 106.32 ms | + 12 snapshots 82.42 | + all 370 reply snapshots structuredClone 972.77 / JSON 1111.05
+  state 649757 B (first/mid/last 8472,345364,649030) | structuredClone 3.99 ms | JSON clone 5.09 | stringify 3.39
+  +1 turn via state.fold(events, snapshot): {"median":6.23,"max":6.79,"clone_median":6.06,"apply_median":0.15,"apply_max":0.25,"events_median":14,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 93.38 ms | chat JSON 11021900 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":421,"folds_median":1,"folds_max":1,"fold_ms_median":19,"fold_ms_last12_median":35.5,"ms_per_fold_last12":35.5}
+  largest state keys: memories:171820 facts:134612 entities:69884 offers:69830 quests:41837 places:34959
+archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 713 | records 682 | events active/stored 4807/4807 | inactive 0 | start 4.3.0-c.6.6.153 | supported | fold failures 0 | turn 327
+  full fold 19.01 ms (min 18.91, max 22.34) | gates only 1.21 | replica pass 19.85
+  12 prefix folds (after) 263.39 ms | 24 prefix folds (before+after) 483.43 ms | replies 686,712
+  one pass + 14 snapshots 69.44 ms | + 12 snapshots 65.88 | + all 326 reply snapshots structuredClone 712.19 / JSON 1033.67
+  state 574057 B (first/mid/last 8459,292197,573597) | structuredClone 3.42 ms | JSON clone 4.06 | stringify 1.97
+  +1 turn via state.fold(events, snapshot): {"median":3.52,"max":5.66,"clone_median":3.45,"apply_median":0.1,"apply_max":0.17,"events_median":12,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 62.99 ms | chat JSON 9809893 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":356,"folds_median":1,"folds_max":1,"fold_ms_median":15,"fold_ms_last12_median":28,"ms_per_fold_last12":28}
+  largest state keys: memories:142141 facts:125529 entities:59656 offers:59018 quests:55679 places:31080
+archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 353 | records 330 | events active/stored 2573/2573 | inactive 0 | start 4.3.0-c.6.6.153 | supported | fold failures 0 | turn 155
+  full fold 10.01 ms (min 9.28, max 15.89) | gates only 0.94 | replica pass 13.49
+  12 prefix folds (after) 109.69 ms | 24 prefix folds (before+after) 227.64 ms | replies 324,352
+  one pass + 15 snapshots 60.52 ms | + 12 snapshots 30.94 | + all 154 reply snapshots structuredClone 214.01 / JSON 228.45
+  state 305111 B (first/mid/last 8472,165966,304891) | structuredClone 1.93 ms | JSON clone 2.36 | stringify 1.12
+  +1 turn via state.fold(events, snapshot): {"median":3.32,"max":3.44,"clone_median":3.12,"apply_median":0.12,"apply_max":0.25,"events_median":17,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 31.86 ms | chat JSON 4551718 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":176,"folds_median":1,"folds_max":1,"fold_ms_median":8,"fold_ms_last12_median":17,"ms_per_fold_last12":17}
+  largest state keys: memories:69302 facts:54549 quests:36941 entities:35150 places:25175 offers:21734
+openrouter-20261128-narrator-ab-265/BCase03.tar.gz::chat.jsonl  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 113 | records 102 | events active/stored 978/978 | inactive 0 | start 4.3.0-c.6.6.218 | supported | fold failures 0 | turn 47
+  full fold 4.76 ms (min 4.4, max 5.47) | gates only 0.54 | replica pass 6.74
+  12 prefix folds (after) 58.68 ms | 24 prefix folds (before+after) 74.7 ms | replies 86,112
+  one pass + 15 snapshots 29.99 ms | + 12 snapshots 24.83 | + all 46 reply snapshots structuredClone 50.72 / JSON 41.26
+  state 130703 B (first/mid/last 8460,67386,130583) | structuredClone 0.9 ms | JSON clone 1.1 | stringify 0.43
+  +1 turn via state.fold(events, snapshot): {"median":0.91,"max":1.13,"clone_median":0.77,"apply_median":0.11,"apply_max":0.23,"events_median":38,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 12.42 ms | chat JSON 1688771 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":56,"folds_median":1,"folds_max":1,"fold_ms_median":2,"fold_ms_last12_median":3,"ms_per_fold_last12":3}
+  largest state keys: entities:24525 facts:21929 memories:17489 quests:13536 knowledge:12851 places:10845
+user-20261128-163231-265/originals_266/chat.jsonl.gz  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 93 | records 80 | events active/stored 746/746 | inactive 0 | start 4.3.0-c.6.6.265 | supported | fold failures 0 | turn 36
+  full fold 10.87 ms (min 8.55, max 11.27) | gates only 0.32 | replica pass 6.9
+  12 prefix folds (after) 49.33 ms | 24 prefix folds (before+after) 140.98 ms | replies 68,92
+  one pass + 14 snapshots 13.4 ms | + 12 snapshots 11.65 | + all 34 reply snapshots structuredClone 19.77 / JSON 26.75
+  state 104087 B (first/mid/last 8498,72380,104010) | structuredClone 0.7 ms | JSON clone 0.92 | stringify 0.39
+  +1 turn via state.fold(events, snapshot): {"median":0.65,"max":0.71,"clone_median":0.61,"apply_median":0.05,"apply_max":0.11,"events_median":19,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 9.6 ms | chat JSON 1639737 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":46,"folds_median":1,"folds_max":1,"fold_ms_median":2.5,"fold_ms_last12_median":3,"ms_per_fold_last12":3}
+  largest state keys: facts:16559 entities:16096 memories:15431 knowledge:9644 places:9413 quests:7439
+openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 89 | records 85 | events active/stored 895/895 | inactive 0 | start 4.3.0-c.6.6.215 | supported | fold failures 0 | turn 42
+  full fold 7.14 ms (min 5.76, max 11.19) | gates only 0.18 | replica pass 4.76
+  12 prefix folds (after) 41.03 ms | 24 prefix folds (before+after) 82.65 ms | replies 64,88
+  one pass + 14 snapshots 15.59 ms | + 12 snapshots 14.79 | + all 41 reply snapshots structuredClone 26.23 / JSON 43.1
+  state 117815 B (first/mid/last 8473,70920,117723) | structuredClone 1.44 ms | JSON clone 1.08 | stringify 0.44
+  +1 turn via state.fold(events, snapshot): {"median":0.86,"max":1.3,"clone_median":0.76,"apply_median":0.09,"apply_max":0.2,"events_median":16,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 11.29 ms | chat JSON 1929425 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":44,"folds_median":1,"folds_max":1,"fold_ms_median":3,"fold_ms_last12_median":4.5,"ms_per_fold_last12":4.5}
+  largest state keys: memories:18607 quests:14785 entities:14456 facts:14400 places:10355 objects:9482
+user-20261129-173129-270/originals/chat.jsonl  [v22.23.5, engine 4.3.0-c.6.6.270]
+  msgs 53 | records 48 | events active/stored 391/391 | inactive 0 | start 4.3.0-c.6.6.270 | supported | fold failures 0 | turn 23
+  full fold 2.63 ms (min 2.06, max 2.76) | gates only 0.17 | replica pass 1.99
+  12 prefix folds (after) 17 ms | 24 prefix folds (before+after) 34.75 ms | replies 24,52
+  one pass + 16 snapshots 8.91 ms | + 12 snapshots 6.75 | + all 22 reply snapshots structuredClone 10.56 / JSON 17.02
+  state 58202 B (first/mid/last 8524,44462,58121) | structuredClone 0.37 ms | JSON clone 0.57 | stringify 0.16
+  +1 turn via state.fold(events, snapshot): {"median":0.47,"max":0.57,"clone_median":0.41,"apply_median":0.07,"apply_max":0.1,"events_median":18,"all_equal":true,"not_equal":[]}
+  actionPrefix(chat) 5.84 ms | chat JSON 958085 chars | replica == foldChat: final true, boundaries true
+  recorded rec.perf: {"turns":26,"folds_median":1,"folds_max":1,"fold_ms_median":1,"fold_ms_last12_median":1,"ms_per_fold_last12":1}
+  largest state keys: places:8740 entities:7127 memories:6809 facts:6706 quests:6581 objects:4403

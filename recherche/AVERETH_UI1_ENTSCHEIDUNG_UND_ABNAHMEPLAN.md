@@ -7,6 +7,13 @@
 
 Dies ist eine reine Design-, Analyse- und Planungsabstimmung. Es gibt keine Produktänderung, keine Version, keine Kanonänderung, keinen Branch und keine Provideranfrage. Die Proben in §2 liefen offline gegen den lokalen Prototyp.
 
+> **Stand nach dem UI-Masterplan (29.11.2026).** Dieser Abnahmeplan bleibt die Grundlage von UI-1. Drei Punkte sind seither entschieden und im [Fachplan der Etappe 1](AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md) ausgearbeitet:
+> - **D8:** User20 R3 wird zusammen mit UI-1 in einem Produktbuild umgesetzt. Die Einstufung „bekannter Defekt, nicht Teil von UI-1“ in §3 und in den Fällen 13 und 14 ist damit überholt.
+> - **D9:** Nach erfolgreichem Ausweichen vor einer Falle geht die autorisierte Reise weiter (beschlossene spätere Kanonänderung).
+> - **D10 und D11:** Der kombinierte Rückweg aus dem Dungeon wird schon mit UI-1 angeboten; es gibt einen Stealth-Schalter mit Beschriftung nach Art des Schritts. Die offenen Fragen in §5 sind damit beantwortet.
+>
+> Die erweiterte Abnahmematrix (Fälle 30–46 und geänderte Erwartungen) steht im Fachplan §8. Gesamtüberblick: [UI-Masterplan](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md).
+
 ## 1. Getroffene Entscheidungen (Nutzer, GPT zugestimmt, Claude übernimmt)
 
 | # | Entscheidung | Folge für UI-1 |
@@ -174,7 +181,9 @@ Gleichheit heißt: `#go`, typisierte Auswahl und geplanter Freitext ergeben dies
 
 Für 13 und 14 nutzen Z-Proben die archivierten User20-Antworten bzw. synthetische Extraktionen. Natürliche Modellproben gibt es nur nach gesonderter Freigabe.
 
-## 5. Offene Fragen
+## 5. Offene Fragen (am 29.11.2026 entschieden: D8, D10, D11)
+
+Die folgenden Fragen sind der Stand vor der Entscheidung und bleiben als Beleg stehen. Ergebnis: Frage 1 → D10 (bereits mit UI-1, zusammen mit R3), Frage 2 → D11 (ein Schalter mit automatischem `scope`), Frage 3 → D8 (ein Build).
 
 1. **Kombinierter Rückweg aus dem Dungeon** („Hinaus und weiter nach X“ in einem Zug):
    - in UI-1 anbieten und den bekannten Defekt R3 bei Fallenhalt in Kauf nehmen;

@@ -342,6 +342,8 @@ Zuordnung in vorgeschlagener Reihenfolge: exakter Ort → passender übergeordne
 
 ## 8. Entscheidungsvorlage und Vorbereitung parallel zu User20
 
+> **Aktive Planung:** Paketzuschnitt, Reihenfolge und Abnahme aller UI-Pakete stehen seit dem 29.11.2026 im [UI-Masterplan](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) mit den Entscheidungen D1–D11. Die folgende Tabelle ist der Stand der Vorbereitung.
+>
 > **Folgearbeit UI-01:** Den Prototyp mit Designsystem, Layout A/B, Wege & Ziele, Zugkarte und Hintergrund, Screenshots im echten ST und die UI-0-Prüfung auf ST 1.19.1 enthält [AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md](AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md). Freigegeben ist damit nichts.
 
 **Verbindlicher Rahmen:** .270 bleibt während User20 unverändert; Architektur A, Ankunftsregel/Kanon §2, PULSE und G1 bleiben wie beschlossen. Buttons für Mechanik erwünscht, Freitext für freies Rollenspiel verfügbar, Hintergrundbilder erwünscht, keine Sprachausgabe. Keine Zusatzpflichtaufrufe. Dieser Dokumentationscommit gibt keinen Patch frei.

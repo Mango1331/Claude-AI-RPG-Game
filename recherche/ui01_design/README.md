@@ -2,6 +2,8 @@
 
 Gehört zu [AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md](../AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md). Dieser Ordner ist kein Produktstand, und die Produktbasis .270 (`5ae062b9`) bleibt unverändert.
 
+**Historischer Prototyp.** Er ist Gestaltungsvorlage und Beleg, nicht die Umsetzungsvorgabe. Maßgeblich ist der [UI-Masterplan](../AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md). Layout B (`screens/protoB/`) ist nach D1 aus der aktiven Planung entfallen und bleibt nur als Archiv. Der Prototyp-Code enthält die bestätigten Befunde UI-R1 bis UI-R6 noch; er wird nicht unverändert übernommen.
+
 | Pfad | Inhalt |
 |---|---|
 | `prototype_ui01_gegen_5ae062b9.diff` | lokaler Prototyp gegen .270: Designsystem, Tab-Hub (Layout A/B), Wege & Ziele mit typisiertem GO, Zugkarte, Hintergrund je Ort, Party-„null“-Fix, Tests |

@@ -1,29 +1,20 @@
 # Avereth Engine – aktueller Projektstand
 
-**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-1 entschieden und abnahmeplanreif, Implementierung nicht freigegeben.**
+**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-Masterplan liegt vor, D1–D11 sind beschlossen · GPT-Gegenreview des Plans und Nutzerentscheidung F1–F12 stehen aus · keine Implementierung freigegeben.**
 
-**Übergabestand für einen neuen GPT-Chat** (der vorherige Chat ist an der Maximallänge):
+**Übergabestand:**
 - Der Produktbranch steht unverändert auf .270 und bleibt während User20 so.
+- **[UI-Masterplan](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md)** (Claude, reine Planung): gemeinsame technische Grundlage, alle Pakete UI-0 bis UI-6 und UI-D/UI-H, zwölf Etappen E0–E11 mit Abnahme, fünf spielbare Meilensteine, Teststrategie.
+  - Ergänzend: [Fachplan der Etappe 1](recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md) (46-Fälle-Matrix), [Aktionskatalog UI-3](recherche/AVERETH_UI3_AKTIONSKATALOG.md), [Entscheidungsvorlage F1–F12](recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md).
+  - **Beschlossen (D1–D11):** nur Layout A; ein Bronze-/Gold-Designsystem; Sofortaktion oder Entwurf nach Art der Handlung; `#go` für alle zulässigen bekannten Ziele; Zugkarte nur bei Änderungen; Hintergründe mit manuellem Vorrang; erstes Produktpaket UI-1 mit User20 R1 **und R3 in einem Build**; kombinierter Rückweg aus dem Dungeon schon mit UI-1; ein Stealth-Schalter („Leise gehen“ lokal, „Leise ankommen“ über Land).
+  - **D9 ist eine beschlossene spätere Kanonänderung:** Nach erfolgreichem Ausweichen vor einer Falle geht die autorisierte Reise weiter. Im [Kanon §7](02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) als [GEPLANT] vermerkt; bis zur Umsetzung gilt Patch 7.
+  - Erste Etappe nach Freigabe: E0 (ST 1.19.1 vollständig abnehmen) und E1 (Wege & Ziele, „Kampf beginnen“, R3 mit D9).
+  - Spielmechanisch zu beachten: Der kombinierte Rückweg ist nach bestehender Regel ohne PULSE-Fenster (Frage F1); Verwaltungsaktionen ohne Erzählung und typisiertes Aufnehmen brauchen eine Entscheidung (Frage F2).
 - [User20](testrun_10b/user-20261129-173129-270/README.md):
-  - Originale sind auf main archiviert, der [GPT-Zwischenreview](testrun_10b/user-20261129-173129-270/REVIEW_01_270.md) liegt vor.
-  - Der Hauptbefund ist R3: Auf dem Rückweg aus dem Dungeon gibt es einen autorisierten Fallenhalt in l1_s2. Die Erzählung meldet trotzdem Gildenankunft und Auszahlung. Gebucht wurden 95 Minuten, darin auch die erzählte Überlandreise, und die Falle wurde doppelt angelegt (feat.2). Der Auftrag bleibt READY und unbezahlt.
-  - Der [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md) bestätigt R3 mit drei allgemeinen Ursachen: widersprüchliche Narrator-Anweisungen beim Halt, Reisezeit über den Halt hinaus gebucht, eine per ID benannte Falle eines anderen Orts kopiert. Eine lokale Probekorrektur für die letzten beiden lässt die Testsuite vollständig bestehen.
-  - Offene Designfrage: Soll der Weg auch bei einer vermiedenen Falle anhalten?
-  - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) gehört in UI-01. R2 (Rast und PULSE) ist kein Defekt.
-- **UI-1 entschieden** ([Entscheidung und Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md)):
-  - nur Layout A; erstes Produktpaket UI-1 (Wege & Ziele) plus User20 R1;
-  - `#go` auf alle zulässigen IDs;
-  - Zugkarte nur bei Änderungen;
-  - Hintergründe mit manuellem Vorrang.
-  - Die sechs GPT-Diffbefunde UI-R1 bis UI-R6 sind von Claude bestätigt. UI-R3 ist bestätigt, aber ohne Teleport: die GO von innen läuft über die bekannten Räume. Für jeden Befund gibt es eine Lösung im bestehenden Pfad.
-  - Die Implementierung braucht eine gesonderte Freigabe.
-- [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) (Claude):
-  - Inhalt: Designsystem, Layout A/B, typisierte Reiseauswahl „Wege & Ziele“, Zugkarte, Hintergrund je Ort.
-  - Beleg: Screenshots aus isoliertem ST, Prototyp-Diff gegen .270.
-  - ST 1.19.1 ist mit unverändertem .270 geprüft (UI-0).
-  - Empfehlung: Layout A als Standard, zuerst UI-1 (Wege & Ziele).
-  - Die Designentscheidungen sind getroffen (§14), der GPT-Gegenreview ist abgeschlossen.
-- Grundlage ist die [ST-UI/HUD-Analyse](recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) mit GPT-Gegenreview §7 und Paketplan §8.
+  - Originale sind auf main archiviert, der [GPT-Zwischenreview](testrun_10b/user-20261129-173129-270/REVIEW_01_270.md) und der [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md) liegen vor.
+  - Hauptbefund R3 (Rückweg mit Fallenhalt: erzählte Ankunft und Auszahlung trotz Halt, 95 gebuchte Minuten, kopierte Falle) hat drei allgemeine Ursachen. Seine Behebung ist Teil der Etappe 1.
+  - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) ist ebenfalls Teil der Etappe 1. R2 (Rast und PULSE) ist kein Defekt.
+- Grundlagen der UI-Planung: [UI-1-Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md), [ST-UI/HUD-Analyse](recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) mit GPT-Gegenreview §7. Der [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) mit Prototyp ist Gestaltungsvorlage und historischer Beleg; Layout B ist entfallen. ST 1.19.1 ist mit unverändertem .270 teilweise geprüft (Welt-Smoke 31/31, Revisions-Smoke 313/313).
 
 .270 setzt die begrenzte Szenenautorität G2/G3 um und schließt die Architekturuntersuchung „Engine bucht zuerst“ ab:
 - Der Halt eines offenen Reise-PULSE-Fensters wird der Ort, den die Antwort für ihn nennt. Das ist ein bekannter Ort am Weg oder ein neuer Ort im Reich; sonst bleibt es wie bisher die Straße des Reichs.
@@ -54,19 +45,11 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Über das R3-Paket entscheiden, auf Grundlage von GPT-Review und [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md):
-   - Minuten über den Halt hinaus nicht buchen;
-   - bekannte Fallen nicht kopieren;
-   - Anweisungen beim Halt widerspruchsfrei machen (braucht eine Narrationsprobe);
-   - Designfrage: Halt nur bei misslungener Falle?
-
-   Kein Patch während des laufenden Tests ohne Freigabe.
+1. Unabhängiger GPT-Gegenreview des [UI-Masterplans](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md). Danach entscheidet der Nutzer gesammelt über [F1–F12](recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md). Für die Etappe 1 ist keine weitere Entscheidung nötig; F1 empfiehlt den unveränderten Bestand.
 2. User20 fortsetzen, ohne M50 zu editieren: von s2 über bekannte Abschnitte zum Eingang, dann zur Guild hall, dort den Auftrag abgeben.
-3. UI-1 nach dem [Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) umsetzen, sobald freigegeben.
-   - Vorher offen: kombinierter Rückweg aus dem Dungeon vor oder nach dem R3-Paket, Beschriftung von Stealth.
-   - Folgepakete: UI-D, UI-H, UI-2, UI-4 (jeweils eigene Freigabe).
-   - User20 R1 und R3 gehören in die Reisefallmatrix.
-   - Vor einer Umsetzung fehlen noch Gegenproben: hud_free, Torgebühr, Party warten/folgen, Stealth, Rückweg und ein Revisions-Smoke mit Prototyp.
+3. Erst nach ausdrücklichem Implementierungsauftrag: E0 und E1 nach Masterplan §8 und Fachplan der Etappe 1. Kein Patch während des laufenden Tests ohne Freigabe.
+   - Die Anweisungsfassungen beim Halt (R3a) lassen sich offline nur am Prompt prüfen; eine Narrationsprobe mit echtem Modell braucht eine gesonderte Freigabe.
+   - Folgeetappen E2–E11 jeweils mit eigener Freigabe; persönliche Tests an den Meilensteinen M1–M5.
 4. Offen bleibt die Wirkung von .270 im echten Modell:
    - Reisehalte bei offenem PULSE;
    - Abstecher- und Korrekturzeilen;

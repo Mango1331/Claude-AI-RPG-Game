@@ -4,8 +4,9 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| UI-1: getroffene Designentscheidung, Gegenreview der GPT-Diffbefunde, Abnahmeplan | [Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) |
-| UI-01: Designsystem, Layout A/B, Wege & Ziele, Zugkarte, Hintergrund (Prototyp und Entscheidungsvorlage) | [Bericht](AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) · [Screenshots, Diff, Werkzeuge](ui01_design/README.md) |
+| **UI-Ausbau gesamt (aktive Planung):** Architektur, Pakete UI-0 bis UI-6, D1–D11, Etappen E0–E11, Teststrategie | [UI-Masterplan](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) · [Fachplan Etappe 1](AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md) · [Aktionskatalog UI-3](AVERETH_UI3_AKTIONSKATALOG.md) · [Entscheidungsvorlage F1–F12](AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [Werkzeuge und Messungen](ui_masterplan/README.md) |
+| UI-1: getroffene Designentscheidung, Gegenreview der GPT-Diffbefunde, Abnahmeplan (Grundlage der Etappe 1) | [Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) |
+| UI-01: Designsystem, Layout A/B, Wege & Ziele, Zugkarte, Hintergrund (historischer Prototyp und Gestaltungsvorlage; Layout B entfallen) | [Bericht](AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) · [Screenshots, Diff, Werkzeuge](ui01_design/README.md) |
 | SillyTavern-UI und HUD: Reisen, Bedienflächen, Entlastung von Planner/Narrator/Extractor | [Analyse und Entwurf 29.11.2026](ST_UI_HUD_REISEN_ANALYSE_20261129.md) |
 | .270 G2/G3 begrenzte Szenenautorität | [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](abnahme_270/diff_269_270.diff) |
 | G2/G3: begrenzte Szenenautorität (Abschluss der Architekturuntersuchung) | [Machbarkeit und Entscheidungsvorlage](AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Skripte und Prototyp-Diff](g23_szenenautoritaet/README.md) |

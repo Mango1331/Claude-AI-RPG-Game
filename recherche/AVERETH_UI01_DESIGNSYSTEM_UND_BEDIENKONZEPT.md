@@ -6,6 +6,8 @@ Grundlage: [ST-UI/HUD-Analyse mit GPT-Gegenreview §7/§8](ST_UI_HUD_REISEN_ANAL
 
 **Stand 29.11.2026:** Die Designentscheidungen sind getroffen (§14). Layout B entfällt. Maßgeblich für das erste Paket ist [UI-1 – Entscheidung und Abnahmeplan](AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md).
 
+**Einordnung:** Dieser Bericht und der Prototyp sind die gestalterische Grundlage (D2) und ein historischer Beleg, kein aktiver Umsetzungsplan. Aktive Planung für alle UI-Pakete ist der [UI-Masterplan](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) mit D1–D11. Überholt sind hier insbesondere Layout B (§4), die Paketreihenfolge (§12, §13) und der Chip „Keine mechanische Änderung“ der Zugkarte (§6).
+
 **Rahmen der Arbeit:**
 - Gearbeitet wurde in einer lokalen, isolierten Kopie von .270. Es gab keinen Remote-Branch, keine neue Version und keine Produktänderung.
 - Das persönliche ST-Profil wurde nicht berührt, es gab keine Modellaufrufe.

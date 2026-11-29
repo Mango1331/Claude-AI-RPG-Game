@@ -36,7 +36,7 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
                 return {theme:getComputedStyle(close).backgroundColor===getComputedStyle(peer).backgroundColor,statusFirst:!!(status.compareDocumentPosition(home)&Node.DOCUMENT_POSITION_FOLLOWING),
                     single:[...document.querySelectorAll('[data-avereth-party]')].filter(el=>el.checkVisibility()).length===1,
                     route:document.querySelector('#avereth-rest').classList.contains('avereth-shop') &&
-                        [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent==='Bekannte Wege')};
+                        [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent.startsWith('Wege & Ziele'))}; // UI-1: "Bekannte Wege" became "Wege & Ziele"
             });
             Object.assign(checks,layout);
         }

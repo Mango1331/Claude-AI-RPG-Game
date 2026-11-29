@@ -16,6 +16,8 @@ import { applyEvent } from './state.js';
 import { isGroupCreature } from './delta.js';
 import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
 import { previewQuestAcceptance } from './v4/commands.js';
+import { travelChoice, travelCommands, stealthOf } from './v4/travel_options.js';
+import { placeName } from './v4/domain.js';
 
 const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
@@ -79,8 +81,48 @@ function validatePhase(selection,state,content) {
     return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost)}};
 }
 
+/**
+ * UI masterplan §5.3: the table of the typed selections added since E1. Each type names its fields, its check (made on
+ * choosing and again before it is executed), its lowering to the existing engine commands, the fields the planner binds
+ * in a mixed turn, and whether the host keeps its details (host-guided: the planner only places it in its plan, the host
+ * puts its own checked command back). The older combat, trade and contract types stay in their proven code below.
+ */
+export const SELECTION_TYPES = {
+    go: {
+        fields: ['move', 'to', 'gate', 'enter', 'stealth', 'label'],
+        hostGuided: true,
+        check(s, state, content) {
+            if (!['go', 'continue'].includes(s.move) || ['gate', 'enter', 'stealth'].some(k => s[k] !== undefined && typeof s[k] !== 'boolean')
+                || (s.label !== undefined && typeof s.label !== 'string')) return refusal('Ungültige Reiseauswahl');
+            const o = travelChoice(state, content, { kind: s.move, to: s.to ?? null, gate: !!s.gate, enter: !!s.enter });
+            if (!o) return refusal('Dieses Ziel ist von hier aus nicht (mehr) wählbar.');
+            return { ok: true, mapped: { route: 'v4', commands: travelCommands(o, { stealth: !!s.stealth, quote: travelQuote(state, o) }) }, preview: { label: o.label, stealth: s.stealth ? stealthOf(o) : null } };
+        },
+        // the planner binds a travel step by its kind and destination only; gate, entry and stealth are the host's
+        bound(s) { return s.move === 'continue' ? [{ seq: 1, type: 'journey.continue' }] : [{ seq: 1, type: 'go', to: s.to }]; },
+        ignored: ['within', 'manner', 'gateFirst'],
+    },
+};
+export const hostGuided = kind => kind?.startsWith?.('trade.') || !!SELECTION_TYPES[kind]?.hostGuided;
+/** The command quote of a travel choice: plain words of the step (the German label is only the button's). */
+function travelQuote(state, o) {
+    if (o.kind === 'continue') return 'I continue the journey';
+    if (o.to && typeof o.to === 'object') return o.to.new === 'down' ? 'I go down' : 'I go on';
+    const name = placeName(state, o.to);
+    if (o.enter) return `I enter ${name}`;
+    if (o.gate) return `I go to the gate of ${name}`;
+    return o.group === 'out' ? `I leave the dungeon and go on to ${name}` : `I go to ${name}`;
+}
+
 export function validateActionSelection(selection,state,content,{ordered = false} = {}) {
     if (selection?.kind === 'phase') return validatePhase(selection,state,content);
+    const typed = SELECTION_TYPES[selection?.kind];
+    if (typed) {
+        if (Object.keys(selection).some(k => !['id','kind',...typed.fields].includes(k))) return refusal('Unbekannte Aktionsfelder');
+        if (typeof selection.id !== 'string' || !selection.id) return refusal('Auswahl-ID fehlt');
+        if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
+        return typed.check(selection, state, content);
+    }
     const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
@@ -249,6 +291,7 @@ export function hudCommands(selection) {
     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
+    if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:{type:'use_skill',skill:s.skill,target:s.target || null};
     return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
 }
@@ -269,9 +312,11 @@ export function reconcileHudPlan(input,commands,binding) {
     if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))return refusal('HUD und Freitext sind noch nicht eindeutig verbunden');
     const expected=hudCommands(input.selection),bound=commands.filter(c=>binding.seqs.includes(c.seq));
     if(bound.length!==expected.length || binding.seqs.length!==expected.length || new Set(binding.seqs).size!==expected.length)return refusal('Auswahlbindung fehlt oder ist doppelt');
+    // a host-guided type of the table: fields the host sets itself may stand in the planner's command, never decide
+    const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
-        if(Object.keys(c).some(k=>!['seq','quote','needs',...Object.keys(fields)].includes(k)))return refusal('Unbekannte Felder in der Auswahlbindung');
+        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k)))return refusal('Unbekannte Felder in der Auswahlbindung');
         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
         if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null)) || c.targets?.length || c.item || c.area)
             return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
@@ -281,7 +326,13 @@ export function reconcileHudPlan(input,commands,binding) {
     if (input.selection.kind.startsWith('trade.') && commands.some(c => !bound.includes(c)
         && ['buy','sell','pay','give','drop','take','offer.accept','guild.register'].includes(c.type)))
         return refusal('Zusätzlichen Handel als eigene freie Eingabe klären.');
-    if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
+    if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
+        // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
+        || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
+    // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
+    // so it checks the rule itself here
+    if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)
+        return refusal('Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden.');
     if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null))
         return refusal('Zusatzhandlung und gewählte Kampffolge getrennt klären');
     if (input.selection.kind === 'attack' && !input.selection.approach && bound.length === 1 && commands.length === 2) {

@@ -396,6 +396,11 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
     if (ctx.actionInput?.selection.kind === 'trade.ask') {
         messages.at(-1).content += '\nThis is only a request for terms, never consent to a sale, purchase or payment. Bind these selected steps in order (seq may change): ' + JSON.stringify(hudCommands(ctx.actionInput.selection));
     }
+    // UI-1: the one binding sentence of a travel choice (as the trade line above); everything else stays as it is
+    if (ctx.actionInput?.selection.kind === 'go') {
+        const { seq, ...step } = hudCommands(ctx.actionInput.selection)[0];
+        messages.at(-1).content += `\nBind this travel step as ${JSON.stringify(step)}; how he goes (gate, entry, stealth) is the host's.`;
+    }
     if (previous !== null && errors) messages.push({ role: 'assistant', content: String(previous) }, { role: 'user', content: planRepairMessage(errors) });
     return { system, user, messages };
 }

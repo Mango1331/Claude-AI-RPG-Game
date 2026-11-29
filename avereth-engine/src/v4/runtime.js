@@ -1,9 +1,10 @@
-import { knownRouteTarget, explicitJourneyClause, knownRoutes } from './known_routes.js';
+import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
+import { travelById, travelCommands } from './travel_options.js';
 import {SurrenderTransferError} from './commands.js';
 import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
 import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
-import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan } from '../action_input.js';
+import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
 import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard } from './guild.js';
 import { hasPartyTerms } from '../party.js';
 import { partyControl } from './party_actions.js';
@@ -485,10 +486,12 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         if(!valid.ok)return actionRefused(inputHash,valid.reason,{plan,interp});
         const chosen=valid.mapped;
         // The planner only anchors the selection in its sequence. Quantities, price and
-        // quote-only authority always come from the host, including in a mixed turn.
-        if (m.route === 'v4' && actionInput.selection.kind.startsWith('trade.')) {
+        // quote-only authority always come from the host, including in a mixed turn. UI-1: one place for every
+        // host-guided type (trade.*, go): the host puts its own checked command back, keeping only seq and needs, so
+        // destination, gate, entry and stealth stay the player's choice
+        if (m.route === 'v4' && hostGuided(actionInput.selection.kind)) {
             if (!hud.bound.every(seq => m.commands.some(c => c.seq === seq)))
-                return actionRefused(inputHash,'Die Handelsauswahl ist im Gesamtplan unvollständig.',{plan,interp});
+                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Die Handelsauswahl ist im Gesamtplan unvollständig.' : 'Die Reiseauswahl ist im Gesamtplan unvollständig.',{plan,interp});
             m.commands = m.commands.map(c => {
                 const i = hud.bound.indexOf(c.seq);
                 return i < 0 ? c : { ...chosen.commands[i], seq:c.seq, ...(c.needs != null ? {needs:c.needs} : {}) };
@@ -920,8 +923,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             ? nativeAction(before,content,msg.mes,u) : null;
         const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
-            r = knownRoutes(before).includes(dest[1]) && before.entities.pc?.status!=='dead'
-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:[{seq:1,type:'go',to:dest[1],quote:msg.mes}]},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
+            // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
+            // "Mehr", with the step form of its option (outside a Dungeon its gate, at the gate going in); the GO handler
+            // decides everything else exactly as for the panel or the planner
+            const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
+            r = choice
+                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.

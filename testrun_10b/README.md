@@ -4,7 +4,7 @@
 
 | Quelle | Status |
 |---|---|
-| [Usertest 19](user-20261129-004725-268/README.md) | Neue Kampagne .268; Zwischenstand T11/M22, GPT-Review und [unabhängiger Gegenreview mit PULSE-Erhebung](user-20261129-004725-268/CODEX_GEGENREVIEW.md) vorliegend. |
+| [Usertest 19](user-20261129-004725-268/README.md) | Neue Kampagne .268; Zwischenstand T11/M22, GPT-Review und [unabhängiger Gegenreview mit PULSE-Erhebung](user-20261129-004725-268/CODEX_GEGENREVIEW.md); [.269 mit Wiederherstellungsanleitung](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) zur Fortsetzung desselben Chats. |
 | [Natürlicher A/B-Vergleich .266/.268](openrouter-20261128-user18-ab-268/README.md) | 10/11 Züge abgeschlossen; GPT-GO-Empfehlung für User19. Unterschiedliche Spielhandlungen begrenzen den Buildvergleich. |
 | [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |
 | [.264 Modellserie](openrouter-20261128-ortsidentitaet-264/README.md) | Fünf natürliche Gegenproben der User17-Reise. |

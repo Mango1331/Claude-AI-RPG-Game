@@ -1,0 +1,24 @@
+{
+ "engine": "<scratchpad>/base270/avereth-engine",
+ "layout": null,
+ "shots": [
+  "s01_stadt",
+  "s03_reisepanel",
+  "s04_reiseziel",
+  "s14_schmal",
+  "s13_anwesende",
+  "s02_gildenbrett",
+  "s05_pulse_halt",
+  "s05b_pulse_halt_wege",
+  "s06_dungeon",
+  "s06b_dungeon_wege",
+  "s07_kampf",
+  "s08_handel",
+  "s09_party",
+  "s10_charakter",
+  "s11_inventar",
+  "s12_auftraege"
+ ],
+ "providerCalls": [],
+ "pageErrors": []
+}

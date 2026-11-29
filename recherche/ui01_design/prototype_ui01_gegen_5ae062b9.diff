@@ -1,0 +1,1119 @@
+diff --git a/avereth-engine/index.js b/avereth-engine/index.js
+index eae226f2..bf94bde7 100644
+--- a/avereth-engine/index.js
++++ b/avereth-engine/index.js
+@@ -30,6 +30,8 @@ import { installDraftActions } from './src/ui_actions.js';
+ import { createRequestControl, capacityError } from './src/v4/request_control.js';
+ import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
+ import { installActionComposer } from './src/action_composer.js';
++import { decorateTurnCards } from './src/ui01/turncard.js';
++import { applySceneBackground } from './src/ui01/background.js';
+ 
+ const MODULE = 'avereth';
+ const PROMPT_KEY = 'avereth_engine';
+@@ -955,6 +957,18 @@ function mountSettings() {
+             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
+         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
+         actionComposer?.resume();
++        // UI-01 prototype: turn cards and the scene background, display only, from the folded chat after every render
++        let ui01Timer=null;
++        const ui01=()=>{clearTimeout(ui01Timer);ui01Timer=setTimeout(()=>{
++            const now=ctx(),on=settings().enabled && content && hasCampaign(now.chat) && campaignRuntime(now.chat)==='v4';
++            if(on && settings().turnCards!==false){const t0=performance.now();decorateTurnCards(now.chat,content);window.__averethUi01Ms=Math.round(performance.now()-t0);}
++            applySceneBackground(on?foldChat(now.chat).state:null,content,{enabled:on && settings().sceneBackground!==false,locked:!!now.chatMetadata?.custom_background,
++                manual:settings().backgroundMap || {},campaign:now.chat[0]?.extra?.avereth?.events?.find(e=>e.t==='campaign.started')?.d?.seed ?? null});
++        },120);};
++        for(const k of ['CHAT_CHANGED','CHARACTER_MESSAGE_RENDERED','USER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','GENERATION_ENDED'])
++            if(ev[k])c.eventSource.on(ev[k],ui01);
++        new MutationObserver(()=>{if(!document.querySelector('#chat [data-avereth-turncard]'))ui01();}).observe(document.getElementById('chat'),{childList:true});
++        ui01();
+     }
+     if (settings().enabled && content && campaignRuntime(c.chat) === 'v4') refreshRevisionDisplay(c.chat);
+     renderDebug();
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index 45e3d959..1e84bb7f 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -6,6 +6,7 @@ import {skillOf} from './content.js';
+ import {combatSlot} from './combat.js';
+ import {installTradePanel} from './ui_trade.js';
+ import {chatOrigin,originKey} from './v4/action_persistence.js';
++import { installHub } from './ui01/hub.js';
+ 
+ // A single typed draft and ST send path; the current combat panel is its input surface.
+ export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status}) {
+@@ -155,6 +156,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             refresh(); document.getElementById('send_but')?.click();
+         },
+     });
++    // UI-01 prototype: one hub (status, tabs, one open pane) around the existing panels; choices become drafts here
++    const hub=installHub({box,state,content,settings,context,blocked,textarea,tell,draft:()=>draft(),generating:()=>generating,
++        propose(selection,label,mode='hud_roleplay'){
++            if(draft()){tell('Eine Aktion ist bereits gewählt. Erst senden oder entfernen.');return;}
++            if(blocked() || generating){tell(blocked() || 'Erzählung läuft.');return;}
++            const check=validateActionSelection(selection,state(),content());
++            if(!check.ok){tell(check.reason);return;}
++            drafts.set(key(),{selection,label,mode,base_revision:actionPrefix(context().chat)});refresh();
++        }});
+     function updateStatus(){
+         partyPanel.update();
+         updateRest();
+@@ -165,10 +175,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+     }
+     function refresh(){
+         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
+-        const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;}
++        const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;hub?.reset();}
+         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
+         partyPanel.draw(s);
+         drawRoutes(s);
++        hub.refresh();
+         rest.hidden = !canRestHere(s);
+         refreshTrade(s,content());
+         const panels=[...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')];
+diff --git a/avereth-engine/src/action_input.js b/avereth-engine/src/action_input.js
+index f3a33d7b..defec5f9 100644
+--- a/avereth-engine/src/action_input.js
++++ b/avereth-engine/src/action_input.js
+@@ -16,6 +16,7 @@ import { applyEvent } from './state.js';
+ import { isGroupCreature } from './delta.js';
+ import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
+ import { previewQuestAcceptance } from './v4/commands.js';
++import { travelChoice, travelCommands } from './v4/travel_options.js';
+ 
+ const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Array.isArray(v)
+     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
+@@ -81,7 +82,7 @@ function validatePhase(selection,state,content) {
+ 
+ export function validateActionSelection(selection,state,content,{ordered = false} = {}) {
+     if (selection?.kind === 'phase') return validatePhase(selection,state,content);
+-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
++    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest'],go:['move','to','gate','enter','stealth','label']};
+     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
+         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
+         const {id, ...choice} = s;
+@@ -94,6 +95,14 @@ export function validateActionSelection(selection,state,content,{ordered = false
+     if(!s || !Object.hasOwn(fields,s.kind) || Object.keys(s).some(k=>!['id','kind',...fields[s.kind]].includes(k)))return refusal('Unbekannte Aktionsfelder');
+     if(typeof s.id!=='string' || !s.id)return refusal('Auswahl-ID fehlt');
+     if(state.mode==='creation' || state.entities.pc?.status==='dead')return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
++    // UI-01 prototype: a travel choice is one of the current read-only travel options (src/v4/travel_options.js); it
++    // lowers to the same GO / journey.continue command the planner or #go would give, and nothing else
++    if(s.kind==='go'){
++        if(!['go','continue'].includes(s.move) || (s.stealth!==undefined && typeof s.stealth!=='boolean'))return refusal('Ungültige Reiseauswahl');
++        const o=travelChoice(state,content,{kind:s.move,to:s.to ?? null,gate:!!s.gate,enter:!!s.enter});
++        if(!o)return refusal('Dieses Ziel ist von hier aus nicht (mehr) wählbar.');
++        return {ok:true,mapped:{route:'v4',commands:travelCommands(o,{stealth:!!s.stealth,quote:s.label || o.label})},preview:{label:o.label}};
++    }
+     if(s.kind==='negotiation_answer'){
+         const offer=state.encounter?.negotiation, stage=offer?.stage;
+         if (s.accept && stage==='counter') {
+@@ -249,6 +258,7 @@ export function hudCommands(selection) {
+     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
+     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
+     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
++    if (s.kind === 'go') return travelCommands({kind:s.move,to:s.to,gate:!!s.gate},{stealth:!!s.stealth,quote:s.label});
+     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:{type:'use_skill',skill:s.skill,target:s.target || null};
+     return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
+ }
+diff --git a/avereth-engine/src/ui01/background.js b/avereth-engine/src/ui01/background.js
+new file mode 100644
+index 00000000..e6145a38
+--- /dev/null
++++ b/avereth-engine/src/ui01/background.js
+@@ -0,0 +1,74 @@
++// UI-01 prototype: a scene background from the confirmed, active state only (never from a draft or an inactive
++// revision). Purely cosmetic: its own layer above SillyTavern's #bg1; no ST setting, chat metadata or profile file is
++// written. A background the player locked for this chat (ST's own lock) always wins: then the layer is hidden.
++// Images are the player's own files in the SillyTavern backgrounds folder; only exact file names are tried.
++import { dungeonOf, trueDungeonOf } from '../v4/dungeon.js';
++import { settlementOf, lineage } from '../v4/domain.js';
++import { settlementSize, dayPart } from '../v4/settlement.js';
++
++const EXT = ['jpg', 'png', 'webp'];
++const slug = (id) => String(id).replace(/[^a-z0-9]+/gi, '_').toLowerCase();
++
++/** The candidate file stems of a state, most specific first (night variant before the day one of each step). */
++export function backgroundCandidates(s, content, { manual = {}, campaign = null } = {}) {
++    const at = s?.scene?.at;
++    if (!at || !s.places?.[at]) return ['avereth_default'];
++    const night = dayPart(s) === 'night';
++    const out = [];
++    const push = (stem) => { if (!stem) return; if (night) out.push(stem + '_night'); out.push(stem); };
++    const line = [at, ...lineage(s, at).filter((x) => x !== at)];
++    // 1/2: a picture chosen for this place or one it lies in (generated ids only for this campaign)
++    for (const id of line) { const m = manual[id] || (campaign && manual[`${campaign}:${id}`]); if (m) push(m.replace(/\.(jpg|png|webp)$/i, '')); }
++    const p = s.places[at], root = trueDungeonOf(s, at), dun = dungeonOf(s, at);
++    // 3: a Dungeon, its gate and its inside apart
++    if (root) { push(`avereth_${slug(root.replace(/^loc\./, ''))}_${root === at ? 'gate' : 'inside'}`); push(root === at ? 'avereth_dungeon_gate' : 'avereth_dungeon'); }
++    else if (dun) push('avereth_dungeon');
++    // 4: a known function of the place
++    if ((p.tags || []).includes('guild_hall')) push('avereth_guildhall');
++    // 5: out on the road (a stop of a journey or a place of the land)
++    const town = settlementOf(s, at);
++    if (!town && !dun) push(p.kind === 'wilderness' ? 'avereth_wild' : 'avereth_road');
++    // 6: kind of place, size of the settlement
++    if (town) {
++        if (p.kind === 'interior') push('avereth_interior');
++        let size = null; try { size = settlementSize(s, content, at); } catch { size = null; }
++        push(size === 'village' || size === 'hamlet' ? 'avereth_village' : p.kind === 'district' || p.kind === 'site' ? 'avereth_street' : 'avereth_city');
++        push('avereth_city');
++    }
++    push('avereth_default');
++    return [...new Set(out)];
++}
++
++const known = new Map();
++function exists(url) {
++    if (known.has(url)) return known.get(url);
++    const p = new Promise((res) => { const img = new Image(); img.onload = () => res(true); img.onerror = () => res(false); img.src = url; });
++    known.set(url, p);
++    return p;
++}
++
++let layer = null, shown = null, ticket = 0;
++/** Apply the background of the active state (async; a later call wins). */
++export async function applySceneBackground(s, content, { enabled = true, locked = false, manual = {}, campaign = null } = {}) {
++    const my = ++ticket;
++    if (!layer) {
++        layer = document.createElement('div');
++        layer.id = 'avereth-scene-bg';
++        layer.setAttribute('aria-hidden', 'true');
++        (document.getElementById('bg1') || document.body.firstChild)?.after?.(layer) || document.body.prepend(layer);
++    }
++    if (!enabled || locked || !s) { layer.classList.remove('av-bg-on'); shown = null; return null; }
++    for (const stem of backgroundCandidates(s, content, { manual, campaign })) {
++        for (const ext of EXT) {
++            const url = `backgrounds/${encodeURIComponent(`${stem}.${ext}`)}`;
++            if (await exists(url)) {
++                if (my !== ticket) return null;
++                if (shown !== url) { layer.style.backgroundImage = `url("${url}")`; shown = url; }
++                layer.classList.add('av-bg-on');
++                return url;
++            }
++        }
++    }
++    if (my === ticket) { layer.classList.remove('av-bg-on'); shown = null; }
++    return null;
++}
+diff --git a/avereth-engine/src/ui01/hub.js b/avereth-engine/src/ui01/hub.js
+new file mode 100644
+index 00000000..097bfeaa
+--- /dev/null
++++ b/avereth-engine/src/ui01/hub.js
+@@ -0,0 +1,251 @@
++// UI-01 prototype (recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md): the one current action surface above the
++// SillyTavern input. A status bar of the live state, one row of tabs, one open pane. Reading, opening, closing and
++// choosing never change the game: a choice becomes a draft (chip) through the composer, and only "Aktion senden" plays it.
++// Layout A: status bar inside the composer. Layout B: the same status plus sheet in a side panel on wide screens.
++import { travelOptions } from '../v4/travel_options.js';
++import { characterRows, guildRankOf } from '../hud.js';
++import { deriveCharacter } from '../derived.js';
++import { className } from '../v4/class_growth.js';
++import { formatCoin } from '../economy.js';
++import { formatClock, itemLabel } from '../util.js';
++import { placeName, settlementOf } from '../v4/domain.js';
++import { sceneHandle } from '../v4/scene_handles.js';
++import { truth, statusOf } from '../knowledge.js';
++import { questVisible } from '../content.js';
++import { goalText } from '../v4/guild.js';
++import { tradeObject } from '../v4/trade.js';
++import { membersOf } from '../party.js';
++import { dayPart } from '../v4/settlement.js';
++import { availableActions } from '../action_input.js';
++
++const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const DAY = { day: 'Tag', evening: 'Abend', night: 'Nacht', dawn: 'Morgen', morning: 'Morgen', dusk: 'Abend' };
++const ICON = { travel: '➶', quests: '❖', inv: '◈', present: '☍', party: '⚑', trade: '⚖', rest: '☾', sheet: '✦' };
++
++function bar(kind, label, cur, max) {
++    const pct = max > 0 ? Math.max(0, Math.min(100, Math.round((cur / max) * 100))) : 0;
++    return `<div class="av-bar av-bar-${kind}" role="meter" aria-label="${label}" aria-valuenow="${cur}" aria-valuemin="0" aria-valuemax="${max}" title="${label} ${cur}/${max}">`
++        + `<span class="av-bar-label">${label}</span><span class="av-bar-track"><span class="av-bar-fill" style="width:${pct}%"></span></span><span class="av-bar-num">${cur}<small>/${max}</small></span></div>`;
++}
++
++/** The status of the live state: one compact line of the character and where/when he is. */
++export function statusModel(s, content) {
++    const e = s.entities?.pc, sh = e?.sheet;
++    if (!sh) return null;
++    const dv = deriveCharacter(sh, content);
++    const per = content.rules.progression.xp_to_next_per_level;
++    const town = settlementOf(s, s.scene.at);
++    const where = s.scene.at && s.places[s.scene.at] ? placeName(s, s.scene.at) : '—';
++    let part = null;
++    try { part = dayPart(s); } catch { part = null; }
++    return {
++        name: e.name || 'Alaric', cls: sh.class ? className(sh, content) : 'ohne Klasse', level: sh.level, rank: dv.rank,
++        guild: guildRankOf(s) || '—', hp: [sh.hp, dv.maxHp], mp: [sh.mp, dv.maxMp], sta: [sh.sta, dv.maxSta],
++        xp: [sh.xp, sh.level * per], coin: formatCoin(sh.coin_cp, content), where, town: town && town !== s.scene.at ? placeName(s, town) : null,
++        time: formatClock(s.clock.minute).split(' (')[0], part: DAY[part] || part || '', dead: e.status === 'dead', free: sh.free_points || 0,
++    };
++}
++
++export function renderStatus(m, { compact = true } = {}) {
++    if (!m) return '';
++    return `<div class="av-status${compact ? ' av-status-compact' : ''}${m.dead ? ' av-dead' : ''}">`
++        + `<button type="button" class="av-status-id" data-avereth-status-toggle aria-label="Charakter öffnen"><span class="av-crest" aria-hidden="true">✦</span>`
++        + `<span class="av-status-name">${esc(m.name)}</span><span class="av-status-meta">Stufe ${m.level} · ${esc(m.cls)} · Rang ${esc(m.rank)} · Gilde ${esc(m.guild)}${m.free ? ` · <b class="av-attn">${m.free} freie Punkte</b>` : ''}</span></button>`
++        + `<div class="av-status-world"><span class="av-coin" title="Münzen">⛁ ${esc(m.coin)}</span><span class="av-where" title="Ort">⌖ ${esc(m.where)}${m.town ? ` <small>· ${esc(m.town)}</small>` : ''}</span><span class="av-when" title="Zeit">◷ ${esc(m.time)}${m.part ? ` · ${esc(m.part)}` : ''}</span></div>`
++        + `<div class="av-status-bars">${bar('hp', 'HP', ...m.hp)}${bar('mp', 'MP', ...m.mp)}${bar('sta', 'STA', ...m.sta)}${bar('xp', 'XP', ...m.xp)}</div></div>`;
++}
++
++/** Character sheet pane: the same rows the HUD has, as a readable sheet. */
++export function renderSheet(s, content) {
++    const rows = Object.fromEntries(characterRows(s, content));
++    const kv = (keys) => keys.filter((k) => rows[k] && rows[k] !== '—').map((k) => `<div class="av-kv-row"><span class="av-k">${esc(GERMAN[k] || k)}</span><span class="av-v">${esc(rows[k]).replaceAll(' · ', ' <i>·</i> ')}</span></div>`).join('');
++    const free = /Free Stat Points (\d+)/.exec(rows.Stats || '')?.[1];
++    const stats = String(rows.Stats || '').split(/\s*·\s*/).filter((x) => x && !/^Free Stat Points/.test(x)).map((x) => { const [k, ...v] = x.split(/\s+/); return `<div class="av-stat"><span>${esc(k)}</span><b>${esc(v.join(' '))}</b></div>`; }).join('');
++    const combat = String(rows.Combat || '').split(/\s*·\s*/).filter(Boolean).map((x) => { const m = /^(.*?)\s+(\S+)$/.exec(x) || [x, x, '']; return `<div class="av-stat av-stat-small"><span>${esc(m[1])}</span><b>${esc(m[2])}</b></div>`; }).join('');
++    const skills = String(rows.Skills || '').split('\n').filter(Boolean).map((line) => {
++        const [name, ...rest] = line.split(' · ');
++        return `<details class="av-skill"><summary><span class="av-skill-name">${esc(name)}</span><span class="av-skill-meta">${esc(rest.slice(0, 2).join(' · '))}</span></summary><p>${esc(rest.slice(2).join(' · ') || '—')}</p></details>`;
++    }).join('');
++    return `<div class="av-sheet"><section class="av-card"><h5 class="av-h">Attribute</h5>${Number(free) ? `<p class="av-attn">${free} freie Attributpunkte – verteilen mit <code>#assign</code></p>` : ''}<div class="av-stats">${stats}</div><div class="av-stats av-stats-small">${combat}</div></section>`
++        + `<section class="av-card"><h5 class="av-h">Ausrüstung &amp; Zustand</h5><div class="av-kv">${kv(['Level', 'Equipped', 'Effects', 'Passives'])}</div></section>`
++        + `<section class="av-card av-span"><h5 class="av-h">Fähigkeiten</h5>${skills || '<p class="av-dim">Keine</p>'}</section></div>`;
++}
++const GERMAN = { Level: 'Stufe', Equipped: 'Ausgerüstet', Effects: 'Effekte', Passives: 'Passive', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge' };
++
++/** Inventory pane: carried things by kind, quantities and what is equipped; values only where the engine has them. */
++export function inventoryGroups(s, content) {
++    const sh = s.entities.pc.sheet, groups = { gear: [], consumable: [], material: [], document: [], other: [] };
++    for (const [key, qty] of Object.entries(sh.inventory || {})) {
++        const o = key.startsWith('obj.') ? s.objects?.[key] : tradeObject(s, content, 'item.' + key);
++        const item = content.items.get(key);
++        const name = o?.name || itemLabel(s, content, key);
++        const kind = item?.slot || o?.profile?.slot ? 'gear' : o?.kind === 'resource' ? 'material' : o?.kind === 'document' || o?.for_quests?.length ? 'document'
++            : ['food', 'consumable'].includes(o?.use) ? 'consumable' : 'other';
++        const bits = [o?.rank ? `Rang ${o.rank}` : item?.rank ? `Rang ${item.rank}` : null, item?.atk ? `ATK ${item.atk}` : null, item?.matk ? `MATK ${item.matk}` : null,
++            item?.def ? `DEF ${item.def}` : null, o?.value_cp ? `Wert ${formatCoin(o.value_cp, content)}` : null].filter(Boolean);
++        groups[kind].push({ key, name, qty: o?.qty ?? qty, unit: o?.unit || null, bits, ready: (o?.marks || []).some((m) => /READY/.test(m.text)) });
++    }
++    const equipped = Object.entries(sh.equipment || {}).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r.name }));
++    return { groups, equipped };
++}
++const KIND = { gear: 'Ausrüstung', consumable: 'Verbrauchsgüter', material: 'Materialien', document: 'Dokumente & Aufträge', other: 'Sonstiges' };
++const SLOT = { weapon: 'Waffe', armor: 'Rüstung', offhand: 'Nebenhand', clothing: 'Kleidung', quiver: 'Köcher', container: 'Behälter' };
++
++/** The hub. api: {box, state, content, context, blocked, generating, draft, propose, tell, settings, textarea}. */
++export function installHub(api) {
++    const { box, state, content, settings } = api;
++    const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
++    const status = el('div', 'av-status-host');
++    const tabs = el('div', 'av-tabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Aktionen');
++    const panes = el('div', 'av-panes'); panes.id = 'av-panes';
++    box.classList.add('av-ui');
++    box.prepend(status, tabs);
++    box.querySelector('#avereth-action-home').before(panes);
++    const own = {
++        travel: el('section', 'av-pane', ''), quests: el('section', 'av-pane', ''), inv: el('section', 'av-pane', ''),
++        present: el('section', 'av-pane', ''), sheet: el('section', 'av-pane', ''),
++    };
++    for (const [k, p] of Object.entries(own)) { p.dataset.pane = k; panes.append(p); }
++    // the existing panels become panes (their own logic and buttons unchanged)
++    const legacy = { party: box.querySelector('#avereth-party-panel'), trade: box.querySelector('#avereth-trade'), rest: box.querySelector('#avereth-rest') };
++    for (const [k, p] of Object.entries(legacy)) if (p) { p.dataset.pane = k; panes.append(p); }
++    const routes = [...box.querySelectorAll('details.avereth-shop')].find((d) => /Bekannte Wege/.test(d.querySelector('summary')?.textContent || ''));
++    if (routes) routes.dataset.replaced = 'travel';
++    const ORDER = [['travel', 'Wege & Ziele'], ['quests', 'Aufträge'], ['present', 'Anwesende'], ['inv', 'Inventar'], ['party', 'Party'], ['trade', 'Handel'], ['rest', 'Rasten'], ['sheet', 'Charakter']];
++    let open = null, stealth = false, filter = '';
++    const pane = (k) => own[k] || legacy[k];
++    function setOpen(k) {
++        open = open === k ? null : k;
++        for (const [key] of ORDER) {
++            const p = pane(key); if (!p) continue;
++            p.classList.toggle('av-pane-active', key === open);
++            if (p.tagName === 'DETAILS' && p.open !== (key === open)) { p.open = key === open; p.dispatchEvent(new Event('toggle')); }
++        }
++        refresh();
++    }
++    tabs.addEventListener('click', (e) => { const t = e.target.closest('[data-avereth-tab]'); if (t && !t.disabled) setOpen(t.dataset.averethTab); });
++    status.addEventListener('click', (e) => { if (e.target.closest('[data-avereth-status-toggle]')) setOpen('sheet'); });
++    // B: the side panel (wide screens), the same content as status + sheet
++    let side = null;
++    const layout = () => (settings()?.uiLayout === 'b' && window.innerWidth >= 1240 ? 'b' : 'a');
++    function sidePanel() {
++        if (!side) { side = el('aside', 'av-ui av-side'); side.id = 'avereth-side'; side.setAttribute('aria-label', 'Charakter und Welt'); document.body.append(side); }
++        return side;
++    }
++    function propose(selection, label, mode = 'hud_roleplay') { api.propose(selection, label, mode); }
++    function draftText(text) {
++        const f = api.textarea();
++        if (api.draft() || f.disabled || f.readOnly || f.value.trim()) { api.tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.'); return; }
++        f.value = text; f.dispatchEvent(new Event('input', { bubbles: true })); f.focus();
++    }
++    panes.addEventListener('click', (e) => {
++        const t = e.target.closest('[data-avereth-travel]');
++        if (t && !t.disabled) {
++            const s = state(), o = travelOptions(s, content()).options.find((x) => x.key === t.dataset.averethTravel);
++            if (!o) { api.tell('Ziel nicht mehr verfügbar.'); refresh(); return; }
++            const label = `${o.kind === 'continue' ? '' : 'Reise: '}${o.label}${stealth && o.kind === 'go' ? ' · leise' : ''}`;
++            propose({ id: crypto.randomUUID(), kind: 'go', move: o.kind, to: o.to, gate: !!o.gate, enter: !!o.enter, ...(stealth && o.kind === 'go' ? { stealth: true } : {}), label: o.label }, label);
++            return;
++        }
++        const q = e.target.closest('[data-avereth-quest-go]');
++        if (q) { const opt = panes.querySelector(`[data-avereth-travel="${CSS.escape(q.dataset.averethQuestGo)}"]`); if (opt) opt.click(); else { setOpen('travel'); } return; }
++        const d = e.target.closest('[data-avereth-draft-text]');
++        if (d) { draftText(d.dataset.averethDraftText); return; }
++        const u = e.target.closest('[data-avereth-use]');
++        if (u) {
++            const a = availableActions(state(), content()).actions.find((x) => x.key === u.dataset.averethUse);
++            if (a) propose({ id: crypto.randomUUID(), kind: 'use', object: a.object }, a.label, 'hud_roleplay');
++        }
++    });
++    panes.addEventListener('change', (e) => { if (e.target.matches('[data-avereth-stealth]')) { stealth = e.target.checked; } });
++    panes.addEventListener('input', (e) => { if (e.target.matches('[data-avereth-travel-filter]')) { filter = e.target.value.trim().toLowerCase(); drawTravel(state(), true); } });
++
++    function drawTravel(s, keepFocus = false) {
++        const t = travelOptions(s, content());
++        const chosen = api.draft()?.selection;
++        const pressed = (o) => chosen?.kind === 'go' && chosen.move === o.kind && JSON.stringify(chosen.to ?? null) === JSON.stringify(o.to ?? null) && !!chosen.gate === !!o.gate && !!chosen.enter === !!o.enter;
++        const btn = (o) => `<button type="button" class="av-option${o.disabled ? ' av-off' : ''}" data-avereth-travel="${esc(o.key)}" aria-pressed="${pressed(o)}"${o.disabled ? ` disabled title="${esc(o.disabled)}"` : ''}>`
++            + `<span class="av-option-title">${esc(o.label)}</span>${o.sub || o.disabled ? `<span class="av-option-sub">${esc(o.disabled || o.sub)}</span>` : ''}`
++            + `${o.tags.length ? `<span class="av-tags">${o.tags.map((x) => `<span class="av-tag av-tag-${esc(x.toLowerCase())}">${esc(x)}</span>`).join('')}</span>` : ''}</button>`;
++        const match = (o) => !filter || `${o.label} ${o.sub} ${o.tags.join(' ')}`.toLowerCase().includes(filter);
++        const groups = t.groups.map((g) => {
++            const list = g.options.filter(match), first = list.slice(0, filter ? 50 : 6), rest = filter ? [] : list.slice(6);
++            if (!list.length) return '';
++            return `<section class="av-group"><h5 class="av-h">${esc(g.label)} <small>${list.length}</small></h5><div class="av-options">${first.map(btn).join('')}</div>`
++                + `${rest.length ? `<details class="av-more"><summary>Weitere Ziele (${rest.length})</summary><div class="av-options">${rest.map(btn).join('')}</div></details>` : ''}</section>`;
++        }).join('');
++        const party = membersOf(s).filter((m) => m.mode !== 'left');
++        const crew = party.length ? `<span class="av-dim">Party: ${party.map((m) => `${esc(sceneHandle(s, content(), m.who))} (${m.mode === 'wait' ? 'wartet' : 'folgt'})`).join(', ')}</span>` : '';
++        const total = t.options.length;
++        own.travel.innerHTML = t.blocked ? `<p class="av-blocked">${esc(t.blocked)}</p>`
++            : `<div class="av-pane-head"><span class="av-pane-title">Wege &amp; Ziele</span>${total > 10 ? `<input type="search" class="av-search" data-avereth-travel-filter placeholder="Ziel suchen" value="${esc(filter)}" aria-label="Ziel suchen">` : ''}</div>`
++            + `${groups || '<p class="av-dim">Keine bekannten Ziele. Freitext bleibt möglich.</p>'}`
++            + `<div class="av-pane-foot"><label class="av-check"><input type="checkbox" data-avereth-stealth${stealth ? ' checked' : ''}> leise gehen</label>${crew}`
++            + `<span class="av-dim av-note">Auswahl ist ein Entwurf. Gesendet wird erst mit „Aktion senden“. Unterwegs kann etwas geschehen.</span></div>`;
++        if (keepFocus) { const f = own.travel.querySelector('[data-avereth-travel-filter]'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
++        return total;
++    }
++    function drawQuests(s) {
++        const t = travelOptions(s, content());
++        const qs = Object.values(s.quests || {}).filter((q) => questVisible(s, q) && ['active', 'offered'].includes(q.status));
++        const card = (q) => {
++            const target = q.hunt?.at || q.clear?.dungeon || null;
++            const opt = target ? t.options.find((o) => o.to === target && !o.disabled) : null;
++            const state = q.ready ? ['bereit', 'Abgabe in der Gildenhalle'] : q.status === 'offered' ? ['angeboten', ''] : ['aktiv', ''];
++            return `<article class="av-quest av-quest-${state[0]}"><header><span class="av-quest-title">${esc(q.title)}</span><span class="av-badge av-badge-${state[0]}">${esc(state[0])}</span></header>`
++                + `<div class="av-quest-meta">${esc([q.rank ? `Rang ${q.rank}` : null, q.payout_cp ? `Belohnung ${formatCoin(q.payout_cp, content())}` : q.reward ? `Belohnung ${q.reward}` : null].filter(Boolean).join(' · '))}</div>`
++                + `<p>${esc(q.kind === 'guild_contract' ? goalText(s, content(), q, { danger: true }).replace(/^ — /, '') : (q.task || q.desired_end_state || ''))}</p>`
++                + `<div class="av-actions">${opt ? `<button type="button" class="av-btn" data-avereth-quest-go="${esc(opt.key)}">Zum Ziel</button>` : target ? `<button type="button" class="av-btn" disabled title="Ziel noch nicht als Ort bekannt">Zum Ziel</button>` : ''}`
++                + `${q.ready ? `<button type="button" class="av-btn av-btn-quiet" data-avereth-draft-text="${esc(`I turn in the contract "${q.title}" at the Guild desk.`)}">Abgabe vorbereiten</button>` : ''}</div></article>`;
++        };
++        own.quests.innerHTML = `<div class="av-pane-head"><span class="av-pane-title">Aufträge</span></div>${qs.length ? `<div class="av-cards">${qs.map(card).join('')}</div>` : '<p class="av-dim">Keine aktiven Aufträge.</p>'}`;
++        return qs.length;
++    }
++    function drawPresent(s) {
++        const ids = (s.scene.present || []).filter((id) => id !== 'pc' && s.entities[id]);
++        const party = new Map(membersOf(s).map((m) => [m.who, m.mode]));
++        const card = (id) => {
++            const e = s.entities[id], handle = sceneHandle(s, content(), id), role = e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o : (e.species || e.descriptors?.[0]);
++            const dead = statusOf(s, id) === 'dead', aware = s.scene.awareness?.[id]?.level || null;
++            const tags = [party.has(id) ? (party.get(id) === 'wait' ? 'Party · wartet' : 'Party · folgt') : null, dead ? 'tot' : null, e.kind === 'creature' ? 'Kreatur' : null, aware ? `nimmt wahr: ${aware}` : null].filter(Boolean);
++            return `<article class="av-person${dead ? ' av-off' : ''}"><div class="av-person-name">${esc(handle)}</div><div class="av-dim">${esc(role || '')}</div>`
++                + `${tags.length ? `<div class="av-tags">${tags.map((x) => `<span class="av-tag">${esc(x)}</span>`).join('')}</div>` : ''}`
++                + `${!dead && e.kind === 'npc' ? `<div class="av-actions"><button type="button" class="av-btn av-btn-quiet" data-avereth-draft-text="${esc(`I speak to ${handle}: `)}">Ansprechen…</button></div>` : ''}</article>`;
++        };
++        own.present.innerHTML = `<div class="av-pane-head"><span class="av-pane-title">Anwesende</span><span class="av-dim">nur Bekanntes</span></div>${ids.length ? `<div class="av-cards av-cards-people">${ids.map(card).join('')}</div>` : '<p class="av-dim">Niemand außer Alaric.</p>'}`;
++        return ids.length;
++    }
++    function drawInventory(s) {
++        const { groups, equipped } = inventoryGroups(s, content());
++        const uses = availableActions(s, content()).actions.filter((a) => a.kind === 'use');
++        const useFor = (key) => uses.find((a) => a.object === key || a.object === 'item.' + key);
++        const row = (i) => { const u = useFor(i.key); return `<li class="av-item${i.ready ? ' av-item-ready' : ''}"><span class="av-item-name">${esc(i.name)}${i.qty > 1 ? ` <b>×${i.qty}</b>` : ''}</span><span class="av-dim">${esc(i.bits.join(' · '))}</span>${u ? `<button type="button" class="av-btn av-btn-small" data-avereth-use="${esc(u.key)}">Benutzen</button>` : ''}</li>`; };
++        const sections = Object.entries(groups).filter(([, l]) => l.length).map(([k, l]) => `<section class="av-group"><h5 class="av-h">${KIND[k]} <small>${l.length}</small></h5><ul class="av-items">${l.map(row).join('')}</ul></section>`).join('');
++        own.inv.innerHTML = `<div class="av-pane-head"><span class="av-pane-title">Inventar</span><span class="av-coin">⛁ ${esc(formatCoin(s.entities.pc.sheet.coin_cp, content()))}</span></div>`
++            + `<div class="av-equipped">${equipped.map((x) => `<span class="av-slot"><small>${esc(SLOT[x.slot] || x.slot)}</small>${esc(x.name)}</span>`).join('')}</div>${sections}`;
++        return Object.values(groups).reduce((n, l) => n + l.length, 0);
++    }
++    function refresh() {
++        const s = state();
++        if (!s?.entities?.pc?.sheet) { status.innerHTML = ''; tabs.innerHTML = ''; return; }
++        const lay = layout(), m = statusModel(s, content());
++        box.dataset.layout = lay;
++        box.dataset.combat = String(!!s.encounter);
++        status.innerHTML = lay === 'a' ? renderStatus(m) : '';
++        const combat = !!s.encounter;
++        const counts = { travel: drawTravel(s), quests: drawQuests(s), present: drawPresent(s), inv: drawInventory(s) };
++        own.sheet.innerHTML = renderSheet(s, content());
++        if (lay === 'b') sidePanel().innerHTML = renderStatus(m, { compact: false }) + renderSheet(s, content());
++        else if (side) { side.remove(); side = null; }
++        tabs.innerHTML = (combat ? `<span class="av-combat-note">⚔ Kampf läuft – Aktionen im Kampfbereich</span>` : '') + ORDER.map(([k, label]) => {
++            const p = pane(k);
++            if (!p || (lay === 'b' && k === 'sheet')) return '';
++            const off = p.hidden || (combat && ['travel', 'rest', 'trade', 'quests'].includes(k));
++            const n = counts[k];
++            return `<button type="button" role="tab" class="av-tab${open === k ? ' av-tab-active' : ''}" data-avereth-tab="${k}" aria-selected="${open === k}" aria-label="${label}"${off ? ' disabled' : ''}><span aria-hidden="true">${ICON[k]}</span><span class="av-tab-label"> ${label}</span>${n ? ` <small>${n}</small>` : ''}</button>`;
++        }).join('');
++        if (open && (pane(open)?.hidden || (combat && ['travel', 'rest', 'trade', 'quests'].includes(open)))) setOpen(open);
++    }
++    window.addEventListener('resize', () => refresh());
++    return { refresh, open: setOpen, reset() { if (open) setOpen(open); filter = ''; stealth = false; } };
++}
+diff --git a/avereth-engine/src/ui01/turncard.js b/avereth-engine/src/ui01/turncard.js
+new file mode 100644
+index 00000000..3a89db24
+--- /dev/null
++++ b/avereth-engine/src/ui01/turncard.js
+@@ -0,0 +1,91 @@
++// UI-01 prototype: "Was hat sich geändert?" – a compact card under a reply, derived only from the folded chat (the
++// player's record and the reply's record together): the state before the player's message against the state after
++// the reply. Display only: nothing is stored, asked or booked. Historical cards show what that turn changed then.
++import { foldChat, rec } from '../host.js';
++import { activeMessage } from '../v4/revisions.js';
++import { formatCoin } from '../economy.js';
++import { itemLabel } from '../util.js';
++import { placeName } from '../v4/domain.js';
++import { sceneHandle } from '../v4/scene_handles.js';
++import { deriveCharacter } from '../derived.js';
++
++const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const minutes = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
++const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
++
++/** The changes of the turn ending at reply i: {state, items: [{kind, text, tone}], details: string[]} or null. */
++export function turnChanges(chat, i, content) {
++    const reply = chat[i];
++    if (!reply || reply.is_user) return null;
++    const r = rec(reply);
++    let u = i - 1;
++    while (u >= 0 && !chat[u]?.is_user) u--;
++    if (u < 0) return null;
++    const ur = rec(chat[u]);
++    if (!r && !ur) return null;
++    if (!activeMessage(reply)) return { status: 'inaktive Revision', tone: 'muted', items: [], details: [] };
++    const before = foldChat(chat, u).state, after = foldChat(chat, i + 1).state;
++    if (!before?.entities?.pc?.sheet || !after?.entities?.pc?.sheet) return null;
++    const items = [], details = [];
++    const add = (kind, text, tone = 'info') => items.push({ kind, text, tone });
++    if (ur?.action_error) add('refused', `Nicht ausgeführt: ${ur.action_error}`, 'warn');
++    if (r?.extraction?.status === 'pending') add('pending', 'Weltabgleich läuft …', 'muted');
++    if (before.scene.at !== after.scene.at && after.places[after.scene.at]) add('place', `⌖ ${placeName(after, after.scene.at)}`, 'place');
++    const notArrived = (r?.rejected || []).find((x) => x.type === 'arrive' && x.to);
++    if (notArrived && before.scene.at === after.scene.at) add('place', `Ankunft nicht bestätigt: ${notArrived.to.name || placeName(after, notArrived.to) || 'Ziel'}`, 'warn');
++    const dt = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);
++    if (dt > 0) add('time', `◷ +${minutes(dt)}`, 'muted');
++    const a = after.entities.pc.sheet, b = before.entities.pc.sheet, dv = deriveCharacter(a, content);
++    for (const [k, label] of [['hp', 'HP'], ['mp', 'MP'], ['sta', 'STA']]) if (a[k] !== b[k]) add(k, `${label} ${signed(a[k] - b[k])} (${a[k]}/${dv['max' + label.charAt(0) + label.slice(1).toLowerCase()] ?? ''})`.replace(/\/\)$/, ')'), a[k] < b[k] ? 'bad' : 'good');
++    if (a.level > b.level) add('level', `Stufe ${a.level}!`, 'gold');
++    if (a.xp !== b.xp && a.level === b.level) add('xp', `${signed(a.xp - b.xp)} XP`, 'gold');
++    if (a.coin_cp !== b.coin_cp) add('coin', `⛁ ${a.coin_cp > b.coin_cp ? '+' : '−'}${formatCoin(Math.abs(a.coin_cp - b.coin_cp), content)}`, a.coin_cp > b.coin_cp ? 'good' : 'bad');
++    const inv = (s) => s.entities.pc.sheet.inventory || {};
++    const ia = inv(after), ib = inv(before);
++    for (const k of new Set([...Object.keys(ia), ...Object.keys(ib)])) {
++        const d = (ia[k] || 0) - (ib[k] || 0);
++        if (d) add('item', `${d > 0 ? '+' : '−'}${Math.abs(d) > 1 ? Math.abs(d) + '× ' : ''}${itemLabel(d > 0 ? after : before, content, k)}`, d > 0 ? 'good' : 'bad');
++    }
++    const eqName = (s) => Object.values(s.entities.pc.sheet.equipment || {}).map((x) => (typeof x === 'string' ? x : x.id)).sort().join('|');
++    if (eqName(after) !== eqName(before)) add('equip', 'Ausrüstung geändert', 'info');
++    for (const q of Object.values(after.quests || {})) {
++        const old = before.quests?.[q.id];
++        if (!old && q.status === 'offered') add('quest', `Auftrag angeboten: ${q.title}`, 'info');
++        else if (old && old.status !== q.status) add('quest', `${{ active: 'Auftrag angenommen', completed: 'Auftrag abgeschlossen', failed: 'Auftrag gescheitert', abandoned: 'Auftrag aufgegeben' }[q.status] || 'Auftrag: ' + q.status}: ${q.title}`, q.status === 'completed' ? 'gold' : 'info');
++        else if (old && !old.ready && q.ready) add('quest', `Abgabebereit: ${q.title}`, 'gold');
++    }
++    const skills = Object.keys(a.skills || {}).filter((k) => !(k in (b.skills || {})));
++    for (const k of skills) add('skill', `Neue Fähigkeit: ${content.skills?.get?.(k)?.name || k}`, 'gold');
++    const pa = new Set(after.scene.present || []), pb = new Set(before.scene.present || []);
++    const came = [...pa].filter((x) => x !== 'pc' && !pb.has(x) && after.entities[x]), went = before.scene.at === after.scene.at ? [...pb].filter((x) => x !== 'pc' && !pa.has(x) && before.entities[x]) : [];
++    if (came.length) add('people', `Hier: ${came.slice(0, 4).map((x) => sceneHandle(after, content, x)).join(', ')}${came.length > 4 ? ` +${came.length - 4}` : ''}`, 'info');
++    if (went.length) add('people', `Gegangen: ${went.slice(0, 3).map((x) => sceneHandle(before, content, x)).join(', ')}`, 'muted');
++    for (const x of r?.rejected || []) details.push(`${x.type}: ${x.rule}${x.why ? ` – ${x.why}` : ''}`);
++    return { items, details, status: r?.extraction?.status === 'pending' ? 'Weltabgleich läuft' : null };
++}
++
++export function renderTurnCard(t) {
++    if (!t || (!t.items.length && !t.details.length && !t.status)) return '';
++    const main = t.items.filter((x) => !['pending'].includes(x.kind));
++    const line = main.map((x) => `<span class="av-chg av-chg-${x.tone}">${esc(x.text)}</span>`).join('');
++    return `<div class="av-ui av-turncard" data-avereth-turncard>${t.status ? `<span class="av-chg av-chg-muted">${esc(t.status)}</span>` : ''}${line || (t.status ? '' : '<span class="av-chg av-chg-muted">Keine mechanische Änderung</span>')}`
++        + `${t.details.length ? `<details class="av-turn-details"><summary>Details (${t.details.length})</summary><ul>${t.details.map((d) => `<li>${esc(d)}</li>`).join('')}</ul></details>` : ''}</div>`;
++}
++
++/** Decorate the latest replies of the chat in the DOM (re-run after every render; idempotent). */
++export function decorateTurnCards(chat, content, { last = 12 } = {}) {
++    const ids = [];
++    for (let i = chat.length - 1; i >= 0 && ids.length < last; i--) if (!chat[i].is_user && rec(chat[i])) ids.push(i);
++    for (const i of ids) {
++        const host = document.querySelector(`#chat .mes[mesid="${i}"] .mes_text`);
++        if (!host) continue;
++        host.querySelectorAll('[data-avereth-turncard]').forEach((n) => n.remove());
++        let html = '';
++        try { html = renderTurnCard(turnChanges(chat, i, content)); } catch (e) { console.warn('[Avereth] turn card', e); }
++        if (!html) continue;
++        const anchor = host.querySelector(':scope > details[class*="avereth-hud"], :scope > section[class*="avereth-board"], :scope > details[class*="avereth-combat-hud"]');
++        const wrap = document.createElement('div');
++        wrap.innerHTML = html;
++        if (anchor) anchor.before(wrap.firstChild); else host.append(wrap.firstChild);
++    }
++}
+diff --git a/avereth-engine/src/ui_party.js b/avereth-engine/src/ui_party.js
+index bdc6161c..d03f5066 100644
+--- a/avereth-engine/src/ui_party.js
++++ b/avereth-engine/src/ui_party.js
+@@ -1,5 +1,6 @@
+ import {partyControls,tacticOptions} from './v4/party_actions.js';
+ import {partyView,membersOf} from './party.js';
++import {sceneHandle} from './v4/scene_handles.js';
+ 
+ // Selections belong to this chat revision. Opening or reading the panel never sends input.
+ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}) {
+@@ -72,7 +73,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+             for (const a of candidates) {
+                 const label=el('label',group);
+                 const check=el('input',label); check.type='checkbox';check.value=a.ref;
+-                label.append(s.entities[a.ref].name);
++                label.append(s.entities[a.ref].name || sceneHandle(s,content(),a.ref)); // UI-01: unnamed people showed "null"
+             }
+             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
+         }
+diff --git a/avereth-engine/src/v4/runtime.js b/avereth-engine/src/v4/runtime.js
+index 7d987cbd..136ddb49 100644
+--- a/avereth-engine/src/v4/runtime.js
++++ b/avereth-engine/src/v4/runtime.js
+@@ -1,4 +1,5 @@
+ import { knownRouteTarget, explicitJourneyClause, knownRoutes } from './known_routes.js';
++import { travelChoice, travelCommands } from './travel_options.js';
+ import {SurrenderTransferError} from './commands.js';
+ import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
+ import {extractJsonObject} from './json.js';
+@@ -920,8 +921,11 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
+             ? nativeAction(before,content,msg.mes,u) : null;
+         const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
+         if (dest) {
+-            r = knownRoutes(before).includes(dest[1]) && before.entities.pc?.status!=='dead'
+-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:[{seq:1,type:'go',to:dest[1],quote:msg.mes}]},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
++            // UI-01 prototype: #go accepts every known id of the travel choices (not only the visible ones), with their
++            // own step form (a Dungeon from outside ends at its gate); the GO handler still decides the rest
++            const choice = travelChoice(before, content, {to:dest[1]}) || travelChoice(before, content, {to:dest[1], gate:true});
++            r = choice && before.entities.pc?.status!=='dead'
++                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
+                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
+         } else if (native?.combatRequest) {
+             // A standalone coordination request already uses the PC's hold in battle.
+diff --git a/avereth-engine/src/v4/travel_options.js b/avereth-engine/src/v4/travel_options.js
+new file mode 100644
+index 00000000..f83fea0c
+--- /dev/null
++++ b/avereth-engine/src/v4/travel_options.js
+@@ -0,0 +1,165 @@
++// UI-01 prototype (recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md): the travel choices the player may click,
++// read from the existing place book, catalog sources and journey state. Read only: no event, roll, count, time or
++// place is made here. A choice is a request to the existing GO / journey.continue handler, which still decides access,
++// time, PULSE, party and arrival exactly as for typed or planned movement.
++//
++// Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → shown (these groups) →
++// reachable/accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
++import { knownPlace } from './place_book.js';
++import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText } from './dungeon.js';
++import { settlementOf, realmOf, childrenOf, hallOfSettlement, placeName, contracts, approachingHere } from './domain.js';
++import { routePlaces, journeyReady } from './catalog.js';
++import { reportedPlaces } from './known.js';
++import { following } from '../party.js';
++import { sectionStep } from './sections.js';
++
++const GROUPS = [
++    ['underway', 'Unterwegs'],
++    ['here', 'Hier'],
++    ['exits', 'Ausgänge'],
++    ['far', 'Weiter weg'],
++];
++
++/** Can travel be chosen now at all? A reason when not (the same blockers as the composer). */
++export function travelBlocked(s) {
++    if (!s?.entities?.pc?.sheet || s.mode === 'creation') return 'Charaktererstellung läuft.';
++    if (s.entities.pc.status === 'dead') return 'Alaric ist tot.';
++    if (s.encounter) return 'Nicht während eines Kampfes.';
++    if (s.pending_combat?.length) return 'Ein Angriff steht unmittelbar bevor.';
++    if (s.encounter?.negotiation) return 'Erst die Verhandlung beantworten.';
++    return null;
++}
++
++/**
++ * The grouped travel choices of the current state.
++ * @returns {{blocked: string|null, groups: {key, label, options: object[]}[], options: object[]}}
++ *   option: {key, kind: 'go'|'continue', to, gate?, label, sub, tags: string[], disabled?: string, group, rank}
++ */
++export function travelOptions(s, content) {
++    const blocked = travelBlocked(s);
++    const at = s?.scene?.at;
++    if (blocked || !at || !s.places?.[at]) return { blocked: blocked || 'Kein bekannter Standort.', groups: [], options: [] };
++    const mine = dungeonOf(s, at), myRoot = trueDungeonOf(s, at), town = settlementOf(s, at), realm = realmOf(s, at);
++    const options = [], seen = new Set();
++    const tagsOf = (id) => {
++        const p = s.places[id], tags = [];
++        if (p.known === 'reported') tags.push('gehört');
++        else if ((s.scene.history || []).includes(id)) tags.push('besucht');
++        if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Auftrag');
++        if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Ziel');
++        if (p.dungeon?.real) tags.push('Dungeon');
++        if ((p.tags || []).includes('guild_hall')) tags.push('Gilde');
++        return tags;
++    };
++    const fits = (id) => {
++        const d = dungeonOf(s, id);
++        return !d || d === id || (d === mine && roomKnown(s, id));
++    };
++    const add = (group, id, extra = {}) => {
++        if (!id || id === at || !s.places[id] || s.places[id].kind === 'realm' || !knownPlace(s, id) || !fits(id)) return;
++        // a room of a Dungeon is reached only by its known way from the room beside it, never as a far destination
++        if (group !== 'exits' && dungeonOf(s, id) && dungeonOf(s, id) !== id) return;
++        const key = `${extra.kind || 'go'}:${id}:${extra.gate ? 'gate' : ''}`;
++        if (seen.has(key)) return;
++        seen.add(key);
++        const p = s.places[id];
++        const root = trueDungeonOf(s, id) === id ? id : null;
++        // a true Dungeon from outside: the step ends at its gate; going in is the next, separate choice (GPT §7.2)
++        const gate = extra.gate ?? (root && root !== myRoot ? true : undefined);
++        const sub = [p.kind === 'settlement' ? 'Siedlung' : null, root ? (dungeonText(s, id) || 'Dungeon').replace(/^a Dungeon: /, '') : null,
++            p.known === 'reported' ? 'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
++        options.push({ key, kind: 'go', to: id, label: placeName(s, id), sub, tags: tagsOf(id), group, rank: options.length, ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}` } : {}), ...extra });
++    };
++
++    // Unterwegs: a journey ready to continue, the Dungeon a detour left, the way back to that stop
++    const ready = journeyReady(s, { c: true });
++    if (ready) {
++        const key = `continue:${ready.id}`;
++        seen.add(key);
++        options.push({ key, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -2 });
++    }
++    const goal = s.scene?.approaching;
++    if (goal && s.places[goal] && !approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at) {
++        add('underway', s.scene.approaching_at, { label: `Zurück zum Weg: ${placeName(s, s.scene.approaching_at)}`, sub: 'Rückkehr vom Abstecher', rank: -1 });
++    }
++    if (goal && s.places[goal]) add('underway', goal, { label: `Weiter nach ${placeName(s, goal)}`, sub: 'Ziel der Reise' });
++    // out on the road (not in a town or Dungeon) the goal he set out for is the way on
++    const onRoad = !town && !mine;
++    const insideNow = !!mine && at !== myRoot;
++    for (const i of Object.values(s.intents || {})) if (!insideNow && (i.status === 'active' || i.status === 'paused'))
++        add(onRoad ? 'underway' : 'far', i.place, onRoad && s.places[i.place] ? { label: `Weiter nach ${placeName(s, i.place)}`, sub: `Ziel: ${i.goal}` } : {});
++
++    // Ausgänge: the known ways from here in a Dungeon; at its gate only the step inside (no room behind the gate)
++    if (mine && at !== myRoot) {
++        for (const e of exitsFrom(s, at)) {
++            if (e.hidden) continue;
++            const label = e.out ? `Hinaus: ${placeName(s, e.to)}` : `${e.name ? e.name + ' → ' : ''}${placeName(s, e.to)}`;
++            add('exits', e.to, { label, sub: e.link.both ? '' : 'Einbahnweg', gate: false, ...(e.blocker ? { disabled: `versperrt: ${e.blocker.name}` } : {}) });
++        }
++        if (myRoot && at !== myRoot) add('exits', myRoot, { label: `Zum Ausgang: ${placeName(s, myRoot)}`, gate: false });
++        // the next part not seen yet, or the way down, exactly as the section rules give it (never a pre-made id)
++        if (myRoot) for (const [word, label] of [['on', 'Weiter (unerkundet)'], ['down', 'Hinab (unerkundet)']]) {
++            const st = sectionStep(s, word);
++            if (!st) continue;
++            const key = `go:new:${word}`;
++            if (st.preview && !seen.has('go:new:on')) { seen.add(key); options.push({ key, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, sub: 'die Abschnittsregel des Dungeons entscheidet', tags: ['Dungeon'], group: 'exits', rank: options.length }); }
++            else if (st.refuse && word === 'down' && /sealed/.test(st.refuse)) { seen.add(key); options.push({ key, kind: 'go', to: { new: word }, label: 'Hinab', sub: '', tags: ['Dungeon'], group: 'exits', rank: options.length, disabled: 'versiegelt, bis der Wächter dieser Ebene fällt' }); }
++        }
++    }
++    if (trueDungeonOf(s, at) === at) {
++        // standing at the gate: going in is its own deliberate choice through the existing gate check (fee, seals)
++        const key = `go:${at}:enter`;
++        seen.add(key);
++        options.push({ key, kind: 'go', to: at, enter: true, label: `Eintreten: ${placeName(s, at)}`, sub: 'Zugang und Gebühr prüft die Engine', tags: ['Dungeon'], group: 'exits', rank: -1 });
++    }
++
++    // inside a Dungeon (past its gate) only its known ways lead anywhere: no far place, no teleport out of a room
++    const inside = !!mine && at !== myRoot;
++    // Hier: the settlement, its hall, places of it he knows, the way back he came
++    if (inside) { /* exits only */ }
++    else if (town) {
++        add('here', hallOfSettlement(s, town));
++        for (const p of Object.values(s.places)) if (settlementOf(s, p.id) === town && !trueDungeonOf(s, p.id) && p.id !== town) add('here', p.id);
++        add('here', town);
++    } else if (!mine) {
++        // out in the land: the parts of this place and the place it lies in; its neighbours are further away
++        const here = s.places[at];
++        if (here?.parent && s.places[here.parent]?.kind !== 'realm') add('here', here.parent);
++        for (const c of childrenOf(s, at)) if (!dungeonOf(s, c) || trueDungeonOf(s, c) === c) add('here', c);
++        if (here?.parent) for (const c of childrenOf(s, here.parent)) if (!dungeonOf(s, c) || trueDungeonOf(s, c) === c) add('far', c);
++    } else if (at === myRoot) {
++        const outside = s.places[at]?.parent;
++        if (outside && s.places[outside]?.kind !== 'realm') add('here', outside);
++    }
++
++    // Weiter weg: contract and goal places, the towns and Dungeons of this land, places known by report, recent route
++    if (!inside) {
++    for (const q of contracts(s)) if (q.status === 'active') { add('far', q.hunt?.at); add('far', q.clear?.dungeon); }
++    for (const r of routePlaces(s)) add(settlementOf(s, r.id) === town && town ? 'here' : 'far', r.id);
++    if (realm) {
++        for (const p of Object.values(s.places)) if (p.kind === 'settlement' && realmOf(s, p.id) === realm) add('far', p.id);
++        for (const id of nearDungeons(s, town, realm)) add('far', id);
++    }
++    for (const p of reportedPlaces(s)) add('far', p.id);
++    }
++
++    const party = following(s).map((m) => m.who);
++    for (const o of options) if (party.length && o.group !== 'exits') o.party = party;
++    const groups = GROUPS.map(([key, label]) => ({ key, label, options: options.filter((o) => o.group === key).sort((a, b) => a.rank - b.rank) }))
++        .filter((g) => g.options.length);
++    return { blocked: null, groups, options };
++}
++
++/** The option a typed selection or a #go id names, if it is one of the current choices. */
++export function travelChoice(s, content, { to = null, kind = 'go', gate = false, enter = false } = {}) {
++    const { options } = travelOptions(s, content);
++    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
++    return options.find((o) => o.kind === kind && (kind === 'continue' || same(o.to, to)) && !!o.gate === !!gate && !!o.enter === !!enter && !o.disabled) || null;
++}
++
++/** The engine commands of a chosen option: the same GO / journey.continue the planner would issue. */
++export function travelCommands(option, { stealth = false, quote } = {}) {
++    if (option.kind === 'continue') return [{ seq: 1, type: 'journey.continue', quote: quote || option.label }];
++    return [{ seq: 1, type: 'go', to: option.to, quote: quote || option.label,
++        ...(option.gate ? { gateFirst: true } : {}), ...(stealth ? { manner: { kind: 'stealth' } } : {}) }];
++}
+diff --git a/avereth-engine/style.css b/avereth-engine/style.css
+index 581186e9..9b13606f 100644
+--- a/avereth-engine/style.css
++++ b/avereth-engine/style.css
+@@ -226,3 +226,240 @@
+ /* Saved messages from older builds may still carry the old live action. */
+ .mes_text [data-avereth-party] { display: none; }
+ #avereth-party-panel details, #avereth-party-panel label { display:block; margin:.3em 0 .3em .6em; }
++
++/* ==========================================================================================================
++   UI-01 prototype design system (recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md)
++   Dark fantasy, calm surfaces, bronze/gold accents. Tokens first; components are scoped to .av-ui, the current
++   composer and Avereth message markup (ST may prefix message classes with custom-: [class*=] covers both).
++   No web fonts, no CDN. Older rules above stay for markup not yet migrated.
++   ========================================================================================================== */
++:root {
++  --av-ink: #ece4d4; --av-ink-dim: #b9ad96; --av-ink-faint: #8a7f6b;
++  --av-panel: rgba(21, 18, 14, .94); --av-panel-2: rgba(33, 27, 21, .96); --av-panel-3: rgba(46, 38, 29, .96);
++  --av-line: rgba(204, 166, 98, .20); --av-line-strong: rgba(204, 166, 98, .48);
++  --av-gold: #d4ae68; --av-gold-hi: #f0d79e; --av-bronze: #a9773d; --av-leather: #6b4a2b;
++  --av-hp: #b8463c; --av-mp: #4677bd; --av-sta: #6a9a4a; --av-xp: #c79a45;
++  --av-good: #8dbb6f; --av-bad: #dc7262; --av-warn: #e3ac4f; --av-info: #b9c7d6;
++  --av-radius: 8px; --av-radius-s: 5px; --av-gap: .5rem;
++  --av-head: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
++  --av-body: inherit; --av-num: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
++  --av-shadow: 0 8px 28px rgba(0, 0, 0, .5);
++  --av-focus: 0 0 0 2px #14110e, 0 0 0 4px var(--av-gold-hi);
++}
++
++/* ---- the current composer: one calm panel ------------------------------------------------------------ */
++#avereth-action-composer.av-ui {
++  color: var(--av-ink); background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel));
++  border: 1px solid var(--av-line-strong); border-bottom: 0; border-radius: var(--av-radius) var(--av-radius) 0 0;
++  padding: .45em .55em .35em; font-size: .86em; box-shadow: 0 -6px 24px rgba(0,0,0,.35);
++}
++#avereth-action-composer.av-ui > div:first-of-type:not(.av-status-host) { font-size: .9em; color: var(--av-ink-dim); }
++#avereth-action-composer.av-ui details[data-replaced] { display: none !important; }
++#avereth-action-composer.av-ui button, #avereth-side button {
++  background: linear-gradient(180deg, rgba(70,56,40,.55), rgba(40,32,24,.65)); color: var(--av-ink);
++  border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .28em .62em; font: inherit;
++  cursor: pointer; text-shadow: none; transition: background .15s, border-color .15s, transform .08s; white-space: normal; max-width: 100%;
++}
++#avereth-action-composer.av-ui button:hover:enabled, #avereth-side button:hover:enabled { border-color: var(--av-gold); background: linear-gradient(180deg, rgba(96,76,50,.7), rgba(52,41,29,.8)); text-decoration: none; }
++#avereth-action-composer.av-ui button:active:enabled { transform: translateY(1px); }
++#avereth-action-composer.av-ui button:focus-visible, #avereth-side button:focus-visible, .av-ui :is(input, select, summary):focus-visible { outline: none; box-shadow: var(--av-focus); }
++#avereth-action-composer.av-ui button:disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
++#avereth-action-composer.av-ui button[aria-pressed="true"] { border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); background: linear-gradient(180deg, rgba(120,92,52,.75), rgba(70,54,34,.85)); font-weight: 600; }
++#avereth-action-composer.av-ui select, #avereth-action-composer.av-ui input[type="search"], #avereth-action-composer.av-ui input[type="number"] {
++  background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .2em .4em;
++}
++#avereth-action-send { background: linear-gradient(180deg, #8a6a33, #5d4521) !important; border-color: var(--av-gold) !important; font-weight: 700; letter-spacing: .02em; }
++
++/* ---- status bar ---------------------------------------------------------------------------------------- */
++.av-status { display: grid; grid-template-columns: minmax(12em, 1.2fr) minmax(16em, 2.4fr) auto; gap: .35em .9em; align-items: center; padding: .15em .1em .45em; border-bottom: 1px solid var(--av-line); margin-bottom: .35em; }
++.av-status button.av-status-id { all: unset; cursor: pointer; display: flex; flex-direction: column; min-width: 0; border-radius: var(--av-radius-s); padding: .1em .3em; }
++.av-status button.av-status-id:focus-visible { box-shadow: var(--av-focus); }
++.av-status-name { font-family: var(--av-head); font-size: 1.12em; color: var(--av-gold-hi); letter-spacing: .04em; }
++.av-crest { display: none; }
++.av-status-meta { font-size: .82em; color: var(--av-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++.av-attn { color: var(--av-warn); }
++.av-status-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25em .6em; }
++.av-bar { display: grid; grid-template-columns: 2.3em 1fr auto; align-items: center; gap: .35em; font-size: .8em; }
++.av-bar-label { color: var(--av-ink-dim); font-weight: 700; letter-spacing: .05em; }
++.av-bar-track { height: .55em; border-radius: 99px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(0,0,0,.6); overflow: hidden; }
++.av-bar-fill { display: block; height: 100%; border-radius: inherit; background: var(--av-bar, var(--av-gold)); box-shadow: 0 0 8px var(--av-bar, var(--av-gold)); transition: width .3s ease; }
++.av-bar-hp { --av-bar: var(--av-hp); } .av-bar-mp { --av-bar: var(--av-mp); } .av-bar-sta { --av-bar: var(--av-sta); } .av-bar-xp { --av-bar: var(--av-xp); }
++.av-bar-num { font-family: var(--av-num); font-variant-numeric: tabular-nums; color: var(--av-ink); }
++.av-bar-num small { color: var(--av-ink-faint); }
++.av-status-world { display: flex; flex-direction: column; align-items: flex-end; gap: .1em; font-size: .82em; color: var(--av-ink-dim); text-align: right; }
++.av-coin { color: var(--av-gold); font-weight: 600; }
++.av-dead .av-status-name { color: var(--av-bad); }
++@media (max-width: 900px) {
++  .av-status { grid-template-columns: 1fr auto; }
++  .av-status-bars { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
++
++/* ---- tabs and panes ------------------------------------------------------------------------------------ */
++.av-tabs { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; }
++#avereth-action-composer.av-ui .av-tab { background: transparent; border-color: transparent; color: var(--av-ink-dim); padding: .25em .55em; border-radius: 99px; }
++#avereth-action-composer.av-ui .av-tab:hover:enabled { color: var(--av-ink); border-color: var(--av-line-strong); background: rgba(255,255,255,.03); }
++#avereth-action-composer.av-ui .av-tab.av-tab-active { color: var(--av-gold-hi); border-color: var(--av-gold); background: rgba(212,174,104,.12); }
++.av-tab small { font-family: var(--av-num); font-size: .78em; color: var(--av-ink-faint); margin-left: .15em; }
++.av-tab-active small { color: var(--av-gold); }
++.av-combat-note { color: var(--av-bad); font-weight: 600; margin-right: .5em; }
++.av-panes > * { display: none; }
++.av-panes > .av-pane-active { display: block; animation: av-in .14s ease-out; }
++@keyframes av-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
++@media (prefers-reduced-motion: reduce) { .av-panes > .av-pane-active { animation: none; } .av-bar-fill { transition: none; } }
++.av-panes > .av-pane-active, .av-panes > details.av-pane-active { margin-top: .4em; padding: .55em .6em; border: 1px solid var(--av-line); border-radius: var(--av-radius); background: rgba(0,0,0,.22); max-height: min(46vh, 26em); overflow: auto; }
++.av-panes > details > summary { display: none; }
++.av-pane-head { display: flex; align-items: center; justify-content: space-between; gap: .6em; margin-bottom: .4em; }
++.av-pane-title { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .05em; font-size: 1.02em; }
++.av-pane-foot { display: flex; flex-wrap: wrap; gap: .35em 1em; align-items: center; margin-top: .5em; padding-top: .45em; border-top: 1px solid var(--av-line); }
++.av-note { flex-basis: 100%; font-size: .85em; }
++.av-dim { color: var(--av-ink-dim); font-size: .92em; }
++.av-blocked { color: var(--av-warn); }
++.av-h { margin: .55em 0 .3em; font-family: var(--av-head); font-size: .82em; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--av-gold); }
++.av-h small { font-family: var(--av-num); color: var(--av-ink-faint); letter-spacing: 0; }
++.av-search { min-width: 12em; }
++.av-check { display: inline-flex; align-items: center; gap: .35em; cursor: pointer; }
++
++/* travel options: compact cards in a grid */
++.av-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5em, 1fr)); gap: .35em; }
++#avereth-action-composer.av-ui .av-option { display: flex; flex-direction: column; align-items: flex-start; gap: .12em; text-align: left; padding: .38em .55em; min-height: 2.6em; }
++.av-option-title { font-weight: 600; color: var(--av-ink); line-height: 1.25; }
++.av-option-sub { font-size: .8em; color: var(--av-ink-dim); line-height: 1.2; }
++.av-tags { display: flex; flex-wrap: wrap; gap: .2em; margin-top: .12em; }
++.av-tag { font-size: .7em; line-height: 1.3; padding: 0 .4em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); }
++.av-tag-auftrag, .av-tag-ziel { border-color: var(--av-gold); color: var(--av-gold-hi); }
++.av-tag-gehört { border-style: dashed; }
++.av-tag-dungeon { border-color: rgba(220,114,98,.6); color: #f0b3a8; }
++.av-more > summary { cursor: pointer; color: var(--av-ink-dim); margin: .35em 0; }
++.av-more > summary:hover { color: var(--av-ink); }
++
++/* cards: quests, people */
++.av-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17em, 1fr)); gap: .45em; }
++.av-cards-people { grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); }
++.av-card, .av-quest, .av-person { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.15)); padding: .5em .6em; }
++.av-quest header { display: flex; justify-content: space-between; gap: .5em; align-items: baseline; }
++.av-quest-title { font-family: var(--av-head); color: var(--av-ink); font-size: .98em; }
++.av-quest-meta { font-size: .82em; color: var(--av-gold); margin: .15em 0; }
++.av-quest p { margin: .25em 0; font-size: .88em; color: var(--av-ink-dim); }
++.av-quest-bereit { border-color: var(--av-gold); box-shadow: inset 0 0 0 1px rgba(212,174,104,.35); }
++.av-badge { font-size: .72em; text-transform: uppercase; letter-spacing: .08em; padding: .05em .45em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); white-space: nowrap; }
++.av-badge-bereit { color: #1a140c; background: var(--av-gold); border-color: var(--av-gold); }
++.av-badge-aktiv { color: var(--av-good); border-color: rgba(141,187,111,.5); }
++.av-actions { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .35em; }
++#avereth-action-composer.av-ui .av-btn-quiet { background: transparent; }
++#avereth-action-composer.av-ui .av-btn-small { padding: .1em .45em; font-size: .85em; }
++.av-person-name { font-weight: 700; color: var(--av-ink); }
++.av-off { opacity: .55; }
++
++/* inventory */
++.av-equipped { display: flex; flex-wrap: wrap; gap: .35em; margin-bottom: .3em; }
++.av-slot { display: inline-flex; flex-direction: column; padding: .25em .5em; border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); background: rgba(212,174,104,.07); max-width: 20em; }
++.av-slot small { font-size: .7em; text-transform: uppercase; letter-spacing: .08em; color: var(--av-gold); }
++.av-items { list-style: none; margin: 0; padding: 0; display: grid; gap: .1em; }
++.av-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .6em; align-items: center; padding: .2em .25em; border-bottom: 1px solid rgba(255,255,255,.04); }
++.av-item-name b { color: var(--av-gold); font-family: var(--av-num); }
++.av-item-ready .av-item-name { color: var(--av-gold-hi); }
++
++/* character sheet (pane and side panel) */
++.av-sheet { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: .45em; }
++.av-span { grid-column: 1 / -1; }
++.av-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6em, 1fr)); gap: .3em; }
++.av-stat { display: flex; flex-direction: column; align-items: center; padding: .25em .2em; border: 1px solid var(--av-line); border-radius: var(--av-radius-s); background: rgba(0,0,0,.25); }
++.av-stat span { font-size: .68em; letter-spacing: .1em; color: var(--av-ink-faint); text-transform: uppercase; }
++.av-stat b { font-family: var(--av-num); font-size: 1.05em; color: var(--av-ink); }
++.av-stats-small { margin-top: .3em; } .av-stat-small b { font-size: .9em; }
++.av-kv { display: grid; gap: .2em; }
++.av-kv-row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: .5em; font-size: .9em; }
++.av-k { color: var(--av-ink-faint); font-size: .85em; text-transform: uppercase; letter-spacing: .06em; padding-top: .1em; }
++.av-v i { color: var(--av-ink-faint); font-style: normal; }
++.av-skill { border-top: 1px solid rgba(255,255,255,.05); padding: .15em 0; }
++.av-skill summary { cursor: pointer; display: flex; justify-content: space-between; gap: .6em; }
++.av-skill-name { font-weight: 600; } .av-skill-meta { font-size: .82em; color: var(--av-ink-dim); }
++.av-skill p { margin: .2em 0 .3em; font-size: .85em; color: var(--av-ink-dim); }
++
++/* chip and send row of the existing composer */
++#avereth-action-composer.av-ui #avereth-action-chip { padding: .3em .5em; border: 1px solid var(--av-gold); border-radius: var(--av-radius); background: rgba(212,174,104,.1); }
++#avereth-action-composer.av-ui #avereth-action-chip > span { color: var(--av-gold-hi); font-weight: 600; }
++#avereth-action-composer.av-ui #avereth-action-chip > span::before { content: "Gewählt: "; color: var(--av-ink-dim); font-weight: 400; }
++#avereth-action-composer.av-ui #avereth-action-send-row label { color: var(--av-ink-dim); }
++
++/* ---- layout B: side panel ------------------------------------------------------------------------------- */
++.av-side { position: fixed; z-index: 30; top: calc(var(--topBarBlockSize, 40px) + 10px); right: 12px; width: min(330px, calc((100vw - var(--sheldWidth, 50vw)) / 2 - 24px));
++  max-height: calc(100vh - var(--topBarBlockSize, 40px) - 24px); overflow: auto; color: var(--av-ink); font-size: .84em;
++  background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel)); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius); padding: .6em .65em; box-shadow: var(--av-shadow); }
++.av-side .av-status { grid-template-columns: 1fr; }
++.av-side .av-status-bars { grid-template-columns: 1fr; }
++.av-side .av-status-world { align-items: flex-start; text-align: left; }
++.av-side .av-sheet { grid-template-columns: 1fr; }
++#avereth-action-composer[data-layout="b"] .av-status-host { display: none; }
++
++/* ---- turn card under a reply ---------------------------------------------------------------------------- */
++.mes_text [class*="av-turncard"] { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; margin: .6em 0 .25em; padding: .35em .45em; border-radius: var(--av-radius); border: 1px solid var(--av-line); background: rgba(14,11,8,.55); font-size: .82em; }
++.mes_text [class*="av-chg"] { padding: .06em .5em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink); background: rgba(255,255,255,.03); white-space: nowrap; }
++.mes_text [class*="av-chg-good"] { border-color: rgba(141,187,111,.55); color: #cfe6bf; }
++.mes_text [class*="av-chg-bad"] { border-color: rgba(220,114,98,.6); color: #f4c4ba; }
++.mes_text [class*="av-chg-gold"] { border-color: var(--av-gold); color: var(--av-gold-hi); background: rgba(212,174,104,.12); }
++.mes_text [class*="av-chg-warn"] { border-color: var(--av-warn); color: #f6d39a; }
++.mes_text [class*="av-chg-place"] { border-color: rgba(185,199,214,.55); color: #dfe7ef; }
++.mes_text [class*="av-chg-muted"] { color: var(--av-ink-dim); border-style: dashed; }
++.mes_text [class*="av-turn-details"] { flex-basis: 100%; font-size: .92em; color: var(--av-ink-dim); }
++.mes_text [class*="av-turn-details"] summary { cursor: pointer; }
++.mes_text [class*="av-turn-details"] ul { margin: .2em 0 0 1.1em; padding: 0; }
++
++/* ---- message HUD, system panel, combat and board: same language ------------------------------------------ */
++#chat .mes_text details:is([class*="avereth-hud"]):not([class*="combat"]) { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: rgba(14,11,8,.5); padding: .25em .6em; font-size: .82em; opacity: 1; }
++#chat .mes_text details[class*="avereth-hud"] > summary { font-family: inherit; color: var(--av-ink-dim); }
++#chat .mes_text [class*="avereth-hud-body"] { font-family: inherit; line-height: 1.5; color: var(--av-ink); }
++#chat .mes_text [class*="avereth-hud-body"] b { color: var(--av-gold); font-weight: 600; }
++#chat .mes_text [class*="avereth-system-panel"] { font-family: inherit; border-color: var(--av-line); border-left: 3px solid var(--av-gold); background: rgba(14,11,8,.6); border-radius: var(--av-radius); }
++#chat .mes_text [class*="avereth-system-warning"] { border-left-color: var(--av-warn); color: #f6d39a; }
++#chat .mes_text details[class*="avereth-combat-hud"] { border: 1px solid rgba(220,114,98,.45); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(40,18,14,.72), rgba(16,11,9,.75)); padding: .35em .65em .5em; }
++#chat .mes_text details[class*="avereth-combat-hud"] > summary { font-family: var(--av-head); letter-spacing: .05em; color: #f3c3b5; }
++#chat .mes_text [class*="avereth-combat-body"] { font-family: inherit; }
++#chat .mes_text [class*="avereth-combat-table"] { border-color: rgba(220,114,98,.3); }
++#chat .mes_text [class*="avereth-combat-head"] { color: var(--av-ink-faint); font-size: .8em; text-transform: uppercase; letter-spacing: .08em; }
++#chat .mes_text [class*="avereth-range"] { border-color: var(--av-line-strong); color: var(--av-ink-dim); font-size: .82em; }
++#chat .mes_text [class*="avereth-range-engaged"] { border-color: var(--av-bad); color: #f4c4ba; text-decoration: none; }
++#chat .mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], .avereth-draft, .custom-avereth-draft),
++#chat .mes_text [class*="avereth-action-controls"] button {
++  background: linear-gradient(180deg, rgba(70,56,40,.6), rgba(40,32,24,.7)); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .22em .6em; font-family: inherit;
++}
++#chat .mes_text button:is([data-avereth-select-skill], [data-avereth-select-target], [data-avereth-quest]):hover:enabled { border-color: var(--av-gold); text-decoration: none; background: linear-gradient(180deg, rgba(96,76,50,.75), rgba(52,41,29,.85)); }
++#chat .mes_text button[aria-pressed="true"] { border-color: var(--av-gold-hi) !important; box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.28) !important; background: linear-gradient(180deg, rgba(120,92,52,.8), rgba(70,54,34,.9)) !important; }
++#chat .mes_text button[data-avereth-select-target] { font-weight: 700; }
++#chat .mes_text [class*="avereth-action-controls"] { border-top: 1px solid rgba(220,114,98,.25); margin-top: .4em; }
++#chat .mes_text [class*="avereth-board"] h4 { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .06em; }
++#chat .mes_text [class*="avereth-board-card"] { border: 1px solid var(--av-line-strong); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(64,48,30,.5), rgba(24,19,14,.65)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
++#chat .mes_text [class*="avereth-board-card"] strong { font-family: var(--av-head); color: var(--av-ink); font-weight: 600; }
++#chat .mes_text [class*="avereth-board-meta"] { color: var(--av-gold); }
++#chat .mes_text [class*="avereth-party"] { font-size: .82em; color: var(--av-ink-dim); }
++
++/* ---- scene background layer (above ST's own #bg1, never over the UI) ------------------------------------- */
++#avereth-scene-bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center; opacity: 0; transition: opacity .6s ease, background-image .6s ease; pointer-events: none; }
++#avereth-scene-bg.av-bg-on { opacity: 1; }
++#avereth-scene-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,8,6,.25) 0%, rgba(10,8,6,.62) 70%, rgba(10,8,6,.78) 100%); }
++/* UI-01 refinements after the first host screenshots */
++.av-status { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; }
++.av-status-bars { grid-column: 1 / -1; }
++#avereth-action-composer.av-ui button.av-status-id, #avereth-side button.av-status-id { all: unset; cursor: pointer; display: flex; align-items: baseline; gap: .55em; min-width: 0; border-radius: var(--av-radius-s); padding: .1em .25em; }
++#avereth-action-composer.av-ui button.av-status-id:hover .av-status-name { color: #fff3d6; text-decoration: underline; text-underline-offset: .2em; }
++#avereth-action-composer.av-ui button.av-status-id:focus-visible, #avereth-side button.av-status-id:focus-visible { box-shadow: var(--av-focus); }
++.av-status-world { flex-direction: row; gap: .9em; align-items: baseline; }
++.av-bar { grid-template-columns: 2.4em minmax(3em, 1fr) auto; }
++.av-side .av-status-world { flex-direction: column; gap: .15em; }
++.av-side button.av-status-id { flex-direction: column; align-items: flex-start; }
++#avereth-action-composer.av-ui .av-tab { padding: .18em .5em; font-size: .92em; }
++.av-tabs { gap: .1em; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
++.av-tab[data-avereth-tab="sheet"] .av-tab-label { display: none; }
++@media (max-width: 760px) { .av-tab .av-tab-label { display: none; } }
++.av-option-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
++#avereth-action-composer.av-ui[data-combat="false"] #avereth-action-choices > details { display: none; }
++#avereth-action-composer.av-ui > div:not([class]):first-of-type, #avereth-action-composer.av-ui #avereth-action-status { font-size: .82em; color: var(--av-ink-faint); }
++.av-sheet { grid-template-columns: minmax(15em, 1fr) minmax(15em, 1.3fr); }
++@media (max-width: 760px) { .av-sheet { grid-template-columns: 1fr; } }
++.av-attn code { color: var(--av-gold-hi); }
++#avereth-party-panel fieldset { border: 1px solid var(--av-line); border-radius: var(--av-radius); padding: .35em .6em; }
++#avereth-party-panel legend { color: var(--av-gold); padding: 0 .3em; }
++#avereth-party-panel label { display: flex; align-items: center; gap: .4em; margin: .2em 0; }
++.av-status-name { white-space: nowrap; }
++#avereth-action-composer.av-ui button.av-status-id { flex: 0 1 auto; max-width: 100%; }
++.av-status-meta { min-width: 0; }
+diff --git a/avereth-engine/tests/ui01/travel_ui01.test.js b/avereth-engine/tests/ui01/travel_ui01.test.js
+new file mode 100644
+index 00000000..06b3a1c0
+--- /dev/null
++++ b/avereth-engine/tests/ui01/travel_ui01.test.js
+@@ -0,0 +1,102 @@
++// UI-01 prototype: the travel choices are read only, never a teleport, and a chosen destination plays exactly as the
++// same GO typed with #go or planned from free text (same events, same PULSE window), with no planner call for a
++// HUD choice with roleplay text. States: archived model-series chats (main testrun_10b, prefixes, display fields cut).
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat, rec } from '../../src/host.js';
++import { actionPrefix, validateActionSelection } from '../../src/action_input.js';
++import { prepareGenerationAsync } from '../../src/v4/runtime.js';
++import { travelOptions, travelCommands } from '../../src/v4/travel_options.js';
++import { exitsFrom, dungeonOf, trueDungeonOf } from '../../src/v4/dungeon.js';
++
++const S = JSON.parse(gunzipSync(readFileSync(new URL('./scenarios.json.gz', import.meta.url))));
++const content = await loadProductContent();
++const fold = (chat) => { const f = foldChat(chat); assert.deepEqual(f.errors, []); return f.state; };
++const noModel = async ({ purpose }) => { throw new Error('unexpected model request: ' + purpose); };
++
++test('travel choices are read only: no state, RNG, clock or count changes; no option in a fight', () => {
++    for (const [id, sc] of Object.entries(S)) {
++        const s = fold(sc.chat), before = JSON.stringify(s);
++        const t = travelOptions(s, content);
++        assert.equal(JSON.stringify(s), before, id);
++        if (s.encounter) assert.ok(t.blocked && !t.options.length, id);
++    }
++});
++
++test('never offered: a refuted report, a hidden way, a room of another Dungeon; inside a Dungeon only its known ways', () => {
++    for (const [id, sc] of Object.entries(S)) {
++        const s = fold(sc.chat), { options } = travelOptions(s, content);
++        const at = s.scene.at, mine = dungeonOf(s, at), hidden = new Set(exitsFrom(s, at, { hidden: true }).filter((e) => e.hidden).map((e) => e.to));
++        for (const o of options.filter((x) => typeof x.to === 'string')) {
++            assert.notEqual(s.places[o.to].known, 'false', `${id}: ${o.to}`);
++            assert.ok(!hidden.has(o.to), `${id}: hidden ${o.to}`);
++            const d = dungeonOf(s, o.to);
++            if (d && d !== o.to) assert.equal(d, mine, `${id}: room of another Dungeon ${o.to}`);
++        }
++        if (mine && at !== trueDungeonOf(s, at)) assert.ok(options.every((o) => o.group === 'exits'), `${id}: far choice from inside a Dungeon`);
++    }
++});
++
++test('every enabled choice is a valid typed selection that lowers to its own GO / journey.continue', () => {
++    for (const [id, sc] of Object.entries(S)) {
++        const s = fold(sc.chat);
++        for (const o of travelOptions(s, content).options.filter((x) => !x.disabled)) {
++            const sel = { id: 'x', kind: 'go', move: o.kind, to: o.to, gate: !!o.gate, enter: !!o.enter, label: o.label };
++            const v = validateActionSelection(sel, s, content);
++            assert.ok(v.ok, `${id} ${o.key}: ${v.reason}`);
++            assert.deepEqual(v.mapped.commands, travelCommands(o, { quote: o.label }));
++        }
++        assert.equal(validateActionSelection({ id: 'x', kind: 'go', move: 'go', to: 'loc.nowhere' }, s, content).ok, false);
++    }
++});
++
++async function play(chat, text, { input = null, llm = noModel } = {}) {
++    chat.push({ is_user: true, mes: text, extra: input ? { avereth_action_input: input } : {} });
++    const calls = [];
++    const r = await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async (req) => { calls.push(req.purpose); return llm(req); } });
++    return { r, calls, events: (rec(chat.at(-1))?.events || []).filter((e) => !['turn.begun'].includes(e.t)) };
++}
++const core = (events) => JSON.stringify(events.filter((e) => !['cmd.interpreted', 'input.recorded'].includes(e.t)).map((e) => {
++    if (e.t === 'cmd.resolved') { const d = { ...e.d }; delete d.quote; return { t: e.t, d }; }
++    if (e.t !== 'outcome.recorded') return e;
++    const o = structuredClone(e.d.outcome);
++    for (const r of o.resolutions || []) delete r.quote;
++    for (const g of o.auth?.gos || []) delete g.quote;
++    return { t: e.t, d: { ...e.d, outcome: o } };
++}));
++
++for (const [sid, pick] of [['s01_stadt', (o) => o.tags.includes('Gilde')], ['s05_pulse_halt', (o) => o.group === 'underway'], ['s02_gildenbrett', (o) => o.gate]]) {
++    test(`${sid}: #go, the typed choice (roleplay text, no planner) and free text planned to the same GO play the same turn`, async () => {
++        const s = fold(S[sid].chat), o = travelOptions(s, content).options.find(pick);
++        assert.ok(o, 'choice present');
++        const cmd = travelCommands(o)[0];
++        // #go
++        const a = await play(structuredClone(S[sid].chat), `#go ${o.to}`);
++        // typed choice with roleplay text
++        const chatB = structuredClone(S[sid].chat), text = 'Ich nicke und mache mich auf den Weg.';
++        const selection = { id: 'sel', kind: 'go', move: o.kind, to: o.to, gate: !!o.gate, enter: !!o.enter, label: o.label };
++        const b = await play(chatB, text, { input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chatB), mode: 'hud_roleplay', selection, text, label: 'Reise: ' + o.label } });
++        // free text, the planner (mock) gives the same command
++        // free text as a player would write it; a trip to a Dungeon's gate names the gate (the handler's own way_in)
++        const free = o.gate ? `I walk to the gate of ${s.places[o.to].name}.` : 'I set off.';
++        const { gateFirst, ...planned } = cmd;
++        const c = await play(structuredClone(S[sid].chat), free, { llm: async ({ purpose }) => (purpose === 'plan' ? JSON.stringify({ commands: [{ ...planned, quote: free }] }) : (() => { throw new Error(purpose); })()) });
++        assert.deepEqual(a.calls, []); assert.deepEqual(b.calls, []); assert.deepEqual(c.calls, ['plan']);
++        for (const x of [a, b, c]) assert.ok(x.events.some((e) => e.t === 'outcome.recorded'), 'a played turn');
++        assert.equal(core(b.events), core(a.events), 'typed choice = #go');
++        assert.equal(core(c.events), core(a.events), 'planned free text = #go');
++        const pulse = (x) => JSON.stringify(x.events.filter((e) => e.t === 'pulse.rolled'));
++        assert.equal(pulse(a), pulse(b)); assert.equal(pulse(a), pulse(c));
++    });
++}
++
++test('a stale typed choice (the world changed since) or one not offered any more is refused, nothing is played', async () => {
++    const chat = structuredClone(S.s01_stadt.chat), s = fold(chat), o = travelOptions(s, content).options[0];
++    const selection = { id: 'sel', kind: 'go', move: o.kind, to: o.to, gate: !!o.gate, enter: !!o.enter, label: o.label };
++    const x = await play(chat, 'Los.', { input: { v: 1, id: 'in', revision: 1, base_revision: 'stale', mode: 'hud_roleplay', selection, text: 'Los.', label: o.label } });
++    assert.deepEqual(x.calls, []);
++    assert.equal(x.events.filter((e) => e.t === 'outcome.recorded').length, 0);
++});

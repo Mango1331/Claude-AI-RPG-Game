@@ -1,0 +1,28 @@
+| Variante | 1. Dungeonreise nach 3 Innenraum-Fehlwürfen (Tag) | ≥1 in 5 Reisewürfen ab Count 0 | ≥1 in 5 Innenraumwürfen |
+|---|---:|---:|---:|
+| V0 .268 (multiplikativ, gemeinsamer Count) | 50.8% | 95.4% | 33.4% |
+| V0s .268, getrennte Counts Reise/Szene | 35.0% | 95.4% | 33.4% |
+| M1 .268-Formel, Reise 20/24/28 statt 35/40/45, getrennte Counts | 20.0% | 78.0% | 33.4% |
+| A1 additiv 3+Umg.+Nacht5, +1/Fehlwurf max 10, Kappe 40 | 13.0% | 47.3% | 22.7% |
+| A2 wie A1, getrennte Counts | 10.0% | 47.3% | 22.7% |
+| A3 wie A2, +2/Fehlwurf max 10 | 10.0% | 53.1% | 30.6% |
+| A4 wie A2, bekannte sichere Route +4 statt +7 | 7.0% | 37.6% | 22.7% |
+| A5 wie A2, Reiseweg +12 (Start 15%) | 15.0% | 60.6% | 22.7% |
+
+Erste Reise nach 3 Innenraum-Fehlwürfen, Tag, nach Routenrisiko (A1 gemeinsamer Count / A2 getrennt):
+- sichere bekannte Route: 10% / 7%  (.268 Reise: 50.75% / 35%)
+- normaler Reiseweg: 13% / 10%  (.268 Reise: 50.75% / 35%)
+- Wildnisroute: 18% / 15%  (.268 Reise: 50.75% / 35%)
+- gefährliche Gegend: 23% / 20%  (.268 Reise: 50.75% / 35%)
+
+Monte Carlo: 72 historische Wurffolgen (494 berechtigte Würfe), 4000 Durchläufe je Variante, Ausgangscount 0.
+| Variante | Reise | Wildnis | Straße | Innenraum | Fenster je 10 Würfe | Median Abstand | erste Dungeonreise offen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V0 .268 (multiplikativ, gemeinsamer Count) | 45.1% | 26.0% | 12.8% | 7.9% | 1.87 | 3 | 46.7% |
+| V0s .268, getrennte Counts Reise/Szene | 39.3% | 25.1% | 12.7% | 7.9% | 1.76 | 2.0 | 35.9% |
+| M1 .268-Formel, Reise 20/24/28 statt 35/40/45, getrennte Counts | 23.2% | 25.6% | 12.6% | 8.0% | 1.47 | 3 | 20.7% |
+| A1 additiv 3+Umg.+Nacht5, +1/Fehlwurf max 10, Kappe 40 | 13.0% | 18.4% | 7.5% | 5.9% | 0.96 | 3 | 12.5% |
+| A2 wie A1, getrennte Counts | 11.5% | 17.8% | 7.1% | 5.5% | 0.92 | 3.0 | 10.2% |
+| A3 wie A2, +2/Fehlwurf max 10 | 12.4% | 19.2% | 8.2% | 7.0% | 1.00 | 3.0 | 10.4% |
+| A4 wie A2, bekannte sichere Route +4 statt +7 | 8.4% | 17.8% | 7.1% | 5.6% | 0.86 | 3.0 | 7.3% |
+| A5 wie A2, Reiseweg +12 (Start 15%) | 16.3% | 17.6% | 7.0% | 5.6% | 1.01 | 3 | 15.3% |

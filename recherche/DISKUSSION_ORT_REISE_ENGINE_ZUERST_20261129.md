@@ -146,3 +146,13 @@ Vorgeschlagene Grundregel: *Die Engine bestimmt, wo Alaric ist, welche räumlich
 | 4 | Zwei kurze natürliche Läufe .269 gegen Prototyp | gesonderte Freigabe |
 
 **Abbruch:** Zeigt Schritt 1, dass der Planner Bewegungen häufig falsch einordnet, würde ich vor Schritt 2 zuerst die Planner-Einordnung verbessern oder das Experiment beenden. Danach gelten GPTs Kriterien.
+
+## Phase 1: Offline-Messung (29.11.2026)
+
+Schritt 1 ist ausgeführt: [Planner und räumliche Autorität – Auswertung und Entscheidungsvorlage](AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) mit [Skripten](phase1_planner/README.md).
+
+- **Planner:** 92,9 % richtig im aktuellen Band, falsch positiv 1 von 82.
+- **Nachträgliche Ankunftsverluste:** seit .241 null.
+- **Szenenzuordnung:** größter Restfehler; 8 der 14 Ablehnungen sind vorab bestimmbar.
+
+Empfehlung: kein Prototyp für B; vorerst kein vollständiger C-Prototyp und keine Kanonänderung. Stattdessen begrenzte Grundlagenarbeit G1–G3 mit festen Abbruchkriterien. Die Entscheidung treffen Nutzer, GPT und Claude gemeinsam.

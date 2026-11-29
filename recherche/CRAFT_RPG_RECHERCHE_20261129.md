@@ -60,7 +60,7 @@ Nach Nutzen für uns sortiert. Nichts davon ist beauftragt.
 
 | # | Idee bei Craft | Übertragung auf Avereth | Aufwand / Nutzen |
 |---|---|---|---|
-| 1 | **Bewegung von der Karte:** Move-Button, Schnellreise, Ausgänge mit „Arrives at“ | Bekannte Ziele und Wege im HUD als anklickbare Befehle (`#go`-Weg der Engine), am Planner vorbei | Hoch. Fehlender GO ist laut Phase 1 der häufigste Planner-Fehler (12 von 27). Ein Klick erzeugt eine eindeutige Bewegung ohne Modellaufruf und entlastet das zurückgestellte G1. |
+| 1 | **Bewegung von der Karte:** Move-Button, Schnellreise, Ausgänge mit „Arrives at“ | **Gibt es bei uns schon in klein:** Das Feld „Bekannte Wege“ im Aktionsbereich sendet `#go <Ort>` am Planner vorbei (`src/v4/known_routes.js`). Es zeigt aber nur schon besuchte Orte derselben Stadt bzw. den letzten Dungeonraum, höchstens 8. Ausbau: bekannte, noch nicht besuchte Orte, Ziele außerhalb der Stadt (Dungeon, Questziel, laufende Reise) und Ausgänge. | Mittel bis hoch für das persönliche Spiel. Fehlender GO ist laut Phase 1 der häufigste Planner-Fehler (12 von 27). Die automatisierten Serien tippen nur Freitext, dort wirkt es nicht; Ziele, die erst die Narration erfindet (der Ausrüster „zwei Straßen weiter“), sind noch kein Ort. |
 | 2 | **„What changed“-Karte und Turn Inspector** (genau die Daten, die ans LLM gingen) | Spielerkarte „Änderungen dieses Zugs“ aus den gebuchten Ereignissen (Ort, Zeit, Geld, Personen, Ablehnungen); Inspector als Debug-Ansicht der P/N/X-Anfragen | Mittel. Das Panel kann das teilweise; für dich als Tester und für GPT-Reviews wären Ursachen schneller sichtbar. |
 | 3 | **Spielerwürfe** (`WAITING_FOR_PLAYER`) und Karten mit Buttons (Shop, Beute) | Optionaler Wurf-Button für Proben; Handel und Beute als Auswahlkarte statt Freitext | Mittel. Mehr Spielgefühl und weniger mehrdeutige Eingaben. Die Würfel bleiben in der Engine. |
 | 4 | **Ortsgraph mit Warnung bei unerreichbaren Orten**, zweiseitige Ausgänge | Offline-Prüfung des Ortsbuchs/Wegenetzes in Tests und Replays: unerreichbare Orte, einseitige Verbindungen | Klein, rein offline. Passt zur Trennung von Ortsbaum und Wegenetz. |
@@ -81,7 +81,7 @@ Nach Nutzen für uns sortiert. Nichts davon ist beauftragt.
 
 1. Kein Wechsel und keine Portierung.
 2. Optional ein kostenloser Vergleichstest auf Craft mit GLM 5.3 Flash (20–30 Züge, Prüfpunkte wie oben), um Modell und Engine zu trennen.
-3. Als einziger Produktkandidat mit klarem Datenbezug: **anklickbare Reiseziele und Ausgänge im HUD** (Idee 1). Danach die Spielerkarte „Was hat sich geändert“ (Idee 2). Beides nur nach Nutzerentscheidung, frühestens nach dem GPT-Review von .270 und dem nächsten Spieltest.
+3. Als einziger Produktkandidat mit klarem Datenbezug: **das vorhandene Feld „Bekannte Wege“ ausbauen** (Idee 1). Danach die Spielerkarte „Was hat sich geändert“ (Idee 2), ein Ausbau des vorhandenen Panels. Beides erweitert HUD und Befehle; eine neue Architektur ist nicht nötig. Beides nur nach Nutzerentscheidung, frühestens nach dem GPT-Review von .270 und dem nächsten Spieltest.
 
 ## 5. Quellen
 

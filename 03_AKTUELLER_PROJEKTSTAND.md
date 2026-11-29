@@ -7,7 +7,8 @@
 - [User20](testrun_10b/user-20261129-173129-270/README.md):
   - Originale sind auf main archiviert, der [GPT-Zwischenreview](testrun_10b/user-20261129-173129-270/REVIEW_01_270.md) liegt vor.
   - Der Hauptbefund ist R3: Auf dem Rückweg aus dem Dungeon gibt es einen autorisierten Fallenhalt in l1_s2. Die Erzählung meldet trotzdem Gildenankunft und Auszahlung. Gebucht wurden 95 Minuten, darin auch die erzählte Überlandreise, und die Falle wurde doppelt angelegt (feat.2). Der Auftrag bleibt READY und unbezahlt.
-  - Der Claude-Gegenreview zu R3 steht aus.
+  - Der [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md) bestätigt R3 mit drei allgemeinen Ursachen: widersprüchliche Narrator-Anweisungen beim Halt, Reisezeit über den Halt hinaus gebucht, eine per ID benannte Falle eines anderen Orts kopiert. Eine lokale Probekorrektur für die letzten beiden lässt die Testsuite vollständig bestehen.
+  - Offene Designfrage: Soll der Weg auch bei einer vermiedenen Falle anhalten?
   - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) gehört in UI-01. R2 (Rast und PULSE) ist kein Defekt.
 - [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) (Claude):
   - Inhalt: Designsystem, Layout A/B, typisierte Reiseauswahl „Wege & Ziele“, Zugkarte, Hintergrund je Ort.
@@ -46,11 +47,11 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Den Claude-Gegenreview zu User20 R3 abwarten und danach entscheiden. Mögliche Lösung ist ein gezielter allgemeiner Fix für Halt, Zeit und Feature:
-   - Der autorisierte Halt hat Vorrang vor „uneventful road“.
-   - Gebucht wird nur die Zeit bis zum Halt.
-   - Eine vorhandene Falle wird wiederverwendet.
-   - Es gibt keine doppelte Abgabe.
+1. Über das R3-Paket entscheiden, auf Grundlage von GPT-Review und [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md):
+   - Minuten über den Halt hinaus nicht buchen;
+   - bekannte Fallen nicht kopieren;
+   - Anweisungen beim Halt widerspruchsfrei machen (braucht eine Narrationsprobe);
+   - Designfrage: Halt nur bei misslungener Falle?
 
    Kein Patch während des laufenden Tests ohne Freigabe.
 2. User20 fortsetzen, ohne M50 zu editieren: von s2 über bekannte Abschnitte zum Eingang, dann zur Guild hall, dort den Auftrag abgeben.

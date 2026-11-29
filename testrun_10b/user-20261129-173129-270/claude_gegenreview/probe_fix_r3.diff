@@ -1,0 +1,34 @@
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 7a3416a8..e0238228 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -1355,6 +1355,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
+                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
+                 if (at.error) { unmake(); reject(d, 'place', at.error); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
++                // PROBE (User20 R3): the minutes the reply gave the way beyond the engine's stop are not the walk to the stop
++                if (at.cut) for (const x of pendingRoadTime.filter((x) => x.end === d.seq)) { reject(x.delta, 'past_stop', `${x.minutes} min told for the way beyond ${placeName(s, at.id)}, where the walk stopped`); pendingRoadTime = pendingRoadTime.filter((y) => y !== x); }
+                 if (continuation?.delta === d && at.id !== s.scene.at) {
+                     const restricted = id => trueDungeonOf(s, id) || lineage(s, id).some(p => s.places[p]?.population);
+                     const chosenTarget = continuation.choice.to;
+@@ -1874,6 +1876,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     if (fixed.length) reject(d, 'engine_owned', `${known.id}: ${fixed.join(', ')} of a known feature stay as established (found, passed and made harmless only by the engine)`);
+                     break;
+                 }
++                // PROBE (User20 R3): a known feature of another place named by its id, or one at this turn's stop, is that one, never a copy
++                const stopAt = (auth.gos || []).map((g) => g.stop).find(Boolean);
++                const other = (typeof d.feature === 'string' && s.features?.[d.feature] && s.features[d.feature].at !== here ? s.features[d.feature] : null)
++                    || (stopAt && stopAt !== here ? featureNamed(s, stopAt, d.feature) || featureNamed(s, stopAt, d.name) : null);
++                if (other) { reject(d, 'elsewhere', `${other.id} is a feature of ${placeName(s, other.at)}, not of ${placeName(s, here)}; not copied`); break; }
+                 if (!kindOk(d)) { reject(d, 'world_rule', 'a feature needs a name and a kind'); break; }
+                 const id = `feat.${Object.keys(s.features || {}).length + 1}`;
+                 const harm = d.harm || (d.kind === 'hazard' ? 'hp' : null);
+@@ -2886,7 +2893,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     function viaStop(at) {
+         const stop = (auth.gos || []).map((g) => g.stop).find(Boolean);
+         if (at.error || !stop || at.id === stop || s.scene.at === stop) return at;
+-        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop } : at;
++        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop, cut: at.id } : at;
+     }
+ 
+     function wayRefused(to, d, { forced = false } = {}) {

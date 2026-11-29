@@ -4,7 +4,7 @@
 
 | Quelle | Status |
 |---|---|
-| [Usertest 20](user-20261129-173129-270/README.md) | T23/M52, .270; Rückweg mit autorisiertem Fallenhalt, erzählte Gildenankunft nicht gebucht; Gegenreview ausstehend. |
+| [Usertest 20](user-20261129-173129-270/README.md) | T23/M52, .270; Rückweg mit autorisiertem Fallenhalt, erzählte Gildenankunft nicht gebucht; [Claude-Gegenreview](user-20261129-173129-270/CODEX_GEGENREVIEW.md): drei allgemeine Ursachen (widersprüchliche Anweisungen, Zeit über den Halt hinaus, Kopie einer Falle), Probekorrektur ohne Regression. |
 | [Usertest 19](user-20261129-004725-268/README.md) | Neue Kampagne .268; Zwischenstand T11/M22, GPT-Review und [unabhängiger Gegenreview mit PULSE-Erhebung](user-20261129-004725-268/CODEX_GEGENREVIEW.md); [.269 mit Wiederherstellungsanleitung](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) zur Fortsetzung desselben Chats. Fortsetzung jetzt mit [.270](../recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md); der Weg ist identisch. |
 | [Natürlicher A/B-Vergleich .266/.268](openrouter-20261128-user18-ab-268/README.md) | 10/11 Züge abgeschlossen; GPT-GO-Empfehlung für User19. Unterschiedliche Spielhandlungen begrenzen den Buildvergleich. |
 | [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |

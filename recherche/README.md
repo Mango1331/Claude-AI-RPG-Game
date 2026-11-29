@@ -4,6 +4,7 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
+| .270 G2/G3 begrenzte Szenenautorität | [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](abnahme_270/diff_269_270.diff) |
 | G2/G3: begrenzte Szenenautorität (Abschluss der Architekturuntersuchung) | [Machbarkeit und Entscheidungsvorlage](AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Skripte und Prototyp-Diff](g23_szenenautoritaet/README.md) |
 | Phase 1: Planner und räumliche Autorität (Offline-Messung zu „Engine bucht zuerst“) | [Auswertung und Entscheidungsvorlage](AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [Skripte](phase1_planner/README.md) |
 | .269 PULSE-Balance, Abstecher und Weltkontinuität (User19) | [Abnahme .269](AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Claude-Gegenreview User19](../testrun_10b/user-20261129-004725-268/CODEX_GEGENREVIEW.md) |

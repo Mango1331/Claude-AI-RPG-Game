@@ -1,0 +1,407 @@
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 16427d4b..b8d5bdce 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.269
++Contract revision: 4.3.0-c.6.6.270
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 2c0b9d53..948d5ddd 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.269",
++  "version": "4.3.0-c.6.6.270",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index acf96e7e..f248b569 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.269",
++  "version": "4.3.0-c.6.6.270",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+@@ -22,7 +22,7 @@
+     "live:st:check": "node tools/st_live/live/run_live.mjs --check",
+     "live:st:selftest": "node tools/st_live/live/selftest.mjs",
+     "sim:combat": "node tools/sim/combat.mjs",
+-    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_pulse269.json",
++    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_g23_270.json",
+     "replay:modern": "node tools/replay/modern.mjs",
+     "live:st:openrouter": "node tools/st_live/live/run_live.mjs --openrouter"
+   },
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index d279967b..79b5e56c 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.269';
++export const ENGINE_VERSION = '4.3.0-c.6.6.270';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.269';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.270';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/extract.js b/avereth-engine/src/v4/extract.js
+index d614a035..6d020a72 100644
+--- a/avereth-engine/src/v4/extract.js
++++ b/avereth-engine/src/v4/extract.js
+@@ -439,8 +439,10 @@ export function sceneSteps(deltas, start, state, content, explicit) {
+         let first = i;
+         while (first > 0) {
+             const d = steps[first - 1].d;
+-            if (!arrivalObservations.has(d.type) || d.present === false || d.scene == null || d.scene === 'here'
+-                || placeKey(state, d.scene, content) !== at) break;
++            // .270 (G3): a new person's place is its at (as the World reads it, sceneOf), else its scene
++            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
++            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
++                || placeKey(state, told, content) !== at) break;
+             first--;
+         }
+         if (first < i) {
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index e0a5b824..7a3416a8 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -3,7 +3,7 @@ import { recordWork, vestQuest } from '../party_rewards.js';
+ import { following, partyDecision, bindPartyEquipment } from '../party.js';
+ import { campInspection, campObjects, vacantSite, atObserver, visibleSupply, uncoveredSupply } from './camp.js';
+ import { encounterHumanLevel } from '../npcgen.js';
+-import { floorRefusal, namedLevel, goesFrom, otherEnd } from './dungeon.js';
++import { floorRefusal, namedLevel, goesFrom, otherEnd, isRoom } from './dungeon.js';
+ import { placeParent, placeIdentity, placeKey, samePlace } from './place_refs.js';
+ import { resolvePlaceRef, usualPersonNamed } from './place_book.js';
+ import { journeySection, sectionReport, firstSection, allowedArrival, stepsOf, reportedEndpoints, newPlaceScope, gateAlias } from './movement.js';
+@@ -427,7 +427,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     let refusedScene = false;
+     let sceneUnreached = null; // K6a: the first refused step of a scene not reached (its place then)
+     let localDetail = null;
++    let stopAlias = null; // .270 (G2): the reply's reference of the place the engine's road stop became
+     const sceneMatches = ref => ref === 'here' || gateAlias(state, ref) === s.scene.at
++        || (stopAlias && stopAlias.id === s.scene.at && JSON.stringify(ref) === stopAlias.key)
+         || (localDetail?.at === s.scene.at && samePlace(s,ref,localDetail.ref,content))
+         || samePlace(s, ref, s.scene.at, content);
+     const readied = []; // the contracts this reply made READY (their open deliveries are told after the deltas)
+@@ -1141,7 +1143,31 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway ? realmOf(s, startAt) : null;
+     let roadStop = !!stopRoad && stopRoad !== startAt && s.places[stopRoad]?.kind === 'realm' && !auth.gos.some((g) => g.to === stopRoad);
+     const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
+-    const bookRoadStop = () => {
++    // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
++    // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
++    // place is out on the land of the road: a known place the movement proof (.190 allowedArrival) lets this step end at
++    // short of its target, or a new site or wild place in that realm. Created only then; anything else (no place named,
++    // a place in a town, a Dungeon or a room, the target itself, an unknown id) keeps .181's stop on the realm road. The
++    // reply's later steps told at that reference are at that stop.
++    const stopPlaceFor = (ref, destination) => {
++        if (!cPath || ref == null || ref === 'here') return stopRoad;
++        const dest = destination.to || null;
++        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === stopRoad;
++        let id = null;
++        if (typeof ref === 'string') {
++            id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
++        } else if (ref?.new && typeof ref.new === 'object' && ['site', 'wilderness'].includes(ref.new.kind)
++            && (ref.new.parent == null ? stopRoad : placeIdentity(s, ref.new.parent, content)) === stopRoad) {
++            const n = { ...ref.new, parent: stopRoad };
++            const known = placeIdentity(s, { new: n }, content);
++            if (known) id = open(known) ? known : null;
++            else { const p = place({ new: n }); id = !p.error && open(p.id) ? p.id : null; }
++        }
++        if (!id) return stopRoad;
++        stopAlias = { key: JSON.stringify(ref), id };
++        return id;
++    };
++    const bookRoadStop = (ref = null) => {
+         roadStop = false;
+         if (s.encounter || s.scene.at !== startAt) return;
+         const previousStep = step;
+@@ -1150,8 +1176,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
+         const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
+         perceiveAll(s, emit, seeing());
+-        arrive(stopRoad, party);
+-        transit = stopRoad;
++        const stopAt = stopPlaceFor(ref, destination);
++        arrive(stopAt, party);
++        transit = stopAt;
+         emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
+         step = previousStep;
+     };
+@@ -1178,7 +1205,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         rejectThrough(d.seq);
+         if (!allowed.has(d)) continue;
+         const nextScene = d.scene ?? answer.scene;
+-        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop();
++        // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
++        // sighting told with another place names none)
++        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
+             const next = implicitArrivals[0];
+             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
+@@ -1496,7 +1525,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     if (known && s.entities[known]) { refs.set(normText(d.ref), known); break; }
+                     let where = null;
+                     if (d.at) {
+-                        const p = place(d.at);
++                        const p = stopAlias && JSON.stringify(d.at) === stopAlias.key ? { id: stopAlias.id } : place(d.at);
+                         if (!p.error) where = p.id;
+                     }
+                     // .190 place book: the known person of that place by a shorter name stays who he is
+diff --git a/avereth-engine/tests/replay/accepted_g23_270.json b/avereth-engine/tests/replay/accepted_g23_270.json
+new file mode 100644
+index 00000000..12a6836b
+--- /dev/null
++++ b/avereth-engine/tests/replay/accepted_g23_270.json
+@@ -0,0 +1,13 @@
++{
++ "inherits": "accepted_pulse269.json",
++ "engine": "4.3.0-c.6.6.270",
++ "purpose": ".270 G2/G3 (main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): one record differs, by G3 only; G2 changes no record of this corpus",
++ "cases": {
++  "b18-warrior#222": {
++   "category": "semantic",
++   "reason": "G3 (.270): the Guild clerk the extractor told one step before the arrival at the Adventurers' Guild hall (seq 5 person.new at the hall, arrive there after it) is met there after the arrival, as sceneSteps already orders other located observations: now the known npc.npcguild_clerk enters (scene.entered, no new person) instead of person.new:scene_context; the arrival itself, time, intent and facts are unchanged",
++   "previous": "sha256:a1d136c3a92c6d9b88ca9fdb77d2209e5ac9f3f62a8ba6eda515c2d97ab2b6e5",
++   "fingerprint": "sha256:d1d509936be5291ec59f71956424b2fb1d2d9a8b49d64f4560f2f3fd45b2e7e4"
++  }
++ }
++}
+diff --git a/avereth-engine/tests/replay/g23/originals.json.gz b/avereth-engine/tests/replay/g23/originals.json.gz
+new file mode 100644
+index 00000000..6dfd81a8
+Binary files /dev/null and b/avereth-engine/tests/replay/g23/originals.json.gz differ
+diff --git a/avereth-engine/tests/replay/g23_270.test.js b/avereth-engine/tests/replay/g23_270.test.js
+new file mode 100644
+index 00000000..c26972c0
+--- /dev/null
++++ b/avereth-engine/tests/replay/g23_270.test.js
+@@ -0,0 +1,198 @@
++// .270 (G2/G3, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop of an open travel PULSE
++// window becomes the place the reply names for it, and a person told before the arrival at their place is met there
++// after it. On the real, archived prefixes and recorded raw extraction answers (no provider): the target cases Z1–Z3
++// (red: as recorded on .265/.268; green: this build), Z4 (the wardens stay refused: the story left the Dungeon without
++// a GO), the controls K1–K4, the negative probes N1–N8 (the archived Z2 answer told elsewhere) and the revision path
++// of SillyTavern's stored swipes (host level: swipes/swipe_id/swipe_info as ST saves them; no browser).
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { fileURLToPath } from 'node:url';
++import { engineAt, normalizeEvent } from '../../tools/replay/replay.mjs';
++import { onSwipedV4 } from '../../src/v4/runtime.js';
++import { messageEvents } from '../../src/host.js';
++import { sceneSteps } from '../../src/v4/extract.js';
++
++const root = fileURLToPath(new URL('../../', import.meta.url));
++const { pool, cases } = JSON.parse(gunzipSync(fs.readFileSync(new URL('g23/originals.json.gz', import.meta.url))));
++const { host, runtime, content } = await engineAt(root);
++const CASE = Object.fromEntries(cases.map((c) => [c.id, c]));
++const messagesOf = (id) => structuredClone(CASE[id].messages.map((k) => pool[k]));
++const REALM = 'realm.valedorn_crown', ROADSIDE = 'loc.roadside_west_of_alderwatch', SHRINE = 'loc.wayside_shrine_at_the_stream_crossing';
++const others = (state) => state.scene.present.filter((id) => id !== 'pc').sort();
++const rejected = (events) => events.filter((e) => e.t === 'delta.rejected').map((e) => `${e.d.item?.type}:${e.d.rule}`);
++const created = (events, kind) => events.filter((e) => e.t === (kind === 'place' ? 'place.created' : 'entity.created')).map((e) => (kind === 'place' ? e.d.place : e.d.entity));
++
++/** The negative probes: the archived Z2 answer with its scene and new people told elsewhere, or without people. */
++function patched(raw, patch) {
++    if (!patch) return raw;
++    if ('scene' in patch) raw.scene = patch.scene;
++    raw.deltas = raw.deltas.filter((d) => !patch.drop?.includes(d.type));
++    for (const d of raw.deltas) if (d.type === 'person.new') Object.assign(d, patch.person || {});
++    return raw;
++}
++
++/** Re-apply the recorded extraction of the case's last message on its archived prefix (deterministic reprocessing). */
++async function reply(id, patch = null) {
++    const msgs = messagesOf(id);
++    const i = CASE[id].index;
++    const recorded = msgs[i].extra.avereth;
++    const raw = patched(structuredClone(recorded.extraction.raw), patch);
++    const chat = structuredClone(msgs);
++    delete chat[i].extra.avereth;
++    runtime.processReplyAny(chat, i, content, {});
++    const calls = [];
++    await runtime.runExtraction(chat, i, content, async ({ purpose }) => { calls.push(purpose); return JSON.stringify(raw); });
++    const fold = host.foldChat(chat);
++    assert.deepEqual(fold.errors, []);
++    return { chat, i, state: fold.state, events: host.rec(chat[i]).events, recorded: recorded.events, calls };
++}
++
++test('Z1 red/green: the pilgrim met at the new roadside place of an open travel window is met there, on a stop the engine makes of that place', async () => {
++    const { state, events, recorded, calls } = await reply('Z1');
++    assert.deepEqual(rejected(recorded).filter((r) => r.startsWith('person.new')), ['person.new:scene_context'], 'red: .265 refused her');
++    assert.equal(recorded.find((e) => e.t === 'scene.moved')?.d.at, REALM, 'red: .265 stopped him on the realm road');
++    assert.deepEqual(calls, ['extract']);
++    const places = created(events, 'place');
++    assert.deepEqual(places.map((p) => [p.id, p.parent, p.kind]), [['loc.roadside_rise_by_the_millstream_path', REALM, 'site']]);
++    assert.equal(state.scene.at, 'loc.roadside_rise_by_the_millstream_path');
++    assert.deepEqual(others(state), ['npc.npcpilgrim_woman']);
++    assert.deepEqual(rejected(events).filter((r) => r.startsWith('person.new')), []);
++    // still a stop short of the target (.181): no arrival there, the journey goes on
++    assert.notEqual(state.scene.at, 'loc.old_crown_catacombs');
++    assert.ok(events.some((e) => e.t === 'scene.moved' && e.d.place === 'On the way to Old Crown Catacombs'));
++});
++
++test('Z2 red/green: the four road robbers at the known roadside place on the way are met there with their toll, threat and obstacle; no new place', async () => {
++    const { state, events, recorded } = await reply('Z2');
++    assert.equal(rejected(recorded).filter((r) => r.endsWith(':scene_context')).length, 12, 'red: .265 refused people, awareness, positions, facts, thread, feature');
++    assert.equal(state.scene.at, ROADSIDE);
++    assert.deepEqual(created(events, 'place'), [], 'the known place, no duplicate');
++    assert.deepEqual(created(events, 'npc').map((e) => e.id).sort(), ['npc.roadboy_sling', 'npc.roadman_big_leader', 'npc.roadman_thin_spear', 'npc.roadwoman_bow']);
++    assert.deepEqual(others(state), ['npc.roadboy_sling', 'npc.roadman_big_leader', 'npc.roadman_thin_spear', 'npc.roadwoman_bow']);
++    assert.deepEqual(rejected(events), []);
++    assert.ok(Object.values(state.threads).some((t) => /road robbers bar the ford road/.test(t.text)));
++    assert.ok(Object.values(state.facts).some((f) => f.s === 'npc.roadman_big_leader' && f.p === 'demands'));
++});
++
++test('Z3 red/green (G3): the Guild clerk told one step before the arrival at the hall is the known clerk there after it, not refused and not a second one', async () => {
++    const { state, events, recorded } = await reply('Z3');
++    assert.deepEqual(rejected(recorded), ['person.new:scene_context'], 'red: .268 refused the clerk');
++    assert.equal(state.scene.at, 'loc.alderwatch.guild_hall');
++    assert.deepEqual(rejected(events), []);
++    assert.deepEqual(created(events, 'npc'), [], 'the clerk of the hall is a known person');
++    assert.ok(state.scene.present.includes('npc.npcguild_counter_woman'));
++    for (const id of ['npc.npcwiry_adventurer', 'npc.sera']) assert.ok(state.scene.present.includes(id), `party member ${id} came along`);
++});
++
++test('Z4: the wardens at the chapel stay refused; the story took Alaric out of the Dungeon on a local approach without a GO', async () => {
++    const { state, events } = await reply('Z4');
++    assert.equal(state.scene.at, 'loc.old_crown_catacombs.l1_s1');
++    assert.deepEqual(rejected(events).filter((r) => /^(arrive|person\.new):/.test(r)), ['arrive:no_go', 'person.new:scene_context', 'person.new:scene_context']);
++    assert.deepEqual(created(events, 'npc'), []);
++    assert.deepEqual(created(events, 'place'), []);
++});
++
++test('K1–K4 controls: a reported arrive at the stop and a missing GO keep their handling', async () => {
++    const k1 = await reply('K1');
++    assert.equal(k1.state.scene.at, 'loc.old_crown_catacombs');
++    assert.deepEqual(created(k1.events, 'place').map((p) => p.id), ['loc.alders_on_the_west_road']);
++    assert.equal(k1.state.entities['npc.npcpig_woman'].at, 'loc.alders_on_the_west_road', 'met at the stop, stays there when he goes on');
++    const k2 = await reply('K2');
++    assert.equal(k2.state.scene.at, 'loc.clay_bank_narrows_on_the_ford_road');
++    assert.deepEqual(others(k2.state), ['npc.npcbig_axeman', 'npc.npccrossbowman', 'npc.npcspearman']);
++    assert.deepEqual(rejected(k2.events), []);
++    for (const id of ['K3', 'K4']) {
++        const k = await reply(id);
++        assert.equal(k.state.scene.at, 'loc.ashbridge.ashbridge_market_district', `${id}: no GO, no move`);
++        assert.ok(rejected(k.events).includes('arrive:no_go'));
++        assert.ok(rejected(k.events).includes('person.new:scene_context'));
++        assert.deepEqual(created(k.events, 'place'), []);
++    }
++});
++
++const NEGATIVE = [
++    ['N1 only seen from afar: the stop is the reply\'s own setting; nobody becomes present', { person: { present: false }, drop: ['aware', 'position'] },
++        (r) => { assert.equal(r.state.scene.at, ROADSIDE); assert.deepEqual(others(r.state), []); assert.equal(created(r.events, 'npc').length, 4); assert.deepEqual(rejected(r.events), []); }],
++    ['N2 a rumour: no person, facts only, no own scene — the realm road', { scene: null, drop: ['person.new', 'aware', 'position'] },
++        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N3 people at the Guild hall of the town — no stop in a town', { scene: 'loc.alderwatch.guild_hall', person: { at: 'loc.alderwatch.guild_hall' } },
++        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N4 people at a Dungeon gate — never a stop', { scene: 'loc.old_crown_catacombs', person: { at: 'loc.old_crown_catacombs' } },
++        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N5 people in a Dungeon room — never a stop', { scene: 'loc.old_crown_catacombs.l1_s1', person: { at: 'loc.old_crown_catacombs.l1_s1' } },
++        (r) => { assert.equal(r.state.scene.at, SHRINE); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N6 an unknown place id — no name is made from it', { scene: 'loc.unheard_of_dip', person: { at: 'loc.unheard_of_dip' } },
++        (r) => { assert.equal(r.state.scene.at, SHRINE); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N7 a new place under the town — not out on the road', { scene: null, person: { at: { new: { name: "Cooper's Yard", kind: 'site', parent: 'loc.alderwatch' } } } },
++        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
++    ['N8 people where he set out — before he left', { scene: 'here', person: { at: 'here' } },
++        (r) => { assert.equal(r.state.scene.at, REALM); assert.deepEqual(created(r.events, 'npc'), []); }],
++];
++for (const [name, patch, check] of NEGATIVE) {
++    test(`negative probe ${name}`, async () => {
++        const r = await reply('Z2', patch);
++        check(r);
++        assert.deepEqual(created(r.events, 'place'), [], 'no place is made');
++        assert.notEqual(r.state.scene.at, 'loc.alderwatch', 'never the target');
++    });
++}
++
++test('G3 keeps the order where it is not a single arrival: a person shown away (present:false) or told without a place stays before the arrival', () => {
++    const state = { scene: { at: 'loc.a' }, places: { 'loc.a': { id: 'loc.a', name: 'A', kind: 'site', parent: null }, 'loc.b': { id: 'loc.b', name: 'B', kind: 'site', parent: null } } };
++    const order = (deltas) => sceneSteps(deltas, 'loc.a', state, content, true).map((x) => x.d.seq);
++    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b' }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [2, 1]);
++    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b', present: false }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [1, 2]);
++    assert.deepEqual(order([{ seq: 1, type: 'person.new' }, { seq: 2, type: 'arrive', at: 'loc.b' }]), [1, 2]);
++    assert.deepEqual(order([{ seq: 1, type: 'person.new', at: 'loc.b' }, { seq: 2, type: 'arrive', at: 'loc.b' }, { seq: 3, type: 'arrive', at: 'loc.a' }, { seq: 4, type: 'arrive', at: 'loc.b' }]), [1, 2, 3, 4], 'a second visit is ambiguous');
++});
++
++test('deterministic prefix reprocessing (not a browser swipe): the same reply on the same prefix gives the same events; the saved chat folds to the same state', async () => {
++    for (const id of ['Z1', 'Z2', 'Z3']) {
++        const a = await reply(id), b = await reply(id);
++        assert.deepEqual(a.events.map(normalizeEvent), b.events.map(normalizeEvent), id);
++        assert.deepEqual(host.foldChat(JSON.parse(JSON.stringify(a.chat))).state, a.state, `${id}: save/reload`);
++    }
++});
++
++test('revisions as SillyTavern stores them: a second swipe of the Z1 reply without the pilgrim, swiping back and forth, and a reload of the saved chat', async () => {
++    const first = await reply('Z1');
++    const { chat, i } = first;
++    const msg = chat[i];
++    const withPilgrim = structuredClone(first.state);
++    assert.equal(withPilgrim.scene.at, 'loc.roadside_rise_by_the_millstream_path');
++    assert.ok(withPilgrim.places['loc.roadside_rise_by_the_millstream_path'] && withPilgrim.entities['npc.npcpilgrim_woman']);
++    // ST: the generated reply is swipe 0; a new swipe is generated with a copy of the previous extra (stale: other text)
++    msg.swipes = [msg.mes];
++    msg.swipe_id = 0;
++    msg.swipe_info = [{ extra: structuredClone(msg.extra) }];
++    const raw = patched(structuredClone(messagesOf('Z1')[i].extra.avereth.extraction.raw), { scene: null, drop: ['person.new', 'fact'] });
++    msg.swipes.push('The road ran on west between the hedges, empty in the heat, and the chapel roof stayed a broken line on the hills.');
++    msg.swipe_info.push({ extra: structuredClone(msg.extra) });
++    msg.swipe_id = 1;
++    msg.mes = msg.swipes[1];
++    onSwipedV4(chat, i);
++    assert.deepEqual(messageEvents(msg), [], 'the copied record of swipe 0 is stale for the new text');
++    runtime.processReplyAny(chat, i, content, {});
++    await runtime.runExtraction(chat, i, content, async () => JSON.stringify(raw));
++    const empty = host.foldChat(chat).state;
++    assert.equal(empty.scene.at, REALM, 'swipe 1 names no place: the realm road stop of .181');
++    assert.equal(empty.places['loc.roadside_rise_by_the_millstream_path'], undefined, 'the place of swipe 0 does not exist on swipe 1');
++    assert.equal(empty.entities['npc.npcpilgrim_woman'], undefined);
++    const withoutPilgrim = structuredClone(empty);
++    // back to swipe 0: its own record is active again; nothing is re-extracted or rolled
++    msg.swipe_id = 0;
++    msg.mes = msg.swipes[0];
++    msg.extra = structuredClone(msg.swipe_info[0].extra);
++    onSwipedV4(chat, i);
++    assert.deepEqual(host.foldChat(chat).state, withPilgrim);
++    // reload of the saved chat on either swipe
++    const saved = JSON.parse(JSON.stringify(chat));
++    assert.deepEqual(host.foldChat(saved).state, withPilgrim);
++    saved[i].swipe_id = 1;
++    saved[i].mes = saved[i].swipes[1];
++    saved[i].extra = structuredClone(saved[i].swipe_info[1].extra);
++    onSwipedV4(saved, i);
++    assert.deepEqual(host.foldChat(saved).state, withoutPilgrim);
++});
+diff --git a/avereth-engine/tests/replay/replay.test.js b/avereth-engine/tests/replay/replay.test.js
+index 190cba77..44f0152b 100644
+--- a/avereth-engine/tests/replay/replay.test.js
++++ b/avereth-engine/tests/replay/replay.test.js
+@@ -71,7 +71,7 @@ const ACCEPTED186 = JSON.parse(fs.readFileSync(new URL('./accepted_monster186_vs
+ const ACCEPTED187 = JSON.parse(fs.readFileSync(new URL('./accepted_travel187_vs_126.json', import.meta.url), 'utf8'));
+ // .190 location architecture: the running list of the stages (place book, movement step, dungeon sections, movement kinds)
+ const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.json', import.meta.url), 'utf8'));
+-const CURRENT = readAccepted(new URL('./accepted_pulse269.json', import.meta.url).pathname);
++const CURRENT = readAccepted(new URL('./accepted_g23_270.json', import.meta.url).pathname);
+ const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
+ const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
+ let quick = null; // the four quick runs, replayed once for this file

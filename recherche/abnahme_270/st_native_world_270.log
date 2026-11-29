@@ -1,0 +1,4 @@
+[st-isolated] smoke native_world: node tools/st_live/run_c.mjs (1 switches) → /tmp/avereth-st-sandbox/out/2026-11-29T16-17-30-182Z/native_world
+[st-isolated] native_world: OK 31/31 – /tmp/avereth-st-sandbox/out/2026-11-29T16-17-30-182Z/native_world/run.log
+[st-isolated] report: /tmp/avereth-st-sandbox/out/2026-11-29T16-17-30-182Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (native_world 31/31)

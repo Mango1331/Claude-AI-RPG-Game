@@ -168,3 +168,16 @@ Die [G2/G3-Entscheidungsvorlage](AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) 
 
 Empfehlung: Umsetzung als .270 nach Nutzerfreigabe; danach endet die Architekturuntersuchung.
 
+## Untersuchung abgeschlossen (29.11.2026)
+
+G2/G3 ist als .270 umgesetzt: [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md).
+
+| Ergebnis | Stand |
+|---|---|
+| Architektur A und Design-Kanon | bleiben |
+| Vorabbuchung von Reisen | keine |
+| Ankunftsregel | nicht umgekehrt |
+| G1 (Planner) | zurückgestellt |
+
+Weitere allgemeine Forschungsrunden zu diesem Thema sind nicht vorgesehen. Beobachtet wird im normalen Spieltest.
+

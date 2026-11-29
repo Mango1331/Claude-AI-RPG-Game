@@ -2,6 +2,8 @@
 
 Abschluss der Architekturuntersuchung zu [„Engine bucht zuerst“](DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) und [Phase 1](AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md).
 
+**Umgesetzt in .270** auf Nutzerauftrag, ohne Erweiterung des Umfangs: [Abnahme .270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md).
+
 **Fachentscheidung des Nutzers, Grundlage dieser Vorlage:**
 - Architektur A bleibt; keine Vorabbuchung von Reisen, keine Umkehr der Ankunftsregel, keine Kanonänderung.
 - G1 ist zurückgestellt.

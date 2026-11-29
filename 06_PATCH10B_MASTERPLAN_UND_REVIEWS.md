@@ -5,6 +5,7 @@ Nur Wegweiser, keine Wiederholung der Fachberichte. [Projektstand](03_AKTUELLER_
 | Abgeschlossene Etappe | Maßgebliche Quelle |
 |---|---|
 | .267–.268 User18 · Konsolidierung, Abschlussgegenproben und natürlicher A/B-Test | [Abnahme](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [A/B-Fachbericht](recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) · [GPT-Gegenreview, GO-Empfehlung und offene Punkte für User19](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) |
+| .270 begrenzte Szenenautorität G2/G3 (Abschluss der Architekturuntersuchung „Engine bucht zuerst“) | [Abnahme .270](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Entscheidungsvorlage](recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) |
 | .269 PULSE-Balance und Weltkontinuität / User19 | [Abnahme .269](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [User19-Gegenreview](testrun_10b/user-20261129-004725-268/CODEX_GEGENREVIEW.md) |
 | .266 Party und Spielfluss / User18 | [Abnahme und Fortsetzung](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [User18-Abschluss GPT](testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Claude-Gegenreview .266](recherche/AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md) |
 | .265 Reise und Spielerhoheit | [Abnahme .265](recherche/AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md) |

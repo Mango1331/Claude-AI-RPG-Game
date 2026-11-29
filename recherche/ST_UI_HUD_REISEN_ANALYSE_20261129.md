@@ -9,6 +9,20 @@ Diese Analyse ersetzt die gelöschte Craft-Notiz. Sie ist ein Entwurf ohne Produ
 
 **Leitfrage:** Welche Eingaben kann der Spieler per Klick eindeutig machen, sodass Planner, Narrator und Extractor weniger raten müssen? Kanon, Architektur A und die Ankunftsregel bleiben dabei unverändert.
 
+## Nutzerentscheidung (29.11.2026)
+
+- **Buttons und HUD für Mechanik sind erwünscht**, solange sie nicht überfluten. Sie beseitigen den Spalt zwischen Formulierung und Engine.
+- **Freitext bleibt frei für Rollenspiel und Immersion.** Kein Zwang zu Buttons; Freitext ohne Auswahl läuft weiter über den Planner.
+- **Hintergrundbilder je Ort: ja.**
+- **Sprachausgabe (TTS): nein.**
+
+Daraus folgen diese Leitregeln für alle weiteren Flächen:
+1. **Nur wo handlungsfähig.** Ein Button erscheint nur, wenn die Aktion hier und jetzt möglich ist. „Abgeben“ gibt es nur in der Halle bei bereitem Auftrag, im Kampf ersetzt das Kampfpanel alles andere.
+2. **Zugeklappt mit Einzeiler.** Jede Gruppe zeigt eine Zusammenfassung; höchstens 6–8 Buttons sichtbar, der Rest unter „mehr“; immer nur ein Panel offen.
+3. **Nichts doppelt.** Was das HUD zeigt, wiederholt das Panel nicht; das Panel zeigt Handlungen, das HUD Zustand.
+4. **Nie automatisch senden.** Ein Klick legt einen Entwurf an (Chip); gesendet wird bewusst.
+5. **Begleittext ist standardmäßig Rollenspiel** („Auswahl + Rollenspiel“): Die Auswahl ist die Handlung, der Text nur Farbe. „Text auch als Handlung“ bleibt wählbar.
+
 ## Kurzfassung
 
 1. **Wir sind bei der Bedienung weiter als jede SillyTavern-Erweiterung.**
@@ -22,7 +36,7 @@ Diese Analyse ersetzt die gelöschte Craft-Notiz. Sie ist ein Entwurf ohne Produ
    - Im Modus „Auswahl + Rollenspiel“ entfällt der Planner-Aufruf.
 3. **Danach: eine Karte „Was hat sich geändert“ je Zug** sowie Aktionen für Aufträge, Inventar und Gespräch. Alles ist deterministisch aus gebuchten Ereignissen abgeleitet; es kommt kein Modellaufruf hinzu.
 4. **Eingebaute SillyTavern-Funktionen sind für uns vor allem Atmosphäre:**
-   - Hintergründe per Ort, Ambient-Ton über Dynamic Audio und kostenlose Sprachausgabe sind sinnvoll.
+   - Hintergründe per Ort sind gewünscht; Ambient-Ton über Dynamic Audio wäre optional. Sprachausgabe ist abgelehnt.
    - Quick Replies, Function Calling, LLM-Ausdrücke und Community-Tracker sind nicht sinnvoll, weil sie Kosten, Doppelzustand oder Abhängigkeit bringen.
 
 ## 1. Was wir schon haben (.270)
@@ -58,7 +72,7 @@ Beide prüfen die Revision: „Die Welt hat sich seit der Auswahl geändert“. 
 | Character Expressions (Sprites) und Visual-Novel-Modus | Sprite je Gefühl. Klassifikation **lokal** (rund 100 MB Modell, gratis) oder per **Haupt-LLM** (Aufruf je Antwort). | Nur begrenzt sinnvoll: Sprites hängen an der ST-Figur, bei uns also an der Narrator-Karte, nicht an NPCs (Einschätzung) | lokal gratis, LLM kostet |
 | **Hintergründe** (`/bg`, `/lockbg` je Chat) | Hintergrundbild wechseln | **Ja:** Ortsart → Hintergrund (Stadt, Gildenhalle, Taverne, Straße, Wald, Dungeon, Nacht). Rein deterministisch. Automatik pro Ort gibt es in ST nicht; die Erweiterung müsste es auslösen. | – |
 | **Dynamic Audio** (installierbar) | Musik, **Ambient passend zum Hintergrund-Dateinamen** | **Ja:** folgt automatisch, wenn wir den Hintergrund setzen | – |
-| **TTS** | kostenlose Anbieter: Edge, Kokoro (im Browser), Silero, System; Option „Only narrate quotes“ | Optional, ohne Engine-Änderung. Eine Stimme pro ST-Figur, NPC-Stimmen nicht nativ (Einschätzung). | gratis bis Anbieterpreis |
+| **TTS** | kostenlose Anbieter: Edge, Kokoro (im Browser), Silero, System; Option „Only narrate quotes“ | **Abgelehnt** (Nutzerentscheidung 29.11.) | gratis bis Anbieterpreis |
 | Bildgenerierung (`/sd`, `/imagine`) | Bilder | Nicht für den Spielfluss: Meist erzeugt erst das Haupt-LLM den Prompt, dazu kommt der Bildanbieter. | +1 Aufruf plus Bild |
 | Timelines (offiziell, deterministisch) | Graph aus Chat, Zweigen und Swipes | Für Tester interessant; mit unserem Ereignisfold ungetestet | – |
 | UI: Custom CSS, Themes, MovingUI | Layout | Unser Stylesheet reicht | – |
@@ -167,7 +181,7 @@ Das Panel sitzt im Aktionsbereich über der Eingabe, wie heute „Rasten“ und 
 | D | **Anwesende und Gespräch** | Infobox im Stil der Community-Tracker, aber aus unseren Daten: Name, Rolle, Wahrnehmung, bekannte Fakten, offene Versprechen. Buttons erzeugen nur **Entwürfe** („Ich frage Madge nach …“) mit eindeutigem Szenen-Handle. | `present`, Fakten, Threads | Planner (Personenidentität), Narrator (Versprechen sichtbar) | mittel |
 | E | **Rasten erweitern** | „bis zum Morgen“ und „bis Tagesanbruch“; Hinweis „unsicherer Ort“ aus `pauseSafety`, ohne Chance. Ob eine Rast am Reichs-Halt sinnvoll ist, wäre zu prüfen. | `#rest`, PULSE-Pause | Planner, PULSE-Pause bleibt | klein |
 | F | **Dungeon-Karte** | `#map` als kleine Grafik der bekannten Abschnitte und Wege (SVG im Panel) mit anklickbaren Ausgängen; Unbekanntes bleibt verborgen | `mapText`/`exitsFrom` | Spieler-Orientierung, Reisepanel | mittel |
-| G | **Atmosphäre ohne Modell** | Ortsart → ST-Hintergrund (`/bg`), Dynamic Audio folgt automatisch; optional TTS „nur Dialoge“ | `scene.moved`, Ort-Tags, Tageszeit | – | klein, Assets nötig |
+| G | **Hintergrund je Ort (gewünscht)** | Ortsart, Tags und Tageszeit → ST-Hintergrund (`/bg`). Ein Wechsel nur bei `scene.moved` oder einem Tageszeitwechsel, nur wenn die Datei existiert, und nie gegen eine Chat-Sperre (`/lockbg`). Die Bilder liefert ein optionales Paket, das du selbst installierst; die Engine ändert dein Profil nicht. Dynamic Audio könnte später folgen. | `scene.moved`, Ort-Tags, Tageszeit | – | klein, Bilder nötig |
 | H | **Kampf** | Vorhanden und dicht. Höchstens die Wurfkarte (Code-Würfel) direkt im Zugpanel statt nur `#audit` | Kampfereignisse | – | klein |
 | I | **Gildenbrett** | Vorhanden. Ergänzen: [Zum Ziel] auf angenommenen Karten (→ Reisepanel) | Auftragsziele | Planner | klein |
 
@@ -194,7 +208,8 @@ Nur nach Nutzerfreigabe. Vorher kommen der GPT-Review von .270 und der nächste 
      - Replays unverändert, weil reine Eingabefläche.
 2. **Zugkarte „Was hat sich geändert“** (Idee A): reine Anzeige aus Ereignissen.
 3. **Aufträge, Rasten, Gildenbrett** (B, E, I): kleine Anschlüsse an das Reisepanel.
-4. Später: Inventar (C), Gesprächsentwürfe (D), Dungeon-Karte (F), Atmosphäre (G).
+4. Hintergrund je Ort (G): klein und unabhängig, kann auch früher kommen.
+5. Später: Inventar (C), Gesprächsentwürfe (D), Dungeon-Karte (F).
 
 **Messgröße für den Nutzen:** Im nächsten persönlichen Spieltest zählen,
 - wie oft das Panel genutzt wird;

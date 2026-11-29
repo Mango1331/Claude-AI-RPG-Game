@@ -1,13 +1,28 @@
 # Avereth Engine – aktueller Projektstand
 
-**29.11.2026 · Build 4.3.0-c.6.6.270 · bereit für den unabhängigen GPT-Diffreview · danach nächster persönlicher Spieltest (Fortsetzung von User19 auf demselben Spielstand).**
+**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-01 als lokaler Prototyp mit Entscheidungsvorlage veröffentlicht, nicht freigegeben.**
+
+**Übergabestand für einen neuen GPT-Chat** (der vorherige Chat ist an der Maximallänge):
+- Der Produktbranch steht unverändert auf .270 und bleibt während User20 so.
+- [User20](testrun_10b/user-20261129-173129-270/README.md):
+  - Originale sind auf main archiviert, der [GPT-Zwischenreview](testrun_10b/user-20261129-173129-270/REVIEW_01_270.md) liegt vor.
+  - Der Hauptbefund ist R3: Auf dem Rückweg aus dem Dungeon gibt es einen autorisierten Fallenhalt in l1_s2. Die Erzählung meldet trotzdem Gildenankunft und Auszahlung. Gebucht wurden 95 Minuten, darin auch die erzählte Überlandreise, und die Falle wurde doppelt angelegt (feat.2). Der Auftrag bleibt READY und unbezahlt.
+  - Der Claude-Gegenreview zu R3 steht aus.
+  - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) gehört in UI-01. R2 (Rast und PULSE) ist kein Defekt.
+- [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) (Claude):
+  - Inhalt: Designsystem, Layout A/B, typisierte Reiseauswahl „Wege & Ziele“, Zugkarte, Hintergrund je Ort.
+  - Beleg: Screenshots aus isoliertem ST, Prototyp-Diff gegen .270.
+  - ST 1.19.1 ist mit unverändertem .270 geprüft (UI-0).
+  - Empfehlung: Layout A als Standard, zuerst UI-1 (Wege & Ziele).
+  - Die offenen Designentscheidungen stehen in §14. Sie werden gemeinsam von Nutzer, GPT und Claude getroffen. Ein unabhängiger GPT-Gegenreview steht aus.
+- Grundlage ist die [ST-UI/HUD-Analyse](recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) mit GPT-Gegenreview §7 und Paketplan §8.
 
 .270 setzt die begrenzte Szenenautorität G2/G3 um und schließt die Architekturuntersuchung „Engine bucht zuerst“ ab:
 - Der Halt eines offenen Reise-PULSE-Fensters wird der Ort, den die Antwort für ihn nennt. Das ist ein bekannter Ort am Weg oder ein neuer Ort im Reich; sonst bleibt es wie bisher die Straße des Reichs.
 - Eine Person, die vor der Ankunft an ihrem Ort gemeldet wird, begegnet Alaric dort nach der Ankunft.
 - Architektur A und der Design-Kanon bleiben. Es gibt keine Vorabbuchung von Reisen. G1 (Planner) ist zurückgestellt.
 
-Umgesetzt hat Claude auf ausdrücklichen Nutzerauftrag. [Abnahme .270](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](recherche/abnahme_270/diff_269_270.diff) · [Entscheidungsvorlage G2/G3](recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)
+Umgesetzt hat Claude auf ausdrücklichen Nutzerauftrag. Grundlage des laufenden Spieltests User20. [Abnahme .270](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](recherche/abnahme_270/diff_269_270.diff) · [Entscheidungsvorlage G2/G3](recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)
 
 Vorstufe .269 (User19, T11/M22): additive PULSE-Chance mit getrennten Zählern, robuste Ortsreferenz und Standpunktübernahme, Abstecher, Korrektur abgelehnter Dungeonverbindungen, Gildenauftragsstatus nur aus der Engine, Besitz und Funktion vorgezeigter Gegenstände. [Abnahme .269 mit Wiederherstellungsanleitung](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [User19-Quellen und Reviews](testrun_10b/user-20261129-004725-268/README.md)
 
@@ -31,17 +46,28 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Unabhängiger GPT-Diffreview .269 → .270 ([Diff](recherche/abnahme_270/diff_269_270.diff), [Abnahme](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md)), danach Nutzerfreigabe.
-2. Nächster persönlicher Spieltest: Fortsetzung von User19 auf demselben Chat mit .270. Es gilt die Anleitung im [Abnahmebericht .269 §5](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md#5-wiederherstellung-und-fortsetzung-von-user19), mit dem Extensionordner von .270. Kein Neustart der Kampagne.
-3. Offen bleibt die Wirkung im echten Modell:
-   - Extraktionsfelder, Abstecher- und Korrekturzeilen;
-   - Reisehalte bei offenem PULSE;
-   - PULSE-Rate im Spielgefühl.
+1. Den Claude-Gegenreview zu User20 R3 abwarten und danach entscheiden. Mögliche Lösung ist ein gezielter allgemeiner Fix für Halt, Zeit und Feature:
+   - Der autorisierte Halt hat Vorrang vor „uneventful road“.
+   - Gebucht wird nur die Zeit bis zum Halt.
+   - Eine vorhandene Falle wird wiederverwendet.
+   - Es gibt keine doppelte Abgabe.
 
-   Echte Narrationsproben nur nach gesonderter Freigabe. Die [Beobachtungspunkte .268](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) gelten weiter.
-4. G1 (Planner-Einordnung von „visit / walk up to / walk back“, Halt vor dem Eintritt, Absichtserklärung) bleibt zurückgestellt; Messgrundlage: [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md).
-5. Natürliches F→E-Spiel, Handel/Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Details: [E-Rank-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
-6. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
+   Kein Patch während des laufenden Tests ohne Freigabe.
+2. User20 fortsetzen, ohne M50 zu editieren: von s2 über bekannte Abschnitte zum Eingang, dann zur Guild hall, dort den Auftrag abgeben.
+3. Für UI-01 kommt zuerst der unabhängige GPT-Gegenreview des [Berichts](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md), dann die gemeinsame Designentscheidung (§14). Ein erster Produktpatch wäre UI-1, ein späteres eigenes Paket UI-D. Beide brauchen eine gesonderte Freigabe.
+   - User20 R1 und R3 gehören in die Reisefallmatrix.
+   - Vor einer Umsetzung fehlen noch Gegenproben: hud_free, Torgebühr, Party warten/folgen, Stealth, Rückweg und ein Revisions-Smoke mit Prototyp.
+4. Offen bleibt die Wirkung von .270 im echten Modell:
+   - Reisehalte bei offenem PULSE;
+   - Abstecher- und Korrekturzeilen;
+   - PULSE-Rate.
+
+   User20 zeigt bisher keinen G2/G3-Zielfall. Die [Beobachtungspunkte .268](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) gelten weiter.
+5. G1 (Planner-Einordnung von „visit / walk up to / walk back“, Halt vor dem Eintritt, Absichtserklärung) bleibt zurückgestellt; Messgrundlage: [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md).
+6. Natürliches F→E-Spiel, Handel/Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Details: [E-Rank-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
+7. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
+
+User19 (.268/.269) ist nicht fortgesetzt worden. Die [Anleitung zur Wiederherstellung](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md#5-wiederherstellung-und-fortsetzung-von-user19) bleibt gültig.
 
 Ein .264-Wirtschaftspaket wurde erwogen, aber nicht beauftragt. Keine automatische Budgetübertragung, weiteren Providerrequests oder Produktmerge. Nutzer entscheidet über Kanon, Prioritäten und Freigaben.
 

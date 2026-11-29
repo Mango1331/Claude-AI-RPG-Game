@@ -376,7 +376,7 @@
           "type": "string"
         }
       },
-      "summary": "a lasting world fact (not about what Alaric holds, pays or has decided). voice/manner/interest of a person: only a lasting trait this reply SHOWS in their own words or conduct, which you would expect again next week; o is a short phrase of at most 80 characters (\"slow, careful speech\", not a sentence of what happened); kept only for someone who met Alaric before this encounter (CATALOG LATER ENCOUNTER, or a known person returning in this reply), never at a first meeting; never this moment's mood, never Alaric's view of them, never invented backstory; a new value only when the reply shows a different lasting trait"
+      "summary": "a lasting world fact (not about what Alaric holds, pays or has decided; never about a Guild contract: its circumstances are quest.detail, its status is the engine's). voice/manner/interest of a person: only a lasting trait this reply SHOWS in their own words or conduct, which you would expect again next week; o is a short phrase of at most 80 characters (\"slow, careful speech\", not a sentence of what happened); kept only for someone who met Alaric before this encounter (CATALOG LATER ENCOUNTER, or a known person returning in this reply), never at a first meeting; never this moment's mood, never Alaric's view of them, never invented backstory; a new value only when the reply shows a different lasting trait"
     },
     {
       "type": "learn",
@@ -480,12 +480,13 @@
           "type": "string",
           "nullable": true
         },
+        "equipment": { "type": "boolean", "nullable": true },
         "teaches": {
           "object": "teaches",
           "nullable": true
         }
       },
-      "summary": "a physical thing the reply establishes; for a new NPC gift create it with the NPC as holder, then object.move it to \"pc\"; Alaric directly holds a newly introduced object only after his TAKE/GATHER; loose coin is never an object (coin Alaric gains is coin.gift); in: the FEATURES id or name of the container it lies in (a locked chest), else null; effect: heal / restore_mp / restore_sta only for a potion or tonic the reply shows restoring HP / MP / STA, else null (the engine sets how much); teaches: only for a Skill Stone or a manual/primer the reply establishes as teaching a technique, what it teaches as the reply states it (null otherwise; never guessed)"
+      "summary": "a physical thing the reply establishes; for a new NPC gift create it with the NPC as holder, then object.move it to \"pc\"; Alaric directly holds a newly introduced object only after his TAKE/GATHER; loose coin is never an object (coin Alaric gains is coin.gift); in: the FEATURES id or name of the container it lies in (a locked chest), else null; effect: heal / restore_mp / restore_sta only for a potion or tonic the reply shows restoring HP / MP / STA, else null (the engine sets how much); teaches: only for a Skill Stone or a manual/primer the reply establishes as teaching a technique, what it teaches as the reply states it (null otherwise; never guessed); equipment: false for a tool, instrument, utensil or fitting not made to fight or protect (a measuring rod, a fishing rod, a lamp), true for an actual weapon, focus, shield or armour, null when the reply does not say; a thing a person shows, uses or sets down for a moment stays theirs: its holder is that person, not here"
     },
     {
       "type": "object.move",

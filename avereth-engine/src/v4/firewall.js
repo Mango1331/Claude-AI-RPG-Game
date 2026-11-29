@@ -154,6 +154,22 @@ export const pcWound = (d) => isPc(d?.s) && WOUND.test(`${words(d.p)} ${words(d.
  */
 
 /**
+ * .269 (User19 M12): a free fact whose subject is a Guild contract and that the status rule of firewall() does not
+ * already refuse (no recognized status, payout or completion word) is kept as a quest.detail note of that contract:
+ * its circumstances (client, contact, place, danger) stay, the note rules of World keep the story only, and the note
+ * is always shown under the contract's engine status. No free fact about a Guild contract is stored.
+ * @returns {object|null} the note replacing d, or null when d is no such fact
+ */
+export function contractFactNote(d, ctx = {}) {
+    if (d?.type !== 'fact' || typeof d.s !== 'string' || !ctx.isGuildContractRef?.(text(d.s))) return null;
+    if (GUILD_QUEST_STATE.test(`${words(d.p)} ${words(d.o)}`)) return null;
+    const q = (ctx.contracts || []).find((x) => x.id === text(d.s)) || (ctx.contracts || []).find((x) => words(x.title) === words(d.s));
+    if (!q) return null;
+    const note = `${String(d.p || '').replace(/_/g, ' ').trim()}: ${text(d.o)}`.replace(/^:\s*/, '');
+    return { seq: d.seq, type: 'quest.detail', quest: q.id, note, schedule: null, ...(d.scene !== undefined ? { scene: d.scene } : {}) };
+}
+
+/**
  * Decide, delta by delta, what the engine may commit.
  * @param {object[]} deltas schema-valid deltas of one extractor answer
  * @param {FirewallContext} ctx

@@ -1,0 +1,2215 @@
+{
+ "base": "a55188004d5b9d2b539f934404ceca433a1ed7148dd342bd697592a8398a1330",
+ "purpose": ".269 User19. Prompts: extract (deltas.json: fact never about a Guild contract, object.new equipment flag and holder of a shown thing), extract_repair accordingly, narrator (JOURNEY/detour line, quest background line, contract notes under engine status, PULSE window lines). Outputs: the PULSE balance (separated by an otherwise identical build without the formula: 7 non-PULSE output changes, listed individually) and the standpoint diagnosis. World: the derived state fields of every case with a stored roll or journey.",
+ "review": {
+  "aa-234#42": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aa-234#43": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aa-234#44": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aa-234#45": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ai-235#15": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ai-235#16": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ai-235#17": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aj-235#19": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aj-235#20": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aj-235#21": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "aj-235#22": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#70": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#71": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#72": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#73": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#74": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#75": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ak-235#76": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ash-244#15": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ash-244#17": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#77": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#78": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#82": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#85": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#87": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "birch-247#88": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#55": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#57": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#59": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#60": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#61": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#62": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#63": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#64": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#65": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#66": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#67": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#68": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#69": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "cypress-250#70": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#82": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#83": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#85": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "elm-250#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ember-241#15": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "ember-241#17": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "fern-250#23": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "fern-250#24": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "flint-243#43": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "flint-243#44": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "flint-243#45": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "flint-243#46": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#15": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#16": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#17": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#18": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#19": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#20": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#21": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#22": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#23": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hazel-248#24": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#53": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#54": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#55": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#57": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#58": "Free proof fact about the Old Crown contract kept as its quest.detail note instead of a free fact (AP6); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#59": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#60": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#61": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#63": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#64": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#65": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#67": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#69": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#71": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#72": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#73": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#74": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#75": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#76": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#77": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#78": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#82": "Unconfirmed standpoint now diagnosed (standpoint_evidence: its words are not in the reply) instead of dropped silently (AP3); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#85": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "hearth-243#87": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#111": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#113": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#114": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#115": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#116": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#117": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#118": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#119": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#120": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#121": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#122": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#123": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#124": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#125": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "heron-250#126": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#77": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#78": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#82": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#85": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#87": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "juniper-249#88": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#80": "Standpoint of an unconfirmed scene now diagnosed (standpoint_evidence) instead of dropped silently (AP3); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#82": "Standpoint of an unconfirmed scene now diagnosed (standpoint_evidence) instead of dropped silently (AP3); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#84": "Rejected object.new echoes the new optional equipment field as null (AP7); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#85": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "lantern-244#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "linden-246#77": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "linden-246#78": "Standpoint of an unconfirmed scene now diagnosed (standpoint_evidence) instead of dropped silently (AP3); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#7": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#8": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#9": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#10": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#11": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#12": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#13": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#14": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#15": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "martin-251#16": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#45": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#47": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#48": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#49": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#50": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#51": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#52": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#53": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#54": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#55": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#56": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#57": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#59": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#60": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#61": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#63": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#65": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#67": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#68": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#69": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#70": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#71": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#72": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#73": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#74": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#75": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "moss-242#76": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#71": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#72": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#73": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#74": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#75": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#76": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#77": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#78": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#79": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#81": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "oriole-251#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#83": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#85": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#87": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#88": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#89": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#91": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "quill-244#92": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#17": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#18": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#19": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#20": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#21": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "reed-251#22": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#7": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#8": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#9": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#10": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#11": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#12": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#13": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#14": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#15": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rook-250#16": "Joined standpoint with a hypothetical part now diagnosed (standpoint_evidence) instead of dropped silently (AP3); State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#61": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#62": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#63": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#65": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#67": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#68": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#69": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#70": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#71": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#73": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#74": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#75": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#76": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#77": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#78": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#80": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#81": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#82": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#83": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#85": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "rowan-244#86": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#109": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#111": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#113": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#114": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#115": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#116": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#117": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "s-232#118": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#93": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#94": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#95": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#96": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#97": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#98": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#99": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#100": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#101": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#102": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#103": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#105": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#106": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#107": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#109": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "sage-248#110": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "slate-242#43": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "slate-242#44": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#15": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#17": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#19": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#20": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#21": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#22": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#23": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#25": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#27": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#28": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#29": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#30": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#31": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#32": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#33": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#35": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#36": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#37": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#38": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#39": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#40": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#41": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#42": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#43": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#44": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#79": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#80": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#81": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#82": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#83": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "willow-247#84": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "y-234#39": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "y-234#40": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "y-234#41": "PULSE .269: additive chance with region count; stored window (v 2, base, region, count, p) and, where it opens or closes differently, its line, kind and following draws; State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "y-234#42": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#24": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)",
+  "vale-242#34": "State shape: pulse.counts (region counts folded from the stored rolls) and scene.approaching_at (AP1, AP4)"
+ },
+ "cases": {
+  "aa-234#42": {
+   "output": "77dddb5ad4192d2ac7935cacaed0554a9ba115fc2cf2584c0e5a6d9317cfd9c8",
+   "world": "a3ea339758db73550f1a093dbda6ec0fb4abd52c6f49aacb3460dbe0e4679d00",
+   "prompts": [
+    [
+     "plan",
+     "de8a8834785d2fe332ed02d01d003a15ab00e0edb55193070bdede844c8880bf"
+    ],
+    [
+     "narrator",
+     "83aedae05546c51da9b87f417bdec9112321130df5f95090707cfe4307e63927"
+    ]
+   ]
+  },
+  "aa-234#43": {
+   "world": "28916c93f9372b781fa277c5da0165c01f88d5c834f603d160a892592b9b8df5",
+   "prompts": [
+    [
+     "extract",
+     "e503e7a1b8e56e02ec8c0d95d8b9db156fc412fe90173cacb7d4cafdc8438f59"
+    ],
+    [
+     "extract_repair",
+     "8bee1c665573903e22c15f23b7208d4d0275b551fe193b8634120087f681a24b"
+    ]
+   ]
+  },
+  "aa-234#44": {
+   "output": "ac9057f8a9e6e1231248c00a57b3f59928790f5b9b628c06532fe3a7d969308d",
+   "world": "7a5915a6718f8d83848b899035c198a78b378d958e089543a3b146ab4de543d5"
+  },
+  "aa-234#45": {
+   "world": "303741e8031ed1e2c9487d6d632353149d740e683f8416369de7917413a537d3",
+   "prompts": [
+    [
+     "extract",
+     "1d71aa8408aa2c8feb9bd7a9c75f956d53f94d6dfbeb5b90a8aaa23939786f8f"
+    ]
+   ]
+  },
+  "ai-235#15": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "ai-235#16": {
+   "world": "ff1b405fce66e21e6435625ba2568edbe4add44db7d39a404000d106d2562d5f",
+   "prompts": [
+    [
+     "extract",
+     "bd4725e89fe17c4f1048c40917ccc4dd492eb7982f7e0711807a6cc96602fe44"
+    ]
+   ]
+  },
+  "ai-235#17": {
+   "world": "7bf962ecd438c55aa7824eec50abc7aca553dc1984e844563e36277189566da5"
+  },
+  "aj-235#19": {
+   "output": "cdfe035a3668f4c62aaed8ae04a044016c84b871e778d348f626209972e4b651",
+   "world": "b0aadc8aac0e8281c58981d42c878ebd901af59200205c14ee27ac62fe731f59"
+  },
+  "aj-235#20": {
+   "world": "54fb3e9d29d23f375036f2364f62be99d4919e219288af96fc8a8a1b4ca2b4e2",
+   "prompts": [
+    [
+     "extract",
+     "ecb5bfbd49e0c0ab59fd3880971ae70a5c4c5f1caf935352eef29a415bc98240"
+    ]
+   ]
+  },
+  "aj-235#21": {
+   "output": "5f491ec2203dbca951ec71078ca8bfa36faf630d32a58aeee010ad6a781d4ebc",
+   "world": "efb39eef4c3f9941f82e630e76138e86d36b10778af13af47efc41e3ff548498"
+  },
+  "aj-235#22": {
+   "world": "860f2917fee1ec643eb34be981a59dca79f5b56f2acd11318ff399ff24fa9a19",
+   "prompts": [
+    [
+     "extract",
+     "2f986280e18dfd57f441e7c58cb5db5eb8a48ea19e5eef33a9fefcdc0206a2bf"
+    ]
+   ]
+  },
+  "ak-235#70": {
+   "output": "3af234fe5c6bbb0834529420788d2014088a15ad26625d23798b34c84ebaeae7",
+   "world": "e6892de0cd6a24e2568e9295c9036a237adbba222691e86d00b4695a0733f88c"
+  },
+  "ak-235#71": {
+   "world": "4800901687106f32c1ca941cefbc15bc77e98af298a2b0850d01dc33f63e32e5",
+   "prompts": [
+    [
+     "extract",
+     "4794ddbe991940509f496dafc4ba956f37796a429ddf6211281b6a5831483886"
+    ]
+   ]
+  },
+  "ak-235#72": {
+   "output": "8e8a4c96b9941058cd3f8e59eb9315ccb43f9c4feda69cee709664b664c47b96",
+   "world": "e197ea6554acf87edccb8daff48d17c49ecbd0220926eb8cab4f25986771b4a8"
+  },
+  "ak-235#73": {
+   "world": "225a1f61234d4ecdbf07a3650e4474151c9df5245dd38c2aeb038404a02c1122",
+   "prompts": [
+    [
+     "extract",
+     "73a59aaec0a77217d8a6dfeb0b7bfc63b0306db1306a8a4e035d3da408c4570a"
+    ]
+   ]
+  },
+  "ak-235#74": {
+   "output": "5af315d7dc0a13b7b79270b048b68e6ef58b1b3b2902c2788217f3d14dfcd16d",
+   "world": "334c8affc822dccc3b0b168834b4cd9251af58b62d34b59cfd19beb18bf639d7"
+  },
+  "ak-235#75": {
+   "world": "0333fd7b9b28665735d9f8f6a3472606de52afc15f8d1efb0e84fbd5c9349221",
+   "prompts": [
+    [
+     "extract",
+     "bd1004f0f201800d942631a2a706d7070e6d244e4f3ef257f394e47a3160330e"
+    ]
+   ]
+  },
+  "ak-235#76": {
+   "world": "7f0240aadebdce966bf528249f69b7f0d40640f0c0aae114d095b7a3815f1a47"
+  },
+  "ash-244#15": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "ash-244#17": {
+   "world": "9e1f9b55a56f2308ac73101c3f9eeb819a76716ca23a948aaa3c96766fa4372b"
+  },
+  "birch-247#77": {
+   "output": "8eaf0f68e812c80f8a8005200bd990f0e485775447cf4d51c4aa64dd5c351b60",
+   "world": "7de2055d8f70b66e235be515abf76919a25ac12ac165ea194bb480b64e214fc9"
+  },
+  "birch-247#78": {
+   "world": "598a866c6a3ca00596d89b3859e2d861ff418eac784c80502d21458be52a0a52",
+   "prompts": [
+    [
+     "extract",
+     "117c2c5f565f8df410ecf29c1eedefd2204b1cc474176dc9876e46baa5b19ff0"
+    ]
+   ]
+  },
+  "birch-247#79": {
+   "output": "09ec629f944322333c455f21e50c0ff1b6c8c191e002ff1ed984d3042c5b3c77",
+   "world": "f96d3dbc13bdfccc0144cdcfc2f4bd340d2bb863e17a735a042eeeadff4e6ced"
+  },
+  "birch-247#81": {
+   "output": "57d5644d081959c30c5ee6f28346b8cc1c0bec6e12694f90ab7543460a036ff4",
+   "world": "63ecd74bc702c146e617d64823f6c1da3b13b045279e80fd9683ce0174a8915f"
+  },
+  "birch-247#82": {
+   "world": "1504f51a12c7c12bef4ef918d11e0afb4a7eaaa3d9655fd9bb7fb71071dc69e7",
+   "prompts": [
+    [
+     "extract",
+     "e1ea9583e0470c40cec81e94395d6d7f637cde310660373d9e21d9877e2e60b4"
+    ]
+   ]
+  },
+  "birch-247#83": {
+   "output": "481c68ca5baccd1a2adc54e0377e738ecccbd2be87f185647d8b90ba29f283f6",
+   "world": "70b26867ed29d8488a7c7db6256488a81d6fe25860d4c4acc658ca6334395503",
+   "prompts": [
+    [
+     "plan",
+     "bdab0158fb6bce93b2290a5651dc549a2c18f96aaeffb9fe65722a0a8695b69b"
+    ],
+    [
+     "narrator",
+     "a53e1ab0d59df2cc1894d51cd037be06a9ff1bf34e66c38e2719ce6efc6bbe6b"
+    ]
+   ]
+  },
+  "birch-247#84": {
+   "world": "23b51093a340b657d13950b003065c4c4ce93be2e3b3b8a4d992c47f660b9194",
+   "prompts": [
+    [
+     "extract",
+     "2536651564a0d88e699cf604f27b2f1099b50b9ec71b8c2e910dc042f0699ccf"
+    ]
+   ]
+  },
+  "birch-247#85": {
+   "world": "23b51093a340b657d13950b003065c4c4ce93be2e3b3b8a4d992c47f660b9194"
+  },
+  "birch-247#86": {
+   "world": "5ea874d98dce0d8ba0668ef75ed61ef299482c143a8b6e9920c2e92af89f5c29",
+   "prompts": [
+    [
+     "extract",
+     "cc05f08f226804afef21700a93bd8c8bd5114fc9225d91d70606c9eea916fac3"
+    ]
+   ]
+  },
+  "birch-247#87": {
+   "output": "46d9e39fa543bd92fc452c3530548231e75bb7fc62c413c61ea35d6207b8b664",
+   "world": "1f608e590ada32630b2b31e9b494338d6d61c94d8f7d16fffc563312533f142e"
+  },
+  "birch-247#88": {
+   "world": "73c8a215fb0d98b0e0904e122a94d5921b97666866db0e5d179307ae75739f46",
+   "prompts": [
+    [
+     "extract",
+     "661998d460c75fb7c453341cd709e9129afeadde159f55ff245a2c5dc41498d9"
+    ]
+   ]
+  },
+  "cypress-250#55": {
+   "world": "5002bf42fc32bb942bba73b242325408508e0bc384b03a985247ff01fd6c56d4"
+  },
+  "cypress-250#57": {
+   "output": "225f675b039a748840c4a5be43fe629939e2b6e9f6edfcff0cae44467a27bbb5",
+   "world": "888f3d8a2be9eee8f67034c2281026a801ad0efe8375bf461cdb0ed659392692"
+  },
+  "cypress-250#59": {
+   "output": "19482e209339d39ab348e0b23ae9089b5ee4b025bdf1ee4244f36e8ee2ea9620",
+   "world": "1a72799ca6650c0bc784f7e1e2f85b5705fe6be668871257a58915a9b9822b87"
+  },
+  "cypress-250#60": {
+   "world": "45ff46fb45f5881b08cb7c66c5aab77cd4e82814dece1a8c4c02ae8ffd313381",
+   "prompts": [
+    [
+     "extract",
+     "6924498d20931b7ae5f5ed55bf6d05039c4666f02a181517fc982aece137bcc0"
+    ]
+   ]
+  },
+  "cypress-250#61": {
+   "output": "6f5bb1472fc1cde8a355482639492fd39b22561d15b2f077dcf96bdbf473f6c5",
+   "world": "20a9f3fbb955851e451bb7a19e801199c00b5b6b7f16395250baf890ef871809"
+  },
+  "cypress-250#62": {
+   "world": "2fd80e76eb305c2b3f98610264129c71486173665cf35500f8b3b8cd5fb67ec5",
+   "prompts": [
+    [
+     "extract",
+     "92b54979c0fb8727e322b5f0b8baef3697680db37cd217536f6f92698352da9e"
+    ]
+   ]
+  },
+  "cypress-250#63": {
+   "world": "e1d4f48a081b92868940e7dec93536165da0a4d3baa23afe2470d89310fb6a21"
+  },
+  "cypress-250#64": {
+   "world": "04629988de77c1a0e3640fc8ad588cb348d1e3c1a98799201bcb26049efb46c9",
+   "prompts": [
+    [
+     "extract",
+     "ad8e966866f1bdd3455b75da1ec5096fec716263ef7c2d67e785b6125216750a"
+    ]
+   ]
+  },
+  "cypress-250#65": {
+   "world": "670bb83450264bc72808d8765cedb049c5afe9c7c31bb23056fe75f7e3062ebb"
+  },
+  "cypress-250#66": {
+   "world": "b3f1e3e063e9f3a7d323d0d21f116b9a96f6ab03a94025013a3860019f22ddb6",
+   "prompts": [
+    [
+     "extract",
+     "798e4c182f2bcbebe8982fcdb30be72dc75af61bfd5e3b6736b40d79f03f3717"
+    ]
+   ]
+  },
+  "cypress-250#67": {
+   "world": "046cc8f4db2ed5cf63a67d8301c56ec3b2ca3ec169d6a37c97b49811ce6d44db"
+  },
+  "cypress-250#68": {
+   "world": "892ab341214dfb167f7337c0c746886c422557e829dc7c5a78aadd366a0b1aa9",
+   "prompts": [
+    [
+     "extract",
+     "b8202fce092a135f7012042a2288ba65ad4566ffa20a4713442b308f982407d0"
+    ]
+   ]
+  },
+  "cypress-250#69": {
+   "output": "6c2f0bc61da9073e33157d077d1bbae79418fe1709966d3ba0d2be887ac151c1",
+   "world": "1e182acffed683aedbf064f7b63abb91e05d2d08fe6c4cca59e39dd6954b8a4b",
+   "prompts": [
+    [
+     "plan",
+     "f40f24185f4b146828da59ff2de0e95ac89dda83f09eb6912f9134a11a459962"
+    ],
+    [
+     "narrator",
+     "059cafbe8f3b05eabfd085aade1f97f514366473330984404029f963d44155ae"
+    ]
+   ]
+  },
+  "cypress-250#70": {
+   "world": "bc8c24fa5fac3e3725bc6c62c8971854811792b96c9fa0ec795130fef6bd68e6",
+   "prompts": [
+    [
+     "extract",
+     "bc5cc90978600784e398c6ead341b1a735aeac0963d9ee7467aede287614562c"
+    ]
+   ]
+  },
+  "elm-250#81": {
+   "output": "faab7787a9843953924bdd8d8799b0c20cc974a179c6d3a928175672460a81ba",
+   "world": "32577dc8584eb0e19020d8246a1807db031eba5bb401b5064369d255cc1a5495"
+  },
+  "elm-250#82": {
+   "world": "1b0e16b4351eaa43701d07f904d9dba7c930f7f52aacf6fb69fdf2632b531a16",
+   "prompts": [
+    [
+     "extract",
+     "7b0c8aadec9aea47e0b975d37b438fedd8203298f68c8af458edbdca4f09eb4a"
+    ]
+   ]
+  },
+  "elm-250#83": {
+   "world": "1daf677cf0f1f47fa9f44675871c847c47d7cb0d409dfdd31952ed1425e38ce4"
+  },
+  "elm-250#84": {
+   "world": "6f362ed19bc8afb9e10c646912533e1fab648ded21c4873e835b229495fc1cd2",
+   "prompts": [
+    [
+     "extract",
+     "8da54a2cd15159d7fa600d6a6b13956ff3cddeff2066915bf65218e1127a68f0"
+    ]
+   ]
+  },
+  "elm-250#85": {
+   "output": "e404a923caa9b2f8d93a9f474438f05673366d9ee2f6afb61eeac7ea5843e210",
+   "world": "71675530e620cb8b7213777f5e78f40450fd9b412c091563e990d134e8abe439"
+  },
+  "elm-250#86": {
+   "world": "63254e20ebf177be3d20dc255a76cffbd078b03cc76956732e1486c9041f5ebc",
+   "prompts": [
+    [
+     "extract",
+     "9b149f636b9ff7c78aad1e5530542122b9ac052fa4af0261e43558fdf3d84859"
+    ],
+    [
+     "extract_repair",
+     "ef15e28cbd5f06ec36fa7b1fe1e8145191203e8d708fa6c98957f392747aff24"
+    ]
+   ]
+  },
+  "ember-241#15": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "ember-241#17": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "fern-250#23": {
+   "output": "eb0886524e10c3271c626e813f693f4679626897d2b37fb83b2c09ea33d92559",
+   "world": "045c9c931dfb4a1737dbdf720bf2ed7f14abacb4dab4745b71f4b9f74a1d2ad2"
+  },
+  "fern-250#24": {
+   "world": "cbd28fd8fffda3d6e6399357c01bd602d5c077230194aa7d8e24138a324141f1",
+   "prompts": [
+    [
+     "extract",
+     "27f0bc6f05a3c1bc8e60a21d66050378e587755c72f113c0c422e5d2cc18457a"
+    ]
+   ]
+  },
+  "flint-243#43": {
+   "output": "301c00954127900d23508908d7a918080338cab8a12c4f998ae67bba80b86a28",
+   "world": "901446e19c22028ad193c71660dbbc3ec460ad7147c48e42e8dc1e95e7f7cd58",
+   "prompts": [
+    [
+     "plan",
+     "d2886cf0848dbac9694fc12384ed94665852f50d2c66883f68f5f016d2310d3c"
+    ],
+    [
+     "narrator",
+     "136b8a3d2339f0d59bc4f690fe7b7e19e6b0f4b6b01ad9bc3b32137e196ef206"
+    ]
+   ]
+  },
+  "flint-243#44": {
+   "world": "e58d8fa4857b4ece76db6ea59b94b94d3c489b6a43b307e58bee7133179dcea1",
+   "prompts": [
+    [
+     "extract",
+     "b730ff5991688c92c01abb0d4d178a0bbd803e1644ef763b98757c64951ce4bf"
+    ],
+    [
+     "extract_repair",
+     "13191bc17d828ef6a53a375d1a2300069ef78c1c3a23070d62918561840a53fd"
+    ]
+   ]
+  },
+  "flint-243#45": {
+   "output": "de04bda22356a8370a64cd6080e487d6a7d8b150c6f7f864a657c9b2feb9a9b0",
+   "world": "cd84d3fae2d57d0c062df0aaa6215f9a380354b84e252c6d15d67780052b2795"
+  },
+  "flint-243#46": {
+   "world": "bd4eed40312079a4d1f0964474b51e5a554820be55d820892e75df0b52414bf4",
+   "prompts": [
+    [
+     "extract",
+     "9e6de5f8397f05dfd79153736e87383a3e33aaab5792d211422e2a9cb7549dc4"
+    ]
+   ]
+  },
+  "hazel-248#15": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "hazel-248#16": {
+   "world": "f60d6c034ce8f96d4e4cf88f233ab8e697f27fa1c7f44dc7792d83307600313e",
+   "prompts": [
+    [
+     "extract",
+     "671167ab3b1fb69cf7ef7a3028c7a8d5513a3afb2afcc1a7e2071bd9d0b9fc91"
+    ]
+   ]
+  },
+  "hazel-248#17": {
+   "output": "5f0962aad89af32b63c670ee9fe19d9ef0c35244c97bf371398e282e497e9618",
+   "world": "bfa628ab9b71c065836664a7e9797a81ddb531b5205ef3ab9c66150a4c0d7213",
+   "prompts": [
+    [
+     "plan",
+     "941b6a8a542445b3f8ed7d2fe6731b43e6ee4f26ea6be1b93ff01e5782e050cb"
+    ],
+    [
+     "narrator",
+     "6780e6f784b0d9a02f766e79938e7a3b8cd544e1b547a6d9923e69af02b3dde3"
+    ]
+   ]
+  },
+  "hazel-248#18": {
+   "world": "63c4200d686544f027509cfbf1c38c01c7e48e3dce79ff02ad06a744e4ffa0c8",
+   "prompts": [
+    [
+     "extract",
+     "c889c2352bb879ec60a3727bfd3745c30bcdca1f98d03d04ff4eaef679b652bd"
+    ]
+   ]
+  },
+  "hazel-248#19": {
+   "output": "21779524d8997f51a223c36a1a777872890b5958d828a46a163935c5a729adb2",
+   "world": "b45833772627a93bfc32e1129bf79aa4861f36ee8db9941c6295021953410016"
+  },
+  "hazel-248#20": {
+   "world": "bc71bff86933ee4570039f1e335943968dbc5bcc855aaab5ed2aa85c3d2de3de",
+   "prompts": [
+    [
+     "extract",
+     "4e0dbc5f33e170683a463a87662b147ccd459e93bb93cb813973a524a7d24536"
+    ]
+   ]
+  },
+  "hazel-248#21": {
+   "output": "996301402b077c0d10d9dcc49aec4b72201c0d76ac45192a2b4725ea27c7859b",
+   "world": "58c82f2ea90fa45ed82d51674202e501de714ff4f53015d1fdb730fa26acfcec"
+  },
+  "hazel-248#22": {
+   "world": "e62bb4efc00aafdd581a8c735d9f88c5cc7d2966b744644afd4ebd9b499694be",
+   "prompts": [
+    [
+     "extract",
+     "46ded47f617a8bcea0c67a6096c0fdff7b49236b751589787918026f07adb8f2"
+    ]
+   ]
+  },
+  "hazel-248#23": {
+   "output": "7d9d1dce8baa1b58ae542f7b6d0eb4c0ef7d69f7aec3380da4eec9b77f98dde6",
+   "world": "eede1c00fcc5351df42f62d9259a6d7a912d2bb3f5cdc614a6937f136bbc5a0f"
+  },
+  "hazel-248#24": {
+   "world": "b953eb64ee2cbda3654384d9bf946d54b60e0ead3e473a2158a8fd4e6017258b",
+   "prompts": [
+    [
+     "extract",
+     "3e2bfedcc72af84792ad3cc3e9dc8bda6cc7c365d5701e2882d2b6f339756215"
+    ]
+   ]
+  },
+  "hearth-243#53": {
+   "output": "56d7eeb1d59019add2c72e476f526a0597672bdef03c38bb8285a9feaac2f479",
+   "world": "955889c2c3d85d6b6dd2ba1026d064d02245b454acb32149df82605410d794ef"
+  },
+  "hearth-243#54": {
+   "world": "18b809cf998688ac9d9a67ab50950b13251c1074a00f763f34b8526a3ae20b7a",
+   "prompts": [
+    [
+     "extract",
+     "17ff0145bc5ebe39ba62c10486a526da4e6c014f87b88b5b595fcf22026096a0"
+    ],
+    [
+     "extract_repair",
+     "9be4f8c33e255a1a0b50d151b078aba6b4e3594ce01e248174f5c81d74248fb4"
+    ]
+   ]
+  },
+  "hearth-243#55": {
+   "world": "d6efb28693b3956d246ca74ac06cad42535fffff889d8ffedd8012f073bd4f51"
+  },
+  "hearth-243#57": {
+   "output": "f179123f47e44472dc1551c0ae20fe2ec9f7c26bb18cb2fccee3074ce8bd9f81",
+   "world": "7989a196af6962ddbf8443b3b1a8d693cb7cd00e2dfa1e2f8e1c49fd07fdaf22"
+  },
+  "hearth-243#58": {
+   "output": "e72e33c066c4f5b0abfb19ffd0652cc317e23eb4f610175c0383c84065e9d746",
+   "world": "e90566286e8b2b31656aecbb6990afcdb2e5bef656ed3af5dcc0cf8136dc150f",
+   "prompts": [
+    [
+     "extract",
+     "db3e976d748f30abf948398cdc879ab578e398400243a90f3564ecd98e5cbfc0"
+    ]
+   ]
+  },
+  "hearth-243#59": {
+   "output": "658b4e1c7c4015290b1d0b061159f81b842b215fde1da64a9efbb453ae4d847a",
+   "world": "6c585e59bd2df93bf8d44180b81769ab95a485e9b97b8a3968a27ab79471a84b"
+  },
+  "hearth-243#60": {
+   "world": "02331c7b0558670548ae39b11019125dc5b46eecb2349e6f5ad1eaf4444d1573",
+   "prompts": [
+    [
+     "extract",
+     "8d8cd856eb006fff01ef1cdb355c36eded64103724ce1aa2753f0a91842cab3d"
+    ]
+   ]
+  },
+  "hearth-243#61": {
+   "world": "a99ae170cb2c201bb8b75ba87d11c55e41e474ca1188444f6a4a0be7935baebf"
+  },
+  "hearth-243#63": {
+   "output": "5d77bd77648cebb3bcee010296c9393631424f7dec9945868ab90d561da92811",
+   "world": "ed46cc264a2cb41f5fad0d90df241d108655c9f6e0cc44bd4662d0d15ed4dcc7"
+  },
+  "hearth-243#64": {
+   "world": "a714bf11bb17989b0336361c25f475bcf3ba241b997010c83b17ab8771b23ea6",
+   "prompts": [
+    [
+     "extract",
+     "ab826f6feeab5c43fead41cfb185a3229fd8c918707ceb17181bbf70f4d0b0a5"
+    ]
+   ]
+  },
+  "hearth-243#65": {
+   "world": "4f6d4fb129582a9d27e13fc910082d862acd7475ccd19f28b3fc299ca2d62946"
+  },
+  "hearth-243#67": {
+   "world": "4f6d4fb129582a9d27e13fc910082d862acd7475ccd19f28b3fc299ca2d62946"
+  },
+  "hearth-243#69": {
+   "world": "4f6d4fb129582a9d27e13fc910082d862acd7475ccd19f28b3fc299ca2d62946"
+  },
+  "hearth-243#71": {
+   "output": "19a18bf0e8ebc83c3c75a1c8aad4b54b09ca9546f705e1b54d59b18ed9058945",
+   "world": "ef5954770c237342722df2a7d78ec8ae364834e20edfbe449f0aeec4ad4936e6"
+  },
+  "hearth-243#72": {
+   "world": "983c8f56cff1a58503bd12460650c9ec00701d8b5331f112bf60420f8fe0e13e",
+   "prompts": [
+    [
+     "extract",
+     "33b9e19c0536b0689218430bc339b078f1425ef49c50858d262a15912a1828bb"
+    ]
+   ]
+  },
+  "hearth-243#73": {
+   "output": "fd9883e7c8e8279c80daca2ed23351081bd4a6b35cfc4dd1a720d1b3b5a8a4cf",
+   "world": "2e378c653d8942fd862ea45834f6381b17a7a83205f9e06e24aa603aaf134c30"
+  },
+  "hearth-243#74": {
+   "world": "d3af79880bfcf2ea0b8f1cef4ee79a7bddf9a1d8693b372ad3cad1f1cdb8df0b",
+   "prompts": [
+    [
+     "extract",
+     "689f2f1588b557b11392915fd58fb9684eac3692270a67d06a09b9fbc5cde2c6"
+    ]
+   ]
+  },
+  "hearth-243#75": {
+   "output": "8c336b813df368b0e9df64d9bc5b1470a5e803bbcc6946ab3521e5b6cf538891",
+   "world": "9093ae2dabef71d1b87daf17b971db79d3faa6dca32d32ca9dcd41d0de6f8dbc"
+  },
+  "hearth-243#76": {
+   "world": "f2980cff8c12528ee9caa34cbeab1d7aeeb81d24463d1a815bd0b61af7417fb3",
+   "prompts": [
+    [
+     "extract",
+     "45f863e3ce5c2e0ad4d451512f92c864fe550846ec506e60375f44d4d3efa91a"
+    ]
+   ]
+  },
+  "hearth-243#77": {
+   "output": "8c1d259fbf048423c9f899d86a1041b0c5571ae3f13b8dad516c2f0fb7e1c34f",
+   "world": "7de2055d8f70b66e235be515abf76919a25ac12ac165ea194bb480b64e214fc9"
+  },
+  "hearth-243#78": {
+   "world": "fed02c24424a24034eb2947d2cf9323ecc350de0795f6f6b7b5c8e270c72be1d",
+   "prompts": [
+    [
+     "extract",
+     "b4841d4307a7f7f9c13d860b5317666eb3f3928c45285a20cec6af7a0a5b4c91"
+    ]
+   ]
+  },
+  "hearth-243#79": {
+   "output": "09ec629f944322333c455f21e50c0ff1b6c8c191e002ff1ed984d3042c5b3c77",
+   "world": "6b046a5bc58330dbb831642d13f4403fcdc5767eec3e6a6ae4acbf59772c2b5e"
+  },
+  "hearth-243#81": {
+   "output": "b9f17cc2af2061b831ccd68b790f46de9bf5fbc83398575576a3c631411a761c",
+   "world": "1803e333530a6d4b0330e95e7b7cc2765eb5e3ccc11ba4398715768a5e6ff841"
+  },
+  "hearth-243#82": {
+   "output": "70868be90748022ad41f361082dd93393f5aaa7423e490be27270fee3e80f3b6",
+   "world": "824bb106df0304d1bab066ab0175ccd8f4831c4b4cca466fbc561cf0b5a1ff13",
+   "prompts": [
+    [
+     "extract",
+     "4d634039f9cc6a84d5cb542254043a82f6129c86da72883a1ff9ede8a8fb02d7"
+    ],
+    [
+     "extract_repair",
+     "f847de6656cb2f669fc24637e4e8ec6cefd24122d8761c75b273af6c556bccbd"
+    ]
+   ]
+  },
+  "hearth-243#83": {
+   "output": "b516a042b169b9caacd956efbbc8e335aa34abaf24adc3bfef0b1dbf8171ecb7",
+   "world": "08267cab82f69ef13e783311cbf870b06fbe57ee35f3d5d0d7d065a769eb6a6b"
+  },
+  "hearth-243#84": {
+   "world": "bb19f8bec242e4d50a0fe20de106d8d6f5f5ff6f2661be85e3141c19ca042e84",
+   "prompts": [
+    [
+     "extract",
+     "5ac88949861fefe98bb5e7092cd0924a452b54e292f7ce07ec51972b6aebf66c"
+    ]
+   ]
+  },
+  "hearth-243#85": {
+   "output": "076d932ef63dc7adfb0ee36b94767dd895fb2d3cec8d16bfe1838f17705db637",
+   "world": "d18e08b3a11976abd4a491dd2b03a8b41e01abd59ffde18603f74261637fd612"
+  },
+  "hearth-243#86": {
+   "world": "b0f8f13ce276d60db52c0bc0828b916350d3111618a580c459921c20b3b287c0",
+   "prompts": [
+    [
+     "extract",
+     "748146f25888a6af457fd64aaabd1af59ac02515e61950ccf7b752828464bca9"
+    ]
+   ]
+  },
+  "hearth-243#87": {
+   "world": "f47107e5d54272de92f96914297f4074b6f9a40c0d690407539ba3d0c5695d2d"
+  },
+  "heron-250#111": {
+   "world": "92c7e45616e3632251f3920e7ad11e459e2c8d8da10ac6359e380d54b1933c60"
+  },
+  "heron-250#113": {
+   "world": "b06e11a49672a7215684b21b77c8ba41d79edfb71576e9a0a7326029bd40666a"
+  },
+  "heron-250#114": {
+   "world": "7341095dd34943f2da1bfa7f973022aa492924f5aca4b3c0d956c29da83c4945",
+   "prompts": [
+    [
+     "extract",
+     "51e545716b56a6e85d3c1f8c58c89a313d8ca0d2ca1617ee33db983f75364a92"
+    ]
+   ]
+  },
+  "heron-250#115": {
+   "output": "b66663958fa16609b192320c6d886ed5c0664e9602ce3286216683f27174d6d3",
+   "world": "87b4aa4282c1e45f19640cd34b1cd3d419e61cd5c68586b1cca13d2d0d171014"
+  },
+  "heron-250#116": {
+   "world": "37bfa691ef2d450ba883346350623032024ef3df7bfa8f301817ff70a3ff25bf",
+   "prompts": [
+    [
+     "extract",
+     "a92b665a18b126ff96be35e9e5fdeed7abdbb295bf56e5a10a544fcaa71cf862"
+    ]
+   ]
+  },
+  "heron-250#117": {
+   "output": "06daac8b493d356744d52bf24eafdf12c2479da6e908e608740cb17129f94cfc",
+   "world": "c30b313f56f8fb67d34a847efa0ed67d10dc8c4dad9950d608a6a41962233d8a"
+  },
+  "heron-250#118": {
+   "world": "5a76b8035ca706e970cb24f832d565d69902d1bc99a3f301e9ab511b074176e2",
+   "prompts": [
+    [
+     "extract",
+     "5e8f3c070024b1aaff6a881580d15ac164af6b91ad24a6ce7cce768bbf8b9396"
+    ]
+   ]
+  },
+  "heron-250#119": {
+   "output": "d8629d5b7df60da88b3570e4e16cc96f4e4decbe6edc2afef364c3a2f343cd2c",
+   "world": "7e596e348600a7cd82e763d484dced76b71da3d25009d471f6e024be4d358bfa",
+   "prompts": [
+    [
+     "plan",
+     "1d4d64038d3b4574181ecab1678563a42a4c8d6cc1f32b73eff23e4e9a2d5d38"
+    ],
+    [
+     "narrator",
+     "4eb98005ff95d6c4592494aaadab19690834fdd5235ddec03a6e82c8681a7694"
+    ]
+   ]
+  },
+  "heron-250#120": {
+   "world": "103ca2a437ed15aa4f514d2e5504fd16bbb45e0276f579532df6f343764efc93",
+   "prompts": [
+    [
+     "extract",
+     "bac324d6b3d17ee0501c63ce0bd24208bb4ae7b8410058d6b0e3425bdd8c301d"
+    ]
+   ]
+  },
+  "heron-250#121": {
+   "world": "ad32f1cd1fb24eda4541d17a87487da8b2d5ad43a133044c4ca5cfe713dd371c"
+  },
+  "heron-250#122": {
+   "world": "a506280083bc800bad6af033770793b414128e3c7cab8db8015a66d4922f5bda",
+   "prompts": [
+    [
+     "extract",
+     "cde418b75f9cc234f8ac0063d749569f3ec56214abe4814859260ac33148bd61"
+    ]
+   ]
+  },
+  "heron-250#123": {
+   "output": "d859533e2e120f49be20bf57ab1881b189ef856af8494394cc6e442c4bf531e3",
+   "world": "2d9eca57aeab36f33c094cbfb291c96b17724c8143d147dda3863c1a44411353"
+  },
+  "heron-250#124": {
+   "world": "299a4ede6751940ad934b6390381448e2f3d647fd7d75e18b46b2c99c89213e8",
+   "prompts": [
+    [
+     "extract",
+     "a1315588123511102048bb50de460c43c6540a8727b137d530162d044a804d14"
+    ]
+   ]
+  },
+  "heron-250#125": {
+   "output": "4ccde397d1fb09e45bbd3f8a02aa1a2dea09b33e69636ecc261a85e77fc36ea4",
+   "world": "7fa14e8138d30bd5e9feba0e54f6773adf6e8e6f5eb6b037d58bc449a4f86ec7"
+  },
+  "heron-250#126": {
+   "world": "b662bec3e8f035997610ee3291907f7dfa8bbcf7d24580723f2a5bd92df384d6",
+   "prompts": [
+    [
+     "extract",
+     "6d9becc45fce26967562b7749e67f04e2a4b9ef3fbb4db5af673d81691083942"
+    ]
+   ]
+  },
+  "juniper-249#77": {
+   "output": "1eef4813282fceceb4a56b9c40d3d324f3d9c653114462abc78bf2a33221e9ad",
+   "world": "b81c8a8e5cf974c4b4b3b1b2c613fe5fba4045fc278784f326537b029ae5e25c"
+  },
+  "juniper-249#78": {
+   "world": "066a2bb4d7ae31e7e72d168733c3832007595b98840839326b6563c57359062b",
+   "prompts": [
+    [
+     "extract",
+     "7384ed721556a97f1414b26fa0b1841416d206bd73514dda429632ec1359c54e"
+    ]
+   ]
+  },
+  "juniper-249#79": {
+   "output": "985daf637e0b175d179510e66409205342a286fb231cd37f34071f349baa3065",
+   "world": "f1ff78c5da8a192b3b46682ed0f7ae279c8ff2cbb0864139c42da15a58c97516"
+  },
+  "juniper-249#81": {
+   "output": "336cfa797df1984882d470932618176f9e4fa8b423e82301a4fc277918672032",
+   "world": "03d9c2d5ff7a530ea43b9979fecd16ffe692784e9f8f9b69786ceb94ac12a9ab"
+  },
+  "juniper-249#82": {
+   "world": "cb15b78ca03b828c91774d222866f4c51039c8eb2c3846c9139803dd0ca2d513",
+   "prompts": [
+    [
+     "extract",
+     "a999256fd3ca244d356b28dc8a6b9c8f5638939ceba8a20963dc4888c3b5d4d5"
+    ],
+    [
+     "extract_repair",
+     "fa7f3187f16eb186860215174b92c9421026bd0327fdea96bf43b7cb455fac67"
+    ]
+   ]
+  },
+  "juniper-249#83": {
+   "output": "481c68ca5baccd1a2adc54e0377e738ecccbd2be87f185647d8b90ba29f283f6",
+   "world": "0221682a20f44fbb02fe623d63311ca0ddd1498bbfed16f53d874b5297904f6e"
+  },
+  "juniper-249#84": {
+   "world": "c9d79070eb855e283356c8da2779a64120d6b01707170d40c1423a18fafd5e9a",
+   "prompts": [
+    [
+     "extract",
+     "85e704b4ed3874ff9ed3ef9088fd76c995d61579561742784bba2b1cb2239a31"
+    ]
+   ]
+  },
+  "juniper-249#85": {
+   "world": "c9d79070eb855e283356c8da2779a64120d6b01707170d40c1423a18fafd5e9a"
+  },
+  "juniper-249#86": {
+   "world": "c474afc9ad3c17734c5805cbf82d27db4e8bab371fb87a1bf755abcd136cbbc9",
+   "prompts": [
+    [
+     "extract",
+     "4d88b2f33bdb047aff266a8d9036aaaa82811629099a1d2913195e36c7fb9555"
+    ]
+   ]
+  },
+  "juniper-249#87": {
+   "output": "db4ebb10a583ac3d7d38d6adef1755ffa6afb9cd03e5a25d7edd8fff3f12a2b1",
+   "world": "b8d826c5d40eff5fa81124f85ecfb66772b831eb64e9510b4fd49781dea17d35"
+  },
+  "juniper-249#88": {
+   "world": "bb9ef6a71904034d60c8c2d03ae86afaf8ab285684277ab5edefae77ef1c0e27",
+   "prompts": [
+    [
+     "extract",
+     "f021415dd32db5b491a61553f806e2bfefa409a50bb92d3d254e76ec4d62c102"
+    ],
+    [
+     "extract_repair",
+     "834f70400bc7a7df612b80d4ea93d8cbf21d7848ff53010f1101508b7f10e6c6"
+    ]
+   ]
+  },
+  "lantern-244#79": {
+   "output": "596c2b804544d99c66aec6937560b4484d1db2a5f69703f7e01aadc4714fe71c",
+   "world": "9effd37a7c40de83b9745896d8ce3489074182f00ad97ea3993944efa447c60a"
+  },
+  "lantern-244#80": {
+   "output": "341c4648041b7ef87d0e744ff5f7cf883ee00e006894361ac79afff414f50927",
+   "world": "e5d6de33c0320b9313334d618280be8f607a7201b2735701114fa3a195dae965",
+   "prompts": [
+    [
+     "extract",
+     "856e4dcfe9253c7a5af6403b67472514bf4d94f3bc0896224d0edc0d4b0bc6b9"
+    ]
+   ]
+  },
+  "lantern-244#81": {
+   "output": "ebf7d24912d9fd8af0f25a18ba3160c49e7d79c745ce1d6cc90d33e0622d59e2",
+   "world": "426b6b83e0cc64d926701f51455cbb4c679462b1f9f12fef38b25467ce20bcb2"
+  },
+  "lantern-244#82": {
+   "output": "20d68420713ce0fc5b91f06613fd4d601f0db6145f89e79bbadbb3a5be7c8788",
+   "world": "e139a3894a5e798862a6356e99bd808f0e7c520081260817ef56379ca79620ee",
+   "prompts": [
+    [
+     "extract",
+     "f06a1b31830bb4c791434fca1fa8f55386a0eda2f12b630b363c2dc28c7ef997"
+    ]
+   ]
+  },
+  "lantern-244#83": {
+   "output": "4f85426bc354d24dad0f37e4166e24f8e185a99014f8c6eb390d7f24f8bdd337",
+   "world": "1ece4a8c7e4c135519fb85ea6fc22077216806465bf355f98b087145b07c01ef"
+  },
+  "lantern-244#84": {
+   "output": "7a72462820eb5799091cdcda89d8e6a7e6bf9e950e8b1bb3c2a7d857400dd38d",
+   "world": "774e32f390e1a7b58bf1330c0c1e372ee6c5eebcd658fd32b12449976680c871",
+   "prompts": [
+    [
+     "extract",
+     "189f193008634b01db51dbb87a7817e405b27c1a69cf5cdf669b35be18ca9b1b"
+    ]
+   ]
+  },
+  "lantern-244#85": {
+   "output": "90e0fd1ff2f99c953f33d5da4a157ef50b64a8a35184c73ace13b3277a356120",
+   "world": "9ab7c4fe01357257b62b03d550c93a06c95eeb5653c34dbb88866a4b46e915b7"
+  },
+  "lantern-244#86": {
+   "world": "9fc3e4ef62ef27744f696dc4bd92d73dee05b06c4c00cd10ea3f8809dc2a1117",
+   "prompts": [
+    [
+     "extract",
+     "4225f0084db0ff3d8a5d5bb42f00252eb3a1c99f672798d4ac53417c10988aae"
+    ]
+   ]
+  },
+  "linden-246#77": {
+   "output": "eb8c3434cf990db3a04d3bfcc330e6b61bed4e704f04bc5b97a12375125957cf",
+   "world": "7de2055d8f70b66e235be515abf76919a25ac12ac165ea194bb480b64e214fc9"
+  },
+  "linden-246#78": {
+   "output": "93135bdfa8bc957bb0040786870c67d322d0cbbad674d21120cbecc87c8b8fd0",
+   "world": "fe5bd512de9fc3da707211cb91fdea207d0bfc54ab1d8b03379dc95a1195fbc3",
+   "prompts": [
+    [
+     "extract",
+     "b5bfbaa5b3c1913920c343a99a4c32c66784d684249b8b3bd164e2ee18a6b0cc"
+    ]
+   ]
+  },
+  "martin-251#7": {
+   "output": "d45cb476190555028f53c06b5399c54ae38536769c0176a366f95ef23f4c4149",
+   "world": "db456edad64f6d7718e66187aee055dc6a4a4e3cc3bf64a64e5c7c294a621b6f"
+  },
+  "martin-251#8": {
+   "world": "16582eef8a08ecd58e93f33f199e87a9c9b642ac556d42c0183ac2a60a43d9e2",
+   "prompts": [
+    [
+     "extract",
+     "32a781dd301d3bfd8acf28a8b094277d214358ac1d4e256f1ede1875fc3b84ee"
+    ]
+   ]
+  },
+  "martin-251#9": {
+   "output": "42604e408bd7568a0a287ecf9cc67de3edaa8bf03cacd2dac00c69bde3e3d0f0",
+   "world": "f68d5c474a169e9f50e3ed78438b1c109422a88e71218deea5fe1595ff0bd5e4"
+  },
+  "martin-251#10": {
+   "world": "bade521c35405c395c33dd5846e9cf55c21da4b170b0cc16b3311bdc5022f6cd",
+   "prompts": [
+    [
+     "extract",
+     "328aeff95c3b22c865a9b055c365cc138d8d9d192f1a0d9f261d0a40795e569e"
+    ]
+   ]
+  },
+  "martin-251#11": {
+   "output": "25537dbcde684626433fc10901373c4e13f2d347f2b08ded89ad162a2510dbea",
+   "world": "220cda397e5a9778262e89eb6a42bc3faab40596428182543c52ccd8cbffd21d"
+  },
+  "martin-251#12": {
+   "world": "6c7bd14c9675977892072cb27f61d2fee2ba3da4dea88cf7e5879a5efcfdb506",
+   "prompts": [
+    [
+     "extract",
+     "a5561bbf5b899afbef03fbba16b32ad577c987adc556ed091d39ecd6b0806aec"
+    ]
+   ]
+  },
+  "martin-251#13": {
+   "output": "53326c323e2bfce3baba31fe1e797c4b75778f7ef64f3994d500c0ad0fcd24f5",
+   "world": "ed02d169ce66c7caa69554736546053f2087378d49561fadc3f3891e9ddc07fd",
+   "prompts": [
+    [
+     "plan",
+     "dbfbd4e6c5fcfb71edb44d54b525f4e01104fc5db6fe44883bb86108796a88f1"
+    ],
+    [
+     "narrator",
+     "a4492abfdbb50c201c460ed9d5c98c84b5e29f679cf24e7078e8cfb43ac2e822"
+    ]
+   ]
+  },
+  "martin-251#14": {
+   "world": "7808b532f630689228ee6f63ebe8dfa76a73cd156cc53f2439bdf8ffd4b28500",
+   "prompts": [
+    [
+     "extract",
+     "c4663b28bf8b6355da11d1ccea2ef82601dea10b584aaabe54a99fb29dd2931b"
+    ]
+   ]
+  },
+  "martin-251#15": {
+   "output": "1b56d1a0f73a6507c6c8d958f81d89be734997c12f3c5513b4a74de7dcdc08a5",
+   "world": "17ee1559f8273a25ee83f018a30e29c3666cb1b3055e99eb78f63b490bd5c89f"
+  },
+  "martin-251#16": {
+   "world": "2203936f06250c1271f5134dc447909a34ef29be310f1e16a68bd509d424eca6",
+   "prompts": [
+    [
+     "extract",
+     "8191afbd86bd04ff14d0cf3c0ac50af412ffb2bc2cbe94f22b1ac73f476bebcc"
+    ]
+   ]
+  },
+  "moss-242#45": {
+   "output": "4c71e1102e07af5670bd4314a247384dfd8d1948a53faa8bfa29220041506160",
+   "world": "7033a3d49b5966e2bcb48d7fcc92f0166141687bd0f3c1a80f623ce47e088e3f"
+  },
+  "moss-242#47": {
+   "output": "c84c570273a40a53df6bf39d6ed708af4d540903efc5c643f7c90912fc4d354a",
+   "world": "5bd95ef44181eb6afb6066f62e467d1c12ed4ce9466f44977373903820421910"
+  },
+  "moss-242#48": {
+   "world": "6c6e1970c7738cb5c8a7b0f706b5a5acea4411e138b10087f5b0b497dbc3d679",
+   "prompts": [
+    [
+     "extract",
+     "1843cf30eea2e8140403c2dac32247713cc0e1acd9c0e3336eb4baa4ca931ff5"
+    ]
+   ]
+  },
+  "moss-242#49": {
+   "world": "8155f47a33fa1c82472c0cd4aecd6c987fd0e9e169cac255564686aff1a0319e"
+  },
+  "moss-242#50": {
+   "world": "c23c3fdb52dbd5ee51265fa1cf8125b06dae2be2af8894ffada71c0cf93f11da",
+   "prompts": [
+    [
+     "extract",
+     "00850e05d02159436b2670a2f497cd9c24ab3fad2a8982dfb87f9751b5d4b83e"
+    ]
+   ]
+  },
+  "moss-242#51": {
+   "world": "2237c123ed234fb4e0b88497ff91da2cc606387383abe06179bb8cb193830a9a"
+  },
+  "moss-242#52": {
+   "world": "9de5d2868e449ac6fa3b02c6ee7c0dbffdf723106418a235d9b74bc42214fe5d",
+   "prompts": [
+    [
+     "extract",
+     "0c9b650b7abb1ea5609762d5755ae80c03bffd71efefaf698d85fec66f4da311"
+    ]
+   ]
+  },
+  "moss-242#53": {
+   "output": "d79b5faa7e474fc66b02a44ec098438824602fc0ff773bb7f0e6d6a327bc9198",
+   "world": "1af3203f7f024199331ca820c825693445217388b40933d4d36d9544db0f7e35"
+  },
+  "moss-242#54": {
+   "world": "9ea72429170a79f5009c2c12d456a4ac78e66a497ee2cdaebac2d70c331ff2f8",
+   "prompts": [
+    [
+     "extract",
+     "b15fae046a7a2470259233d6303b45a999c55aedd57cdb8e6153e7a40896a83c"
+    ]
+   ]
+  },
+  "moss-242#55": {
+   "output": "9c82e16eb2925dbf5937b32bab38df82dc9a88e1f66606fdf348644a2cdd0868",
+   "world": "30b430b4cd8c0d37bfc6eaac0133cb7f0c092a4e70b9792e429ac7612b55f4b4"
+  },
+  "moss-242#56": {
+   "world": "12ada2643fe816a317602ec1618dbfac7ce415fc2cf801b9a2e37050d00409cd",
+   "prompts": [
+    [
+     "extract",
+     "a9839c69a98d728ab55b3be56d46d63acaef20abbcd2d632e9d93bc1defaffb7"
+    ]
+   ]
+  },
+  "moss-242#57": {
+   "world": "26ccbef8f849a4f6d7c6fbefae1e768a8e0797bdd94b35bc71d3c22bca55c3e7"
+  },
+  "moss-242#59": {
+   "output": "593e49ac1cc06be84a03cbfc0026d5bc308fc209d72479d018464577cff3ccde",
+   "world": "d4960456056bdb26635ae1bc76db2d3cd5bda8c79ae78634435265886cc8ad80"
+  },
+  "moss-242#60": {
+   "world": "786d2c1a22df3c66ef92c844cb311174934797345d6f18325d6122556eeef95e",
+   "prompts": [
+    [
+     "extract",
+     "fc911ce5a079a0fe1ef774140bd1f6bb054c209c63193271e7b028423d8b9c56"
+    ]
+   ]
+  },
+  "moss-242#61": {
+   "world": "786d2c1a22df3c66ef92c844cb311174934797345d6f18325d6122556eeef95e"
+  },
+  "moss-242#63": {
+   "world": "786d2c1a22df3c66ef92c844cb311174934797345d6f18325d6122556eeef95e"
+  },
+  "moss-242#65": {
+   "world": "786d2c1a22df3c66ef92c844cb311174934797345d6f18325d6122556eeef95e"
+  },
+  "moss-242#67": {
+   "world": "40a316371ff34271a90f3c77303e8061f83a5298da55b21152ca603d2e13003a"
+  },
+  "moss-242#68": {
+   "world": "710ebdf9f71e85c7a4fb42c0f0047cb753946bd9457fa991edce1d4b85da7bff",
+   "prompts": [
+    [
+     "extract",
+     "9a2a8eeb3560c2642864cd76c6f482d3206ee270b24af1bc1b9c640bfe530391"
+    ]
+   ]
+  },
+  "moss-242#69": {
+   "world": "05b791c6102582ecbb9e5e204e8a7772e6b1b5cf6dbd03dfbaca827a88e5f6a0"
+  },
+  "moss-242#70": {
+   "world": "31ace94948be5e566d577bd0a47779a0461cc84043fffc37d4f89d64d6b01e0c",
+   "prompts": [
+    [
+     "extract",
+     "485311a7972c57392f075126b1f6dd2441403f283cdb9eadc852b56541647815"
+    ]
+   ]
+  },
+  "moss-242#71": {
+   "world": "e6bf3c6755ba040caaca420eb0629aadb9ba62c38db4c6247f542447ff73dab0"
+  },
+  "moss-242#72": {
+   "world": "e6bf3c6755ba040caaca420eb0629aadb9ba62c38db4c6247f542447ff73dab0",
+   "prompts": [
+    [
+     "extract",
+     "8d05e55400e0971078fb441f4ad64b7e40bdb5621c03ab3fca8642a02bbed55c"
+    ]
+   ]
+  },
+  "moss-242#73": {
+   "world": "aa6795db2db562b0018654b59a15b6b80477798f5db980b07bdc34afdf34d721"
+  },
+  "moss-242#74": {
+   "world": "aa6795db2db562b0018654b59a15b6b80477798f5db980b07bdc34afdf34d721",
+   "prompts": [
+    [
+     "extract",
+     "fde9c7e6520c677443dc43438966e4150c44a50a825ecbfb72e050fe8ddad7b6"
+    ]
+   ]
+  },
+  "moss-242#75": {
+   "world": "c4dc1f28e81352700332e939066c8d9aead3d02c212972b5a668737a28fa8b11"
+  },
+  "moss-242#76": {
+   "world": "7846c4f0119cfd3c52f46d7a36470c726e93c8d5670e6ca46250877f9a6a5c17",
+   "prompts": [
+    [
+     "extract",
+     "3dc5b49e3501f4a165e11e0a7d03a023f1baafd3fba68ca6bcd2cdb69961f695"
+    ]
+   ]
+  },
+  "oriole-251#71": {
+   "output": "7a1943188d25f7bea5b8e65985739652ada0e81f5e94fa92c898111283f6734e",
+   "world": "1034b9084a5668537b10ab8cf409137c8802e92324ff87a42da3300cc96c028a"
+  },
+  "oriole-251#72": {
+   "world": "18b6c414e1bc0d6c0be54c1159a4bf80c6e74aa8d473de7ef971f346b915c81a",
+   "prompts": [
+    [
+     "extract",
+     "60fa0dd36e65818f1dac72aaa224a3d9563ea7298e9c3c1e219b66e2fa39ed37"
+    ]
+   ]
+  },
+  "oriole-251#73": {
+   "output": "7c89b94ee4f503dcd09885c38b9507d776e1a3d80cafd34e6aebf7e65e904964",
+   "world": "33af252614920e71e4ef1ad91fe7288914335436337c9fb46782e6580ac92875"
+  },
+  "oriole-251#74": {
+   "world": "b11d4650fcc63818bd9b8527c3dc1c25b128660648bb07ef11318cdc9b1a3cc5",
+   "prompts": [
+    [
+     "extract",
+     "9b15e4f1d611225f9169deb66196d143b270f2410cf8925204679bdada50dee2"
+    ]
+   ]
+  },
+  "oriole-251#75": {
+   "output": "b646ec86a595ffb10f20d2cb14e8590b0a2b23f3b3eec191639ce09bd0eaf815",
+   "world": "e637d9501cd6ec46820d79868c5f77b59ffc8c7a5aab3c2d33d3db72ea349d6e"
+  },
+  "oriole-251#76": {
+   "world": "c49c11efc55b1ac647f0ac99d7ecf7a188610af66716c5999cdb6849bfb9047b",
+   "prompts": [
+    [
+     "extract",
+     "3c21adc74f8c6b124c3ec340abaaa172ca6ac2ece8d8e7f47b941bb3270f4d7d"
+    ]
+   ]
+  },
+  "oriole-251#77": {
+   "world": "c49c11efc55b1ac647f0ac99d7ecf7a188610af66716c5999cdb6849bfb9047b"
+  },
+  "oriole-251#78": {
+   "world": "1379147a8113da8c3ae75fc206f04bbac2ab18527cac1594306ab6feb378512b",
+   "prompts": [
+    [
+     "extract",
+     "46b3694e3b8410b751aa18a9c019881f64a30acbbeb708bc2a557d3f63f3aca1"
+    ]
+   ]
+  },
+  "oriole-251#79": {
+   "world": "1379147a8113da8c3ae75fc206f04bbac2ab18527cac1594306ab6feb378512b"
+  },
+  "oriole-251#81": {
+   "world": "8612b7c258ad06a6f915381c6c6438ff44b94bb737f2c87cf84f163c7912ec90"
+  },
+  "oriole-251#83": {
+   "output": "cfec34e559e32466ea5d39f1d901c090121a69d1a82773ec854c73f56a5d9a19",
+   "world": "afe2f996a7b96869438b9950738500e4acd74f6cf64f60a391675fd1a19eb4d2"
+  },
+  "oriole-251#84": {
+   "world": "6a3e8161c97119d31c7f1038e0552ba7f2cd6a5a20c3d7a711bb465192fa5058",
+   "prompts": [
+    [
+     "extract",
+     "5b998c2b5178d4c17ab0d7178613e5fb58e813289b14b0d781536347ff150c7c"
+    ]
+   ]
+  },
+  "quill-244#83": {
+   "world": "485243cee1cb820673026b1c173f48657fdc6e3152a3d0904950ea8c18975dc0"
+  },
+  "quill-244#84": {
+   "world": "3d8af9fe90e5c4f8ea5470e013dc5016f1db858445350db1f80d6b6a28fb54c6",
+   "prompts": [
+    [
+     "extract",
+     "1b0b664bd62f58e7631bedfdf11f84bd39766abce645e7b6bc78325d90ff2469"
+    ]
+   ]
+  },
+  "quill-244#85": {
+   "output": "8c09fbf82e55897f80adee1e0792af9bc07cf0f8639a4cfa587c7592eaceabac",
+   "world": "b85a9eb097b8cc3217ff47b13c19b43ccd8139f570b639ce236732baf669b9a0"
+  },
+  "quill-244#86": {
+   "world": "bbbd3c15890c9b1091e3c6066fcf60459a783ad0256aa3bebc29f364a9473c80",
+   "prompts": [
+    [
+     "extract",
+     "32668f99cfa6fa25d07e4f0727e5b5165a5922aed5c6b66e933be2988e6a2c72"
+    ],
+    [
+     "extract_repair",
+     "fa37e245e4834e5063e4a41f5b02e334724c2b656000f1dc1f1d9392f0e27d7b"
+    ]
+   ]
+  },
+  "quill-244#87": {
+   "world": "ed1cbd2e3bf0fd097ce5ce8b6706f20d0760af0baafb24b0894fd2eec51f4bf9"
+  },
+  "quill-244#88": {
+   "world": "6715cb1a138acfae849046119ce11c61c1454450a5243e5495e3cad1ab4abb96",
+   "prompts": [
+    [
+     "extract",
+     "362c8812accfb83c562c97522a6d04ef1cae0818b71c47b8d0e9d97588dd0076"
+    ]
+   ]
+  },
+  "quill-244#89": {
+   "world": "6715cb1a138acfae849046119ce11c61c1454450a5243e5495e3cad1ab4abb96"
+  },
+  "quill-244#91": {
+   "output": "af59d173b73a8749a18aa21104b43e9c7ec62d230529f97e0f33281a0f3e6df8",
+   "world": "19dfc404f9b19af71a8476d41f0a0fec919b5d144cce61e986dad628cd2cba3d"
+  },
+  "quill-244#92": {
+   "world": "37f7afa442fcda025a91fdf2da4256b9926d17c33f90ee54b407cbb47f698026",
+   "prompts": [
+    [
+     "extract",
+     "c6412a72281229f5ebed66d94260b3f6024a17c3166aa2b45a6248818394527d"
+    ]
+   ]
+  },
+  "reed-251#17": {
+   "output": "b3fd37acf2bd4b58805d65bbdbbe727cbe1778189ba4cabc2ce6bfb48733255a",
+   "world": "36fba7d07a56445d7a5445a72ef28a928dbb148268ddf2de68028ed344d0f9d9"
+  },
+  "reed-251#18": {
+   "world": "54dd42094f720e8fe81c9bbf4c1ad5eafb968e9aa2e18e9acc53f9fdc27c80ac",
+   "prompts": [
+    [
+     "extract",
+     "c3a51f0d2d8cd7dc73715cd7f760715333483a83fd21436a7d897ba4a3ccf1f8"
+    ]
+   ]
+  },
+  "reed-251#19": {
+   "output": "1ec39e8c89babed3fdc98172da9b2cb047bc20119bb20bc54ca30f6e5000720e",
+   "world": "7c1b7d368afd0ae15bd6217d70f465a8d9a3eb7fe5d134c996cbdd9e6962798f"
+  },
+  "reed-251#20": {
+   "world": "44a40ba8050a30fad18743a1ac8f91290a907f3c375fd4c15c0f16d275335cde",
+   "prompts": [
+    [
+     "extract",
+     "aef4ece3cae9732ec6f944a90ec551252e866a4f7a2788e783aad497bf6117ae"
+    ]
+   ]
+  },
+  "reed-251#21": {
+   "output": "0564ae3d4ed28b615a95c79bfecd6cbb26d995860c51593731020810877f6354",
+   "world": "b12111534875ade4b8f2f6dd0a2bc1a51fb9c993d68b33f0c7a0597caa2ab162"
+  },
+  "reed-251#22": {
+   "world": "646230d75ee718ef69980f1700fecb819d8b501cccf7b1ef2acee5c894359a54",
+   "prompts": [
+    [
+     "extract",
+     "ea180c27ddb13b6430c1c5023a3339799aa05ef18da6a436c42b48f16e91d0c7"
+    ]
+   ]
+  },
+  "rook-250#7": {
+   "output": "f9a67383a5c685cf86d5c1e645bc5984b412d37b3012401717c3a33828f8fabd",
+   "world": "1dcc79e4215c14f4c50c65e453163711bfe443ade6417fe8889a9621b6f696d8"
+  },
+  "rook-250#8": {
+   "world": "586dc67915b373ba316b128416105f3fe3236613f5e5327c8f9852a5ba42e596",
+   "prompts": [
+    [
+     "extract",
+     "cf18a3687349d418f11819be940db1c084a11507d9e8ba17094c248906969d70"
+    ]
+   ]
+  },
+  "rook-250#9": {
+   "output": "bbdf54c1c7a5960b9111b1cd27887e1c69a03aa563728b4cc448e93219821473",
+   "world": "f0e59e1c5bebf41cf2e4a80eca7178484782417ac80c902df341b8a15c0c4d23"
+  },
+  "rook-250#10": {
+   "world": "9a888b9aaa969bb178b03e82ed655c63600c0727fe3058cae596633e749610de",
+   "prompts": [
+    [
+     "extract",
+     "7800ebabff93c40ecc62a685430a7de0844afff85b25c8446005fde81fdb5ea7"
+    ]
+   ]
+  },
+  "rook-250#11": {
+   "output": "7a4cce7dc12eee7d6106871e2981032f43603919b7b14fee67dbc5603adba1dc",
+   "world": "1215643cbf2b45e5f41e7afeea3a9ae19e7b99ffdb608cc87e20d9c4b0e2a260"
+  },
+  "rook-250#12": {
+   "world": "bf7f983ef7eb21ad92c738c427d6b0884be0db57f9c275d1406f4ee86e1f2d25",
+   "prompts": [
+    [
+     "extract",
+     "f4eefe22bc27c24d29221c2e4c2d58827a1195d189c0552d8737db176e5a6b87"
+    ]
+   ]
+  },
+  "rook-250#13": {
+   "output": "6489d467c16f79de89be4cba6c0dcf3d304de0fe2a6de0274c436523d365accf",
+   "world": "ca312d20cd1e26ac05a28f65c0a600478f19e303fea3a6de2d2e12b3288f5f09"
+  },
+  "rook-250#14": {
+   "world": "16eb51f70d452c12812f602d1c47cc543e1f7032d040c696b52286319bb98b24",
+   "prompts": [
+    [
+     "extract",
+     "303e3a2f09c4e1a9014f913cd674194b3b5b187b2709dd6c83e786f8eeb035c8"
+    ]
+   ]
+  },
+  "rook-250#15": {
+   "output": "9d5a897ace1b62d6f782f9e1c0c7d2026170eb37999a314d7aa96b1a06a5204a",
+   "world": "60a515ec156fb2b33537c92e08a287a4eb35dacd489913930c3b119b38a4d130"
+  },
+  "rook-250#16": {
+   "output": "b5b7d87d774283e7bbeb794e25d2b018574bab092785c022e6e52cfa8939dab5",
+   "world": "786ffb7be69319146d810ebe85ce3a2fa705817487d8bde8c6f30b66b28ea40c",
+   "prompts": [
+    [
+     "extract",
+     "8df0b264164abfe9d2294997f92726d693e0c51f0d7593ee702e30b6187c47d5"
+    ],
+    [
+     "extract_repair",
+     "f79e7bc38c0739eb6a1a5ff90710e416a3bc3eec1acebbcb6b75ea9504d127f0"
+    ]
+   ]
+  },
+  "rowan-244#61": {
+   "output": "81759d57118ce1b7b0d9de2871b96dc2ed80a348d7519acf61dbd55b3013ed94",
+   "world": "56aa1c5087988f18f260dd02987cde99f299131aa4a598500410c9e3d88140bd"
+  },
+  "rowan-244#62": {
+   "world": "f17a35a2a1e768be0ab3330f92051fbb2d3cd96119d412115fbe879218f4bf94",
+   "prompts": [
+    [
+     "extract",
+     "d6d9a5d54644e7f4a59224865c23b63c1344c7b991f3d0f1145f96aba2462c10"
+    ]
+   ]
+  },
+  "rowan-244#63": {
+   "world": "4ed5f5d7852e2752fb3266b8b57f79ca6da43069212b51614909ec3674c2493d"
+  },
+  "rowan-244#65": {
+   "world": "3abf257e2d8013fc414bf960712fa333b28620668541645012e3ee4c8bd20547"
+  },
+  "rowan-244#67": {
+   "output": "9421afeadeba46c2f688a1ca74fc08c322b65fc4e2fd5910aa9cbcc5fa107c4f",
+   "world": "2bbbc59661a8ccb9b71cf957940be146561f82386777e64f1fbd903995123ae3"
+  },
+  "rowan-244#68": {
+   "world": "3668a803982a053cae2591b9e242318304bc2f1599631edd2c996b28f8679d50",
+   "prompts": [
+    [
+     "extract",
+     "6664cc48c770a183f2c423ffc54473ea8b57586e534e4b779a5d6693811870f4"
+    ]
+   ]
+  },
+  "rowan-244#69": {
+   "output": "c1e6b31afbbd813ec4ce25ecad5e6b1ee75091a90e8f3b314231384378190304",
+   "world": "595a72e0d64d8bc7e6166a7f428b6a1b15ee484655b4035fc16daca9d0ee9c47"
+  },
+  "rowan-244#70": {
+   "world": "619532247e7eca25728d24c114214a2aa93f28745bd01016ea62b638412fc5f9",
+   "prompts": [
+    [
+     "extract",
+     "45563fef74e95099f45aaac834a3ac47632a76b630b8c07ee2d462c50aac2454"
+    ]
+   ]
+  },
+  "rowan-244#71": {
+   "world": "2cebfbd70b5002f5c3b2a517ba2c6dc84fa6f96731a11567a66bef6b4ca73459"
+  },
+  "rowan-244#73": {
+   "output": "2d0b9a1e469b386a313ab642f4182d4f4b7da73c5381420f0efa60de65ed4cad",
+   "world": "be1d15a2697728f9a7f09244c7da1d50d07b0438913a18f84abda3f0d2a1a433"
+  },
+  "rowan-244#74": {
+   "world": "f3805e2a048ad91bdb91880173e310712902530878c9728101c85ef8b953371f",
+   "prompts": [
+    [
+     "extract",
+     "00ab0059bd0167ae87a15717383ad1cd35e5d22172f0debe8478bc3c81f575d8"
+    ]
+   ]
+  },
+  "rowan-244#75": {
+   "output": "3c3599779270f25356c6975ed555254cc59821fc965a8f69b856ddc7f921bac8",
+   "world": "ed0f8a6121b681f49070fe71f71c309444f2d5ecb17109ef491e92483a47cde6"
+  },
+  "rowan-244#76": {
+   "world": "7ec22402b3037e62162f9cb2f9c25d112897a6cb4aa97c51b9de5c9315fc2044",
+   "prompts": [
+    [
+     "extract",
+     "315991a11cdac5730f22d694fdebe4398ee1c43f076efba28424c6b9567fbb16"
+    ]
+   ]
+  },
+  "rowan-244#77": {
+   "output": "646af43e12fb158d4a448c94924b92f8547f12b6d885fb43a2d2254843a5d00e",
+   "world": "5dc9d76afb97cbbd0008cfc6204635fd6301bae31e0e2df9f10d5a80e75982dd"
+  },
+  "rowan-244#78": {
+   "world": "345e573b1e6aa997712f64ac34aa8e881e169c8fbdcfc9e0a5462824e02c5df9",
+   "prompts": [
+    [
+     "extract",
+     "95c3c73dcf98ce042370b2600aa76b0845d9119e13a3e8f8841087201eccf9ea"
+    ]
+   ]
+  },
+  "rowan-244#79": {
+   "output": "7156ff612bb8729e34ad0f50685b3ffb2d951eb1a47516fa131125ab0ee86469",
+   "world": "9d4003ca487d2cb1653018071cc5dee6c3b539f4588c15c525a2f46ddc2b220b"
+  },
+  "rowan-244#80": {
+   "world": "cbb33a09a3df4d63698fe8eeeddc9a0ef1aa1aef90a3fdafc79977eba207bf60",
+   "prompts": [
+    [
+     "extract",
+     "16a41b2b52e96a8fd1d8400ea4223cb1898944e4022847486654020c89a4821e"
+    ]
+   ]
+  },
+  "rowan-244#81": {
+   "output": "c840025c51cfad734577dd35176c9b395aa09559a95c7b11b9eb58faf67eeff0",
+   "world": "99ce68fb7be948b2e7dd32ad055464dfdc877480061ee91da5f5c3159020683b"
+  },
+  "rowan-244#82": {
+   "world": "c6697a1315c99d434965649be53b427241277b262b25d2357af591b7db20f3bf",
+   "prompts": [
+    [
+     "extract",
+     "aecda5b5383f726c32c1cb52d74db2f13aea24a959b62eeeab058de7997cbc4b"
+    ]
+   ]
+  },
+  "rowan-244#83": {
+   "world": "485243cee1cb820673026b1c173f48657fdc6e3152a3d0904950ea8c18975dc0"
+  },
+  "rowan-244#85": {
+   "output": "5595514694a5f5f5deee75533f92a1762625e7249db5d1c69a8f19bb06094d9c",
+   "world": "be347b9191dc4d71bd37f8eb5e95703b8fcb7f800fedef9dca4cc0729ce78326"
+  },
+  "rowan-244#86": {
+   "world": "eb69ccb2eb682291f1fa4d89de017ea1b234b8d1cb5e42dd5749dc09dc41f54e",
+   "prompts": [
+    [
+     "extract",
+     "8763ef93f2775b0a4fb9ecdd8da3f4c68c9206754f19224ddc00855dd52893b0"
+    ]
+   ]
+  },
+  "s-232#109": {
+   "world": "b6fea84b984690160477df8899f9f95e69f7e844da2709d287d03ca1cb643a00"
+  },
+  "s-232#111": {
+   "world": "b6fea84b984690160477df8899f9f95e69f7e844da2709d287d03ca1cb643a00"
+  },
+  "s-232#113": {
+   "output": "2dcf72b62a707ce40f99410139e5557671a9d38c3ba2487bd81cec13fd59aace",
+   "world": "b1fbe887b0302b4a6c58b2260d07d6a34bdd51ba26b166e9125c791e01682e81"
+  },
+  "s-232#114": {
+   "world": "929391fcd7fb2810ed3f28b458bc6c275fdea1b923928cd6e684e047f2dae769",
+   "prompts": [
+    [
+     "extract",
+     "ae0d3aa3515694f75321749108e25e44e4dbcdac0a4ae605ca77261c62344914"
+    ]
+   ]
+  },
+  "s-232#115": {
+   "output": "7df81211c49ab27da7ab177259bb9fa38d9a3b48c6d47b1a47c1e17f6e42fd1a",
+   "world": "ac08d29cd8075dba9d4795dd61263876ea5f49b28f8e04e16bbdbc7505d62d05"
+  },
+  "s-232#116": {
+   "world": "541b8ac7572ac92d3a785f549e2d796e09a266e6fc60bab13cc511998041ffc7",
+   "prompts": [
+    [
+     "extract",
+     "3f5d114b31ee1b929fbaaf01991b4e5ee1e67aa2f64661b93c264827031bd483"
+    ]
+   ]
+  },
+  "s-232#117": {
+   "output": "161fb6175cfc32a2374dcbce65fd961d0ffc9ed5916ba2dde633b1901514fab5",
+   "world": "fd6f2482f218c8fc470be8fbe2be3bcad8f1e5ebfc6e548f01b2d3cedda1e11d"
+  },
+  "s-232#118": {
+   "world": "9834a05cf3cce3ecc6ba8937101b5d24c179db9186245f502a09cf263434a0c0",
+   "prompts": [
+    [
+     "extract",
+     "cd6e84e46413795317ae1c19dd5e9d2e358e13d0acec62997ad4ef94a10604ed"
+    ]
+   ]
+  },
+  "sage-248#93": {
+   "output": "34a1d80ab665d4462f4dbee70c81d0408016553781857993cab8c302523be19c",
+   "world": "6d90a6c088d5838961e7cd77a09d925763f0a27c5e96107acc1795088bdfa739"
+  },
+  "sage-248#94": {
+   "world": "bd76cc782c51055c15741425d91c8d4a7a0ce0be445a33cbb2d6b9fd608646aa",
+   "prompts": [
+    [
+     "extract",
+     "225832c8baf91c463974618a2825624b79d69769a9c3f2bad9c78b42b60558ec"
+    ]
+   ]
+  },
+  "sage-248#95": {
+   "output": "f364522625709c4b6a0fce74965c90bed7474f84000fda6bd2864089988af287",
+   "world": "ab984c5383338719f890f5322b6ff76c960bd9f48098bf32224e838a0e024332"
+  },
+  "sage-248#96": {
+   "world": "f2b8d15058e764fb12c0564ac28fe251a987a0f0a4f6dadd41cbf82c123cd3f6",
+   "prompts": [
+    [
+     "extract",
+     "4f5ce12b26a9511bbb37698084bcd01ad96cafee616fd11ea9cef10d1f6c5d98"
+    ]
+   ]
+  },
+  "sage-248#97": {
+   "output": "2a863c4c2c995dde588936cf5facd09dd3909e506914ad936816af351db2c539",
+   "world": "ba47ab98b08143c7724feec364e9e26429fc881e8dc8753930919d738ac45faa"
+  },
+  "sage-248#98": {
+   "world": "622f6c230a9aa19b3fc8c57bd5df047c2b76949beaf95d7f6939bc33002d2d58",
+   "prompts": [
+    [
+     "extract",
+     "82d9c17df6452fcd6245e02172fd4e676d22819e60d1a80e6b43d3b314b4f0ee"
+    ]
+   ]
+  },
+  "sage-248#99": {
+   "output": "610683027e155946f1c18d7d65ff6858c5a01da4b64ee141c95e4566c56c98d1",
+   "world": "dbea175ab7e9ff9eb0c070cd63c01970ad0f361ff30a40aa0d0a799329da4196"
+  },
+  "sage-248#100": {
+   "world": "d06f128999996721722866ceaeefcfbd886d11436f46c43cbbf2bab38c29a49a",
+   "prompts": [
+    [
+     "extract",
+     "86815962be3fa0dc94f145dee98588009de0ab2a34c075b5e0680260c44dcc3e"
+    ]
+   ]
+  },
+  "sage-248#101": {
+   "output": "b137cd9bfa25db70c80400516d66be72fe0ae76d464122360aa4c9183cd1e53a",
+   "world": "c3f1346b0fcc9a6100a75cd75477193aabe899b9ef9531e66a99a1335b13d0b1"
+  },
+  "sage-248#102": {
+   "world": "2091bb73ce2f9475c7a4eb37fbac6229444b7f953707dc6f48619bd365229fbe",
+   "prompts": [
+    [
+     "extract",
+     "1c6ecfaed35d497aea98309046b35cce9b52d6bfbfb86e076c29e9c3dee1bbd1"
+    ]
+   ]
+  },
+  "sage-248#103": {
+   "output": "2870f03cc7f1422b63e9a5d65fc49e2b449da254c76a3e1a158d357c8891d730",
+   "world": "ef2b45b584fae1e45e64c397cbec6b2fb22f0de4b3cc223aee700be4c12ee3b9"
+  },
+  "sage-248#105": {
+   "output": "2cac4e0cfbf1df4195b57c49c9cdd7c13ed7d88b40154e10e10390bcff4b97d3",
+   "world": "7d36630dffd5decf811be3527ec273865e27bf3ff9b5bdcb1d593d113344de30"
+  },
+  "sage-248#106": {
+   "world": "695f64119be43d049c7b22fdd5bdb5eff47a1209b234b53388b1e5309c5136dd",
+   "prompts": [
+    [
+     "extract",
+     "4c45ed649b3d0f7635e752670db01da85460134bb76004eebfee28f09502b875"
+    ]
+   ]
+  },
+  "sage-248#107": {
+   "output": "f55ff21592b4ca6ec59bdf227cfe694f6cc39ed3866872d827442dc035cc7bcd",
+   "world": "a23ebdc8bc3acf0ba4940bf8c05d579a9205bd6957b75981235bce41dd5c2960"
+  },
+  "sage-248#109": {
+   "output": "3d5f1289bfc52bce3ff2ea940ea9441f9150ecf5c1c04e418c6859580c8a6b3b",
+   "world": "da3fc66de90a2765514af67cedc1455ef04bda1c0f4b56b8a934c03afbef94cf"
+  },
+  "sage-248#110": {
+   "world": "f122aef86f8b84936d11d0f1fea49054d9a0eb6441bffe81a129d7cb3843a44c",
+   "prompts": [
+    [
+     "extract",
+     "e75addfdf5c497e593bba1c64539cda59b362feda0af9945ede1841279b56662"
+    ]
+   ]
+  },
+  "slate-242#43": {
+   "output": "5787e1903f5770c12eccdc5c4defe18f07447a1e6ca7856e94977498de854f16",
+   "world": "75a515d84437c15fe7a18beda2839c9e7b485eeb41a529ea6b1443cbbeacde8d",
+   "prompts": [
+    [
+     "plan",
+     "d2886cf0848dbac9694fc12384ed94665852f50d2c66883f68f5f016d2310d3c"
+    ],
+    [
+     "narrator",
+     "136b8a3d2339f0d59bc4f690fe7b7e19e6b0f4b6b01ad9bc3b32137e196ef206"
+    ]
+   ]
+  },
+  "slate-242#44": {
+   "world": "8b2bcce815a468cc2547e481ac6e022369d673f6378b281558e6674623dc9db0",
+   "prompts": [
+    [
+     "extract",
+     "6954c110bd1e182b4849630869cfae4f319910ecb8b965e0d7f2ca2465734603"
+    ]
+   ]
+  },
+  "vale-242#15": {
+   "world": "5c33973b2a57eafbec01e2502b2e3477db76c3593680878acf5773dc78e215e9"
+  },
+  "vale-242#17": {
+   "world": "bc345d9b77c8906cab53812d37fa5b06ea42e9fd9f6b70fa6154c2ffedbe2472"
+  },
+  "vale-242#19": {
+   "output": "ee85fb7ffd3706f0aa1394d4376f9fe8d18b0efca9cf0b5a63b2dca828f23d1a",
+   "world": "edaefb2e89790307c487f31012e3c0da8136e429ed16acb9389188c263acecae"
+  },
+  "vale-242#20": {
+   "world": "231c3497bf8a1562fd2fcc11d7440b3eda47adbd8467b51fd8b723cb76b4fa2f",
+   "prompts": [
+    [
+     "extract",
+     "2e3f3a0a07847e664dbe768ff86186061eb28f6a900a9156cbec4f57c445a71c"
+    ]
+   ]
+  },
+  "vale-242#21": {
+   "output": "1b06d977a2c2dc2e40e739d35002ca951d1029c51a3a3e569a32130243c87de7",
+   "world": "eedb1bca4c474455512bb89b99e3a06aaae2715e2394b8ff5d219e20f28f6408",
+   "prompts": [
+    [
+     "plan",
+     "c90db52f2b2f9aab6b5609b8cbe296d4b910ba78f7a6b18a910a738a3310baa0"
+    ],
+    [
+     "narrator",
+     "a93bc611060f149deb330dbeffd2af0a832f8841a1dfc97e87b31bc1faf6c362"
+    ]
+   ]
+  },
+  "vale-242#22": {
+   "world": "25303caf6839ad8575650123f5bc5450c8e43f76bd1f471af9ef4b55272787c9",
+   "prompts": [
+    [
+     "extract",
+     "52f58a1d03ee5d45d4774313ba3418aab2fccd2195670188b88eafcf56a8774a"
+    ]
+   ]
+  },
+  "vale-242#23": {
+   "output": "670b3c373831f2464ef2ab5d826b12d9f1f433ee86f037fbe62b797e4f491eb5",
+   "world": "91048ce7603ddc87db8eceeec17f9389ae855f274d26b0e4e146e5b2e526b49f"
+  },
+  "vale-242#25": {
+   "world": "801bcc88d7817ce7a0696f316d5bb5e8dd34a230be3829b79261fe37cf85974e"
+  },
+  "vale-242#27": {
+   "output": "e28ac1968259f6d4ec3ba6b90eb4b313c43c8b1df384bbf08bcdb1e33f8118cb",
+   "world": "4a843041039836543c16c0570a8887b4ed2c847d38c9c464c9303b636af62e2e"
+  },
+  "vale-242#28": {
+   "world": "03ef6f2f0ea63b6e11431d93085f94b9e9d2a2d47842122a56178c786f6a8226",
+   "prompts": [
+    [
+     "extract",
+     "a0ed61ff8a18bf8ac12962b9dc0bff57a3f7cb32a86e9b69db3a992b1942bb96"
+    ]
+   ]
+  },
+  "vale-242#29": {
+   "output": "d1afefb33e28a4777a09f595fafd5f44bef79f50808871e984d976fe8e74eafa",
+   "world": "e896f7b11527a1a4b61f5253023845a4531a00522cd0ec7d6d2e3b9f4a7488a7"
+  },
+  "vale-242#30": {
+   "world": "a167c0668967ef7a23321dfb7772c9da3ad3f6996b11e7d3b52702ba99cf3309",
+   "prompts": [
+    [
+     "extract",
+     "8f77847680e871eec6b9105e26a1aea828f891e8d8ffab83643eaf92a3c8cc96"
+    ]
+   ]
+  },
+  "vale-242#31": {
+   "world": "4825d976211da5f6c38e3e4b718f29de26fa2684223e63eb529e4c8b52b93b82"
+  },
+  "vale-242#32": {
+   "world": "8d5030a0bcdd7b20de43266896ce71177d9548e677b9491fe646e95cd51c5ae7",
+   "prompts": [
+    [
+     "extract",
+     "fc1cf9ece2c324b1e96c4c2a9edc00209e8cacdd2a6616e878cbe3a07a7d7c66"
+    ]
+   ]
+  },
+  "vale-242#33": {
+   "output": "0f2786af511c62efbf1434822a360d236cf315c8aa25ed95d67931f3e5ae627c",
+   "world": "ecd1a4530b97d4147dc21d730d4387d1b4efb36083630852ae5032d0b700b55e"
+  },
+  "vale-242#35": {
+   "world": "0e64a35133d36836a4220537ea1cd43fe03db5bc814e8bb26d96d91e1ecc9d19"
+  },
+  "vale-242#36": {
+   "world": "396ab7351cf18741108bf19829ff2877e81c05bce4dfc15754610f01dc991e7c",
+   "prompts": [
+    [
+     "extract",
+     "a3638810c243022aec06565b50f8a363ccbe61e6befbc91f8c39b337af5ca264"
+    ]
+   ]
+  },
+  "vale-242#37": {
+   "world": "a07c9154d447682c1fc70e3cb23167d12e8d6fcb0b978b1ac8bd1c9b7bfbfc0c"
+  },
+  "vale-242#38": {
+   "world": "a03c99b791b2407da3c4c499acd42491705538eb11f81e56d3697163afce0bd9",
+   "prompts": [
+    [
+     "extract",
+     "db3ba200c60d0ebb32901941cb902c8961af1bd3068075e343fe395f01f67f38"
+    ]
+   ]
+  },
+  "vale-242#39": {
+   "world": "b1d9d0d098ea45a509c8d7a7276b605acaa94b519fcfafdd3ae5853b8a303f7b"
+  },
+  "vale-242#40": {
+   "world": "e12bbdb15a563c0efe9cc0d18daad72f765877da24ef9929b44c517a13cc0b0c",
+   "prompts": [
+    [
+     "extract",
+     "b86a464c5a0ec93ea5dbf3c65b5816714bf744294006a3642404b24259697bde"
+    ]
+   ]
+  },
+  "vale-242#41": {
+   "output": "2c42160f16dbd54a77e21cc38f761f1ea705a3286b35b41d303425c6809a8404",
+   "world": "c0fad18415bf75dc226fd8b801809bc5e1d95c6be640667bd4c25302fffac688",
+   "prompts": []
+  },
+  "vale-242#42": {
+   "world": "3ad114524d5c79f71f5de1b1ab14d1de3359322959da3ecb3704535aec423301",
+   "prompts": [
+    [
+     "extract",
+     "726e1144f9739c911438cdd8004817e9408be05251c7d594346b0b02a4f74d2a"
+    ]
+   ]
+  },
+  "vale-242#43": {
+   "output": "7b6897732703cc9e06588534daf586c7704cc5dfcee01925e982ab895fa095fe",
+   "world": "cc65da29a4cbd675a16dd3e65a48055be8d499f148fdb9fdb588c1fe105b8fd8"
+  },
+  "vale-242#44": {
+   "world": "480ff29aa12d5d0631bf15d051115a035373ef0ddfd35988298ff98cffecd259",
+   "prompts": [
+    [
+     "extract",
+     "bc5d8b8d72fc80766fd529eb77c6f0273489d3b9a1b6fcb577c7ba1fc661aa36"
+    ],
+    [
+     "extract_repair",
+     "cc6cad4af4ee44f344cb5413a52a780f046b2b6267089e74007e09481129e9a7"
+    ]
+   ]
+  },
+  "willow-247#79": {
+   "output": "9d441debc1a3516c67c7c2f2e988202dc6693daa30a3794c809164256e863f6b",
+   "world": "c67e75760e563c69f410b5b73b18c67ebe9fd763d7d2d57e46f7b1747ce89661"
+  },
+  "willow-247#80": {
+   "world": "ef55a1ab854ec0adccf169f11ae222d8bb2d6e6483fce75d060e46b6a8a96642",
+   "prompts": [
+    [
+     "extract",
+     "dffbef2c99536b44afdaae4aeba912ec3409e970975645c7494b7daeab862fb9"
+    ]
+   ]
+  },
+  "willow-247#81": {
+   "world": "8e37e2f499838994b020cb21f3a56f90a5554e3d43bcaeb0a47e0c252eead27e"
+  },
+  "willow-247#82": {
+   "world": "be732859ac71bb33b7657aaf74ef93e2d519703f7c8c98bbb76964607db7528d",
+   "prompts": [
+    [
+     "extract",
+     "1ccaf402121ee19b747dcf7f6e7c777aca81988839a01e1018f85cf1fc604ce2"
+    ]
+   ]
+  },
+  "willow-247#83": {
+   "output": "be1debdec4e5186e9b7d5b973f1c9716c41b1a7652131ce8fcf0b8ce8b0c31f7",
+   "world": "a5d06d123daaad68771770f3b8716167b7e23a2e8ed0ed22184ffb1d82779bfb"
+  },
+  "willow-247#84": {
+   "world": "26e98697348b3617eda3eccfedc45f7c8edbdc332a1454e244939f58ec586a77",
+   "prompts": [
+    [
+     "extract",
+     "f93b7bf03fd8cd622c11e1d367c41108134af0de04b2bfb90271b65ca4d2d3ac"
+    ]
+   ]
+  },
+  "y-234#39": {
+   "world": "4f6cb20563c7deecf851f1f90f033e1c2542eef6306b538b05f2e4caf8d61b56",
+   "prompts": [
+    [
+     "plan",
+     "57fa952023a76f0dc807361c1d2a1b7abadd9c58b7d837311e330a673f0dc88f"
+    ],
+    [
+     "narrator",
+     "445ee7c3f7e9fa401c7fe44722c3388debe27a27954f4b70a881ffcf2c1687a4"
+    ]
+   ]
+  },
+  "y-234#40": {
+   "world": "4f6cb20563c7deecf851f1f90f033e1c2542eef6306b538b05f2e4caf8d61b56",
+   "prompts": [
+    [
+     "extract",
+     "54a6cafce77c20cb9394e3545ab4de183c3f5f0c83c492909ab4cbc4df700730"
+    ]
+   ]
+  },
+  "y-234#41": {
+   "output": "422c1625c5811d1b79c4e3a8d8b0add31a361090e8648a2a36e742cdb0382c7d",
+   "world": "39116590a52ca709db6023e8da1e6fc1ae295d8fe1fcce69a62f8b97ffab74a1",
+   "prompts": [
+    [
+     "plan",
+     "303f74fdbc08ac01845c46521d032f30b64725a5faa0092816034e6a9246031e"
+    ],
+    [
+     "narrator",
+     "93e7f283661f83c446edbd1f73a8614924490bc6425b5eb76ce00a5dfbcba239"
+    ]
+   ]
+  },
+  "y-234#42": {
+   "world": "6e5b03018c577d23227248bfca23b2250417b41c990b5d39136f14b883c21789",
+   "prompts": [
+    [
+     "extract",
+     "9bb98b4b4c61a30be747e76e42d9b626bbc499d3c33056a39684a15ed1d6ba67"
+    ]
+   ]
+  },
+  "vale-242#24": {
+   "world": "5badece344b2dde476af6a506b95ce1ffaa55a0672fc036d0a75fd5764a6cca8",
+   "prompts": [
+    [
+     "extract",
+     "4c2ca348d4f76f52d682b12f21dc0194f19c095dbfa2aec62c16c8731a147c76"
+    ]
+   ]
+  },
+  "vale-242#34": {
+   "world": "8853ee4e1a20dc005ad1d6c3a7410059c22f0f4dae2ea0ccc285df6563cce55e",
+   "prompts": [
+    [
+     "extract",
+     "e01fa8c2413ac1dad20c9a49c60d237a3bad420df4df727a251bb354ba50ebac"
+    ]
+   ]
+  }
+ }
+}

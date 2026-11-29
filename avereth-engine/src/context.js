@@ -27,7 +27,7 @@ import { dungeonOf, trueDungeonOf, dungeonText, nearDungeons, exitsFrom, exitTex
 import { sectionExits } from './v4/sections.js';
 import { travelTargetLines } from './v4/movement.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
-import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName } from './v4/domain.js';
+import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
 import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory } from './v4/guild.js';
 import { envelopeBlock } from './v4/envelope.js';
@@ -550,12 +550,16 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
         // NPC E2-A (R5): what a person said is true as their saying, never as the world's state (the board stays the
         // engine's): the line names them as its speaker
         const txt = state.entities[f.s]?.kind === 'npc' && SPEECH_PREDICATES.has(f.p) ? `${entityLabel(state, f.s)} said (their claim, not engine state): ${String(f.o).replace(/^(?:says|said|claims|claimed|reports|reported|mentions|mentioned|tells|told)\s+/i, '')}` : propText(state, f, content);
-        items.push({ kind: 'fact', text: txt, entities: [f.s, f.o].filter((x) => state.entities[x]), location: isLocationId(state, content, f.s) ? f.s : null, turn: f.since?.turn ?? 0, importance: f.importance ?? 0.5, label: `${f.hard ? 'HARD FACT: ' : ''}${txt}` });
+        // .269 (User19 M12): a fact stored about a Guild contract before .269 is told as a story note under the
+        // contract's engine status, never as its status
+        const contract = state.quests?.[f.s]?.kind === 'guild_contract' ? state.quests[f.s] : null;
+        const told = contract ? `Story note on "${contract.title}" (engine status: ${contract.status}; a note never changes it): ${String(f.p).replace(/_/g, ' ')} ${f.o}` : txt;
+        items.push({ kind: 'fact', text: txt, entities: [f.s, f.o].filter((x) => state.entities[x]), location: isLocationId(state, content, f.s) ? f.s : null, turn: f.since?.turn ?? 0, importance: f.importance ?? 0.5, label: `${f.hard ? 'HARD FACT: ' : ''}${told}` });
     }
     for (const q of Object.values(state.quests).filter(q => questVisible(state, q))) {
         if (q.status !== 'active' && q.status !== 'offered') continue;
         // a Guild contract says where it ends: its reward is the Guild's to pay at a front desk (delta.js)
-        items.push({ kind: 'quest', text: `${q.title} ${q.notes.join(' ')}`, entities: [q.giver].filter(Boolean), quests: [q.id], turn: q.history.at(-1)?.turn ?? 0, importance: 0.8, label: `Quest (${q.status}${q.rank ? `, ${q.rank} Guild contract` : ''}): ${q.title}${q.giver ? ` — from ${anyLabel(state, content, q.giver)}` : ''}${q.reward ? ` — reward: ${q.reward}` : ''}${q.rank && q.status === 'active' ? ' (paid by the Guild when turned in at a front desk, never by its client or other locals)' : ''}${q.notes.length ? ` — ${q.notes.at(-1)}` : ''}` });
+        items.push({ kind: 'quest', text: `${q.title} ${q.notes.join(' ')}`, entities: [q.giver].filter(Boolean), quests: [q.id], turn: q.history.at(-1)?.turn ?? 0, importance: 0.8, label: `Quest (${q.status}${q.rank ? `, ${q.rank} Guild contract` : ''}): ${q.title}${q.giver ? ` — from ${anyLabel(state, content, q.giver)}` : ''}${q.reward ? ` — reward: ${q.reward}` : ''}${q.rank && q.status === 'active' ? ' (paid by the Guild when turned in at a front desk, never by its client or other locals)' : ''}${q.notes.length ? ` — ${q.kind === 'guild_contract' && ['listed', 'offered'].includes(q.status) ? 'still available to Alaric; story note, not its status: ' : ''}${q.notes.at(-1)}` : ''}` });
     }
     // Patch 2 (src/threads.js): the open threads that matter now; a faded or resolved one is history, found only when this
     // turn's words are about it (low importance: the lexical match has to carry it)
@@ -608,7 +612,7 @@ function privateRecall(state, outcome, allowance) {
         });
         if (!sites.has(target) && !(matches.length && threads.some(t => t.recall_at === target))) continue;
         if (target && matches.length) sites.add(target);
-        for (const note of [...matches,...notes]) rows.push({score:3, text:'Reported for '+q.title+': '+note});
+        for (const note of [...matches,...notes]) rows.push({score:3, text:'Reported for '+q.title+(q.kind === 'guild_contract' ? ' (engine status: '+q.status+')' : '')+': '+note});
     }
     for (const t of threads) {
         if (!t.recall_at && !t.player_words) continue;
@@ -922,8 +926,13 @@ export function buildContext(state, content, opts = {}) {
         || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_cp !== 0 && !q.payment)) : [];
     // Prototype C (4.3.0-c.6): a hunt is proven by its contract slip, goods by the goods (src/v4/guild.js proofMemory)
     const cTurn = !!(opts.outcome?.auth?.c || opts.outcome?.c);
+    // .269 (User19 T9-T11): on a detour from a journey that stopped short of its Dungeon, the contracts of that Dungeon
+    // are not this scene's action: one compact line each instead of the full memory, so the chosen side matter keeps room
+    const detour = v4 && state.scene.approaching && !approachingHere(state) ? state.scene.approaching : null;
+    const aside = detour ? activeQuests.filter((q) => (q.dungeon || q.clear?.dungeon) === detour) : [];
+    if (aside.length) add('quests_aside', `ACTIVE QUEST, NOT PURSUED IN THIS SCENE — ${aside.map((q) => `${q.title} (at ${placeName(state, detour)}, not reached)`).join('; ')}. Keep it as background only; nothing of this scene belongs to it unless the engine establishes a connection.`, 0);
     if (npcFight && activeQuests.length) add('quests', 'ACTIVE QUESTS — ' + activeQuests.map(q => q.title).join(', '), 1);
-    else if (activeQuests.length) add('quests', `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}\n${activeQuests.map((q) => {
+    else if (activeQuests.length > aside.length) add('quests', `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}\n${activeQuests.filter((q) => !aside.includes(q)).map((q) => {
         const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
         const req = q.kind === 'guild_contract'
             ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_cp ?? 0} cp (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
@@ -1039,7 +1048,7 @@ export function buildContext(state, content, opts = {}) {
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
     }
-    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
+    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
     const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
     const text = final.map((s) => s.text).join('\n\n');
     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,
@@ -1177,6 +1186,20 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false } = {
  * .190 (stage 4D, N1): WHERE (his place and the places the last reply told that he never reached), TRAVEL THIS TURN (the
  * steps the engine authorized, or none), NOT HERE (known people his message speaks to or of who are elsewhere).
  */
+/**
+ * .269 (User19 T9-T11): an interrupted journey to a Dungeon, told apart from where he is and what he now does: the
+ * goal not reached, the stop it ended at, and on a detour that this place is his own side way. Continuing later stays
+ * his choice; no way into the Dungeon from here is established unless the engine has one.
+ */
+function journeyLine(state, here) {
+    const goal = state.scene.approaching;
+    if (!goal || !state.places?.[goal]) return '';
+    const name = placeName(state, goal);
+    if (approachingHere(state)) return `JOURNEY — on his way to ${name}, not reached yet; he stopped here.`;
+    const stop = state.scene.approaching_at && state.places?.[state.scene.approaching_at] ? placeName(state, state.scene.approaching_at) : null;
+    return `JOURNEY — his journey to ${name} stopped${stop ? ` at ${stop}` : ''} and ${name} is not reached. ${here.charAt(0).toUpperCase() + here.slice(1)} is a side way he chose himself; what happens here is this side matter, not ${name}. No way from here into ${name} is established. Going on to ${name} later is his choice.`;
+}
+
 function whereLines(state, input, opts, content) {
     const here = placeName(state, state.scene.at);
     const town = state.scene.location && state.places?.[state.scene.location]?.name;
@@ -1200,6 +1223,7 @@ function whereLines(state, input, opts, content) {
     return [
         `WHERE — ${here}${town && town !== here ? ` (${town})` : ''}.${missed.length ? ` The last reply's ${missed.join(', ')} ${missed.length > 1 ? 'were' : 'was'} not reached. Only established observations from here carry forward.` : ''}`,
         state.scene.focus ? `Standpoint at this site: ${state.scene.focus}` : '',
+        journeyLine(state, here),
         ...travelTargetLines(state,content,opts.outcome,true),
         `TRAVEL THIS TURN — ${steps.length ? steps.join('; ') : unbooked}.`,
         roster ? 'OBSERVED ACROSS THIS THRESHOLD — '+roster+'. Keep each individual’s current condition.' : '',

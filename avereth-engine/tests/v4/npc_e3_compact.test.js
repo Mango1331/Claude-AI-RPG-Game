@@ -52,6 +52,14 @@ function measure(x) {
                 return line;
             }).join('\n');
             section = 'npc_continuity';
+        } else if (block.startsWith('RELEVANT (retrieved from the campaign record):') && block.includes('\n- Story note on "')) {
+            // .269 (User19 M12): a stored fact about a Guild contract is shown as a story note under its engine status
+            historical = block.split('\n').map(line => {
+                const m = /^- Story note on "(.+)" \(engine status: [^;]+; a note never changes it\): (.*)$/.exec(line);
+                const q = m && Object.values(x.state.quests).find(q => q.title === m[1]);
+                return q ? `- ${q.id} ${m[2]}` : line;
+            }).join('\n');
+            section = 'relevant';
         } else if (block.split('\n').includes('PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):')) {
             historical = block.replace(/^PLAYER ACTIONS [^\n]+/m, old);
             if (block.startsWith('PLAYER ACTIONS')) section = 'resolved';

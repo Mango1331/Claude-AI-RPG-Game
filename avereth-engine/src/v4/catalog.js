@@ -14,6 +14,7 @@ import { sceneHandle } from './scene_handles.js';
 import {
     placePath, placeName, settlementOf, realmOf, hallOf, hallOfSettlement, childrenOf, heldBy, lyingAt, openOffers,
     membership, listingsOf, today, contracts, listedToday, guildJourney,
+    approachingHere,
 } from './domain.js';
 import { catalogText } from './interpret.js';
 import { defeatTally, tallyText, readyText, proofMemory, goalText, amountText } from './guild.js';
@@ -346,7 +347,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
                 ' use party act=pay, who='+row.who+', claim='+row.id+', amount in copper, money as the literal coin words (string). A general pay card does not settle this debt.');
     }
     return { ...(party.length ? {party} : {}), privateQuests: privateQuestsOf(state),
-        here: { id: at, path: placePath(state, at), ...(state.scene.focus && state.scene.approaching ? {approaching:state.scene.approaching} : {}), ...(state.scene.focus ? {focus:state.scene.focus} : {}) },
+        here: { id: at, path: placePath(state, at), ...(state.scene.focus && approachingHere(state) ? {approaching:approachingHere(state)} : {}), ...(state.scene.focus ? {focus:state.scene.focus} : {}) },
         time: formatClock(state.clock.minute).split(' (')[0].replace(/^Day/, 'day'),
         alaric: alaricLine(state, content),
         present,

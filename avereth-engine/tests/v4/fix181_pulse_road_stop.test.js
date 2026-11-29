@@ -268,8 +268,16 @@ test('.181 P2-2 bounds: a reported arrival keeps its own rules – an arrive mov
 // The .101 fixture (run 22, Alderwatch Guild hall → Glassmere) whose own PULSE draw opens a travel window ("strange"):
 // what the reply puts expressly at the place he set out from happened before he left; the stop follows it
 const F22 = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
-const run22 = () => playerTurnV4(applyWorld(structuredClone(F22.purchase.state), content, structuredClone(F22.purchase.answers[0]), { msg: F22.purchase.i, prose: F22.purchase.prose }).state,
-    content, 'I go there.', { c: true, msg: 500, commands: [{ seq: 1, type: 'go', to: 'loc.glassmere', quote: 'I go there.' }] }).state;
+// .269: the fixture's road window was its own draw under the former chance (50.75%); the additive chance keeps that
+// roll closed, so the open STRANGE window this story-order case needs is forced (rules.pulse.force, tests only)
+const run22 = () => {
+    const was = content.rules.pulse.force;
+    content.rules.pulse.force = { open: true, kind: 'strange' };
+    try {
+        return playerTurnV4(applyWorld(structuredClone(F22.purchase.state), content, structuredClone(F22.purchase.answers[0]), { msg: F22.purchase.i, prose: F22.purchase.prose }).state,
+            content, 'I go there.', { c: true, msg: 500, commands: [{ seq: 1, type: 'go', to: 'loc.glassmere', quote: 'I go there.' }] }).state;
+    } finally { content.rules.pulse.force = was; }
+};
 
 test('.181 P2-2 story order: a gift the reply puts expressly at the hall he leaves is booked there; the engine stop follows it', () => {
     const s = run22(), at = s.scene.at;

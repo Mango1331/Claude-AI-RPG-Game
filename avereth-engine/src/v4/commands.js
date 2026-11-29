@@ -29,6 +29,7 @@ import { normText, slug, formatClock, hash32 } from '../util.js';
 import { deriveCharacter, fullMana } from '../derived.js';
 import {
     lineage, placeName, hallOf, hallOfSettlement, guildDestination, guildJourney, settlementOf, sameSettlement, heldBy, membership, today, contracts, listingsOf, boardKey, isLooseCoin, listedToday,
+    approachingHere,
 } from './domain.js';
 import { sameGoods, sameWant, keyWords, wantedLines } from './world.js';
 import { LOOT_WORDS, lootedHere } from './loot.js';
@@ -664,7 +665,7 @@ const HANDLERS = {
         if (s.encounter) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT GO — not while the fight runs.' };
         // A known doorway on the exterior site is a waypoint. When the
         // player explicitly enters the named destination, keep its entry rules.
-        const approaching = s.scene.approaching;
+        const approaching = approachingHere(s);
         if (approaching && !c.within && typeof c.to === 'string' && lineage(s,c.to).includes(s.scene.at)) {
             const entry = normText(c.quote).split(/\s+(?:via|through|down|using)\s+/i)[0];
             const name = placeName(s,approaching);

@@ -178,6 +178,33 @@ export function narratedPresence(prose, quote, labels) {
     return rest.length ? { ok: true } : { ok: false, why: 'only their name is mentioned' };
 }
 
+/**
+ * .269 (User19 T9): a standpoint the extractor joined from several narrated clauses ("…mud, and the track led …").
+ * The whole quote counts as narrated only when it is one narrated clause, or when every part of it (split at ", and",
+ * ", then", ";" or a full stop) is itself a narrated clause (narratedEvent: no negation, plan, memory or hearsay) and
+ * the parts follow the reply's order in the same or directly following sentences. Nothing beyond what each part says
+ * is confirmed: a part that is missing, out of order or far apart rejects the whole standpoint.
+ * @returns {{ok: boolean, parts?: string[], why?: string}}
+ */
+export function narratedSummary(prose, quote) {
+    const whole = narratedEvent(prose, quote);
+    if (whole.ok) return { ok: true, parts: [String(quote)] };
+    const parts = String(quote || '').split(/\s*(?:,\s*(?:and|then)\s+|;\s*|\.\s+)/i).map((x) => x.trim()).filter(Boolean);
+    if (parts.length < 2) return whole;
+    const sentences = narrationOnly(prose).split(/[.!?\u2026\n|]+/).map(tokens);
+    let last = null;
+    for (const part of parts) {
+        const ev = narratedEvent(prose, part);
+        if (!ev.ok) return { ok: false, why: `part "${part.slice(0, 60)}": ${ev.why}` };
+        const q = tokens(part).filter((t) => t !== ',');
+        const k = sentences.findIndex((t, i) => (last == null || i >= last) && locate(t, q));
+        if (k < 0) return { ok: false, why: `part "${part.slice(0, 60)}" does not follow the previous part` };
+        if (last != null && k - last > 1) return { ok: false, why: `part "${part.slice(0, 60)}" is not next to the previous part` };
+        last = k;
+    }
+    return { ok: true, parts };
+}
+
 /** Only a retry trigger, never authority to book travel. */
 export function movementEvidence(prose) {
     return narrationOnly(prose).split(/[.!?\n|]+/).some(sentence =>

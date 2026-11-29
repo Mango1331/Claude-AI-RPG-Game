@@ -166,9 +166,10 @@ export function applyEvent(state, e) {
                 delete state.scene.focus;
                 const go = state.last?.outcome?.auth?.go;
                 const nearby = state.places?.[d.at]?.parent === from || state.places?.[from]?.parent === d.at;
-                if (!nearby || go?.to || go?.enter?.root) delete state.scene.approaching;
+                if (!nearby || go?.to || go?.enter?.root) { delete state.scene.approaching; delete state.scene.approaching_at; }
                 const goal = state.last?.outcome?.auth?.go?.enter?.root;
-                if (goal && state.dungeons?.[goal] && d.at !== goal && !d.at?.startsWith(goal + '.')) state.scene.approaching = goal;
+                // .269: where the journey stopped short of its Dungeon (a nearby detour keeps the goal, not this place)
+                if (goal && state.dungeons?.[goal] && d.at !== goal && !d.at?.startsWith(goal + '.')) { state.scene.approaching = goal; state.scene.approaching_at = d.at; }
             }
             if (d.reset_present && state.party) for (const id of state.scene.present) rememberMember(state,id,from);
             if (d.track_history && d.at !== undefined && d.at !== from && from) state.scene.history = [...(state.scene.history || []), from].slice(-16);

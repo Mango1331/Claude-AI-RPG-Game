@@ -22,14 +22,14 @@
 // draws nothing, and a turn never holds a second reservation. The Dungeon's own firewall (dungeon_foe, its slots)
 // stays the only rule for its foes (governs: false). No model call, no die of the fight's dice stream.
 import { hash32, normText, formatClock } from '../util.js';
-import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords } from './domain.js';
+import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
 import { rulesetOf } from '../content.js';
 import { dayPart, outdoorsInTown } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
 
-export const PULSE_VERSION = 1;
+export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
 const PHASES = ['day', 'evening', 'night'];
 const PAUSES = new Set(['rest', 'sleep', 'wait']);
 const LEARNING = new Set(['train', 'study']);
@@ -326,10 +326,22 @@ export function aheadReserved(s, ctx, root) {
     return ctx.pulse?.reservedAhead === root || !!(x?.ahead?.wander && x.ahead.turn === s.turn);
 }
 
-/** The chance of this turn's window: base x the miss streak, capped (V3, plan §2 D). */
+/** The chance of this turn's window: base x the miss streak, capped (V3, plan §2 D). Since .269 the Dungeon's rule. */
 export function pulseChance(content, base, misses) {
     const R = content.rules.pulse;
     return Math.min(R.cap_abs, R.cap_mult * base, base * (1 + R.step * misses));
+}
+
+/**
+ * .269 (User19, rules.pulse.additive): the chance of a window outside a Dungeon, additive and capped:
+ * base + environment + evening/night (travel and wilderness only) + the region's count (one point per closed roll,
+ * capped). Returns the count-free part as base for the event. A Dungeon keeps pulseChance with its own count.
+ */
+export function pulseWindow(content, frame, phase, legacyBase, count) {
+    const A = content.rules.pulse.additive;
+    if (!A || frame === 'dungeon') return { base: legacyBase, p: pulseChance(content, legacyBase, count) };
+    const base = A.base + (A.env[frame] ?? 0) + (A.phase_frames.includes(frame) ? (A.phase[phase] ?? 0) : 0);
+    return { base, p: Math.min(A.cap, base + Math.min(A.count_cap, A.step * count)) };
 }
 
 const KIND_TEXT = {
@@ -436,9 +448,13 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     if (!reason && held.length) reason = 'held';
     let d = null;
     if (!reason) {
-        const { frame, phase, base } = frameOf(s, content, exposure);
+        const { frame, phase, base: legacyBase } = frameOf(s, content, exposure);
         const st = s.pulse || { misses: 0, recent: [] };
-        const p = Math.round(pulseChance(content, base, st.misses) * 100) / 100;
+        const region = PULSE_REGION[frame];
+        const count = st.counts?.[region] ?? 0;
+        const chance = pulseWindow(content, frame, phase, legacyBase, count);
+        const base = chance.base;
+        const p = Math.round(chance.p * 100) / 100;
         const roll = draw(s, 'pulse', 10000) / 100;
         // tests and scripted host smokes only (rules.pulse.force, null in the product): replaces the draw, optionally only
         // for a player message containing `when`; a list holds one such entry per message (the first that fits)
@@ -449,7 +465,7 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         const dz = frame === 'dungeon' ? dungeonWindow(s, P.dungeon) : null;
         const available = (k) => !dz || (k === 'danger' ? !!dz.slot : k === 'meeting' ? dz.companies.length > 0 : true);
         const kind = open ? (forced?.kind && !barred?.has(forced.kind) && available(forced.kind) ? forced.kind : kindOf(s, content, frame, phase, exposure, st.recent || [], dz)) : null;
-        d = { v: PULSE_VERSION, turn: s.turn, at: s.scene.at, exposure: exposure.type, frame, phase, base: Math.round(base * 100) / 100, misses_before: st.misses, p, roll, open: open && !!kind, kind, leg: exposure.leg?.seq ?? null,
+        d = { v: PULSE_VERSION, turn: s.turn, at: s.scene.at, exposure: exposure.type, frame, phase, base: Math.round(base * 100) / 100, region, misses_before: count, p, roll, open: open && !!kind, kind, leg: exposure.leg?.seq ?? null,
             ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}) };
         // package B: an open danger in a Dungeon is its free minion slot, bound for this reply with the draw
         if (d.open && d.kind === 'danger' && dz?.slot) {

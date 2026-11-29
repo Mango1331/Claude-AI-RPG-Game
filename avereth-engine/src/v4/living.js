@@ -26,7 +26,7 @@ import { recordWork, vestQuest } from '../party_rewards.js';
 // re-applies it, and nothing is rolled again.
 import { clone, hash32, normText, slug } from '../util.js';
 import { trueDungeonOf, dungeonOf, rankText, guildRecord, floorRefusal, roomKnown, goesFrom, blockerOf } from './dungeon.js';
-import { placeName, settlementOf, realmOf } from './domain.js';
+import { placeName, settlementOf, realmOf, approachingHere } from './domain.js';
 
 const DAY = 1440;
 const roll = (key) => parseInt(hash32(String(key)), 16);
@@ -994,8 +994,9 @@ export function contextLines(s, content = null) {
 
 /** The reserved group across an approached threshold, before Alaric enters. */
 export function thresholdSlot(s) {
-    if (!s?.scene?.approaching || trueDungeonOf(s, s.scene.at)) return null;
-    const slot = livingOf(s, s.scene.approaching)?.run.floors[1]?.slots[0];
+    const goal = approachingHere(s);
+    if (!goal || trueDungeonOf(s, s.scene.at)) return null;
+    const slot = livingOf(s, goal)?.run.floors[1]?.slots[0];
     return slot && !slotMet(slot) && !slot.taken && slot.role === 'minion' ? slot : null;
 }
 

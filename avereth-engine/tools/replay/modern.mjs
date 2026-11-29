@@ -82,7 +82,7 @@ else{
     const base=JSON.parse(fs.readFileSync(reference));
     if (!process.argv.includes('--original-reference')) {
         let parent = reference;
-        for (const file of ['rank263.json', 'location264.json', 'travel265.json', 'party266.json', 'user18_267.json']) {
+        for (const file of ['rank263.json', 'location264.json', 'travel265.json', 'party266.json', 'user18_267.json', 'pulse269.json']) {
             const next = path.join(dir,file);
             const reviewed = JSON.parse(fs.readFileSync(next));
             assert.equal(createHash('sha256').update(fs.readFileSync(parent)).digest('hex'),reviewed.base);
@@ -98,6 +98,16 @@ else{
         if(JSON.stringify(results[id])===JSON.stringify(base.cases[id])) continue;
         if(results[id] && base.cases[id] && base.classes[id]==='bekannter_fehler_akzeptiert') knownChanges.push(id);
         else issues.push(id);
+    }
+    // --write-review <file>: the changed fields of every changed case against the reviewed chain, for an
+    // individually reasoned next review file (its reasons are added by the reviewer, never generated here)
+    const reviewFile = process.argv.includes('--write-review') ? process.argv[process.argv.indexOf('--write-review')+1] : null;
+    if (reviewFile) {
+        const cases = {};
+        for (const id of [...issues, ...knownChanges]) if (results[id] && base.cases[id])
+            cases[id] = Object.fromEntries(Object.entries(results[id]).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(base.cases[id][k])));
+        fs.writeFileSync(reviewFile, JSON.stringify({ cases }, null, 1) + '\n');
+        console.log('review draft written', reviewFile, Object.keys(cases).length);
     }
     if(knownChanges.length) process.exitCode=1;
     console.log('Known-error cases changed (review required):',JSON.stringify(knownChanges));

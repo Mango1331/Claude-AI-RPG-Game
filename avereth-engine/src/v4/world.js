@@ -35,7 +35,7 @@ import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js'
 import { sceneHandle } from './scene_handles.js';
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
-import { firewall, pcWound, pcActIn } from './firewall.js';
+import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
 import { soughtMatch, CAUSE_SHORT } from './pulse.js';
@@ -58,7 +58,7 @@ import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '.
 import { entranceOf, sealRefusal, gateCheck, gateState, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
-import { forcedRelocation, visualDetail, narratedEvent } from './narration_evidence.js';
+import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
 // delta must be a kind its type may write (src/v4/ownership.js DELTA_WRITES); off in the product
@@ -279,6 +279,13 @@ function noRoleWords(answer) {
 
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
+    // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
+    const contractNotes = [];
+    if (Array.isArray(answer?.deltas)) {
+        const fctx = firewallContext(state, content, chronicle);
+        const deltas = answer.deltas.map((d) => { const n = contractFactNote(d, fctx); if (n) contractNotes.push(n); return n || d; });
+        if (contractNotes.length) answer = { ...answer, deltas };
+    }
     const s = clone(state);
     const dice = Dice.from(s);
     const events = [];
@@ -312,6 +319,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     const rejected = [];
     const corrections = [];
+    // .269: for a contract Alaric has not taken, the next reply hears its actual state with the converted note
+    for (const n of contractNotes) {
+        const q = s.quests?.[n.quest];
+        if (q && ['listed', 'offered'].includes(q.status) && !corrections.includes(statusCorrection(q))) corrections.push(statusCorrection(q));
+    }
     const system = [];
     const reject = (d, rule, why) => {
         // .190 (N2): a refused arrival keeps where the reply claimed he got to, for the player's NOT ARRIVED line
@@ -2306,9 +2318,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
     const approach = auth.approach;
+    // .269 (User19 T9): a standpoint joined from several narrated clauses counts when every part is narrated in order
+    // (narratedSummary); a standpoint that is not taken over is diagnosed instead of dropped silently
+    const reached = typeof standpoint === 'string' && standpoint.length <= 400 ? narratedSummary(prose, standpoint) : null;
     const local = approach && approach.at === s.scene.at && !s.encounter && typeof standpoint === 'string'
         && standpoint.length <= 400 && (answer.scene == null || sceneMatches(answer.scene)) && !travel.some(t => !t.ok)
-        && narratedEvent(prose, standpoint).ok;
+        && reached?.ok;
+    if (approach && typeof standpoint === 'string' && !local && !s.encounter && approach.at === s.scene.at)
+        reject({ seq: approach.seq, type: 'expected', standpoint: standpoint.slice(0, 160) }, 'standpoint_evidence',
+            standpoint.length > 400 ? 'standpoint longer than one narrated clause' : reached && !reached.ok ? reached.why
+                : 'standpoint reported for another scene or a travel step that was not confirmed');
     if (local) {
         emit({t:'scene.focus', d:{text:standpoint}});
         for (const id of [...s.scene.present]) if (s.entities[id]?.sight_at && !namedHere.has(id)) {
@@ -3054,7 +3073,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (explicitTravel && !oldSteps) {
             const ancestry = ref => typeof ref === 'string' ? ref : ref?.new?.parent;
             const root = [s.scene.at, ancestry(d.to), ancestry(d.from)].map(ref => typeof ref === 'string' ? ref : ancestry(ref)).map((x) => x && s.places[x] ? trueDungeonOf(s, x) : null).find((r) => livingOf(s, r));
-            if (root) { reject(d, 'dungeon_way', `the engine keeps the ways of ${s.places[root].name}: he goes on, back, down or out along its parts, never by a way the story tells`); return; }
+            if (root) {
+                reject(d, 'dungeon_way', `the engine keeps the ways of ${s.places[root].name}: he goes on, back, down or out along its parts, never by a way the story tells`);
+                // .269 (User19 M20): a way the story tells from outside into an existing Dungeon is not established; the
+                // next narration hears that, without claiming the way is shut or impassable
+                if (trueDungeonOf(s, s.scene.at) !== root) {
+                    const way = typeof d.name === 'string' && d.name.trim() ? `The ${d.name.trim().replace(/^(?:the|a|an)\s+/i, '')}` : 'The way the last reply told of';
+                    const fix = `${way} at ${placeName(s, s.scene.at)} is not an established way into ${s.places[root].name}; where it leads is not yet known.`;
+                    if (!corrections.includes(fix)) corrections.push(fix);
+                }
+                return;
+            }
         }
         // Patch 8: a way into the room this reply already brought him to (the stair he went down) starts where he was
         const made = (id) => events.some((e) => e.t === 'place.created' && e.d.place.id === id);
@@ -3401,7 +3430,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (holder.entity === 'pc' && box && s.features[box].status === 'active' && s.features[box].kind === 'obstacle') { reject(d, 'shut_in', `it lies in ${s.features[box].name} (${box}), which is not open yet`); return; }
         const id = uniqueObjectId(s, tag, d.name);
         if (holder.entity === 'pc' && ((auth.take || []).length || auth.gather)) grant('player.take');
-        emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...itemTraits(content, { ...d, balance: true }, s.clock.minute), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story' } } } });
+        // .269 (User19 M8): a thing the reply establishes as a tool or instrument, not made to fight or protect
+        // (equipment:false), gets no gear values from a word of its name (the measuring "rod"); null keeps the name rule
+        const traits = itemTraits(content, { ...d, balance: true }, s.clock.minute);
+        const toolOnly = d.equipment === false && traits.profile?.kind === 'gear';
+        emit({ t: 'object.created', d: { object: { id, name: String(d.name).slice(0, 80), kind: d.kind, stack: d.kind === 'resource', qty: d.qty ?? 1, unit: d.unit || null, ...(toolOnly ? { use: 'tool', profile: null } : traits), holder, marks: [], for_quests: q ? [q.id] : [], ...(box ? { in: box } : d.in && holder.loc ? { in_name: String(d.in).slice(0, 80) } : {}), source: { turn: s.turn, how: holder.entity === 'pc' ? (((auth.take || []).length || auth.gather) ? 'taken' : 'world_gift') : 'story' } } } });
         if (campAt() && holder.loc === s.scene.at && !d.in) newlySeen.push(id);
         const key = normText(d.name);
         objectsNew.set(key, objectsNew.has(key) ? null : id); // duplicate labels are ambiguous, never last-wins

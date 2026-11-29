@@ -58,6 +58,8 @@ test('PULSE A3: V3 streak p = min(60, 1.75 base, base (1 + 0.15 misses)): rises 
     assert.equal(pulseChance(content, 3, 50), 5.25, 'a safe interior at night stays low');
 });
 
+// .269: the additive chance outside a Dungeon (rules.pulse.additive), count 0
+const additive = (frame, phase) => { const A = content.rules.pulse.additive; return A.base + A.env[frame] + (A.phase_frames.includes(frame) ? (A.phase[phase] || 0) : 0); };
 test('PULSE A2: frames and day parts set the base chance (street/inside/wild/travel x 5:59/6:00/18:59/19:00/21:59/22:00)', async () => {
     const g = await base();
     const s = g.state();
@@ -69,12 +71,16 @@ test('PULSE A2: frames and day parts set the base chance (street/inside/wild/tra
             const t = turn(s, [], { clock: Number(clock), mutate: (x) => { x.scene.at = where; x.pulse = { v: 1, misses: 0, recent: [], pause: null }; } });
             assert.equal(t.pulse.frame, frame, where);
             assert.equal(t.pulse.phase, ph, `${clock}`);
-            assert.equal(t.pulse.p, R[frame][ph], `${frame} ${ph}`);
+            assert.equal(t.pulse.p, additive(frame, ph), `${frame} ${ph}`);
         }
     }
     // a leg: the travel row, by the clock when the leg is authorized
     const t = turn(s, [GO('loc.blackgate', 'I set out for Blackgate')], { clock: at(20) });
-    assert.deepEqual([t.pulse.exposure, t.pulse.frame, t.pulse.phase, t.pulse.p], ['travel', 'travel', 'evening', R.travel.evening]);
+    assert.deepEqual([t.pulse.exposure, t.pulse.frame, t.pulse.phase, t.pulse.p], ['travel', 'travel', 'evening', additive('travel', 'evening')]);
+    // .269: the values of the design decision (3 + environment + evening/night outdoors only), no count yet
+    assert.deepEqual(['inside', 'street', 'travel', 'wild'].map((f) => additive(f, 'day')), [3, 5, 10, 15]);
+    assert.deepEqual([additive('travel', 'night'), additive('wild', 'evening'), additive('street', 'night'), additive('inside', 'night')], [15, 17, 5, 3]);
+    void R;
 });
 
 // ------------------------------------------------------------------------------------------------ one window, ROAD AHEAD
@@ -158,12 +164,13 @@ test('PULSE A3/A4: a held threat suppresses the window without a roll and withou
 test('PULSE A4: a fight pauses PULSE (encounter, pending_combat); the streak waits; the next story turn rolls again', async () => {
     const g = await base();
     const s = clone(g.state());
-    s.pulse = { v: 1, misses: 2, recent: [], pause: null };
+    s.pulse = { v: 1, misses: 2, recent: [], pause: null, counts: { outdoor: 0, settlement: 2, dungeon: 0 } };
     for (const mutate of [(x) => { x.encounter = { combatants: {} }; }, (x) => { x.pending_combat = [{ by: 'npc.x' }]; }]) {
         const t = turn(s, [], { mutate });
         assert.equal(t.pulse.reason, 'combat');
         assert.equal(pulseEvents(t.events).length, 0);
         assert.equal(t.s.pulse.misses, 2);
+        assert.deepEqual(t.s.pulse.counts, { outdoor: 0, settlement: 2, dungeon: 0 });
     }
     const after = turn(s, []);
     assert.equal(after.pulse.rolled, true);

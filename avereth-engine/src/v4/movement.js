@@ -8,7 +8,7 @@
 // step would allow: its target, a stop on its known way, a place on the way there (the road, the town before its hall),
 // and – for a step to a place not known yet – the one new place that becomes it, inside the step's scope. A scope is
 // never a destination: another place of the same town or realm is not reached because it lies there.
-import { lineage, sameSettlement, settlementOf, realmOf } from './domain.js';
+import { lineage, sameSettlement, settlementOf, realmOf, approachingHere } from './domain.js';
 import { dungeonOf, trueDungeonOf, isRoom } from './dungeon.js';
 import { aheadEvents, gateCheck } from './living.js';
 import { following } from '../party.js';
@@ -65,7 +65,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
         if (!go.to || (narrator && !gate)) continue;
         lines.push(`GO ${go.seq}: ${go.to}.` + (gate && root === go.to
             ? ` Its access (${gate.text || gate.names?.join(', ')}) is ${root}. Only a crossing reaches an interior section.` : ''));
-        if (state.scene.approaching === go.to) lines.push('Continuation from the last stop: account only for the remaining walk.');
+        if (approachingHere(state) === go.to) lines.push('Continuation from the last stop: account only for the remaining walk.');
         if (!gate || go.section || go.to !== root || root === state.scene.at) continue;
         const group = 1 + new Set([...following(state).map(m=>m.who), ...(go.with || [])]).size;
         const terms = gateCheck(state,content,root,{group});

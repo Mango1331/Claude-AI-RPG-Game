@@ -342,7 +342,11 @@ test('patch 5 (14, 15): the road is no generator: no leg is sure to bring someth
         assert.equal(a.road, a.pulse.open && a.pulse.kind === 'danger' ? 'open' : 'quiet');
     }
     const open = draws.filter((x) => x === 'open').length;
-    assert.ok(open > 40 && open < 120, `${open} of 200 legs may bring something (rules: ${content.rules.travel.leg_event_pct}% by day, the miss streak)`);
+    // .269: the additive outdoor chance of the state's own count (rules.pulse.additive); 200 legs within ±4 sigma
+    const st = s.pulse?.counts?.outdoor ?? 0, A = content.rules.pulse.additive;
+    const p = Math.min(A.cap, A.base + A.env.travel + Math.min(A.count_cap, A.step * st)) / 100;
+    const sd = Math.sqrt(200 * p * (1 - p));
+    assert.ok(open > 200 * p - 4 * sd && open < 200 * p + 4 * sd, `${open} of 200 legs may bring something (p ${p} by day, outdoor count ${st})`);
     assert.ok(draws.slice(0, 20).includes('open') && draws.slice(0, 20).includes('quiet'), 'no fixed order');
     const again = clone(s);
     again.turn = 7;

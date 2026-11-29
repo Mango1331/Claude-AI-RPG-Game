@@ -35,6 +35,23 @@ export const PLACE_PARENTS = {
 };
 export const HALL_NAME = "Adventurers' Guild hall";
 
+/**
+ * .269 (User19 T9-T11): the Dungeon an interrupted journey still heads for, only where that journey stopped
+ * (scene.approaching_at). On a detour to a nearby place (the den below the fork) the journey stays resumable, but its
+ * threshold, gate waypoint and remaining-walk rules do not apply there. Older states without approaching_at keep the
+ * former reading.
+ */
+export function approachingHere(s) {
+    const goal = s?.scene?.approaching;
+    if (!goal) return null;
+    const from = s.scene.approaching_at;
+    return !from || from === s.scene.at ? goal : null;
+}
+
+// .269 (User19): the PULSE count region of a frame. Outdoor = travel and wilderness, settlement = streets and rooms,
+// dungeon = its own. A closed roll raises only its region's count, an open window resets only that count.
+export const PULSE_REGION = { travel: 'outdoor', wild: 'outdoor', street: 'settlement', inside: 'settlement', dungeon: 'dungeon' };
+
 export const V4_EVENTS = new Set([
     'place.created', 'place.updated', 'intent.set', 'feature.set', 'link.set',
     'object.created', 'object.moved', 'object.marked', 'object.consumed', 'object.added',
@@ -97,6 +114,12 @@ export function applyDomainEvent(state, e) {
             const st = state.pulse || (state.pulse = { v: 1, misses: 0, recent: [], pause: null });
             if (e.t === 'pulse.rolled') {
                 st.misses = d.open ? 0 : st.misses + 1;
+                // .269: the region counts, derived from every stored roll (older campaigns get them by the fold, no migration)
+                const region = PULSE_REGION[d.frame];
+                if (region) {
+                    st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
+                    st.counts[region] = d.open ? 0 : st.counts[region] + 1;
+                }
                 if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind }].slice(-4);
                 st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
             } else st.pause = { at: d.at, turn: d.turn };

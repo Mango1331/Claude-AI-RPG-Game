@@ -592,10 +592,21 @@
       "inside": { "day": 6, "evening": 8, "night": 3 },
       "dungeon": { "day": 15, "evening": 15, "night": 15 }
     },
-    "base_note": "chance in percent that the one window of a turn opens, by frame and the day part of settlement.js dayPart (day 6-19, evening 19-22, night 22-6); travel.day follows travel.leg_event_pct (the Patch 5 share)",
+    "base_note": "since .269 only base.dungeon (and older Patch 5 campaigns via travel.leg_event_pct) use this table; additive replaces it elsewhere. Chance in percent that the one window of a turn opens, by frame and the day part of settlement.js dayPart (day 6-19, evening 19-22, night 22-6); travel.day follows travel.leg_event_pct (the Patch 5 share)",
     "step": 0.15,
     "cap_mult": 1.75,
     "cap_abs": 60,
+    "additive": {
+      "src": ".269 (User19 review, design decision of 29.11.2026): additive capped chance outside a Dungeon, variant A2 of testrun_10b/user-20261129-004725-268/CODEX_GEGENREVIEW.md",
+      "base": 3,
+      "env": { "inside": 0, "street": 2, "travel": 7, "wild": 12 },
+      "phase": { "evening": 2, "night": 5 },
+      "phase_frames": ["travel", "wild"],
+      "step": 1,
+      "count_cap": 10,
+      "cap": 40,
+      "note": "p = min(cap, base + env[frame] + phase (travel/wild only) + min(count_cap, step * count)); count = the closed rolls since the last open window of the same region (outdoor: travel and wild; settlement: street and inside); a Dungeon keeps the table base.dungeon with the streak rule below and its own count. No route rating."
+    },
     "streak_note": "after each real closed roll the next chance rises: p = min(cap_abs, cap_mult * base, base * (1 + step * misses)); an open window resets misses to 0; turns without a roll (combat, held threats, exclusions, repeats, a pause block's later turns) leave it as it is",
     "kinds": {
       "travel": { "meeting": [30, 25, 15], "obstacle": [15, 15, 15], "trace": [20, 20, 15], "strange": [10, 10, 15], "danger": [25, 30, 40] },

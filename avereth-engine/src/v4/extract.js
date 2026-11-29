@@ -1,4 +1,4 @@
-import { tokenize } from '../util.js';
+import { tokenize, normText } from '../util.js';
 import { movementEvidence, visualDetail } from './narration_evidence.js';
 import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
@@ -566,10 +566,33 @@ function readDeltaEnvelope(answer, expectedKeys) {
     return { ...parsed, value:intact, discardedRoot:extra };
 }
 
+/**
+ * .269 (User19 M16): person.new.at written flat, {new:"name", kind, parent}, instead of {new:{name, kind, parent}}.
+ * Only that unambiguous, otherwise complete shape is rewritten: to the place reference of this answer's arrive when
+ * exactly one arrive names the same place (same kind and parent where both say), else to the nested form of the
+ * same fields. No other field, no partial or ambiguous reference and no other delta type is touched.
+ */
+export function flatNewPlaceRefs(value, state = null) {
+    if (!value || !Array.isArray(value.deltas)) return value;
+    const flatRef = (at) => at && typeof at === 'object' && !Array.isArray(at) && typeof at.new === 'string' && at.new.trim()
+        && typeof at.kind === 'string' && typeof at.parent === 'string' && Object.keys(at).every((k) => ['new', 'kind', 'parent'].includes(k));
+    const arrivals = value.deltas.filter((d) => d?.type === 'arrive' && d.at).map((d) => {
+        const n = d.at?.new && typeof d.at.new === 'object' ? d.at.new : null;
+        const name = n ? n.name : typeof d.at === 'string' ? state?.places?.[d.at]?.name : null;
+        return { at: d.at, name: typeof name === 'string' ? normText(name) : null, kind: n?.kind ?? state?.places?.[d.at]?.kind ?? null, parent: n?.parent ?? state?.places?.[d.at]?.parent ?? null };
+    });
+    for (const d of value.deltas) {
+        if (d?.type !== 'person.new' || !flatRef(d.at)) continue;
+        const same = arrivals.filter((a) => a.name && a.name === normText(d.at.new) && (!a.kind || a.kind === d.at.kind) && (!a.parent || a.parent === d.at.parent));
+        d.at = same.length === 1 ? structuredClone(same[0].at) : { new: { name: d.at.new, kind: d.at.kind, parent: d.at.parent } };
+    }
+    return value;
+}
+
 export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequired = false, startScene = null, state = null, content = null, explicitArrivals = sceneRequired, reply = null, previous = null } = {}) {
     const parsed = readDeltaEnvelope(answer, expectedKeys);
     const { error, raw } = parsed;
-    const resolved=resolveRepeatedScene(parsed.value,ids,expectedKeys);
+    const resolved=flatNewPlaceRefs(resolveRepeatedScene(parsed.value,ids,expectedKeys),state);
     const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };

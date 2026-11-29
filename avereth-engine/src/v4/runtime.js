@@ -45,7 +45,7 @@ import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
 import { boardRequest, parseBoard, bookBoard, BOARD_VERSION, COUNT_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
-import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName } from './domain.js';
+import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
 import { finalizeGrowth, growthDrafts, activationsOf } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
@@ -1142,7 +1142,7 @@ export function extractionRequest(chat, id, content) {
         const {id, from, name} = go.section;
         actions += '\nGO '+go.seq+' from '+from+' to '+name+': if the reply takes him there, use the engine room ID "'+id+'" in arrive.at. The final scene may then use the same ID. If still at the departure point answer arrived:false.';
     }
-    if (state.scene.approaching && Object.values(o.expected_keys || {}).includes('approach'))
+    if (approachingHere(state) && Object.values(o.expected_keys || {}).includes('approach'))
         actions += '\nAfter recording the standpoint, separately account for what is visible: individually distinguishable creatures at the threshold must be addressable via creature.new with across, desc per individual and band. A fact about the observer cannot record the individuals. For signs or voices alone use ordinary observations.';
     if (o.booked?.registration) actions += '\nThe measuring stone is part of the completed in-hall service. Report no arrival or escort for its routine movements; separate authorized travel still uses normal arrivals.';
     if (o.auth?.roam && o.search_checks?.some(check => check.success)) {

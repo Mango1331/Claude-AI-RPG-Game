@@ -3,6 +3,7 @@ import { personLabel } from './v4/catalog.js';
 import { bidSale, carriedObjects, heldUnits, pricePositions, offerLocationWhy, offerAvailability,
     tradeTermsWhy, purchaseQuantityLimit } from './v4/trade.js';
 import { PLATE_ID } from './v4/guild.js';
+import { traderHere } from './v4/planner.js';
 
 export function tradePartners(s) {
     if (!s.scene || s.mode === 'creation' || s.entities.pc?.status === 'dead' || s.encounter || s.pending_combat?.length) return [];
@@ -10,6 +11,20 @@ export function tradePartners(s) {
         const e = s.entities[id];
         return e?.kind === 'npc' && e.status !== 'dead' && (!e.at || e.at === s.scene.at);
     });
+}
+
+/**
+ * E2 (UI masterplan §6.3, Aktionskatalog §3.4): the order of the trade panel's partner list (its first is preselected):
+ * someone with an open offer, then someone who trades (planner.js traderHere), then the others, his companions last.
+ * Display only: who may trade and at what price stays the handlers'.
+ */
+export function tradePartnerOrder(s, ids = tradePartners(s)) {
+    const rank = (id) => {
+        if (s.party?.members?.[id] && s.party.members[id].mode !== 'left') return 3;
+        if (Object.values(s.offers || {}).some(o => o.status === 'open' && o.seller === id)) return 0;
+        return traderHere(s, id) ? 1 : 2;
+    };
+    return ids.map((id, i) => ({ id, i, r: rank(id) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.id);
 }
 
 export function selectableLine(offer, line) {

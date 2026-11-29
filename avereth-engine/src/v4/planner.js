@@ -189,8 +189,8 @@ const TRANSFER_GESTURE = /\b(?:hand(?:s|ed|ing)?|pass(?:es|ed|ing)?) (?:[\w'-]+ 
 const HANDS = /\b(?:hand(?:s|ed|ing)?|pass(?:es|ed|ing)?|hold(?:s|ing)? (?:\w+ )?out|held (?:\w+ )?out)\b/;
 const TRADER = /\b(?:shop\w*|store\w*|merchant|trader|dealer|buyer|vendor|monger|broker|chandler|furrier|tanner|smith|apothecar\w*|alchemist|herbalist|pawn\w*|fence|outfitter|stall\w*|exchange|peddler|pedlar|haberdasher|leatherworker|clothier|jeweller|jeweler|innkeeper|keeper)\b/;
 
-/** Is this person someone who trades (their role or occupation), or is the place a shop? */
-function traderHere(state, id) {
+/** Is this person someone who trades (their role or occupation), or is the place a shop? (read only; also the trade panel's order) */
+export function traderHere(state, id) {
     if (!state) return false;
     const e = state.entities?.[id];
     const role = [e?.role, e?.occupation, e?.name, ...(e?.descriptors || []), ...Object.values(state.facts || {}).filter((f) => f.s === id && f.p === 'occupation').map((f) => f.o)].filter(Boolean).join(' ');

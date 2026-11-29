@@ -1,4 +1,4 @@
-import { selectableLine, tradePartners, localOffers, saleStock, tradeDraft } from './trade_input.js';
+import { selectableLine, tradePartners, tradePartnerOrder, localOffers, saleStock, tradeDraft } from './trade_input.js';
 import { offerLocationWhy, purchaseQuantityLimit, heldUnits } from './v4/trade.js';
 import { offerCard } from './v4/items.js';
 import { personLabel } from './v4/catalog.js';
@@ -119,7 +119,7 @@ export function installTradePanel(parent, { revision, live, submit, draftText, n
         if (trading) {
             const prev = party.value;
             party.replaceChildren();
-            for (const id of tradePartners(s)) party.add(new Option(personLabel(s,content,id),id));
+            for (const id of tradePartnerOrder(s)) party.add(new Option(personLabel(s,content,id),id));
             if ([...party.options].some(o=>o.value===prev)) party.value = prev;
             purse.textContent = 'Guthaben ' + s.entities.pc.sheet.coin_cp + ' cp';
             drawSources();

@@ -93,12 +93,15 @@ export function inputRecordError(msg, index) {
  * display can still show something; `failures` names each one (message index, event type). Architecture patch A
  * (.127): such a state is partial and never the basis of a new authoritative step (foldBlock below).
  */
-export function foldChat(chat, end = chat.length) {
+export function foldChat(chat, end = chat.length, start = null) {
     const t0 = clock();
-    let state = emptyState();
+    // UI masterplan §5.4 / GPR4: an optional start {state, index} continues the very same loop from a prefix the caller
+    // has proven valid (src/ui/projection.js: unchanged messages, a fold without failures). Without it the fold is
+    // exactly the one it always was; the authoritative turn path never passes one.
+    let state = start ? clone(start.state) : emptyState();
     const errors = [];
     const failures = [];
-    for (let i = 0; i < Math.min(end, chat.length); i++) {
+    for (let i = start ? start.index : 0; i < Math.min(end, chat.length); i++) {
         if (!activeMessage(chat[i])) continue;
         const invalid = inputRecordError(chat[i], i);
         if (invalid) {

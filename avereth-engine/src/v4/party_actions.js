@@ -42,11 +42,14 @@ function readDecision(answer) {
     try { return JSON.parse(fence ? fence[1] : text); } catch { return null; }
 }
 
-export function partyControls(s) {
+export function partyControls(s, content = null) {
     const actions=[];
+    // E2 (UI masterplan §6.3): a person he has no name for is shown by the scene's own label (sceneHandle), never "null";
+    // these labels are buttons only and go into no event or System line
+    const label=id=>content ? sceneHandle(s,content,id) : (s.entities[id]?.name || id);
     for (const id of s.scene.present.filter(id=>available(s,id))) {
         const m=s.party?.members[id];
-        const name=s.entities[id].name;
+        const name=label(id);
         const offers=agreementsOf(s).filter(a=>a.who===id && a.phase==='open' && a.proposer===id);
         for(const a of offers) actions.push({act:'accept',ref:a.id,label:'Annehmen · '+name+' · '+a.terms.text});
         if (!m || m.mode==='left') {
@@ -57,10 +60,10 @@ export function partyControls(s) {
     for (const row of Object.values(s.party?.claims || {})) {
         const due = row.amount - row.paid;
         if (due > 0 && available(s, row.who) && s.entities.pc.sheet.coin_cp >= due)
-            actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+(s.entities[row.who].name || row.who)+' · '+due+' cp · '+(s.quests[row.source]?.title || row.source)});
+            actions.push({act:'pay', ref:row.id+' '+due, label:'Anspruch bezahlen · '+label(row.who)+' · '+due+' cp · '+(s.quests[row.source]?.title || row.source)});
     }
     const members=membersOf(s).filter(m=>m.mode!=='left');
-    for(const m of members) actions.push({act:'remove',ref:m.who,label:'Entfernen · '+s.entities[m.who].name});
+    for(const m of members) actions.push({act:'remove',ref:m.who,label:'Entfernen · '+label(m.who)});
     if(members.length) actions.push({act:'disband',ref:'',label:'Party auflösen'});
     return actions;
 }

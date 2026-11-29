@@ -30,11 +30,15 @@ import { installDraftActions } from './src/ui_actions.js';
 import { createRequestControl, capacityError } from './src/v4/request_control.js';
 import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
 import { installActionComposer } from './src/action_composer.js';
+import { createProjection } from './src/ui/projection.js';
+import { decorateTurnCards } from './src/ui/view/turncard.js';
+import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
+import { placeKey } from './src/ui/model/background.js';
 
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, compactOutput: false, budget: 1400, rulesBudget: 800, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, turnCards: true, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, rulesBudget: 800, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -180,6 +184,12 @@ function hostChatKey(c) { return JSON.stringify([c.characters?.[c.characterId]?.
 function ctx() {
     return SillyTavern.getContext();
 }
+
+// UI masterplan §5.4 (E2, GPR4): one shared projection of the folded chat for every surface; the turn path folds by itself
+const projection = createProjection();
+globalThis.averethProjection = { stats: () => projection.stats(), verify: () => projection.verify(ctx().chat).same };
+// E5: what the background layer shows (diagnostics for the host smokes; read only)
+globalThis.averethBackground = { state: () => sceneBackgroundState() };
 
 function settings() {
     const { extensionSettings } = ctx();
@@ -486,6 +496,9 @@ globalThis.averethInterceptor = async function (chat, contextSize, abort, type) 
             document.querySelector(`#chat .mes[mesid="${r.index}"]`)?.setAttribute('is_system', 'true');
             postPanel(r.panels.join('\n\n'),r.hud);
             await saveAtOrigin(c);
+            // UI masterplan §5.5: a system action redraws the composer and the status too (the projection sees the panel)
+            renderDebug();
+            scheduleBackground(false);
             return;
         }
         lastContext = r.context;
@@ -590,6 +603,7 @@ globalThis.fetch = async function (url, options) {
 };
 
 async function onMessageReceived(messageId, type) {
+    projection.invalidate(Number.isInteger(Number(messageId)) ? Number(messageId) : 'all');
     if (!settings().enabled || !content) return;
     const c = ctx();
     const chat = c.chat; // stable origin, even if getContext() later points at another chat
@@ -718,6 +732,7 @@ async function onNativeEditRendered(messageId) {
 }
 
 async function onMessageEdited(messageId) {
+    projection.invalidate(Number.isInteger(Number(messageId)) ? Number(messageId) : 'all');
     generationRequest++;
     narratorRecovery.invalidate();
     worldJobs.invalidate(); // pending reply or preceding player message may have changed
@@ -769,7 +784,7 @@ function renderDebug() {
     const el = document.getElementById('avereth_status');
     if (!el || !content) return;
     const c = ctx();
-    const { state, errors } = foldChat(c.chat);
+    const { state, errors } = projection.current(c.chat);
     const contract = state.meta.started && state.meta.runtime === 'v4' ? contractState() : null;
     if (contract && contract !== 'current' && contractWarned !== hostChatKey(c)) {
         contractWarned = hostChatKey(c);
@@ -827,6 +842,10 @@ function mountSettings() {
         <option value="open">Open</option>
         <option value="off">Off</option>
       </select></label>
+      <label class="avereth-row" title="E4: a short card under the last answers: what changed (place, time, resources, items, quests); display only"><input type="checkbox" id="avereth_turncards"> Zugkarte „Was hat sich geändert?“</label>
+      <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatische Hintergrundbilder</label>
+      <div class="avereth-row avereth-bgmap-head"><span>Eigene Bilder je Ort</span> <div class="menu_button" id="avereth_bg_here" title="the current place of this chat; generated places are stored for this campaign only">Bild für diesen Ort</div></div>
+      <div id="avereth_bgmap" class="avereth-bgmap"></div>
       <label class="avereth-row"><input type="checkbox" id="avereth_debug_toggle"> Show last engine block</label>
       <div class="avereth-status" id="avereth_status"></div>
       <textarea id="avereth_debug" readonly></textarea>
@@ -844,6 +863,8 @@ function mountSettings() {
             ctx().saveSettingsDebounced();
             if (key === 'enabled' && !el.checked) { setPrompt(''); setLoreKeys([]); }
             renderDebug();
+            if (key === 'sceneBackground' || key === 'enabled') scheduleBackground(false);
+            if (key === 'turnCards' || key === 'enabled') scheduleTurnCards?.();
         });
     };
     bind('avereth_enabled', 'enabled');
@@ -861,7 +882,68 @@ function mountSettings() {
     bind('avereth_compact_output', 'compactOutput');
     bind('avereth_hud', 'hud', String);
     bind('avereth_debug_toggle', 'showDebug');
+    bind('avereth_turncards', 'turnCards');
+    bind('avereth_scenebg', 'sceneBackground');
     document.getElementById('avereth_export')?.addEventListener('click', exportLog);
+    drawBackgroundMap();
+    document.getElementById('avereth_bg_here')?.addEventListener('click', () => addBackgroundHere());
+}
+
+// E5 (UI masterplan §6.7, F7): the player's own pictures per place, written only by these explicit settings actions
+function campaignSeed(chat) { return chat?.[0]?.extra?.avereth?.events?.find((e) => e.t === 'campaign.started')?.d?.seed ?? null; }
+async function drawBackgroundMap() {
+    const box = document.getElementById('avereth_bgmap');
+    if (!box) return;
+    const map = settings().backgroundMap || {};
+    const files = [...await backgroundFiles(ctx().getRequestHeaders())].sort();
+    box.replaceChildren();
+    for (const [key, file] of Object.entries(map)) {
+        const row = document.createElement('div'); row.className = 'avereth-row';
+        const label = document.createElement('span'); label.textContent = key; label.style.flex = '1';
+        const pick = document.createElement('select'); pick.dataset.key = key; pick.className = 'text_pole';
+        for (const f of [...new Set([file, ...files])]) pick.add(new Option(f, f));
+        pick.value = file;
+        pick.onchange = () => { editBackgroundMap((m) => { m[key] = pick.value; }); scheduleBackground(); };
+        const del = document.createElement('div'); del.className = 'menu_button'; del.textContent = 'Entfernen';
+        del.onclick = () => { editBackgroundMap((m) => { delete m[key]; }); drawBackgroundMap(); scheduleBackground(); };
+        row.append(label, pick, del); box.append(row);
+    }
+    if (!Object.keys(map).length) { const none = document.createElement('div'); none.className = 'avereth-row'; none.textContent = 'Keine eigenen Zuordnungen. Bilder liegen im SillyTavern-Hintergrundordner (z. B. avereth_city.jpg).'; box.append(none); }
+}
+async function addBackgroundHere() {
+    const c = ctx(), s = projection.current(c.chat).state, at = s?.scene?.at;
+    if (!at || !content) { toastr.info('Kein Ort in diesem Chat.'); return; }
+    const files = [...await backgroundFiles(c.getRequestHeaders(), { refresh: true })].sort();
+    if (!files.length) { toastr.info('Im SillyTavern-Hintergrundordner liegen keine Bilder.'); return; }
+    const key = placeKey(s, content, at, campaignSeed(c.chat));
+    // the row starts with the picture shown now (else one of his Avereth pictures); he picks the one he wants in it
+    const now = sceneBackgroundState().shown?.file;
+    if (!settings().backgroundMap?.[key]) editBackgroundMap((m) => { m[key] = now || files.find((f) => /^avereth_/i.test(f)) || files[0]; });
+    await drawBackgroundMap();
+    document.querySelector(`#avereth_bgmap select[data-key="${CSS.escape(key)}"]`)?.focus();
+    scheduleBackground();
+}
+// never the shared default object: the list is replaced as a whole
+function editBackgroundMap(edit) {
+    const s = settings(), map = { ...(s.backgroundMap || {}) };
+    edit(map);
+    s.backgroundMap = map;
+    ctx().saveSettingsDebounced();
+}
+let backgroundTimer = null, backgroundChat = null, scheduleTurnCards = null;
+function scheduleBackground(chatChanged = false) {
+    clearTimeout(backgroundTimer);
+    backgroundTimer = setTimeout(() => {
+        let c;
+        try { c = ctx(); } catch { return; } // the host is gone (page or test teardown): nothing to show
+        if (!c?.chat) return;
+        const on = settings().enabled && content && hasCampaign(c.chat) && campaignRuntime(c.chat) === 'v4';
+        const changed = chatChanged || backgroundChat !== c.chat;
+        backgroundChat = c.chat;
+        applySceneBackground({ state: on ? projection.current(c.chat).state : null, content, enabled: on && settings().sceneBackground !== false,
+            locked: !!c.chatMetadata?.custom_background, manual: settings().backgroundMap || {}, campaign: campaignSeed(c.chat),
+            headers: c.getRequestHeaders(), chatChanged: changed }).catch((err) => console.warn('[Avereth] background', err));
+    }, 150);
 }
 
 // ------------------------------------------------------------------------------------------ init
@@ -898,6 +980,7 @@ function mountSettings() {
     // state is always re-folded from the chat, so these events only refresh the status line; the interceptor sets
     // the engine block before every generation (normal, swipe, regenerate, continue)
     c.eventSource.on(ev.CHAT_CHANGED, () => {
+        projection.invalidate('all');
         if (settings().enabled && content && campaignRuntime(ctx().chat) === 'v4') refreshRevisionDisplay(ctx().chat);
         actionStatus='Bereit'; // transient phase labels belong to the chat being left, not its successor
         generationRequest++;
@@ -909,6 +992,7 @@ function mountSettings() {
         resumeReport();
     });
     for (const t of [ev.MESSAGE_DELETED, ev.MESSAGE_SWIPED]) c.eventSource.on(t, async id => {
+        projection.invalidate(Number.isInteger(Number(id)) ? Number(id) : 'all');
         generationRequest++;
         narrationStart = null;
         narratorRecovery.invalidate();
@@ -950,11 +1034,34 @@ function mountSettings() {
             while(nativeHost.isChatSaving)await new Promise(resolve=>setTimeout(resolve,25));
             nativeHost.cancelDebouncedChatSave();
         });
-        actionComposer=installActionComposer({context:ctx,state:()=>foldChat(ctx().chat).state,content:()=>content,
+        actionComposer=installActionComposer({context:ctx,state:()=>projection.current(ctx().chat).state,revision:()=>projection.revision(ctx().chat),content:()=>content,
             enabled:()=>settings().enabled && hasCampaign(ctx().chat) && campaignRuntime(ctx().chat)==='v4' && campaignPath(ctx().chat)==='c' && !campaignSupport(ctx().chat),settings,
             blocked:actionBlocked,save:saveAtOrigin,retry:resumeActionCompletion,status:()=>actionView()});
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();
+        // E4 (UI masterplan §6.5): turn cards under the last answers, from the projection; display only, after every render
+        let cardTimer=null;
+        const cards=()=>{clearTimeout(cardTimer);cardTimer=setTimeout(()=>{
+            let now;try{now=ctx();}catch{return;} // the host is gone (page or test teardown)
+            if(!now?.chat)return;
+            const on=settings().enabled && content && settings().turnCards!==false && hasCampaign(now.chat) && campaignRuntime(now.chat)==='v4';
+            if(!on){document.querySelectorAll('#chat .av-turncard').forEach(x=>x.remove());return;}
+            const t0=performance.now();
+            try{decorateTurnCards({chat:now.chat,projection,content});}catch(err){console.warn('[Avereth] turn cards',err);}
+            globalThis.averethTurnCardMs=Math.round(performance.now()-t0);
+        },100);};
+        for(const k of ['CHAT_CHANGED','CHARACTER_MESSAGE_RENDERED','USER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_RECEIVED','GENERATION_ENDED'])
+            if(ev[k])c.eventSource.on(ev[k],cards);
+        // E5: the background follows the confirmed active state: a change of place or time of day, reload, swipe, edit,
+        // deletion and a chat change; never a draft, never a timer
+        for(const k of ['CHARACTER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_RECEIVED','GENERATION_ENDED'])
+            if(ev[k])c.eventSource.on(ev[k],()=>scheduleBackground(false));
+        if(ev.CHAT_CHANGED)c.eventSource.on(ev.CHAT_CHANGED,()=>scheduleBackground(true));
+        scheduleBackground(true);
+        const chatEl=document.getElementById('chat');
+        if(chatEl)new MutationObserver(cards).observe(chatEl,{childList:true});
+        scheduleTurnCards=cards;
+        cards();
     }
     if (settings().enabled && content && campaignRuntime(c.chat) === 'v4') refreshRevisionDisplay(c.chat);
     renderDebug();

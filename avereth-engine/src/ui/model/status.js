@@ -1,0 +1,37 @@
+// E3 (UI masterplan §6.4): the permanent status bar above the input, as a pure function of the projected state. Only
+// what the HUD already shows the player: name, level, class, ranks, resources, coin, place, clock, free points, open
+// offers, and his companions' marks (F4). No DOM, no write, nothing hidden.
+import { deriveCharacter } from '../../derived.js';
+import { className } from '../../v4/class_growth.js';
+import { guildRankOf } from '../../hud.js';
+import { formatCoin } from '../../economy.js';
+import { formatClock } from '../../util.js';
+import { dayPart } from '../../v4/settlement.js';
+import { placeName, settlementOf } from '../../v4/domain.js';
+import { membersOf } from '../../party.js';
+import { sceneHandle } from '../../v4/scene_handles.js';
+
+const PART = { day: 'Tag', evening: 'Abend', night: 'Nacht' };
+
+export function statusModel(s, content) {
+    const pc = s?.entities?.pc, sh = pc?.sheet;
+    if (!sh || !s.meta?.started) return null;
+    const dv = deriveCharacter(sh, content);
+    const per = content.rules.progression.xp_to_next_per_level;
+    const at = s.scene?.at, town = at ? settlementOf(s, at) : null;
+    const clock = formatClock(s.clock?.minute ?? 0);
+    const offers = (s.decisions || []).filter((d) => ['passive', 'skill', 'class'].includes(d.kind) && d.state !== 'closed').length;
+    const party = membersOf(s).filter((m) => m.mode !== 'left' && s.entities[m.who] && s.entities[m.who].status !== 'dead').map((m) => {
+        const e = s.entities[m.who], here = s.scene.present.includes(m.who);
+        const max = e.sheet ? deriveCharacter(e.sheet, content).maxHp : null;
+        return { id: m.who, label: sceneHandle(s, content, m.who), mode: m.mode, here, hp: here && e.sheet ? e.sheet.hp : null, max: here ? max : null };
+    });
+    return {
+        name: pc.name || 'Alaric', level: sh.level, cls: sh.class ? className(sh, content) : 'ohne Klasse', power: dv.rank, guild: guildRankOf(s),
+        hp: { v: sh.hp, max: dv.maxHp }, mp: { v: sh.mp, max: dv.maxMp }, sta: { v: sh.sta, max: dv.maxSta }, xp: { v: sh.xp, max: sh.level * per },
+        coin: formatCoin(sh.coin_cp, content), coin_cp: sh.coin_cp,
+        place: at && s.places[at] ? placeName(s, at) : '—', town: town && town !== at ? s.places[town]?.name || null : null,
+        clock: clock.split(' (')[0], dayPart: PART[dayPart(s)] || '',
+        freePoints: sh.free_points || 0, offers, party, combat: !!s.encounter, dead: pc.status === 'dead', creation: s.mode === 'creation',
+    };
+}

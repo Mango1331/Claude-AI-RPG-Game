@@ -1,5 +1,6 @@
 import {partyControls,tacticOptions} from './v4/party_actions.js';
 import {partyView,membersOf} from './party.js';
+import {sceneHandle} from './v4/scene_handles.js';
 
 // Selections belong to this chat revision. Opening or reading the panel never sends input.
 export function installPartyPanel(box,{state,content,revision,blocked,send,tell}) {
@@ -59,11 +60,11 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             const tactics=el('details',detail);tactics.dataset.partyTactics='';
             el('summary',tactics,'Taktik anfragen');
             const select=el('select',tactics);
-            select.setAttribute('aria-label','Taktik für '+s.entities[m.who].name);
+            select.setAttribute('aria-label','Taktik für '+sceneHandle(s,content(),m.who));
             for(const o of options) el('option',select,o.label).value=[m.who,o.kind,o.target].filter(Boolean).join(' ');
             button(tactics,s.encounter?'Fragen und eigenen Zug abwarten':'Gefährten fragen','tactic',()=>select.value);
         }
-        const actions=partyControls(s);
+        const actions=partyControls(s,content());
         if (!actions.length && !members.length) el('div',body,'Keine Gefährten oder verfügbaren Einladungen.');
         const candidates=actions.filter(a=>a.act==='invite');
         if(candidates.length) {
@@ -72,7 +73,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             for (const a of candidates) {
                 const label=el('label',group);
                 const check=el('input',label); check.type='checkbox';check.value=a.ref;
-                label.append(s.entities[a.ref].name);
+                label.append(sceneHandle(s,content(),a.ref));
             }
             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
         }

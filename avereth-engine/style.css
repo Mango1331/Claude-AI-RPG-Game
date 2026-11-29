@@ -228,56 +228,233 @@
 #avereth-party-panel details, #avereth-party-panel label { display:block; margin:.3em 0 .3em .6em; }
 
 /* ==========================================================================================================
-   UI-1 (E1): the first building blocks of the one Bronze/Gold design system (D2, masterplan §6.3). Tokens and blocks
-   hang on .av-ui, never on the place in the composer, so they move into the hub of E3 unchanged. No web fonts, no CDN.
-   The rest of the restyle (all existing surfaces) is E2.
+   Avereth design system (D2, UI masterplan §6.3; E1 blocks, E2 complete). One Bronze/Gold system on a warm dark ground.
+   1 tokens · 2 blocks (.av-*) · 3 surfaces (composer, panels) · 4 saved markup of older replies (HUD, system panel,
+   combat, board) by its existing classes, also with SillyTavern's "custom-" prefix. No web fonts, no CDN; records are
+   never rewritten. Selection and focus do not depend on the SillyTavern theme.
    ========================================================================================================== */
-.av-ui {
+/* ---- 1 tokens ------------------------------------------------------------------------------------------ */
+:root {
   --av-ink: #ece4d4; --av-ink-dim: #b9ad96; --av-ink-faint: #8a7f6b;
   --av-panel: rgba(21, 18, 14, .95); --av-panel-2: rgba(33, 27, 21, .96); --av-panel-3: rgba(46, 38, 29, .96);
   --av-line: rgba(204, 166, 98, .22); --av-line-strong: rgba(204, 166, 98, .5);
   --av-gold: #d4ae68; --av-gold-hi: #f0d79e; --av-bronze: #a9773d; --av-leather: #6b4a2b;
-  --av-good: #8dbb6f; --av-bad: #dc7262; --av-warn: #e3ac4f; --av-info: #b9c7d6;
-  --av-radius: 8px; --av-radius-s: 5px;
+  --av-hp: #c4534a; --av-mp: #5287cf; --av-sta: #74a852; --av-xp: #cfa14c;
+  --av-good: #8dbb6f; --av-bad: #e07a6a; --av-warn: #e3ac4f; --av-info: #b9c7d6;
+  --av-radius: 8px; --av-radius-s: 5px; --av-gap: .45em;
   --av-head: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
   --av-num: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --av-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   --av-focus: 0 0 0 2px #14110e, 0 0 0 4px var(--av-gold-hi);
+  --av-btn: linear-gradient(180deg, rgba(70,56,40,.6), rgba(40,32,24,.7));
+  --av-btn-hover: linear-gradient(180deg, rgba(96,76,50,.75), rgba(52,41,29,.85));
+  --av-btn-on: linear-gradient(180deg, rgba(120,92,52,.8), rgba(70,54,34,.9));
 }
-/* panel frame */
-.avereth-shop.av-panel { color: var(--av-ink); background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel)); border: 1px solid var(--av-line); border-radius: var(--av-radius); margin: .3em 0; }
-.avereth-shop.av-panel > summary { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .04em; }
-.avereth-shop.av-panel > summary small { font-family: var(--av-num); color: var(--av-ink-faint); margin-left: .2em; }
-.avereth-shop.av-panel[open] { max-height: min(46vh, 28em); overflow: auto; }
+
+/* ---- 2 blocks -------------------------------------------------------------------------------------------- */
+.av-ui { color: var(--av-ink); }
 .av-ui .av-h { margin: .55em 0 .3em; font-family: var(--av-head); font-size: .82em; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--av-gold); }
 .av-ui .av-note { font-size: .86em; margin: .3em 0; }
-.av-ui .av-dim { color: var(--av-ink-dim); }
-.av-ui .av-search { min-width: 12em; margin: .3em 0; background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .2em .4em; }
-/* option cards (travel; later quests, people, items) */
+.av-ui .av-dim, .av-dim { color: var(--av-ink-dim); }
+.av-ui .av-empty { color: var(--av-ink-faint); font-style: italic; padding: .3em 0; }
+.av-ui .av-search { min-width: 12em; margin: .3em 0; }
 .av-ui .av-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5em, 1fr)); gap: .35em; }
-:is(.avereth-action-composer, .avereth-action-controls) .av-ui button.av-option, .av-ui button.av-option {
-  display: flex; flex-direction: column; align-items: flex-start; gap: .12em; text-align: left; padding: .38em .55em; min-height: 2.6em;
-  background: linear-gradient(180deg, rgba(70,56,40,.55), rgba(40,32,24,.65)); color: var(--av-ink);
-  border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); font: inherit; cursor: pointer; text-shadow: none;
-}
-.av-ui button.av-option:hover:enabled { border-color: var(--av-gold); background: linear-gradient(180deg, rgba(96,76,50,.7), rgba(52,41,29,.8)); text-decoration: none; }
-.av-ui button.av-option[aria-pressed="true"] { border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); background: linear-gradient(180deg, rgba(120,92,52,.75), rgba(70,54,34,.85)); }
-.av-ui button.av-option:focus-visible { outline: none; box-shadow: var(--av-focus); }
-.av-ui button.av-option:disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
+.av-ui .av-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16em, 1fr)); gap: .45em; }
+.av-ui .av-card { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.15)); padding: .5em .6em; }
+.av-ui .av-card-title { font-family: var(--av-head); color: var(--av-ink); font-size: .98em; }
+.av-ui .av-card-meta { font-size: .82em; color: var(--av-gold); margin: .15em 0; }
+.av-ui .av-actions { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .35em; }
 .av-option-title { font-weight: 600; line-height: 1.25; }
 .av-option-sub { font-size: .8em; color: var(--av-ink-dim); line-height: 1.2; }
 .av-why { font-size: .78em; color: var(--av-warn); line-height: 1.2; }
-/* tags */
 .av-tags { display: flex; flex-wrap: wrap; gap: .2em; margin-top: .12em; }
 .av-tag { font-size: .7em; line-height: 1.3; padding: 0 .4em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); }
 .av-tag-auftrag, .av-tag-ziel { border-color: var(--av-gold); color: var(--av-gold-hi); }
 .av-tag-gehört { border-style: dashed; }
-.av-tag-dungeon { border-color: rgba(220,114,98,.6); color: #f0b3a8; }
+.av-tag-dungeon { border-color: rgba(224,122,106,.6); color: #f0b3a8; }
+.av-badge { font-size: .72em; text-transform: uppercase; letter-spacing: .08em; padding: .05em .45em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); white-space: nowrap; }
+.av-badge-good { color: var(--av-good); border-color: rgba(141,187,111,.55); }
+.av-badge-gold { color: #1a140c; background: var(--av-gold); border-color: var(--av-gold); }
+.av-badge-bad { color: var(--av-bad); border-color: rgba(224,122,106,.55); }
+.av-chip { display: inline-flex; align-items: center; gap: .3em; border: 1px solid var(--av-line-strong); border-radius: 99px; padding: .05em .55em; font-size: .85em; }
+.av-chip-good { border-color: rgba(141,187,111,.6); color: var(--av-good); }
+.av-chip-bad { border-color: rgba(224,122,106,.6); color: var(--av-bad); }
+.av-chip-gold { border-color: var(--av-gold); color: var(--av-gold-hi); }
+.av-chip-warn { border-color: rgba(227,172,79,.6); color: var(--av-warn); }
+.av-chip-dim { color: var(--av-ink-dim); }
+.av-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; padding: .3em .45em; border: 1px dashed var(--av-warn); border-radius: var(--av-radius-s); color: var(--av-warn); }
 .av-ui .av-more > summary { cursor: pointer; color: var(--av-ink-dim); margin: .35em 0; }
 .av-ui .av-more > summary:hover { color: var(--av-ink); }
-/* the selection chip and its stealth switch */
-#avereth-action-chip.av-ui > span { border: 1px solid var(--av-gold); border-radius: 99px; padding: .1em .6em; background: rgba(212,174,104,.12); color: var(--av-gold-hi); }
 .av-ui .av-check { display: inline-flex; align-items: center; gap: .35em; cursor: pointer; }
-.av-ui :is(input, select, summary):focus-visible { outline: none; box-shadow: var(--av-focus); }
-@media (prefers-reduced-motion: reduce) { .av-ui * { transition: none !important; animation: none !important; } }
-/* R1: "Kampf beginnen" outside a fight */
-.avereth-combat-start > summary { cursor: pointer; font-weight: 700; }
+/* meters: always number and label, never colour alone */
+.av-meter { display: grid; grid-template-columns: 2.3em 1fr auto; align-items: center; gap: .35em; font-size: .8em; }
+.av-meter-label { color: var(--av-ink-dim); font-weight: 700; letter-spacing: .05em; }
+.av-meter-track { height: .55em; border-radius: 99px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(0,0,0,.6); overflow: hidden; }
+.av-meter-fill { display: block; height: 100%; border-radius: inherit; background: var(--av-bar, var(--av-gold)); }
+.av-meter-hp { --av-bar: var(--av-hp); } .av-meter-mp { --av-bar: var(--av-mp); } .av-meter-sta { --av-bar: var(--av-sta); } .av-meter-xp { --av-bar: var(--av-xp); }
+.av-meter-num { font-family: var(--av-num); font-variant-numeric: tabular-nums; }
+
+/* ---- 3 surfaces: the composer and its panels --------------------------------------------------------------- */
+#avereth-action-composer.av-ui {
+  color: var(--av-ink); background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel));
+  border: 1px solid var(--av-line-strong); border-bottom: 0; border-radius: var(--av-radius) var(--av-radius) 0 0;
+  padding: .4em .55em .35em; box-shadow: 0 -6px 24px rgba(0,0,0,.35);
+}
+#avereth-action-composer.av-ui #avereth-action-status { color: var(--av-ink-dim); font-size: .92em; }
+.av-ui :is(.avereth-action-controls, .avereth-shop, #avereth-party-panel) button,
+#avereth-action-composer.av-ui button, .av-ui button.av-option {
+  background: var(--av-btn); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s);
+  padding: .26em .6em; font: inherit; cursor: pointer; text-shadow: none; max-width: 100%; white-space: normal; opacity: 1;
+}
+#avereth-action-composer.av-ui button:hover:enabled, .av-ui button.av-option:hover:enabled { background: var(--av-btn-hover); border-color: var(--av-gold); color: var(--av-ink); text-decoration: none; }
+#avereth-action-composer.av-ui button[aria-pressed="true"], .av-ui button.av-option[aria-pressed="true"] { background: var(--av-btn-on); border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); font-weight: 600; }
+#avereth-action-composer.av-ui button:focus-visible, .av-ui :is(input, select, summary, button):focus-visible { outline: none; box-shadow: var(--av-focus); }
+#avereth-action-composer.av-ui button:disabled, .av-ui button.av-option:disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
+#avereth-action-composer.av-ui #avereth-action-send { background: linear-gradient(180deg, #8a6a33, #5d4521); border-color: var(--av-gold); font-weight: 700; letter-spacing: .02em; }
+#avereth-action-composer.av-ui :is(select, input[type="number"], input[type="search"], input[type="text"]) {
+  background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .18em .4em; color-scheme: dark;
+}
+.av-ui .av-option { display: flex; flex-direction: column; align-items: flex-start; gap: .12em; text-align: left; padding: .38em .55em; min-height: 2.6em; }
+#avereth-action-composer.av-ui .avereth-shop, .avereth-shop.av-panel {
+  color: var(--av-ink); background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel)); border: 1px solid var(--av-line); border-radius: var(--av-radius); margin: .3em 0;
+}
+#avereth-action-composer.av-ui .avereth-shop > summary, .avereth-shop.av-panel > summary { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .04em; }
+#avereth-action-composer.av-ui .avereth-shop > summary small { font-family: var(--av-num); color: var(--av-ink-faint); margin-left: .2em; }
+#avereth-action-composer.av-ui .avereth-shop[open] { max-height: min(46vh, 28em); overflow: auto; box-shadow: var(--av-shadow); }
+#avereth-action-composer.av-ui fieldset { border: 1px solid var(--av-line); border-radius: var(--av-radius-s); }
+#avereth-action-composer.av-ui legend { color: var(--av-gold); font-size: .9em; }
+#avereth-action-composer.av-ui .avereth-quantity-list input[type="number"] { background: rgba(12,10,8,.85); color: var(--av-ink); border-color: var(--av-line-strong); }
+#avereth-action-chip.av-ui > span, #avereth-action-composer.av-ui #avereth-action-chip > span { border: 1px solid var(--av-gold); border-radius: 99px; padding: .1em .6em; background: rgba(212,174,104,.12); color: var(--av-gold-hi); }
+.avereth-combat-start > summary { cursor: pointer; font-weight: 700; color: var(--av-bad); }
+#avereth-action-composer.av-ui .avereth-action-controls details > summary { cursor: pointer; color: var(--av-gold); }
+@media (prefers-reduced-motion: reduce) { .av-ui *, .mes_text [class*="avereth-"] { transition: none !important; animation: none !important; } }
+@media (max-width: 760px) { #avereth-action-composer.av-ui { padding: .3em .35em; } .av-ui .av-options { grid-template-columns: 1fr; } }
+
+/* ---- 4 saved markup in messages (history): HUD, System panel, combat, board, drafts ------------------------------ */
+.mes_text details[class*="avereth-hud"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-bronze); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.6), rgba(21,18,14,.55)); padding: .25em .6em; color: var(--av-ink); }
+.mes_text details[class*="avereth-hud"] > summary { font-family: var(--av-head); letter-spacing: .03em; color: var(--av-gold-hi); font-variant-numeric: tabular-nums; }
+.mes_text [class*="avereth-hud-body"] { font-family: inherit; font-variant-numeric: tabular-nums; color: var(--av-ink); }
+.mes_text [class*="avereth-hud-body"] b { color: var(--av-gold); font-weight: 600; }
+.mes_text [class*="avereth-skill-detail"] > summary { cursor: pointer; }
+.mes_text [class*="avereth-skill-detail"] pre { background: rgba(0,0,0,.25); border: 1px solid var(--av-line); border-radius: var(--av-radius-s); padding: .3em .45em; }
+.mes_text [class*="avereth-party"] { margin-top: .3em; color: var(--av-ink-dim); font-size: .88em; }
+/* F4: the HUD of an older reply is history: muted and marked "Stand" (the current values are above the input) */
+#chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .mes_text details[class*="avereth-hud"]:not([class*="combat"]) { opacity: .7; }
+#chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .mes_text details[class*="avereth-hud"]:not([class*="combat"]) > summary::before { content: "Stand · "; color: var(--av-ink-faint); font-family: inherit; }
+#chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .mes_text [class*="avereth-party"] { opacity: .7; }
+/* System panel */
+.mes_text [class*="avereth-system-panel"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.85), rgba(21,18,14,.8)); color: var(--av-ink); font-family: inherit; font-variant-numeric: tabular-nums; }
+.mes_text [class*="avereth-system-heading"] { color: var(--av-gold-hi); font-family: var(--av-head); letter-spacing: .03em; }
+.mes_text [class*="avereth-system-warning"] { color: var(--av-warn); border-left-color: var(--av-warn); }
+.mes_text [class*="avereth-system-state"] { color: var(--av-ink); }
+.mes_text [class*="avereth-system-info"] { color: var(--av-info); }
+.mes_text [class*="avereth-system-combat"] { border-left-color: var(--av-bad); }
+/* combat HUD in the last fight message (F3: the controls stay there) */
+.mes_text details[class*="avereth-combat-hud"] { border: 1px solid rgba(224,122,106,.35); border-left: 3px solid var(--av-bad); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(40,24,20,.75), rgba(21,18,14,.75)); color: var(--av-ink); padding: .25em .6em; }
+.mes_text details[class*="avereth-combat-hud"] > summary { font-family: var(--av-head); color: #f3c3b9; }
+.mes_text [class*="avereth-combat-body"] { font-family: inherit; font-variant-numeric: tabular-nums; }
+.mes_text [class*="avereth-combat-table"] { border-color: var(--av-line); }
+.mes_text [class*="avereth-combat-row"] { border-top-color: var(--av-line); }
+.mes_text [class*="avereth-combat-head"] { color: var(--av-gold); }
+.mes_text [class*="avereth-range"] { border-color: var(--av-line-strong); color: var(--av-gold-hi); background: rgba(212,174,104,.08); }
+.mes_text [class*="avereth-range-engaged"] { border-color: var(--av-bad); color: #f3c3b9; }
+/* buttons inside messages: the active fight's choices and the board's "Annehmen"; older ones are history (disabled) */
+.mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice], .avereth-draft, .custom-avereth-draft) {
+  background: var(--av-btn); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .22em .55em; text-shadow: none;
+}
+.mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice], .avereth-draft, .custom-avereth-draft):hover:enabled { background: var(--av-btn-hover); border-color: var(--av-gold); color: var(--av-ink); text-decoration: none; }
+.mes_text button:is([data-avereth-select-skill], [data-avereth-select-target])[aria-pressed="true"] { background: var(--av-btn-on); border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); font-weight: 600; }
+.mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice], .avereth-draft, .custom-avereth-draft):focus-visible { outline: none; box-shadow: var(--av-focus); }
+.mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice]):disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
+/* Guild board cards */
+.mes_text :is(.avereth-board-card, .custom-avereth-board-card) { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.18)); color: var(--av-ink); }
+.mes_text :is(.avereth-board-card, .custom-avereth-board-card) header strong { font-family: var(--av-head); color: var(--av-gold-hi); }
+.mes_text :is(.avereth-board-meta, .custom-avereth-board-meta) { color: var(--av-gold); }
+.mes_text :is(.avereth-board, .custom-avereth-board) h4 { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .05em; }
+.mes_text [class*="avereth-awareness"] { color: var(--av-ink-dim); }
+.mes_text small[class*="avereth-action-sent"], .mes_text small.avereth-action-sent { color: var(--av-ink-faint); }
+
+/* ---- E3: the hub (Layout A): status bar, one tab row, one open pane (at most 46 % of the window) ----------------------- */
+.av-statusbar { margin-bottom: .3em; }
+.av-status { display: grid; grid-template-columns: minmax(12em, 1.1fr) minmax(16em, 2.4fr) auto; gap: .3em .9em; align-items: center; padding: .1em .1em .4em; border-bottom: 1px solid var(--av-line); }
+.av-status-id { display: flex; flex-direction: column; min-width: 0; }
+.av-status-name { font-family: var(--av-head); font-size: 1.1em; color: var(--av-gold-hi); letter-spacing: .04em; }
+.av-status-meta { font-size: .82em; color: var(--av-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.av-fight { color: var(--av-bad); }
+.av-status-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25em .6em; }
+.av-status-world { display: flex; flex-direction: column; align-items: flex-end; gap: .05em; font-size: .82em; color: var(--av-ink-dim); text-align: right; min-width: 0; }
+.av-status-world > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22em; }
+.av-coin { color: var(--av-gold); font-weight: 600; }
+.av-status-extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3em .8em; font-size: .82em; }
+.av-attn { color: var(--av-warn); }
+.av-party-marks { display: inline-flex; flex-wrap: wrap; gap: .3em; }
+.av-mark { border: 1px solid var(--av-line-strong); border-radius: 99px; padding: 0 .45em; color: var(--av-ink); }
+.av-mark small { font-family: var(--av-num); color: var(--av-ink-dim); }
+.av-off { opacity: .55; }
+.av-dead .av-status-name { color: var(--av-bad); }
+.av-tabs { display: flex; flex-wrap: wrap; gap: .25em; align-items: center; }
+#avereth-action-composer.av-ui .av-tab { background: transparent; border-color: transparent; color: var(--av-ink-dim); padding: .22em .55em; border-radius: 99px; }
+#avereth-action-composer.av-ui .av-tab:hover:enabled { color: var(--av-ink); border-color: var(--av-line-strong); background: rgba(255,255,255,.03); }
+#avereth-action-composer.av-ui .av-tab.av-tab-active { color: var(--av-gold-hi); border-color: var(--av-gold); background: rgba(212,174,104,.12); }
+#avereth-action-composer.av-ui .av-tab:disabled { opacity: .45; }
+.av-tab-icon { margin-right: .25em; }
+.av-tab-count { font-family: var(--av-num); font-size: .78em; color: var(--av-ink-faint); margin-left: .2em; }
+.av-tab-attn .av-tab-label::after { content: " •"; color: var(--av-warn); }
+.av-tabs-why { font-size: .8em; margin: .15em 0; }
+.av-tabs-why:empty { display: none; }
+.av-panes > .av-pane { display: none; margin: .35em 0 0; }
+.av-panes > .av-pane[open] { display: block; animation: av-in .14s ease-out; max-height: min(46vh, 28em); overflow: auto; }
+.av-panes > .av-pane > summary { display: none; }
+.av-panes > .av-pane > :not(summary) { padding: .1em .2em; }
+@keyframes av-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .av-panes > .av-pane[open] { animation: none; } }
+.av-ui .av-cards-people { grid-template-columns: repeat(auto-fill, minmax(12em, 1fr)); }
+.av-ui .av-card header { display: flex; justify-content: space-between; gap: .4em; align-items: baseline; }
+.av-ui .av-card p { margin: .25em 0; font-size: .88em; }
+.av-ui .av-card-ready { border-color: var(--av-gold); box-shadow: inset 0 0 0 1px rgba(212,174,104,.35); }
+.av-ui .av-list { list-style: none; margin: .2em 0; padding: 0; }
+.av-ui .av-list > li { padding: .15em 0; border-bottom: 1px solid rgba(204,166,98,.08); }
+.av-ui .av-equipped { display: flex; flex-wrap: wrap; gap: .3em; margin: .2em 0 .4em; }
+.av-ui dl.av-sheet { display: grid; grid-template-columns: max-content 1fr; gap: .2em .8em; margin: .2em 0; }
+.av-ui dl.av-sheet dt { color: var(--av-gold); font-weight: 600; }
+.av-ui dl.av-sheet dd { margin: 0; font-variant-numeric: tabular-nums; }
+/* the chat column of SillyTavern is narrower than the window: the composer's own width decides (F11) */
+#avereth-action-composer.av-ui { container-type: inline-size; container-name: avcomposer; }
+.av-meter-num { white-space: nowrap; }
+@container avcomposer (max-width: 900px) {
+  .av-status { grid-template-columns: minmax(0, 1fr) auto; }
+  .av-status-bars { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container avcomposer (max-width: 620px) {
+  .av-status-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container avcomposer (max-width: 460px) {
+  .av-tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .av-status-world { align-items: flex-start; text-align: left; }
+}
+
+/* ---- E4: the turn card under an answer (display only) -------------------------------------------------------------- */
+#chat .av-turncard { margin: .45em var(--mes-right-spacing, 30px) .1em 0; padding: .35em .5em; border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.82), rgba(21,18,14,.78)); color: var(--av-ink); font-size: .86em; }
+#chat .av-turncard-head { font-family: var(--av-head); color: var(--av-gold); font-size: .82em; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25em; }
+#chat .av-turncard-chips { display: flex; flex-wrap: wrap; gap: .25em .35em; }
+#chat .av-turncard .av-chip { background: rgba(0,0,0,.18); }
+#chat .av-turncard-details > summary { font-size: .9em; }
+#chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .av-turncard { opacity: .8; }
+
+/* the composer's controls also where they stand in the last fight message (F3): the same blocks there */
+#chat .avereth-action-controls.av-ui button, #avereth-action-composer .avereth-action-controls.av-ui button {
+  background: var(--av-btn); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .26em .6em; font: inherit; text-shadow: none; box-shadow: none;
+}
+#chat .avereth-action-controls.av-ui button:hover:enabled { background: var(--av-btn-hover); border-color: var(--av-gold); text-decoration: none; }
+#chat .avereth-action-controls.av-ui button[aria-pressed="true"] { background: var(--av-btn-on); border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); font-weight: 600; }
+#chat .avereth-action-controls.av-ui button:focus-visible { outline: none; box-shadow: var(--av-focus); }
+#chat .avereth-action-controls.av-ui button:disabled { opacity: .45; cursor: not-allowed; }
+#chat .avereth-action-controls.av-ui #avereth-action-send { background: linear-gradient(180deg, #8a6a33, #5d4521); border-color: var(--av-gold); font-weight: 700; }
+#chat .avereth-action-controls.av-ui select { background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); color-scheme: dark; }
+
+/* ---- E5: the scene background layer above #bg1 (cosmetic; the surfaces stay opaque) ---------------------------------- */
+#avereth-scene-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-size: cover; background-position: center; opacity: 0; transition: opacity .3s ease; }
+#avereth-scene-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.55) 100%); }
+#avereth-scene-bg.av-bg-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #avereth-scene-bg { transition: none; } }
+.av-bg-pick { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; font-size: .85em; margin: .2em 0; }

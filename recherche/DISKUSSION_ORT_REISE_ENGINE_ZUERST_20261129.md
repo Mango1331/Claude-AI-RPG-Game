@@ -80,3 +80,69 @@ Nächster Schritt, falls die Richtung gewünscht ist: eine kurze Entwurfsvorlage
 3. **Risiken:** Wo würde der Ansatz Spielerfreiheit oder Erzählqualität einschränken? Etwa spontane Szenenwechsel durch NPCs, erzwungene Ortswechsel, Verfolgungen, Gruppen ohne Namen, Narration, die vom gebuchten Ziel abweicht.
 4. **Städte:** Ist ein größenabhängiges Grundgerüst mit Viertelarten sinnvoll, oder reichen die Einhängeregeln allein, mit Struktur erst bei Bedarf?
 5. **Prototyp und Abbruchregel:** Welche archivierten Fehlstellen und welche kurze echte Modellprobe würden die Entscheidung tragen, und ab welchem Ergebnis sollte man beim jetzigen Modell bleiben?
+
+---
+
+## GPT-Gegenprüfung (29.11.2026, Zusammenfassung)
+
+GPT hat das Protokoll gegen User17–19 und den Produktcode auf .269 geprüft (`commands.js`, `movement.js`, `sections.js`, `place_book.js`, `settlement.js`). Ergebnis: **GO für einen begrenzten Architekturentwurf, noch kein GO für die Implementierung.** Die Kernpunkte:
+
+1. **Grundannahme nur teilweise belegt.** Sie trifft eine wesentliche Fehlerklasse:
+   - Dungeonzugang User17, Mühltor User18, Holzfäller User19, Höhle als Mossback User19.
+   - Nicht erfasst sind fehlende NPCs durch das Kontextbudget und Widersprüche des Narrators zu Fakten (Auszahlung, Munition).
+   - Gegenbeispiel: In der .264-Serie hat der Planner bei einer Rückkehr gar keinen GO gebucht.
+2. **Vieles existiert schon:** Planner-Ziele, Ortsbuch, Ortsbaum, Verbindungen, Dungeon-Abschnitte, PULSE vor der Narration, Siedlungsgrößen, Party und `approaching_at`. `movement.js` legt fest, welche Ankünfte zulässig sind, bucht die Ankunft aber nicht selbst.
+3. **Vier Fälle statt automatischer Ankunft:**
+   - eindeutige Bewegung zu einem bekannten Ort: Die Engine bucht.
+   - neuer, eindeutig gewählter Ort: Die Engine bestimmt Identität und Einordnung.
+   - Suche nach Unbekanntem: Das Ergebnis bleibt offen.
+   - unklare Zustimmung, Hindernis oder Voraussetzung: Die Weltreaktion entscheidet.
+   Unterbrechen dürfen auch etablierte Hindernisse, Tore, Begleiter und verweigerte Einladungen, nicht nur PULSE oder Kampf.
+4. **Ortsbaum und Wegenetz trennen:** Der Elternort sagt, *wo* etwas liegt; eine Verbindung sagt, *wie* man hinkommt.
+5. **Städte:** Siedlungsgröße als Rahmen ohne feste Viertelzahl. Viertel entstehen bei Bedarf und passend zur Geografie, auf Basis von `settlement.js`. Ein Stadtgenerator ist ein späteres, eigenes Paket.
+6. **Anwesenheit in drei Klassen:**
+   - etablierte Personen: Die Engine kennt Ort und Anwesenheit.
+   - neue relevante Personen: Der Narrator erfindet sie, sie gehören fest zur aktuellen Szene.
+   - Hintergrund: reine Atmosphäre.
+   Vorab-Platzhalter nur dort, wo es Slots gibt (Dungeon). Ein PULSE-Treffen reserviert nur die Begegnung.
+7. **Risiken:** ungewählte Bewegung, Folgen ohne Zustimmung, Tür oder Gebühr übergangen, Verfolgungen, Mehrkosten durch Modellaufrufe und eine zweite Ortsarchitektur neben .190.
+8. **Prototyp:** zehn Prüffälle (User17, User18, User19, Rückkehr, neues Geschäft, erfolglose Suche, Einladung ohne Zustimmung, Zugang, Party, Speicherung). Danach zwei kurze natürliche Läufe .269 gegen Prototyp, Kosten gesondert freigeben. Abbruch, wenn sich die Probleme nur vom Extractor in den Planner verschieben.
+
+Vorgeschlagene Grundregel: *Die Engine bestimmt, wo Alaric ist, welche räumlichen Verbindungen bestehen und welcher Szene Personen und Dinge angehören. Der Narrator bestimmt, wie diese Welt aussieht, wer in ihr lebt und was innerhalb ihrer Grenzen geschieht.* .269 bleibt als Besitzstand erhalten; PULSE, Kampf, Wirtschaft, Skills und Progression bleiben außerhalb des Experiments.
+
+## Claude-Bewertung der GPT-Gegenprüfung
+
+**Geprüft und bestätigt:**
+- **`movement.js`:** Der Kopfkommentar sagt wörtlich, der Bewegungsnachweis besage nie, dass Alaric ankommt („an arrival is a confirmed report“).
+- **Gegenbeispiel aus der .264-Abnahme** (Lauf „Shrine“): Der Narrator erzählt die Rückkehr zum Eingang, der Planner hat keinen GO gebucht. Die Einschränkung der Grundannahme ist berechtigt.
+- **Siedlungsgröße:** `settlement.js` kennt Dorf, Stadt und Großstadt (`settlementSize`) und passende Gewerbe.
+
+**Übernehmen würde ich:**
+- **Die vier Fälle und die erweiterten Unterbrechungsgründe.** Meine Formulierung „nur PULSE oder Kampf“ war zu eng.
+- **Die Trennung von Ortsbaum und Wegenetz.** Sie erklärt auch User19: Die Höhle liegt *unter* der Gabelung, hat aber *keine* Verbindung nach Mossback.
+- **Keine Vorab-Platzhalter für gewöhnliche Begegnungen.** Neue Personen gehören fest zur aktuellen Szene; das hat .269 mit der Normalisierung von `person.new.at` schon teilweise vorweggenommen. Meinen Platzhaltervorschlag ziehe ich außerhalb von Dungeon-Slots und PULSE-Reservierungen zurück.
+- **Städte ohne feste Viertelzahl**, die Weiterverwendung von `settlement.js` und die Prototyp-Prüfliste.
+- **Keine zweite Ortsarchitektur** neben .190.
+
+**Ergänzen würde ich:**
+
+1. **Das ist eine Kanonfrage, nicht nur eine Architekturfrage.** Der Design-Kanon (`02_DESIGN_KANON.md` §2) legt fest: *„Nur autorisierte, bestätigte und chronologisch gültige `arrive`-Deltas bewegen den PC.“* „Engine bucht zuerst“ kehrt genau diese Regel um. Vor jedem Entwurf sollte der Nutzer ausdrücklich entscheiden, ob die Ankunft künftig der Standard ist und eine Abweichung begründet werden muss.
+2. **Den Planner zuerst offline messen.** Bucht die Engine aus dem GO, wird die Einordnung des Planners zur kritischen Stelle: lokale Annäherung statt Ortswechsel (User18), fehlender GO (.264), Abstecher (User19). Der Engpass würde sich vom Extractor zum Planner verschieben. Die Archive enthalten Hunderte gespeicherter Planner-Antworten mit der zugehörigen Narration. Eine kostenlose Offline-Auswertung („Welche Bewegungsart hat der Planner gewählt, und was hat die Narration tatsächlich getan?“) zeigt vor jedem Prototyp, wie oft der Planner danebenliegt. Liegt er häufig falsch, verschiebt der Ansatz die Probleme nur, und genau das will GPTs Abbruchregel verhindern.
+3. **Ankunft als Standard mit begründeter Abweichung.** Zwischen „Engine bucht immer“ und „Ankunft nur durch Bericht“ liegt ein dritter Weg, der GPTs vier Fälle abdeckt:
+   - Bei eindeutiger Bewegung zu einem bekannten oder eindeutig gewählten Ort ist die Ankunft gebucht und steht dem Narrator als Tatsache vor.
+   - Die Extraktion meldet nur noch eine *Abweichung* mit benannter Ursache, etwa Tor zu, Begleiter weigert sich, Überfall oder Umkehr. Die Engine prüft diese Ursache wie heute.
+   - Damit verschiebt sich die Beweislast: Bisher musste die Ankunft belegt werden, künftig die Nicht-Ankunft.
+4. **Kosten und Prompt.** Ein Planner-Aufruf ist schon heute in jedem Zug. Die Extraktion würde bei Bewegung kleiner, weil Ankunft, Ort und Ortsstruktur wegfallen. Ein zusätzlicher Aufruf ist nicht nötig. Das gehört als Messgröße in den Prototyp.
+5. **Kontext und Faktentreue des Narrators** (fehlende NPCs, falsche Beträge, Munition) bleiben getrennte Themen. Sie sollten nicht in dieses Experiment wandern; sonst wird es zu groß.
+
+**Konsolidierter nächster Schritt** (nur mit Nutzerfreigabe):
+
+| Schritt | Inhalt | Kosten |
+|---|---|---|
+| 0 | Kanonentscheidung: Ankunft als Standard mit begründeter Abweichung, ja oder nein | keine |
+| 1 | Offline-Messung der Bewegungseinordnung des Planners über die archivierten Runs (User08–19, Modellserien): Treffer, lokale statt echte Bewegung, fehlender GO, Abstecher | keine Modellaufrufe |
+| 2 | Kurzer Fachentwurf auf Basis von .190/.269: vier Bewegungsfälle, Ortsbaum und Wegenetz, Szenenzugehörigkeit neuer Personen und Dinge, Abweichungsmeldung der Extraktion | keine |
+| 3 | Prototyp auf einer Kopie, GPTs zehn Prüffälle plus die archivierten Fehlstellen | keine Modellaufrufe |
+| 4 | Zwei kurze natürliche Läufe .269 gegen Prototyp | gesonderte Freigabe |
+
+**Abbruch:** Zeigt Schritt 1, dass der Planner Bewegungen häufig falsch einordnet, würde ich vor Schritt 2 zuerst die Planner-Einordnung verbessern oder das Experiment beenden. Danach gelten GPTs Kriterien.

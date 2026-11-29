@@ -1,0 +1,7 @@
+# User19 – 29.11.2026, .268, erster Zwischenstand T11/M22
+
+[GPT-Review](REVIEW.md) · [Spielerfeedback, unverändert](PLAYER_FEEDBACK.txt) · [PULSE-Designidee](PULSE_DESIGN_IDEE.md) · [Quellenmanifest](SOURCE_MANIFEST.json).
+
+Originale: [Chat](originals/chat.jsonl), [Events](originals/events.json). ST-Log in 13 binären Teilen unter `originals/st-log/`, weil die Übertragung als Einzelblob scheiterte. Alle Teile wurden mit dem Git-Blob-Hash der lokal aus dem Original erzeugten Bytes abgeglichen. Chat, Events, Feedback stimmen bytegenau; Log außer der im Manifest dokumentierten Benutzerpfad-Redaktion bytegenau. Keine Zugangsdatenmuster gefunden. Originalhash und Archivhash getrennt.
+
+Rekonstruktion im Runordner: `python restore_log.py` (nur lokale Ausgabedatei, prüft SHA-256 vor Schreiben). Keine Testquellen verändert. Codebasis `67d39aadee9c118df2aa317dff0f5414913a50f0`. Der Run ist offen. Codex-Gegenreview ausstehend. Keine Patchfreigabe.

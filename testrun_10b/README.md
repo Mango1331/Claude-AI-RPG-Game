@@ -1,9 +1,10 @@
 # Avereth – aktuelle Testbasis
 
-**Nächster persönlicher Test: User19 auf .268 als neue Kampagne nach Nutzerfreigabe.** [GPT-Gegenreview und Beobachtungspunkte](../recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md).
+**User19 auf .268 läuft; erster Zwischenreview T11/M22.** [GPT-Gegenreview und Beobachtungspunkte](../recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md).
 
 | Quelle | Status |
 |---|---|
+| [Usertest 19](user-20261129-004725-268/README.md) | Neue Kampagne .268; Zwischenstand T11/M22, GPT-Review vorliegend, Codex-Gegenreview ausstehend. |
 | [Natürlicher A/B-Vergleich .266/.268](openrouter-20261128-user18-ab-268/README.md) | 10/11 Züge abgeschlossen; GPT-GO-Empfehlung für User19. Unterschiedliche Spielhandlungen begrenzen den Buildvergleich. |
 | [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |
 | [.264 Modellserie](openrouter-20261128-ortsidentitaet-264/README.md) | Fünf natürliche Gegenproben der User17-Reise. |

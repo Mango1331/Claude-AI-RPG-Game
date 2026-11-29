@@ -1,0 +1,3 @@
+PULSE Chancen vielleuicht nochmal überarbeiten es kommt so vor als würde immer was passieren. vllt wirklich kleiner anfangen mit base% + Umgebung% + Tageszeit% + count% wobei Count eine zahl ist die mit jeder message OHNE PULSE trigger höher wird. weil ich erinnere mich kaum noch an user runs wo der weg zum dungeon als erste quest nicht mit PULSE war um 9 Uhr morgens auf einem weg der ja bekannt inst in der Stadt und oft mit warden beim dungeon. Nur ne Überlegung sollten wir vielleicht simulieren mit paar Beispiel zahlen um da was zu messen.
+
+PULSE Unterbrechung hat mich irgendwie zum dungeon gebracht? da verlier ich den überblick da ich dachte ich gehe was anderem hinterher. 

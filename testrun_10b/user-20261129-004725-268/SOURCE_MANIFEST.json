@@ -1,0 +1,53 @@
+{
+  "build": "4.3.0-c.6.6.268",
+  "product_commit": "67d39aadee9c118df2aa317dff0f5414913a50f0",
+  "checkpoint": "T11/M22",
+  "sources": [
+    {
+      "original": "Userfeedback Spielgefühl(20261129-010558).txt",
+      "archive": "PLAYER_FEEDBACK.txt",
+      "bytes": 692,
+      "sha256": "8ef5fa73655d87ce57142c8ea4c09b5c5fbd219e19f9e81222b456eeac5cf782",
+      "git_blob": "bfddfbc3174aa07063972c9c7a8b61c11e7a6480"
+    },
+    {
+      "original": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-29@00h47m25s844ms_].json",
+      "archive": "originals/events.json",
+      "bytes": 101545,
+      "sha256": "804d02899b3e42a9c6750bbf98822d503cda891bd49f5fe22f74e0e82a5975cc",
+      "git_blob": "08dafd98be1b6f05d9ad32f4e83a5530aa1d06c7"
+    },
+    {
+      "original": "Avereth Engine Test v4 - 2026-11-29@00h47m25s844ms.jsonl",
+      "archive": "originals/chat.jsonl",
+      "bytes": 398096,
+      "sha256": "2d3cfe72bfbf0f408f3f15eb84432390dbf57a3cfee9c417fecc4b3c944da55d",
+      "git_blob": "daa85389cd2be567e989182814786985618c27ac"
+    },
+    {
+      "original": "ST_2026-11-29_00-45-38.txt",
+      "archive": "originals/st-log/part-00.bin ... part-12.bin",
+      "original_bytes": 3318438,
+      "original_sha256": "5cf7e60155bad82e36fda22520dc088237855d0df7867f4058ee7d1903550241",
+      "archive_bytes": 3318448,
+      "archive_sha256": "9b08004b724b087a9fae7fc93bea3fcb2a59ef5bf23e0e01b60335fc47846535",
+      "redaction": "Ein Windows-Benutzerpfad: nur Benutzername durch <REDACTED> ersetzt; UTF-16LE/BOM/CRLF und alle übrigen Bytes erhalten. Übliche Zugangsdatenmuster geprüft, keine gefunden.",
+      "part_bytes": 262144,
+      "part_git_blobs": [
+        "19a571f9c5b551ddadb30bcf80f3ecaf45ecb411",
+        "aa9aa85870ac4798f3e9379e08e859f7d397a677",
+        "88c78fd5cafcbada3b744ebb6173f4e003fb14d3",
+        "6c504d5bc748dceb5759ddbf27f50e5a849e15a5",
+        "b91da1d600ff677c4dfacf8a09af63c698bde671",
+        "7e77b051f8d4d30b925011342d3990c492a4b57e",
+        "a4e3e868cea6a36abe93944036a86a4e6414b3ea",
+        "0ad538b7a937202ca4c35bcd57eea62bde532ac5",
+        "8b42305b523ef439b32a97838dae87c4324d8829",
+        "bdafc03a4a6894d6b9aaeb278d648beda89f3e70",
+        "96982c615a8306943b357d6c498ad336c6ae096f",
+        "ed68be62e64de1fd07778ff6df0878768ee47b5e",
+        "d29ad4612fe38470bdfbb173b37980ea3fb55d58"
+      ]
+    }
+  ]
+}

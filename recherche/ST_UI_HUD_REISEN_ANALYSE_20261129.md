@@ -216,6 +216,48 @@ Nur nach Nutzerfreigabe. Vorher kommen der GPT-Review von .270 und der nächste 
 - wie viele Bewegungsabsichten noch als Freitext kommen;
 - wie viele davon der Planner verfehlt (Vergleich: Phase-1-Klassen).
 
+## 5a. Hintergrundbilder: eigene Bilder, Zuordnung, Startliste
+
+**Bilder sind frei wählbar.**
+- SillyTavern-Hintergründe sind gewöhnliche Bilddateien im Hintergrundordner deines ST-Profils (Upload über das Hintergrundmenü).
+- Vorgegeben ist nichts. Am besten 16:9 (etwa 1920×1080), eher dunkel oder ruhig, damit der Text lesbar bleibt.
+
+**Privat, aber nie ins Repository.**
+- Das Repository ist öffentlich. Bilder gehören nur in den lokalen ST-Ordner, nie in `main` oder den Produktbranch.
+- Die Engine kennt nur Dateinamen und eine Zuordnung.
+- Am unkompliziertesten sind eigene KI-Bilder, eigene Fotos oder frei lizenzierte Bilder.
+
+**Zuordnung (Vorschlag, rein kosmetisch, ohne Spielwirkung).** Die erste passende Stufe gewinnt:
+1. **Eigenes Bild für genau diesen Ort.** Per HUD-Button „Bild für diesen Ort“, gespeichert lokal in den Erweiterungseinstellungen. Lore-Orte wie Alderwatch, die Gildenhalle oder die Old Crown Catacombs haben feste IDs; ihr Bild gilt dann in jeder Kampagne.
+2. **Dungeon:** eigenes Bild je Dungeon, sonst „Dungeon allgemein“; Tor und Innen getrennt.
+3. **Gildenhalle.**
+4. **Ortsart:**
+   - Großstadt, Stadt, Dorf (`settlementSize`);
+   - Viertel/Straße (`district`);
+   - Ort in der Stadt, Innenraum (`site`/`interior`);
+   - Wildnis (`wilderness`);
+   - unterwegs/Reisehalt (Reich).
+5. **Standard.**
+
+Zu jeder Stufe ist eine Nachtfassung möglich (`…_night`), gewählt nach der Tageszeit der Engine.
+
+**Startliste (12 Bilder):**
+
+| Datei | Wofür |
+|---|---|
+| `avereth_city_day` / `avereth_city_night` | Stadt |
+| `avereth_village` | Dorf |
+| `avereth_street` | Viertel, Gasse, Markt |
+| `avereth_interior` | Laden, Taverne, Innenraum allgemein |
+| `avereth_guildhall` | Gildenhalle |
+| `avereth_road_day` / `avereth_road_night` | unterwegs, Reisehalt |
+| `avereth_wild` | Wald, Wildnis |
+| `avereth_dungeon_gate` | Dungeontor |
+| `avereth_dungeon` | Dungeon innen |
+| `avereth_default` | Rückfall |
+
+Danach nach Lust eigene Bilder für Lieblingsorte ergänzen, zum Beispiel Mossback Warrens oder Harguns Laden.
+
 ## 6. Quellen
 
 - SillyTavern-Doku:

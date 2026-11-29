@@ -280,3 +280,93 @@ Danach nach Lust eigene Bilder für Lieblingsorte ergänzen, zum Beispiel Mossba
   - `src/hud.js`, `src/action_composer.js`, `src/action_input.js`, `src/ui_party.js`, `src/ui_trade.js`;
   - `src/v4/known_routes.js`, `src/v4/catalog.js` (`catalogPlaces`, `routePlaces`, `journeyReady`), `src/v4/commands.js` (GO-Handler), `src/v4/pulse.js`, `src/v4/runtime.js` (`#go`-Pfad, `hud_roleplay`/`hud_free`), `src/v4/planner.js` (`HOST HUD SELECTION`);
   - [Phase 1](AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) und [.270](AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md).
+
+
+---
+
+## 7. Unabhängiger GPT-Gegenreview (29.11.2026)
+
+**Bewertung:** GO für die fachliche Vorbereitung der Bedienpakete, noch keine Implementierungsfreigabe. User20 läuft weiter auf .270 (`5ae062b9`). Die folgenden Präzisierungen haben bei Widersprüchen Vorrang vor den ursprünglichen Entwurfsaussagen. Das private Gesprächsprotokoll und private Bilder bleiben außerhalb des Repositories.
+
+### 7.1 Bestätigt und korrigiert
+
+| Aussage | Ergebnis / Fundstelle auf .270 |
+|---|---|
+| HUD, Gildenbrett, Kampf, Handel, Party, Rast und Bodenobjekte existieren | Bestätigt: `hud.js`, `action_composer.js`, `action_input.js`, `ui_trade.js`, `ui_party.js`. Take… erzeugt einen Freitextentwurf (hud.js Z. 226), keine typisierte TAKE-Buchung. |
+| Bekannte Wege: maximal acht besuchte lokale Orte, im Dungeon letzter Raum | Bestätigt: `known_routes.js` Z. 7–14. Kein vollständiges Reiseangebot. |
+| #go ohne Planner | Bestätigt: `runtime.js` Z. 921–925, bisher auf knownRoutes beschränkt. |
+| HUD-Auswahl mit Rollenspiel ohne Planner, gemischter Modus mit Planner | Bestätigt: `runtime.js` Z. 904–909, 935–938; `planner.js` Z. 395. Auswahl und Revision sind am Spielerzug gebunden. Andere erforderliche Helfer (z. B. NPC-Zustimmung) entfallen dadurch nicht automatisch. |
+| Reiseauswahl ist bereits typisiert / erzeugt nur Entwurf | Falsch für den Bestand: `action_input.js` Z. 82–92 enthält kein go; `action_composer.js` Z. 84–99 sendet #go unmittelbar. Rast, Party und bestimmte Bestätigungen senden ebenfalls direkt (Z. 121–125, 70–75, 145–151, 355–364). Entwurf vor Senden ist neue UX-Vorgabe, kein bestehender Zustand. |
+| Alle Katalogorte sind erreichbare Ziele | Falsch: `catalog.js` Z. 89–151 begrenzt die Anzeige, `place_book.js` trennt Existenz/Bekanntheit/Anzeige/Erreichbarkeit. knownPlace schließt widerlegte Berichte aus. |
+| Offener PULSE erzwingt immer einen Halt | Falsch als Aussage über die beobachtete Wirkung: Phase 1 zählt 7 von 16 offenen GO-Schritten am Ziel. `pulse.js` Z. 395 verlangt einen Halt, wenn das Ereignis passt; .181/.270-Fallback bleibt unverändert. Kein zusätzlicher Halt durch die UI. |
+| Reisezeit ausschließlich aus Erzählung | Unvollständig: `world.js` Z. 2191–2196 setzt auch Mindestzeiten; `rules.json` enthält Obergrenzen, keine verbindlichen Entfernungen. |
+| Partyverwaltung immer mit Modellaufruf | Falsch: `party_actions.js` unterscheidet Entscheidungen von Verwaltung. Einladung/Taktik können eine party_decision benötigen; diese Autonomie darf nicht durch Klick ersetzt werden. |
+| Quick Replies ohne JS-API | Falsch: [ST global.d.ts mit QuickReplyApi](https://github.com/SillyTavern/SillyTavern/blob/release/public/global.d.ts); eigene revisionsgebundene Bedienfläche bleibt vorzuziehen. |
+| Function Calling immer +1 Aufruf | Falsch: [offizielle API](https://docs.sillytavern.app/for-contributors/function-calling/) kennt auch stealth ohne Folgegeneration und Modellzüge ohne Toolcall. Für Avereth trotzdem unnötig. |
+| ST 1.19.1 Sicherheitskorrektur | Bestätigt: [Release](https://github.com/SillyTavern/SillyTavern/releases/tag/1.19.1), [Advisory](https://github.com/SillyTavern/SillyTavern/security/advisories/GHSA-ggcp-mvjr-63cp). Betroffen bis 1.19.0. Separat zeitnah mit Mockprovider abnehmen; kein ungeprüfter Profilwechsel. |
+| ST-Extension-/Popup-/Formatierungs-API, Hintergründe, Dynamic Audio, Expressions, Timelines | Grundsätzlich geeignete bzw. vorhandene ST-Funktionen, siehe §2 und §6. Konkrete Integration in Avereth, MessageFormatter statt display_text, Hintergrund-Sperre und Timelines-Kompatibilität sind nicht im Browser abgenommen. Keine Umstellung auf Verdacht. |
+| Community-Tracker / allgemeine Überlegenheit von Avereth | Kein zweiter modellgeschriebener Zustand. RPG Companion ist eingestellt; genaue Aufruffrequenz anderer Tracker und ein Vergleich mit sämtlichen ST-Erweiterungen nicht ausreichend belegt. Nur Darstellungsideen übernehmen. |
+
+Produktfundstellen: [eingefrorener .270-Code](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/5ae062b93819102ac056a87f4a4e15c6f1f6749c/avereth-engine/src). Keine eigene Ausführung von Browser-Smokes oder Providerproben im Gegenreview.
+
+### 7.2 Fachentwurf UI-1: Wege & Ziele
+
+- Eine gemeinsame, rein lesende Quelle für Zieloptionen (Arbeitstitel `travelOptions(state, content)`) auf dem bestehenden Ortsbuch. Katalog, routePlaces, bekannte exitsFrom, sectionStep/sectionExits, journeyReady, gespeicherte Reiseanker, bekannte Auftrags- und Intentziele sind Quellen, nicht automatisch Erlaubnisse. Kein neuer Ortszustand.
+- Unterschied zwischen bekannt, angezeigt, erreichbar und zugänglich erhalten. Nur Spielerwissen, keine verborgenen Räume, Gegner oder widerlegten Berichte. Bekannte Ziele mit offenen Voraussetzungen ggf. deaktiviert mit bekanntem Grund; ein Ziel vor einem verschlossenen Tor bleibt möglich. Rangfolge und Suche/Mehr sind Darstellung, keine mechanische Begrenzung.
+- #go für bekannte IDs und Reiseauswahl teilen die Zulässigkeitsregeln; nicht auf die ersten 6–8 sichtbaren Optionen begrenzen. Das native #go bleibt als Kontrollkanal. Freitext bleibt vollständig verfügbar, insbesondere für neue/mehrdeutige Orte und Suche.
+- Gruppen: Unterwegs (Fortsetzen, Umkehren, Rückweg zum Abstecherhalt), Hier, Ausgänge, Weiter weg. Echte Fortsetzung nutzt journey.continue, wo diese vorhandene Mechanik zutrifft; sonst GO zum tatsächlichen Ziel. Keine automatische Questfortsetzung. Kein erfundener Rückweg.
+- Reisetypen explizit unterscheiden: zum bekannten Ort/zum Tor, eintreten, hinaus, nächster erlaubter unbekannter Dungeonabschnitt. Insbesondere am Tor ist GO zur Wurzel nicht dasselbe wie Reise zum Tor; die vorhandene Handler-Semantik darf nicht versehentlich Eintritt autorisieren. Unbekannte Abschnitte über die vorhandene Abschnittsmechanik, keine vorab erzeugten IDs.
+- Neuer typisierter go-Auswahltyp im vorhandenen action_input/Composer, mit stabiler ID, Revision, Ziel/Bewegungsart und optionaler bestehender stealth-manner. Vor Sendung erneut prüfen. Kein neuer Buchungspfad. Kein Parser-Sonderfall, der freie Eingaben umdeutet.
+- Auswahl erzeugt Chip/Entwurf; erst ausdrückliches Senden löst einen Zug aus. Default für neue Reiseauswahl: hud_roleplay (Text ist Rollenspiel); hud_free wählbar. Letzteres nutzt den vorhandenen HOST HUD SELECTION-Bindingpfad. Exakte IDs und Bewegungsart erhalten; keine Doppel-GOs, keine stillen Ziel-/Eintrittswechsel, keine fehlenden Konditionen. Bestehende Planner-Fassung (G1) nicht allgemein optimieren. Falls eine kleine Binding-Anpassung nötig ist, separat begründen; kein neuer allgemeiner Prompt.
+- Gebühr erst am tatsächlich erreichten Tor über den vorhandenen Angebots-/Zahlungspfad. Kein vorausbezahlter Eintritt bei Abreise. Party-Anzeige unterscheidet folgende, wartende und noch nicht zustimmende Begleiter. Keine neue Zustimmung durch UI. Leise Annäherung nutzt bestehende Detection bei tatsächlicher Ankunft; kein garantierter Stealth.
+- PULSE-Neutralität: Auswahl, Vorschau, Öffnen/Schließen des Panels, Abbruch und ungültiger/veralteter Entwurf erzeugen keine Buchungen, Zeit, Würfe, Counts oder Providerrequests. Reguläre Reise läuft durch denselben Handler und dieselben Ausschlüsse/Regionen. Ein mögliches Fenster je Zug, deterministischer Wurf (Seed/Turn/Tag, pulse.js Z. 68–69), keine Prozentzahl oder Vorab-Ergebnisanzeige. Vergleich Freitext/Typed setzt denselben normalisierten autorisierten Befehlsumfang und Startzustand voraus. Ankunft bleibt bestätigt nach Narration (Kanon §2); Reisehalt .181/.269/.270 unverändert.
+- Bei Kampf/pending encounter, Tod, Erstellungsphase, laufender Generation, unvollständigem Weltabgleich, ungültigem Fold oder ausstehendem Save keine unzulässige Reise. Historische Panels sind Ansicht, kein eigener aktiver Composer. ST-Swipes/Reload/Chatwechsel/Edit schützen alte gebuchte Züge.
+
+### 7.3 HUD und weitere Bedienflächen
+
+- Ein zentraler aktueller Aktionsbereich oberhalb der Texteingabe; Kampf hat Vorrang. Historisches HUD bleibt Anzeige des damaligen Zustands. Keine Doppelpanels; zunächst kompakte Einzeiler, maximal etwa 6–8 primäre Aktionen, weitere per Mehr/Suche; ein offenes Hauptpanel. Bekannte gesperrte Aktionen bei Bedarf mit Grund, nicht nur verstecken. Tastatur, Fokus, schmale Fenster, klare Labels statt Roh-IDs. Bestehende Bedienung nicht unnötig in einem Patch komplett umbauen.
+- Zugkarte: **Spieler- und Antwortrecord gemeinsam** auswerten, nicht nur Antwortdelta. Vorher/nachher vergleichen und gebuchte Ursachen zuordnen: Ort, Zeit, HP/MP/STA, Münzen, Gegenstände, NPC-Anwesenheit, Aufträge, Hinweise. Pending/fehlgeschlagen/archivierte Revision von bestätigt unterscheiden. Technische Ablehnungen nur in Details; spielrelevante Refusal sichtbar. Keine zweite Zustandsbank, keine neuen Modellprompts.
+- Aufträge: Ziel, Nachweis, Abgabe/Aufgabe (letztere bestätigen), Frist. Nur tatsächliche Engine-Reife und Zugang. Gildenbrett nach Rang filtern, angenommenen Auftrag zum Reisepanel führen.
+- Inventar: Ausrüsten, vergleichen, benutzen, geben, ablegen, verkaufen; IDs/Mengen/Empfänger und vorhandene Besitz-/Handelsregeln, keine zusätzlichen Buchungswege. Umgebung: Take, untersuchen, öffnen, Hindernis überwinden nur soweit vorhandene Aktion eindeutig. Unklare Aktion als Freitextentwurf.
+- NPCs/Party: ansprechen, Arbeit/Handel erfragen, einladen, Folgen/Warten, Zustand/Taktik/Ansprüche. Dialogentwürfe statt erzwungener NPC-Reaktion. Nur dem Spieler bekanntes Wissen, keine verborgenen Gedanken oder nicht beobachtete Positionen. Versprechen als beobachtete Fakten/Threads, nicht als garantierte Wahrheit.
+- Rast: bis Morgen/Dämmerung über bestehende engine-time-/pause-Regeln; pauseSafety nur als bekannte qualitative Warnung. Kein separater Würfelbutton. Dungeon-Karte später rein aus bekannten Abschnitten/Verbindungen (SVG, keine versteckten Gegner, nur erkennbare unerkundete Wege). Skills/Attributpunkte und Lernwege über vorhandene Regeln, kein erneuter interaktiver Stat-Assign-Umbau ohne Bedarf.
+
+### 7.4 Hintergrundbilder (separat, rein kosmetisch)
+
+Zuordnung in vorgeschlagener Reihenfolge: exakter Ort → passender übergeordneter Ort → Dungeon (Tor/Innen getrennt) → bekannte Ortsfunktion (Gilde/Taverne/Laden) → Reisehalt/unterwegs → Ortsart/Siedlungsgröße → Standard. Elternbild darf nicht einen spezifischen Tor-/Innenwechsel verdecken; genaue Vorrangregel in der Abnahme prüfen. Reisehalte können seit .270 site sein und sind nicht automatisch Innenräume. Nachtvariante nur wenn vorhanden, sonst Tages-/Standardbild.
+
+- Kanonische Lore-ID darf kampagnenübergreifend belegt werden, generierte Orts-ID zusätzlich mit Kampagnenidentität. Einstellungen/Dateien lokal; keine privaten Bilddateien, Zuordnungen oder Profilpfade im öffentlichen Repo. Kein Bild-Upload in Modellprompts.
+- Nur aus bestätigtem aktivem Zustand aktualisieren, auch Chatwechsel/Reload/Swipe/Tag-Nacht-Wechsel; nicht aus Zielentwurf, nicht aus inaktiver Historie. Chat-Sperre und manuellen Hintergrundvorrang respektieren. Exakte vorhandene Asset-ID/Dateiname prüfen, nicht auf unscharfe /bg-Suche vertrauen. Fehlende Datei: sicherer Fallback oder keine Änderung. Keine Profiländerung außerhalb ausdrücklicher Nutzeraktion.
+- Abnahme: Wechsel, Sperre, manuelle Auswahl, fehlende Datei, Kampagnenwechsel und gleicher Tag/Nacht-Zustand; kein zusätzlicher Providerrequest oder Spielevent.
+- §5a Startliste bleibt Vorschlag. Keine TTS; Dynamic Audio zunächst zurückgestellt. Keine Bildgenerierung im Spielzug.
+
+## 8. Entscheidungsvorlage und Vorbereitung parallel zu User20
+
+**Verbindlicher Rahmen:** .270 bleibt während User20 unverändert; Architektur A, Ankunftsregel/Kanon §2, PULSE und G1 bleiben wie beschlossen. Buttons für Mechanik erwünscht, Freitext für freies Rollenspiel verfügbar, Hintergrundbilder erwünscht, keine Sprachausgabe. Keine Zusatzpflichtaufrufe. Dieser Dokumentationscommit gibt keinen Patch frei.
+
+| Paket | Vorgeschlagener Umfang | Reihenfolge / Status |
+|---|---|---|
+| UI-0 | ST 1.19.1 isoliert gegen unveränderte .270 abnehmen, Rendering/Speichern/Edit/Swipe, Sicherheitsupdate | unabhängig, zeitnah; erst gesonderte Freigabe, kein persönliches Profil anfassen |
+| UI-1 | Wege & Ziele, typisierter GO, gemeinsamer Zielvalidator, Fortsetzung/Tor/Eintritt, optional Stealth, Eingabemodi | erstes fachliches Paket; Entwurf §7.2, Freigabe offen |
+| UI-2 | Zugkarte aus beiden Records, zentraler Aktionsbereich/Entlastung | danach; rein Anzeige/UX, Umfang noch abstimmen |
+| UI-3 | Aufträge/Gildenbrett, Inventar, Rasten, Umgebung | in kleine fachliche Pakete teilen |
+| UI-4 | lokale Hintergrundzuordnung | unabhängig, kann vorgezogen werden; keine Bilder im Repo |
+| UI-5 | Dungeon-Karte und Orientierung | später |
+| UI-6 | Gesprächs-/Partyflächen, NPC-Tiefe | mit weiterem NPC-Ausbau koordinieren |
+
+**Vor UI-1 zu entscheiden (GPT-Empfehlung, nicht bereits verbindlich):**
+1. Entwurf plus bewusstes Senden für neue Reisebuttons; bestehende Bestätigungsbuttons im ersten Patch unverändert lassen, damit nicht alle UI-Pfade zugleich migriert werden. Systembefehle weiterhin bewusst direkt nutzbar.
+2. Zielgruppen und kompakte Darstellung nach §7.2; keine künstliche Begrenzung des nativen #go auf sichtbare Liste. Separate Option für bekannte Blockade vs. tatsächlich nicht erreichbares Ziel.
+3. hud_roleplay als Default nur der neuen Reiseauswahl; gemischter Modus optional. Keine allgemeine Umstellung von Kampf/Handel oder bestehender Nutzerpräferenz.
+4. Tor erreichen, eintreten und Gebühr akzeptieren getrennt. Folgen/Warten nur anhand etablierter Partyentscheidung; Stealth optional.
+5. Kein Host-Formatter-Wechsel und kein HUD-Gesamtredesign in UI-1. Entscheidung über Hintergrund-Manuellvorrang und Elternbild-Fallback in UI-4.
+6. User20-Befunde zuerst in die Prioritäten einordnen; kein neuer Build allein wegen Dokumentvorbereitung.
+
+**Abnahmeentwurf UI-1 (vor späterer Umsetzung gemeinsam festlegen):**
+- Offline dieselben autorisierten Befehle mit gleicher Ausgangslage und Seed per Freitext-Mockplanner / #go / typisiertem GO: gleiche mechanische Events (abgesehen von Eingabemetadaten), gleiche PULSE-Entscheidung, kein Planner für hud_roleplay. hud_free mit Zusatzhandlung und Konditional am Ziel; Konflikt/Duplikat/Änderung der Auswahl ablehnen.
+- Bekannt/berichtet/widerlegt, besuchte Orte, mehrere Städte, Wildnis, offener und geschlossener PULSE, Rückweg und Abstecher, unbekannter Abschnitt, Tor/Gebühr/geschlossene Passage, Party mit wartenden/folgenden Gefährten, Stealth, keine Teleportation.
+- Wahl/Vorschau/Abbruch/ungültiger Entwurf: keine Spieländerung, kein Zusatzaufruf; doppelte Sendung, Chatwechsel, veralteter Entwurf, Edit/Swipe/Reload und Save-Barriere prüfen.
+- Volle Node-Suite, historische und moderne Replays ohne unbegründete Abweichungen; isolierte ST-Smokes mit Mockprovider für reale UI, Auswahlbinding, native Speicherung und Revision. Keine natürlichen Providerproben ohne separate Freigabe.
+- Spätere persönliche Messung: Nutzung der Reisebuttons vs. Freitext, tatsächlich vermiedene Planner-Aufrufe/Repairs, Wartezeit, räumliche Divergenzen sowie Bedienaufwand. Keine Erfolgsgarantie für Narrator/Extractor. Automatisierte reine Freitextserien profitieren nicht ohne angepassten Testtreiber.
+
+**Nächster Schritt:** Entwurfs-/Abnahmematrix zu UI-1 mit Claude abstimmen; wenn nötig Zielquellen und Handler read-only präzisieren. Während des laufenden User20 keine Implementierung, keine neue Version, kein Branch/Profilwechsel und keine Providerkosten. Nach Nutzerentscheidung kann das begrenzte Paket unabhängig von späteren HUD-Ausbaustufen umgesetzt werden. Kein weiterer allgemeiner Architekturumbau.

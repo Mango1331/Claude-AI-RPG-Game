@@ -18,9 +18,16 @@ export const CONTRACT_MEMBERS = ['chat', 'chatMetadata', 'characters', 'characte
 /** DOM anchors of the composer, the replies and the background layer. */
 export const CONTRACT_ANCHORS = ['#send_form', '#send_textarea', '#send_but', '#mes_stop', '#chat', '#bg1', '#extensions_settings2'];
 
-export async function hostContractStart({ page }) {
-    return page.evaluate(async ({ events, fns, members, anchors }) => {
+/**
+ * stream: true/false sets SillyTavern's streaming for the probed turns (AVERETH_CONTRACT_STREAM=on|off); without it the
+ * sandbox's own setting stays, whatever the mode run before left there. The event order of a turn depends on it
+ * (GENERATION_ENDED before MESSAGE_RECEIVED when streaming, after the render when not), so a comparison of two versions
+ * names it (statics.stream).
+ */
+export async function hostContractStart({ page, stream = null }) {
+    return page.evaluate(async ({ events, fns, members, anchors, stream }) => {
         const c = SillyTavern.getContext();
+        if (typeof stream === 'boolean') c.chatCompletionSettings.stream_openai = stream;
         const ev = c.eventTypes || c.event_types || {};
         const host = await import('/script.js').catch(() => ({}));
         const sse = await import('/scripts/sse-stream.js').catch(() => ({}));
@@ -36,6 +43,7 @@ export async function hostContractStart({ page }) {
             anchors: Object.fromEntries(anchors.map((sel) => [sel, !!document.querySelector(sel)])),
             messageText: !!document.querySelector('#chat .mes[mesid] .mes_text'),
             chatMetadataObject: !!c.chatMetadata && typeof c.chatMetadata === 'object',
+            stream: !!c.chatCompletionSettings?.stream_openai,
         };
         // the recorder: every contract event with its first argument, and every interceptor call, in one sequence
         const log = [];
@@ -61,7 +69,7 @@ export async function hostContractStart({ page }) {
             return intercepted;
         } };
         return statics;
-    }, { events: CONTRACT_EVENTS, fns: CONTRACT_FUNCTIONS, members: CONTRACT_MEMBERS, anchors: CONTRACT_ANCHORS });
+    }, { events: CONTRACT_EVENTS, fns: CONTRACT_FUNCTIONS, members: CONTRACT_MEMBERS, anchors: CONTRACT_ANCHORS, stream });
 }
 
 /** Index of the first entry of event e at or after `from` in the log, -1 if none. */
@@ -80,13 +88,18 @@ export async function hostContractFinish({ page, turn, swiped }) {
         // display_text: what the engine stores as the visible text of a reply is what SillyTavern shows
         const shown = [...document.querySelectorAll('#chat .mes[mesid]')].map((el) => ({ id: Number(el.getAttribute('mesid')), text: el.querySelector('.mes_text')?.innerText || '' }));
         const withDisplay = c.chat.map((m, i) => ({ i, d: m.extra?.display_text })).filter((x) => typeof x.d === 'string' && x.d.length > 40);
+        const misses = [];
         const displayRendered = withDisplay.length > 0 && withDisplay.every((x) => {
             const el = shown.find((s) => s.id === x.i);
             if (!el) return true; // not in the rendered window
-            const probe = x.d.replace(/[`*_#>|]/g, ' ').split(/\s+/).filter((w) => w.length > 5).slice(0, 4);
-            return probe.every((w) => el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w));
+            // the visible words of the stored text: markup (a system panel's tags and attributes) is never shown as text
+            const plain = x.d.replace(/<[^>]*>/g, ' ').replace(/&[a-z0-9#]+;/gi, ' ');
+            const probe = plain.replace(/[`*_#>|]/g, ' ').split(/\s+/).filter((w) => w.length > 5).slice(0, 4);
+            const ok = probe.every((w) => el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w));
+            if (!ok) misses.push({ i: x.i, probe, missing: probe.filter((w) => !(el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w))), shown: el.text.slice(0, 300), display: x.d.slice(0, 300) });
+            return ok;
         });
-        return { log: p.log, intercepted, statics: p.statics, userTurn: userIndex(turn), userSwiped: userIndex(swiped), displayRendered,
+        return { log: p.log, intercepted, statics: p.statics, userTurn: userIndex(turn), userSwiped: userIndex(swiped), displayRendered, misses,
             bg: !!document.querySelector('#bg1') && typeof getComputedStyle(document.querySelector('#bg1')).backgroundImage === 'string' };
     }, { turn, swiped });
     const { log } = r;
@@ -101,6 +114,11 @@ export async function hostContractFinish({ page, turn, swiped }) {
     const swipeEnd = swipe >= 0 ? log.findIndex((x, i) => i > swipe && x.e === 'MESSAGE_RECEIVED' && x.a === r.userSwiped + 1) : -1;
     const swipeLog = swipe >= 0 && swipeEnd >= 0 ? log.slice(swipe, swipeEnd + 2) : [];
     const ix = (e) => at(turnLog, e);
+    // the whole life of the turn: up to the next generation (SillyTavern emits GENERATION_ENDED from hideStopButton without
+    // awaiting it, from the stream's end or from activateSendButtons: before or after MESSAGE_RECEIVED, by timing)
+    const next = s0 >= 0 ? log.findIndex((x, i) => i > s0 && x.e === 'GENERATION_STARTED') : -1;
+    const life = s0 >= 0 ? log.slice(s0, next >= 0 ? next : log.length) : [];
+    const ended = life.filter((x) => x.e === 'GENERATION_ENDED').length;
     const seq = (a) => a.map((x) => `${x.e}${x.a === null || x.a === undefined ? '' : `(${x.a})`}`);
     const checks = {
         eventNames: Object.values(r.statics.eventNames).every(Boolean),
@@ -122,11 +140,13 @@ export async function hostContractFinish({ page, turn, swiped }) {
         // … and renders after the reply is stored (turn card of E4)
         userRenderedAfterSent: ix('USER_MESSAGE_RENDERED') > ix('MESSAGE_SENT'),
         characterRenderedAfterReceived: rendered > received && received > sent,
-        generationEnded: ix('GENERATION_ENDED') > ix('GENERATION_STARTED'),
+        generationEnded: ended === 1 && at(life, 'GENERATION_ENDED') > at(life, 'GENERATION_STARTED'),
         swipeRegenerates: swipeLog.length > 0 && at(swipeLog, 'INTERCEPTOR') > 0 && at(swipeLog, 'MESSAGE_RECEIVED') > at(swipeLog, 'INTERCEPTOR'),
         interceptorCalled: r.intercepted > 0,
         displayTextRendered: r.displayRendered,
         backgroundLayer: r.bg,
     };
-    return { checks, sequences: { turn: seq(turnLog), swipe: seq(swipeLog) }, statics: r.statics };
+    const order = { endedBeforeReceived: at(life, 'GENERATION_ENDED') >= 0 && at(life, 'GENERATION_ENDED') < at(life, 'MESSAGE_RECEIVED'),
+        endedAfterRendered: at(life, 'GENERATION_ENDED') > at(life, 'CHARACTER_MESSAGE_RENDERED') };
+    return { checks, sequences: { turn: seq(turnLog), life: seq(life).filter((x) => !x.startsWith('STREAM_TOKEN')), swipe: seq(swipeLog) }, order, statics: r.statics, displayMisses: r.misses };
 }

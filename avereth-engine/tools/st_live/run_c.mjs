@@ -510,7 +510,7 @@ try {
     }
     // UI-0 (E0): the host contract, observed over the base turns (a narrated turn and a swipe), nothing changed
     const hostContract = process.env.AVERETH_SMOKE_HOST_CONTRACT === '1';
-    if (hostContract) await hostContractStart({ page });
+    if (hostContract) await hostContractStart({ page, stream: { on: true, off: false }[process.env.AVERETH_CONTRACT_STREAM] ?? null });
     for (const t of TURNS) {
         await send(t.player);
         const view = await driver.view();

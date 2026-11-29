@@ -6,7 +6,8 @@ import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
 import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive } from './combat.js';
 import { attackTargetHere, tacticalHere, sideOf, sceneHandle } from './v4/scene_handles.js';
-import { tradeObject } from './v4/trade.js';
+import { tradeObject, heldUnits } from './v4/trade.js';
+import { statusOf } from './knowledge.js';
 import { restoreOf, restoreEffect, useOf, profileOf, namedSource } from './v4/items.js';
 import { stoneActivation } from './v4/growth.js';
 import { returnStone } from './v4/living.js';
@@ -15,7 +16,9 @@ import { Dice } from './rng.js';
 import { applyEvent } from './state.js';
 import { isGroupCreature } from './delta.js';
 import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
-import { previewQuestAcceptance } from './v4/commands.js';
+import { previewQuestAcceptance, previewCommand } from './v4/commands.js';
+import { hallOf } from './v4/domain.js';
+import { contractReady } from './v4/guild.js';
 import { travelChoice, travelCommands, stealthOf } from './v4/travel_options.js';
 import { placeName } from './v4/domain.js';
 
@@ -102,7 +105,76 @@ export const SELECTION_TYPES = {
         bound(s) { return s.move === 'continue' ? [{ seq: 1, type: 'journey.continue' }] : [{ seq: 1, type: 'go', to: s.to }]; },
         ignored: ['within', 'manner', 'gateFirst'],
     },
+    // E6 (UI masterplan §6.6, action catalog §3.1): the Guild's board and contracts as typed turns. The same fields as the
+    // planner commands; lowered to them; the handler decides as for any planned command (a check here is only the
+    // early, readable refusal of what it would refuse)
+    'board.read': {
+        fields: ['rank'],
+        check(s, state, content) {
+            if (s.rank != null && !content.rules.guild.ranks.includes(s.rank)) return refusal('Unbekannter Rang');
+            const why = storyBlocked(state) || (!hallOf(state, state.scene.at) && 'Das Gildenbrett hängt in einer Gildenhalle.');
+            if (why) return refusal(why);
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'board.read', rank: s.rank ?? null }] }, preview: { label: 'Gildenbrett lesen' } };
+        },
+        bound(s) { return [{ seq: 1, type: 'board.read', rank: s.rank ?? null }]; },
+    },
+    'quest.turn_in': {
+        fields: ['quest'],
+        check(s, state, content) {
+            const q = state.quests?.[s.quest];
+            const why = storyBlocked(state) || ((!q || q.kind !== 'guild_contract' || q.status !== 'active') && 'Dieser Auftrag ist nicht (mehr) aktiv.')
+                || (!hallOf(state, state.scene.at) && 'Abgeben nur in einer Gildenhalle.');
+            if (why) return refusal(why);
+            const ready = contractReady(state, content, q, { c: true });
+            if (!ready.ok) return refusal(`Noch nicht abgabebereit: ${ready.reason || 'das Ergebnis steht noch aus'}.`);
+            // the desk itself on a private copy: what it pays and books (nothing changes)
+            const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id });
+            if (r.status !== 'resolved') return refusal(r.reason || 'Die Gilde nimmt den Auftrag so nicht an.');
+            const paid = r.events.filter((e) => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + (e.d.delta || 0), 0);
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: q.payout_cp, net: paid } };
+        },
+        bound(s) { return [{ seq: 1, type: 'quest.turn_in', quest: s.quest }]; },
+    },
+    'quest.abandon': {
+        fields: ['quest'],
+        confirm: true,
+        check(s, state, content) {
+            const q = state.quests?.[s.quest];
+            const why = storyBlocked(state) || ((!q || q.status !== 'active') && 'Dieser Auftrag ist nicht (mehr) aktiv.');
+            if (why) return refusal(why);
+            const desk = !!hallOf(state, state.scene.at);
+            const slip = Object.values(state.objects || {}).some((o) => (o.for_quests || []).includes(q.id) && o.holder?.entity === 'pc' && o.kind === 'document');
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.abandon', quest: q.id }] },
+                preview: { label: q.title, guild: q.kind === 'guild_contract', desk, slip } };
+        },
+        bound(s) { return [{ seq: 1, type: 'quest.abandon', quest: s.quest }]; },
+    },
+    // E7 (action catalog §3.2, F2): handing something over is a turn with its story (a person is involved), confirmed in
+    // the pane (D3: it is his at once). The handler books it as for a planned give: present recipient, no consent check
+    // of the NPC (existing behaviour, unchanged; masterplan §5.7 M9)
+    give: {
+        fields: ['object', 'qty', 'to'],
+        confirm: true,
+        check(s, state, content) {
+            const why = storyBlocked(state);
+            if (why) return refusal(why);
+            const o = tradeObject(state, content, s.object);
+            if (!o || o.holder?.entity !== 'pc' || !heldUnits(state, o.id)) return refusal('Er trägt das nicht bei sich.');
+            if (s.qty != null && (!Number.isInteger(s.qty) || s.qty < 1 || s.qty > heldUnits(state, o.id))) return refusal('Ungültige Menge');
+            const to = state.entities?.[s.to];
+            if (typeof s.to !== 'string' || s.to === 'pc' || to?.kind !== 'npc' || statusOf(state, s.to) === 'dead' || !(state.scene.present || []).includes(s.to))
+                return refusal('Diese Person ist nicht hier.');
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'give', object: o.id, to: s.to, ...(s.qty ? { qty: s.qty } : {}) }] },
+                preview: { label: `${o.name} an ${sceneHandle(state, content, s.to)}`, qty: s.qty ?? null } };
+        },
+        bound(s) { return [{ seq: 1, type: 'give', object: s.object, to: s.to, qty: s.qty ?? null }]; },
+    },
 };
+/** A story command of the table is refused in a fight or a beginning one (planner.js: story commands wait), at creation. */
+function storyBlocked(state) {
+    if (state.encounter || state.pending_combat?.length) return 'Nicht während eines Kampfes.';
+    return null;
+}
 export const hostGuided = kind => kind?.startsWith?.('trade.') || !!SELECTION_TYPES[kind]?.hostGuided;
 /** The command quote of a travel choice: plain words of the step (the German label is only the button's). */
 function travelQuote(state, o) {
@@ -328,7 +400,9 @@ export function reconcileHudPlan(input,commands,binding) {
         return refusal('Zusätzlichen Handel als eigene freie Eingabe klären.');
     if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
         // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
-        || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
+        || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'
+        // E6: the same contract or the board a second time
+        || ['quest.turn_in','quest.abandon','board.read'].includes(c.type)))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
     // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
     // so it checks the rule itself here
     if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)

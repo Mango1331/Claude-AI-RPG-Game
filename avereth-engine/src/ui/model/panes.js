@@ -2,33 +2,49 @@
 // the projected state: only what the HUD, #quests, #bag and #npc already show the player. The actions they offer are the
 // existing ones (a travel draft to a goal, "Benutzen" of an item the combat composer offers, #equip, the "Take…" draft
 // for the ground); the typed actions of E6–E8 come on top later. No DOM, no write, nothing hidden.
-import { contracts, placeName } from '../../v4/domain.js';
+import { contracts, placeName, hallOf, hallOfSettlement, settlementOf } from '../../v4/domain.js';
 import { questVisible } from '../../content.js';
 import { contractReady, readyText, goalText } from '../../v4/guild.js';
 import { sceneHandle, sideOf } from '../../v4/scene_handles.js';
 import { statusOf, truth } from '../../knowledge.js';
 import { groundAccess, featuresAt } from '../../v4/features.js';
-import { carriedObjects, heldUnits } from '../../v4/trade.js';
-import { useOf, profileOf, equipmentComparison } from '../../v4/items.js';
+import { carriedObjects, heldUnits, wareOnSale } from '../../v4/trade.js';
+import { useOf, profileOf, equipmentComparison, restoreOf } from '../../v4/items.js';
+import { validateActionSelection } from '../../action_input.js';
+import { returnStone } from '../../v4/living.js';
+import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
 
-/** Active contracts and quests: title, state, the goal and whether it is ready (the engine's own count). */
+/**
+ * Active contracts and quests: title, state, the goal and whether it is ready (the engine's own count). E6: what can be
+ * done with each (action catalog §3.1): turning in only at a Guild hall and only when the engine counts it ready (else
+ * the reason, and outside a hall the way to one), giving up (with the confirmation of the pane), and the board here.
+ */
 export function questsModel(s, content) {
     const out = [];
+    const here = hallOf(s, s.scene?.at);
     for (const q of Object.values(s.quests || {}).filter((x) => questVisible(s, x) && ['active', 'offered'].includes(x.status))) {
         const guild = q.kind === 'guild_contract';
-        const ready = guild && q.status === 'active' ? contractReady(s, content, q, { c: true }) : null;
+        const active = q.status === 'active';
+        const ready = guild && active ? contractReady(s, content, q, { c: true }) : null;
         const target = q.hunt?.at || q.clear?.dungeon || null;
+        const town = settlementOf(s, s.scene?.at);
+        const hall = guild && active && ready?.ok && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
         out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok,
-            readyText: guild && q.status === 'active' ? readyText(s, content, q, { c: true }) : null,
+            readyText: guild && active ? readyText(s, content, q, { c: true }) : null,
             goal: guild ? goalText(s, content, q, { danger: true }).replace(/^ — /, '') : (q.desired_end_state || ''),
             reward: Number.isInteger(q.payout_cp) ? q.payout_cp : null, target: target && s.places[target] ? target : null,
-            targetName: target && s.places[target] ? placeName(s, target) : null });
+            targetName: target && s.places[target] ? placeName(s, target) : null,
+            turnIn: guild && active ? (here ? (ready?.ok ? { ok: true } : { ok: false, reason: 'Noch nicht abgabebereit.' }) : { ok: false, reason: 'Abgeben nur in einer Gildenhalle.' }) : null,
+            hall: hall && s.places[hall] ? hall : null, hallName: hall && s.places[hall] ? placeName(s, hall) : null,
+            abandon: active ? { desk: !!here, guild } : null });
     }
     return out;
 }
+/** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */
+export const boardHere = (s) => !!hallOf(s, s?.scene?.at) && !s?.encounter && !s?.pending_combat?.length;
 
 /** People and creatures of the scene as the HUD shows them; the ground's free objects; the known features here. */
 export function presentModel(s, content) {
@@ -41,30 +57,50 @@ export function presentModel(s, content) {
             band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id),
             party: member && member.mode !== 'left' ? member.mode : null };
     });
+    // E7 (F2): a free object on the ground is taken at once (#take, the handler's own checks); a ware on sale is bought
+    const calm = !s.encounter && !s.pending_combat?.length;
     const ground = Object.values(s.objects || {}).filter((o) => groundAccess(s, o).ok)
-        .map((o) => ({ id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null }));
+        .map((o) => { const sale = !!wareOnSale(s, o); return { id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale }; });
     const features = featuresAt(s, s.scene?.at).filter((f) => !f.hidden).map((f) => ({ id: f.id, name: f.name, kind: f.kind, status: f.status }));
     return { people, ground, features };
 }
 
 const CATEGORY = [['equipment', 'Ausrüstung'], ['consumable', 'Verbrauchsgüter'], ['food', 'Nahrung'], ['tool', 'Werkzeug und Sonstiges']];
 
-/** What he carries, by kind, with the units he holds; what he wears; his coin. Actions: the existing ones only. */
+/**
+ * What he carries, by kind, with the units he holds; what he wears; his coin. E7 (action catalog §3.2, F2): per item the
+ * actions this state allows: "Benutzen" as a system action for an ordinary restorative or food outside a fight, as a
+ * turn of its own for what the existing check lets him use otherwise (a tool, a Return Stone, a valid Skill Stone);
+ * "Ausrüsten", "Fallen lassen" (asked again for a contract's piece), "Geben…" to a person here; for worn gear
+ * "Ablegen". In a fight only the fight controls act (F3): the pane is for reading then.
+ */
 export function inventoryModel(s, content, { usable = [] } = {}) {
     const sh = s.entities.pc.sheet;
-    const worn = Object.entries(sh.equipment || {}).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r) }));
+    const calm = !s.encounter && !s.pending_combat?.length;
+    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm }));
     const can = new Set(usable);
+    const people = calm ? (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
+        .map((id) => ({ id, label: sceneHandle(s, content, id) })) : [];
     const items = carriedObjects(s, content).map((o) => {
         const units = heldUnits(s, o.id);
         const use = useOf(content, o);
         const quest = !!o.for_quests?.length;
-        const p = profileOf(content, o);
-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: use === 'equipment' && !!p,
+        // own gear by its profile; the sheet's template gear (the starter staff he took off) by its item's slot, as the
+        // equip handler wears it
+        const tpl = o.template ? content.items.get(o.template) : null;
+        const p = profileOf(content, o) || (tpl?.slot && !['ammo', 'container'].includes(tpl.slot) ? tpl : null);
+        const plain = !!restoreOf(content, o) || use === 'food';
+        // a turn of its own: a tool, a Return Stone, a Skill Stone that can teach (the existing check decides); gear is
+        // worn (Ausrüsten) and loot parts are traded, both stay open to free text
+        const kind = use === 'tool' || (returnStone(s, content, o) && !returnStone(s, content, o).refuse) || (stoneActivation(s, content, o) && !stoneActivation(s, content, o).refuse);
+        const turn = calm && !plain && !!kind && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
+        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && use === 'equipment' && !!p,
+            useAs: calm ? (plain ? 'system' : turn ? 'turn' : null) : null, drop: calm, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
     }).filter((x) => x.units > 0);
     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
         .filter((g) => g.items.length);
-    return { worn, groups, coin_cp: sh.coin_cp, count: items.length };
+    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm };
 }
 
 const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };

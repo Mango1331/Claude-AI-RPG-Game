@@ -2,6 +2,10 @@ import { installPartyPanel } from './ui_party.js';
 import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_options.js';
 import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
+import { restPlaceLine } from './ui/model/rest.js';
+import { systemPreview } from './ui/model/system_actions.js';
+import { sceneHandle } from './v4/scene_handles.js';
+import { tradeObject } from './v4/trade.js';
 import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
 import {surrenderAssets,negotiators,describeTerms} from './v4/surrender.js';
 import {skillOf} from './content.js';
@@ -69,7 +73,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const tradeRevision = () => key() + '|' + stampNow();
     const rest = document.createElement('details');
     rest.id = 'avereth-rest'; rest.className = 'avereth-shop';
-    rest.innerHTML = '<summary>Rasten</summary><select aria-label="Rastdauer"><option value="30">30 Minuten</option><option value="60">1 Stunde</option><option value="120">2 Stunden</option><option value="">Eigene Dauer</option></select> <input aria-label="Rastdauer in Minuten" type="number" min="1" max="1440" value="30" hidden> <button type="button" aria-describedby="avereth-rest-reason">Rast beginnen</button> <span id="avereth-rest-reason" role="status"></span>';
+    // E6 (action catalog §3.3): "bis Tagesanbruch" and "bis zum Morgen" are #rest until dawn/morning: the planner command's
+    // own `until` (rules.time.until 06:00 and 08:00), the same minutes, PULSE and recovery as any rest
+    rest.innerHTML = '<summary>Rasten</summary><select aria-label="Rastdauer"><option value="30">30 Minuten</option><option value="60">1 Stunde</option><option value="120">2 Stunden</option><option value="until dawn">Bis Tagesanbruch (06:00)</option><option value="until morning">Bis zum Morgen (08:00)</option><option value="">Eigene Dauer</option></select> <input aria-label="Rastdauer in Minuten" type="number" min="1" max="1440" value="30" hidden> <button type="button" aria-describedby="avereth-rest-reason">Rast beginnen</button> <span id="avereth-rest-reason" role="status"></span><div id="avereth-rest-place" class="av-dim"></div>';
     box.append(rest);
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
         blocked:()=>blocked() || (generating?'Erzählung läuft.':null) ||
@@ -144,7 +150,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const duration = rest.querySelector('select'), minutes = rest.querySelector('input');
     const startRest = rest.querySelector('button');
     const restReason = rest.querySelector('#avereth-rest-reason');
-    const restMinutes = () => duration.value ? Number(duration.value) : minutes.valueAsNumber;
+    const restUntil = () => (/^until /.test(duration.value) ? duration.value : null);
+    const restMinutes = () => restUntil() ? null : duration.value ? Number(duration.value) : minutes.valueAsNumber;
     const canRestHere = s => !!s.entities.pc?.sheet && s.entities.pc.status !== 'dead'
         && s.mode !== 'creation' && !s.encounter && !s.pending_combat?.length;
     function updateRest() {
@@ -153,9 +160,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             || (selected && 'Vorbereitete Aktion zuerst senden oder entfernen: ' + selected.label)
             || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
-            || ((!Number.isInteger(n) || n < 1 || n > 1440) && 'Eine Rastdauer von 1 bis 1440 Minuten wählen.') || '';
+            || (!restUntil() && (!Number.isInteger(n) || n < 1 || n > 1440) && 'Eine Rastdauer von 1 bis 1440 Minuten wählen.') || '';
         startRest.disabled = !!reason;
         restReason.textContent = reason;
+        // the engine's own reading of the place (pulse.js pauseSafety): qualitative, never a chance
+        const s = state(), place = rest.querySelector('#avereth-rest-place');
+        if (place) place.textContent = s?.entities?.pc?.sheet ? restPlaceLine(s, content()) : '';
         return reason;
     }
     duration.onchange = () => { minutes.hidden = !!duration.value; updateRest(); };
@@ -166,7 +176,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     startRest.onclick = () => {
         if (!canRestHere(state()) || updateRest()) return;
         const field = textarea();
-        field.value = '#rest ' + restMinutes();
+        field.value = '#rest ' + (restUntil() || restMinutes());
         field.dispatchEvent(new Event('input', {bubbles:true}));
         document.getElementById('send_but')?.click();
     };
@@ -205,6 +215,35 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(busy){tell(busy);return false;}
         field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('send_but')?.click();return true;
     };
+    /**
+     * E6 (UI masterplan §5.3, D3, F5): a typed turn of the table chosen in a pane: checked now and again on sending,
+     * "Text ist nur Rollenspiel" by default; `immediate` sends it at once when the input is empty (as "Annehmen"),
+     * otherwise it waits as a draft for his text.
+     */
+    function proposeTyped(selection,label,{immediate=false}={}){
+        const field=textarea(),d=draft();
+        const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
+            || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
+            || (d && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || null;
+        if(why){tell(why);return false;}
+        const sel={id:uid(),...selection},check=validateActionSelection(sel,state(),content());
+        if(!check.ok){tell(check.reason);return false;}
+        drafts.set(key(),{selection:sel,label,mode:'hud_roleplay',base_revision:stampNow()});
+        refresh();
+        if(immediate && !field.value.trim())document.getElementById('send_but')?.click();
+        return true;
+    }
+    const questTitle=id=>state()?.quests?.[id]?.title || id;
+    /**
+     * E7 (F2, GPR5): a system action of the inventory or the ground: the handler on a copy first (its refusal in plain
+     * German, no turn spent), then the #command through the one send path (no narration, no planner, no world reading).
+     */
+    function systemAction(text,command){
+        const s=state(),check=systemPreview(s,content(),command);
+        if(!check.ok){tell(check.reason);return false;}
+        return sendSystem(text);
+    }
+    const itemName=id=>tradeObject(state(),content(),id)?.name || id;
     const hub=installHub(box,{state,content,generating:()=>generating,tell,
         panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
         counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s)}),
@@ -214,6 +253,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
             equip:id=>sendSystem('#equip '+id),
+            board:()=>proposeTyped({kind:'board.read'},'Gildenbrett lesen',{immediate:true}),
+            turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Abgeben: ${questTitle(id)}`,{immediate:true}),
+            abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Aufgeben: ${questTitle(id)}`,{immediate:true}),
+            useNow:id=>systemAction('#use '+id,{type:'use',object:id,qty:1}),
+            useTurn:id=>proposeTyped({kind:'use',object:id},`Benutzen: ${itemName(id)}`),
+            unequip:slot=>{const r=state()?.entities?.pc?.sheet?.equipment?.[slot];const ref=typeof r==='string'?r:r?.object || r?.id;
+                if(!ref){tell('Das ist nicht ausgerüstet.');return;}systemAction('#unequip '+slot,{type:'unequip',object:'item.'+ref});},
+            take:id=>systemAction('#take '+id,{type:'take',object:id}),
+            drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
+            give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
         }});
     function updateStatus(){
         partyPanel.update();

@@ -312,6 +312,12 @@
 #avereth-action-composer.av-ui button:focus-visible, .av-ui :is(input, select, summary, button):focus-visible { outline: none; box-shadow: var(--av-focus); }
 #avereth-action-composer.av-ui button:disabled, .av-ui button.av-option:disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
 #avereth-action-composer.av-ui #avereth-action-send { background: linear-gradient(180deg, #8a6a33, #5d4521); border-color: var(--av-gold); font-weight: 700; letter-spacing: .02em; }
+/* E6: the main action of a card (send at once), a step that loses something (second step of a confirmation), small ones */
+#avereth-action-composer.av-ui button.av-btn-primary { background: linear-gradient(180deg, #8a6a33, #5d4521); border-color: var(--av-gold); font-weight: 600; }
+#avereth-action-composer.av-ui button.av-btn-danger { background: linear-gradient(180deg, rgba(120,40,32,.85), rgba(70,24,20,.9)); border-color: var(--av-bad, #b4533f); font-weight: 600; }
+#avereth-action-composer.av-ui button.av-btn-small { padding: .16em .5em; font-size: .92em; }
+#avereth-action-composer.av-ui .av-row { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; margin: .15em 0 .35em; }
+#avereth-action-composer.av-ui .av-card .av-why { display: block; margin-top: .2em; }
 #avereth-action-composer.av-ui :is(select, input[type="number"], input[type="search"], input[type="text"]) {
   background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .18em .4em; color-scheme: dark;
 }

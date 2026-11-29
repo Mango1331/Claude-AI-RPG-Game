@@ -13,6 +13,7 @@ import { carriedObjects, heldUnits } from '../../v4/trade.js';
 import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
 import { NOT_ARRIVED_RULES } from '../../display.js';
+import { VERB, refusalText } from './system_actions.js';
 
 const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
@@ -110,6 +111,9 @@ export function turnChanges(before, after, player, answer, content) {
         add('note', 'warn', `${STEP[r?.type] || `Schritt ${e.d.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
     }
     for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) add('note', 'warn', `${STEP[r.type] || 'Nicht ausgeführt'}: ${r.quote ? `„${String(r.quote).slice(0, 60)}“` : r.type} – ${HALT[r.reason]}`);
+    // E7 (GPR5): a system action that was refused says so in plain words (there is no story to tell it)
+    const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
+    if (native) for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && !HALT[x.reason])) add('note', 'warn', `${VERB[r.type] || 'Nicht ausgeführt'}: ${refusalText(r)}`);
     // the world reading of the answer
     const world = answer?.extraction?.status === 'pending' ? 'pending' : answer?.extraction?.status === 'failed' ? 'failed' : null;
     if (world === 'pending') add('note', 'warn', 'Weltabgleich läuft');

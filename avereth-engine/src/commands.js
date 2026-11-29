@@ -32,7 +32,9 @@ const HELP = [
     ['#bag', 'inventory and coin (alias #inventory)'], ['#item <name>', 'Item definition'], ['#quests', 'known Quests'],
     ['#quest <name>', 'Quest details'], ['#effects', 'active effects'], ['#effect <name>', 'effect details'],
     ['#combat', 'encounter audit (read-only)'], ['#system <question>', 'mechanics question answered by the System'],
-    ['#equip <item>', 'equip an item from the bag'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h'],
+    ['#equip <item>', 'equip an item from the bag'], ['#unequip <slot or item>', 'take off worn gear (into the bag)'],
+    ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
+    ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
     ['#assign <STAT> <n>', 'spend free Stat Points (state-changing)'], ['#pay <card id>', 'pay exactly that payment card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
     ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn'], ['#help', 'this list'],
 ];
@@ -504,6 +506,10 @@ export function runCommands(state, content, text) {
                 panels.push(`[SYSTEM // PAY]\n${r.line}`);
                 break;
             }
+            // E7 (F2): the administration commands act in the story only (src/v4/native_actions.js); in a fight or at the
+            // character's creation they wait, said plainly instead of "unknown"
+            case 'equip': case 'unequip': case 'take': case 'drop': case 'use': case 'rest':
+                panels.push(`[SYSTEM // ${name.toUpperCase()}]\n${s.mode === 'creation' ? 'Finish creating the character first.' : 'Finish the current encounter before using this command.'} Nothing was changed.`); break;
             default: panels.push(`[SYSTEM]\nUnknown command #${name}. Use #help.`);
         }
     }

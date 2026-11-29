@@ -38,6 +38,8 @@ const MODES = {
     bg272: { AVERETH_SMOKE_BG272: '1' },
     // the board, combat and ground cards of .161 alone (also part of standard and failsoft)
     ui161: { AVERETH_SMOKE_UI161: '1' },
+    // E6/E7 (M3, .273): contracts, board, rest, inventory, ground (tools/st_live/ops273_smoke.mjs)
+    ops273: { AVERETH_SMOKE_OPS273: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

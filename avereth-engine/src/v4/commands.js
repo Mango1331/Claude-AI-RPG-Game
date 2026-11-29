@@ -1868,6 +1868,17 @@ export function previewQuestAcceptance(state, content, quest) {
     return HANDLERS['quest.accept'](s,content,{seq:1,type:'quest.accept',quest},ctx,e=>applyEvent(s,e),{c:true});
 }
 
+/**
+ * UI masterplan §5.3 (E6): the handler of one command on a private copy, as previewQuestAcceptance does: its result and
+ * the events it would book, for a preview in the UI. Nothing of the state, the dice or the record changes.
+ */
+export function previewCommand(state, content, command) {
+    const s = structuredClone(state), ctx = newTurnContext(content), events = [];
+    ctx.env = { commands: [], text: '' };
+    const r = HANDLERS[command.type](s, content, { seq: 1, ...command }, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
+    return { ...r, events };
+}
+
 /** The command types the engine resolves (the vocabulary's commands must all be here: tests/unit/v4_turn.test.js). */
 export const COMMAND_TYPES = Object.keys(HANDLERS);
 

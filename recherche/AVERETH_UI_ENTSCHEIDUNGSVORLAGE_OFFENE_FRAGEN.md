@@ -1,5 +1,7 @@
 # UI-Masterplan – gesammelte Entscheidungsvorlage für Nutzer und GPT (29.11.2026)
 
+> **Entschieden am 29.11.2026.** Der Nutzer hat F1–F12 mit dem Implementierungsauftrag E0–E10 entschieden, überwiegend nach den Empfehlungen unten. Verbindlicher Wortlaut einschließlich der Präzisierungen zu F2, F4, F6 und F7 und der GPT-Präzisierungen GPR1–GPR5: [Masterplan §3a](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md#3a-implementierungsauftrag-vom-29112026-f1f12-und-gpt-präzisierungen-gpr1gpr5). Diese Vorlage bleibt als Beleg der Optionen unverändert.
+
 Gehört zum [UI-Masterplan](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md). D1–D11 sind beschlossen und stehen hier nicht mehr zur Wahl. Aufgeführt sind nur Fragen, deren Antwort Spielgefühl, Mechanik oder den Zuschnitt einer Etappe ändert. Technische Einzelheiten innerhalb der beschlossenen Grenzen sind im Masterplan festgelegt.
 
 **Für die Etappe 1 (UI-1 mit R1/R3) ist nur F1 von Belang, und F1 blockiert sie nicht:** Die Empfehlung ist der unveränderte Bestand. Alle anderen Fragen betreffen spätere Etappen.

@@ -12,6 +12,7 @@ Zentrale Arbeitsgrundlage für alle folgenden UI-Implementierungsaufträge. Erg�
 - **Produktbasis:** `4.3.0-c.6.6.270`, Branch `experiment/211-openrouter-helper-single-runner`, Commit `5ae062b93819102ac056a87f4a4e15c6f1f6749c`. Der Remote-HEAD wurde vor Arbeitsbeginn geprüft und stimmt. Alle Zeilenangaben beziehen sich auf diesen Commit. Dateinamen ohne Pfad liegen unter `avereth-engine/src/` oder `src/v4/`; `commands.js` meint `src/v4/commands.js`.
 - **Belege:** Codeanalyse auf einer losgelösten lokalen Kopie von .270 und des UI-01-Prototyps, Offline-Gegenproben und Messungen (§12). Aussagen sind als **nachgewiesen** (am Code, an Originaldaten oder durch einen Lauf belegt) oder **erwartet** gekennzeichnet, wo es darauf ankommt.
 - **Freigaben:** Jede Etappe braucht einen eigenen ausdrücklichen Implementierungsauftrag. Vorher folgen der unabhängige GPT-Gegenreview dieses Plans und die Nutzerentscheidung über F1–F12.
+- **Stand 29.11.2026 (Nachtrag):** Der GPT-Gegenreview liegt vor, F1–F12 sind entschieden, und der Nutzer hat die vollständige etappenweise Implementierung **E0–E10** (Meilensteine M1–M5) in einem Auftrag freigegeben. Beschlüsse, Präzisierungen GPR1–GPR5 und Abgrenzung: **§3a**. Die Freigabezeile oben ist damit für E0–E10 erfüllt; E11 bleibt unbeauftragt.
 
 ## 2. Kurzfassung
 
@@ -54,6 +55,39 @@ Zwischen Nutzer, GPT und Claude abgestimmt; nicht erneut zur Diskussion gestellt
 | D9 | Nach erfolgreichem Ausweichen vor einer Falle geht die autorisierte Reise weiter, sofern keine neue Spielerentscheidung nötig ist; weitere Gefahren bleiben wirksam | **beschlossene spätere Kanonänderung.** Im Kanon als [GEPLANT] vermerkt; der geltende Kanon wird erst mit dem freigegebenen Produktpaket angepasst. Fachplan §4.4 |
 | D10 | Kombinierte Dungeon-Rückreisen schon mit UI-1; die bestehende Wegprüfung bleibt maßgeblich; die UI verrät keine verborgenen Gefahren | Fachplan §3.2 |
 | D11 | Ein Stealth-Schalter: lokal und im Dungeon „Leise gehen“ (`scope: action`), über Land „Leise ankommen“ (`scope: destination`) | Fachplan §3.4 |
+
+## 3a. Implementierungsauftrag vom 29.11.2026: F1–F12 und GPT-Präzisierungen GPR1–GPR5
+
+**Auftrag:** vollständige etappenweise Umsetzung E0–E10 mit den Meilensteinen M1–M5 (vorgesehene Builds .271–.275) auf `experiment/211-openrouter-helper-single-runner`. Nach bestandener technischer Abnahme einer Etappe geht die Arbeit ohne erneute Freigabe zur nächsten. Nicht enthalten: E11, natürliche kostenpflichtige Modellserien, Produktmerge, Installation im persönlichen Profil. Der abschließende unabhängige GPT-Gegenreview und die persönliche Spielfreigabe bleiben eigene Schritte. D1–D11 (§3), F1–F12 und GPR1–GPR5 sind verbindlich und werden nicht erneut zur Abstimmung gestellt.
+
+**Entscheidungen F1–F12** (Optionen in der [Entscheidungsvorlage](AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md)):
+
+| # | Entscheidung |
+|---|---|
+| F1 | PULSE auf dem kombinierten Dungeon-Rückweg: bestehende Regel (`dungeon_leg`) bleibt; im persönlichen Spieltest beobachten. Keine Änderung der PULSE-Balance. |
+| F2 | Sichere reine Verwaltungsaktionen laufen ohne Narration, Planner und Extraktion: Ausrüsten, Ausrüstung ablegen, freie Bodenobjekte aufnehmen, Gegenstände fallen lassen, gewöhnliche Heilmittel und Nahrung außerhalb des Kampfes, Attributpunkte. **Nicht** pauschal als Systemaktion: Übergaben mit NPC-Beteiligung, Handel, Skill Stones, Return Stones, Lernen, Training, Hindernisse und andere Handlungen mit relevanter Weltreaktion. Rast behält ihre PULSE- und Zeitregeln. Der Freitextweg bleibt für sämtliche Handlungen. |
+| F3 | Die Kampfbedienung bleibt in der letzten aktiven Kampfnachricht; der Aktionsbereich erhält im Kampf keine zweite Kampfsteuerung. |
+| F4 | Charakter-, Welt- und Party-HUDs bleiben vorerst erhalten und standardmäßig eingeklappt; ältere werden dezenter und mit Zeitstand gezeigt. Keine vorzeitige Entfernung; über eine Ausblendoption wird nach persönlicher Spielerfahrung entschieden. |
+| F5 | Neue typisierte erzählerische Aktionen nutzen standardmäßig `hud_roleplay` ohne Planner; der gemischte Modus bleibt wählbar. Kampf- und Handelseinstellungen bleiben unverändert. |
+| F6 | Zugkarte: Klartext und wichtige tatsächliche Zahlen direkt sichtbar (insbesondere Schaden, Erholung, Zeit, XP, Münzen); Würfe, Chancen abgeschlossener Proben und technische Details aufklappbar. |
+| F7 | Hintergründe nach vollständigem Vorschlag: manueller Vorrang, Tageszeitvarianten (Tag, Abend, Nacht), Ortsfunktionen aus der vorhandenen Gewerbezuordnung (Option b), kampagnenspezifische Zuordnung generierter Orts-IDs. |
+| F8 | Dungeonkarte schematisch, ausschließlich bekannte Abschnitte, Räume und Verbindungen mit spielerbekannten Anmerkungen; keine verborgenen Gefahren, keine erfundene Geometrie. |
+| F9 | NPC-Karten nur mit Spielerwissen wie HUD und `#npc`; NPC-Autonomie bleibt vollständig. |
+| F10 | Charaktererstellung später und optional; E11 ist nicht Teil dieses Auftrags. |
+| F11 | Zielgeräte: Desktop und schmale Fenster ab 760 px; kleinere Fenster möglichst funktionsfähig, keine eigene Smartphone-Optimierung. |
+| F12 | E0 vollständig gegen ST 1.19.1 abnehmen, danach 1.19.1 als technische Testbasis. Das persönliche ST-Profil wird nicht verändert. |
+
+**Präzisierungen aus dem unabhängigen GPT-Gegenreview (Bestandteil des Auftrags):**
+
+| # | Präzisierung | Wirkt auf |
+|---|---|---|
+| GPR1 | **Fallen entlang tatsächlich durchlaufener Wege.** Jede Falle ist eindeutig ihrem Raum oder Übergang zugeordnet; mehrere Fallen im selben Raum und Fallen an Übergängen werden in Wegreihenfolge geprüft. Dieselbe Falle wird bei mehreren GO-Etappen eines Zuges nicht doppelt geprüft. Fallen hinter einem tatsächlichen Halt werden weder gewürfelt noch gebucht. Fallenfolgen werden nur bei bestätigtem Durchgang gebucht; die bloße Autorisierung eines Ziels beweist keine Passage, und keine unbestätigte Zwischenbewegung wird erfunden. | E1 (Fachplan §4.4) |
+| GPR2 | **Mechanischer Halt.** Ein feststehender Halt begrenzt nicht nur die Narrator-Anweisungen, sondern auch spätere Befehle und Buchungen desselben Zuges: Zahlungen, Besitzübertragungen, Questabgaben und weitere Reiseetappen. Vorbild ist das Verhalten bei unterbrochener Rast. Keine vor der Narration gebuchte Folgehandlung hinter einem feststehenden Halt. | E1 |
+| GPR3 | **Zielmenge und Darstellung.** Die vier Ziele des kombinierten Rückwegs sind eine Darstellungsgrenze, keine mechanische. Weitere zulässige Ziele aus den beschlossenen Quellen sind unter „Mehr“ erreichbar, und `#go` lehnt kein zulässiges Ziel ab, nur weil es nicht sichtbar ist. Verborgene Fallen und Gefahren beeinflussen weder Zielmenge noch Reihenfolge, Beschriftung oder Sperrzustand. | E1 (Fachplan §3.2) |
+| GPR4 | **Revisionssichere Projektion.** Gültigkeit nicht allein nach Chatlänge und letzter Nachricht: tatsächliche Record- und Revisionsänderungen invalidieren, auch mitten in einem langen Chat. Fortsetzbarer Fold nur auf nachweislich gültigen Präfixen; fehlerhafte Präfixe werden nicht fortgesetzt; bei Unsicherheit wird vollständig neu gefaltet. Der autoritative Spielzug bleibt unabhängig vom UI-Cache. | E2 (§5.4) |
+| GPR5 | **Systemaktionen und Nebenwirkungen.** Gleiche unmittelbare Handlerbuchung ist nicht automatisch ein gleicher Spielzug. Je neuer Systemaktion geprüft: Ressourcen und Inventar, Zeit und PULSE, Auftrags- und Lernfortschritt, NPC-Autonomie, nachgelagerte Welt- und Wachstumsverarbeitung, Speichern, Reload und Revision. Nur Handlungen, deren vollständige Wirkung ohne Modellverarbeitung fachlich korrekt ist, werden schnelle Systemaktionen. Erfolgreiche, abgelehnte und teilweise ausgeführte Systemaktionen sind in der UI unmittelbar verständlich. | E6–E8 |
+
+**Kanon:** Angepasst wird nur, was als beschlossene fachliche Änderung tatsächlich umgesetzt ist, insbesondere D9 (mit E1) und F2 (mit E7/E8). Abnahmeberichte der Meilensteine liegen unter `recherche/abnahme_271/` bis `recherche/abnahme_275/`.
 
 ## 4. Leitregeln und Zuständigkeiten
 

@@ -30,6 +30,8 @@ const MODES = {
     party217: {AVERETH_SMOKE_PARTY217:'1'},
     // UI-0 (E0): the host contract over the base turns (tools/st_live/host_contract_smoke.mjs)
     host_contract: { AVERETH_SMOKE_HOST_CONTRACT: '1' },
+    // UI-1 (E1, .271): "Wege & Ziele", typed travel, D9, #go, R1 (tools/st_live/travel271_smoke.mjs)
+    travel271: { AVERETH_SMOKE_TRAVEL271: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

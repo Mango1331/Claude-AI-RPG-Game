@@ -1,5 +1,6 @@
 import { partySmoke, partyResponse } from './party217_smoke.mjs';
 import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
+import { travelSmoke, travelResponse } from './travel271_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -205,7 +206,7 @@ const mock = http.createServer(async (req, res) => {
         narrated.set(t?.key, n);
         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
     }
-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? text;
+    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? text;
     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
@@ -592,6 +593,13 @@ try {
         partyChecks=await partySmoke({page,send,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
         stealthProbeMode=false;
     }
+    // UI-1 (E1, .271): "Wege & Ziele", the typed travel draft, D9, #go and R1 in the host (tools/st_live/travel271_smoke.mjs)
+    let travelChecks;
+    if (process.env.AVERETH_SMOKE_TRAVEL271==='1') {
+        stealthProbeMode=true;
+        travelChecks=await travelSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+        stealthProbeMode=false;
+    }
     let streamingChecks;
     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
         stealthProbeMode = true;
@@ -606,7 +614,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -638,6 +646,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
             S('alias').look.next.extraction.llm.map(c => c.purpose).join() === 'extract,extract_repair',
     } : {}),
     ...Object.fromEntries(Object.entries(result.hostContractChecks || {}).map(([k,v]) => [`hostContract_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.travelChecks || {}).map(([k,v]) => [`travel271_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

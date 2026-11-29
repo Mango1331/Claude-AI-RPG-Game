@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { openPane } from './hub_helpers.mjs';
 
 let replies = null;
 export const travelResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
@@ -17,6 +18,12 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
     const checks = {};
     const shots = [];
     async function seed(chat) {
+        // the swipe of the base turns may still be saving: replace the chat only once SillyTavern has settled
+        await page.evaluate(async () => {
+            const host = await import('/script.js');
+            for (let quiet = 0, i = 0; quiet < 6 && i < 400; i++) { await new Promise((r) => setTimeout(r, 50)); quiet = host.isChatSaving ? 0 : quiet + 1; }
+        });
+        await idle();
         await page.evaluate(async (chat) => {
             const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat);
             delete c.chatMetadata.pending_action_input; await c.saveChat(); await c.reloadCurrentChat();
@@ -46,7 +53,7 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
         await page.setViewportSize({ width: 1180, height: 900 });
         // 1. the panel: inside the Dungeon only its ways and the combined way out (D10), no far place (case 22)
         const panel = await quiet('openReadNoCall', async () => {
-            await page.locator('#avereth-travel > summary').click();
+            await openPane(page, 'travel');
             await page.waitForSelector('#avereth-travel[open] [data-avereth-travel]');
             return page.evaluate(() => ({
                 summary: document.querySelector('#avereth-travel > summary')?.textContent || '',
@@ -132,7 +139,7 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
         const gate = await snap();
         checks.hashGoGate = gate.at === 'loc.old_crown_catacombs' && !calls.slice(goFrom).some((c) => c.purpose === 'plan');
         // 8. at the gate: "Eintreten" is its own card with the gate's terms (case 10)
-        await page.locator('#avereth-travel > summary').click().catch(() => {});
+        await openPane(page, 'travel').catch(() => {});
         await page.waitForTimeout(200);
         const atGate = await page.evaluate(() => [...document.querySelectorAll('#avereth-travel [data-avereth-travel]')].map((b) => b.innerText));
         checks.enterCard = atGate.some((t) => /^Eintreten: Old Crown Catacombs/.test(t));

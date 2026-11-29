@@ -1,6 +1,8 @@
 import { partySmoke, partyResponse } from './party217_smoke.mjs';
 import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
 import { travelSmoke, travelResponse } from './travel271_smoke.mjs';
+import { hubSmoke } from './hub272_smoke.mjs';
+import { bgSmoke } from './bg272_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -44,7 +46,7 @@ import { screenText } from './live/players.mjs';
 import { financeTurns, financeSmoke } from './finance_smoke.mjs';
 import { stealthTurns, stealthSmoke } from './stealth_smoke.mjs';
 import { uiTurns, uiSmoke } from './ui_smoke.mjs';
-import { assertSandbox, outputDir } from './sandbox.mjs';
+import { assertSandbox, outputDir, PORTS } from './sandbox.mjs';
 
 const require = createRequire(import.meta.url);
 let chromium;
@@ -235,10 +237,10 @@ const mock = http.createServer(async (req, res) => {
     }
     } finally {activeUnits-=4;}
 });
-await new Promise((r) => mock.listen(5001, '127.0.0.1', r));
+await new Promise((r) => mock.listen(PORTS.mock, '127.0.0.1', r));
 
 // ------------------------------------------------------------------------------------------------ SillyTavern
-const st = spawn(process.execPath, ['server.js', '--port', '8123', '--browserLaunchEnabled', 'false'], { cwd: ST, stdio: ['ignore', 'pipe', 'pipe'] });
+const st = spawn(process.execPath, ['server.js', '--port', String(PORTS.st), '--browserLaunchEnabled', 'false'], { cwd: ST, stdio: ['ignore', 'pipe', 'pipe'] });
 let stOut = '';
 st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
@@ -261,7 +263,7 @@ page.on('response', async (r) => {
 });
 let result = null;
 try {
-    await page.goto('http://127.0.0.1:8123/', { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://127.0.0.1:${PORTS.st}/`, { waitUntil: 'domcontentloaded' });
     await page.waitForSelector('dialog[open]', { timeout: 15000 }).catch(() => {});
     await page.evaluate(() => {
         const d = document.querySelector('dialog[open]');
@@ -275,13 +277,13 @@ try {
     await page.evaluate(() => document.querySelectorAll('dialog[open] .popup-button-ok, dialog[open] .popup-button-cancel').forEach((b) => b.click()));
     // Let ST's automatic connection check settle before reconfiguring this persisted test profile.
     await page.waitForLoadState('networkidle');
-    await page.evaluate(() => {
+    await page.evaluate((mockUrl) => {
         if ($('#main_api').val() !== 'openai') $('#main_api').val('openai').trigger('change');
         if ($('#chat_completion_source').val() !== 'custom') $('#chat_completion_source').val('custom').trigger('change');
-        if ($('#custom_api_url_text').val() !== 'http://127.0.0.1:5001/v1') $('#custom_api_url_text').val('http://127.0.0.1:5001/v1').trigger('input');
+        if ($('#custom_api_url_text').val() !== mockUrl) $('#custom_api_url_text').val(mockUrl).trigger('input');
         if ($('#custom_model_id').val() !== 'mock-narrator') $('#custom_model_id').val('mock-narrator').trigger('input');
         SillyTavern.getContext().saveSettingsDebounced();
-    });
+    }, `http://127.0.0.1:${PORTS.mock}/v1`);
     await page.waitForLoadState('networkidle');
     await page.evaluate(() => { if (SillyTavern.getContext().onlineStatus === 'no_connection') $('#api_button_openai').trigger('click'); });
     await page.waitForFunction(() => SillyTavern.getContext().onlineStatus && SillyTavern.getContext().onlineStatus !== 'no_connection', null, { timeout: 30000 });
@@ -600,6 +602,20 @@ try {
         travelChecks=await travelSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
         stealthProbeMode=false;
     }
+    // E3/M2 (.272): the central action area (tools/st_live/hub272_smoke.mjs)
+    let hubChecks;
+    if (process.env.AVERETH_SMOKE_HUB272==='1') {
+        stealthProbeMode=true;
+        hubChecks=await hubSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+        stealthProbeMode=false;
+    }
+    // E5/M2 (.272): the scene background with artificial test images (tools/st_live/bg272_smoke.mjs)
+    let bgChecks;
+    if (process.env.AVERETH_SMOKE_BG272==='1') {
+        stealthProbeMode=true;
+        bgChecks=await bgSmoke({page,idle,calls,out:HERE,user:USER,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+        stealthProbeMode=false;
+    }
     let streamingChecks;
     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
         stealthProbeMode = true;
@@ -614,7 +630,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -647,6 +663,8 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     } : {}),
     ...Object.fromEntries(Object.entries(result.hostContractChecks || {}).map(([k,v]) => [`hostContract_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.travelChecks || {}).map(([k,v]) => [`travel271_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.hubChecks || {}).map(([k,v]) => [`hub272_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.bgChecks || {}).map(([k,v]) => [`bg272_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

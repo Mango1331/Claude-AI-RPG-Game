@@ -25,7 +25,7 @@ export const { version: ST_VERSION, commit: ST_COMMIT } = stPin();
 export const ST_REPO = 'https://github.com/SillyTavern/SillyTavern.git';
 export const ST_NODE_MAJOR = 20;
 /** The ports run_c.mjs uses: SillyTavern and the mock provider in front of it. */
-export const PORTS = { st: 8123, mock: 5001 };
+export const PORTS = { st: Number(process.env.AVERETH_ST_PORT) || 8123, mock: Number(process.env.AVERETH_MOCK_PORT) || 5001 }; // other ports only for a second sandbox beside a running one
 /** Playwright installed into the sandbox when none is found (an old, fixed version). */
 export const PLAYWRIGHT_VERSION = '1.49.1';
 export const MARKER = '.avereth-st-sandbox.json';
@@ -93,7 +93,7 @@ export function assertSandbox(stDir) {
 }
 
 // what the setup and the smokes write: none of it may lead out of the sandbox (a symlink to another directory)
-const WRITTEN = ['', ST_SUBDIR, `${ST_SUBDIR}/data`, `${ST_SUBDIR}/data/default-user`, ...['characters', 'chats', 'worlds', 'OpenAI Settings', 'extensions', 'settings.json', 'secrets.json'].map((x) => `${ST_SUBDIR}/data/default-user/${x}`), `${ST_SUBDIR}/node_modules`, 'tools', 'out'];
+const WRITTEN = ['', ST_SUBDIR, `${ST_SUBDIR}/data`, `${ST_SUBDIR}/data/default-user`, ...['characters', 'chats', 'worlds', 'OpenAI Settings', 'extensions', 'settings.json', 'secrets.json', 'backgrounds'].map((x) => `${ST_SUBDIR}/data/default-user/${x}`), `${ST_SUBDIR}/node_modules`, 'tools', 'out'];
 const inside = (root, p) => p === root || p.startsWith(root + path.sep);
 /**
  * GPT review 14.11.2026 S2: every path the setup or a smoke writes in the sandbox, as far as it exists, resolves inside

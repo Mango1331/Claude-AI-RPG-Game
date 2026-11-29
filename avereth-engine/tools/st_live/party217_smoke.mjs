@@ -1,4 +1,5 @@
 import {estimateTokens} from '../../src/util.js';
+import {openPane,closePane} from './hub_helpers.mjs';
 import fs from 'node:fs';
 import {gunzipSync} from 'node:zlib';
 import path from 'node:path';
@@ -23,25 +24,25 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
     const command=(commands,narrator,deltas=[])=>{replies={plan:JSON.stringify({commands}),narrator,extract:JSON.stringify({scene:'here',expected:{},deltas})};};
     async function panel(kind) {
         const before=await snap(),count=calls.length;
-        if(kind==='hud') await page.locator('.avereth-action-composer [data-avereth-party]').click();
+        if(kind==='hud') await openPane(page,'party'); // E3: the Party tab (its pane's summary is no control any more)
         else {await page.fill('#send_textarea','#party');if(kind==='enter') await page.press('#send_textarea','Enter');else await page.click('#send_but');}
         await page.waitForSelector('#avereth-party-panel[open]');
         if (kind === 'hud') {
             const layout = await page.evaluate(()=>{
-                const button=document.querySelector('.avereth-action-composer [data-avereth-party]');
+                const button=document.querySelector('#avereth-tab-party') || document.querySelector('.avereth-action-composer [data-avereth-party]');
                 const close=document.querySelector('#avereth-party-panel > summary');
                 const status=document.querySelector('#avereth-action-status');
                 const home=document.querySelector('#avereth-action-home');
                 const peer=document.querySelector('#avereth-rest > summary');
                 return {theme:getComputedStyle(close).backgroundColor===getComputedStyle(peer).backgroundColor,statusFirst:!!(status.compareDocumentPosition(home)&Node.DOCUMENT_POSITION_FOLLOWING),
-                    single:[...document.querySelectorAll('[data-avereth-party]')].filter(el=>el.checkVisibility()).length===1,
+                    single:[...document.querySelectorAll('#avereth-tab-party, [data-avereth-party]')].filter(el=>el.checkVisibility()).length===1,
                     route:document.querySelector('#avereth-rest').classList.contains('avereth-shop') &&
                         [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent.startsWith('Wege & Ziele'))}; // UI-1: "Bekannte Wege" became "Wege & Ziele"
             });
             Object.assign(checks,layout);
         }
         const text=await page.locator('#avereth-party-panel').innerText();
-        await page.locator('#avereth-party-panel > summary').click();
+        await closePane(page,'party');
         const after=await snap();
         return /Ossen/.test(text) && before.length===after.length && JSON.stringify(before.state)===JSON.stringify(after.state) && calls.length===count;
     }
@@ -174,7 +175,7 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
         await seed(messages.slice(0,15));
         replies={party_decision:req=>{const {invitation,who}=JSON.parse(req.messages.at(-1).content);return JSON.stringify({invitation,who,decision:'accept'});}};
         const panel18=page.locator('#avereth-party-panel');
-        await panel18.locator('summary').first().click();
+        await openPane(page,'party');
         const ids=['npc.sera','npc.npcwiry_adventurer'];
         for(const id of ids) await panel18.locator('input[value="'+id+'"]').check();
         b=calls.length;
@@ -182,7 +183,7 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
         checks.multiInvite=calls.slice(b).map(c=>c.purpose).join('/')==='party_decision/party_decision';
         const memberState=(await snap()).state.party;
         checks.multiInvite=!!checks.multiInvite && ids.every(id=>memberState.members[id]?.mode==='follow');
-        await panel18.locator('summary').first().click();
+        await openPane(page,'party');
         const sera=panel18.locator('details').filter({has:page.locator('select[aria-label="Taktik für Sera"]')}).first();
         await sera.locator(':scope > summary').click();
         await sera.getByText('Taktik anfragen',{exact:true}).click();
@@ -218,7 +219,7 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
         await page.evaluate(async()=>{const c=SillyTavern.getContext();await c.saveChat();await c.reloadCurrentChat();});onReload();await idle();
         checks.continueReload=JSON.stringify((await snap()).state)===JSON.stringify(continued.state) && calls.slice(b).length===1;
         checks.visibleFoes=await page.locator('[data-avereth-aim^="mon."]').count()===4;
-        await panel18.locator('summary').first().click();
+        await openPane(page,'party');
         await panel18.locator('details > summary').first().click();
         await panel18.screenshot({path:path.join(out,'user18-party.png')});
         checks.inline=await panel18.evaluate(el=>el.tagName==='DETAILS' && el.closest('.avereth-action-composer')!==null);

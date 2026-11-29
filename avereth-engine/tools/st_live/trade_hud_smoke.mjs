@@ -10,6 +10,7 @@ export const tradeTurns = [
     {key:'hud207ask',player:'Who buys Skill Stones nearby?',reply:'The buyer studies the materials. She has not paid Alaric, and he keeps hold of the Skill Stone.',answer:{expected:{1:{sold:false,price_cp:null},2:{sold:false,price_cp:null}},deltas:[]}},
     {key:'hud207buy',player:'I buy 2 × Rations, 3 × Bandages',reply:'The merchant counts the rations and bandages into Alaric’s bag and receives the agreed payment.'},
 ];
+import {openPane} from './hub_helpers.mjs';
 export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out}) {
     const checks={},timings=[];
     const panel=page.locator('#avereth-trade'),source=panel.getByRole('combobox',{name:'Waren und Gebote'});
@@ -24,7 +25,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
             await c.saveChat(); await c.reloadCurrentChat();
         },chat);
         onReload(); await idle();
-        if (length!==27 && await panel.isVisible() && !await panel.evaluate(e=>e.open)) await panel.locator('summary').click();
+        if (length!==27 && !await panel.evaluate(e=>e.open) && (await page.locator('#avereth-tab-trade').isVisible().catch(()=>false) || await panel.isVisible())) await openPane(page,'trade');
     };
     const world=()=>page.evaluate(async()=>{
         const {foldChat}=await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
@@ -152,7 +153,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
             && inn.s.clock === old.clock;
         await seed(29,original);
         const rest = page.locator('#avereth-rest'), prior = await world(), count = calls.length;
-        await rest.locator('summary').click();
+        await openPane(page,'rest');
         await rest.getByLabel('Rastdauer',{exact:true}).selectOption('120');
         await rest.getByRole('button',{name:'Rast beginnen'}).click();
         await idle();

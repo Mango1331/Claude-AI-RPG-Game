@@ -1,3 +1,4 @@
+import { openPane } from './hub_helpers.mjs';
 // Read the two offline outputs of tools/replay/user16_scene.mjs. Only the isolated host uses them.
 import fs from 'node:fs';
 import {join} from 'node:path';
@@ -24,9 +25,7 @@ export async function tradeHudSmoke({page,calls,idle,onReload,out}) {
     const button = rest.locator('button');
     const reason = rest.locator('#avereth-rest-reason');
     const input = page.locator('#send_textarea');
-    const open = async () => {
-        if (!(await rest.evaluate(el => el.open))) await rest.locator('summary').click();
-    };
+    const open = async () => { await openPane(page, 'rest'); }; // E3: the Rasten tab
     async function send(text) {
         const start = calls.length;
         await input.fill(text);

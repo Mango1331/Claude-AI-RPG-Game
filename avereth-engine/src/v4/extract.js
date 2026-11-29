@@ -439,8 +439,10 @@ export function sceneSteps(deltas, start, state, content, explicit) {
         let first = i;
         while (first > 0) {
             const d = steps[first - 1].d;
-            if (!arrivalObservations.has(d.type) || d.present === false || d.scene == null || d.scene === 'here'
-                || placeKey(state, d.scene, content) !== at) break;
+            // .270 (G3): a new person's place is its at (as the World reads it, sceneOf), else its scene
+            const told = d.type === 'person.new' ? d.at ?? d.scene : d.scene;
+            if (!arrivalObservations.has(d.type) || d.present === false || told == null || told === 'here'
+                || placeKey(state, told, content) !== at) break;
             first--;
         }
         if (first < i) {

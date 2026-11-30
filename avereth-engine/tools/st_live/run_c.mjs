@@ -6,6 +6,7 @@ import { bgSmoke } from './bg272_smoke.mjs';
 import { opsSmoke } from './ops273_smoke.mjs';
 import { growthSmoke, growthResponse } from './growth274_smoke.mjs';
 import { peopleSmoke, peopleResponse } from './people275_smoke.mjs';
+import { fixSmoke, fixResponse, campaignSmoke } from './fix276_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -211,7 +212,7 @@ const mock = http.createServer(async (req, res) => {
         narrated.set(t?.key, n);
         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
     }
-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? text;
+    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? text;
     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
@@ -381,6 +382,13 @@ try {
     await send('Mage');
     await send('Flame Lance + Arcane Wave');
     const afterCreation = calls.filter((c) => c.purpose === 'plan').length;
+    // .276: a new mock campaign on this build: turns, save, reload, continuation and a revision (tools/st_live/fix276_smoke.mjs)
+    let campaignChecks = null;
+    if (process.env.AVERETH_SMOKE_CAMPAIGN276 === '1') {
+        stealthProbeMode = true;
+        campaignChecks = await campaignSmoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
+        stealthProbeMode = false;
+    }
     const startStatsFive = await page.evaluate(async () => {
         const { foldChat } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
         const s = foldChat(SillyTavern.getContext().chat).state.entities.pc.sheet;
@@ -650,6 +658,13 @@ try {
         peopleChecks=await peopleSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
         stealthProbeMode=false;
     }
+    // .276 (review of .275): keys, double-clicks, the party's second steps and the turn card (tools/st_live/fix276_smoke.mjs)
+    let fixChecks;
+    if (process.env.AVERETH_SMOKE_FIX276==='1') {
+        stealthProbeMode=true;
+        fixChecks=await fixSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+        stealthProbeMode=false;
+    }
     let streamingChecks;
     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
         stealthProbeMode = true;
@@ -664,7 +679,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -702,6 +717,8 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.opsChecks || {}).map(([k,v]) => [`ops273_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.growthChecks || {}).map(([k,v]) => [`growth274_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.peopleChecks || {}).map(([k,v]) => [`people275_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.fixChecks || {}).map(([k,v]) => [`fix276_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.campaignChecks || {}).map(([k,v]) => [`campaign276_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

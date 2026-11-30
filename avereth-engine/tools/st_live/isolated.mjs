@@ -44,6 +44,10 @@ const MODES = {
     growth274: { AVERETH_SMOKE_GROWTH274: '1' },
     // E10 (M5, .275): the people of the scene as cards (tools/st_live/people275_smoke.mjs)
     people275: { AVERETH_SMOKE_PEOPLE275: '1' },
+    // .276 (review of .275): keys, double-clicks, the party's second steps, the turn card (tools/st_live/fix276_smoke.mjs)
+    fix276: { AVERETH_SMOKE_FIX276: '1' },
+    // .276: a new mock campaign: turns, save, reload, continuation and a revision (tools/st_live/fix276_smoke.mjs)
+    campaign276: { AVERETH_SMOKE_CAMPAIGN276: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

@@ -1,0 +1,250 @@
+{
+ "summary": {
+  "label": "User18_266",
+  "turns": 34,
+  "turns_with_hint": 0,
+  "raw_candidates_without_lock": 0,
+  "hints_after_lock": 0,
+  "by_pattern": {}
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.alderwatch.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 8,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 9,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 27,
+   "turn": 10,
+   "at": "loc.alderwatch.alderwatch_east_gate",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 11,
+   "at": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 12,
+   "at": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 37,
+   "turn": 13,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 41,
+   "turn": 14,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 43,
+   "turn": 15,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 45,
+   "turn": 16,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 47,
+   "turn": 17,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 49,
+   "turn": 18,
+   "at": "loc.orchard_track_below_the_ruined_chapel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 51,
+   "turn": 19,
+   "at": "loc.orchard_track_below_the_ruined_chapel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 53,
+   "turn": 20,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 55,
+   "turn": 21,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 61,
+   "turn": 23,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 63,
+   "turn": 24,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 67,
+   "turn": 25,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 69,
+   "turn": 26,
+   "at": "loc.old_crown_catacombs.l1_s3",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 71,
+   "turn": 27,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 73,
+   "turn": 28,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 77,
+   "turn": 29,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 79,
+   "turn": 30,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 81,
+   "turn": 31,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 83,
+   "turn": 32,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 85,
+   "turn": 33,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 87,
+   "turn": 34,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 89,
+   "turn": 35,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 91,
+   "turn": 36,
+   "at": "loc.alderwatch.guild_hall",
+   "candidates": [],
+   "hint": null
+  }
+ ]
+}

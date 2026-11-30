@@ -1,0 +1,337 @@
+{
+ "summary": {
+  "label": "User15",
+  "turns": 45,
+  "turns_with_hint": 2,
+  "raw_candidates_without_lock": 4,
+  "hints_after_lock": 2,
+  "by_pattern": {
+   "P2_wiedersehen": 2
+  }
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.mossback_warrens",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 14,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 31,
+   "turn": 15,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 33,
+   "turn": 16,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 17,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 37,
+   "turn": 18,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 39,
+   "turn": 19,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 43,
+   "turn": 20,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 45,
+   "turn": 21,
+   "at": "loc.mossback_warrens.l1_s3",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 47,
+   "turn": 22,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 49,
+   "turn": 23,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 51,
+   "turn": 24,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 61,
+   "turn": 25,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 63,
+   "turn": 26,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 65,
+   "turn": 27,
+   "at": "loc.mossback_warrens",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 67,
+   "turn": 28,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 71,
+   "turn": 29,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 73,
+   "turn": 30,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 75,
+   "turn": 31,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 77,
+   "turn": 32,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 79,
+   "turn": 33,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk_ashbridge"
+   ],
+   "hint": "P2_wiedersehen npc.npcguild_clerk_ashbridge: 13 h since they last shared a moment"
+  },
+  {
+   "u": 81,
+   "turn": 34,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk_ashbridge"
+   ],
+   "hint": null
+  },
+  {
+   "u": 83,
+   "turn": 35,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk_ashbridge"
+   ],
+   "hint": null
+  },
+  {
+   "u": 85,
+   "turn": 36,
+   "at": "loc.the_east_road_by_the_fish_cart",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 87,
+   "turn": 37,
+   "at": "loc.the_east_road_by_the_fish_cart",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 89,
+   "turn": 38,
+   "at": "loc.the_widened_causeway_by_the_side_path",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 91,
+   "turn": 39,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 93,
+   "turn": 40,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 95,
+   "turn": 41,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 97,
+   "turn": 42,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 99,
+   "turn": 43,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 103,
+   "turn": 44,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 105,
+   "turn": 45,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 109,
+   "turn": 46,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk_ashbridge"
+   ],
+   "hint": "P2_wiedersehen npc.npcguild_clerk_ashbridge: 19 h since they last shared a moment"
+  },
+  {
+   "u": 125,
+   "turn": 47,
+   "at": "loc.ashbridge.ashbridge_market_district",
+   "candidates": [],
+   "hint": null
+  }
+ ]
+}

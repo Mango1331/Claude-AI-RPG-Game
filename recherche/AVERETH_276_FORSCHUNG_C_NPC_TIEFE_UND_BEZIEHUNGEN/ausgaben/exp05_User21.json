@@ -1,0 +1,135 @@
+{
+ "summary": {
+  "label": "User21",
+  "turns": 17,
+  "turns_with_hint": 1,
+  "raw_candidates_without_lock": 1,
+  "hints_after_lock": 1,
+  "by_pattern": {
+   "P3_warnung_eingetreten": 1
+  }
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.glassmere.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 17,
+   "turn": 8,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 9,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 23,
+   "turn": 10,
+   "at": "loc.glimmerdeep_grotto",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 11,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 27,
+   "turn": 12,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 13,
+   "at": "loc.glimmerdeep_grotto.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 31,
+   "turn": 14,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 15,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 37,
+   "turn": 16,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 41,
+   "turn": 17,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 43,
+   "turn": 18,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 47,
+   "turn": 19,
+   "at": "loc.glassmere.guild_hall",
+   "candidates": [
+    "P3_warnung_eingetreten:npc.clerk"
+   ],
+   "hint": "P3_warnung_eingetreten npc.clerk: warned: level one of Glimmerdeep has killed people who went in alone and proud"
+  }
+ ]
+}

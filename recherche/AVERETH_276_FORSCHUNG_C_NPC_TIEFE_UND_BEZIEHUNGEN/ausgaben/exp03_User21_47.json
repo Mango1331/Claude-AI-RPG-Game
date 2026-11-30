@@ -1,0 +1,46 @@
+{
+ "label": "User21",
+ "at": 47,
+ "people": [
+  {
+   "id": "npc.doran",
+   "focus": true,
+   "member": false,
+   "current": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: no established attitude; has seen him, does NOT know his name\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the glimmerdeep_grotto_c1_l1_e1 1 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 2 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 3 status d…",
+   "proposed": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18 at Adventurers' Guild hall; former party member; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract turned in together, share paid: 0 cp (oth…\n  last personal: [Day 1, 09:18] the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Dora…"
+  },
+  {
+   "id": "npc.brenna",
+   "focus": true,
+   "member": false,
+   "current": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; SHORT\n  toward Alaric: no established attitude; has seen him, does NOT know his name\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the glimmerdeep_grotto_c1_l1_e1 1 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 2 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 3 status d…",
+   "proposed": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; SHORT\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18 at Adventurers' Guild hall; former party member; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract turned in together, share paid: 13 cp\n  last personal: [Day 1, 10:48] Brenna set the watch order on the road: anything the stranger hears before she calls it, he calls out; she took point."
+  },
+  {
+   "id": "npc.sera",
+   "focus": false,
+   "member": false,
+   "current": "(keine Karte)",
+   "proposed": "• Sera [npc.sera] — rogue; met D1, 09:18 at Adventurers' Guild hall; former party member; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract t…; last personal: the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they st…"
+  },
+  {
+   "id": "npc.tam",
+   "focus": false,
+   "member": false,
+   "current": "(keine Karte)",
+   "proposed": "• Tam [npc.tam] — rogue; met D1, 09:18 at Adventurers' Guild hall; former party member; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract t…; last personal: the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they st…"
+  },
+  {
+   "id": "npc.clerk",
+   "focus": false,
+   "member": false,
+   "current": "(keine Karte)",
+   "proposed": "(unverändert: keine Karte)"
+  }
+ ],
+ "tokens": {
+  "current_interlocutor_block": 298,
+  "proposed_cards_total": 392,
+  "delta": 94
+ }
+}

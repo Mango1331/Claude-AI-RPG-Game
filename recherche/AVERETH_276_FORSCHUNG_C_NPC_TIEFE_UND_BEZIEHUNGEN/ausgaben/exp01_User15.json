@@ -1,0 +1,1696 @@
+{
+ "summary": {
+  "label": "User15",
+  "turns": 45,
+  "errors": 0,
+  "turns_with_present_npc": 20,
+  "npc_turn_slots": 21,
+  "party_turn_slots": 0,
+  "party_without_card": 0,
+  "party_roster_only": 0,
+  "slots_with_attitude": 0,
+  "slots_without_attitude": 21,
+  "compact_slots": 18,
+  "compact_without_attitude": 18,
+  "compact_last_combat": 3,
+  "compact_knows_mech_dominant": 3,
+  "present_dropped_turns": 24,
+  "last_meaningful_kinds": {
+   "narrated": 5,
+   "combat": 3
+  },
+  "max_repeat_same_last": 6
+ },
+ "rows": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "input": "*i walk into the city ahead and make my way over to the adventurer guild",
+   "budgeted": 895,
+   "delivered": [
+    "header:84",
+    "where:30",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "lore:245",
+    "envelope:47",
+    "resolved:174",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Hello my name is Alaric Red and im here to register *i say smiling and offer my ",
+   "budgeted": 1067,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:59",
+    "creation:20",
+    "npc_compact:87",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:109",
+    "relevant:27",
+    "lore:200",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i pay the 2 silver and finish the registration*",
+   "budgeted": 1115,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:65",
+    "creation:20",
+    "npc_compact:93",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:109",
+    "relevant:27",
+    "lore:236",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "thank you *i say and then i look at the questboard*",
+   "budgeted": 1379,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:65",
+    "creation:20",
+    "npc_compact:93",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:244",
+    "help:106",
+    "relevant:27",
+    "envelope:68",
+    "resolved:685",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:109",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Annehmen: Clear Mossback Warrens Level 1",
+   "budgeted": 1371,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:77",
+    "creation:20",
+    "npc_compact:109",
+    "roster:17",
+    "guild_authority:244",
+    "help:106",
+    "quests:494",
+    "envelope:68",
+    "corrections:67",
+    "resolved:215",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:109",
+    "relevant:135",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i start traveling towards the Mossback Warrens*",
+   "budgeted": 1393,
+   "delivered": [
+    "header:89",
+    "where:107",
+    "pc:77",
+    "creation:20",
+    "npc_compact:109",
+    "roster:17",
+    "guild_authority:244",
+    "help:106",
+    "quests:494",
+    "envelope:68",
+    "resolved:237",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:109",
+    "relevant:217",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.mossback_warrens",
+   "input": "*i enter the dungeon*",
+   "budgeted": 1396,
+   "delivered": [
+    "header:79",
+    "where:26",
+    "pc:77",
+    "creation:20",
+    "present:9",
+    "help:106",
+    "dungeon:431",
+    "quests:451",
+    "envelope:47",
+    "resolved:223",
+    "report:74"
+   ],
+   "dropped": [
+    "features:51",
+    "relevant:310",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Arcane Wave → MEDIUM · trifft: Goblin Scout A, Goblin Scout B, Goblin Scout C → ",
+   "budgeted": 1790,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:99",
+    "creation:20",
+    "combat:157",
+    "help:106",
+    "dungeon:383",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:484",
+    "report:74"
+   ],
+   "dropped": [
+    "present:220",
+    "features:56",
+    "relevant:247",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Arcane Wave → SHORT · trifft: Goblin Scout A, Goblin Scout B, Goblin Scout C → Z",
+   "budgeted": 1650,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:75",
+    "creation:20",
+    "combat:155",
+    "help:106",
+    "facts:39",
+    "dungeon:380",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:334",
+    "report:74"
+   ],
+   "dropped": [
+    "present:211",
+    "features:56",
+    "relevant:279",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Arcane Wave → SHORT · trifft: Goblin Scout A, Goblin Scout C · 14 MP",
+   "budgeted": 1651,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:101",
+    "creation:20",
+    "combat:155",
+    "help:106",
+    "facts:62",
+    "dungeon:377",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:289",
+    "report:74"
+   ],
+   "dropped": [
+    "present:205",
+    "features:56",
+    "relevant:311",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Basic Attack → Goblin Scout C",
+   "budgeted": 1604,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:124",
+    "creation:20",
+    "roster:48",
+    "help:106",
+    "facts:84",
+    "dungeon:373",
+    "quests:451",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:308",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "features:56",
+    "relevant:300",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 29,
+   "turn": 14,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "*I rest for 2 hours*",
+   "budgeted": 1439,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:97",
+    "creation:20",
+    "roster:48",
+    "help:106",
+    "facts:84",
+    "dungeon:373",
+    "quests:451",
+    "resolved:170",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "features:56",
+    "relevant:300",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 31,
+   "turn": 15,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "*i walk ahead deeper into the dungeon*",
+   "budgeted": 1474,
+   "delivered": [
+    "header:90",
+    "where:27",
+    "pc:97",
+    "creation:20",
+    "roster:48",
+    "help:106",
+    "facts:84",
+    "dungeon:373",
+    "quests:451",
+    "resolved:205",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "features:56",
+    "relevant:332",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 33,
+   "turn": 16,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "*i crouch down and sneak even deeper*",
+   "budgeted": 1504,
+   "delivered": [
+    "header:90",
+    "where:27",
+    "pc:97",
+    "creation:20",
+    "help:106",
+    "dungeon:428",
+    "quests:451",
+    "corrections:75",
+    "resolved:312",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "relevant:361",
+    "lore:150"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 35,
+   "turn": 17,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Arcane Wave → MEDIUM · trifft: Goblin Warrior A, Goblin Warrior B, Goblin Warrio",
+   "budgeted": 1701,
+   "delivered": [
+    "header:91",
+    "where:52",
+    "pc:78",
+    "creation:20",
+    "combat:160",
+    "help:106",
+    "facts:40",
+    "dungeon:398",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:357",
+    "report:74"
+   ],
+   "dropped": [
+    "present:272",
+    "relevant:360",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 37,
+   "turn": 18,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Basic Attack → Goblin Warrior A",
+   "budgeted": 1666,
+   "delivered": [
+    "header:91",
+    "where:52",
+    "pc:119",
+    "creation:20",
+    "combat:158",
+    "help:106",
+    "facts:63",
+    "dungeon:394",
+    "quests:451",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:264",
+    "report:74"
+   ],
+   "dropped": [
+    "present:263",
+    "relevant:375",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 39,
+   "turn": 19,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Basic Attack → Goblin Warrior B",
+   "budgeted": 1641,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:140",
+    "creation:20",
+    "roster:49",
+    "help:106",
+    "facts:86",
+    "dungeon:390",
+    "quests:451",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:309",
+    "report:74"
+   ],
+   "dropped": [
+    "present:258",
+    "relevant:377",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 43,
+   "turn": 20,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "*i walk to the whimper sounds and look whats there*",
+   "budgeted": 1511,
+   "delivered": [
+    "header:90",
+    "where:27",
+    "pc:114",
+    "creation:20",
+    "roster:49",
+    "help:106",
+    "facts:86",
+    "dungeon:390",
+    "quests:451",
+    "resolved:205",
+    "report:74"
+   ],
+   "dropped": [
+    "present:258",
+    "relevant:380",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 45,
+   "turn": 21,
+   "at": "loc.mossback_warrens.l1_s3",
+   "input": "*i go deeper into level 1*",
+   "budgeted": 1392,
+   "delivered": [
+    "header:89",
+    "where:26",
+    "pc:56",
+    "creation:20",
+    "help:106",
+    "dungeon:437",
+    "quests:451",
+    "resolved:233",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "relevant:366",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 47,
+   "turn": 22,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "Flame Lance → Palisade Chief → Zurückweichen · 16 MP",
+   "budgeted": 1561,
+   "delivered": [
+    "header:88",
+    "where:49",
+    "pc:78",
+    "creation:20",
+    "combat:95",
+    "help:106",
+    "dungeon:398",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:325",
+    "report:74"
+   ],
+   "dropped": [
+    "present:124",
+    "relevant:368",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 49,
+   "turn": 23,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "Flame Lance → Palisade Chief · 16 MP",
+   "budgeted": 1539,
+   "delivered": [
+    "header:88",
+    "where:49",
+    "pc:136",
+    "creation:20",
+    "combat:95",
+    "help:106",
+    "dungeon:398",
+    "quests:451",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:245",
+    "report:74"
+   ],
+   "dropped": [
+    "present:126",
+    "relevant:351",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 51,
+   "turn": 24,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "Basic Attack → Palisade Chief",
+   "budgeted": 1611,
+   "delivered": [
+    "header:88",
+    "where:49",
+    "pc:83",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:426",
+    "quests:437",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:406",
+    "report:74"
+   ],
+   "dropped": [
+    "present:122",
+    "relevant:375",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 61,
+   "turn": 25,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "*i look for loot in the chamber investigating it*",
+   "budgeted": 1502,
+   "delivered": [
+    "header:88",
+    "where:49",
+    "pc:120",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:390",
+    "quests:430",
+    "resolved:303",
+    "report:74"
+   ],
+   "dropped": [
+    "present:122",
+    "relevant:327",
+    "lore:150"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 63,
+   "turn": 26,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "*i turn around and leave the dungeon through the exit*",
+   "budgeted": 1519,
+   "delivered": [
+    "header:88",
+    "where:57",
+    "pc:120",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:390",
+    "quests:473",
+    "resolved:277",
+    "report:74"
+   ],
+   "dropped": [
+    "present:122",
+    "features:58",
+    "relevant:320",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 65,
+   "turn": 27,
+   "at": "loc.mossback_warrens",
+   "input": "*i start traveling back to the adventurer hall*",
+   "budgeted": 1504,
+   "delivered": [
+    "header:80",
+    "where:24",
+    "pc:56",
+    "creation:20",
+    "npc_arrival:115",
+    "help:106",
+    "dungeon:394",
+    "quests:430",
+    "envelope:47",
+    "resolved:303",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "goals:40",
+    "features:51",
+    "relevant:339",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 67,
+   "turn": 28,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "i have *i say smiling and turn the quest in*",
+   "budgeted": 1322,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:114",
+    "creation:20",
+    "npc_compact:120",
+    "roster:20",
+    "settlement:33",
+    "guild_authority:245",
+    "help:106",
+    "dungeon:109",
+    "relevant:328",
+    "envelope:68",
+    "resolved:137",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 71,
+   "turn": 29,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "nah thats enough for today *i say and wave goodbye. i then walk out and look for",
+   "budgeted": 1316,
+   "delivered": [
+    "header:90",
+    "where:24",
+    "pc:107",
+    "creation:20",
+    "npc_compact:160",
+    "roster:20",
+    "settlement:33",
+    "settled_reward:21",
+    "guild_authority:245",
+    "help:106",
+    "dungeon:109",
+    "lore:236",
+    "envelope:68",
+    "corrections:50",
+    "resolved:169",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:338"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t28.m68.d3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 73,
+   "turn": 30,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "input": "just the room *i say and pay 4 copper*",
+   "budgeted": 1080,
+   "delivered": [
+    "header:80",
+    "where:48",
+    "pc:105",
+    "creation:20",
+    "npc_compact:90",
+    "roster:19",
+    "settlement:33",
+    "paid_here:44",
+    "help:106",
+    "relevant:333",
+    "lore:200",
+    "envelope:69",
+    "resolved:94",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npccopper_kettle_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npccopper_kettle_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 75,
+   "turn": 31,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "input": "*i go to sleep until morning*",
+   "budgeted": 1240,
+   "delivered": [
+    "header:81",
+    "where:79",
+    "pc:105",
+    "creation:20",
+    "npc_compact:90",
+    "roster:19",
+    "settlement:34",
+    "price_contract:120",
+    "paid_here:44",
+    "help:106",
+    "relevant:339",
+    "lore:275",
+    "envelope:69",
+    "resolved:171",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npccopper_kettle_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npccopper_kettle_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 77,
+   "turn": 32,
+   "at": "loc.ashbridge.the_copper_kettle",
+   "input": "*i shake my head and make my way back to the guild hall*",
+   "budgeted": 1366,
+   "delivered": [
+    "header:81",
+    "where:24",
+    "pc:105",
+    "creation:20",
+    "npc_compact:94",
+    "roster:16",
+    "npc_arrival:167",
+    "settlement:34",
+    "price_contract:120",
+    "paid_here:44",
+    "guild_authority:165",
+    "help:106",
+    "relevant:347",
+    "envelope:69",
+    "resolved:231",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npccopper_kettle_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npccopper_kettle_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 79,
+   "turn": 33,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "the board *i say and look at the questboard*",
+   "budgeted": 1475,
+   "delivered": [
+    "header:91",
+    "where:58",
+    "pc:105",
+    "creation:20",
+    "npc_compact:160",
+    "roster:20",
+    "guild_authority:310",
+    "help:106",
+    "envelope:68",
+    "resolved:663",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "dungeon:109",
+    "relevant:338",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t28.m68.d3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 81,
+   "turn": 34,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Annehmen: Thin the Reedflat Wolves at the Eel-Weirs",
+   "budgeted": 1515,
+   "delivered": [
+    "header:91",
+    "where:58",
+    "pc:120",
+    "creation:20",
+    "npc_compact:160",
+    "roster:20",
+    "world_populations:95",
+    "guild_authority:310",
+    "help:106",
+    "quests:368",
+    "envelope:68",
+    "corrections:67",
+    "resolved:225",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "dungeon:109",
+    "relevant:362",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t28.m68.d3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 83,
+   "turn": 35,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i shake my head and make my way over to the Eel Weirs*",
+   "budgeted": 1578,
+   "delivered": [
+    "header:91",
+    "where:30",
+    "pc:120",
+    "creation:20",
+    "npc_compact:160",
+    "roster:20",
+    "world_populations:95",
+    "guild_authority:310",
+    "help:106",
+    "quests:368",
+    "envelope:131",
+    "resolved:288",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "goals:74",
+    "dungeon:109",
+    "relevant:371",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t28.m68.d3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 85,
+   "turn": 36,
+   "at": "loc.the_east_road_by_the_fish_cart",
+   "input": "i can help out *i say and push at the same time the man pulls*",
+   "budgeted": 1309,
+   "delivered": [
+    "header:83",
+    "where:56",
+    "pc:120",
+    "creation:20",
+    "roster:47",
+    "present:199",
+    "world_area:74",
+    "world_populations:95",
+    "help:106",
+    "quests:368",
+    "goals:74",
+    "envelope:80",
+    "resolved:123",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:320",
+    "lore:200"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcfisherman_cart",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcfisher_boy",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 87,
+   "turn": 37,
+   "at": "loc.the_east_road_by_the_fish_cart",
+   "input": "*i follow the directions i was given and continue forward to look for the wolves",
+   "budgeted": 1381,
+   "delivered": [
+    "header:83",
+    "where:46",
+    "pc:55",
+    "creation:20",
+    "present:9",
+    "world_area:74",
+    "world_populations:95",
+    "help:106",
+    "quests:368",
+    "goals:74",
+    "private_recall:153",
+    "envelope:47",
+    "resolved:344",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:320",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 89,
+   "turn": 38,
+   "at": "loc.the_widened_causeway_by_the_side_path",
+   "input": "*i crouch down and slowly follow the tracks*",
+   "budgeted": 1220,
+   "delivered": [
+    "header:84",
+    "where:35",
+    "pc:55",
+    "creation:20",
+    "present:9",
+    "world_area:74",
+    "world_populations:95",
+    "help:106",
+    "quests:368",
+    "goals:74",
+    "envelope:57",
+    "resolved:335",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:325",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 91,
+   "turn": 39,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "Arcane Wave → SHORT · trifft: Reedflat Wolf A, Reedflat Wolf B, Reedflat Wolf C,",
+   "budgeted": 1366,
+   "delivered": [
+    "header:85",
+    "where:61",
+    "pc:156",
+    "creation:20",
+    "roster:49",
+    "world_populations:95",
+    "help:106",
+    "facts:104",
+    "quests:368",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:383",
+    "report:74"
+   ],
+   "dropped": [
+    "present:219",
+    "relevant:326",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 93,
+   "turn": 40,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "*i continue looking for more wolves. the ones reported for the quest are higher ",
+   "budgeted": 1389,
+   "delivered": [
+    "header:85",
+    "where:61",
+    "pc:134",
+    "creation:20",
+    "npc_compact:94",
+    "roster:60",
+    "world_populations:95",
+    "guild_authority:180",
+    "help:106",
+    "facts:104",
+    "quests:368",
+    "envelope:113",
+    "corrections:70",
+    "resolved:143",
+    "report:74"
+   ],
+   "dropped": [
+    "present:219",
+    "relevant:321",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcweirworker"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcweirworker",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 95,
+   "turn": 41,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "Arcane Wave → MEDIUM · trifft: Reedflat Wolf F, Reedflat Wolf G, Reedflat Wolf H",
+   "budgeted": 1697,
+   "delivered": [
+    "header:85",
+    "where:61",
+    "pc:158",
+    "creation:20",
+    "combat:257",
+    "help:106",
+    "facts:153",
+    "quests:386",
+    "corrections:174",
+    "chronicle:66",
+    "resolved:532",
+    "report:74"
+   ],
+   "dropped": [
+    "present:691",
+    "relevant:324",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcweirworker",
+     "party": false,
+     "card": "none",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 97,
+   "turn": 42,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "Arcane Wave → ENGAGED · trifft: Reedflat Wolf G, Reedflat Wolf J · 14 MP",
+   "budgeted": 1642,
+   "delivered": [
+    "header:85",
+    "where:61",
+    "pc:162",
+    "creation:20",
+    "npc_compact:174",
+    "roster:144",
+    "world_populations:95",
+    "help:106",
+    "facts:153",
+    "quests:380",
+    "envelope:40",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:323",
+    "report:74"
+   ],
+   "dropped": [
+    "present:511",
+    "relevant:331",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcweirworker"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcweirworker",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t41",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 99,
+   "turn": 43,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "you can deail with the corpses if you want i have what i need *i say and turn ar",
+   "budgeted": 1573,
+   "delivered": [
+    "header:85",
+    "where:61",
+    "pc:140",
+    "creation:20",
+    "npc_compact:174",
+    "roster:135",
+    "world_populations:95",
+    "guild_authority:180",
+    "help:106",
+    "facts:153",
+    "quests:380",
+    "envelope:121",
+    "resolved:105",
+    "report:74"
+   ],
+   "dropped": [
+    "present:459",
+    "relevant:335",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcweirworker"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcweirworker",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t41",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 103,
+   "turn": 44,
+   "at": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "input": "ill let the guild know. maybe they will post a quest about it *i say and then ma",
+   "budgeted": 2027,
+   "delivered": [
+    "header:85",
+    "where:30",
+    "pc:135",
+    "creation:20",
+    "npc_compact:191",
+    "roster:130",
+    "npc_arrival:167",
+    "world_populations:95",
+    "guild_authority:180",
+    "help:106",
+    "facts:153",
+    "quests:380",
+    "envelope:116",
+    "resolved:385",
+    "report:74"
+   ],
+   "dropped": [
+    "present:459",
+    "goals:40",
+    "relevant:353",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcweirworker"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcweirworker",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t41",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 105,
+   "turn": 45,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "just put Alaric down if anyone taking the job for it or just wants to hunt the b",
+   "budgeted": 1262,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:125",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "settled_reward:24",
+    "guild_authority:292",
+    "help:106",
+    "dungeon:109",
+    "relevant:349",
+    "envelope:47",
+    "corrections:62",
+    "resolved:105",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 109,
+   "turn": 46,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i nod and walk to the market district looking for a shop that would buy animal ",
+   "budgeted": 1902,
+   "delivered": [
+    "header:90",
+    "where:25",
+    "pc:120",
+    "creation:20",
+    "npc_compact:162",
+    "roster:18",
+    "gear_market:850",
+    "settled_reward:24",
+    "guild_authority:292",
+    "help:106",
+    "envelope:68",
+    "corrections:50",
+    "resolved:220",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:109",
+    "relevant:319",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcguild_clerk_ashbridge"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk_ashbridge",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t28.m68.d3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 125,
+   "turn": 47,
+   "at": "loc.ashbridge.ashbridge_market_district",
+   "input": "wolf and some goblin stuff *i say as i walk to the heavy man and offer my hand* ",
+   "budgeted": 1235,
+   "delivered": [
+    "header:82",
+    "where:54",
+    "pc:120",
+    "creation:20",
+    "present:9",
+    "settlement:179",
+    "help:106",
+    "relevant:339",
+    "lore:275",
+    "envelope:47",
+    "resolved:105",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  }
+ ]
+}

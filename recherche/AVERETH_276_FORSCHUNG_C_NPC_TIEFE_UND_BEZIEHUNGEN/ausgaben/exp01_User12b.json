@@ -1,0 +1,2797 @@
+{
+ "summary": {
+  "label": "User12b",
+  "turns": 65,
+  "errors": 0,
+  "turns_with_present_npc": 37,
+  "npc_turn_slots": 49,
+  "party_turn_slots": 0,
+  "party_without_card": 0,
+  "party_roster_only": 0,
+  "slots_with_attitude": 0,
+  "slots_without_attitude": 49,
+  "compact_slots": 39,
+  "compact_without_attitude": 39,
+  "compact_last_combat": 0,
+  "compact_knows_mech_dominant": 0,
+  "present_dropped_turns": 25,
+  "last_meaningful_kinds": {
+   "narrated": 18
+  },
+  "max_repeat_same_last": 8
+ },
+ "rows": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "input": "*i walk into the city ahead and make my way over to the adventurers guild*",
+   "budgeted": 895,
+   "delivered": [
+    "header:84",
+    "where:30",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "lore:245",
+    "envelope:47",
+    "resolved:174",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i walk up to the counter and say* Hello my Name is Alaric Red and im here to re",
+   "budgeted": 1026,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:59",
+    "creation:20",
+    "npc_compact:84",
+    "roster:15",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:109",
+    "relevant:41",
+    "lore:150",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i pay the 2 silver and finish the registration*",
+   "budgeted": 1125,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:65",
+    "creation:20",
+    "npc_compact:91",
+    "roster:15",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:109",
+    "relevant:41",
+    "lore:236",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "thank you *i say and then walk over to the questboard and look at it*",
+   "budgeted": 1114,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:65",
+    "creation:20",
+    "npc_compact:91",
+    "roster:15",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:109",
+    "relevant:41",
+    "lore:236",
+    "envelope:68",
+    "resolved:144",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i look at the board again as i scan it for novice quests*",
+   "budgeted": 1380,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:53",
+    "creation:20",
+    "npc_compact:91",
+    "roster:15",
+    "settlement:33",
+    "guild_authority:251",
+    "help:106",
+    "envelope:68",
+    "corrections:68",
+    "resolved:722",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:109",
+    "relevant:73",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Annehmen: Clear Mossback Warrens Level 1",
+   "budgeted": 1376,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:77",
+    "creation:20",
+    "npc_compact:107",
+    "roster:15",
+    "guild_authority:251",
+    "help:106",
+    "quests:496",
+    "envelope:68",
+    "corrections:67",
+    "resolved:215",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:109",
+    "relevant:163",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i shake my head and then start making my way over to the Mossback Warrens*",
+   "budgeted": 1507,
+   "delivered": [
+    "header:89",
+    "where:62",
+    "pc:77",
+    "creation:20",
+    "npc_compact:135",
+    "roster:15",
+    "guild_authority:251",
+    "help:106",
+    "quests:496",
+    "envelope:68",
+    "resolved:318",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:109",
+    "relevant:236",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.the_knoll_on_the_quarry_track",
+   "input": "*i stop and then i follow the boot prints up the slope*",
+   "budgeted": 1367,
+   "delivered": [
+    "header:82",
+    "where:46",
+    "pc:53",
+    "creation:20",
+    "present:9",
+    "world_area:74",
+    "world_populations:94",
+    "help:106",
+    "quests:453",
+    "relevant:235",
+    "envelope:90",
+    "resolved:241",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.trampled_shelf_camp_on_the_slope",
+   "input": "*i turn back around and leave the camp to continue my way to the dungeon instead",
+   "budgeted": 1305,
+   "delivered": [
+    "header:83",
+    "where:107",
+    "pc:53",
+    "creation:20",
+    "present:9",
+    "world_populations:94",
+    "help:106",
+    "quests:496",
+    "private_recall:85",
+    "lore:189",
+    "envelope:47",
+    "resolved:170",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:334"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.mossback_warrens",
+   "input": "*i enter the dungeon*",
+   "budgeted": 1377,
+   "delivered": [
+    "header:80",
+    "where:26",
+    "pc:53",
+    "creation:20",
+    "present:9",
+    "help:106",
+    "dungeon:432",
+    "quests:453",
+    "envelope:47",
+    "resolved:224",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:346",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Arcane Wave → MEDIUM · trifft: Goblin Lookout A, Goblin Lookout B → Zurückweiche",
+   "budgeted": 1682,
+   "delivered": [
+    "header:98",
+    "where:59",
+    "pc:75",
+    "creation:20",
+    "combat:127",
+    "help:106",
+    "dungeon:384",
+    "quests:453",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:419",
+    "report:74"
+   ],
+   "dropped": [
+    "present:189",
+    "relevant:355",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 27,
+   "turn": 14,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)",
+   "budgeted": 1532,
+   "delivered": [
+    "header:98",
+    "where:59",
+    "pc:75",
+    "creation:20",
+    "combat:128",
+    "help:106",
+    "dungeon:384",
+    "quests:453",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:268",
+    "report:74"
+   ],
+   "dropped": [
+    "present:190",
+    "relevant:358",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 29,
+   "turn": 15,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Arcane Wave → ENGAGED · trifft: Goblin Lookout A, Goblin Lookout B → Zurückweich",
+   "budgeted": 1621,
+   "delivered": [
+    "header:98",
+    "where:59",
+    "pc:99",
+    "creation:20",
+    "combat:126",
+    "help:106",
+    "facts:40",
+    "dungeon:381",
+    "quests:453",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:298",
+    "report:74"
+   ],
+   "dropped": [
+    "present:180",
+    "relevant:358",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 31,
+   "turn": 16,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "Flame Lance → Goblin Lookout A · 16 MP",
+   "budgeted": 1561,
+   "delivered": [
+    "header:97",
+    "where:59",
+    "pc:120",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:63",
+    "dungeon:377",
+    "quests:453",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:291",
+    "report:74"
+   ],
+   "dropped": [
+    "present:174",
+    "relevant:356",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 35,
+   "turn": 17,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "*i sit down and rest for 5 hours*",
+   "budgeted": 1415,
+   "delivered": [
+    "header:97",
+    "where:59",
+    "pc:95",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:63",
+    "dungeon:377",
+    "quests:453",
+    "resolved:170",
+    "report:74"
+   ],
+   "dropped": [
+    "present:174",
+    "relevant:354",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 37,
+   "turn": 18,
+   "at": "loc.mossback_warrens.l1_s1",
+   "input": "*i stand up and walk deeper into the dungeon towards the direction i heard the g",
+   "budgeted": 1512,
+   "delivered": [
+    "header:97",
+    "where:30",
+    "pc:95",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:63",
+    "dungeon:420",
+    "quests:453",
+    "resolved:224",
+    "report:74"
+   ],
+   "dropped": [
+    "present:174",
+    "relevant:355",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 39,
+   "turn": 19,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Arcane Wave → SHORT · trifft: Goblin Spearman A, Goblin Spearman B → Zurückweich",
+   "budgeted": 1685,
+   "delivered": [
+    "header:97",
+    "where:59",
+    "pc:78",
+    "creation:20",
+    "combat:132",
+    "help:106",
+    "dungeon:408",
+    "quests:453",
+    "corrections:108",
+    "chronicle:66",
+    "resolved:391",
+    "report:74"
+   ],
+   "dropped": [
+    "present:142",
+    "relevant:367",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 41,
+   "turn": 20,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Arcane Wave → SHORT · trifft: Goblin Spearman A, Goblin Spearman B · 14 MP",
+   "budgeted": 1619,
+   "delivered": [
+    "header:97",
+    "where:59",
+    "pc:78",
+    "creation:20",
+    "combat:131",
+    "help:106",
+    "facts:40",
+    "dungeon:405",
+    "quests:453",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:289",
+    "report:74"
+   ],
+   "dropped": [
+    "present:135",
+    "relevant:357",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 43,
+   "turn": 21,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "Basic Attack → Goblin Spearman B",
+   "budgeted": 1597,
+   "delivered": [
+    "header:97",
+    "where:59",
+    "pc:120",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:63",
+    "dungeon:401",
+    "quests:453",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:303",
+    "report:74"
+   ],
+   "dropped": [
+    "present:129",
+    "relevant:357",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 47,
+   "turn": 22,
+   "at": "loc.mossback_warrens.l1_s2",
+   "input": "*i walk forward and enter beyond the torn curtain*",
+   "budgeted": 1472,
+   "delivered": [
+    "header:97",
+    "where:30",
+    "pc:93",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:63",
+    "dungeon:401",
+    "quests:453",
+    "resolved:205",
+    "report:74"
+   ],
+   "dropped": [
+    "present:129",
+    "relevant:371",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 49,
+   "turn": 23,
+   "at": "loc.mossback_warrens.l1_s3",
+   "input": "*i crouch down and follow the prints sneakily toward the deeper dark*",
+   "budgeted": 1530,
+   "delivered": [
+    "header:89",
+    "where:27",
+    "pc:93",
+    "creation:20",
+    "help:106",
+    "dungeon:448",
+    "quests:453",
+    "resolved:321",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "relevant:377",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 51,
+   "turn": 24,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "Flame Lance → Palisade Chief · 16 MP",
+   "budgeted": 1565,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:115",
+    "creation:20",
+    "combat:94",
+    "help:106",
+    "dungeon:408",
+    "quests:453",
+    "corrections:108",
+    "chronicle:66",
+    "resolved:279",
+    "report:74"
+   ],
+   "dropped": [
+    "present:130",
+    "relevant:372",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 53,
+   "turn": 25,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "Flame Lance → Palisade Chief · 16 MP",
+   "budgeted": 1659,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:127",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:436",
+    "quests:438",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:397",
+    "report:74"
+   ],
+   "dropped": [
+    "present:109",
+    "relevant:377",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 57,
+   "turn": 26,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "*i look around the chamber and look around for more loot*",
+   "budgeted": 1441,
+   "delivered": [
+    "header:90",
+    "where:52",
+    "pc:100",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:399",
+    "quests:432",
+    "resolved:249",
+    "report:74"
+   ],
+   "dropped": [
+    "present:109",
+    "relevant:377",
+    "lore:200"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 59,
+   "turn": 27,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "*i stay inside the dungeon and lie down to sleep until morning knowing the first",
+   "budgeted": 1490,
+   "delivered": [
+    "header:91",
+    "where:52",
+    "pc:100",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:399",
+    "quests:432",
+    "resolved:297",
+    "report:74"
+   ],
+   "dropped": [
+    "present:109",
+    "relevant:380",
+    "lore:200"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 61,
+   "turn": 28,
+   "at": "loc.mossback_warrens.l1_s4",
+   "input": "*i go back to the exit and leave the dungeon. i then make my way back to the adv",
+   "budgeted": 1836,
+   "delivered": [
+    "header:91",
+    "where:117",
+    "pc:100",
+    "creation:20",
+    "roster:17",
+    "npc_arrival:141",
+    "help:106",
+    "facts:28",
+    "dungeon:399",
+    "quests:474",
+    "resolved:460",
+    "report:74"
+   ],
+   "dropped": [
+    "present:109",
+    "goals:40",
+    "relevant:380",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 63,
+   "turn": 29,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i turn the slip in*",
+   "budgeted": 1268,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:88",
+    "creation:20",
+    "npc_compact:147",
+    "roster:17",
+    "settlement:32",
+    "guild_authority:176",
+    "help:106",
+    "dungeon:109",
+    "relevant:348",
+    "envelope:68",
+    "resolved:136",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 65,
+   "turn": 30,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i nod and walk over to the questboard and look at it*",
+   "budgeted": 1481,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:88",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "settled_reward:20",
+    "guild_authority:328",
+    "help:106",
+    "envelope:68",
+    "corrections:50",
+    "resolved:659",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:32",
+    "dungeon:109",
+    "relevant:334",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 67,
+   "turn": 31,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Annehmen: Put Down the Grave Ghouls of the Paupers' Field",
+   "budgeted": 1523,
+   "delivered": [
+    "header:89",
+    "where:58",
+    "pc:104",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "world_populations:94",
+    "settled_reward:20",
+    "guild_authority:328",
+    "help:106",
+    "quests:366",
+    "envelope:68",
+    "corrections:67",
+    "resolved:225",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:32",
+    "dungeon:109",
+    "relevant:371",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 69,
+   "turn": 32,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "im off *i say and leave towards the Paupers Field*",
+   "budgeted": 1621,
+   "delivered": [
+    "header:89",
+    "where:29",
+    "pc:104",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "world_populations:94",
+    "settled_reward:20",
+    "guild_authority:328",
+    "help:106",
+    "quests:366",
+    "envelope:129",
+    "resolved:323",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:32",
+    "goals:52",
+    "dungeon:109",
+    "relevant:331",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 71,
+   "turn": 33,
+   "at": "loc.washed_out_ford_on_the_north_road",
+   "input": "*i see the state of it and decide to take the long way around towards my destina",
+   "budgeted": 1383,
+   "delivered": [
+    "header:84",
+    "where:29",
+    "pc:104",
+    "creation:20",
+    "present:9",
+    "world_populations:94",
+    "help:106",
+    "features:51",
+    "quests:366",
+    "goals:71",
+    "private_recall:132",
+    "envelope:117",
+    "resolved:346",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:323",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 73,
+   "turn": 34,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "input": "i dont like getting robbed ",
+   "budgeted": 1254,
+   "delivered": [
+    "header:85",
+    "where:60",
+    "pc:77",
+    "creation:20",
+    "present:217",
+    "combat:127",
+    "quests:15",
+    "goals:71",
+    "relevant:314",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:328",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npctoll_thickset",
+     "party": false,
+     "card": "none",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npctoll_lean",
+     "party": false,
+     "card": "none",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npctoll_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 75,
+   "turn": 35,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "input": "you can still just back off instead of robbing me *i say as i attack again*",
+   "budgeted": 1296,
+   "delivered": [
+    "header:85",
+    "where:60",
+    "pc:127",
+    "creation:20",
+    "present:272",
+    "combat:127",
+    "quests:15",
+    "goals:71",
+    "relevant:312",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:267",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npctoll_thickset",
+     "party": false,
+     "card": "none",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t34.m74.d9_8.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npctoll_lean",
+     "party": false,
+     "card": "none",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t34.m74.d9_8.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 77,
+   "turn": 36,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "input": "Arcane Wave → SHORT · trifft: Bandit B, Bandit A · 14 MP",
+   "budgeted": 1393,
+   "delivered": [
+    "header:85",
+    "where:60",
+    "pc:158",
+    "creation:20",
+    "roster:31",
+    "present:111",
+    "world_area:74",
+    "world_populations:94",
+    "help:106",
+    "facts:38",
+    "quests:366",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:310",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:71",
+    "relevant:320",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 81,
+   "turn": 37,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "input": "*i continue my way to the fields*",
+   "budgeted": 1349,
+   "delivered": [
+    "header:85",
+    "where:46",
+    "pc:131",
+    "creation:20",
+    "roster:31",
+    "world_area:74",
+    "world_populations:94",
+    "help:106",
+    "facts:38",
+    "quests:366",
+    "private_recall:69",
+    "envelope:47",
+    "resolved:335",
+    "report:74"
+   ],
+   "dropped": [
+    "present:111",
+    "goals:71",
+    "relevant:308",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 83,
+   "turn": 38,
+   "at": "loc.flooded_stream_bank_below_the_paupers_field",
+   "input": "*i sigh and turn around going back to the adventurers guild*",
+   "budgeted": 1521,
+   "delivered": [
+    "header:86",
+    "where:31",
+    "pc:131",
+    "creation:20",
+    "npc_arrival:158",
+    "world_area:74",
+    "world_populations:94",
+    "guild_authority:183",
+    "help:106",
+    "quests:366",
+    "envelope:47",
+    "resolved:303",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "goals:90",
+    "features:54",
+    "relevant:332",
+    "lore:200"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 85,
+   "turn": 39,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "i want to turn the quest back in *i say calmly* with the flood there is no way i",
+   "budgeted": 1333,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:114",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:309",
+    "help:106",
+    "dungeon:109",
+    "goals:74",
+    "lore:189",
+    "envelope:68",
+    "resolved:118",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:332"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "voice",
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 87,
+   "turn": 40,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "tomorrow maybe. ill take a rest for today *i say and then add* does the guild ha",
+   "budgeted": 1350,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:112",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:309",
+    "help:106",
+    "dungeon:109",
+    "goals:74",
+    "lore:150",
+    "envelope:68",
+    "corrections:45",
+    "resolved:176",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:346"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "voice",
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 89,
+   "turn": 41,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "*i go into the city and look for the nearest inn*",
+   "budgeted": 1256,
+   "delivered": [
+    "header:90",
+    "where:29",
+    "pc:112",
+    "creation:20",
+    "npc_compact:154",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:309",
+    "help:106",
+    "dungeon:109",
+    "goals:74",
+    "envelope:68",
+    "corrections:70",
+    "resolved:232",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:339",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m16.d4.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "voice",
+      "manner",
+      "interest"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 91,
+   "turn": 42,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "input": "just the loft *i say and pay 4 copper*",
+   "budgeted": 1237,
+   "delivered": [
+    "header:80",
+    "where:49",
+    "pc:110",
+    "creation:20",
+    "npc_compact:90",
+    "roster:20",
+    "settlement:33",
+    "paid_here:41",
+    "help:106",
+    "goals:74",
+    "relevant:339",
+    "lore:275",
+    "envelope:69",
+    "resolved:90",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcwethered_bridge_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwethered_bridge_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 93,
+   "turn": 43,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "input": "*i sleep in the loft until morning*",
+   "budgeted": 1245,
+   "delivered": [
+    "header:81",
+    "where:78",
+    "pc:110",
+    "creation:20",
+    "npc_compact:90",
+    "roster:20",
+    "settlement:34",
+    "paid_here:41",
+    "help:106",
+    "goals:74",
+    "relevant:346",
+    "lore:189",
+    "envelope:69",
+    "resolved:175",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcwethered_bridge_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwethered_bridge_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 95,
+   "turn": 44,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "input": "*i shake my head declining the offer and then move to the market district where ",
+   "budgeted": 1304,
+   "delivered": [
+    "header:81",
+    "where:21",
+    "pc:110",
+    "creation:20",
+    "npc_compact:90",
+    "roster:20",
+    "settlement:34",
+    "paid_here:41",
+    "help:106",
+    "goals:74",
+    "relevant:345",
+    "lore:245",
+    "envelope:69",
+    "corrections:134",
+    "resolved:179",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcwethered_bridge_innkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwethered_bridge_innkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 99,
+   "turn": 45,
+   "at": "loc.ashbridge.market_district",
+   "input": "*i look for a smith*",
+   "budgeted": 1286,
+   "delivered": [
+    "header:80",
+    "where:49",
+    "pc:110",
+    "creation:20",
+    "present:9",
+    "settlement:180",
+    "help:106",
+    "goals:74",
+    "relevant:342",
+    "lore:200",
+    "envelope:47",
+    "resolved:165",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 101,
+   "turn": 46,
+   "at": "loc.ashbridge.market_district",
+   "input": "*i walk inside the plain edged shop by the east corner. the less grand one but w",
+   "budgeted": 1390,
+   "delivered": [
+    "header:80",
+    "where:55",
+    "pc:54",
+    "creation:20",
+    "present:9",
+    "gear_market:786",
+    "help:106",
+    "envelope:47",
+    "resolved:335",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:180",
+    "goals:126",
+    "relevant:347",
+    "lore:189"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 103,
+   "turn": 47,
+   "at": "loc.ashbridge.market_district",
+   "input": "*i ignore the knife and walk to the woman in the scorched apron* Hello my name i",
+   "budgeted": 1368,
+   "delivered": [
+    "header:80",
+    "where:43",
+    "pc:110",
+    "creation:20",
+    "present:9",
+    "gear_market:786",
+    "help:106",
+    "envelope:47",
+    "resolved:257",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:180",
+    "goals:126",
+    "relevant:327",
+    "lore:236"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 105,
+   "turn": 48,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "all of it for 30 silver? *i ask for confirmation again*",
+   "budgeted": 1260,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:110",
+    "creation:20",
+    "npc_compact:86",
+    "roster:13",
+    "settlement:34",
+    "price_contract:120",
+    "help:106",
+    "goals:74",
+    "relevant:350",
+    "lore:275",
+    "envelope:68",
+    "resolved:105",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 109,
+   "turn": 49,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "I sell 1 × F-Rank Goblin Lookout Club, 1 × F-Rank Goblin Lookout Club, 1 × F-Ran",
+   "budgeted": 1346,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:75",
+    "creation:20",
+    "npc_compact:86",
+    "roster:13",
+    "settlement:34",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "corrections:67",
+    "resolved:139",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:317",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 111,
+   "turn": 50,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "allright ill come to you first then *i say smiling and offer my hand* to a good ",
+   "budgeted": 1351,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:75",
+    "creation:20",
+    "npc_compact:125",
+    "roster:13",
+    "settlement:34",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "corrections:52",
+    "resolved:105",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:335",
+    "lore:166"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t49.m110.d3_2.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 113,
+   "turn": 51,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "I buy 1 × fine F-Rank light armor from Marta, merchant, woman in a scorched apro",
+   "budgeted": 1349,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:83",
+    "creation:20",
+    "npc_compact:125",
+    "roster:13",
+    "settlement:34",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "corrections:67",
+    "resolved:95",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:336",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t49.m110.d3_2.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 117,
+   "turn": 52,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "*i go to the fitting stool and swap my equipped Starter Light Robes with the fin",
+   "budgeted": 1350,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:83",
+    "creation:20",
+    "npc_compact:125",
+    "roster:13",
+    "settlement:34",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "resolved:96",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:338",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t49.m110.d3_2.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 119,
+   "turn": 53,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "I ask Marta, merchant, woman in a scorched apron for a bid on 1 × Starter Light ",
+   "budgeted": 1378,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:83",
+    "creation:20",
+    "npc_compact:162",
+    "roster:13",
+    "gear_market:786",
+    "price_contract:120",
+    "help:106",
+    "envelope:68",
+    "corrections:67",
+    "resolved:121",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "goals:74",
+    "relevant:340",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t52.m118.d1.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 121,
+   "turn": 54,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "deal *i say and sell the Starter Light Robes for 4 copper*",
+   "budgeted": 1387,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:83",
+    "creation:20",
+    "npc_compact:162",
+    "roster:13",
+    "gear_market:786",
+    "price_contract:120",
+    "help:106",
+    "envelope:68",
+    "corrections:102",
+    "resolved:130",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "goals:74",
+    "relevant:342",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t52.m118.d1.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 123,
+   "turn": 55,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "I sell 1 × Starter Light Robes to Marta, merchant, woman in a scorched apron for",
+   "budgeted": 1388,
+   "delivered": [
+    "header:87",
+    "where:61",
+    "pc:78",
+    "creation:20",
+    "npc_compact:162",
+    "roster:13",
+    "settlement:34",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "corrections:67",
+    "resolved:102",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:339",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t52.m118.d1.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 125,
+   "turn": 56,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "input": "im on my way then. ill come find you if i have more things to sell *i say smilin",
+   "budgeted": 1485,
+   "delivered": [
+    "header:87",
+    "where:31",
+    "pc:78",
+    "creation:20",
+    "npc_compact:162",
+    "roster:13",
+    "gear_market:786",
+    "help:106",
+    "envelope:68",
+    "corrections:51",
+    "resolved:233",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:34",
+    "goals:74",
+    "relevant:346",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.marta"
+   ],
+   "npcs": [
+    {
+     "id": "npc.marta",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t52.m118.d1.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 127,
+   "turn": 57,
+   "at": "loc.ashbridge.market_district",
+   "input": "*i walk inside the store and look around*",
+   "budgeted": 1382,
+   "delivered": [
+    "header:79",
+    "where:19",
+    "pc:78",
+    "creation:20",
+    "present:9",
+    "settlement:179",
+    "npc_continuity:107",
+    "named:116",
+    "help:106",
+    "goals:113",
+    "relevant:340",
+    "envelope:47",
+    "resolved:235",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 129,
+   "turn": 58,
+   "at": "loc.ashbridge.market_district.warded_goods",
+   "input": "*i show her my staff* i would like to sell my staff and upgrade to a better weap",
+   "budgeted": 1398,
+   "delivered": [
+    "header:78",
+    "where:48",
+    "pc:78",
+    "creation:20",
+    "npc_compact:90",
+    "roster:17",
+    "settlement:33",
+    "gear_market:786",
+    "npc_continuity:107",
+    "help:106",
+    "envelope:69",
+    "resolved:83",
+    "report:74"
+   ],
+   "dropped": [
+    "goals:74",
+    "relevant:343",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcwarded_shopkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwarded_shopkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 131,
+   "turn": 59,
+   "at": "loc.ashbridge.market_district.warded_goods",
+   "input": "my bad *i say apologizing* thank you for the directions *i then leave the store ",
+   "budgeted": 1233,
+   "delivered": [
+    "header:78",
+    "where:22",
+    "pc:78",
+    "creation:20",
+    "npc_compact:90",
+    "roster:17",
+    "settlement:33",
+    "price_contract:120",
+    "npc_continuity:107",
+    "help:106",
+    "goals:116",
+    "relevant:345",
+    "envelope:69",
+    "corrections:67",
+    "resolved:243",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcwarded_shopkeeper"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwarded_shopkeeper",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 133,
+   "turn": 60,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "Hello im Alaric *i say offering my Hand* im here to look for a weapong upgrade f",
+   "budgeted": 1334,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:78",
+    "creation:20",
+    "roster:41",
+    "settlement:33",
+    "gear_market:786",
+    "help:106",
+    "envelope:72",
+    "resolved:188",
+    "report:74"
+   ],
+   "dropped": [
+    "present:160",
+    "npc_continuity:107",
+    "learning_sources:82",
+    "goals:74",
+    "relevant:346",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 135,
+   "turn": 61,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "I buy 1 × superior F-Rank staff from Tomas, general and arcane goods merchant at",
+   "budgeted": 1384,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:81",
+    "creation:20",
+    "npc_compact:151",
+    "roster:31",
+    "settlement:33",
+    "gear_market:786",
+    "help:106",
+    "envelope:70",
+    "corrections:67",
+    "resolved:94",
+    "report:74"
+   ],
+   "dropped": [
+    "present:71",
+    "npc_continuity:107",
+    "goals:74",
+    "relevant:346",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk",
+    "npc.npcemporium_fat_merchant"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 137,
+   "turn": 62,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "*i equip the Superior staff and put the starter staff into my bag*",
+   "budgeted": 1388,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:81",
+    "creation:20",
+    "npc_compact:151",
+    "roster:31",
+    "settlement:33",
+    "gear_market:786",
+    "help:106",
+    "envelope:70",
+    "corrections:80",
+    "resolved:98",
+    "report:74"
+   ],
+   "dropped": [
+    "present:71",
+    "npc_continuity:107",
+    "goals:74",
+    "relevant:340",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk",
+    "npc.npcemporium_fat_merchant"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 139,
+   "turn": 63,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "I ask Tomas, general and arcane goods merchant at the Ashbridge Emporium, younge",
+   "budgeted": 1379,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:81",
+    "creation:20",
+    "npc_compact:151",
+    "roster:31",
+    "gear_market:786",
+    "price_contract:120",
+    "help:106",
+    "envelope:70",
+    "corrections:67",
+    "resolved:122",
+    "report:74"
+   ],
+   "dropped": [
+    "present:71",
+    "npc_continuity:107",
+    "settlement:33",
+    "goals:74",
+    "relevant:343",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk",
+    "npc.npcemporium_fat_merchant"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 141,
+   "turn": 64,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "im not here to haggle i would accept 3. so your bid is 3?",
+   "budgeted": 1212,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:81",
+    "creation:20",
+    "npc_compact:151",
+    "roster:31",
+    "present:71",
+    "settlement:33",
+    "price_contract:120",
+    "npc_continuity:107",
+    "help:106",
+    "goals:74",
+    "relevant:334",
+    "envelope:70",
+    "corrections:128",
+    "resolved:122",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk",
+    "npc.npcemporium_fat_merchant"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 143,
+   "turn": 65,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "I sell 1 × Starter Arcane Staff to Tomas, general and arcane goods merchant at t",
+   "budgeted": 1387,
+   "delivered": [
+    "header:82",
+    "where:56",
+    "pc:76",
+    "creation:20",
+    "npc_compact:151",
+    "roster:31",
+    "settlement:33",
+    "gear_market:786",
+    "help:106",
+    "envelope:70",
+    "corrections:67",
+    "resolved:102",
+    "report:74"
+   ],
+   "dropped": [
+    "present:71",
+    "npc_continuity:107",
+    "goals:74",
+    "relevant:344",
+    "lore:275"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk",
+    "npc.npcemporium_fat_merchant"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 145,
+   "turn": 66,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "input": "*i say goodbye and then walk over to the guild hall to look at the questboard*",
+   "budgeted": 1682,
+   "delivered": [
+    "header:82",
+    "where:27",
+    "pc:76",
+    "creation:20",
+    "npc_compact:90",
+    "roster:36",
+    "npc_arrival:158",
+    "guild_authority:272",
+    "help:106",
+    "envelope:70",
+    "resolved:842",
+    "report:74"
+   ],
+   "dropped": [
+    "present:121",
+    "npc_continuity:107",
+    "settlement:33",
+    "goals:74",
+    "relevant:336",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.npcemporium_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcemporium_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcemporium_fat_merchant",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 147,
+   "turn": 67,
+   "at": "loc.ashbridge.guild_hall",
+   "input": "Annehmen: Cull the Tusked Boar on the Old Quarry Track",
+   "budgeted": 1554,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:91",
+    "creation:20",
+    "npc_compact:160",
+    "roster:60",
+    "world_populations:94",
+    "guild_authority:342",
+    "help:106",
+    "quests:366",
+    "envelope:74",
+    "corrections:67",
+    "resolved:225",
+    "report:74"
+   ],
+   "dropped": [
+    "present:194",
+    "npc_continuity:114",
+    "named:154",
+    "settlement:33",
+    "goals:74",
+    "dungeon:109",
+    "relevant:361",
+    "lore:189"
+   ],
+   "compact": [
+    "npc.npcguild_clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t66.m146.d7_5.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "voice",
+      "manner",
+      "interest"
+     ]
+    },
+    {
+     "id": "npc.npcstocky_adventurer_woman",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcyoung_adventurer_crossbow",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "counts": {
+  "threads_with_npc_or_pc": 49,
+  "text_replaced": 5,
+  "text_replaced_strongly": 3,
+  "when_where_lost": 3
+ },
+ "samples": [
+  {
+   "run": "user-20261128-163231-265/originals_266/avereth-events.json.gz",
+   "id": "thread.t5.1",
+   "lost": [
+    "at the Guild bar",
+    "at the tracks tomorrow and will be at the Two Stools by evening if Alaric wants in"
+   ],
+   "first": "The wiry adventurer by the board suggests Alaric join him on the mill road contract (twelve silver split, maybe three ways).",
+   "last": "The lean adventurer relays Dann Weaver's account: sheep taken three nights running off the mill road, with twelve silver between whoever dea"
+  },
+  {
+   "run": "korpus/npcpilot01/avereth-events.json",
+   "id": "thread.t11.1",
+   "lost": [
+    "at the mill sent for the Guild about the gnasher"
+   ],
+   "first": "Widow Hessa at the mill sent for the Guild about the gnasher; she is half blind and easily startled at her door",
+   "last": "Widow Hessa met at her mill door; she heard from Dodd that the gnasher is dead and is questioning Alaric about the kill"
+  },
+  {
+   "run": "korpus/npcpilot01/avereth-events.json",
+   "id": "thread.t34.1",
+   "lost": [
+    "at the Woolpack by the south gate",
+    "tonight"
+   ],
+   "first": "Muller said he'd put copper in for whoever cleared the millpond gnasher, but hearing the beast tore Alaric's arm he went off to his sister's",
+   "last": "Muller confirms the clerk's tale himself: forty silver owed to Garvin Hesse, no repayment since the goblins blocked the millrace, and Hesse'"
+  }
+ ]
+}

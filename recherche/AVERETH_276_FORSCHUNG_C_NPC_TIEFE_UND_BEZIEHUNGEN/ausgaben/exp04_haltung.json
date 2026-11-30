@@ -1,0 +1,157 @@
+{
+ "unique_social_memories": 83,
+ "memory_hits": 10,
+ "fact_hits": 20,
+ "samples": [
+  [
+   "memory",
+   "openrouter-20261128-fundament-262/BaseFight/events.json.gz",
+   "Garrick warned the newcomer not to trust Ossen with anything shiny, recounting how Ossen once fell in a pit and claimed the shiny thing that fell in with him"
+  ],
+  [
+   "fact",
+   "openrouter-20261128-fundament-262/BaseFight/events.json.gz",
+   "advice: Light or fire down there is worth more than a sword; the stair is open, the dark at the bottom isn't"
+  ],
+  [
+   "fact",
+   "openrouter-20261128-e-rank-263/Pelt/events.json.gz",
+   "manner: flat appraising manner, sizes up carcasses like goods at market"
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/revision-laufender-extractor/engine-events.json.gz",
+   "credit: Brigid Halloran is good for what she owes; Wren has pulled her teeth and set her cousin's arm"
+  ],
+  [
+   "memory",
+   "openrouter-20261124-langzeit-211/alderwatch-211/engine-events.json.gz",
+   "Facinatus dressed {pc}'s arm with spirits, salve and a snug binding for two days' worth, and advised a quiet inn, noting the Rest has a lock and the Herron only a latch."
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/alderwatch-211/engine-events.json.gz",
+   "voice: reads people unhurried, top to bottom like a slip"
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/alderwatch-210/engine-events.json.gz",
+   "manner: dozes standing like an old soldier, wakes at every change in sound"
+  ],
+  [
+   "memory",
+   "openrouter-20261124-langzeit-211/halloran-210/engine-events.json.gz",
+   "Tam, fever gray but steadier, checked the knife's edge like his father and asked if {pc} wanted it back; Wren ruled he keeps it and minds the giving"
+  ],
+  [
+   "memory",
+   "openrouter-20261124-langzeit-211/halloran-210/engine-events.json.gz",
+   "Widow Marek fed {pc} thick porridge with honey from her own hives and toasted bread, testing his name like a coin between her teeth and approving of it"
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/halloran-210/engine-events.json.gz",
+   "knows_haggar_s_family: called the merchant's man \"Haggar's boy — he counts like his father. Backward.\""
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/halloran-211/engine-events.json.gz",
+   "obligation: owes Tomen a word for branding him guilty before reading the ground"
+  ],
+  [
+   "memory",
+   "openrouter-20261124-langzeit-211/halloran-211/engine-events.json.gz",
+   "Brigid took Tomen's retraction standing, jaw working: 'He read the ground' — Tam will sleep easier tonight, and a word is owed by the fire, not by the door"
+  ],
+  [
+   "fact",
+   "openrouter-20261124-langzeit-211/anzeige-furt/engine-events.json.gz",
+   "voice_manner: plain, wry farm speech; counts his carts and grudging thanks"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-trust-c-208/engine-events.json.gz",
+   "knows_of: Marta Halloran and Tam; says the name like one she owes something to"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-trust-c-208/engine-events.json.gz",
+   "fee_stance: no silver up front demanded; she asks what Marta promised and what Alaric is owed"
+  ],
+  [
+   "memory",
+   "testrun_10b/openrouter-20261124-kontinuitaet-pilot-210/engine-events.json.gz",
+   "Dann told his mother the stranger is a mage who helped bring in the sheaves and offers to go for Mother Wren; she looked at {pc} wanting and distrusting the rope thrown i"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-kontinuitaet-pilot-210/engine-events.json.gz",
+   "message: Five silver goes to Mother Wren for the mix; her thanks written down plain for Alaric to carry"
+  ],
+  [
+   "memory",
+   "user-20261130-143042-276/originals/events.json",
+   "{pc} met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Doran's younger brother). Brenna "
+  ],
+  [
+   "fact",
+   "user-20261126-085419-218/originals/avereth-events.json",
+   "warns: reedflat pelts are worth little in summer, so don't expect fur-trader coin"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-trust-b-208/engine-events.json.gz",
+   "past_loss_to_toll_men: once had a loaf's worth taken off him by the toll men"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-trust-b-208/engine-events.json.gz",
+   "pays_toll: two coppers to the toll men at every crossing, 'like always'"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-kontinuitaet-b-210/engine-events.json.gz",
+   "mill_keeper: Osser runs the mill and will come for the cart if asked, charging half its worth for the bother"
+  ],
+  [
+   "fact",
+   "testrun_10b/openrouter-20261124-kontinuitaet-b-210/engine-events.json.gz",
+   "care_terms: the Hallorans will owe her the boy's rest: broth, clean linen, someone sitting up nights"
+  ],
+  [
+   "memory",
+   "user12/phase-b/events.json",
+   "Marta caught {pc}'s wave on his way out of the blade shop and something like a smile crossed her face"
+  ],
+  [
+   "memory",
+   "korpus/npcpilot01/avereth-events.json",
+   "Widow Hessa thanked {pc} for killing the millpond gnasher with warm bread and butter from her own oven and cow, saying refusing a widow's bread is bad luck in the parish"
+  ],
+  [
+   "fact",
+   "korpus/npcpilot01/avereth-events.json",
+   "advice: Harl is the pelt buyer in Ashbridge; he will weigh the dog pelt and pay coin, but a dog skin is not worth much"
+  ],
+  [
+   "fact",
+   "korpus/npcpilot01/avereth-events.json",
+   "mood: has been drinking since the afternoon bell and grumbling at anyone who'll listen; some business with the Guild this morning that didn't go how he liked"
+  ],
+  [
+   "memory",
+   "korpus/npcpilot01/avereth-events.json",
+   "Muller, paid for the fangs, warns {pc} to mind the fen road east: the ford is up and Coldharbour's ferryman is robbing folk at double rates, half a serpent's worth of use"
+  ],
+  [
+   "fact",
+   "korpus/npcpilot01/avereth-events.json",
+   "observation: saw a shepherd driving a flock of forty or fifty sheep hard east with two dogs, past the red-band cairn, refusing to answer his call — running decided, like "
+  ],
+  [
+   "fact",
+   "korpus/npcpilot01/avereth-events.json",
+   "debt: owes Garvin Hesse forty silver borrowed to rebuild the millpond dam after the spring floods; with no grinding fees since goblins came to the millrace woods, Hesse's"
+  ]
+ ]
+}

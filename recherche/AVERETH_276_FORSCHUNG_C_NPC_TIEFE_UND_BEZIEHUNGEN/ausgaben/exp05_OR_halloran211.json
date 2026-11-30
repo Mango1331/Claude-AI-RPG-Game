@@ -1,0 +1,307 @@
+{
+ "summary": {
+  "label": "OR_halloran211",
+  "turns": 37,
+  "turns_with_hint": 8,
+  "raw_candidates_without_lock": 19,
+  "hints_after_lock": 8,
+  "by_pattern": {
+   "P2_wiedersehen": 5,
+   "P1_absprache": 3
+  }
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.halloran_steading",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.halloran_steading",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.halloran_steading",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.halloran_steading",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.halloran_steading",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "loc.ashbridge.mother_wrens_house",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 27,
+   "turn": 14,
+   "at": "loc.ashbridge.mother_wrens_house",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 15,
+   "at": "loc.halloran_steading",
+   "candidates": [
+    "P2_wiedersehen:npc.npctams_mother"
+   ],
+   "hint": "P2_wiedersehen npc.npctams_mother: 9 h since they last shared a moment"
+  },
+  {
+   "u": 31,
+   "turn": 16,
+   "at": "loc.halloran_steading",
+   "candidates": [
+    "P2_wiedersehen:npc.npctams_mother"
+   ],
+   "hint": null
+  },
+  {
+   "u": 33,
+   "turn": 17,
+   "at": "loc.halloran_steading",
+   "candidates": [
+    "P2_wiedersehen:npc.npctams_mother"
+   ],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 18,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 37,
+   "turn": 19,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 39,
+   "turn": 20,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [
+    "P2_wiedersehen:npc.mother_wren"
+   ],
+   "hint": "P2_wiedersehen npc.mother_wren: 8 h since they last shared a moment"
+  },
+  {
+   "u": 41,
+   "turn": 21,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [
+    "P2_wiedersehen:npc.mother_wren",
+    "P1_absprache:npc.npctams_mother"
+   ],
+   "hint": "P1_absprache npc.npctams_mother: open between them: Brigid Halloran says they cannot pay yet but would rather owe Mother Wren than b"
+  },
+  {
+   "u": 43,
+   "turn": 22,
+   "at": "loc.bridge_road_half_mile_short_of_the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 45,
+   "turn": 23,
+   "at": "loc.the_ford",
+   "candidates": [
+    "P2_wiedersehen:npc.dann"
+   ],
+   "hint": "P2_wiedersehen npc.dann: 20 h since they last shared a moment"
+  },
+  {
+   "u": 47,
+   "turn": 24,
+   "at": "loc.the_ford",
+   "candidates": [
+    "P2_wiedersehen:npc.dann"
+   ],
+   "hint": null
+  },
+  {
+   "u": 49,
+   "turn": 25,
+   "at": "loc.the_ford",
+   "candidates": [
+    "P2_wiedersehen:npc.dann"
+   ],
+   "hint": null
+  },
+  {
+   "u": 51,
+   "turn": 26,
+   "at": "loc.the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 53,
+   "turn": 27,
+   "at": "loc.halloran_steading",
+   "candidates": [
+    "P2_wiedersehen:npc.pell",
+    "P1_absprache:npc.npctams_mother"
+   ],
+   "hint": "P2_wiedersehen npc.pell: 21 h since they last shared a moment"
+  },
+  {
+   "u": 55,
+   "turn": 28,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 57,
+   "turn": 29,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [
+    "P1_absprache:npc.npctams_mother",
+    "P2_wiedersehen:npc.pell"
+   ],
+   "hint": "P1_absprache npc.npctams_mother: open between them: Brigid Halloran says they cannot pay yet but would rather owe Mother Wren than b"
+  },
+  {
+   "u": 59,
+   "turn": 30,
+   "at": "loc.tomens_meadow",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 61,
+   "turn": 31,
+   "at": "loc.tomens_meadow",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 63,
+   "turn": 32,
+   "at": "loc.the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 65,
+   "turn": 33,
+   "at": "loc.the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 67,
+   "turn": 34,
+   "at": "loc.the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 69,
+   "turn": 35,
+   "at": "loc.the_ford",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 71,
+   "turn": 36,
+   "at": "loc.tomens_meadow",
+   "candidates": [
+    "P1_absprache:npc.tomen"
+   ],
+   "hint": "P1_absprache npc.tomen: open between them: Tomen stays to cut brush at the downstream end of the flooded cut while Alaric f"
+  },
+  {
+   "u": 73,
+   "turn": 37,
+   "at": "loc.tomens_meadow",
+   "candidates": [
+    "P1_absprache:npc.tomen"
+   ],
+   "hint": null
+  },
+  {
+   "u": 75,
+   "turn": 38,
+   "at": "loc.tomens_meadow",
+   "candidates": [
+    "P1_absprache:npc.tomen"
+   ],
+   "hint": null
+  },
+  {
+   "u": 77,
+   "turn": 39,
+   "at": "loc.halloran_steading.halloran_house_main_room",
+   "candidates": [
+    "P2_wiedersehen:npc.nesta",
+    "P1_absprache:npc.npctams_mother",
+    "P2_wiedersehen:npc.npctams_mother"
+   ],
+   "hint": "P2_wiedersehen npc.nesta: 8 h since they last shared a moment"
+  }
+ ]
+}

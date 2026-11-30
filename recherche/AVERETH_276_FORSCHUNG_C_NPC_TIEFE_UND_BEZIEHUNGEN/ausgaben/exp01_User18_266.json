@@ -1,0 +1,1933 @@
+{
+ "summary": {
+  "label": "User18_266",
+  "turns": 34,
+  "errors": 0,
+  "turns_with_present_npc": 23,
+  "npc_turn_slots": 52,
+  "party_turn_slots": 12,
+  "party_without_card": 4,
+  "party_roster_only": 4,
+  "slots_with_attitude": 0,
+  "slots_without_attitude": 52,
+  "compact_slots": 21,
+  "compact_without_attitude": 21,
+  "compact_last_combat": 6,
+  "compact_knows_mech_dominant": 6,
+  "present_dropped_turns": 18,
+  "last_meaningful_kinds": {
+   "combat": 8
+  },
+  "max_repeat_same_last": 17
+ },
+ "rows": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.alderwatch.verge",
+   "input": "*i walk into the city ahead and make my way over to the adventurers guild*",
+   "budgeted": 980,
+   "delivered": [
+    "header:86",
+    "where:30",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "lore:245",
+    "envelope:47",
+    "resolved:257",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i wait for Brandt to finish and then step up and say* Hello im Alaric Red and i",
+   "budgeted": 1245,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:59",
+    "creation:20",
+    "npc_compact:86",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:94",
+    "private_recall:71",
+    "relevant:88",
+    "lore:200",
+    "envelope:68",
+    "resolved:215",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i pay 2 silver and finish the registration*",
+   "budgeted": 1251,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:65",
+    "creation:20",
+    "npc_compact:96",
+    "roster:17",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:94",
+    "private_recall:71",
+    "relevant:88",
+    "lore:236",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "Yes i just registered *i say and walk over to the wiry adventurer offering my ha",
+   "budgeted": 1362,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:65",
+    "creation:20",
+    "roster:39",
+    "present:147",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:94",
+    "private_recall:104",
+    "relevant:123",
+    "lore:236",
+    "envelope:71",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i look at the questboard*",
+   "budgeted": 1385,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:65",
+    "creation:20",
+    "npc_compact:130",
+    "roster:46",
+    "guild_authority:229",
+    "help:106",
+    "private_recall:71",
+    "envelope:72",
+    "resolved:613",
+    "report:74"
+   ],
+   "dropped": [
+    "present:127",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:200",
+    "lore:87"
+   ],
+   "compact": [
+    "npc.npcwiry_adventurer",
+    "npc.sera"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "Ill take the Cull the Millpond Gnashers. if you want to team up we can",
+   "budgeted": 1485,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:76",
+    "creation:20",
+    "npc_compact:91",
+    "roster:52",
+    "world_populations:101",
+    "guild_authority:229",
+    "help:106",
+    "quests:376",
+    "envelope:72",
+    "corrections:46",
+    "resolved:329",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:290",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.sera"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 21,
+   "turn": 8,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "lets split it 3 ways equally *i say smiling as we walk to the east gate* so you ",
+   "budgeted": 1522,
+   "delivered": [
+    "header:128",
+    "where:59",
+    "pc:76",
+    "creation:20",
+    "npc_compact:91",
+    "roster:52",
+    "world_populations:101",
+    "guild_authority:229",
+    "help:106",
+    "quests:376",
+    "envelope:72",
+    "resolved:329",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "party:119",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:321",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.sera"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 25,
+   "turn": 9,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*we start walking towards the east gate as i say* so you both are rogues im assu",
+   "budgeted": 1395,
+   "delivered": [
+    "header:128",
+    "where:24",
+    "pc:76",
+    "creation:20",
+    "npc_compact:91",
+    "roster:52",
+    "settlement:33",
+    "world_populations:101",
+    "guild_authority:229",
+    "help:106",
+    "quests:376",
+    "envelope:72",
+    "resolved:169",
+    "report:74"
+   ],
+   "dropped": [
+    "present:201",
+    "party:119",
+    "dungeon:94",
+    "relevant:347",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.sera"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 27,
+   "turn": 10,
+   "at": "loc.alderwatch.alderwatch_east_gate",
+   "input": "okay then ill leave you the opening and react to the situations *i say and we ma",
+   "budgeted": 1476,
+   "delivered": [
+    "header:119",
+    "where:32",
+    "pc:76",
+    "creation:20",
+    "npc_compact:164",
+    "roster:27",
+    "world_populations:101",
+    "guild_authority:229",
+    "help:106",
+    "quests:376",
+    "envelope:144",
+    "resolved:258",
+    "report:74"
+   ],
+   "dropped": [
+    "present:64",
+    "party:119",
+    "settlement:33",
+    "goals:65",
+    "relevant:347",
+    "lore:245"
+   ],
+   "compact": [
+    "npc.sera",
+    "npc.npcwiry_adventurer"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 29,
+   "turn": 11,
+   "at": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+   "input": "let me start the ambush and you 2 pick off what is still breathing",
+   "budgeted": 1322,
+   "delivered": [
+    "header:129",
+    "where:73",
+    "pc:120",
+    "creation:20",
+    "roster:91",
+    "world_populations:101",
+    "facts:104",
+    "quests:10",
+    "private_recall:96",
+    "envelope:42",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:651",
+    "report:74"
+   ],
+   "dropped": [
+    "present:731",
+    "party:119",
+    "relevant:336",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 35,
+   "turn": 12,
+   "at": "realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch",
+   "input": "im fine *i say and we start making our way back to the guild hall*",
+   "budgeted": 1771,
+   "delivered": [
+    "header:129",
+    "where:37",
+    "pc:56",
+    "creation:20",
+    "npc_compact:298",
+    "roster:80",
+    "world_populations:101",
+    "guild_authority:174",
+    "help:106",
+    "facts:104",
+    "quests:388",
+    "envelope:122",
+    "resolved:315",
+    "report:74"
+   ],
+   "dropped": [
+    "present:261",
+    "party:119",
+    "goals:41",
+    "relevant:335",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.sera",
+    "npc.npcwiry_adventurer"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 37,
+   "turn": 13,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i turn the quest in*",
+   "budgeted": 1394,
+   "delivered": [
+    "header:128",
+    "where:59",
+    "pc:85",
+    "creation:20",
+    "npc_compact:289",
+    "roster:27",
+    "present:64",
+    "settlement:33",
+    "party:119",
+    "guild_authority:229",
+    "help:106",
+    "private_recall:145",
+    "envelope:71",
+    "resolved:135",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:94",
+    "relevant:336",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.sera",
+    "npc.npcwiry_adventurer"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 41,
+   "turn": 14,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "then lets part ways for now *i say smiling* it was nice to work with you. ill se",
+   "budgeted": 1373,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:85",
+    "creation:20",
+    "npc_compact:289",
+    "roster:46",
+    "present:158",
+    "settlement:33",
+    "settled_reward:40",
+    "party:7",
+    "guild_authority:229",
+    "help:106",
+    "private_recall:130",
+    "envelope:72",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:94",
+    "relevant:344",
+    "lore:87"
+   ],
+   "compact": [
+    "npc.sera",
+    "npc.npcwiry_adventurer"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcwiry_adventurer",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "combat"
+     ],
+     "knows_total": 4,
+     "knows_mechanical": 4,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 43,
+   "turn": 15,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i look at the questboard*",
+   "budgeted": 1376,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:85",
+    "creation:20",
+    "npc_compact:125",
+    "roster:17",
+    "settled_reward:40",
+    "party:7",
+    "guild_authority:229",
+    "help:106",
+    "private_recall:130",
+    "envelope:68",
+    "resolved:512",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "named:370",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:347",
+    "lore:87"
+   ],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 45,
+   "turn": 16,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "Annehmen: Clear Old Crown Catacombs, Level 1",
+   "budgeted": 1453,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:98",
+    "creation:20",
+    "npc_compact:125",
+    "roster:17",
+    "settled_reward:40",
+    "guild_authority:229",
+    "help:106",
+    "quests:496",
+    "envelope:68",
+    "corrections:67",
+    "resolved:217",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "party:7",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:375",
+    "lore:87"
+   ],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 47,
+   "turn": 17,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i make my way over to the Old Crown*",
+   "budgeted": 1472,
+   "delivered": [
+    "header:91",
+    "where:68",
+    "pc:98",
+    "creation:20",
+    "npc_compact:129",
+    "roster:17",
+    "guild_authority:229",
+    "help:106",
+    "quests:496",
+    "envelope:68",
+    "resolved:272",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "party:7",
+    "settlement:33",
+    "dungeon:94",
+    "relevant:374",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 49,
+   "turn": 18,
+   "at": "loc.orchard_track_below_the_ruined_chapel",
+   "input": "#rest 120",
+   "budgeted": 1387,
+   "delivered": [
+    "header:86",
+    "where:79",
+    "pc:98",
+    "creation:20",
+    "npc_compact:93",
+    "roster:34",
+    "world_area:74",
+    "party:7",
+    "help:106",
+    "quests:458",
+    "private_recall:182",
+    "envelope:104",
+    "resolved:229",
+    "report:74"
+   ],
+   "dropped": [
+    "present:114",
+    "relevant:335",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.tomen"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npctemple_warden_orchard",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.tomen",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 51,
+   "turn": 19,
+   "at": "loc.orchard_track_below_the_ruined_chapel",
+   "input": "*i continue my way to the dungeon*",
+   "budgeted": 1394,
+   "delivered": [
+    "header:86",
+    "where:104",
+    "pc:98",
+    "creation:20",
+    "npc_compact:93",
+    "roster:34",
+    "world_area:74",
+    "party:7",
+    "help:106",
+    "quests:496",
+    "private_recall:78",
+    "envelope:104",
+    "resolved:302",
+    "report:74"
+   ],
+   "dropped": [
+    "present:114",
+    "relevant:340",
+    "lore:235"
+   ],
+   "compact": [
+    "npc.tomen"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npctemple_warden_orchard",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.tomen",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 53,
+   "turn": 20,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "Arcane Wave → MEDIUM · trifft: Risen Bones A, Risen Bones B · 14 MP",
+   "budgeted": 1696,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:120",
+    "creation:20",
+    "combat:131",
+    "help:106",
+    "facts:33",
+    "dungeon:367",
+    "quests:458",
+    "corrections:102",
+    "chronicle:66",
+    "resolved:370",
+    "report:74"
+   ],
+   "dropped": [
+    "present:94",
+    "npc_continuity:83",
+    "named:79",
+    "party:7",
+    "features:54",
+    "relevant:345",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 55,
+   "turn": 21,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "Flame Lance → Risen Bones A · 16 MP",
+   "budgeted": 1547,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:139",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:49",
+    "dungeon:364",
+    "quests:458",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:286",
+    "report:74"
+   ],
+   "dropped": [
+    "present:83",
+    "party:7",
+    "features:54",
+    "relevant:337",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 61,
+   "turn": 23,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "*i continue deeper into the dungeon+",
+   "budgeted": 1501,
+   "delivered": [
+    "header:91",
+    "where:28",
+    "pc:112",
+    "creation:20",
+    "roster:34",
+    "help:106",
+    "facts:49",
+    "dungeon:406",
+    "quests:458",
+    "resolved:225",
+    "report:74"
+   ],
+   "dropped": [
+    "present:83",
+    "party:7",
+    "features:54",
+    "relevant:331",
+    "lore:245"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 63,
+   "turn": 24,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "input": "Arcane Wave → SHORT · trifft: Restless Skeleton A, Restless Skeleton B · 14 MP",
+   "budgeted": 1619,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:83",
+    "creation:20",
+    "roster:36",
+    "help:106",
+    "facts:64",
+    "dungeon:379",
+    "quests:458",
+    "corrections:141",
+    "chronicle:66",
+    "resolved:382",
+    "report:74"
+   ],
+   "dropped": [
+    "present:122",
+    "party:7",
+    "relevant:337",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 67,
+   "turn": 25,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "input": "*i continue on deeper torwards the sound*",
+   "budgeted": 1488,
+   "delivered": [
+    "header:91",
+    "where:28",
+    "pc:128",
+    "creation:20",
+    "roster:36",
+    "help:106",
+    "facts:64",
+    "dungeon:379",
+    "quests:458",
+    "resolved:206",
+    "report:74"
+   ],
+   "dropped": [
+    "present:122",
+    "party:7",
+    "relevant:345",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 69,
+   "turn": 26,
+   "at": "loc.old_crown_catacombs.l1_s3",
+   "input": "*i sneak down and go down the corridor*",
+   "budgeted": 1551,
+   "delivered": [
+    "header:90",
+    "where:28",
+    "pc:128",
+    "creation:20",
+    "help:106",
+    "dungeon:426",
+    "quests:458",
+    "resolved:323",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "party:7",
+    "relevant:328",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 71,
+   "turn": 27,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "Flame Lance → Gallery Warden · 16 MP",
+   "budgeted": 1606,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:150",
+    "creation:20",
+    "combat:93",
+    "help:106",
+    "dungeon:394",
+    "quests:458",
+    "corrections:108",
+    "chronicle:66",
+    "resolved:294",
+    "report:74"
+   ],
+   "dropped": [
+    "present:106",
+    "party:7",
+    "relevant:345",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 73,
+   "turn": 28,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "Basic Attack → Gallery Warden",
+   "budgeted": 1609,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:83",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:414",
+    "quests:442",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:409",
+    "report:74"
+   ],
+   "dropped": [
+    "present:87",
+    "party:7",
+    "relevant:343",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 77,
+   "turn": 29,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "*i exit the dungeon and make my way back to the adventurer hall*",
+   "budgeted": 1718,
+   "delivered": [
+    "header:90",
+    "where:26",
+    "pc:154",
+    "creation:20",
+    "roster:17",
+    "npc_arrival:133",
+    "help:106",
+    "facts:28",
+    "dungeon:380",
+    "quests:436",
+    "resolved:354",
+    "report:74"
+   ],
+   "dropped": [
+    "present:87",
+    "party:7",
+    "goals:41",
+    "relevant:297",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 79,
+   "turn": 30,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i turn the quest in*",
+   "budgeted": 1307,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:147",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "npc_continuity:289",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "dungeon:94",
+    "private_recall:130",
+    "envelope:47",
+    "resolved:137",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:346",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 81,
+   "turn": 31,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "ill see *i say and look around the hall to see who is all here*",
+   "budgeted": 1362,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:147",
+    "creation:20",
+    "npc_compact:129",
+    "roster:19",
+    "settlement:33",
+    "settled_reward:22",
+    "npc_continuity:289",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "private_recall:130",
+    "envelope:69",
+    "corrections:76",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:94",
+    "relevant:341",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.npcguild_counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    }
+   ]
+  },
+  {
+   "u": 83,
+   "turn": 32,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i walk over to the pair* hello again",
+   "budgeted": 1342,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:147",
+    "creation:20",
+    "roster:54",
+    "present:289",
+    "settlement:33",
+    "settled_reward:22",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "private_recall:111",
+    "envelope:76",
+    "resolved:218",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "dungeon:94",
+    "relevant:337",
+    "lore:87"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    },
+    {
+     "id": "npc.npclean_fellow",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcroundfaced_girl",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 85,
+   "turn": 33,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "ah sorry im Alaric i must have seen wrong first. i just heard Danns name and i k",
+   "budgeted": 1357,
+   "delivered": [
+    "header:91",
+    "where:82",
+    "pc:147",
+    "creation:20",
+    "roster:54",
+    "present:289",
+    "settlement:33",
+    "settled_reward:22",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "dungeon:94",
+    "private_recall:125",
+    "envelope:76",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "named:370",
+    "relevant:334",
+    "lore:87"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    },
+    {
+     "id": "npc.npclean_fellow",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcroundfaced_girl",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 87,
+   "turn": 34,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "im not sure *i say and excuse myself to go look for the \"two stools\"*",
+   "budgeted": 1376,
+   "delivered": [
+    "header:91",
+    "where:54",
+    "pc:147",
+    "creation:20",
+    "roster:54",
+    "present:289",
+    "settlement:33",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "dungeon:94",
+    "private_recall:168",
+    "envelope:76",
+    "resolved:123",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "named:370",
+    "relevant:357",
+    "lore:87"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    },
+    {
+     "id": "npc.npclean_fellow",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcroundfaced_girl",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 89,
+   "turn": 35,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "did you see where he went? *i ask the barman*",
+   "budgeted": 1348,
+   "delivered": [
+    "header:91",
+    "where:75",
+    "pc:147",
+    "creation:20",
+    "roster:70",
+    "present:337",
+    "settlement:33",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "private_recall:168",
+    "envelope:78",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "named:200",
+    "dungeon:94",
+    "relevant:342",
+    "lore:87"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    },
+    {
+     "id": "npc.npclean_fellow",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcroundfaced_girl",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcnpcbarman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 91,
+   "turn": 36,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i follow the directions and look for him*",
+   "budgeted": 1346,
+   "delivered": [
+    "header:91",
+    "where:71",
+    "pc:147",
+    "creation:20",
+    "roster:70",
+    "present:337",
+    "settlement:33",
+    "party:7",
+    "guild_authority:230",
+    "help:106",
+    "private_recall:168",
+    "envelope:78",
+    "resolved:123",
+    "report:74"
+   ],
+   "dropped": [
+    "npc_continuity:289",
+    "dungeon:94",
+    "relevant:341",
+    "lore:87"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.npcguild_counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": [
+      "manner"
+     ]
+    },
+    {
+     "id": "npc.npclean_fellow",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcroundfaced_girl",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.npcnpcbarman",
+     "party": false,
+     "card": "card",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  }
+ ]
+}

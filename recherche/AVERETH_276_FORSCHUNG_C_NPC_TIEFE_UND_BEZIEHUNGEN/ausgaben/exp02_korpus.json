@@ -1,0 +1,1935 @@
+{
+ "runs": [
+  {
+   "events": 194,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 4,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 4,
+    "episode": 9,
+    "narrated_meaningful": 1
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 2,
+   "path": "testrun_10b/user-20261128-163231-265/originals/avereth-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 746,
+   "turns": 36,
+   "extractions": 33,
+   "npcs": 8,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 8,
+    "episode": 27,
+    "combat_meaningful": 4
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 2,
+   "path": "testrun_10b/user-20261128-163231-265/originals_266/avereth-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 158,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 1,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 1,
+    "episode": 9
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261129-004725-268/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 259,
+   "turns": 16,
+   "extractions": 14,
+   "npcs": 3,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 1,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dammar.attitude.pc",
+     "delta": 10,
+     "why": "saw Alaric kill the strider with one fire lance and reassessed him"
+    }
+   ],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "episode": 12,
+    "meeting": 3,
+    "combat_meaningful": 2,
+    "narrated_meaningful": 1
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 3,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261126-233937-220/originals/avereth-events.json",
+   "build": ""
+  },
+  {
+   "events": 225,
+   "turns": 13,
+   "extractions": 11,
+   "npcs": 3,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 9,
+    "narrated_meaningful": 1,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261124-014928-208/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 283,
+   "turns": 15,
+   "extractions": 13,
+   "npcs": 5,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 1,
+    "anchor_absent": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 12,
+    "narrated_meaningful": 1,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 1,
+   "party_members": 1,
+   "path": "testrun_10b/openrouter-20261128-fundament-262/BaseFight/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 286,
+   "turns": 17,
+   "extractions": 15,
+   "npcs": 4,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 1,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.ossen.attitude.pc",
+     "delta": 3,
+     "why": "impressed by Alaric's Flame Lance: \"You don't kick river water after all\""
+    }
+   ],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_absent": 1
+   },
+   "memories": {
+    "meeting": 4,
+    "episode": 13,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 1,
+   "path": "testrun_10b/openrouter-20261128-fundament-262/CandidateFight/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 598,
+   "turns": 30,
+   "extractions": 28,
+   "npcs": 5,
+   "npcs_entered_2plus": 4,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 5,
+   "anchors_by_pred": {
+    "manner": 3,
+    "interest": 1,
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_value": 1,
+    "anchor_absent": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 26,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 1,
+   "path": "testrun_10b/openrouter-20261128-e-rank-263/Pelt/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 895,
+   "turns": 42,
+   "extractions": 40,
+   "npcs": 8,
+   "npcs_entered_2plus": 4,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 5,
+   "anchors_by_pred": {
+    "manner": 3,
+    "voice": 1,
+    "interest": 1
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 3,
+    "anchor_value": 3
+   },
+   "memories": {
+    "meeting": 8,
+    "episode": 32,
+    "narrated_meaningful": 1,
+    "combat_meaningful": 5
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 1,
+   "path": "testrun_10b/openrouter-20261128-e-rank-263/Mastery/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 501,
+   "turns": 29,
+   "extractions": 27,
+   "npcs": 3,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 21,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261122-161817-205/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 405,
+   "turns": 25,
+   "extractions": 23,
+   "npcs": 7,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 3,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    },
+    {
+     "t": "relation.set",
+     "id": "rel.npc.npctams_mother.attitude.pc",
+     "delta": 10,
+     "why": "he brought Mother Wren out in the dark and wet with the supply sack; she says she won't forget it"
+    }
+   ],
+   "anchors_accepted": 3,
+   "anchors_by_pred": {
+    "manner": 2,
+    "interest": 1
+   },
+   "anchors_rejected": {
+    "anchor_value": 2
+   },
+   "memories": {
+    "meeting": 7,
+    "episode": 23,
+    "narrated_meaningful": 4
+   },
+   "social_meaningful_with_pc": 4,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/vertrag-hof/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 242,
+   "turns": 14,
+   "extractions": 12,
+   "npcs": 7,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 7,
+    "episode": 12,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/revision-laufender-extractor/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 249,
+   "turns": 15,
+   "extractions": 13,
+   "npcs": 7,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 7,
+    "episode": 13,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/revision-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 579,
+   "turns": 35,
+   "extractions": 33,
+   "npcs": 5,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 7,
+   "anchors_by_pred": {
+    "manner": 4,
+    "voice": 3
+   },
+   "anchors_rejected": {
+    "anchor_mood": 1,
+    "anchor_value": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 29,
+    "combat_meaningful": 1,
+    "narrated_meaningful": 5
+   },
+   "social_meaningful_with_pc": 4,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/alderwatch-211/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 294,
+   "turns": 17,
+   "extractions": 15,
+   "npcs": 7,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {
+    "anchor_absent": 1
+   },
+   "memories": {
+    "meeting": 7,
+    "episode": 15,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/sack-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 640,
+   "turns": 37,
+   "extractions": 35,
+   "npcs": 13,
+   "npcs_entered_2plus": 7,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 8,
+   "anchors_by_pred": {
+    "voice": 2,
+    "interest": 2,
+    "manner": 4
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 2
+   },
+   "memories": {
+    "meeting": 12,
+    "episode": 35,
+    "narrated_meaningful": 4
+   },
+   "social_meaningful_with_pc": 4,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 5,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/alderwatch-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 504,
+   "turns": 28,
+   "extractions": 26,
+   "npcs": 11,
+   "npcs_entered_2plus": 5,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 7,
+   "anchors_by_pred": {
+    "voice": 3,
+    "interest": 2,
+    "manner": 2
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 11,
+    "episode": 26,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 5,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/anzeige-urkunde/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 644,
+   "turns": 39,
+   "extractions": 37,
+   "npcs": 13,
+   "npcs_entered_2plus": 6,
+   "attitude_events": 3,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    },
+    {
+     "t": "relation.set",
+     "id": "rel.npc.widow_marek.attitude.pc",
+     "delta": 15,
+     "why": "her jaw came down off its brace at the news the boy is mending; she takes the mule back without reproach"
+    }
+   ],
+   "anchors_accepted": 3,
+   "anchors_by_pred": {
+    "interest": 1,
+    "voice": 2
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 2,
+    "anchor_absent": 2
+   },
+   "memories": {
+    "meeting": 13,
+    "episode": 37,
+    "narrated_meaningful": 10
+   },
+   "social_meaningful_with_pc": 10,
+   "pc_promises_debts": 4,
+   "npcs_learned_pc_name": 6,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/halloran-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 185,
+   "turns": 12,
+   "extractions": 10,
+   "npcs": 5,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "interest": 1
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 10,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/tor-211/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 249,
+   "turns": 15,
+   "extractions": 13,
+   "npcs": 7,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 2,
+   "anchors_by_pred": {
+    "manner": 2
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 7,
+    "episode": 13,
+    "narrated_meaningful": 5
+   },
+   "social_meaningful_with_pc": 5,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/revision-211/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 685,
+   "turns": 39,
+   "extractions": 37,
+   "npcs": 11,
+   "npcs_entered_2plus": 9,
+   "attitude_events": 3,
+   "attitude_rejected": 1,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    },
+    {
+     "t": "relation.set",
+     "id": "rel.npc.tomen.attitude.pc",
+     "delta": 15,
+     "why": "Alaric honestly said he never saw anyone cut anything, and Tomen takes that as more than Halloran's folk have said"
+    }
+   ],
+   "anchors_accepted": 6,
+   "anchors_by_pred": {
+    "manner": 3,
+    "voice": 2,
+    "interest": 1
+   },
+   "anchors_rejected": {
+    "anchor_absent": 2,
+    "anchor_scope": 1,
+    "anchor_value": 1
+   },
+   "memories": {
+    "meeting": 11,
+    "episode": 37,
+    "narrated_meaningful": 11
+   },
+   "social_meaningful_with_pc": 10,
+   "pc_promises_debts": 4,
+   "npcs_learned_pc_name": 4,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/halloran-211/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 492,
+   "turns": 30,
+   "extractions": 28,
+   "npcs": 5,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 5,
+   "anchors_by_pred": {
+    "manner": 4,
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_mood": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 24,
+    "combat_meaningful": 1,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/revision-zahlung-211/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 510,
+   "turns": 29,
+   "extractions": 27,
+   "npcs": 11,
+   "npcs_entered_2plus": 6,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 2,
+   "anchors_by_pred": {
+    "manner": 1,
+    "interest": 1
+   },
+   "anchors_rejected": {
+    "anchor_absent": 1,
+    "anchor_first_contact": 2
+   },
+   "memories": {
+    "meeting": 11,
+    "episode": 27,
+    "narrated_meaningful": 8
+   },
+   "social_meaningful_with_pc": 7,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-langzeit-211/anzeige-furt/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 235,
+   "turns": 13,
+   "extractions": 11,
+   "npcs": 2,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "episode": 10,
+    "meeting": 2,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261123-042623-207/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 408,
+   "turns": 23,
+   "extractions": 21,
+   "npcs": 12,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "voice": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 12,
+    "episode": 21,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-trust-c-208/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 284,
+   "turns": 14,
+   "extractions": 12,
+   "npcs": 3,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "episode": 11,
+    "meeting": 2,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261123-075443-207/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 408,
+   "turns": 23,
+   "extractions": 21,
+   "npcs": 12,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 12,
+    "episode": 21,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/wren/B/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 409,
+   "turns": 23,
+   "extractions": 21,
+   "npcs": 12,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "voice": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 12,
+    "episode": 21,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/wren/A/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 151,
+   "turns": 9,
+   "extractions": 7,
+   "npcs": 5,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 4,
+    "episode": 7,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/bren/B/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 145,
+   "turns": 9,
+   "extractions": 7,
+   "npcs": 4,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 3,
+    "episode": 7,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/bren/A/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 371,
+   "turns": 21,
+   "extractions": 19,
+   "npcs": 11,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 11,
+    "episode": 19,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/tasche/A/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 236,
+   "turns": 14,
+   "extractions": 12,
+   "npcs": 7,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 7,
+    "episode": 12,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/gruene-tuer/B/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 225,
+   "turns": 14,
+   "extractions": 12,
+   "npcs": 6,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 6,
+    "episode": 12,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/gruene-tuer/A/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 318,
+   "turns": 17,
+   "extractions": 15,
+   "npcs": 11,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_absent": 1,
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 11,
+    "episode": 15,
+    "narrated_meaningful": 1
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 0,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/wagen/B/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 342,
+   "turns": 21,
+   "extractions": 19,
+   "npcs": 8,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 4,
+   "anchors_by_pred": {
+    "manner": 2,
+    "voice": 2
+   },
+   "anchors_rejected": {
+    "anchor_scope": 1
+   },
+   "memories": {
+    "meeting": 8,
+    "episode": 19,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 3,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/namenswissen/B/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 339,
+   "turns": 21,
+   "extractions": 19,
+   "npcs": 8,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 3,
+   "anchors_by_pred": {
+    "manner": 2,
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_scope": 1
+   },
+   "memories": {
+    "meeting": 8,
+    "episode": 19,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 3,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-fokus/namenswissen/A/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 299,
+   "turns": 16,
+   "extractions": 14,
+   "npcs": 9,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 9,
+    "episode": 14,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-pilot-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 418,
+   "turns": 25,
+   "extractions": 23,
+   "npcs": 9,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 4,
+   "anchors_by_pred": {
+    "manner": 3,
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_scope": 2,
+    "anchor_value": 2,
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 9,
+    "episode": 23,
+    "narrated_meaningful": 4
+   },
+   "social_meaningful_with_pc": 4,
+   "pc_promises_debts": 3,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-a-209/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 214,
+   "turns": 13,
+   "extractions": 10,
+   "npcs": 3,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 3,
+    "episode": 9,
+    "narrated_meaningful": 2,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261126-010332-215/originals/avereth-events.json",
+   "build": ""
+  },
+  {
+   "events": 649,
+   "turns": 19,
+   "extractions": 17,
+   "npcs": 7,
+   "npcs_entered_2plus": 5,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "episode": 14,
+    "meeting": 6,
+    "narrated_meaningful": 2,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 4,
+   "path": "testrun_10b/user-20261130-143042-276/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 391,
+   "turns": 23,
+   "extractions": 21,
+   "npcs": 2,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 14,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261129-173129-270/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 979,
+   "turns": 47,
+   "extractions": 45,
+   "npcs": 6,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 5,
+    "episode": 32,
+    "combat_meaningful": 5,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261126-085419-218/originals/avereth-events.json",
+   "build": ""
+  },
+  {
+   "events": 191,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 1,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 1,
+    "episode": 9
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261128-ortsidentitaet-264/Ford/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 135,
+   "turns": 10,
+   "extractions": 8,
+   "npcs": 1,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 1,
+    "episode": 8
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261128-ortsidentitaet-264/Shrine/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 180,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 2,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 9
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261128-ortsidentitaet-264/Crossing/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 150,
+   "turns": 9,
+   "extractions": 7,
+   "npcs": 2,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 7
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261128-ortsidentitaet-264/Route/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 181,
+   "turns": 13,
+   "extractions": 11,
+   "npcs": 2,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 11
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261128-ortsidentitaet-264/Bank/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 415,
+   "turns": 22,
+   "extractions": 20,
+   "npcs": 14,
+   "npcs_entered_2plus": 3,
+   "attitude_events": 1,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.npcmiller_man.attitude.pc",
+     "delta": 10,
+     "why": "Alaric offered to pay his toll; the miller refused the coin but was moved by the gesture"
+    }
+   ],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_absent": 1,
+    "anchor_first_contact": 1,
+    "anchor_value": 1
+   },
+   "memories": {
+    "meeting": 14,
+    "episode": 20,
+    "narrated_meaningful": 2
+   },
+   "social_meaningful_with_pc": 2,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 0,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-trust-b-208/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 167,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 2,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 9
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261128-051828-263/originals/avereth-events.json",
+   "build": ""
+  },
+  {
+   "events": 175,
+   "turns": 11,
+   "extractions": 9,
+   "npcs": 4,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "episode": 6,
+    "meeting": 4
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/user-20261125-212154-213/originals/avereth-events.json",
+   "build": ""
+  },
+  {
+   "events": 414,
+   "turns": 24,
+   "extractions": 22,
+   "npcs": 11,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 2,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    }
+   ],
+   "anchors_accepted": 2,
+   "anchors_by_pred": {
+    "voice": 1,
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 11,
+    "episode": 22,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 3,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-zusatz-wren-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 474,
+   "turns": 28,
+   "extractions": 26,
+   "npcs": 3,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_first_contact": 1
+   },
+   "memories": {
+    "meeting": 3,
+    "episode": 19,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 1,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261121-171341-204/ORIGINAL_EVENTS_PHASE2.json",
+   "build": ""
+  },
+  {
+   "events": 634,
+   "turns": 38,
+   "extractions": 36,
+   "npcs": 6,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 5,
+    "episode": 27,
+    "combat_meaningful": 4,
+    "narrated_meaningful": 3
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261106-072640/originals/events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 609,
+   "turns": 34,
+   "extractions": 32,
+   "npcs": 4,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 4,
+    "episode": 26,
+    "narrated_meaningful": 1,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261105-050449/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 635,
+   "turns": 33,
+   "extractions": 31,
+   "npcs": 6,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 5,
+    "episode": 25,
+    "narrated_meaningful": 6,
+    "combat_meaningful": 3
+   },
+   "social_meaningful_with_pc": 5,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261104-162404/originals/events.json",
+   "build": ""
+  },
+  {
+   "events": 341,
+   "turns": 20,
+   "extractions": 19,
+   "npcs": 1,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 1,
+    "episode": 12,
+    "narrated_meaningful": 1,
+    "combat_meaningful": 2
+   },
+   "social_meaningful_with_pc": 1,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 1,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261118-011503/originals/phase_c_events.json",
+   "build": ""
+  },
+  {
+   "events": 190,
+   "turns": 12,
+   "extractions": 11,
+   "npcs": 3,
+   "npcs_entered_2plus": 0,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 2,
+    "episode": 7,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 0,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "testrun_10b/archiv/user-20261119-010838/originals/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms_].json",
+   "build": ""
+  },
+  {
+   "events": 468,
+   "turns": 30,
+   "extractions": 28,
+   "npcs": 11,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 3,
+   "attitude_rejected": 0,
+   "attitude_samples": [
+    {
+     "t": "relation.set",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 15,
+     "why": "Alaric hauled sheaves beside him without complaint through the storm"
+    },
+    {
+     "t": "relation.changed",
+     "id": "rel.npc.dann.attitude.pc",
+     "delta": 5,
+     "why": "recalculating respect for a mage willing to fetch the herbwise"
+    },
+    {
+     "t": "relation.set",
+     "id": "rel.npc.npccarter_woman.attitude.pc",
+     "delta": -30,
+     "why": "she crouched by the dead mule and said flatly 'You killed him'"
+    }
+   ],
+   "anchors_accepted": 1,
+   "anchors_by_pred": {
+    "manner": 1
+   },
+   "anchors_rejected": {},
+   "memories": {
+    "meeting": 11,
+    "episode": 20,
+    "narrated_meaningful": 5,
+    "combat_meaningful": 1
+   },
+   "social_meaningful_with_pc": 5,
+   "pc_promises_debts": 2,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "testrun_10b/openrouter-20261124-kontinuitaet-b-210/engine-events.json.gz",
+   "build": ""
+  },
+  {
+   "events": 1090,
+   "turns": 67,
+   "extractions": 64,
+   "npcs": 11,
+   "npcs_entered_2plus": 1,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 4,
+   "anchors_by_pred": {
+    "manner": 2,
+    "interest": 1,
+    "voice": 1
+   },
+   "anchors_rejected": {
+    "anchor_scope": 1
+   },
+   "memories": {
+    "meeting": 11,
+    "episode": 52,
+    "narrated_meaningful": 9,
+    "combat_meaningful": 4
+   },
+   "social_meaningful_with_pc": 6,
+   "pc_promises_debts": 0,
+   "npcs_learned_pc_name": 2,
+   "party_members": 0,
+   "path": "<entpackt>/user12/phase-b/events.json",
+   "build": ""
+  },
+  {
+   "events": 1076,
+   "turns": 65,
+   "extractions": 63,
+   "npcs": 14,
+   "npcs_entered_2plus": 2,
+   "attitude_events": 0,
+   "attitude_rejected": 0,
+   "attitude_samples": [],
+   "anchors_accepted": 0,
+   "anchors_by_pred": {},
+   "anchors_rejected": {
+    "anchor_absent": 1
+   },
+   "memories": {
+    "meeting": 13,
+    "episode": 55,
+    "narrated_meaningful": 13,
+    "combat_meaningful": 2
+   },
+   "social_meaningful_with_pc": 13,
+   "pc_promises_debts": 5,
+   "npcs_learned_pc_name": 3,
+   "party_members": 0,
+   "path": "<entpackt>/npcpilot01/avereth-events.json",
+   "build": ""
+  }
+ ],
+ "total": {
+  "turns": 1369,
+  "extractions": 1248,
+  "npcs": 388,
+  "npcs_entered_2plus": 125,
+  "attitude_events": 49,
+  "attitude_rejected": 1,
+  "anchors_accepted": 84,
+  "social_meaningful_with_pc": 139,
+  "pc_promises_debts": 69,
+  "npcs_learned_pc_name": 115,
+  "party_members": 12,
+  "mem_meeting": 376,
+  "mem_episode": 1115,
+  "mem_narrated_meaningful": 150,
+  "mem_combat_meaningful": 57,
+  "anchor_rej_anchor_first_contact": 18,
+  "anchor_rej_anchor_absent": 12,
+  "anchor_rej_anchor_value": 11,
+  "anchor_rej_anchor_mood": 2,
+  "anchor_rej_anchor_scope": 6
+ },
+ "run_count": 60
+}

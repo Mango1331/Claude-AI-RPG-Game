@@ -1,0 +1,39 @@
+{
+ "label": "User21",
+ "at": 41,
+ "people": [
+  {
+   "id": "npc.sera",
+   "focus": false,
+   "member": true,
+   "current": "(keine Karte)",
+   "proposed": "• Sera [npc.sera] — rogue; met D1, 09:18 at Adventurers' Guild hall; in his party; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract worked t…; last personal: the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they st…"
+  },
+  {
+   "id": "npc.tam",
+   "focus": false,
+   "member": true,
+   "current": "(keine Karte)",
+   "proposed": "• Tam [npc.tam] — rogue; met D1, 09:18 at Adventurers' Guild hall; in his party; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract worked t…; last personal: the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they st…"
+  },
+  {
+   "id": "npc.doran",
+   "focus": true,
+   "member": true,
+   "current": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+   "proposed": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18 at Adventurers' Guild hall; in his party; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract worked together; hurt: red blistered stripe on h…\n  last personal: [Day 1, 09:18] the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Dora…"
+  },
+  {
+   "id": "npc.brenna",
+   "focus": true,
+   "member": true,
+   "current": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; LONG\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+   "proposed": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; LONG\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18 at Adventurers' Guild hall; in his party; 3 fights side by side (Glimmerdeep Grotto, boss down, all lived); contract worked together\n  last personal: [Day 1, 10:48] Brenna set the watch order on the road: anything the stranger hears before she calls it, he calls out; she took point."
+  }
+ ],
+ "tokens": {
+  "current_interlocutor_block": 306,
+  "proposed_cards_total": 385,
+  "delta": 79
+ }
+}

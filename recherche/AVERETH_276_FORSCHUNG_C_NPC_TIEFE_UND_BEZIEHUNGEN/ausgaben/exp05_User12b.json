@@ -1,0 +1,485 @@
+{
+ "summary": {
+  "label": "User12b",
+  "turns": 65,
+  "turns_with_hint": 3,
+  "raw_candidates_without_lock": 8,
+  "hints_after_lock": 3,
+  "by_pattern": {
+   "P2_wiedersehen": 3
+  }
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.the_knoll_on_the_quarry_track",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.trampled_shelf_camp_on_the_slope",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.mossback_warrens",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 27,
+   "turn": 14,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 15,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 31,
+   "turn": 16,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 17,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 37,
+   "turn": 18,
+   "at": "loc.mossback_warrens.l1_s1",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 39,
+   "turn": 19,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 41,
+   "turn": 20,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 43,
+   "turn": 21,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 47,
+   "turn": 22,
+   "at": "loc.mossback_warrens.l1_s2",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 49,
+   "turn": 23,
+   "at": "loc.mossback_warrens.l1_s3",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 51,
+   "turn": 24,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 53,
+   "turn": 25,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 57,
+   "turn": 26,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 59,
+   "turn": 27,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 61,
+   "turn": 28,
+   "at": "loc.mossback_warrens.l1_s4",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 63,
+   "turn": 29,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": "P2_wiedersehen npc.npcguild_clerk: 28 h since they last shared a moment"
+  },
+  {
+   "u": 65,
+   "turn": 30,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": null
+  },
+  {
+   "u": 67,
+   "turn": 31,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": null
+  },
+  {
+   "u": 69,
+   "turn": 32,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": null
+  },
+  {
+   "u": 71,
+   "turn": 33,
+   "at": "loc.washed_out_ford_on_the_north_road",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 73,
+   "turn": 34,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 75,
+   "turn": 35,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 77,
+   "turn": 36,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 81,
+   "turn": 37,
+   "at": "loc.bend_in_the_lane_through_the_bare_elms",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 83,
+   "turn": 38,
+   "at": "loc.flooded_stream_bank_below_the_paupers_field",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 85,
+   "turn": 39,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": "P2_wiedersehen npc.npcguild_clerk: 31 h since they last shared a moment"
+  },
+  {
+   "u": 87,
+   "turn": 40,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": null
+  },
+  {
+   "u": 89,
+   "turn": 41,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": null
+  },
+  {
+   "u": 91,
+   "turn": 42,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 93,
+   "turn": 43,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 95,
+   "turn": 44,
+   "at": "loc.ashbridge.the_wethered_bridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 99,
+   "turn": 45,
+   "at": "loc.ashbridge.market_district",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 101,
+   "turn": 46,
+   "at": "loc.ashbridge.market_district",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 103,
+   "turn": 47,
+   "at": "loc.ashbridge.market_district",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 105,
+   "turn": 48,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 109,
+   "turn": 49,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 111,
+   "turn": 50,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 113,
+   "turn": 51,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 117,
+   "turn": 52,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 119,
+   "turn": 53,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 121,
+   "turn": 54,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 123,
+   "turn": 55,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 125,
+   "turn": 56,
+   "at": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 127,
+   "turn": 57,
+   "at": "loc.ashbridge.market_district",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 129,
+   "turn": 58,
+   "at": "loc.ashbridge.market_district.warded_goods",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 131,
+   "turn": 59,
+   "at": "loc.ashbridge.market_district.warded_goods",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 133,
+   "turn": 60,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 135,
+   "turn": 61,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 137,
+   "turn": 62,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 139,
+   "turn": 63,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 141,
+   "turn": 64,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 143,
+   "turn": 65,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 145,
+   "turn": 66,
+   "at": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 147,
+   "turn": 67,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcguild_clerk"
+   ],
+   "hint": "P2_wiedersehen npc.npcguild_clerk: 48 h since they last shared a moment"
+  }
+ ]
+}

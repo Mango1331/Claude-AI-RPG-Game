@@ -1,0 +1,715 @@
+{
+ "summary": {
+  "label": "User20",
+  "turns": 21,
+  "errors": 0,
+  "turns_with_present_npc": 6,
+  "npc_turn_slots": 6,
+  "party_turn_slots": 0,
+  "party_without_card": 0,
+  "party_roster_only": 0,
+  "slots_with_attitude": 0,
+  "slots_without_attitude": 6,
+  "compact_slots": 6,
+  "compact_without_attitude": 6,
+  "compact_last_combat": 0,
+  "compact_knows_mech_dominant": 0,
+  "present_dropped_turns": 14,
+  "last_meaningful_kinds": {},
+  "max_repeat_same_last": 5
+ },
+ "rows": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.alderwatch.verge",
+   "input": "*i walk into the city ahead and make my way over to the adventurer guild*",
+   "budgeted": 897,
+   "delivered": [
+    "header:86",
+    "where:30",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "lore:245",
+    "envelope:47",
+    "resolved:174",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "Hello my Name is Alaric Red and im here to Register",
+   "budgeted": 1048,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:59",
+    "creation:20",
+    "npc_compact:83",
+    "roster:12",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:94",
+    "relevant:30",
+    "lore:200",
+    "envelope:68",
+    "resolved:155",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i pay the 2 silver and finish the registration*",
+   "budgeted": 1116,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:65",
+    "creation:20",
+    "npc_compact:92",
+    "roster:12",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:94",
+    "relevant:30",
+    "lore:236",
+    "envelope:68",
+    "resolved:158",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i shake my head and look at the questboard*",
+   "budgeted": 1368,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:65",
+    "creation:20",
+    "npc_compact:92",
+    "roster:12",
+    "settlement:33",
+    "guild_authority:248",
+    "help:106",
+    "envelope:68",
+    "resolved:687",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:94",
+    "relevant:49",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "Annehmen: Clear Old Crown Catacombs Level 1",
+   "budgeted": 1398,
+   "delivered": [
+    "header:91",
+    "where:59",
+    "pc:53",
+    "creation:20",
+    "npc_compact:109",
+    "roster:12",
+    "settlement:33",
+    "guild_authority:248",
+    "help:106",
+    "quests:495",
+    "envelope:68",
+    "corrections:67",
+    "resolved:217",
+    "report:74"
+   ],
+   "dropped": [
+    "dungeon:94",
+    "relevant:137",
+    "lore:235"
+   ],
+   "compact": [
+    "npc.counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.alderwatch.guild_hall",
+   "input": "*i travel to the Catacombs*+",
+   "budgeted": 1411,
+   "delivered": [
+    "header:91",
+    "where:114",
+    "pc:78",
+    "creation:20",
+    "npc_compact:109",
+    "roster:12",
+    "guild_authority:248",
+    "help:106",
+    "quests:495",
+    "envelope:68",
+    "resolved:238",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:94",
+    "relevant:232",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.counter_woman"
+   ],
+   "npcs": [
+    {
+     "id": "npc.counter_woman",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.old_crown_catacombs",
+   "input": "*i nod and then enter the dungeon*",
+   "budgeted": 1483,
+   "delivered": [
+    "header:81",
+    "where:29",
+    "pc:78",
+    "creation:20",
+    "npc_compact:94",
+    "roster:23",
+    "help:106",
+    "dungeon:415",
+    "quests:456",
+    "envelope:106",
+    "resolved:210",
+    "report:74"
+   ],
+   "dropped": [
+    "relevant:260",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.chapel_warden"
+   ],
+   "npcs": [
+    {
+     "id": "npc.chapel_warden",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "Arcane Wave → SHORT · trifft: Restless Skeleton A, Restless Skeleton B, Restless",
+   "budgeted": 1846,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:75",
+    "creation:20",
+    "combat:165",
+    "help:106",
+    "dungeon:379",
+    "quests:456",
+    "corrections:141",
+    "chronicle:66",
+    "resolved:554",
+    "report:74"
+   ],
+   "dropped": [
+    "present:223",
+    "relevant:260",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "Arcane Wave → ENGAGED · trifft: Restless Skeleton A, Restless Skeleton B, Restle",
+   "budgeted": 1647,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:75",
+    "creation:20",
+    "combat:161",
+    "help:106",
+    "facts:64",
+    "dungeon:370",
+    "quests:456",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:304",
+    "report:74"
+   ],
+   "dropped": [
+    "present:205",
+    "relevant:280",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "Basic Attack → Restless Skeleton A",
+   "budgeted": 1604,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:124",
+    "creation:20",
+    "roster:53",
+    "help:106",
+    "facts:88",
+    "dungeon:366",
+    "quests:456",
+    "corrections:67",
+    "chronicle:70",
+    "resolved:301",
+    "report:74"
+   ],
+   "dropped": [
+    "present:199",
+    "relevant:280",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 27,
+   "turn": 13,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "#rest 120",
+   "budgeted": 1571,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:96",
+    "creation:20",
+    "roster:53",
+    "help:106",
+    "facts:88",
+    "dungeon:366",
+    "quests:456",
+    "resolved:296",
+    "report:74"
+   ],
+   "dropped": [
+    "present:199",
+    "relevant:304",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 29,
+   "turn": 14,
+   "at": "loc.old_crown_catacombs.l1_s1",
+   "input": "*i continue deeper into the dungeon*",
+   "budgeted": 1439,
+   "delivered": [
+    "header:90",
+    "where:28",
+    "pc:54",
+    "creation:20",
+    "roster:53",
+    "help:106",
+    "facts:88",
+    "dungeon:366",
+    "quests:456",
+    "resolved:206",
+    "report:74"
+   ],
+   "dropped": [
+    "present:199",
+    "relevant:364",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 31,
+   "turn": 15,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "input": "*i crouch down and sneak deeper into the dungeon*",
+   "budgeted": 1502,
+   "delivered": [
+    "header:90",
+    "where:28",
+    "pc:96",
+    "creation:20",
+    "help:106",
+    "dungeon:420",
+    "quests:456",
+    "resolved:314",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "features:42",
+    "relevant:368",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 33,
+   "turn": 16,
+   "at": "loc.old_crown_catacombs.l1_s3",
+   "input": "Basic Attack → Skeletal Gravekeeper A",
+   "budgeted": 1585,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:118",
+    "creation:20",
+    "combat:104",
+    "help:106",
+    "dungeon:388",
+    "quests:456",
+    "corrections:144",
+    "chronicle:67",
+    "resolved:303",
+    "report:74"
+   ],
+   "dropped": [
+    "present:92",
+    "relevant:371",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 35,
+   "turn": 17,
+   "at": "loc.old_crown_catacombs.l1_s3",
+   "input": "Basic Attack → Skeletal Gravekeeper A",
+   "budgeted": 1464,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:81",
+    "creation:20",
+    "roster:20",
+    "help:106",
+    "facts:32",
+    "dungeon:384",
+    "quests:456",
+    "corrections:67",
+    "chronicle:67",
+    "resolved:275",
+    "report:74"
+   ],
+   "dropped": [
+    "present:65",
+    "relevant:371",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 39,
+   "turn": 18,
+   "at": "loc.old_crown_catacombs.l1_s3",
+   "input": "*i go ahead and through the iron banded door*",
+   "budgeted": 1490,
+   "delivered": [
+    "header:90",
+    "where:28",
+    "pc:104",
+    "creation:20",
+    "roster:20",
+    "help:106",
+    "facts:32",
+    "dungeon:427",
+    "quests:456",
+    "resolved:235",
+    "report:74"
+   ],
+   "dropped": [
+    "present:65",
+    "relevant:376",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 41,
+   "turn": 19,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "Flame Lance → Gallery Warden · 16 MP",
+   "budgeted": 1615,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:126",
+    "creation:20",
+    "combat:93",
+    "help:106",
+    "dungeon:395",
+    "quests:456",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:329",
+    "report:74"
+   ],
+   "dropped": [
+    "present:102",
+    "relevant:363",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 43,
+   "turn": 20,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "Flame Lance → Gallery Warden → Zurückweichen · 16 MP",
+   "budgeted": 1652,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:145",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:415",
+    "quests:441",
+    "corrections:67",
+    "chronicle:66",
+    "resolved:390",
+    "report:74"
+   ],
+   "dropped": [
+    "present:100",
+    "relevant:367",
+    "lore:235"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 47,
+   "turn": 21,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "*i look around the chamber and search for any loot or treasure*",
+   "budgeted": 1379,
+   "delivered": [
+    "header:90",
+    "where:51",
+    "pc:118",
+    "creation:20",
+    "roster:17",
+    "help:106",
+    "facts:28",
+    "dungeon:381",
+    "quests:434",
+    "resolved:185",
+    "report:74"
+   ],
+   "dropped": [
+    "present:100",
+    "relevant:320",
+    "lore:200"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 49,
+   "turn": 22,
+   "at": "loc.old_crown_catacombs.l1_s4",
+   "input": "*i turn back and exit the dungeon. I then make my way back to the guild hall and",
+   "budgeted": 1934,
+   "delivered": [
+    "header:90",
+    "where:41",
+    "pc:123",
+    "creation:20",
+    "roster:17",
+    "guild_authority:177",
+    "help:106",
+    "facts:28",
+    "dungeon:381",
+    "quests:434",
+    "resolved:558",
+    "report:74"
+   ],
+   "dropped": [
+    "present:100",
+    "goals:41",
+    "relevant:317",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 51,
+   "turn": 23,
+   "at": "loc.old_crown_catacombs.l1_s2",
+   "input": "*i turn in the contract slip from the dungeon and then go look at the questboard",
+   "budgeted": 1443,
+   "delivered": [
+    "header:91",
+    "where:51",
+    "pc:123",
+    "creation:20",
+    "guild_authority:177",
+    "help:106",
+    "dungeon:367",
+    "quests:434",
+    "corrections:47",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "present:9",
+    "goals:41",
+    "features:56",
+    "relevant:289",
+    "lore:275"
+   ],
+   "compact": [],
+   "npcs": []
+  }
+ ]
+}

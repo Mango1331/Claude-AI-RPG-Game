@@ -1,0 +1,489 @@
+{
+ "summary": {
+  "label": "NPCPilot01",
+  "turns": 65,
+  "turns_with_hint": 5,
+  "raw_candidates_without_lock": 10,
+  "hints_after_lock": 5,
+  "by_pattern": {
+   "P1_absprache": 2,
+   "P3_warnung_eingetreten": 2,
+   "P2_wiedersehen": 1
+  }
+ },
+ "per": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.ashbridge.verge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 15,
+   "turn": 8,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 17,
+   "turn": 9,
+   "at": "loc.flooded_stretch_of_the_millrace_path",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 19,
+   "turn": 10,
+   "at": "loc.the_pasture_gate",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 21,
+   "turn": 11,
+   "at": "loc.the_farm_by_the_chimney_smoke",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 23,
+   "turn": 12,
+   "at": "loc.the_farm_by_the_chimney_smoke",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 25,
+   "turn": 13,
+   "at": "realm.duskreach.the_reed_banks_of_the_ashbridge_millpond",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 27,
+   "turn": 14,
+   "at": "loc.the_reed_stand_at_the_millpond_bend",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 29,
+   "turn": 15,
+   "at": "loc.the_reed_stand_at_the_millpond_bend",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 31,
+   "turn": 16,
+   "at": "realm.duskreach.the_reed_banks_of_the_ashbridge_millpond",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 33,
+   "turn": 17,
+   "at": "realm.duskreach.the_reed_banks_of_the_ashbridge_millpond",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 35,
+   "turn": 18,
+   "at": "loc.widow_hessas_mill",
+   "candidates": [
+    "P1_absprache:npc.npccarter_hazel"
+   ],
+   "hint": "P1_absprache npc.npccarter_hazel: open between them: Wat Dodd offers Alaric a free ride to Ashbridge in his cart, going that way as f"
+  },
+  {
+   "u": 37,
+   "turn": 19,
+   "at": "loc.widow_hessas_mill",
+   "candidates": [
+    "P1_absprache:npc.npccarter_hazel"
+   ],
+   "hint": null
+  },
+  {
+   "u": 39,
+   "turn": 20,
+   "at": "loc.the_hedged_cart_road_to_ashbridge",
+   "candidates": [
+    "P1_absprache:npc.npccarter_hazel"
+   ],
+   "hint": "P1_absprache npc.npccarter_hazel: open between them: Wat Dodd offers Alaric a free ride to Ashbridge in his cart, going that way as f"
+  },
+  {
+   "u": 41,
+   "turn": 21,
+   "at": "loc.the_hedged_cart_road_to_ashbridge",
+   "candidates": [
+    "P1_absprache:npc.npccarter_hazel"
+   ],
+   "hint": null
+  },
+  {
+   "u": 45,
+   "turn": 22,
+   "at": "loc.the_hedged_cart_road_to_ashbridge",
+   "candidates": [
+    "P1_absprache:npc.npccarter_hazel"
+   ],
+   "hint": null
+  },
+  {
+   "u": 47,
+   "turn": 23,
+   "at": "loc.ashbridge",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 49,
+   "turn": 24,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 51,
+   "turn": 25,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 53,
+   "turn": 26,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 55,
+   "turn": 27,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 57,
+   "turn": 28,
+   "at": "loc.ashbridge.money_changers_stall_on_market_row",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 59,
+   "turn": 29,
+   "at": "loc.ashbridge.money_changers_stall_on_market_row",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 61,
+   "turn": 30,
+   "at": "loc.ashbridge.money_changers_stall_on_market_row",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 65,
+   "turn": 31,
+   "at": "loc.ashbridge.money_changers_stall_on_market_row",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 67,
+   "turn": 32,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 69,
+   "turn": 33,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 71,
+   "turn": 34,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P3_warnung_eingetreten:npc.npcashbridge_clerk"
+   ],
+   "hint": "P3_warnung_eingetreten npc.npcashbridge_clerk: warned: Harl is the pelt buyer in Ashbridge; he will weigh the dog pelt and pa"
+  },
+  {
+   "u": 73,
+   "turn": 35,
+   "at": "loc.ashbridge.tannery_row",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 75,
+   "turn": 35,
+   "at": "loc.ashbridge.harls_tannery",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 77,
+   "turn": 36,
+   "at": "loc.ashbridge.harls_tannery",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 79,
+   "turn": 37,
+   "at": "loc.ashbridge.harls_tannery",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 81,
+   "turn": 38,
+   "at": "loc.ashbridge.harls_tannery",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 83,
+   "turn": 39,
+   "at": "loc.ashbridge.bookshop_with_the_primer",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 85,
+   "turn": 40,
+   "at": "loc.ashbridge.bookshop_with_the_primer",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 87,
+   "turn": 41,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcashbridge_clerk",
+    "P3_warnung_eingetreten:npc.npcashbridge_clerk"
+   ],
+   "hint": "P2_wiedersehen npc.npcashbridge_clerk: 7 h since they last shared a moment"
+  },
+  {
+   "u": 89,
+   "turn": 42,
+   "at": "loc.ashbridge.guild_hall",
+   "candidates": [
+    "P2_wiedersehen:npc.npcashbridge_clerk",
+    "P3_warnung_eingetreten:npc.npcashbridge_clerk"
+   ],
+   "hint": "P3_warnung_eingetreten npc.npcashbridge_clerk: warned: Harl is the pelt buyer in Ashbridge; he will weigh the dog pelt and pa"
+  },
+  {
+   "u": 91,
+   "turn": 43,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 93,
+   "turn": 44,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 95,
+   "turn": 45,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 97,
+   "turn": 46,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 99,
+   "turn": 47,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 101,
+   "turn": 48,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 103,
+   "turn": 49,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 107,
+   "turn": 49,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 109,
+   "turn": 50,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 111,
+   "turn": 51,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 113,
+   "turn": 52,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 115,
+   "turn": 53,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 117,
+   "turn": 54,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 119,
+   "turn": 55,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 121,
+   "turn": 56,
+   "at": "loc.ashbridge.the_woolpack",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 123,
+   "turn": 57,
+   "at": "loc.crossroads_cairn_on_the_south_road",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 125,
+   "turn": 58,
+   "at": "loc.mullers_millpond_farm",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 127,
+   "turn": 59,
+   "at": "loc.mullers_millpond_farm",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 129,
+   "turn": 60,
+   "at": "loc.mossback_warrens",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 131,
+   "turn": 61,
+   "at": "loc.mossback_warrens.low_chamber_past_the_carved_lintel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 133,
+   "turn": 62,
+   "at": "loc.mossback_warrens.low_chamber_past_the_carved_lintel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 135,
+   "turn": 63,
+   "at": "loc.mossback_warrens.low_chamber_past_the_carved_lintel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 137,
+   "turn": 64,
+   "at": "loc.mossback_warrens.low_chamber_past_the_carved_lintel",
+   "candidates": [],
+   "hint": null
+  },
+  {
+   "u": 139,
+   "turn": 65,
+   "at": "loc.mossback_warrens.low_chamber_past_the_carved_lintel",
+   "candidates": [],
+   "hint": null
+  }
+ ]
+}

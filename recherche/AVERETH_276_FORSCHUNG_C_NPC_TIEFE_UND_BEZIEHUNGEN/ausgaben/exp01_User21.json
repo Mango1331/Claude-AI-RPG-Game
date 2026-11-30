@@ -1,0 +1,1480 @@
+{
+ "summary": {
+  "label": "User21",
+  "turns": 17,
+  "errors": 0,
+  "turns_with_present_npc": 15,
+  "npc_turn_slots": 52,
+  "party_turn_slots": 41,
+  "party_without_card": 26,
+  "party_roster_only": 26,
+  "slots_with_attitude": 0,
+  "slots_without_attitude": 52,
+  "compact_slots": 20,
+  "compact_without_attitude": 20,
+  "compact_last_combat": 12,
+  "compact_knows_mech_dominant": 12,
+  "present_dropped_turns": 12,
+  "last_meaningful_kinds": {
+   "narrated": 8,
+   "combat": 36
+  },
+  "max_repeat_same_last": 6
+ },
+ "rows": [
+  {
+   "u": 5,
+   "turn": 3,
+   "at": "loc.glassmere.verge",
+   "input": "Reise: Adventurers' Guild hall, Glassmere",
+   "budgeted": 850,
+   "delivered": [
+    "header:84",
+    "where:30",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "lore:200",
+    "envelope:47",
+    "corrections:67",
+    "resolved:174",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 7,
+   "turn": 4,
+   "at": "loc.glassmere.guild_hall",
+   "input": "*i walk up to the counter and say* Hello im Alaric Red and im here to register",
+   "budgeted": 1031,
+   "delivered": [
+    "header:89",
+    "where:53",
+    "pc:59",
+    "creation:20",
+    "present:9",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:126",
+    "lore:200",
+    "envelope:47",
+    "resolved:224",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [],
+   "npcs": []
+  },
+  {
+   "u": 9,
+   "turn": 5,
+   "at": "loc.glassmere.guild_hall",
+   "input": "*i pay the 2 silver and finish the registration*",
+   "budgeted": 1112,
+   "delivered": [
+    "header:89",
+    "where:75",
+    "pc:65",
+    "creation:20",
+    "npc_compact:87",
+    "roster:13",
+    "settlement:33",
+    "guild_authority:165",
+    "help:106",
+    "dungeon:126",
+    "lore:236",
+    "envelope:68",
+    "resolved:158",
+    "report:74"
+   ],
+   "dropped": [],
+   "compact": [
+    "npc.clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 11,
+   "turn": 6,
+   "at": "loc.glassmere.guild_hall",
+   "input": "*i go and look at the questboard*",
+   "budgeted": 1390,
+   "delivered": [
+    "header:89",
+    "where:75",
+    "pc:65",
+    "creation:20",
+    "npc_compact:87",
+    "roster:13",
+    "settlement:33",
+    "guild_authority:234",
+    "help:106",
+    "dungeon:126",
+    "envelope:68",
+    "resolved:603",
+    "report:74"
+   ],
+   "dropped": [
+    "lore:236"
+   ],
+   "compact": [
+    "npc.clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 13,
+   "turn": 7,
+   "at": "loc.glassmere.guild_hall",
+   "input": "Annehmen: Clear Glimmerdeep Grotto, Level 1",
+   "budgeted": 1471,
+   "delivered": [
+    "header:89",
+    "where:75",
+    "pc:78",
+    "creation:20",
+    "npc_compact:104",
+    "roster:13",
+    "guild_authority:234",
+    "help:106",
+    "quests:505",
+    "envelope:68",
+    "corrections:67",
+    "resolved:308",
+    "report:74"
+   ],
+   "dropped": [
+    "settlement:33",
+    "dungeon:126",
+    "relevant:92",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.clerk"
+   ],
+   "npcs": [
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 17,
+   "turn": 8,
+   "at": "loc.glassmere.guild_hall",
+   "input": "Sure *i say and smile* just introduce me to the rest first",
+   "budgeted": 1370,
+   "delivered": [
+    "header:116",
+    "where:75",
+    "pc:78",
+    "creation:20",
+    "npc_compact:87",
+    "roster:28",
+    "party:57",
+    "guild_authority:234",
+    "help:106",
+    "quests:505",
+    "envelope:70",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "present:133",
+    "settlement:33",
+    "dungeon:126",
+    "relevant:194",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 1,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 21,
+   "turn": 9,
+   "at": "loc.glassmere.guild_hall",
+   "input": "Then lets go *i say to the party smiling*",
+   "budgeted": 1630,
+   "delivered": [
+    "header:154",
+    "where:86",
+    "pc:78",
+    "creation:20",
+    "npc_compact:215",
+    "roster:67",
+    "guild_authority:234",
+    "help:106",
+    "quests:505",
+    "envelope:74",
+    "corrections:67",
+    "resolved:237",
+    "report:74"
+   ],
+   "dropped": [
+    "present:426",
+    "party:205",
+    "settlement:33",
+    "dungeon:126",
+    "relevant:263",
+    "lore:150"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 1,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 23,
+   "turn": 10,
+   "at": "loc.glimmerdeep_grotto",
+   "input": "Reise: Eintreten: Glimmerdeep Grotto",
+   "budgeted": 1857,
+   "delivered": [
+    "header:144",
+    "where:27",
+    "pc:78",
+    "creation:20",
+    "npc_compact:250",
+    "roster:78",
+    "help:106",
+    "dungeon:467",
+    "quests:505",
+    "envelope:84",
+    "corrections:114",
+    "resolved:209",
+    "report:74"
+   ],
+   "dropped": [
+    "present:408",
+    "party:205",
+    "relevant:223",
+    "lore:159"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "narrated",
+     "last_id": "m.t9.m22.d7_3.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 1,
+     "last_kind": "narrated",
+     "last_id": "m.t8.m18.d10_9.1",
+     "kinds": [
+      "narrated"
+     ],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    },
+    {
+     "id": "npc.academystudent",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 0,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 25,
+   "turn": 11,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "input": "Basic Attack → Glass Beetle A",
+   "budgeted": 1472,
+   "delivered": [
+    "header:153",
+    "where:50",
+    "pc:115",
+    "creation:20",
+    "roster:98",
+    "facts:65",
+    "dungeon:384",
+    "envelope:40",
+    "corrections:102",
+    "chronicle:67",
+    "resolved:637",
+    "report:74"
+   ],
+   "dropped": [
+    "present:1132",
+    "party:205",
+    "quests:12",
+    "relevant:272",
+    "lore:159"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 27,
+   "turn": 12,
+   "at": "loc.glimmerdeep_grotto.l1_s1",
+   "input": "sorry for not waiting. i just assumed this is an easy fight. dont worry it wont ",
+   "budgeted": 1876,
+   "delivered": [
+    "header:153",
+    "where:27",
+    "pc:94",
+    "creation:20",
+    "npc_compact:302",
+    "roster:88",
+    "help:106",
+    "facts:65",
+    "dungeon:384",
+    "quests:458",
+    "envelope:40",
+    "corrections:67",
+    "resolved:206",
+    "report:74"
+   ],
+   "dropped": [
+    "present:641",
+    "party:205",
+    "relevant:313",
+    "lore:150"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 29,
+   "turn": 13,
+   "at": "loc.glimmerdeep_grotto.l1_s2",
+   "input": "Reise: Weiter (unerkundet): part 3 of level 1",
+   "budgeted": 1847,
+   "delivered": [
+    "header:153",
+    "where:27",
+    "pc:94",
+    "creation:20",
+    "npc_compact:294",
+    "roster:52",
+    "help:106",
+    "dungeon:438",
+    "quests:466",
+    "envelope:40",
+    "corrections:67",
+    "resolved:224",
+    "report:74"
+   ],
+   "dropped": [
+    "present:481",
+    "party:205",
+    "relevant:302",
+    "lore:150"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 2,
+     "last_kind": "combat",
+     "last_id": "m.enc.t11",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 3,
+     "knows_mechanical": 3,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 31,
+   "turn": 14,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "input": "then lets go",
+   "budgeted": 1393,
+   "delivered": [
+    "header:153",
+    "where:50",
+    "pc:82",
+    "creation:20",
+    "roster:82",
+    "facts:62",
+    "dungeon:404",
+    "envelope:39",
+    "corrections:131",
+    "chronicle:66",
+    "resolved:590",
+    "report:74"
+   ],
+   "dropped": [
+    "present:1374",
+    "party:205",
+    "quests:12",
+    "relevant:301",
+    "lore:150"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 35,
+   "turn": 15,
+   "at": "loc.glimmerdeep_grotto.l1_s3",
+   "input": "lets keep going. we should sneak now and hit them before they see us",
+   "budgeted": 2059,
+   "delivered": [
+    "header:153",
+    "where:27",
+    "pc:102",
+    "creation:20",
+    "npc_compact:307",
+    "roster:73",
+    "help:106",
+    "facts:62",
+    "dungeon:446",
+    "quests:466",
+    "envelope:39",
+    "corrections:67",
+    "resolved:324",
+    "report:74"
+   ],
+   "dropped": [
+    "present:798",
+    "party:205",
+    "relevant:338",
+    "lore:236"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 3,
+     "last_kind": "combat",
+     "last_id": "m.enc.t14",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 5,
+     "knows_mechanical": 5,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 37,
+   "turn": 16,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "input": "she sees us. no need to wait any longer then",
+   "budgeted": 1513,
+   "delivered": [
+    "header:153",
+    "where:50",
+    "pc:82",
+    "creation:20",
+    "roster:65",
+    "facts:28",
+    "dungeon:432",
+    "corrections:139",
+    "chronicle:66",
+    "resolved:733",
+    "report:74"
+   ],
+   "dropped": [
+    "present:1314",
+    "party:205",
+    "quests:12",
+    "relevant:318",
+    "lore:150"
+   ],
+   "compact": [],
+   "npcs": [
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 5,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 41,
+   "turn": 17,
+   "at": "loc.glimmerdeep_grotto.l1_s4",
+   "input": "then lets return and turn the quest in ",
+   "budgeted": 2174,
+   "delivered": [
+    "header:153",
+    "where:24",
+    "pc:127",
+    "creation:20",
+    "npc_compact:306",
+    "roster:55",
+    "guild_authority:177",
+    "help:106",
+    "facts:28",
+    "dungeon:401",
+    "quests:444",
+    "corrections:67",
+    "resolved:357",
+    "report:74"
+   ],
+   "dropped": [
+    "present:720",
+    "party:205",
+    "goals:40",
+    "relevant:264",
+    "lore:238"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 5,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 43,
+   "turn": 18,
+   "at": "loc.glassmere.guild_hall",
+   "input": "Abgeben: Clear Glimmerdeep Grotto, Level 1",
+   "budgeted": 1394,
+   "delivered": [
+    "header:154",
+    "where:58",
+    "pc:117",
+    "creation:20",
+    "npc_compact:298",
+    "roster:52",
+    "settlement:33",
+    "guild_authority:235",
+    "help:106",
+    "dungeon:126",
+    "private_recall:56",
+    "envelope:47",
+    "corrections:67",
+    "resolved:183",
+    "report:74"
+   ],
+   "dropped": [
+    "present:751",
+    "party:205",
+    "relevant:352",
+    "lore:200"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": true,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 5,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": true,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    }
+   ]
+  },
+  {
+   "u": 47,
+   "turn": 19,
+   "at": "loc.glassmere.guild_hall",
+   "input": "it was nice working with all of you *i say smiling* maybe we can work together a",
+   "budgeted": 1338,
+   "delivered": [
+    "header:90",
+    "where:58",
+    "pc:117",
+    "creation:20",
+    "npc_compact:298",
+    "roster:64",
+    "settlement:33",
+    "settled_reward:47",
+    "party:7",
+    "guild_authority:235",
+    "help:106",
+    "dungeon:126",
+    "private_recall:56",
+    "envelope:68",
+    "resolved:125",
+    "report:74"
+   ],
+   "dropped": [
+    "present:838",
+    "relevant:361",
+    "lore:245"
+   ],
+   "compact": [
+    "npc.brenna",
+    "npc.doran"
+   ],
+   "npcs": [
+    {
+     "id": "npc.doran",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.brenna",
+     "party": false,
+     "card": "card",
+     "compact": true,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 5,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.sera",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.tam",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "seen",
+     "moments": 4,
+     "last_kind": "combat",
+     "last_id": "m.enc.t16",
+     "kinds": [
+      "narrated",
+      "combat"
+     ],
+     "knows_total": 6,
+     "knows_mechanical": 6,
+     "anchors": []
+    },
+    {
+     "id": "npc.clerk",
+     "party": false,
+     "card": "roster",
+     "compact": false,
+     "attitude": null,
+     "identity": "name",
+     "moments": 0,
+     "last_kind": null,
+     "last_id": null,
+     "kinds": [],
+     "knows_total": 1,
+     "knows_mechanical": 0,
+     "anchors": []
+    }
+   ]
+  }
+ ]
+}

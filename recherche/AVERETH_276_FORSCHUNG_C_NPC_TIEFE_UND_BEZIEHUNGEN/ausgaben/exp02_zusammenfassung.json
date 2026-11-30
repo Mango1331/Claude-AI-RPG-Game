@@ -1,0 +1,80 @@
+{
+ "persoenlich": {
+  "runs": 21,
+  "turns": 499,
+  "extractions": 456,
+  "npcs": 85,
+  "npcs_entered_2plus": 19,
+  "attitude_events": 1,
+  "anchors_accepted": 6,
+  "social_meaningful_with_pc": 23,
+  "pc_promises_debts": 8,
+  "party_members": 8,
+  "npcs_learned_pc_name": 26,
+  "mem_meeting": 77,
+  "mem_episode": 360,
+  "mem_narrated_meaningful": 30,
+  "mem_combat_meaningful": 44,
+  "anchor_rej_anchor_first_contact": 4,
+  "anchor_rej_anchor_scope": 1,
+  "attitude_events_unique": 1
+ },
+ "openrouter": {
+  "runs": 38,
+  "turns": 805,
+  "extractions": 729,
+  "npcs": 289,
+  "npcs_entered_2plus": 104,
+  "attitude_events": 48,
+  "anchors_accepted": 78,
+  "social_meaningful_with_pc": 103,
+  "pc_promises_debts": 56,
+  "party_members": 4,
+  "npcs_learned_pc_name": 86,
+  "mem_meeting": 286,
+  "mem_episode": 700,
+  "mem_narrated_meaningful": 107,
+  "mem_combat_meaningful": 11,
+  "anchor_rej_anchor_first_contact": 14,
+  "anchor_rej_anchor_absent": 11,
+  "anchor_rej_anchor_value": 11,
+  "anchor_rej_anchor_mood": 2,
+  "anchor_rej_anchor_scope": 5,
+  "attitude_events_unique": 8
+ },
+ "npc_pilot": {
+  "runs": 1,
+  "turns": 65,
+  "extractions": 63,
+  "npcs": 14,
+  "npcs_entered_2plus": 2,
+  "attitude_events": 0,
+  "anchors_accepted": 0,
+  "social_meaningful_with_pc": 13,
+  "pc_promises_debts": 5,
+  "party_members": 0,
+  "npcs_learned_pc_name": 3,
+  "mem_meeting": 13,
+  "mem_episode": 55,
+  "mem_narrated_meaningful": 13,
+  "mem_combat_meaningful": 2,
+  "anchor_rej_anchor_absent": 1,
+  "attitude_events_unique": 0
+ },
+ "_unique_attitudes": {
+  "persoenlich": [
+   "saw Alaric kill the strider with one fire lance and reassessed him"
+  ],
+  "openrouter": [
+   "Alaric hauled sheaves beside him without complaint through the storm",
+   "Alaric honestly said he never saw anyone cut anything, and Tomen takes that as more than Halloran's folk have said",
+   "Alaric offered to pay his toll; the miller refused the coin but was moved by the gesture",
+   "he brought Mother Wren out in the dark and wet with the supply sack; she says she won't forget it",
+   "her jaw came down off its brace at the news the boy is mending; she takes the mule back without reproach",
+   "impressed by Alaric's Flame Lance: \"You don't kick river water after all\"",
+   "recalculating respect for a mage willing to fetch the herbwise",
+   "she crouched by the dead mule and said flatly 'You killed him'"
+  ],
+  "npc_pilot": []
+ }
+}

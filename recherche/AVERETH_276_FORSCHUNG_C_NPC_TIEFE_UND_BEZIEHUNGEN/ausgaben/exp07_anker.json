@@ -1,0 +1,34 @@
+{
+ "persoenlich": {
+  "returning_npcs": 15,
+  "with_anchor": 3
+ },
+ "openrouter": {
+  "returning_npcs": 50,
+  "with_anchor": 27
+ },
+ "npc_pilot": {
+  "returning_npcs": 2
+ }
+}
+{
+ "persoenlich": [
+  "npc.npcguild_counter_woman: manner: pragmatic, blunt warnings; lets a Novice take his own risks",
+  "npc.clerk: voice: dry, unhurried advice while he keeps writing",
+  "npc.npcguild_clerk: manner: matter-of-fact, blows across wet ink without much care, unhurried"
+ ],
+ "openrouter": [
+  "npc.ossen: voice: fills travel hours with tall dungeon anecdotes, deadpan and full of aside",
+  "npc.npcguild_clerk_a: manner: brisk, tells Novices the same job briefing morning after morning",
+  "npc.ossen: manner: flat appraising manner, sizes up carcasses like goods at market",
+  "npc.npcstallholder: voice: plain, blunt patter — 'I don't short men who bring winter coats'",
+  "npc.dann: manner: plain, awkward honesty",
+  "npc.npctams_mother: manner: habit of fairness in what she says",
+  "npc.npcalderwatchclerk: voice: reads people unhurried, top to bottom like a slip",
+  "npc.dellan: voice: matter-of-fact under the grin, honest about the limits of what he saw",
+  "npc.npctemple_warden_chapel: manner: flat, not unkind speech",
+  "npc.npcalderwatchclerk: interest: writes copies of board notes for carriers and warns the wardens wake e",
+  "npc.brannoc: voice: practical, impatient of standing about; grumbles at dawdling",
+  "npc.serra: manner: dry, unhurried voice; weighs words and keys alike before deciding"
+ ]
+}

@@ -1,7 +1,7 @@
 ```text
 # Codebelege Forschung H
 Produktcommit: d2a4ba580d5c4f5113994746bf5f48b801e61443 · Version: "version":"4.3.0-c.6.6.276"
-Ausgeführt: 2026-11-30T14:02Z
+Ausgeführt: 2026-11-30T14:09Z
 
 ### C01 Startklassen neuer Kampagnen Warrior/Mage/Rogue (#71 ersetzt durch Patch 9A)
 avereth-engine/src/commands.js:96:        // Patch 9A: the starting classes of this campaign's ruleset (a new campaign: Warrior, Mage, Rogue)
@@ -75,4 +75,12 @@ src/v4/native_actions.js: vorhanden
 
 ### C20 Traglast/Hunger/Durst/Haltbarkeit ohne Mechanik (Kanon §10)
 hunger|thirst|encumbr|carry weight|item durability: 0
+
+### C21 Skill auf Hindernis/Gefahr am Ort (Patch 6 ability_world, K5 teilweise)
+avereth-engine/src/engine.js:232:    if (pcAction?.kind === 'ability_world') return worldUse(s, content, pcAction, dice, emit);
+avereth-engine/src/engine.js:288:function worldUse(s, content, act, dice, emit) {
+
+### C22 PULSE außerhalb von Dungeons additiv mit Kappe seit .269 (Kanon §8 nennt Paket-A-Formel)
+avereth-engine/src/v4/pulse.js:32:export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
+rules.pulse.additive: {'base': 3, 'env': {'inside': 0, 'street': 2, 'travel': 7, 'wild': 12}, 'phase': {'evening': 2, 'night': 5}, 'step': 1, 'count_cap': 10, 'cap': 40}
 ```

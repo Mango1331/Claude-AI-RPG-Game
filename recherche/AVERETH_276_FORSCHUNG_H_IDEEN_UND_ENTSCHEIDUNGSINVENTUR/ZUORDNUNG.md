@@ -2,13 +2,13 @@
 
 Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 2026-11-30). Nicht von Hand bearbeiten.
 
-**393 historische Kennungen** aus 72 Quellen → **96 kanonische Einträge** und **37 Entscheidungen**.
+**409 historische Kennungen** aus 82 Quellen → **98 kanonische Einträge** und **38 Entscheidungen**.
 
 | Status kanonischer Einträge | Anzahl |
 |---|---:|
-| umgesetzt | 19 |
-| teilweise | 26 |
-| offen | 26 |
+| umgesetzt | 18 |
+| teilweise | 31 |
+| offen | 24 |
 | zurückgestellt | 21 |
 | verworfen | 0 |
 | ersetzt | 0 |
@@ -17,7 +17,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | Entscheidungsart | Anzahl |
 |---|---:|
 | verworfen | 28 |
-| ersetzt | 3 |
+| ersetzt | 4 |
 | ausgeschlossen | 5 |
 | archiviert | 1 |
 
@@ -97,6 +97,16 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | R245 | Ortssteuerung .245 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md) | 2 |
 | R266 | User18 .266 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) | 1 |
 | R265N | Narrator-Contract-AB .265 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/recherche/AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md) | 1 |
+| SU01 | Spielerfeedback User01 (04.11.) | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/archiv/user-20261104-162404/originals/Userfeedback Spielgefühl.txt) | 2 |
+| SU0511 | Spielerfeedback 05.11. | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/archiv/user-20261105-050449/originals/user_feedback.txt) | 1 |
+| SU0611 | Spielerfeedback 06.11. | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/archiv/user-20261106-072640/originals/user_feedback.txt) | 4 |
+| SU05C | Spielerfeedback User05 Phase C | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/archiv/user-20261118-011503/originals/phase_c_user_feedback.txt) | 2 |
+| SU07 | Spielerfeedback User07 (.204) | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/archiv/user-20261121-171341-204/ORIGINAL_USER_FEEDBACK_PHASE2.txt) | 2 |
+| SU15 | Spielerfeedback User15 (.218) | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/user-20261126-085419-218/originals/feedback.txt) | 1 |
+| SU18A | Spielerfeedback User18 Teil 2 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/user-20261128-163231-265/USER_FEEDBACK_02.txt) | 1 |
+| SU18B | Spielerfeedback User18 Teil 4 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt) | 1 |
+| SU18C | Spielerfeedback User18 Teil 5 | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/user-20261128-163231-265/USER_FEEDBACK_05.txt) | 1 |
+| SU19 | Spielerfeedback User19 (.268) | [3f74ac91](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/3f74ac9145dbfb2087b0671ca10d31e6a491881d/testrun_10b/user-20261129-004725-268/PLAYER_FEEDBACK.txt) | 1 |
 
 ## Historische Kennung → kanonischer Eintrag
 
@@ -149,8 +159,8 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `141.TRV.09` | 44–56 Reisen/Suchen: sichere Schnellreise als spätere Option | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
 | `141.NPC.01` | 57–70 NPCs/Städte: persistente wichtige NPCs und Dienstleistungsrollen | H-C01 | umgesetzt | NPC-Identität, Wiederbegegnung und Dienstleistungsrollen |
 | `141.NPC.02` | 57–70 NPCs/Städte: kleine Tagesroutinen statt autonomer Vollsimulation | H-B06 | zurückgestellt | Plausible kleine Tagesroutinen |
-| `141.NPC.03` | 57–70 NPCs/Städte: zuverlässige Standardshops | H-E08 | offen | Engine-Shops / Standardsortiment |
-| `141.NPC.04` | 57–70 NPCs/Städte: begrenzt persistente Sortimente | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `141.NPC.03` | 57–70 NPCs/Städte: zuverlässige Standardshops | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
+| `141.NPC.04` | 57–70 NPCs/Städte: begrenzt persistente Sortimente | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `141.NPC.05` | 57–70 NPCs/Städte: bedeutsames statt rein erwähnungsbasiertes Memory | H-C01 | umgesetzt | NPC-Identität, Wiederbegegnung und Dienstleistungsrollen |
 | `141.NPC.06` | 57–70 NPCs/Städte: Ereignisreferenzen | H-C01 | umgesetzt | NPC-Identität, Wiederbegegnung und Dienstleistungsrollen |
 | `141.NPC.07` | 57–70 NPCs/Städte: grobe Relations | H-C03 | zurückgestellt | Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin) |
@@ -162,7 +172,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `141.PRG.02` | 71–87 Progression/Loot: organische Klassenentwicklung ohne starre Evolutionsbäume | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `141.PRG.03` | 71–87 Progression/Loot: enginekompatible Skill-Bausteine | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `141.PRG.04` | 71–87 Progression/Loot: Targets/Reichweite | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
-| `141.PRG.05` | 71–87 Progression/Loot: Umweltwirkungen | H-K11 | offen | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
+| `141.PRG.05` | 71–87 Progression/Loot: Umweltwirkungen | H-K11 | teilweise | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
 | `141.PRG.06` | 71–87 Progression/Loot: permanente Besonderheiten | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `141.PRG.07` | 71–87 Progression/Loot: Training | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `141.PRG.08` | 71–87 Progression/Loot: Synergien | H-E02 | ungeklärt | Skill-Synergien |
@@ -223,7 +233,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `K20.K04` | einfache Systemkarten: Quest angenommen/ready, Floor-Clear, Boss, Level-up, Tod | H-A01 | umgesetzt | Systemkarten, Zugkarte und hervorgehobene Ereignisse |
 | `K20.K05` | Defense-/Utility-Skills im Combat-HUD | H-A02 | umgesetzt | Kampf-HUD: Gruppenkampf, Defense/Utility, Kosten vor Aktion, HP-Wahrheit, typisierte Kampfaktion |
 | `K20.K06` | spielergewähltes Quest-/Reiseziel als Fokuszeile | H-A05 | teilweise | Fokuszeile / angeheftetes Ziel |
-| `K20.K07` | Pflicht-/optionale/alternative Questmeilensteine E/D | H-D02 | offen | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
+| `K20.K07` | Pflicht-/optionale/alternative Questmeilensteine E/D | H-D02 | teilweise | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
 | `K20.K08` | Quest-Qualitätsfilter | H-D06 | teilweise | Alternative Lösungswege, Folgeaufträge, regionale Identität, Qualitätsfilter |
 | `K20.K09` | persistente wichtige Stadt-NPCs/Einrichtungsrollen | H-C01 | umgesetzt | NPC-Identität, Wiederbegegnung und Dienstleistungsrollen |
 | `K20.K10` | bekannte Ortsreferenzen robust wiederverwenden | H-D11 | umgesetzt | Reiseabsicht, Bewegungsarten, sinnvolle Suche, persistente Orte |
@@ -232,7 +242,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `K20.K13` | Engine bestimmt konkrete Funde bei bestehender Suche | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
 | `K20.K14` | allgemeiner Skill-Effect-Baukasten | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `K20.K15` | bedeutsame Nutzungs-/Entwicklungsmomente statt Zähler | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
-| `K20.K16` | kreative Skill-Umweltwirkungen | H-K11 | offen | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
+| `K20.K16` | kreative Skill-Umweltwirkungen | H-K11 | teilweise | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
 | `K20.K17` | Bossphasen und telegraphierte Spezialangriffe | H-K05 | offen | Ausführbare Signaturfähigkeiten, Resistenzen, Bossphasen, angekündigte Angriffe |
 | `K20.K18` | Combat-Extractor-lite als A/B-Experiment | H-F06 | zurückgestellt | Weniger Modellaufrufe durch Zusammenlegung (2 vs. 3 Aufrufe, Combat-Extractor-lite, kompaktes X) |
 | `K20.K19` | abgeleitete full/panel-Ausführungsprofile | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
@@ -249,7 +259,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `S141.4.2.foldmemo` | persistenter Fold-Cache | V-08 | verworfen | Persistenter Fold-Cache |
 | `S141.4.2.xlite` | Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik | V-09 | verworfen | Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik |
 | `S141.4.2.hash` | Reise-Determinismus: Hash aus Seed + Reiseinstanz + Route + Etappe, als Event | H-B01 | umgesetzt | PULSE als ein Ereignisfenster je Zug inkl. ROAD AHEAD, Rast- und Dungeonunterbrechung |
-| `S141.5.zielbausteine` | Quest-Erweiterbarkeit E/D über mechanische Zielbausteine statt JS-Sonderfälle | H-D02 | offen | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
+| `S141.5.zielbausteine` | Quest-Erweiterbarkeit E/D über mechanische Zielbausteine statt JS-Sonderfälle | H-D02 | teilweise | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
 | `S141.6.wait` | allgemeiner #wait-/Zeit-vorspulen-Fastpath | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
 | `S141.6.fasttravel` | Fast Travel über bekannte sichere Verbindungen, kein Teleport | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
 | `S141.6.questpanel` | Standard-Gildenquest annehmen/abgeben als Panel ohne Narrator | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
@@ -271,7 +281,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `S3010.7e.alpha` | Wolfs-Cull parallel zur Jagd auf identifizierten Rudelalpha | H-D05 | zurückgestellt | Überlappende Jagden und spezifische Ziele (Rudelalpha) |
 | `S3010.7e.kreditreihenfolge` | jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel | H-D05 | zurückgestellt | Überlappende Jagden und spezifische Ziele (Rudelalpha) |
 | `33.W1` | NPC-Memory im menschlichen Langzeittest | H-C06 | teilweise | Natürlicher NPC-Langzeittest und Spielgefühlmessung |
-| `33.W2` | vertieftes NPC-Gedächtnis nur bei belegter Lücke | H-C03 | zurückgestellt | Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin) |
+| `33.W2` | vertieftes NPC-Gedächtnis nur bei belegter Lücke | H-C02 | teilweise | Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3) |
 | `33.W3` | stabile Stadt-NPCs, Tagesroutinen optional | H-C01 | umgesetzt | NPC-Identität, Wiederbegegnung und Dienstleistungsrollen |
 | `33.W4` | NPC-Eigeninitiative und persönliche Ziele | H-C04 | zurückgestellt | NPC-Eigeninitiative und Agenden (E5) |
 | `33.W5` | PULSE universelles Welt-/Encounter-System | H-B01 | umgesetzt | PULSE als ein Ereignisfenster je Zug inkl. ROAD AHEAD, Rast- und Dungeonunterbrechung |
@@ -284,22 +294,22 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `33.T2` | abgeschlossene Gegner kompakter halten | H-F02 | zurückgestellt | Gegner-Lebenszyklus, stabile Handles, kompakte Zählung |
 | `33.T3` | historische Architektur B2/E aufräumen | H-F08 | offen | Historische Architektur aufräumen (Ruleset 1, V3/V4-A, roadLine, Privatquest-Reste) |
 | `33.T4` | menschliches Spielgefühl messen | H-C06 | teilweise | Natürlicher NPC-Langzeittest und Spielgefühlmessung |
-| `33.T5` | explorative Gen4-/Craft-/Resolver-/KI-Architekturvergleiche | H-F09 | zurückgestellt | Explorative Architekturvergleiche (Gen4, Resolver, Craft) |
-| `33.Q1` | Engine-Shops | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `33.T5` | explorative Gen4-/Craft-/Resolver-/KI-Architekturvergleiche | H-F09 | teilweise | Explorative Architekturvergleiche (Gen4, Resolver, Craft) |
+| `33.Q1` | Engine-Shops | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `33.Q2` | direkte Engine-Anzeigen für Boards/Offerten | H-E09 | teilweise | Bekannte Angebote direkt nutzen, kleine Zahlungen |
 | `33.Q3` | sichere Engine-only Rest/Wait/Fast Travel | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
 | `33.Q4` | Erkundung, Suche, Funde, Flucht/Chase | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
-| `33.Q5` | UI, Journal, Karte, Questfokus, Quick Replies | H-A03 | umgesetzt | Optionale Aktionsvorschläge statt Quick Replies (eigener Aktionsbereich) |
+| `33.Q5` | UI, Journal, Karte, Questfokus, Quick Replies | H-A04 | teilweise | Journal und Quest-Historie |
 | `33.K1` | Main-/Minor-Aktionsökonomie | H-K01 | umgesetzt | Haupt- und Nebenaktion je Zug |
 | `33.K2` | plausible Monsterkörper, Bewaffnung und Loot | H-K02 | teilweise | Monsterkörper, Bewaffnung und anatomische Beute |
 | `33.K3` | Monster-Sapienz, Populationen, Kulturen | H-K04 | teilweise | Sapienz, Populationen, Lage und Monsterkulturen |
 | `33.K4` | ausführbare Spezialfähigkeiten, Schwächen, Bossphasen | H-K05 | offen | Ausführbare Signaturfähigkeiten, Resistenzen, Bossphasen, angekündigte Angriffe |
-| `33.K5` | organische Skills mit World-Effekten | H-K11 | offen | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
+| `33.K5` | organische Skills mit World-Effekten | H-K11 | teilweise | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
 | `33.K6` | Summons und Begleiter | H-K10 | offen | Summons |
 | `33.K7` | erweiterte AoE-/Raumgeometrie | H-K09 | zurückgestellt | Erweiterte AoE-Geometrie (Mehrband, Sektoren, Cluster) |
 | `33.K8` | endgültige F→E- und Wirtschaftsbalance | H-E04 | teilweise | F→E-Balance, Ausrüstungskalibrierung und Wirtschaft |
 | `33.K9` | höhere Ränge E→D und darüber | H-E05 | zurückgestellt | D–S-Ränge, B+-Kapazität und Klassenrichtung |
-| `33.Q6` | höhere Gildenquests und Questvielfalt | H-D02 | offen | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
+| `33.Q6` | höhere Gildenquests und Questvielfalt | H-D02 | teilweise | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
 | `33.Q7` | Delivery/Escort gezielt reaktivieren | H-D04 | zurückgestellt | Wiederaufnahme ruhender Lieferung/Eskorte |
 | `33.Q8` | überlappende Jagden und Spezialziele | H-D05 | zurückgestellt | Überlappende Jagden und spezifische Ziele (Rudelalpha) |
 | `33.Q9` | mehr Dungeon-/Abenteuervielfalt | H-D08 | teilweise | Dungeonvielfalt (Ebenen, Ressourcen, Resetvarianten, seltene Ereignisse, Hort) |
@@ -316,7 +326,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `S0511.E5` | NPC E5 Eigenleben/PULSE-Anbindung | H-C04 | zurückgestellt | NPC-Eigeninitiative und Agenden (E5) |
 | `Z08.1` | kontextabhängiges Action-HUD mit typisierter Aktion + freiem Begleittext | H-A02 | umgesetzt | Kampf-HUD: Gruppenkampf, Defense/Utility, Kosten vor Aktion, HP-Wahrheit, typisierte Kampfaktion |
 | `Z08.2` | erzählt → vorgeschlagen → „So übernehmen/Bearbeiten/Nicht übernehmen“ | H-A18 | offen | „So übernehmen / Bearbeiten / Nicht übernehmen“ statt Reparaturrequests |
-| `Z08.3` | videospielartige Shops, kleine automatische Zahlungen, ggf. #buy | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `Z08.3` | videospielartige Shops, kleine automatische Zahlungen, ggf. #buy | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `Z08.4` | automatische Anzeige Weltabgleich, Vortippen bei mechanischer Sperre | H-A17 | umgesetzt | Automatische Anzeige des Weltabgleichs mit Vortippen |
 | `Z08.5` | weitere Vereinfachungen: ganze Fehlerklassen statt Sonderfall-Validatoren | H-F13 | umgesetzt | Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren |
 | `Z08.6` | #npc als optional bearbeitbare Einsicht in Fakten, Wissen, Erinnerungen, Absprachen | H-C07 | offen | NPC-Gedächtnis-Einsicht und enge Korrektur über #npc |
@@ -357,21 +367,21 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `04.mem.sifting` | Entscheidungsgedächtnis Welt/NPC: Story Sifting | H-B05 | offen | Story Sifting (natürliche Anschlussgeschichten als Erzählhinweis) |
 | `04.mem.routinen` | Entscheidungsgedächtnis Welt/NPC: plausible Tagesroutinen | H-B06 | zurückgestellt | Plausible kleine Tagesroutinen |
 | `04.mem.favoriten` | Entscheidungsgedächtnis Welt/NPC: NPC-Favoriten | H-C03 | zurückgestellt | Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin) |
-| `04.mem.shops` | Entscheidungsgedächtnis Mechanik: Standard-Engine-Shops | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `04.mem.shops` | Entscheidungsgedächtnis Mechanik: Standard-Engine-Shops | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `04.mem.s2` | Entscheidungsgedächtnis Mechanik: Stealth S2 (heimliche Suche/TAKE) | H-K12 | offen | Stealth S2 (heimliche Suche/TAKE) und weitere leise Handlungen |
-| `04.mem.worldskills` | Entscheidungsgedächtnis Mechanik: kreative World-Skills | H-K11 | offen | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
+| `04.mem.worldskills` | Entscheidungsgedächtnis Mechanik: kreative World-Skills | H-K11 | teilweise | Skills als Weltoperationen (Licht, Barriere, Umwelt) |
 | `04.mem.summons` | Entscheidungsgedächtnis Mechanik: Summons | H-K10 | offen | Summons |
 | `04.mem.bossphasen` | Entscheidungsgedächtnis Mechanik: Bossphasen | H-K05 | offen | Ausführbare Signaturfähigkeiten, Resistenzen, Bossphasen, angekündigte Angriffe |
 | `04.mem.kulturen` | Entscheidungsgedächtnis Mechanik: Monsterkulturen | H-K04 | teilweise | Sapienz, Populationen, Lage und Monsterkulturen |
 | `04.mem.aoe` | Entscheidungsgedächtnis Mechanik: erweiterte AoE-Geometrie | H-K09 | zurückgestellt | Erweiterte AoE-Geometrie (Mehrband, Sektoren, Cluster) |
 | `04.mem.jagden` | Entscheidungsgedächtnis Abenteuer: überlappende Jagden ohne Doppelcredit | H-D05 | zurückgestellt | Überlappende Jagden und spezifische Ziele (Rudelalpha) |
 | `04.mem.funde` | Entscheidungsgedächtnis Abenteuer: natürliche Explorationsfunde | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
-| `04.mem.questvarianten` | Entscheidungsgedächtnis Abenteuer: Questvarianten | H-D02 | offen | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
+| `04.mem.questvarianten` | Entscheidungsgedächtnis Abenteuer: Questvarianten | H-D02 | teilweise | Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen |
 | `04.mem.lebenszyklus` | Entscheidungsgedächtnis Technik: Lebenszyklus abgeschlossener Gegner | H-F02 | zurückgestellt | Gegner-Lebenszyklus, stabile Handles, kompakte Zählung |
 | `04.mem.kontext` | Entscheidungsgedächtnis Technik: Kontextverdichtung | H-F05 | zurückgestellt | Prompt-/Kontextpflege und Kontextverdichtung |
 | `04.mem.fastpaths` | Entscheidungsgedächtnis Technik: sichere Fastpaths | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
 | `KAN.pulseD` | [GEPLANT] PULSE Paket D: Auswertung/Feinjustierung nach natürlichen Läufen | H-B02 | teilweise | PULSE Paket D: Auswertung und Feinjustierung |
-| `KAN.shop` | Engine-Shop als separat zu entscheidender Alternativentwurf (§2) | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `KAN.shop` | Engine-Shop als separat zu entscheidender Alternativentwurf (§2) | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `KAN.D4` | vereinheitlichte Ankunftsantwort je Schritt (A4) nicht umgesetzt (D4) | V-19 | verworfen | Einheitlicher Ankunftsbeleg A4 (D4) |
 | `KAN.user15D2` | User15-D2 (Proficiency-Aufstieg P2) verworfen | V-16 | verworfen | User15-D2 (sichtbarer Kostenbonus auf P2) |
 | `KAN.D1a` | Dungeon-Seitenkammern und Schleifen (D1a) | V-17 | ausgeschlossen | Dungeon-Seitenkammern und Schleifen (D1a) |
@@ -388,11 +398,11 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `FP192.CD` | Varianten C/D: Konter/Lauer (readied action), Bewegung im Kampf als Minor | H-K08 | offen | Angriff mit Annäherung, Teilbewegung, Konter, Reihenfolge Bewegung→Zauber |
 | `FP208.kiten` | Kiten/Reihenfolge „erst weggehen, dann zaubern“ | H-K08 | offen | Angriff mit Annäherung, Teilbewegung, Konter, Reihenfolge Bewegung→Zauber |
 | `FP208.natur` | Naturgefahren, große Stürze, Todesregeln bei Hindernissen | H-F14 | zurückgestellt | Restpunkte ohne Verbraucher (Knochenverbrauch aus Prosa, Naturgefahren/Stürze) |
-| `FPSHOP.lager` | endliche Händlerlager/Nachschub | H-E08 | offen | Engine-Shops / Standardsortiment |
-| `FPSHOP.ankauf` | Ankaufsregeln für Standardloot | H-E08 | offen | Engine-Shops / Standardsortiment |
-| `FPSHOP.6entsch` | sechs unbestätigte Shop-Designentscheidungen | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `FPSHOP.lager` | endliche Händlerlager/Nachschub | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
+| `FPSHOP.ankauf` | Ankaufsregeln für Standardloot | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
+| `FPSHOP.6entsch` | sechs unbestätigte Shop-Designentscheidungen | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `FPBOARD.A` | Paket A: reines board.read als Engine-Panel ohne Narrator/Extractor | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
-| `FPBOARD.B` | Paket B: eine Quelle für Händlerangebote (shop.read) | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `FPBOARD.B` | Paket B: eine Quelle für Händlerangebote (shop.read) | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `FP207.mengen` | Mengenwähler für Questabgabe, Rast, Bodenfunde, Ausrüsten | H-A20 | offen | Weitere typisierte Aktionen (Suche, Verkauf, Registrierung, Engine-Angebote, Untersuchen, Mengenwähler) |
 | `FP207.verhandeln` | Verhandeln mit gewählten Teilmengen (P2-UX) | H-A20 | offen | Weitere typisierte Aktionen (Suche, Verkauf, Registrierung, Engine-Angebote, Untersuchen, Mengenwähler) |
 | `FPSTEALTH.weitere` | leises attempt, drop/give/use/equip, gather/work/craft heimlich | H-K12 | offen | Stealth S2 (heimliche Suche/TAKE) und weitere leise Handlungen |
@@ -402,15 +412,15 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `FPBOSS.unikate` | benannte Unikate mit Effekten (braucht Ausrüstungseffekte) | H-K03 | umgesetzt | Bossloot V1 |
 | `FPBOSS.U8` | Passive Stone als Bossloot (frühestens E+) | H-K03 | umgesetzt | Bossloot V1 |
 | `FPBOSS.handwerk` | Handwerk/Crafting als spätere Erweiterung | H-E12 | zurückgestellt | Handwerk/Crafting |
-| `FPNPC.D12` | D12 enter-Pfad verschärfen nach natürlichem Test | H-C02 | umgesetzt | Absprachen und Persönlichkeitsanker (E2-B/E3) |
-| `FPNPCB1.B1` | B1: vollständige E3-Felder im Kompaktkopf | H-C02 | umgesetzt | Absprachen und Persönlichkeitsanker (E2-B/E3) |
+| `FPNPC.D12` | D12 enter-Pfad verschärfen nach natürlichem Test | H-C02 | teilweise | Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3) |
+| `FPNPCB1.B1` | B1: vollständige E3-Felder im Kompaktkopf | H-C02 | teilweise | Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3) |
 | `FPPULSEA.A` | A1–A3: Ankunftsschutz bekannter NPCs, PULSE-Diagnose v2 | H-B08 | offen | Szenenpassende PULSE-Ereignisse und bekannte Personen |
 | `FPPULSE.10` | offene PULSE-Entscheidungen §10 (Reset nach Kampf, Stadt nachts, Abklingzeit u. a.) | H-B02 | teilweise | PULSE Paket D: Auswertung und Feinjustierung |
 | `FPKAMPFW.flucht` | Fluchtmalus −10→−5 bzw. Startband-/Gruppenkalibrierung | H-K06 | teilweise | Flucht und Verfolgung (natürliche Abnahme C0, Optionen C1–C3) |
 | `FPCAMP.L2` | L2 Fundvariation | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
 | `FPU07B.raumfakten` | Raumfakten-Abruf I31 (Narrator-Erinnerung an Dungeonspuren) | H-F05 | zurückgestellt | Prompt-/Kontextpflege und Kontextverdichtung |
 | `FPARCH.B2E` | B2/E: Privatquest-Restpfade und historischer Pfadabbau | H-F08 | offen | Historische Architektur aufräumen (Ruleset 1, V3/V4-A, roadLine, Privatquest-Reste) |
-| `FPFIN.ankauf` | Engine-Ankauf von Standardloot | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `FPFIN.ankauf` | Engine-Ankauf von Standardloot | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `FPBATCH22.lp` | LP-/Lernraten senken, falls Lernen unpraktisch | H-E01 | umgesetzt | Organische Klassen-, Skill- und Passiveentwicklung |
 | `FPBATCH22.T31` | T31 Cleave+Guard (zweite volle Skillaktion) | H-K13 | offen | Kampfbalance-Prüfpunkte (Sidestep/Solo, T31 Cleave+Guard, Gruppen) |
 | `FPHUD200.routine` | erweiterte Routineautonomie (Mitgehen in Nebenräume, Zahlungsfreigaben) | H-F13 | umgesetzt | Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren |
@@ -423,8 +433,8 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `RMON.B` | Paket B Signaturen, Resistenz, Flug, Bossphasen | H-K05 | offen | Ausführbare Signaturfähigkeiten, Resistenzen, Bossphasen, angekündigte Angriffe |
 | `RMON.ME` | M-E Artkarte species.established | H-K04 | teilweise | Sapienz, Populationen, Lage und Monsterkulturen |
 | `RMON.7` | acht offene Nutzerentscheidungen §7 (+10 Fragen §10.6) | H-K14 | offen | Offene Nutzerentscheidungen der Monsterdesign-Analyse |
-| `R200.sortiment` | Grundsortiment/Kleinzahlung ohne Kartenbestätigung | H-E08 | offen | Engine-Shops / Standardsortiment |
-| `R200.betrieb` | Betrieb als Gegenpartei statt wechselnder Bedienungen | H-E08 | offen | Engine-Shops / Standardsortiment |
+| `R200.sortiment` | Grundsortiment/Kleinzahlung ohne Kartenbestätigung | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
+| `R200.betrieb` | Betrieb als Gegenpartei statt wechselnder Bedienungen | H-E08 | zurückgestellt | Engine-Shops / Standardsortiment |
 | `R200.memoryeditor` | NPC-Memory-Editor über #npc mit enger Korrekturoperation | H-C07 | offen | NPC-Gedächtnis-Einsicht und enge Korrektur über #npc |
 | `R200.xskip` | X-Skip per Narrator-Hinweis als kontrollierter Versuch | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
 | `R200.anderserzaehlen` | „Anders erzählen“ / letzte unabhängige Weltrevision ersetzen | H-F13 | umgesetzt | Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren |
@@ -474,9 +484,25 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 | `R245.rueckweg` | bestätigter Rückweg ohne Modellaufruf | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
 | `R266.board` | Gildenboard beim Eintreffen, Gerüchte als Inspiration | H-D07 | offen | Gildenboard beim Eintreffen; Gerüchte als Inspiration lokaler Aufträge |
 | `R269.pulse` | .269 additive PULSE-Chance mit Kappe (Nachjustierung nach User19) | H-B02 | teilweise | PULSE Paket D: Auswertung und Feinjustierung |
-| `S0511.E2E3` | NPC E2 Wiederbegegnungen/Absprachen und E3 Persönlichkeitsanker | H-C02 | umgesetzt | Absprachen und Persönlichkeitsanker (E2-B/E3) |
+| `S0511.E2E3` | NPC E2 Wiederbegegnungen/Absprachen und E3 Persönlichkeitsanker | H-C02 | teilweise | Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3) |
 | `S2111.bossloot` | Bossloot V1 (U1–U11) | H-K03 | umgesetzt | Bossloot V1 |
 | `S33.pulse.zeit` | PULSE: keine Zeitexposition/Hybrid, kein separater roadLine-Wurf | V-20 | verworfen | PULSE nach Zeitexposition/Hybrid und separater Reisewurf |
+| `SU01.loot` | mehr natürliche Beute außerhalb von Kampfleichen (Höhlen, Banditenverstecke) | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
+| `SU01.npcbefehl` | #NPC-Befehl, mit dem der Spieler entscheidet, welche NPCs gespeichert werden | H-C03 | zurückgestellt | Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin) |
+| `SU0511.firststrike` | aufmerksame Monster greifen nie zuerst an, Spieler hat immer First Strike | H-K16 | teilweise | Erstschlag, Gegnerinitiative und Gegnerverhalten |
+| `SU0611.firststrike` | First Strike auch wenn Gegner bereits auf ihn zugehen | H-K16 | teilweise | Erstschlag, Gegnerinitiative und Gegnerverhalten |
+| `SU0611.board` | Questboard braucht den Narrator kaum; Auflistung doppelt | H-F04 | teilweise | Engine-only-Ansichten und Planner-/Extractor-Skip |
+| `SU0611.boss` | Bosse stärker (mindestens Level 10), Tatenbuchstufen für Siege über höhere Level | H-E07 | teilweise | Tatenbuch und Bossstärke |
+| `SU0611.welt` | mehr Natürliches: Begegnungen außerhalb von Aufträgen, Wunder, Banditenverstecke | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
+| `SU05C.raeume` | nur größere Räume tracken (Gildenhalle, Dungeonebene) | H-D11 | umgesetzt | Reiseabsicht, Bewegungsarten, sinnvolle Suche, persistente Orte |
+| `SU05C.squishy` | schwache Gegner dürfen teilweise zwei Bänder bewegen (gegen Mage-Dominanz) | H-K17 | offen | Bewegliche schwache Gegner gegen Fernkampf-Dominanz |
+| `SU07.latenz` | Wartezeitziele: Dialog 20 s, mit Reise 30 s, Kampf/Zahlung 40 s, komplexe Züge unter 1 min | H-F03 | teilweise | Messung und Optimierung von Aufrufen, Latenz und Kosten |
+| `SU07.camp` | Campplündern bringt immer etwas; ein Wurf bestimmt die Menge, nicht ob | H-D10 | teilweise | Erkundungs- und Fundbeute außerhalb von Kämpfen |
+| `SU15.rest` | #rest erzählt nur bei PULSE-Fenster, sonst nur Zeit und Regeneration | H-A23 | teilweise | Rast, Warten und Schnellreise als Systemweg |
+| `SU18A.mehrfach` | mehrere Party-Einladungen in einem Zug wie bei #assign | H-C08 | teilweise | Party, dauerhafte Begleiter und Begleiterentwicklung |
+| `SU18B.ki` | Monster rennen trotz ENGAGED zum Spieler; First Strike statt Hinterhalt | H-K16 | teilweise | Erstschlag, Gegnerinitiative und Gegnerverhalten |
+| `SU18C.assignhud` | Attributpunkte-HUD unnötig, kann raus (Befehl ist schneller) | V-38 | ersetzt | Separater Attributpunkte-Editor |
+| `SU19.pulse` | PULSE-Chance als Basis + Umgebung + Tageszeit + Zähler | H-B02 | teilweise | PULSE Paket D: Auswertung und Feinjustierung |
 | `S1022.71` | Klärung 22.10.: Ablehnung #71 durch Patch-9-Entscheidung (drei Startklassen) ersetzt | V-01 | ersetzt | #71 Umstellung der Startklassen |
 | `RUI01.layoutB` | Layout B (Seitenpanel) | V-22 | verworfen | Layout B (Seitenpanel ab 1240 px) |
 | `RSTUI.tts` | Sprachausgabe (TTS) | V-23 | verworfen | Sprachausgabe (TTS) |
@@ -516,7 +542,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 - **Status:** umgesetzt · **Feld:** Bedienung/UI · **Forschung:** A
 - **Umgesetzt:** Aktionsbereich mit Reitern E0–E10; ST-Quick-Replies bewusst nicht verwendet
-- **Historische Kennungen:** `K20.K20`, `141.UI.11`, `33.Q5`
+- **Historische Kennungen:** `K20.K20`, `141.UI.11`
 - **Siehe auch:** H-A04, H-A05, H-A07, V-24
 - **Belege:** [Gesamtabnahme .275](../../recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [ST-UI-Analyse](../../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)
 
@@ -524,9 +550,10 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 - **Status:** teilweise · **Feld:** Bedienung/UI · **Forschung:** A
 - **Umgesetzt:** #journal (Ziele, bekannte Orte, offene/erledigte Fäden), Aufträge-Bereich E6
-- **Offener Rest:** erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records
+- **Offener Rest:** erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records; Q5 als Ganzes siehe H-A03/H-A05/H-A07
 - **Leitplanke:** keine zweite Zustandsquelle
-- **Historische Kennungen:** `K20.K11`, `141.UI.10`, `141.QST.03`, `UI-I2`
+- **Historische Kennungen:** `K20.K11`, `141.UI.10`, `141.QST.03`, `UI-I2`, `33.Q5`
+- **Siehe auch:** H-A03, H-A05, H-A07
 - **Belege:** [Codebeleg C06](codebelege_ausgabe.md) · [UI-I2](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)
 
 ### H-A05 · Fokuszeile / angeheftetes Ziel
@@ -681,7 +708,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Umgesetzt:** #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10
 - **Offener Rest:** kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt
 - **Leitplanke:** kein Teleport; Rast behält PULSE- und Zeitregeln
-- **Historische Kennungen:** `33.Q3`, `S141.6.wait`, `S141.6.fasttravel`, `141.TRV.09`, `141.ALT.07`, `R245.rueckweg`, `RSTUI.rasthalt`
+- **Historische Kennungen:** `33.Q3`, `S141.6.wait`, `S141.6.fasttravel`, `141.TRV.09`, `141.ALT.07`, `R245.rueckweg`, `RSTUI.rasthalt`, `SU15.rest`
 - **Belege:** [Codebeleg C07](codebelege_ausgabe.md) · [Codebeleg C08](codebelege_ausgabe.md) · [Kanon §9 F2](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)
 
 ### H-A24 · E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang
@@ -707,8 +734,8 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Offener Rest:** weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit)
 - **Wiederaufnahme:** natürliche Daten User21; Forschung B
 - **Leitplanke:** Kanon §8 beschreibt noch die Paket-A-Formel (Drift, siehe Bericht §6)
-- **Historische Kennungen:** `KAN.pulseD`, `S2111.pulseD`, `R269.pulse`, `RUIEV.F1b`, `FPPULSE.10`
-- **Belege:** [Abnahme .269 (additive Formel)](../../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [PULSE-Plan §6/§10](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)
+- **Historische Kennungen:** `KAN.pulseD`, `S2111.pulseD`, `R269.pulse`, `SU19.pulse`, `RUIEV.F1b`, `FPPULSE.10`
+- **Belege:** [Abnahme .269 (additive Formel)](../../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [PULSE-Plan §6/§10](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Codebeleg C22](codebelege_ausgabe.md)
 
 ### H-B03 · Begrenzte NPC-/Fraktionsuhren
 
@@ -779,12 +806,13 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Siehe auch:** H-B06
 - **Belege:** [Kanon §3](../../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding) · [NPC-Analyse](../../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md)
 
-### H-C02 · Absprachen und Persönlichkeitsanker (E2-B/E3)
+### H-C02 · Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3)
 
-- **Status:** umgesetzt · **Feld:** NPC · **Forschung:** C
+- **Status:** teilweise · **Feld:** NPC · **Forschung:** C
 - **Umgesetzt:** E2-B .172/.173, E3 .174, V-1 .183
-- **Offener Rest:** B1-Kompaktkopf und D12 nur als Plan; Ankeränderung natürlich kaum belegt
-- **Historische Kennungen:** `S0511.E2E3`, `FPNPCB1.B1`, `FPNPC.D12`
+- **Offener Rest:** B1-Kompaktkopf und D12 nur als Plan; Ankeränderung natürlich kaum belegt; Beziehungswandel siehe H-C03
+- **Historische Kennungen:** `33.W2`, `S0511.E2E3`, `FPNPCB1.B1`, `FPNPC.D12`
+- **Siehe auch:** H-C03
 - **Belege:** [Kanon §3](../../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding) · [NPC-Fachplan](../../patch_plans_10b/NPC_E2_E3_FACHPLAN.md)
 
 ### H-C03 · Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin)
@@ -793,7 +821,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Offener Rest:** automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen
 - **Wiederaufnahme:** natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C
 - **Leitplanke:** keine Beziehungspunkte, keine zweite Dossierbank
-- **Historische Kennungen:** `33.W2`, `S141.3b.zweistufig`, `S141.3b.npcbefehl`, `S0511.npcpin`, `S0511.E4`, `04.mem.favoriten`, `141.NPC.07`, `RNPCK.7`
+- **Historische Kennungen:** `S141.3b.zweistufig`, `S141.3b.npcbefehl`, `S0511.npcpin`, `SU01.npcbefehl`, `S0511.E4`, `04.mem.favoriten`, `141.NPC.07`, `RNPCK.7`
 - **Siehe auch:** V-14
 - **Belege:** [NPC-Analyse §6/§7](../../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [141-Archiv §3b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Codebeleg C07](codebelege_ausgabe.md)
 
@@ -837,9 +865,9 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 - **Status:** teilweise · **Feld:** NPC · **Forschung:** C
 - **Umgesetzt:** .217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung
-- **Offener Rest:** Party-Obergrenze, Wachstum der Begleiter, E-Söldner
+- **Offener Rest:** Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug
 - **Wiederaufnahme:** natürliches Spiel; Forschung C
-- **Historische Kennungen:** `RPARTY.offen`, `R261CL.begleiter`
+- **Historische Kennungen:** `RPARTY.offen`, `R261CL.begleiter`, `SU18A.mehrfach`
 - **Belege:** [Kanon Party](../../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich) · [Party-Fachplanung §12](../../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md)
 
 ### H-C09 · Offene Kontinuitätsbefunde (U19-P1–P3, indirekte Wiedererkennung)
@@ -860,12 +888,13 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 ### H-D02 · Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen
 
-- **Status:** offen · **Feld:** Quests/Gilde · **Forschung:** D/E
-- **Offener Rest:** Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine
+- **Status:** teilweise · **Feld:** Quests/Gilde · **Forschung:** D/E
+- **Umgesetzt:** Proven-/E-Verträge mit eigenen Levelfenstern und Lohn (.263)
+- **Offener Rest:** Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND
 - **Wiederaufnahme:** E-Erfahrung; Forschung D
 - **Leitplanke:** keine starre Plotkette, keine Privatquest-Formalisierung
 - **Historische Kennungen:** `K20.K07`, `33.Q6`, `S141.5.zielbausteine`, `04.mem.questvarianten`
-- **Belege:** [141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)
+- **Belege:** [141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Rang (Proven-Verträge)](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)
 
 ### H-D03 · Neue Abenteuerfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)
 
@@ -933,7 +962,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Offener Rest:** L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial
 - **Wiederaufnahme:** Forschung G
 - **Leitplanke:** keine Gratisbeute, kein freier Lootkatalog
-- **Historische Kennungen:** `K20.K13`, `33.Q4`, `S0511.explorationsbeute`, `S1911.elitematerial`, `S2811.L2`, `FPCAMP.L2`, `04.erkundung`, `04.mem.funde`
+- **Historische Kennungen:** `K20.K13`, `33.Q4`, `S0511.explorationsbeute`, `S1911.elitematerial`, `S2811.L2`, `FPCAMP.L2`, `04.erkundung`, `04.mem.funde`, `SU01.loot`, `SU07.camp`, `SU0611.welt`
 - **Siehe auch:** H-K06
 - **Belege:** [Camp/Suche](../../patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md) · [33 Kandidaten Q4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)
 
@@ -942,7 +971,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Status:** umgesetzt · **Feld:** Erkundung · **Forschung:** D
 - **Umgesetzt:** Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung
 - **Offener Rest:** Resolver-Konsolidierung (Review .190) nur bei Befund
-- **Historische Kennungen:** `141.TRV.01`, `141.TRV.02`, `141.TRV.05`, `141.TRV.07`, `141.TRV.08`, `K20.K10`, `FP190O.resolver`
+- **Historische Kennungen:** `141.TRV.01`, `141.TRV.02`, `141.TRV.05`, `141.TRV.07`, `141.TRV.08`, `K20.K10`, `FP190O.resolver`, `SU05C.raeume`
 - **Belege:** [Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Kanon §4](../../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life)
 
 ### H-K01 · Haupt- und Nebenaktion je Zug
@@ -1037,11 +1066,12 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 ### H-K11 · Skills als Weltoperationen (Licht, Barriere, Umwelt)
 
-- **Status:** offen · **Feld:** Kampf/Skills · **Forschung:** E/G
-- **Offener Rest:** Effekt-Tags auf vorhandene Delta-Typen
+- **Status:** teilweise · **Feld:** Kampf/Skills · **Forschung:** E/G
+- **Umgesetzt:** Patch 6 `ability_world`: bekannter Skill auf Hindernis/Gefahr am Ort mit Engine-Probe und gebuchten Kosten
+- **Offener Rest:** Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus
 - **Leitplanke:** kein freier Modellcode
 - **Historische Kennungen:** `33.K5`, `K20.K16`, `141.PRG.05`, `04.mem.worldskills`
-- **Belege:** [Recherche §4.6](../../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen)
+- **Belege:** [Recherche §4.6](../../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen) · [Codebeleg C21](codebelege_ausgabe.md)
 
 ### H-K12 · Stealth S2 (heimliche Suche/TAKE) und weitere leise Handlungen
 
@@ -1073,6 +1103,25 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Offener Rest:** sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert
 - **Historische Kennungen:** `K20.K02`
 - **Belege:** [141-Archiv §3a](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)
+
+### H-K16 · Erstschlag, Gegnerinitiative und Gegnerverhalten
+
+- **Status:** teilweise · **Feld:** Kampf · **Forschung:** E
+- **Umgesetzt:** .208: offener Erstschlag verbraucht genau eine eigene Phase, echter Hinterhalt getrennt
+- **Offener Rest:** Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler)
+- **Wiederaufnahme:** Beobachtung User21; Forschung E
+- **Leitplanke:** keine Gegner-KI-Simulation
+- **Historische Kennungen:** `SU0511.firststrike`, `SU0611.firststrike`, `SU18B.ki`
+- **Belege:** [Abnahme .208 (offener Erstschlag)](../../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [User18](../../testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt)
+
+### H-K17 · Bewegliche schwache Gegner gegen Fernkampf-Dominanz
+
+- **Status:** offen · **Feld:** Kampf · **Forschung:** E
+- **Offener Rest:** einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit
+- **Wiederaufnahme:** Balance-Forschung E
+- **Leitplanke:** kein pauschaler Nerf aus Einzelfall
+- **Historische Kennungen:** `SU05C.squishy`
+- **Belege:** [User05 Phase C](../../testrun_10b/archiv/user-20261118-011503/originals/phase_c_user_feedback.txt)
 
 ### H-E01 · Organische Klassen-, Skill- und Passiveentwicklung
 
@@ -1125,15 +1174,15 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 - **Status:** teilweise · **Feld:** Progression · **Forschung:** E
 - **Umgesetzt:** Tatenbuch #feats (9D)
-- **Offener Rest:** Bossstärke als eigene Entscheidung
-- **Historische Kennungen:** `S2111.tatenbuch`, `S2111.bossstaerke`
+- **Offener Rest:** Bossstärke und Tatenbuchstufen für Siege über stärkere Gegner (Spielerwunsch 06.11.)
+- **Historische Kennungen:** `S2111.tatenbuch`, `S2111.bossstaerke`, `SU0611.boss`
 - **Belege:** [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md)
 
 ### H-E08 · Engine-Shops / Standardsortiment
 
-- **Status:** offen · **Feld:** Handel · **Forschung:** E
+- **Status:** zurückgestellt · **Feld:** Handel · **Forschung:** E
 - **Offener Rest:** Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager
-- **Wiederaufnahme:** belegte Handelsreibung
+- **Wiederaufnahme:** ausdrücklich zurückgestellt (Review .207, Kanon §2); belegte Handelsreibung
 - **Leitplanke:** kein Fallback für ungültige Extraktion, keine zwei Preisquellen
 - **Historische Kennungen:** `33.Q1`, `141.NPC.03`, `141.NPC.04`, `KAN.shop`, `04.mem.shops`, `Z08.3`, `R200.sortiment`, `R200.betrieb`, `FPSHOP.lager`, `FPSHOP.ankauf`, `FPSHOP.6entsch`, `FPBOARD.B`, `FPFIN.ankauf`
 - **Belege:** [Fachplan Engine-Shops](../../patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md) · [Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)
@@ -1189,9 +1238,9 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 - **Status:** teilweise · **Feld:** Performance · **Forschung:** F
 - **Umgesetzt:** Patch 8.2a, .203-Serie (Streaming, Board-Slotrepair), Rollenmessung
-- **Offener Rest:** Zeit je Handlung, X-Länge/Reasoning, kleines Planner-/X-Modell
+- **Offener Rest:** Zeit je Handlung gegen die Wartezeitziele des Nutzers (20/30/40/<60 s, unverbindlich), X-Länge/Reasoning, kleines Planner-/X-Modell
 - **Wiederaufnahme:** Forschung F
-- **Historische Kennungen:** `33.T1`, `141.PRF.07`, `141.PRF.10`, `141.PRF.11`, `141.PRF.12`, `141.PRF.14`, `S3010.7.zeitjehandlung`, `S3010.7.erzlaenge`, `S141.7.p82`, `R261B.xlaenge`, `R203.xmodell`, `R261G.D1`
+- **Historische Kennungen:** `33.T1`, `141.PRF.07`, `141.PRF.10`, `141.PRF.11`, `141.PRF.12`, `141.PRF.14`, `S3010.7.zeitjehandlung`, `S3010.7.erzlaenge`, `S141.7.p82`, `R261B.xlaenge`, `R203.xmodell`, `R261G.D1`, `SU07.latenz`
 - **Belege:** [Messungen](../../testrun_10b/durchschnittsmessungen/README.md) · [Performance .203](../../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md)
 
 ### H-F04 · Engine-only-Ansichten und Planner-/Extractor-Skip
@@ -1200,7 +1249,7 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Umgesetzt:** #-Befehle als Panels, F2-Systemaktionen ohne Erzählung (.273), Board-Generator nur bei Bedarf/Tagesboard
 - **Offener Rest:** reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch
 - **Wiederaufnahme:** Forschung F
-- **Historische Kennungen:** `K20.K01`, `K20.K19`, `141.PRF.01`, `141.PRF.02`, `141.PRF.03`, `S141.6.questpanel`, `04.mem.fastpaths`, `FPBOARD.A`, `R200.xskip`
+- **Historische Kennungen:** `K20.K01`, `K20.K19`, `141.PRF.01`, `141.PRF.02`, `141.PRF.03`, `S141.6.questpanel`, `04.mem.fastpaths`, `FPBOARD.A`, `R200.xskip`, `SU0611.board`
 - **Belege:** [Kanon §9 F2](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien) · [Board-Fachplan Paket A](../../patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md)
 
 ### H-F05 · Prompt-/Kontextpflege und Kontextverdichtung
@@ -1241,8 +1290,9 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 
 ### H-F09 · Explorative Architekturvergleiche (Gen4, Resolver, Craft)
 
-- **Status:** zurückgestellt · **Feld:** Architektur · **Forschung:** F
-- **Offener Rest:** nur isolierte Messung
+- **Status:** teilweise · **Feld:** Architektur · **Forschung:** F
+- **Umgesetzt:** Prototypen B/C1 und Dynamic-GM als isolierte Versuche (archiviert 17.11.), Modell-A/B .203/.268
+- **Offener Rest:** weitere Vergleiche nur als isolierte Messung
 - **Wiederaufnahme:** ausdrücklicher Auftrag
 - **Historische Kennungen:** `33.T5`
 - **Siehe auch:** V-15
@@ -1578,3 +1628,11 @@ Automatisch erzeugt von `pruefe_inventar.py` aus `inventar.json` (Registerstand 
 - **Inhalt/Grund:** keine Simulationsbürokratie
 - **Historische Kennungen:** `FPSTEALTH.aus`
 - **Belege:** [Stealth §7](../../patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md)
+
+### V-38 · Separater Attributpunkte-Editor
+
+- **Art:** ersetzt · **Seit:** .267 / .274
+- **Inhalt/Grund:** Nutzer: HUD unnötig (User18); .267 entfernte den Editor; E8 (.274) baut wieder eine Verteilfläche im Charakterbereich, die genau ein #assign erzeugt. Ob das dem Wunsch entspricht, ist nicht ausdrücklich bestätigt.
+- **Wiederöffnen nur:** im Spieltest User21 bestätigen oder entfernen
+- **Historische Kennungen:** `SU18C.assignhud`
+- **Belege:** [.267 AP8](../../recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [M4 E8](../../recherche/abnahme_274/M4_ABNAHME_274.md)

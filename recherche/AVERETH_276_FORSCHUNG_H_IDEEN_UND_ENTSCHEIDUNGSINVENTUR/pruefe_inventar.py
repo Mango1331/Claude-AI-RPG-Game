@@ -140,6 +140,8 @@ SHA = re.compile(r'github\.com/Mango1331/Claude-AI-RPG-Game/(?:blob|tree|commit)
 def check_report(path):
     base = os.path.dirname(os.path.abspath(path))
     text = open(path, encoding='utf-8').read()
+    # Codeblöcke (``` oder ````) enthalten einbaufertigen Text für andere Dateien; ihre Links gelten dort, nicht hier
+    text = re.sub(r'(?ms)^(`{3,})[^\n]*\n.*?^\1[ \t]*$', '', text)
     n_rel = n_sha = 0
     for m in LINK.finditer(text):
         u = m.group(1)

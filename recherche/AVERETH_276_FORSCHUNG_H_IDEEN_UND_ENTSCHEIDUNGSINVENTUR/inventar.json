@@ -381,6 +381,56 @@
    "titel": "Narrator-Contract-AB .265",
    "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
    "pfad": "recherche/AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md"
+  },
+  "SU01": {
+   "titel": "Spielerfeedback User01 (04.11.)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/archiv/user-20261104-162404/originals/Userfeedback Spielgefühl.txt"
+  },
+  "SU0511": {
+   "titel": "Spielerfeedback 05.11.",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/archiv/user-20261105-050449/originals/user_feedback.txt"
+  },
+  "SU0611": {
+   "titel": "Spielerfeedback 06.11.",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/archiv/user-20261106-072640/originals/user_feedback.txt"
+  },
+  "SU05C": {
+   "titel": "Spielerfeedback User05 Phase C",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/archiv/user-20261118-011503/originals/phase_c_user_feedback.txt"
+  },
+  "SU07": {
+   "titel": "Spielerfeedback User07 (.204)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/archiv/user-20261121-171341-204/ORIGINAL_USER_FEEDBACK_PHASE2.txt"
+  },
+  "SU15": {
+   "titel": "Spielerfeedback User15 (.218)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/user-20261126-085419-218/originals/feedback.txt"
+  },
+  "SU18A": {
+   "titel": "Spielerfeedback User18 Teil 2",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/user-20261128-163231-265/USER_FEEDBACK_02.txt"
+  },
+  "SU18B": {
+   "titel": "Spielerfeedback User18 Teil 4",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt"
+  },
+  "SU18C": {
+   "titel": "Spielerfeedback User18 Teil 5",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/user-20261128-163231-265/USER_FEEDBACK_05.txt"
+  },
+  "SU19": {
+   "titel": "Spielerfeedback User19 (.268)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "testrun_10b/user-20261129-004725-268/PLAYER_FEEDBACK.txt"
   }
  },
  "historische_kennungen": [
@@ -2260,6 +2310,86 @@
    "text": "PULSE: keine Zeitexposition/Hybrid, kein separater roadLine-Wurf"
   },
   {
+   "id": "SU01.loot",
+   "quelle": "SU01",
+   "text": "mehr natürliche Beute außerhalb von Kampfleichen (Höhlen, Banditenverstecke)"
+  },
+  {
+   "id": "SU01.npcbefehl",
+   "quelle": "SU01",
+   "text": "#NPC-Befehl, mit dem der Spieler entscheidet, welche NPCs gespeichert werden"
+  },
+  {
+   "id": "SU0511.firststrike",
+   "quelle": "SU0511",
+   "text": "aufmerksame Monster greifen nie zuerst an, Spieler hat immer First Strike"
+  },
+  {
+   "id": "SU0611.firststrike",
+   "quelle": "SU0611",
+   "text": "First Strike auch wenn Gegner bereits auf ihn zugehen"
+  },
+  {
+   "id": "SU0611.board",
+   "quelle": "SU0611",
+   "text": "Questboard braucht den Narrator kaum; Auflistung doppelt"
+  },
+  {
+   "id": "SU0611.boss",
+   "quelle": "SU0611",
+   "text": "Bosse stärker (mindestens Level 10), Tatenbuchstufen für Siege über höhere Level"
+  },
+  {
+   "id": "SU0611.welt",
+   "quelle": "SU0611",
+   "text": "mehr Natürliches: Begegnungen außerhalb von Aufträgen, Wunder, Banditenverstecke"
+  },
+  {
+   "id": "SU05C.raeume",
+   "quelle": "SU05C",
+   "text": "nur größere Räume tracken (Gildenhalle, Dungeonebene)"
+  },
+  {
+   "id": "SU05C.squishy",
+   "quelle": "SU05C",
+   "text": "schwache Gegner dürfen teilweise zwei Bänder bewegen (gegen Mage-Dominanz)"
+  },
+  {
+   "id": "SU07.latenz",
+   "quelle": "SU07",
+   "text": "Wartezeitziele: Dialog 20 s, mit Reise 30 s, Kampf/Zahlung 40 s, komplexe Züge unter 1 min"
+  },
+  {
+   "id": "SU07.camp",
+   "quelle": "SU07",
+   "text": "Campplündern bringt immer etwas; ein Wurf bestimmt die Menge, nicht ob"
+  },
+  {
+   "id": "SU15.rest",
+   "quelle": "SU15",
+   "text": "#rest erzählt nur bei PULSE-Fenster, sonst nur Zeit und Regeneration"
+  },
+  {
+   "id": "SU18A.mehrfach",
+   "quelle": "SU18A",
+   "text": "mehrere Party-Einladungen in einem Zug wie bei #assign"
+  },
+  {
+   "id": "SU18B.ki",
+   "quelle": "SU18B",
+   "text": "Monster rennen trotz ENGAGED zum Spieler; First Strike statt Hinterhalt"
+  },
+  {
+   "id": "SU18C.assignhud",
+   "quelle": "SU18C",
+   "text": "Attributpunkte-HUD unnötig, kann raus (Befehl ist schneller)"
+  },
+  {
+   "id": "SU19.pulse",
+   "quelle": "SU19",
+   "text": "PULSE-Chance als Basis + Umgebung + Tageszeit + Zähler"
+  },
+  {
    "id": "S1022.71",
    "quelle": "S1022",
    "text": "Klärung 22.10.: Ablehnung #71 durch Patch-9-Entscheidung (drei Startklassen) ersetzt"
@@ -2405,8 +2535,7 @@
    "titel": "Optionale Aktionsvorschläge statt Quick Replies (eigener Aktionsbereich)",
    "kennungen": [
     "K20.K20",
-    "141.UI.11",
-    "33.Q5"
+    "141.UI.11"
    ],
    "belege": [
     "[Gesamtabnahme .275](../../recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md)",
@@ -2433,17 +2562,22 @@
     "K20.K11",
     "141.UI.10",
     "141.QST.03",
-    "UI-I2"
+    "UI-I2",
+    "33.Q5"
    ],
    "belege": [
     "[Codebeleg C06](codebelege_ausgabe.md)",
     "[UI-I2](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
    ],
    "umgesetzt": "#journal (Ziele, bekannte Orte, offene/erledigte Fäden), Aufträge-Bereich E6",
-   "rest": "erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records",
+   "rest": "erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records; Q5 als Ganzes siehe H-A03/H-A05/H-A07",
    "gate": "",
    "leitplanke": "keine zweite Zustandsquelle",
-   "siehe": []
+   "siehe": [
+    "H-A03",
+    "H-A05",
+    "H-A07"
+   ]
   },
   {
    "id": "H-A05",
@@ -2812,7 +2946,8 @@
     "141.TRV.09",
     "141.ALT.07",
     "R245.rueckweg",
-    "RSTUI.rasthalt"
+    "RSTUI.rasthalt",
+    "SU15.rest"
    ],
    "belege": [
     "[Codebeleg C07](codebelege_ausgabe.md)",
@@ -2886,12 +3021,14 @@
     "KAN.pulseD",
     "S2111.pulseD",
     "R269.pulse",
+    "SU19.pulse",
     "RUIEV.F1b",
     "FPPULSE.10"
    ],
    "belege": [
     "[Abnahme .269 (additive Formel)](../../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md)",
-    "[PULSE-Plan §6/§10](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)"
+    "[PULSE-Plan §6/§10](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)",
+    "[Codebeleg C22](codebelege_ausgabe.md)"
    ],
    "umgesetzt": ".269: additive Chance (Basis 3, Umgebung, Tageszeit, +1 je Fehlwurf bis +10, Kappe 40 %) nach User19",
    "rest": "weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit)",
@@ -3071,9 +3208,10 @@
    "id": "H-C02",
    "feld": "NPC",
    "forschung": "C",
-   "status": "umgesetzt",
-   "titel": "Absprachen und Persönlichkeitsanker (E2-B/E3)",
+   "status": "teilweise",
+   "titel": "Vertieftes NPC-Gedächtnis: Absprachen und Persönlichkeitsanker (E2-B/E3)",
    "kennungen": [
+    "33.W2",
     "S0511.E2E3",
     "FPNPCB1.B1",
     "FPNPC.D12"
@@ -3083,10 +3221,12 @@
     "[NPC-Fachplan](../../patch_plans_10b/NPC_E2_E3_FACHPLAN.md)"
    ],
    "umgesetzt": "E2-B .172/.173, E3 .174, V-1 .183",
-   "rest": "B1-Kompaktkopf und D12 nur als Plan; Ankeränderung natürlich kaum belegt",
+   "rest": "B1-Kompaktkopf und D12 nur als Plan; Ankeränderung natürlich kaum belegt; Beziehungswandel siehe H-C03",
    "gate": "",
    "leitplanke": "",
-   "siehe": []
+   "siehe": [
+    "H-C03"
+   ]
   },
   {
    "id": "H-C03",
@@ -3095,10 +3235,10 @@
    "status": "zurückgestellt",
    "titel": "Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin)",
    "kennungen": [
-    "33.W2",
     "S141.3b.zweistufig",
     "S141.3b.npcbefehl",
     "S0511.npcpin",
+    "SU01.npcbefehl",
     "S0511.E4",
     "04.mem.favoriten",
     "141.NPC.07",
@@ -3208,14 +3348,15 @@
    "titel": "Party, dauerhafte Begleiter und Begleiterentwicklung",
    "kennungen": [
     "RPARTY.offen",
-    "R261CL.begleiter"
+    "R261CL.begleiter",
+    "SU18A.mehrfach"
    ],
    "belege": [
     "[Kanon Party](../../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich)",
     "[Party-Fachplanung §12](../../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md)"
    ],
    "umgesetzt": ".217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung",
-   "rest": "Party-Obergrenze, Wachstum der Begleiter, E-Söldner",
+   "rest": "Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug",
    "gate": "natürliches Spiel; Forschung C",
    "leitplanke": "",
    "siehe": []
@@ -3271,7 +3412,7 @@
    "id": "H-D02",
    "feld": "Quests/Gilde",
    "forschung": "D/E",
-   "status": "offen",
+   "status": "teilweise",
    "titel": "Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen",
    "kennungen": [
     "K20.K07",
@@ -3281,10 +3422,11 @@
    ],
    "belege": [
     "[141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
-    "[33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+    "[33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[E-Rang (Proven-Verträge)](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)"
    ],
-   "umgesetzt": "",
-   "rest": "Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine",
+   "umgesetzt": "Proven-/E-Verträge mit eigenen Levelfenstern und Lohn (.263)",
+   "rest": "Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND",
    "gate": "E-Erfahrung; Forschung D",
    "leitplanke": "keine starre Plotkette, keine Privatquest-Formalisierung",
    "siehe": []
@@ -3454,7 +3596,10 @@
     "S2811.L2",
     "FPCAMP.L2",
     "04.erkundung",
-    "04.mem.funde"
+    "04.mem.funde",
+    "SU01.loot",
+    "SU07.camp",
+    "SU0611.welt"
    ],
    "belege": [
     "[Camp/Suche](../../patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md)",
@@ -3481,7 +3626,8 @@
     "141.TRV.07",
     "141.TRV.08",
     "K20.K10",
-    "FP190O.resolver"
+    "FP190O.resolver",
+    "SU05C.raeume"
    ],
    "belege": [
     "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)",
@@ -3717,7 +3863,7 @@
    "id": "H-K11",
    "feld": "Kampf/Skills",
    "forschung": "E/G",
-   "status": "offen",
+   "status": "teilweise",
    "titel": "Skills als Weltoperationen (Licht, Barriere, Umwelt)",
    "kennungen": [
     "33.K5",
@@ -3726,10 +3872,11 @@
     "04.mem.worldskills"
    ],
    "belege": [
-    "[Recherche §4.6](../../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen)"
+    "[Recherche §4.6](../../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen)",
+    "[Codebeleg C21](codebelege_ausgabe.md)"
    ],
-   "umgesetzt": "",
-   "rest": "Effekt-Tags auf vorhandene Delta-Typen",
+   "umgesetzt": "Patch 6 `ability_world`: bekannter Skill auf Hindernis/Gefahr am Ort mit Engine-Probe und gebuchten Kosten",
+   "rest": "Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus",
    "gate": "",
    "leitplanke": "kein freier Modellcode",
    "siehe": []
@@ -3809,6 +3956,45 @@
    "rest": "sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert",
    "gate": "",
    "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K16",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "Erstschlag, Gegnerinitiative und Gegnerverhalten",
+   "kennungen": [
+    "SU0511.firststrike",
+    "SU0611.firststrike",
+    "SU18B.ki"
+   ],
+   "belege": [
+    "[Abnahme .208 (offener Erstschlag)](../../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)",
+    "[User18](../../testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt)"
+   ],
+   "umgesetzt": ".208: offener Erstschlag verbraucht genau eine eigene Phase, echter Hinterhalt getrennt",
+   "rest": "Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler)",
+   "gate": "Beobachtung User21; Forschung E",
+   "leitplanke": "keine Gegner-KI-Simulation",
+   "siehe": []
+  },
+  {
+   "id": "H-K17",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "offen",
+   "titel": "Bewegliche schwache Gegner gegen Fernkampf-Dominanz",
+   "kennungen": [
+    "SU05C.squishy"
+   ],
+   "belege": [
+    "[User05 Phase C](../../testrun_10b/archiv/user-20261118-011503/originals/phase_c_user_feedback.txt)"
+   ],
+   "umgesetzt": "",
+   "rest": "einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit",
+   "gate": "Balance-Forschung E",
+   "leitplanke": "kein pauschaler Nerf aus Einzelfall",
    "siehe": []
   },
   {
@@ -3948,13 +4134,14 @@
    "titel": "Tatenbuch und Bossstärke",
    "kennungen": [
     "S2111.tatenbuch",
-    "S2111.bossstaerke"
+    "S2111.bossstaerke",
+    "SU0611.boss"
    ],
    "belege": [
     "[Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md)"
    ],
    "umgesetzt": "Tatenbuch #feats (9D)",
-   "rest": "Bossstärke als eigene Entscheidung",
+   "rest": "Bossstärke und Tatenbuchstufen für Siege über stärkere Gegner (Spielerwunsch 06.11.)",
    "gate": "",
    "leitplanke": "",
    "siehe": []
@@ -3963,7 +4150,7 @@
    "id": "H-E08",
    "feld": "Handel",
    "forschung": "E",
-   "status": "offen",
+   "status": "zurückgestellt",
    "titel": "Engine-Shops / Standardsortiment",
    "kennungen": [
     "33.Q1",
@@ -3986,7 +4173,7 @@
    ],
    "umgesetzt": "",
    "rest": "Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager",
-   "gate": "belegte Handelsreibung",
+   "gate": "ausdrücklich zurückgestellt (Review .207, Kanon §2); belegte Handelsreibung",
    "leitplanke": "kein Fallback für ungültige Extraktion, keine zwei Preisquellen",
    "siehe": []
   },
@@ -4134,14 +4321,15 @@
     "S141.7.p82",
     "R261B.xlaenge",
     "R203.xmodell",
-    "R261G.D1"
+    "R261G.D1",
+    "SU07.latenz"
    ],
    "belege": [
     "[Messungen](../../testrun_10b/durchschnittsmessungen/README.md)",
     "[Performance .203](../../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md)"
    ],
    "umgesetzt": "Patch 8.2a, .203-Serie (Streaming, Board-Slotrepair), Rollenmessung",
-   "rest": "Zeit je Handlung, X-Länge/Reasoning, kleines Planner-/X-Modell",
+   "rest": "Zeit je Handlung gegen die Wartezeitziele des Nutzers (20/30/40/<60 s, unverbindlich), X-Länge/Reasoning, kleines Planner-/X-Modell",
    "gate": "Forschung F",
    "leitplanke": "",
    "siehe": []
@@ -4161,7 +4349,8 @@
     "S141.6.questpanel",
     "04.mem.fastpaths",
     "FPBOARD.A",
-    "R200.xskip"
+    "R200.xskip",
+    "SU0611.board"
    ],
    "belege": [
     "[Kanon §9 F2](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)",
@@ -4271,7 +4460,7 @@
    "id": "H-F09",
    "feld": "Architektur",
    "forschung": "F",
-   "status": "zurückgestellt",
+   "status": "teilweise",
    "titel": "Explorative Architekturvergleiche (Gen4, Resolver, Craft)",
    "kennungen": [
     "33.T5"
@@ -4280,8 +4469,8 @@
     "[33 Kandidaten T5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
     "[Experimentarchiv](../../recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md)"
    ],
-   "umgesetzt": "",
-   "rest": "nur isolierte Messung",
+   "umgesetzt": "Prototypen B/C1 und Dynamic-GM als isolierte Versuche (archiviert 17.11.), Modell-A/B .203/.268",
+   "rest": "weitere Vergleiche nur als isolierte Messung",
    "gate": "ausdrücklicher Auftrag",
    "leitplanke": "",
    "siehe": [
@@ -5037,6 +5226,22 @@
    ],
    "seit": "",
    "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-38",
+   "art": "ersetzt",
+   "titel": "Separater Attributpunkte-Editor",
+   "grund": "Nutzer: HUD unnötig (User18); .267 entfernte den Editor; E8 (.274) baut wieder eine Verteilfläche im Charakterbereich, die genau ein #assign erzeugt. Ob das dem Wunsch entspricht, ist nicht ausdrücklich bestätigt.",
+   "kennungen": [
+    "SU18C.assignhud"
+   ],
+   "belege": [
+    "[.267 AP8](../../recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md)",
+    "[M4 E8](../../recherche/abnahme_274/M4_ABNAHME_274.md)"
+   ],
+   "seit": ".267 / .274",
+   "reaktivierung": "im Spieltest User21 bestätigen oder entfernen",
    "siehe": []
   }
  ]

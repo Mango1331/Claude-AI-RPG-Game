@@ -216,7 +216,7 @@ async function normal(page, prefix, calls, worldTimings, stream, firstMs, finalT
 
 async function restorePage(page, identity) {
     const driver = new Driver(page);
-    await driver.open('http://127.0.0.1:8123/');
+    await driver.open(`http://127.0.0.1:${PORTS.st}/`);
     await driver.welcomeDone();
     await page.evaluate(async ({ name, chatId }) => {
         const c = SillyTavern.getContext();

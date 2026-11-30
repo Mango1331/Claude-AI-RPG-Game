@@ -50,8 +50,10 @@ test('E10 (F9) secrecy: hidden facts, his attitude, an NPC\'s values and possess
                     t.facts[`f.anchor.${p}.${id}`] = { id: `f.anchor.${p}.${id}`, s: id, p, o, visibility: 'secret', since: { turn: 1, minute: 0 } };
                 t.facts[`f.secret.${id}`] = { id: `f.secret.${id}`, s: id, p: 'secretly', o: 'zzcult work', visibility: 'secret' };
                 t.memories.push({ id: `m.secret.${id}`, turn: 1, minute: 0, text: 'zzledger buried', who: [id], witnesses: [id], seen: [id], place: null });
-                // a promise of the person alone (not one with Alaric: those are the agreements the card shows)
-                t.threads[`thread.secret.${id}`] = { id: `thread.secret.${id}`, text: 'zzmidnight meeting', kind: 'promise', who: [id], status: 'open', since: { turn: 1, minute: 0 } };
+                // agreements of the person with someone else, newer than any with Alaric (the card shows only those with him,
+                // at most two, the newest first)
+                for (const kind of ['promise', 'debt'])
+                    t.threads[`thread.${kind}.${id}`] = { id: `thread.${kind}.${id}`, text: `zz${kind} to another`, kind, status: 'open', who: [id, 'npc.other'], since: { turn: 99, minute: 0 }, updated: { turn: 99, minute: 0 } };
             }
             assert.deepEqual(peopleModel(t, content), before, `${name} (${value}): the same cards`);
             const html = personCardsHtml(peopleModel(t, content)) + presentHtml(presentModel(t, content));

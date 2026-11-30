@@ -118,7 +118,10 @@ test('E2 projection (GPR4, review of .275): deleting the last messages (MESSAGE_
 });
 
 test('E2 projection (review of .275): it keeps the head and the state before the last player turn, and the turn models asked for, no more', () => {
-    const p = createProjection(), growing = [];
+    // a fold that counts the folds from message 0 (the turn cards fold through it too)
+    let fromZero = 0;
+    const p = createProjection({ fold: (chat, end, start) => { if (!start) fromZero++; return foldChat(chat, end, start); } }), growing = [];
+    // read after every message, the player message before its answer, as SillyTavern does
     for (const m of SC.s01_stadt.chat) { growing.push(structuredClone(m)); p.current(growing); }
     assert.ok(p.stats().checkpoints.length <= 2, `checkpoints ${p.stats().checkpoints}`);
     assert.ok(same(p.current(growing).state, foldChat(growing).state));
@@ -126,9 +129,9 @@ test('E2 projection (review of .275): it keeps the head and the state before the
     // the card of each new answer folded the chat from message 0)
     const lastUser = growing.findLastIndex((m) => m.is_user && !m.avereth_inactive);
     assert.ok(p.stats().checkpoints.includes(lastUser), `checkpoints ${p.stats().checkpoints}, last player message ${lastUser}`);
-    const full = p.stats().full;
+    const zero = fromZero;
     p.turns(growing, [[lastUser, growing.length - 1]], () => 1);
-    assert.equal(p.stats().full, full, 'the card of the last turn needs no fold from message 0');
+    assert.equal(fromZero, zero, 'the card of the last turn needs no fold from message 0');
     const all = turnPairs(growing, 100);
     assert.ok(all.length > 12);
     p.turns(growing, all, () => 1);

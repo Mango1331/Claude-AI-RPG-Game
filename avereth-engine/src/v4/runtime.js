@@ -491,7 +491,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         // destination, gate, entry and stealth stay the player's choice
         if (m.route === 'v4' && hostGuided(actionInput.selection.kind)) {
             if (!hud.bound.every(seq => m.commands.some(c => c.seq === seq)))
-                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Die Handelsauswahl ist im Gesamtplan unvollständig.' : 'Die Reiseauswahl ist im Gesamtplan unvollständig.',{plan,interp});
+                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Die Handelsauswahl ist im Gesamtplan unvollständig.' : actionInput.selection.kind==='go' ? 'Die Reiseauswahl ist im Gesamtplan unvollständig.' : 'Die ausgewählte Aktion ist im Gesamtplan unvollständig.',{plan,interp});
             m.commands = m.commands.map(c => {
                 const i = hud.bound.indexOf(c.seq);
                 return i < 0 ? c : { ...chosen.commands[i], seq:c.seq, ...(c.needs != null ? {needs:c.needs} : {}) };

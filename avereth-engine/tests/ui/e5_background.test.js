@@ -101,8 +101,11 @@ test('E5: a picture of a place this one lies in (outside a Dungeon); never acros
 });
 
 test('E5: pure and blind to hidden things: no state change; the hidden features of a room decide nothing', () => {
-    for (const [chat, n] of [[U20, 53], [SC.s07_kampf.chat, 81], [SC.s01_stadt.chat, 74]]) {
+    // U20 at 31: the unfound trap of l1_s2 is where he stands (review of .275: the states checked before held nothing hidden)
+    let hiddenSeen = 0;
+    for (const [chat, n] of [[U20, 31], [U20, 53], [SC.s07_kampf.chat, 81], [SC.s01_stadt.chat, 74]]) {
         const s = at(chat, n), copy = structuredClone(s);
+        hiddenSeen += Object.values(s.features || {}).filter((f) => f.hidden && f.at === s.scene?.at).length;
         const a = backgroundCandidates(s, content, { campaign: seedOf(chat) });
         assert.deepEqual(s, copy, 'no change of the state');
         const bare = structuredClone(s);
@@ -111,6 +114,7 @@ test('E5: pure and blind to hidden things: no state change; the hidden features 
         bare.links = Object.fromEntries(Object.entries(bare.links || {}).filter(([, l]) => !l.hidden && !l.feature));
         assert.deepEqual(backgroundCandidates(bare, content, { campaign: seedOf(chat) }), a, 'the same without hidden features');
     }
+    assert.ok(hiddenSeen > 0, 'a hidden feature where he stands was checked');
 });
 
 test('E5: the pick: the first candidate with a file wins; jpg, png, webp; any case; nothing when he has none', () => {

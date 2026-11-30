@@ -33,6 +33,7 @@ export const refusalText = (r) => REASON[r?.reason] || 'Die Engine hat das abgel
  * `command` is what the native parser makes of the text (#take <id> → {type:'take', object}).
  */
 export function systemPreview(state, content, command) {
+    if (state?.entities?.pc?.status === 'dead') return { ok: false, reason: 'Alaric ist tot; die Kampagne ist beendet.' };
     if (state?.encounter || state?.pending_combat?.length) return { ok: false, reason: 'Nicht während eines Kampfes.' };
     let r;
     try { r = previewCommand(state, content, command); } catch { return { ok: false, reason: 'Die Engine hat das abgelehnt.' }; }

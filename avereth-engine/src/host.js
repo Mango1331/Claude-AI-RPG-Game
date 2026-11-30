@@ -13,6 +13,7 @@ import { startCampaign, playerTurn, narratorReply, turnContext } from './engine.
 import { loreKeys, reportKeys } from './context.js';
 import { extractReport, tolerantJson } from './delta.js';
 import { turnPanel, NOT_ARRIVED_RULES } from './display.js';
+import { AFTER_TRAVEL_TYPES } from './v4/commands.js';
 import { renderHud } from './hud.js';
 import { hash32, clone, normText, swapWords, hasTrackerBlocks, stripTrackerBlocks, ENGINE_VERSION } from './util.js';
 
@@ -482,6 +483,14 @@ export function playerFacingLines(panel) {
             if (!match) continue;
             const [, action, status, why] = match;
             if (status.toLowerCase() === 'open') continue; // pending world/player response
+            // GPR1 (second review of .275): a step after the stop of a hidden trap's failed roll reads as the same step with
+            // the roll passed: a later walk or a conditional step shows nothing, a step at the destination waits for the
+            // arrival. "walk stopped" would tell the trap before the reply has him reach it
+            if (status.toLowerCase() === 'refused' && /^walk stopped$/i.test(why || '')) {
+                const type = action.split('→ ').at(-1).trim();
+                if (AFTER_TRAVEL_TYPES.includes(type) || type === 'party') out.push('\x60ACTION NOT POSSIBLE — ' + action + ': arrival pending\x60');
+                continue;
+            }
             const label = status.toLowerCase() === 'refused' ? 'ACTION NOT POSSIBLE' : 'ACTION NEEDS CLARIFICATION';
             out.push('\x60' + label + ' — ' + action + (why ? ': ' + why : '') + '\x60');
             continue;

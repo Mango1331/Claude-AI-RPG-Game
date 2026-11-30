@@ -11,7 +11,7 @@ import { foldChat } from '../../src/host.js';
 import { peopleModel, PERSON_FIELDS, talkDraft } from '../../src/ui/model/people.js';
 import { personCardsHtml, presentHtml } from '../../src/ui/view/hub.js';
 import { presentModel } from '../../src/ui/model/panes.js';
-import { partyControls } from '../../src/v4/party_actions.js';
+import { partyControls, partyControl } from '../../src/v4/party_actions.js';
 import { tradePartners } from '../../src/trade_input.js';
 
 const content = await loadProductContent();
@@ -33,21 +33,34 @@ test('E10 (F9): a card has only the allowed fields; the label is the scene\'s; a
 });
 
 test('E10 (F9) secrecy: hidden facts, his attitude, an NPC\'s values and possessions and anchors change nothing of the cards', () => {
-    for (const [name, chat, n] of STATES) {
-        const s = foldChat(chat, n).state, before = peopleModel(s, content);
-        const t = structuredClone(s);
-        for (const id of t.scene.present.filter((x) => x !== 'pc' && t.entities[x]?.kind === 'npc')) {
-            const e = t.entities[id];
-            e.attitude = 'secretly hostile'; e.disposition = -99; e.anchor = 'a hidden agenda'; e.secret = 'the real heir';
-            e.sheet = { ...(e.sheet || {}), hp: 1, coin_cp: 99999, inventory: { 'dragon_egg': 1 } };
-            t.facts[`f.secret.${id}`] = { id: `f.secret.${id}`, s: id, p: 'secretly', o: 'works for the cult', visibility: 'secret' };
+    // review of .275: the real stores the engine reads, not only fields nobody reads: the attitude relation
+    // (rel.<id>.attitude.pc, read by sideOf), objects the person holds, the anchor facts (voice, manner, interest, agenda),
+    // a secret fact, a memory and a thread of the person alone; both extremes of the attitude
+    for (const value of [90, -90]) {
+        for (const [name, chat, n] of STATES) {
+            const s = foldChat(chat, n).state, before = peopleModel(s, content);
+            const t = structuredClone(s);
+            for (const id of t.scene.present.filter((x) => x !== 'pc' && t.entities[x]?.kind === 'npc')) {
+                const e = t.entities[id];
+                e.attitude = 'zzhostile'; e.disposition = -99; e.anchor = 'zzagenda'; e.secret = 'zzheir';
+                e.sheet = { ...(e.sheet || {}), hp: 1, coin_cp: 99999, inventory: { zzdragon_egg: 1 } };
+                t.relations[`rel.${id}.attitude.pc`] = { id: `rel.${id}.attitude.pc`, a: id, b: 'pc', kind: 'attitude', value, history: [] };
+                t.objects[`obj.secret.${id}`] = { id: `obj.secret.${id}`, name: 'zzdragon egg', kind: 'item', qty: 1, holder: { entity: id } };
+                for (const [p, o] of [['voice', 'zzcrow voice'], ['manner', 'zzcoin counting'], ['interest', 'zzbells'], ['agenda', 'zzcult plan']])
+                    t.facts[`f.anchor.${p}.${id}`] = { id: `f.anchor.${p}.${id}`, s: id, p, o, visibility: 'secret', since: { turn: 1, minute: 0 } };
+                t.facts[`f.secret.${id}`] = { id: `f.secret.${id}`, s: id, p: 'secretly', o: 'zzcult work', visibility: 'secret' };
+                t.memories.push({ id: `m.secret.${id}`, turn: 1, minute: 0, text: 'zzledger buried', who: [id], witnesses: [id], seen: [id], place: null });
+                // a promise of the person alone (not one with Alaric: those are the agreements the card shows)
+                t.threads[`thread.secret.${id}`] = { id: `thread.secret.${id}`, text: 'zzmidnight meeting', kind: 'promise', who: [id], status: 'open', since: { turn: 1, minute: 0 } };
+            }
+            assert.deepEqual(peopleModel(t, content), before, `${name} (${value}): the same cards`);
+            const html = personCardsHtml(peopleModel(t, content)) + presentHtml(presentModel(t, content));
+            assert.doesNotMatch(html, /zz/, `${name} (${value}): no secret marker`);
         }
-        assert.deepEqual(peopleModel(t, content), before, `${name}: the same cards`);
-        assert.doesNotMatch(personCardsHtml(peopleModel(t, content)), /cult|dragon|heir|hidden agenda|secretly/);
     }
 });
 
-test('E10: the jumps are the existing actions: trade with a trade partner, invite where #party offers it, no attack on a companion, nothing in a fight but marking', () => {
+test('E10: the jumps are the existing actions: trade with a trade partner, invite where #party offers it, no attack on a companion, nothing in a running fight (F3)', () => {
     for (const [name, chat, n] of STATES) {
         const s = foldChat(chat, n).state, cards = peopleModel(s, content);
         const invites = new Set(partyControls(s, content).filter((a) => a.act === 'invite').map((a) => a.ref));
@@ -56,11 +69,15 @@ test('E10: the jumps are the existing actions: trade with a trade partner, invit
             assert.equal(c.actions.invite, !s.encounter && !s.pending_combat?.length && c.kind === 'npc' && !c.dead && invites.has(c.id), `${name}: invite ${c.id}`);
             if (c.actions.trade) assert.ok(partners.has(c.id));
             if (c.party) assert.equal(c.actions.attack, false, `${name}: no attack offered on the companion ${c.id}`);
-            if (s.encounter) assert.ok(!c.actions.trade && !c.actions.give && !c.actions.invite, `${name}: a fight leaves only marking`);
+            // review of .275 (F3): in a running fight the fight's own controls choose the target; the card offers nothing
+            if (s.encounter) assert.ok(!c.actions.trade && !c.actions.give && !c.actions.invite && !c.actions.attack, `${name}: nothing in a fight`);
         }
         const html = personCardsHtml(cards);
         for (const c of cards.filter((x) => x.actions.talk)) assert.match(html, new RegExp(`data-av-talk="${c.id.replace(/\./g, '\\.')}"`));
     }
+    // outside a fight a foe here can be marked (s01_stadt at 19: three goblin scouts, no fight yet)
+    const scouts = peopleModel(foldChat(SC.s01_stadt.chat, 19).state, content);
+    assert.ok(scouts.some((c) => c.actions.attack));
     // the present pane shows the cards and keeps ground and features
     const s = foldChat(SC.s07_kampf.chat, 25).state;
     assert.match(presentHtml(presentModel(s, content), peopleModel(s, content)), /Ansprechen…/);
@@ -69,4 +86,18 @@ test('E10: the jumps are the existing actions: trade with a trade partner, invit
 test('E10: "Ansprechen" is his own words with the one person named; text he typed stays first', () => {
     assert.equal(talkDraft('Ossen', 'npc.ossen'), 'I speak to Ossen. (Target: Ossen, npc.ossen.)');
     assert.equal(talkDraft('Merchant', 'npc.npcstallholder', 'How much for the rope?'), 'How much for the rope? (Target: Merchant, npc.npcstallholder.)');
+});
+
+test('E10 (second review of .275): a dead PC: no invitation on a card, no party control, #party refused before any model call', async () => {
+    const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), alive = foldChat(chat).state;
+    const invitee = partyControls(alive, content).find((a) => a.act === 'invite')?.ref;
+    assert.ok(invitee, 'alive: an invitation is offered');
+    chat.at(-1).extra.avereth.events.splice(-1, 0, { t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: 0 } }, { t: 'entity.status', d: { id: 'pc', status: 'dead' } });
+    const s = foldChat(chat).state;
+    assert.equal(s.entities.pc.status, 'dead');
+    assert.ok(peopleModel(s, content).every((c) => !c.actions.invite), 'no invitation');
+    assert.deepEqual(partyControls(s, content), []);
+    const r = await partyControl(s, content, { act: 'invite', ref: invitee, source: 'native', revision: null }, async () => { throw new Error('no model call for a dead PC'); });
+    assert.deepEqual(r.events, []);
+    assert.match(r.command.panels.join('\n'), /Alaric is dead/);
 });

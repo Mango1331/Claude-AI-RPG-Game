@@ -4,7 +4,7 @@ import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
 import { systemPreview } from './ui/model/system_actions.js';
-import { talkDraft } from './ui/model/people.js';
+import { talkDraft, teachDraft } from './ui/model/people.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { dungeonOf } from './v4/dungeon.js';
 import { tradeObject } from './v4/trade.js';
@@ -82,7 +82,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const partyPanel=installPartyPanel(box,{state,content,revision:()=>key()+'|'+stampNow(),
         blocked:()=>blocked() || (generating?'Erzählung läuft.':null) ||
             (state().pending_combat?.length?'Begegnung zuerst auflösen.':null) ||
-            (draft() || textarea().value.trim()?'Vorbereitete Eingabe zuerst senden oder entfernen.':null) ||
+            (draft() || textarea().value.trim()?'Vorbereitete Eingabe zuerst senden oder entfernen.':null) || choice.hint ||
             (textarea().disabled || textarea().readOnly?'Eingabe gesperrt.':null),
         send:text=>{
             textarea().value=text;
@@ -95,7 +95,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     travel.id='avereth-travel';travel.className='avereth-shop av-ui av-panel';
     travel.innerHTML='<summary>Wege &amp; Ziele <small class="av-count"></small></summary><div class="av-travel-body"></div>';
     box.append(travel);
-    const travelOpen=new Set();let travelFilter='',travelKeys=new Map(),travelCount=0;
+    const travelOpen=new Set();let travelFilter='',travelKeys=new Map(),travelCount=0,travelBlocked=null;
     const SHOWN=6;
     function travelCard(o) {
         const tags=(o.tags || []).map(t=>`<span class="av-tag av-tag-${escape(t.toLowerCase())}">${escape(t)}</span>`).join('');
@@ -108,9 +108,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const body=travel.querySelector('.av-travel-body');
         const t=travelOptions(s,content());
         travel.hidden=!!t.blocked;
-        travelKeys=new Map(t.options.map(o=>[o.key,o]));travelCount=t.options.filter(o=>!o.disabled).length;
+        travelKeys=new Map(t.options.map(o=>[o.key,o]));travelCount=t.options.filter(o=>!o.disabled).length;travelBlocked=t.blocked||null;
         travel.querySelector('.av-count').textContent=t.blocked?'':String(t.options.filter(o=>!o.disabled).length);
         if(t.blocked){body.innerHTML='';return;}
+        // review of .275: a filter only lives with its search box (fewer than ten options: no box, no filter)
+        if(t.options.length<10)travelFilter='';
         const want=travelFilter.trim().toLowerCase();
         const match=o=>!want || `${o.label} ${o.sub}`.toLowerCase().includes(want);
         const party=[t.party.follow.length?`Folgt dir: ${t.party.follow.map(f=>escape(f.label)).join(', ')} (reist mit)`:'',
@@ -162,6 +164,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             || (selected && 'Vorbereitete Aktion zuerst senden oder entfernen: ' + selected.label)
             || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
+            // review of .275: an open hint of "Kampf beginnen" holds back the rest as every send
+            || choice.hint
             || (!restUntil() && (!Number.isInteger(n) || n < 1 || n > 1440) && 'Eine Rastdauer von 1 bis 1440 Minuten wählen.') || '';
         startRest.disabled = !!reason;
         restReason.textContent = reason;
@@ -213,7 +217,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // E3 (UI masterplan §6.4, Layout A): status bar, one tab row, one open pane; the panels above are its panes
     const sendSystem=(text,why)=>{
         const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
-            || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.') || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || why || null;
+            || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.') || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
+            // review of .275: an open hint of "Kampf beginnen" holds back every send; say so before anything is written
+            || choice.hint || why || null;
         if(busy){tell(busy);return false;}
         field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('send_but')?.click();return true;
     };
@@ -230,7 +236,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(why){tell(why);return false;}
         const sel={id:uid(),...selection},check=validateActionSelection(sel,state(),content());
         if(!check.ok){tell(check.reason);return false;}
-        drafts.set(key(),{selection:sel,label,mode:'hud_roleplay',base_revision:stampNow()});
+        drafts.set(key(),{selection:sel,label,mode:'hud_roleplay',base_revision:stampNow(),pane:true});
         refresh();
         if(immediate && !field.value.trim())document.getElementById('send_but')?.click();
         return true;
@@ -248,9 +254,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
     const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
         const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
+    // his own words with one person named (E10 "Ansprechen…", E8 a teacher's lesson): put into the input, never sent
+    const wordsWith=(id,make)=>{const s=state(),label=s?.entities?.[id]?sceneHandle(s,content(),id):id,field=textarea();
+        if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.');return;}
+        field.value=make(label,id,field.value);
+        field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();};
     const hub=installHub(box,{state,content,generating:()=>generating,tell,
         panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
-        counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
+        counts:s=>({travel:travelCount,travelBlocked,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
             map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
         actions:{
             travelOption:id=>travelById(state(),content(),id),
@@ -272,22 +283,22 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
             // E8: one atomic #assign (system action, confirmed in the pane); the free points are checked again by #assign
             assign:pairs=>{const s=state(),free=s?.entities?.pc?.sheet?.free_points||0,sum=pairs.reduce((a,[,n])=>a+n,0);
-                if(s?.encounter || s?.pending_combat?.length){tell('Nicht während eines Kampfes.');return;}
-                if(!sum || sum>free){tell(`Nur ${free} freie Attributpunkte.`);return;}
-                sendSystem('#assign '+pairs.map(([k,n])=>`${k} ${n}`).join(' '));},
+                if(s?.encounter || s?.pending_combat?.length){tell('Nicht während eines Kampfes.');return false;}
+                if(!sum || sum>free){tell(`Nur ${free} freie Attributpunkte.`);return false;}
+                return sendSystem('#assign '+pairs.map(([k,n])=>`${k} ${n}`).join(' '));},
             accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
             decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
             // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
-            talk:id=>{const s=state(),label=s?.entities?.[id]?sceneHandle(s,content(),id):id,field=textarea();
-                if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.');return;}
-                field.value=talkDraft(label,id,field.value);
-                field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();},
+            talk:id=>wordsWith(id,talkDraft),
+            // E8 (review of .275): a teacher's lesson starts with his own words (what to learn is his to name)
+            teach:id=>wordsWith(id,teachDraft),
             tradeWith:id=>setTimeout(()=>{const sel=box.querySelector('#avereth-trade select[aria-label="Gegenpartei"]');
                 if(sel && [...sel.options].some(o=>o.value===id)){sel.value=id;sel.dispatchEvent(new Event('change'));}},60),
             // a mark is no draft and no hint (a hint holds back every send): it is told in the status line only
-            attackTarget:id=>{choice.target=id;choice.openFight=true;refresh();
+            // review of .275: a skill already chosen follows the new mark (its draft is made again, as a target button does)
+            attackTarget:id=>{choice.target=id;choice.openFight=true;if(choice.action)selectChoice();else refresh();
                 tell(`Ziel markiert: ${sceneHandle(state(),content(),id)}. Fähigkeit wählen; angegriffen wird erst mit „Aktion senden“.`);
                 controls.querySelector('#avereth-action-targets')?.scrollIntoView?.({block:'nearest'});},
             invite:id=>sendSystem('#party invite '+id),
@@ -302,7 +313,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     }
     function refresh(){
         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
-        const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;hub?.reset();}
+        const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;travelFilter='';hub?.reset();}
         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
         partyPanel.draw(s);
         drawTravel(s);
@@ -443,7 +454,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});refresh();
     }
-    mode.onchange=()=>{const d=draft();if(d){d.mode=mode.value;if(d.selection.kind!=='go'){settings().actionTextMode=mode.value;context().saveSettingsDebounced();}refresh();}};
+    // the mode chosen for a fight or a board draft is the default of the next such draft; a pane's typed draft (F5,
+    // always "Text ist nur Rollenspiel" at first) and travel keep it unchanged (review of .275)
+    mode.onchange=()=>{const d=draft();if(d){d.mode=mode.value;if(d.selection.kind!=='go' && !d.pane){settings().actionTextMode=mode.value;context().saveSettingsDebounced();}refresh();}};
     controls.querySelector('#avereth-travel-stealth input').onchange=e=>{
         const d=draft();if(!d || d.selection.kind!=='go')return;
         const selection={...d.selection};if(e.target.checked)selection.stealth=true;else delete selection.stealth;
@@ -472,7 +485,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }catch(e){tell(e.message);}
     };
     function refusal(){
-        const block=blocked();if(block)return block;
+        // a slash command is SillyTavern's (no turn of the engine): the lock of a record that no longer applies lets it
+        // pass, so /cut can delete what the lock names (review of .275)
+        const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
         const d=draft();if(!d)return choice.hint || null;
         if(/^\s*[#/]/.test(textarea().value))return 'Systembefehl: Auswahl zuerst entfernen';
         if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Handelstext geändert. Bitte Auswahl entfernen und neu bestätigen.';

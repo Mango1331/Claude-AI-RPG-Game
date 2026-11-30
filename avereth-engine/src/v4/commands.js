@@ -203,6 +203,9 @@ export function untilMinutes(content, s, until) {
  * names neither a duration nor an end. A duration he names is the duration; an end he names runs to it (over
  * midnight). Without either, rest and sleep are a question (the activity handler), anything else is the story's as in A.
  */
+/** The steps that wait for a confirmed arrival when a GO of the same message comes first (the "arrival pending" rule). */
+export const AFTER_TRAVEL_TYPES = Object.freeze(['activity', 'attempt', 'take', 'use', 'buy', 'offer.accept', 'sell', 'pay', 'equip', 'unequip']);
+
 export function engineMinutes(content, s, c) {
     const t = content.rules.time;
     if (Number.isInteger(c.minutes) && c.minutes > 0) return c.minutes;
@@ -2155,7 +2158,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         const invitation = envx.invitations && c.type === 'party' && (c.act === 'invite' ||
             c.act === 'offer' && !c.agreement && (!s.party?.members[c.who] || s.party.members[c.who].mode === 'left'));
         const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
-            && (invitation || ['activity', 'attempt', 'take', 'use', 'buy', 'offer.accept', 'sell', 'pay', 'equip', 'unequip'].includes(c.type));
+            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type));
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
         const cutShort = ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt;

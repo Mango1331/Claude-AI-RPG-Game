@@ -24,14 +24,15 @@ test('E2: the party controls name a person he has no name for by the scene label
         }
     }
     assert.ok(invites > 0, 'some scenario offers an invitation');
-    // a nameless person present: the old label was "Einladen · null"
-    const s = foldChat(SC.s01_stadt.chat).state;
-    const nameless = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc');
-    if (nameless) {
-        const copy = structuredClone(s);
-        copy.entities[nameless].name = null;
-        for (const a of partyControls(copy, content)) assert.doesNotMatch(a.label, /null/);
-    }
+    // a person he has no name for: the old label was "Einladen · null" (review of .275: the state checked before had
+    // nobody present, so this part never ran)
+    const s = foldChat(SC.s02_gildenbrett.chat).state, copy = structuredClone(s);
+    const named = s.scene.present.filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id].name);
+    assert.ok(named.length, 'a named person present');
+    for (const id of named) copy.entities[id].name = null;
+    const labels = partyControls(copy, content).map((a) => a.label);
+    assert.ok(labels.some((l) => l.startsWith('Einladen · ')), 'an invitation offered');
+    for (const l of labels) assert.doesNotMatch(l, /\bnull\b|\bundefined\b/);
 });
 
 test('E2: the trade panel offers a trader first and the companions last (the first is preselected)', () => {

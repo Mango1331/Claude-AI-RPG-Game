@@ -38,8 +38,9 @@ export function peopleModel(s, content) {
             agreements: between.open.map((t) => t.text), moments,
             actions: {
                 talk: npc, trade: calm && npc && partners.has(id), give: calm && npc && !hostile && carries,
-                // not offered against his own companions (free text stays open for anything)
-                attack: !dead && !(member && member.mode !== 'left') && !!attackTargetHere(s, id), invite: calm && npc && invites.has(id),
+                // not offered against his own companions (free text stays open for anything); in a running fight the fight's
+                // own controls choose the target (F3: no second combat control; review of .275)
+                attack: !s.encounter && !dead && !(member && member.mode !== 'left') && !!attackTargetHere(s, id), invite: calm && npc && invites.has(id),
             },
         };
     });
@@ -49,4 +50,10 @@ export function peopleModel(s, content) {
 export function talkDraft(label, id, existing = '') {
     const target = `(Target: ${label}, ${id}.)`;
     return String(existing || '').trim() ? `${String(existing).trim()} ${target}` : `I speak to ${label}. ${target}`;
+}
+
+/** E8 (review of .275): a teacher here, as his own words asking for a lesson; what he learns is his to name (free text). */
+export function teachDraft(label, id, existing = '') {
+    const target = `(Target: ${label}, ${id}.)`;
+    return String(existing || '').trim() ? `${String(existing).trim()} ${target}` : `I ask ${label} to teach me. ${target}`;
 }

@@ -94,3 +94,18 @@ test('E4: the card HTML shows chips and keeps the details folded', () => {
     assert.match(html, /<details class="av-more av-turncard-details"><summary>Details \(\d+\)<\/summary>/);
     assert.doesNotMatch(html, /<details[^>]* open/);
 });
+
+test('E4 (review of .275): the details of a stealth check show its score, never "undefined"', () => {
+    // U20: the arrival in part 3 of level 1 sneaking (message 32 records Stealth AGI 5 against PER 5, 50 %, d100 9)
+    const u = U20.findLastIndex((m, i) => i < 32 && m.is_user), m = model(U20, u, 32);
+    const line = m.details.find((d) => /^arrival stealth: /.test(d));
+    assert.equal(line, 'arrival stealth: 5 gegen 5 · 50 % · d100 9');
+    assert.ok(!m.details.some((d) => /undefined|null/.test(d)), m.details.join('\n'));
+});
+
+test('E4 (review of .275): a rejection in the details shows its rule, never its own words (they can name a hidden feature, way or trap room)', () => {
+    const u = U20.findLastIndex((m, i) => i < 32 && m.is_user);
+    const m = model(U20, u, 32, (answer) => answer.events.push({ t: 'delta.rejected', d: { item: { type: 'feature', name: 'zzswept ring' }, rule: 'unknown_feature', reason: 'zzthe swept ring of part 2 (feat.1) is a hidden trap' } }));
+    assert.ok(m.details.includes('feature abgelehnt (unknown_feature)'), m.details.join('\n'));
+    assert.ok(!m.details.some((d) => /zz|feat\.1|swept ring|hidden trap/.test(d)), m.details.join('\n'));
+});

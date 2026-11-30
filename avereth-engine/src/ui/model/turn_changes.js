@@ -14,6 +14,7 @@ import { contractReady } from '../../v4/guild.js';
 import { skillOf } from '../../content.js';
 import { NOT_ARRIVED_RULES } from '../../display.js';
 import { VERB, refusalText } from './system_actions.js';
+import { AFTER_TRAVEL_TYPES } from '../../v4/commands.js';
 
 const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
@@ -21,7 +22,8 @@ const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.reco
 const STEP = { 'quest.turn_in': 'Auftrag nicht abgegeben', 'quest.accept': 'Auftrag nicht angenommen', 'quest.abandon': 'Auftrag nicht aufgegeben',
     give: 'Übergabe nicht erfolgt', buy: 'Kauf nicht erfolgt', 'offer.accept': 'Kauf nicht erfolgt', sell: 'Verkauf nicht erfolgt', pay: 'Zahlung nicht erfolgt',
     'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt' };
-const HALT = { 'walk stopped': 'der Weg endete am Fallenhalt', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'die Ankunft steht noch aus' };
+// neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275)
+const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'die Ankunft steht noch aus' };
 
 function carried(s, content) {
     const out = new Map();
@@ -44,6 +46,11 @@ export function turnChanges(before, after, player, answer, content) {
     const events = [...(player?.events || []), ...(answer?.events || [])];
     // a turn the engine did not take (an input refused before any booking)
     if (player?.action_error && !(player.events || []).length) add('note', 'warn', `Nicht ausgeführt: ${player.action_error}`);
+    // GPR1 (second review of .275): the stop of a hidden trap's failed roll (the spring conditional) is the engine's until the
+    // reply has him reach its room; until then every step it refused reads as the same step with the roll passed
+    const haltAt = (o?.conditionals || []).find((k) => k.kind === 'spring' && k.success === false)?.at ?? null;
+    const unconfirmed = (r) => r.reason === 'walk stopped' && !(haltAt && after.scene.at === haltAt);
+    const planned = (seq) => (player?.events || []).find((e) => e.t === 'cmd.interpreted')?.d?.commands?.find((c) => c.seq === seq) || null;
     // where
     const moved = (answer?.events || []).filter((e) => e.t === 'scene.moved').map((e) => e.d.at);
     if (after.scene.at !== before.scene.at && after.places[after.scene.at]) add('where', 'gold', `Ort: ${placeName(after, after.scene.at)}`);
@@ -51,8 +58,15 @@ export function turnChanges(before, after, player, answer, content) {
         if (!g.to || g.to === before.scene.at) continue;
         if (moved.includes(g.to) || after.scene.at === g.to) continue;
         const name = after.places[g.to] ? placeName(after, g.to) : g.name || 'das Ziel';
-        const why = g.stop ? ` (Halt in ${placeName(after, g.stop)})` : after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : '';
+        // the stop only where he stands: a stop the reply did not reach is the room of a trap that is still hidden (GPR1)
+        const why = g.stop && after.scene.at === g.stop ? ` (Halt in ${placeName(after, g.stop)})` : after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : '';
         add('where', 'warn', `Reise unterbrochen: ${name} nicht erreicht${why}`);
+    }
+    // a later walk the unconfirmed stop refused reads as a walk that did not arrive
+    for (const r of (o?.resolutions || []).filter((x) => x.type === 'go' && x.status === 'refused' && unconfirmed(x))) {
+        const to = planned(r.seq)?.to;
+        if (typeof to !== 'string' || to === before.scene.at || moved.includes(to) || after.scene.at === to) continue;
+        add('where', 'warn', `Reise unterbrochen: ${after.places[to] ? placeName(after, to) : 'das Ziel'} nicht erreicht${after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : ''}`);
     }
     // when
     const dm = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);
@@ -102,7 +116,9 @@ export function turnChanges(before, after, player, answer, content) {
         const c = e.d, f = c.feature ? after.features?.[c.feature] : null;
         const text = c.aim === 'react' && f ? `${c.success ? 'Falle ausgewichen' : 'Falle ausgelöst'}: ${f.name}` : `Probe ${c.success ? 'gelungen' : 'misslungen'}: ${String(c.what || '').replace(/^Hidden /, '')}`;
         add('check', c.success ? 'good' : 'bad', text);
-        if (Number.isInteger(c.roll)) details.push(`${String(c.what || '').slice(0, 60)}: ${c.stat} ${c.actor} gegen ${c.opposition} · ${c.chance} % · d100 ${c.roll}`);
+        // a stealth record carries its score as actor_score (no stat, no actor)
+        const score = c.stat ? `${c.stat} ${c.actor}` : Number.isFinite(c.actor_score) ? String(c.actor_score) : '';
+        if (Number.isInteger(c.roll)) details.push(`${String(c.what || '').replace(/^Hidden /, '').slice(0, 60)}: ${score ? `${score} ` : ''}gegen ${c.opposition} · ${c.chance} % · d100 ${c.roll}`);
     }
     // steps that did not happen: the conditionals of an arrival that did not come, and the steps after a fixed stop
     const step = (seq) => (o?.resolutions || []).find((r) => r.seq === seq);
@@ -110,7 +126,14 @@ export function turnChanges(before, after, player, answer, content) {
         const r = step(e.d.seq);
         add('note', 'warn', `${STEP[r?.type] || `Schritt ${e.d.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
     }
-    for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) add('note', 'warn', `${STEP[r.type] || 'Nicht ausgeführt'}: ${r.quote ? `„${String(r.quote).slice(0, 60)}“` : r.type} – ${HALT[r.reason]}`);
+    for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) {
+        const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${r.quote ? `„${String(r.quote).slice(0, 60)}“` : r.type}`;
+        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}`);
+        // with the roll passed: a step at the destination waits for the arrival; a later walk is told above; any other step
+        // is a condition that did not come
+        else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}`);
+        else if (r.type !== 'go') add('note', 'warn', `${STEP[r.type] || `Schritt ${r.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
+    }
     // E7 (GPR5): a system action that was refused says so in plain words (there is no story to tell it)
     const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
     if (native) for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && !HALT[x.reason])) add('note', 'warn', `${VERB[r.type] || 'Nicht ausgeführt'}: ${refusalText(r)}`);
@@ -124,7 +147,8 @@ export function turnChanges(before, after, player, answer, content) {
         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
         else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" */ }
         else if (['pay', 'buy', 'transaction', 'coin'].includes(t)) add('note', 'warn', `Zahlung nicht gebucht: ${String(e.d.reason || rule).slice(0, 90)}`);
-        details.push(`${t || '?'} abgelehnt (${rule}): ${String(e.d.reason || '').slice(0, 120)}`);
+        // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap
+        details.push(`${t || '?'} abgelehnt (${rule})`);
     }
     return { items, details, world };
 }

@@ -157,6 +157,13 @@ test('E6: #rest until morning books the minutes of the planner\'s `until` (06:00
     assert.deepEqual(ta, tb, 'the same minutes (or the same PULSE interruption)');
     assert.ok(booked(a).some((e) => e.t === 'pulse.rolled') && booked(b).some((e) => e.t === 'pulse.rolled'), 'PULSE decides as for any rest');
     assert.deepEqual(booked(a).filter((e) => e.t === 'resource.changed'), booked(b).filter((e) => e.t === 'resource.changed'));
+    // until dawn: to 06:00 (review of .275: the name promised both, only the morning was played)
+    const d = structuredClone(base);
+    d.push({ mes: '#rest until dawn', is_user: true, is_system: false, extra: {} });
+    await prepareGenerationAsync(d, content, { type: 'normal', llm: scripted([]) });
+    const td = booked(d).filter((e) => e.t === 'time.advanced');
+    assert.deepEqual(td.map((e) => e.d.minutes), [engineMinutes(content, s, { until: 'dawn' })]);
+    assert.equal(foldChat(d).state.clock.minute % 1440, 360);
     // an unknown end is refused before any turn
     const c = structuredClone(base);
     c.push({ mes: '#rest until never', is_user: true, is_system: false, extra: {} });

@@ -44,6 +44,7 @@ function readDecision(answer) {
 
 export function partyControls(s, content = null) {
     const actions=[];
+    if(s?.entities?.pc?.status==='dead') return actions; // review of .275: the campaign has ended
     // E2 (UI masterplan §6.3): a person he has no name for is shown by the scene's own label (sceneHandle), never "null";
     // these labels are buttons only and go into no event or System line
     const label=id=>content ? sceneHandle(s,content,id) : (s.entities[id]?.name || id);
@@ -74,6 +75,8 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     let call;
     const result=text=>({events,command:{panels:['[SYSTEM // PARTY]\n'+text],llm:null},...(call?{party_call:call}:{})});
     if((s.encounter && act!=='tactic') || s.pending_combat?.length) return result('Finish the encounter first.');
+    // review of .275: a dead PC has no party to lead (the campaign has ended, as for every other system action)
+    if(s.entities?.pc?.status==='dead') return result('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
     if (act === 'pay') {
         const payment = /^(\S+)\s+([1-9]\d*)$/u.exec(ref);
         const row = payment && s.party?.claims?.[payment[1]];

@@ -16,6 +16,8 @@ import { inventoryHtml, presentHtml } from '../../src/ui/view/hub.js';
 import { systemPreview } from '../../src/ui/model/system_actions.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
 import { itemTraits } from '../../src/v4/items.js';
+import { heldUnits } from '../../src/v4/trade.js';
+import { deriveCharacter } from '../../src/derived.js';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
@@ -84,6 +86,13 @@ test('E7 F2/GPR5: #use of food and of a healing potion outside a fight books the
     const sp = foldChat(p).state;
     assert.equal(sp.entities.pc.sheet.hp, 60, 'HP 30 → 60 (+30)');
     assert.equal(sp.objects['obj.test.healing_potion'].qty, 1, 'one unit used');
+    // the cap: at 70 HP the potion heals to the maximum, as the planned use does (review of .275: the name promised it)
+    const c = withPotions(70), d = withPotions(70), max = deriveCharacter(foldChat(c).state.entities.pc.sheet, content).maxHp;
+    assert.ok(max < 100, 'a full potion would pass the maximum');
+    await system(c, '#use obj.test.healing_potion');
+    await planned(d, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }, 'I drink a healing potion.');
+    assert.deepEqual(handlerEvents(c), handlerEvents(d));
+    assert.equal(foldChat(c).state.entities.pc.sheet.hp, max, `HP 70 → ${max} (capped)`);
     // at full HP the handler refuses: nothing used up, the reason in German before any turn
     const full = foldChat(withPotions(80)).state;
     assert.deepEqual(systemPreview(full, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }), { ok: false, reason: 'Es hätte jetzt keine Wirkung.' });
@@ -167,6 +176,64 @@ test('E7: handing over is a typed turn with its story; the same booking as the p
     assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'give', object: RATION, to: 'npc.other', quote: 'x' }], { id: 'g', decision: 'use', seqs: [1] }).ok, false);
 });
 
+test('E7: one of a stack (engine side): the typed give with quantity 1 hands over exactly one unit, as the planned give of one does', async () => {
+    // s07_kampf at 75: three risen bones in his pack, Ossen here. Review of .275: the pane sent the quantity 1 as none, and
+    // without a quantity the give handler moves the whole stack; the row itself is checked in the host (ops273
+    // giveStackOne, red on 7348dc67), this case pins what the engine books for the quantity the row now sends
+    const base = structuredClone(MARKET.slice(0, 75)), s = foldChat(base).state, BONES = 'obj.loot.risen_bones.bone.f';
+    const held = (chat) => heldUnits(foldChat(chat).state, BONES);
+    assert.equal(held(base), 3);
+    const sel = { id: 'g1', kind: 'give', object: BONES, to: 'npc.ossen', qty: 1 };
+    assert.ok(validateActionSelection(sel, s, content).ok);
+    const a = structuredClone(base), b = structuredClone(base), calls = [];
+    a.push({ mes: 'Geben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(a), encounter: null, mode: 'hud_roleplay', selection: sel, text: 'Geben', label: 'Geben' } } });
+    await prepareGenerationAsync(a, content, { type: 'normal', llm: scripted([], calls) });
+    assert.deepEqual(calls, []);
+    await planned(b, { type: 'give', object: BONES, to: 'npc.ossen', qty: 1 }, 'I hand Ossen one of the bones.');
+    assert.deepEqual(handlerEvents(a), handlerEvents(b));
+    assert.equal(held(a), 2, 'one bone handed over, two kept');
+    // without a quantity the whole stack goes (the handler's rule, unchanged)
+    const c = structuredClone(base);
+    c.push({ mes: 'Geben', is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(c), encounter: null, mode: 'hud_roleplay', selection: { ...sel, qty: undefined }, text: 'Geben', label: 'Geben' } } });
+    await prepareGenerationAsync(c, content, { type: 'normal', llm: scripted([]) });
+    assert.equal(held(c), 0);
+});
+
+test('E7 (review of .275): a dead PC: no system action (a potion books nothing: the campaign has ended); typed turns stay refused', async () => {
+    const chat = withPotions(30);
+    chat.at(-1).extra.avereth.events.splice(-1, 0, { t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: 0 } }, { t: 'entity.status', d: { id: 'pc', status: 'dead' } });
+    const s = foldChat(chat).state;
+    assert.equal(s.entities.pc.status, 'dead');
+    for (const cmd of ['#use obj.test.healing_potion', '#drop obj.test.healing_potion', '#unequip weapon', `#use ${RATION}`]) {
+        const c = structuredClone(chat);
+        const r = await system(c, cmd);
+        assert.equal(r.action, 'panels', cmd);
+        assert.match(r.panels.join('\n'), /Alaric is dead \(0 HP\)\. The campaign has ended/, cmd);
+        assert.deepEqual(handlerEvents(c), [], `${cmd}: nothing booked`);
+        assert.equal(foldChat(c).state.entities.pc.sheet.hp, 0, `${cmd}: no HP for a dead character`);
+    }
+    assert.equal(systemPreview(s, content, { type: 'use', object: 'obj.test.healing_potion', qty: 1 }).reason, 'Alaric ist tot; die Kampagne ist beendet.');
+    const to = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc');
+    // typed turns were refused for a dead PC before (validateActionSelection), unchanged
+    assert.equal(validateActionSelection({ id: 'g', kind: 'give', object: RATION, to }, s, content).ok, false);
+});
+
+test('E7 F2 (review of .275): #take only of a free thing nobody may keep: not by a trader (Deylmere\'s counter), not with foes at hand (the wolves at the weirs)', async () => {
+    for (const [id, n, obj, why, said] of [
+        ['s10_charakter', 43, 'obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread', 'trader', /A trader is here/],
+        ['s01_stadt', 95, 'obj.t94.intact_weir_basket', 'foes', /Not with foes at hand/]]) {
+        const chat = structuredClone(SC[id].chat.slice(0, n)), s = foldChat(chat).state, m = presentModel(s, content);
+        const g = m.ground.find((o) => o.id === obj);
+        assert.deepEqual([g.take, g.why], [false, why], `${id}: no Aufheben`);
+        assert.ok(!presentHtml(m).includes(`data-av-take="${obj}"`), `${id}: no button`);
+        const r = await system(chat, `#take ${obj}`);
+        assert.equal(r.action, 'panels');
+        assert.match(r.panels.join('\n'), said);
+        assert.deepEqual(handlerEvents(chat), [], `${id}: nothing booked`);
+        assert.notEqual(foldChat(chat).state.objects[obj].holder?.entity, 'pc');
+    }
+});
+
 test('E7 panes: the actions each item allows; contract pieces and handing over ask again; in a fight the pane is for reading', () => {
     const s = foldChat(MARKET, 25).state;
     const m = inventoryModel(s, content);
@@ -188,4 +255,18 @@ test('E7 panes: the actions each item allows; contract pieces and handing over a
     assert.ok(fight.groups.flatMap((g) => g.items).every((i) => !i.useAs && !i.drop && !i.give && !i.equippable));
     assert.ok(fight.worn.every((w) => !w.unequip));
     assert.match(inventoryHtml(fight), /Kampfsteuerung/);
+});
+
+test('E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader here or not', async () => {
+    const chat = structuredClone(SC.s10_charakter.chat.slice(0, 43)), s = foldChat(chat).state;
+    assert.ok(presentModel(s, content).ground.some((g) => g.why === 'trader'), 'a trader is here (Deylmere)');
+    const item = inventoryModel(s, content).groups.flatMap((g) => g.items).find((i) => i.drop && !i.quest);
+    assert.ok(item, 'something to lay down');
+    await system(chat, `#drop ${item.id}`);
+    const laid = Object.values(foldChat(chat).state.objects).find((o) => o.laid_by_pc && o.holder?.loc);
+    assert.ok(laid, 'laid down here');
+    const g = presentModel(foldChat(chat).state, content).ground.find((x) => x.id === laid.id);
+    assert.deepEqual([g.take, g.why], [true, null], 'his own: Aufheben');
+    await system(chat, `#take ${laid.id}`);
+    assert.equal(foldChat(chat).state.objects[laid.id].holder?.entity, 'pc', 'back in his pack');
 });

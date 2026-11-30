@@ -12,6 +12,7 @@ import { rec, foldChat } from '../../src/host.js';
 import { travelOptions, travelChoice, travelById, travelCommands, stealthOf, OUT_SHOWN } from '../../src/v4/travel_options.js';
 import { validateActionSelection, reconcileHudPlan, actionPrefix, hudCommands } from '../../src/action_input.js';
 import { trapsOnWay, wayBetween } from '../../src/v4/dungeon.js';
+import { turnChanges } from '../../src/ui/model/turn_changes.js';
 
 const content = await loadProductContent();
 const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
@@ -139,6 +140,82 @@ test('UI-1 case 32 (GPR1): a reply that ends before the trap room books nothing 
     await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
     const o = outcomeOf(chat, 51);
     assert.ok(o.conditionals.some((k) => k.kind === 'spring' && k.feature === 'feat.1'));
+});
+
+test('E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the turn card', async () => {
+    await scores({ moderate: NEVER }, async () => {
+        const chat = upTo(50);
+        await playerAgain(chat, 49, FX.answers['49']);
+        assert.equal(outcomeOf(chat, 49).auth.gos.find((g) => g.to === HALL).stop, S2, 'the roll: the trap in part 2 would catch him');
+        // the reply has him reach part 3 only: the trap room is not reached, nothing of the trap is booked (GPR1)
+        chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
+        await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
+            deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
+        const after = foldChat(chat).state;
+        assert.equal(after.features['feat.1'].hidden, true, 'the trap is still hidden');
+        const m = turnChanges(foldChat(chat, 49).state, after, rec(chat[49]), rec(chat[50]), content);
+        const all = [...m.items.map((i) => i.text), ...m.details].join('\n');
+        assert.match(all, /Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht \(jetzt in part 3 of level 1\)/);
+        assert.doesNotMatch(all, /part 2|Falle|swept ring|feat\.1/, 'neither the trap room nor the trap');
+        // the refused turn-in reads as with the roll passed: a condition that did not come (second review of .275: "der Weg
+        // endete vorzeitig" came only with a rolled trap)
+        assert.match(all, /Auftrag nicht abgegeben \(Bedingung nicht eingetreten\)/);
+        assert.doesNotMatch(all, /vorzeitig/);
+    });
+    // confirmed there (the archived reply tells the arrival at the hall: the stop in part 2): the card names the stop
+    await scores({ moderate: NEVER }, async () => {
+        const chat = upTo(50);
+        await playerAgain(chat, 49, FX.answers['49']);
+        await replyAgain(chat, 50, FX.answers['50']);
+        const after = foldChat(chat).state;
+        assert.equal(after.scene.at, S2);
+        const texts = turnChanges(foldChat(chat, 49).state, after, rec(chat[49]), rec(chat[50]), content).items.map((i) => i.text);
+        assert.ok(texts.includes("Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)"));
+        assert.ok(texts.some((t) => /^Falle ausgelöst: /.test(t)), 'the trap, now booked and seen');
+        assert.ok(texts.some((t) => /^Auftrag nicht abgegeben: .* – der Weg endete vorzeitig$/.test(t)), 'where he stands at the stop, it is named');
+    });
+});
+
+/**
+ * The User20 walk out of the catacombs to the hall (message 49) with a reply that reaches part 3 only, short of the trap
+ * room part 2: 'fail' (the hidden trap's roll fails, a stop), 'pass' (the archived dice: it passes) or 'none' (no trap).
+ * `third` replaces the plan's third step (the turn-in). Returns the turn card and the System panel shown to the player.
+ */
+async function shortOfTheTrap(variant, third = null) {
+    const run = async () => {
+        const chat = upTo(50);
+        if (variant === 'none') { const r = chat[30].extra.avereth; r.events = r.events.filter((e) => !(e.t === 'feature.set' && e.d.feature.id === 'feat.1')); }
+        const answers = structuredClone(FX.answers['49']);
+        if (third) {
+            const plan = JSON.parse(answers[0].content); plan.commands[2] = third; answers[0].content = JSON.stringify(plan);
+            chat[49].mes = chat[49].mes.replace('turn the quest in', third.quote);
+        }
+        await playerAgain(chat, 49, answers);
+        chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
+        await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
+            deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
+        const after = foldChat(chat).state;
+        const springs = (outcomeOf(chat, 49).conditionals || []).filter((k) => k.kind === 'spring').map((k) => k.success);
+        const card = turnChanges(foldChat(chat, 49).state, after, rec(chat[49]), rec(chat[50]), content);
+        const panel = String(chat[50].extra?.display_text || '').split(chat[50].mes.slice(0, 20))[0]
+            .replace(/<\/div>/g, '\n').replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').split('\n').map((l) => l.trim()).filter(Boolean);
+        return { springs, trapHidden: after.features['feat.1']?.hidden ?? null, items: card.items.map((i) => i.text), panel };
+    };
+    return variant === 'fail' ? scores({ moderate: NEVER }, run) : run();
+}
+
+test('E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap\'s roll failed, passed or there is no trap', async () => {
+    for (const third of [null, { seq: 3, type: 'activity', kind: 'search', what: 'the notice board', minutes: null, until: null, quote: 'look over the notice board' },
+        { seq: 3, type: 'go', to: 'loc.alderwatch.verge', quote: 'walk on to the verge' }]) {
+        const [fail, pass, none] = [await shortOfTheTrap('fail', third), await shortOfTheTrap('pass', third), await shortOfTheTrap('none', third)];
+        const name = third?.type || 'quest.turn_in';
+        assert.deepEqual([fail.springs, pass.springs, none.springs], [[false], [true], []], `${name}: the three cases`);
+        assert.equal(fail.trapHidden, true, `${name}: the trap stays hidden`);
+        assert.deepEqual(fail.items, pass.items, `${name}: card, failed roll = passed roll`);
+        assert.deepEqual(pass.items, none.items, `${name}: card, passed roll = no trap`);
+        assert.deepEqual(fail.panel, pass.panel, `${name}: System panel, failed roll = passed roll`);
+        assert.ok(!fail.panel.some((l) => /walk stopped/.test(l)), `${name}: ${fail.panel.join(' | ')}`);
+    }
 });
 
 test('UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop there, the first booked on the passage', async () => {

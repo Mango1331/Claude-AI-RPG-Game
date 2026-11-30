@@ -14,6 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
+import { takeBlocked } from '../../v4/native_actions.js';
 import { formatCoin } from '../../economy.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
@@ -73,7 +74,7 @@ export function presentModel(s, content) {
     // E7 (F2): a free object on the ground is taken at once (#take, the handler's own checks); a ware on sale is bought
     const calm = !s.encounter && !s.pending_combat?.length;
     const ground = Object.values(s.objects || {}).filter((o) => groundAccess(s, o).ok)
-        .map((o) => { const sale = !!wareOnSale(s, o); return { id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale }; });
+        .map((o) => { const sale = !!wareOnSale(s, o), why = sale ? null : takeBlocked(s, o); return { id: o.id, name: o.name, qty: o.qty ?? 1, unit: o.unit || null, sale, take: calm && !sale && !why, why: calm && !sale ? why : null }; });
     const features = featuresAt(s, s.scene?.at).filter((f) => !f.hidden).map((f) => ({ id: f.id, name: f.name, kind: f.kind, status: f.status }));
     return { people, ground, features };
 }

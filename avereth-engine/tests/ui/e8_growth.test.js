@@ -13,7 +13,13 @@ import { rec, foldChat } from '../../src/host.js';
 import { validateActionSelection, actionPrefix, reconcileHudPlan } from '../../src/action_input.js';
 import { growthModel, durationFields } from '../../src/ui/model/growth.js';
 import { sheetModel, paymentsModel, presentModel } from '../../src/ui/model/panes.js';
+import { teachDraft } from '../../src/ui/model/people.js';
+import { sceneHandle } from '../../src/v4/scene_handles.js';
 import { sheetHtml, paymentsHtml, presentHtml } from '../../src/ui/view/hub.js';
+import { itemTraits } from '../../src/v4/items.js';
+import { humanSheet } from '../../src/npcgen.js';
+import { npcTemplate } from '../../src/content.js';
+import { teachingCommitment } from '../../src/v4/growth.js';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
@@ -90,6 +96,98 @@ test('E8 equality: practising a Skill and training a stat as a typed turn book t
     assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'activity', kind: 'train', minutes: 120, until: null, learn: 'STR', quote: 'x' }], { id: 'sel', decision: 'use', seqs: [1] }).ok, false);
 });
 
+/** A typed selection in the mixed mode ("Auch Handlungen im Text berücksichtigen"): the planner reads the text and binds. */
+async function mixed(chat, selection, plan, text = 'I train by the fire.') {
+    const calls = [];
+    chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_free', selection: { id: 'sel', ...selection }, text, label: text } } });
+    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify(plan) }], calls) });
+    return calls;
+}
+
+test('E8 mixed mode (review of .275): the bound training runs as the host checked it; a teacher, a rank, tags or aspects the planner adds do not', async () => {
+    const sel = { kind: 'train', learn: 'STR', minutes: 60 };
+    const host = { seq: 1, type: 'activity', kind: 'train', what: null, minutes: 60, until: null, learn: 'STR', learn_rank: null, teacher: null, tags: null, aspects: null, material: null, quote: 'I train by the fire.' };
+    const a = base(), b = base();
+    await typed(a, sel, 'I train by the fire.');
+    // the planner's bound command brings a rank, tags and aspects of its own (fields the binding does not compare)
+    const calls = await mixed(b, sel, { commands: [{ ...host, learn_rank: 'E', tags: ['Fire'], aspects: ['Fire'] }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } });
+    assert.deepEqual(calls, ['plan']);
+    assert.ok(!rec(b.at(-1)).action_error, rec(b.at(-1)).action_error);
+    const run = rec(b.at(-1)).events.find((e) => e.t === 'cmd.interpreted').d.commands.find((c) => c.seq === 1);
+    assert.deepEqual([run.learn, run.minutes, run.learn_rank, run.tags, run.aspects, run.teacher, run.material], ['STR', 60, null, null, null, null, null], 'the host\'s command ran');
+    assert.ok(booked(b).some((e) => e.t === 'time.advanced'));
+    assert.deepEqual(booked(b), booked(a), 'the same booking as the typed turn without a planner');
+});
+
+/** s10_charakter at 83 with engine events: a primer of the bolt in his pack, a hedge mage here who sold him lessons. */
+function withPrimerAndTeacher() {
+    const chat = base(), s = foldChat(chat).state, r = rec(chat.findLast((m) => m.extra?.avereth?.events?.length));
+    const name = 'Primer of the Bolt', teaches = { source: 'manual', fn: 'bolt', tags: ['Arcane'], aspects: null };
+    r.events.splice(-1, 0,
+        { t: 'object.created', d: { object: { id: 'obj.primer', name, kind: 'document', stack: false, qty: 1, unit: null, ...itemTraits(content, { name, kind: 'document', teaches }, 0), holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: 1, how: 'loot' } } } },
+        { t: 'entity.created', d: { entity: { id: 'npc.mira', kind: 'npc', name: 'Mira', descriptors: ['hedge mage'], status: 'alive', location: s.scene.location, at: s.scene.at, template: 'hedge_mage', sheet: humanSheet(npcTemplate(content, 2, 'hedge_mage'), { class: 'mage' }, content) } } },
+        { t: 'scene.entered', d: { id: 'npc.mira', band: 'SHORT', cover: 'none' } },
+        { t: 'service.granted', d: { service: 'training', what: 'lessons', by: 'npc.mira', at: s.scene.at, turn: s.turn } });
+    return chat;
+}
+
+test('E8 mixed mode (second review of .275): a bound study runs as the host checked it; a teacher the planner adds decides nothing', async () => {
+    const sel = { kind: 'study', material: 'obj.primer', minutes: 60 }, text = 'Mira looks over my shoulder while I work through the primer.';
+    const s0 = foldChat(withPrimerAndTeacher()).state;
+    assert.ok(validateActionSelection({ id: 'x', ...sel }, s0, content).ok, 'the typed study is valid');
+    assert.ok(teachingCommitment(s0, 'npc.mira'), 'Mira has sold him lessons');
+    const a = withPrimerAndTeacher(), b = withPrimerAndTeacher();
+    await typed(a, sel, text);
+    const cmd = { seq: 1, type: 'activity', kind: 'study', what: 'the Primer of the Bolt', minutes: 60, until: null, learn: null, learn_rank: null, teacher: 'npc.mira', tags: null, aspects: null, material: 'obj.primer', quote: text };
+    await mixed(b, sel, { commands: [cmd], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, text);
+    assert.ok(!rec(b.at(-1)).action_error, rec(b.at(-1)).action_error);
+    assert.deepEqual(booked(b), booked(a), 'the same booking as the typed study without a planner');
+    const opened = booked(b).find((e) => e.t === 'growth.opened')?.d.goal;
+    assert.equal(opened?.source?.kind, 'material', 'learned from the primer, not from Mira');
+    assert.ok(teachingCommitment(foldChat(b).state, 'npc.mira'), 'the lessons he paid for are still his');
+});
+
+test('E8 mixed mode (review of .275): the chosen training restated, or the same answer to the same offer a second time, is refused, nothing booked; another goal stays an extra action', async () => {
+    const host = { seq: 1, type: 'activity', kind: 'train', what: null, minutes: 60, until: null, learn: 'STR', learn_rank: null, teacher: null, tags: null, aspects: null, material: null, quote: 'I train by the fire.' };
+    const twice = base();
+    await mixed(twice, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, quote: 'and again' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } });
+    assert.match(rec(twice.at(-1)).action_error || '', /steht nochmals im Plan/);
+    assert.deepEqual(booked(twice), [], 'no booking');
+    // a further training that names no goal is no duplicate: it is time spent and learns nothing; the chosen one learns once
+    // (second review of .275: the turn was refused as a whole)
+    const unnamed = base();
+    await mixed(unnamed, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, learn: null, quote: 'Then I train some more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I train by the fire. Then I train some more.');
+    assert.ok(!/steht nochmals im Plan/.test(rec(unnamed.at(-1)).action_error || ''), rec(unnamed.at(-1)).action_error);
+    assert.equal(booked(unnamed).filter((e) => e.t === 'growth.progress').length, 1, 'the chosen training learns once');
+    assert.deepEqual(booked(unnamed).filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [60, 60], 'and the further hour is spent');
+    const answers = base();
+    await mixed(answers, { kind: 'development.accept', offer: EVO }, { commands: [{ seq: 1, type: 'development.accept', offer: EVO, replace: null, quote: 'I accept' }, { seq: 2, type: 'development.accept', offer: EVO, replace: null, quote: 'yes, I accept' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I accept. Yes, I accept.');
+    assert.match(rec(answers.at(-1)).action_error || '', /steht nochmals im Plan/);
+    assert.deepEqual(booked(answers), []);
+    // another goal in his words is an extra action of the mixed mode: both are booked
+    const other = base();
+    await mixed(other, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, learn: 'AGI', quote: 'Then some footwork' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I train by the fire. Then some footwork.');
+    assert.ok(!rec(other.at(-1)).action_error, rec(other.at(-1)).action_error);
+    assert.equal(booked(other).filter((e) => e.t === 'time.advanced').length, 2);
+});
+
+test('E8 (review of .275): a teacher here is asked in his own words; no typed lesson without what to learn (catalog §3.7)', () => {
+    // s10_charakter at 89: the chapel warden is here; he has been paid for a lesson (a fresh commitment, no goal yet)
+    const chat = structuredClone(CHAR.slice(0, 89)), s0 = foldChat(chat).state, T = 'npc.npcchapel_warden', label = sceneHandle(s0, content, T);
+    chat.at(-1).extra.avereth.events.splice(-1, 0, { t: 'service.granted', d: { service: 'training', what: 'a lesson', by: T, at: s0.scene.at, turn: s0.turn } });
+    const s = foldChat(chat).state, g = growthModel(s, content);
+    assert.deepEqual(g.learning.teachers.map((t) => t.id), [T]);
+    assert.equal(g.learning.goals.length, 0);
+    assert.ok(label);
+    // without what to learn the typed lesson can only be refused: the pane does not offer it
+    assert.match(validateActionSelection({ id: 'x', kind: 'train', teacher: T, minutes: 60 }, s, content).reason || '', /^Nicht möglich/);
+    const html = sheetHtml(sheetModel(s, content), g, { learnOpen: true });
+    assert.ok(html.includes(`data-av-teach="${T}"`));
+    assert.ok(!html.includes('train|teacher|'));
+    assert.equal(teachDraft('Ossen', 'npc.ossen'), 'I ask Ossen to teach me. (Target: Ossen, npc.ossen.)');
+    assert.equal(teachDraft('Ossen', 'npc.ossen', 'Flame Lance, please.'), 'Flame Lance, please. (Target: Ossen, npc.ossen.)');
+});
+
 test('E8: the Stat Points are one atomic #assign; the pane asks again before it', async () => {
     const chat = base(), before = foldChat(chat).state.entities.pc.sheet;
     chat.push({ mes: '#assign INT 2 WIL 1', is_user: true, is_system: false, extra: {} });
@@ -139,11 +237,16 @@ test('E8: a payment card of this turn and place is paid by exactly #pay <id> (as
 });
 
 test('E8: a known feature here offers drafts of his own words; nothing hidden is listed', () => {
-    for (const n of [35, 53]) {
+    // U20 at 31: the trap of l1_s2 is where he stands and not yet found; at 53 it is known (review of .275: the states
+    // checked before held no hidden feature, so the secrecy loop never ran)
+    let hiddenSeen = 0, knownSeen = 0;
+    for (const n of [31, 35, 53]) {
         const s = foldChat(U20, n).state, m = presentModel(s, content);
         const html = presentHtml(m);
         for (const f of m.features) assert.match(html, new RegExp(`I examine the ${f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.`));
         const hidden = Object.values(s.features || {}).filter((f) => f.hidden && f.at === s.scene.at);
         for (const f of hidden) assert.doesNotMatch(html, new RegExp(f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+        hiddenSeen += hidden.length; knownSeen += m.features.length;
     }
+    assert.ok(hiddenSeen > 0 && knownSeen > 0, 'a hidden and a known feature were checked');
 });

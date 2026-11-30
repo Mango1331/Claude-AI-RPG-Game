@@ -17,7 +17,7 @@ import { actionStatusView } from './src/action_status.js';
 //   * Lore Bridge           -> the current realm and location as World Info scan text (never part of the prompt), so
 //                              the narrator card's lorebook (lorebook/, docs/LOREBOOK.md) activates the right entries
 import { loadContentPack } from './src/content.js';
-import { onEdited, foldChat, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
+import { onEdited, foldChat, foldBlock, ensureCampaign, hasCampaign, hasStoredCampaign, projectPromptHistory, messageEvents, lastPlayerIndex, lastReplyIndex, showPanel, reportRequest, applyReportAnswer, rec, setRec } from './src/host.js';
 import { RECORD_V4, prepareGenerationAsync, processReplyAny, runExtraction, applyExtraction, pendingExtraction, campaignRuntime, campaignPath, campaignSupport, onEditedV4, onSwipedV4, refreshRevisionDisplay, restoreEditedView, perfSummary } from './src/v4/runtime.js';
 import { createNarratorRecovery, narratorProviderResponse, providerResponseError } from './src/v4/narrator_recovery.js';
 import { verifySavedChat } from './src/v4/continuation.js';
@@ -160,8 +160,13 @@ function worldOpen() {
     const c=ctx(),i=lastReplyIndex(c.chat,c.chat.length),r=rec(c.chat[i]);
     return r?.extraction && ['pending','failed'].includes(r.extraction.status) ? {id:i,record:r} : null;
 }
-function actionBlocked() {
-    const view=actionView();return view.blocked?view.text:null;
+function actionBlocked({slash=false}={}) {
+    const view=actionView();if(view.blocked)return view.text;
+    if(slash)return null;
+    // §5.5 (review of .275): a campaign record that no longer folds whole refuses every action of the composer and the
+    // hub with the host's reason, before anything is written into the input (the turn path would block it anyway)
+    const c=ctx(),block=hasCampaign(c.chat)?foldBlock(projection.current(c.chat)):null;
+    return block?`Gesperrt: Nachricht ${block.index} lässt sich nicht mehr anwenden. Einen gültigen Stand laden oder die Nachrichten ab ${block.index} löschen.`:null;
 }
 async function resumeActionCompletion() {
     if(requestControl.blocked(providerKey())) {
@@ -347,12 +352,20 @@ const worldJobs = createWorldJobs({
         if (result?.foldBlocked && isCurrent()) { showFoldBlock(result.foldBlocked); renderDebug(); }
         return result;
     },
-    failed: ({chat, id, hash}, error, isCurrent) => afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:settings().hud})),
+    failed: async ({chat, id, hash}, error, isCurrent) => {
+        const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:settings().hud}));
+        // review of .275: the turn card says "fehlgeschlagen" now, not "läuft" until the next message
+        if (isCurrent()) { scheduleTurnCards?.(); scheduleBackground(false); }
+        return r;
+    },
     applied: async ({ id }, result, isCurrent) => {
         if (!isCurrent()) return;
         const c = ctx();
         try { rerender(c, id); } catch (error) { console.error('[Avereth] display failed',error); }
         if (!isCurrent()) return;
+        // review of .275: the world reading booked the reply: its turn card and the scene background follow at once (before
+        // the save, so a failed save still shows what was booked)
+        scheduleTurnCards?.(); scheduleBackground(false);
         try {
             await saveAtOrigin(c);
             if (rec(c.chat[id])?.continuation) await verifySavedChat(c,id,isCurrent);

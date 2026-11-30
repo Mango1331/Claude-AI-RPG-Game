@@ -34,9 +34,10 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
     let head = null;             // {state, errors, failures, end}
     let checkpoints = [];        // [{index, state}] of failure-free prefixes, ascending
     let prefix = null;           // the revision stamp (actionPrefix) of the cached head
+    let dirtyFrom = null;        // invalidate(): fold again from here on the next read (review of .275)
     const stats = { reads: 0, folds: 0, full: 0, resumed: 0, mismatches: [], invalidations: 0 };
 
-    function reset() { chatRef = null; stamps = []; head = null; checkpoints = []; prefix = null; turnMemo?.clear(); }
+    function reset() { chatRef = null; stamps = []; head = null; checkpoints = []; prefix = null; dirtyFrom = null; turnMemo?.clear(); }
 
     /** The first message index whose stamp differs from the cached one (the length of the chat when none does). */
     function firstChange(chat) {
@@ -71,11 +72,17 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         } else result = fold(chat, chat.length, from0);
         const failed = result.failures.length > 0 || result.errors.length > 0;
         if (!failed) checkpoints = [...checkpoints.filter((c) => c.index < chat.length), { index: chat.length, state: structuredClone(result.state) }];
+        // §5.4: the head and the state before the last player turn, no more (review of .275: every checkpoint was kept). The
+        // one before the last player message, not merely the last two: a reply adds a head after the head of its player
+        // message, and the turn card of that turn folds from the state before it
+        const beforeTurn = checkpoints.filter((c) => c.index <= last).at(-1), headCp = checkpoints.at(-1);
+        checkpoints = [beforeTurn, headCp].filter((c, i, all) => c && all.indexOf(c) === i);
         // one private copy per change for every reader (the fold shares a few arrays with the records)
         head = { state: structuredClone(result.state), errors: result.errors, failures: result.failures, end: chat.length };
         chatRef = chat;
         stamps = chat.map(stampOf);
         prefix = null;
+        dirtyFrom = null;
         if (verify) {
             const full = foldChat(chat);
             if (JSON.stringify(full.state) !== JSON.stringify(head.state) || full.failures.length !== head.failures.length)
@@ -91,8 +98,10 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         stats.reads++;
         if (chat !== chatRef) { reset(); rebuild(chat, 0); }
         else {
-            const from = firstChange(chat);
-            if (from < chat.length || chat.length !== stamps.length) rebuild(chat, from);
+            // a deletion at the end leaves the remaining stamps equal and invalidate() cut the stamps to the new length:
+            // its mark, not the stamps, says that the head was folded with messages that are gone (review of .275)
+            const from = Math.min(firstChange(chat), dirtyFrom ?? Infinity);
+            if (dirtyFrom !== null || from < chat.length || chat.length !== stamps.length) rebuild(chat, Math.min(from, chat.length));
         }
         return head;
     }
@@ -120,6 +129,7 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         stamps = stamps.slice(0, from);
         head = head && { ...head, end: Math.min(head.end, from) };
         prefix = null;
+        dirtyFrom = Math.min(dirtyFrom ?? from, from);
     }
 
     /**
@@ -150,6 +160,8 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
             at = ok ? { state: post.state, index: r + 1 } : null;
             stats.folds += 2;
         }
+        // only the turns asked for now are kept (the cards of the last answers; review of .275: every turn was kept)
+        for (const r of [...turnMemo.keys()]) if (!result.has(r)) turnMemo.delete(r);
         return result;
     }
 
@@ -159,5 +171,5 @@ export function createProjection({ fold = foldChat, verify = false } = {}) {
         return { same: JSON.stringify(p.state) === JSON.stringify(full.state) && p.failures.length === full.failures.length, cached: p, full };
     }
 
-    return { current, before, revision, turns, invalidate, verify: check, stats: () => ({ ...stats, checkpoints: checkpoints.map((c) => c.index) }) };
+    return { current, before, revision, turns, invalidate, verify: check, stats: () => ({ ...stats, checkpoints: checkpoints.map((c) => c.index), memo: turnMemo.size }) };
 }

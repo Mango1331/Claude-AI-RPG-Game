@@ -3,6 +3,8 @@ import { carriedObjects, tradeObject, heldUnits } from './trade.js';
 import { playerTurnV4 } from './turn.js';
 import { groundAccess } from './features.js';
 import { restoreOf, useOf } from './items.js';
+import { traderHere } from './planner.js';
+import { tacticalHere } from './scene_handles.js';
 
 /**
  * F2 / GPR5 (UI masterplan E7): the pure administration a click does at once, without narration, planner or world
@@ -16,6 +18,20 @@ const ADMIN = new Set(['equip', 'unequip', 'take', 'drop', 'use']);
 const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
 const ofQty = (qty) => (qty ? { qty } : {});
 
+/**
+ * F2 (review of .275): what #take moves at once is a free object nobody may keep: on the ground here, no holder, open
+ * access, no trader or seller here who could own it (a ware on a counter whose offer names no object is still his) and
+ * no foe at hand (the world could not answer a system action). Returns null when it may be taken at once, else why the
+ * story takes it instead (free text or a narrated turn): 'kept' | 'trader' | 'foes'.
+ */
+export function takeBlocked(state, o) {
+    if (!o || o.holder?.entity || !groundAccess(state, o).ok) return 'kept';
+    if (tacticalHere(state, { friendly: false }).length) return 'foes';
+    // what he laid down himself (laid_by_pc) is his to take back, a trader here or not
+    if (!o.laid_by_pc && (state.scene?.present || []).some((id) => id !== 'pc' && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && traderHere(state, id))) return 'trader';
+    return null;
+}
+
 /** Direct controls reuse the story action handler and its ordinary event log. */
 export function nativeAction(state, content, text, msg) {
     const input = /^#(equip|unequip|take|drop|use|rest)\b([^#]*)$/i.exec(text.trim());
@@ -25,6 +41,9 @@ export function nativeAction(state, content, text, msg) {
     const panel = lines => ({events:[],command:{panels:[`[SYSTEM // ${name.toUpperCase()}]\n${lines}`],llm:null}});
     if (state.encounter || state.pending_combat?.length)
         return panel('Finish the current encounter before using this command.');
+    // a dead PC: the campaign has ended, as on the V3 route of a dead PC (engine.js); nothing is resolved here either
+    if (state.entities.pc?.status === 'dead')
+        return panel('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
     let action;
     if (name === 'equip') {
         const held = carriedObjects(state, content);
@@ -44,7 +63,10 @@ export function nativeAction(state, content, text, msg) {
     } else if (name === 'take') {
         // only a free object on the ground here: nobody keeps it, no shut container (the handler refuses a ware on sale)
         const a = objectQty(arg), o = a && state.objects?.[a.ref];
-        if (!o || o.holder?.entity || !groundAccess(state, o).ok) return panel('Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story.');
+        const blocked = takeBlocked(state, o);
+        if (blocked === 'kept') return panel('Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story.');
+        if (blocked === 'trader') return panel(`A trader is here: what lies in a shop or by a seller is bought or asked for in the story. Nothing was taken.`);
+        if (blocked === 'foes') return panel('Not with foes at hand: picking it up is a turn of the story. Nothing was taken.');
         if (a.qty !== null && (a.qty < 1 || a.qty > (o.qty ?? 1))) return panel(`There are ${o.qty ?? 1} of ${o.name} here.`);
         action = {type:'take',object:o.id,...ofQty(a.qty)};
     } else if (name === 'drop') {

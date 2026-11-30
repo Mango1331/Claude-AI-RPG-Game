@@ -187,12 +187,18 @@ export const SELECTION_TYPES = {
     // committed to teach him: the planner's activity with its duration; a turn with its story (never a system action:
     // only the turn path grants what learning earns, runtime.js withGrowth)
     study: {
+        // review of .275: host-guided, so the planner of the mixed mode cannot add a teacher, a material, a rank, tags or
+        // aspects (they only stood in its command); the host puts its checked command back, keeping seq and needs
+        hostGuided: true,
         fields: ['learn', 'material', 'minutes', 'until'],
         check(s, state, content) { return learnCheck(state, content, s, { kind: 'study', material: s.material ?? null, teacher: null }); },
         bound(s) { return [{ seq: 1, type: 'activity', kind: 'study', learn: s.learn ?? null, material: s.material ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
         ignored: ['what', 'learn_rank', 'teacher', 'tags', 'aspects'],
     },
     train: {
+        // review of .275: host-guided, so the planner of the mixed mode cannot add a teacher, a material, a rank, tags or
+        // aspects (they only stood in its command); the host puts its checked command back, keeping seq and needs
+        hostGuided: true,
         fields: ['learn', 'teacher', 'minutes', 'until'],
         check(s, state, content) { return learnCheck(state, content, s, { kind: 'train', material: null, teacher: s.teacher ?? null }); },
         bound(s) { return [{ seq: 1, type: 'activity', kind: 'train', learn: s.learn ?? null, teacher: s.teacher ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
@@ -452,7 +458,13 @@ export function reconcileHudPlan(input,commands,binding) {
         // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
         || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'
         // E6: the same contract or the board a second time
-        || ['quest.turn_in','quest.abandon','board.read'].includes(c.type)))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
+        || ['quest.turn_in','quest.abandon','board.read'].includes(c.type)
+        // E8 (review of .275): the same answer to the same offer, or the chosen learning restated (the same goal, manual and
+        // teacher); another goal stays an extra action, and one that names none learns nothing (the handler asks back). An
+        // opposite answer is no duplicate but a contradiction: the planner's decision "conflict" (UI-R1)
+        || c.offer===e.offer && c.offer
+        || (c.type==='activity' && c.kind===e.kind && ['learn','material','teacher'].every(k=>(c[k]??null)===(e[k]??null)))))))
+        return refusal('Die ausgewählte Aktion steht nochmals im Plan');
     // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
     // so it checks the rule itself here
     if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)

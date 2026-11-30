@@ -53,15 +53,17 @@ export function paymentsHtml(list, { confirm = null } = {}) {
 }
 
 /** Which tab is there, which is closed and why, its count and attention mark (the situation of this state). */
-export function tabStates(s, content, { generating = false, trade = 0, travel = 0, partyShown = false, map = false, restOk = true } = {}) {
-    const fight = !!s?.encounter;
+export function tabStates(s, content, { generating = false, trade = 0, travel = 0, travelBlocked = null, partyShown = false, map = false, restOk = true } = {}) {
+    // review of .275: an attack about to begin (pending_combat) is a fight for every engine gate, so for the tabs too (F3)
+    const fight = !!s?.encounter || !!s?.pending_combat?.length;
     const q = s?.meta?.started ? questsModel(s, content) : [];
     const p = s?.meta?.started ? presentModel(s, content) : { people: [], ground: [] };
     const inv = s?.entities?.pc?.sheet ? inventoryModel(s, content) : { count: 0 };
     const sh = s?.entities?.pc?.sheet;
     const members = Object.values(s?.party?.members || {}).filter((m) => m.mode !== 'left').length;
     const out = {
-        travel: { shown: true, count: travel },
+        // review of .275: travel blocked for another reason (a dead PC, no known place) is closed with its reason
+        travel: { shown: true, count: travel, ...(travelBlocked ? { disabled: travelBlocked } : {}) },
         quests: { shown: true, count: q.length, attn: q.some((x) => x.ready) },
         present: { shown: true, count: p.people.length + p.ground.length },
         inventory: { shown: true, count: inv.count },
@@ -133,7 +135,9 @@ export function presentHtml(m, people = null) {
         meta: [x.role, x.band, x.awareness && x.awareness !== 'unknown' ? `Wahrnehmung: ${x.awareness}` : null].filter(Boolean).join(' · ') })).join('')}</div>` : empty('Außer Alaric ist niemand hier.');
     // E7 (F2): a free object is taken at once (system action); a ware on sale is bought in the trade pane
     const ground = m.ground.length ? heading('Am Boden', m.ground.length) + `<ul class="av-list">${m.ground.map((o) => `<li>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''} `
-        + `${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim">Ware: über den Handel kaufen</small>' : ''}</li>`).join('')}</ul>` : '';
+        + `${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim">Ware: über den Handel kaufen</small>'
+            : o.why === 'trader' ? '<small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small>'
+            : o.why === 'foes' ? '<small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small>' : ''}</li>`).join('')}</ul>` : '';
     // E8 (action catalog §3.5): a known obstacle or feature as a draft of his own words (how he tries it is his: the
     // planner reads it); nothing is booked by the button
     const draft = (label, text) => `<button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="${esc(text)}">${esc(label)}</button>`;
@@ -146,7 +150,7 @@ export function presentHtml(m, people = null) {
  * E7 (action catalog §3.2, F2, D3): the inventory with its actions. `pending`: the one row waiting for its second step
  * ({kind:'drop'|'give', id}): dropping a contract's piece is asked again; giving names the person here (and how many).
  */
-export function inventoryHtml(m, { pending = null, to = null } = {}) {
+export function inventoryHtml(m, { pending = null, to = null, qty = null } = {}) {
     const toLabel = to ? m.people.find((p) => p.id === to)?.label : null;
     const worn = m.worn.length ? `<div class="av-equipped">${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}`
         + `${w.unequip ? ` ${button('Ablegen', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} ablegen` })}` : ''}</span>`).join('')}</div>` : '';
@@ -154,7 +158,7 @@ export function inventoryHtml(m, { pending = null, to = null } = {}) {
         if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Fallen lassen bestätigen"><span>${esc(`${i.name} gehört zu einem Auftrag. Wirklich hier liegen lassen?`)}</span> `
             + `${button('Ja, fallen lassen', { kind: 'danger', data: { 'av-drop-yes': i.id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Übergabe bestätigen"><label>an <select data-av-give-select="${esc(i.id)}">${m.people.map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>`
-            + `${i.units > 1 ? ` <label>Menge <input type="number" min="1" max="${i.units}" value="1" data-av-give-qty="${esc(i.id)}"></label>` : ''}`
+            + `${i.units > 1 ? ` <label>Menge <input type="number" min="1" max="${i.units}" value="${esc(qty ?? 1)}" data-av-give-qty="${esc(i.id)}"></label>` : ''}`
             + ` <span>Geht sofort in ihren Besitz über.</span> ${button('Übergeben', { kind: 'danger', data: { 'av-give-yes': i.id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         const acts = [
             i.useAs === 'system' ? button('Benutzen', { kind: 'small', data: { 'av-use-now': i.id }, title: 'sofort, ohne Erzählung' }) : '',
@@ -185,11 +189,11 @@ export function sheetHtml(m, g = null, ui = {}) {
         if (o.kind === 'class') return card({ title: o.name, body: `<p class="av-dim">${esc(o.text)}</p>`, badges: [badge('Angebot', 'gold')],
             actions: o.options.map((x) => `<div class="av-option-row"><b>${esc(x.name)}</b> <small class="av-dim">${esc(x.text)}</small> `
                 + (c?.kind === 'accept' && c.id === x.id ? ask('accept', x.id, `${x.name} endgültig wählen?`, 'Ja, wählen') : button('Wählen…', { kind: 'small', data: { 'av-accept': x.id }, disabled: g.calm ? false : 'Nicht während eines Kampfes' })) + '</div>').join('')
-                + (c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, 'Die Klassenwahl verschieben? Sie bleibt in #class verfügbar.', 'Ja, später') : button('Später', { kind: 'small', data: { 'av-decline': o.id } })) });
+                + (c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, 'Die Klassenwahl verschieben? Sie bleibt in #class verfügbar.', 'Ja, später') : button('Später', { kind: 'small', data: { 'av-decline': o.id }, disabled: g.calm ? false : 'Nicht während eines Kampfes' })) });
         const accept = c?.kind === 'accept' && c.id === o.id
-            ? ask('accept', o.id, `${o.name} endgültig annehmen?${o.replace ? ' Dafür gibt er dieses Passiv für immer auf:' : ''}`, 'Ja, annehmen', o.replace ? ` <select data-av-replace="${esc(o.id)}">${o.replace.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>` : '')
+            ? ask('accept', o.id, `${o.name} endgültig annehmen?${o.replace ? ' Dafür gibt er dieses Passiv für immer auf:' : ''}`, 'Ja, annehmen', o.replace ? ` <select data-av-replace="${esc(o.id)}">${o.replace.map((p) => `<option value="${esc(p.id)}"${p.id === ui.replace ? ' selected' : ''}>${esc(p.name)}</option>`).join('')}</select>` : '')
             : button('Annehmen…', { kind: 'small', data: { 'av-accept': o.id }, disabled: o.blocked || (g.calm ? false : 'Nicht während eines Kampfes') });
-        const decline = c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, `${o.name} endgültig ablehnen? Das Angebot kommt nicht wieder.`, 'Ja, ablehnen') : button('Ablehnen…', { kind: 'small', data: { 'av-decline': o.id } });
+        const decline = c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, `${o.name} endgültig ablehnen? Das Angebot kommt nicht wieder.`, 'Ja, ablehnen') : button('Ablehnen…', { kind: 'small', data: { 'av-decline': o.id }, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
         return card({ title: o.name, badges: [badge(o.kind === 'passive' ? 'Passiv' : o.evolution ? 'Evolution' : 'Fähigkeit', 'gold')], body: `${o.text ? `<p class="av-dim">${esc(o.text)}</p>` : ''}${o.blocked ? `<p class="av-why">${esc(o.blocked)}</p>` : ''}`, actions: `${accept} ${decline}` });
     }).join('');
     const spent = Object.values(alloc).reduce((a, n) => a + n, 0), left = g.free - spent;
@@ -201,7 +205,9 @@ export function sheetHtml(m, g = null, ui = {}) {
     const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${LEARN_DURATIONS.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
         + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
         + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
-        + (L.teachers.length ? heading('Lehrer hier', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('Bei ihm/ihr lernen', { 'av-learn': `train|teacher|${x.id}` })}</li>`).join('')}</ul>` : '')
+        // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
+        // text); a goal already begun with a teacher goes on under "Weiterlernen"
+        + (L.teachers.length ? heading('Lehrer hier', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('Um Unterricht bitten…', { 'av-teach': x.id })}</li>`).join('')}</ul>` : '')
         + heading('Fähigkeiten üben', L.skills.length) + `<ul class="av-list">${L.skills.map((x) => `<li>${esc(x.name)} ${learnBtn('Üben', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>`
         + heading('Eigenschaften trainieren') + `<div class="av-row">${L.stats.map((x) => learnBtn(x.label, { 'av-learn': `train|learn|${x.key}` })).join(' ')}</div>`
         + note('Lernen ist ein Spielzug mit Erzählung; die Engine bucht Zeit und Fortschritt.'), { cls: 'av-more', open: !!ui.learnOpen, data: { 'av-learn-box': '1' } }) : '';
@@ -246,9 +252,13 @@ export function installHub(box, { state, content, generating, panes, counts, act
             b.tabIndex = on || (!active && b === tabs.querySelector('.av-tab:not([hidden]):not(:disabled)')) ? 0 : -1;
         }
     }
+    // a second step (confirm row, give row, chosen Passive) belongs to its pane as it was drawn: leaving the pane cancels
+    // it (review of .275: a row stayed armed after Esc, a switch of tabs or a pane closed by a fight)
+    function cancelSteps() { confirming = null; pending = null; sheetUi.confirm = null; rowChoice = {}; }
     function select(key, { fromPane = false } = {}) {
         const t = last?.[key];
         if (!t?.shown || t.disabled) { if (fromPane) paneOf(key).open = false; return; }
+        if (active && active !== key) cancelSteps();
         active = key;
         for (const p of host.querySelectorAll('.av-pane')) if (p.dataset.avTab !== key && p.open) p.open = false;
         const pane = paneOf(key);
@@ -256,7 +266,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         drawPane(key);
         mark();
     }
-    function close() { if (!active) return; const k = active; active = null; paneOf(k).open = false; mark(); tabOf(k)?.focus(); }
+    function close() { if (!active) return; const k = active; active = null; cancelSteps(); paneOf(k).open = false; mark(); tabOf(k)?.focus(); }
     tabs.addEventListener('click', (e) => {
         const b = e.target.closest('.av-tab'); if (!b || b.disabled) return;
         if (active === b.dataset.avTab) close(); else select(b.dataset.avTab);
@@ -267,9 +277,10 @@ export function installHub(box, { state, content, generating, panes, counts, act
         if (i < 0) return;
         const go = e.key === 'ArrowRight' ? list[(i + 1) % list.length] : e.key === 'ArrowLeft' ? list[(i - 1 + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list.at(-1) : null;
         if (go) { e.preventDefault(); go.focus(); }
-        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        // review of .275: an Escape the hub uses goes no further (SillyTavern's document handler stops a running generation)
+        if (e.key === 'Escape' && active) { e.preventDefault(); e.stopPropagation(); close(); }
     });
-    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active && host.contains(e.target)) { e.preventDefault(); close(); } });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active && host.contains(e.target)) { e.preventDefault(); e.stopPropagation(); close(); } });
     // E9: a map node is a button (Enter or Space chooses its travel option)
     host.addEventListener('keydown', (e) => {
         const g = e.target.closest?.('[data-av-map-travel]');
@@ -278,6 +289,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
     let confirming = null; // E6: the contract whose giving up waits for its second step (D3), per pane drawing
     let pending = null;    // E7: the inventory row waiting for its second step ({kind: 'drop'|'give', id})
     let giveDefault = null; // E10: the person a card's "Geben…" chose (the recipient the give row starts with)
+    // review of .275: what he chose in an open second step (recipient, amount, the Passive he gives up) survives a redraw
+    let rowChoice = {};
     // E8: the Charakter pane's points chosen, its step waiting for confirmation, the learning duration; a payment card's
     let sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }, payConfirm = null;
     bar.addEventListener('click', (e) => {
@@ -289,6 +302,13 @@ export function installHub(box, { state, content, generating, panes, counts, act
     host.addEventListener('change', (e) => {
         const d = e.target.closest('[data-av-learn-duration]');
         if (d) sheetUi.duration = d.value;
+        const to = e.target.closest('[data-av-give-select]'), rep = e.target.closest('[data-av-replace]');
+        if (to) rowChoice[`to:${to.dataset.avGiveSelect}`] = to.value;
+        if (rep) rowChoice[`replace:${rep.dataset.avReplace}`] = rep.value;
+    });
+    host.addEventListener('input', (e) => {
+        const q = e.target.closest('[data-av-give-qty]');
+        if (q) rowChoice[`qty:${q.dataset.avGiveQty}`] = q.value;
     });
     host.addEventListener('toggle', (e) => { if (e.target.matches?.('[data-av-learn-box]')) sheetUi.learnOpen = e.target.open; }, true);
     host.addEventListener('click', (e) => {
@@ -296,8 +316,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
         const to = hit('av-travel-to'), use = hit('av-use'), equip = hit('av-equip'), mapGo = hit('av-map-travel');
         if (mapGo) { e.preventDefault(); actions.travelKey?.(mapGo.dataset.avMapTravel); return; }
         // E10: the jumps of a person card
-        const talk = hit('av-talk'), tradeWith = hit('av-trade-with'), giveTo = hit('av-give-to'), attack = hit('av-attack'), invite = hit('av-invite');
+        const talk = hit('av-talk'), tradeWith = hit('av-trade-with'), giveTo = hit('av-give-to'), attack = hit('av-attack'), invite = hit('av-invite'), teach = hit('av-teach');
         if (talk) { e.preventDefault(); actions.talk?.(talk.dataset.avTalk); return; }
+        if (teach) { e.preventDefault(); actions.teach?.(teach.dataset.avTeach); return; }
         if (tradeWith) { e.preventDefault(); select('trade'); actions.tradeWith?.(tradeWith.dataset.avTradeWith); return; }
         if (giveTo) { e.preventDefault(); giveDefault = giveTo.dataset.avGiveTo; select('inventory'); return; }
         if (attack) { e.preventDefault(); close(); actions.attackTarget?.(attack.dataset.avAttack); return; }
@@ -321,14 +342,17 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (drop) { e.preventDefault(); actions.drop?.(drop.dataset.avDrop); }
         else if (dropAsk) { e.preventDefault(); pending = { kind: 'drop', id: dropAsk.dataset.avDropAsk }; again('inventory', '[data-av-cancel]'); }
         else if (dropYes) { e.preventDefault(); const id = dropYes.dataset.avDropYes; pending = null; drawPane('inventory'); actions.drop?.(id); }
-        else if (give) { e.preventDefault(); pending = { kind: 'give', id: give.dataset.avGive }; again('inventory', '[data-av-give-select]'); }
+        else if (give) { e.preventDefault(); rowChoice = {}; pending = { kind: 'give', id: give.dataset.avGive }; again('inventory', '[data-av-give-select]'); }
         else if (giveYes) {
             e.preventDefault();
-            giveDefault = null;
             const id = giveYes.dataset.avGiveYes, sel = host.querySelector(`[data-av-give-select="${CSS.escape(id)}"]`), n = host.querySelector(`[data-av-give-qty="${CSS.escape(id)}"]`);
             const qty = n ? Number(n.value) : null;
-            pending = null; drawPane('inventory');
-            actions.give?.(id, sel?.value, Number.isInteger(qty) && qty > 1 ? qty : null);
+            // a cleared or invalid amount is refused here: without an amount the give handler moves the whole stack (the row
+            // stays as he set it, the recipient included)
+            if (n && !(Number.isInteger(qty) && qty >= 1 && qty <= Number(n.max))) { tell?.(`Menge zwischen 1 und ${n.max} wählen.`); n.focus(); return; }
+            giveDefault = null; pending = null; drawPane('inventory');
+            // the quantity he chose, 1 included: without a quantity the give handler moves the whole stack
+            actions.give?.(id, sel?.value, Number.isInteger(qty) && qty >= 1 ? qty : null);
         }
         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
         // E8: the Charakter pane
@@ -340,8 +364,10 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (assignYes) {
             e.preventDefault();
             const pairs = Object.entries(sheetUi.alloc).filter(([, n]) => n > 0);
-            sheetUi = { ...sheetUi, alloc: {}, confirm: null }; drawPane('sheet');
-            if (pairs.length) actions.assign?.(pairs);
+            // the points stay chosen when the send is refused (review of .275: a refused #assign lost them)
+            sheetUi.confirm = null;
+            if (pairs.length && actions.assign?.(pairs) !== false) sheetUi.alloc = {};
+            drawPane('sheet');
         }
         else if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (accYes) {
@@ -359,9 +385,16 @@ export function installHub(box, { state, content, generating, panes, counts, act
             actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), LEARN_DURATIONS.find((x) => x.value === d)?.label || '');
         }
     });
+    // the control he is on, found again after a redraw by its first data-av-* attribute (review of .275: focus was lost)
+    const focusKey = (el) => { const a = [...(el?.attributes || [])].find((x) => x.name.startsWith('data-av-')); return a ? `[${a.name}="${CSS.escape(a.value)}"]` : null; };
     function drawPane(key) {
         const pane = made[key] && paneOf(key);
         if (!pane || !pane.open) return;
+        const act = document.activeElement, keep = act && pane.contains(act) ? focusKey(act) : null;
+        drawBody(key, pane);
+        if (keep && document.activeElement !== act) pane.querySelector(keep)?.focus();
+    }
+    function drawBody(key, pane) {
         const s = state(), body = pane.querySelector('.av-pane-body');
         if (!s?.entities?.pc?.sheet) { body.innerHTML = empty('Noch kein Charakter.'); return; }
         if (key === 'quests') {
@@ -373,14 +406,14 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (key === 'inventory') {
             const m = inventoryModel(s, content(), { usable: actions.usable() });
             if (pending && !m.groups.some((g) => g.items.some((i) => i.id === pending.id && (pending.kind === 'drop' ? i.drop : i.give)))) pending = null;
-            body.innerHTML = inventoryHtml(m, { pending, to: giveDefault });
+            body.innerHTML = inventoryHtml(m, { pending, to: (pending && rowChoice[`to:${pending.id}`]) || giveDefault, qty: pending ? rowChoice[`qty:${pending.id}`] ?? null : null });
         }
         else if (key === 'sheet') {
             const g = growthModel(s, content());
             // a point choice beyond the free points (after an assign or a level) starts again; a confirm of an offer gone ends
             if (Object.values(sheetUi.alloc).reduce((a, n) => a + n, 0) > g.free) sheetUi.alloc = {};
             if (sheetUi.confirm && sheetUi.confirm.kind !== 'assign' && !g.offers.some((o) => o.id === sheetUi.confirm.id || (o.options || []).some((x) => x.id === sheetUi.confirm.id))) sheetUi.confirm = null;
-            body.innerHTML = sheetHtml(sheetModel(s, content()), g, sheetUi);
+            body.innerHTML = sheetHtml(sheetModel(s, content()), g, { ...sheetUi, replace: sheetUi.confirm ? rowChoice[`replace:${sheetUi.confirm.id}`] ?? null : null });
         }
         else if (key === 'map') body.innerHTML = dungeonMapHtml(dungeonMapModel(s, content()));
     }
@@ -392,7 +425,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
             if (payConfirm && !sm.payments.some((p) => p.id === payConfirm)) payConfirm = null;
             sm.payConfirm = payConfirm;
         }
+        const barFocus = bar.contains(document.activeElement) ? focusKey(document.activeElement) : null;
         bar.innerHTML = statusHtml(sm);
+        if (barFocus) bar.querySelector(barFocus)?.focus();
         last = tabStates(s, content(), { generating: generating(), ...counts(s) });
         for (const t of TABS) {
             const st = last[t.key], b = tabOf(t.key), pane = paneOf(t.key);
@@ -401,13 +436,13 @@ export function installHub(box, { state, content, generating, panes, counts, act
             b.title = st.disabled || '';
             b.classList.toggle('av-tab-attn', !!st.attn);
             b.querySelector('.av-tab-count').textContent = Number.isInteger(st.count) && st.count > 0 ? String(st.count) : '';
-            if ((!st.shown || st.disabled) && active === t.key) { active = null; pane.open = false; }
+            if ((!st.shown || st.disabled) && active === t.key) { active = null; cancelSteps(); pane.open = false; }
         }
         const closed = TABS.filter((t) => last[t.key].shown && last[t.key].disabled);
         reason.textContent = closed.length ? `${closed.map((t) => t.label).join(', ')}: ${closed[0] && last[closed[0].key].disabled}` : '';
         if (active) drawPane(active);
         mark();
     }
-    function reset() { active = null; confirming = null; pending = null; giveDefault = null; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
+    function reset() { active = null; confirming = null; pending = null; giveDefault = null; rowChoice = {}; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
     return { refresh, reset, select, close, active: () => active };
 }

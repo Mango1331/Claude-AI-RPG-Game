@@ -8,12 +8,24 @@ export function workAgreement(s,who,quest) {
 export function questFee(quest, terms) {
     return terms.half ? Math.floor((quest?.payout_cp || 0)/2) : terms.cp || 0;
 }
+/**
+ * .277 (User21 R2-01, canon "Dauerhafte Party"): the one classification of a worker's coin for this quest. Only an
+ * accepted agreement for this very quest that names its own pay (half, a fixed fee, an installment of one) is a special
+ * claim, settled before the rest. An agreement for the quest without such pay (joining the work, an even split, a share
+ * of goods) leaves the worker an ordinary share of the Guild's payout: goods and coin are separate (E2), and the
+ * existing terms cannot say that goods replace the coin, so they never do.
+ */
+export function feeAgreement(s, who, quest) {
+    const a = workAgreement(s, who, quest);
+    return a?.phase === 'accepted' && a.terms.quest === quest && (a.terms.half || a.terms.cp > 0 || a.terms.installment > 0) ? a : null;
+}
 
 export function recordWork(s, emit, quest, source, members) {
     if (!quest || quest.status !== 'active' || !members.length || quest.party_work?.[source]) return;
-    const standard=members.filter(id=>id!=='pc' && !workAgreement(s,id,quest.id) && s.party?.members[id]);
-    emit({t:'quest.party_work', d:{id:quest.id, source, members:[...new Set(members)],...(standard.length?{standard}: {})}});
-    for (const who of members) {
+    const workers=[...new Set(members)];
+    const standard=workers.filter(id=>id!=='pc' && s.party?.members[id] && !feeAgreement(s,id,quest.id));
+    emit({t:'quest.party_work', d:{id:quest.id, source, members:workers,...(standard.length?{standard}: {})}});
+    for (const who of workers) {
         const a = workAgreement(s,who,quest.id);
         if (a?.phase === 'accepted' && a.terms.quest === quest.id && a.terms.due === 'partial')
             claim(s,emit,a,quest.id,a.terms.installment ?? a.terms.cp);
@@ -24,8 +36,8 @@ export function vestQuest(s, emit, quest) {
     if (!quest?.party_work) return;
     const worked = new Set(Object.values(quest.party_work).flat());
     for (const m of Object.values(s.party?.members || {})) {
-        const a = workAgreement(s,m.who,quest.id);
-        if (!worked.has(m.who) || m.mode === 'left' || a?.phase !== 'accepted' || a.terms.quest !== quest.id) continue;
+        const a = feeAgreement(s,m.who,quest.id);
+        if (!worked.has(m.who) || m.mode === 'left' || !a) continue;
         const amount = questFee(quest,a.terms);
         if (amount) claim(s, emit, a, quest.id, amount);
     }
@@ -78,7 +90,10 @@ export function settleQuest(s, emit, q) {
     const rows=Object.values(s.party?.claims || {}).filter(r=>r.source===q.id);
     const reserved=new Set(rows.filter(r=>r.agreement).map(r=>r.who));
     const earned=[...reserved].reduce((n,id)=>n+questEntitlement(rows.filter(r=>r.who===id)),0);
-    const ordinary=(q.standard_workers || []).filter(id=>!reserved.has(id) && !workAgreement(s,id,q.id));
+    // Ordinary workers: the recorded standard workers, and every member who worked on it under an agreement for this
+    // quest without pay of its own (before .277 such a partner was left out of the standard list: User21 R2-01).
+    const partners=[...new Set(Object.values(q.party_work || {}).flat())].filter(id=>id!=='pc' && s.party?.members[id] && workAgreement(s,id,q.id));
+    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && !feeAgreement(s,id,q.id));
     const shares=splitPool(Math.max(0,(q.payout_cp || 0)-earned),['pc',...ordinary]);
     for(const who of ordinary) {
         const id=q.id+'/'+who;

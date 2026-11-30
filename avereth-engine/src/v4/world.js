@@ -33,7 +33,9 @@ import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument } from '../knowledge.js';
+// .279 (K1.2): the predicates of a name
+const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
@@ -752,6 +754,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const absentRef = (ref) => { const id = makeResolver(s, new Map(), content)(ref); return !!id && s.entities[id]?.kind === 'creature' && !s.scene.present.includes(id); };
     // K8 (pilot 01 B11, .177): a name fact of a person whose value is Alaric's own name (T16: learn with the carter as
     // its subject, "name = Alaric Red") is a mixed-up subject, never their name
+    // .279 (K1.2): is this value the person's own name (their name or the name Alaric knows them by)?
+    const ownName = (id, o) => { const e = s.entities[id]; const v = normText(String(o || '')); return !!e && !!v && [e.name, e.known_name].filter(Boolean).some((n) => normText(n) === v || normText(n).split(/\s+/)[0] === v); };
     const pcNameOnNpc = (subject, p, o) => {
         if (typeof subject !== 'string' || subject === 'pc' || s.entities[subject]?.kind !== 'npc' || typeof o !== 'string') return false;
         if (!/^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name)$/i.test(String(p || '').trim())) return false;
@@ -1843,17 +1847,34 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'learn': {
                 // who/s may be concrete references; o is literal proposition text.
-                const who = mapRef(d.who), subject = mapRef(d.s);
+                const who = mapRef(d.who);
+                let subject = mapRef(d.s);
                 if (missingEntityRef(who) || missingEntityRef(subject)) {
                     reject(d, 'entity_fact', 'learning cannot reference an unknown NPC or creature');
                     break;
                 }
-                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
                 const from = d.from ? mapRef(d.from) : null;
-                if (from && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
-                    reject(d,'knowledge_source','A direct report needs its speaker and listener here.'); break;
+                // .279 (User22 M8/M24, K1.2): the learner reported as the subject of a name they learn is a recurring slip
+                // of the report. Only where it is unambiguous it is read as meant: the name is one of Alaric's (or the
+                // name of the person they learn it from) and not the learner's own; a person who is called "Alaric"
+                // themself keeps the report as it is (and its refusal). No source is made up by it.
+                if (subject === who && who !== 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' && !ownName(who, d.o)) {
+                    if (pcNamePart(s, d.o)) subject = 'pc';
+                    else if (from && s.entities[from]?.kind === 'npc' && ownName(from, d.o)) subject = from;
                 }
-                const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how, from }] }, d);
+                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
+                // .279 (K1.1): a source is a person here who tells it (told), Alaric, or a document of his that he holds
+                // (read: how witnessed); whether this reply shows the telling or the reading is the source model's
+                // (knowledge.js pcNameSourceCheck, for his names)
+                // a name of his the learner already knows needs no source again (nothing is booked twice)
+                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' ? pcNamePart(s, d.o) : null;
+                if (part && s.entities[who] && pcNamesKnown(s, who)[part]) break;
+                const document = from && from !== 'pc' && !s.entities[from] ? heldDocument(s, d.from) : null;
+                if (from && !document && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
+                    reject(d,'knowledge_source','A direct report needs its speaker and listener here; a reading names a document of his that he holds.'); break;
+                }
+                if (document && (!s.scene.present.includes(who) || !['witnessed', 'told'].includes(d.how))) { reject(d, 'knowledge_source', 'A reading needs the reader here.'); break; }
+                const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: document ? 'witnessed' : d.how, from: document ? document.id : from }] }, d);
                 const observer = who==='pc' ? from : from==='pc' ? who : null;
                 if (!learned.rejected.length && observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
                     emit({t:'scene.awareness',d:{id:observer,level:'aware'}});

@@ -4,7 +4,7 @@ import { privateQuestsOf } from './content.js';
 // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
 // dice) can never enter through this channel.
 import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
-import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameEvents, seenBy } from './knowledge.js';
+import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy } from './knowledge.js';
 import { awardXp, questXp } from './progression.js';
 import { applyCoin, parseCoin, formatCoin } from './economy.js';
 import { deriveCharacter } from './derived.js';
@@ -581,9 +581,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             if (!part) { reject(k, `"${o.slice(0, 40)}" is not a name of ${pcName}'s: a person learns only his actual given name, surname or full name`); continue; }
             if (!present.has(who) && !leftNow.has(who)) { reject(k, `${who} is not here and cannot have heard or read his name`); continue; }
             const from = k.from ? resolve(k.from) || String(k.from).slice(0, 60) : null;
-            const source = pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
-            if (!source) { reject(k, `nobody here gave ${who} the name "${o.slice(0, 40)}": not said by ${pcName} this turn, nor by someone here who knows it`); continue; }
-            const evs = pcNameEvents(state, who, part, source, at, events);
+            // .279 (K1.1): one source model (knowledge.js pcNameSourceCheck): his own words, a knower's own speech, a
+            // document of his read or shown in this reply; never mere presence, a mention or the learner themself
+            const check = pcNameSourceCheck(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
+            if (!check.source) { reject(k, `nobody here gave ${who} the name "${o.slice(0, 40)}": ${check.why}`); continue; }
+            const source = check.source === 'known' ? null : check.source;
+            const evs = source ? pcNameEvents(state, who, part, source, at, events) : [];
             events.push(...evs);
             accepted.push(`${who} learns pc ${part === 'full' ? 'full name' : part === 'surname' ? 'surname' : 'name'} ${o.slice(0, 60)}${evs.length ? '' : ' (already known)'}`);
             continue;
@@ -596,7 +599,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             reject(k, `"${s} ${p}" is a secret; it can only be learned by being told or witnessing it`); continue;
         }
         const from = k.from ? resolve(k.from) || String(k.from).slice(0, 60) : null;
-        const source = from ? `told:${from}` : how;
+        // .279 (K1.1): a document of his the learner read is a reading, not someone telling them
+        const doc = from && !ent(from) ? heldDocument(state, from) : null;
+        const source = doc ? `read:${doc.id}` : from ? `told:${from}` : how;
         // told by Alaric in this reply: the listener is with him (Testrun 4: back in the Guild hall, Serah heard his
         // report of the cellar while the engine still had her at the counter he had left hours before)
         if (from === 'pc' && how === 'told' && person(who) && !present.has(who) && state.entities[who] && !leftNow.has(who)) bringIn(who, k);
@@ -628,7 +633,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // .277: only as far as that name is his given name, surname or full name, and only with a source this turn
         const part = s === 'pc' && p !== 'name' && stance === 'knows' ? pcNamePart(state, o) : null;
         const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
-        if (given) {
+        if (given && given !== 'known') {
             const evs = pcNameEvents(state, who, part, given, at, events);
             events.push(...evs);
             if (evs.length) accepted.push(`${who} learns pc ${part === 'full' ? 'full name' : part} ${o.slice(0, 40)}`);

@@ -1,0 +1,55 @@
+{
+ "inherits": "accepted_r278.json",
+ "engine": "4.3.0-c.6.6.279",
+ "purpose": ".279 (consolidated corrections from User22 and the GPT diff review of .278): records of the ten replay runs that differ from their .278 output, each classified by the exact kind of its difference and checked with that difference removed. K1 (name sources): the learner reported as the subject of his name read as meant, the refusal identity_subject gone where the person already knew it; a reading recorded as read:obj…",
+ "cases": {
+  "b17-rogue#10": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:0f60ea5bf14c649caed39e90ad8063d290f02155bf9826d50123cbe479edbf71",
+   "previous": "sha256:24a517caa3507fadb4f6835abfeb5dd69ad20e3829a64e2b2783be43018936b9"
+  },
+  "b17-warrior#10": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:3c60313a2260ff7a62822280a0c3ee5c6d1acb9c1772b3080540cfdde341db76",
+   "previous": "sha256:199a7005cce4316ee0ce21de79b83b0c644acbd03d29bc868380d6c6ca9bfedc"
+  },
+  "b17-warrior#18": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; read as meant, it is still refused: the reply shows no source (K1.1); no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:0d90f939ad098c3bfef1fb19fbfdd9204f4c01118c9e66bb3cebb6888280312f",
+   "previous": "sha256:134bf5241e742ea7a26a8676029945a73e7c42836eb9ab3a7dae4df462dcea6e"
+  },
+  "b18-rogue#10": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:d85ce774e35ddbbb801fbcc1e3df10ec5380150bacc8a869a26b1ce364614728",
+   "previous": "sha256:5e82430945b262131a28e1c80be249831b413020556885b969b5f111bd143924"
+  },
+  "b18-rogue#380": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:cc867efa0756ec330c519697bb3868148efdb01589166e54294c6a2b7ef207fb",
+   "previous": "sha256:9eceec1df758745b4f6a8e08d236e0e6e8053d860b32233c88e09ce643e2a745"
+  },
+  "b18-warrior#8": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:228af42920e1814d0e1f7e708a8e0146598cfb59bb1d725c648653bfc8757c57",
+   "previous": "sha256:dc6208a67456947bec8f6449f73f91b80218d832096085c5d4b231e2e14be0e4"
+  },
+  "b19-mage#12": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the learner reported as the subject of his name is read as meant (K1.2), and the refusal identity_subject goes: the person already knew the name, nothing is booked twice; no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:2c78db52b6b8881e389c51eea3bacbe2a2ea8046e6148b5218741d489710ac3b",
+   "previous": "sha256:006de818cbbc34cf963a4250a9d79253f74a9e262a97ab4c16175c7c385b5234"
+  },
+  "b19-warrior#354": {
+   "category": "protocol",
+   "reason": ".279 K1 (User22 R2, counter-review §2): the reading of his document is recorded as one: source read:obj… instead of witnessed (K1.1); no knowledge, fact or event of the world changes otherwise (checked with the difference removed; fact ids renumbered by the item no longer refused)",
+   "fingerprint": "sha256:37f465a2a27b9f935bd32eab0589c535ec654afeebb42d378ea7fb89183a2d57",
+   "previous": "sha256:58df719e50597c929f015ba24de34478c76bb9eea51b273510a30955acfaa7b7"
+  }
+ }
+}

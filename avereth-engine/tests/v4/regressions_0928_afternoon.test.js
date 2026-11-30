@@ -64,7 +64,8 @@ test('learn keeps a told proper name as a literal; third-person Alaric is not na
     const s = g.state();
     assert.equal(knows(s, clerk, PC_NAME_FACT), true);
     assert.ok(!Object.values(s.claims).some((x) => x.s === 'pc' && x.p === 'name' && x.o === 'pc'), 'no pc.name=pc claim');
-    assert.match(contentPack.deltaVocab.rules.join('\n'), /Third-person narration merely calling the protagonist "Alaric"/);
+    // .279 (K1.1): rule 11 names the same sources as the engine; narration calling him by name is still none
+    assert.match(contentPack.deltaVocab.rules.join('\n'), /Narration calling the protagonist by name, being present, a document only carried or mentioned, travelling or fighting together or joining his party is no evidence/);
 });
 
 test('an anonymous Drowned Gull innkeeper is not named from the inn title', async () => {

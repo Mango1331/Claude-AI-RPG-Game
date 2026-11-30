@@ -178,7 +178,7 @@ test('.144 S2: agreeing without the sum binds nothing; agreeing with the sum sai
 
 test('.144 S2 extractor contract delta-1.14: pricing is a total or unknown; an old unit price of one unit is its total, else unknown without a repair', async () => {
     const { parseExtraction, worldVocab } = await import('../../src/v4/extract.js');
-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); pricing unchanged');
+    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); pricing unchanged');
     const s = PLATES.state;
     const ids = { places: Object.keys(s.places), quests: Object.keys(s.quests || {}), objects: Object.keys(s.objects || {}) };
     const bid = { ...clone(PLATES.raw.deltas.find((d) => d.type === 'bid')), lines: [{ object: ENC40, qty: 14 }], price_cp: 56, phase: 'firm', condition: null, said: 'Four copper the plate', pricing: UNIT('Four copper') };

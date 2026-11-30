@@ -4,6 +4,7 @@ import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
 import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint } from './movement.js';
 import { privateQuestsOf } from '../content.js';
+import { pcNamePart } from '../knowledge.js';
 // Runtime V4: the world-delta extractor (docs/RUNTIME_V4_PLAN.md §5, D2 = A). After every story reply a separate call
 // reads the reply and reports, as typed deltas in story order, what it established in the world; the engine answers
 // its own questions through `expected`. The narrator writes prose only.
@@ -36,7 +37,7 @@ export function worldVocab(vocab, state) {
     };
 }
 
-export const EXTRACTOR_VERSION = 'extract-5.28';
+export const EXTRACTOR_VERSION = 'extract-5.29';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
 
@@ -591,6 +592,20 @@ export function flatNewPlaceRefs(value, state = null) {
     return value;
 }
 
+// .279 (User22 M8/M10, K1.2): two harmless slips of a report item, each read the one way it can mean, before the schema
+// check drops the whole item (and with a new person everything that depends on them): a new person's or creature's own
+// ref echoed as "who"; a name of Alaric's learned with the predicate put in s ("s": "name") and p left out. Nothing else
+// of the schema is relaxed and no repair call is made.
+const NAME_WORD = /^(?:name|full[ _]?name|given[ _]?name|surname|family[ _]?name|last[ _]?name)$/i;
+function readAsMeant(value, state) {
+    if (!Array.isArray(value?.deltas)) return;
+    for (const d of value.deltas) {
+        if (!d || typeof d !== 'object') continue;
+        if ((d.type === 'person.new' || d.type === 'creature.new') && Object.hasOwn(d, 'who') && (d.who === null || d.who === d.ref)) delete d.who;
+        if (d.type === 'learn' && (d.p === undefined || d.p === null || d.p === '') && typeof d.s === 'string' && NAME_WORD.test(d.s.trim())
+            && state && pcNamePart(state, d.o)) { d.p = d.s.trim().toLowerCase().replace(/\s+/g, '_'); d.s = 'Alaric'; }
+    }
+}
 export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequired = false, startScene = null, state = null, content = null, explicitArrivals = sceneRequired, reply = null, previous = null } = {}) {
     const parsed = readDeltaEnvelope(answer, expectedKeys);
     const { error, raw } = parsed;
@@ -598,6 +613,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };
+    readAsMeant(value, state);
     // .190 (stage 5): an expected key nobody asked for (no step of this turn has it) is left out, empty or not: it never
     // spoils the report and never stands for a step or an arrival
     if (value && value.expected && typeof value.expected === 'object' && !Array.isArray(value.expected)) {

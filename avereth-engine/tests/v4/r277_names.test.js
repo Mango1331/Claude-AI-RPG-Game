@@ -23,13 +23,22 @@ const learn = (s, item, msg = 14) => {
 };
 const why = (r) => r.rejected.map((x) => x.reason).join(' | ');
 
-test('User21 M14: Doran says "Red, was it?" beside the clerk who wrote "Red, Alaric": he knows "Red", not "Alaric"', () => {
-    const s = at(15); // after M14: Doran and the clerk at the counter; the clerk knows the full name (M8)
-    assert.equal(pcIdentityFor(s, 'npc.doran').level, 'seen', '.276: he had only seen him');
-    assert.ok(pcNamesKnown(s, 'npc.clerk').full);
-    const r = learn(s, { who: 'npc.doran', o: 'Red' });
+// .279 (K1.1, User22 R2 / GPT-277-01): at M14 the clerk only writes "Red, Alaric" into his ledger and says no name aloud;
+// a knower here who says nothing is no source (until .278 it was), and Doran naming him "Red, was it?" in his own words
+// is no source either. Had the clerk read it out, Doran heard "Red" from him.
+const SAID = '\n\n"Red, Alaric," the clerk reads out as he writes.';
+test('User21 M14: Doran says "Red, was it?" beside the clerk who only wrote "Red, Alaric": no source; had the clerk read it out, he knows "Red", not "Alaric"', () => {
+    const silent = at(15); // after M14: Doran and the clerk at the counter; the clerk knows the full name (M8)
+    assert.equal(pcIdentityFor(silent, 'npc.doran').level, 'seen', '.276: he had only seen him');
+    assert.ok(pcNamesKnown(silent, 'npc.clerk').full);
+    assert.match(why(learn(silent, { who: 'npc.doran', o: 'Red' })), /nobody here gave npc.doran the name "Red"/);
+    assert.equal(pcIdentityFor(silent, 'npc.doran').level, 'seen');
+    const s = at(15);
+    const r = reportToEvents({ learn: [{ s: 'Alaric', p: 'name', how: 'told', from: 'npc.clerk', who: 'npc.doran', o: 'Red' }] }, s, content, { msg: 14, prose: chat[14].mes + SAID });
+    for (const e of r.events) applyEvent(s, e);
     assert.equal(why(r), '');
     assert.ok(knows(s, 'npc.doran', PC_SURNAME_FACT));
+    assert.equal(s.knowledge['npc.doran'][PC_SURNAME_FACT].source, 'told:npc.clerk');
     assert.ok(!knows(s, 'npc.doran', PC_NAME_FACT) && !knows(s, 'npc.doran', PC_FULL_NAME_FACT));
     assert.deepEqual(pcIdentityFor(s, 'npc.doran'), { level: 'name', label: 'Red', partial: 'surname' });
     assert.equal(s.facts[PC_SURNAME_FACT].visibility, 'secret');
@@ -44,7 +53,7 @@ test('the narrator card says what he is known as: only the surname, never "Alari
     learn(s, { who: 'npc.doran', o: 'Red' }, 14); // as booked at M14 (the clerk was there)
     assert.ok(!knows(s, 'npc.doran', PC_SURNAME_FACT), 'the clerk is not here in the Dungeon: no source now');
     const counter = at(15);
-    learn(counter, { who: 'npc.doran', o: 'Red' });
+    for (const e of reportToEvents({ learn: [{ s: 'Alaric', p: 'name', how: 'told', from: 'npc.clerk', who: 'npc.doran', o: 'Red' }] }, counter, content, { msg: 14, prose: chat[14].mes + SAID }).events) applyEvent(counter, e);
     const id = Object.keys(counter.knowledge['npc.doran']).find((k) => k === PC_SURNAME_FACT);
     applyEvent(s, { t: 'fact.asserted', d: { fact: counter.facts[PC_SURNAME_FACT] } });
     applyEvent(s, { t: 'knowledge.gained', d: { who: 'npc.doran', about: id, ...counter.knowledge['npc.doran'][id] } });
@@ -72,10 +81,13 @@ test('his own words are a source; a teller passes on only what they know; the fu
     assert.equal(why(r), '');
     assert.deepEqual(pcIdentityFor(s, 'npc.sera'), { level: 'name', label: 'Red', partial: 'surname' });
     s.last.input = 'Lets go on.';
-    const told = learn(s, { who: 'npc.tam', o: 'Red', from: 'npc.sera', how: 'told' }, 24);
+    // .279 (K1.1): a teller says it in their own words in this reply; without that, no source
+    assert.match(why(learn(s, { who: 'npc.tam', o: 'Red', from: 'npc.sera', how: 'told' }, 24)), /does not have npc.sera say the name/);
+    const tell = (item) => { const r = reportToEvents({ learn: [{ s: 'Alaric', p: 'name', how: 'told', ...item }] }, s, content, { msg: 24, prose: `${chat[24].mes}\n\n"This is Red," Sera tells Tam.` }); for (const e of r.events) applyEvent(s, e); return r; };
+    const told = tell({ who: 'npc.tam', o: 'Red', from: 'npc.sera' });
     assert.equal(why(told), '');
     assert.equal(s.knowledge['npc.tam'][PC_SURNAME_FACT].source, 'told:npc.sera');
-    const more = learn(s, { who: 'npc.brenna', o: 'Alaric', from: 'npc.sera', how: 'told' }, 24);
+    const more = tell({ who: 'npc.brenna', o: 'Alaric', from: 'npc.sera' });
     assert.match(why(more), /nobody here gave npc.brenna the name "Alaric"/, 'Sera knows only "Red"');
     s.last.input = 'My name is Alaric Red, by the way.';
     learn(s, { who: 'npc.brenna', o: 'Alaric Red' }, 24);
@@ -111,9 +123,12 @@ test('documented reading: the clerk reads his name on the Guild plate the reply 
     const read = run(prose);
     assert.equal(read.why, '');
     assert.ok(knows(read.s, clerk, PC_NAME_FACT));
-    assert.equal(read.s.knowledge[clerk][PC_NAME_FACT].source, 'witnessed');
-    // the extractor naming the plate itself (extract-5.27 rule) is the same source
-    assert.equal(run(prose.replace(/He glanced up at the Guild plate pinned to Alaric's chest, checked/, 'He checked'), { from: 'obj.guild_plate' }).why, '');
+    // .279 (K1.1): a reading is recorded as one, on that document
+    assert.equal(read.s.knowledge[clerk][PC_NAME_FACT].source, 'read:obj.guild_plate');
+    // the extractor naming the plate itself (extract-5.27 rule) is the same source, read in this reply
+    assert.equal(run(prose, { from: 'obj.guild_plate' }).why, '');
+    // .279 (K1.1): a document of his only carried, never read or shown in the reply, is no source (until .278 it was)
+    assert.match(run(prose.replace(/He glanced up at the Guild plate pinned to Alaric's chest, checked/, 'He checked'), { from: 'obj.guild_plate' }).why, /does not show npc.npcguild_clerk_thornhollow reading or being shown his Guild plate/);
     // the same words without the plate: the story puts his name into the clerk's mouth, nobody gave it to him
     const leak = run(prose.replace(/He glanced up at the Guild plate pinned to Alaric's chest, checked/, 'He checked'));
     assert.match(leak.why, /nobody here gave npc.npcguild_clerk_thornhollow the name "Alaric"/);

@@ -95,8 +95,9 @@ test('soft-world extractor protects PC commitments while recording NPC/world age
     assert.match(sys, /Overreach is only for meaningful voluntary PC commitments/);
     assert.match(sys, /Ordinary world causality is not overreach/);
     assert.match(sys, /known object voluntarily handed to Alaric by an NPC/i);
-    assert.match(sys, /A person learns Alaric's name only from diegetic evidence/);
-    assert.match(sys, /Third-person narration merely calling the protagonist "Alaric"/);
+    // .279 (K1.1): the name rule names the sources the engine checks (his words, a knower's speech, a document read)
+    assert.match(sys, /A person learns Alaric's name only from a source this reply shows/);
+    assert.match(sys, /Narration calling the protagonist by name, being present, a document only carried or mentioned/);
     assert.match(sys, /Soft continuity deltas are memory, not mechanics/);
     // no message (a caller without one): no empty section
     const none = extractorRequest(vocab, { catalog: 'CATALOG', actions: 'none', expectedKeys: {}, reply: 'x' }).messages[1].content;

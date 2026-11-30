@@ -197,48 +197,135 @@ const escapeRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const spoken = (text, name) => !!name && new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'iu').test(String(text || ''));
 
 const sig = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter((w) => w.length > 3);
-/** .277: does a teller's name ("guild plate/quest slip") name a thing Alaric actually holds? */
-function holdsThing(state, from) {
-    const words = new Set(sig(from));
-    const held = [...Object.values(state.objects || {}).filter((o) => o.holder?.entity === 'pc').map((o) => o.name),
-        ...Object.keys(state.entities.pc?.sheet?.inventory || {}).map((id) => id.replace(/_/g, ' '))];
-    return held.some((name) => { const w = sig(name); return w.length > 0 && w.some((x) => words.has(x)); });
+/** .277: a document Alaric holds that this reference names (its id, or words of its name: "guild plate"), or null. */
+export function heldDocument(state, ref) {
+    if (!ref) return null;
+    const held = Object.values(state.objects || {}).filter((o) => o.holder?.entity === 'pc' && o.kind === 'document');
+    const byId = held.find((o) => o.id === ref);
+    if (byId) return byId;
+    const words = new Set(sig(String(ref).replace(/^obj\./, '').replace(/_/g, ' ')));
+    return held.find((o) => { const w = sig(String(o.name || '').split(':')[0]); return w.length > 0 && w.every((x) => words.has(x)); }) || null;
+}
+
+// .279 (User22 R2, K1.1): one model of where a person can have a name of Alaric's from in this turn, read off the reply
+// itself: his own words (the player's message), a person here who knows it and says it in their own direct speech
+// (heard by everyone here), a document of his that a person here reads or is shown in this reply. A person merely
+// present who knows it and says nothing, a document only mentioned or carried, and someone naming him in their own
+// speech (they must have had it from somewhere: no self-confirming leak) are no source.
+const paragraphs = (prose) => String(prose || '').split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
+const QUOTES = /["“”«»]([^"“”«»]+)["“”«»]/g;
+const READING = /\b(?:read|reads|reading|glances?|glanced|looks?|looked|peers?|peered|squints?|squinted|stares?|stared|stud(?:y|ies|ied)|examines?|examined|inspects?|inspected|checks?|checked|scans?|scanned|takes?|took|turns?|turned|holds? up|held up|shows?|showed|shown|hands?|handed)\b|\beyes? (?:went|go|goes|fell|falls|dropped|drops|moved|moves|flicked|flicks|settled|settles|ran|runs)\b/i;
+const PRONOUN = /^\W*(?:she|he|they|her|his|their)\b/i;
+const STOP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'behind', 'before', 'after', 'under', 'between', 'beside', 'through', 'person', 'people', 'someone', 'young', 'older', 'little', 'large', 'small', 'guild', 'alaric']);
+/** The words this reply could name a person by: their name, the name Alaric knows, their role and their look. */
+function personWords(state, id) {
+    const e = state.entities?.[id];
+    if (!e) return [];
+    const role = truth(state, id, 'occupation')[0]?.o;
+    const text = [e.name, e.known_name, role, ...(e.descriptors || []).slice(0, 2)].filter(Boolean).join(' ');
+    return [...new Set(normText(text).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter((w) => w.length > 3 && !STOP.has(w)))];
+}
+/** Where in this text the given people are named (by their own words; a document's words never name a person). */
+function mentionsIn(state, ids, text, skip = new Set()) {
+    const out = [];
+    for (const id of ids) for (const w of personWords(state, id)) {
+        if (skip.has(w)) continue;
+        for (const m of String(text).matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(w)}(?![\\p{L}\\p{N}])`, 'giu'))) out.push({ id, at: m.index });
+    }
+    return out.sort((a, b) => a.at - b.at);
+}
+const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.full) || (spoken(text, parts.given) && spoken(text, parts.surname)) : spoken(text, parts[part]));
+/**
+ * Who speaks this quote: the person its own sentence attributes it to (the first one named after it, "… ," the clerk
+ * says; else the last one named before it, The clerk said, "…"; a pronoun there is the last person named before it in
+ * the paragraph), or null.
+ */
+function speakerOf(state, people, para, at, end) {
+    const after = para.slice(end).split(/(?<=[.!?…])\s/)[0];
+    const firstAfter = mentionsIn(state, people, after)[0];
+    if (firstAfter) return firstAfter.id;
+    const before = para.slice(0, at);
+    const sentence = before.slice(Math.max(before.lastIndexOf('. '), before.lastIndexOf('! '), before.lastIndexOf('? '), before.lastIndexOf('\u201d '), -1) + 1);
+    const lastBefore = mentionsIn(state, people, sentence).at(-1);
+    if (lastBefore) return lastBefore.id;
+    if (PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, '')) || PRONOUN.test(sentence.trim())) return mentionsIn(state, people, before).at(-1)?.id || null;
+    return null;
+}
+/**
+ * Does this person say the name in their own direct speech in this reply? With a reported speaker (explicit), a quote
+ * no sentence attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph
+ * just before it ("Alaric. Two of you." after the keeper took his plate).
+ */
+function speaksName(state, id, part, prose, people, { explicit = false } = {}) {
+    const parts = pcNameParts(state);
+    const paras = paragraphs(prose);
+    return paras.some((para, i) => [...para.matchAll(QUOTES)].some((q) => {
+        if (!namedIn(q[1], parts, part)) return false;
+        const by = speakerOf(state, people, para, q.index, q.index + q[0].length);
+        if (by) return by === id;
+        if (!explicit || mentionsIn(state, people, para.replace(QUOTES, ' ')).length) return false;
+        return mentionsIn(state, people, paras[i - 1] || '').at(-1)?.id === id;
+    }));
+}
+/** Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence? */
+function readsDocument(state, id, doc, prose, people) {
+    const label = normText(String(doc.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    if (!label) return false;
+    const skip = new Set(label.split(' '));
+    return paragraphs(prose).some((para) => {
+        const sentences = para.split(/(?<=[.!?…])\s+|\s+[—–]\s+/);
+        let seen = '';
+        return sentences.some((sentence) => {
+            const before = seen;
+            seen += ` ${sentence}`;
+            const t = ` ${normText(sentence).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
+            if (!t.includes(` ${label} `) || !READING.test(sentence)) return false;
+            const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
+            // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
+            // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
+            const at = normText(sentence).indexOf(label.split(' ')[0]);
+            const actor = own.find((m) => m.at <= Math.max(at, 0)) || (PRONOUN.test(sentence) ? mentionsIn(state, people, before, skip).at(-1) : null) || (own[0]?.id === id && own.length === 1 ? own[0] : null);
+            return actor?.id === id;
+        });
+    });
 }
 
 /**
- * .277 (User21 R2-02): where a person can have this name of Alaric's from in this turn, or null. Alaric's own words this
- * turn (the player's message holds the name); someone else here who knows it and says it (from), or whom they overhear
- * or whose word they repeat in their own speech. A name the story merely puts into someone's mouth, with nobody here
- * who could have given it, is no source: no self-confirming leak, and presence or joining his party is none either.
+ * .279 (K1.1): where this person has this name of Alaric's from in this turn: { source } (told:pc, told:<id>,
+ * read:<document>, known) or { why } when the reply shows no such source. from is what the report named: 'pc', a person,
+ * a document of his (id or name), or null (then the reply's own evidence is looked for).
  */
-/** .277 (User21 R2-02, documented reading): a document he holds whose name ("Guild plate", "Guild contract slip") the reply
- * itself writes: what a person here reads on it (b19-warrior#354: the clerk glances at the Guild plate on his chest). */
-function documentRead(state, prose) {
-    const text = ` ${normText(prose || '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
-    if (text.trim() === '') return null;
-    return Object.values(state.objects || {}).find((o) => {
-        if (o.holder?.entity !== 'pc' || o.kind !== 'document') return false;
-        const label = normText(String(o.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
-        return label.split(' ').length >= 2 && text.includes(` ${label} `);
-    }) || null;
-}
-
-export function pcNameSource(state, who, part, { from = null, input = '', present = [], prose = '' } = {}) {
+export function pcNameSourceCheck(state, who, part, { from = null, input = '', present = [], prose = '' } = {}) {
     const parts = pcNameParts(state);
-    if (!parts[part]) return null;
-    const said = part === 'full' ? spoken(input, parts.full) || (spoken(input, parts.given) && spoken(input, parts.surname)) : spoken(input, parts[part]);
-    if (from === 'pc') return said ? 'told:pc' : null;
-    const knowers = [...new Set(present)].filter((id) => id !== who && id !== 'pc' && state.entities[id]?.kind === 'npc'
-        && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part]);
-    // told by a person: that person, here and knowing it
-    if (from && state.entities[from]?.kind === 'npc') return knowers.includes(from) ? `told:${from}` : null;
-    // read on a thing of his that he holds (his Guild plate, a contract slip): only a thing he actually has (a legacy V3
-    // campaign keeps no such things and takes the reply's word for it, as before)
-    if (from && !state.entities[from] && (holdsThing(state, from) || state.meta?.runtime !== 'v4')) return 'witnessed';
-    if (said) return 'told:pc';
-    if (knowers.length) return 'witnessed';
-    // read on a document of his that the reply has him show or carry openly (named in the reply, held by him)
-    return state.meta?.runtime === 'v4' && documentRead(state, prose) ? 'witnessed' : null;
+    if (!parts[part]) return { why: 'no such name of his' };
+    if (pcNamesKnown(state, who)[part]) return { source: 'known' };
+    if (from && from === who) return { why: 'a person is not their own source: they must have had the name from someone or something else' };
+    const here = new Set(present);
+    // the people this reply can name as speaker or reader: everyone here and the learner
+    const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities[id]);
+    const said = namedIn(input, parts, part);
+    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not say this name' };
+    const knower = (id) => id !== who && id !== 'pc' && here.has(id) && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part];
+    if (from && state.entities[from]?.kind === 'npc') {
+        if (!knower(from)) return { why: `${from} is not here or does not know this name` };
+        return speaksName(state, from, part, prose, people, { explicit: true }) ? { source: `told:${from}` } : { why: `the reply does not have ${from} say the name in their own words` };
+    }
+    const doc = from ? heldDocument(state, from) : null;
+    // a legacy V3 campaign keeps no such things and takes the reply's word for a thing read, as before
+    if (from && !doc && !state.entities[from] && state.meta?.runtime !== 'v4') return { source: 'witnessed' };
+    if (from && !doc) return { why: `"${String(from).slice(0, 40)}" is no person here and no document of his he holds` };
+    if (doc) return readsDocument(state, who, doc, prose, people) ? { source: `read:${doc.id}` } : { why: `the reply does not show ${who} reading or being shown his ${doc.name}` };
+    // no source reported: what the reply itself shows (his own words; a knower saying it; a document of his read)
+    if (said) return { source: 'told:pc' };
+    const teller = [...here].find((id) => knower(id) && speaksName(state, id, part, prose, people));
+    if (teller) return { source: `told:${teller}` };
+    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && readsDocument(state, who, o, prose, people));
+    if (read) return { source: `read:${read.id}` };
+    return { why: 'not said by him this turn, not said by someone here who knows it, not read on a document of his' };
+}
+/** The source string of pcNameSourceCheck, or null. */
+export function pcNameSource(state, who, part, opts = {}) {
+    return pcNameSourceCheck(state, who, part, opts).source || null;
 }
 
 /** .277: the events by which a person comes to know this name of Alaric's (its fact first, the first time anyone does). */

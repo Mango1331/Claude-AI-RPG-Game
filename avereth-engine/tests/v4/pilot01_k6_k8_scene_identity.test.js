@@ -49,11 +49,12 @@ test('K6b/D4 and D6: guidance only – a known person by their role is that pers
     assert.match(creature, /a pack or band the reply shows acting together is ONE creature\.new with its count \(its leader among them\), a separate one only for a creature the reply sets apart as another kind or acting on its own/);
 });
 
-test('K8-1 original T16: "name = Alaric Red" learned with the carter as its subject is refused, not his name', async () => {
+test('K8-1 original T16: "name = Alaric Red" learned with the carter as its subject is his name, never the carter\'s', async () => {
     // the original learn alone (seq 2); see the patchnote for the whole answer under the test-mode ownership check
+    // .279 (User22 M8/M24, K1.2): the learner reported as the subject of one of Alaric's names is read as meant (the
+    // carter is not called that himself); until .278 the item was refused (identity_subject) and only his own words booked
     const { chat, r } = await replyCase(content, 32, { answer: only(32, [2]) });
-    assert.equal(rejected(r, 'identity_subject').length, 1);
-    assert.match(rejected(r, 'identity_subject')[0].d.reason, /is Alaric's name, not .*'s: what someone learns of him is about pc/);
+    assert.equal(rejected(r, 'identity_subject').length, 0);
     const s = valid(chat, content);
     assert.equal(facts(s, 'npc.npccarter_hazel', 'name').length, 0);
     // what he really learned (Alaric told him his name, the player's message) stays: knowledge of f.pc.name, no other

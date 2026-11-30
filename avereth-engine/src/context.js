@@ -310,6 +310,14 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
         const parts = [head, e.sheet.class, e.sheet.equipment?.weapon?.name || 'unarmed', m.mode, m.combat ? 'combat ready' : 'traveller'];
         if (!state.encounter) parts.push(`${state.scene.positions[id]?.band || 'distance unknown'}, ${state.scene.awareness[id] || 'awareness unknown'}`);
         fields[id] = ['mechanics'];
+        // .279 (User22 M50, K1.3): what of his name this companion knows, so that a companion who learned it is never
+        // shown as not knowing it (and one who never heard it is not given it by the party); the card says it for one with
+        // a card of their own
+        if (!focusNpcIds.includes(id)) {
+            const ident = pcIdentityFor(state, id);
+            parts.push(ident.level === 'name' ? `knows him as "${ident.label}"` : 'does NOT know his name');
+            fields[id].push('identity');
+        }
         // the person's own: an anchor, a turning point, the short history; one with a card of their own carries it there
         if (!state.encounter && !focusNpcIds.includes(id)) {
             const anchor = ['voice', 'manner', 'interest'].map((p) => truth(state, id, p)[0]?.o).find(Boolean);

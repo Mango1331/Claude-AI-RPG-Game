@@ -193,7 +193,8 @@ test('C-0 G-04: a companion away at the settlement knows only their own payment;
 
 test('C-0 G-05: someone who knows only his surname remembers him by it', () => {
     const counter = at(15);
-    const r = reportToEvents({ learn: [{ s: 'Alaric', p: 'name', how: 'witnessed', who: DORAN, o: 'Red' }] }, counter, content, { msg: 14, prose: archived[14]?.mes || '' });
+    // .279 (K1.1): from a source the reply shows (the clerk reads it out; a knower who stays silent is none)
+    const r = reportToEvents({ learn: [{ s: 'Alaric', p: 'name', how: 'told', from: CLERK, who: DORAN, o: 'Red' }] }, counter, content, { msg: 14, prose: `${archived[14]?.mes || ''}\n\n"Red, Alaric," the clerk reads out as he writes.` });
     for (const e of r.events) applyEvent(counter, e);
     const s = structuredClone(IN_DUNGEON);
     const id = Object.keys(counter.knowledge[DORAN]).find((k) => k === K.PC_SURNAME_FACT);

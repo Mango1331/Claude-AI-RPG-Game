@@ -10,7 +10,7 @@
 // never a destination: another place of the same town or realm is not reached because it lies there.
 import { lineage, sameSettlement, settlementOf, realmOf, approachingHere } from './domain.js';
 import { dungeonOf, trueDungeonOf, isRoom } from './dungeon.js';
-import { aheadEvents, gateCheck } from './living.js';
+import { aheadEvents, gateCheck, entryGroup } from './living.js';
 import { following } from '../party.js';
 import { sectionsOf, sectionId } from './sections.js';
 import { placeIdentity, samePlace } from './place_refs.js';
@@ -67,7 +67,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
             ? ` Its access (${gate.text || gate.names?.join(', ')}) is ${root}. Only a crossing reaches an interior section.` : ''));
         if (approachingHere(state) === go.to) lines.push('Continuation from the last stop: account only for the remaining walk.');
         if (!gate || go.section || go.to !== root || root === state.scene.at) continue;
-        const group = 1 + new Set([...following(state).map(m=>m.who), ...(go.with || [])]).size;
+        const group = entryGroup(state, { c: !!(outcome.auth?.c || outcome.c), extra: go.with || [] });
         const terms = gateCheck(state,content,root,{group});
         if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} cp.`);
         else if (!narrator && journeySection(state,go)) {

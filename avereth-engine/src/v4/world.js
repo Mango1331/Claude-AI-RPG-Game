@@ -55,7 +55,7 @@ import { freeObjectId, itemTraits, useOf, itemProfile, priceAudit, gearRetailPri
 import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
 import { combatTruth, stripFalseDeaths } from './combat_truth.js';
 import { anchorFor, speciesAnchor, templateFor, npcTemplate, rulesetOf } from '../content.js';
-import { entranceOf, sealRefusal, gateCheck, gateState, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf } from './living.js';
+import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId, entryLine, aheadEvents, clearDone, livingOf, floorAt, slotMet, resolved, nextSlot, thresholdSlot, slotForNew, resolvedSlotNamed, slotEntityEvents, establishEvents, syncEvents, insideOf } from './living.js';
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
@@ -3095,8 +3095,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     function gateRefusal(to) {
         const root = trueDungeonOf(s, to);
         if (!root || to === root || insideOf(s, root) || !livingOf(s, root)) return null;
-        const withIds = new Set([...following(s).map(m=>m.who), ...(auth.gos || []).flatMap(g=>g.along ? g.with || [] : [])]);
-        const g = gateCheck(s, content, root,{group:1+withIds.size});
+        const g = gateCheck(s, content, root, { group: entryGroup(s, { c: !!auth.c, extra: (auth.gos || []).flatMap(g=>g.along ? g.with || [] : []) }) });
         return g?.refuse || (g?.fee ? `${g.keeper} has not let him past the gate: the entry fee (${g.fee} cp) is not paid` : null);
     }
 

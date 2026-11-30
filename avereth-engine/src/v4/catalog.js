@@ -24,7 +24,7 @@ import { continueOptions, goalLines } from './intents.js';
 import { featuresAt, featureText } from './features.js';
 import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
 import { sectionExits } from './sections.js';
-import { catalogLines as livingLines } from './living.js';
+import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
 import { currentThreads } from '../threads.js';
 import { rulesetOf } from '../content.js';
 import { passivesOf, passiveSlots, passiveText } from '../passives.js';
@@ -250,6 +250,9 @@ const escortWork = (q) => (q.objectives || []).some((o) => (o.verb ? o.verb === 
  * interpreter sees it as JOURNEY READY; journey.continue is authorised by it.
  * @returns {{id: string, label: string, contact: string|null, why: string}|null}
  */
+// .277 (User21 R2-04): the escort's charge travelling along goes through a Dungeon gate with him (living.js entryGroup)
+useJourneyCompanion((s) => { const r = journeyReady(s, { c: true }); return r?.companion && s.quests[r.id]?.journey ? r.companion : null; });
+
 export function journeyReady(state, { c = false } = {}) {
     const sources = [
         // 4.3.0-c.6.6: a contract whose outcome is READY has reached its destination; its journey is over (live 07.10.2026:

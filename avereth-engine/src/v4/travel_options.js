@@ -13,7 +13,7 @@ import { routePlaces, journeyReady } from './catalog.js';
 import { reportedPlaces } from './known.js';
 import { following, membersOf } from '../party.js';
 import { sectionStep } from './sections.js';
-import { gateState, livingOf } from './living.js';
+import { gateState, livingOf, entryGroup } from './living.js';
 import { contractReady } from './guild.js';
 import { sceneHandle } from './scene_handles.js';
 
@@ -73,8 +73,7 @@ export function stealthOf(option) {
 
 /** The gate's known terms for the "Eintreten" card (UI-1 §3.5): fee due, waived, paid pass, Guild only, full. */
 function gateTerms(s, content, root) {
-    const party = following(s).length;
-    const g = gateState(s, content, root, { group: 1 + party });
+    const g = gateState(s, content, root, { group: entryGroup(s) });
     if (!g) return { sub: 'Zugang prüft die Engine', disabled: null };
     if (g.refuse) return { sub: g.full ? 'voll' : 'nur für Gildenmitglieder', disabled: g.full ? `${placeName(s, root)} ist voll` : 'nur für registrierte Gildenmitglieder' };
     if (g.pass) return { sub: 'Pass bezahlt', disabled: null };

@@ -14,7 +14,7 @@ import { formatCoin } from './economy.js';
 import { bandIndex, itemLabel } from './util.js';
 import { damagePreview, combatTargets, targetLabel } from './combat.js';
 import { sceneHandle, tacticalHere, sideOf } from './v4/scene_handles.js';
-import { livingOf, gateCard, floorAt } from './v4/living.js';
+import { livingOf, gateCard, floorAt, entryGroup } from './v4/living.js';
 import { masteryChange } from './proficiency_display.js';
 import { skillOf } from './content.js';
 import { promotion } from './v4/guild.js';
@@ -301,7 +301,7 @@ export function worldPanel(state, content, reply = {}) {
     if (reply.opened && reply.state) lines.push(...openedLines(reply.state, content, reply.opened));
     // Patch 8.1 (§4): the reply that brings him to a Living Dungeon's gate shows its System card (once, on arrival)
     const at = reply.state && reply.events?.findLast((e) => e.t === 'scene.moved')?.d.at;
-    if (at && at === reply.state.scene.at && livingOf(reply.state, at)) lines.push(...gateCard(reply.state, content, at).map(sys));
+    if (at && at === reply.state.scene.at && livingOf(reply.state, at)) lines.push(...gateCard(reply.state, content, at, { group: entryGroup(reply.state) }).map(sys));
     if (at && at === reply.state.scene.at) {
         const root = trueDungeonOf(reply.state, at), dungeon = livingOf(reply.state, root);
         const floor = floorAt(reply.state, at), priorRoot = trueDungeonOf(state, state.scene.at);

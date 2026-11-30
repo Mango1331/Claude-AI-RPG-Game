@@ -1,4 +1,5 @@
 import { recordWork, vestQuest } from '../party_rewards.js';
+import { following } from '../party.js';
 // Patch 8 (Living Dungeons, docs/PATCH8_LIVING_DUNGEONS.md): what makes a true Dungeon (src/v4/dungeon.js, its
 // classification) a place to delve again and again. The engine owns each level's essential contents and progress; the
 // narrator shapes the rooms, the mood and the meeting. No map is generated and no room count is fixed.
@@ -437,6 +438,31 @@ function leaderEvents(s, x) {
 }
 
 // ------------------------------------------------------------------------------------------------ gate and capacity
+/**
+ * .277 (User21 R2-04): who goes through a gate with him now, besides himself: his following companions here, a journey's
+ * companion travelling along (an escort's charge, C path) and whom a step names as going with him (extra), present and
+ * alive. Not counted: members waiting, dead or elsewhere; one already inside holds a place in occupancy() instead.
+ * One count for the gate card, the look at the gate, its fee offer, the travel options, the entry check and the arrival.
+ */
+// The journey companion (an escort's charge) comes from catalog.js journeyReady; catalog.js imports this module and sets
+// the finder when it loads, so no import cycle reaches the schema modules at load time.
+let journeyCompanion = () => null;
+export function useJourneyCompanion(fn) { journeyCompanion = fn; }
+export function entryCompany(s, { c = null, extra = [] } = {}) {
+    const cPath = c ?? (s.last?.outcome?.c === true || s.last?.outcome?.auth?.c === true);
+    const here = (id) => id && id !== 'pc' && s.scene.present.includes(id) && s.entities[id] && s.entities[id].status !== 'dead'
+        && !['wait', 'left'].includes(s.party?.members?.[id]?.mode);
+    const ids = new Set(following(s).map((m) => m.who));
+    for (const id of extra) if (here(id)) ids.add(id);
+    if (cPath) {
+        const charge = journeyCompanion(s);
+        if (here(charge)) ids.add(charge);
+    }
+    return [...ids];
+}
+/** .277: the size of that group, Alaric included. */
+export const entryGroup = (s, opts = {}) => 1 + entryCompany(s, opts).length;
+
 /** How many are inside now: the companies, and Alaric with whoever travels with him when he is inside. */
 export function occupancy(s, x) {
     const parties = Object.keys(x.inside || {}).reduce((n, id) => n + ((x.parties || []).find((p) => p.id === id)?.size || 0), 0);
@@ -512,7 +538,7 @@ export function gateOfferEvents(s, content, root, fee = null) {
     if (!x) return [];
     const id = gateOfferId(root);
     const open = s.offers?.[id]?.status === 'open';
-    const due = fee ?? (insideOf(s, root) ? null : gateCheck(s, content, root)?.fee ?? null);
+    const due = fee ?? (insideOf(s, root) ? null : gateCheck(s, content, root, { group: entryGroup(s) })?.fee ?? null);
     if (due && !open) return [
         { t: 'offer.created', d: { offer: { id, seller: 'gate', at: root, status: 'open', canon: true, gate: root, turn: s.turn, lines: [{ id: 'l1', what: `Entry to ${x.name}`, kind: 'service', service: 'dungeon_entry', qty: 1, price_cp: due }] } } },
         { t: 'decision.opened', d: { decision: { id: `dec.gate.${root.replace(/^loc\./, '')}`, kind: 'payment', what: `the entry fee of ${x.name}`, offer: id, at: root, turn: s.turn, price_cp: due } } },
@@ -935,7 +961,7 @@ export function hudRows(s) {
  * hidden one), who may enter, the fee (due, waived, paid). "ENTER DUNGEON?" is information: entering is his GO.
  * Shown on arrival at the gate, on looking at it, and when entry or its fee is pending or refused, never every message.
  */
-export function gateCard(s, content, root, { group = 1 } = {}) {
+export function gateCard(s, content, root, { group = entryGroup(s) } = {}) {
     const x = livingOf(s, root);
     if (!x) return [];
     const p = s.places[root];
@@ -948,7 +974,7 @@ export function gateCard(s, content, root, { group = 1 } = {}) {
     const fee = !(x.gate.fee_cp > 0) ? 'none' : g.pass ? `${x.gate.fee_cp} cp, paid (valid until he comes out)` : g.waived ? `Waived — authorized contract ("${g.waived.title}")` : `${x.gate.fee_cp} cp (the gate's own offer; paid only when he agrees)`;
     return [
         `SYSTEM — DUNGEON GATE · ${x.name}`,
-        `Status: ${g.full ? 'FULL' : g.refuse ? 'CLOSED to him' : 'OPEN'} · Inside: ${g.occupancy.total}/${x.capacity} · His party: ${group} · Cycle ${x.cycle}: ${renewText(s, x)}`,
+        `Status: ${g.full ? 'FULL' : g.refuse ? 'CLOSED to him' : 'OPEN'} · Inside: ${g.occupancy.total}/${x.capacity} · His party: ${group}${group > 1 ? ` (Alaric + ${group - 1})` : ''} · Cycle ${x.cycle}: ${renewText(s, x)}`,
         `Known levels: ${ranks.join(' · ') || 'none on record'}`,
         `Access: ${x.gate.requires === 'guild' ? 'registered Guild members' : 'anyone'} · Fee: ${fee}`,
         g.refuse ? `ENTRY REFUSED — ${g.refuse}` : 'ENTER DUNGEON? — he goes in when he says so (this card books nothing)',
@@ -969,7 +995,7 @@ export function contextLines(s, content = null) {
     const mine = floorAt(s, s.scene.at);
     const L = [];
     if (mine === 0) {
-        const g = gateState(s, content, root);
+        const g = gateState(s, content, root, { group: entryGroup(s) });
         // Patch 8.1: the fee is the gate's own, fixed by the engine (one offer); nobody asks another or a second time
         const fee = !x.gate.fee_cp ? '' : g.pass ? 'his entry fee is paid; ' : g.waived ? `no fee for him: his Guild contract "${g.waived.title}" is work the gate lets in; ` : `entry fee ${x.gate.fee_cp} cp, the engine's one fixed price (only when he agrees; nobody asks it twice or sells entry); `;
         L.push(`GATE — ${titled(x.gate.text)}${x.gate.keeper ? `, kept by ${x.gate.keeper}` : ''}: ${x.gate.requires === 'guild' ? 'registered Guild members only; ' : ''}${fee}at most ${x.capacity} inside at once, ${g.occupancy.parties} inside now.`);

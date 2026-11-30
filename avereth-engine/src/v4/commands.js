@@ -54,7 +54,7 @@ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSoug
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
-import { livingOf, establishEvents, gateCheck, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
+import { livingOf, establishEvents, gateCheck, entryGroup, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
     promotion, takenByOthers, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals,
@@ -543,7 +543,7 @@ function livingGo(s, content, c, ctx, emit, { known, nav, envx, section = null }
     const passing = !insideOf(s, dest) && (crossing || (known ? c.to !== dest : s.scene.at === dest));
     if (passing) {
         // he and whoever travels with him (an escort's charge) take places
-        const group = 1 + new Set([...following(s).map(m=>m.who), ...(companionOf(s, envx).with || [])]).size;
+        const group = entryGroup(s, { c: !!envx?.c });
         const g = gateCheck(s, content, dest, { group });
         // Patch 8.1 (§4): the gate's System card whenever it turns him back or waits for its fee
         if (g?.refuse || g?.fee) ctx.engineLines.push(...gateCard(s, content, dest, { group }));
@@ -749,8 +749,7 @@ const HANDLERS = {
             && trueDungeonOf(s, s.scene.at) !== roomRoot && entersThisDungeon(c.quote, placeName(s, roomRoot))) {
             // An explicit crossing from outside uses the same gate and first section as entry from the gate.
             for (const event of establishEvents(s, content, roomRoot)) emit(event);
-            const party = new Set([...following(s).map(m=>m.who), ...(companionOf(s,envx).with || [])]);
-            const terms = gateCheck(s,content,roomRoot,{group:1+party.size});
+            const terms = gateCheck(s,content,roomRoot,{group:entryGroup(s,{c:!!envx?.c})});
             // He can still travel to a closed or unpaid gate. Its own offer is
             // established there, once arrival is confirmed, never out on the road.
             if (terms) c = {...c,gateFirst:true};
@@ -944,7 +943,7 @@ const HANDLERS = {
     activity(s, content, c, ctx, emit, envx) {
         if (s.encounter) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT — not while the fight runs.' };
         // Patch 8.1 (§4): looking over a Living Dungeon's gate shows its System card (the act itself goes on as ever)
-        if (envx?.c && livingOf(s, s.scene.at) && namesGate(s, s.scene.at, `${c.what || ''} ${c.quote || ''}`)) ctx.engineLines.push(...gateCard(s, content, s.scene.at));
+        if (envx?.c && livingOf(s, s.scene.at) && namesGate(s, s.scene.at, `${c.what || ''} ${c.quote || ''}`)) ctx.engineLines.push(...gateCard(s, content, s.scene.at, { group: entryGroup(s, { c: !!envx?.c }) }));
         // Prototype C (4.3.0-c.6.6.4): looting the foes of a fight he won is no search: the engine credited their loot at
         // the fight's end (src/v4/loot.js); no check, no time, nothing more on them (live 15.10.2026: a failed SEARCH)
         const credited = envx?.c && c.kind === 'search' ? lootedHere(s) : [];

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 134 Einträge (26 umgesetzt, 42 teilweise, 64 nicht umgesetzt, 2 ungeklärt) · 56 Entscheidungen.
+**Stand 2026-11-30:** 138 Einträge (24 umgesetzt, 44 teilweise, 68 nicht umgesetzt, 2 ungeklärt) · 68 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -14,20 +14,26 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 
 | ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
 |---|---|---|---|---|
-| [WELT-04](ideenregister/REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren | nicht umgesetzt | zurückgestellt · Roadmap | wenige Uhren je Region mit kleinen engine-eigenen Folgen; nach belastbarer E2/E3-/PULSE-Evidenz |
-| [WELT-05](ideenregister/REGISTER.md#welt-05) | Gerüchte und Wissensweitergabe außerhalb der Szene | teilweise | vorgeschlagen · Reviewer (Claude/GPT 28.10.) | Verbreitung über Zeit, Ort, kontaktreiche Berufe; Geheimnisse nie; Weitergabe zwischen NPCs über Ort/Beruf/Beziehung mit Verzögerung; bei nachgewiesenem Bedarf |
-| [WELT-06](ideenregister/REGISTER.md#welt-06) | Story Sifting: einzelner Anschlusshinweis aus echten Events | nicht umgesetzt | vorgeschlagen · Reviewer (Claude/GPT 28.10.) | Muster wie Rettung → Wiedersehen, Frist fällig; höchstens ein Hinweis je Zug, nie gebucht; höchstens ein Hinweis je Zug aus gebuchten Events |
+| [WELT-02](ideenregister/REGISTER.md#welt-02) | ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt | teilweise | beschlossen · Nutzer (Forschung B, 30.11.2026) | U1: harmlose offene Reisefenster ohne Zwangshalt. U2: gewöhnliches Überlandfenster hin und zurück auch bei kombinierten Dungeonreisen; nur tatsächlicher Halt stoppt.; Beschlossene Zielregel, Umsetzung gesondert zu beauftragen. |
+| [WELT-03](ideenregister/REGISTER.md#welt-03) | Gefahr bei Rast und Warten außerhalb sicherer Unterkunft | teilweise | beschlossen · Nutzer (Forschung B, 30.11.2026) | U7: offene Stadtorte richtig klassifizieren; kein sicherer Innenraum am öffentlichen Stadtrand, Tor oder Markt.; Umsetzung gesondert zu beauftragen. |
+| [WELT-04](ideenregister/REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren | nicht umgesetzt | zurückgestellt · Nutzer (Forschung B, 30.11.2026) | wenige Uhren je Region mit kleinen engine-eigenen Folgen; Nach kleineren Weltentwicklungsmaßnahmen und natürlichem Bedarfsbeleg erneut entscheiden. |
+| [WELT-05](ideenregister/REGISTER.md#welt-05) | Gerüchte und Wissensweitergabe außerhalb der Szene | teilweise | beschlossen · Nutzer (Forschung B, 30.11.2026) | Kontaktgebundene optionale Gerüchte aus belegten öffentlichen lokalen Vorgängen mit plausibler Quelle und Zeit; echte Weitergabe erst bei erzähltem Vorgang buchen.; Spätere Weltentwicklungs-Etappe, vor WELT-22. |
+| [WELT-06](ideenregister/REGISTER.md#welt-06) | Story Sifting: einzelner Anschlusshinweis aus echten Events | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Bei offenem Fenster höchstens einen passenden Hinweis aus tatsächlichem Zustand; räumlich und zeitlich plausible aktuelle Angelegenheit, vorhandenes Wissen und Parteien prüfen; sonst neue Ereignisse.; Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen. |
 | [WELT-07](ideenregister/REGISTER.md#welt-07) | Erkundungs- und Fundvielfalt außerhalb von Kämpfen | teilweise | gewünscht · Nutzer (Spielerfeedback) | L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial; Forschung G |
 | [WELT-08](ideenregister/REGISTER.md#welt-08) | Monster-Sapienz, Lageanlässe, Populationen, sapiente Anführer, Monsterkulturen | teilweise | vorgeschlagen · Reviewer (Monsteranalyse 28.10.) | Kreaturen im Kampf stets sapient:false; Paket C (C1–C4); Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E; Forschung E/G |
 | [WELT-10](ideenregister/REGISTER.md#welt-10) | Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
-| [WELT-11](ideenregister/REGISTER.md#welt-11) | Vorsichtsmaßnahmen (Wache, verstecktes Lager) senken das Rastrisiko | nicht umgesetzt | vorgeschlagen · Reviewer (Recherche 28.10.) | – |
-| [WELT-12](ideenregister/REGISTER.md#welt-12) | PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen | nicht umgesetzt | zur Entscheidung · Nutzer | zwei offene Nutzerentscheidungen (bekannte Personen bevorzugen, Gesprächsschutz weich/hart); A1–A3 als Plan; natürliche Beobachtung; Forschung B |
+| [WELT-11](ideenregister/REGISTER.md#welt-11) | Vorsicht beim Rasten: Wache und geschütztes Lager | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Mechanisch wirksame frühere Wahrnehmung/Vorbereitung durch tatsächliche Wache, keine Garantie; plausibler Wetterschutz des gewählten Lagers.; Umsetzung gesondert zu beauftragen. |
+| [WELT-12](ideenregister/REGISTER.md#welt-12) | PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Optionale plausible Wiederkehr bekannter NPCs mit echter Ortsbindung und gemeinsamer Erinnerung; laufende Gespräche weich schützen, begründete Gefahr bleibt möglich.; Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen. |
 | [WELT-13](ideenregister/REGISTER.md#welt-13) | Städte-Grundgerüst / Stadtgenerator; Offline-Prüfung des Ortsgraphen | teilweise | gewünscht · Nutzer | Generator für Mauer/Distrikte, Ortsgraph-Prüfung; größenabhängige Viertel als späteres Paket |
 | [WELT-14](ideenregister/REGISTER.md#welt-14) | Obhut von Bodenobjekten als Zustand (Diebstahl, Fundsachen, Lager) | nicht umgesetzt | vorgeschlagen · Reviewer (Gegenreview .275 §9) | – |
-| [WELT-15](ideenregister/REGISTER.md#welt-15) | PULSE Paket D: Auswertung und Feinjustierung | teilweise | zurückgestellt · Kanon | Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“, PULSE-Fenster auf dem kombinierten Rückweg (F1 b); weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit); natürliche Daten (User21); Forschung B; natürliche Daten User21; Forschung B |
+| [WELT-15](ideenregister/REGISTER.md#welt-15) | PULSE Paket D: Auswertung und Feinjustierung | teilweise | zurückgestellt · Nutzer (Forschung B, 30.11.2026) | Weitere natürliche Auswertung; Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“ weiterhin nicht beschlossen. U2 ersetzt F1-a als künftige Zielregel, siehe WELT-02. Diagnose zu Arten, Weltbelegen, Anknüpfung und tatsächlichen Folgen als Auswertung in Forschung B.; Weitere natürliche Daten; keine weitere Chancenänderung ohne Entscheidung. |
 | [WELT-16](ideenregister/REGISTER.md#welt-16) | Fremde Abenteurergruppen und wiederkehrende Abenteurer | teilweise | vorgeschlagen · Katalog (141er) | wiederkehrende Abenteurer außerhalb von Dungeons |
 | [WELT-17](ideenregister/REGISTER.md#welt-17) | Routenbewertung / Gefahrenkarte (sicherer, normaler, gefährlicher Weg) | nicht umgesetzt | vorgeschlagen · Nutzer (PULSE-Designidee User19) | braucht kanonische Geografie, Verkehr und Wachen |
 | [WELT-18](ideenregister/REGISTER.md#welt-18) | Wetter und Ressourcen als PULSE-Modifikatoren | nicht umgesetzt | zurückgestellt · Reviewer (Claude 15.11.) | – |
+| [WELT-19](ideenregister/REGISTER.md#welt-19) | PULSE-Fenster an passende Weltbelege binden (Vorschattung) | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Bei passendem Fenster auf vorhandene Population/Slot, echte frühere Ereignisse, harmlose Lebewesen oder konkrete Entdeckungsmöglichkeiten verweisen.; Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen. |
+| [WELT-20](ideenregister/REGISTER.md#welt-20) | PULSE-Vielfalt innerhalb der Arten und weiches Motivgedächtnis | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Mehr Spielarten und ortsgebundene Motive je bestehender Art; die letzten zwei tatsächlichen Vorfälle bei passenden offenen Fenstern als kurze abgeleitete Erinnerung. Diagnosefelder zur Auswertung.; Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen. |
+| [WELT-21](ideenregister/REGISTER.md#welt-21) | Markttage, Feste und Händlerzüge als begrenzter Siedlungskalender | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Wenige konsistent abgeleitete besondere lokale Tage aus Seed, Siedlung und Spieltag.; Später mit Forschung G/Stadtgrundgerüst; nicht erster PULSE-Patch. |
+| [WELT-22](ideenregister/REGISTER.md#welt-22) | Abgeleitete Entwicklungsstände offener Angelegenheiten | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Nach Gerüchten schrittweise situationsgebundene Entwicklungsanlässe aus vorhandenem Thread und verstrichener Spielzeit ableiten.; Nach WELT-05 und natürlichem Bedarfsbeleg. |
 
 ### NPC – NPC-Gedächtnis und Beziehungen
 
@@ -189,7 +195,7 @@ Unpriorisierte Erweiterungsideen, kein Implementierungsauftrag; Text unveränder
 
 Vollständig umgesetzte historische Ideen (Einzelheiten im Register):
 
-- **WELT:** [WELT-01](ideenregister/REGISTER.md#welt-01) PULSE: ein deterministisches Ereignisfenster je geeignetem Zug · [WELT-02](ideenregister/REGISTER.md#welt-02) ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt · [WELT-03](ideenregister/REGISTER.md#welt-03) Gefahr bei Rast und Warten außerhalb sicherer Unterkunft · [WELT-09](ideenregister/REGISTER.md#welt-09) Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch)
+- **WELT:** [WELT-01](ideenregister/REGISTER.md#welt-01) PULSE: ein deterministisches Ereignisfenster je geeignetem Zug · [WELT-09](ideenregister/REGISTER.md#welt-09) Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch)
 - **NPC:** [NPC-02](ideenregister/REGISTER.md#npc-02) Stabile NPC-Identität, Wiederbegegnung und Rollenwissen · [NPC-03](ideenregister/REGISTER.md#npc-03) Absprachen und Persönlichkeitsanker (E2-B/E3)
 - **PARTY:** [PARTY-01](ideenregister/REGISTER.md#party-01) Dauerhafte Party, gemeinsamer Kampf, Teilung
 - **KAMPF:** [KAMPF-01](ideenregister/REGISTER.md#kampf-01) Haupt- und Nebenaktion je Zug inkl. Charge-Extraband und NPC-Taktik
@@ -265,6 +271,18 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-54](ideenregister/REGISTER.md#ent-54) | Spielstände nur innerhalb eines Builds bis zur Beta | festgelegt | Nutzer (30.11.) | gilt |
 | [ENT-55](ideenregister/REGISTER.md#ent-55) | Keine eigene Smartphone-/Touch-Optimierung | festgelegt | Nutzer (F11) | gilt |
 | [ENT-56](ideenregister/REGISTER.md#ent-56) | Uhr als Drehbuch; LLM-Bewerter als Abnahmekriterium; Tagespläne als Engine-Zustand | verworfen | Reviewer (Recherche 28.10., GPT .251) | gilt |
+| [ENT-57](ideenregister/REGISTER.md#ent-57) | Reisefenster: Halt nur bei Gefahr und tatsächlichem Hindernis | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-58](ideenregister/REGISTER.md#ent-58) | PULSE auf dem Überlandweg zum Dungeon und zurück | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-59](ideenregister/REGISTER.md#ent-59) | Dungeon-PULSE-Chance unverändert | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-60](ideenregister/REGISTER.md#ent-60) | Plausible Wiederbegegnung bekannter NPCs | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-61](ideenregister/REGISTER.md#ent-61) | Weicher Schutz laufender Gespräche | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-62](ideenregister/REGISTER.md#ent-62) | Wache und geschütztes Lager beeinflussen Gefahrenfolgen | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-63](ideenregister/REGISTER.md#ent-63) | Offene Stadtorte korrekt klassifizieren | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-64](ideenregister/REGISTER.md#ent-64) | Begrenzter Siedlungskalender, später | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-65](ideenregister/REGISTER.md#ent-65) | Gerüchte zuerst, Weltentwicklung schrittweise | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-66](ideenregister/REGISTER.md#ent-66) | Echte Fraktions- und NPC-Uhren zurückgestellt | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-67](ideenregister/REGISTER.md#ent-67) | Forschung B in das zentrale Register übernehmen | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-68](ideenregister/REGISTER.md#ent-68) | Weltverankerung passend und freiwillig | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

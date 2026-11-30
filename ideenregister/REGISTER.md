@@ -43,70 +43,77 @@
 
 ### WELT-02 · ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt
 
-- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (04.11.: kein eigener Reisewurf (ENT-14)) · **Forschung:** –
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U1-B/U2-B; .181/F1-a bleiben Produktstand bis Umsetzung) · **Forschung:** B
 - **Besitzstand:** Reiserahmen des einen PULSE-Fensters; Reisehalt .181
+- **Offener Rest:** U1: harmlose offene Reisefenster ohne Zwangshalt. U2: gewöhnliches Überlandfenster hin und zurück auch bei kombinierten Dungeonreisen; nur tatsächlicher Halt stoppt.
+- **Bedingung:** Beschlossene Zielregel, Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Ein Fenster je geeignetem Zug; D9, tatsächliche Ankunft, Gate und Slotidentität erhalten; kein vorzeitiger Encounterverbrauch, keine spätere Buchung nach Halt.
 - **Quellenhinweise aus Bericht D:** W6, K12
 - **Aliase:** `REG:WELT-02`
 - **Historische Kennungen:** `33.W6`, `K20.K12`, `S141.4.2.hash`
-- **Siehe:** [ENT-14](#ent-14)
-- **Belege:** [Bericht D §3 (WELT-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+- **Siehe:** [ENT-14](#ent-14), [ENT-57](#ent-57), [ENT-58](#ent-58)
+- **Belege:** [Bericht D §3 (WELT-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-03"></a>
 
 ### WELT-03 · Gefahr bei Rast und Warten außerhalb sicherer Unterkunft
 
-- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerfeedback .26 (6a), Paket C) · **Forschung:** –
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (Paket C bleibt Besitzstand; U7-B korrigiert Ortsklassifikation) · **Forschung:** B
 - **Besitzstand:** Paket C .164, Dungeon .167
+- **Offener Rest:** U7: offene Stadtorte richtig klassifizieren; kein sicherer Innenraum am öffentlichen Stadtrand, Tor oder Markt.
+- **Bedingung:** Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.
 - **Spielerwunsch:** User02/04/08 (Rastgefahr)
 - **Quellenhinweise aus Bericht D:** W7, 6a, U02/U04/U08
 - **Aliase:** `REG:WELT-03`
 - **Historische Kennungen:** `33.W7`, `S141.6a.rast`
-- **Siehe:** [WELT-11](#welt-11)
-- **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+- **Siehe:** [WELT-11](#welt-11), [ENT-63](#ent-63), [WELT-13](#welt-13)
+- **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-04"></a>
 
 ### WELT-04 · Begrenzte NPC- und Fraktionsuhren
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (Roadmap 21.11.: erst nach belastbarer E2/E3-/PULSE-Evidenz) · **Forschung:** B/C
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Forschung B, 30.11.2026) (U10-A: echte Uhren erst bei belegtem Bedarf; abgeleitete Entwicklung separat WELT-22) · **Forschung:** B/C
 - **Offener Rest:** wenige Uhren je Region mit kleinen engine-eigenen Folgen
-- **Bedingung:** nach belastbarer E2/E3-/PULSE-Evidenz
+- **Bedingung:** Nach kleineren Weltentwicklungsmaßnahmen und natürlichem Bedarfsbeleg erneut entscheiden.
 - **Leitplanke:** Uhr bildet Absicht ab, kein Drehbuch; nur kleine engine-eigene Folgen, nie XP/Geld/Kampf; Uhr bildet Absicht ab, kein Drehbuch; nie XP/Geld/Kampf
 - **Abweichende Einstufung der Quellberichte:** HIS stufte „offen“ ein; INV und REG „zurückgestellt“. Entschieden nach Roadmap 21.11. (ausdrückliche Vertagung): zurückgestellt.
 - **Quellenhinweise aus Bericht D:** W8, AIR §4.2
 - **Aliase:** `INV:H-B03`, `REG:WELT-04`, `HIS:IK-B03`
 - **Historische Kennungen:** `33.W8`, `141.NPC.09`, `04.mem.uhren`
-- **Siehe:** [NPC-06](#npc-06), [ENT-56](#ent-56)
-- **Belege:** [Recherche §4.2](../recherche/AI_RPG_RECHERCHE_20261028.md#42-npc--und-fraktionsuhren) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [NPC-06](#npc-06), [ENT-56](#ent-56), [WELT-22](#welt-22), [ENT-66](#ent-66)
+- **Belege:** [Recherche §4.2](../recherche/AI_RPG_RECHERCHE_20261028.md#42-npc--und-fraktionsuhren) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U10](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u10) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-05"></a>
 
 ### WELT-05 · Gerüchte und Wissensweitergabe außerhalb der Szene
 
-- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Reviewer (Claude/GPT 28.10.) (nur „bei nachgewiesenem Bedarf“) · **Forschung:** B
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U9-B: Gerüchte zuerst, ohne auf Passivitätsbeleg warten zu müssen; kein Implementierungsauftrag) · **Forschung:** B
 - **Besitzstand:** Quellenwissen told/rumor/inferred mit Haltung „suspects“ innerhalb der Szene; Gerücht als Quelle („suspects“), Orte „by rumour“, Dungeon-Hörensagen
-- **Offener Rest:** Verbreitung über Zeit, Ort, kontaktreiche Berufe; Geheimnisse nie; Weitergabe zwischen NPCs über Ort/Beruf/Beziehung mit Verzögerung
-- **Bedingung:** bei nachgewiesenem Bedarf
-- **Leitplanke:** keine Engine-Verfälschungen, kein globaler Ruf, Geheimnisse nie
+- **Offener Rest:** Kontaktgebundene optionale Gerüchte aus belegten öffentlichen lokalen Vorgängen mit plausibler Quelle und Zeit; echte Weitergabe erst bei erzähltem Vorgang buchen.
+- **Bedingung:** Spätere Weltentwicklungs-Etappe, vor WELT-22.
+- **Leitplanke:** Kein Privat-/Geheimwissen, keine engine-erfundene Verfälschung, kein globaler Ruf oder Ausbreitungssimulation. Hörensagen bleibt Hörensagen.
 - **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/delta.js:581–610`
 - **Quellenhinweise aus Bericht D:** W9, AIR §4.3
 - **Aliase:** `INV:H-B04`, `REG:WELT-05`, `HIS:IK-B04`
 - **Historische Kennungen:** `33.W9`, `141.NPC.08`, `04.mem.geruechte`
-- **Siehe:** [ENT-20](#ent-20)
-- **Belege:** [Recherche §4.3](../recherche/AI_RPG_RECHERCHE_20261028.md#43-wissensverbreitung-außerhalb-der-szene) · [Codebeleg C14](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-20](#ent-20), [ENT-65](#ent-65), [WELT-22](#welt-22)
+- **Belege:** [Recherche §4.3](../recherche/AI_RPG_RECHERCHE_20261028.md#43-wissensverbreitung-außerhalb-der-szene) · [Codebeleg C14](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U9](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u9) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-06"></a>
 
 ### WELT-06 · Story Sifting: einzelner Anschlusshinweis aus echten Events
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude/GPT 28.10.) (nur „bei nachgewiesenem Bedarf“) · **Forschung:** B
-- **Offener Rest:** Muster wie Rettung → Wiedersehen, Frist fällig; höchstens ein Hinweis je Zug, nie gebucht; höchstens ein Hinweis je Zug aus gebuchten Events
-- **Leitplanke:** nie gebucht, keine Quest, keine neue Wahrheit
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U12-B: optionale Anknüpfungen, sofern passend) · **Forschung:** B
+- **Offener Rest:** Bei offenem Fenster höchstens einen passenden Hinweis aus tatsächlichem Zustand; räumlich und zeitlich plausible aktuelle Angelegenheit, vorhandenes Wissen und Parteien prüfen; sonst neue Ereignisse.
+- **Bedingung:** Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Nie gebuchte neue Wahrheit, keine Pflichtquest, keine erzwungene Wiederholung. Prototyp-Reichsnähe und Lebensdauer lokaler Threads nicht ungeprüft übernehmen.
 - **Quellenhinweise aus Bericht D:** W10, AIR §4.5, FB203 §8
 - **Aliase:** `INV:H-B05`, `REG:WELT-06`, `HIS:IK-B05`
 - **Historische Kennungen:** `33.W10`, `04.mem.sifting`
-- **Siehe:** [ENT-20](#ent-20)
-- **Belege:** [Recherche §4.5](../recherche/AI_RPG_RECHERCHE_20261028.md#45-story-sifting-nur-als-erzählhinweis) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-20](#ent-20), [ENT-68](#ent-68), [WELT-19](#welt-19), [WELT-20](#welt-20)
+- **Belege:** [Recherche §4.5](../recherche/AI_RPG_RECHERCHE_20261028.md#45-story-sifting-nur-als-erzählhinweis) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-07"></a>
 
@@ -165,24 +172,32 @@
 
 <a name="welt-11"></a>
 
-### WELT-11 · Vorsichtsmaßnahmen (Wache, verstecktes Lager) senken das Rastrisiko
+### WELT-11 · Vorsicht beim Rasten: Wache und geschütztes Lager
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Recherche 28.10.) (Paket C kennt nur „Dach“) · **Forschung:** B
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U6-B: Gefahrenfolgen ändern, nicht Häufigkeit) · **Forschung:** B
+- **Offener Rest:** Mechanisch wirksame frühere Wahrnehmung/Vorbereitung durch tatsächliche Wache, keine Garantie; plausibler Wetterschutz des gewählten Lagers.
+- **Beobachtung:** watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens.
+- **Bedingung:** Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Keine Senkung der PULSE-Chance, kein zweiter PULSE-Wurf, keine pauschale Sicherheit vor Monstern, kein Dauerstealth oder komplexes Lagersystem.
 - **Quellenhinweise aus Bericht D:** AIR Z. 64
 - **Aliase:** `REG:WELT-11`
-- **Belege:** [Recherche 28.10. §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Bericht D §3 (WELT-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+- **Siehe:** [WELT-03](#welt-03), [ENT-39](#ent-39), [ENT-62](#ent-62)
+- **Belege:** [Recherche 28.10. §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Bericht D §3 (WELT-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-12"></a>
 
 ### WELT-12 · PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (zwei Nutzerentscheidungen (Tiefenanalyse 15.11. §10)) · **Forschung:** B
-- **Offener Rest:** zwei offene Nutzerentscheidungen (bekannte Personen bevorzugen, Gesprächsschutz weich/hart); A1–A3 als Plan
-- **Bedingung:** natürliche Beobachtung; Forschung B
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U4-B und U5-B; U12-B zur passenden Weltverankerung) · **Forschung:** B
+- **Offener Rest:** Optionale plausible Wiederkehr bekannter NPCs mit echter Ortsbindung und gemeinsamer Erinnerung; laufende Gespräche weich schützen, begründete Gefahr bleibt möglich.
+- **Beobachtung:** Plan A (Rückkehrschutz) bereits umgesetzt: world.js 293–316, 649, 4042; Präferenz und Gesprächsschutz noch nicht.
+- **Bedingung:** Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Keine feste Quote, kein Teleport, keine automatische Anwesenheit, kein neuer Gesprächszustand; Motivvarianten separat WELT-20.
 - **Quellenhinweise aus Bericht D:** PUL §10.1/10.2, NPC-B1-Plan
 - **Aliase:** `INV:H-B08`, `REG:WELT-12`, `HIS:IK-B02`
 - **Historische Kennungen:** `RPULSENPC.B`, `RPULSENPC.C`, `FPPULSEA.A`
-- **Belege:** [Tiefenanalyse 15.11.](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [PULSE/NPC-Analyse §9/§10](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Fachplan PULSE-NPC A](../patch_plans_10b/FACHPLAN_PULSE_NPC_A_BEGEGNUNGSBUCHUNG_2026-11-15.md) · [Bericht D §3 (WELT-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [WELT-16](#welt-16), [WELT-20](#welt-20), [ENT-60](#ent-60), [ENT-61](#ent-61), [ENT-68](#ent-68)
+- **Belege:** [Tiefenanalyse 15.11.](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [PULSE/NPC-Analyse §9/§10](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Fachplan PULSE-NPC A](../patch_plans_10b/FACHPLAN_PULSE_NPC_A_BEGEGNUNGSBUCHUNG_2026-11-15.md) · [Bericht D §3 (WELT-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U4](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4) · [Nutzerentscheidung und GPT-Präzisierung U5](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u5) · [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-13"></a>
 
@@ -196,7 +211,8 @@
 - **Quellenhinweise aus Bericht D:** DOR, CRAFT #4
 - **Aliase:** `INV:H-B09`, `REG:WELT-13`, `HIS:IK-B10`
 - **Historische Kennungen:** `RDISK.stadt`, `RUSER16.B`
-- **Belege:** [Diskussion 29.11.](../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [User16](../recherche/AVERETH_USER16_ORTS_UND_SZENENARCHITEKTUR_ENTSCHEIDUNGSVORLAGE.md) · [Bericht D §3 (WELT-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [WELT-21](#welt-21), [ENT-64](#ent-64)
+- **Belege:** [Diskussion 29.11.](../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [User16](../recherche/AVERETH_USER16_ORTS_UND_SZENENARCHITEKTUR_ENTSCHEIDUNGSVORLAGE.md) · [Bericht D §3 (WELT-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U8](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u8)
 
 <a name="welt-14"></a>
 
@@ -211,15 +227,15 @@
 
 ### WELT-15 · PULSE Paket D: Auswertung und Feinjustierung
 
-- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Kanon (Kanon §8 [GEPLANT]; nach natürlichen Läufen) · **Forschung:** B
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Nutzer (Forschung B, 30.11.2026) (U3-A: keine weitere Chancenänderung; übrige Paket-D-Optionen nicht freigegeben.) · **Forschung:** B
 - **Besitzstand:** .269 änderte Chance und Zählweise außerhalb des Pakets (ENT-47); .269: additive Chance (Basis 3, Umgebung, Tageszeit, +1 je Fehlwurf bis +10, Kappe 40 %) nach User19
-- **Offener Rest:** Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“, PULSE-Fenster auf dem kombinierten Rückweg (F1 b); weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit)
-- **Bedingung:** natürliche Daten (User21); Forschung B; natürliche Daten User21; Forschung B
-- **Leitplanke:** Kanon §8 beschreibt noch die Paket-A-Formel (Drift, siehe Bericht §6)
+- **Offener Rest:** Weitere natürliche Auswertung; Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“ weiterhin nicht beschlossen. U2 ersetzt F1-a als künftige Zielregel, siehe WELT-02. Diagnose zu Arten, Weltbelegen, Anknüpfung und tatsächlichen Folgen als Auswertung in Forschung B.
+- **Bedingung:** Weitere natürliche Daten; keine weitere Chancenänderung ohne Entscheidung.
+- **Leitplanke:** Kanon §8 seit 6823a292 an .269 angeglichen; U3-A lässt Dungeonformel und Ausschlüsse unverändert.
 - **Aliase:** `INV:H-B02`, `HIS:IK-B01`
 - **Historische Kennungen:** `KAN.pulseD`, `S2111.pulseD`, `R269.pulse`, `SU19.pulse`, `RUIEV.F1b`, `FPPULSE.10`
-- **Siehe:** [WELT-01](#welt-01), [ENT-47](#ent-47)
-- **Belege:** [PULSE-Umsetzungsplan Paket D](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Abnahme .269 (additive Formel)](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [PULSE-Plan §6/§10](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Codebeleg C22](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht HIS §4 (IK-B01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [WELT-01](#welt-01), [ENT-47](#ent-47), [WELT-02](#welt-02), [ENT-58](#ent-58), [ENT-59](#ent-59)
+- **Belege:** [PULSE-Umsetzungsplan Paket D](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Abnahme .269 (additive Formel)](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [PULSE-Plan §6/§10](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Codebeleg C22](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht HIS §4 (IK-B01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Nutzerentscheidung und GPT-Präzisierung U3](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u3) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-16"></a>
 
@@ -231,7 +247,8 @@
 - **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/living.js:414`
 - **Aliase:** `INV:H-B07`, `HIS:IK-B08`
 - **Historische Kennungen:** `141.NPC.10`, `141.DUN.12`
-- **Belege:** [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bericht HIS §4 (IK-B08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [WELT-12](#welt-12), [ENT-60](#ent-60)
+- **Belege:** [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bericht HIS §4 (IK-B08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U4](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4)
 
 <a name="welt-17"></a>
 
@@ -239,17 +256,65 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (PULSE-Designidee User19) (in .269 ausdrücklich nicht umgesetzt) · **Forschung:** B
 - **Offener Rest:** braucht kanonische Geografie, Verkehr und Wachen
+- **Beobachtung:** Forschung B: bekannter Weg −3 Prozentpunkte mit geringer simulierter Wirkung; keine Änderung der Routenbewertung beschlossen.
 - **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/rules.json pulse.additive.note „No route rating“`
 - **Aliase:** `HIS:IK-B07`
-- **Belege:** [Abnahme .269](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Bericht HIS §4 (IK-B07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Belege:** [Abnahme .269](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Bericht HIS §4 (IK-B07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 <a name="welt-18"></a>
 
 ### WELT-18 · Wetter und Ressourcen als PULSE-Modifikatoren
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Claude 15.11.) („jetzt nicht begründet“) · **Forschung:** B
+- **Beobachtung:** U6 betrifft Gefahrenfolgen beim Rasten, keine neuen Wettermodifikatoren der PULSE-Chance.
 - **Aliase:** `HIS:IK-B09`
-- **Belege:** [Tiefenanalyse 15.11. §2](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Bericht HIS §4 (IK-B09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Belege:** [Tiefenanalyse 15.11. §2](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Bericht HIS §4 (IK-B09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6)
+
+<a name="welt-19"></a>
+
+### WELT-19 · PULSE-Fenster an passende Weltbelege binden (Vorschattung)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U12; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** B
+- **Offener Rest:** Bei passendem Fenster auf vorhandene Population/Slot, echte frühere Ereignisse, harmlose Lebewesen oder konkrete Entdeckungsmöglichkeiten verweisen.
+- **Beobachtung:** 8/18 Prototyp-Kandidaten, darunter mindestens eine unplausible Wiederbegegnung; kein Beleg natürlicher Erzählqualität.
+- **Bedingung:** Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Spuren dürfen auch Atmosphäre bleiben. Keine verborgenen Gegner, Bossidentitäten, Raumstrukturen, garantierte Folgehandlung oder neue Buchung durch den Hinweis; Neues bleibt gleichberechtigt.
+- **Siehe:** [ENT-68](#ent-68), [WELT-01](#welt-01), [WELT-06](#welt-06), [WELT-07](#welt-07)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="welt-20"></a>
+
+### WELT-20 · PULSE-Vielfalt innerhalb der Arten und weiches Motivgedächtnis
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U12; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** B
+- **Offener Rest:** Mehr Spielarten und ortsgebundene Motive je bestehender Art; die letzten zwei tatsächlichen Vorfälle bei passenden offenen Fenstern als kurze abgeleitete Erinnerung. Diagnosefelder zur Auswertung.
+- **Beobachtung:** Artenschutz funktioniert bereits (.276); Motivwiederholung ist davon verschieden.
+- **Bedingung:** Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.
+- **Leitplanke:** Keine feste Quote oder neue PULSE-Würfe; unabhängige Motivwiederholungen vermeiden, tatsächliche zusammenhängende Wiederholungen ausdrücklich erlauben. Gewöhnliches Weltleben, neue und bekannte Ereignisse bleiben gleichberechtigt.
+- **Siehe:** [ENT-68](#ent-68), [WELT-01](#welt-01), [WELT-12](#welt-12), [WELT-15](#welt-15)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="welt-21"></a>
+
+### WELT-21 · Markttage, Feste und Händlerzüge als begrenzter Siedlungskalender
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U8; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** B/G
+- **Offener Rest:** Wenige konsistent abgeleitete besondere lokale Tage aus Seed, Siedlung und Spieltag.
+- **Bedingung:** Später mit Forschung G/Stadtgrundgerüst; nicht erster PULSE-Patch.
+- **Leitplanke:** Keine Hintergrundsimulation, keine automatisch gebuchten konkreten NPCs, Waren, Preise oder Aufträge; tatsächliche Ereignisse erzählen und buchen.
+- **Siehe:** [ENT-64](#ent-64), [WELT-13](#welt-13)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U8](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u8) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="welt-22"></a>
+
+### WELT-22 · Abgeleitete Entwicklungsstände offener Angelegenheiten
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U9; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** B/C
+- **Offener Rest:** Nach Gerüchten schrittweise situationsgebundene Entwicklungsanlässe aus vorhandenem Thread und verstrichener Spielzeit ableiten.
+- **Bedingung:** Nach WELT-05 und natürlichem Bedarfsbeleg.
+- **Leitplanke:** Alter allein ist kein Ausgang, keine Verschlimmerung und keine neue Tatsache. Keine Tick-Prozesse oder neue Zustandsbank; tatsächliche Folgen erst durch plausiblen erzählten und gebuchten Vorgang; keine Pflichtquest.
+- **Siehe:** [ENT-65](#ent-65), [WELT-04](#welt-04), [WELT-05](#welt-05), [WELT-06](#welt-06), [QUEST-10](#quest-10)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U9](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u9) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
 
 ## NPC – NPC-Gedächtnis und Beziehungen
 
@@ -2267,3 +2332,110 @@
 - **Aliase:** `HIS:EV-33`
 - **Siehe:** [WELT-04](#welt-04), [NPC-07](#npc-07), [ENT-20](#ent-20)
 - **Belege:** [Bericht HIS §5 (EV-33)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-57"></a>
+
+### ENT-57 · Reisefenster: Halt nur bei Gefahr und tatsächlichem Hindernis
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U1-B: Gefahr und ein tatsächlich den Weg blockierendes Hindernis halten an; harmlose Begegnungen, Funde und Seltsames werden unterwegs bemerkt. Gewählte Reise läuft ohne zusätzliche Pflichtnachricht bis zum zulässigen Ziel weiter. Kein automatischer Handel, Betreten, Folgen oder Umweg. Die Engine unterscheidet offenes Fenster und angeordneten Halt (auch world.js/roadStop), keine bloße Promptänderung. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-02](#welt-02), [WELT-01](#welt-01)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-58"></a>
+
+### ENT-58 · PULSE auf dem Überlandweg zum Dungeon und zurück
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U2-B: Der gewöhnliche Überlandteil würfelt in beiden Richtungen. Zusammen mit U1: nur ein tatsächlicher Halt unterbricht, harmlose Fenster verhindern den gewählten zulässigen Dungeoneintritt nicht. Chronologische Reihenfolge von Weg, D9-Fallen, Ankunft und Dungeonreservierung erhalten; bei Halt keine spätere Etappe, Abgabe oder Zahlung buchen und keine Dungeonreferenz vorzeitig verbrauchen. Kein zweiter PULSE-Wurf, keine neue Eintrittsentscheidung und keine zusätzlichen Pflichtnachrichten. Ersetzt F1-a für einen künftigen Build, nicht den Besitzstand .276. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-02](#welt-02), [WELT-15](#welt-15), [QUEST-11](#quest-11), [ENT-14](#ent-14)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-59"></a>
+
+### ENT-59 · Dungeon-PULSE-Chance unverändert
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U3-A: Bisherige Dungeonformel (Basis 15 %, relative gedeckelte Serie) und Ausschlüsse für DUNGEON AHEAD bleiben. Auch die sonstige .269-Chance und Artenschutz bleiben zunächst unverändert; keine pauschale Dungeongefahr-/Frequenzänderung aus Simulationen. Dungeonbalance gesondert an Population, Begegnungsverteilung und Ressourcen beobachten.
+- **Siehe:** [WELT-15](#welt-15), [WELT-01](#welt-01)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U3](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u3) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-60"></a>
+
+### ENT-60 · Plausible Wiederbegegnung bekannter NPCs
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U4-B: Sparsame optionale Präferenz in geeigneten Fenstern; plausibler Ort/Zeitraum, gemeinsame Erinnerung, tatsächliche Verfügbarkeit und bestehende Identität, Verletzungen, Persönlichkeit und Beziehungen beachten. Keine Quote, kein Teleport, keine automatische Anwesenheit oder Quest; neue Personen ausdrücklich möglich. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-12](#welt-12), [WELT-16](#welt-16)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U4](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-61"></a>
+
+### ENT-61 · Weicher Schutz laufender Gespräche
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U5-B: Gewöhnliche Ereignisse respektieren den Gesprächsfluss, können am Rand geschehen oder unaufdringlich erwähnt werden. Begründete tatsächliche Gefahr kann unterbrechen. Kein genereller PULSE-Ausschluss, kein neuer Gesprächsmodus-Zustand. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-12](#welt-12)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U5](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u5) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-62"></a>
+
+### ENT-62 · Wache und geschütztes Lager beeinflussen Gefahrenfolgen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U6-B: Wache erhält einen mechanisch wirksamen Vorteil für rechtzeitige Wahrnehmung und Vorbereitung, nicht für die PULSE-Chance. Keine Garantie, jeden Gegner zu entdecken oder alle sofort kampfbereit zu machen; vorhandene Kampf-/Wahrnehmungsmechanik, tatsächlicher Wachposten und geopferte Regeneration müssen zusammenpassen. Geschütztes Lager schützt plausibel vor Wetter, nicht automatisch vor Monstern. Kein Dauerschleichen, zweiter PULSE-Wurf oder komplexes Lagersystem. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-11](#welt-11), [WELT-03](#welt-03), [ENT-39](#ent-39)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-63"></a>
+
+### ENT-63 · Offene Stadtorte korrekt klassifizieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U7-B: Tatsächlich offene Marktplätze, Stadttore, Brücken, Häfen und Stadtrand innerhalb der Siedlung werden als Außenbereiche behandelt; keine pauschale sichere Unterkunft. Außerhalb der Siedlung gelten passende Wildnis-/Reiseregeln; echte Innenräume behalten Schutz. Vorhandene Ortsarten und belegte Merkmale vor neuer Wortliste/Ortsdatenbank; shared outdoorsInTown-Verbraucher (u. a. Zuschauer im Kampf) und Nebenwirkungen gezielt prüfen. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-03](#welt-03), [WELT-01](#welt-01), [WELT-13](#welt-13)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-64"></a>
+
+### ENT-64 · Begrenzter Siedlungskalender, später
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U8-B: Wenige deterministisch aus Kampagnen-Seed, Siedlung und Spieltag ableitbare Markttage, Feste und Händlerzüge, gemeinsam mit Forschung G/Stadtgrundgerüst, nicht erster PULSE-Patch. Keine permanente Simulation oder automatische Erzeugung konkreter NPCs, Waren, Preise oder Aufträge; tatsächliche Weltfolgen nur glaubwürdig erzählt und gebucht. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-21](#welt-21), [WELT-13](#welt-13)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U8](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u8) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-65"></a>
+
+### ENT-65 · Gerüchte zuerst, Weltentwicklung schrittweise
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U9-B: Zunächst sparsame Gerüchte beim plausiblen Kontakt aus belegten öffentlichen lokalen Ereignissen mit Zeit und möglichem Informationsweg; keine Geheimnisse, kein Privatwissen, keine Engine-Verfälschungen, keine allwissenden NPCs; bestehende Quellen/Haltungen nutzen, erst erzählte Weitergabe buchen. Danach bei natürlichem Bedarf abgeleitete Entwicklungsstände aus vorhandenen Threads und Zeitstempeln. Alter allein beweist weder Verschlimmerung noch Tod, Stärke, Ausgang oder andere Tatsachen. Neues Geschehen braucht plausiblen erzählten und gebuchten Vorgang. Keine Pflichtquest; Forschung D kann belegte Anliegen später nutzen. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-05](#welt-05), [WELT-22](#welt-22), [WELT-04](#welt-04), [QUEST-10](#quest-10), [ENT-20](#ent-20)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U9](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u9) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-66"></a>
+
+### ENT-66 · Echte Fraktions- und NPC-Uhren zurückgestellt
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U10-A: Kein neues Uhrensystem und keine autonome Fraktionssimulation jetzt. Erst bei belegtem Bedarf nach kleineren Weltentwicklungsmaßnahmen neu entscheiden; kein Drehbuch, keine laufenden Agenten, keine zweite Zustandsbank.
+- **Siehe:** [WELT-04](#welt-04), [NPC-06](#npc-06), [ENT-08](#ent-08), [ENT-56](#ent-56)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U10](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u10) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-67"></a>
+
+### ENT-67 · Forschung B in das zentrale Register übernehmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U11-A: Neue Befunde, Vorschläge, beschlossene und zurückgestellte Ansätze mit Quellen und getrenntem Umsetzungs-/Entscheidungsstand im einzigen Register pflegen; historische Belege und Kennungen erhalten. Kein Implementierungsauftrag durch einen Eintrag.
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U11](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u11) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+
+<a name="ent-68"></a>
+
+### ENT-68 · Weltverankerung passend und freiwillig
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
+- **Inhalt/Grund:** U12-B: Weltbelege, passende optionale Anknüpfungen, vielfältige Motive und kleines abgeleitetes Motivgedächtnis: Fortsetzung, Neues und gewöhnliches Weltleben sind gleichberechtigt ohne feste Quote. Höchstens ein passender Anschlusshinweis, räumlich/zeitlich und hinsichtlich Wissensquelle plausibel, keine erzwungene Wiederkehr oder neue Wahrheit. Spuren können auf Population/Slot, vergangenes Geschehen, harmlose Kreatur, Entdeckung oder Atmosphäre verweisen; keine verborgenen Gegner/Boss-/Raumspoiler. Zusammenhängende Wiederholung ist erwünscht, nur unabhängige Motivdopplung vermeiden; Hinweise auf die letzten zwei tatsächlichen Vorfälle weich und nur bei geeigneten offenen Fenstern. Keine zusätzlichen Modellaufrufe, keine zweite Zustandsbank; Diagnose zu Auswertung, nicht Autorität. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Siehe:** [WELT-06](#welt-06), [WELT-12](#welt-12), [WELT-19](#welt-19), [WELT-20](#welt-20), [WELT-07](#welt-07), [ENT-20](#ent-20)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U12](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u12) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)

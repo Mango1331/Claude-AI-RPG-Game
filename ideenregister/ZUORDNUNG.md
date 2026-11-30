@@ -372,7 +372,7 @@
 | `REG:WELT-08` | [WELT-08](REGISTER.md#welt-08) | Monster-Sapienz, Lageanlässe, Populationen, sapiente Anführer, Monsterkulturen |
 | `REG:WELT-09` | [WELT-09](REGISTER.md#welt-09) | Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch) |
 | `REG:WELT-10` | [WELT-10](REGISTER.md#welt-10) | Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren |
-| `REG:WELT-11` | [WELT-11](REGISTER.md#welt-11) | Vorsichtsmaßnahmen (Wache, verstecktes Lager) senken das Rastrisiko |
+| `REG:WELT-11` | [WELT-11](REGISTER.md#welt-11) | Vorsicht beim Rasten: Wache und geschütztes Lager |
 | `REG:WELT-12` | [WELT-12](REGISTER.md#welt-12) | PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen |
 | `REG:WELT-13` | [WELT-13](REGISTER.md#welt-13) | Städte-Grundgerüst / Stadtgenerator; Offline-Prüfung des Ortsgraphen |
 | `REG:WELT-14` | [WELT-14](REGISTER.md#welt-14) | Obhut von Bodenobjekten als Zustand (Diebstahl, Fundsachen, Lager) |

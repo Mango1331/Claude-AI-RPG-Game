@@ -2773,7 +2773,9 @@
    "siehe": [
     "ENT-20",
     "ENT-65",
-    "WELT-22"
+    "WELT-22",
+    "ENT-82",
+    "QUEST-10"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2810,6 +2812,14 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N10",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n10"
     ]
    ],
    "quellen_d": "W9, AIR §4.3",
@@ -2897,7 +2907,9 @@
    "forschung": "G",
    "codebelege": [],
    "siehe": [
-    "MON-06"
+    "MON-06",
+    "ENT-85",
+    "QUEST-01"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2934,6 +2946,18 @@
     [
      "Bericht HIS §4 (IK-G03)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N13",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "Q4-Teil, K13, L2, U01/U02/U04/U07P2",
@@ -3705,7 +3729,10 @@
    "codebelege": [],
    "siehe": [
     "WELT-09",
-    "ENT-69"
+    "ENT-69",
+    "ENT-74",
+    "ENT-85",
+    "QUEST-09"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3726,6 +3753,18 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E1",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#e1"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N2",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N13",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
     ]
    ],
    "quellen_d": "",
@@ -4725,13 +4764,16 @@
    },
    "besitzstand": "Surrender und Übergabe .214/.215, Teilfrieden; .214/.215 Surrender, Narratorentscheidung",
    "rest": "Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden",
-   "bedingung": "nur bei spielerischem Mehrwert (keine Freigabe)",
+   "bedingung": "nur bei spielerischem Mehrwert (keine Freigabe) N6-B beschließt nur spätere vertragsspezifische gewaltfreie Ergebnisse; keine Freigabe des Zusatzwurfs oder allgemeiner Änderungen an Jagd-, Clear- oder Kampf-XP-Regeln.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "User13",
    "forschung": "E",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-78",
+    "QUEST-09"
+   ],
    "klassifikation": "",
    "kennungen": [
     "04.kapitulationswurf",
@@ -4758,6 +4800,18 @@
     [
      "Bericht HIS §4 (IK-E09)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N6",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "04-Zeile, U13",
@@ -5465,7 +5519,11 @@
    "codebelege": [],
    "siehe": [
     "ENT-48",
-    "QUEST-04"
+    "QUEST-04",
+    "ENT-83",
+    "ENT-86",
+    "QUEST-13",
+    "QUEST-01"
    ],
    "klassifikation": "REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).",
    "kennungen": [
@@ -5491,10 +5549,22 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N11",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N14",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14"
     ]
    ],
    "quellen_d": "K8, U01 Z20, U04 Z13",
-   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277."
+   "beobachtung": "User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe."
   },
   {
    "id": "PROG-02",
@@ -5756,14 +5826,14 @@
    "titel": "Tatenbuch: bedeutsame Taten als Entwicklungsbeleg",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer (Spielerfeedback)",
-    "hinweis": "seit 22.11. nicht geführt"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N9-B: bedeutsame Abenteuerleistungen zunächst ohne Klassenwirkung; kein Implementierungsauftrag"
    },
    "besitzstand": "Karriere-Statistik und kontextgebundene Feats (#feats, Patch 9D)",
-   "rest": "bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige",
-   "bedingung": "",
-   "leitplanke": "",
+   "rest": "bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf classQuality().",
+   "bedingung": "Aufzeichnung Phase 2; Wirkung auf Klassenqualität und abgestufte Solo-Bosstaten weiterhin mit E entscheiden.",
+   "leitplanke": "Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.",
    "einwaende": [],
    "spielerwunsch": "User04",
    "forschung": "E",
@@ -5773,7 +5843,12 @@
    "siehe": [
     "MON-04",
     "MON-06",
-    "TECH-02"
+    "TECH-02",
+    "ENT-79",
+    "ENT-81",
+    "ENT-83",
+    "QUEST-03",
+    "QUEST-12"
    ],
    "klassifikation": "REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.",
    "kennungen": [
@@ -5791,6 +5866,26 @@
     [
      "Bericht D §3 (PROG-08)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N7",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N9",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N11",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
@@ -5882,21 +5977,32 @@
    "titel": "Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Roadmap",
-    "hinweis": "Forschung D"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N1/N2/N4/N13: Zielbausteine und neue Familien gestaffelt; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "Questfamilien als Gerüst; nur Jagd/Clearance aktiv; Zielverben im Generator vorhanden; automatische Boards erzeugen nur Jagd und Clearance",
-   "bedingung": "Fachentscheidung nach Forschung D",
-   "leitplanke": "",
+   "rest": "Phase 1: ein variabler Boardplatz, REACH/FIND/RECOVER für tatsächlich prüfbare Erkundung, Suche und Bergung. DEFEAT/CLEAR unverändert anbinden. Phase 2: BRING/HANDOVER/DEFEAT_ONE (Rettung, Eskorte, Lieferung, Einzelziel), Folgeaufträge und Tatenbuch. Phase 3: GUARD/LEARN und ausgewiesene gewaltfreie Lösungen; persönliche Vorhaben separat. Weitere Belohnungen mit E (N11).",
+   "bedingung": "Nach .277, notwendiger B-/C-/E-Abstimmung je Phase und gesondertem Auftrag. Keine feste Buildnummer oder Balancefreigabe.",
+   "leitplanke": "Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "D",
    "codebelege": [],
    "siehe": [
     "QUEST-09",
-    "QUEST-02"
+    "QUEST-02",
+    "ENT-73",
+    "ENT-74",
+    "ENT-76",
+    "ENT-78",
+    "ENT-83",
+    "ENT-85",
+    "QUEST-05",
+    "QUEST-10",
+    "QUEST-12",
+    "QUEST-13",
+    "WELT-23"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5924,10 +6030,50 @@
     [
      "Bericht HIS §4 (IK-D02)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N1",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n1"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N2",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N4",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N6",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N11",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N13",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
+    ],
+    [
+     "Prototyp, 38/38 laut Offline-Ausgabe",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Beschlossene Zielarchitektur und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
     ]
    ],
    "quellen_d": "Q6, K07, 141#29–43, C261 §9",
-   "beobachtung": ""
+   "beobachtung": "Nur Jagd und Clear aktiv; ruhende Profile gesondert. Prototyp 38/38 aus separatem Ledger; natürlicher Generator-/Narrator-/Extractorpfad nicht bewiesen."
   },
   {
    "id": "QUEST-02",
@@ -5935,14 +6081,14 @@
    "titel": "Delivery/Escort-Angebote gezielt reaktivieren",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Kanon",
-    "hinweis": "Kanon §0/§6: ruhend, nicht abgeschafft"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N8-B: Rückkehr als neue Bausteine, Phase 2; kein Implementierungsauftrag"
    },
    "besitzstand": "Lieferung/Eskorte im Code erhalten, ruhend",
-   "rest": "neue Angebote; neue Angebote nach Agency-/Übergabe-Gegenfällen",
-   "bedingung": "Fachentscheidung (offene Nutzerentscheidung .261)",
-   "leitplanke": "Mechanik nicht als Legacy entfernen",
+   "rest": "HANDOVER: Empfänger-ID, Gildenfracht mit Provenienz, autorisierte Übergabe als Quittung; BRING: Personen-ID, freiwillige/legitim gebuchte Mitreise und tatsächliche Ankunft. Keine Altprofil-Reaktivierung. Engine-Unmöglichkeit bei nicht mehr erfüllbarem Ziel; kein Pfand.",
+   "bedingung": "Phase 2 nach Zielbausteinen und natürlicher Bewährung, geeigneten PULSE-Reisen/Personenkontinuität; gesondert beauftragen.",
+   "leitplanke": "Ruhende Altmechanik nicht ungefragt entfernen. Keine Namen-/Rollenregex für neue Verträge, keine automatische Mitreise, Übergabe oder Buchung hinter Halt; Partyanteil nur tatsächliche Mitwirkung, keine pauschale Rollensperre.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "D",
@@ -5950,7 +6096,14 @@
     "src/v4/runtime.js:778",
     "src/v4/guild.js:720"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-80",
+    "ENT-84",
+    "QUEST-09",
+    "QUEST-13",
+    "PARTY-01",
+    "WELT-02"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.Q7",
@@ -5978,6 +6131,22 @@
     [
      "Bericht HIS §4 (IK-D01)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N8",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n8"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N12",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "Q7",
@@ -5989,19 +6158,24 @@
    "titel": "Überlappende Jagden und Spezialziele ohne Doppelcredit",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Kanon",
-    "hinweis": "Kanon §6 „vorerst keine“; Nutzerwunsch 30.10."
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N7-B: spezifisch vor allgemein in Phase 2; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel",
-   "bedingung": "Nutzerwunsch vom 30.10. vorhanden; Kill-Kreditmodell fehlt",
-   "leitplanke": "keine Doppelzahlung",
+   "rest": "Einzelziel und Populationsjagd parallel, jeder Kill nur einmal. Nur zuvor tatsächlich anrechenbare Einzelziele aus der allgemeinen Zählmenge entfernen (Alter/Level/Population/Zeit/Mitwirkung); Annahme, Tod und Ende in Ereignisreihenfolge, kein Neuverteilen nach Abbruch. Nichtexklusive unabhängige Aufträge dürfen je Auftraggeber zahlen; Abenteuerleistung/Quest-XP/Tatenbuch derselben Tat höchstens einmal.",
+   "bedingung": "Phase 2; gesonderter Auftrag und Gegenproben auch für Alpha außerhalb der Jagd-Levelspanne, Altersklasse, gleiche Züge, Abbruch, Replay.",
+   "leitplanke": "Keine doppelte Gutschrift, keine doppelte exklusive Vergütung. Kampf-XP unverändert, keine pauschale Subtraktion oder neuer Farmnerf.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "D",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-79",
+    "ENT-81",
+    "QUEST-09",
+    "PROG-08"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.Q8",
@@ -6031,10 +6205,30 @@
     [
      "Bericht HIS §4 (IK-D03)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N7",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N9",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9"
+    ],
+    [
+     "Prototyp, 38/38 laut Offline-Ausgabe",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "Q8",
-   "beobachtung": ""
+   "beobachtung": "Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit."
   },
   {
    "id": "QUEST-04",
@@ -6105,20 +6299,22 @@
    "titel": "Boardzusammensetzung, Qualitätsfilter, Folgetag",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "zur Entscheidung",
-    "durch": "Nutzer",
-    "hinweis": "4+1 zur Diskussion; L1-Pflicht entfallen (Sandbox-Wunsch)"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N1-B: ein variabler Platz als Einführungsregel; kein Implementierungsauftrag"
    },
    "besitzstand": "Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung",
-   "rest": "Zusammensetzung 4+1 zur Diskussion; Sandbox-Wunsch „keine Pflicht-L1-Quest“ gegen Kanon §6 „sinnvoller F-Einstieg“ klären",
-   "bedingung": "",
-   "leitplanke": "",
+   "rest": "Ein variabler Platz statt einer Jagd, geeigneter Dungeonplatz und sinnvoller F-Einstieg erhalten; bei ungeeignetem neuem Angebot Jagdersatz ohne zusätzlichen Quoten-Aufruf. Freiere spätere Boardzusammensetzung nicht freigegeben. Sandbox-Frage zu Pflicht-L1-Quest bleibt separat offen.",
+   "bedingung": "Phase 1 mit QUEST-01; keine dauerhafte Quote.",
+   "leitplanke": "Tagesboard-Stabilität, bestehende Erfüllbarkeits-/Qualitätsfilter und Ranggrenzen erhalten.",
    "einwaende": [],
    "spielerwunsch": "User07",
    "forschung": "D",
    "codebelege": [],
    "siehe": [
-    "QUEST-08"
+    "QUEST-08",
+    "ENT-73",
+    "QUEST-01"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6132,6 +6328,18 @@
     [
      "Bericht D §3 (QUEST-05)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N1",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n1"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
@@ -6148,7 +6356,7 @@
     "hinweis": ""
    },
    "besitzstand": "",
-   "rest": "Board früher erzeugen",
+   "rest": "Board früher erzeugen Frühere Boarderzeugung bleibt eigener Vorschlag; kausale Folgeaufträge aus nachweisbarem Gildenwissen sind nach N10 beschlossen, siehe QUEST-10.",
    "bedingung": "",
    "leitplanke": "Boardlesen erzeugt keine Monster/Ortswechsel",
    "einwaende": [],
@@ -6157,7 +6365,11 @@
    "codebelege": [
     "src/v4/runtime.js:751–757 (Board nur beim Lesen)"
    ],
-   "siehe": [],
+   "siehe": [
+    "QUEST-10",
+    "WELT-05",
+    "ENT-82"
+   ],
    "klassifikation": "",
    "kennungen": [
     "04.gildenboard",
@@ -6175,6 +6387,18 @@
     [
      "Bericht D §3 (QUEST-06)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N10",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n10"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "quellen_d": "04 „Gildenboard“, U18 Z11",
@@ -6235,7 +6459,10 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-86",
+    "QUEST-13"
+   ],
    "klassifikation": "",
    "kennungen": [
     "141.QST.02",
@@ -6261,9 +6488,17 @@
     [
      "Codebeleg C13",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N14",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt."
   },
   {
    "id": "QUEST-09",
@@ -6271,20 +6506,31 @@
    "titel": "Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Roadmap",
-    "hinweis": ""
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N2/N3/N4/N7/N13: feste Zielbedingungen statt Schrittketten; kein Implementierungsauftrag"
    },
    "besitzstand": "Vertreiben zählt (drive_off); Proven-Aufträge (.263)",
-   "rest": "Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND",
-   "bedingung": "E-Erfahrung; Forschung D",
-   "leitplanke": "keine starre Plotkette, keine Privatquest-Formalisierung",
+   "rest": "Geschlossene Bibliothek: DEFEAT/CLEAR (bestehend), REACH/FIND/RECOVER Phase 1, BRING/HANDOVER/DEFEAT_ONE Phase 2, GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3. 1–3 feste Ziele, höchstens zwei alternative Vollbedingungen, optional eine Teilstufe. Vorübergehende belegte Ergebnisse durch Engine-Event einrasten, dauerhafte Bedingungen aus Weltzustand prüfen. Einrastung bei tatsächlicher Erfüllung seit Annahme, Handlungen/Fristen nach Eventreihenfolge, nicht nur Zugendzustand.",
+   "bedingung": "Staffelung QUEST-01; Teilvergütung und XP mit E; keine Umsetzung beauftragt.",
+   "leitplanke": "Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "D",
    "codebelege": [],
    "siehe": [
-    "QUEST-01"
+    "QUEST-01",
+    "ENT-74",
+    "ENT-75",
+    "ENT-76",
+    "ENT-78",
+    "ENT-79",
+    "ENT-80",
+    "ENT-85",
+    "ENT-86",
+    "QUEST-02",
+    "QUEST-03",
+    "QUEST-13"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6309,6 +6555,54 @@
     [
      "E-Rang (Proven-Verträge)",
      "recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N2",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N3",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N4",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N6",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N7",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N8",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n8"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N13",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N14",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14"
+    ],
+    [
+     "Prototyp, 38/38 laut Offline-Ausgabe",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt"
+    ],
+    [
+     "Beschlossene Zielarchitektur und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "beobachtung": ""
@@ -6319,20 +6613,26 @@
    "titel": "Board mit Weltbezug: kausale Folgeaufträge, regionale Identität",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "vorgeschlagen",
-    "durch": "Katalog (141er)",
-    "hinweis": ""
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N10-B: örtliche Anliegen als optionale Folgeaufträge; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "kausale Folgeaufträge, regionale Identität",
-   "bedingung": "",
-   "leitplanke": "",
+   "rest": "ID-gebundene kurze lokale Anliegen aus belegtem Wissen der zuständigen Gilde (auch glaubwürdig weitergegebene öffentliche Gerüchte) als optionale Eingabe für höchstens einen Folgeauftrag je Board; regionale Identität weiterentwickeln. Weiterhin bestehende Lage nach Aufgabe neu ausschreibbar, ohne Doppelvergütung.",
+   "bedingung": "Phase 2 nach Zielbausteinen und geeignetem B-Wissenspfad.",
+   "leitplanke": "Keine allwissende Gilde, kein privater Thread ohne Informationsquelle, keine Pflichtquote, kein Reroll bestehender Tagesboards oder rückwirkende Zieländerung. Bei variabler Einführungsquote kein zusätzlicher Pflichtplatz.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "D",
    "codebelege": [],
    "siehe": [
-    "QUEST-06"
+    "QUEST-06",
+    "ENT-82",
+    "ENT-84",
+    "WELT-05",
+    "WELT-22",
+    "QUEST-05",
+    "QUEST-13"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6351,6 +6651,22 @@
     [
      "Bericht HIS §4 (IK-D05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N10",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n10"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N12",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
     ]
    ],
    "beobachtung": ""
@@ -6404,6 +6720,106 @@
     ]
    ],
    "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2."
+  },
+  {
+   "id": "QUEST-12",
+   "domaene": "QUEST",
+   "titel": "Persönliche Vorhaben: ausdrücklich gesetzte Ziele ohne Privatquest",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N5; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Optional ein selbst gewähltes Ziel auf vorhandenen IDs/Mechanik, als Orientierung und ggf. Tatenbuch; Erkenntnis oder erreichte Lage ist Abschluss ohne Gildenabgabe.",
+   "bedingung": "Später in Phase 3, nach Bewährung der Zielbausteine.",
+   "leitplanke": "Keine automatische Anlage aus beiläufiger Absicht, NPC-Bitte oder Extractor; kein Geld, keine automatischen XP, kein Rangcredit, kein formaler Privatvertrag oder Arbeitsnachweis.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "D",
+   "codebelege": [],
+   "siehe": [
+    "QUEST-01",
+    "PROG-08",
+    "UI-I2",
+    "ENT-06",
+    "ENT-77"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N5",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n5"
+    ]
+   ],
+   "quellen_d": "",
+   "beobachtung": ""
+  },
+  {
+   "id": "QUEST-13",
+   "domaene": "QUEST",
+   "titel": "Vordefinierter Teilerfolg, Fehlschlag und Gildenbeförderung",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung D, 30.11.2026)",
+    "hinweis": "N3/N12/N14; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Bei geeigneten Verträgen eine vorher festgelegte Teilstufe; freiwillig bei Gilde abrechnen oder bei unmöglichem Vollziel erreichte Teilstufe einlösen. Unmöglichkeit aus echten Weltbelegen. Teilvergütung und anteilige Quest-XP nur wie vereinbart; kein Beförderungscredit für Teilabschluss. Fehlschlag ohne künstliche Strafe, reale Folgen bleiben.",
+   "bedingung": "Fachplanung Phase 1; konkrete Geld-/XP-Anteile und Balance mit E. Keine Produktimplementierung beauftragt.",
+   "leitplanke": "Keine automatische Beendigung erreichbarer Vollziele, keine nachträgliche Teilstufe, keine Doppelzahlung oder wiederholte Vergütung abgegoltener Leistung. Kein anteiliges Rangpunktesystem. Vollständige Erfüllung nach bestehenden Regeln.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "D",
+   "codebelege": [],
+   "siehe": [
+    "QUEST-01",
+    "QUEST-09",
+    "QUEST-08",
+    "PROG-01",
+    "ENT-75",
+    "ENT-84",
+    "ENT-86"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Forschung D Beleg 06 (Registervorschlag)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N3",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N12",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N14",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14"
+    ]
+   ],
+   "quellen_d": "",
+   "beobachtung": ""
   },
   {
    "id": "HANDEL-01",
@@ -7926,7 +8342,10 @@
    "spielerwunsch": "",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-77",
+    "QUEST-12"
+   ],
    "klassifikation": "",
    "kennungen": [
     "K20.K11",
@@ -7949,6 +8368,14 @@
     [
      "Bericht D §3 (UI-05)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N5",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n5"
     ]
    ],
    "nutzen": "Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle.",
@@ -11225,6 +11652,386 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-73",
+   "titel": "Ein variabler Platz im Gildenboard",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N1-B: Zunächst ein variabler Platz für neue geeignete Abenteuerfamilien statt reiner Jagdbelegung (z. B. drei Jagden, eine geeignete Räumung, ein variables Angebot); bestehender sinnvoller F-Einstieg bleibt. Wenn kein sinnvoller neuer Auftrag vorliegt, Jagd als Ersatz, kein zusätzlicher Modellaufruf allein für die Quote. Kein dauerhafter Zwang zur Quote oder zur Füllung mit unplausiblen Aufgaben. Langfristig freiere ortsabhängige Zusammensetzung nur nach Bewährung und neuer Entscheidung. Board bei Ankunft und L1-Pflicht sind nicht mitentschieden. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-05",
+    "QUEST-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N1",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n1"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-74",
+   "titel": "Stabile Questidentitäten bei Veröffentlichung binden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N2-B: Ziele mit stabilen Orts-, Personen- und Objekt-IDs bereits bei Veröffentlichung fixieren; vorhandene Identitäten wiederverwenden. Bei fehlendem Bezug darf ein Anker die Identität und plausible Ausgangslage festhalten, nicht die tatsächliche Begegnung vorwegnehmen. Bei Vermissten nur belegte letzte bekannte Umgebung offenlegen; genauer Aufenthaltsort, Lage, Verletzungen und Bereitschaft bleiben offen, sofern nicht bereits belegt. Personen/Objekte erst durch gültige Weltvorgänge antreffen/entdecken; kein automatisches Erscheinen, kein sofort sicht- oder aufhebbares Objekt, kein Erzeugen von Questmonstern, keine Veränderung etablierter Weltfakten, Eigentümer oder Ortswechsel durch Boardlesen. Weltbestand, Narratorwissen und Spielerwissen gemäß ENT-69 trennen. Keine zweite Zustandsbank; Annahme durch Spieler. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-01",
+    "QUEST-09",
+    "WELT-23",
+    "ENT-69"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N2",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-75",
+   "titel": "Optionale vordefinierte Teilstufe für geeignete Verträge",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N3-B: Höchstens eine klar vor Annahme veröffentlichte Teilstufe, nur wenn fachlich sinnvoll. Bei voller Möglichkeit bleibt der Auftrag offen; nur ausdrücklich gewählte Abrechnung/Aufgabe an der Gilde beendet ihn als Teilerfolg. Ist voller Erfolg unmöglich, bleibt eine erreichte Teilstufe einlösbar. Keine nachträgliche erzählte Teilvergütung, keine automatische Beendigung oder Zahlung. Geld- und XP-Anteile erst mit Forschung E festlegen, keine Beispielwerte als Balance übernehmen. N14: kein voller Beförderungscredit. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-09",
+    "QUEST-13"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N3",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-76",
+   "titel": "Erkundungsabgabe ist zugleich der Bericht",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N4-B: Gewöhnliche autorisierte Abgabe des Gildenauftrags an zuständiger Gilde umfasst den natürlichen Bericht ohne separates Schriftstück, Berichtobjekt, zusätzliche Pflichtaktion oder Beweistrophäe. Wissen des Empfängers nur aus tatsächlich belegtem und auftragsbezogen mitgeteiltem Inhalt, kein Privat-/Geheimwissen und keine automatischen erfundenen Erkenntnisse. Erkundung nur gemäß N13 erfüllen. Freie Vorhaben benötigen keinen Turn-in. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-01",
+    "QUEST-09",
+    "WELT-05",
+    "ENT-06"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N4",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-77",
+   "titel": "Optionale persönliche Vorhaben später",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N5-B: Nur ausdrücklich vom Spieler gesetztes optionales Vorhaben mit einem überprüfbaren Ziel auf bestehender Identität, als Orientierung und ggf. Tatenbuch, ohne automatischen Lohn, XP, Rangcredit, formalen Auftrag oder Turn-in. Nicht aus beiläufigem Wunsch, NPC-Bitte, Erzähler oder Extractor automatisch erzeugen. Vorhandene freie Absprachen, Threads und Reiseabsichten bleiben. Später, erst nach Bewährung der Zielbausteine und ohne neues Privatquestsystem. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-12",
+    "UI-I2",
+    "ENT-06"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N5",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n5"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-78",
+   "titel": "Vertragsspezifische gewaltfreie Lösungen später",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N6-B: Eigene klar ausgeschriebene und überprüfbare Endbedingungen für dafür geeignete Aufträge in Phase 3. Z. B. tatsächlicher dauerhafter Rückzug, belegte Kapitulation, Rettung durch Heimlichkeit/Verhandlung; bloße Flucht aus einem Kampf oder erzählter Abzug belegt keine dauerhafte Sicherheit. Bisherige Tötungsaufträge, Dungeon-Clear-Regeln und Kampf-XP unverändert; Kapitulation gibt weiterhin kein Kill-/Defeat-XP. Keine allgemeine Umdeutung von Flucht, keine Freigabe des zurückgestellten Verhandlungszusatzwurfs. Konkrete Abschlussbedingungen später fachlich präzisieren. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-01",
+    "QUEST-09",
+    "KAMPF-07"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N6",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-79",
+   "titel": "Spezifisches Einzelziel vor allgemeiner Jagd; Tat einmal",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N7-B: Phase 2: jeder individuelle Kill höchstens einem aktiven Jagdvertrag zuordnen, Einzelziel vor Populationsjagd. Nur tatsächlich für die konkrete allgemeine Jagd anrechenbare Individuen (Population, Alter, Level, Zeitraum, Mitwirkung und weitere bestehende Voraussetzungen) aus deren Menge ausschließen; nicht pauschal einen Zähler subtrahieren. Annahme-/Todes-/Endereignisse in tatsächlicher Reihenfolge beachten; späterer Abbruch verteilt nichts neu. Keine Doppelgutschrift oder nachträgliche Killverschiebung. Unabhängige Auftraggeber dürfen ausgewählte nichtexklusive Ziele (z. B. Erkundung) parallel vergüten; dieselbe tatsächliche Leistung darf dabei nicht mehrfach Abenteuer-XP oder Tatenbuchfortschritt erzeugen. Kampf-XP des Encounters und reguläre vorhandene Kampfregeln unverändert. Kein globaler XP-Nerf; eindeutiger Tatschlüssel und tatsächlicher neuer Beleg erforderlich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-03",
+    "QUEST-09",
+    "PROG-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N7",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-80",
+   "titel": "Lieferung und Eskorte als neue Bausteine in Phase 2",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N8-B: HANDOVER mit tatsächlicher autorisierter Übergabe genau der Gildenfracht an die richtige Empfänger-ID; Besitz beim Empfänger allein genügt nicht. BRING mit tatsächlicher gemeinsamer Ankunft der identifizierten Person, ihre Autonomie und Mitreise erhalten. Keine Wiederaktivierung alter Profile, deren Code bis zu gesonderter Stilllegungsentscheidung erhalten bleibt. Kein zusätzliches Pfand. Verkauf, Zerstörung oder Öffnen bei ausdrücklich versiegelter Fracht kann den Auftrag unerfüllbar machen; keine automatische Geldstrafe oder neues Schuldensystem. Auftraggeber, Schützling oder Empfänger erhält keinen Anteil allein wegen seiner Rolle/Anwesenheit; tatsächliche freiwillige Mitwirkung folgt den bestehenden Partyregeln, keine pauschale Rollensperre. U1/U2-PULSE-Halte und D9 beachten, keine Übergabe hinter einem Halt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-02",
+    "PARTY-01",
+    "ENT-58",
+    "ENT-70"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N8",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n8"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-81",
+   "titel": "Neue bedeutsame Abenteuerleistungen ohne Klassenwirkung aufzeichnen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N9-B: Phase 2: tatsächliche besondere Abenteuerleistungen mit stabilem Tatschlüssel einmal im bestehenden Tatenbuch/Karrierebestand aufzeichnen (nicht jeden Botengang/gewöhnliche Ortsentdeckung als außergewöhnlich zählen). Aufzeichnung darf classQuality() oder Rare-/Legendary-Freigaben nicht nebenbei ändern; vorhandene Feat-Wirkungen unverändert, geeignete neutrale Daten oder explizite Abgrenzung nutzen. Spätere Wirkung auf Klassenqualität, Solo-Bosstaten und Ranggrenzen in E gesondert entscheiden. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-08",
+    "PROG-04",
+    "QUEST-03"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N9",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-82",
+   "titel": "Kausale Folgeaufträge aus belegtem Gildenwissen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N10-B: Phase 2: örtliche Anliegen, die der Gilde nachvollziehbar bekannt geworden sind, optional als kurze ID-gebundene Grundlage für höchstens einen Folgeauftrag je Board. Quellen können Alaric, andere Einwohner oder plausibel weitergegebene öffentliche Gerüchte sein; Gilde nicht allwissend, keine ungeklärten privaten Threads oder geheimen Fakten ohne Quelle. Kein Pflichtauftrag/keine Pflichtquote, keine erneute Boardgenerierung bloß wegen eines neuen Gerüchts, veröffentlichte Ziele bleiben unverändert. Falls beide Regeln greifen, ein solcher Auftrag innerhalb des variablen Platzes statt zusätzliche Pflichtstelle. U9-Gerüchte/Weltentwicklung und N2-Anker beachten. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-10",
+    "QUEST-06",
+    "WELT-05",
+    "WELT-22",
+    "ENT-65"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N10",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n10"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-83",
+   "titel": "Weitere Belohnungsarten später mit Forschung E",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N11-B: Vertraglich zugesicherte mechanische Belohnungen (z. B. Gegenstand, Lehrerzugang, besondere Kontakte/Ortskenntnis) getrennt von natürlichen Weltfolgen behandeln. Konkrete Vergütung, Rang, XP, Werte, Herkunft und Freigabe mit E abstimmen; keine freie mechanische Belohnungserfindung durch Narrator. Eine gerettete Person darf aus Dankbarkeit später freiwillig helfen, ohne neues Belohnungssystem. Kein Belohnungs- oder Wirtschaftsumbau jetzt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-01",
+    "PROG-01",
+    "PROG-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N11",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-84",
+   "titel": "Fehlschlag: natürliche Weltfolgen statt künstlicher Strafen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N12-B: Tatsächlich unmöglich gewordener Auftrag kann endgültig scheitern, ohne automatische Geld-/Rang-/Rufstrafe; belegte Weltfolgen, Verlust und NPC-Reaktion bleiben. Bereits vereinbarte und erreichte Teilstufe bleibt einlösbar, sonst keine Questvergütung. Neue Ausschreibung einer weiterhin bestehenden Lage möglich, ohne Wiedervergütung bereits abgegoltener Leistungen und ohne automatische Übertragung alter Einrastungen. Freiwilliger Abbruch und Scheitern klar auseinanderhalten. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-13",
+    "QUEST-10"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N12",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-85",
+   "titel": "Erkundung, Entdeckung und Aufklärung nach tatsächlichem Ziel unterscheiden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N13-B: Phase 1 nur Aufträge zulassen, deren ausgeschriebener Zweck durch REACH, FIND, RECOVER bzw. die bestehenden Zielbausteine tatsächlich geprüft werden kann. Ankunft genügt für bewusstes Aufsuchen, Lokalisierung braucht belegte Entdeckung, Aufklärung einer Ursache braucht wirkliche Erkenntnis (später LEARN); bloßer Ortsbesuch oder Gerücht genügt dafür nicht. FIND verlangt belegte Begegnung und Identifikation, nicht nur Anwesenheit unbekannter Person. Keine obligatorischen Such-/Beweis-/Hinweisfolgen. Schwierigkeit, Gefahrenlage und Aufwand bestimmen F/E, keine starre Familien-Rangzuordnung. Methoden offen; keine falsche Versprechung einer komplexen Untersuchung durch bloßen REACH-Vertrag. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-01",
+    "QUEST-09",
+    "WELT-07"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N13",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-86",
+   "titel": "Nur vollständige Vertragserfüllung zählt zur Gildenbeförderung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung D, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "N14-B: Erfüllung, Geld, Quest-XP, Gildenbeförderung und Tatenbuch getrennt behandeln. Ein abgerechneter Teilerfolg kann vorher vereinbarte Teilvergütung und anteilige Quest-XP erhalten, aber keinen vollständigen oder anteiligen regulären Beförderungscredit. promotion() darf nicht allein jeden completed-Status zählen, wenn result/tier eine Teilstufe ausweist. Machtrang und Gildenrang, bisherige volle Vertragsgutschriften und bestehende Beförderungsanforderungen bleiben. Kein neues Beförderungspunktesystem. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung D)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-13",
+    "QUEST-08",
+    "PROG-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung N14",
+     "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14"
+    ],
+    [
+     "Forschung D (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
     ]
    ]
   }

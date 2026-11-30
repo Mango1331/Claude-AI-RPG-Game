@@ -2904,12 +2904,12 @@
    "titel": "Erkundungs- und Fundvielfalt außerhalb von Kämpfen",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer (Spielerfeedback)",
-    "hinweis": "L2 zurückgestellt (Roadmap 28.11.)"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G1/G2 Zielrichtung; keine Implementierungsfreigabe"
    },
    "besitzstand": "Campausstattung L1 und Suche .204, sichtbare Bodenfunde .157",
-   "rest": "L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial",
+   "rest": "L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial; Weltanker v1 und sichtbare Funde ohne unnötigen Suchwurf.",
    "bedingung": "Forschung G",
    "leitplanke": "keine Gratisbeute, kein freier Lootkatalog",
    "einwaende": [],
@@ -2919,7 +2919,9 @@
    "siehe": [
     "MON-06",
     "ENT-85",
-    "QUEST-01"
+    "QUEST-01",
+    "WELT-24",
+    "ENT-149"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2968,10 +2970,22 @@
     [
      "Forschung D Beleg 06 (Registervorschlag)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 02",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/02_NATUERLICHE_BELEGE.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g2"
     ]
    ],
    "quellen_d": "Q4-Teil, K13, L2, U01/U02/U04/U07P2",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: L2 als Weltanker vorgeschlagen (WELT-24); Zensus G01: 32 erzählte Objekte, fast nur Alltagsdinge, keine Fundstätte mit Wert."
   },
   {
    "id": "WELT-08",
@@ -2996,7 +3010,8 @@
    ],
    "siehe": [
     "MON-05",
-    "KAMPF-07"
+    "KAMPF-07",
+    "MON-07"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3026,10 +3041,14 @@
     [
      "Bericht HIS §4 (IK-G01)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "K3, MON C1–C4",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen."
   },
   {
    "id": "WELT-09",
@@ -3310,7 +3329,8 @@
    ],
    "siehe": [
     "WELT-21",
-    "ENT-64"
+    "ENT-64",
+    "WELT-25"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3342,10 +3362,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung U8",
      "recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u8"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "DOR, CRAFT #4",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch)."
   },
   {
    "id": "WELT-14",
@@ -3476,7 +3500,9 @@
    ],
    "siehe": [
     "WELT-12",
-    "ENT-60"
+    "ENT-60",
+    "QUEST-04",
+    "WELT-24"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3503,9 +3529,13 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung U4",
      "recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u4"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung G: etablierte Dungeon-Gesellschaften als bekannte Gruppen unterwegs (Narrator) und gefallene Gesellschaft als Zyklusmerkmal/Anker (G-04/G-38)."
   },
   {
    "id": "WELT-17",
@@ -3605,13 +3635,14 @@
    "leitplanke": "Spuren dürfen auch Atmosphäre bleiben. Keine verborgenen Gegner, Bossidentitäten, Raumstrukturen, garantierte Folgehandlung oder neue Buchung durch den Hinweis; Neues bleibt gleichberechtigt.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "B",
+   "forschung": "B/G",
    "codebelege": [],
    "siehe": [
     "ENT-68",
     "WELT-01",
     "WELT-06",
-    "WELT-07"
+    "WELT-07",
+    "WELT-24"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3624,10 +3655,14 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "8/18 Prototyp-Kandidaten, darunter mindestens eine unplausible Wiederbegegnung; kein Beleg natürlicher Erzählqualität."
+   "beobachtung": "8/18 Prototyp-Kandidaten, darunter mindestens eine unplausible Wiederbegegnung; kein Beleg natürlicher Erzählqualität. Forschung G: Weltanker (WELT-24) als Ziele der Vorschattung vorgeschlagen."
   },
   {
    "id": "WELT-20",
@@ -3645,13 +3680,16 @@
    "leitplanke": "Keine feste Quote oder neue PULSE-Würfe; unabhängige Motivwiederholungen vermeiden, tatsächliche zusammenhängende Wiederholungen ausdrücklich erlauben. Gewöhnliches Weltleben, neue und bekannte Ereignisse bleiben gleichberechtigt.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "B",
+   "forschung": "B/G",
    "codebelege": [],
    "siehe": [
     "ENT-68",
     "WELT-01",
     "WELT-12",
-    "WELT-15"
+    "WELT-15",
+    "WELT-24",
+    "ENT-161",
+    "ENT-148"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3664,10 +3702,18 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Artenschutz funktioniert bereits (.276); Motivwiederholung ist davon verschieden."
+   "beobachtung": "Artenschutz funktioniert bereits (.276); Motivwiederholung ist davon verschieden. Forschung G: seltene rein erzählerische Spielarten ohne Wert (G-01); mechanischer Wert nur aus Weltankern (G02-Farmhebel)."
   },
   {
    "id": "WELT-21",
@@ -3689,7 +3735,9 @@
    "codebelege": [],
    "siehe": [
     "ENT-64",
-    "WELT-13"
+    "WELT-13",
+    "WELT-25",
+    "ENT-155"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3702,10 +3750,22 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G03",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g03_kalender_wanderhaendler.json"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g8"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen."
   },
   {
    "id": "WELT-22",
@@ -3822,6 +3882,197 @@
    ],
    "quellen_d": "",
    "beobachtung": "Auf .276 zeigt Weiter weg bereits Asterhall und Glimmerdeep, obwohl die Begrüßung nur Glassmere und Caelreth nennt."
+  },
+  {
+   "id": "WELT-24",
+   "domaene": "WELT",
+   "titel": "Weltanker: verborgene Fundstätten, Besonderheiten und Legenden als Weltbestand",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G1-B, G2-B, G12-B; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Stabile, nicht beliebig neu erzeugbare Weltidentitäten tragen seltene Fundstätten und Besonderheiten, unabhängig von angenommenem Gildenauftrag; gemeinsame D-Ankergrundlage, keine zweite Datenbank. Inhalt bei Entstehung fest aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon). Hinweise durch Gerüchte, Karten, Spuren und NPCs; sichtbare Funde direkt, verborgene mit belegter Erkundung/Suche; einmalig. Langfristig wenige feste Legendenanker.",
+   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert.",
+   "bedingung": "Nach .277 (K3) und Fachplan D D1a (Anker Weltbestand/Spielerwissen/Begegnung, searchFinds-Erweiterung); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
+   "leitplanke": "Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.",
+   "einwaende": [],
+   "spielerwunsch": "User01, User02, User04, User07 (Loot außerhalb von Kämpfen, Banditenverstecke, Wunder in der Welt)",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/known.js (.277) 12, 29–43, 68–90",
+    "src/v4/features.js:254 searchFinds",
+    "src/v4/living.js:166 establishEvents"
+   ],
+   "siehe": [
+    "WELT-07",
+    "WELT-19",
+    "WELT-23",
+    "QUEST-01",
+    "QUEST-04",
+    "QUEST-12",
+    "PROG-08",
+    "MON-07",
+    "ENT-30",
+    "ENT-68",
+    "ENT-69",
+    "ENT-74",
+    "ENT-148",
+    "ENT-149",
+    "ENT-159"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 02 (natürliche Belege, Fundzensus G01)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/02_NATUERLICHE_BELEGE.md"
+    ],
+    [
+     "Forschung G Prototyp G02 (Seltenheitsmodelle)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json"
+    ],
+    [
+     "Fachplan D §6 (Anker)",
+     "recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "WELT-25",
+   "domaene": "WELT",
+   "titel": "Siedlungseigenart: feste lokale Identität jeder Siedlung",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G8-B; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Jede Siedlung erhält bei Entstehung eine feste Eigenart (Spezialgewerbe, Brauch, örtliche Besonderheit, Wahrzeichen), beim ersten Besuch sichtbar. Inhaltssiedlungen handgeschrieben, im Spiel entstandene aus kleinem Katalog per Seed.",
+   "beobachtung": "",
+   "bedingung": "Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
+   "leitplanke": "Keine automatisch gebuchten NPCs, Waren, Preise oder Aufträge; Eigenart ist Weltlage und Angebotsrahmen, Buchung nur durch tatsächlichen Vorgang (U8-Grundsatz).",
+   "einwaende": [],
+   "spielerwunsch": "User21 (Glassmere als Großstadt erkennbar)",
+   "forschung": "G",
+   "codebelege": [],
+   "siehe": [
+    "WELT-13",
+    "WELT-21",
+    "HANDEL-09",
+    "QUEST-10",
+    "ENT-64",
+    "ENT-155"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G03 (Kalender/Händler)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g03_kalender_wanderhaendler.json"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g8"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "WELT-26",
+   "domaene": "WELT",
+   "titel": "Freiwillige Zwischenzeit auf ausdrücklichen Spielerwunsch",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zurückgestellt",
+    "durch": "Reviewer (GPT, Forschung G, 30.11.2026)",
+    "hinweis": "Als spätere Idee erhalten (G13-A); keine fachliche oder Produktfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "G-42: längere Zwischenzeit für Lernen, Erholung oder Aufenthalt; keine erzwungenen Zeitsprünge oder automatische Hintergrundsimulation.",
+   "beobachtung": "",
+   "bedingung": "Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung.",
+   "leitplanke": "Kanon, Spielerhoheit und NPC-Autonomie wahren; kein zusätzlicher Modellaufruf ohne Entscheidung.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [],
+   "siehe": [
+    "PROG-04",
+    "ENT-56",
+    "ENT-66"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "GPT-Gegenreview und Registerentscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "WELT-27",
+   "domaene": "WELT",
+   "titel": "Regionale Folgen besonderer Bossereignisse",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zurückgestellt",
+    "durch": "Reviewer (GPT, Forschung G, 30.11.2026)",
+    "hinweis": "Als spätere Idee erhalten (G13-A); keine fachliche oder Produktfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "G-43: lokale erzählerische Folgen gebuchter Bossereignisse, später ggf. mechanisch bei gesondertem Nachweis. Keine automatische Weltänderung durch bloßen Zeitablauf.",
+   "beobachtung": "",
+   "bedingung": "Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung.",
+   "leitplanke": "Kanon, Spielerhoheit und NPC-Autonomie wahren; kein zusätzlicher Modellaufruf ohne Entscheidung.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [],
+   "siehe": [
+    "QUEST-04",
+    "KAMPF-04",
+    "WELT-22"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "GPT-Gegenreview und Registerentscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ]
+   ],
+   "quellen_d": ""
   },
   {
    "id": "NPC-02",
@@ -5260,6 +5511,45 @@
    "beobachtung": "rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen."
   },
   {
+   "id": "PARTY-08",
+   "domaene": "PARTY",
+   "titel": "Reit- und Begleittiere als freiwillige spätere Möglichkeit",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "zurückgestellt",
+    "durch": "Reviewer (GPT, Forschung G, 30.11.2026)",
+    "hinweis": "Als spätere Idee erhalten (G13-A); keine fachliche oder Produktfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "G-40: domestizierte Tiere/Monster oder Reittier; eigener Party-/Reisefachplan nötig, keine Mechanik freigegeben.",
+   "beobachtung": "",
+   "bedingung": "Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung.",
+   "leitplanke": "Kanon, Spielerhoheit und NPC-Autonomie wahren; kein zusätzlicher Modellaufruf ohne Entscheidung.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [],
+   "siehe": [
+    "PARTY-05",
+    "PARTY-06",
+    "WELT-08"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "GPT-Gegenreview und Registerentscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
    "id": "KAMPF-01",
    "domaene": "KAMPF",
    "titel": "Haupt- und Nebenaktion je Zug inkl. Charge-Extraband und NPC-Taktik",
@@ -5386,7 +5676,8 @@
     "ENT-102",
     "ENT-106",
     "PROG-11",
-    "PROG-14"
+    "PROG-14",
+    "MON-07"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5438,10 +5729,14 @@
     [
      "Forschung E Beleg 2",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "K4, K17, MON B1/B3/B4, 141#14–28/71–87",
-   "beobachtung": "M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1."
+   "beobachtung": "M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1. Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle."
   },
   {
    "id": "KAMPF-05",
@@ -6345,7 +6640,8 @@
    ],
    "siehe": [
     "WELT-08",
-    "KAMPF-04"
+    "KAMPF-04",
+    "MON-07"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6369,10 +6665,14 @@
     [
      "Ideenarchiv 30.10. §7b",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#7b-vertiefende-externe-recherche-a--monsterökologie-und-creature-design-28102026"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "MON A3/A4/M-E, A1-γ",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Bestiarium (UI-I4) als Spielerwissen statt Artendatenbank; Populationsbesonderheiten als Einträge."
   },
   {
    "id": "MON-06",
@@ -6396,7 +6696,10 @@
    ],
    "siehe": [
     "MON-02",
-    "PROG-08"
+    "PROG-08",
+    "PROG-15",
+    "QUEST-04",
+    "ENT-158"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6416,10 +6719,75 @@
     [
      "Bericht HIS §4 (IK-E12)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G04",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g04_dungeon_zyklusmerkmale.json"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11"
     ]
    ],
    "quellen_d": "Bossloot-Varianten C/E, Plan Z. 377–382",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15."
+  },
+  {
+   "id": "MON-07",
+   "domaene": "MON",
+   "titel": "Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G3-B; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss.",
+   "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
+   "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
+   "einwaende": [],
+   "spielerwunsch": "User04 („einzelne high Level f Gegner“, „es ist zu einfach“)",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/population.js:13–58",
+    "content/monsters.json elite, elite_boss_text"
+   ],
+   "siehe": [
+    "WELT-08",
+    "WELT-24",
+    "KAMPF-04",
+    "QUEST-03",
+    "MON-02",
+    "ENT-05",
+    "ENT-22",
+    "ENT-65",
+    "ENT-79",
+    "ENT-150"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 01 (Ist-Zustand)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g3"
+    ]
+   ],
+   "quellen_d": ""
   },
   {
    "id": "PROG-01",
@@ -6809,10 +7177,14 @@
     [
      "Bericht HIS §4 (IK-E07)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "K5, K16, AIR §4.6",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Kuriositäten als features mit Engineprüfung (G-09)."
   },
   {
    "id": "PROG-07",
@@ -6888,7 +7260,7 @@
    "leitplanke": "Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.",
    "einwaende": [],
    "spielerwunsch": "User04",
-   "forschung": "E",
+   "forschung": "E/G",
    "codebelege": [
     "src/v4/feats.js"
    ],
@@ -6903,7 +7275,10 @@
     "QUEST-12",
     "ENT-104",
     "ENT-106",
-    "PROG-04"
+    "PROG-04",
+    "WELT-24",
+    "ENT-161",
+    "ENT-157"
    ],
    "klassifikation": "REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.",
    "kennungen": [
@@ -6957,10 +7332,18 @@
     [
      "Forschung E Beleg 4",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g10"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27)."
   },
   {
    "id": "PROG-09",
@@ -7322,6 +7705,111 @@
    "beobachtung": "Theoretische Fortschreibung zeigt relative Annäherung; D–S-Qualitätsmechanik nicht simuliert oder abgenommen."
   },
   {
+   "id": "PROG-15",
+   "domaene": "PROG",
+   "titel": "Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G5-B, G6-B; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
+   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück.",
+   "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.",
+   "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/passives.js:81 effectErrors, :161 effectSources, :170 passiveTotals",
+    "content/gear.json instances.quality"
+   ],
+   "siehe": [
+    "MON-06",
+    "HANDEL-08",
+    "HANDEL-09",
+    "PROG-03",
+    "PROG-04",
+    "ENT-22",
+    "ENT-152",
+    "ENT-153"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G06 (Unikate unter Caps)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g06_unikat_caps.json"
+    ],
+    [
+     "Forschung G Prototyp G05 (Materialfluss)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "PROG-16",
+   "domaene": "PROG",
+   "titel": "Meister und besondere Lehrquellen als Weltanker",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G7-B; Zielrichtung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers. Bedingungen individuell und optional; nicht jeder Meister verlangt Prüfung oder Auftrag.",
+   "beobachtung": "",
+   "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Tatenbuch (Fachplan D §12) und WELT-24.",
+   "leitplanke": "NPC-Autonomie (darf ablehnen), keine Skriptquest, keine Lehrerpunkte/Ruf (ENT-09/ENT-20), Lernregeln (LP, Zeit, Affinität, E-Technik nur mit E-Lehrer) unverändert.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/growth.js:119 teacherTags, :135 trainingOfferWhy, :180 teacherNow"
+   ],
+   "siehe": [
+    "PROG-04",
+    "PROG-08",
+    "WELT-24",
+    "NPC-16",
+    "PARTY-06",
+    "ENT-09",
+    "ENT-20",
+    "ENT-154"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 03 (externe Konzepte K29–K31)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g7"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
    "id": "QUEST-01",
    "domaene": "QUEST",
    "titel": "Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)",
@@ -7639,7 +8127,10 @@
     "ENT-101",
     "ENT-111",
     "PROG-11",
-    "QUEST-14"
+    "QUEST-14",
+    "WELT-24",
+    "TECH-18",
+    "ENT-151"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7706,10 +8197,22 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G04",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g04_dungeon_zyklusmerkmale.json"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g4"
     ]
    ],
    "quellen_d": "Q9, 141#14–28",
-   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung."
+   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar)."
   },
   {
    "id": "QUEST-05",
@@ -8193,14 +8696,17 @@
    "leitplanke": "Keine automatische Anlage aus beiläufiger Absicht, NPC-Bitte oder Extractor; kein Geld, keine automatischen XP, kein Rangcredit, kein formaler Privatvertrag oder Arbeitsnachweis.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "D",
+   "forschung": "D/G",
    "codebelege": [],
    "siehe": [
     "QUEST-01",
     "PROG-08",
     "UI-I2",
     "ENT-06",
-    "ENT-77"
+    "ENT-77",
+    "WELT-24",
+    "PROG-16",
+    "ENT-156"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -8217,10 +8723,18 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung N5",
      "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n5"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g9"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Vorhaben auf Weltankern, Meistern und Legenden (G-28); angebotene Startvorhaben nicht beschlossen (G9-B)."
   },
   {
    "id": "QUEST-13",
@@ -8706,21 +9220,23 @@
    "titel": "Handwerk/Crafting aus Trophäen und Materialien",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Fachplan (Bossloot)",
-    "hinweis": ""
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung G, 30.11.2026)",
+    "hinweis": "G6-B Zielrichtung, konkrete Mechanik nicht freigegeben"
    },
    "besitzstand": "",
-   "rest": "nur als spätere Erweiterung erwähnt, kein Fachplan W6 als langfristige Wirtschaftsrichtung: Materialien/Trophäen später für glaubwürdige freiwillige Anfertigung/Dienste. Keine konkrete Craftingmechanik freigegeben.",
+   "rest": "nur als spätere Erweiterung erwähnt, kein Fachplan W6 als langfristige Wirtschaftsrichtung: Materialien/Trophäen später für glaubwürdige freiwillige Anfertigung/Dienste. Keine konkrete Craftingmechanik freigegeben. Freiwillige Anfertigung mit Materialverbrauch, Preis, Zeit und Übergabe; keine Grindvorgabe.",
    "bedingung": "Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/G",
    "codebelege": [],
    "siehe": [
     "ENT-109",
-    "HANDEL-09"
+    "HANDEL-09",
+    "PROG-15",
+    "ENT-153"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8745,9 +9261,21 @@
     [
      "Forschung E Beleg 5",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G05",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung G: freiwillige Anfertigung bei Handwerkern bestätigt (G6-B); G05: Material je Räumung 8–55 cp, zwei bis drei Räumungen je Stück lediglich Simulationshypothese, keine Grindvorgabe; Trophäen-Unikate über PROG-15."
   },
   {
    "id": "HANDEL-09",
@@ -8765,7 +9293,7 @@
    "leitplanke": "Kein Pflicht-Engine-Shop, globale Marktverwaltung, Preisdeckel, Zwangssenken oder Scaling am PC-Vermögen. Keine rückwirkenden Preis-/Materialänderungen, außergewöhnliche tatsächliche Ware darf verkauft werden. Einzelwerte nach Herkunft, Seltenheit und Verwendung.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/G",
    "codebelege": [],
    "siehe": [
     "HANDEL-01",
@@ -8775,7 +9303,9 @@
     "PROG-12",
     "PROG-13",
     "ENT-109",
-    "ENT-112"
+    "ENT-112",
+    "WELT-24",
+    "WELT-25"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -8808,10 +9338,14 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Wirtschaftsrechnung setzt Verkauf und theoretische Beuteteilung voraus; kein Nachweis verfügbarer Münzen."
+   "beobachtung": "Wirtschaftsrechnung setzt Verkauf und theoretische Beuteteilung voraus; kein Nachweis verfügbarer Münzen. Forschung G: Spezialisten als Inhalt (G-17), seltene Materialklassen aus Weltankern (G-25)."
   },
   {
    "id": "PLAN-01",
@@ -9985,11 +10519,13 @@
    "leitplanke": "keine zweite Zustandsquelle",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "A",
+   "forschung": "A/G",
    "codebelege": [],
    "siehe": [
     "ENT-77",
-    "QUEST-12"
+    "QUEST-12",
+    "WELT-24",
+    "ENT-156"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10021,11 +10557,19 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung N5",
      "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n5"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g9"
     ]
    ],
    "nutzen": "Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle.",
    "quellen_d": "K11",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler."
   },
   {
    "id": "UI-I3",
@@ -10101,10 +10645,12 @@
    "leitplanke": "Spieleransicht erworbenen Wissens, keine Arten-Inhaltsdatenbank (ENT-22); nicht mit der verworfenen Bestiarium-Datenbank M-A verwechseln",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "A",
+   "forschung": "A/G",
    "codebelege": [],
    "siehe": [
-    "ENT-22"
+    "ENT-22",
+    "MON-07",
+    "ENT-156"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10117,10 +10663,18 @@
     [
      "04 UI-Ideenvorrat (vor Umstellung)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g9"
     ]
    ],
    "nutzen": "Entdeckte Monster und tatsächlich erworbenes Wissen über sie; keine vorzeitige Offenlegung unbekannter Werte, Fähigkeiten oder Begegnungen.",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Bestiarium mit Populationsbesonderheiten als Spielerwissen (G-29)."
   },
   {
    "id": "UI-I5",
@@ -10138,9 +10692,11 @@
    "leitplanke": "keine zweite Berechnung",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "A",
+   "forschung": "A/G",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-158"
+   ],
    "klassifikation": "",
    "kennungen": [
     "UI-I5"
@@ -10156,10 +10712,18 @@
     [
      "E-HUD .262",
      "recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Bestätigte Forschung-G-Entscheidung",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11"
     ]
    ],
    "nutzen": "Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.",
-   "beobachtung": ""
+   "beobachtung": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11)."
   },
   {
    "id": "UI-I6",
@@ -11057,6 +11621,53 @@
     ]
    ],
    "beobachtung": ""
+  },
+  {
+   "id": "TECH-18",
+   "domaene": "TECH",
+   "titel": "Lesart seltener Hashziehungen absichern",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Neue seltene Ziehungen (1–5 %) aus hash32 per Modulo (wie PULSE) oder mit festem Suffix hinter der variablen Schlüsselstelle lesen; billiger Gleichverteilungs-Regressionstest.",
+   "beobachtung": "Hohe Bits von FNV-1a korrelieren bei Schlüsseln mit variablem Ende (mittlerer Nachbarabstand 0,04 statt 0,33); PULSE und Bossloot nicht betroffen.",
+   "bedingung": "Bei Umsetzung von WELT-24, MON-07, QUEST-04-Merkmalen.",
+   "leitplanke": "Keine Änderung bestehender Ziehungen (Replay-/Fingerprintstabilität).",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/util.js:59 hash32",
+    "src/v4/pulse.js:68 draw"
+   ],
+   "siehe": [
+    "WELT-24",
+    "MON-07",
+    "QUEST-04",
+    "ENT-160"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 01 §5",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Gegenreview",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ]
+   ],
+   "quellen_d": ""
   },
   {
    "id": "PROZ-01",
@@ -15304,6 +15915,415 @@
     [
      "Bestätigte Detailentscheidung und GPT-Präzisierungen",
      "recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-148",
+   "titel": "Weltverankerte mechanisch wertvolle Besonderheiten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G1-B: Außergewöhnliche mechanisch wertvolle Entdeckungen an stabile Weltidentitäten binden (Seed, Ort/Population/Dungeon). PULSE liefert Hinweise und seltene erzählerische Spielarten, würfelt die Besonderheit nicht neu. Keine Pity-Timer oder neue Farmchance durch Umbenennung/Erfinden von Gebieten. Bestehende zufällige Beute und Bossbelohnungen bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "MON-07",
+    "ENT-05",
+    "ENT-22",
+    "ENT-68"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G1",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-149",
+   "titel": "Weltanker v1 plus Narratorführung und Inhalt",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G2-B: Erste Engineerweiterung Fundstätten und außergewöhnliche Individuen auf gemeinsam nutzbarer D-Ankergrundlage. Weltanker existieren unabhängig von Gildenaufträgen; keine konkurrierende Datenbank. Hinweise freiwillig; gewöhnliche offen zugängliche Lagerbeute und sichtbare Schätze ohne unnötigen Suchwurf, echte verborgene Funde mit belegter Erkundung/Suche. Keine künstliche Pflichtfolge. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "MON-07",
+    "WELT-07",
+    "ENT-118",
+    "ENT-119"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G2",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g2"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-150",
+   "titel": "Seltene außergewöhnliche Individuen in Populationen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G3-B: Feste seltene Populationsbesonderheit mit erkennbaren Merkmalen, keine PC-Skalierung und keine Prosa-Designation. Höherrangige Irrläufer später gesondert ausgestalten; glaubwürdige Gefahrenzeichen, Ausweich- und Rückzugsmöglichkeiten. Keine neue Rangfreigabe. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-07",
+    "KAMPF-04",
+    "ENT-05",
+    "ENT-100"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G3",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g3"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-151",
+   "titel": "Individuelle Dungeonmerkmale und neue Dungeons",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G4-B: Gründungsmerkmale und neue echte Dungeons zunächst in neuen Inhalten und anspruchsvolleren Etagen; bestehende Einstiegsdungeons nicht mechanisch umbauen. Zyklusmerkmale später nach natürlicher Bewährung; lineare Abschnittsarchitektur und E-D1/D2 bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-04",
+    "WELT-24",
+    "KAMPF-04",
+    "ENT-30",
+    "ENT-99",
+    "ENT-100"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G4",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g4"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-152",
+   "titel": "Unikatmerkmale unter bestehenden gemeinsamen Effektgrenzen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G5-B: Für erste F/E-Einführung höchstens ein kleines Merkmal aus bestehendem Effektvokabular, fest bei Entstehung, getragen wirksam; gemeinsame Caps. Keine parallele Bonusengine oder freie Modellwerte. Höhere Ränge später gesondert entscheiden, keine dauerhafte universelle Beschränkung oder D+-Freigabe. Echte Ausrüstungspfade inklusive An-/Ablegen, Tausch, Weitergabe, Kampf und Ressourcen testen; Prototyp G06 allein genügt nicht. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-15",
+    "PROG-03",
+    "ENT-22",
+    "ENT-115"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G5",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-153",
+   "titel": "Freiwillige Anfertigung durch Handwerker",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G6-B: Material und Trophäen für plausible Anfertigung bei Handwerkern mit echten Angeboten, Profil, Materialverbrauch, Preis, Zeit und Übergabe. Keine Rezeptbuchpflicht, kein Grind, keine Reparatur-/Verschleißschleife. Mengenhypothese zwei bis drei Räumungen nicht als Balancewert beschlossen. Trophäen-Unikate begrenzt durch Weltinhalt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "HANDEL-08",
+    "PROG-15",
+    "ENT-109"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G6",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g6"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-154",
+   "titel": "Meister und besondere Lernquellen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G7-B: Seltene Lehrpersonen, Lehrstätten und Lehrquellen als Weltanker. Individuelle Bedingungen, nur belegbare Voraussetzungen engineprüfen; nicht jeder Meister braucht Prüfung/Auftrag. NPC-Zustimmung bleibt frei; vorhandene Lernregeln und organische Entwicklung nutzen, keine Lehrerrufpunkte. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-16",
+    "PROG-04",
+    "NPC-16",
+    "ENT-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G7",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g7"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-155",
+   "titel": "Siedlungseigenart vor Händlerfahrplänen und Kalender",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G8-B: Feste lokale Eigenart zuerst, reisende Händler danach, begrenzter Kalender später gemeinsam mit B. Stabile Routen und tatsächliche Begegnungen müssen bei neuen Siedlungen und veränderten NPC-Umständen konsistent bleiben; keine Teleportation, keine neue Hintergrundsimulation, keine automatisch gebuchten Waren/Preise. Parameter aus G03 nur Planungswerte. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "WELT-21",
+    "ENT-64"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G8",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g8"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-156",
+   "titel": "Persönliche Vorhaben und sichtbare Lebensbilanz",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G9-B: Frei gesetzte persönliche Ziele auf Weltankern mit Journal/Tatenbuch/Bestiarium aus belegtem Spielerwissen verbinden. Keine automatisch angelegten Startziele, keine Pflicht-Sammellisten, keine Bonus-XP. Langfristige Schüler/Gefährten mit C/E; kein separates Ziel- oder Gedächtnissystem. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-12",
+    "UI-I2",
+    "UI-I4",
+    "PARTY-06",
+    "PROG-08",
+    "ENT-77"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G9",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g9"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-157",
+   "titel": "Besondere Taten aus tatsächlichen Leistungen ohne Challenge-Bonus",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G10-B: Freiwillige Erschwernisse als belegte Taten aus tatsächlich vollbrachter Leistung (auch ohne vorherige Erklärung); keine Challenge-Aktivierung, kein Beutebonus oder Belohnungsmultiplikator. Einmaligkeit, Leistungsbezug und zunächst keine Klassenwirkung gemäß D/E. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-08",
+    "ENT-81",
+    "ENT-104",
+    "ENT-124"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G10",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g10"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-158",
+   "titel": "Bossbeute zunächst natürlich beobachten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G11-A: Bisher nicht angelegte Sonderwaffen und ungenutzter Skill Stone als Beobachtung, nicht als erwiesener Motivations- oder Balancefehler. Kurze Kampagnen und frühere #item-Probleme berücksichtigen. User22 beobachten, kein vorsorglicher UI-/Beutepatch. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-06",
+    "UI-I5"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G11",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g11"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-159",
+   "titel": "Feste Legenden mit historischen Spuren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G12-B: Wenige feste Legendenanker pro Reich langfristig, mit Überresten, Personen oder Fundstätten; keine Vollsimulation oder generierte Weltgeschichte. Legenden können unvollständig, umstritten oder falsch überliefert sein; Weltwahrheit und Perspektivwissen getrennt, keine Pflichtkette. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "WELT-05",
+    "ENT-126"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G12",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g12"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-160",
+   "titel": "Forschung G vollständig und kollisionsfrei im Register erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "G13-A: Neue Ideen und Beobachtungen aus Forschung G mit Quellen übernehmen, bereits belegte Kennungen neu zuordnen statt überschreiben. Spätere Ideen G-40/G-42/G-43 ausdrücklich erhalten, nicht als freigegeben ausweisen. Reviewer-Vorschläge von Nutzerentscheidungen trennen; keine Produktimplementierung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung G)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "WELT-25",
+    "MON-07",
+    "PROG-15",
+    "PROG-16",
+    "TECH-18",
+    "PARTY-08",
+    "WELT-26",
+    "WELT-27"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung G13",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ],
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-161",
+   "titel": "Seltenheit per Dürreschutz/Pity, Neu-Würfeln, Echtzeit-Events, Belohnungsmultiplikator für freiwillige Erschwernis",
+   "art": "verworfen",
+   "entscheider": "Reviewer (Claude, Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "Reviewerempfehlung Forschung G, keine Nutzerentscheidung: Dürreschutz hat im Prototyp G02 den höchsten Farmhebel (5,05) und macht Seltenes planbar; Neu-Würfeln (Diablo-IV-Sigille) widerspricht Determinismus und Swipe/Reload-Regel; Echtzeit-Events und Countdowns erzeugen FOMO; Beutebonus für selbstgewählte Erschwernis wird zum Farmhebel und zur Reglerbürokratie. Freiwillige Erschwernis höchstens als Tat (PROG-08). Nutzer bestätigt G1-B und G10-B (siehe separate Entscheidungen); weitere Ablehnungen bleiben als Reviewerempfehlung gekennzeichnet.",
+   "aliase": [],
+   "seit": "2026-11-30",
+   "reaktivierung": "nur durch ausdrückliche Nutzerentscheidung",
+   "siehe": [
+    "WELT-24",
+    "QUEST-04",
+    "PROG-08",
+    "ENT-22",
+    "ENT-35",
+    "ENT-148",
+    "ENT-157"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G02",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json"
+    ],
+    [
+     "Forschung G Beleg 03",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md"
+    ],
+    [
+     "GPT-Gegenreview und Nutzerentscheidungen",
+     "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md"
     ]
    ]
   }

@@ -4,7 +4,7 @@ import { privateQuestsOf } from './content.js';
 // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
 // dice) can never enter through this channel.
 import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
-import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameEvents } from './knowledge.js';
+import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameEvents, seenBy } from './knowledge.js';
 import { awardXp, questXp } from './progression.js';
 import { applyCoin, parseCoin, formatCoin } from './economy.js';
 import { deriveCharacter } from './derived.js';
@@ -678,7 +678,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const publicly = m.public === true ? [...present].filter((id) => (state.scene.awareness[id] || 'aware') !== 'unaware') : [];
         const witnesses = uniq(['pc', ...who, ...named, ...publicly].filter(alivePresent));
         const text = String(m.text).slice(0, 300).replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
-        events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: concealed ? ['pc'] : witnesses.slice(), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg } } });
+        events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg } } });
         accepted.push(`memory: ${String(m.text).slice(0, 60)}`);
     }
     // items and coin (Core #20: only real hand-overs; Core #22: exact whole-Copper arithmetic)

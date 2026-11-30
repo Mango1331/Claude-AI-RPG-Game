@@ -280,6 +280,22 @@ export function memoryText(state, m, viewer = null) {
 }
 
 /**
+ * .277 (User21 R2-03): his own party here: members who have not left, present and alive. They go and hide with him: no
+ * Stealth check is made against them, and his concealment is from the others, never from them.
+ */
+export function companionsHere(state) {
+    return Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && state.scene.present.includes(m.who)
+        && state.entities[m.who] && state.entities[m.who].status !== 'dead').map((m) => m.who);
+}
+
+/** .277: who sees Alaric in a moment: the witnesses, or while he is hidden only he and his own party here. */
+export function seenBy(state, witnesses, concealed = state.scene.concealed.includes('pc')) {
+    if (!concealed) return witnesses.slice();
+    const own = new Set(companionsHere(state));
+    return ['pc', ...witnesses.filter((id) => id !== 'pc' && own.has(id))];
+}
+
+/**
  * Present, living entities (physical presence only; the dead and the absent are excluded). Present is not perceiving:
  * callers that grant knowledge or memories also drop NPCs that are unaware of the scene.
  */

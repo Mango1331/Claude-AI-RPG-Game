@@ -28,7 +28,7 @@ import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
 import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown } from './knowledge.js';
+import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { parseCoin } from './economy.js';
@@ -1009,7 +1009,7 @@ function fightMemory(s, content, enc, summary) {
     const witnesses = uniq([...perceivers(s).filter((id) => s.scene.awareness[id] !== 'unaware'), ...foes.filter((c) => s.entities[c.id].status !== 'dead').map((c) => c.id)]);
     return {
         id: `m.${enc.id}`, turn: s.turn, minute: s.clock.minute, text, who: ['pc', ...foes.map((c) => c.id)], witnesses,
-        seen: s.scene.concealed.includes('pc') ? ['pc'] : witnesses.slice(), location: s.scene.location, place: s.scene.place,
+        seen: seenBy(s, witnesses), location: s.scene.location, place: s.scene.place,
         importance: 7, kind: 'combat',
     };
 }
@@ -1062,8 +1062,9 @@ export function narratorReply(state, content, replyText, { msg = null, stripTrac
  * calls it at every step that changes who is with him (src/v4/world.js), V3 at the end of the reply.
  */
 export function perceiveAll(s, emit, { unaware = null } = {}) {
+    const own = new Set(companionsHere(s));
     for (const id of perceivers(s)) {
-        if (id === 'pc' || s.entities[id].kind !== 'npc' || s.scene.concealed.includes('pc') || knows(s, id, PC_LOOK_FACT)) continue;
+        if (id === 'pc' || s.entities[id].kind !== 'npc' || (s.scene.concealed.includes('pc') && !own.has(id)) || knows(s, id, PC_LOOK_FACT)) continue;
         // 4.3.0-c.6.6: seeing him (this knowledge, his look) and the fight's awareness (scene.awareness, Ambush) are two
         // things. Someone with him who has not been established as unaware has seen him (c.6.2); an Ambush still needs
         // an established "unaware" (src/combat.js initEncounter). unaware: whom the same reply establishes as unaware in
@@ -1092,11 +1093,13 @@ export function selfIntro(s, emit, canonical = s.entities.pc?.full_name) {
 function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
     const input = String(s.last.input || '').replace(/’/g, "'");
     const escape = name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (!nameFact || s.scene.concealed.includes('pc')) return;
+    if (!nameFact) return;
+    // hidden, he is heard only by his own party here (.277, User21 R2-03)
+    const hidden = s.scene.concealed.includes('pc') ? new Set(companionsHere(s)) : null;
     // A name fact grants its entire value. A shortened introduction cannot disclose an unspoken surname.
     const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameFact) + "(?![\\p{L}\\p{N}'-])", 'iu');
     if (!intro.test(input)) return;
-    const listeners = perceivers(s).filter(id => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware');
+    const listeners = perceivers(s).filter(id => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
     const names = new Map();
     for (const e of Object.values(s.entities)) {
         if (e.kind !== 'npc') continue;

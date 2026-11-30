@@ -4,6 +4,7 @@
 // one pre-committed CHECK DIE per turn that the narrator must use (Core #9: one roll, never rerolled).
 import { num } from './util.js';
 import { effectiveStats } from './passives.js';
+import { companionsHere } from './knowledge.js';
 
 export function checkChance(actor, opposition, actorMods = [], oppMods = []) {
     const a = num(actor * (1 + actorMods.reduce((s, x) => s + (Number(x) || 0), 0) / 100));
@@ -34,13 +35,16 @@ export function detectionScore(state, content, id) {
  * With nobody present the action is automatic (Core #7: uncontested -> no roll).
  */
 export function stealthEvents(state, content, dice, { mods = [] } = {}) {
-    const observers = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && state.entities[id].status !== 'dead');
+    // .277 (User21 R2-03): his own party here hides with him; they are never the opposing observers and what they know
+    // of him stays as it is. With only them here the action is automatic, as with nobody present.
+    const own = new Set(companionsHere(state));
+    const observers = state.scene.present.filter((id) => id !== 'pc' && !own.has(id) && state.entities[id] && state.entities[id].status !== 'dead');
     const pc = { stats: effectiveStats(state.entities.pc.sheet, content) };
     const concealedOthers = state.scene.concealed.filter((x) => x !== 'pc');
     if (!observers.length) {
         return {
             events: [{ t: 'scene.concealed', d: { ids: [...concealedOthers, 'pc'] } }],
-            check: { label: 'Stealth', automatic: true, success: true, note: 'nobody present to notice (automatic, no roll)' },
+            check: { label: 'Stealth', automatic: true, success: true, note: own.size ? 'only his own party here (automatic, no roll)' : 'nobody present to notice (automatic, no roll)' },
         };
     }
     let best = observers[0];

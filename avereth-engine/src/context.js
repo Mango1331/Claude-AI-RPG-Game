@@ -16,7 +16,7 @@ import { passiveOffers } from './v4/passive_growth.js';
 import { skillOffers } from './v4/skill_growth.js';
 import { className, classText, classOffer } from './v4/class_growth.js';
 import {
-    knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf,
+    knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
 } from './knowledge.js';
 import { rank, pack, Bm25 } from './retrieval.js';
@@ -217,7 +217,8 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         : `${identity}${fields.map(({ key, value }) => `; ${key}: ${value}`).join('')}${tail}${absent ? '; NOT PRESENT' : ''}`);
     if (statusOf(state, id) === 'dead') return lines[0];
     const aware = absent ? null : state.scene.awareness[id];
-    const unseen = !absent && state.scene.concealed.includes('pc');
+    // .277 (User21 R2-03): hidden from the others, never from his own party here
+    const unseen = !absent && state.scene.concealed.includes('pc') && !companionsHere(state).includes(id);
     const concealment = unseen ? (v4 && c && aware === 'aware' ? '; recorded concealment does not cancel this observer\'s combat awareness' : '; Alaric is currently UNSEEN') : '';
     if (e.kind === 'creature') {
         lines.push(`  awareness of Alaric: ${aware || 'not established'}${concealment}`);

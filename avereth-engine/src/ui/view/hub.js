@@ -52,6 +52,16 @@ export function paymentsHtml(list, { confirm = null } = {}) {
         + '</div>').join('')}</div>`;
 }
 
+/**
+ * The amount of an open give row (review of .275): without an amount field (a single unit) no quantity; 1 to max as that
+ * quantity (1 included: without a quantity the give handler moves the whole stack); anything else is refused in the row.
+ */
+export function giveAmount(raw, max) {
+    if (raw == null) return { ok: true, qty: null };
+    const n = Number(raw);
+    return String(raw).trim() !== '' && Number.isInteger(n) && n >= 1 && n <= Number(max) ? { ok: true, qty: n } : { ok: false, reason: `Menge zwischen 1 und ${max} wählen.` };
+}
+
 /** Which tab is there, which is closed and why, its count and attention mark (the situation of this state). */
 export function tabStates(s, content, { generating = false, trade = 0, travel = 0, travelBlocked = null, partyShown = false, map = false, restOk = true } = {}) {
     // review of .275: an attack about to begin (pending_combat) is a fight for every engine gate, so for the tabs too (F3)
@@ -346,13 +356,11 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (giveYes) {
             e.preventDefault();
             const id = giveYes.dataset.avGiveYes, sel = host.querySelector(`[data-av-give-select="${CSS.escape(id)}"]`), n = host.querySelector(`[data-av-give-qty="${CSS.escape(id)}"]`);
-            const qty = n ? Number(n.value) : null;
-            // a cleared or invalid amount is refused here: without an amount the give handler moves the whole stack (the row
-            // stays as he set it, the recipient included)
-            if (n && !(Number.isInteger(qty) && qty >= 1 && qty <= Number(n.max))) { tell?.(`Menge zwischen 1 und ${n.max} wählen.`); n.focus(); return; }
+            // a cleared or invalid amount is refused here (the row stays as he set it, the recipient included)
+            const amount = giveAmount(n ? n.value : null, n?.max);
+            if (!amount.ok) { tell?.(amount.reason); n.focus(); return; }
             giveDefault = null; pending = null; drawPane('inventory');
-            // the quantity he chose, 1 included: without a quantity the give handler moves the whole stack
-            actions.give?.(id, sel?.value, Number.isInteger(qty) && qty >= 1 ? qty : null);
+            actions.give?.(id, sel?.value, amount.qty);
         }
         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
         // E8: the Charakter pane

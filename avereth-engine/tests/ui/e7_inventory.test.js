@@ -12,7 +12,7 @@ import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { rec, foldChat } from '../../src/host.js';
 import { validateActionSelection, actionPrefix, reconcileHudPlan } from '../../src/action_input.js';
 import { inventoryModel, presentModel } from '../../src/ui/model/panes.js';
-import { inventoryHtml, presentHtml } from '../../src/ui/view/hub.js';
+import { inventoryHtml, presentHtml, giveAmount } from '../../src/ui/view/hub.js';
 import { systemPreview } from '../../src/ui/model/system_actions.js';
 import { turnChanges } from '../../src/ui/model/turn_changes.js';
 import { itemTraits } from '../../src/v4/items.js';
@@ -204,7 +204,8 @@ test('E7 (review of .275): a dead PC: no system action (a potion books nothing: 
     chat.at(-1).extra.avereth.events.splice(-1, 0, { t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: 0 } }, { t: 'entity.status', d: { id: 'pc', status: 'dead' } });
     const s = foldChat(chat).state;
     assert.equal(s.entities.pc.status, 'dead');
-    for (const cmd of ['#use obj.test.healing_potion', '#drop obj.test.healing_potion', '#unequip weapon', `#use ${RATION}`]) {
+    const npc = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && !s.party?.members?.[id]);
+    for (const cmd of ['#use obj.test.healing_potion', '#drop obj.test.healing_potion', '#unequip weapon', `#use ${RATION}`, `#party invite ${npc}`]) {
         const c = structuredClone(chat);
         const r = await system(c, cmd);
         assert.equal(r.action, 'panels', cmd);
@@ -226,6 +227,8 @@ test('E7 F2 (review of .275): #take only of a free thing nobody may keep: not by
         const g = m.ground.find((o) => o.id === obj);
         assert.deepEqual([g.take, g.why], [false, why], `${id}: no Aufheben`);
         assert.ok(!presentHtml(m).includes(`data-av-take="${obj}"`), `${id}: no button`);
+        // the pane says why (second review of .275)
+        assert.match(presentHtml(m), why === 'trader' ? /Ein Händler ist hier/ : /Gegner in der Nähe/, `${id}: the reason`);
         const r = await system(chat, `#take ${obj}`);
         assert.equal(r.action, 'panels');
         assert.match(r.panels.join('\n'), said);
@@ -269,4 +272,10 @@ test('E7 F2 (second review of .275): what he laid down himself he takes back at 
     assert.deepEqual([g.take, g.why], [true, null], 'his own: Aufheben');
     await system(chat, `#take ${laid.id}`);
     assert.equal(foldChat(chat).state.objects[laid.id].holder?.entity, 'pc', 'back in his pack');
+});
+
+test('E7 (review of .275): the amount of a give row: 1 to the stack as that quantity (1 included), nothing else; no field, no quantity', () => {
+    assert.deepEqual(giveAmount(null, undefined), { ok: true, qty: null }, 'a single unit has no amount field');
+    for (const [raw, qty] of [['1', 1], ['2', 2], ['3', 3]]) assert.deepEqual(giveAmount(raw, '3'), { ok: true, qty }, raw);
+    for (const raw of ['', ' ', '0', '4', '-1', '1.5', 'x']) assert.deepEqual(giveAmount(raw, '3'), { ok: false, reason: 'Menge zwischen 1 und 3 wählen.' }, `'${raw}'`);
 });

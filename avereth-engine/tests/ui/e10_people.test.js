@@ -11,7 +11,7 @@ import { foldChat } from '../../src/host.js';
 import { peopleModel, PERSON_FIELDS, talkDraft } from '../../src/ui/model/people.js';
 import { personCardsHtml, presentHtml } from '../../src/ui/view/hub.js';
 import { presentModel } from '../../src/ui/model/panes.js';
-import { partyControls, partyControl } from '../../src/v4/party_actions.js';
+import { partyControls, partyControl, tacticOptions } from '../../src/v4/party_actions.js';
 import { tradePartners } from '../../src/trade_input.js';
 
 const content = await loadProductContent();
@@ -88,7 +88,7 @@ test('E10: "Ansprechen" is his own words with the one person named; text he type
     assert.equal(talkDraft('Merchant', 'npc.npcstallholder', 'How much for the rope?'), 'How much for the rope? (Target: Merchant, npc.npcstallholder.)');
 });
 
-test('E10 (second review of .275): a dead PC: no invitation on a card, no party control, #party refused before any model call', async () => {
+test('E10 (second review of .275): a dead PC: no invitation on a card, no party control or tactic, #party refused before any model call', async () => {
     const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), alive = foldChat(chat).state;
     const invitee = partyControls(alive, content).find((a) => a.act === 'invite')?.ref;
     assert.ok(invitee, 'alive: an invitation is offered');
@@ -97,6 +97,9 @@ test('E10 (second review of .275): a dead PC: no invitation on a card, no party 
     assert.equal(s.entities.pc.status, 'dead');
     assert.ok(peopleModel(s, content).every((c) => !c.actions.invite), 'no invitation');
     assert.deepEqual(partyControls(s, content), []);
+    const follower = Object.keys(s.party?.members || {}).find((id) => s.party.members[id].mode === 'follow');
+    assert.ok(follower && tacticOptions(alive, follower, content).length > 0, 'alive: tactics for Ossen');
+    assert.deepEqual(tacticOptions(s, follower, content), [], 'dead: no tactics');
     const r = await partyControl(s, content, { act: 'invite', ref: invitee, source: 'native', revision: null }, async () => { throw new Error('no model call for a dead PC'); });
     assert.deepEqual(r.events, []);
     assert.match(r.command.panels.join('\n'), /Alaric is dead/);

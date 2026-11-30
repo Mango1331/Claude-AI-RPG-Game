@@ -153,6 +153,12 @@ test('E8 mixed mode (review of .275): the chosen training restated, or the same 
     await mixed(twice, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, quote: 'and again' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } });
     assert.match(rec(twice.at(-1)).action_error || '', /steht nochmals im Plan/);
     assert.deepEqual(booked(twice), [], 'no booking');
+    // the chosen lesson restated without its teacher is still the chosen lesson (a field it leaves out is the chosen one)
+    const lesson = withPrimerAndTeacher(), text = 'Mira shows me the bolt. Then I go over the bolt once more.';
+    const bound = { ...host, learn: 'bolt', teacher: 'npc.mira', quote: 'Mira shows me the bolt' };
+    await mixed(lesson, { kind: 'train', learn: 'bolt', teacher: 'npc.mira', minutes: 60 }, { commands: [bound, { ...bound, seq: 2, teacher: null, quote: 'Then I go over the bolt once more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, text);
+    assert.match(rec(lesson.at(-1)).action_error || '', /steht nochmals im Plan/);
+    assert.deepEqual(booked(lesson), []);
     // a further training that names no goal is no duplicate: it is time spent and learns nothing; the chosen one learns once
     // (second review of .275: the turn was refused as a whole)
     const unnamed = base();

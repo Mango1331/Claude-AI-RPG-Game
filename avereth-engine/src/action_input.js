@@ -459,11 +459,12 @@ export function reconcileHudPlan(input,commands,binding) {
         || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'
         // E6: the same contract or the board a second time
         || ['quest.turn_in','quest.abandon','board.read'].includes(c.type)
-        // E8 (review of .275): the same answer to the same offer, or the chosen learning restated (the same goal, manual and
-        // teacher); another goal stays an extra action, and one that names none learns nothing (the handler asks back). An
-        // opposite answer is no duplicate but a contradiction: the planner's decision "conflict" (UI-R1)
+        // E8 (review of .275): the same answer to the same offer, or the chosen learning restated: it names a goal, manual or
+        // teacher, and only the chosen ones. Another goal stays an extra action, and further time that names none learns
+        // nothing. An opposite answer is no duplicate but a contradiction: the planner's decision "conflict" (UI-R1)
         || c.offer===e.offer && c.offer
-        || (c.type==='activity' && c.kind===e.kind && ['learn','material','teacher'].every(k=>(c[k]??null)===(e[k]??null)))))))
+        || (c.type==='activity' && c.kind===e.kind && ['learn','material','teacher'].some(k=>c[k]!=null)
+            && ['learn','material','teacher'].every(k=>c[k]==null || c[k]===e[k]))))))
         return refusal('Die ausgewählte Aktion steht nochmals im Plan');
     // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
     // so it checks the rule itself here

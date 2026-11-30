@@ -24,6 +24,7 @@ function activeCombatant(enc,id) {
 }
 
 export function tacticOptions(s,who,content) {
+    if (s?.entities?.pc?.status==='dead') return []; // review of .275: the campaign has ended
     const member=s.party?.members[who];
     if (!available(s,who) || member?.mode!=='follow') return [];
     return Object.entries(tacticLabels).flatMap(([kind,label])=>{

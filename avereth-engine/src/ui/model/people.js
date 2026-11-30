@@ -39,7 +39,8 @@ export function peopleModel(s, content) {
             actions: {
                 talk: npc, trade: calm && npc && partners.has(id), give: calm && npc && !hostile && carries,
                 // not offered against his own companions (free text stays open for anything); in a running fight the fight's
-                // own controls choose the target (F3: no second combat control; review of .275)
+                // own controls choose the target (F3: no second combat control; review of .275). With an attack about to
+                // begin there is no combat message yet: "Kampf beginnen" is the only fight control, and the mark stays
                 attack: !s.encounter && !dead && !(member && member.mode !== 'left') && !!attackTargetHere(s, id), invite: calm && npc && invites.has(id),
             },
         };

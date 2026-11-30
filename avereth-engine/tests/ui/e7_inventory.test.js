@@ -179,7 +179,7 @@ test('E7 panes: the actions each item allows; contract pieces and handing over a
     assert.match(html, new RegExp(`data-av-use-now="${RATION.replace(/\./g, '\\.')}"`));
     assert.match(html, new RegExp(`data-av-drop-ask="${slip.id.replace(/\./g, '\\.')}"`), 'a contract piece asks again');
     assert.match(html, /data-av-unequip="weapon"/);
-    assert.match(inventoryHtml(m, { pending: { kind: 'give', id: RATION } }), /data-av-give-to=.*data-av-give-yes/s);
+    assert.match(inventoryHtml(m, { pending: { kind: 'give', id: RATION } }), /data-av-give-select=.*data-av-give-yes/s);
     assert.match(inventoryHtml(m, { pending: { kind: 'drop', id: slip.id } }), /Wirklich hier liegen lassen\?/);
     // the ground: a free object is taken at once
     assert.match(presentHtml(presentModel(foldChat(U20, 25).state, content)), /data-av-take="obj\.t20\.rusted_old_sword"/);

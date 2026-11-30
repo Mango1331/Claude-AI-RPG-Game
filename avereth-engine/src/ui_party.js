@@ -40,7 +40,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             const b=el('button',parent,label);
             b.type='button'; b.dataset.partyAction=act;
             if (typeof ref==='string') b.dataset.ref=ref;
-            b.onclick=()=>{
+            const go=()=>{
                 if (revision()!==stamp) {draw();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
                 const message=blocked() || (act!=='tactic' && organisation);
                 if (message) {reason.textContent=message;return;}
@@ -49,12 +49,24 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
                 panel.open=false;
                 send(['#party',act,value].filter(Boolean).join(' '));
             };
+            // E10 (§6.9, D3): paying a claim is money out: asked again in the same row first
+            b.onclick=act!=='pay'?go:()=>{
+                if (b.nextElementSibling?.dataset?.partyConfirm) return;
+                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.setAttribute('role','group');
+                const text=document.createElement('span');text.textContent='Wirklich zahlen? Die Münzen gehen sofort über.';
+                const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, zahlen';yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
+                const no=document.createElement('button');no.type='button';no.textContent='Abbrechen';no.className='av-btn av-btn-small';no.onclick=()=>{row.remove();b.focus();};
+                row.append(text,' ',yes,' ',no);b.after(row);no.focus();
+            };
             return b;
         };
         for (const m of members) {
             const detail=el('details',body), lines=partyView(s,content(),false,m.who);
             el('summary',detail,lines.shift() || m.who);
             for (const line of lines) el('div',detail,line);
+            // E10 (§6.9): the contract work credited to this companion (quest.party_work); no new rule, display only
+            const worked=Object.values(s.quests||{}).filter(q=>q.status==='active' && Object.values(q.party_work||{}).flat().includes(m.who)).map(q=>q.title);
+            if (worked.length) el('div',detail,'Angerechnet: '+worked.join(', '));
             const options=tacticOptions(s,m.who,content());
             if (!options.length) continue;
             const tactics=el('details',detail);tactics.dataset.partyTactics='';

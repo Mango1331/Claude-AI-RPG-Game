@@ -1,0 +1,52 @@
+// E10 (UI masterplan §6.9, F9): the people and creatures of the scene as cards, with only what the player knows, as the
+// HUD and #npc show it: the scene's label (sceneHandle), the work the HUD shows, the distance, the awareness, the party
+// standing, the open agreements and debts between Alaric and them (agreementsWith), the last shared moments (as Alaric
+// remembers them). Never their values, possessions, attitude, secret facts or anchors. The actions are the existing
+// ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
+// (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
+import { sceneHandle, sideOf, attackTargetHere } from '../../v4/scene_handles.js';
+import { statusOf, truth, memoriesOf, memoryText } from '../../knowledge.js';
+import { agreementsWith } from '../../context.js';
+import { tradePartners } from '../../trade_input.js';
+import { partyControls } from '../../v4/party_actions.js';
+import { carriedObjects, heldUnits } from '../../v4/trade.js';
+import { formatClock } from '../../util.js';
+
+/** The awareness the HUD shows (one of the three the engine records, else unknown). */
+const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
+export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'moments', 'actions'];
+
+export function peopleModel(s, content) {
+    const calm = !s.encounter && !s.pending_combat?.length;
+    const partners = new Set(s.entities?.pc?.sheet ? tradePartners(s) : []);
+    const invites = new Set(partyControls(s, content).filter((a) => a.act === 'invite').map((a) => a.ref));
+    const carries = s.entities?.pc?.sheet ? carriedObjects(s, content).some((o) => heldUnits(s, o.id) > 0) : false;
+    return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
+        const e = s.entities[id];
+        const dead = statusOf(s, id) === 'dead';
+        const hostile = !dead && sideOf(s, id) === 'hostile';
+        const member = s.party?.members?.[id];
+        const between = e.kind === 'npc' ? agreementsWith(s, id) : { open: [] };
+        const moments = memoriesOf(s, 'pc').filter((m) => (m.who || []).includes(id) || (m.witnesses || []).includes(id)).slice(-2)
+            .map((m) => ({ when: formatClock(m.minute).split(' (')[0], text: memoryText(s, m, 'pc') }));
+        const npc = e.kind === 'npc' && !dead;
+        return {
+            id, label: sceneHandle(s, content, id), kind: e.kind,
+            role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null,
+            band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id), dead, hostile,
+            party: member && member.mode !== 'left' ? member.mode : null,
+            agreements: between.open.map((t) => t.text), moments,
+            actions: {
+                talk: npc, trade: calm && npc && partners.has(id), give: calm && npc && !hostile && carries,
+                // not offered against his own companions (free text stays open for anything)
+                attack: !dead && !(member && member.mode !== 'left') && !!attackTargetHere(s, id), invite: calm && npc && invites.has(id),
+            },
+        };
+    });
+}
+
+/** "Ansprechen": his own words with the one person named (the pattern "(Target: label, id.)" the planner reads). */
+export function talkDraft(label, id, existing = '') {
+    const target = `(Target: ${label}, ${id}.)`;
+    return String(existing || '').trim() ? `${String(existing).trim()} ${target}` : `I speak to ${label}. ${target}`;
+}

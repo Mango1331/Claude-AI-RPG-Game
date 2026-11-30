@@ -42,6 +42,8 @@ const MODES = {
     ops273: { AVERETH_SMOKE_OPS273: '1' },
     // E8/E9 (M4, .274): Charakter pane, payment card, Dungeon map (tools/st_live/growth274_smoke.mjs)
     growth274: { AVERETH_SMOKE_GROWTH274: '1' },
+    // E10 (M5, .275): the people of the scene as cards (tools/st_live/people275_smoke.mjs)
+    people275: { AVERETH_SMOKE_PEOPLE275: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

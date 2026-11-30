@@ -4,6 +4,7 @@ import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
 import { systemPreview } from './ui/model/system_actions.js';
+import { talkDraft } from './ui/model/people.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { dungeonOf } from './v4/dungeon.js';
 import { tradeObject } from './v4/trade.js';
@@ -46,7 +47,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     const tell=text=>{box.querySelector('#avereth-action-status').textContent=text;};
     let options=[],targets=[],choice={},controlsOrigin=null,activePanel=null;
     const minor = controls.querySelector('#avereth-minor'), order = controls.querySelector('#avereth-order');
-    const clearControls=()=>{choice={};minor.value='';direction.value='away';};
+    const clearControls=()=>{choice={};minor.value='';direction.value='away';}; // choice.openFight (E10) goes with it
     const direction = controls.querySelector('#avereth-mobility-dir');
     function minorChoices() {
         return options.filter(a=>combatSlot(a,content(),state())==='minor').flatMap(a=>a.skill
@@ -278,6 +279,18 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
+            // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
+            talk:id=>{const s=state(),label=s?.entities?.[id]?sceneHandle(s,content(),id):id,field=textarea();
+                if(draft() || /^\s*[#/]/.test(field.value) || field.disabled || field.readOnly){tell('Vorhandene Eingabe oder Auswahl zuerst abschließen.');return;}
+                field.value=talkDraft(label,id,field.value);
+                field.dispatchEvent(new Event('input',{bubbles:true}));field.focus();},
+            tradeWith:id=>setTimeout(()=>{const sel=box.querySelector('#avereth-trade select[aria-label="Gegenpartei"]');
+                if(sel && [...sel.options].some(o=>o.value===id)){sel.value=id;sel.dispatchEvent(new Event('change'));}},60),
+            // a mark is no draft and no hint (a hint holds back every send): it is told in the status line only
+            attackTarget:id=>{choice.target=id;choice.openFight=true;refresh();
+                tell(`Ziel markiert: ${sceneHandle(state(),content(),id)}. Fähigkeit wählen; angegriffen wird erst mit „Aktion senden“.`);
+                controls.querySelector('#avereth-action-targets')?.scrollIntoView?.({block:'nearest'});},
+            invite:id=>sendSystem('#party invite '+id),
         }});
     function updateStatus(){
         partyPanel.update();
@@ -307,7 +320,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
         // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
         const startFight=!s.encounter && targets.length && actions.length;
-        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.</div></details>`:'';
+        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical || choice.openFight?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.</div></details>`:'';
         controls.querySelector('#avereth-action-choices').innerHTML=`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`;
         const a=options.find(a=>a.key===choice.action);
         const offer=controls.querySelector('#avereth-surrender-terms');
@@ -355,7 +368,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(a?.area){
             const choices=bands({id:'preview',kind:a.kind,skill:a.skill,approach:false});
             aims=choices.map(b=>`<button type="button" data-avereth-band="${b.band}" aria-pressed="${choice.band===b.band}">${b.band}${b.at && b.at!==b.band?' → '+b.at:''} · ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}</button>`).join('');
-        } else if(!activePanel && (a?.needsTarget || projected.tactical)){
+        } else if(!activePanel && (a?.needsTarget || projected.tactical || choice.openFight)){
             aims=targets.filter(t=>projected.tactical?t.hostile || t.id===choice.target:true).map(t=>`<button type="button" data-avereth-aim="${escape(t.id)}" aria-pressed="${choice.target===t.id}">${escape(t.label)} · ${escape(t.band || '')}</button>`).join('');
         }
         controls.querySelector('#avereth-action-targets').innerHTML=aims;

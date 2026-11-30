@@ -8,6 +8,7 @@ import { statusModel } from '../model/status.js';
 import { questsModel, presentModel, inventoryModel, sheetModel, boardHere, paymentsModel } from '../model/panes.js';
 import { growthModel, LEARN_DURATIONS, durationFields } from '../model/growth.js';
 import { dungeonMapModel } from '../model/dungeon_map.js';
+import { peopleModel } from '../model/people.js';
 import { dungeonMapHtml } from './dungeon_map_svg.js';
 
 export const TABS = [
@@ -104,8 +105,30 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
         + note('Abgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut.');
 }
 
-export function presentHtml(m) {
-    const people = m.people.length ? `<div class="av-cards av-cards-people">${m.people.map((x) => card({ title: x.label,
+const AWARE = { aware: 'bemerkt ihn', unaware: 'ahnungslos', suspicious: 'misstrauisch' };
+/**
+ * E10 (§6.9, F9): a card per person or creature: label, work, distance, awareness, party standing, the open agreements
+ * between them and the last shared moments (as Alaric remembers them), and the jumps of the card.
+ */
+export function personCardsHtml(people) {
+    if (!people.length) return empty('Außer Alaric ist niemand hier.');
+    const act = (x) => [
+        x.actions.talk ? button('Ansprechen…', { kind: 'small', data: { 'av-talk': x.id } }) : '',
+        x.actions.trade ? button('Handel', { kind: 'small', data: { 'av-trade-with': x.id } }) : '',
+        x.actions.give ? button('Geben…', { kind: 'small', data: { 'av-give-to': x.id } }) : '',
+        x.actions.invite ? button('Einladen', { kind: 'small', data: { 'av-invite': x.id }, title: 'eine Anfrage: die Person entscheidet' }) : '',
+        x.actions.attack ? button('Angreifen…', { kind: 'small', data: { 'av-attack': x.id }, title: 'markiert das Ziel unter „Kampf beginnen“; greift nicht an' }) : '',
+    ].filter(Boolean).join(' ');
+    return `<div class="av-cards av-cards-people">${people.map((x) => card({ title: x.label,
+        badges: [x.dead ? badge('tot', 'dim') : x.hostile ? badge('feindlich', 'bad') : '', x.party ? badge(x.party === 'wait' ? 'wartet' : 'folgt', 'good') : ''].filter(Boolean),
+        meta: [x.role, x.band, x.awareness && x.awareness !== 'unknown' ? AWARE[x.awareness] || x.awareness : null].filter(Boolean).join(' · '),
+        body: `${x.agreements.length ? `<ul class="av-list av-agreements">${x.agreements.map((t) => `<li>${esc(t.length > 160 ? `${t.slice(0, 159)}…` : t)}</li>`).join('')}</ul>` : ''}`
+            + `${x.moments.length ? disclosure('Gemeinsam erlebt', `<ul class="av-list">${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.text.slice(0, 159)}…` : m.text)}</li>`).join('')}</ul>`) : ''}`,
+        actions: act(x) })).join('')}</div>`;
+}
+
+export function presentHtml(m, people = null) {
+    const cards = people ? personCardsHtml(people) : m.people.length ? `<div class="av-cards av-cards-people">${m.people.map((x) => card({ title: x.label,
         badges: [x.dead ? badge('tot', 'dim') : x.hostile ? badge('feindlich', 'bad') : '', x.party ? badge(x.party === 'wait' ? 'wartet' : 'folgt', 'good') : ''].filter(Boolean),
         meta: [x.role, x.band, x.awareness && x.awareness !== 'unknown' ? `Wahrnehmung: ${x.awareness}` : null].filter(Boolean).join(' · ') })).join('')}</div>` : empty('Außer Alaric ist niemand hier.');
     // E7 (F2): a free object is taken at once (system action); a ware on sale is bought in the trade pane
@@ -116,20 +139,21 @@ export function presentHtml(m) {
     const draft = (label, text) => `<button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="${esc(text)}">${esc(label)}</button>`;
     const features = m.features.length ? heading('Bekannt hier', m.features.length) + `<ul class="av-list">${m.features.map((f) => `<li>${esc(f.name)} <small class="av-dim">${esc(f.status)}</small> `
         + `${f.kind === 'obstacle' && f.status === 'active' ? draft('Versuchen…', `I try to get past the ${f.name}.`) + ' ' : ''}${draft('Untersuchen…', `I examine the ${f.name}.`)}</li>`).join('')}</ul>` : '';
-    return heading('Personen und Kreaturen', m.people.length) + people + ground + features;
+    return heading('Personen und Kreaturen', m.people.length) + cards + ground + features;
 }
 
 /**
  * E7 (action catalog §3.2, F2, D3): the inventory with its actions. `pending`: the one row waiting for its second step
  * ({kind:'drop'|'give', id}): dropping a contract's piece is asked again; giving names the person here (and how many).
  */
-export function inventoryHtml(m, { pending = null } = {}) {
+export function inventoryHtml(m, { pending = null, to = null } = {}) {
+    const toLabel = to ? m.people.find((p) => p.id === to)?.label : null;
     const worn = m.worn.length ? `<div class="av-equipped">${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}`
         + `${w.unequip ? ` ${button('Ablegen', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} ablegen` })}` : ''}</span>`).join('')}</div>` : '';
     const row = (i) => {
         if (pending?.id === i.id && pending.kind === 'drop') return `<span class="av-confirm" role="group" aria-label="Fallen lassen bestätigen"><span>${esc(`${i.name} gehört zu einem Auftrag. Wirklich hier liegen lassen?`)}</span> `
             + `${button('Ja, fallen lassen', { kind: 'danger', data: { 'av-drop-yes': i.id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
-        if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Übergabe bestätigen"><label>an <select data-av-give-to="${esc(i.id)}">${m.people.map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('')}</select></label>`
+        if (pending?.id === i.id && pending.kind === 'give') return `<span class="av-confirm" role="group" aria-label="Übergabe bestätigen"><label>an <select data-av-give-select="${esc(i.id)}">${m.people.map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}</select></label>`
             + `${i.units > 1 ? ` <label>Menge <input type="number" min="1" max="${i.units}" value="1" data-av-give-qty="${esc(i.id)}"></label>` : ''}`
             + ` <span>Geht sofort in ihren Besitz über.</span> ${button('Übergeben', { kind: 'danger', data: { 'av-give-yes': i.id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         const acts = [
@@ -143,7 +167,7 @@ export function inventoryHtml(m, { pending = null } = {}) {
     };
     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Auftrag</span>' : ''}`
         + ` ${row(i)}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
-    return heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
+    return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '') + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
         + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '');
 }
 
@@ -253,6 +277,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
     });
     let confirming = null; // E6: the contract whose giving up waits for its second step (D3), per pane drawing
     let pending = null;    // E7: the inventory row waiting for its second step ({kind: 'drop'|'give', id})
+    let giveDefault = null; // E10: the person a card's "Geben…" chose (the recipient the give row starts with)
     // E8: the Charakter pane's points chosen, its step waiting for confirmation, the learning duration; a payment card's
     let sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }, payConfirm = null;
     bar.addEventListener('click', (e) => {
@@ -270,6 +295,13 @@ export function installHub(box, { state, content, generating, panes, counts, act
         const hit = (k) => e.target.closest(`[data-${k}]`);
         const to = hit('av-travel-to'), use = hit('av-use'), equip = hit('av-equip'), mapGo = hit('av-map-travel');
         if (mapGo) { e.preventDefault(); actions.travelKey?.(mapGo.dataset.avMapTravel); return; }
+        // E10: the jumps of a person card
+        const talk = hit('av-talk'), tradeWith = hit('av-trade-with'), giveTo = hit('av-give-to'), attack = hit('av-attack'), invite = hit('av-invite');
+        if (talk) { e.preventDefault(); actions.talk?.(talk.dataset.avTalk); return; }
+        if (tradeWith) { e.preventDefault(); select('trade'); actions.tradeWith?.(tradeWith.dataset.avTradeWith); return; }
+        if (giveTo) { e.preventDefault(); giveDefault = giveTo.dataset.avGiveTo; select('inventory'); return; }
+        if (attack) { e.preventDefault(); close(); actions.attackTarget?.(attack.dataset.avAttack); return; }
+        if (invite) { e.preventDefault(); actions.invite?.(invite.dataset.avInvite); return; }
         const board = hit('av-board'), turnIn = hit('av-turnin'), ask = hit('av-abandon'), yes = hit('av-abandon-yes'), no = hit('av-abandon-no');
         const useNow = hit('av-use-now'), useTurn = hit('av-use-turn'), unequip = hit('av-unequip'), take = hit('av-take');
         const drop = hit('av-drop'), dropAsk = hit('av-drop-ask'), dropYes = hit('av-drop-yes'), give = hit('av-give'), giveYes = hit('av-give-yes'), cancel = hit('av-cancel');
@@ -289,10 +321,11 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (drop) { e.preventDefault(); actions.drop?.(drop.dataset.avDrop); }
         else if (dropAsk) { e.preventDefault(); pending = { kind: 'drop', id: dropAsk.dataset.avDropAsk }; again('inventory', '[data-av-cancel]'); }
         else if (dropYes) { e.preventDefault(); const id = dropYes.dataset.avDropYes; pending = null; drawPane('inventory'); actions.drop?.(id); }
-        else if (give) { e.preventDefault(); pending = { kind: 'give', id: give.dataset.avGive }; again('inventory', '[data-av-give-to]'); }
+        else if (give) { e.preventDefault(); pending = { kind: 'give', id: give.dataset.avGive }; again('inventory', '[data-av-give-select]'); }
         else if (giveYes) {
             e.preventDefault();
-            const id = giveYes.dataset.avGiveYes, sel = host.querySelector(`[data-av-give-to="${CSS.escape(id)}"]`), n = host.querySelector(`[data-av-give-qty="${CSS.escape(id)}"]`);
+            giveDefault = null;
+            const id = giveYes.dataset.avGiveYes, sel = host.querySelector(`[data-av-give-select="${CSS.escape(id)}"]`), n = host.querySelector(`[data-av-give-qty="${CSS.escape(id)}"]`);
             const qty = n ? Number(n.value) : null;
             pending = null; drawPane('inventory');
             actions.give?.(id, sel?.value, Number.isInteger(qty) && qty > 1 ? qty : null);
@@ -336,11 +369,11 @@ export function installHub(box, { state, content, generating, panes, counts, act
             if (confirming && !list.some((q) => q.id === confirming && q.abandon)) confirming = null;
             body.innerHTML = questsHtml(list, { travelTo: actions.travelOption, board: boardHere(s), confirm: confirming });
         }
-        else if (key === 'present') body.innerHTML = presentHtml(presentModel(s, content()));
+        else if (key === 'present') body.innerHTML = presentHtml(presentModel(s, content()), peopleModel(s, content()));
         else if (key === 'inventory') {
             const m = inventoryModel(s, content(), { usable: actions.usable() });
             if (pending && !m.groups.some((g) => g.items.some((i) => i.id === pending.id && (pending.kind === 'drop' ? i.drop : i.give)))) pending = null;
-            body.innerHTML = inventoryHtml(m, { pending });
+            body.innerHTML = inventoryHtml(m, { pending, to: giveDefault });
         }
         else if (key === 'sheet') {
             const g = growthModel(s, content());
@@ -375,6 +408,6 @@ export function installHub(box, { state, content, generating, panes, counts, act
         if (active) drawPane(active);
         mark();
     }
-    function reset() { active = null; confirming = null; pending = null; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
+    function reset() { active = null; confirming = null; pending = null; giveDefault = null; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
     return { refresh, reset, select, close, active: () => active };
 }

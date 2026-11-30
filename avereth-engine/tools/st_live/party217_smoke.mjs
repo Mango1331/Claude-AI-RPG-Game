@@ -52,7 +52,15 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
             await page.fill('#send_textarea','#party');await page.click('#send_but');
             if (act==='invite') await page.locator('#avereth-party-panel input[value="'+ref+'"]').check();
             const button=page.locator('#avereth-party-panel [data-party-action="'+act+'"]'+(ref && act!=='invite'?'[data-ref="'+ref+'"]':''));
-            await button.click();await idle();
+            await button.click();
+            // .276 (review B7, D3): dismissing a companion and disbanding the party ask again in the same row; the second
+            // step is deliberate (a person reads the question first); without the question nothing is clicked again
+            if (act==='remove' || act==='disband') {
+                const yes=page.locator('#avereth-party-panel [data-party-yes="'+act+'"]');
+                checks[act==='disband'?'nativeDisbandAsks':'nativeRemoveAsks']=await yes.isVisible().catch(()=>false);
+                if (await yes.count()) { await page.waitForTimeout(700); await yes.click(); }
+            }
+            await idle();
         };
         replies={party_decision:req=>{const {invitation,who}=JSON.parse(req.messages.at(-1).content);return JSON.stringify({invitation,who,decision:'accept'});}};
         const start=calls.length;

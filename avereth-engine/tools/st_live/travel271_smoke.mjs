@@ -10,6 +10,11 @@ import { openPane } from './hub_helpers.mjs';
 let replies = null;
 export const travelResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
 
+// .278 B1 (1B, U2): the way out of the Catacombs and on to the Guild hall (User20 M49) has the road's own window since
+// .278; its roll (4.96 at 11 %) opens a danger there, a halt short of the hall. This smoke is about the way out, D9 and
+// the typed travel, so the installed copy keeps that one turn's window closed (rules.pulse.force, run_c.mjs; the message
+// of a typed travel without text is its label); the window itself: tests/v4/b278_travel.test.js
+export const TRAVEL271_FORCE = [{ open: false, when: "Reise: Hinaus und weiter: Adventurers' Guild hall, Alderwatch" }];
 export async function travelSmoke({ page, idle, calls, onReload, out }) {
     const base = '/scripts/extensions/third-party/avereth-engine/';
     const engine = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');

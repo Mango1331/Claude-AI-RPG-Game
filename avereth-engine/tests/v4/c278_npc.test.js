@@ -104,6 +104,21 @@ test('C-0 K-01 (User21 turn 17, four companions): each has a card or a line of t
     for (const id of ctx.diagnostics.focusNpcIds.filter((x) => PARTY.includes(x))) assert.deepEqual(ctx.diagnostics.social.companions[id], ['mechanics']);
 });
 
+test('C-0 (C-F5-C, ENT-140): a companion who waits elsewhere is recalled only when his message names them or the party, compactly, with the last known place and NOT PRESENT; never as here', () => {
+    const s = structuredClone(IN_DUNGEON);
+    const gallery = s.scene.at;
+    s.scene.present = s.scene.present.filter((id) => id !== TAM);
+    Object.assign(s.party.members[TAM], { mode: 'wait', at: gallery, lastSeen: { at: gallery, minute: s.clock.minute - 20 } });
+    const named = ctxOf(s, 'I wonder whether Tam is still holding the stair.');
+    const line = named.text.split('\n').find((l) => l.startsWith('AWAY — '));
+    assert.match(line, /^AWAY — Tam \[npc\.tam\] · waits at .+ \(last seen Day 1, \d\d:\d\d\) · NOT PRESENT: no part in this scene and no knowledge of it$/);
+    assert.deepEqual(named.diagnostics.social.companions[TAM], ['away']);
+    assert.ok(!cardOf(named.text, TAM), 'no card of his own');
+    assert.doesNotMatch(named.text.split('COMPANIONS')[1].split('\nAWAY')[0], /\[npc\.tam\]/, 'not among the companions here');
+    assert.match(ctxOf(s, 'I check on the party.').text, /^AWAY — Tam \[npc\.tam\]/m, 'the party named');
+    assert.doesNotMatch(ctxOf(s, 'Hm.').text, /AWAY — /, 'not named: nothing of him');
+});
+
 test('C-0 K-02, G-02, G-06: three fights at his side are one aggregate; the last personal moment is the one the story told; a fallen ally is named; a rescue stays a moment of its own', () => {
     const s = structuredClone(IN_DUNGEON);
     const h = K.sharedHistory(s, DORAN);

@@ -1,0 +1,265 @@
+{
+ "narrator": {
+  "calls": 31,
+  "responses_with_usage": 30,
+  "prompt_chars": {
+   "mean": 52845,
+   "min": 46886,
+   "max": 57392
+  },
+  "prompt_tokens": {
+   "mean": 11420,
+   "min": 9903,
+   "max": 12512,
+   "sum": 342608
+  },
+  "completion_tokens": {
+   "mean": 432,
+   "sum": 12952
+  },
+  "cached_tokens_sum": 0,
+  "chars_per_token": 4.629,
+  "common_prefix_chars": 39966,
+  "common_prefix_share_of_mean": 0.756,
+  "static_line_chars_mean": 40915,
+  "static_line_share": 0.774,
+  "message_sizes_mean": {
+   "00:system": 2209,
+   "01:system": 37420,
+   "02:system": 286,
+   "03:system": 18,
+   "04:assistant": 1661,
+   "04:user": 46,
+   "05:assistant": 1589,
+   "05:user": 41,
+   "06:assistant": 1744,
+   "06:system": 4587,
+   "06:user": 45,
+   "07:assistant": 1622,
+   "07:system": 599,
+   "07:user": 78,
+   "08:assistant": 1292,
+   "08:system": 5177,
+   "08:user": 44,
+   "09:assistant": 1639,
+   "09:system": 599,
+   "09:user": 48,
+   "10:assistant": 1315,
+   "10:system": 5653,
+   "10:user": 45,
+   "11:system": 7312,
+   "11:user": 33,
+   "12:system": 822,
+   "13:system": 599
+  },
+  "dynamic_sections_mean_chars": {
+   "REFERENCE ONLY": 1570,
+   "RESOLVED THIS TURN": 1510,
+   "ACTIVE QUEST MEMORY": 1158,
+   "KNOWN PEOPLE": 1146,
+   "OFFICIAL GUILD OFFERS": 915,
+   "CURRENT INTERLOCUTORS": 850,
+   "QUEST PLAY": 782,
+   "TRAVEL THIS TURN": 725,
+   "LEVEL 1": 667,
+   "PUBLIC POWER KNOWLEDGE": 640,
+   "CAELRETH": 637,
+   "KNOWN DUNGEONS NEAR GLASSMERE": 621,
+   "SNEAKING TRAVEL": 515,
+   "DUNGEON": 501,
+   "COMBAT ACTIVE": 488,
+   "THE WAY": 481,
+   "(start)": 473,
+   "PLAYER ACTIONS": 468,
+   "FREE HELP": 455,
+   "THE ROAD": 443,
+   "ADVENTURERS' GUILD": 428,
+   "JURISDICTION BOUNDARY": 427,
+   "ESTABLISHED WORLD POPULATIONS": 418,
+   "PULSE": 396,
+   "CURRENCY / EVERYDAY ECONOMY": 367
+  },
+  "within_request_duplicate_chars_mean": 92
+ },
+ "extractor": {
+  "calls": 30,
+  "responses_with_usage": 30,
+  "prompt_chars": {
+   "mean": 65797,
+   "min": 59764,
+   "max": 68320
+  },
+  "prompt_tokens": {
+   "mean": 15562,
+   "min": 13784,
+   "max": 16291,
+   "sum": 466848
+  },
+  "completion_tokens": {
+   "mean": 405,
+   "sum": 12163
+  },
+  "cached_tokens_sum": 0,
+  "chars_per_token": 4.228,
+  "common_prefix_chars": 55072,
+  "common_prefix_share_of_mean": 0.837,
+  "static_line_chars_mean": 55870,
+  "static_line_share": 0.849,
+  "message_sizes_mean": {
+   "00:system": 53090,
+   "01:user": 12693
+  },
+  "dynamic_sections_mean_chars": {
+   "BOARD": 2597,
+   "GEAR MARKET": 1818,
+   "REPLY": 1632,
+   "REFERENCE ONLY": 1616,
+   "OBJECTS": 1370,
+   "PLACES": 1222,
+   "SNEAKING TRAVEL": 1026,
+   "PLACE ANCESTRY": 1009,
+   "PARTY": 805,
+   "QUESTS": 774,
+   "DUNGEON AHEAD": 722,
+   "COMPLETED TODAY": 580,
+   "PULSE": 567,
+   "KNOWN CONTRACTS": 518,
+   "KNOWN PERSON CONTINUITY": 504,
+   "THE WAY": 481,
+   "GO 1": 465,
+   "PLAYER ACTIONS": 411,
+   "DUNGEON": 402,
+   "OFFERS": 393,
+   "LATER ENCOUNTER": 347,
+   "COMBAT CHRONICLE": 335,
+   "QUEST OUTCOME CHECK": 319,
+   "THE ROAD": 306,
+   "RECENT DEAD": 305
+  },
+  "within_request_duplicate_chars_mean": 0
+ },
+ "planner": {
+  "calls": 8,
+  "responses_with_usage": 8,
+  "prompt_chars": {
+   "mean": 55519,
+   "min": 52249,
+   "max": 59286
+  },
+  "prompt_tokens": {
+   "mean": 13922,
+   "min": 13004,
+   "max": 14962,
+   "sum": 111377
+  },
+  "completion_tokens": {
+   "mean": 46,
+   "sum": 371
+  },
+  "cached_tokens_sum": 0,
+  "chars_per_token": 3.988,
+  "common_prefix_chars": 49699,
+  "common_prefix_share_of_mean": 0.895,
+  "static_line_chars_mean": 50449,
+  "static_line_share": 0.909,
+  "message_sizes_mean": {
+   "00:system": 47717,
+   "01:user": 7788
+  },
+  "dynamic_sections_mean_chars": {
+   "BOARD": 2819,
+   "GEAR MARKET": 1818,
+   "OBJECTS": 1050,
+   "PLACES": 970,
+   "QUESTS": 832,
+   "RECENT": 706,
+   "COMPLETED TODAY": 518,
+   "KNOWN SKILLS": 501,
+   "KNOWN CONTRACTS": 450,
+   "CURRENT HABITAT": 371,
+   "OFFERS": 342,
+   "PARTY": 225,
+   "RECENT ROUTE": 183,
+   "ENGINE FACTS": 126,
+   "FREE HELP": 125,
+   "PRESENT": 116,
+   "HERE": 110,
+   "OPEN DECISIONS": 101,
+   "LOCAL STANDPOINT": 79,
+   "PLAYER MESSAGE": 69,
+   "ALARIC": 42,
+   "CATALOG": 8
+  },
+  "within_request_duplicate_chars_mean": 0
+ },
+ "board": {
+  "calls": 2,
+  "responses_with_usage": 2,
+  "prompt_chars": {
+   "mean": 13482,
+   "min": 11242,
+   "max": 15722
+  },
+  "prompt_tokens": {
+   "mean": 3171,
+   "min": 2543,
+   "max": 3799,
+   "sum": 6342
+  },
+  "completion_tokens": {
+   "mean": 992,
+   "sum": 1983
+  },
+  "cached_tokens_sum": 0,
+  "chars_per_token": 4.252,
+  "common_prefix_chars": 11242,
+  "common_prefix_share_of_mean": 0.834,
+  "static_line_chars_mean": 11218,
+  "static_line_share": 0.832,
+  "message_sizes_mean": {
+   "00:system": 10167,
+   "01:user": 1061,
+   "02:assistant": 3371,
+   "03:user": 1092
+  },
+  "dynamic_sections_mean_chars": {
+   "(start)": 3372
+  },
+  "within_request_duplicate_chars_mean": 0
+ },
+ "party_decision": {
+  "calls": 3,
+  "responses_with_usage": 3,
+  "prompt_chars": {
+   "mean": 1020,
+   "min": 1000,
+   "max": 1050
+  },
+  "prompt_tokens": {
+   "mean": 253,
+   "min": 248,
+   "max": 258,
+   "sum": 759
+  },
+  "completion_tokens": {
+   "mean": 29,
+   "sum": 86
+  },
+  "cached_tokens_sum": 0,
+  "chars_per_token": 4.032,
+  "common_prefix_chars": 532,
+  "common_prefix_share_of_mean": 0.522,
+  "static_line_chars_mean": 0,
+  "static_line_share": 0.0,
+  "message_sizes_mean": {
+   "00:system": 493,
+   "01:user": 513
+  },
+  "dynamic_sections_mean_chars": {},
+  "within_request_duplicate_chars_mean": 0
+ },
+ "_cross_role_shared_line_chars_mean": {
+  "extractor∩narrator": 620,
+  "extractor∩planner": 3581
+ }
+}

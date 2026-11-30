@@ -1,0 +1,82 @@
+{
+ "chat": "chat_500.jsonl",
+ "mutations": 9,
+ "applied": 9,
+ "detected": 8,
+ "out": [
+  {
+   "mutation": "double_payout",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "L2.payout_once",
+    "E.checkEvents"
+   ]
+  },
+  {
+   "mutation": "double_encounter_end",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "L3.encounter_once"
+   ]
+  },
+  {
+   "mutation": "double_entity",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "L4.identity_once",
+    "F0.fold_whole"
+   ]
+  },
+  {
+   "mutation": "duplicate_place_name",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "S1.place_once"
+   ]
+  },
+  {
+   "mutation": "negative_coin",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "V.validateState"
+   ]
+  },
+  {
+   "mutation": "turn_backwards",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "L1.turn_order"
+   ]
+  },
+  {
+   "mutation": "party_two_places",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "F0.fold_whole"
+   ]
+  },
+  {
+   "mutation": "object_two_holders",
+   "applied": true,
+   "detected": true,
+   "by": [
+    "S2.object_holder",
+    "E.checkEvents"
+   ]
+  },
+  {
+   "mutation": "stale_record_counted",
+   "applied": true,
+   "detected": false,
+   "by": [],
+   "note": "product ignores a stale record by design (text_hash); the fold drops its events"
+  }
+ ]
+}

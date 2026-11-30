@@ -1,0 +1,695 @@
+{
+ "quelle": "x_korpus.py über testrun_10b (Builds .222–.277), eine Hauptdatei je Lauf, kumulative Wiederholungen entfernt",
+ "zeilen": 1082,
+ "laeufe": 66,
+ "persoenliche_laeufe_zeilen": 93,
+ "je_zugart": {
+  "reise_go": {
+   "zuege": 541,
+   "deltas": 2060,
+   "angenommen": 1739,
+   "leer": 3,
+   "typen": {
+    "arrive": [
+     539,
+     512
+    ],
+    "fact": [
+     339,
+     275
+    ],
+    "time": [
+     210,
+     206
+    ],
+    "thread": [
+     201,
+     191
+    ],
+    "creature.new": [
+     152,
+     115
+    ],
+    "aware": [
+     105,
+     96
+    ],
+    "person.new": [
+     86,
+     77
+    ],
+    "enter": [
+     75,
+     73
+    ],
+    "leave": [
+     62,
+     49
+    ],
+    "position": [
+     59,
+     55
+    ],
+    "party": [
+     53,
+     0
+    ],
+    "offer": [
+     25,
+     21
+    ],
+    "quest.detail": [
+     20,
+     19
+    ],
+    "hostile": [
+     19,
+     0
+    ],
+    "feature": [
+     18,
+     18
+    ],
+    "memory": [
+     16,
+     2
+    ],
+    "object.mark": [
+     14,
+     0
+    ],
+    "quest.ready": [
+     12,
+     0
+    ],
+    "object.new": [
+     12,
+     12
+    ],
+    "passage": [
+     8,
+     1
+    ],
+    "place.reported": [
+     7,
+     7
+    ],
+    "bid": [
+     7,
+     5
+    ],
+    "quest.close": [
+     6,
+     0
+    ],
+    "learn": [
+     6,
+     1
+    ],
+    "coin.gift": [
+     5,
+     0
+    ],
+    "overreach": [
+     2,
+     2
+    ],
+    "object.move": [
+     1,
+     1
+    ],
+    "quest.progress": [
+     1,
+     1
+    ]
+   },
+   "x_job_ms_median": 4887
+  },
+  "gilde": {
+   "zuege": 90,
+   "deltas": 209,
+   "angenommen": 134,
+   "leer": 1,
+   "typen": {
+    "fact": [
+     73,
+     17
+    ],
+    "person.new": [
+     29,
+     28
+    ],
+    "object.new": [
+     25,
+     25
+    ],
+    "quest.detail": [
+     23,
+     23
+    ],
+    "learn": [
+     16,
+     2
+    ],
+    "memory": [
+     13,
+     13
+    ],
+    "aware": [
+     12,
+     12
+    ],
+    "time": [
+     9,
+     9
+    ],
+    "party": [
+     3,
+     1
+    ],
+    "leave": [
+     2,
+     1
+    ],
+    "place.reported": [
+     2,
+     2
+    ],
+    "thread": [
+     2,
+     1
+    ]
+   },
+   "x_job_ms_median": 1601.0
+  },
+  "handel_zahlung": {
+   "zuege": 46,
+   "deltas": 93,
+   "angenommen": 29,
+   "leer": 19,
+   "typen": {
+    "thread": [
+     17,
+     3
+    ],
+    "fact": [
+     16,
+     8
+    ],
+    "coin.gift": [
+     11,
+     0
+    ],
+    "arrive": [
+     8,
+     0
+    ],
+    "bid": [
+     8,
+     4
+    ],
+    "overreach": [
+     7,
+     7
+    ],
+    "attitude": [
+     7,
+     0
+    ],
+    "memory": [
+     7,
+     0
+    ],
+    "object.move": [
+     5,
+     1
+    ],
+    "leave": [
+     2,
+     1
+    ],
+    "learn": [
+     2,
+     2
+    ],
+    "enter": [
+     1,
+     1
+    ],
+    "object.new": [
+     1,
+     1
+    ],
+    "time": [
+     1,
+     1
+    ]
+   },
+   "x_job_ms_median": 3865.0
+  },
+  "gespraech_ohne_befehl": {
+   "zuege": 128,
+   "deltas": 535,
+   "angenommen": 439,
+   "leer": 5,
+   "typen": {
+    "fact": [
+     216,
+     176
+    ],
+    "thread": [
+     85,
+     85
+    ],
+    "quest.detail": [
+     40,
+     40
+    ],
+    "place.reported": [
+     32,
+     32
+    ],
+    "offer": [
+     30,
+     9
+    ],
+    "position": [
+     25,
+     24
+    ],
+    "aware": [
+     20,
+     18
+    ],
+    "person.new": [
+     18,
+     14
+    ],
+    "creature.new": [
+     12,
+     12
+    ],
+    "hostile": [
+     12,
+     0
+    ],
+    "party": [
+     8,
+     0
+    ],
+    "time": [
+     7,
+     5
+    ],
+    "bid": [
+     7,
+     7
+    ],
+    "leave": [
+     7,
+     7
+    ],
+    "learn": [
+     7,
+     6
+    ],
+    "arrive": [
+     4,
+     0
+    ],
+    "memory": [
+     4,
+     4
+    ],
+    "object.new": [
+     1,
+     0
+    ]
+   },
+   "x_job_ms_median": 3900
+  },
+  "kampfrunde": {
+   "zuege": 207,
+   "deltas": 488,
+   "angenommen": 362,
+   "leer": 14,
+   "typen": {
+    "fact": [
+     209,
+     177
+    ],
+    "position": [
+     62,
+     3
+    ],
+    "quest.ready": [
+     58,
+     44
+    ],
+    "memory": [
+     45,
+     44
+    ],
+    "object.new": [
+     31,
+     31
+    ],
+    "attitude": [
+     27,
+     27
+    ],
+    "thread": [
+     15,
+     15
+    ],
+    "party": [
+     14,
+     0
+    ],
+    "hostile": [
+     6,
+     6
+    ],
+    "leave": [
+     6,
+     6
+    ],
+    "time": [
+     4,
+     1
+    ],
+    "intent": [
+     3,
+     3
+    ],
+    "aware": [
+     2,
+     1
+    ],
+    "learn": [
+     2,
+     1
+    ],
+    "quest.detail": [
+     2,
+     2
+    ],
+    "quest.progress": [
+     1,
+     1
+    ],
+    "passage": [
+     1,
+     0
+    ]
+   },
+   "x_job_ms_median": 3989
+  },
+  "sonstiges": {
+   "zuege": 29,
+   "deltas": 122,
+   "angenommen": 60,
+   "leer": 0,
+   "typen": {
+    "fact": [
+     67,
+     31
+    ],
+    "party": [
+     19,
+     13
+    ],
+    "memory": [
+     13,
+     0
+    ],
+    "leave": [
+     7,
+     7
+    ],
+    "thread": [
+     7,
+     7
+    ],
+    "arrive": [
+     5,
+     0
+    ],
+    "time": [
+     2,
+     1
+    ],
+    "object.move": [
+     1,
+     0
+    ],
+    "person.named": [
+     1,
+     1
+    ]
+   },
+   "x_job_ms_median": 3320
+  },
+  "aktivitaet": {
+   "zuege": 41,
+   "deltas": 92,
+   "angenommen": 75,
+   "leer": 10,
+   "typen": {
+    "time": [
+     28,
+     28
+    ],
+    "fact": [
+     28,
+     13
+    ],
+    "thread": [
+     19,
+     18
+    ],
+    "aware": [
+     6,
+     6
+    ],
+    "object.new": [
+     3,
+     3
+    ],
+    "creature.new": [
+     3,
+     2
+    ],
+    "quest.detail": [
+     2,
+     2
+    ],
+    "person.new": [
+     2,
+     2
+    ],
+    "coin.gift": [
+     1,
+     1
+    ]
+   },
+   "x_job_ms_median": 2274
+  }
+ },
+ "je_deltatyp": {
+  "fact": {
+   "zeichen": 146778,
+   "anzahl": 948,
+   "angenommen": 697,
+   "verworfen_zeichen": 37241
+  },
+  "arrive": {
+   "zeichen": 142416,
+   "anzahl": 556,
+   "angenommen": 512,
+   "verworfen_zeichen": 12347
+  },
+  "thread": {
+   "zeichen": 114872,
+   "anzahl": 346,
+   "angenommen": 320,
+   "verworfen_zeichen": 9312
+  },
+  "creature.new": {
+   "zeichen": 76693,
+   "anzahl": 167,
+   "angenommen": 129,
+   "verworfen_zeichen": 17657
+  },
+  "offer": {
+   "zeichen": 57525,
+   "anzahl": 55,
+   "angenommen": 30,
+   "verworfen_zeichen": 28045
+  },
+  "party": {
+   "zeichen": 51632,
+   "anzahl": 97,
+   "angenommen": 14,
+   "verworfen_zeichen": 46202
+  },
+  "person.new": {
+   "zeichen": 49348,
+   "anzahl": 135,
+   "angenommen": 121,
+   "verworfen_zeichen": 4709
+  },
+  "time": {
+   "zeichen": 47516,
+   "anzahl": 261,
+   "angenommen": 251,
+   "verworfen_zeichen": 1686
+  },
+  "position": {
+   "zeichen": 32583,
+   "anzahl": 146,
+   "angenommen": 82,
+   "verworfen_zeichen": 14632
+  },
+  "aware": {
+   "zeichen": 29766,
+   "anzahl": 145,
+   "angenommen": 133,
+   "verworfen_zeichen": 2427
+  },
+  "quest.detail": {
+   "zeichen": 29170,
+   "anzahl": 87,
+   "angenommen": 86,
+   "verworfen_zeichen": 524
+  },
+  "memory": {
+   "zeichen": 23026,
+   "anzahl": 98,
+   "angenommen": 63,
+   "verworfen_zeichen": 7861
+  },
+  "quest.ready": {
+   "zeichen": 18565,
+   "anzahl": 70,
+   "angenommen": 44,
+   "verworfen_zeichen": 6906
+  },
+  "object.new": {
+   "zeichen": 16252,
+   "anzahl": 73,
+   "angenommen": 72,
+   "verworfen_zeichen": 245
+  },
+  "enter": {
+   "zeichen": 14607,
+   "anzahl": 76,
+   "angenommen": 74,
+   "verworfen_zeichen": 375
+  },
+  "place.reported": {
+   "zeichen": 12220,
+   "anzahl": 41,
+   "angenommen": 41,
+   "verworfen_zeichen": 0
+  },
+  "hostile": {
+   "zeichen": 8360,
+   "anzahl": 37,
+   "angenommen": 6,
+   "verworfen_zeichen": 6941
+  },
+  "bid": {
+   "zeichen": 7772,
+   "anzahl": 22,
+   "angenommen": 16,
+   "verworfen_zeichen": 2262
+  },
+  "leave": {
+   "zeichen": 7285,
+   "anzahl": 86,
+   "angenommen": 71,
+   "verworfen_zeichen": 940
+  },
+  "coin.gift": {
+   "zeichen": 6572,
+   "anzahl": 17,
+   "angenommen": 1,
+   "verworfen_zeichen": 6215
+  },
+  "attitude": {
+   "zeichen": 5969,
+   "anzahl": 34,
+   "angenommen": 27,
+   "verworfen_zeichen": 1337
+  },
+  "learn": {
+   "zeichen": 5290,
+   "anzahl": 33,
+   "angenommen": 12,
+   "verworfen_zeichen": 3204
+  },
+  "feature": {
+   "zeichen": 4580,
+   "anzahl": 18,
+   "angenommen": 18,
+   "verworfen_zeichen": 0
+  },
+  "passage": {
+   "zeichen": 2901,
+   "anzahl": 9,
+   "angenommen": 1,
+   "verworfen_zeichen": 2390
+  },
+  "overreach": {
+   "zeichen": 2432,
+   "anzahl": 9,
+   "angenommen": 9,
+   "verworfen_zeichen": 0
+  },
+  "object.mark": {
+   "zeichen": 2250,
+   "anzahl": 14,
+   "angenommen": 0,
+   "verworfen_zeichen": 2250
+  },
+  "quest.close": {
+   "zeichen": 1118,
+   "anzahl": 6,
+   "angenommen": 0,
+   "verworfen_zeichen": 1118
+  },
+  "object.move": {
+   "zeichen": 872,
+   "anzahl": 7,
+   "angenommen": 2,
+   "verworfen_zeichen": 650
+  },
+  "intent": {
+   "zeichen": 590,
+   "anzahl": 3,
+   "angenommen": 3,
+   "verworfen_zeichen": 0
+  },
+  "quest.progress": {
+   "zeichen": 340,
+   "anzahl": 2,
+   "angenommen": 2,
+   "verworfen_zeichen": 0
+  },
+  "person.named": {
+   "zeichen": 91,
+   "anzahl": 1,
+   "angenommen": 1,
+   "verworfen_zeichen": 0
+  }
+ },
+ "ausgabe": {
+  "zeichen_gesamt": 1108189,
+  "nullfelder_zeichen": 129803,
+  "nullfelder_anteil": 0.1171,
+  "scene_null_zeichen": 51240,
+  "verworfene_deltas_zeichen": 217476,
+  "verworfen_anteil": 0.1962
+ }
+}

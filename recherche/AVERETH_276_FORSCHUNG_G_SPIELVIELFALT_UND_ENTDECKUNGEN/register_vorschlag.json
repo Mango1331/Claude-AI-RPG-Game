@@ -1,0 +1,597 @@
+{
+ "_hinweis": "Forschung G – Registervorschlag, NICHT angewendet. Anwenden nur nach Nutzerentscheidung (G13).",
+ "neue_eintraege": [
+  {
+   "id": "WELT-24",
+   "domaene": "WELT",
+   "titel": "Weltanker: verborgene Fundstätten, Besonderheiten und Legenden als Weltbestand",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Je Region des Weltbestands mit fester Chance (Seed + Ort) höchstens eine Besonderheit: Hügelgrab, Versteck, Ruinenkeller, Banditenlager mit Vorrat, Kuriosität, Lehrquelle, kleiner echter Dungeon. Inhalt bei Entstehung fest aus geschlossenem Katalog im Gebietsrang (Ausrüstung höchstens superior, Material, Trank, Karte/Wissen, selten Lehrquelle). Gefunden durch Anwesenheit mit Erkundung/Suche; einmalig; Wege dorthin über Gerücht (U9), Karte (place.reported how written), Vorschattung (WELT-19). Langfristig wenige Legendenanker je Reich mit kurzer Ereignisliste (Caves-of-Qud-Muster).",
+   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert.",
+   "bedingung": "Nach .277 (K3) und Fachplan D D1a (Anker Weltbestand/Spielerwissen/Begegnung, searchFinds-Erweiterung); Nutzerentscheidung G1/G2/G12.",
+   "leitplanke": "Kein zweiter PULSE-Wurf, kein Fund ohne Anwesenheit/Suche, keine Spoiler im Spielerwissen, keine Pflichtfolge, kein Generator für Räume außerhalb echter Dungeons (Kanon §7), keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.",
+   "einwaende": [],
+   "spielerwunsch": "User01, User02, User04, User07 (Loot außerhalb von Kämpfen, Banditenverstecke, Wunder in der Welt)",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/known.js (.277) 12, 29–43, 68–90",
+    "src/v4/features.js:254 searchFinds",
+    "src/v4/living.js:166 establishEvents"
+   ],
+   "siehe": [
+    "WELT-07",
+    "WELT-19",
+    "WELT-23",
+    "QUEST-01",
+    "QUEST-04",
+    "QUEST-12",
+    "PROG-08",
+    "MON-07",
+    "ENT-30",
+    "ENT-68",
+    "ENT-69",
+    "ENT-74"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 02 (natürliche Belege, Fundzensus G01)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/02_NATUERLICHE_BELEGE.md"
+    ],
+    [
+     "Forschung G Prototyp G02 (Seltenheitsmodelle)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json"
+    ],
+    [
+     "Fachplan D §6 (Anker)",
+     "recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "WELT-25",
+   "domaene": "WELT",
+   "titel": "Siedlungseigenart: feste lokale Identität jeder Siedlung",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Jede Siedlung erhält bei Entstehung eine feste Eigenart (Spezialgewerbe, Brauch, örtliche Besonderheit, Wahrzeichen), beim ersten Besuch sichtbar. Inhaltssiedlungen handgeschrieben, im Spiel entstandene aus kleinem Katalog per Seed.",
+   "beobachtung": "",
+   "bedingung": "Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung G8.",
+   "leitplanke": "Keine automatisch gebuchten NPCs, Waren, Preise oder Aufträge; Eigenart ist Weltlage und Angebotsrahmen, Buchung nur durch tatsächlichen Vorgang (U8-Grundsatz).",
+   "einwaende": [],
+   "spielerwunsch": "User21 (Glassmere als Großstadt erkennbar)",
+   "forschung": "G",
+   "codebelege": [],
+   "siehe": [
+    "WELT-13",
+    "WELT-21",
+    "HANDEL-09",
+    "QUEST-10",
+    "ENT-64"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G03 (Kalender/Händler)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g03_kalender_wanderhaendler.json"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "MON-07",
+   "domaene": "MON",
+   "titel": "Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D).",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss.",
+   "bedingung": "Nutzerentscheidung G3; nach Weltanker v1 oder gemeinsam damit.",
+   "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
+   "einwaende": [],
+   "spielerwunsch": "User04 („einzelne high Level f Gegner“, „es ist zu einfach“)",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/population.js:13–58",
+    "content/monsters.json elite, elite_boss_text"
+   ],
+   "siehe": [
+    "WELT-08",
+    "WELT-24",
+    "KAMPF-04",
+    "QUEST-03",
+    "MON-02",
+    "ENT-05",
+    "ENT-22",
+    "ENT-65",
+    "ENT-79"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 01 (Ist-Zustand)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "PROG-15",
+   "domaene": "PROG",
+   "titel": "Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen).",
+   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat.",
+   "bedingung": "Nutzerentscheidung G5/G6; mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.",
+   "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/passives.js:81 effectErrors, :161 effectSources, :170 passiveTotals",
+    "content/gear.json instances.quality"
+   ],
+   "siehe": [
+    "MON-06",
+    "HANDEL-08",
+    "HANDEL-09",
+    "PROG-03",
+    "PROG-04",
+    "ENT-22"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G06 (Unikate unter Caps)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g06_unikat_caps.json"
+    ],
+    [
+     "Forschung G Prototyp G05 (Materialfluss)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "PROG-16",
+   "domaene": "PROG",
+   "titel": "Meister und besondere Lehrquellen als Weltanker",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers.",
+   "beobachtung": "",
+   "bedingung": "Nutzerentscheidung G7; nach Tatenbuch (Fachplan D §12) und WELT-24.",
+   "leitplanke": "NPC-Autonomie (darf ablehnen), keine Skriptquest, keine Lehrerpunkte/Ruf (ENT-09/ENT-20), Lernregeln (LP, Zeit, Affinität, E-Technik nur mit E-Lehrer) unverändert.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/v4/growth.js:119 teacherTags, :135 trainingOfferWhy, :180 teacherNow"
+   ],
+   "siehe": [
+    "PROG-04",
+    "PROG-08",
+    "WELT-24",
+    "NPC-16",
+    "PARTY-06",
+    "ENT-09",
+    "ENT-20"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 03 (externe Konzepte K29–K31)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md"
+    ]
+   ],
+   "quellen_d": ""
+  },
+  {
+   "id": "TECH-18",
+   "domaene": "TECH",
+   "titel": "Lesart seltener Hashziehungen absichern",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "vorgeschlagen",
+    "durch": "Reviewer (Claude, Forschung G, 30.11.2026)",
+    "hinweis": "Forschung G; keine Nutzerentscheidung, keine Implementierungsfreigabe"
+   },
+   "besitzstand": "",
+   "rest": "Neue seltene Ziehungen (1–5 %) aus hash32 per Modulo (wie PULSE) oder mit festem Suffix hinter der variablen Schlüsselstelle lesen; billiger Gleichverteilungs-Regressionstest.",
+   "beobachtung": "Hohe Bits von FNV-1a korrelieren bei Schlüsseln mit variablem Ende (mittlerer Nachbarabstand 0,04 statt 0,33); PULSE und Bossloot nicht betroffen.",
+   "bedingung": "Bei Umsetzung von WELT-24, MON-07, QUEST-04-Merkmalen.",
+   "leitplanke": "Keine Änderung bestehender Ziehungen (Replay-/Fingerprintstabilität).",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "G",
+   "codebelege": [
+    "src/util.js:59 hash32",
+    "src/v4/pulse.js:68 draw"
+   ],
+   "siehe": [
+    "WELT-24",
+    "MON-07",
+    "QUEST-04"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 01 §5",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/01_IST_ZUSTAND_CODEBELEGE.md"
+    ]
+   ],
+   "quellen_d": ""
+  }
+ ],
+ "neue_entscheidungen": [
+  {
+   "id": "ENT-129",
+   "titel": "Seltenheit per Dürreschutz/Pity, Neu-Würfeln, Echtzeit-Events, Belohnungsmultiplikator für freiwillige Erschwernis",
+   "art": "verworfen",
+   "entscheider": "Reviewer (Claude, Forschung G, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "Reviewerempfehlung Forschung G, keine Nutzerentscheidung: Dürreschutz hat im Prototyp G02 den höchsten Farmhebel (5,05) und macht Seltenes planbar; Neu-Würfeln (Diablo-IV-Sigille) widerspricht Determinismus und Swipe/Reload-Regel; Echtzeit-Events und Countdowns erzeugen FOMO; Beutebonus für selbstgewählte Erschwernis wird zum Farmhebel und zur Reglerbürokratie. Freiwillige Erschwernis höchstens als Tat (PROG-08).",
+   "aliase": [],
+   "seit": "2026-11-30",
+   "reaktivierung": "nur durch ausdrückliche Nutzerentscheidung",
+   "siehe": [
+    "WELT-24",
+    "QUEST-04",
+    "PROG-08",
+    "ENT-22",
+    "ENT-35"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G02",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json"
+    ],
+    [
+     "Forschung G Beleg 03",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md"
+    ]
+   ]
+  }
+ ],
+ "aenderungen": [
+  {
+   "id": "WELT-07",
+   "beobachtung_anhaengen": "Forschung G: L2 als Weltanker vorgeschlagen (WELT-24); Zensus G01: 32 erzählte Objekte, fast nur Alltagsdinge, keine Fundstätte mit Wert.",
+   "siehe_anhaengen": [
+    "WELT-24"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Beleg 02",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/02_NATUERLICHE_BELEGE.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-08",
+   "beobachtung_anhaengen": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen.",
+   "siehe_anhaengen": [
+    "MON-07"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-13",
+   "beobachtung_anhaengen": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch).",
+   "siehe_anhaengen": [
+    "WELT-25"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-16",
+   "beobachtung_anhaengen": "Forschung G: etablierte Dungeon-Gesellschaften als bekannte Gruppen unterwegs (Narrator) und gefallene Gesellschaft als Zyklusmerkmal/Anker (G-04/G-38).",
+   "siehe_anhaengen": [
+    "QUEST-04",
+    "WELT-24"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-19",
+   "beobachtung_anhaengen": "Forschung G: Weltanker (WELT-24) als Ziele der Vorschattung vorgeschlagen.",
+   "siehe_anhaengen": [
+    "WELT-24"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-20",
+   "beobachtung_anhaengen": "Forschung G: seltene rein erzählerische Spielarten ohne Wert (G-01); mechanischer Wert nur aus Weltankern (G02-Farmhebel).",
+   "siehe_anhaengen": [
+    "WELT-24",
+    "ENT-129"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-21",
+   "beobachtung_anhaengen": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen.",
+   "siehe_anhaengen": [
+    "WELT-25"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G03",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g03_kalender_wanderhaendler.json"
+    ]
+   ]
+  },
+  {
+   "id": "KAMPF-04",
+   "beobachtung_anhaengen": "Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle.",
+   "siehe_anhaengen": [
+    "MON-07"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "MON-05",
+   "beobachtung_anhaengen": "Forschung G: Bestiarium (UI-I4) als Spielerwissen statt Artendatenbank; Populationsbesonderheiten als Einträge.",
+   "siehe_anhaengen": [
+    "MON-07"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "MON-06",
+   "beobachtung_anhaengen": "Forschung G: Hort als seltenes Dungeon-Zyklusmerkmal (G04: ≈ 22 cp Mehrwert je Zyklus bei 30 % Merkmalschance) und benannte Unikate über PROG-15.",
+   "siehe_anhaengen": [
+    "PROG-15",
+    "QUEST-04"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G04",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g04_dungeon_zyklusmerkmale.json"
+    ]
+   ]
+  },
+  {
+   "id": "PROG-05",
+   "beobachtung_anhaengen": "Forschung G: Kuriositäten als features mit Engineprüfung (G-09).",
+   "siehe_anhaengen": [],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "PROG-08",
+   "beobachtung_anhaengen": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27).",
+   "siehe_anhaengen": [
+    "WELT-24",
+    "ENT-129"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "QUEST-04",
+   "beobachtung_anhaengen": "Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar).",
+   "siehe_anhaengen": [
+    "WELT-24",
+    "TECH-18"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G04",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g04_dungeon_zyklusmerkmale.json"
+    ]
+   ]
+  },
+  {
+   "id": "QUEST-12",
+   "beobachtung_anhaengen": "Forschung G: Vorhaben auf Weltankern, Meistern und Legenden (G-28); angebotene Startvorhaben nur als Option zur Nutzerentscheidung (G9).",
+   "siehe_anhaengen": [
+    "WELT-24",
+    "PROG-16"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "HANDEL-08",
+   "beobachtung_anhaengen": "Forschung G: Anfertigung bei Handwerkern freiwillig; G05: Material je Räumung 8–55 cp, Prototyprezept zu leicht, Richtwert 2–3 Räumungen je Stück; Trophäen-Unikate über PROG-15.",
+   "siehe_anhaengen": [
+    "PROG-15"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung G Prototyp G05",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g05_materialfluss.json"
+    ]
+   ]
+  },
+  {
+   "id": "HANDEL-09",
+   "beobachtung_anhaengen": "Forschung G: Spezialisten als Inhalt (G-17), seltene Materialklassen aus Weltankern (G-25).",
+   "siehe_anhaengen": [
+    "WELT-24",
+    "WELT-25"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "UI-I2",
+   "beobachtung_anhaengen": "Forschung G: Journal als Lebensbilanz: Taten, gefundene Anker, Lehrer, Unikate (G-29), ohne Zähler.",
+   "siehe_anhaengen": [
+    "WELT-24"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "UI-I4",
+   "beobachtung_anhaengen": "Forschung G: Bestiarium mit Populationsbesonderheiten als Spielerwissen (G-29).",
+   "siehe_anhaengen": [
+    "MON-07"
+   ],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  },
+  {
+   "id": "UI-I5",
+   "beobachtung_anhaengen": "Forschung G: Beobachtung: Bossloot-Sonderwaffen wurden in User15/18/21 nicht angelegt; in User22 beobachten (G11).",
+   "siehe_anhaengen": [],
+   "belege_anhaengen": [
+    [
+     "Forschung G (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ]
+   ]
+  }
+ ]
+}

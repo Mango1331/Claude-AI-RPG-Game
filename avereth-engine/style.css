@@ -512,7 +512,8 @@
 .av-bg-pick { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; font-size: .85em; margin: .2em 0; }
 
 /* .277 (decision E4): the old character panel and party line in the answers are hidden unless the player asks for them
-   (setting "Altes Charakter- und Party-HUD"); the character panel is the HUD panel followed by the World panel, in every
-   answer, also those stored before. The World panel, combat panels and system messages stay. */
-body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(+ details[class*="avereth-hud"]:not([class*="combat"])),
+   (setting "Altes Charakter- und Party-HUD"); the character panel is the HUD panel the World panel follows later in the
+   same answer (SillyTavern renders the line break between them as <br>), in every answer, also those stored before. The
+   World panel, combat panels and system messages stay. */
+body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(~ details[class*="avereth-hud"]:not([class*="combat"])),
 body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }

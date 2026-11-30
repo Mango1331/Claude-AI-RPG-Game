@@ -60,3 +60,36 @@ test('a gate with a fee offers it only to a group it would let in', () => {
     company(fee, 2);
     assert.deepEqual(gateOfferEvents(fee, content, ROOT), [], 'the five would be turned back: no fee is asked');
 });
+
+// the arrival (host check campaign277 on .277): the group the gate counted goes in with him also where the story's
+// arrival does not name them; before, only an extractor "with" brought them (User21 M24 named all four)
+test('R2-04 the arrival: entering, the four the card counted go in with him even when the arrival does not name them; going in alone, they wait', async () => {
+    const { rec } = await import('../../src/host.js');
+    const { prepareGenerationAsync, processReplyAny, runExtraction } = await import('../../src/v4/runtime.js');
+    const enter = async (words, withList) => {
+        const c = structuredClone(chat.slice(0, 25));
+        delete c[24].extra.avereth;
+        const reply = c.pop();
+        if (words) { c[23].mes = words; delete c[23].extra.avereth; delete c[23].extra.avereth_action_input; }
+        else delete c[23].extra.avereth;
+        const quote = words || 'I enter Glimmerdeep Grotto';
+        await prepareGenerationAsync(c, content, { type: 'normal', settings: { planner: true }, llm: async (req) => { if (req.purpose.startsWith('plan')) return JSON.stringify({ commands: [{ seq: 1, type: 'go', to: ROOT, quote }] }); throw new Error('no model'); } });
+        c.push(reply);
+        processReplyAny(c, 24, content, {});
+        const raw = structuredClone(chat[24].extra.avereth.extraction.raw);
+        raw.deltas.find((d) => d.type === 'arrive').with = withList;
+        await runExtraction(c, 24, content, async () => JSON.stringify(raw));
+        const s = foldChat(c).state;
+        return { at: s.scene.at, with: s.scene.present.filter((id) => id.startsWith('npc.')).sort(), events: rec(c[24]).events };
+    };
+    const PARTY = ['npc.brenna', 'npc.doran', 'npc.sera', 'npc.tam'];
+    const named = await enter(null, PARTY);
+    assert.equal(named.at, `${ROOT}.l1_s1`);
+    assert.deepEqual(named.with, PARTY, 'as archived: the story named them');
+    const unnamed = await enter(null, null);
+    assert.equal(unnamed.at, `${ROOT}.l1_s1`);
+    assert.deepEqual(unnamed.with, PARTY, 'the group the gate counted (His party: 5) goes in');
+    const alone = await enter('I enter Glimmerdeep Grotto alone.', null);
+    assert.equal(alone.at, `${ROOT}.l1_s1`);
+    assert.deepEqual(alone.with, [], 'he goes in alone: they wait at the gate');
+});

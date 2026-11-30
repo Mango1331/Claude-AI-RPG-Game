@@ -3234,7 +3234,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const returning = voluntary && s.scene.history?.at(-1) === id &&
             sameSettlement(s, s.scene.at, id) && !trueDungeonOf(s, id) &&
             !trueDungeonOf(s, s.scene.at);
-        const routes=(auth.gos || []).filter(go=>go.to===id && go.followers);
+        // .277 (K1.4): a step into a Dungeon's part names that part as its section (its "to" stays empty)
+        const routes=(auth.gos || []).filter(go=>(go.to===id || go.section?.id===id) && go.followers);
         if (continuation?.choice?.approach && step.type==='arrive' && continuation.delta.seq===step.seq && auth.approach?.followers) routes.push(auth.approach);
         if (voluntary && routes.length===1) {
             const route=routes[0];

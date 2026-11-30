@@ -54,7 +54,7 @@ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSoug
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
-import { livingOf, establishEvents, gateCheck, entryGroup, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
+import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
     promotion, takenByOthers, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals,
@@ -842,6 +842,13 @@ const HANDLERS = {
             if (go.mode==='local' && followers.length) {
                 go.followers=followers;
                 go.solo=travelsAlone(c);
+            }
+            // .277 (K1.4, User21 R2-04, the arrival): into a Dungeon past its gate, or on within it, the group its gate
+            // counts (entryCompany: his companions here who follow him) goes with him, as on the card and in the entry
+            // check, unless he goes alone; before, they came only where the story's arrival named them ("with")
+            if (go.mode==='dungeon' && !go.enter?.gate) {
+                const company = entryCompany(s, { c: !!envx?.c });
+                if (company.length) { go.followers = company; go.solo = travelsAlone(c); }
             }
         }
         ctx.auth.go = go;

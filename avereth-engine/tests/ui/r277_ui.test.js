@@ -96,7 +96,11 @@ test('E4: the old character panel and party line are hidden unless the player sh
     // the character panel is the HUD panel directly followed by the World panel (also in answers stored before .277)
     assert.match(hud, /^<details class="avereth-hud"><summary>Alaric — [\s\S]*<\/details>\n<details class="avereth-hud"><summary>World/);
     assert.match(hud, /<div class="avereth-party">/);
-    assert.match(css, /body:not\(\.av-legacy-hud\) \.mes_text details\[class\*="avereth-hud"\]:not\(\[class\*="combat"\]\):has\(\+ details\[class\*="avereth-hud"\]:not\(\[class\*="combat"\]\)\),/);
+    // a later sibling (~), not the next one (+): SillyTavern renders the line break between the two panels as <br>
+    // (host check campaign277 on .277: with + the panel stayed shown)
+    assert.match(css, /body:not\(\.av-legacy-hud\) \.mes_text details\[class\*="avereth-hud"\]:not\(\[class\*="combat"\]\):has\(~ details\[class\*="avereth-hud"\]:not\(\[class\*="combat"\]\)\),/);
+    // only the character panel has a later non-combat panel after it (the World panel is the last one)
+    assert.equal((hud.match(/<details class="avereth-hud">/g) || []).length, 2);
     assert.match(css, /body:not\(\.av-legacy-hud\) \.mes_text div\[class\*="avereth-party"\] \{ display: none; \}/);
     const rules = css.split('/* .277 (decision E4)')[1].split('\n').filter((l) => l.startsWith('body:not'));
     assert.equal(rules.length, 2);

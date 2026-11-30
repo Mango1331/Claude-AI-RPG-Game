@@ -9,11 +9,11 @@
 - Nutzerentscheidungen C2/C4/C5/C6/C11 aus C
 - .277-Zielregeln ENT-69 (organisches Ortswissen) und ENT-70 (Partyvergütung)
 
-Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrücklich vom Nutzer bestätigt (§17). Noch nicht implementiert; keine Implementierungsfreigabe.
+Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrücklich vom Nutzer bestätigt (§17). **Gemeinsame Ankerschnittstelle D/G:** O-G1-A (ENT-174) und GPT-FG-01/02 sind bestätigt; ein gemeinsamer Ankerbestand `s.anchors` und `anchor.*` statt separater Questankerablage (siehe §3.2 und [Fachplan G](AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#2-gemeinsame-weltankerarchitektur)). Noch nicht implementiert; keine Implementierungsfreigabe.
 
 **Produktbasis (fest):**
 - Abgenommener Produktstand `.276` [`d2a4ba58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d2a4ba580d5c4f5113994746bf5f48b801e61443).
-- `.277` ist während dieser Planung technisch abgenommen worden: Produktcommit [`cd5a9536`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cd5a9536), Branch-Kopf `27bd6846` mit identischem Quellcode (danach nur Hostchecks); der GPT-Diffreview steht aus ([Abnahme .277](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)).
+- `.277` ist während dieser Planung technisch abgenommen worden: Produktcommit [`cd5a9536`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cd5a9536), Branch-Kopf `27bd6846` mit identischem Quellcode (danach nur Hostchecks); der unabhängige GPT-Diffreview empfiehlt GO mit Beobachtungsvorbehalten ([Abnahme .277](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)).
 - Ihre Schnittstellen wurden **nur lesend** ausgewertet: K1.1 Partyvergütung, K3 Ortswissen, K1.2 Namenswissen, R2-04 Eintrittsgruppe mit Schutzbefohlenem, R2-07 bezeugte Abgaben. Organisches Ortswissen (E1-B) und Partyanteil (E2-B) stehen seit .277 verbindlich im Kanon.
 - `guild.js` ist zwischen .276 und .277 unverändert. Zeilenangaben beziehen sich auf .277, wenn nicht anders vermerkt.
 - `main` stand bei Planungsbeginn auf `e777f81e` und bei Veröffentlichung auf `aeac6076`.
@@ -141,7 +141,7 @@ Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrü
 | Variante | Beschreibung | Vorteil | Risiko | Bewertung |
 |---|---|---|---|---|
 | A1 Weltbestand vorab, verborgen | Entität/Objekt bei Veröffentlichung anlegen, mit Sichtsperre | stabile ID von Beginn an | jeder Verbraucher braucht Sichtsperren (Katalog `present`/`objects`, `lyingAt`, Bodenfunde-UI, Personenkarten, `heldBy`, Kampf); Lecks und Vorwegnahme (N2) | nicht empfohlen |
-| A2 Reservierung, Entstehung bei Begegnung | Vertrag hält Spezifikation und **reservierte ID**; Entität/Objekt entsteht erst durch ein zulässiges Bindungsereignis | keine Lecks, keine vorweggenommene Begegnung; Bindung ist prüfbar und revisionsfest | Bindungsregel nötig; Erzähler muss den Anker als diese Person/Sache einführen | **für Personen, Objekte, Einzelkreaturen empfohlen** |
+| A2 Reservierung, Entstehung bei Begegnung | Gemeinsamer Ankerbestand hält Spezifikation und **reservierte ID**, Vertrag referenziert den Anker; Entität/Objekt entsteht erst durch ein zulässiges Bindungsereignis | keine Lecks, keine vorweggenommene Begegnung; Bindung ist prüfbar und revisionsfest | Bindungsregel nötig; Erzähler muss den Anker als diese Person/Sache einführen | **für Personen, Objekte, Einzelkreaturen empfohlen** |
 | **A3 Hybrid** | Orte nach .277 im Weltbestand (`known: 'unknown'`), Personen/Objekte/Kreaturen nach A2 | nutzt K3 unverändert; je Art passende Lösung | – | **empfohlen** |
 
 ### 2.3 Auswertungszeitpunkt
@@ -173,10 +173,12 @@ Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrü
   "task": "Recover the brass survey seal lost in the collapsed tally hut at the old workings.",
   "desired_end_state": "The survey seal is back with the Survey Office.",
   "anchors": {
-    "a1": { "kind": "place", "ref": "loc.caelreth.old_workings", "disclose": "name" },
-    "a2": { "kind": "object", "ref": "obj.q.the_lost_survey_seal.a2", "bound": null,
-            "spec": { "name": "brass survey seal", "desc": "palm-sized, Crown sigil", "owner": "client" },
-            "scope": ["a1"], "disclose": "spec" }
+    "a1": "anchor.q.the_lost_survey_seal.a1",
+    "a2": "anchor.q.the_lost_survey_seal.a2"
+  },
+  "anchor_terms": {
+    "a1": { "disclose": "name" },
+    "a2": { "disclose": "spec", "scope": ["a1"] }
   },
   "objectives": [ { "id": "o1", "block": "RECOVER", "anchor": "a2" } ],
   "tiers": { "full": [["o1"]], "partial": null },
@@ -191,10 +193,16 @@ Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrü
 - `terms_v: 2` schaltet die neue Auswertung ein. Altverträge ohne Feld laufen unverändert.
 - `objectives[].block` stammt aus der geschlossenen Liste §3.3; Referenzen gehen nur über `anchor`.
 - `settle` wird bei der Veröffentlichung von der Engine berechnet, nie vom Generator. Grundlage sind `payout_cp`, `questXp(level, qtype)` und T1.
-- `bound` ist das **einzige** Feld des Vertrags, das sich nach der Veröffentlichung ändert, und zwar nur durch das Event `quest.anchor_bound`.
-- Den bisherigen „Status, Ziel und Belohnung sind unveränderlich“-Pfad (`quest.detail`-Firewall, `stripOwned`) erweitert der Plan um `anchors`, `objectives`, `tiers` und `settle`.
+- Die Vertragsbedingungen (`anchors` als Schlüssel → globale ID, `anchor_terms`, Ziele, Stufen und Beträge) bleiben nach Veröffentlichung fix. Bindung und Weltentwicklung liegen im gemeinsamen `s.anchors`, nur durch Engine-Events `anchor.*`. Vertragsstatus und nach Annahme eingerastete Ziele bleiben die bestehenden Lebenszyklus-/Fortschrittsdaten; kein doppeltes Bindungsfeld im Vertrag.
+- Den bisherigen „Status, Ziel und Belohnung sind unveränderlich“-Pfad (`quest.detail`-Firewall, `stripOwned`) erweitert der Plan um `anchors`, `anchor_terms`, `objectives`, `tiers` und `settle`.
 
 ### 3.2 Anker
+
+**Verbindliche gemeinsame Schnittstelle D/G (O-G1-A, ENT-174).** Maßgeblich ist der gemeinsame Datensatz aus [Fachplan G §2](AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#2-gemeinsame-weltankerarchitektur): ein `src/v4/anchors.js`, ein gefalteter Bestand `s.anchors`, Engine-Events `anchor.established`, `anchor.bound`, `anchor.found` und später `anchor.assigned`. Keine zweite Ankerablage oder konkurrierende Bindungsfunktion. D1a und G-M0 sind derselbe Ankerkern; G-Inhalte und spätere Arten sind gesonderte Pakete.
+
+`contract.anchors[a2]` ist nur eine globale Anker-ID; der Ankerdatensatz enthält die Spezifikation, reservierte bzw. gebundene reale Identität und `owner` (`world` oder ursprünglicher Vertrag). Für das Beispiel §3.1 enthält `s.anchors['anchor.q.the_lost_survey_seal.a2']` den Objektanker mit `kind: 'object'`, reservierter ID `obj.q.the_lost_survey_seal.a2`, Beschreibung und ursprünglichem Eigentümer; der Ortsanker referenziert den vorhandenen Ortsbestand. G verwendet `site` für Fundstätten; D-Ortsanker sind derselbe Ortsbezug, die konkrete gemeinsame Typbezeichnung ist bei D1a/G-M0 einmal festzulegen, nicht in zwei Schemata. `anchor_terms` ist die vertragsbezogene Offenlegung und Suchberechtigung (technischer Feldvorschlag), kein zweiter Ankerdatensatz. Die gemeinsame Scope-Funktion prüft Weltumfang und bei Vertragsvorgängen zusätzlich die jeweilige Vertragsberechtigung. Ein vorhandener Weltanker kann mehreren sachlich zulässigen Verträgen dienen, ohne kopiert oder neu gebunden zu werden. Die Exklusivitäts- und Leistungsregeln N7/O7 bleiben unverändert. Kein automatischer Wissenstransfer oder Questcredit durch Referenzierung; aktive Annahme, tatsächliche Leistung und Offenlegung separat prüfen.
+
+GPT-FG-01/02: Bericht, eigenständige Lokalisierung, Besuch, Inhaltsfund und Materialisierung sind unterschiedliche Belege. Dauerhafte Materialisierung bleibt einmalig auch nach Verkauf, Weitergabe, Verbrauch oder Zerstörung. Ein neuer Vertrag begründet keine zweite Weltidentität oder neuen Fund.
 
 | Art | `ref` | Entsteht im Weltbestand | Offenlegung (`disclose`) | Bindung durch |
 |---|---|---|---|---|
@@ -210,7 +218,7 @@ Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrü
 - Außerhalb des Suchbereichs ist keine Bindung möglich.
 
 **Vorhandene Identitäten haben Vorrang (N2):**
-- Nennt der Generator eine bekannte Person, einen bekannten Ort oder Gegenstand, wird dessen ID gebunden (`bound` von Beginn an).
+- Nennt der Generator eine bekannte Person, einen bekannten Ort oder Gegenstand, wird der vorhandene globale Anker referenziert oder genau einmal mit der vorhandenen realen Identität angelegt und gebunden. Keine neue reservierte Doppelidentität. Vertragsreferenz allein ist kein neuer Leistungsbeleg.
 - Ein Duplikat wird abgelehnt (Ortsbuch-Resolver, kanonische NPC-Referenzen).
 
 ### 3.3 Zielbausteine
@@ -221,7 +229,7 @@ Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrü
 | `CLEAR` | vorhanden | `clearDone` mit Gutschrift nach Annahme | `dungeon.cleared` | nein | `clear:<dungeon>:<floor>` | – | `clear:<dungeon>:<floor>:<cycle>` |
 | `REACH` | D1a | Alaric ist nach Annahme an Ankerort oder dessen Teilbaum angekommen (Umfang ist kein Ziel) | `scene.moved` auf autorisierter Ankunft | ja | – | Ankerort als falsch gemeldet | `reach:<place>:<turn>.<seq>` |
 | `RECOVER` | D1a | gebundenes Ankerobjekt bei der Abgabe in Alarics Besitz, nicht verbraucht | `object.moved/created` (Halter pc) | **nein** (bei Abgabe gelesen) | `object:<anchor>` | Objekt verbraucht, zerstört, unauffindbar festgestellt | `recover:<object>` |
-| `FIND` | D1b | gebundene Ankerperson lebend gemeinsam mit Alaric anwesend, **identifiziert** | `quest.anchor_bound` + `scene.entered` | ja | – | Person tot vor Bindung | `find:<person>:<turn>.<seq>` |
+| `FIND` | D1b | gebundene Ankerperson lebend gemeinsam mit Alaric anwesend, **identifiziert** | `anchor.bound` + `scene.entered` | ja | – | Person tot vor Bindung | `find:<person>:<turn>.<seq>` |
 | `REACH` verborgen (Lokalisierung) | D1b | wie `REACH`, Ziel war nur als Gebiet offengelegt | wie `REACH` | ja | – | wie `REACH` | `locate:<place>` |
 | `BRING` | D2 | gebundene Person lebend **gemeinsam** mit Alaric am Zielort angekommen (`with` oder folgendes Partymitglied) | `scene.moved` + Mitreisende | ja | `person:<anchor>` | Person tot | `bring:<person>:<dest>:<turn>.<seq>` |
 | `HANDOVER` | D2 | Gildenfracht durch Alarics autorisierte Übergabe bei der gebundenen Empfänger-ID | `quest.delivered` (vorhanden) | ja (Quittung) | `object:<cargo>` | Fracht endgültig verloren/zerstört/verbraucht, unwiderruflich verletzte Siegelbedingung oder Empfänger tot | `handover:<cargo>` |
@@ -249,9 +257,10 @@ Ein Baustein ist eine reine Funktion `evaluate(state, contract, objective, at?) 
 
 | Event | Eigentümer | Zweck | Beispiel |
 |---|---|---|---|
-| `quest.created` (erweitert) | guild.board | Vertrag v2 inklusive Anker, Ziele, Stufen, Beträge | §3.1 |
-| `quest.anchor_bound` (neu) | guild | Bindung einer reservierten Identität an eine neu entstandene oder vorhandene Entität/Objekt | `{"t":"quest.anchor_bound","d":{"id":"quest.missing_surveyor","anchor":"a2","ref":"npc.q.missing_surveyor.a2","at":"loc.caelreth.old_workings.shaft","turn":31,"seq":2,"evidence":"\"You're Ilsa Fenn?\" — \"I am.\""}}` |
-| `quest.objective` (neu) | guild | Einrasten einer vorübergehenden Lage | `{"t":"quest.objective","d":{"id":"quest.missing_surveyor","objective":"o1","state":"met","turn":31,"seq":2,"at":"loc.caelreth.old_workings.shaft","by":"quest.anchor_bound","perf":"find:npc.q.missing_surveyor.a2:31.2"}}` |
+| `quest.created` (erweitert) | guild.board | Vertrag v2 inklusive Ankerreferenzen, vertragsbezogener Offenlegung, Ziele, Stufen, Beträge | §3.1 |
+| `anchor.established` (neu, gemeinsam D/G) | world.anchor | globalen Anker einmal festschreiben, vor Vertragsreferenz verfügbar | Fachplan G §2.5 |
+| `anchor.bound` (neu, gemeinsam D/G) | world.anchor | reservierte Identität einmal an reale Entität/Objekt binden | `{"t":"anchor.bound","d":{"id":"anchor.q.missing_surveyor.a2","key":"self","ref":"npc.q.missing_surveyor.a2","at":"loc.caelreth.old_workings.shaft","turn":31,"seq":2,"evidence":"\"You're Ilsa Fenn?\" — \"I am.\""}}` |
+| `quest.objective` (neu) | guild | Einrasten einer vorübergehenden Lage | `{"t":"quest.objective","d":{"id":"quest.missing_surveyor","objective":"o1","state":"met","turn":31,"seq":2,"at":"loc.caelreth.old_workings.shaft","by":"anchor.bound","perf":"find:npc.q.missing_surveyor.a2:31.2"}}` |
 | `quest.impossible` (neu) | guild | Vollziel endgültig unerfüllbar (Weltbeleg) | `{"t":"quest.impossible","d":{"id":"quest.the_lost_survey_seal","objective":"o1","cause":{"t":"object.consumed","id":"obj.q.the_lost_survey_seal.a2","by":"fire"},"turn":40}}` |
 | `quest.status` (erweitert) | quest.status | `result` (`'full'` oder `'partial'`), `tier`, `perf: [Leistungsschlüssel]` beim Abschluss | `{"t":"quest.status","d":{"id":"…","from":"active","to":"completed","result":"partial","tier":"gefunden","perf":["find:…"],"step":2}}` |
 | `career.recorded` (erweitert, D2) | progression | `deeds: [...]` neben `feats` | §12 |
@@ -261,7 +270,7 @@ Alle Events gehören zum Zugrecord der jeweiligen Nachricht. Swipe, Regenerate, 
 
 ### 3.6 Ownership, Firewall, Validierung
 
-- **`ownership.js`:** `quest.anchor_bound`, `quest.objective` und `quest.impossible` sind Engine-Zustand mit Eigentümer `guild` (`engine: true`). Kein Extractor-Delta darf sie schreiben.
+- **`ownership.js`:** `anchor.*` und `s.anchors` gehören `world.anchor`, `quest.objective` und `quest.impossible` bleiben `guild` (`engine: true`). Kein Extractor-Delta schreibt diese Engine-Events direkt.
 - **Firewall:**
   - `quest.detail` darf Ziele, Anker, Stufen, Beträge und Fristen nicht ändern.
   - `quest.ready` ist für `terms_v: 2` **nur Erinnerung** und wird nicht ausgewertet.
@@ -270,19 +279,19 @@ Alle Events gehören zum Zugrecord der jeweiligen Nachricht. Swipe, Regenerate, 
   - Ziele referenzieren existierende Anker.
   - Bausteine stammen aus der Liste.
   - `settle` entspricht der Formel.
-  - Kein `bound` auf eine fremde oder doppelt gebundene ID.
+  - Kein widersprüchliches `bound` auf eine fremde oder bereits anderweitig identifizierte ID; mehrere Vertragsreferenzen auf denselben Anker sind keine Doppelbindung.
   - Kein `quest.objective` vor `active`.
   - `result: 'partial'` nur bei vorhandener Teilstufe.
 
 ## 4. Lebenszyklus eines Vertrags v2
 
 ```text
-Board-Generator (1 Aufruf) ──► Engine prüft und bucht quest.created (Anker, Ziele, Stufen, Beträge fix)
+Board-Generator (1 Aufruf) ──► Engine prüft, etabliert/auflöst gemeinsame Anker und bucht quest.created (Referenzen, Ziele, Stufen, Beträge fix)
         │                       └─ neue Ankerorte: place.created known:'unknown'
 Lesen (board.shown) ──► boardPlaceEvents: offengelegte Ankerorte → reported (verborgene bleiben unknown)
 Annahme (quest.accept, Spielerbefehl) ──► Konfliktprüfung exklusiver Schlüssel; Vertragsschein; ggf. Gildenfracht (D2)
 Spiel ──► Weltvorgänge: Ankunft, Begegnung, Fund, Kampf, Übergabe …
-      ├─ Bindung: quest.anchor_bound (nur im Suchbereich, mit Identifikationsbeleg)
+      ├─ Bindung: anchor.bound (nur im Suchbereich, mit Identifikationsbeleg)
       ├─ Einrasten: quest.objective (Eventreihenfolge, nach Annahme, nicht hinter Halt)
       └─ Unmöglichkeit: quest.impossible (Weltbeleg)
 Vertragsschein ──► READY (Vollbedingung) | TEILSTUFE ERREICHT | UNERFÜLLBAR (slipMarks)
@@ -355,9 +364,9 @@ Ist der variable Platz ungültig, wird die `fallback_hunt` mit der bestehenden J
 
 | Schicht | Inhalt | Wer sieht es |
 |---|---|---|
-| **Weltbestand** | Orte inklusive `known: 'unknown'` (.277), Anker-Spezifikationen und reservierte IDs am Vertrag, geheime Fakten (D3) | Engine; Erzähler und Extractor nur gefiltert (§7) |
+| **Weltbestand** | Orte inklusive `known: 'unknown'` (.277), Anker-Spezifikationen und reservierte IDs im gemeinsamen `s.anchors` (Verträge referenzieren), geheime Fakten (D3) | Engine; Erzähler und Extractor nur gefiltert (§7) |
 | **Spielerwissen** | Ortswissen (`reported`/`visited`), offengelegter Aushang (`disclose`), Alarics Fakten und Claims, gebundene und getroffene Personen und Objekte | Spieler-UI, `#go`, Planner, Erzähler |
-| **Begegnung** | Bindung (`quest.anchor_bound`), Anwesenheit (`scene.entered`), Besitz, Ankunft | Engine-Zustand nach Ereignis |
+| **Begegnung** | Bindung (`anchor.bound`), Anwesenheit (`scene.entered`), Besitz, Ankunft | Engine-Zustand nach Ereignis |
 
 ### 6.2 Offenlegung beim Lesen
 
@@ -370,9 +379,9 @@ Die Offenlegung gehört zum Record des Lesens. Ein verworfenes Lesen entfernt si
 
 ### 6.3 Bindungsregeln (D1a Objekt, D1b Person, D2 Kreatur)
 
-Die Engine bucht `quest.anchor_bound` nur, wenn **alle** Bedingungen erfüllt sind:
-1. Der Vertrag ist `active` (Ausnahme: Anker ist eine vorhandene ID).
-2. Der Anker ist noch nicht gebunden, und die Ziel-ID ist nirgends sonst gebunden.
+Die Engine bucht `anchor.bound` über den gemeinsamen D/G-Pfad nur, wenn **alle** für den jeweiligen Ursprung geltenden Bedingungen erfüllt sind:
+1. Vertragsgebundener neuer Anker: zugehöriger Vertrag ist `active` (Ausnahme: vorhandene Identität als Referenz). Unabhängiger Weltanker: kein Vertrag nötig; seine eigenen Zugangs-/Weltbedingungen gelten. Eine Vertragsreferenz auf einen Weltanker ändert diese nicht und erzeugt ohne Annahme keine Zielerfüllung.
+2. Der Anker ist noch nicht gebunden, und die Ziel-ID gehört keiner anderen widersprüchlichen Ankeridentität. Ein schon gebundener Weltanker wird über seine reale ID weiterverwendet, nie erneut materialisiert.
 3. Alarics tatsächlicher Ort im Moment des Ereignisses liegt im Suchbereich.
 4. Ein zulässiges Weltereignis desselben Schrittes:
    - **Person:** `person.new` oder `enter` mit `anchor` und Identifikationsbeleg. Wörtliches Zitat, in dem Name oder eindeutige Rolle genannt und zugeordnet wird: Selbstauskunft, Anrede mit Bestätigung, Erkennen anhand eines im Aushang beschriebenen Merkmals.
@@ -382,14 +391,14 @@ Die Engine bucht `quest.anchor_bound` nur, wenn **alle** Bedingungen erfüllt si
 
 **Erzeugt wird:**
 - `entity.created` mit reservierter ID und Feldern aus `person.new` bzw. `creature.new`, oder `object.created` mit `for_quests: [q]`, `owner: client`, Halter dort, wo es gefunden wurde.
-- `quest.anchor_bound`.
+- `anchor.bound`.
 - Für Personen zusätzlich `scene.entered`.
 
-**Abgelehnt** wird ein Bindungsversuch außerhalb des Suchbereichs, vor der Annahme oder ohne Identifikation. Die Erzählung bleibt dann gewöhnliche Welt: ein neuer NPC ohne Anker oder ein gewöhnliches Objekt. Eine Korrektur geht an den Erzähler: „Die Person wurde nicht als Ilsa Fenn identifiziert.“
+**Abgelehnt** wird ein Bindungsversuch außerhalb des zulässigen Umfangs, bei vertragsgebundenem neuen Anker vor der Annahme oder ohne Identifikation. Weltanker bleiben unabhängig von der Annahme auffindbar. Die Erzählung bleibt dann gewöhnliche Welt: ein neuer NPC ohne Anker oder ein gewöhnliches Objekt. Eine Korrektur geht an den Erzähler: „Die Person wurde nicht als Ilsa Fenn identifiziert.“
 
 **Unbekannte Person später identifiziert:**
 - Eine zunächst unbenannte Person, die sich später als Ilsa erweist, wird über `anchor` am `person.named`- oder `enter`-Delta auf die **vorhandene** Entität gebunden.
-- `quest.anchor_bound` trägt dann `ref` = vorhandene ID. Die reservierte ID bleibt ungenutzt.
+- `anchor.bound` trägt dann `ref` = vorhandene ID. Die reservierte ID bleibt ungenutzt.
 
 **Tod vor dem Fund:** Stellt die Erzählung den Tod einer noch nicht gebundenen Ankerperson belegt fest (Leiche gefunden und identifiziert), bindet die Engine den Anker an eine Entität mit Status `dead`. `FIND` wird dann unmöglich.
 
@@ -497,7 +506,7 @@ O4-C: `quest.abandon` bleibt eine Aufgabe ohne automatische Teilabrechnung. Eine
   - Ist keine Teilstufe erreicht, folgt sofort `quest.status failed`. Es gibt keine Strafe, der Vertragsschein bleibt als Erinnerung.
   - Ist eine Teilstufe erreicht, bleibt der Vertrag aktiv, bis Alaric an der Gilde abrechnet.
 - **Aufgabe** (`abandoned`) und **Fehlschlag** (`failed`) bleiben getrennte Status. Beide bringen keine Beförderungsgutschrift.
-- Eine **neue Ausschreibung** derselben Lage ist ein neuer Vertrag mit neuen Ankern, die auf **vorhandene** IDs gebunden werden. Alte Einrastungen werden nicht übertragen. Bereits abgegoltene Leistungsschlüssel zählen nicht erneut.
+- Eine **neue Ausschreibung** derselben Lage ist ein neuer Vertrag, der die **vorhandene globale Anker-ID** und deren reale Identität referenziert. Keine neue Ankerkopie oder Bindung nur wegen der Ausschreibung. Alte Einrastungen werden nicht übertragen. Bereits abgegoltene Leistungsschlüssel zählen nicht erneut.
 
 ### 8.5 Abgabe als Bericht (N4)
 
@@ -550,7 +559,7 @@ Ein späterer Abbruch von `p` verteilt nichts neu. Fremde Siege zählen weiterhi
 
 ### 9.4 Idempotenz und Revision
 
-- `quest.anchor_bound`, `quest.objective` und `quest.impossible` sind je `(id, anchor|objective)` einmalig. Der Fold ignoriert Wiederholungen, wie `quest.delivered` mit Schlüssel heute.
+- `anchor.bound` ist einmalig je `(globale Anker-ID, Inhaltsschlüssel/self)`; `quest.objective` und `quest.impossible` je `(Vertrags-ID, Ziel-ID)`. Gemeinsame Anker können mehrere Verträge referenzieren; Zielcredit bleibt vertragsbezogen und nach Annahme. Der Fold ignoriert Wiederholungen, wie `quest.delivered` mit Schlüssel heute.
 - Abschluss nur aus `active`.
 - Gegenstände: Provenienz (vorhanden) und `for_quests`.
 - Revision entfernt Events und erzeugt keine Gutschrift aus verworfenem Text.
@@ -727,7 +736,7 @@ Private Threads nur zwischen Alaric und einer Person werden kein Auftrag. Bren (
 
 | Etappe | Umfang | Voraussetzung | Neue/geänderte Module | Nicht enthalten |
 |---|---|---|---|---|
-| **D1a · Aufsuchen und Bergung** | Vertrag v2, `objectives.js` (`REACH`, `RECOVER`, Adapter `DEFEAT`/`CLEAR`), `anchors.js` (Orte, Objekte), `contract_terms.js` (T1, Schlüssel), variabler Platz mit Ersatzjagd, Bindung von Objekten (`object.new` + `anchor`, Suchfund), Einrastprüfer (Eventreihenfolge), Vertragsschein-Marken, Teilabrechnung (P1, kein automatisches P2), Bericht, `promotion()` N14, Validierung, UI-Zielzeilen | .277 nach GPT-Diffreview (K3, K1.1) | `guild.js` (Profil, Prüfung, Buchung, `contractReady`, `completeContract`, `promotion`, `slipMarks`), `runtime.js` (`boardFor`), `known.js` (`boardPlaceEvents`), `world.js` (Einrasten, Bindung), `commands.js` (Theke), `extract.js`/`content/deltas.json` (`anchor`), `catalog.js`/`context.js` (Ankerzeilen), `domain.js` (Fold), `ownership.js`, `validate.js`, `party_rewards.js` (Pool-Parameter) | Personen, Lieferung, Eskorte, Taten, Folgeaufträge |
+| **D1a · Aufsuchen und Bergung** | Vertrag v2, `objectives.js` (`REACH`, `RECOVER`, Adapter `DEFEAT`/`CLEAR`), `anchors.js` (gemeinsamer D/G-Ankerkern G-M0, Orte/Objekte, globale Referenzen), `contract_terms.js` (T1, Schlüssel), variabler Platz mit Ersatzjagd, Bindung von Objekten (`object.new` + `anchor`, Suchfund), Einrastprüfer (Eventreihenfolge), Vertragsschein-Marken, Teilabrechnung (P1, kein automatisches P2), Bericht, `promotion()` N14, Validierung, UI-Zielzeilen | .277 nach GPT-Diffreview (K3, K1.1) | `guild.js` (Profil, Prüfung, Buchung, `contractReady`, `completeContract`, `promotion`, `slipMarks`), `runtime.js` (`boardFor`), `known.js` (`boardPlaceEvents`), `world.js` (Einrasten, Bindung), `commands.js` (Theke), `extract.js`/`content/deltas.json` (`anchor`), `catalog.js`/`context.js` (Ankerzeilen), `domain.js` (Fold), `ownership.js`, `validate.js`, `party_rewards.js` (Pool-Parameter) | Personen, Lieferung, Eskorte, Taten, Folgeaufträge |
 | **D1b · Suche und Lokalisierung** | Personenanker und Identifikation, `FIND`, verborgene Ankerorte mit HIDDEN-Katalog | D1a natürlich bewährt | `anchors.js` (Personen), `world.js` (`person.new`/`enter`/`person.named` mit `anchor`), Erzähler-/Extractorzeilen | `BRING` |
 | **D2a · Personen und Übergaben** | `BRING` (Rettung, Eskorte), `HANDOVER` (Gildenfracht, Empfänger-ID), Ankerpersonen ohne Rollenanteil | D1b | `delivery.js` (Empfänger-ID-Vergleich), `party_rewards.js` (Ausschluss Ankerperson je Ziel) | Altprofil-Reaktivierung |
 | **D2b · Einzelziele, Folgen, Taten** | `DEFEAT_ONE` + N7-Mengenfilter, `localMatters` (N10), `career.deeds` (N9), Gegenstandsbelohnung `fine` (E-B3) | D2a | `guild.js` (`defeatTally`), `feats.js`, Board-Prompt | Klassenwirkung |
@@ -754,6 +763,8 @@ Private Threads nur zwischen Alaric und einer Person werden kein Auftrag. Bren (
 Danach folgt natürliche Bewährung in einem persönlichen Test.
 
 ## 15. Abnahmetests
+
+**Zusätzliche gemeinsame D/G-Gegenfälle:** Weltanker ohne Quest auffindbar; mehrere zulässige Vertragsreferenzen ohne zweite Bindung, ohne unzulässigen Exklusivkonflikt zu umgehen und ohne Vorannahme-Credit; getrennte Offenlegung je Vertrag; Bericht/Besuch/Fund getrennt; Verkauf/Verbrauch/Zerstörung kein Respawn; Revision entfernt nur die Ereignisse des verworfenen Verlaufs. D1a nutzt G-M0; alle ursprünglichen D-Abnahmefälle gelten weiter.
 
 R = muss abgelehnt werden oder darf nichts buchen; G = muss gelingen. Die Etappe steht in Klammern.
 
@@ -798,6 +809,7 @@ Vorhandene Mechanikregressionen bleiben bestehen: Jagdzählung, Räumung, Liefer
 | **C** | Stufe 0/2: gemeinsame Geschichte, Absichten (C5), ein Anlass (C6) für Wiederbegegnung von Geretteten; C2-Notizen getrennt von Haltung | Rettungen und Kontakte als gebuchte Erlebnisse |
 | **E** | R-A-Lohnorientierung je Familie, T1 (beschlossen), Gegenstandsränge (E-B3), E-W3 Etagenprofil, spätere Klassenwirkung der Taten | Leistungsschlüssel, Taten, Messdaten zu Nichtkampfeinnahmen |
 | **F** | Messung echter Promptgrößen und Antwortlängen des Boards | Messpunkte T17 |
+| **G** | bestätigtes O-G1-A: ein gemeinsamer Ankerkern D1a = G-M0, gemeinsame Sichtbarkeits-/Bindungsregeln | vertragsbezogene Ziele und Abrechnung auf stabilen globalen Ankerreferenzen; G-M1/M2/M3 als gesonderte Pakete |
 
 ## 17. Bestätigte Detailentscheidungen und GPT-Präzisierungen
 

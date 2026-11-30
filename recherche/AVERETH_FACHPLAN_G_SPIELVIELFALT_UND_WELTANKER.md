@@ -1,6 +1,6 @@
 # Avereth – Fachplan G: Spielvielfalt, Weltanker, Entdeckungen und langfristige Motivation
 
-**30.11.2026 · technischer Fach- und Implementierungsplan, keine Produktimplementierung, keine Kanon- oder Registerentscheidung, keine D+-Freigabe.** Feste Produktbasis: .277 `cd5a9536642524b8cb8e47140aae1e6258445928` (technisch abgenommen, unabhängig reviewt). Laufende .278 (Fachplan B Paket 1, Fachplan C Stufe C-0) ist nicht Grundlage und wird nur als Schnittstelle berücksichtigt. Remote-HEADs bei Beginn: `main` `5a5a2511`, Entwicklungsbranch `27bd6846` (noch keine .278-Commits sichtbar).
+**30.11.2026 · technischer Fach- und Implementierungsplan, keine Produktimplementierung, keine Kanonänderung, keine D+-Freigabe. O-G1–13 und GPT-FG-01–07 am 30.11.2026 vom Nutzer bestätigt und im Register dokumentiert (§16).** Feste Produktbasis: .277 `cd5a9536642524b8cb8e47140aae1e6258445928` (technisch abgenommen, unabhängig reviewt). Laufende .278 (Fachplan B Paket 1, Fachplan C Stufe C-0) ist nicht Grundlage und wird nur als Schnittstelle berücksichtigt. Remote-HEADs bei Beginn: `main` `5a5a2511`, Entwicklungsbranch `27bd6846` (noch keine .278-Commits sichtbar).
 
 [Belegordner](AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER/README.md) · [Forschung G](AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Nutzerentscheidungen G1–G13](AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Fachplan C](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) · [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [Fachplan E](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md) · [Register](../ideenregister/REGISTER.md)
 
@@ -14,7 +14,7 @@ Verbindliche Grundlage: G1–G13 (ENT-148–ENT-160) mit GPT-G-01–07; Fachplan
 
 ## 0. Kurzfassung
 
-1. **Eine gemeinsame Ankergrundlage für D und G.** Questanker (Fachplan D) und Weltanker (G) teilen einen Datensatz, einen Bestand `s.anchors`, ein Modul `src/v4/anchors.js` und eine Eventfamilie `anchor.*`. Ein Anker gehört entweder der Welt oder einem Vertrag. Ein Vertrag bindet einen vorhandenen Weltanker, statt eine zweite Identität anzulegen (N2/O2-B). Weltanker existieren unabhängig von jedem Auftrag (G2).
+1. **Eine gemeinsame Ankergrundlage für D und G.** Questanker (Fachplan D) und Weltanker (G) teilen einen Datensatz, einen Bestand `s.anchors`, ein Modul `src/v4/anchors.js` und eine Eventfamilie `anchor.*`. Ein Anker gehört entweder der Welt oder einem Vertrag. Verträge referenzieren vorhandene Weltanker und deren Bindung statt einer zweiten Identität (N2/O2-B, O-G1-A). Offenlegung und Suchberechtigung bleiben vertragsbezogen; keine Übertragung von Zielcredit vor Annahme. Weltanker existieren unabhängig von jedem Auftrag (G2).
 2. **Existenz ist abgeleitet, Details werden bei Kontakt festgeschrieben.** Der *Weltankerplan* entsteht bei Kampagnenbeginn deterministisch aus Inhalt und Seed. Ankerorte stehen wie die .277-Orte mit `known: 'unknown'` im Ortsbaum [K]. Inhalt, Wächter und Merkmale schreibt `anchor.established` erst beim ersten relevanten Kontakt fest – nach dem Muster `dungeon.established` [K]. Das ist keine zweite Zustandsbank: Alles ist gefaltetes Eventlog.
 3. **Sieben Schichten, getrennt geführt:** Existenz im Weltbestand → reservierte/etablierte Identität → Wissen einzelner Personen → Spielerwissen → tatsächliche Begegnung/Entdeckung → mechanische Materialisierung → Einmaligkeit (§2.3).
 4. **Stabile Identität gegen Farmen.** Wertvolle Besonderheiten hängen nur an Inhalt oder am festen Reichsplan, nie an erzählten oder vom Board angelegten Orten. Außergewöhnliche Populationsindividuen kommen aus einem **begrenzten Reichsvorrat**. Prototyp FG01: Je-Ort-Chancen wachsen mit jedem gelesenen Board von 5,5 auf 16,6 Besonderheiten in 30 Tagen, Artschlüssel durch erfundene Artnamen von 1,8 auf 6,8. Der Vorrat bleibt bei höchstens K = 3 je Reich; eine Revision verschiebt eine Zuordnung, vermehrt sie aber nie [P].
@@ -23,7 +23,7 @@ Verbindliche Grundlage: G1–G13 (ENT-148–ENT-160) mit GPT-G-01–07; Fachplan
 7. **Anfertigung ist ein Engine-Angebot.** Ein Handwerker bietet aus Alarics tatsächlich gehaltenen Materialien und Trophäen zwei bis drei plausible Ausführungen an. Grundlage ist der vorhandene Mechanismus fester Spezialistenangebote (`openEquipmentStock`) [K]. Material, Honorar und Dauer werden mit der Annahme gebucht, das Stück entsteht bei der Übergabe. Es gibt keine Rezeptbuchpflicht, keinen Verschleiß und keinen Grind; die Mengen bleiben offen (G6, GPT-G-05).
 8. **Meister sind Weltanker mit belegbaren Bedingungen.** Die vorhandene Lehrzusage (`teachingCommitment`) bleibt das Tor [K]. Neu ist nur eine Bedingungsprüfung für belegbare Voraussetzungen (Tat, Proficiency, Rang, Gebühr). Die Zustimmung des NPCs bleibt frei, und nicht jeder Meister verlangt etwas (G7).
 9. **Siedlungseigenart zuerst, dann Händlerfahrplan, Kalender später.** Der Fahrplan läuft über die festen Routenknoten bei Kampagnenbeginn und berücksichtigt gebuchte Abweichungen. Prototyp FG02: Neue Siedlungen ändern nichts. Die Variante „alle aktuellen Siedlungen“ hätte 109 von 120 vergangenen Tagen rückwirkend verschoben. Die Wiederaufnahme nach einer Mitreise beginnt am tatsächlichen Ort mit einer Etappe, kein Teleport [P].
-10. **Pakete.** Klein und eigenständig: Unikatmerkmal (G-K1), Siedlungseigenart der Inhaltssiedlungen (G-K2), Wertgrenze erzählter Funde (G-K3, Entscheidung offen). Gemeinsam mit D: Ankerkern (G-M0 = Teil von D1a), Fundstätten (G-M1), Populationsbesonderheit (G-M2, mit D1b/D2), Meister (G-M3). Gemeinsam mit E: Anfertigung (G-M4, E5/C5), neue Dungeons mit Gründungsmerkmal (G-M6, E2). Eigene spätere Etappen: Händler (G-M5), Reichsplan aus Vorlagen, Legendenanker, Lebensbilanz-UI, Zyklusmerkmale, Bosssignaturen, Irrläufer und Kalender. **Kein zusätzlicher Modellaufruf**; neue Kontextzeilen nur bei Anlass, 25–55 Tokens [X].
+10. **Pakete.** Klein und eigenständig: Unikatmerkmal (G-K1), Siedlungseigenart der Inhaltssiedlungen (G-K2), Herkunftsprüfung erzählter Funde (G-K3, zurückgestellt; keine pauschale Grenze). Gemeinsam mit D: Ankerkern (G-M0 = Teil von D1a), Fundstätten (G-M1), Populationsbesonderheit (G-M2, mit D1b/D2), Meister (G-M3). Gemeinsam mit E: Anfertigung (G-M4, E5/C5), neue Dungeons mit Gründungsmerkmal (G-M6, E2). Eigene spätere Etappen: Händler (G-M5), Reichsplan aus Vorlagen, Legendenanker, Lebensbilanz-UI, Zyklusmerkmale, Bosssignaturen, Irrläufer und Kalender. **Kein zusätzlicher Modellaufruf**; neue Kontextzeilen nur bei Anlass, 25–55 Tokens [X].
 
 ---
 
@@ -87,9 +87,9 @@ Verbindliche Grundlage: G1–G13 (ENT-148–ENT-160) mit GPT-G-01–07; Fachplan
 | **W4 Rein virtuell** | Anker nur als reine Funktion aus Seed und Inhalt, Ereignisse erst bei Bindung | billig, keine Startdaten | Querbezüge (Gerücht, Vertrag, Journal) ohne festen Datensatz schwer nachvollziehbar; Detailänderung bei späterem Inhalt im selben Build schwer prüfbar | als Unterbau übernommen, allein zu schwach |
 | **W5 Gemeinsamer Ankerbestand: abgeleitet, bei Kontakt festgeschrieben** | Plan aus Seed und Inhalt bei Start; Ankerorte im Ortsbaum `unknown`; `anchor.established` beim ersten Kontakt; ein Bestand `s.anchors` mit Eigentümer Welt oder Vertrag; gemeinsame Bindung und Sichtbarkeit | eine Architektur für D und G; Revision und Swipe durch Events; keine Lecks (A2-Prinzip); stabile Identität | Abstimmung mit D1a nötig (Speicherort der Questanker) | **empfohlen** |
 
-**Eigentümer und Speicherort (Abstimmungspunkt mit D, O-G1):**
-- **W5a (empfohlen):** Questanker liegen ebenfalls in `s.anchors` (`owner: {kind:'quest', quest, key}`). Der Vertrag hält nur Schlüssel → Anker-ID (`anchors: {a1: 'anchor.q.<quest>.a1'}`). Das Bindungsevent ist `anchor.bound`; `quest.anchor_bound` aus Fachplan D §3.5 wird zu diesem gemeinsamen Event.
-- **W5b:** Questanker bleiben im Vertrag wie in Fachplan D §3.1, nutzen aber dasselbe Datensatzschema, dasselbe Modul und dieselben Bindungs- und Sichtbarkeitsfunktionen.
+**Eigentümer und Speicherort (O-G1-A / W5a bestätigt, mit Fachplan D §3.2 abgestimmt):**
+- **W5a (bestätigt):** Questanker liegen ebenfalls in `s.anchors` (`owner: {kind:'quest', quest, key}`). Der Vertrag hält nur Schlüssel → Anker-ID (`anchors: {a1: 'anchor.q.<quest>.a1'}`). Das Bindungsevent ist `anchor.bound`; der bisher geplante separate Quest-Bindungsevent entfällt. Vertragsbezogene Offenlegung und Suchberechtigung bleiben in den unveränderlichen Vertragsbedingungen, nicht als zweite Ankeridentität.
+- **W5b (nicht gewählt):** Questanker bleiben im Vertrag wie in Fachplan D §3.1, nutzen aber dasselbe Datensatzschema, dasselbe Modul und dieselben Bindungs- und Sichtbarkeitsfunktionen.
 - **Abwägung:** W5b ändert D nicht, behält aber zwei Speicherorte. W5a vereinfacht Gerüchte, Journal und Wiederverwendung.
 - In beiden Fällen gilt O2-B unverändert: reservierte Identität bis zum zulässigen Weltvorgang.
 
@@ -137,7 +137,7 @@ Verbindliche Grundlage: G1–G13 (ENT-148–ENT-160) mit GPT-G-01–07; Fachplan
 | `guardian` | optionale Kreatur oder Person, als reservierte Identität | Profil fest, erst bei Begegnung materialisiert |
 | `links` | Bezug zu Legenden oder anderen Ankern | Spurenkette als Daten, keine Pflichtfolge |
 
-Gefaltete Zustandsfelder (nur durch Events): `established`, `found` (erste Entdeckung durch Alaric: wie, wo, Zug), `bound` (Schlüssel → reale ID), `assigned` (Populationsträger), `spent` (Liste genommener Inhaltsschlüssel ist aus den Objekten ablesbar; `spent` nur als Projektion).
+Gefaltete Zustandsfelder (nur durch Events): `established`, `found` mit getrennten Belegarten für eigenständige Lokalisierung und tatsächliche Inhaltsentdeckung (wie, wo, Zug, ggf. Inhaltsschlüssel), `bound` (Schlüssel → reale ID), `assigned` (Populationsträger), dauerhaft materialisierte Inhaltsschlüssel als Eventlog-Projektion. Bericht (`place.reported`) und Besuch (`scene.moved`/`visitEvents`) bleiben eigene Belege. `spent` beschreibt verbrauchte/entnommene Inhalte nur als Projektion, niemals allein den aktuellen Besitz. GPT-FG-01/02: einmal materialisiert bleibt einmalig, auch nach Verkauf, Weitergabe, Verbrauch oder Zerstörung.
 
 ### 2.3 Die sieben Schichten
 
@@ -146,10 +146,10 @@ Gefaltete Zustandsfelder (nur durch Events): `established`, `found` (erste Entde
 | 1 | **Existenz im Weltbestand** | Weltankerplan (Inhalt + Seed), Ankerort im Startbaum mit `known: 'unknown'` | Engine; Narrator/Extractor nur gefiltert | `campaign.started` (Ort), Plan als reine Funktion |
 | 2 | **Reservierte oder etablierte Identität** | `s.anchors[id]` mit `reserved`-IDs | Engine | `anchor.established` beim ersten Kontakt (Bericht, Hinweis, Gerücht, Vertrag, Annäherung) |
 | 3 | **Wissen einzelner Personen** | `lore.secrecy`; gebuchtes Wissen mit Quelle (`knowledge.gained`, Claims) | jede Person nur ihr eigenes | Ortskunde ableitbar für `local`; `secret` nur benannter Träger; Buchung erst durch erzählten Vorgang (B 3A) |
-| 4 | **Spielerwissen** | `places[].known` (`reported`/`visited`), Alarics Fakten und Claims, `anchor.found` | Spieler-UI, `#go`, Planner | `place.reported` (Bericht/Karte/Suche), Ankunft, Fund |
-| 5 | **Begegnung oder Entdeckung** | `anchor.found`, `scene.entered`, Bindung | Engine; Erzählung zeigt es | Ankunft am Ankerort; Suchprobe; passende Handlung |
+| 4 | **Spielerwissen** | `places[].known` (`reported`/`visited`), Alarics Fakten und Claims, tatsächlich erlangte Lokalisierungs-/Fundbelege | Spieler-UI, `#go`, Planner | `place.reported` (Bericht/Karte/Suche), Ankunft, Fund |
+| 5 | **Begegnung oder Entdeckung** | `scene.moved`/`scene.entered`, `anchor.found` je Belegart, Bindung | Engine; Erzählung zeigt es | tatsächlicher Besuch, eigenständige Lokalisierung, konkreter Fund oder Begegnung; nicht bloß Bericht |
 | 6 | **Mechanische Materialisierung** | `object.created`/`entity.created` mit reservierter ID | wie jedes Objekt bzw. jede Person | offen: bei Ankunft/Umschauen; verborgen: Sucherfolg oder Öffnen des Merkmals; Wächter: Begegnung |
-| 7 | **Einmaligkeit** | reservierte IDs, `anchor.found` einmal, Leistungsschlüssel `anchor:<id>:<art>` | Engine | ein bereits existierendes Objekt wird nie neu erzeugt [K: `object.created` wirft bei vorhandener ID]; Tat einmal (O7-A) |
+| 7 | **Einmaligkeit** | reservierte IDs, dauerhafte Materialisierungsbelege, `anchor.found` einmal je fachlicher Belegart/Inhalt, Leistungsschlüssel `anchor:<id>:<art>` | Engine | ein bereits existierendes Objekt wird nie neu erzeugt [K: `object.created` wirft bei vorhandener ID]; Tat einmal (O7-A) |
 
 **Beispiel der Trennung:** Wirtin Marla in Ashbridge *kann* die Steinkreise kennen (Schicht 3, `local`). Alaric weiß davon erst, wenn sie es erzählt und der Extractor `place.reported` bucht (Schicht 4). Am Ort sieht er Steine und Krähen (Schicht 5). Der Dolch existiert erst nach erfolgreicher Suche unter dem Deckstein als Objekt (Schicht 6) und kann nie ein zweites Mal entstehen (Schicht 7).
 
@@ -170,9 +170,9 @@ Gefaltete Zustandsfelder (nur durch Events): `established`, `found` (erste Entde
 
 **Regeln (empfohlen):**
 1. **Wertvolle Anker entstehen nur aus Inhalt oder dem festen Reichsplan bei Kampagnenbeginn**, nie aus einem erzählten, vom Board angelegten, umbenannten oder geteilten Ort.
-2. **Orte der Erzählung und des Boards besitzen keine Anker.** Sie können nur Schauplatz einer Entdeckung sein, wenn ein Anker sie über `near`/Umfang einschließt (§3.3).
-3. **Populationsbesonderheiten kommen aus einem begrenzten Reichsvorrat** und werden der ersten neu etablierten Population passenden Körperplans zugeordnet (`anchor.assigned`, im selben Zug wie die Population). Mehr Boards, neue Namen oder Teilungen erhöhen die Zahl nicht.
-4. **Revision:** Entfällt der Zug, der die Population angelegt hat, entfällt auch die Zuordnung. Der Vorratseintrag geht an die nächste passende Population. Die Zahl bleibt gleich (FG01-Revisionsprobe).
+2. **Orte der Erzählung und des Boards erzeugen keinen zusätzlichen wertvollen Weltanker.** Sie können Schauplatz einer Entdeckung sein, wenn ein Anker sie über `near`/Umfang einschließt (§3.3), oder eine deterministisch geeignete Population für einen bereits vorgesehenen Vorratseintrag tragen. Gewöhnliche Orte, Lager, Personen und Abenteuer bleiben organisch möglich (GPT-FG-03); D-Vertragsanker sind davon getrennt.
+3. **Populationsbesonderheiten kommen aus einem begrenzten Reichsvorrat** und werden bevorzugt festen Inhaltshabitaten und ergänzend deterministisch geeigneten Populationen zugeordnet (`anchor.assigned`), innerhalb desselben vorab begrenzten Vorrats (O-G13-C). Nicht automatisch die erste passende Population wählen; konkrete Kandidatenauswahl und Zeitpunkt vor Umsetzung kalibrieren. Mehr Boards, neue Namen oder Teilungen erhöhen die Zahl nicht.
+4. **Revision:** Entfällt der Zug, der die Population angelegt hat, entfällt auch die Zuordnung. Der ungebundene Vorratseintrag wird wieder nach derselben deterministischen Eignungsregel verfügbar; keine Neuzuweisung eines bereits wirksam gebundenen Individuums. Die Zahl bleibt gleich (FG01-Revisionsprobe).
 5. **Umbenennen** ändert nichts, denn Schlüssel sind IDs. **Aufteilen** erzeugt neue Orte ohne Anker.
 
 ### 2.5 Module und Eventpfade
@@ -198,7 +198,7 @@ Gefaltete Zustandsfelder (nur durch Events): `established`, `found` (erste Entde
 | Event | Wann | Beispiel |
 |---|---|---|
 | `anchor.established` | erster Kontakt | `{"t":"anchor.established","d":{"anchor":{…Datensatz §2.2…},"by":"report"}}` |
-| `anchor.found` | erste Entdeckung durch Alaric | `{"t":"anchor.found","d":{"id":"anchor.w.duskreach.cairn_hollow","how":"search","at":"loc.duskreach.cairn_hollow","turn":34,"seq":1}}` |
+| `anchor.found` | belegte eigenständige Lokalisierung bzw. konkrete Inhaltsentdeckung, getrennt | `{"t":"anchor.found","d":{"id":"anchor.w.duskreach.cairn_hollow","stage":"located","how":"search","at":"loc.duskreach.cairn_hollow","turn":34,"seq":1}}` (Inhaltsfund: `stage: 'content'`, Inhaltsschlüssel; technischer Vorschlag) |
 | `anchor.bound` | Bindung einer reservierten Identität (ersetzt/vereinheitlicht `quest.anchor_bound`) | `{"t":"anchor.bound","d":{"id":"anchor.w.ashbridge.old_splittusk","key":"self","ref":"mon.w.old_splittusk","at":"realm.duskreach.ashen_orchards","turn":52,"seq":2,"evidence":"a huge boar with a split tusk"}}` |
 | `anchor.assigned` | Vorratsindividuum findet seine Population | `{"t":"anchor.assigned","d":{"id":"anchor.w.duskreach.pool.0","to":"realm.duskreach.ashen_orchards","turn":12}}` |
 
@@ -213,7 +213,7 @@ Gefaltete Zustandsfelder (nur durch Events): `established`, `found` (erste Entde
 
 **Fold (`src/v4/domain.js`):** `s.anchors` als neue Sammlung neben `dungeons`, `features`, `quests`.
 - `anchor.established` legt einen Datensatz an; gibt es ihn schon, ignoriert der Fold die Wiederholung.
-- `anchor.found` und `anchor.assigned` gelten einmal je Anker.
+- `anchor.found` gilt einmal je Anker und Belegart bzw. Inhaltsschlüssel; `anchor.assigned` einmal je Vorratseintrag. Bericht, Besuch und Materialisierung sind getrennt. Dieselbe `anchor.bound`-Identität darf über mehrere zulässige Vertragsreferenzen gelesen werden.
 - `anchor.bound` gilt einmal je `(id, key)`.
 
 Alle Events gehören zum Zugrecord; Swipe, Regenerate, Edit und Löschen verwerfen sie mit.
@@ -224,7 +224,7 @@ Alle Events gehören zum Zugrecord; Swipe, Regenerate, Edit und Löschen verwerf
 - Jede gebundene ID ist eindeutig.
 - `reserved` liegt im Namensraum `obj.w.`/`npc.w.`/`mon.w.` bzw. `obj.q.`/…
 - Inhalte stammen aus dem Katalog §3.2.
-- Kein `anchor.found` vor `anchor.established`.
+- Kein `anchor.found` vor `anchor.established`; kein eigenständiger Lokalisierungsbeleg allein durch Bericht; keine Materialisierung nach bereits gebuchtem Inhalt, unabhängig vom aktuellen Halter.
 
 ### 2.6 Wann wird ein Anker etabliert?
 
@@ -288,7 +288,7 @@ Bis dahin existiert nur der Stub. Ein nie berührter Anker kostet weder Events n
 | **Umlandsuche** | die vorhandene Suchprobe (PER gegen Schwierigkeit) [K]; `searchFinds` wird um Anker erweitert, deren `near` die Siedlung des aktuellen Umlands ist und deren `secrecy` nicht `secret` ist | Erfolg: Ankerort wird `reported` (Richtung, Lage); **nicht** betreten, nichts materialisiert |
 | **Ankunft** | GO auf bekannten Ankerort, oder Freitext mit exaktem Namen (.277) | `visited`; offene Inhalte sichtbar |
 
-**Umland [N, O-G4]:** Zum Umland einer Siedlung gehören
+**Umland [O-G4-A bestätigt; technische Ausgestaltung offen]:** Suchort und Suchfokus müssen tatsächlich zum Umland und zur Lokalisierung passen. Bloßes `search` irgendwo in der Stadt genügt nicht. Der Erfolg meldet den Ort, betritt ihn nicht und erzeugt keine Beute. Zum Umland einer Siedlung gehören
 - Orte mit `near` = Siedlung,
 - Orte unter der Siedlung,
 - Orte, die auf einer Reise von oder zu dieser Siedlung entstanden sind (Durchgangsort nach Fachplan B 1A), sofern die Engine `near` setzt.
@@ -315,7 +315,7 @@ Board-Habitate erhalten `near: need.branch` (Gildensiedlung) – eine Zeile in `
 - Für erzählte Lager ohne Anker bleibt die heutige Regel.
 
 **Einmaligkeit:**
-- Jede Inhaltszeile hat eine reservierte ID. `object.created` mit vorhandener ID bricht den Fold, deshalb prüft `materializeEvents` vorher [K].
+- Jede Inhaltszeile hat eine reservierte ID. `object.created` mit vorhandener ID bricht den Fold, deshalb prüft `materializeEvents` vorher [K]. GPT-FG-02: die dauerhafte Materialisierung ist zusätzlich über den gebuchten Inhaltsschlüssel bzw. das Eventlog nachweisbar, nicht nur über aktuellen Besitz oder vorhandenen Bodenbestand. Verkauf, Weitergabe, Verbrauch, Zerstörung oder spätere Aufräumlogik erlauben keinen erneuten Fund.
 - Ein zweiter Besuch findet, was liegen blieb.
 - Was Alaric nahm, ist weg.
 - Ein Dungeonreset betrifft keine Weltanker außerhalb von Dungeons.
@@ -326,13 +326,13 @@ Board-Habitate erhalten `near: need.branch` (Gildensiedlung) – eine Zeile in `
 - G ergänzt nur Inhaltsvorschläge, zum Beispiel Sternschnuppenregen, ein verirrtes Fabeltier, eine Prozession einer fremden Kultur oder die Spiegelung einer Burg im Nebel.
 - Dazu die Regel: **Eine seltene Spielart bucht nie einen Wertgegenstand, Lehrzugang oder ein Elite-Profil.** Sie darf auf einen vorhandenen Anker zeigen (dann gilt §3.3).
 
-### 3.6 Wertgrenze erzählter Funde (Schutzfall, Entscheidung offen O-G11)
+### 3.6 Herkunftsprüfung erzählter Funde (O-G11-C, zurückgestellt)
 
 - **Befund [K]:** Ein vom Narrator erzähltes Objekt (`object.new`) erhält über `itemTraits` ein Profil aus den Wörtern seines Namens. „An enchanted sword under the stone“ wird so ein exceptional F-Schwert (480 cp Richtwert), ganz ohne Anker, Kampf, Handel oder Belohnung.
 - **Natürliche Belege:** Natürlich kam das bisher kaum vor (G01: 32 erzählte Objekte, fast nur Alltagsdinge). Es widerspricht aber G1.
-- **Vorschlag G-K3:** Herrenlose Funde ohne Ankerherkunft, Beute, Kauf, Geschenk oder Belohnung erhalten höchstens `common`-Qualität und keine Lehrquelle. Die Narration bleibt frei, nur der mechanische Wert ist gedeckelt.
+- **Ursprünglicher Vorschlag G-K3 (nicht gewählt):** pauschale Common-Grenze und Lehrquellenverbot. **Bestätigt O-G11-C:** bestehendes Verhalten zunächst beobachten; später herkunfts- und situationsabhängige Prüfung statt starrer Qualitätsgrenze. Glaubwürdige gewöhnliche Lagerbeute kann z. B. fine enthalten. Außergewöhnlicher mechanischer Wert darf nicht wiederholt beliebig ohne Herkunft erzeugt werden.
 - **Ausgenommen:** Geschenke und Übergaben (eigener Pfad), Kauf/Handel, Questgegenstände, Anker.
-- Die Umsetzung braucht eine ausdrückliche Entscheidung, weil sie geltendes Verhalten ändert.
+- Spätere konkrete Herkunftsprüfung braucht eigene Fachplanung und ausdrücklichen Produktauftrag; jetzt kein G-K3-Patch.
 
 ### 3.7 Historische Überreste und Legendenanker (spätere Etappe G-L2)
 
@@ -366,7 +366,7 @@ Board-Habitate erhalten `near: need.branch` (Gildensiedlung) – eine Zeile in `
 
 **Zuordnung und Profil:**
 - **Zuordnung:** im Zug, der eine Population etabliert (Board `place.created`/`place.updated set population` [K] oder Extractor-Population), über `assignPoolEvents`.
-  - Die erste passende Population des Reichs mit gleichem Körperplan erhält den Eintrag (`anchor.assigned`).
+  - Feste Inhaltshabitate bevorzugen; übrige Einträge deterministisch geeigneten Populationen desselben Reichs und Körperplans zuordnen (`anchor.assigned`). Nicht die erste passende Population oder Boardreihenfolge allein entscheiden lassen (O-G13-C).
   - Das Habitat liegt in dem Rangband, zu dem der Eintrag gehört.
 - **Profil:** Engine-festgelegt (Designation Lock erfüllt). Typ `elite` mit Elite-Modifikatoren [K `monsters.json elite`].
   - Level im oberen Teil der Populationsspanne, nie über ihr.
@@ -439,7 +439,7 @@ Board-Habitate erhalten `near: need.branch` (Gildensiedlung) – eine Zeile in `
 | PC ablegen | `commands.js` `unequip` | Objekt behält Profil | unverändert (FG03: Objekt behält Merkmal) |
 | Party-Ausrüstung | `src/party.js` `bindPartyEquipment`, Party-Ausrüsten aus dem Gepäck (`{...p}`) | kopiert Profil | prüfen, dass `trait` erhalten bleibt (Test) |
 | NPC-Beute | `src/v4/loot.js` (NPC-Ausrüstung `items.push`, `gearTraits`) | baut Profil aus Werten neu, **verliert `trait`/`provenance`** | Merkmal und Herkunft des getragenen Stücks mitnehmen |
-| Kauf/Verkauf | `src/v4/trade.js` `bookPurchase`/`bookSale` | Profil der Angebotszeile bzw. des Objekts | Merkmal bleibt; Preis weiter ausgehandelt; Richtwert mit Aufschlag (O-G7) |
+| Kauf/Verkauf | `src/v4/trade.js` `bookPurchase`/`bookSale` | Profil der Angebotszeile bzw. des Objekts | Merkmal bleibt; Preis weiter ausgehandelt; Richtwert nach tatsächlichem Merkmal (O-G7-C), +25/+50 % nur Kalibrierungsannahme |
 | Übergabe/Geschenk | `world.js` `objectMove` | Objekt mit Profil | unverändert |
 | Anzeige | `items.js` `gearText`, `equipmentComparison`, `rewardDescription`, HUD-Inventar | nur Werte | Merkmalzeile („trait: resist magical 5 %“) |
 | Kampf mitten im Gefecht | `engine.js` `refreshCombatGear` | Schnappschuss neu aus Blatt | unverändert (liest `effectSources`) |
@@ -449,6 +449,7 @@ Board-Habitate erhalten `near: need.branch` (Gildensiedlung) – eine Zeile in `
 - **Passive und Klassenmerkmal:** gleiche Summen und Grenzen. Das Klassenmerkmal behält seine Sonderregel für ATK/MATK [K `passiveTotals`]. Ein Unikat ist eine Wahl, welche Quelle den Spielraum füllt (FG03: MATK 28 = 28 bei ausgereizter Grenze).
 - **Passiv-Slots:** Unikate belegen keine Passiv-Slots. Sie sind Ausrüstung, kein erworbenes Merkmal (Kanon §8 bleibt).
 - **Kosten:** `cost_reduction` wirkt über den vorhandenen `costReductionPct` (Grenze 30).
+- **Ressourcenmaxima (GPT-FG-06):** An-/Ablegen, Tausch und Weitergabe mit Max-HP/MP-Änderungen dürfen keine kostenlose Heilung erzeugen; tatsächliche Ressourcen nach bestehenden Regeln konsistent halten, auch im Kampfschnappschuss. NPC-Beute, Handel und bedingte Merkmale vollständig prüfen.
 
 ### 5.4 Freiwillige Anfertigung durch Handwerker (G6-B, E C5)
 
@@ -485,7 +486,7 @@ Alaric zeigt dem Schmied die Trophäe  ─►  Engine-Angebot (2–3 Ausführung
 | ohne passende Eingaben kein Angebot; normaler Kauf bleibt | – |
 
 **Zustandsfelder und Schutz:**
-- `commission.ordered {id, craftsman, at, inputs, fee_cp, ready_minute, output}`, `commission.delivered {id, object}`.
+- `commission.ordered {id, craftsman, at, inputs, fee_cp, ready_minute, output}`, `commission.delivered {id, object}`; zusätzliche belegte Zustandsübergänge für Fertigstellung/Ausfall bzw. Fortsetzung nur nach konkreter technischer Ausarbeitung.
 - Fold `s.commissions`.
 - Revision entfernt beides mit dem Zug.
 
@@ -494,7 +495,7 @@ Alaric zeigt dem Schmied die Trophäe  ─►  Engine-Angebot (2–3 Ausführung
 - Kein Merkmal ohne Trophäe.
 - Kein zweites Stück aus derselben Trophäe; das Objekt ist verbraucht [K].
 - Der Handwerker kann ablehnen (NPC-Autonomie; dann kein Angebot).
-- Tod oder Abwesenheit des Handwerkers: Das fertige Stück liegt in seiner Werkstatt als Objekt mit Eigentümer Alaric. Keine automatische Rückzahlung (Detail O-G8).
+- Tod oder Abwesenheit des Handwerkers (O-G8-C, GPT-FG-04): Angebot ohne Verbrauch, beauftragt mit Materialübergabe/Zahlung, in Arbeit, tatsächlich fertig, übergeben oder belegter Ausfall unterscheiden. Bei Kontakt vereinbarte Dauer und gebuchte Weltumstände prüfen; kein fertiges Stück allein wegen Ausfall vor Fertigstellung. Fertiges Stück bleibt verfügbar, andernfalls je nach Beleg Rückgabe verbleibender Materialien, Teilstück oder freiwillig vereinbarte Fortsetzung möglich. Keine automatische Rückzahlung, kein pauschaler Totalverlust, keine Doppelbuchung, keine Hintergrundsimulation.
 
 **Trophäen-Unikate begrenzt:**
 - Erstsieg-Trophäen entstehen je Dungeon, Ebene und Rolle einmal [K `special_rewards.js`].
@@ -528,7 +529,7 @@ Alaric zeigt dem Schmied die Trophäe  ─►  Engine-Angebot (2–3 Ausführung
   - `rank` (Machtrang),
   - `fee` (Ausbildungsgebühr über den vorhandenen Dienstleistungspfad).
   - `recommendation` (Empfehlung einer Person mit gemeinsamer Geschichte nach Fachplan C) erst nach C-1/C-2 [N].
-- **NPC-Zustimmung bleibt frei:** Erfüllte Bedingungen erzwingen nichts. Die Figur kann aus eigenen Gründen ablehnen; dann entsteht keine Zusage.
+- **NPC-Zustimmung bleibt frei (GPT-FG-05):** Erfüllte Bedingungen erzwingen nichts. Die Figur kann aus eigenen Gründen ablehnen; dann entsteht keine Zusage. Eine glaubwürdig erzählte und gebuchte Ausnahme von einer persönlichen Bedingung ist möglich, wenn sie keine unveränderliche mechanische Voraussetzung (Rang, tatsächliche Lehr-/Lernfähigkeit) umgeht; Ausnahme vor Lehrzusage prüfen.
 - **Lernen selbst:** vorhandene Regeln – LP, Lehrer- und Eigenübungsraten, Tageskappen, Affinität, E-Technik nur mit E-Lehrer, Composer, C1-Start [K `growth.js`]. Keine automatische Freischaltung, keine Lehrerpunkte, keine Rufwährung.
 
 ### 6.2 Lehrstätten und Lernquellen als Funde
@@ -550,7 +551,7 @@ Alaric zeigt dem Schmied die Trophäe  ─►  Engine-Angebot (2–3 Ausführung
                "landmark": "the observatory dome above the river", "trades": ["arcane", "leather"], "specialists": ["anchor.w.caelreth.glassmere_cutter"] }
 ```
 
-- **Im Spiel entstandene Siedlungen:** beim `place.created` einer Siedlung deterministisch aus einem kleinen Katalog (Seed + ID) [N, O-G12]. Nur Erzählmerkmale und eine Gewerbebetonung, keine Spezialisten mit Sonderware. Farmen ist damit wertlos.
+- **Im Spiel entstandene Siedlungen:** beim `place.created` einer Siedlung deterministisch aus einem kleinen Katalog (Seed + ID) [N, O-G12]. Nur Erzählmerkmale und eine Gewerbebetonung, keine Spezialisten mit Sonderware. Belegte spätere Entwicklung darf die Eigenart ergänzen, kein Neuwürfeln pro Besuch (O-G12-A). Farmen ist damit wertlos.
 - **Kontext:** eine Zeile im vorhandenen Abschnitt `SETTLEMENT LIFE`, bei Ankunft oder erstem Besuch (≈ 25–35 Tokens [X]).
 - **Spieler-UI:** nach dem ersten Besuch im Orts- bzw. Journaleintrag.
 
@@ -577,7 +578,7 @@ Alaric zeigt dem Schmied die Trophäe  ─►  Engine-Angebot (2–3 Ausführung
 
 **Abweichungen ohne neue Events:**
 - Pausen werden aus vorhandenen Ereignissen abgeleitet: Partymitgliedschaft, Status, C-Absicht, gebuchte Ortswechsel des NPC.
-- Ein eigenes `route.*`-Event ist nur nötig, wenn ein Fall ohne vorhandenes Ereignis auftritt (Detail O-G10).
+- Ein eigenes `route.*`-Event ist nur nötig, wenn ein Fall ohne vorhandenes Ereignis auftritt (O-G10-A). Eine belegte spätere dauerhafte Routenänderung gilt nur ab ihrem tatsächlichen Ereignis, nie rückwirkend.
 
 ### 7.4 Kalender (später, gemeinsam mit Fachplan B 3C)
 
@@ -614,10 +615,10 @@ Gemeinsames Tatenbuch `career.deeds` (Fachplan D §12, E4). G ergänzt diese Tat
 
 | Tat | Beleg | Schlüssel |
 |---|---|---|
-| Erste Lokalisierung eines verborgenen Ankers in einem Gebiet über Alarics Level | `anchor.found` mit `access: hidden` bzw. `secrecy: secret` und Gebietsspanne > PC-Level | `anchor:<id>:locate` |
+| Erste Lokalisierung eines verborgenen Ankers in einem Gebiet über Alarics Level | belegte eigenständige Lokalisierung (`anchor.found` stage located), nicht bloßer Bericht/Besuch; verborgener Anker und tatsächliche bedeutsame Gebietsschwierigkeit | `anchor:<id>:locate` |
 | Bezwingung einer Populationsbesonderheit | Tod des gebundenen Individuums, persönlicher Anteil nach E4 | `foe:<entity>:exceptional` |
 | Lüften einer Legendenwahrheit | `LEARN` des Wahrheitsfakts | `legend:<id>:truth` |
-| Räumen einer Etage ohne gebuchte Rast | `dungeon.cleared` ohne Rast-Ereignis seit Eintritt; **ohne vorherige Erklärung** erkannt | `dungeon:<id>:<ebene>:unrested` |
+| Räumen einer Etage ohne gebuchte Rast | `dungeon.cleared` ohne Rast im gesamten für die Tat maßgeblichen Expeditionsverlauf (auch außerhalb nach kurzzeitigem Verlassen); **ohne vorherige Erklärung** erkannt (GPT-FG-07). Abgrenzung anhand tatsächlicher Leistung und Zyklus/Expedition, nicht nur letztem Eintritt. | `dungeon:<id>:<ebene>:unrested` |
 | Alleinräumung (E4) | E4 | E4 |
 
 - Keine Klassenwirkung (ENT-171), kein Beutebonus, keine XP (ENT-161).
@@ -681,12 +682,12 @@ TEACHER OF NOTE — Sister Ilse teaches a warding technique (E) to those who mee
 1. Ashbridge, Abend. Alaric verkauft Pelze und fragt Wirtin Marla nach der Gegend. `localLore` liefert den Kandidaten zu Anker `cairn_hollow` (`secrecy: local`). Marla erzählt von Steinkreisen nördlich von Thornfell Woods, die Hirten meiden.
 2. Der Extractor bucht `learn how: rumor` und `place.reported`, Anker `established (by: report)`. Der Ort erscheint in „Wege & Ziele“.
 3. Zwei Tage später geht Alaric nach einer Jagd hin. Ankunft: `visited`. Offene Inhalte (Grabstaub) liegen sichtbar, die Narratorzeile nennt Zeichen und „something more“.
-4. Er sucht am Hügelfuß: PER gegen moderate, Erfolg. `searchFinds` findet das verborgene Merkmal `f1`, `anchor.found (how: search)`. Der Deckstein ist ein Hindernis (STR-Probe); geöffnet entsteht der Dolch `obj.w.cairn_hollow.c2` mit Herkunft. Die Inschrift bucht einen lernbaren Fakt über den Gefolgsmann des Hollow King.
-5. Das Gebiet liegt über Alarics Level, also bucht die Engine einmal die Tat `anchor:…:locate`.
+4. Er sucht am Hügelfuß: PER gegen moderate, Erfolg. `searchFinds` findet das verborgene Merkmal `f1`, `anchor.found (stage: content, how: search)`; die vorherige Wegauskunft war nur Bericht, keine eigenständige Lokalisierungstat. Der Deckstein ist ein Hindernis (STR-Probe); geöffnet entsteht der Dolch `obj.w.cairn_hollow.c2` mit Herkunft. Die Inschrift bucht einen lernbaren Fakt über den Gefolgsmann des Hollow King.
+5. Eine Tat entsteht nur, wenn Alaric tatsächlich eine eigenständige bedeutsame Entdeckungsleistung erbracht hat; der bloße erhaltene Bericht und spätere Besuch begründen keine Lokalisierungstat. Konkreten Fundbeleg passend zuordnen.
 6. Ein Swipe oder Reload ändert den Inhalt nicht. Ein zweiter Besuch findet nichts Neues.
 
 **B · Der alte Keiler (G-M2, D2b)**
-1. Das Board in Ashbridge veröffentlicht eine Wildschweinjagd. Die neue Population der Ashen Orchards erhält im selben Zug den Vorratseintrag `pool.0` (`anchor.assigned`).
+1. Das Board in Ashbridge veröffentlicht eine Wildschweinjagd. Die Ashen Orchards sind ein vorab bevorzugtes Inhaltshabitat oder nach der deterministischen Eignungsregel ein geeigneter Kandidat für den vorgesehenen Vorratseintrag `pool.0` (`anchor.assigned`), nicht allein wegen der Boardreihenfolge.
 2. Im Habitat wählt ein trace-Fenster den Weltbeleg: aufgerissene Rinde in Schulterhöhe.
 3. Alaric folgt der Spur. Die Erzählung zeigt den Keiler, der Extractor bindet `creature.new anchor` → `mon.w.old_tusker` mit Elite-Profil L9.
 4. Alaric zieht sich zurück und meldet es der Gilde. Wochen später veröffentlicht die Halle einen `DEFEAT_ONE`-Vertrag auf das vorhandene Individuum (N2, D7-C).
@@ -714,7 +715,7 @@ TEACHER OF NOTE — Sister Ilse teaches a warding technique (E) to those who mee
 
 **F · Negativbeispiele (Schutzfälle)**
 - Alaric liest täglich alle Boards, um Besonderheiten zu farmen: Der Vorrat ist nach drei Zuordnungen erschöpft (FG01).
-- Der Narrator erzählt „ein verzaubertes Schwert unter dem Stein“ an einem gewöhnlichen Ort: Mit G-K3 wird es ein gewöhnliches Schwert. Ohne G-K3 bleibt die heutige Lücke dokumentiert.
+- Der Narrator erzählt „ein verzaubertes Schwert unter dem Stein“ an einem gewöhnlichen Ort: Die heutige Lücke bleibt als Beobachtung dokumentiert; später Herkunft und Wiederholbarkeit prüfen, kein pauschales Herabstufen auf common (O-G11-C).
 - Alaric rastet zehnmal an den Steinkreisen: Es entsteht kein weiterer Fund. PULSE kann Ereignisse bringen, keine neuen Anker.
 
 ---
@@ -763,7 +764,7 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 |---|---|---|---|---|
 | **G-K1 Unikatmerkmal** | `profile.trait`, `trait_budget`, `unique`; `effectSources` + Ausrüstungs-, Beute-, Party-, Handels- und Anzeigepfade (§5.2); Wertrichtwert (O-G7); Tests nach FG03 (GPT-G-04) | `passives.js`, `v4/commands.js`, `party.js`, `v4/loot.js`, `v4/items.js`, `v4/trade.js`, UI Inventar | ≈ 80–150 Zeilen Produkt, 200–300 Tests | .277; vor oder mit E5 |
 | **G-K2 Siedlungseigenart (Inhalt)** | `character` der acht Inhaltssiedlungen, Zeile in `SETTLEMENT LIFE`, Journal-/Ortsanzeige | `content/lore.json`, `context.js`, `v4/settlement.js`, UI | ≈ 40–80 + Inhalt | .278 abgenommen (C-0 im Kontext) |
-| **G-K3 Wertgrenze erzählter Funde** | herrenlose Funde ohne Herkunft höchstens `common`, keine Lehrquelle | `v4/world.js` `objectNew`, `v4/items.js` | ≈ 30–60 | Entscheidung O-G11 |
+| **G-K3 Herkunftsprüfung erzählter Funde (zurückgestellt)** | zunächst beobachten; später herkunfts-/situationsabhängige Prüfung statt pauschaler Common-Grenze | `v4/world.js` `objectNew`, `v4/items.js` | neu zu schätzen | Bedarfsbeleg, Fachplanung, gesonderter Auftrag (O-G11-C) |
 | **G-K4 Hash-Lesart** (TECH-18) | Gleichverteilungstest für neue seltene Ziehungen | Tests | ≈ 30 | mit erstem G-Enginepaket |
 
 ### 12.2 Mittlere Pakete
@@ -816,7 +817,7 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 | S18 | NPC trägt Unikat und stirbt | Beute behält Merkmal und Herkunft |
 | S19 | Anfertigung ohne Annahme | kein Verbrauch, keine Zahlung |
 | S20 | Zweimal dieselbe Trophäe | unmöglich (verbraucht) |
-| S21 | Handwerker tot vor Abholung | Stück liegt in der Werkstatt, Eigentum Alaric; keine Gratis-Rückzahlung (O-G8) |
+| S21 | Handwerker tot vor oder nach tatsächlicher Fertigstellung | belegter Auftragszustand entscheidet; kein automatisch fertiges Stück, keine automatische Rückzahlung/Totalverlust (O-G8-C) |
 | S22 | Meisterbedingung unerfüllt, Erzählung lässt sie lehren | `teaches`-Zusage abgelehnt, Korrekturzeile |
 | S23 | Meisterbedingung erfüllt, Figur lehnt ab | zulässig; keine Zusage |
 | S24 | Händler am falschen Ort erzählt | Bindung abgelehnt; andere Person |
@@ -842,10 +843,10 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 | TG05 | G-M1 | Ortskunde nur über passende Quelle; Buchung erst nach Erzählung | – / ✓ |
 | TG06 | G-M1 | Umlandsuche: Erfolg meldet Ort, materialisiert nichts; gleiche Suche ohne Änderung kein zweiter Wurf [K-Regel] | – / ✓ |
 | TG07 | G-M1 | offene Inhalte ohne Suchwurf; verborgene nur nach Sucherfolg/Öffnen | – / ✓ |
-| TG08 | G-M1 | Einmaligkeit nach Swipe, Reload, Revision, zweitem Besuch | – / ✓ |
+| TG08 | G-M1 | Einmaligkeit nach Swipe, Reload, Revision, zweitem Besuch, Verkauf, Weitergabe, Verbrauch/Zerstörung; Bericht, Besuch und Fund getrennt | – / ✓ |
 | TG09 | G-M1 | Ankerlager: Engine-Bestand statt Wortliste; erzähltes Lager unverändert | – / ✓ |
 | TG10 | G-M1 | PULSE: keine Chancenänderung, kein Zusatzwurf; Anker nur als Beleg | – / ✓ |
-| TG11 | G-M2 | Vorrat ≤ K je Reich bei vielen Boards und erfundenen Habitaten | – / ✓ |
+| TG11 | G-M2 | Vorrat ≤ K je Reich bei vielen Boards und erfundenen Habitaten; feste Inhaltshabitate bevorzugt, keine automatische Erstzuordnung | – / ✓ |
 | TG12 | G-M2 | Revision verschiebt Zuordnung, vermehrt nicht | – / ✓ |
 | TG13 | G-M2 | Elite-Profil nur gebunden aus Vorrat; Prosa ändert nichts | – / ✓ |
 | TG14 | G-K1 | Ausrüsten übernimmt Merkmal (FG03) | **rot** / ✓ |
@@ -856,12 +857,12 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 | TG19 | G-K1 | Anzeige zeigt Merkmal; keine freie Modellwirkung | – / ✓ |
 | TG20 | G-M4 | Angebot nur aus gehaltenen Eingaben; 2–3 Zeilen; Grenzen aus Anbieterprofil | – / ✓ |
 | TG21 | G-M4 | Annahme verbraucht genau die Eingaben, bucht Honorar, legt Auftrag an | – / ✓ |
-| TG22 | G-M4 | Übergabe erst nach Zeit und bei Anwesenheit; Revision konsistent | – / ✓ |
-| TG23 | G-M3 | Bedingung erfüllt/unerfüllt; Ablehnung der Figur möglich; Lernregeln unverändert | – / ✓ |
+| TG22 | G-M4 | Übergabe erst bei tatsächlich fertigem Stück und berechtigtem Zugriff; Ausfall vor/nach Fertigstellung, Materialrückgabe/Fortsetzung ohne Doppelbuchung; Revision konsistent | – / ✓ |
+| TG23 | G-M3 | Bedingung erfüllt/unerfüllt; freie Ablehnung; belegte persönliche Ausnahme vs. unveränderliche mechanische Voraussetzung; Lernregeln unverändert | – / ✓ |
 | TG24 | G-M5 | Fahrplan stabil bei neuer Siedlung; Bindung nur am Fahrplanort; Pause/Wiederaufnahme ohne Sprung; Tod | – / ✓ |
 | TG25 | G-K2 | Eigenart stabil (Seed/ID), Zeile nur bei Ankunft/erstem Besuch | – / ✓ |
 | TG26 | G-M6 | neuer Dungeon `public: false` unbekannt; Gründungsmerkmal einmalig; Einstiegsdungeons bitgleich | – / ✓ |
-| TG27 | alle | Taten einmal, ohne `classQuality`-Änderung, ohne Bonus | – / ✓ |
+| TG27 | alle | Taten einmal, ohne `classQuality`-Änderung oder Bonus; kurze Ausreise mit Rast erzeugt keine rastfreie Expedition | – / ✓ |
 | TG28 | alle | Tokens: reale Host-Requests messen (Forschung F); keine zusätzlichen Modellaufrufe | – / ✓ |
 | TG29 | alle | neue Kampagne mit Speichern, Neuladen, Fortsetzen, Revision; reguläre Node-Suite; gezielte Host-Smokes; unabhängiger Diffreview | – / ✓ |
 
@@ -888,23 +889,73 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 
 ---
 
-## 16. Noch offene Detailentscheidungen
+## 16. Bestätigte Detailentscheidungen und GPT-Präzisierungen
 
-| # | Frage | Optionen (Empfehlung zuerst) |
-|---|---|---|
-| **O-G1** | Speicherort der Questanker | **W5a gemeinsamer Bestand `s.anchors`, Vertrag hält Schlüssel** · W5b Anker im Vertrag mit gemeinsamem Schema/Modul |
-| **O-G2** | Herkunft der ersten Weltanker | **nur handgeschrieben je Startreich (2–4)** · zusätzlich Vorlagenplan (G-L1) sofort |
-| **O-G3** | Umfang | **F: 2–4 Fundstätten je Startreich, Vorrat K = 2–3 Populationsbesonderheiten, 1 Meister, 0–1 Händler** · größer |
-| **O-G4** | Umlandsuche | **ja, für `local`/`guild`-Anker, Schwierigkeit aus dem Anker, nur Ort melden** · nur Berichte/Hinweise |
-| **O-G5** | Fundkatalog-Obergrenze | **≤ superior, Skill Stones und Merkmale nur in ausgewiesenem Inhalt** · ≤ fine · offen bis E5 |
-| **O-G6** | Merkmalsbudget nach Herkunft | **v1 `ordinary` für alle F/E-Unikate; `rare` nur ausgewiesener Inhalt** · Boss-Trophäe `rare` |
-| **O-G7** | Richtwert-Aufschlag für Merkmal | **+25 % (ordinary) / +50 % (rare) auf den Richtwert, Preis weiter ausgehandelt** · kein Aufschlag |
-| **O-G8** | Anfertigung: Abholung und Ausfall | **persönliche Abholung; bei Tod/Abwesenheit liegt das Stück in der Werkstatt, keine automatische Rückzahlung** · Rückzahlung |
-| **O-G9** | Meisterbedingungen v1 | **`deed`, `proficiency`, `rank`, `fee`; `recommendation` nach C-2** · nur `fee`/`rank` |
-| **O-G10** | Händlerrouten | **R1 feste Knoten bei Start; Abweichungen aus vorhandenen Ereignissen; `route.*` nur bei Bedarf** · Epochenmodell mit neuen Siedlungen |
-| **O-G11** | Wertgrenze erzählter Funde (G-K3) | **herrenlose Funde ohne Herkunft höchstens `common`, keine Lehrquelle** · unverändert lassen und beobachten |
-| **O-G12** | Eigenart im Spiel entstandener Siedlungen | **aus kleinem Katalog (Seed + ID), nur Erzählmerkmale** · nur Inhaltssiedlungen |
-| **O-G13** | Zuordnung des Vorrats | **erste neu etablierte Population passenden Körperplans** · nur ausgewiesene Inhaltshabitate |
+**Nutzerentscheidung 30.11.2026:** Alle 13 Varianten O-G1-A, O-G2-A, O-G3-A, O-G4-A, O-G5-A, O-G6-A, O-G7-C, O-G8-C, O-G9-A, O-G10-A, O-G11-C, O-G12-A, O-G13-C und GPT-FG-01–07 bestätigt. Variantenbuchstaben beziehen sich auf den GPT-Gegenreview. G1–G13, B–E und ihre bestätigten Präzisierungen bleiben gültig. Keine zusätzliche Produktimplementierung.
+
+### O-G1-A – Ein gemeinsamer Ankerbestand für D und G
+
+W5a: `s.anchors`, ein Modul `anchors.js`, Engine-Events `anchor.*`; Verträge referenzieren stabile globale Anker-IDs mit vertragsbezogener Offenlegung und Suchberechtigung, ohne Identität oder Bindung zu duplizieren. Weltanker existieren unabhängig von Verträgen. Vorhandene Identität wiederverwenden; kein neuer Fund durch neue Ausschreibung. GPT-FG-01/02: Bericht, eigenständige Lokalisierung, Besuch, konkreter Fund und Materialisierung getrennt belegen; bereits materialisierter Inhalt bleibt einmalig unabhängig vom Besitz, Verkauf, Verbrauch oder Zerstörung. [ENT-174](../ideenregister/REGISTER.md#ent-174).
+
+### O-G2-A – Erste Weltanker handgeschrieben
+
+Erste Fundstätten und feste Besonderheiten aus handgeschriebenem Inhalt; Vorlagen-/Reichsgenerator erst nach natürlicher Bewährung. GPT-FG-03: gewöhnliche organisch entstehende Orte, Lager, Personen, Konflikte und Abenteuer bleiben frei; nur außergewöhnlicher mechanischer Wert wird verankert. [ENT-175](../ideenregister/REGISTER.md#ent-175).
+
+### O-G3-A – Begrenzter erster Inhaltsumfang als Orientierung
+
+Je Startreich als erster Ausgangspunkt zwei bis vier Fundstätten, zwei bis drei besondere F-Populationsindividuen, ein Meister und null bis ein reisender Händler in den jeweils vorgesehenen Etappen. Keine dauerhaften Obergrenzen, keine gleichzeitige Produktfreigabe und keine endgültigen Seltenheitswerte. [ENT-176](../ideenregister/REGISTER.md#ent-176).
+
+### O-G4-A – Aktive, räumlich passende Umlandsuche
+
+Vorhandene Suchmechanik zur eigenständigen Lokalisierung geeigneter Anker nutzen; tatsächlich passender Suchort und Fokus, nicht bloß irgendeine Suche in der Siedlung. Sucherfolg meldet Lage, betritt Ort nicht und materialisiert keine Beute. Geheime Quellen und Zugangsbedingungen wahren; keine zusätzliche Würfelmechanik oder Pflichtspur. [ENT-177](../ideenregister/REGISTER.md#ent-177).
+
+### O-G5-A – Erste besondere Fundstätten bis superior
+
+Erste F/E-Fundstätten höchstens superior; Skill Stones und Unikatmerkmale nur in ausgewiesenem Inhalt, Rang und Herkunft plausibel. Keine automatische Aufwertung oder D+-Freigabe. Höherwertige außergewöhnliche Ausnahmen später gesondert entscheiden; bestehende Bossbeute, gewöhnliche Funde und Gildenbelohnungsgrenzen bleiben getrennt. [ENT-178](../ideenregister/REGISTER.md#ent-178).
+
+### O-G6-A – Unikatmerkmalsbudget nach tatsächlicher Herkunft
+
+Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. [ENT-179](../ideenregister/REGISTER.md#ent-179).
+
+### O-G7-C – Wertabhängiger Unikat-Wertrahmen statt fixer Aufschläge
+
+Richtwert nach tatsächlichem Merkmal, Herkunft und Vergleichbarkeit mit bestehender Ausrüstung; +25/+50 Prozent lediglich experimentelle Kalibrierungsannahmen. Preis weiter ausgehandelt, kein fixer Zuschlag nach Klasse des Käufers, keine Preisdeckel oder neue Marktmechanik. [ENT-180](../ideenregister/REGISTER.md#ent-180).
+
+### O-G8-C – Anfertigung mit belegtem Auftragszustand und tatsächlichem Ausfall
+
+Angebot, Annahme mit Materialübergabe und Zahlung, in Arbeit, fertig, übergeben, belegter Ausfall unterscheiden (GPT-FG-04). Keine Hintergrund-Handwerkssimulation; relevante Lage bei Kontakt aus vereinbarter Dauer und gebuchten Umständen ableiten. Kein fertiges Stück allein wegen Tod vor Fertigstellung, keine automatische Rückzahlung oder Verlust aller Investition. Je nach Lage fertiges Stück, Rückgabe verbleibender Materialien, Teilstück oder freiwillig vereinbarte Fortsetzung durch anderen Handwerker möglich; keine Doppelbuchung. [ENT-181](../ideenregister/REGISTER.md#ent-181).
+
+### O-G9-A – Individuelle Meisterbedingungen und freie Zustimmung
+
+Belegbare Taten, Proficiency, Rang und Gebühr als erste mögliche Bedingungen; Empfehlung später mit C. GPT-FG-05: erfüllte Voraussetzung erzwingt keine Zusage; glaubwürdig erzählte und gebuchte Ausnahme von persönlicher Bedingung möglich, nie Umgehung unveränderlicher mechanischer Lernvoraussetzungen. Nicht jeder Meister verlangt eine Prüfung. [ENT-182](../ideenregister/REGISTER.md#ent-182).
+
+### O-G10-A – Stabile Händlerfahrpläne mit tatsächlich gebuchten Abweichungen
+
+Feste Start-Routenknoten, tatsächliches Weltgeschehen hat Vorrang (Mitreise, Verletzung, Ortswechsel, Tod). Wiederaufnahme ab tatsächlichem Ort mit Reiseetappe; spätere ausdrücklich belegte Routenänderung nur vorwärts, keine rückwirkende Neuberechnung. Keine zusätzliche Eventfamilie ohne nachgewiesenen Bedarf. [ENT-183](../ideenregister/REGISTER.md#ent-183).
+
+### O-G11-C – Herkunftsbezogene Fundprüfung später statt pauschaler Common-Grenze
+
+Bestehendes Verhalten zunächst natürlich beobachten. Keine sofortige G-K3-Qualitätsbegrenzung und kein pauschales Lehrquellenverbot für frei erzählte Funde. Später Herkunft, Situation, Wert und Wiederholbarkeit fachlich prüfen; glaubwürdige gewöhnliche Lagerbeute darf z. B. fine enthalten. Außergewöhnlicher mechanischer Wert darf nicht beliebig ohne Herkunft entstehen. Gesonderte spätere Freigabe. [ENT-184](../ideenregister/REGISTER.md#ent-184).
+
+### O-G12-A – Stabile Eigenarten auch für organisch entstandene Siedlungen
+
+Kleiner deterministischer Katalog für neue Siedlungen, feste Identität und Erzählmerkmale; belegte spätere Entwicklung kann ergänzen, kein Neuwürfeln pro Besuch. Keine automatische Sonderware, NPC-Erzeugung oder Preisbuchung. [ENT-185](../ideenregister/REGISTER.md#ent-185).
+
+### O-G13-C – Hybride Zuordnung außergewöhnlicher Populationsindividuen
+
+Feste Inhaltshabitate bevorzugen und übrige Einträge deterministisch geeigneten Populationen innerhalb desselben begrenzten Reichsvorrats zuordnen. Nicht automatisch der ersten passenden Population bzw. zuerst gelesenen Gildenausschreibung zuweisen; Zuordnungsregel vor Implementierung kalibrieren. Keine zusätzliche Chance durch Boardlesen, neue Namen, Gebietsteilung oder PC-Level; keine Doppelidentität, glaubwürdige Gefahrenzeichen. GPT-FG-07: Taten nach gesamter tatsächlicher Leistung beurteilen, etwa Rastfreiheit über die maßgebliche Expedition statt nur seit letztem Eintritt; keine Challenge-Verwaltung oder Doppelcredit. [ENT-186](../ideenregister/REGISTER.md#ent-186).
+
+### GPT-Präzisierungen
+
+- **GPT-FG-01:** Existenz, Bericht, eigenständige Lokalisierung, tatsächlicher Besuch, konkreter Fund und Materialisierung getrennt belegen; keine Entdeckungstat für bloße Wegauskunft.
+- **GPT-FG-02:** Einmaligkeit unabhängig vom aktuellen Besitz, auch nach Verkauf, Weitergabe, Verbrauch oder Zerstörung. Dauerhafte Materialisierungsbelege im gemeinsamen Eventlog.
+- **GPT-FG-03:** Begrenzter Vorrat kontrolliert außergewöhnlichen mechanischen Wert, nicht gewöhnliche organische Weltentstehung.
+- **GPT-FG-04:** Anfertigung anhand tatsächlichen Auftragszustands und belegter Weltumstände, keine fertige Ware oder Entschädigung allein durch Ausfall.
+- **GPT-FG-05:** Persönliche Lehrbedingungen und freiwillige Zustimmung trennen; belegte Ausnahme darf keine mechanische Lernvoraussetzung umgehen.
+- **GPT-FG-06:** vollständiger realer Ausrüstungspfad inkl. Beute, Handel, Übergabe, bedingter Effekte, Caps und Max-Ressourcen; keine Heilung durch wiederholtes Ausrüsten.
+- **GPT-FG-07:** besondere Taten aus dem gesamten maßgeblichen tatsächlichen Leistungsverlauf, nicht nur letztem Eintritt; keine Challenge-Aktivierung, kein Doppelcredit oder Bonus.
+
+**Zusätzliche Abnahme:** gemeinsamer Anker mit mehreren Vertragsreferenzen ohne Duplikat/ungewollte Offenlegung; Bericht vs. eigene Lokalisierung; Fund nach Verkauf/Verbrauch; gewöhnliche nicht verankerte Weltinhalte; Ausfall vor/nach Fertigstellung; persönliche Ausnahme vs. Lernmechanik; Max-HP/MP-Wechsel ohne Heilungsgewinn; Rast nach Ausreise; stabile Zuordnung auch bei anderer Boardreihenfolge. FG01–FG03 bleiben historische Planungsprototypen, keine Produktabnahme.
 
 ---
 
@@ -919,7 +970,7 @@ D2b/E4 (career.deeds) ─► G-Taten, G-L3 Lebensbilanz-UI
 **Register:**
 - Dieser Plan konkretisiert WELT-24, WELT-25, MON-07, PROG-15, PROG-16, TECH-18 sowie WELT-07/08/13/16/19/20/21, KAMPF-04, MON-05/06, PROG-05/08, QUEST-04/12, HANDEL-08/09, UI-I2/I4/I5.
 - PARTY-08, WELT-26 und WELT-27 bleiben zurückgestellt.
-- Neue Detailfragen O-G1–O-G13 sind Planvorschläge. Eine Registerübernahme erfolgt erst nach Nutzerentscheidung (keine eigenmächtige Pflege).
+- O-G1–O-G13 und GPT-FG-01–07 sind bestätigt und im Register verankert (§16); Umsetzungsstatus unverändert.
 
 **Grenzen:**
 - Planungsprototypen FG01–FG03 bilden Mechanik und Häufigkeit ab, nicht Erzählqualität.

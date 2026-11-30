@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 173 Entscheidungen.
+**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 186 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -410,6 +410,19 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-171](ideenregister/REGISTER.md#ent-171) | Klassenwirkung neuer Taten bleibt offen | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
 | [ENT-172](ideenregister/REGISTER.md#ent-172) | Einkommensdelle F→E weiter natürlich beobachten | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
 | [ENT-173](ideenregister/REGISTER.md#ent-173) | Gemeinsame E/G-Architektur für Wirtschaft, Lernen und besondere Inhalte | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-174](ideenregister/REGISTER.md#ent-174) | Ein gemeinsamer Ankerbestand für D und G | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-175](ideenregister/REGISTER.md#ent-175) | Erste Weltanker handgeschrieben | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-176](ideenregister/REGISTER.md#ent-176) | Begrenzter erster Inhaltsumfang als Orientierung | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-177](ideenregister/REGISTER.md#ent-177) | Aktive, räumlich passende Umlandsuche | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-178](ideenregister/REGISTER.md#ent-178) | Erste besondere Fundstätten bis superior | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-179](ideenregister/REGISTER.md#ent-179) | Unikatmerkmalsbudget nach tatsächlicher Herkunft | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-180](ideenregister/REGISTER.md#ent-180) | Wertabhängiger Unikat-Wertrahmen statt fixer Aufschläge | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-181](ideenregister/REGISTER.md#ent-181) | Anfertigung mit belegtem Auftragszustand und tatsächlichem Ausfall | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-182](ideenregister/REGISTER.md#ent-182) | Individuelle Meisterbedingungen und freie Zustimmung | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-183](ideenregister/REGISTER.md#ent-183) | Stabile Händlerfahrpläne mit tatsächlich gebuchten Abweichungen | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-184](ideenregister/REGISTER.md#ent-184) | Herkunftsbezogene Fundprüfung später statt pauschaler Common-Grenze | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-185](ideenregister/REGISTER.md#ent-185) | Stabile Eigenarten auch für organisch entstandene Siedlungen | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-186](ideenregister/REGISTER.md#ent-186) | Hybride Zuordnung außergewöhnlicher Populationsindividuen | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

@@ -3789,3 +3789,120 @@
 - **Inhalt/Grund:** GPT-E-07: Bestätigte G1–G13 und GPT-G-01–07 in E berücksichtigen: gemeinsame Weltankergrundlage D/G, Unikatmerkmale unter bestehenden Caps für erste F/E-Einführung, freiwillige Anfertigung ohne Grind, besondere Lehrquellen mit NPC-Autonomie, lokale Eigenarten und Spezialisten, gemeinsame Taten aus tatsächlich belegter Leistung. E liefert Wirtschafts- und Mechanikrahmen, G besondere Inhalte; keine konkurrierenden Lern-, Ausrüstungs-, Handwerks- oder Tatensysteme. G- und E-Produktumfang separat freigeben. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
 - **Siehe:** [WELT-24](#welt-24), [WELT-25](#welt-25), [PROG-15](#prog-15), [PROG-16](#prog-16), [HANDEL-08](#handel-08), [PROG-08](#prog-08), [ENT-148](#ent-148), [ENT-149](#ent-149), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-154](#ent-154), [ENT-155](#ent-155), [ENT-157](#ent-157)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-174"></a>
+
+### ENT-174 · Ein gemeinsamer Ankerbestand für D und G
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G1-A: W5a: `s.anchors`, ein Modul `anchors.js`, Engine-Events `anchor.*`; Verträge referenzieren stabile globale Anker-IDs mit vertragsbezogener Offenlegung und Suchberechtigung, ohne Identität oder Bindung zu duplizieren. Weltanker existieren unabhängig von Verträgen. Vorhandene Identität wiederverwenden; kein neuer Fund durch neue Ausschreibung. GPT-FG-01/02: Bericht, eigenständige Lokalisierung, Besuch, konkreter Fund und Materialisierung getrennt belegen; bereits materialisierter Inhalt bleibt einmalig unabhängig vom Besitz, Verkauf, Verbrauch oder Zerstörung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [QUEST-01](#quest-01), [QUEST-09](#quest-09), [ENT-118](#ent-118), [ENT-119](#ent-119), [ENT-149](#ent-149)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Gemeinsame Ankerschnittstelle Fachplan D](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#32-anker)
+
+<a name="ent-175"></a>
+
+### ENT-175 · Erste Weltanker handgeschrieben
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G2-A: Erste Fundstätten und feste Besonderheiten aus handgeschriebenem Inhalt; Vorlagen-/Reichsgenerator erst nach natürlicher Bewährung. GPT-FG-03: gewöhnliche organisch entstehende Orte, Lager, Personen, Konflikte und Abenteuer bleiben frei; nur außergewöhnlicher mechanischer Wert wird verankert. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [WELT-07](#welt-07), [ENT-148](#ent-148), [ENT-149](#ent-149)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-176"></a>
+
+### ENT-176 · Begrenzter erster Inhaltsumfang als Orientierung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G3-A: Je Startreich als erster Ausgangspunkt zwei bis vier Fundstätten, zwei bis drei besondere F-Populationsindividuen, ein Meister und null bis ein reisender Händler in den jeweils vorgesehenen Etappen. Keine dauerhaften Obergrenzen, keine gleichzeitige Produktfreigabe und keine endgültigen Seltenheitswerte. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [MON-07](#mon-07), [PROG-16](#prog-16), [WELT-21](#welt-21)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-177"></a>
+
+### ENT-177 · Aktive, räumlich passende Umlandsuche
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G4-A: Vorhandene Suchmechanik zur eigenständigen Lokalisierung geeigneter Anker nutzen; tatsächlich passender Suchort und Fokus, nicht bloß irgendeine Suche in der Siedlung. Sucherfolg meldet Lage, betritt Ort nicht und materialisiert keine Beute. Geheime Quellen und Zugangsbedingungen wahren; keine zusätzliche Würfelmechanik oder Pflichtspur. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [WELT-07](#welt-07), [ENT-149](#ent-149), [ENT-119](#ent-119)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-178"></a>
+
+### ENT-178 · Erste besondere Fundstätten bis superior
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G5-A: Erste F/E-Fundstätten höchstens superior; Skill Stones und Unikatmerkmale nur in ausgewiesenem Inhalt, Rang und Herkunft plausibel. Keine automatische Aufwertung oder D+-Freigabe. Höherwertige außergewöhnliche Ausnahmen später gesondert entscheiden; bestehende Bossbeute, gewöhnliche Funde und Gildenbelohnungsgrenzen bleiben getrennt. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [PROG-15](#prog-15), [MON-06](#mon-06), [ENT-115](#ent-115), [ENT-152](#ent-152)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-179"></a>
+
+### ENT-179 · Unikatmerkmalsbudget nach tatsächlicher Herkunft
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G6-A: Erste F/E-Unikate höchstens ein Effekt, gewöhnlich ordinary, rare nur in ausdrücklich ausgewiesenem Inhalt; Boss-Trophäe allein reicht nicht. GPT-FG-06: vollständigen Ausrüstungs-/Handels-/Beute-/Party- und Ressourcenpfad unter gemeinsamen Caps prüfen; wiederholtes An-/Ablegen darf keine kostenlose HP-/MP-Heilung erzeugen. Keine parallele Bonusengine. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-15](#prog-15), [PROG-03](#prog-03), [ENT-152](#ent-152), [ENT-153](#ent-153)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-180"></a>
+
+### ENT-180 · Wertabhängiger Unikat-Wertrahmen statt fixer Aufschläge
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G7-C: Richtwert nach tatsächlichem Merkmal, Herkunft und Vergleichbarkeit mit bestehender Ausrüstung; +25/+50 Prozent lediglich experimentelle Kalibrierungsannahmen. Preis weiter ausgehandelt, kein fixer Zuschlag nach Klasse des Käufers, keine Preisdeckel oder neue Marktmechanik. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-15](#prog-15), [HANDEL-09](#handel-09), [ENT-152](#ent-152), [ENT-173](#ent-173)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-181"></a>
+
+### ENT-181 · Anfertigung mit belegtem Auftragszustand und tatsächlichem Ausfall
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G8-C: Angebot, Annahme mit Materialübergabe und Zahlung, in Arbeit, fertig, übergeben, belegter Ausfall unterscheiden (GPT-FG-04). Keine Hintergrund-Handwerkssimulation; relevante Lage bei Kontakt aus vereinbarter Dauer und gebuchten Umständen ableiten. Kein fertiges Stück allein wegen Tod vor Fertigstellung, keine automatische Rückzahlung oder Verlust aller Investition. Je nach Lage fertiges Stück, Rückgabe verbleibender Materialien, Teilstück oder freiwillig vereinbarte Fortsetzung durch anderen Handwerker möglich; keine Doppelbuchung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [HANDEL-08](#handel-08), [PROG-15](#prog-15), [ENT-153](#ent-153), [ENT-173](#ent-173)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-182"></a>
+
+### ENT-182 · Individuelle Meisterbedingungen und freie Zustimmung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G9-A: Belegbare Taten, Proficiency, Rang und Gebühr als erste mögliche Bedingungen; Empfehlung später mit C. GPT-FG-05: erfüllte Voraussetzung erzwingt keine Zusage; glaubwürdig erzählte und gebuchte Ausnahme von persönlicher Bedingung möglich, nie Umgehung unveränderlicher mechanischer Lernvoraussetzungen. Nicht jeder Meister verlangt eine Prüfung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-16](#prog-16), [PROG-04](#prog-04), [NPC-16](#npc-16), [ENT-154](#ent-154)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-183"></a>
+
+### ENT-183 · Stabile Händlerfahrpläne mit tatsächlich gebuchten Abweichungen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G10-A: Feste Start-Routenknoten, tatsächliches Weltgeschehen hat Vorrang (Mitreise, Verletzung, Ortswechsel, Tod). Wiederaufnahme ab tatsächlichem Ort mit Reiseetappe; spätere ausdrücklich belegte Routenänderung nur vorwärts, keine rückwirkende Neuberechnung. Keine zusätzliche Eventfamilie ohne nachgewiesenen Bedarf. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-21](#welt-21), [WELT-25](#welt-25), [NPC-16](#npc-16), [ENT-155](#ent-155)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-184"></a>
+
+### ENT-184 · Herkunftsbezogene Fundprüfung später statt pauschaler Common-Grenze
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G11-C: Bestehendes Verhalten zunächst natürlich beobachten. Keine sofortige G-K3-Qualitätsbegrenzung und kein pauschales Lehrquellenverbot für frei erzählte Funde. Später Herkunft, Situation, Wert und Wiederholbarkeit fachlich prüfen; glaubwürdige gewöhnliche Lagerbeute darf z. B. fine enthalten. Außergewöhnlicher mechanischer Wert darf nicht beliebig ohne Herkunft entstehen. Gesonderte spätere Freigabe. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-07](#welt-07), [WELT-24](#welt-24), [MON-06](#mon-06), [ENT-148](#ent-148), [ENT-158](#ent-158)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-185"></a>
+
+### ENT-185 · Stabile Eigenarten auch für organisch entstandene Siedlungen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G12-A: Kleiner deterministischer Katalog für neue Siedlungen, feste Identität und Erzählmerkmale; belegte spätere Entwicklung kann ergänzen, kein Neuwürfeln pro Besuch. Keine automatische Sonderware, NPC-Erzeugung oder Preisbuchung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-25](#welt-25), [WELT-13](#welt-13), [ENT-155](#ent-155)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-186"></a>
+
+### ENT-186 · Hybride Zuordnung außergewöhnlicher Populationsindividuen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan G, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan G)
+- **Inhalt/Grund:** O-G13-C: Feste Inhaltshabitate bevorzugen und übrige Einträge deterministisch geeigneten Populationen innerhalb desselben begrenzten Reichsvorrats zuordnen. Nicht automatisch der ersten passenden Population bzw. zuerst gelesenen Gildenausschreibung zuweisen; Zuordnungsregel vor Implementierung kalibrieren. Keine zusätzliche Chance durch Boardlesen, neue Namen, Gebietsteilung oder PC-Level; keine Doppelidentität, glaubwürdige Gefahrenzeichen. GPT-FG-07: Taten nach gesamter tatsächlicher Leistung beurteilen, etwa Rastfreiheit über die maßgebliche Expedition statt nur seit letztem Eintritt; keine Challenge-Verwaltung oder Doppelcredit. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [MON-07](#mon-07), [WELT-24](#welt-24), [PROG-08](#prog-08), [TECH-18](#tech-18), [ENT-150](#ent-150), [ENT-157](#ent-157), [ENT-171](#ent-171)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)

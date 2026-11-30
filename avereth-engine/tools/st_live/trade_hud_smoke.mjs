@@ -56,10 +56,21 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     const first=panel.locator('[data-row="ration"]');
     await first.focus();await page.keyboard.press('Tab');
     checks.narrowAndKeyboard=await panel.evaluate(e=>e.scrollWidth<=e.clientWidth+2 && document.activeElement.dataset.row==='bandage');
-    checks.quantityContrast=await first.evaluate(e=>{
+    // D2 (UI masterplan §6.3, build .272): the quantity fields wear the one Bronze/Gold design. The requirement of .207 is
+    // legible digits (its first draft showed 1.38:1, its white on #171717 17.93:1): the WCAG contrast of the digits
+    // against the field, laid over white and over black (the worst a translucent field can show), is at least 7:1 (AAA).
+    // (Until .271: the exact colours of .207.)
+    const contrast=await first.evaluate(e=>{
         const css=getComputedStyle(e);
-        return css.color==='rgb(255, 255, 255)' && css.backgroundColor==='rgb(23, 23, 23)';
+        const parse=t=>{const v=t.match(/[\d.]+/g).map(Number);return {r:v[0],g:v[1],b:v[2],a:v[3]??1};};
+        const lin=c=>{c/=255;return c<=0.03928?c/12.92:((c+0.055)/1.055)**2.4;};
+        const L=c=>0.2126*lin(c.r)+0.7152*lin(c.g)+0.0722*lin(c.b);
+        const ratio=(a,b)=>{const [x,y]=[L(a),L(b)].sort((p,q)=>q-p);return (x+0.05)/(y+0.05);};
+        const ink=parse(css.color), field=parse(css.backgroundColor);
+        const over=u=>({r:field.r*field.a+u*(1-field.a),g:field.g*field.a+u*(1-field.a),b:field.b*field.a+u*(1-field.a)});
+        return {white:ratio(ink,over(255)),black:ratio(ink,over(0)),color:css.color,background:css.backgroundColor};
     });
+    checks.quantityContrast=Math.min(contrast.white,contrast.black)>=7;
     await panel.screenshot({path:out+'/trade-cart-narrow.png'});
     await page.setViewportSize({width:1280,height:900});
     checks.noAllocationPanel=await page.locator('#avereth-assign').count()===0;
@@ -167,6 +178,6 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         await page.click('#send_but');await idle();
         checks.user15Item = calls.length === reads && /MATK 18/.test(await page.locator('#chat .mes').last().innerText());
     }
-    fs.writeFileSync(out+'/trade-hud.json',JSON.stringify({checks,timings},null,2));
+    fs.writeFileSync(out+'/trade-hud.json',JSON.stringify({checks,timings,contrast},null,2));
     return checks;
 }

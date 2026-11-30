@@ -1,0 +1,49 @@
+{
+ "modell": {
+  "knoten": [
+   "loc.alderwatch",
+   "loc.crownheart",
+   "v.millbrook",
+   "t.ferrywick",
+   "v.hollowmere"
+  ]
+ },
+ "neue_siedlungen_unveraendert": true,
+ "variante_R0_rueckwirkend_geaenderte_tage": 109,
+ "abweichung_ohne_teleport": true,
+ "abweichung_ausschnitt": [
+  "18:loc.crownheart→v.millbrook",
+  "19:loc.crownheart→v.millbrook",
+  "20:party",
+  "21:party",
+  "22:party",
+  "23:party",
+  "24:party",
+  "25:party",
+  "26:party",
+  "27:v.reedwater→loc.alderwatch",
+  "28:v.reedwater→loc.alderwatch",
+  "29:loc.alderwatch",
+  "30:loc.alderwatch→t.ferrywick",
+  "31:t.ferrywick",
+  "32:t.ferrywick",
+  "33:t.ferrywick→loc.crownheart"
+ ],
+ "begegnung_tag10": {
+  "fahrplan": {
+   "at": "t.ferrywick"
+  },
+  "am_fahrplanort": true,
+  "an_anderem_ort": false
+ },
+ "nach_tod": {
+  "at": null,
+  "ended": "dead"
+ },
+ "lesart": [
+  "Feste Routenknoten (Weltbestand bei Kampagnenbeginn) halten Vergangenheit und Zukunft stabil; neue Siedlungen ändern nichts (Variante R1).",
+  "Werden Knoten aus allen aktuell existierenden Siedlungen gebildet (R0), verschieben sich frühere Tage rückwirkend – ausgeschlossen.",
+  "Eine gebuchte Abweichung pausiert den Fahrplan; die Wiederaufnahme beginnt am tatsächlichen Ort mit einer Etappe, nie mit einem Sprung.",
+  "Eine Begegnung zeigt diesen Händler nur an seinem Fahrplanort oder auf der Etappe dazwischen; sonst ist es eine andere Person."
+ ]
+}

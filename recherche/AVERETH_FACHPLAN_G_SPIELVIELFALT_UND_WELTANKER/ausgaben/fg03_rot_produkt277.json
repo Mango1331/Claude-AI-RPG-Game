@@ -1,0 +1,29 @@
+{
+ "checkout": "Produkt .277 unverändert",
+ "faelle": {
+  "ausruesten": {
+   "equipped": true,
+   "merkmal_im_event": false,
+   "kampf_resist_magisch": 0
+  },
+  "ablegen": {
+   "unequipped": true,
+   "kampf_resist_magisch": 0,
+   "objekt_behaelt_merkmal": true
+  },
+  "nur_im_gepaeck": {
+   "matk": 0
+  },
+  "gesamtgrenze": {
+   "matk_ohne_stab": 10,
+   "matk_stab_ohne_merkmal": 28,
+   "matk_stab_mit_merkmal": 28,
+   "lesart": "gleich = Merkmal durch Gesamtgrenze gedeckelt"
+  },
+  "kampfbedingung": {
+   "atk_bonus_volle_lp": 0,
+   "atk_bonus_unter_50": 0
+  }
+ },
+ "merkmal_gueltig": true
+}

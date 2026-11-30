@@ -1,0 +1,52 @@
+{
+ "annahmen": {
+  "P": 0.1,
+  "K": 3,
+  "DAYS": 30,
+  "RUNS": 300,
+  "PLANS": [
+   "wolf",
+   "boar",
+   "bear",
+   "deer",
+   "serpent",
+   "raptor",
+   "arthropod",
+   "feline",
+   "rat"
+  ]
+ },
+ "ergebnis": {
+  "normal": {
+   "populationen": 53.7,
+   "O_je_ort": 5.52,
+   "A_je_artschluessel": 1.77,
+   "V_reichsvorrat": 2.99,
+   "V_maximum": 3
+  },
+  "eifrig": {
+   "populationen": 161.9,
+   "O_je_ort": 16.57,
+   "A_je_artschluessel": 1.95,
+   "V_reichsvorrat": 3,
+   "V_maximum": 3
+  },
+  "erfinder": {
+   "populationen": 113.7,
+   "O_je_ort": 11.7,
+   "A_je_artschluessel": 6.83,
+   "V_reichsvorrat": 3,
+   "V_maximum": 3
+  }
+ },
+ "revisionsprobe": {
+  "vorher": "a",
+  "nach_revision_von_a": "c",
+  "anzahl_bleibt": 1
+ },
+ "lesart": [
+  "O wächst linear mit jeder neu angelegten Population: wer mehr Boards liest oder mehr Gebiete erzählt, erhält mehr Besonderheiten (Verstoß gegen GPT-G-01).",
+  "A hält Umbenennen und Aufteilen stabil, öffnet aber mit jedem neu erfundenen Artnamen eine neue Chance.",
+  "V bleibt bei höchstens K je Reich, unabhängig von Boardzahl, Umbenennen oder Erfinden; eine Revision kann die Zuordnung nur verschieben, nicht vermehren."
+ ]
+}

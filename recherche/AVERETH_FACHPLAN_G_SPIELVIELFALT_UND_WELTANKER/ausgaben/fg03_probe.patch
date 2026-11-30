@@ -1,0 +1,29 @@
+diff --git a/avereth-engine/src/passives.js b/avereth-engine/src/passives.js
+index 0d9af646..f15085c4 100644
+--- a/avereth-engine/src/passives.js
++++ b/avereth-engine/src/passives.js
+@@ -158,7 +158,10 @@ export function losePassive(state, who, passiveId, why, replacedBy = null) {
+ export const passivesOf = (sheet) => Object.values(sheet?.passives || {});
+ 
+ /** 9D: exactly one active class trait shares effect totals, never Passive slots or ownership. */
+-export const effectSources = (sheet) => [...passivesOf(sheet), ...(sheet?.evolution?.trait ? [{ ...sheet.evolution.trait, name: sheet.evolution.name, id: sheet.evolution.id }] : [])];
++// PROBE Fachplan G (nicht Produkt): das Merkmal eines getragenen Unikats ist dritte Quelle derselben Gesamtgrenzen
++export const gearTraits = (sheet) => Object.values(sheet?.equipment || {}).filter((r) => r && typeof r === 'object' && r.trait)
++    .map((r) => ({ ...r.trait, name: r.name, id: `gear:${r.object || r.id}` }));
++export const effectSources = (sheet) => [...passivesOf(sheet), ...(sheet?.evolution?.trait ? [{ ...sheet.evolution.trait, name: sheet.evolution.name, id: sheet.evolution.id }] : []), ...gearTraits(sheet)];
+ 
+ const capped = (sum, cap) => Math.min(sum, cap);
+ 
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index e5ec265e..c3052fe0 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -1825,7 +1825,7 @@ const HANDLERS = {
+         const tpl = own ? null : o.template || (content.items.has(o.source?.item) ? o.source.item : null) || [...content.items.entries()].find(([, i]) => normText(i.name) === normText(o.name))?.[0];
+         // a thing established before snapshots (an "iron sword" of the story): its values as its name gives them now
+         if (!own && !tpl) own = itemProfile(content, o);
+-        const item = own?.kind === 'gear' ? { id: o.id, object: o.id, name: o.name, rank: own.rank, slot: own.slot, family: own.family, atk: own.atk, matk: own.matk, def: own.def, mdef: own.mdef, ...(own.requires_rank ? { requires_rank: own.requires_rank } : {}) } : tpl && content.items.get(tpl);
++        const item = own?.kind === 'gear' ? { id: o.id, object: o.id, name: o.name, rank: own.rank, slot: own.slot, family: own.family, atk: own.atk, matk: own.matk, def: own.def, mdef: own.mdef, ...(own.requires_rank ? { requires_rank: own.requires_rank } : {}), ...(own.trait ? { trait: own.trait } : {}) } : tpl && content.items.get(tpl);
+         if (!item?.slot || ['ammo', 'container'].includes(item.slot)) return { status: 'refused', reason: 'no gear values', line: `CANNOT EQUIP — the engine knows no gear values for ${o.name}.` };
+         // Patch 7.1: ranked gear only up to his own Power-Rank (or the Rank the piece itself names)
+         const compare = equipmentComparison(s, content, own || item);

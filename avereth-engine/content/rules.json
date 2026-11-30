@@ -462,9 +462,10 @@
     "default_size": "village",
     "sizes": ["village", "town", "city"],
     "outdoor_kinds": ["settlement", "district"],
-    "_open": ".278 B1 (Fachplan B 1C, U7, D5-A, D1-A): settlement.js townExposure reads a place of a settlement by its kind, its tags (guild_hall, open), a lodging granted there and the story's own mark open: true|false before these words, the last resort; a building word wins over an open word (the weapon shop on the market square is a shop); nothing that marks it means no safe lodging. busy_words/deserted_words: how many bystanders an open place has (crowdCount), never a crowd at a deserted place",
+    "_open": ".278 B1 (Fachplan B 1C, U7, D5-A, D1-A): settlement.js townExposure reads a place of a settlement by its kind, its tags (guild_hall, open), a lodging granted there and the story's own mark open: true|false before these words, the last resort; a building word wins over an open word (the weapon shop on the market square is a shop), also at the end of a compound name (building_endings: millhouse, gatehouse, storeroom); nothing that marks it means no safe lodging. busy_words/deserted_words: how many bystanders an open place has (crowdCount), never a crowd at a deserted place",
     "open_words": ["square", "market", "marketplace", "gate", "bridge", "quay", "dock", "harbour", "harbor", "wharf", "ferry", "verge", "green", "yard", "crossroads", "street", "lane", "row", "stall", "plaza", "courtyard", "common", "landing", "outskirts", "edge of town", "roadside"],
     "building_words": ["shop", "store", "smithy", "forge", "workshop", "inn", "tavern", "alehouse", "house", "hall", "chapel", "temple", "shrine", "warehouse", "office", "guildhall", "stable", "barn", "mill", "bakery", "brewery", "tannery", "infirmary", "hospice", "library", "jail", "gaol", "barracks", "tower", "keep", "manor", "lodge", "cottage", "room", "cellar", "kitchen", "counting-house", "taproom", "parlour", "parlor"],
+    "building_endings": ["house", "hall", "shop", "room", "smithy", "works"],
     "busy_words": ["square", "market", "marketplace", "gate", "bridge", "quay", "dock", "harbour", "harbor", "wharf", "ferry", "crossroads", "street", "lane", "row", "stall", "plaza", "landing"],
     "deserted_words": ["abandoned", "deserted", "derelict", "disused", "empty", "ruined", "burnt", "burned", "forsaken"],
     "crowd": {

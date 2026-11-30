@@ -73,7 +73,10 @@ test('B1 1C (U7, D5-A): kind, tags and the story\'s own mark before words: the v
     const yard = place(s, 'loc.alderwatch.yard_b', 'Old Brennan\'s', 'site', TOWN, { open: true });
     const hut = place(s, 'loc.alderwatch.lodge_b', 'Old Tam\'s', 'site', TOWN, { open: false });
     const room = place(s, 'loc.alderwatch.lantern.room', 'Back room', 'interior', lantern);
-    const want = { [VERGE]: 'open', [square]: 'open', [shop]: 'inside', [HALL]: 'inside', [lantern]: null, [yard]: 'open', [hut]: 'inside', [room]: 'inside', [TOWN]: 'street' };
+    // a building word at the end of a compound name (replay b18-warrior#183/#189: a rest at Maren's millhouse stays safe)
+    const mill = place(s, 'loc.alderwatch.marens_millhouse', 'Maren\'s millhouse', 'site', TOWN);
+    const gate = place(s, 'loc.alderwatch.gatehouse', 'The north gatehouse', 'site', TOWN);
+    const want = { [VERGE]: 'open', [square]: 'open', [shop]: 'inside', [HALL]: 'inside', [lantern]: null, [yard]: 'open', [hut]: 'inside', [room]: 'inside', [mill]: 'inside', [gate]: 'inside', [TOWN]: 'street' };
     for (const [id, x] of Object.entries(want)) assert.equal(townExposure(s, content, id), x, id);
     assert.equal(townExposure(s, content, REALM), null, 'outside a settlement: the wild rules');
     // the frame of the chance: an open place is the street's, a building or an unmarked place keeps the inside frame

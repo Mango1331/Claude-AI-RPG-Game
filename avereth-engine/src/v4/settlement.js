@@ -31,6 +31,8 @@ const atLeast = (content, size, min) => cfg(content).sizes.indexOf(size) >= cfg(
 const wordsRe = (spec) => new RegExp(`\\b(?:${spec})\\b`, 'i');
 
 const ownWords = (words) => (words?.length ? new RegExp(`\\b(?:${words.join('|')})s?\\b`, 'i') : null);
+// a building word at the end of a compound name is a building too (millhouse, gatehouse, boathouse, storeroom, workshop)
+const ownEndings = (words) => (words?.length ? new RegExp(`[a-z](?:${words.join('|')})s?\\b`, 'i') : null);
 
 /**
  * .278 B1 (1C, Fachplan B §3.3 K-b, U7, D5-A, D1-A): what a place of a settlement is, by the record's own marks in a
@@ -53,7 +55,7 @@ export function townExposure(state, content, at = state.scene?.at) {
     if (p.open === true) return 'open';
     if (p.open === false) return 'inside';
     const name = normText(p.name || '');
-    if (ownWords(c.building_words)?.test(name)) return 'inside';
+    if (ownWords(c.building_words)?.test(name) || ownEndings(c.building_endings)?.test(name)) return 'inside';
     if (ownWords(c.open_words)?.test(name)) return 'open';
     return null;
 }

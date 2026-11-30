@@ -1,0 +1,35 @@
+{
+  "campaign_seed": 1426990816,
+  "build": "4.3.0-c.6.6.277",
+  "messages": 63,
+  "user_messages": 31,
+  "event_records": 56,
+  "events": 551,
+  "archive_status": "Originale bytegetreu im lokal erzeugten ZIP verifiziert; noch nicht im Repository. Nachtrag aus ZIP erforderlich, nicht als voll archiviert behandeln.",
+  "files": [
+    {
+      "path": "originals/chat.jsonl",
+      "original_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms (1).jsonl",
+      "bytes": 1145387,
+      "sha256": "7168e259ca2d25b50c9a8cfb1fd3d4ed5258baf9afe23e7a8429986a50617d00"
+    },
+    {
+      "path": "originals/events.json",
+      "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms_] (1).json",
+      "bytes": 360196,
+      "sha256": "1faf05a601e955ff1af69e3532157ff26344be1794c031a31d8db1bb43cf7c53"
+    },
+    {
+      "path": "originals/feedback.txt",
+      "original_name": "Userfeedback Spielgefühl(20261130-203019).txt",
+      "bytes": 1537,
+      "sha256": "72b58c03b1de5d1dd842f6361be0e2b23a66fed3f97ca0301372018068e00f61"
+    },
+    {
+      "path": "originals/st_log_01.txt",
+      "original_name": "ST_2026-11-30_19-52-40.txt",
+      "bytes": 7372336,
+      "sha256": "11ff4d0c096d40283fae6e2f4238937e90b033eb23c1e9ec18672b055827af7b"
+    }
+  ]
+}

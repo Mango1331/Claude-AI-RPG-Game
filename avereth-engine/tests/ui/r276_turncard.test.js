@@ -1,0 +1,146 @@
+// .276 (review of .275, B3 and C1): the turn card "Was hat sich geändert?" tells the steps that did not happen in plain
+// German (a refusal makes a card of its own, also when nothing else changed), concludes nothing from a booking still
+// missing while the reply streams or its world reading runs, reads an arrival inside the destination as reached, says
+// of a step that waited for the arrival that it can be sent again once he is there, and follows an edit with a new reply
+// although the old branch holds a later player message. The archived turns of the review's probes are the fixtures.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { foldChat, rec } from '../../src/host.js';
+import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
+import { turnChanges } from '../../src/ui/model/turn_changes.js';
+import { turnCardHtml, turnPairs } from '../../src/ui/view/turncard.js';
+import { placeName } from '../../src/v4/domain.js';
+
+const content = await loadProductContent();
+const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
+const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
+const U20 = FX.chat;
+const card = (chat, u, r) => {
+    const before = foldChat(chat.slice(0, u)).state, after = foldChat(chat.slice(0, r + 1)).state;
+    const m = turnChanges(before, after, rec(chat[u]), rec(chat[r]) || null, content);
+    return { texts: m.items.map((i) => i.text), html: turnCardHtml(m), world: m.world, details: m.details };
+};
+const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
+function scripted(queue) { return async ({ purpose }) => { const next = queue.shift(); assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`); return next.content; }; }
+const HALL = 'loc.alderwatch.guild_hall', TOWN = 'loc.alderwatch', GATE = 'loc.old_crown_catacombs';
+
+test('B3: a refused turn-in and board reading make a card in plain German, also with nothing else changed (User20 51→52)', () => {
+    const c = card(U20, 51, 52);
+    assert.ok(c.html, 'a card is shown');
+    assert.ok(c.texts.some((t) => /^Auftrag nicht abgegeben: „.+“ – nicht in einer Gildenhalle$/.test(t)), JSON.stringify(c.texts));
+    assert.ok(c.texts.some((t) => /^Brett nicht gelesen: „.+“ – hier hängt kein Gildenbrett$/.test(t)), JSON.stringify(c.texts));
+});
+
+test('B3: a turn-in of a contract already done, a narrated arrival without a journey, a walk refused (archived turns)', () => {
+    const done = card(SC.s08_handel.chat, 47, 48);
+    assert.ok(done.html && done.texts.some((t) => /^Auftrag nicht abgegeben: „.+“ – bereits abgeschlossen$/.test(t)), JSON.stringify(done.texts));
+    const room = card(SC.s01_stadt.chat, 73, 74);
+    const at = foldChat(SC.s01_stadt.chat.slice(0, 75)).state;
+    assert.ok(room.texts.some((t) => t === `Nicht angekommen: bleibt in ${at.places[at.scene.at].name}` || t.startsWith('Nicht angekommen: bleibt in ')), JSON.stringify(room.texts));
+    const sealed = card(SC.s07_kampf.chat, 61, 62);
+    const go = sealed.texts.find((t) => /^(Weg nicht genommen|Weiterreise nicht ausgeführt)/.test(t));
+    assert.ok(go, JSON.stringify(sealed.texts));
+    // the handler's own words never reach the card (they can be technical or name what is hidden)
+    assert.ok(!/sealed|guardian|level 2/i.test(sealed.texts.join(' ')), go);
+    assert.match(go, /^Weiterreise nicht ausgeführt: „.+“$/, 'a later walk of the message, told as with an unconfirmed stop (GPR1)');
+});
+
+test('B3: over every archived turn a refused game step or a refused arrival is never silent, and no raw reason is shown', () => {
+    let refusedTurns = 0, silent = [];
+    for (const [name, chat] of [['user20', U20], ...Object.entries(SC).map(([k, v]) => [k, v.chat])]) {
+        for (const [u, r] of turnPairs(chat, 9999)) {
+            const o = outcomeOf(rec(chat[u])), answer = rec(chat[r]);
+            const refused = (o?.resolutions || []).filter((x) => x.status === 'refused' && ['quest.turn_in', 'buy', 'sell', 'pay', 'give', 'go', 'quest.accept', 'board.read', 'take', 'activity'].includes(x.type));
+            const notArrived = (answer?.events || []).filter((e) => e.t === 'delta.rejected' && (e.d.item?.type === 'arrive' && ['no_go', 'passage', 'place', 'combat'].includes(e.d.rule)));
+            if (!refused.length && !notArrived.length) continue;
+            refusedTurns++;
+            const c = card(chat, u, r);
+            const told = c.texts.filter((t) => /nicht|unterbrochen|Nicht angekommen|erst nach der Ankunft/.test(t));
+            if (!c.html || !told.length) silent.push(`${name} ${u}->${r}`);
+            for (const x of refused) if (x.reason && x.reason.length > 12) assert.ok(!c.texts.some((t) => t.includes(x.reason)), `${name} ${u}: raw reason "${x.reason}"`);
+        }
+    }
+    assert.ok(refusedTurns >= 12, `turns with a refusal: ${refusedTurns}`);
+    assert.deepEqual(silent, [], 'refused without a word');
+});
+
+test('C1: while the reply streams or its world reading runs, the card concludes nothing from the arrival still missing', async () => {
+    const chat = structuredClone(U20.slice(0, 51));
+    delete chat[49].extra.avereth;
+    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(FX.answers['49'])) });
+    const stored = chat[50].extra.avereth;
+    // (a) the reply row without a record (streaming), (b) the host's stream placeholder, (c) processed, reading pending
+    delete chat[50].extra.avereth;
+    const a = card(chat, 49, 50);
+    chat[50].extra.avereth = { events: [], extraction: { status: 'incomplete' } };
+    const b = card(chat, 49, 50);
+    delete chat[50].extra.avereth;
+    assert.ok(processReplyAny(chat, 50, content, {}).extract);
+    const c = card(chat, 49, 50);
+    for (const [k, x] of Object.entries({ a, b, c })) assert.ok(!x.texts.some((t) => /nicht erreicht|unterbrochen|Nicht angekommen/.test(t)), `${k}: ${JSON.stringify(x.texts)}`);
+    assert.equal(c.world, 'pending');
+    assert.ok(c.texts.includes('Weltabgleich läuft'));
+    // (d) the reading applied: he is in the hall, the turn-in is done; the card says so and nothing contrary
+    await runExtraction(chat, 50, content, scripted(structuredClone(FX.answers['50'])));
+    const d = card(chat, 49, 50);
+    assert.ok(d.texts.includes(`Ort: ${placeName(foldChat(chat).state, HALL)}`), JSON.stringify(d.texts));
+    assert.ok(!d.texts.some((t) => /nicht erreicht|unterbrochen|steht noch aus/.test(t)), JSON.stringify(d.texts));
+    assert.ok(stored, 'the archived record was there');
+});
+
+/** User20 M49 again with a plan of its own and M50 with a world report of its own (the lead probes of the review). */
+async function replay(commands, report) {
+    const chat = structuredClone(U20.slice(0, 51));
+    delete chat[49].extra.avereth;
+    chat[49].mes = commands.map((c) => c.quote).join(', ');
+    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands }) }]) });
+    delete chat[50].extra.avereth;
+    assert.ok(processReplyAny(chat, 50, content, {}).extract);
+    await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify(report) }]));
+    return chat;
+}
+
+test('C1: an arrival inside the destination reaches it (the hall of the town he set out for; a part of the Dungeon)', async () => {
+    const town = await replay([{ seq: 1, type: 'go', to: TOWN, quote: 'I make my way back to Alderwatch' }],
+        { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
+    const t = card(town, 49, 50);
+    assert.equal(foldChat(town).state.scene.at, HALL, 'the engine booked the hall');
+    assert.ok(t.texts.some((x) => x.startsWith('Ort: ')), JSON.stringify(t.texts));
+    assert.ok(!t.texts.some((x) => /nicht erreicht|unterbrochen/.test(x)), JSON.stringify(t.texts));
+    // the reverse stays a journey not completed: set out for the hall, booked in the town
+    const short = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }],
+        { expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: TOWN, evidence: 'reached the streets of Alderwatch' }] });
+    const s = card(short, 49, 50), st = foldChat(short).state;
+    assert.equal(st.scene.at, TOWN, 'the engine booked the town');
+    assert.ok(s.texts.includes(`Reise unterbrochen: ${placeName(st, HALL)} nicht erreicht (jetzt in ${placeName(st, TOWN)})`), JSON.stringify(s.texts));
+});
+
+test('C1: a step that had to wait for the arrival is said as such; after the confirmed arrival it can be sent again', async () => {
+    const chat = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
+        { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
+    const o = outcomeOf(rec(chat[49]));
+    assert.ok(o.resolutions.some((r) => r.type === 'activity' && r.reason === 'arrival pending'), JSON.stringify(o.resolutions));
+    const c = card(chat, 49, 50);
+    assert.equal(foldChat(chat).state.scene.at, HALL);
+    assert.ok(c.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich; jetzt erneut senden$/.test(t)), JSON.stringify(c.texts));
+    assert.ok(!c.texts.some((t) => /steht noch aus/.test(t)), JSON.stringify(c.texts));
+    // not arrived: the same step without the invitation to send it again
+    const away = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
+        { expected: { 1: { arrived: false } }, deltas: [] });
+    const n = card(away, 49, 50);
+    assert.ok(n.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich$/.test(t)), JSON.stringify(n.texts));
+});
+
+test('C1: an edited earlier message with a new reply gets its card although the old branch holds a later player message', () => {
+    const base = structuredClone(SC.s01_stadt.chat.slice(0, 75));
+    const u = 73, reply = base[74];
+    assert.ok(base[u].is_user && !reply.is_user);
+    // the old branch after the edit: its reply, a later player message and its reply, all inactive; then the new reply
+    const chat = [...base.slice(0, 74), { ...structuredClone(reply), avereth_inactive: true }, { ...structuredClone(base[71]), avereth_inactive: true },
+        { ...structuredClone(base[72]), avereth_inactive: true }, structuredClone(reply)];
+    const pairs = turnPairs(chat);
+    assert.deepEqual(pairs.at(-1), [u, chat.length - 1], JSON.stringify(pairs.slice(-2)));
+});

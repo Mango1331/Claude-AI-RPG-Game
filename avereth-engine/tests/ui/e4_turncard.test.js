@@ -50,7 +50,9 @@ test('E4: archived turns show damage, recovery, coin, items, level, readiness, c
 });
 
 test('E4 (D5): no card when nothing changed; never the chip "Keine mechanische Änderung"', () => {
-    const m = model(U20, 51, 52);
+    // .276 (review B3): the former example 51→52 refuses a turn-in, which the card tells now (tests/ui/r276_turncard.test.js);
+    // this turn (an attack without effect) changed nothing and refused nothing
+    const m = model(U20, 33, 34);
     assert.deepEqual(m.items, []);
     assert.equal(turnCardHtml(m), '');
     for (const [u, r] of turnPairs(U20, 60)) assert.doesNotMatch(turnCardHtml(model(U20, u, r)), /Keine mechanische Änderung/);

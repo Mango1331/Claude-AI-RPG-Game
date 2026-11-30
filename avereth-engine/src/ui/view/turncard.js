@@ -23,7 +23,8 @@ export function turnPairs(chat, limit = TURN_CARDS) {
         const m = chat[u];
         if (!m?.is_user || m.avereth_inactive) continue;
         const r = chat.findIndex((x, i) => i > u && !x.is_user && !x.avereth_inactive);
-        if (r < 0 || chat.slice(u + 1, r).some((x) => x.is_user)) continue;
+        // .276 (review C1): a player message of an old branch (an edit and a new reply after it) is no turn in between
+        if (r < 0 || chat.slice(u + 1, r).some((x) => x.is_user && !x.avereth_inactive)) continue;
         const rec = m.extra?.avereth;
         if (!rec || (!rec.events?.length && !rec.action_error)) continue;
         out.push([u, r]);

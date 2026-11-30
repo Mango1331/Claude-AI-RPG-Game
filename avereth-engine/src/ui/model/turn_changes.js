@@ -4,7 +4,7 @@
 // (world events, rejections, extraction state). Nothing is stored or asked; it shows effects, never a future chance.
 // Plain text and the important numbers are shown at once (place, time, damage, recovery, XP, coin); the dice of done
 // checks and the technical refusals are details (F6). No card when nothing changed and nothing needs telling (D5).
-import { placeName } from '../../v4/domain.js';
+import { placeName, lineage } from '../../v4/domain.js';
 import { formatCoin } from '../../economy.js';
 import { formatClock } from '../../util.js';
 import { deriveCharacter } from '../../derived.js';
@@ -21,9 +21,34 @@ const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
 const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
 const STEP = { 'quest.turn_in': 'Auftrag nicht abgegeben', 'quest.accept': 'Auftrag nicht angenommen', 'quest.abandon': 'Auftrag nicht aufgegeben',
     give: 'Übergabe nicht erfolgt', buy: 'Kauf nicht erfolgt', 'offer.accept': 'Kauf nicht erfolgt', sell: 'Verkauf nicht erfolgt', pay: 'Zahlung nicht erfolgt',
-    'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt' };
-// neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275)
-const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'die Ankunft steht noch aus' };
+    'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt',
+    // .276 (review B3): the other steps a player waits for
+    activity: 'Tätigkeit nicht ausgeführt', attempt: 'Versuch nicht ausgeführt', party: 'Partyschritt nicht ausgeführt', use: 'Nicht benutzt',
+    equip: 'Nicht ausgerüstet', unequip: 'Nicht abgelegt', drop: 'Nicht fallen gelassen', 'guild.promote': 'Aufstieg nicht erfolgt' };
+// neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275); .276
+// (review C1): a step that waits for an arrival was refused for good in this message, so it is said as such
+const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'erst nach der Ankunft möglich' };
+/**
+ * .276 (review B3): the reasons a player can read, in German (a fixed table: a handler's own words can be technical or
+ * name what is hidden, so any other reason stays unnamed and the step is told without it).
+ */
+const WHY = {
+    'not at a Guild hall': 'nicht in einer Gildenhalle', 'not at the Guild hall of that board': 'nicht in der Halle dieses Bretts',
+    already_completed: 'bereits abgeschlossen', 'no Guild board here': 'hier hängt kein Gildenbrett', 'not a Guild member': 'kein Gildenmitglied',
+    'already a member': 'bereits Mitglied', fee: 'Gebühr noch nicht bezahlt', no_price: 'Preis noch nicht vereinbart',
+    'price still under appraisal': 'Preis wird noch geprüft', 'room not booked': 'das Zimmer ist noch nicht gebucht',
+    'not during a fight': 'nicht während eines Kampfes', 'he does not hold it': 'er trägt das nicht bei sich',
+    'nobody to pay': 'kein Empfänger hier', 'payee unclear': 'Empfänger unklar', 'nobody to give it to': 'diese Person ist nicht hier',
+    'the giver is not here': 'die Person ist nicht hier', 'the buyer is not here': 'kein Käufer hier', 'nobody to sell to': 'kein Käufer hier',
+    'no open offer': 'kein offenes Angebot', 'paid already': 'bereits bezahlt', 'not in that amount': 'nicht in dieser Menge',
+    'no known way': 'kein bekannter Weg dorthin', 'already here': 'er ist schon dort', 'payment_unconfirmed': 'Zahlung nicht bestätigt',
+    'not binding': 'nicht verbindlich vereinbart', 'unknown contract': 'kein passender Auftrag', 'no such contract': 'kein passender Auftrag',
+    'no active contract': 'kein passender Auftrag', 'the contract outcome has not yet been established as achieved in the world': 'die Bedingungen sind noch nicht erfüllt',
+};
+const why = (r) => WHY[r?.reason] || (/^which\b/.test(r?.reason || '') ? 'unklar, was gemeint ist' : /^the engine counts\b/.test(r?.reason || '') ? 'die Bedingungen sind noch nicht erfüllt' : null);
+// a purchase, sale or registration still open is not done in this turn either (said with its reason)
+const OPEN = new Set(['buy', 'offer.accept', 'sell', 'guild.register']);
+const quoteOf = (r) => (r.quote ? `„${String(r.quote).slice(0, 60)}“` : null);
 
 function carried(s, content) {
     const out = new Map();
@@ -51,23 +76,49 @@ export function turnChanges(before, after, player, answer, content) {
     const haltAt = (o?.conditionals || []).find((k) => k.kind === 'spring' && k.success === false)?.at ?? null;
     const unconfirmed = (r) => r.reason === 'walk stopped' && !(haltAt && after.scene.at === haltAt);
     const planned = (seq) => (player?.events || []).find((e) => e.t === 'cmd.interpreted')?.d?.commands?.find((c) => c.seq === seq) || null;
+    // .276 (review C1): what the reply did is known once its world reading is booked. While it streams (no record, or the
+    // stream's placeholder) or its reading runs or failed, nothing is concluded from a booking that is still missing; a
+    // system action has no reply to read
+    const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
+    const reading = answer?.extraction?.status ?? null;
+    const settled = native || reading === 'applied' || reading === 'skipped';
     // where
     const moved = (answer?.events || []).filter((e) => e.t === 'scene.moved').map((e) => e.d.at);
+    // .276 (review C1): an arrival inside the destination reaches it (the hall of the town he set out for, the first part
+    // of a Dungeon), as a goal counts reached there (src/v4/intents.js)
+    const reached = (to) => moved.includes(to) || lineage(after, after.scene.at).includes(to);
     if (after.scene.at !== before.scene.at && after.places[after.scene.at]) add('where', 'gold', `Ort: ${placeName(after, after.scene.at)}`);
-    for (const g of o?.auth?.gos || []) {
+    if (settled) for (const g of o?.auth?.gos || []) {
         if (!g.to || g.to === before.scene.at) continue;
-        if (moved.includes(g.to) || after.scene.at === g.to) continue;
+        if (reached(g.to)) continue;
         const name = after.places[g.to] ? placeName(after, g.to) : g.name || 'das Ziel';
         // the stop only where he stands: a stop the reply did not reach is the room of a trap that is still hidden (GPR1)
         const why = g.stop && after.scene.at === g.stop ? ` (Halt in ${placeName(after, g.stop)})` : after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : '';
         add('where', 'warn', `Reise unterbrochen: ${name} nicht erreicht${why}`);
     }
-    // a later walk the unconfirmed stop refused reads as a walk that did not arrive
-    for (const r of (o?.resolutions || []).filter((x) => x.type === 'go' && x.status === 'refused' && unconfirmed(x))) {
+    // a later walk the unconfirmed stop refused reads as a walk that did not arrive; .276 (review B3): so does a later walk
+    // of the same message refused for a reason of its own, or left unclear (the two are alike before the reply reaches a
+    // trap's room, GPR1)
+    const firstGo = Math.min(...(o?.auth?.gos || []).map((g) => g.seq).filter(Number.isInteger));
+    const laterWalk = (x) => x.type === 'go' && Number.isInteger(x.seq) && x.seq > firstGo && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify');
+    if (settled) for (const r of (o?.resolutions || []).filter((x) => (x.type === 'go' && x.status === 'refused' && unconfirmed(x)) || laterWalk(x))) {
         const to = planned(r.seq)?.to;
-        if (typeof to !== 'string' || to === before.scene.at || moved.includes(to) || after.scene.at === to) continue;
+        if (typeof to !== 'string' || to === before.scene.at || reached(to)) continue;
         add('where', 'warn', `Reise unterbrochen: ${after.places[to] ? placeName(after, to) : 'das Ziel'} nicht erreicht${after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : ''}`);
     }
+    // .276 (review B3): a later walk to a place without an id yet ("on", "down the stair": a new place) is reached when the
+    // reply booked one arrival per walk of the message; refused for a reason of its own, left unclear, held back by a stop
+    // the reply did not reach or simply not reached, it reads the same (GPR1), without the handler's words
+    const walks = ((player?.events || []).find((e) => e.t === 'cmd.interpreted')?.d?.commands || []).filter((c) => c.type === 'go' && Number.isInteger(c.seq)).sort((x, y) => x.seq - y.seq);
+    if (settled) walks.forEach((c, k) => {
+        if (typeof c.to === 'string' || !(c.seq > firstGo) || moved.length >= k + 1) return;
+        const r = (o?.resolutions || []).find((x) => x.seq === c.seq);
+        if (r?.status === 'refused' && HALT[r.reason] && !unconfirmed(r)) return; // told with its stop below
+        add('where', 'warn', `Weiterreise nicht ausgeführt${quoteOf(r || c) ? `: ${quoteOf(r || c)}` : ''}`);
+    });
+    // .276 (review B3): a narrated arrival the world reading refused, also without a journey of the player's own
+    const notArrived = (answer?.events || []).some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive' && NOT_ARRIVED_RULES.has(e.d.rule));
+    if (settled && notArrived && !items.some((i) => i.group === 'where' && i.tone === 'warn')) add('where', 'warn', `Nicht angekommen: bleibt in ${placeName(after, after.scene.at)}`);
     // when
     const dm = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);
     if (dm > 0) add('time', 'dim', `+${dur(dm)} · ${formatClock(after.clock.minute).split(' (')[0]}`);
@@ -126,27 +177,42 @@ export function turnChanges(before, after, player, answer, content) {
         const r = step(e.d.seq);
         add('note', 'warn', `${STEP[r?.type] || `Schritt ${e.d.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
     }
+    // .276 (review C1): the destination of this message's last journey, reached once the reply is booked: a step refused
+    // because it had to wait for that arrival can be sent again now
+    const lastGo = (o?.auth?.gos || []).at(-1)?.to ?? null;
+    const again = settled && lastGo && lastGo !== before.scene.at && reached(lastGo) ? '; jetzt erneut senden' : '';
     for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) {
-        const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${r.quote ? `„${String(r.quote).slice(0, 60)}“` : r.type}`;
-        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}`);
+        const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${quoteOf(r) || r.type}`;
+        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}${r.reason === 'arrival pending' ? again : ''}`);
         // with the roll passed: a step at the destination waits for the arrival; a later walk is told above; any other step
         // is a condition that did not come
-        else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}`);
+        else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}${again}`);
         else if (r.type !== 'go') add('note', 'warn', `${STEP[r.type] || `Schritt ${r.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
     }
     // E7 (GPR5): a system action that was refused says so in plain words (there is no story to tell it)
-    const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
     if (native) for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && !HALT[x.reason])) add('note', 'warn', `${VERB[r.type] || 'Nicht ausgeführt'}: ${refusalText(r)}`);
-    // the world reading of the answer
-    const world = answer?.extraction?.status === 'pending' ? 'pending' : answer?.extraction?.status === 'failed' ? 'failed' : null;
+    // .276 (review B3): a step of the planned turn that the engine refused, could not place or left open, in plain German.
+    // A step after a journey of the same message waits for that arrival: it is told as a condition that did not come, the
+    // same as when a hidden trap's stop holds it back (GPR1: nothing tells the two apart before the reply reaches the room)
+    if (!native) {
+        for (const r of (o?.resolutions || []).filter((x) => STEP[x.type] && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify' || (x.status === 'pending' && OPEN.has(x.type))))) {
+            if (r.type === 'go' && Number.isInteger(r.seq) && r.seq > firstGo) continue; // a later walk: told above
+            if (Number.isInteger(r.seq) && r.seq > firstGo) { add('note', 'warn', `${STEP[r.type]} (Bedingung nicht eingetreten)`); continue; }
+            const reason = r.status === 'clarify' && !why(r) ? 'unklar, was gemeint ist' : why(r);
+            add('note', 'warn', `${r.type === 'go' ? 'Weg nicht genommen' : STEP[r.type]}${quoteOf(r) ? `: ${quoteOf(r)}` : ''}${reason ? ` – ${reason}` : ''}`);
+        }
+    }
+    // the world reading of the answer (a reading closed late by the next turn is not booked either)
+    const world = reading === 'pending' ? 'pending' : reading === 'failed' || reading === 'late' ? 'failed' : null;
     if (world === 'pending') add('note', 'warn', 'Weltabgleich läuft');
     if (world === 'failed') add('note', 'bad', 'Weltabgleich fehlgeschlagen – die Welt dieser Antwort ist noch nicht gebucht');
     // refusals of the answer: the ones that matter in plain text, the rest as details
     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
         const t = e.d.item?.type, rule = e.d.rule;
         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
-        else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" */ }
-        else if (['pay', 'buy', 'transaction', 'coin'].includes(t)) add('note', 'warn', `Zahlung nicht gebucht: ${String(e.d.reason || rule).slice(0, 90)}`);
+        else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" or "Nicht angekommen" */ }
+        // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
+        // coin); a payment, purchase or sale not done is told from its own step above
         // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap
         details.push(`${t || '?'} abgelehnt (${rule})`);
     }

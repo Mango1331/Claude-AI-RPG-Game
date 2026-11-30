@@ -1053,15 +1053,25 @@ function scheduleBackground(chatChanged = false) {
         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
         actionComposer?.resume();
         // E4 (UI masterplan §6.5): turn cards under the last answers, from the projection; display only, after every render
+        // .276 (review B4): a player who follows the story (the chat stands at its end) sees the newest card: after it is put
+        // in or changed (a narrated turn, a system action, a world reading that ends later) the chat goes on to its end; a
+        // player who scrolled up keeps his place. Whether he follows is read from his own scrolling, before the card grows
+        // (a scroll up that the scroll event has not reported yet counts too: the position is lower than the last one seen)
+        const chatEl=document.getElementById('chat');
+        const atEnd=()=>!chatEl || chatEl.scrollHeight-chatEl.scrollTop-chatEl.clientHeight<=48;
+        let following=atEnd(),lastTop=chatEl?.scrollTop??0;
+        chatEl?.addEventListener('scroll',()=>{following=atEnd();lastTop=chatEl.scrollTop;},{passive:true});
         let cardTimer=null;
         const cards=()=>{clearTimeout(cardTimer);cardTimer=setTimeout(()=>{
             let now;try{now=ctx();}catch{return;} // the host is gone (page or test teardown)
             if(!now?.chat)return;
             const on=settings().enabled && content && settings().turnCards!==false && hasCampaign(now.chat) && campaignRuntime(now.chat)==='v4';
             if(!on){document.querySelectorAll('#chat .av-turncard').forEach(x=>x.remove());return;}
+            const follow=(following && (chatEl?.scrollTop??0)>=lastTop-2) || atEnd();
             const t0=performance.now();
             try{decorateTurnCards({chat:now.chat,projection,content});}catch(err){console.warn('[Avereth] turn cards',err);}
             globalThis.averethTurnCardMs=Math.round(performance.now()-t0);
+            if(follow && chatEl && !atEnd()){chatEl.scrollTop=chatEl.scrollHeight;lastTop=chatEl.scrollTop;}
         },100);};
         for(const k of ['CHAT_CHANGED','CHARACTER_MESSAGE_RENDERED','USER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_RECEIVED','GENERATION_ENDED'])
             if(ev[k])c.eventSource.on(ev[k],cards);
@@ -1071,7 +1081,6 @@ function scheduleBackground(chatChanged = false) {
             if(ev[k])c.eventSource.on(ev[k],()=>scheduleBackground(false));
         if(ev.CHAT_CHANGED)c.eventSource.on(ev.CHAT_CHANGED,()=>scheduleBackground(true));
         scheduleBackground(true);
-        const chatEl=document.getElementById('chat');
         if(chatEl)new MutationObserver(cards).observe(chatEl,{childList:true});
         scheduleTurnCards=cards;
         cards();

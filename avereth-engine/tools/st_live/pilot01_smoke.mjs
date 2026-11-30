@@ -157,7 +157,9 @@ export async function pilot01Smoke({ page, send, idle, calls, onReload, out }) {
     // .177 K8: no carter named "Alaric Red"; no role "null"
     await seed(31);
     const name = await play('p177name');
-    checks.k8NoPcNameOnCarter = name.replyRejected.includes('identity_subject') && name.carterNames.length === 0 && !name.errors.length;
+    // .279 (User22 M8/M24, K1.2): the carter reported as the subject of Alaric's name is read as meant (until .278 the
+    // item was refused, identity_subject); what matters stays: the carter bears no name of Alaric's
+    checks.k8NoPcNameOnCarter = !name.replyRejected.includes('identity_subject') && name.carterNames.length === 0 && !name.errors.length;
     await seed(21);
     const hessa = await play('p177hessa');
     checks.k8NoNullRole = Array.isArray(hessa.hessa) && !hessa.hessa.includes('null') && !hessa.errors.length;

@@ -1,6 +1,6 @@
 # Avereth – Produktnahe E-Kalibrierung auf .277: Simulator V2
 
-**30.11.2026 · Claude · Forschungs-, Simulations- und Prüfwerkzeugauftrag. Keine Produktimplementierung, keine Änderung von Kampf-, XP-, PP-, PULSE- oder Wirtschaftswerten, keine D+-Freigabe, keine Providerrequests.** Kanon, Register und Roadmap bleiben unverändert. Alle Zahlen sind Simulationsergebnisse oder Beispielwerte und keine Produktwerte.
+**30.11.2026 · Claude · Forschungs-, Simulations- und Prüfwerkzeugauftrag. Keine Produktimplementierung, keine Änderung von Kampf-, XP-, PP-, PULSE- oder Wirtschaftswerten, keine D+-Freigabe, keine Providerrequests.** Kanon, Roadmap und Produktwerte bleiben unverändert. O-V2-1–4 und GPT-EV2-01–04 wurden am 30.11.2026 bestätigt und im Register dokumentiert (§16). Alle Zahlen sind Simulationsergebnisse oder Beispielwerte und keine Produktwerte.
 
 **Feste Basis:** .277-Produkt `cd5a9536642524b8cb8e47140aae1e6258445928`, Prüfwerkzeug-HEAD `27bd6846c8f2d901b9a35c1a7540af19e992fba7` (Produkt identisch), isolierte Worktrees; für Gegenproben zusätzlich .276 `d2a4ba58`. Der parallele .278-Auftrag (B Paket 1, C-0) und User22 wurden nicht berührt.
 
@@ -32,8 +32,8 @@
    - Ohne Notfalltrank im Kampf (Profil KP) sind es 95–100 % ohne Tod.
    - Die Herausforderung entsteht nur durch Ressourcen- und Inhaltsdruck: ohne Rast 0–60 % in Feste und Gruft; „Kette“ (keine Rast vor Wächter und Boss) auf F_H 0–100 %; Fernkampfgefolge (Gruft-Warrior 13 %); Bär als Boss (0/48/48); schwerere Spannen F_HH (Boss 12–13: Profilband 25–100 %) und E_HH (Boss 27–28: 0–100 %).
 5. **Gruppen aus 3–4 haben es leicht [X]:** auf allen Kandidaten (F_K, F_H, E_K, E_H) ohne Rast 93–100 %, kein Begleitertod. Erst F_HH/E_HH drückt eine Dreiergruppe mit schwachen Begleitern auf 63–73 %.
-6. **Empfohlene erste obere F-Dungeons [X]:** die drei neuen Kandidaten (Wolfsklamm mit Bär als Wächter, Goblinfeste K2 mit Nahkampf-Leibwache, Gruft K2 mit Skelettgefolge) mit **F_H (8–10/10–11/11–12) als Standard für starke L11–13**, **F_K als Einstieg für angemessen entwickelte L9–11** (L9: 50–100 %) und **F_HH als tiefere Ebene**. Ob gelegentliche rastlose Strecken („Kette“) Teil des Designs sein sollen, ist eine offene Nutzerentscheidung (§16).
-7. **E-Profile bleiben experimentell [X/N].** Ein L26-Solist beendet eine obere E-Etage regelmäßig **mit L30–32, also im nicht freigegebenen D-Rang**. Bei Start L26 hebt die Boss-XP über L30; bei Start L28 schon mitten in der Etage. Das Produkt deckelt `awardXp` nicht (L29 + XP → `level.up` 30, Rang D). Vor jeder E2-Einführung im oberen E-Band ist eine Entscheidung zur E→D-Grenze nötig (§16, O-V2-1).
+6. **Empfohlene erste obere F-Dungeons [X]:** die drei neuen Kandidaten (Wolfsklamm mit Bär als Wächter, Goblinfeste K2 mit Nahkampf-Leibwache, Gruft K2 mit Skelettgefolge) mit **F_H (8–10/10–11/11–12) als Standard für starke L11–13**, **F_K als Einstieg für angemessen entwickelte L9–11** (L9: 50–100 %) und **F_HH als tiefere Ebene**. O-V2-2-C bestätigt: Rastfreiheit zunächst nur als freiwillige besondere Leistung, keine erzwungene Kette in den ersten Inhalten (§16).
+7. **E-Profile bleiben experimentell [X/N].** Ein L26-Solist beendet eine obere E-Etage regelmäßig **mit L30–32, also im nicht freigegebenen D-Rang**. Bei Start L26 hebt die Boss-XP über L30; bei Start L28 schon mitten in der Etage. Das Produkt deckelt `awardXp` nicht (L29 + XP → `level.up` 30, Rang D). O-V2-1-A+C bestätigt: vorhandene Progression ohne Cap erhalten, obere E-Inhalte bis zur vorbereiteten anschließenden Progressionsetappe und gesonderter Freigabe zurückstellen (§16).
 8. **Meisterschaft stockt im E-Rang [K/X]:** Offensive Treffer qualifizieren im E-Rang nur gegen Gegner höchstens 2 Level unter Alaric (F-Skills im F-Rang: 4 Level). Starke E-Solisten auf Etagen 2–6 Level unter sich gewinnen deshalb **0 PP**. Ein F-Solist gewinnt ~95–130 PP und ~0,5–1 Beförderung je oberer F-Etage. Das ist Beobachtung im Sinne von E-K2, keine Änderung.
 9. **Spielweise ist der größte Hebel [X]:**
    - Notfalltrank als Hauptaktion schadet (Ablation: ohne ihn in allen Zellen 100 % ohne Tod).
@@ -136,7 +136,7 @@ Alle Strategien entscheiden **nur aus HUD-Informationen**: Kampfbrett (Bezeichnu
 | **KR** | KP mit Rückzug bereits unter 20 % LP, auch wenn noch Tränke da sind (nur Rückzugsprobe §7.5) |
 | **Gruppen** | Alaric nach seiner K-Strategie (ohne Heimlichkeit), Begleiter nach der Produkt-KI (eigene Initiative, Ziele, Aktionen) |
 
-**Annahme Startband:** Für Nahkämpfer stehen die Gegner bei Kampfbeginn auf SHORT, für den Mage auf MEDIUM (V1-Platzierung, „Startband v1“). Leises Heranschleichen außerhalb eines Kampfes läuft im Produkt über einen erzählergestützten GO-Pfad mit Detection nach bestätigter Ankunft und ist ohne Modell nicht deterministisch treibbar. V2 nimmt an, dass Alaric sich bis SHORT nähert, und wendet dort die Produktprobe an. Gegenprobe: alle Gegner auf MEDIUM.
+**Annahme Startband (historisches Simulationsprofil, GPT-EV2-01):** Für Nahkämpfer stehen die Gegner bei Kampfbeginn auf SHORT, für den Mage auf MEDIUM (V1-Platzierung, „Startband v1“). Leises Heranschleichen außerhalb eines Kampfes läuft im Produkt über einen erzählergestützten GO-Pfad mit Detection nach bestätigter Ankunft und ist ohne Modell nicht deterministisch treibbar. V2 nimmt an, dass Alaric sich bis SHORT nähert, und wendet dort die Produktprobe an. Gegenprobe: alle Gegner auf MEDIUM. Für das Produkt gilt O-V2-3-C: tatsächliche Raumlage und Annäherung, keine automatische klassenabhängige Positionierung; typische Nah-/Fernkampfaufstellungen sind nur Orientierung.
 
 <a name="methodik"></a>
 
@@ -299,7 +299,7 @@ Nicht jede Etage passt zu jeder Klasse (Auftrag): Die Wolfsklamm ist für alle d
 
 n = 40 (F) bzw. 30 (E), **ohne Rast** (K0), Anführer F L10 fine/P2 bzw. E L25 E-fine/P3; Begleiter nach Zusammensetzung.
 
-| Zusammensetzung (Anführer zuerst) | F_K | F_H | F_HH | E_K/E_H | E_HH | Alarics Schadensanteil | Begleiter-Aufstieg je Etage |
+| Zusammensetzung (Anführer zuerst) | F_K | F_H | F_HH | E_K/E_H | E_HH | Alarics Schadensanteil | Begleiter-Aufstieg je Etage (Summe aller Begleiter) |
 |---|---|---|---|---|---|---|---|
 | Warrior + Mage + Rogue (L10 bzw. L25) | 100 | 100 | 88–100 | 100 | 100 | 0,34 | 3,9 Level |
 | Mage + 2 Warrior | 100 | 100 | – | – | – | 0,31 | 3,9 |
@@ -309,7 +309,7 @@ n = 40 (F) bzw. 30 (E), **ohne Rast** (K0), Anführer F L10 fine/P2 bzw. E L25 E
 | starke Begleiter (L12 fine) | 100 | 100 | – | – | – | 0,28 | 2,6 |
 
 - **Ziel erfüllt:** Gruppen aus 3–4 räumen alle Kandidaten ohne Rast, ohne Begleitertod. Erst F_HH/E_HH mit schwachen Begleitern in der Goblinfeste kostet Erfolg und Begleiter (0,10–0,23 Tote je Expedition).
-- **Wachstum:** Begleiter steigen individuell um 2–6 Level je Etage, schwache schneller als starke (gleiche Anteile, niedrigere Schwellen). Sie sammeln 110–250 PP je Etage. Ein L10-Anführer erreicht im Mittel L12; als Solist wären es L15–16.
+- **Wachstum (GPT-EV2-02):** Die ausgewiesenen 2–6 Levelaufstiege und 110–250 PP je Etage sind aggregierte Begleitersummen, keine individuellen Mittelwerte. Schwächere Begleiter können aufgrund niedrigerer Schwellen schneller aufsteigen; individuelles Wachstum wird über Produktbuchungen abgebildet. Je Begleiter und als Gruppensumme getrennt ausweisen. Ein L10-Anführer erreicht im Mittel L12; als Solist wären es L15–16.
 
 <a name="empfehlung-f"></a>
 
@@ -325,14 +325,14 @@ Alle drei als **neue eigenständige Dungeons** (O-A1-A), je eine Kandidatenebene
 
 **Zuordnung zum Charakter (Orientierung, keine Sperre):** Ebene 1 für angemessen entwickelte L9–11, Ebene 2 für starke L11–13, Ebene 3 für starke L12–14 oder Gruppen. Die Quest-XP einer Räumung folgen W3-a: Ebene 1 Boss 10 → 1.500 XP, Ebene 2 Boss 11 → 1.650 XP, Ebene 3 Boss 12 → 1.800 XP (standard).
 
-**Was den Solisten wirklich fordert:** nicht die Gegnerzahl, sondern Rastmöglichkeit, schwere Einzelgegner, Fernkämpfer und die Spannen ab F_HH. Eine gelegentliche rastlose Strecke („Wächterkammer führt direkt zum Boss“) wäre der wirksamste Ressourcenhebel. Sie ist nach E-D1 („keine universelle Raum-/Kampffolge“) nur als bewusst gesetzte Ausnahme denkbar und bleibt offen (O-V2-2).
+**Was den Solisten wirklich fordert:** nicht die Gegnerzahl, sondern Rastmöglichkeit, schwere Einzelgegner, Fernkämpfer und die Spannen ab F_HH. Eine rastlose Strecke war im Experiment der wirksamste Ressourcenhebel. O-V2-2-C bestätigt jedoch freiwillige Rastfreiheit als Tat statt erzwungener Abschnittskette; spätere bewusst gestaltete Ausnahmen nur nach natürlichen Belegen und gesonderter Entscheidung. Tatsächliche Gefahren und räumliche Umstände bleiben wirksam.
 
 <a name="empfehlung-e"></a>
 
 ## 12. Experimentelle E-Dungeonprofile [X/N]
 
 Dieselben drei Dungeonformen mit **E_K (20–22/22–23/23–24) als Einstieg, E_H als Kern und E_HH (24–26/26–27/27–28) als tiefere Ebene**. Quest-XP W3-a: Boss 23 → 3.450, 25 → 3.750, 27 → 4.050 XP (standard). Vor einer Freigabe:
-1. **E→D-Grenze entscheiden** (§13, O-V2-1): Ein starker L26–28-Solist verlässt jede dieser Etagen mit L30–33.
+1. **E→D-Grenze bestätigt (O-V2-1-A+C):** bestehende Progression ohne künstliches Cap bleibt. Obere E-Inhalte bis zur vorbereiteten anschließenden Progressionsetappe und gesonderter Freigabe zurückstellen. E2 beginnt mit oberen F-Inhalten; E-Profile bleiben experimentell.
 2. **Meisterschaft:** Auf diesen Etagen gewinnen E-Solisten keine PP (Regel „höchstens 2 Level darunter“). Wenn E-Etagen Skillentwicklung tragen sollen, müssen sie näher am Spielerlevel liegen; dann steigen Risiko und XP (Beobachtung E-K2, keine Regeländerung).
 3. **Natürlicher E-Beleg** fehlt weiterhin.
 
@@ -351,9 +351,9 @@ Dieselben drei Dungeonformen mit **E_K (20–22/22–23/23–24) als Einstieg, E
 | F-Gruppe 3 (Anführer L10) | 10 | | | 12 | – | | | |
 
 - **Machtrang und Gildenrang sind getrennt [K]:** Ein starker F-Solist überschreitet in einer einzigen oberen F-Etage oft die E-Grenze (Machtrang). Gildenrang und Beförderung bleiben an fünf vollständige Verträge plus Machtrang gebunden (N14). Die Simulation bucht keine Verträge; die Quest-XP (W3-a) kommt als getrennte, nachfolgende Vergütung hinzu und macht 20–30 % des Etagenfortschritts aus.
-- **L29 ist kein Produktcap:** `awardXp` steigt weiter, `level.up` meldet Rang D. **Bei Start L26 hebt die Boss-XP über L30; die Etage wird vollständig im E-Rang gespielt. Bei Start L28 geschieht der Übertritt mitten in der Etage, die restlichen Kämpfe laufen dann im nicht freigegebenen D-Rang.** V2 rechnet ab L30 mit den linearen Produktformeln weiter, ohne D-Ausrüstung oder -Skills zu erfinden, und markiert diese Läufe (`dCross`). Optional beendet `stopAtD` die Expedition am Übertritt. Ergebnisse jenseits L30 sind kein Beleg für D-Balance.
-- **Keine vorsorglichen Nerfs** (E-D1, GPT-E-05); die Daten sind Grundlage für die Entscheidung O-V2-1.
-- **Meisterschaft:** F: rund eine Beförderung je oberer Etage; nach dem F→E-Übertritt gilt die strengere E-Qualifikation. E: keine Beförderung auf Inhalten 2–6 Level unter dem Spieler. Begleiter: 110–250 PP je Gruppenetage, auf mehrere Skills verteilt.
+- **L29 ist kein Produktcap:** `awardXp` steigt weiter, `level.up` meldet Rang D. **Bei Start L26 hebt die Boss-XP über L30; die Etage wird vollständig im E-Rang gespielt. Bei Start L28 geschieht der Übertritt mitten in der Etage, die restlichen Kämpfe laufen dann im nicht freigegebenen D-Rang.** V2 rechnet ab L30 mit den linearen Produktformeln weiter, ohne D-Ausrüstung oder -Skills zu erfinden, und markiert diese Läufe (`dCross`). Optional beendet `stopAtD` die Expedition am Übertritt. Ergebnisse jenseits L30 sind kein Beleg für D-Balance. GPT-EV2-03: `dCross` erfasst im archivierten V2 nur Kampf-Level-ups; ein Übertritt erst bei der simulierten Quest-XP kann fehlen. Auch die Quest-XP-Teilnehmerliste ist vereinfacht; die Werte sind keine Abnahme des tatsächlichen Vertragsabschlusses. Bei E1/E2 gezielt korrigieren, getrennte Übergänge ausweisen.
+- **Keine vorsorglichen Nerfs** (E-D1, GPT-E-05); die Daten begründen die bestätigte Richtung O-V2-1-A+C.
+- **Meisterschaft:** F: rund eine Beförderung je oberer Etage; nach dem F→E-Übertritt gilt die strengere E-Qualifikation. E: keine Beförderung auf Inhalten 2–6 Level unter dem Spieler. Begleiter: 110–250 PP als Summe der Begleiter je Gruppenetage, auf mehrere Skills verteilt. Individuelle Werte nicht aus dieser Summe ableiten.
 
 <a name="g-schnittstelle"></a>
 
@@ -375,30 +375,50 @@ Dieselben drei Dungeonformen mit **E_K (20–22/22–23/23–24) als Einstieg, E
 | B-4 | Tränke als Notfallhandlung | Heiltrank ≈ 13 % LP bei L11 für die ganze Hauptaktion; der Notfalltrank senkt die Räumquote in allen geprüften Zellen | O-A5-A: unverändert, in E0 beobachten, ob natürliche Spieler Tränke so nutzen |
 | B-5 | Meisterschaft im E-Rang | 0 PP für E-Solisten auf Inhalten 2–6 Level darunter; F-Solisten ~1 Beförderung je Etage | E-K2: beobachten; bei E2-Spannen berücksichtigen (§12) |
 | B-6 | Fortschrittstempo der oberen F-Hälfte | starker L11-Solist +4–5 Level je Etage (Quest-XP 20–30 % davon), F→E-Übertritt in einer Etage bei 18–100 % | keine vorsorglichen Nerfs (GPT-E-05); natürliche Belege abwarten |
-| B-7 | Begleiter holen auf | schwache Begleiter (L8) +4–6 Level je Gruppenetage, starke (L12) +2–4; gleiche Anteile, niedrigere Schwellen | Produktverhalten; in natürlichen Gruppenläufen bestätigen |
+| B-7 | Begleiter holen auf | Gruppensummen der Begleiter: L8-Gruppe +4–6, L12-Gruppe +2–4 Level je Etage; nicht je Person (GPT-EV2-02) | Produktverhalten; in natürlichen Gruppenläufen bestätigen |
 | B-8 | Stärke der Rogue-Heimlichkeit im E-Band | Rogue räumt E-Klamm E_H ohne Rast zu 100 %, Warrior und Mage 0 % | Beobachtung; Heranschleichen ist angenommen (§4, §17) |
 
 <a name="nutzerentscheidungen"></a>
 
-## 16. Offene Nutzerentscheidungen
+## 16. Bestätigte Nutzerentscheidungen und GPT-Gegenreview
 
-**O-V2-1 · Verhalten an der E→D-Grenze, solange D nicht freigegeben ist [N].** Ein starker L26–28-Solist erreicht in einer oberen E-Etage L30–33. Das Produkt meldet Rang D (`level.up` 30), ohne dass D-Inhalte, -Ausrüstung oder -Skills existieren.
+**Nutzerbestätigung 30.11.2026:** O-V2-1 A+C, O-V2-2 C, O-V2-3 C, O-V2-4 C sowie GPT-EV2-01–04. Die Buchstaben beziehen sich auf die Varianten des GPT-Gegenreviews. Keine zusätzliche Produktimplementierung. Bestehende E- und G-Entscheidungen gelten weiter.
 
-| Option | Inhalt | Folge |
-|---|---|---|
-| A | Übertritt zulassen (Produkt heute) | Spieler erreichen einen Machtrang ohne Inhalte; Simulation jenseits L30 ohne Aussagekraft |
-| B | Aufstieg über die Rangschwelle bis zur D-Freigabe aufschieben, XP verfallen nicht | Produktänderung an `awardXp`/Anzeige; nach Kanon (Machtrang, Gildenrang) gesondert zu prüfen |
-| C | die oberen E-Profile aus §12 erst einführen, wenn A oder B entschieden ist; E2 beginnt mit Inhalten für die untere und mittlere E-Hälfte | kein Eingriff in XP; verschiebt die Frage nur, denn ein Charakter ab L26 erreicht D auch über andere Inhalte |
+### O-V2-1-A+C – Bestehende Machtrangprogression erhalten, obere E-Inhalte zurückstellen
 
-Fachplan E deckelte die Simulation künstlich bei L29; V2 zeigt das tatsächliche Produktverhalten. Empfehlung des Berichts [X]: **C als Reihenfolge für E2 und eine Entscheidung zwischen A und B, bevor obere E-Inhalte eingeführt werden.** Keine XP-Kürzung.
+Kein künstlicher Levelcap bei L29, keine XP-Kürzung oder aufgeschobene XP: vorhandene Level-/Machtrangprogression bleibt auch bei L30 erhalten. Keine Freigabe von D-Skills, D-Ausrüstung, D-Aufträgen, D-Dungeons oder weiteren D+-Mechaniken. E2 zunächst mit neuen oberen F-Dungeons; obere E-Dungeons bleiben experimentell und werden erst nach Vorbereitung der anschließenden Progressionsetappe und gesonderter Nutzerfreigabe regulär eingeführt. Untere/mittlere E-Inhalte können getrennt geprüft werden. Machtrang und Gildenrang getrennt. [ENT-187](../ideenregister/REGISTER.md#ent-187).
 
-**O-V2-2 · Rastlose Strecken („Kette“) als Gestaltungsmittel.** A: nein, Rast vor jedem Abschnitt (E-D1 unverändert). B: gelegentlich, nur in Ebene 3 (Wächterkammer führt direkt zum Boss). C: nur als freiwillige Erschwernis (Tat nach G10-B, „ohne Rast“). Daten: Kette ist der stärkste Ressourcenhebel (Feste F_K: 3/33/30; mit Rückzug KR ziehen sich Warrior und Rogue in 55–63 % der Läufe zurück). Empfehlung [X]: **C**, B erst nach natürlichen Belegen.
+### O-V2-2-C – Rastfreiheit zunächst als freiwillige besondere Leistung
 
-**O-V2-3 · Standard-Ankunftsband je Abschnitt.** Die E2-Datenstruktur sollte festlegen, wo Gegner bei Ankunft stehen (`band` je Teilgruppe, R2-06). A: Nahkampfgegner SHORT, Fernkämpfer MEDIUM/LONG (wie V2 v1). B: alle MEDIUM. Daten: B senkt nur die Gruft für den Warrior (F 100 → 83 %, E 47 %). Empfehlung [X]: **A**, explizit im Content gesetzt.
+Keine erzwungene rastlose Abschnittskette als Designregel der ersten neuen Dungeons. Freiwillig ohne Rast erbrachte bedeutsame Leistung im gemeinsamen D/E/G-Tatenbuch erfassen, auch ohne vorherige Erklärung; maßgeblich gesamte Expedition, einschließlich vorübergehender Ausreise. Tatsächliche Gefahren oder glaubwürdige räumliche Umstände können Rast erschweren, nicht eine unsichtbare Sperre. Gezielte rastlose Strecken erst nach natürlichen Belegen und gesonderter Entscheidung; kein Bonus oder Klassenwirkung. [ENT-188](../ideenregister/REGISTER.md#ent-188).
 
-**O-V2-4 · Zeitpunkt für Fernkampfgefolge.** O-A7-A gilt (zunächst Nahkampfgefolge). Offen ist, ab wann Fernkampfgefolge beim Boss erscheint. A: ab Ebene 3 (F_HH). B: erst im E-Band. Daten: Fernkampfgefolge Gruft F_K Warrior 13 %, Goblinfeste 75 %. Empfehlung [X]: **B für Warrior-kritische Etagen (Gruft), A für die Goblinfeste**.
+### O-V2-3-C – Gegnerpositionen aus Szene und tatsächlicher Annäherung
 
-Bereits entschieden und hier nur bestätigt: Bär als Wächter (O-A2-A), 1–2 gleichzeitige Gegner (O-A4-A), Nahkampfgefolge (O-A7-A), Tränke unverändert (O-A5-A), W3-a (O-D1-A), E-NPC-Gewichte (O-D2-A, nicht gebaut).
+Startbänder je Individuum/Teilgruppe aus Raum, Gegnern und tatsächlicher Annäherung; SHORT für Nahkämpfer und MEDIUM/LONG für Fernkämpfer nur typische Orientierung, keine universelle Regel. Keine automatische Positionierung anhand von PC-Klasse, Level oder Stärke. E2-Content mit festen plausiblen Aufstellungen und echter Ankunft/Annäherung prüfen; R2-06 gemeinsame Gruppe über mehrere Bänder bleibt. [ENT-189](../ideenregister/REGISTER.md#ent-189).
+
+### O-V2-4-C – Fernkampfgefolge nach tatsächlicher Schwierigkeit und Ökologie
+
+Erste Einführung weiterhin gelegentlich passendes Nahkampfgefolge (O-A7-A); Fernkampfgefolge später bei anspruchsvolleren Varianten abhängig von Dungeon, Bosskörperplan, Gesamtschwierigkeit, Zahl gleichzeitiger Gegner und natürlichen Belegen. Keine universelle Etagen- oder Ranggrenze; passende Goblin-/Schamanenkombination auch im F-Rang später möglich. Keine obligatorischen Gefolgsleute oder PC-Skalierung. [ENT-190](../ideenregister/REGISTER.md#ent-190).
+
+## 16.1 Bestätigte GPT-Präzisierungen
+
+### GPT-EV2-01 – Startbandannahmen der Simulation von Produktregeln trennen
+
+V2 setzt in startBand v1 gewöhnliche Gegner für Warrior/Rogue auf SHORT und für Mage auf MEDIUM. Das ist eine experimentelle Annäherungsannahme, keine klassenabhängige Weltregel. Bei E2 tatsächliche szenenabhängige Startbänder/Annäherung verwenden; gezielte Vergleiche bei gleicher Ausgangslage zwischen Klassen. Kein erneutes großes Simulationsraster erforderlich. [ENT-191](../ideenregister/REGISTER.md#ent-191).
+
+### GPT-EV2-02 – Individuelles Begleiterwachstum getrennt von Gruppensummen ausweisen
+
+V2 companionLevelGain und ppByCompanion summieren die Aufstiege bzw. PP aller Begleiter. Gesamtwerte, individuelle Werte und Mittel je Begleiter getrennt ausweisen, Nenner/Teilnehmer und Umgang mit Gefallenen/Abwesenden transparent machen. Individuelle Produktbuchungen unverändert, keine aus Summen abgeleitete individuelle Wachstumsbehauptung. [ENT-192](../ideenregister/REGISTER.md#ent-192).
+
+### GPT-EV2-03 – Rangübertritte aus Kampf- und Quest-XP getrennt vollständig erfassen
+
+V2 dCross erfasst bislang Kampf-Level-ups, nicht alle Übertritte bei anschließender Quest-XP. Bei E1/E2-Abnahme Übergänge durch Kampf und tatsächliche Vertragsabrechnung getrennt erfassen (F→E und E→D), tatsächliche Questteilnahme, Berechtigung und Teilung über Produktpfad statt vereinfachter Liste handelnder Begleiter. Nach E→D keine Balanceaussage über nicht freigegebene D-Inhalte; kein XP-Eingriff. [ENT-193](../ideenregister/REGISTER.md#ent-193).
+
+### GPT-EV2-04 – Gemischte Dungeonbegegnungen am echten Slotpfad abnehmen
+
+V2 verbindet verschiedene Arten teilweise durch synthetisches entity.updated group; dies ist ein Strukturvorgriff und kein Beweis der E2-Produktintegration. Bei E2 echte Slot-, Gruppen- und Encounterpfade inklusive Level/Typ/Band je Mitglied, Ankerarten, Gefolge, Auflösung, Räumung und Wanderbindung prüfen; wichtigste V2-Kalibrierfälle auf technisch abgenommenem Zielstand wiederholen. Bestehende Einstiegsetagen unverändert; kein weiteres umfassendes Forschungsraster. [ENT-194](../ideenregister/REGISTER.md#ent-194).
+
+**Abnahme bei E1/E2:** gezielte Wiederholung der relevanten Kalibrierungsfälle am echten Produktpfad. Keine erneute umfassende Simulatorforschung. Rohdaten, Skripte und experimentelle Quoten bleiben unverändert; die Prüfgrenzen sind ausdrücklich zu beachten. Die Beobachtungen zu Tränken, PP-Tempo und natürlicher E-Wirtschaft bleiben offen.
 
 <a name="grenzen"></a>
 
@@ -438,9 +458,9 @@ Bereits entschieden und hier nur bestätigt: Bär als Wächter (O-A2-A), 1–2 g
 **E2 (Content + kleine Engine, nach O-A-Entscheidungen bestätigt):**
 1. **Datenstruktur** wie Fachplan E §A2 (`spans`, `with`, `retinue`, `band`, `reference`).
 2. **Gemischte Gruppen:** Die Slotbindung muss **alle Mitglieder** einer Begegnung (Hauptgruppe, `with`, Gefolge) einer Gruppe zuordnen und Level, Typ und Band je Individuum setzen, unabhängig von der Wortwahl des Erzählers. V2 zeigt zwei Produktstellen, die das sonst verhindern: Der Anwender erkennt den Körperplan an der Artbezeichnung (`speciesAnchor`), und eine zweite Art unter fremder Ref wird eine eigene Gruppe.
-3. **Startbänder** je Teilgruppe über `bands` (R2-06); ein Standard-Ankunftsband je Etage, weil es die Nahkampf-Soloquote messbar verschiebt (§7).
+3. **Startbänder** je Teilgruppe über `bands` (R2-06); szenenabhängige Aufstellung je Begegnung und tatsächliche Annäherung nach O-V2-3-C; keine Klassenautomatik (§7, GPT-EV2-01).
 4. **Abnahme mit V2:** `spawn()` durch den echten Slotpfad (`aheadEvents`, `slotForNew`, `slotEntityEvents`) ersetzen und die Kalibrierzellen erneut laufen lassen; Ziel: dieselben Quoten wie mit dem Vorgriff, bestehende Etagen bit-identisch.
-5. **Vor der Einführung entscheiden:** Verhalten an der E→D-Grenze (§16, O-V2-1).
+5. **Bestätigte Reihenfolge:** obere F-Inhalte zuerst; obere E-Inhalte zurückgestellt (O-V2-1-A+C). Bei E1/E2 die tatsächliche Vertragsvergütung sowie Kampf-/Quest-Rangübertritte getrennt prüfen; individuelle Begleiterdaten und Gruppensummen trennen. Keine weiteren D+-Mechaniken.
 
 <a name="reproduktion"></a>
 

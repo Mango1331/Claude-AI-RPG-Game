@@ -3906,3 +3906,75 @@
 - **Inhalt/Grund:** O-G13-C: Feste Inhaltshabitate bevorzugen und übrige Einträge deterministisch geeigneten Populationen innerhalb desselben begrenzten Reichsvorrats zuordnen. Nicht automatisch der ersten passenden Population bzw. zuerst gelesenen Gildenausschreibung zuweisen; Zuordnungsregel vor Implementierung kalibrieren. Keine zusätzliche Chance durch Boardlesen, neue Namen, Gebietsteilung oder PC-Level; keine Doppelidentität, glaubwürdige Gefahrenzeichen. GPT-FG-07: Taten nach gesamter tatsächlicher Leistung beurteilen, etwa Rastfreiheit über die maßgebliche Expedition statt nur seit letztem Eintritt; keine Challenge-Verwaltung oder Doppelcredit. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
 - **Siehe:** [MON-07](#mon-07), [WELT-24](#welt-24), [PROG-08](#prog-08), [TECH-18](#tech-18), [ENT-150](#ent-150), [ENT-157](#ent-157), [ENT-171](#ent-171)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_G_SPIELVIELFALT_UND_WELTANKER.md#16-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-187"></a>
+
+### ENT-187 · Bestehende Machtrangprogression erhalten, obere E-Inhalte zurückstellen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** O-V2-1-A+C: Kein künstlicher Levelcap bei L29, keine XP-Kürzung oder aufgeschobene XP: vorhandene Level-/Machtrangprogression bleibt auch bei L30 erhalten. Keine Freigabe von D-Skills, D-Ausrüstung, D-Aufträgen, D-Dungeons oder weiteren D+-Mechaniken. E2 zunächst mit neuen oberen F-Dungeons; obere E-Dungeons bleiben experimentell und werden erst nach Vorbereitung der anschließenden Progressionsetappe und gesonderter Nutzerfreigabe regulär eingeführt. Untere/mittlere E-Inhalte können getrennt geprüft werden. Machtrang und Gildenrang getrennt. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-01](#prog-01), [PROG-02](#prog-02), [PROG-11](#prog-11), [PROG-13](#prog-13), [ENT-100](#ent-100), [ENT-102](#ent-102), [ENT-110](#ent-110), [ENT-166](#ent-166)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-188"></a>
+
+### ENT-188 · Rastfreiheit zunächst als freiwillige besondere Leistung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** O-V2-2-C: Keine erzwungene rastlose Abschnittskette als Designregel der ersten neuen Dungeons. Freiwillig ohne Rast erbrachte bedeutsame Leistung im gemeinsamen D/E/G-Tatenbuch erfassen, auch ohne vorherige Erklärung; maßgeblich gesamte Expedition, einschließlich vorübergehender Ausreise. Tatsächliche Gefahren oder glaubwürdige räumliche Umstände können Rast erschweren, nicht eine unsichtbare Sperre. Gezielte rastlose Strecken erst nach natürlichen Belegen und gesonderter Entscheidung; kein Bonus oder Klassenwirkung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-08](#prog-08), [PROG-11](#prog-11), [ENT-99](#ent-99), [ENT-157](#ent-157), [ENT-168](#ent-168), [ENT-171](#ent-171), [ENT-186](#ent-186)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-189"></a>
+
+### ENT-189 · Gegnerpositionen aus Szene und tatsächlicher Annäherung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** O-V2-3-C: Startbänder je Individuum/Teilgruppe aus Raum, Gegnern und tatsächlicher Annäherung; SHORT für Nahkämpfer und MEDIUM/LONG für Fernkämpfer nur typische Orientierung, keine universelle Regel. Keine automatische Positionierung anhand von PC-Klasse, Level oder Stärke. E2-Content mit festen plausiblen Aufstellungen und echter Ankunft/Annäherung prüfen; R2-06 gemeinsame Gruppe über mehrere Bänder bleibt. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [KAMPF-17](#kampf-17), [PROG-11](#prog-11), [QUEST-04](#quest-04), [ENT-99](#ent-99), [ENT-165](#ent-165)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-190"></a>
+
+### ENT-190 · Fernkampfgefolge nach tatsächlicher Schwierigkeit und Ökologie
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** O-V2-4-C: Erste Einführung weiterhin gelegentlich passendes Nahkampfgefolge (O-A7-A); Fernkampfgefolge später bei anspruchsvolleren Varianten abhängig von Dungeon, Bosskörperplan, Gesamtschwierigkeit, Zahl gleichzeitiger Gegner und natürlichen Belegen. Keine universelle Etagen- oder Ranggrenze; passende Goblin-/Schamanenkombination auch im F-Rang später möglich. Keine obligatorischen Gefolgsleute oder PC-Skalierung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [KAMPF-04](#kampf-04), [KAMPF-17](#kampf-17), [ENT-99](#ent-99), [ENT-163](#ent-163), [ENT-167](#ent-167)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-191"></a>
+
+### ENT-191 · Startbandannahmen der Simulation von Produktregeln trennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** GPT-EV2-01: V2 setzt in startBand v1 gewöhnliche Gegner für Warrior/Rogue auf SHORT und für Mage auf MEDIUM. Das ist eine experimentelle Annäherungsannahme, keine klassenabhängige Weltregel. Bei E2 tatsächliche szenenabhängige Startbänder/Annäherung verwenden; gezielte Vergleiche bei gleicher Ausgangslage zwischen Klassen. Kein erneutes großes Simulationsraster erforderlich. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [KAMPF-17](#kampf-17), [PROG-11](#prog-11), [ENT-164](#ent-164)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-192"></a>
+
+### ENT-192 · Individuelles Begleiterwachstum getrennt von Gruppensummen ausweisen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** GPT-EV2-02: V2 companionLevelGain und ppByCompanion summieren die Aufstiege bzw. PP aller Begleiter. Gesamtwerte, individuelle Werte und Mittel je Begleiter getrennt ausweisen, Nenner/Teilnehmer und Umgang mit Gefallenen/Abwesenden transparent machen. Individuelle Produktbuchungen unverändert, keine aus Summen abgeleitete individuelle Wachstumsbehauptung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PARTY-05](#party-05), [PROG-10](#prog-10), [ENT-108](#ent-108), [ENT-164](#ent-164)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-193"></a>
+
+### ENT-193 · Rangübertritte aus Kampf- und Quest-XP getrennt vollständig erfassen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** GPT-EV2-03: V2 dCross erfasst bislang Kampf-Level-ups, nicht alle Übertritte bei anschließender Quest-XP. Bei E1/E2-Abnahme Übergänge durch Kampf und tatsächliche Vertragsabrechnung getrennt erfassen (F→E und E→D), tatsächliche Questteilnahme, Berechtigung und Teilung über Produktpfad statt vereinfachter Liste handelnder Begleiter. Nach E→D keine Balanceaussage über nicht freigegebene D-Inhalte; kein XP-Eingriff. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-01](#prog-01), [PROG-02](#prog-02), [QUEST-14](#quest-14), [PARTY-01](#party-01), [ENT-169](#ent-169), [ENT-114](#ent-114)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)
+
+<a name="ent-194"></a>
+
+### ENT-194 · Gemischte Dungeonbegegnungen am echten Slotpfad abnehmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (E-Kalibrierung V2, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (E-Kalibrierung V2)
+- **Inhalt/Grund:** GPT-EV2-04: V2 verbindet verschiedene Arten teilweise durch synthetisches entity.updated group; dies ist ein Strukturvorgriff und kein Beweis der E2-Produktintegration. Bei E2 echte Slot-, Gruppen- und Encounterpfade inklusive Level/Typ/Band je Mitglied, Ankerarten, Gefolge, Auflösung, Räumung und Wanderbindung prüfen; wichtigste V2-Kalibrierfälle auf technisch abgenommenem Zielstand wiederholen. Bestehende Einstiegsetagen unverändert; kein weiteres umfassendes Forschungsraster. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [QUEST-11](#quest-11), [KAMPF-17](#kampf-17), [ENT-99](#ent-99), [ENT-101](#ent-101), [ENT-164](#ent-164)
+- **Belege:** [Bestätigte V2-Entscheidung und GPT-Gegenreview](../recherche/AVERETH_277_FACHPLAN_E_SIMULATOR_V2_KALIBRIERUNG.md#nutzerentscheidungen) · [Fachplan E, Kalibrierung V2](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6)

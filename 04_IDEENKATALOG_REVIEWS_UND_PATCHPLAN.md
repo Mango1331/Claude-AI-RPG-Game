@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 186 Entscheidungen.
+**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 194 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -423,6 +423,14 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-184](ideenregister/REGISTER.md#ent-184) | Herkunftsbezogene Fundprüfung später statt pauschaler Common-Grenze | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
 | [ENT-185](ideenregister/REGISTER.md#ent-185) | Stabile Eigenarten auch für organisch entstandene Siedlungen | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
 | [ENT-186](ideenregister/REGISTER.md#ent-186) | Hybride Zuordnung außergewöhnlicher Populationsindividuen | festgelegt | Nutzer (Fachplan G, 30.11.2026) | gilt |
+| [ENT-187](ideenregister/REGISTER.md#ent-187) | Bestehende Machtrangprogression erhalten, obere E-Inhalte zurückstellen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-188](ideenregister/REGISTER.md#ent-188) | Rastfreiheit zunächst als freiwillige besondere Leistung | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-189](ideenregister/REGISTER.md#ent-189) | Gegnerpositionen aus Szene und tatsächlicher Annäherung | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-190](ideenregister/REGISTER.md#ent-190) | Fernkampfgefolge nach tatsächlicher Schwierigkeit und Ökologie | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-191](ideenregister/REGISTER.md#ent-191) | Startbandannahmen der Simulation von Produktregeln trennen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-192](ideenregister/REGISTER.md#ent-192) | Individuelles Begleiterwachstum getrennt von Gruppensummen ausweisen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-193](ideenregister/REGISTER.md#ent-193) | Rangübertritte aus Kampf- und Quest-XP getrennt vollständig erfassen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-194](ideenregister/REGISTER.md#ent-194) | Gemischte Dungeonbegegnungen am echten Slotpfad abnehmen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

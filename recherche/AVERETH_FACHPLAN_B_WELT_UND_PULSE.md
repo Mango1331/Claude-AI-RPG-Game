@@ -463,7 +463,7 @@ Umsetzung von §2.4:
 
 **Ausgabe:** eine Zeile in `SETTLEMENT LIFE`, und life-Spielarten bevorzugen den Kalender. Es entstehen keine NPCs, Waren, Preise oder Aufträge automatisch. Was die Erzählung daraus macht, wird normal gebucht.
 
-**Parameter:** mit dem Stadtgrundgerüst (WELT-13, Forschung G) festlegen.
+**Parameter:** mit dem Stadtgrundgerüst (WELT-13, Forschung G) festlegen. Der Zwischenstand von Forschung G enthält bereits einen Offline-Prototyp für Kalender und fahrende Händler als reine Funktionen ([`g03_kalender_wanderhaendler.mjs`](AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/skripte/g03_kalender_wanderhaendler.mjs)). 3C übernimmt dessen Funktion und Parameter nach dem Abschluss von G, statt eine zweite Kalenderlogik zu bauen.
 
 ---
 

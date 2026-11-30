@@ -2838,7 +2838,7 @@
    "besitzstand": "",
    "rest": "Bei offenem Fenster höchstens einen passenden Hinweis aus tatsächlichem Zustand; räumlich und zeitlich plausible aktuelle Angelegenheit, vorhandenes Wissen und Parteien prüfen; sonst neue Ereignisse.",
    "bedingung": "Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.",
-   "leitplanke": "Nie gebuchte neue Wahrheit, keine Pflichtquest, keine erzwungene Wiederholung. Prototyp-Reichsnähe und Lebensdauer lokaler Threads nicht ungeprüft übernehmen.",
+   "leitplanke": "Nie gebuchte neue Wahrheit, keine Pflichtquest, keine erzwungene Wiederholung. Prototyp-Reichsnähe und Lebensdauer lokaler Threads nicht ungeprüft übernehmen. C6: gemeinsamer Hinweisplatz; anwesender NPC kann unabhängig von PULSE natürlich reagieren. Anlassbezogene Wiederholungssperre, kein zweiter Würfel.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "B",
@@ -2847,7 +2847,9 @@
     "ENT-20",
     "ENT-68",
     "WELT-19",
-    "WELT-20"
+    "WELT-20",
+    "NPC-16",
+    "ENT-92"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2883,10 +2885,18 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
     ]
    ],
    "quellen_d": "W10, AIR §4.5, FB203 §8",
-   "beobachtung": ""
+   "beobachtung": "Forschung C: NPC-Initiative-Hinweise teilen denselben einzigen Hinweisplatz je Zug."
   },
   {
    "id": "WELT-07",
@@ -3185,7 +3195,7 @@
    "besitzstand": "",
    "rest": "Optionale plausible Wiederkehr bekannter NPCs mit echter Ortsbindung und gemeinsamer Erinnerung; laufende Gespräche weich schützen, begründete Gefahr bleibt möglich.",
    "bedingung": "Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen.",
-   "leitplanke": "Keine feste Quote, kein Teleport, keine automatische Anwesenheit, kein neuer Gesprächszustand; Motivvarianten separat WELT-20.",
+   "leitplanke": "Keine feste Quote, kein Teleport, keine automatische Anwesenheit, kein neuer Gesprächszustand; Motivvarianten separat WELT-20. Belegte Absicht erhöht nur plausible Wiederkehrpräferenz, keine Anwesenheitsgarantie; Kontextsalienz ist keine Begegnungsquote.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "B",
@@ -3195,7 +3205,12 @@
     "WELT-20",
     "ENT-60",
     "ENT-61",
-    "ENT-68"
+    "ENT-68",
+    "NPC-14",
+    "NPC-16",
+    "ENT-90",
+    "ENT-91",
+    "ENT-92"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3244,10 +3259,26 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
     ]
    ],
    "quellen_d": "PUL §10.1/10.2, NPC-B1-Plan",
-   "beobachtung": "Plan A (Rückkehrschutz) bereits umgesetzt: world.js 293–316, 649, 4042; Präferenz und Gesprächsschutz noch nicht."
+   "beobachtung": "Plan A (Rückkehrschutz) bereits umgesetzt: world.js 293–316, 649, 4042; Präferenz und Gesprächsschutz noch nicht. Forschung C: gemeinsame Geschichte und Salienz liefern das Beziehungssignal; ausgesprochene Absichten die Ortsbindung."
   },
   {
    "id": "WELT-13",
@@ -3691,7 +3722,9 @@
     "WELT-04",
     "WELT-05",
     "WELT-06",
-    "QUEST-10"
+    "QUEST-10",
+    "ENT-92",
+    "NPC-16"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3704,10 +3737,18 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": ""
+   "beobachtung": "C: erst später optionaler Entwicklungsanlass für tatsächliche Wiederkehr; Alter allein erzeugt keine neue Tatsache."
   },
   {
    "id": "WELT-23",
@@ -3789,7 +3830,9 @@
    "forschung": "–",
    "codebelege": [],
    "siehe": [
-    "NPC-11"
+    "NPC-11",
+    "ENT-90",
+    "NPC-14"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3827,10 +3870,18 @@
     [
      "Beschlossener .277-Zuschnitt, Auftrag vorbereitet",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#pakete"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch."
   },
   {
    "id": "NPC-03",
@@ -3850,7 +3901,11 @@
    "spielerwunsch": "",
    "forschung": "C",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-89",
+    "NPC-13",
+    "NPC-15"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.W2",
@@ -3874,10 +3929,18 @@
     [
      "Bericht D §3 (NPC-03)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C3",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
     ]
    ],
    "quellen_d": "E3",
-   "beobachtung": "Belegprüfung der Anker modellabhängig (P3); Ankeränderung natürlich kaum belegt; Kompaktkopf B1 im Code vorhanden (.200), D12 siehe NPC-11, Beziehungswandel siehe NPC-04"
+   "beobachtung": "Belegprüfung der Anker modellabhängig (P3); Ankeränderung natürlich kaum belegt; Kompaktkopf B1 im Code vorhanden (.200), D12 siehe NPC-11, Beziehungswandel siehe NPC-04 Forschung C bestätigt D2/D3/D13; technischer Raumwechsel allein ist kein neuer Gewohnheitsbeleg. Neue Zielregeln ändern den umgesetzten E2/E3-Besitzstand noch nicht."
   },
   {
    "id": "NPC-04",
@@ -3885,14 +3948,14 @@
    "titel": "Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4)",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Roadmap",
-    "hinweis": "erst nach realen E2/E3-Daten"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C2-B/C4-B/C7-A/C10-B: Salienz und qualitative Beziehungen statt Punktesystem; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen",
-   "bedingung": "natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C",
-   "leitplanke": "kein Beziehungs- oder Punktesystem (ENT-09); keine Beziehungspunkte, keine zweite Dossierbank",
+   "rest": "Automatische Salienz, tatsächliche gemeinsame Geschichte und belegte qualitative Haltungsnotizen über NPC-13/14/15. Pin bleibt zurückgestellt (NPC-05).",
+   "bedingung": "C0/C1 auf abgenommenem Produktstand nach .277/User22; tatsächliche Erzählqualität noch zu prüfen.",
+   "leitplanke": "kein Beziehungs- oder Punktesystem (ENT-09); keine Beziehungspunkte, keine zweite Dossierbank Salienz verändert nur Informationsauswahl, nicht Weltanwesenheit oder Haltung. Kein automatisches Beziehungsscoring.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "C",
@@ -3900,7 +3963,14 @@
    "siehe": [
     "NPC-05",
     "NPC-12",
-    "ENT-09"
+    "ENT-09",
+    "NPC-13",
+    "NPC-15",
+    "ENT-88",
+    "ENT-90",
+    "ENT-93",
+    "ENT-96",
+    "NPC-14"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3939,10 +4009,34 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
     ]
    ],
    "quellen_d": "W2-Rest, E4 (NPC), „NPC-Favoriten“, Entwurf 27.10., NKA §5.9",
-   "beobachtung": "User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C."
+   "beobachtung": "User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C. Forschung C: Ursache User21 = Extraktionsdesign + Kampfhebel-Repräsentation + Auswahl, keine defekte Speicherung."
   },
   {
    "id": "NPC-05",
@@ -3950,13 +4044,13 @@
    "titel": "Spieler markiert wichtige NPCs (`#npc pin`)",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zur Entscheidung",
-    "durch": "Nutzer",
-    "hinweis": "NPC-Fachplan D7: außerhalb E2/E3"
+    "stand": "zurückgestellt",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C7-A: automatische Salienz zuerst; Pin nur bei belegtem Bedarf; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "",
-   "bedingung": "",
+   "rest": "Später optionaler #npc pin ausschließlich für Kontextpriorität, sichtbar/aufhebbar; keine zusätzlichen Erinnerungen, Beziehung oder Begegnungsquote.",
+   "bedingung": "Nach natürlicher Bewährung C0–C2 bei konkretem verbleibendem Abrufproblem erneut entscheiden.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "User01 (Befehl zum Merken wichtiger NPCs)",
@@ -3964,7 +4058,11 @@
    "codebelege": [
     "src/commands.js (#npc nur Infopanel)"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-93",
+    "NPC-13",
+    "NPC-14"
+   ],
    "klassifikation": "",
    "kennungen": [
     "S141.3b.npcbefehl",
@@ -3978,6 +4076,18 @@
     [
      "Bericht D §3 (NPC-05)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party"
+    ],
+    [
+     "Forschung C §7.6, C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c7"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7"
     ]
    ],
    "quellen_d": "`#NPC Name`, D7, U01 Z24",
@@ -3989,20 +4099,25 @@
    "titel": "NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5)",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zurückgestellt",
-    "durch": "Roadmap",
-    "hinweis": "nach E4 und PULSE-Evidenz"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C5-B/C6-B: konkrete Absichten und sparsame Initiative statt Abwesenheitssimulation; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "begrenzte Absichten mit kleinen Folgen während Abwesenheit",
-   "bedingung": "nach E4 und PULSE-Evidenz",
+   "rest": "Über NPC-16 umsetzen: ausgesprochene Absichten, Treffpunkte und ein optionaler geteilter Hinweisplatz; glaubwürdige Entwicklungen bei Wiederkehr nach WELT-22, nur tatsächliche neue Weltvorgänge buchen.",
+   "bedingung": "C Stufe 2 zusammen mit B2; keine automatische Offscreen-Simulation.",
    "leitplanke": "keine Tick-Agenten je NPC (ENT-08)",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "C/B",
    "codebelege": [],
    "siehe": [
-    "WELT-04"
+    "WELT-04",
+    "NPC-16",
+    "ENT-91",
+    "ENT-92",
+    "WELT-06",
+    "WELT-22"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4030,10 +4145,26 @@
     [
      "Bericht HIS §4 (IK-C02)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C §8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#8-eigeninitiative-und-lebendige-npcs"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
     ]
    ],
    "quellen_d": "W4, E5 (heute), E6 (NKA)",
-   "beobachtung": ""
+   "beobachtung": "Forschung C: `agenda` im Korpus 2-mal; Initiative über ausgesprochene Absichten und einen Hinweisplatz statt Simulation (NPC-16)."
   },
   {
    "id": "NPC-07",
@@ -4042,8 +4173,8 @@
    "status": "nicht umgesetzt",
    "entscheidung": {
     "stand": "zurückgestellt",
-    "durch": "Roadmap (33er W3 „optional“)",
-    "hinweis": ""
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C5-B: keine automatisch abgeleiteten Tagesroutinen; konkrete ausgesprochene Pläne separat NPC-16; kein Implementierungsauftrag"
    },
    "besitzstand": "",
    "rest": "wenige typische Orte/Zeiten für Stammpersonal",
@@ -4056,7 +4187,9 @@
    "forschung": "B/C",
    "codebelege": [],
    "siehe": [
-    "ENT-56"
+    "ENT-56",
+    "ENT-91",
+    "NPC-16"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4084,6 +4217,14 @@
     [
      "Bericht HIS §4 (IK-B06)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
     ]
    ],
    "quellen_d": "W3-Option, 141#57–70",
@@ -4095,20 +4236,21 @@
    "titel": "NPC-Gedächtnis einsehbar und gezielt korrigierbar",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer",
-    "hinweis": "Richtung bestätigt (Analyse .200 §9); Umfang offen"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C8-B: begrenzte gezielte Korrektur später; kein Implementierungsauftrag"
    },
    "besitzstand": "#npc-Infopanel, Personenkarten mit Spielerwissen (UI-I3 nur lesend)",
-   "rest": "protokollierte Korrektur (letzte Absprache, später ältere Einträge); Umfang der Geheimniseinsicht; Herkunft sichtbar, Korrektur der letzten unabhängigen Absprache",
-   "bedingung": "",
-   "leitplanke": "nur Spielerwissen (F9); keine frei editierbaren JSON-Pfade; Geheimnisse getrennt",
+   "rest": "Protokollierte Korrektur nachweislich falscher, dem Spieler sichtbarer gemeinsamer Erinnerung oder Absprache, Herkunft/Revision/Historie erhalten. Vor Umsetzung zwischen falscher Buchung, strittiger Deutung und tatsächlicher Verpflichtung unterscheiden. Kein Löschen echter Schuld, Zusage oder negativer Erfahrungen; keine Geheimniseinsicht oder Manipulation der Haltung.",
+   "bedingung": "Spätere gesonderte Fachplanung nach natürlicher Bewährung C0–C2; bis dahin Swipe/Edit.",
+   "leitplanke": "Nur Spielerwissen, kein freies Editieren von JSON oder NPC-Wissen, kein pauschales Ausblenden tatsächlich geschehener Spielgeschichte oder Annullieren gültiger Mechanik durch Einspruch.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "C/A",
    "codebelege": [],
    "siehe": [
-    "UI-I3"
+    "UI-I3",
+    "ENT-94"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4140,10 +4282,22 @@
     [
      "Bericht HIS §4 (IK-C07)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C §7.9, C8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c8"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c8"
     ]
    ],
    "quellen_d": ".200-Zielbild §6, A200 §5/§9",
-   "beobachtung": ""
+   "beobachtung": "Forschung C: protokollierter Einspruch für sichtbare gemeinsame Momente/Absprachen empfohlen (C8-B, Stufe 4), kein freies Bearbeiten."
   },
   {
    "id": "NPC-10",
@@ -4152,19 +4306,22 @@
    "status": "nicht umgesetzt",
    "entscheidung": {
     "stand": "zurückgestellt",
-    "durch": "Reviewer (Recherche 28.10.)",
-    "hinweis": "erst nach Messung"
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C4-B/C10-B: deterministische Geschichte zuerst; modellgestütztes Bogen-Gedächtnis nicht jetzt; kein Implementierungsauftrag"
    },
    "besitzstand": "",
    "rest": "Event mit Quell-IDs, verfällt mit Quelle",
-   "bedingung": "nach Messung der Abruflücken",
+   "bedingung": "Erneute Entscheidung nur bei belegter Lücke nach natürlicher Bewährung der deterministischen Auswahl.",
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "C/F",
    "codebelege": [],
    "siehe": [
-    "TECH-05"
+    "TECH-05",
+    "NPC-14",
+    "ENT-90",
+    "ENT-96"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4182,9 +4339,25 @@
     [
      "Bericht HIS §4 (IK-C03)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C §7.2/§7.4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#74-gemeinsame-geschichte-als-deterministische-kartenzeile-prototyp-exp-03"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung C: deterministische gemeinsame Geschichte (NPC-14) zuerst; extern (LoCoMo) schneiden Sitzungszusammenfassungen schwächer ab als Einzelaussagen."
   },
   {
    "id": "NPC-11",
@@ -4204,7 +4377,14 @@
    "spielerwunsch": "",
    "forschung": "C",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "NPC-13",
+    "ENT-89",
+    "ENT-90",
+    "ENT-91",
+    "ENT-96",
+    "NPC-14"
+   ],
    "klassifikation": "",
    "kennungen": [
     "R268.U19",
@@ -4230,9 +4410,33 @@
     [
      "Bericht HIS §4 (IK-C06)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C §3.2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#32-schwächen-verifiziert-nach-ursache"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C3",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund."
   },
   {
    "id": "NPC-12",
@@ -4240,19 +4444,26 @@
    "titel": "Reichweite von Flirt und Romantik; bewusstes Verblassen unwichtiger Momente",
    "status": "nicht umgesetzt",
    "entscheidung": {
-    "stand": "zur Entscheidung",
-    "durch": "Nutzer",
-    "hinweis": "NPC-Kontinuitätsanalyse §7 Nr. 4–5"
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C9-B/C10-B: qualitative Zuneigung, Verblassen als Auswahl; kein Implementierungsauftrag"
    },
    "besitzstand": "",
-   "rest": "",
-   "bedingung": "",
-   "leitplanke": "keine automatische Zuneigung aus Flirt (ENT-09)",
+   "rest": "Qualitative Facetten nach NPC-15; Routinen deterministisch verdichten, persönliche und außergewöhnliche Momente einzeln erhalten (NPC-13/14).",
+   "bedingung": "C Stufen 0/1; keine Romanzenmechanik oder automatische Abkühlung.",
+   "leitplanke": "keine automatische Zuneigung aus Flirt (ENT-09) Kein automatischer Gefühlsgewinn, keine Zeitdrift oder Löschung von Erinnerungen, keine Zuneigungswährung. NPC- und Spielerautonomie, Geheimnisgrenzen und Kampfwirkungstrennung.",
    "einwaende": [],
    "spielerwunsch": "",
    "forschung": "C",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "NPC-15",
+    "ENT-88",
+    "ENT-95",
+    "ENT-96",
+    "NPC-13",
+    "NPC-14"
+   ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [
@@ -4266,9 +4477,362 @@
     [
      "Bericht HIS §4 (IK-C04)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C §7.5/§7.11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c9"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C9",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c9"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
     ]
    ],
    "beobachtung": ""
+  },
+  {
+   "id": "NPC-13",
+   "domaene": "NPC",
+   "titel": "Kartenhygiene: persönliche Momente, Begleiterzeilen, Rollen- und Treffpunktschutz",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C1-B/C3-A/C7-A/C10-B; C5-Treffpunktschutz; kein Implementierungsauftrag"
+   },
+   "besitzstand": "",
+   "rest": "Leere soziale Haltung weglassen; Identität, Awareness und mechanische Feindseligkeit eindeutig erhalten. Letzter relevanter persönlicher Moment vor technischem Routinekampfbericht, bedeutende Kampfmomente nicht verlieren; Monster-Todeszeilen nur bei tatsächlichem Bezug. Jede anwesende Begleitperson mit kompakter Karte oder Kurzzeile; Salienz statt Alphabet bei Gleichstand. Rollen-/Berufsschutz ohne starre Wortliste; nichtdestruktive Thread-Updates für weiterhin gültige Ort-/Zeit-/Bedingungsangaben.",
+   "beobachtung": "User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“).",
+   "bedingung": "C Stufe 0 nach .277-Abnahme und User22; gemeinsamer späterer Fachplan mit NPC-14. Keine feste Buildnummer oder Zahl zusätzlicher Usertests beschlossen.",
+   "leitplanke": "D2/D3/D13, Wissensgrenzen, tatsächliche Namensetiketten und sichtbarer Spielerbesitzstand wahren. Keine neuen Modellaufrufe, keine zweite Datenbank, keine pauschale Budgeterhöhung; +79/+94 Tokens im Prototyp sind Schätzung, tatsächliche Gesamtpromptkosten und verdrängte Felder messen. Mechanisch notwendige Abschnitte nicht verdrängen.",
+   "einwaende": [],
+   "spielerwunsch": "User01, User18, User21 (Kontinuität, Begleiter)",
+   "forschung": "C",
+   "codebelege": [
+    "src/context.js L196–262 npcCard, L810/L822 focusNpcIds, L1111–1124 interlocutorScores",
+    "src/engine.js L1001–1016 fightMemory (Wichtigkeit 7)",
+    "src/knowledge.js L48 FUNCTIONAL occupation"
+   ],
+   "siehe": [
+    "NPC-04",
+    "NPC-11",
+    "NPC-14",
+    "PARTY-06",
+    "ENT-87",
+    "ENT-89",
+    "ENT-91",
+    "ENT-93",
+    "ENT-96",
+    "NPC-03",
+    "NPC-16"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung C §2.3 (Experiment 01)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#23-was-den-narrator-erreicht-cd"
+    ],
+    [
+     "Forschung C §15 Fachplan Stufe 0",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#151-stufe-0--kartenhygiene-und-gemeinsame-geschichte"
+    ],
+    [
+     "Experiment 06 Thread-Texte",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp06_threadtext.json"
+    ],
+    [
+     "GPT .266 R9–R16",
+     "testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C1",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C3",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
+    ],
+    [
+     "GPT-Präzisierungen und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ]
+   ]
+  },
+  {
+   "id": "NPC-14",
+   "domaene": "NPC",
+   "titel": "Gemeinsame Geschichte als deterministische Kartenzeile",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag"
+   },
+   "besitzstand": "",
+   "rest": "Kompakte perspektivgebundene Geschichte aus bestehenden Events, Erinnerungen, Fakten und tatsächlichen Absprachen/Teilnahmen; auch in #npc und Personenkarten nur dem Spieler bekannte Erlebnisse. Persönlicher Moment und bedeutsame Wendepunkte, Routinekämpfe/Reisen zusammenfassen. Clerk: bezeugte Abgaben; R2-07 in .277 bleibt separater Minimalfix.",
+   "beobachtung": "Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags.",
+   "bedingung": "C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.",
+   "leitplanke": "Teilnahme/Kampfseite explizit prüfen, Gegner nicht zu Mitstreitern machen, Boss/Überleben/Verletzung mechanisch belegen statt Namensregex; Zahlungen nur nach tatsächlicher Wahrnehmung, keine geheimen oder fremden Informationen. Identität/Namenswissen/seen und Revision schützen. Keine Gefühlsbehauptung, neue Bank oder Modellzusammenfassung.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "C",
+   "codebelege": [],
+   "siehe": [
+    "NPC-10",
+    "NPC-13",
+    "UI-I3",
+    "WELT-12",
+    "ENT-90",
+    "ENT-93",
+    "ENT-96",
+    "ENT-98",
+    "NPC-02",
+    "PARTY-01"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung C §7.4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#74-gemeinsame-geschichte-als-deterministische-kartenzeile-prototyp-exp-03"
+    ],
+    [
+     "Entscheidung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c4"
+    ],
+    [
+     "Experiment 03",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/skripte/exp03_gemeinsame_geschichte.mjs"
+    ],
+    [
+     "User21-Fortsetzung, GPT R2-07",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C12",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12"
+    ],
+    [
+     "GPT-Präzisierungen und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ]
+   ]
+  },
+  {
+   "id": "NPC-15",
+   "domaene": "NPC",
+   "titel": "Haltung als belegte qualitative Sicht, entkoppelt von der Kampfzahl",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C2-B/C9-B/C10-B: qualitative Haltung ohne Kampfwirkung; kein Implementierungsauftrag"
+   },
+   "besitzstand": "",
+   "rest": "Haltungsnotizen mit Facette aus geschlossener Liste (trust/distrust, respect/contempt, gratitude/resentment, warmth/coolness, attraction, rivalry, fear, obligation) und Ursache, nur aus gezeigten Worten/Verhalten der Figur, als gekennzeichnete Erinnerung; Karte zeigt jüngste ein bis zwei unterschiedliche Facetten; Ambivalenz erlaubt; Wendepunkte statt Persönlichkeitswechsel; Extractorhinweis analog E3-V-1 Die vorhandene numerische attitude-Meldung auf tatsächlich mechanisch feindseligkeits-/bündnisrelevante Vorgänge begrenzen; nicht nur neuen Notiztyp hinzufügen. Unterschiedliche Facetten nebeneinander, spätere Versöhnung/Veränderung nur belegt. Keine automatisch erzeugte Zuneigung oder erfundener Wendepunkt.",
+   "beobachtung": "Korpus: persönliche Läufe 1 Haltungsbuchung in 447 Extraktionen, OpenRouter 8 eindeutige in 729 (gleiches Modell); User21: Erzählung zeigte Anerkennung, Extractor meldete nichts; 10/82 soziale Erinnerungen enthalten Haltungssprache.",
+   "bedingung": "C Stufe 1 nach NPC-13/NPC-14; natürliche Bewährung und spätere Abnahme. Kein zusätzlicher Provideraufruf.",
+   "leitplanke": "Keine Beziehungszahlen/Balken, kein automatisches Vertrauen aus Geschenk, Kampf, Höflichkeit oder Spielerzuschreibung. Nur tatsächliche eigene wahrgenommene Reaktion mit Ursache und Dauerrelevanz; höchstens eine Notiz je Figur/Antwort, Revision mit Quelle. Qualitative Notiz nie im Spieler-HUD und nie Einfluss auf sideOf/opensViolence/Envelope. Normale Gewalt- und Einwilligungsschutzfälle erhalten. Keine Kampfwirkung gewöhnlicher Sympathie oder Kränkung.",
+   "einwaende": [],
+   "spielerwunsch": "User01 (Beziehungen ausbauen)",
+   "forschung": "C",
+   "codebelege": [
+    "src/delta.js L638–652 attitude",
+    "src/v4/scene_handles.js L193–198 sideOf",
+    "src/policy.js L12–19 opensViolence",
+    "content/deltas.json L409 attitude"
+   ],
+   "siehe": [
+    "NPC-04",
+    "NPC-12",
+    "ENT-09",
+    "NPC-13",
+    "ENT-87",
+    "ENT-88",
+    "ENT-89",
+    "ENT-95",
+    "ENT-96",
+    "NPC-14"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung C §7.2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#72-repräsentation-von-haltung--alternativen"
+    ],
+    [
+     "Forschung C §4.3 User21",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#43-user21-warum-vier-begleiter-nach-einem-gemeinsamen-dungeon-ohne-haltung-blieben"
+    ],
+    [
+     "Entscheidung C2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c2"
+    ],
+    [
+     "Experiment 02",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp02_zusammenfassung.json"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C1",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C3",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C9",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c9"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
+    ],
+    [
+     "GPT-Präzisierungen und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ]
+   ]
+  },
+  {
+   "id": "NPC-16",
+   "domaene": "NPC",
+   "titel": "Ausgesprochene Absichten, Treffpunkte und ein optionaler Initiative-Hinweis",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C5-B/C6-B: ausgesprochene Pläne und ein geteilter optionaler Hinweisplatz; kein Implementierungsauftrag"
+   },
+   "besitzstand": "",
+   "rest": "Eigene konkret ausgesprochene Absicht mit belegtem Ort, gegebenenfalls Zeitfenster und Quelle; Gewohnheit und unverbindliche Möglichkeit separat behandeln, kein Terminversprechen erfinden. Absichtsänderung/Widerruf möglich, Ablauf nur Historie. Optional ein Initiative-Anlass aus Absprache, belegtem Wiedersehen, Dankbarkeit, Absicht oder tatsächlich eingetretener Lage; gemeinsamer Hinweisplatz mit WELT-06. Sperre an stabile Anlass-ID und tatsächliche soziale Begegnung statt scene.since oder Raumwechsel binden.",
+   "beobachtung": "Korpus: `agenda` 2-mal gebucht; 17 von 81 NPCs persönlicher Läufe mehrfach anwesend; Prototyp Experiment 05: 0–3 Hinweise je persönlicher Kampagne, 8/37 Züge im sozialen Langlauf; User18: Treffabsicht ging verloren.",
+   "bedingung": "C Stufe 2 mit B2 (U4/U5/U12) und nach sinnvoller C0/C1-Grundlage; abgeleitete Weiterentwicklung erst mit WELT-22.",
+   "leitplanke": "Keine automatische Anwesenheit, Teleport, Quote, Tick, Tagesplan oder neuer PULSE-Wurf. Kein Pflichtgespräch oder Spielerauftrag. Narrator frei, Hinweis zu ignorieren; anwesende NPCs dürfen unabhängig von PULSE natürlich reden/handeln. Keine Wortlisten als alleiniger Nachweis für Warnung oder Dankbarkeit; tatsächliche Wahrnehmung, Quelle, Zeit und Ort beachten.",
+   "einwaende": [],
+   "spielerwunsch": "User02, User16, User18 (NPC greift Angelegenheit selbst auf)",
+   "forschung": "C/B",
+   "codebelege": [],
+   "siehe": [
+    "NPC-06",
+    "WELT-06",
+    "WELT-12",
+    "WELT-22",
+    "ENT-60",
+    "ENT-68",
+    "ENT-91",
+    "ENT-92",
+    "NPC-13"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung C §8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#8-eigeninitiative-und-lebendige-npcs"
+    ],
+    [
+     "Entscheidung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c5"
+    ],
+    [
+     "Entscheidung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c6"
+    ],
+    [
+     "Experiment 05",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/skripte/exp05_initiative_anlaesse.mjs"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
+    ],
+    [
+     "GPT-Präzisierungen und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ]
+   ]
   },
   {
    "id": "PARTY-01",
@@ -4461,7 +5025,10 @@
    "forschung": "C",
    "codebelege": [],
    "siehe": [
-    "PROG-10"
+    "PROG-10",
+    "PARTY-06",
+    "ENT-97",
+    "ENT-98"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4484,10 +5051,97 @@
     [
      "Bericht D §3 (PARTY-05)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party"
+    ],
+    [
+     "Forschung C §9",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C12",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12"
     ]
    ],
    "quellen_d": "PSF §4/§10/§12, Party-Fachplan Z. 138/148",
-   "beobachtung": ""
+   "beobachtung": "Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E."
+  },
+  {
+   "id": "PARTY-06",
+   "domaene": "PARTY",
+   "titel": "Soziale Begleiterschicht: eigene Anliegen, Beziehungskontext bei Einladung, Wiedersehen",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung C, 30.11.2026)",
+    "hinweis": "C11-B/C12-B: eigene Anliegen und Kontext bei Einladung; kein Implementierungsauftrag"
+   },
+   "besitzstand": "",
+   "rest": "Ausgesprochenes eigenes Anliegen als agenda, frei erzählt, veränderbar und beendbar, kein Auftrag/Turn-in. Bestehende individuelle Einladungsentscheidung mit eigener relevanter Geschichte, qualitativen Notizen, Ankern und Anliegen; keine Gruppenmeinung als zusätzlicher Aufruf. Tatsächlich veränderte relevante Situation/Beziehung kann erneute Einladung ermöglichen, Schutz vor identischer Wiederholung/Spam/Re-Roll bleibt. Wiederaufnahme und qualitative Wendepunkte, freiwillige Kooperation und Widerspruch; quantitative Entwicklung mit E.",
+   "beobachtung": "Einladungsaufruf erhält heute Merkmale, Beruf, Kampftemperament, Ort, Bedingungen und Aufträge, keine Beziehungsgeschichte; Party-Abschnitt entfiel in User21 in jedem Dungeonzug.",
+   "bedingung": "Nach NPC-15; Zahlen und Ausrüstung mit Forschung E.",
+   "leitplanke": "Individuelle Zustimmung, Besitz, Vergütung, XP und Autonomie unverändert (Kanon, ENT-32, ENT-70); kein Haltungsgrenzwert erzeugt allein einen Austritt; keine Begleiter-Privatquests (ENT-77). Keine ungefragte Ausgabe von Alarics Geld, keine automatische Ausrüstungs-/Skilländerung oder Zustimmung/Ablehnung aus Haltungsnotiz; geheime Informationen Dritter nicht in Entscheidungsprompt.",
+   "einwaende": [],
+   "spielerwunsch": "User21 („wenn es um Schüler oder Gefährten geht“)",
+   "forschung": "C/E",
+   "codebelege": [
+    "src/v4/party_actions.js L163–164 Einladungsentscheidung"
+   ],
+   "siehe": [
+    "PARTY-05",
+    "PROG-10",
+    "QUEST-12",
+    "ENT-77",
+    "NPC-15",
+    "ENT-97",
+    "ENT-98",
+    "NPC-14",
+    "NPC-16",
+    "PARTY-01"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung C §9",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur"
+    ],
+    [
+     "Entscheidung C11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c11"
+    ],
+    [
+     "Entscheidung C12",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C12",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12"
+    ],
+    [
+     "GPT-Präzisierungen und Abnahmegrenzen",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ]
+   ]
   },
   {
    "id": "KAMPF-01",
@@ -5945,7 +6599,9 @@
    "forschung": "C/E",
    "codebelege": [],
    "siehe": [
-    "PARTY-05"
+    "PARTY-05",
+    "PARTY-06",
+    "ENT-97"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5967,9 +6623,21 @@
     [
      "Bericht HIS §4 (IK-C05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11"
+    ],
+    [
+     "Forschung C Registerpflegevorschlag (Reviewer)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E."
   },
   {
    "id": "QUEST-01",
@@ -8401,7 +9069,10 @@
    "forschung": "A",
    "codebelege": [],
    "siehe": [
-    "NPC-08"
+    "NPC-08",
+    "NPC-14",
+    "ENT-90",
+    "ENT-94"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8419,11 +9090,23 @@
     [
      "Bericht D §3 (NPC-09)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party"
+    ],
+    [
+     "Forschung C (Abschlussbericht .276)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c8"
     ]
    ],
    "nutzen": "Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten.",
    "quellen_d": "U18_04 Z11",
-   "beobachtung": ""
+   "beobachtung": "C4 gemeinsame bekannte Geschichte auch in #npc/Personenkarte; kein Vollregister privater NPC-Gedanken. Verzeichnis darüber hinaus weiterhin Ideenvorrat."
   },
   {
    "id": "UI-I4",
@@ -12032,6 +12715,345 @@
     [
      "Forschung D (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-87",
+   "titel": "Fehlende soziale Haltung nicht ausdrücklich anzeigen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C1-B: Fehlende Haltungsnotiz ist keine festgestellte Neutralität oder Gleichgültigkeit. Leere soziale Haltung in NPC-Karten weglassen; Narrator spielt aus aktuellem Geschehen, belegter Geschichte, Ankern und Persönlichkeit. Tatsächlich bestehende mechanische Feindseligkeit, Bündnis, Awareness, bekannte Identität/Namensetikett und Wissensgrenzen weiter eindeutig liefern; nichts davon kaschieren. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-13",
+    "NPC-15"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C1",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1"
+    ],
+    [
+     "Forschung C §14 – C1 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c1"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-88",
+   "titel": "Qualitative Haltungsnotizen getrennt von Kampfseite und Gewaltberechtigung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C2-B: Kurze datierte qualitative Notiz aus eigenem tatsächlich gezeigtem Verhalten oder Worten der wahrnehmenden Figur, mit konkreter Ursache und Dauerrelevanz. Geschlossene Facettenliste als technische Einordnung (trust/distrust, respect/contempt, gratitude/resentment, warmth/coolness, attraction, rivalry, fear, obligation); freie Formulierung, keine Zahlen, Balken oder Zuneigungswährung. Mehrere widersprüchliche Facetten zugleich möglich; höchstens eine Notiz je Figur und Antwort, die jüngsten passenden unterschiedlichen Facetten priorisieren. Kein automatischer Vertrauensgewinn pro Kampf, Geschenk, Höflichkeit, Nähe oder Spielerbehauptung. Vorhandener Gedächtnis-/Eventpfad, Revision entfernt die Note mit Quelle. Notizen verändern nie mechanische Haltung. Auch bisherigen attitude-Extractor-/Buchungspfad auf nachweislich gewalt- oder bündnisrelevante Vorgänge begrenzen; Sympathie, Kränkung oder Groll allein begründen weder Seite noch Gewalt. Keine bloße neue Promptzeile, kein Umschalten der bestehenden Kampfseite durch Notiz; bestehende mechanisch gültige Fälle schützen. Die Architekturkopplung ist belegt, ihr Anteil an der bisherigen Extraktionshäufigkeit nicht isoliert bewiesen. H-A (häufigere Buchung der alten Zahl) und H-C (mehrdimensionale Zahlen) werden nicht übernommen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-04",
+    "NPC-15",
+    "ENT-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C2",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2"
+    ],
+    [
+     "Forschung C §14 – C2 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c2"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-89",
+   "titel": "Persönlichkeit organisch aus tatsächlichem Spiel entwickeln",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C3-A: D2/D3/D13 für dauerhafte Anker beibehalten; tatsächlich gezeigte Eigenschaften der Erstbegegnung als Beschreibung oder belegten persönlichen Moment bewahren, nicht als neue feste Charakterwerte. Dauerhafte Anker benötigen tragfähigen späteren Gewohnheitsbeleg; technischer Raumwechsel allein ist keine neue soziale Begegnung. Keine automatisch gewürfelte Persönlichkeit, kein vorläufiges Pflichtprofil, keine Interessen aus bloßer Wortwiederholung. Wendepunkte und spätere nachvollziehbare Veränderungen zulassen, ohne einzelne Stimmung als dauerhafte Eigenschaft festzuschreiben. Beruf/Rolle nicht durch situative Beschreibung überschreiben; tatsächlich gezeigte Berufswechsel bleiben möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-03",
+    "NPC-13",
+    "NPC-15"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C3",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3"
+    ],
+    [
+     "Forschung C §14 – C3 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c3"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-90",
+   "titel": "Gemeinsame Geschichte aus gebuchten Erlebnissen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C4-B: Deterministische, kompakte, perspektivgebundene Geschichte aus bestehenden Events und Fakten; für anwesende und glaubwürdig wiedergetroffene Personen mit relevanter gemeinsamer Geschichte, auch in #npc/Personenkarte nur als Alarics tatsächlich bekanntes Miterlebtes. Eigene Begleiterzeile je anwesendem lebendem Begleiter ohne Kompaktkarte; relevante persönliche Momente, Absprachen, tatsächliche gemeinsame Unternehmungen, bezeugte Questabgaben, gegebenenfalls Folgen und Wendepunkte. Echte Kampfseiten/Teilnahme statt bloßer who-Liste aus fightMemory; Gegner nicht als Mitstreiter einordnen, Überleben/Boss/Verletzung aus belegtem mechanischem Zustand und Ereignissen statt Namensregex, Anteil/Zahlung nur nach individuellem Wissen und wahrgenommenem Vorgang, keine geheimen Fakten oder fremde Erinnerungen. Eigentliches Namenswissen und seen/witnessed-Schutz aus .277 wahren. Keine zweite Zustandsbank, kein zusätzlicher Modellaufruf. R2-07 minimal in .277 bleibt separat; später auf abgenommenem Fix aufbauen, nicht konkurrierend doppeln. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-13",
+    "NPC-14",
+    "NPC-10",
+    "UI-I3",
+    "NPC-02",
+    "PARTY-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C4",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Forschung C §14 – C4 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c4"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-91",
+   "titel": "Belegte ausgesprochene NPC-Absichten und Treffpunkte speichern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C5-B: Konkrete eigene Aussage der Figur über Plan/Ort und gegebenenfalls Zeitfenster mit Quelle, bekannter Identität und nachvollziehbarem Zeitpunkt festhalten; konkrete Verabredung, gewöhnliche Gewohnheit und unverbindliche Möglichkeit unterscheiden. Gewohnheit ist kein garantierter Termin, vage Möglichkeit kein bindender Plan. Thread-Updates erhalten bisherige weiterhin gültige Orte, Zeiten und Bedingungen; tatsächlicher Widerruf, Änderung oder Erfüllung bleibt möglich. Abgelaufene Absicht nur Historie, keine neue Weltfolge aus Zeitablauf. Nur plausible Wiederkehrpräferenz gemäß U4 und eigener Ortsbindung; keine gesetzte Anwesenheit, kein Teleport, keine automatische Bewegung, keine Tagesplan-/NPC-Uhren-Simulation. Ausgesprochene Absicht nicht als Privatquest oder bindenden Auftrag an Alaric behandeln. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-13",
+    "NPC-16",
+    "NPC-07",
+    "WELT-12",
+    "ENT-60",
+    "ENT-66"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C5",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5"
+    ],
+    [
+     "Forschung C §14 – C5 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c5"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-92",
+   "titel": "Ein optionaler Initiative-Anlass aus vorhandenen Weltbelegen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C6-B: Maximal ein passender Hinweis je geeignetem Zug aus belegten Absprachen, konkreter Absicht, persönlichem Moment, Dankbarkeit, eingetroffenem belegtem Anlass oder Wiedersehen; gemeinsamer Hinweisplatz mit WELT-06/U12. Wirkliche soziale Begegnung und stabile Anlassidentität als Wiederholungssperre, nicht nur scene.since oder Raumwechsel. Neue relevante Entwicklung darf neuen Anlass bilden; ignorierter Hinweis ist keine Zusage oder Handlung. Keine Wortlisten als alleinige Wahrheit über Dankbarkeit/Warnung; tatsächliche Quelle, Ort, Zeit, Wahrnehmung und aktuelle Relevanz prüfen. Narrator frei, Hinweis nicht zu nutzen. Anwesende NPCs dürfen auch ohne PULSE-Fenster aus eigenen Motiven reden und handeln; kein zweites Ereignisfenster, kein neuer Würfel oder Modellaufruf, keine automatische Wiederkehr, kein Pflichtgespräch, kein Questzwang. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-06",
+    "NPC-16",
+    "WELT-06",
+    "WELT-12",
+    "WELT-22",
+    "ENT-68"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C6",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c6"
+    ],
+    [
+     "Forschung C §14 – C6 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c6"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-93",
+   "titel": "Automatische Salienz zuerst, NPC-Pin später bei Bedarf",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C7-A: Wichtigkeit für Kontextauswahl aus tatsächlicher Beziehungsgeschichte, gemeinsamen bedeutsamen Erlebnissen, offenen Absprachen, belegten Ankern/Notizen und Wiederkehr ableiten; bei Gleichstand sinnvolle persönliche Relevanz statt Alphabet. Kein neuer sozialer Punktestand, keine automatischen Freundschaften oder Anwesenheit/Begegnungsquote. Direkt angesprochene Person und mechanisch notwendiger Kontext bleiben vorrangig. #npc pin erst nach natürlichem Bedarfsbeleg erneut entscheiden; falls später freigegeben, nur Kontextpriorität, sichtbar und aufhebbar, kein Mehrspeicher oder Beziehungseffekt. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-04",
+    "NPC-05",
+    "NPC-13",
+    "NPC-14"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C7",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7"
+    ],
+    [
+     "Forschung C §14 – C7 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c7"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-94",
+   "titel": "Gezielte protokollierte Korrektur belegbar falscher Erinnerungen später",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C8-B: Bis dahin Swipe/Edit. Später nur für tatsächlich sichtbare und nachweislich falsch gespeicherte gemeinsame Erinnerung oder Absprache einen nachvollziehbaren Einspruch/Korrekturpfad mit Herkunft und Historie planen. Echte unangenehme Erfahrungen, Schuld, gültige Abrede und gegnerische oder negative Sicht einer Figur dürfen nicht nach Belieben ausgeblendet, umgeschrieben oder mechanisch annulliert werden. Kein freies NPC-Wissen-Editieren, keine Einsicht in geheime Gedanken, keine Korrektur der Haltungsnotizen durch den Spieler. Vor Umsetzung Abgrenzung falscher Buchung vs. inhaltlicher Uneinigkeit und Auswirkungen auf bestehende Abreden festlegen; kein pauschales Ignorieren aller bestrittenen Fakten. Keine rückwirkende Änderung mechanischer Verpflichtungen durch bloßen Anzeige-/Gedächtniseinspruch. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-08",
+    "UI-I3"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C8",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c8"
+    ],
+    [
+     "Forschung C §14 – C8 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c8"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-95",
+   "titel": "Zuneigung und Romantik als qualitative Facetten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C9-B: Freundschaft, Wärme, Respekt, Zuneigung und Anziehung aus tatsächlich gezeigter eigener Reaktion der Figur entwickeln; freie Ablehnung, Nicht-Erwiderung, Abkühlung und Ambivalenz bleiben. Alarics Gefühle und Entscheidungen ausschließlich beim Spieler. Kein automatischer Beziehungsgewinn aus Flirt, Geschenk, Hilfe oder gemeinsamer Zeit; keine Romanzenpfade, Stufen, Währungen oder Pflichtszenen. Verborgene Notizen nur für den entsprechenden NPC-/Narratorkontext; das Spielerpanel zeigt nur tatsächlich wahrnehmbare/belegte Erlebnisse. Keine mechanische Kampfwirkung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-12",
+    "NPC-15",
+    "ENT-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C9",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c9"
+    ],
+    [
+     "Forschung C §14 – C9 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c9"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-96",
+   "titel": "Routineereignisse verdichten, besondere persönliche Momente erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C10-B: Deterministisch gebuchte Routinen, wiederholte gewöhnliche Kämpfe, Reisezeit und Auftragsabgaben in kompakter Geschichte zusammenfassen; relevante persönliche Momente und Wendepunkte wie Rettung, außergewöhnlicher gemeinsamer Erfolg, schwerer Konflikt, gebrochene Zusage oder Geständnis einzeln erhalten. Besonders bedeutsame Kampfmomente nicht pauschal wegfiltern; zielbezogener Abruf kann technische Kampfdetails zurückholen. Verblassen heißt ausschließlich Auswahl und Darstellung, niemals Loglöschung, automatische Abschwächung von Beziehungen oder Tilgung realer Folgen. Keine neue Modellzusammenfassung. Spielrelevantes Wissen, tatsächliche Zeit und Perspektive bewahren. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-12",
+    "NPC-13",
+    "NPC-14",
+    "NPC-15",
+    "NPC-10"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C10",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
+    ],
+    [
+     "Forschung C §14 – C10 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c10"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-97",
+   "titel": "Eigene freiwillige Anliegen von Begleitern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C11-B: Tatsächlich etablierte, freiwillige Anliegen einer Figur (agenda; Ausbildung, Ausrüstung, Erkundung oder persönliche Sache) können erzählt, verändert, aufgegeben oder beendet werden. Hilfe durch Alaric ist optional, kein automatisch angelegter Spielerauftrag, Privatquest, Turn-in oder garantierte Belohnung. Keine ungefragte Ausgabe seines Geldes oder eigenmächtige mechanische Veränderung von Besitz und Skills. Meinungsverschiedenheit und eigenständige Motivation durch Figur; tatsächliche individuelle Einwilligung, Party-/Kampfregeln und eigene Mittel wahren. Quantitative Entwicklung mit Forschung E abstimmen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-06",
+    "PARTY-05",
+    "PROG-10",
+    "QUEST-12",
+    "ENT-77"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C11",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11"
+    ],
+    [
+     "Forschung C §14 – C11 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c11"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-98",
+   "titel": "Gemeinsame Geschichte bei Partyeinladungen berücksichtigen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung C, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "C12-B: Bestehenden individuellen Einladungsaufruf um relevante gemeinsame Geschichte, belegte qualitative Notizen, Anker und eigene Anliegen der betreffenden Figur ergänzen, nicht um geheimes Wissen Dritter oder Gruppenabstimmung. Frühere gute oder schlechte Erfahrung kann Entscheidung beeinflussen, niemals automatische Zustimmung/Ablehnung oder Austritt erzwingen. Tatsächlich veränderte relevante Situation oder Beziehung darf erneute Einladung plausibel machen, ohne Schutz gegen identische Wiederholungen, Spam oder bloßes Re-Rollen einer Ablehnung zu verlieren. Keine weiteren Modellaufrufe; Einladungsbedingungen, Gegenangebot, NPC-Autonomie, XP, Besitz und Anteile unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung C)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-06",
+    "NPC-14",
+    "NPC-15",
+    "NPC-16",
+    "PARTY-01",
+    "ENT-70"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Nutzerentscheidung und GPT-Präzisierung C12",
+     "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12"
+    ],
+    [
+     "Forschung C §14 – C12 (ursprüngliche Optionen)",
+     "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12"
     ]
    ]
   }

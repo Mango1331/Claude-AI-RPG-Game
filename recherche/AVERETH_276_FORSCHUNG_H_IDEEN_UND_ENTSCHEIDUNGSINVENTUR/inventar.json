@@ -1,0 +1,5043 @@
+{
+ "meta": {
+  "stand": "2026-11-30",
+  "forschung": "H",
+  "produkt": "d2a4ba580d5c4f5113994746bf5f48b801e61443",
+  "main": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+  "hinweis": "Register der Forschung H. Status beschreibt den belegten Stand am Produkt .276; Dokumentstatus aus Fachquellen ist als solcher gekennzeichnet. Keine Freigabe."
+ },
+ "status_vokabular": {
+  "umgesetzt": "Kern im Produkt .276 belegt (Code oder Kanon mit Abnahme).",
+  "teilweise": "Teil umgesetzt; der offene Rest ist benannt.",
+  "offen": "Weder umgesetzt noch an ein Gate gebunden; legitimer Kandidat.",
+  "zurückgestellt": "Ausdrücklich an Bedingung oder Entscheidung gebunden.",
+  "verworfen": "Ausdrücklich abgelehnt (nur im Entscheidungsgedächtnis).",
+  "ersetzt": "Durch anderen Ansatz abgelöst (nur im Entscheidungsgedächtnis).",
+  "ungeklärt": "Status aus Quellen und Code nicht sicher bestimmbar; nicht geraten."
+ },
+ "entscheidungsarten": [
+  "verworfen",
+  "ersetzt",
+  "ausgeschlossen",
+  "archiviert"
+ ],
+ "quellen": {
+  "S141": {
+   "titel": "141-Punkte-Index, 20 Kandidaten K01–K20, Reviews §2–§6 (Ideenkatalog 27.10.)",
+   "commit": "0ebf4496f185a69ebac235a337ab9dd2e2b470c7",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S1021": {
+   "titel": "Erste Archivierung des 141er-Katalogs (21.10.)",
+   "commit": "5522d0538de50b9ac1f529ed22834faaa338858b",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S1022": {
+   "titel": "Patch-9-Klärung #71 (22.10.)",
+   "commit": "91d2f47f8a74e5cc3065445c81f78b5f272a4745",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S3010": {
+   "titel": "Ideenkatalog 30.10. mit §7/7a–7e (Recherche, Lebenszyklus, AoE, Jagden)",
+   "commit": "7994fa42b115f21b705c0b770e2b4e31fde67f77",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S33": {
+   "titel": "33 Roadmap-Kandidaten W/Q/K/T mit Sol-Gegenreview (04.11.)",
+   "commit": "834fcd33de0f5043becf981bb16d675a6cdf0f73",
+   "pfad": "07_ROADMAP_NACH_10B_ENTWURF.md"
+  },
+  "S0511I": {
+   "titel": "Ausführlicher Ideenkatalog 05.11.",
+   "commit": "55d20eaf65f521a25ea3e85cfa3390e215270683",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S0511R": {
+   "titel": "Roadmap 05.11. (NPC E0–E5, Stealth S1/S2)",
+   "commit": "55d20eaf65f521a25ea3e85cfa3390e215270683",
+   "pfad": "07_ROADMAP_NACH_10B_ENTWURF.md"
+  },
+  "SZ08": {
+   "titel": "Spielfluss-Zielbild .200 (17.11.)",
+   "commit": "292a4372654f027fb579bf8e338ff9d25d981da7",
+   "pfad": "08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md"
+  },
+  "S1911": {
+   "titel": "Ideenspeicher 19.11. (.200-Ideen, ohne Umsetzungsauswahl)",
+   "commit": "292a4372654f027fb579bf8e338ff9d25d981da7",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S2111": {
+   "titel": "Roadmap 21.11. (Etappen .204, IDs mit Status)",
+   "commit": "292a4372654f027fb579bf8e338ff9d25d981da7",
+   "pfad": "07_ROADMAP_NACH_10B_ENTWURF.md"
+  },
+  "S2811": {
+   "titel": "Roadmap 28.11. (spätere Entscheidungen L2/T7)",
+   "commit": "5138718a53cae6eac92eeb695ebbba660f4cca2a",
+   "pfad": "07_ROADMAP_NACH_10B_ENTWURF.md"
+  },
+  "S3011I": {
+   "titel": "Ideenkatalog 30.11. (aktuell, UI-I1–I8, Entscheidungsgedächtnis)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md"
+  },
+  "S3011R": {
+   "titel": "Roadmap 30.11. (aktuell, Forschung A–H)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "07_ROADMAP_NACH_10B_ENTWURF.md"
+  },
+  "SKAN": {
+   "titel": "Design-Kanon (aktuell)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "02_DESIGN_KANON.md"
+  },
+  "FP192": {
+   "titel": "Fachplan Angriff mit Annäherung .192",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_KAMPF_BEWEGUNG_ANGRIFF_192.md"
+  },
+  "FPSHOP": {
+   "titel": "Fachplan Engine-Shops (Entwurf .146)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md"
+  },
+  "FPBOARD": {
+   "titel": "Fachplan Board/Handelsangebote (zurückgestellt)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md"
+  },
+  "FP207": {
+   "titel": "Fachplan Handels-HUD .207",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_207_HANDELS_HUD.md"
+  },
+  "FP208": {
+   "titel": "Fachplan Tagesboard/Kampfaktionen .208",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md"
+  },
+  "FPSTEALTH": {
+   "titel": "Fachplan Stealth S1/S2",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md"
+  },
+  "FPMON": {
+   "titel": "Fachplan Monster A1/A2",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_MONSTER_ANATOMIE_LOOT_A1_A2.md"
+  },
+  "FPBOSS": {
+   "titel": "Fachplan Bossloot",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md"
+  },
+  "FPNPC": {
+   "titel": "NPC-Fachplan E2/E3",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/NPC_E2_E3_FACHPLAN.md"
+  },
+  "FPNPCB1": {
+   "titel": "Fachplan NPC B1 Kompaktkarten",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_NPC_B1_E3_KOMPAKTKARTEN_2026-11-15.md"
+  },
+  "FPPULSEA": {
+   "titel": "Fachplan PULSE-NPC A",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_PULSE_NPC_A_BEGEGNUNGSBUCHUNG_2026-11-15.md"
+  },
+  "FPPULSE": {
+   "titel": "PULSE W5–W7 Umsetzungsplan",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md"
+  },
+  "FPKAMPFW": {
+   "titel": "Kampfwerte Gruppen/Flucht",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PATCH_KAMPFWERTE_GRUPPEN_FLUCHT.md"
+  },
+  "FPCAMP": {
+   "titel": "User07 C Camp und Suche",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md"
+  },
+  "FPARCH": {
+   "titel": "Architektur .126 konsolidiert",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md"
+  },
+  "FPFIN": {
+   "titel": "Finanzvereinfachung S1/S2",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/PATCH_FINANCE_SIMPLIFICATION.md"
+  },
+  "FPBATCH22": {
+   "titel": "Design Batch22",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/DESIGN_BATCH22_COMBAT_PROGRESS_SHOPS.md"
+  },
+  "FPHUD200": {
+   "titel": "Fachplan Action-HUD .200",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/FACHPLAN_ACTION_HUD_200_V1_2026-11-17.md"
+  },
+  "FPFIX161": {
+   "titel": "Review Fix .161",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/REVIEW_FIX161_USER_QOL_GPT.md"
+  },
+  "FPU07B": {
+   "titel": "User07 B Gildenroutine/Dungeon",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/USER07_B_GILDENROUTINE_DUNGEON_UND_EXTRACTOR.md"
+  },
+  "FP190O": {
+   "titel": "Review .190 Opus",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "patch_plans_10b/REVIEW_BUILD190_GESAMTARCHITEKTUR_OPUS.md"
+  },
+  "RAIR": {
+   "titel": "AI-RPG-Recherche 28.10.",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AI_RPG_RECHERCHE_20261028.md"
+  },
+  "RMON": {
+   "titel": "Monsterdesign-Analyse",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/MONSTERDESIGN_ANALYSE_20261028.md"
+  },
+  "R200": {
+   "titel": "Analyse .200 Vereinfachung",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md"
+  },
+  "RFABLE": {
+   "titel": "Architekturaudit 10B (Fable)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md"
+  },
+  "ROPUS": {
+   "titel": "Architektur-Gegenreview 10B (Opus)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/ARCHITEKTUR_GEGENREVIEW_10B_OPUS55.md"
+  },
+  "RARCHIV": {
+   "titel": "Architektur-Experimentarchiv",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md"
+  },
+  "R195": {
+   "titel": "Ausrüstung/Kampfbalance .195",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AUSRUESTUNG_KAMPFBALANCE_ANALYSE_195_2026-11-15.md"
+  },
+  "RPULSENPC": {
+   "titel": "PULSE/NPC-Spielgefühl",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md"
+  },
+  "RNPCK": {
+   "titel": "NPC-Kontinuitätsanalyse 04.11.",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/NPC_KONTINUITAET_ANALYSE_20261104.md"
+  },
+  "RPARTY": {
+   "titel": "Party-Fachplanung",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md"
+  },
+  "RDISK": {
+   "titel": "Diskussion Ort/Reise 29.11.",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md"
+  },
+  "RPH1": {
+   "titel": "Phase 1 Planner (G1)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md"
+  },
+  "R251": {
+   "titel": "Validierungsarchitektur .251",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md"
+  },
+  "R261B": {
+   "titel": "Bewertung .261",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md"
+  },
+  "R261G": {
+   "titel": "Gesamtarchitektur .261",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md"
+  },
+  "R214": {
+   "titel": "Kapitulation .214",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_214_SURRENDER_COMBAT_NEGOTIATION.md"
+  },
+  "R208MM": {
+   "titel": "Major/Minor-Vergleich .208",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_208_MAJOR_MINOR_RPG_VERGLEICH_BALANCE_2026-11-24.md"
+  },
+  "R203": {
+   "titel": "Performance .203",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md"
+  },
+  "RUSER16": {
+   "titel": "User16 Orts-/Szenenarchitektur",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_USER16_ORTS_UND_SZENENARCHITEKTUR_ENTSCHEIDUNGSVORLAGE.md"
+  },
+  "RUIMP": {
+   "titel": "UI-Masterplan",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md"
+  },
+  "RUIEV": {
+   "titel": "UI-Entscheidungen F1–F12",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md"
+  },
+  "RUI3": {
+   "titel": "UI-Aktionskatalog",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_UI3_AKTIONSKATALOG.md"
+  },
+  "RUI01": {
+   "titel": "UI-01 Designsystem",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md"
+  },
+  "RSTUI": {
+   "titel": "ST/UI/HUD/Reisen-Analyse",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md"
+  },
+  "R275GR": {
+   "titel": "Gegenreview .275",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md"
+  },
+  "R275GA": {
+   "titel": "Gesamtabnahme .275",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md"
+  },
+  "R276": {
+   "titel": "Abnahme .276",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md"
+  },
+  "R276GPT": {
+   "titel": "GPT-Diffreview .276",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_276_GPT_DIFFREVIEW.md"
+  },
+  "R263": {
+   "titel": "E-Rang-Entscheidungen",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md"
+  },
+  "R263GR": {
+   "titel": "E-Rang-Gegenreview",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md"
+  },
+  "R262": {
+   "titel": "E-Balance-Vertiefung .262",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md"
+  },
+  "R261CL": {
+   "titel": "E–S-Weltmodell (Claude)",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_261_E_BIS_S_BALANCE_WELTMODELL_CLAUDE.md"
+  },
+  "R268": {
+   "titel": "GPT .268/User19",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md"
+  },
+  "R269": {
+   "titel": "Abnahme .269",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md"
+  },
+  "R245": {
+   "titel": "Ortssteuerung .245",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md"
+  },
+  "R266": {
+   "titel": "User18 .266",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md"
+  },
+  "R265N": {
+   "titel": "Narrator-Contract-AB .265",
+   "commit": "3f74ac9145dbfb2087b0671ca10d31e6a491881d",
+   "pfad": "recherche/AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md"
+  }
+ },
+ "historische_kennungen": [
+  {
+   "id": "141.ARC.01",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: kompakter bindender STATE NOW"
+  },
+  {
+   "id": "141.ARC.02",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: klare Action-Endzustände"
+  },
+  {
+   "id": "141.ARC.03",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: objektive Fakten von NPC-Behauptungen/Gerüchten trennen"
+  },
+  {
+   "id": "141.ARC.04",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: alte Promptregeln bereinigen"
+  },
+  {
+   "id": "141.ARC.05",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: stabile Monsterhandles"
+  },
+  {
+   "id": "141.ARC.06",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: nur relevante Extractor-Arbeit"
+  },
+  {
+   "id": "141.ARC.07",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: Spielerwissen"
+  },
+  {
+   "id": "141.ARC.08",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: unabhängige Handlungsschritte"
+  },
+  {
+   "id": "141.ARC.09",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: schlanke Szenensummary"
+  },
+  {
+   "id": "141.ARC.10",
+   "quelle": "S141",
+   "text": "01–13 Architektur/Truth: sichere Extractor-Fehlerbehandlung"
+  },
+  {
+   "id": "141.DUN.01",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: erkennbare System-Dungeons"
+  },
+  {
+   "id": "141.DUN.02",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: Gate-Info"
+  },
+  {
+   "id": "141.DUN.03",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: Floor-Fortschritt"
+  },
+  {
+   "id": "141.DUN.04",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: bedeutungsvolle statt leere Räume"
+  },
+  {
+   "id": "141.DUN.05",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: optionale Karte"
+  },
+  {
+   "id": "141.DUN.06",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: bekannte Rangwarnung"
+  },
+  {
+   "id": "141.DUN.07",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: Bossphasen und telegraphierte Angriffe"
+  },
+  {
+   "id": "141.DUN.08",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: Resetvarianten"
+  },
+  {
+   "id": "141.DUN.09",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: seltene Events"
+  },
+  {
+   "id": "141.DUN.10",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: CLEAR-Karte"
+  },
+  {
+   "id": "141.DUN.11",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: sichere Rückwege"
+  },
+  {
+   "id": "141.DUN.12",
+   "quelle": "S141",
+   "text": "14–28 Dungeons: sichtbare fremde Gruppen"
+  },
+  {
+   "id": "141.QST.01",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: Questfamilien CULL/CLEAR/ESCORT/DELIVER/RECOVER/DEFEND als Gerüst"
+  },
+  {
+   "id": "141.QST.02",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: Erfüllbarkeit bei Boardbuchung"
+  },
+  {
+   "id": "141.QST.03",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: aktive Questanzeige"
+  },
+  {
+   "id": "141.QST.04",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: optional angeheftetes Ziel"
+  },
+  {
+   "id": "141.QST.05",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: enginegebuchter Fortschritt"
+  },
+  {
+   "id": "141.QST.06",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: READY vs. TURN-IN"
+  },
+  {
+   "id": "141.QST.07",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: keine Trophäen"
+  },
+  {
+   "id": "141.QST.08",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: echte Escort-/Deliverybedingungen"
+  },
+  {
+   "id": "141.QST.09",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: alternative Lösungswege"
+  },
+  {
+   "id": "141.QST.10",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: tagesstabiles Board"
+  },
+  {
+   "id": "141.QST.11",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: regionale Identität"
+  },
+  {
+   "id": "141.QST.12",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: q.dungeon für Orts-Credit"
+  },
+  {
+   "id": "141.QST.13",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: kausale Folgeaufträge"
+  },
+  {
+   "id": "141.QST.14",
+   "quelle": "S141",
+   "text": "29–43 Gildenquests: Qualitätsfilter"
+  },
+  {
+   "id": "141.TRV.01",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: persistente Reiseabsicht"
+  },
+  {
+   "id": "141.TRV.02",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: lokale Bewegung / bekannte Reise / offene Erkundung"
+  },
+  {
+   "id": "141.TRV.03",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: nur entscheidungsrelevante Unterbrechungen"
+  },
+  {
+   "id": "141.TRV.04",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: Pacing-Tendenz nach ruhigen Abschnitten"
+  },
+  {
+   "id": "141.TRV.05",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: Suche ohne triviale Checks/Endlosschleifen"
+  },
+  {
+   "id": "141.TRV.06",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: orts-/tageszeitbezogene Gefahren"
+  },
+  {
+   "id": "141.TRV.07",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: persistente Orte"
+  },
+  {
+   "id": "141.TRV.08",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: Ziel nicht bei Nebenentdeckung verlieren"
+  },
+  {
+   "id": "141.TRV.09",
+   "quelle": "S141",
+   "text": "44–56 Reisen/Suchen: sichere Schnellreise als spätere Option"
+  },
+  {
+   "id": "141.NPC.01",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: persistente wichtige NPCs und Dienstleistungsrollen"
+  },
+  {
+   "id": "141.NPC.02",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: kleine Tagesroutinen statt autonomer Vollsimulation"
+  },
+  {
+   "id": "141.NPC.03",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: zuverlässige Standardshops"
+  },
+  {
+   "id": "141.NPC.04",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: begrenzt persistente Sortimente"
+  },
+  {
+   "id": "141.NPC.05",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: bedeutsames statt rein erwähnungsbasiertes Memory"
+  },
+  {
+   "id": "141.NPC.06",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: Ereignisreferenzen"
+  },
+  {
+   "id": "141.NPC.07",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: grobe Relations"
+  },
+  {
+   "id": "141.NPC.08",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: Gerüchteausbreitung"
+  },
+  {
+   "id": "141.NPC.09",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: vereinfachte Fraktionsinteressen"
+  },
+  {
+   "id": "141.NPC.10",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: wiederkehrende Abenteurer"
+  },
+  {
+   "id": "141.NPC.11",
+   "quelle": "S141",
+   "text": "57–70 NPCs/Städte: keine globale Temperamentmaschine"
+  },
+  {
+   "id": "141.PRG.71",
+   "quelle": "S141",
+   "text": "#71 Umstellung der Startklassen (Videospielisierungskatalog F1/#71), im Index „ausdrücklich verworfen/ignorieren“"
+  },
+  {
+   "id": "141.PRG.02",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: organische Klassenentwicklung ohne starre Evolutionsbäume"
+  },
+  {
+   "id": "141.PRG.03",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: enginekompatible Skill-Bausteine"
+  },
+  {
+   "id": "141.PRG.04",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Targets/Reichweite"
+  },
+  {
+   "id": "141.PRG.05",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Umweltwirkungen"
+  },
+  {
+   "id": "141.PRG.06",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: permanente Besonderheiten"
+  },
+  {
+   "id": "141.PRG.07",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Training"
+  },
+  {
+   "id": "141.PRG.08",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Synergien"
+  },
+  {
+   "id": "141.PRG.09",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Skill Stones"
+  },
+  {
+   "id": "141.PRG.10",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: unterschiedliche Elite-/Bossfähigkeiten"
+  },
+  {
+   "id": "141.PRG.11",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: erkennbare Lootqualität"
+  },
+  {
+   "id": "141.PRG.12",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: automatische Beute"
+  },
+  {
+   "id": "141.PRG.13",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: Sammelverkauf"
+  },
+  {
+   "id": "141.PRG.14",
+   "quelle": "S141",
+   "text": "71–87 Progression/Loot: plausible Wertbereiche"
+  },
+  {
+   "id": "141.UI.01",
+   "quelle": "S141",
+   "text": "88–101 UI: unterschiedliche klare Systemkarten"
+  },
+  {
+   "id": "141.UI.02",
+   "quelle": "S141",
+   "text": "88–101 UI: Debug- vs. Spieleransicht"
+  },
+  {
+   "id": "141.UI.03",
+   "quelle": "S141",
+   "text": "88–101 UI: bedeutende Ereignisse hervorheben"
+  },
+  {
+   "id": "141.UI.04",
+   "quelle": "S141",
+   "text": "88–101 UI: Gruppenkampf-HUD"
+  },
+  {
+   "id": "141.UI.05",
+   "quelle": "S141",
+   "text": "88–101 UI: Defense-/Utility-Skills sichtbar"
+  },
+  {
+   "id": "141.UI.06",
+   "quelle": "S141",
+   "text": "88–101 UI: Kosten vor Aktionen"
+  },
+  {
+   "id": "141.UI.07",
+   "quelle": "S141",
+   "text": "88–101 UI: HP-Truth"
+  },
+  {
+   "id": "141.UI.08",
+   "quelle": "S141",
+   "text": "88–101 UI: Fokuszeile"
+  },
+  {
+   "id": "141.UI.09",
+   "quelle": "S141",
+   "text": "88–101 UI: bekannte Orts-/Dungeon-Karte"
+  },
+  {
+   "id": "141.UI.10",
+   "quelle": "S141",
+   "text": "88–101 UI: Inventar-/Questjournal"
+  },
+  {
+   "id": "141.UI.11",
+   "quelle": "S141",
+   "text": "88–101 UI: optionale Action-Vorschläge/Quick-Action-Menüs"
+  },
+  {
+   "id": "141.PRF.01",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: reine Ansichten ohne Planner/Narrator/Extractor"
+  },
+  {
+   "id": "141.PRF.02",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: gezieltes Planner-/Extractor-Skip"
+  },
+  {
+   "id": "141.PRF.03",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Board-Generator nur bei Bedarf"
+  },
+  {
+   "id": "141.PRF.04",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: redundante Promptregeln streichen"
+  },
+  {
+   "id": "141.PRF.05",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: szenenabhängige Module"
+  },
+  {
+   "id": "141.PRF.06",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: STATE NOW priorisieren"
+  },
+  {
+   "id": "141.PRF.07",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: echtes Provider-Caching A/B"
+  },
+  {
+   "id": "141.PRF.08",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Retrieval-Caching"
+  },
+  {
+   "id": "141.PRF.09",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: foldChat messen, ggf. lokale Memoisierung"
+  },
+  {
+   "id": "141.PRF.10",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: error-specific Repair"
+  },
+  {
+   "id": "141.PRF.11",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Reasoning-Budget"
+  },
+  {
+   "id": "141.PRF.12",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Modellvergleich"
+  },
+  {
+   "id": "141.PRF.13",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Zwei- vs. Drei-Aufruf-Architektur nur experimentell"
+  },
+  {
+   "id": "141.PRF.14",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: Token-/Latenzmetrik"
+  },
+  {
+   "id": "141.PRF.15",
+   "quelle": "S141",
+   "text": "102–117 LLM/Performance: NPC-Memory-Komprimierung"
+  },
+  {
+   "id": "141.ALT.01",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: stärkere Quest-/NPC-/Ortsgerüste (teils empfohlen)"
+  },
+  {
+   "id": "141.ALT.02",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: Skill-Bausteine (positiv)"
+  },
+  {
+   "id": "141.ALT.03",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: harte Traglast (nicht empfohlen)"
+  },
+  {
+   "id": "141.ALT.04",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: Waffenhaltbarkeit (nicht empfohlen)"
+  },
+  {
+   "id": "141.ALT.05",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: Hunger/Durst (nicht empfohlen)"
+  },
+  {
+   "id": "141.ALT.06",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: komplett geskriptete Kampagne (nicht empfohlen)"
+  },
+  {
+   "id": "141.ALT.07",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: Fast Travel optional"
+  },
+  {
+   "id": "141.ALT.08",
+   "quelle": "S141",
+   "text": "118–130 unbequemere Alternativen: Narrator nur in harten Mechaniken beschränken"
+  },
+  {
+   "id": "141.QS.01",
+   "quelle": "S141",
+   "text": "131–141 QS: Golden-Tests aus realen Logs"
+  },
+  {
+   "id": "141.QS.02",
+   "quelle": "S141",
+   "text": "131–141 QS: komplette Abenteuerläufe"
+  },
+  {
+   "id": "141.QS.03",
+   "quelle": "S141",
+   "text": "131–141 QS: getrennte Narrator-/Engine-/Extractor-Qualität"
+  },
+  {
+   "id": "141.QS.04",
+   "quelle": "S141",
+   "text": "131–141 QS: schwierige frühere Fehler als Regression"
+  },
+  {
+   "id": "141.QS.05",
+   "quelle": "S141",
+   "text": "131–141 QS: Release-Latenzprüfung"
+  },
+  {
+   "id": "141.QS.06",
+   "quelle": "S141",
+   "text": "131–141 QS: Promptwachstum"
+  },
+  {
+   "id": "141.QS.07",
+   "quelle": "S141",
+   "text": "131–141 QS: Tests für kreative Freiheit"
+  },
+  {
+   "id": "141.QS.08",
+   "quelle": "S141",
+   "text": "131–141 QS: lange Event-Chats"
+  },
+  {
+   "id": "141.QS.09",
+   "quelle": "S141",
+   "text": "131–141 QS: Analyse abgelehnter Deltas"
+  },
+  {
+   "id": "141.QS.10",
+   "quelle": "S141",
+   "text": "131–141 QS: echter GLM-Livetest als dritte Stufe"
+  },
+  {
+   "id": "141.QS.11",
+   "quelle": "S141",
+   "text": "131–141 QS: kontrollierte A/B-Vergleiche"
+  },
+  {
+   "id": "K20.K01",
+   "quelle": "S141",
+   "text": "Engine-only-Gildenboard ohne Narrator-Wiederholung"
+  },
+  {
+   "id": "K20.K02",
+   "quelle": "S141",
+   "text": "veraltete Combat-Promptregel nach Gruppencombat korrigieren"
+  },
+  {
+   "id": "K20.K03",
+   "quelle": "S141",
+   "text": "Dungeon-Cull-Ortsbezug q.dungeon im Kill-Credit"
+  },
+  {
+   "id": "K20.K04",
+   "quelle": "S141",
+   "text": "einfache Systemkarten: Quest angenommen/ready, Floor-Clear, Boss, Level-up, Tod"
+  },
+  {
+   "id": "K20.K05",
+   "quelle": "S141",
+   "text": "Defense-/Utility-Skills im Combat-HUD"
+  },
+  {
+   "id": "K20.K06",
+   "quelle": "S141",
+   "text": "spielergewähltes Quest-/Reiseziel als Fokuszeile"
+  },
+  {
+   "id": "K20.K07",
+   "quelle": "S141",
+   "text": "Pflicht-/optionale/alternative Questmeilensteine E/D"
+  },
+  {
+   "id": "K20.K08",
+   "quelle": "S141",
+   "text": "Quest-Qualitätsfilter"
+  },
+  {
+   "id": "K20.K09",
+   "quelle": "S141",
+   "text": "persistente wichtige Stadt-NPCs/Einrichtungsrollen"
+  },
+  {
+   "id": "K20.K10",
+   "quelle": "S141",
+   "text": "bekannte Ortsreferenzen robust wiederverwenden"
+  },
+  {
+   "id": "K20.K11",
+   "quelle": "S141",
+   "text": "besseres Journal, bekannte Orte, Quest-Historie"
+  },
+  {
+   "id": "K20.K12",
+   "quelle": "S141",
+   "text": "ROAD AHEAD: engine-verankerte Reisebegegnungen"
+  },
+  {
+   "id": "K20.K13",
+   "quelle": "S141",
+   "text": "Engine bestimmt konkrete Funde bei bestehender Suche"
+  },
+  {
+   "id": "K20.K14",
+   "quelle": "S141",
+   "text": "allgemeiner Skill-Effect-Baukasten"
+  },
+  {
+   "id": "K20.K15",
+   "quelle": "S141",
+   "text": "bedeutsame Nutzungs-/Entwicklungsmomente statt Zähler"
+  },
+  {
+   "id": "K20.K16",
+   "quelle": "S141",
+   "text": "kreative Skill-Umweltwirkungen"
+  },
+  {
+   "id": "K20.K17",
+   "quelle": "S141",
+   "text": "Bossphasen und telegraphierte Spezialangriffe"
+  },
+  {
+   "id": "K20.K18",
+   "quelle": "S141",
+   "text": "Combat-Extractor-lite als A/B-Experiment"
+  },
+  {
+   "id": "K20.K19",
+   "quelle": "S141",
+   "text": "abgeleitete full/panel-Ausführungsprofile"
+  },
+  {
+   "id": "K20.K20",
+   "quelle": "S141",
+   "text": "optionales SillyTavern-Quick-Action-Interface"
+  },
+  {
+   "id": "S141.2.turnmode",
+   "quelle": "S141",
+   "text": "persistentes turn.mode system|resolved|open (Claude-Vorschlag)"
+  },
+  {
+   "id": "S141.3b.test",
+   "quelle": "S141",
+   "text": "späterer natürlicher NPC-Memory-/Identitäts-Langzeittest (gespeichert ≠ abgerufen ≠ benutzt)"
+  },
+  {
+   "id": "S141.3b.zweistufig",
+   "quelle": "S141",
+   "text": "zweistufige NPC-Memory: Stufe 1 schlankes Profil, Stufe 2 Ereignisgedächtnis für wichtige NPCs"
+  },
+  {
+   "id": "S141.3b.npcbefehl",
+   "quelle": "S141",
+   "text": "#NPC Name als Merken-/Vertiefen-Markierung (vorgeschlagener Befehl)"
+  },
+  {
+   "id": "S141.4.1.questgen",
+   "quelle": "S141",
+   "text": "separater Board-Generator; Engine prüft/bucht offizielle Quests"
+  },
+  {
+   "id": "S141.4.2.laengencap",
+   "quelle": "S141",
+   "text": "starrer Narrator-Längen-Cap 150 Wörter"
+  },
+  {
+   "id": "S141.4.2.intent",
+   "quelle": "S141",
+   "text": "Gegner-Intent bei jedem Zug anzeigen"
+  },
+  {
+   "id": "S141.4.2.pctod",
+   "quelle": "S141",
+   "text": "PC-Tod: keine kostenlose Rettung; Systemkarte CHARACTER DEAD"
+  },
+  {
+   "id": "S141.4.2.questketten",
+   "quelle": "S141",
+   "text": "feste Pflicht-Questketten/Hauptquest-Skripte"
+  },
+  {
+   "id": "S141.4.2.foldmemo",
+   "quelle": "S141",
+   "text": "persistenter Fold-Cache"
+  },
+  {
+   "id": "S141.4.2.xlite",
+   "quelle": "S141",
+   "text": "Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik"
+  },
+  {
+   "id": "S141.4.2.hash",
+   "quelle": "S141",
+   "text": "Reise-Determinismus: Hash aus Seed + Reiseinstanz + Route + Etappe, als Event"
+  },
+  {
+   "id": "S141.5.zielbausteine",
+   "quelle": "S141",
+   "text": "Quest-Erweiterbarkeit E/D über mechanische Zielbausteine statt JS-Sonderfälle"
+  },
+  {
+   "id": "S141.6.wait",
+   "quelle": "S141",
+   "text": "allgemeiner #wait-/Zeit-vorspulen-Fastpath"
+  },
+  {
+   "id": "S141.6.fasttravel",
+   "quelle": "S141",
+   "text": "Fast Travel über bekannte sichere Verbindungen, kein Teleport"
+  },
+  {
+   "id": "S141.6.questpanel",
+   "quelle": "S141",
+   "text": "Standard-Gildenquest annehmen/abgeben als Panel ohne Narrator"
+  },
+  {
+   "id": "S141.6.shopfast",
+   "quelle": "S141",
+   "text": "feste bekannte Angebote/Sammelverkauf transaktionssicher Engine-only"
+  },
+  {
+   "id": "S141.6a.rast",
+   "quelle": "S141",
+   "text": "Zufallsereignis beim Rasten im Dungeon (Nutzerfeedback .26)"
+  },
+  {
+   "id": "S141.7.p82",
+   "quelle": "S141",
+   "text": "Patch 8.2 Performancepaket P1–P6 (Barriere, Extractor, #assign, Abkürzungen, Cache-A/B, foldChat)"
+  },
+  {
+   "id": "S3010.7.xkompakt",
+   "quelle": "S3010",
+   "text": "kompaktere Extraktor-Ausgabe (nur geänderte Felder)"
+  },
+  {
+   "id": "S3010.7.erzlaenge",
+   "quelle": "S3010",
+   "text": "Erzähler-Länge und Erzählermodell-A/B als Laufzeithebel"
+  },
+  {
+   "id": "S3010.7.zeitjehandlung",
+   "quelle": "S3010",
+   "text": "Kennzahl Zeit je tatsächlich ausgeführter Handlung"
+  },
+  {
+   "id": "S3010.7a.bogen",
+   "quelle": "S3010",
+   "text": "Bogen-Gedächtnis (Ebene 4) nach Szenenbruch, mit Quell-Event-IDs"
+  },
+  {
+   "id": "S3010.7a.kontext",
+   "quelle": "S3010",
+   "text": "Kontext nach Ort und Aufgabe; Abruflücken messen"
+  },
+  {
+   "id": "S3010.7a.spielgefuehl",
+   "quelle": "S3010",
+   "text": "Spielgefühl objektiv messen: unsichtbare Wände je 100 Eingaben, Wort-5-Gramme, Stichprobenprotokoll"
+  },
+  {
+   "id": "S3010.7a.nichtverfolgen",
+   "quelle": "S3010",
+   "text": "Nicht verfolgen: Vektordatenbank als Pflicht, parallele ST-Memory, dauerlaufende Multi-Agent-LLMs"
+  },
+  {
+   "id": "S3010.7b.loadouts",
+   "quelle": "S3010",
+   "text": "rollenabhängige Standard-Loadouts für Monster/Humanoide (Besitz, Angriff, Loot getrennt)"
+  },
+  {
+   "id": "S3010.7b.nutzerentsch",
+   "quelle": "S3010",
+   "text": "acht offene Nutzerentscheidungen der Monsterfachanalyse §7"
+  },
+  {
+   "id": "S3010.7c.handles",
+   "quelle": "S3010",
+   "text": "steigende Handles Dog N/O; Lebenszyklus besiegter Standardgegner, kompakte Zählung"
+  },
+  {
+   "id": "S3010.7d.mehrband",
+   "quelle": "S3010",
+   "text": "Skills, die ausdrücklich mehrere Reichweitenbänder treffen"
+  },
+  {
+   "id": "S3010.7d.sektoren",
+   "quelle": "S3010",
+   "text": "360°/Sektoren/Cluster als spätere räumliche Darstellung"
+  },
+  {
+   "id": "S3010.7e.alpha",
+   "quelle": "S3010",
+   "text": "Wolfs-Cull parallel zur Jagd auf identifizierten Rudelalpha"
+  },
+  {
+   "id": "S3010.7e.kreditreihenfolge",
+   "quelle": "S3010",
+   "text": "jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel"
+  },
+  {
+   "id": "33.W1",
+   "quelle": "S33",
+   "text": "NPC-Memory im menschlichen Langzeittest"
+  },
+  {
+   "id": "33.W2",
+   "quelle": "S33",
+   "text": "vertieftes NPC-Gedächtnis nur bei belegter Lücke"
+  },
+  {
+   "id": "33.W3",
+   "quelle": "S33",
+   "text": "stabile Stadt-NPCs, Tagesroutinen optional"
+  },
+  {
+   "id": "33.W4",
+   "quelle": "S33",
+   "text": "NPC-Eigeninitiative und persönliche Ziele"
+  },
+  {
+   "id": "33.W5",
+   "quelle": "S33",
+   "text": "PULSE universelles Welt-/Encounter-System"
+  },
+  {
+   "id": "33.W6",
+   "quelle": "S33",
+   "text": "ROAD AHEAD als Reiseintegration von PULSE"
+  },
+  {
+   "id": "33.W7",
+   "quelle": "S33",
+   "text": "Gefahren beim Rasten/Warten"
+  },
+  {
+   "id": "33.W8",
+   "quelle": "S33",
+   "text": "begrenzte NPC-/Fraktionsuhren"
+  },
+  {
+   "id": "33.W9",
+   "quelle": "S33",
+   "text": "Gerüchte und Informationsverbreitung"
+  },
+  {
+   "id": "33.W10",
+   "quelle": "S33",
+   "text": "Story Sifting / natürliche Anschlussgeschichten"
+  },
+  {
+   "id": "33.T1",
+   "quelle": "S33",
+   "text": "LLM-Aufrufe, Latenz, Kosten optimieren"
+  },
+  {
+   "id": "33.T2",
+   "quelle": "S33",
+   "text": "abgeschlossene Gegner kompakter halten"
+  },
+  {
+   "id": "33.T3",
+   "quelle": "S33",
+   "text": "historische Architektur B2/E aufräumen"
+  },
+  {
+   "id": "33.T4",
+   "quelle": "S33",
+   "text": "menschliches Spielgefühl messen"
+  },
+  {
+   "id": "33.T5",
+   "quelle": "S33",
+   "text": "explorative Gen4-/Craft-/Resolver-/KI-Architekturvergleiche"
+  },
+  {
+   "id": "33.Q1",
+   "quelle": "S33",
+   "text": "Engine-Shops"
+  },
+  {
+   "id": "33.Q2",
+   "quelle": "S33",
+   "text": "direkte Engine-Anzeigen für Boards/Offerten"
+  },
+  {
+   "id": "33.Q3",
+   "quelle": "S33",
+   "text": "sichere Engine-only Rest/Wait/Fast Travel"
+  },
+  {
+   "id": "33.Q4",
+   "quelle": "S33",
+   "text": "Erkundung, Suche, Funde, Flucht/Chase"
+  },
+  {
+   "id": "33.Q5",
+   "quelle": "S33",
+   "text": "UI, Journal, Karte, Questfokus, Quick Replies"
+  },
+  {
+   "id": "33.K1",
+   "quelle": "S33",
+   "text": "Main-/Minor-Aktionsökonomie"
+  },
+  {
+   "id": "33.K2",
+   "quelle": "S33",
+   "text": "plausible Monsterkörper, Bewaffnung und Loot"
+  },
+  {
+   "id": "33.K3",
+   "quelle": "S33",
+   "text": "Monster-Sapienz, Populationen, Kulturen"
+  },
+  {
+   "id": "33.K4",
+   "quelle": "S33",
+   "text": "ausführbare Spezialfähigkeiten, Schwächen, Bossphasen"
+  },
+  {
+   "id": "33.K5",
+   "quelle": "S33",
+   "text": "organische Skills mit World-Effekten"
+  },
+  {
+   "id": "33.K6",
+   "quelle": "S33",
+   "text": "Summons und Begleiter"
+  },
+  {
+   "id": "33.K7",
+   "quelle": "S33",
+   "text": "erweiterte AoE-/Raumgeometrie"
+  },
+  {
+   "id": "33.K8",
+   "quelle": "S33",
+   "text": "endgültige F→E- und Wirtschaftsbalance"
+  },
+  {
+   "id": "33.K9",
+   "quelle": "S33",
+   "text": "höhere Ränge E→D und darüber"
+  },
+  {
+   "id": "33.Q6",
+   "quelle": "S33",
+   "text": "höhere Gildenquests und Questvielfalt"
+  },
+  {
+   "id": "33.Q7",
+   "quelle": "S33",
+   "text": "Delivery/Escort gezielt reaktivieren"
+  },
+  {
+   "id": "33.Q8",
+   "quelle": "S33",
+   "text": "überlappende Jagden und Spezialziele"
+  },
+  {
+   "id": "33.Q9",
+   "quelle": "S33",
+   "text": "mehr Dungeon-/Abenteuervielfalt"
+  },
+  {
+   "id": "S33.batch28",
+   "quelle": "S33",
+   "text": "Batch28-P2: Hessa-Hemd, Reparaturrückgabe erzeugt neues Objekt (Referenz-/Identitätsfix)"
+  },
+  {
+   "id": "S33.q4.c0",
+   "quelle": "S33",
+   "text": "Q4 Chase: C0-Verbindung Intent → World/Combat → Planner-Chase → Anzeige/Replay, natürliche Abnahme"
+  },
+  {
+   "id": "S33.q4.c13",
+   "quelle": "S33",
+   "text": "Q4 Chase-Optionen C1–C3 (Terrain, Speed, Stamina, Bewegung)"
+  },
+  {
+   "id": "S33.q4.menschentest",
+   "quelle": "S33",
+   "text": "gezielter freiwilliger Menschentest Flucht/Verfolgung (5 Fälle)"
+  },
+  {
+   "id": "S33.4.nichtgewuenscht",
+   "quelle": "S33",
+   "text": "Liste ausdrücklich nicht gewünscht (Skillbäume, NPC-Levelskalierung, Privatquests, Trophäen, Traglast, Pflichtmenüs, Autopilot, Temperament-Zwang, LLM-Agenten, konkurrierende Statequellen)"
+  },
+  {
+   "id": "S0511.explorationsbeute",
+   "quelle": "S0511I",
+   "text": "Explorationsbeute außerhalb von Gegnerleichen (Dungeons, Höhlen, Banditenlager)"
+  },
+  {
+   "id": "S0511.stealthS2",
+   "quelle": "S0511R",
+   "text": "Stealth S2: heimliche lokale Search/TAKE"
+  },
+  {
+   "id": "S0511.npcpin",
+   "quelle": "S0511I",
+   "text": "#npc pin/unpin als neue Funktion"
+  },
+  {
+   "id": "S0511.attitude",
+   "quelle": "S0511I",
+   "text": "keine automatische romantische Annäherung/attitude aus Flirt"
+  },
+  {
+   "id": "S0511.E4",
+   "quelle": "S0511R",
+   "text": "NPC E4 Salienz und Beziehungsentwicklung"
+  },
+  {
+   "id": "S0511.E5",
+   "quelle": "S0511R",
+   "text": "NPC E5 Eigenleben/PULSE-Anbindung"
+  },
+  {
+   "id": "Z08.1",
+   "quelle": "SZ08",
+   "text": "kontextabhängiges Action-HUD mit typisierter Aktion + freiem Begleittext"
+  },
+  {
+   "id": "Z08.2",
+   "quelle": "SZ08",
+   "text": "erzählt → vorgeschlagen → „So übernehmen/Bearbeiten/Nicht übernehmen“"
+  },
+  {
+   "id": "Z08.3",
+   "quelle": "SZ08",
+   "text": "videospielartige Shops, kleine automatische Zahlungen, ggf. #buy"
+  },
+  {
+   "id": "Z08.4",
+   "quelle": "SZ08",
+   "text": "automatische Anzeige Weltabgleich, Vortippen bei mechanischer Sperre"
+  },
+  {
+   "id": "Z08.5",
+   "quelle": "SZ08",
+   "text": "weitere Vereinfachungen: ganze Fehlerklassen statt Sonderfall-Validatoren"
+  },
+  {
+   "id": "Z08.6",
+   "quelle": "SZ08",
+   "text": "#npc als optional bearbeitbare Einsicht in Fakten, Wissen, Erinnerungen, Absprachen"
+  },
+  {
+   "id": "Z08.7",
+   "quelle": "SZ08",
+   "text": "Agency-Regel in der tatsächlich verwendeten Character Description"
+  },
+  {
+   "id": "Z08.toleranz",
+   "quelle": "SZ08",
+   "text": "tolerantere Reisen/Ankunft ohne perfektes arrive (zu testende Lockerung)"
+  },
+  {
+   "id": "S1911.astra",
+   "quelle": "S1911",
+   "text": "Astra soll weitere Spieler-/HUD-Vereinfachungen vorschlagen"
+  },
+  {
+   "id": "S1911.elitematerial",
+   "quelle": "S1911",
+   "text": "Erkundung: seltene orts-/risikogebundene Funde, Elite-/Minibossmaterial, Stones"
+  },
+  {
+   "id": "S2111.angriffannaeherung",
+   "quelle": "S2111",
+   "text": "Kampf: Angriff mit Annäherung, Varianten A–D (Fachplan .192)"
+  },
+  {
+   "id": "S2111.ruestkalib",
+   "quelle": "S2111",
+   "text": "Rang-/Qualitätskalibrierung der Ausrüstung (Analyse .195)"
+  },
+  {
+   "id": "S2111.b5boss",
+   "quelle": "S2111",
+   "text": "natürliche B5-Ebenenwechsel und Boss, Elternszenen-Verluste"
+  },
+  {
+   "id": "S2111.p1",
+   "quelle": "S2111",
+   "text": "Preis-/Planner-Belege P1a–P1e (Architekturaudit §13)"
+  },
+  {
+   "id": "S2111.tatenbuch",
+   "quelle": "S2111",
+   "text": "Tatenbuch als eigene spätere Entscheidung"
+  },
+  {
+   "id": "S2111.bossstaerke",
+   "quelle": "S2111",
+   "text": "Bossstärke als eigene spätere Entscheidung"
+  },
+  {
+   "id": "S2111.rareplus",
+   "quelle": "S2111",
+   "text": "NPC-Statangleichung / Rare+-Wachstum"
+  },
+  {
+   "id": "S2111.pulseD",
+   "quelle": "S2111",
+   "text": "PULSE D: natürliche Ereignisdichte messen, dann Parameter"
+  },
+  {
+   "id": "S2111.a24",
+   "quelle": "S2111",
+   "text": "Monster A2-4 und Nachjustierung der Designzahlen"
+  },
+  {
+   "id": "S2111.x2",
+   "quelle": "S2111",
+   "text": "kompaktes X2-Extractor-JSON (bleibt aus)"
+  },
+  {
+   "id": "S2111.dyngm",
+   "quelle": "S2111",
+   "text": "Dynamische GM-Alpha und B/C1-Prototypen (archiviert)"
+  },
+  {
+   "id": "S2811.L2",
+   "quelle": "S2811",
+   "text": "zusätzliche Campfundvariation L2"
+  },
+  {
+   "id": "S2811.T7",
+   "quelle": "S2811",
+   "text": "Tokenverbrauch pro gespeichertem Zug T7"
+  },
+  {
+   "id": "S2811.konter",
+   "quelle": "S2811",
+   "text": "Annäherung, Teilbewegung und Konter als Varianten; HUD-/Freitextbindung weiter vereinfachen"
+  },
+  {
+   "id": "04.gildenboard",
+   "quelle": "S3011I",
+   "text": "Gildenboard beim Eintreffen; bekannte Gerüchte als Inspiration lokaler Aufträge"
+  },
+  {
+   "id": "04.erkundung",
+   "quelle": "S3011I",
+   "text": "orts-/risikogebundene Funde ergänzend zu Suche, Dungeon, Kampfbeute"
+  },
+  {
+   "id": "04.handel",
+   "quelle": "S3011I",
+   "text": "bekannte Angebote direkt über vorhandene Preis-/Zahlungslogik abwickeln"
+  },
+  {
+   "id": "04.monster",
+   "quelle": "S3011I",
+   "text": "Flucht, Sapienz, Kulturen, Bossphasen artgerecht"
+  },
+  {
+   "id": "04.kapitulationswurf",
+   "quelle": "S3011I",
+   "text": "Zusatzwurf für situative Kapitulation"
+  },
+  {
+   "id": "04.abenteuerfamilien",
+   "quelle": "S3011I",
+   "text": "Aufklärung, Schutz, Rettung, Beschaffung, Lieferung, Eskorte im freien Spiel"
+  },
+  {
+   "id": "UI-I1",
+   "quelle": "S3011I",
+   "text": "schematische Welt- und Reisekarte"
+  },
+  {
+   "id": "UI-I2",
+   "quelle": "S3011I",
+   "text": "erweitertes Abenteuerjournal"
+  },
+  {
+   "id": "UI-I3",
+   "quelle": "S3011I",
+   "text": "NPC-Verzeichnis"
+  },
+  {
+   "id": "UI-I4",
+   "quelle": "S3011I",
+   "text": "Bestiarium"
+  },
+  {
+   "id": "UI-I5",
+   "quelle": "S3011I",
+   "text": "erweiterter Ausrüstungsvergleich"
+  },
+  {
+   "id": "UI-I6",
+   "quelle": "S3011I",
+   "text": "individuell konfigurierbare HUDs"
+  },
+  {
+   "id": "UI-I7",
+   "quelle": "S3011I",
+   "text": "optionale Hintergrundmusik/Umgebungsgeräusche"
+  },
+  {
+   "id": "UI-I8",
+   "quelle": "S3011I",
+   "text": "Inventarsuche und Filter"
+  },
+  {
+   "id": "04.mem.uhren",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Welt/NPC: NPC-/Fraktionsuhren"
+  },
+  {
+   "id": "04.mem.geruechte",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Welt/NPC: nachvollziehbare Gerüchte"
+  },
+  {
+   "id": "04.mem.sifting",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Welt/NPC: Story Sifting"
+  },
+  {
+   "id": "04.mem.routinen",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Welt/NPC: plausible Tagesroutinen"
+  },
+  {
+   "id": "04.mem.favoriten",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Welt/NPC: NPC-Favoriten"
+  },
+  {
+   "id": "04.mem.shops",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: Standard-Engine-Shops"
+  },
+  {
+   "id": "04.mem.s2",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: Stealth S2 (heimliche Suche/TAKE)"
+  },
+  {
+   "id": "04.mem.worldskills",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: kreative World-Skills"
+  },
+  {
+   "id": "04.mem.summons",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: Summons"
+  },
+  {
+   "id": "04.mem.bossphasen",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: Bossphasen"
+  },
+  {
+   "id": "04.mem.kulturen",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: Monsterkulturen"
+  },
+  {
+   "id": "04.mem.aoe",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Mechanik: erweiterte AoE-Geometrie"
+  },
+  {
+   "id": "04.mem.jagden",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Abenteuer: überlappende Jagden ohne Doppelcredit"
+  },
+  {
+   "id": "04.mem.funde",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Abenteuer: natürliche Explorationsfunde"
+  },
+  {
+   "id": "04.mem.questvarianten",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Abenteuer: Questvarianten"
+  },
+  {
+   "id": "04.mem.lebenszyklus",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Technik: Lebenszyklus abgeschlossener Gegner"
+  },
+  {
+   "id": "04.mem.kontext",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Technik: Kontextverdichtung"
+  },
+  {
+   "id": "04.mem.fastpaths",
+   "quelle": "S3011I",
+   "text": "Entscheidungsgedächtnis Technik: sichere Fastpaths"
+  },
+  {
+   "id": "KAN.pulseD",
+   "quelle": "SKAN",
+   "text": "[GEPLANT] PULSE Paket D: Auswertung/Feinjustierung nach natürlichen Läufen"
+  },
+  {
+   "id": "KAN.shop",
+   "quelle": "SKAN",
+   "text": "Engine-Shop als separat zu entscheidender Alternativentwurf (§2)"
+  },
+  {
+   "id": "KAN.D4",
+   "quelle": "SKAN",
+   "text": "vereinheitlichte Ankunftsantwort je Schritt (A4) nicht umgesetzt (D4)"
+  },
+  {
+   "id": "KAN.user15D2",
+   "quelle": "SKAN",
+   "text": "User15-D2 (Proficiency-Aufstieg P2) verworfen"
+  },
+  {
+   "id": "KAN.D1a",
+   "quelle": "SKAN",
+   "text": "Dungeon-Seitenkammern und Schleifen (D1a)"
+  },
+  {
+   "id": "KAN.10",
+   "quelle": "SKAN",
+   "text": "§10 explizit unerwünschte Auswüchse"
+  },
+  {
+   "id": "KAN.D2",
+   "quelle": "SKAN",
+   "text": "bedingtes Mitgehen (D2 .190)"
+  },
+  {
+   "id": "KAN.ueberlappung",
+   "quelle": "SKAN",
+   "text": "§6 vorerst keine mechanisch überlappenden gezählten Jagden"
+  },
+  {
+   "id": "KAN.bplus",
+   "quelle": "SKAN",
+   "text": "B+-Passive-Kapazität und D–S-Budgets offen (§8)"
+  },
+  {
+   "id": "ROAD.E11",
+   "quelle": "S3011R",
+   "text": "E11 grafische Charaktererstellung (optional, unbeauftragt)"
+  },
+  {
+   "id": "ROAD.G1",
+   "quelle": "S3011R",
+   "text": "G1 Planner-Einordnung (zurückgestellt)"
+  },
+  {
+   "id": "ROAD.R3a",
+   "quelle": "S3011R",
+   "text": "R3a echte Narrationsprobe (gesonderte Freigabe)"
+  },
+  {
+   "id": "ROAD.kontext",
+   "quelle": "S3011R",
+   "text": "Kontext-/Speicherumbau erst bei belegtem Nutzen"
+  },
+  {
+   "id": "FP192.A",
+   "quelle": "FP192",
+   "text": "Variante A: offene Reichweitenentscheidung statt illegal, kein Zugverbrauch"
+  },
+  {
+   "id": "FP192.B",
+   "quelle": "FP192",
+   "text": "Variante B: Teilbewegung außerhalb des Kampfes"
+  },
+  {
+   "id": "FP192.CD",
+   "quelle": "FP192",
+   "text": "Varianten C/D: Konter/Lauer (readied action), Bewegung im Kampf als Minor"
+  },
+  {
+   "id": "FP208.kiten",
+   "quelle": "FP208",
+   "text": "Kiten/Reihenfolge „erst weggehen, dann zaubern“"
+  },
+  {
+   "id": "FP208.natur",
+   "quelle": "FP208",
+   "text": "Naturgefahren, große Stürze, Todesregeln bei Hindernissen"
+  },
+  {
+   "id": "FPSHOP.lager",
+   "quelle": "FPSHOP",
+   "text": "endliche Händlerlager/Nachschub"
+  },
+  {
+   "id": "FPSHOP.ankauf",
+   "quelle": "FPSHOP",
+   "text": "Ankaufsregeln für Standardloot"
+  },
+  {
+   "id": "FPSHOP.6entsch",
+   "quelle": "FPSHOP",
+   "text": "sechs unbestätigte Shop-Designentscheidungen"
+  },
+  {
+   "id": "FPBOARD.A",
+   "quelle": "FPBOARD",
+   "text": "Paket A: reines board.read als Engine-Panel ohne Narrator/Extractor"
+  },
+  {
+   "id": "FPBOARD.B",
+   "quelle": "FPBOARD",
+   "text": "Paket B: eine Quelle für Händlerangebote (shop.read)"
+  },
+  {
+   "id": "FP207.mengen",
+   "quelle": "FP207",
+   "text": "Mengenwähler für Questabgabe, Rast, Bodenfunde, Ausrüsten"
+  },
+  {
+   "id": "FP207.verhandeln",
+   "quelle": "FP207",
+   "text": "Verhandeln mit gewählten Teilmengen (P2-UX)"
+  },
+  {
+   "id": "FPSTEALTH.weitere",
+   "quelle": "FPSTEALTH",
+   "text": "leises attempt, drop/give/use/equip, gather/work/craft heimlich"
+  },
+  {
+   "id": "FPMON.D2",
+   "quelle": "FPMON",
+   "text": "echte Fernkampfreichweite für bewaffnete Kreaturen"
+  },
+  {
+   "id": "FPMON.beta",
+   "quelle": "FPMON",
+   "text": "A1-β geschlossenes Körperteilvokabular"
+  },
+  {
+   "id": "FPBOSS.hort",
+   "quelle": "FPBOSS",
+   "text": "Schatzkammer-/Hort-Abschnitt nach dem Boss"
+  },
+  {
+   "id": "FPBOSS.unikate",
+   "quelle": "FPBOSS",
+   "text": "benannte Unikate mit Effekten (braucht Ausrüstungseffekte)"
+  },
+  {
+   "id": "FPBOSS.U8",
+   "quelle": "FPBOSS",
+   "text": "Passive Stone als Bossloot (frühestens E+)"
+  },
+  {
+   "id": "FPBOSS.handwerk",
+   "quelle": "FPBOSS",
+   "text": "Handwerk/Crafting als spätere Erweiterung"
+  },
+  {
+   "id": "FPNPC.D12",
+   "quelle": "FPNPC",
+   "text": "D12 enter-Pfad verschärfen nach natürlichem Test"
+  },
+  {
+   "id": "FPNPCB1.B1",
+   "quelle": "FPNPCB1",
+   "text": "B1: vollständige E3-Felder im Kompaktkopf"
+  },
+  {
+   "id": "FPPULSEA.A",
+   "quelle": "FPPULSEA",
+   "text": "A1–A3: Ankunftsschutz bekannter NPCs, PULSE-Diagnose v2"
+  },
+  {
+   "id": "FPPULSE.10",
+   "quelle": "FPPULSE",
+   "text": "offene PULSE-Entscheidungen §10 (Reset nach Kampf, Stadt nachts, Abklingzeit u. a.)"
+  },
+  {
+   "id": "FPKAMPFW.flucht",
+   "quelle": "FPKAMPFW",
+   "text": "Fluchtmalus −10→−5 bzw. Startband-/Gruppenkalibrierung"
+  },
+  {
+   "id": "FPCAMP.L2",
+   "quelle": "FPCAMP",
+   "text": "L2 Fundvariation"
+  },
+  {
+   "id": "FPU07B.raumfakten",
+   "quelle": "FPU07B",
+   "text": "Raumfakten-Abruf I31 (Narrator-Erinnerung an Dungeonspuren)"
+  },
+  {
+   "id": "FPARCH.B2E",
+   "quelle": "FPARCH",
+   "text": "B2/E: Privatquest-Restpfade und historischer Pfadabbau"
+  },
+  {
+   "id": "FPFIN.ankauf",
+   "quelle": "FPFIN",
+   "text": "Engine-Ankauf von Standardloot"
+  },
+  {
+   "id": "FPBATCH22.lp",
+   "quelle": "FPBATCH22",
+   "text": "LP-/Lernraten senken, falls Lernen unpraktisch"
+  },
+  {
+   "id": "FPBATCH22.T31",
+   "quelle": "FPBATCH22",
+   "text": "T31 Cleave+Guard (zweite volle Skillaktion)"
+  },
+  {
+   "id": "FPHUD200.routine",
+   "quelle": "FPHUD200",
+   "text": "erweiterte Routineautonomie (Mitgehen in Nebenräume, Zahlungsfreigaben)"
+  },
+  {
+   "id": "FPFIX161.G2",
+   "quelle": "FPFIX161",
+   "text": "Verbrauch erzählter Objekte (Knochen) automatisch buchen"
+  },
+  {
+   "id": "FP190O.resolver",
+   "quelle": "FP190O",
+   "text": "Konsolidierung der Namens-/Ortsresolver"
+  },
+  {
+   "id": "RAIR.4.1",
+   "quelle": "RAIR",
+   "text": "λ-Gefahrenmodell je Minute für Rast/Warten/Reise"
+  },
+  {
+   "id": "RAIR.4.9",
+   "quelle": "RAIR",
+   "text": "Spielgefühlmetriken (unsichtbare Wände, 5-Gramme, Stichprobe)"
+  },
+  {
+   "id": "RMON.A",
+   "quelle": "RMON",
+   "text": "Paket A Glaubwürdige Körper (A1–A4)"
+  },
+  {
+   "id": "RMON.C",
+   "quelle": "RMON",
+   "text": "Paket C Sapienz, Lage, Populationen, sapiente Anführer"
+  },
+  {
+   "id": "RMON.B",
+   "quelle": "RMON",
+   "text": "Paket B Signaturen, Resistenz, Flug, Bossphasen"
+  },
+  {
+   "id": "RMON.ME",
+   "quelle": "RMON",
+   "text": "M-E Artkarte species.established"
+  },
+  {
+   "id": "RMON.7",
+   "quelle": "RMON",
+   "text": "acht offene Nutzerentscheidungen §7 (+10 Fragen §10.6)"
+  },
+  {
+   "id": "R200.sortiment",
+   "quelle": "R200",
+   "text": "Grundsortiment/Kleinzahlung ohne Kartenbestätigung"
+  },
+  {
+   "id": "R200.betrieb",
+   "quelle": "R200",
+   "text": "Betrieb als Gegenpartei statt wechselnder Bedienungen"
+  },
+  {
+   "id": "R200.memoryeditor",
+   "quelle": "R200",
+   "text": "NPC-Memory-Editor über #npc mit enger Korrekturoperation"
+  },
+  {
+   "id": "R200.xskip",
+   "quelle": "R200",
+   "text": "X-Skip per Narrator-Hinweis als kontrollierter Versuch"
+  },
+  {
+   "id": "R200.anderserzaehlen",
+   "quelle": "R200",
+   "text": "„Anders erzählen“ / letzte unabhängige Weltrevision ersetzen"
+  },
+  {
+   "id": "R200.alpha",
+   "quelle": "R200",
+   "text": "Alpha-Lehren: gemeinsame Kapazitätssperre, Save+Read-back"
+  },
+  {
+   "id": "RFABLE.V2",
+   "quelle": "RFABLE",
+   "text": "V2 Angriffsautorität über positive Quellentabelle"
+  },
+  {
+   "id": "RFABLE.V6V8",
+   "quelle": "RFABLE",
+   "text": "V6 tote Pfade auflösen, V8 Guard-Bilanz je Lauf"
+  },
+  {
+   "id": "ROPUS.P1",
+   "quelle": "ROPUS",
+   "text": "P1a–P1g Preis-/Planner-Paket"
+  },
+  {
+   "id": "ROPUS.KE",
+   "quelle": "ROPUS",
+   "text": "K-E Eröffnungslage engine-bestimmter Begegnungen"
+  },
+  {
+   "id": "ROPUS.O3O4",
+   "quelle": "ROPUS",
+   "text": "O3/O4 Suche am Ziel vorab würfeln; Mitgehen bei Arbeit"
+  },
+  {
+   "id": "R195.schild",
+   "quelle": "R195",
+   "text": "F-fine-Schild 5/3 (Plateau beseitigen)"
+  },
+  {
+   "id": "RPULSENPC.B",
+   "quelle": "RPULSENPC",
+   "text": "PULSE wählt passende bekannte Personen (Nutzerentscheidung offen)"
+  },
+  {
+   "id": "RPULSENPC.C",
+   "quelle": "RPULSENPC",
+   "text": "Motivvarianten, weicher Gesprächsfokus"
+  },
+  {
+   "id": "RNPCK.7",
+   "quelle": "RNPCK",
+   "text": "sechs NPC-Designentscheidungen §7 (Pin, Sichtbarkeit, Startanker, Romantik, Vergessen, Budget)"
+  },
+  {
+   "id": "RPARTY.offen",
+   "quelle": "RPARTY",
+   "text": "Party-Obergrenze, autonome Klassen-/Passive-Entwicklung von Begleitern"
+  },
+  {
+   "id": "RDISK.stadt",
+   "quelle": "RDISK",
+   "text": "Stadt-Grundgerüst/Stadtgenerator ohne feste Viertelzahl"
+  },
+  {
+   "id": "RPH1.C",
+   "quelle": "RPH1",
+   "text": "Variante C Abweichungsprüfung mit Kanonänderung (Wiederöffnungskriterium)"
+  },
+  {
+   "id": "R251.P5",
+   "quelle": "R251",
+   "text": "P5 Ortswechsel A/B (D4-Nutzerentscheidung)"
+  },
+  {
+   "id": "R251.P6",
+   "quelle": "R251",
+   "text": "P6 Agency-Guard einfrieren, messen, Regeln entfernen/halten"
+  },
+  {
+   "id": "R251.P9",
+   "quelle": "R251",
+   "text": "P9a/P9b/P10 Preisellipse, Korrekturrückmeldung"
+  },
+  {
+   "id": "R251.V2",
+   "quelle": "R251",
+   "text": "V2 Narration und Extraktion in einem Aufruf als Experiment"
+  },
+  {
+   "id": "R261G.D1",
+   "quelle": "R261G",
+   "text": "D1 kleines Planner-Modell als optionales A/B"
+  },
+  {
+   "id": "R261B.offen",
+   "quelle": "R261B",
+   "text": "offene Nutzerentscheidungen .261 (Lieferung/Eskorte, Quick Actions/Board/Handel, XP-Tempo)"
+  },
+  {
+   "id": "R261B.xlaenge",
+   "quelle": "R261B",
+   "text": "optionaler Fachplan X-Antwortlänge/Reasoning"
+  },
+  {
+   "id": "R214.wurf",
+   "quelle": "R214",
+   "text": "Verhandlungswurf als spätere Designoption"
+  },
+  {
+   "id": "R208MM.sidestep",
+   "quelle": "R208MM",
+   "text": "Sidestep-/Solo-Balance (25 % Distanzschutz)"
+  },
+  {
+   "id": "R203.xmodell",
+   "quelle": "R203",
+   "text": "kleines festes X-Modell als Kontrollarm"
+  },
+  {
+   "id": "RUSER16.B",
+   "quelle": "RUSER16",
+   "text": "Szene als Standard, Ortsknoten nur bei echter Grenze; Fragen 2/3"
+  },
+  {
+   "id": "RUIEV.F1b",
+   "quelle": "RUIEV",
+   "text": "F1 Option b: PULSE-Fenster für Überlandteil des kombinierten Rückwegs"
+  },
+  {
+   "id": "RUIEV.F3b",
+   "quelle": "RUIEV",
+   "text": "F3 b: Vorrang-Panel für Kampfbedienung"
+  },
+  {
+   "id": "RUIEV.F4c",
+   "quelle": "RUIEV",
+   "text": "F4 c: Einstellung „nur ältere HUDs ausblenden“"
+  },
+  {
+   "id": "RUI3.typen",
+   "quelle": "RUI3",
+   "text": "nicht umgesetzte Typisierungen: Suchentwurf, Verkaufsverweis, Registrierung, Engine-Angebote, Untersuchen"
+  },
+  {
+   "id": "RSTUI.rasthalt",
+   "quelle": "RSTUI",
+   "text": "Rast am Reisehalt im Reich"
+  },
+  {
+   "id": "RSTUI.timelines",
+   "quelle": "RSTUI",
+   "text": "Timelines-Erweiterung für Tester"
+  },
+  {
+   "id": "R275GR.C",
+   "quelle": "R275GR",
+   "text": "Restbefunde C2, C3, C5–C14 (R3)"
+  },
+  {
+   "id": "R275GR.N",
+   "quelle": "R275GR",
+   "text": "Restbefunde N1–N22 (R4)"
+  },
+  {
+   "id": "R275GR.9",
+   "quelle": "R275GR",
+   "text": "Forschungsideen §9 (Laufweg als ein Wert, Zugkarte liest Ergebnis, typisierte Befehle, Obhut, Aktionsverzeichnis, Projektion)"
+  },
+  {
+   "id": "R275GA.T6",
+   "quelle": "R275GA",
+   "text": "T6 geheime Tätigkeit, zweite Lernsitzung, Zahlbestätigung im Partybereich"
+  },
+  {
+   "id": "R276.umgebung",
+   "quelle": "R276",
+   "text": "Touch, Bildschirmleser, Zoom ungeprüft"
+  },
+  {
+   "id": "R276GPT.0304",
+   "quelle": "R276GPT",
+   "text": "GPT-03 Zwischenfortschritt in der Zugkarte, GPT-04 Mengenwahl bei Stapeln"
+  },
+  {
+   "id": "R262.ziel",
+   "quelle": "R262",
+   "text": "Zielknöpfe bei mehrdeutigem Ziel (auch vor Kampfbeginn)"
+  },
+  {
+   "id": "R262.hud",
+   "quelle": "R262",
+   "text": "E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang"
+  },
+  {
+   "id": "R261CL.wirtschaft",
+   "quelle": "R261CL",
+   "text": "Wirtschaft vor D: Materialwert-Drift, D-Waffenregel"
+  },
+  {
+   "id": "R261CL.startstadt",
+   "quelle": "R261CL",
+   "text": "E-Einstieg je Startstadt (Kanonorte offen)"
+  },
+  {
+   "id": "R261CL.begleiter",
+   "quelle": "R261CL",
+   "text": "Begleiterwachstum, E-Söldner"
+  },
+  {
+   "id": "R268.U19",
+   "quelle": "R268",
+   "text": "U19-P1–P3 (NPC-Ressourcen, Identitätsbeschreibung, Awareness im Gespräch)"
+  },
+  {
+   "id": "R245.wiedererkennung",
+   "quelle": "R245",
+   "text": "indirekte NPC-Wiedererkennung (met_evidence)"
+  },
+  {
+   "id": "R245.rueckweg",
+   "quelle": "R245",
+   "text": "bestätigter Rückweg ohne Modellaufruf"
+  },
+  {
+   "id": "R266.board",
+   "quelle": "R266",
+   "text": "Gildenboard beim Eintreffen, Gerüchte als Inspiration"
+  },
+  {
+   "id": "R269.pulse",
+   "quelle": "R269",
+   "text": ".269 additive PULSE-Chance mit Kappe (Nachjustierung nach User19)"
+  },
+  {
+   "id": "S0511.E2E3",
+   "quelle": "S0511R",
+   "text": "NPC E2 Wiederbegegnungen/Absprachen und E3 Persönlichkeitsanker"
+  },
+  {
+   "id": "S2111.bossloot",
+   "quelle": "S2111",
+   "text": "Bossloot V1 (U1–U11)"
+  },
+  {
+   "id": "S33.pulse.zeit",
+   "quelle": "S33",
+   "text": "PULSE: keine Zeitexposition/Hybrid, kein separater roadLine-Wurf"
+  },
+  {
+   "id": "S1022.71",
+   "quelle": "S1022",
+   "text": "Klärung 22.10.: Ablehnung #71 durch Patch-9-Entscheidung (drei Startklassen) ersetzt"
+  },
+  {
+   "id": "RUI01.layoutB",
+   "quelle": "RUI01",
+   "text": "Layout B (Seitenpanel)"
+  },
+  {
+   "id": "RSTUI.tts",
+   "quelle": "RSTUI",
+   "text": "Sprachausgabe (TTS)"
+  },
+  {
+   "id": "RSTUI.fremd",
+   "quelle": "RSTUI",
+   "text": "ST-Fremdfunktionen (Quick Replies, Function Calling, Tracker, Bildgenerierung)"
+  },
+  {
+   "id": "RDISK.vorab",
+   "quelle": "RDISK",
+   "text": "„Engine bucht zuerst“: vorab gebuchte Ankunft"
+  },
+  {
+   "id": "RUIEV.F8b",
+   "quelle": "RUIEV",
+   "text": "räumliche Dungeonkarte"
+  },
+  {
+   "id": "RUIEV.F9bc",
+   "quelle": "RUIEV",
+   "text": "Personenkarten mit Ankern/Haltung"
+  },
+  {
+   "id": "RMON.MF",
+   "quelle": "RMON",
+   "text": "Bestiarium-Datenbank, LLM-Statblock je Art, Ökosimulation, Moralzahl"
+  },
+  {
+   "id": "RPARTY.aus",
+   "quelle": "RPARTY",
+   "text": "Party-Ausschlüsse (Direktsteuerung, Raster, Downed, Gruppeninventar, Loyalitätszahl)"
+  },
+  {
+   "id": "R251.aus",
+   "quelle": "R251",
+   "text": "Validierungs-Ausschlüsse (.251): Fuzzy-Matching, Wortlisten, Vertrauen in erzählte Ankunft, Planner abschaffen"
+  },
+  {
+   "id": "R261G.aus",
+   "quelle": "R261G",
+   "text": "Rollen zusammenlegen, DB statt Event-Sourcing, Neuarchitektur"
+  },
+  {
+   "id": "R195.aus",
+   "quelle": "R195",
+   "text": "Bossbuff, Rüstungsnerf, Rüstungsgewicht"
+  },
+  {
+   "id": "R263.ersetzt",
+   "quelle": "R263",
+   "text": "nicht gewählte E-Varianten (F+4, Preise 196–910, Stone 400, S-A, Rüstungsfaktor 0,4)"
+  },
+  {
+   "id": "RPULSENPC.aus",
+   "quelle": "RPULSENPC",
+   "text": "höhere Raten, Cooldowns, feste Nachrichtentakte, Sympathiewerte"
+  },
+  {
+   "id": "FPSHOP.canon",
+   "quelle": "FPSHOP",
+   "text": "Shopangebote über canon:true; Pflicht-Verhandlungsphase"
+  },
+  {
+   "id": "FP192.still",
+   "quelle": "FP192",
+   "text": "stille Teilbuchung der Bewegung"
+  },
+  {
+   "id": "R265.satzparser",
+   "quelle": "R265N",
+   "text": "Satzparser am Gate (.264), neue Sonderwortlisten"
+  },
+  {
+   "id": "FPSTEALTH.aus",
+   "quelle": "FPSTEALTH",
+   "text": "Stealth-Ressource, Geräuschtabelle, Dauerstealth"
+  }
+ ],
+ "eintraege": [
+  {
+   "id": "H-A01",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Systemkarten, Zugkarte und hervorgehobene Ereignisse",
+   "kennungen": [
+    "K20.K04",
+    "141.UI.01",
+    "141.UI.03",
+    "141.DUN.10"
+   ],
+   "belege": [
+    "[Abnahme .276](../../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md)",
+    "[Codebeleg C19](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A02",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Kampf-HUD: Gruppenkampf, Defense/Utility, Kosten vor Aktion, HP-Wahrheit, typisierte Kampfaktion",
+   "kennungen": [
+    "K20.K05",
+    "141.UI.04",
+    "141.UI.05",
+    "141.UI.06",
+    "141.UI.07",
+    "Z08.1"
+   ],
+   "belege": [
+    "[Abnahme .209](../../recherche/ABNAHME_209_KOMPAKTES_AKTIONS_HUD.md)",
+    "[Kanon §5](../../02_DESIGN_KANON.md#5-kampf-und-progression)"
+   ],
+   "umgesetzt": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A03",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Optionale Aktionsvorschläge statt Quick Replies (eigener Aktionsbereich)",
+   "kennungen": [
+    "K20.K20",
+    "141.UI.11",
+    "33.Q5"
+   ],
+   "belege": [
+    "[Gesamtabnahme .275](../../recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md)",
+    "[ST-UI-Analyse](../../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)"
+   ],
+   "umgesetzt": "Aktionsbereich mit Reitern E0–E10; ST-Quick-Replies bewusst nicht verwendet",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": [
+    "H-A04",
+    "H-A05",
+    "H-A07",
+    "V-24"
+   ]
+  },
+  {
+   "id": "H-A04",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Journal und Quest-Historie",
+   "kennungen": [
+    "K20.K11",
+    "141.UI.10",
+    "141.QST.03",
+    "UI-I2"
+   ],
+   "belege": [
+    "[Codebeleg C06](codebelege_ausgabe.md)",
+    "[UI-I2](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
+   ],
+   "umgesetzt": "#journal (Ziele, bekannte Orte, offene/erledigte Fäden), Aufträge-Bereich E6",
+   "rest": "erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records",
+   "gate": "",
+   "leitplanke": "keine zweite Zustandsquelle",
+   "siehe": []
+  },
+  {
+   "id": "H-A05",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Fokuszeile / angeheftetes Ziel",
+   "kennungen": [
+    "K20.K06",
+    "141.UI.08",
+    "141.QST.04"
+   ],
+   "belege": [
+    "[M1 „Wege & Ziele“](../../recherche/abnahme_271/M1_ABNAHME_271.md)"
+   ],
+   "umgesetzt": "aktive Aufträge mit Ziel, „Wege & Ziele“",
+   "rest": "frei vom Spieler angeheftetes Reise-/Questziel",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A06",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Schematische Dungeonkarte",
+   "kennungen": [
+    "141.DUN.05"
+   ],
+   "belege": [
+    "[M4 .274](../../recherche/abnahme_274/M4_ABNAHME_274.md)",
+    "[Codebeleg C19](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "F8 .274; Reste N13/C13 siehe H-A16",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": [
+    "H-A16",
+    "V-27"
+   ]
+  },
+  {
+   "id": "H-A07",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Schematische Welt- und Reisekarte",
+   "kennungen": [
+    "UI-I1",
+    "141.UI.09"
+   ],
+   "belege": [
+    "[UI-I1](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
+   ],
+   "umgesetzt": "",
+   "rest": "nur bekannte Orte und Verbindungen",
+   "gate": "",
+   "leitplanke": "keine erfundene Geometrie, keine unbekannten Orte",
+   "siehe": []
+  },
+  {
+   "id": "H-A08",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "NPC-Verzeichnis",
+   "kennungen": [
+    "UI-I3"
+   ],
+   "belege": [
+    "[UI-I3](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
+   ],
+   "umgesetzt": "",
+   "rest": "Übersicht bekannter Personen (Rolle, Erlebnisse, letzter Ort); heute #npc einzeln und Personenkarten F9",
+   "gate": "",
+   "leitplanke": "nur Spielerwissen (F9)",
+   "siehe": [
+    "H-C07"
+   ]
+  },
+  {
+   "id": "H-A09",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Bestiarium (entdeckte Monster, erworbenes Wissen)",
+   "kennungen": [
+    "UI-I4"
+   ],
+   "belege": [
+    "[UI-I4](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
+   ],
+   "umgesetzt": "",
+   "rest": "Ansicht aus vorhandenem Wissen",
+   "gate": "",
+   "leitplanke": "nicht mit der verworfenen Bestiarium-Datenbank M-A verwechseln",
+   "siehe": [
+    "V-29"
+   ]
+  },
+  {
+   "id": "H-A10",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Ausrüstungsvergleich",
+   "kennungen": [
+    "UI-I5"
+   ],
+   "belege": [
+    "[E-HUD .262](../../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md)"
+   ],
+   "umgesetzt": "E7-Vergleichstext",
+   "rest": "erweiterter Vergleich UI-I5",
+   "gate": "",
+   "leitplanke": "keine zweite Berechnung",
+   "siehe": []
+  },
+  {
+   "id": "H-A11",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Konfigurierbare HUDs und Debug- vs. Spieleransicht",
+   "kennungen": [
+    "UI-I6",
+    "141.UI.02",
+    "RUIEV.F4c"
+   ],
+   "belege": [
+    "[F4](../../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md)",
+    "[Codebeleg C06](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "#audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft",
+   "rest": "Ausblendoption F4 c, frei konfigurierbare Dichte UI-I6",
+   "gate": "nach Spielerfahrung (F4)",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A12",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "zurückgestellt",
+   "titel": "Optionale Musik und Umgebungsgeräusche",
+   "kennungen": [
+    "UI-I7"
+   ],
+   "belege": [
+    "[ST-UI-Analyse §2](../../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "lokale abschaltbare Audiowiedergabe",
+   "gate": "eigene Nutzerentscheidung; Sprachausgabe (TTS) ist verworfen",
+   "leitplanke": "",
+   "siehe": [
+    "V-23"
+   ]
+  },
+  {
+   "id": "H-A13",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Inventarsuche und Filter",
+   "kennungen": [
+    "UI-I8"
+   ],
+   "belege": [
+    "[UI-I8](../../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)"
+   ],
+   "umgesetzt": "",
+   "rest": "Suche/Filter in langen Kampagnen auf Basis von E7",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A14",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Todesmeldung CHARACTER DEAD",
+   "kennungen": [
+    "S141.4.2.pctod"
+   ],
+   "belege": [
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[Codebeleg C19](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung",
+   "rest": "eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel)",
+   "gate": "",
+   "leitplanke": "kein Knopf ohne echte Funktion",
+   "siehe": []
+  },
+  {
+   "id": "H-A15",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "zurückgestellt",
+   "titel": "E11 grafische Charaktererstellung",
+   "kennungen": [
+    "ROAD.E11"
+   ],
+   "belege": [
+    "[UI-Masterplan E11](../../recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Auswahlkarten senden die gewöhnliche Erstellungsnachricht",
+   "gate": "optional, unbeauftragt",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A16",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Restbefunde .275/.276 (C2–C14, N1–N22, GPT-03/04, T6, Umgebungen)",
+   "kennungen": [
+    "R275GR.C",
+    "R275GR.N",
+    "R276GPT.0304",
+    "R275GA.T6",
+    "R276.umgebung",
+    "RUIEV.F3b"
+   ],
+   "belege": [
+    "[Gegenreview .275 §4](../../recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md)",
+    "[Abnahme .276 §6](../../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#6-verbleibende-beobachtungs--und-komfortpunkte)",
+    "[GPT .276](../../recherche/AVERETH_276_GPT_DIFFREVIEW.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom",
+   "gate": "Auswertung User21; Forschung A nur zielgerichtet",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A17",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Automatische Anzeige des Weltabgleichs mit Vortippen",
+   "kennungen": [
+    "Z08.4"
+   ],
+   "belege": [
+    "[Codebeleg C17](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": ".203 Weltabschlussstatus",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A18",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "„So übernehmen / Bearbeiten / Nicht übernehmen“ statt Reparaturrequests",
+   "kennungen": [
+    "Z08.2"
+   ],
+   "belege": [
+    "[Zielbild 08 §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md)",
+    "[Analyse .200 §5](../../recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md)",
+    "[Codebeleg C16](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt",
+   "gate": "nur bei wieder belegter Reparaturlast",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A19",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Zielknöpfe bei mehrdeutigem Ziel",
+   "kennungen": [
+    "R262.ziel"
+   ],
+   "belege": [
+    "[.262 §10](../../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md)",
+    "[.245](../../recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Rückfrage direkt mit Zielknöpfen beantworten, auch vor Kampfbeginn",
+   "gate": "",
+   "leitplanke": "kein automatischer Angriff auf den „nächsten“ Gegner",
+   "siehe": []
+  },
+  {
+   "id": "H-A20",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Weitere typisierte Aktionen (Suche, Verkauf, Registrierung, Engine-Angebote, Untersuchen, Mengenwähler)",
+   "kennungen": [
+    "RUI3.typen",
+    "FP207.mengen",
+    "FP207.verhandeln"
+   ],
+   "belege": [
+    "[Aktionskatalog §3](../../recherche/AVERETH_UI3_AKTIONSKATALOG.md)",
+    "[Fachplan .207 Stufe 3](../../patch_plans_10b/FACHPLAN_207_HANDELS_HUD.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Katalogvorschläge ohne Umsetzung; „Untersuchen“ erst bei Bedarf",
+   "gate": "",
+   "leitplanke": "keine Typisierung sozialer Handlungen, keine Spielerwürfe per Knopf",
+   "siehe": []
+  },
+  {
+   "id": "H-A21",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "offen",
+   "titel": "Forschungsideen des Gegenreviews .275 §9 (Laufweg als ein Wert, Aktionsverzeichnis, Obhut, Projektion)",
+   "kennungen": [
+    "R275GR.9"
+   ],
+   "belege": [
+    "[Gegenreview .275 §9](../../recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Architekturvereinfachungen ohne Auftrag",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A22",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "umgesetzt",
+   "titel": "Agency-Regel in der tatsächlich verwendeten Character Description",
+   "kennungen": [
+    "Z08.7"
+   ],
+   "belege": [
+    "[Narrator-Contract-AB .265](../../recherche/AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md)"
+   ],
+   "umgesetzt": "Narratorvertrag v4 als Description (.265 ff.)",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-A23",
+   "feld": "Bedienung/UI",
+   "forschung": "A",
+   "status": "teilweise",
+   "titel": "Rast, Warten und Schnellreise als Systemweg",
+   "kennungen": [
+    "33.Q3",
+    "S141.6.wait",
+    "S141.6.fasttravel",
+    "141.TRV.09",
+    "141.ALT.07",
+    "R245.rueckweg",
+    "RSTUI.rasthalt"
+   ],
+   "belege": [
+    "[Codebeleg C07](codebelege_ausgabe.md)",
+    "[Codebeleg C08](codebelege_ausgabe.md)",
+    "[Kanon §9 F2](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)"
+   ],
+   "umgesetzt": "#rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10",
+   "rest": "kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt",
+   "gate": "",
+   "leitplanke": "kein Teleport; Rast behält PULSE- und Zeitregeln",
+   "siehe": []
+  },
+  {
+   "id": "H-A24",
+   "feld": "Bedienung/UI",
+   "forschung": "A/E",
+   "status": "teilweise",
+   "titel": "E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang",
+   "kennungen": [
+    "R262.hud"
+   ],
+   "belege": [
+    "[.262 §10](../../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md)",
+    "[Kanon §9 (.263-Anzeigen)](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)"
+   ],
+   "umgesetzt": ".263 Gefahren-/Skill-/Ausrüstungsanzeigen",
+   "rest": "Rangaufstiegshinweis (halbe XP) und Begleiterrang nicht belegt",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-B01",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "umgesetzt",
+   "titel": "PULSE als ein Ereignisfenster je Zug inkl. ROAD AHEAD, Rast- und Dungeonunterbrechung",
+   "kennungen": [
+    "33.W5",
+    "33.W6",
+    "33.W7",
+    "K20.K12",
+    "S141.6a.rast",
+    "141.TRV.03",
+    "141.TRV.04",
+    "141.TRV.06",
+    "S141.4.2.hash"
+   ],
+   "belege": [
+    "[Kanon §8](../../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen)",
+    "[PULSE-Plan](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)",
+    "[Codebeleg C18](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": [
+    "H-B02",
+    "V-20",
+    "V-21"
+   ]
+  },
+  {
+   "id": "H-B02",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "teilweise",
+   "titel": "PULSE Paket D: Auswertung und Feinjustierung",
+   "kennungen": [
+    "KAN.pulseD",
+    "S2111.pulseD",
+    "R269.pulse",
+    "RUIEV.F1b",
+    "FPPULSE.10"
+   ],
+   "belege": [
+    "[Abnahme .269 (additive Formel)](../../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md)",
+    "[PULSE-Plan §6/§10](../../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)"
+   ],
+   "umgesetzt": ".269: additive Chance (Basis 3, Umgebung, Tageszeit, +1 je Fehlwurf bis +10, Kappe 40 %) nach User19",
+   "rest": "weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit)",
+   "gate": "natürliche Daten User21; Forschung B",
+   "leitplanke": "Kanon §8 beschreibt noch die Paket-A-Formel (Drift, siehe Bericht §6)",
+   "siehe": []
+  },
+  {
+   "id": "H-B03",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "zurückgestellt",
+   "titel": "Begrenzte NPC-/Fraktionsuhren",
+   "kennungen": [
+    "33.W8",
+    "141.NPC.09",
+    "04.mem.uhren"
+   ],
+   "belege": [
+    "[Recherche §4.2](../../recherche/AI_RPG_RECHERCHE_20261028.md#42-npc--und-fraktionsuhren)",
+    "[Codebeleg C15](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "wenige Uhren je Region mit kleinen engine-eigenen Folgen",
+   "gate": "nach belastbarer E2/E3-/PULSE-Evidenz",
+   "leitplanke": "Uhr bildet Absicht ab, kein Drehbuch; nie XP/Geld/Kampf",
+   "siehe": []
+  },
+  {
+   "id": "H-B04",
+   "feld": "Welt/PULSE",
+   "forschung": "B/C",
+   "status": "teilweise",
+   "titel": "Gerüchte und Wissensverbreitung",
+   "kennungen": [
+    "33.W9",
+    "141.NPC.08",
+    "04.mem.geruechte"
+   ],
+   "belege": [
+    "[Recherche §4.3](../../recherche/AI_RPG_RECHERCHE_20261028.md#43-wissensverbreitung-außerhalb-der-szene)",
+    "[Codebeleg C14](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "Gerücht als Quelle („suspects“), Orte „by rumour“, Dungeon-Hörensagen",
+   "rest": "Weitergabe zwischen NPCs über Ort/Beruf/Beziehung mit Verzögerung",
+   "gate": "bei nachgewiesenem Bedarf",
+   "leitplanke": "keine Engine-Verfälschungen, kein globaler Ruf, Geheimnisse nie",
+   "siehe": []
+  },
+  {
+   "id": "H-B05",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "offen",
+   "titel": "Story Sifting (natürliche Anschlussgeschichten als Erzählhinweis)",
+   "kennungen": [
+    "33.W10",
+    "04.mem.sifting"
+   ],
+   "belege": [
+    "[Recherche §4.5](../../recherche/AI_RPG_RECHERCHE_20261028.md#45-story-sifting-nur-als-erzählhinweis)",
+    "[Codebeleg C15](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "höchstens ein Hinweis je Zug aus gebuchten Events",
+   "gate": "",
+   "leitplanke": "nie gebucht, keine Quest, keine neue Wahrheit",
+   "siehe": []
+  },
+  {
+   "id": "H-B06",
+   "feld": "Welt/PULSE",
+   "forschung": "B/C",
+   "status": "zurückgestellt",
+   "titel": "Plausible kleine Tagesroutinen",
+   "kennungen": [
+    "141.NPC.02",
+    "04.mem.routinen"
+   ],
+   "belege": [
+    "[33 Kandidaten W3](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[.251 §7 (V3 verworfen)](../../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "wenige typische Orte/Zeiten für Stammpersonal",
+   "gate": "nur bei belegtem Kontinuitätsbedarf",
+   "leitplanke": "keine NPC-Tagesablauf-Simulation (V3 .251)",
+   "siehe": []
+  },
+  {
+   "id": "H-B07",
+   "feld": "Welt/PULSE",
+   "forschung": "B/G",
+   "status": "teilweise",
+   "titel": "Fremde Abenteurergruppen und wiederkehrende Abenteurer",
+   "kennungen": [
+    "141.NPC.10",
+    "141.DUN.12"
+   ],
+   "belege": [
+    "[Codebeleg C19](codebelege_ausgabe.md)",
+    "[Kanon §7](../../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)"
+   ],
+   "umgesetzt": "benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit",
+   "rest": "wiederkehrende Abenteurer außerhalb von Dungeons",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-B08",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "offen",
+   "titel": "Szenenpassende PULSE-Ereignisse und bekannte Personen",
+   "kennungen": [
+    "RPULSENPC.B",
+    "RPULSENPC.C",
+    "FPPULSEA.A"
+   ],
+   "belege": [
+    "[PULSE/NPC-Analyse §9/§10](../../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md)",
+    "[Fachplan PULSE-NPC A](../../patch_plans_10b/FACHPLAN_PULSE_NPC_A_BEGEGNUNGSBUCHUNG_2026-11-15.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "zwei offene Nutzerentscheidungen (bekannte Personen bevorzugen, Gesprächsschutz weich/hart); A1–A3 als Plan",
+   "gate": "natürliche Beobachtung; Forschung B",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-B09",
+   "feld": "Welt/PULSE",
+   "forschung": "B",
+   "status": "offen",
+   "titel": "Stadt-Grundgerüst / Stadtgenerator",
+   "kennungen": [
+    "RDISK.stadt",
+    "RUSER16.B"
+   ],
+   "belege": [
+    "[Diskussion 29.11.](../../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)",
+    "[User16](../../recherche/AVERETH_USER16_ORTS_UND_SZENENARCHITEKTUR_ENTSCHEIDUNGSVORLAGE.md)"
+   ],
+   "umgesetzt": "Szene als Standard, `scene.approaching` (.269)",
+   "rest": "größenabhängige Viertel als späteres Paket",
+   "gate": "",
+   "leitplanke": "keine feste Viertelzahl",
+   "siehe": []
+  },
+  {
+   "id": "H-C01",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "umgesetzt",
+   "titel": "NPC-Identität, Wiederbegegnung und Dienstleistungsrollen",
+   "kennungen": [
+    "33.W3",
+    "K20.K09",
+    "141.NPC.01",
+    "141.NPC.05",
+    "141.NPC.06"
+   ],
+   "belege": [
+    "[Kanon §3](../../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding)",
+    "[NPC-Analyse](../../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md)"
+   ],
+   "umgesetzt": "E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": [
+    "H-B06"
+   ]
+  },
+  {
+   "id": "H-C02",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "umgesetzt",
+   "titel": "Absprachen und Persönlichkeitsanker (E2-B/E3)",
+   "kennungen": [
+    "S0511.E2E3",
+    "FPNPCB1.B1",
+    "FPNPC.D12"
+   ],
+   "belege": [
+    "[Kanon §3](../../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding)",
+    "[NPC-Fachplan](../../patch_plans_10b/NPC_E2_E3_FACHPLAN.md)"
+   ],
+   "umgesetzt": "E2-B .172/.173, E3 .174, V-1 .183",
+   "rest": "B1-Kompaktkopf und D12 nur als Plan; Ankeränderung natürlich kaum belegt",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-C03",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "zurückgestellt",
+   "titel": "Salienz, Beziehungsentwicklung und zweistufiges NPC-Gedächtnis (E4, Pin)",
+   "kennungen": [
+    "33.W2",
+    "S141.3b.zweistufig",
+    "S141.3b.npcbefehl",
+    "S0511.npcpin",
+    "S0511.E4",
+    "04.mem.favoriten",
+    "141.NPC.07",
+    "RNPCK.7"
+   ],
+   "belege": [
+    "[NPC-Analyse §6/§7](../../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md)",
+    "[141-Archiv §3b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[Codebeleg C07](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen",
+   "gate": "natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C",
+   "leitplanke": "keine Beziehungspunkte, keine zweite Dossierbank",
+   "siehe": [
+    "V-14"
+   ]
+  },
+  {
+   "id": "H-C04",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "zurückgestellt",
+   "titel": "NPC-Eigeninitiative und Agenden (E5)",
+   "kennungen": [
+    "33.W4",
+    "S0511.E5"
+   ],
+   "belege": [
+    "[Roadmap 21.11. §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[.261 §8](../../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "begrenzte Absichten mit kleinen Folgen während Abwesenheit",
+   "gate": "nach E4 und PULSE-Evidenz",
+   "leitplanke": "keine Tick-Agenten je NPC",
+   "siehe": []
+  },
+  {
+   "id": "H-C05",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "zurückgestellt",
+   "titel": "Bogen-Gedächtnis (Zusammenfassung an Szenenbrüchen)",
+   "kennungen": [
+    "S3010.7a.bogen"
+   ],
+   "belege": [
+    "[Recherche §4.4](../../recherche/AI_RPG_RECHERCHE_20261028.md#44-bogen-gedächtnis-ebene-4-erst-nach-der-messung-aus-3b)"
+   ],
+   "umgesetzt": "",
+   "rest": "Event mit Quell-IDs, verfällt mit Quelle",
+   "gate": "nach Messung der Abruflücken",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-C06",
+   "feld": "NPC",
+   "forschung": "C/F",
+   "status": "teilweise",
+   "titel": "Natürlicher NPC-Langzeittest und Spielgefühlmessung",
+   "kennungen": [
+    "33.W1",
+    "33.T4",
+    "S141.3b.test",
+    "S3010.7a.spielgefuehl",
+    "RAIR.4.9"
+   ],
+   "belege": [
+    "[Testindex](../../testrun_10b/README.md)",
+    "[Recherche §4.9](../../recherche/AI_RPG_RECHERCHE_20261028.md#49-spielgefühl-messen)"
+   ],
+   "umgesetzt": "persönliche Usertests User01–User20 mit Reviews",
+   "rest": "objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug",
+   "gate": "User21-Auswertung, Forschung F",
+   "leitplanke": "LLM-Bewerter kein Abnahmekriterium",
+   "siehe": []
+  },
+  {
+   "id": "H-C07",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "offen",
+   "titel": "NPC-Gedächtnis-Einsicht und enge Korrektur über #npc",
+   "kennungen": [
+    "Z08.6",
+    "R200.memoryeditor"
+   ],
+   "belege": [
+    "[Zielbild 08 §6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md)",
+    "[Analyse .200 §5](../../recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Herkunft sichtbar, Korrektur der letzten unabhängigen Absprache",
+   "gate": "",
+   "leitplanke": "nur Spielerwissen (F9); keine frei editierbaren JSON-Pfade; Geheimnisse getrennt",
+   "siehe": [
+    "H-A08"
+   ]
+  },
+  {
+   "id": "H-C08",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "teilweise",
+   "titel": "Party, dauerhafte Begleiter und Begleiterentwicklung",
+   "kennungen": [
+    "RPARTY.offen",
+    "R261CL.begleiter"
+   ],
+   "belege": [
+    "[Kanon Party](../../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich)",
+    "[Party-Fachplanung §12](../../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md)"
+   ],
+   "umgesetzt": ".217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung",
+   "rest": "Party-Obergrenze, Wachstum der Begleiter, E-Söldner",
+   "gate": "natürliches Spiel; Forschung C",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-C09",
+   "feld": "NPC",
+   "forschung": "C",
+   "status": "zurückgestellt",
+   "titel": "Offene Kontinuitätsbefunde (U19-P1–P3, indirekte Wiedererkennung)",
+   "kennungen": [
+    "R268.U19",
+    "R245.wiedererkennung"
+   ],
+   "belege": [
+    "[GPT .268](../../recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md)",
+    "[.245](../../recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "NPC-Ressourcen im Gespräch, Identitätsbeschreibung, Awareness, met_evidence",
+   "gate": "weitere natürliche Evidenz",
+   "leitplanke": "keine Wortlisten, keine Munitionsmechanik",
+   "siehe": []
+  },
+  {
+   "id": "H-D01",
+   "feld": "Quests/Gilde",
+   "forschung": "D",
+   "status": "umgesetzt",
+   "titel": "Gildenboard-Grundsystem (Erfüllbarkeit, Engine-Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard, q.dungeon)",
+   "kennungen": [
+    "141.QST.02",
+    "141.QST.05",
+    "141.QST.06",
+    "141.QST.07",
+    "141.QST.10",
+    "141.QST.12",
+    "K20.K03",
+    "S141.4.1.questgen"
+   ],
+   "belege": [
+    "[Kanon §6](../../02_DESIGN_KANON.md#6-quests-und-gilde)",
+    "[Tagesboard .208](../../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)",
+    "[Codebeleg C13](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "Patch 8.x, .157, .208",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-D02",
+   "feld": "Quests/Gilde",
+   "forschung": "D/E",
+   "status": "offen",
+   "titel": "Höhere Gildenquests mit zusätzlichen prüfbaren Zielen und Meilensteinen",
+   "kennungen": [
+    "K20.K07",
+    "33.Q6",
+    "S141.5.zielbausteine",
+    "04.mem.questvarianten"
+   ],
+   "belege": [
+    "[141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine",
+   "gate": "E-Erfahrung; Forschung D",
+   "leitplanke": "keine starre Plotkette, keine Privatquest-Formalisierung",
+   "siehe": []
+  },
+  {
+   "id": "H-D03",
+   "feld": "Abenteuer",
+   "forschung": "D",
+   "status": "offen",
+   "titel": "Neue Abenteuerfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)",
+   "kennungen": [
+    "141.QST.01",
+    "04.abenteuerfamilien"
+   ],
+   "belege": [
+    "[Forschung D](../../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026)",
+    "[Kanon §6](../../02_DESIGN_KANON.md#6-quests-und-gilde)"
+   ],
+   "umgesetzt": "",
+   "rest": "Questfamilien als Gerüst; nur Jagd/Clearance aktiv",
+   "gate": "Fachentscheidung nach Forschung D",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-D04",
+   "feld": "Abenteuer",
+   "forschung": "D",
+   "status": "zurückgestellt",
+   "titel": "Wiederaufnahme ruhender Lieferung/Eskorte",
+   "kennungen": [
+    "33.Q7",
+    "141.QST.08",
+    "R261B.offen"
+   ],
+   "belege": [
+    "[Kanon §0/§6](../../02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung)",
+    "[Codebeleg C05](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "neue Angebote nach Agency-/Übergabe-Gegenfällen",
+   "gate": "Fachentscheidung (offene Nutzerentscheidung .261)",
+   "leitplanke": "Mechanik nicht als Legacy entfernen",
+   "siehe": []
+  },
+  {
+   "id": "H-D05",
+   "feld": "Quests/Gilde",
+   "forschung": "D",
+   "status": "zurückgestellt",
+   "titel": "Überlappende Jagden und spezifische Ziele (Rudelalpha)",
+   "kennungen": [
+    "33.Q8",
+    "S3010.7e.alpha",
+    "S3010.7e.kreditreihenfolge",
+    "04.mem.jagden",
+    "KAN.ueberlappung"
+   ],
+   "belege": [
+    "[Katalog 30.10. §7e](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[Kanon §6](../../02_DESIGN_KANON.md#6-quests-und-gilde)"
+   ],
+   "umgesetzt": "",
+   "rest": "jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel",
+   "gate": "Nutzerwunsch vom 30.10. vorhanden; Kill-Kreditmodell fehlt",
+   "leitplanke": "keine Doppelzahlung",
+   "siehe": []
+  },
+  {
+   "id": "H-D06",
+   "feld": "Quests/Gilde",
+   "forschung": "D",
+   "status": "teilweise",
+   "titel": "Alternative Lösungswege, Folgeaufträge, regionale Identität, Qualitätsfilter",
+   "kennungen": [
+    "141.QST.09",
+    "141.QST.11",
+    "141.QST.13",
+    "141.QST.14",
+    "K20.K08"
+   ],
+   "belege": [
+    "[Boardprüfung .208](../../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)"
+   ],
+   "umgesetzt": "Vertreiben zählt (drive_off), Boardvalidierung",
+   "rest": "kausale Folgeaufträge, regionale Identität",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-D07",
+   "feld": "Quests/Gilde",
+   "forschung": "D",
+   "status": "offen",
+   "titel": "Gildenboard beim Eintreffen; Gerüchte als Inspiration lokaler Aufträge",
+   "kennungen": [
+    "04.gildenboard",
+    "R266.board"
+   ],
+   "belege": [
+    "[User18 .266](../../recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Board früher erzeugen",
+   "gate": "",
+   "leitplanke": "Boardlesen erzeugt keine Monster/Ortswechsel",
+   "siehe": []
+  },
+  {
+   "id": "H-D08",
+   "feld": "Dungeon",
+   "forschung": "D/G",
+   "status": "teilweise",
+   "titel": "Dungeonvielfalt (Ebenen, Ressourcen, Resetvarianten, seltene Ereignisse, Hort)",
+   "kennungen": [
+    "33.Q9",
+    "141.DUN.04",
+    "141.DUN.08",
+    "141.DUN.09",
+    "S2111.b5boss",
+    "FPBOSS.hort"
+   ],
+   "belege": [
+    "[Kanon §7](../../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)",
+    "[Bossloot §2 C](../../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md)"
+   ],
+   "umgesetzt": "Abschnittsfolge B5, Zyklen, Wanderminion (PULSE B)",
+   "rest": "Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege",
+   "gate": "Forschung D/G",
+   "leitplanke": "keine Seitenkammern (D1a), kein Drei-Kampf-Skript",
+   "siehe": []
+  },
+  {
+   "id": "H-D09",
+   "feld": "Dungeon",
+   "forschung": "D",
+   "status": "umgesetzt",
+   "titel": "Dungeon-Grundstruktur (System-Dungeon, Gate-Info, Ebenenstand, Rangwarnung, sichere Rückwege)",
+   "kennungen": [
+    "141.DUN.01",
+    "141.DUN.02",
+    "141.DUN.03",
+    "141.DUN.06",
+    "141.DUN.11"
+   ],
+   "belege": [
+    "[Kanon §7](../../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)"
+   ],
+   "umgesetzt": "Patch 8, .157, .190",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-D10",
+   "feld": "Erkundung",
+   "forschung": "D/G",
+   "status": "teilweise",
+   "titel": "Erkundungs- und Fundbeute außerhalb von Kämpfen",
+   "kennungen": [
+    "K20.K13",
+    "33.Q4",
+    "S0511.explorationsbeute",
+    "S1911.elitematerial",
+    "S2811.L2",
+    "FPCAMP.L2",
+    "04.erkundung",
+    "04.mem.funde"
+   ],
+   "belege": [
+    "[Camp/Suche](../../patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md)",
+    "[33 Kandidaten Q4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "Campausstattung L1 und Suche .204, sichtbare Bodenfunde .157",
+   "rest": "L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial",
+   "gate": "Forschung G",
+   "leitplanke": "keine Gratisbeute, kein freier Lootkatalog",
+   "siehe": [
+    "H-K06"
+   ]
+  },
+  {
+   "id": "H-D11",
+   "feld": "Erkundung",
+   "forschung": "D",
+   "status": "umgesetzt",
+   "titel": "Reiseabsicht, Bewegungsarten, sinnvolle Suche, persistente Orte",
+   "kennungen": [
+    "141.TRV.01",
+    "141.TRV.02",
+    "141.TRV.05",
+    "141.TRV.07",
+    "141.TRV.08",
+    "K20.K10",
+    "FP190O.resolver"
+   ],
+   "belege": [
+    "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)",
+    "[Kanon §4](../../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life)"
+   ],
+   "umgesetzt": "Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung",
+   "rest": "Resolver-Konsolidierung (Review .190) nur bei Befund",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K01",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "umgesetzt",
+   "titel": "Haupt- und Nebenaktion je Zug",
+   "kennungen": [
+    "33.K1"
+   ],
+   "belege": [
+    "[Kanon §5](../../02_DESIGN_KANON.md#5-kampf-und-progression)",
+    "[Codebeleg C12](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": ".208 Engine, .209 kompakte Auswahl",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K02",
+   "feld": "Monster",
+   "forschung": "E/G",
+   "status": "teilweise",
+   "titel": "Monsterkörper, Bewaffnung und anatomische Beute",
+   "kennungen": [
+    "33.K2",
+    "S2111.a24",
+    "S3010.7b.loadouts",
+    "RMON.A",
+    "FPMON.D2",
+    "FPMON.beta"
+   ],
+   "belege": [
+    "[Kanon §4 A1/A2](../../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life)",
+    "[Fachplan A1/A2](../../patch_plans_10b/FACHPLAN_MONSTER_ANATOMIE_LOOT_A1_A2.md)"
+   ],
+   "umgesetzt": "A1 .184, A2-1–3 .186",
+   "rest": "A2-4 (zurückgestellt), Fernkampfreichweite bewaffneter Kreaturen, Standard-Loadouts als Option",
+   "gate": "",
+   "leitplanke": "kein globaler Art→Anker-Lock",
+   "siehe": []
+  },
+  {
+   "id": "H-K03",
+   "feld": "Monster",
+   "forschung": "E",
+   "status": "umgesetzt",
+   "titel": "Bossloot V1",
+   "kennungen": [
+    "S2111.bossloot",
+    "FPBOSS.U8",
+    "FPBOSS.unikate"
+   ],
+   "belege": [
+    "[Kanon §4](../../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life)",
+    "[U1–U11](../../patch_plans_10b/GEGENREVIEW_BOSSLOOT_GPT_ENTSCHEIDUNGEN_2026-11-15.md)"
+   ],
+   "umgesetzt": ".193/.194",
+   "rest": "Passive Stone (frühestens E+), benannte Unikate mit Effekten später",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K04",
+   "feld": "Monster",
+   "forschung": "E/G",
+   "status": "teilweise",
+   "titel": "Sapienz, Populationen, Lage und Monsterkulturen",
+   "kennungen": [
+    "33.K3",
+    "04.monster",
+    "04.mem.kulturen",
+    "RMON.C",
+    "RMON.ME"
+   ],
+   "belege": [
+    "[Monsteranalyse Paket C](../../recherche/MONSTERDESIGN_ANALYSE_20261028.md)",
+    "[E-Rang (Population)](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)"
+   ],
+   "umgesetzt": "Population/Lebensstadium und örtliche Gefahr (.261–.263)",
+   "rest": "Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E",
+   "gate": "Forschung E/G",
+   "leitplanke": "keine Moralzahl, keine Ökosimulation",
+   "siehe": []
+  },
+  {
+   "id": "H-K05",
+   "feld": "Monster",
+   "forschung": "E/G",
+   "status": "offen",
+   "titel": "Ausführbare Signaturfähigkeiten, Resistenzen, Bossphasen, angekündigte Angriffe",
+   "kennungen": [
+    "33.K4",
+    "K20.K17",
+    "141.DUN.07",
+    "141.PRG.10",
+    "04.mem.bossphasen",
+    "RMON.B"
+   ],
+   "belege": [
+    "[Monsteranalyse Paket B](../../recherche/MONSTERDESIGN_ANALYSE_20261028.md)",
+    "[Codebeleg C10](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "zuerst ein Signaturtyp mit Gegenmöglichkeit",
+   "gate": "historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt",
+   "leitplanke": "nur mit Enginewirkung",
+   "siehe": []
+  },
+  {
+   "id": "H-K06",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "Flucht und Verfolgung (natürliche Abnahme C0, Optionen C1–C3)",
+   "kennungen": [
+    "S33.q4.c0",
+    "S33.q4.c13",
+    "S33.q4.menschentest",
+    "FPKAMPFW.flucht"
+   ],
+   "belege": [
+    "[33 Kandidaten Q4 Ist-Stand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[Codebeleg C11](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "pcFlee/escapeRoll/chase im Kampf",
+   "rest": "natürliche End-to-End-Abnahme; Fluchtwerte/Gruppenmalus",
+   "gate": "nur bei reproduzierter Lücke",
+   "leitplanke": "kein neues Chase-Minispiel",
+   "siehe": []
+  },
+  {
+   "id": "H-K07",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "Kapitulation, Verhandlung und Zusatzwurf",
+   "kennungen": [
+    "04.kapitulationswurf",
+    "R214.wurf"
+   ],
+   "belege": [
+    "[.215](../../recherche/AVERETH_215_KAPITULATION_AUTORISIERUNG.md)",
+    "[Codebeleg C19](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": ".214/.215 Surrender, Narratorentscheidung",
+   "rest": "Zusatz-/Verhandlungswurf",
+   "gate": "nur bei spielerischem Mehrwert (keine Freigabe)",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K08",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "offen",
+   "titel": "Angriff mit Annäherung, Teilbewegung, Konter, Reihenfolge Bewegung→Zauber",
+   "kennungen": [
+    "S2111.angriffannaeherung",
+    "S2811.konter",
+    "FP192.A",
+    "FP192.B",
+    "FP192.CD",
+    "FP208.kiten"
+   ],
+   "belege": [
+    "[Fachplan .192](../../patch_plans_10b/FACHPLAN_KAMPF_BEWEGUNG_ANGRIFF_192.md)",
+    "[Fachplan .208](../../patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build",
+   "gate": "HUD-/Freitextblockaden im Spiel",
+   "leitplanke": "keine stille Teilbuchung der Bewegung",
+   "siehe": []
+  },
+  {
+   "id": "H-K09",
+   "feld": "Kampf",
+   "forschung": "E/G",
+   "status": "zurückgestellt",
+   "titel": "Erweiterte AoE-Geometrie (Mehrband, Sektoren, Cluster)",
+   "kennungen": [
+    "33.K7",
+    "S3010.7d.mehrband",
+    "S3010.7d.sektoren",
+    "04.mem.aoe"
+   ],
+   "belege": [
+    "[Katalog 30.10. §7d](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "einzelne Mehrband-Skills",
+   "gate": "konkreter Spielbedarf",
+   "leitplanke": "Band-AoE nicht neu bauen",
+   "siehe": []
+  },
+  {
+   "id": "H-K10",
+   "feld": "Kampf",
+   "forschung": "E/G",
+   "status": "offen",
+   "titel": "Summons",
+   "kennungen": [
+    "33.K6",
+    "04.mem.summons"
+   ],
+   "belege": [
+    "[Recherche §4.7](../../recherche/AI_RPG_RECHERCHE_20261028.md#47-summons-und-begleiter)",
+    "[Codebeleg C09](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Hypothese: ein Wesen, Befehl kostet Minor",
+   "gate": "historisches Gate Main/Minor seit .208 erfüllt",
+   "leitplanke": "keine Gratisaktionen",
+   "siehe": [
+    "H-C08"
+   ]
+  },
+  {
+   "id": "H-K11",
+   "feld": "Kampf/Skills",
+   "forschung": "E/G",
+   "status": "offen",
+   "titel": "Skills als Weltoperationen (Licht, Barriere, Umwelt)",
+   "kennungen": [
+    "33.K5",
+    "K20.K16",
+    "141.PRG.05",
+    "04.mem.worldskills"
+   ],
+   "belege": [
+    "[Recherche §4.6](../../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen)"
+   ],
+   "umgesetzt": "",
+   "rest": "Effekt-Tags auf vorhandene Delta-Typen",
+   "gate": "",
+   "leitplanke": "kein freier Modellcode",
+   "siehe": []
+  },
+  {
+   "id": "H-K12",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "offen",
+   "titel": "Stealth S2 (heimliche Suche/TAKE) und weitere leise Handlungen",
+   "kennungen": [
+    "S0511.stealthS2",
+    "04.mem.s2",
+    "FPSTEALTH.weitere"
+   ],
+   "belege": [
+    "[Fachplan S1/S2](../../patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md)"
+   ],
+   "umgesetzt": "S1 .156, D11 .271",
+   "rest": "S2 wartet auf persönlichen Spieltest",
+   "gate": "",
+   "leitplanke": "keine Diebstahl-/Geräuschsimulation",
+   "siehe": []
+  },
+  {
+   "id": "H-K13",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "offen",
+   "titel": "Kampfbalance-Prüfpunkte (Sidestep/Solo, T31 Cleave+Guard, Gruppen)",
+   "kennungen": [
+    "R208MM.sidestep",
+    "FPBATCH22.T31"
+   ],
+   "belege": [
+    "[.208-Vergleich](../../recherche/AVERETH_208_MAJOR_MINOR_RPG_VERGLEICH_BALANCE_2026-11-24.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Prüfplan ohne Zahländerung",
+   "gate": "natürliche Daten; Forschung E",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K14",
+   "feld": "Monster",
+   "forschung": "E/G",
+   "status": "offen",
+   "titel": "Offene Nutzerentscheidungen der Monsterdesign-Analyse",
+   "kennungen": [
+    "S3010.7b.nutzerentsch",
+    "RMON.7"
+   ],
+   "belege": [
+    "[Monsteranalyse §7/§10.6](../../recherche/MONSTERDESIGN_ANALYSE_20261028.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "acht Entscheidungen plus zehn Fragen unbeantwortet",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-K15",
+   "feld": "Kampf",
+   "forschung": "E",
+   "status": "ungeklärt",
+   "titel": "Veraltete Combat-Promptregel nach Gruppencombat (K02)",
+   "kennungen": [
+    "K20.K02"
+   ],
+   "belege": [
+    "[141-Archiv §3a](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[33 Kandidaten §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E01",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "umgesetzt",
+   "titel": "Organische Klassen-, Skill- und Passiveentwicklung",
+   "kennungen": [
+    "K20.K14",
+    "K20.K15",
+    "141.PRG.02",
+    "141.PRG.03",
+    "141.PRG.04",
+    "141.PRG.06",
+    "141.PRG.07",
+    "141.PRG.09",
+    "141.ALT.02",
+    "FPBATCH22.lp"
+   ],
+   "belege": [
+    "[Kanon §8](../../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen)",
+    "[Kanon §5](../../02_DESIGN_KANON.md#5-kampf-und-progression)"
+   ],
+   "umgesetzt": "Patch 9A–9D, .263 Rank-Evolution",
+   "rest": "LP-/Lernraten nur falls Lernen unpraktisch",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E02",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "ungeklärt",
+   "titel": "Skill-Synergien",
+   "kennungen": [
+    "141.PRG.08"
+   ],
+   "belege": [
+    "[141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "nie spezifiziert; kein Code, kein Fachplan",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E03",
+   "feld": "Beute/Wirtschaft",
+   "forschung": "E",
+   "status": "umgesetzt",
+   "titel": "Lootqualität, automatische Beute, Sammelverkauf, plausible Werte",
+   "kennungen": [
+    "141.PRG.11",
+    "141.PRG.12",
+    "141.PRG.13",
+    "141.PRG.14"
+   ],
+   "belege": [
+    "[Kanon §4](../../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life)"
+   ],
+   "umgesetzt": "Autoloot, Qualitätsstufen, Gebotsverkauf mehrerer Teile",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E04",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "F→E-Balance, Ausrüstungskalibrierung und Wirtschaft",
+   "kennungen": [
+    "33.K8",
+    "S2111.ruestkalib",
+    "R195.schild",
+    "R261CL.wirtschaft"
+   ],
+   "belege": [
+    "[E-Entscheidungen](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)",
+    "[E-Gegenreview](../../recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md)"
+   ],
+   "umgesetzt": "E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263)",
+   "rest": "Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild",
+   "gate": "E-Erfahrung User21; Forschung E",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E05",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "zurückgestellt",
+   "titel": "D–S-Ränge, B+-Kapazität und Klassenrichtung",
+   "kennungen": [
+    "33.K9",
+    "KAN.bplus",
+    "R261CL.startstadt"
+   ],
+   "belege": [
+    "[Roadmap](../../07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[E-Entscheidungen](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "qualitative Rangschritte, E-Einstieg je Startstadt",
+   "gate": "E-Spielerfahrung",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E06",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "NPC-Statangleichung und Rare+-Wachstum",
+   "kennungen": [
+    "S2111.rareplus"
+   ],
+   "belege": [
+    "[Kanon §5 (.195/.197)](../../02_DESIGN_KANON.md#5-kampf-und-progression)",
+    "[Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "menschliche NPCs Basis 5 und 5 Punkte je Level (.197)",
+   "rest": "Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E07",
+   "feld": "Progression",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "Tatenbuch und Bossstärke",
+   "kennungen": [
+    "S2111.tatenbuch",
+    "S2111.bossstaerke"
+   ],
+   "belege": [
+    "[Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "Tatenbuch #feats (9D)",
+   "rest": "Bossstärke als eigene Entscheidung",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E08",
+   "feld": "Handel",
+   "forschung": "E",
+   "status": "offen",
+   "titel": "Engine-Shops / Standardsortiment",
+   "kennungen": [
+    "33.Q1",
+    "141.NPC.03",
+    "141.NPC.04",
+    "KAN.shop",
+    "04.mem.shops",
+    "Z08.3",
+    "R200.sortiment",
+    "R200.betrieb",
+    "FPSHOP.lager",
+    "FPSHOP.ankauf",
+    "FPSHOP.6entsch",
+    "FPBOARD.B",
+    "FPFIN.ankauf"
+   ],
+   "belege": [
+    "[Fachplan Engine-Shops](../../patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md)",
+    "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)"
+   ],
+   "umgesetzt": "",
+   "rest": "Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager",
+   "gate": "belegte Handelsreibung",
+   "leitplanke": "kein Fallback für ungültige Extraktion, keine zwei Preisquellen",
+   "siehe": []
+  },
+  {
+   "id": "H-E09",
+   "feld": "Handel",
+   "forschung": "E",
+   "status": "teilweise",
+   "titel": "Bekannte Angebote direkt nutzen, kleine Zahlungen",
+   "kennungen": [
+    "33.Q2",
+    "04.handel",
+    "S141.6.shopfast"
+   ],
+   "belege": [
+    "[Handels-HUD .207](../../recherche/ABNAHME_207_HANDELS_HUD.md)",
+    "[Kanon §2 #pay](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)"
+   ],
+   "umgesetzt": "Handels-HUD, gebundene Annahme, #pay-Karte",
+   "rest": "Kleinzahlung ohne Kartenbestätigung, #buy",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E10",
+   "feld": "Handel",
+   "forschung": "E/F",
+   "status": "ungeklärt",
+   "titel": "Preis-/Planner-Paket P1a–P1g und Preisellipse P9",
+   "kennungen": [
+    "S2111.p1",
+    "ROPUS.P1",
+    "R251.P9"
+   ],
+   "belege": [
+    "[Opus §5.3](../../recherche/ARCHITEKTUR_GEGENREVIEW_10B_OPUS55.md)",
+    "[Payment .183](../../recherche/PAYMENT_TIEFENANALYSE_183.md)"
+   ],
+   "umgesetzt": "P1f (Planner-Budget) .187",
+   "rest": "Status P1a–e/P1g und P9 nach .183 nicht dokumentiert",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E11",
+   "feld": "Handel",
+   "forschung": "E",
+   "status": "ungeklärt",
+   "titel": "Batch28-Identitätsrest (Reparaturrückgabe erzeugt neues Objekt)",
+   "kennungen": [
+    "S33.batch28"
+   ],
+   "belege": [
+    "[33 Kandidaten §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "keine spätere Reproduktion dokumentiert",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-E12",
+   "feld": "Progression",
+   "forschung": "E/G",
+   "status": "zurückgestellt",
+   "titel": "Handwerk/Crafting",
+   "kennungen": [
+    "FPBOSS.handwerk"
+   ],
+   "belege": [
+    "[Bossloot §8](../../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "nur als spätere Erweiterung erwähnt, kein Fachplan",
+   "gate": "eigene Planung; Forschung G (seltene Materialien)",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F01",
+   "feld": "Architektur",
+   "forschung": "F",
+   "status": "umgesetzt",
+   "titel": "Architektur- und Gerüstgrundsätze (bindender Zustand, Fakten vs. Behauptungen, Spielerwissen, Fehlerbehandlung)",
+   "kennungen": [
+    "141.ARC.01",
+    "141.ARC.02",
+    "141.ARC.03",
+    "141.ARC.04",
+    "141.ARC.06",
+    "141.ARC.07",
+    "141.ARC.08",
+    "141.ARC.09",
+    "141.ARC.10",
+    "141.ALT.01"
+   ],
+   "belege": [
+    "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)"
+   ],
+   "umgesetzt": "V4-C, Fail-soft .105–.110, Claim+State .252",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F02",
+   "feld": "Technik",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "Gegner-Lebenszyklus, stabile Handles, kompakte Zählung",
+   "kennungen": [
+    "141.ARC.05",
+    "33.T2",
+    "S3010.7c.handles",
+    "04.mem.lebenszyklus"
+   ],
+   "belege": [
+    "[Katalog 30.10. §7c](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Messung von Entity-/Fold-/Promptwachstum",
+   "gate": "nur bei gemessenem Wachstum (Forschung F)",
+   "leitplanke": "Slot-/Bossnachweise nie vor dauerhaftem Ergebnis löschen",
+   "siehe": []
+  },
+  {
+   "id": "H-F03",
+   "feld": "Performance",
+   "forschung": "F",
+   "status": "teilweise",
+   "titel": "Messung und Optimierung von Aufrufen, Latenz und Kosten",
+   "kennungen": [
+    "33.T1",
+    "141.PRF.07",
+    "141.PRF.10",
+    "141.PRF.11",
+    "141.PRF.12",
+    "141.PRF.14",
+    "S3010.7.zeitjehandlung",
+    "S3010.7.erzlaenge",
+    "S141.7.p82",
+    "R261B.xlaenge",
+    "R203.xmodell",
+    "R261G.D1"
+   ],
+   "belege": [
+    "[Messungen](../../testrun_10b/durchschnittsmessungen/README.md)",
+    "[Performance .203](../../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md)"
+   ],
+   "umgesetzt": "Patch 8.2a, .203-Serie (Streaming, Board-Slotrepair), Rollenmessung",
+   "rest": "Zeit je Handlung, X-Länge/Reasoning, kleines Planner-/X-Modell",
+   "gate": "Forschung F",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F04",
+   "feld": "Performance",
+   "forschung": "F",
+   "status": "teilweise",
+   "titel": "Engine-only-Ansichten und Planner-/Extractor-Skip",
+   "kennungen": [
+    "K20.K01",
+    "K20.K19",
+    "141.PRF.01",
+    "141.PRF.02",
+    "141.PRF.03",
+    "S141.6.questpanel",
+    "04.mem.fastpaths",
+    "FPBOARD.A",
+    "R200.xskip"
+   ],
+   "belege": [
+    "[Kanon §9 F2](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)",
+    "[Board-Fachplan Paket A](../../patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md)"
+   ],
+   "umgesetzt": "#-Befehle als Panels, F2-Systemaktionen ohne Erzählung (.273), Board-Generator nur bei Bedarf/Tagesboard",
+   "rest": "reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch",
+   "gate": "Forschung F",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F05",
+   "feld": "Performance",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "Prompt-/Kontextpflege und Kontextverdichtung",
+   "kennungen": [
+    "141.PRF.04",
+    "141.PRF.05",
+    "141.PRF.06",
+    "141.PRF.08",
+    "141.PRF.15",
+    "S2811.T7",
+    "S3010.7a.kontext",
+    "04.mem.kontext",
+    "ROAD.kontext",
+    "FPU07B.raumfakten"
+   ],
+   "belege": [
+    "[T7](../../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md)",
+    "[Roadmap (Kontextumbau erst bei Nutzen)](../../07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "T7, szenenabhängige Module, Raumfakten-Abruf",
+   "gate": "belegter Nutzen; Forschung F",
+   "leitplanke": "keine Kürzung als Selbstzweck",
+   "siehe": []
+  },
+  {
+   "id": "H-F06",
+   "feld": "Architektur",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "Weniger Modellaufrufe durch Zusammenlegung (2 vs. 3 Aufrufe, Combat-Extractor-lite, kompaktes X)",
+   "kennungen": [
+    "141.PRF.13",
+    "K20.K18",
+    "S3010.7.xkompakt",
+    "S2111.x2",
+    "R251.V2"
+   ],
+   "belege": [
+    "[.261 §9](../../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md)",
+    "[T7 (X2)](../../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "nur als isoliertes Experiment mit identischen Weltresultaten",
+   "gate": "gemessener Nutzen",
+   "leitplanke": "keine Heuristik aus Narratortext",
+   "siehe": []
+  },
+  {
+   "id": "H-F07",
+   "feld": "Technik",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "foldChat-Messung und kurzlebige Memoisierung",
+   "kennungen": [
+    "141.PRF.09"
+   ],
+   "belege": [
+    "[.261 §8](../../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Messung vor Cache",
+   "gate": "nur bei gemessenem Engpass",
+   "leitplanke": "",
+   "siehe": [
+    "V-08"
+   ]
+  },
+  {
+   "id": "H-F08",
+   "feld": "Technik",
+   "forschung": "F",
+   "status": "offen",
+   "titel": "Historische Architektur aufräumen (Ruleset 1, V3/V4-A, roadLine, Privatquest-Reste)",
+   "kennungen": [
+    "33.T3",
+    "FPARCH.B2E",
+    "RFABLE.V6V8"
+   ],
+   "belege": [
+    "[Architektur .126 §B2/E](../../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md)",
+    "[Codebeleg C02](codebelege_ausgabe.md)",
+    "[Codebeleg C03](codebelege_ausgabe.md)",
+    "[Codebeleg C04](codebelege_ausgabe.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "181 Ruleset-Weichen (41 Altpfade), Altklassen-Content, 78/356 Testdateien berühren Altpfade",
+   "gate": "Nutzungsinventar; durch Spielstandsentscheidung 30.11. neu bewertbar",
+   "leitplanke": "gemeinsam genutzte Pfade (Delivery/Escort) nicht entfernen; Mechaniktests erhalten",
+   "siehe": []
+  },
+  {
+   "id": "H-F09",
+   "feld": "Architektur",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "Explorative Architekturvergleiche (Gen4, Resolver, Craft)",
+   "kennungen": [
+    "33.T5"
+   ],
+   "belege": [
+    "[33 Kandidaten T5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[Experimentarchiv](../../recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "nur isolierte Messung",
+   "gate": "ausdrücklicher Auftrag",
+   "leitplanke": "",
+   "siehe": [
+    "V-15"
+   ]
+  },
+  {
+   "id": "H-F10",
+   "feld": "Architektur",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "G1 Planner-Einordnung",
+   "kennungen": [
+    "ROAD.G1",
+    "RPH1.C"
+   ],
+   "belege": [
+    "[Phase 1 §7](../../recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "fehlender GO, Halt vor Tür; Wiederöffnungskriterium für Variante C",
+   "gate": "Kostenfreigabe (~160 Planner-Aufrufe)",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F11",
+   "feld": "QS",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "R3a echte Narrationsprobe",
+   "kennungen": [
+    "ROAD.R3a"
+   ],
+   "belege": [
+    "[Abnahme .276 §6](../../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#6-verbleibende-beobachtungs--und-komfortpunkte)"
+   ],
+   "umgesetzt": "",
+   "rest": "echte Modellprobe der Haltzeilen",
+   "gate": "gesonderte Providerfreigabe",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F12",
+   "feld": "Architektur",
+   "forschung": "F",
+   "status": "offen",
+   "titel": "Agency-Guard und Guard-Bilanz messen, vereinfachen",
+   "kennungen": [
+    "R251.P6",
+    "RFABLE.V2",
+    "R251.P5",
+    "ROPUS.KE",
+    "ROPUS.O3O4"
+   ],
+   "belege": [
+    "[.251 P5/P6](../../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md)",
+    "[Fable V2/V8](../../recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "Guard einfrieren, messen, Regeln entfernen oder halten; Angriffsautorität als positive Quelle",
+   "gate": "Messung; Forschung F",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F13",
+   "feld": "Spielfluss",
+   "forschung": "F",
+   "status": "umgesetzt",
+   "titel": "Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren",
+   "kennungen": [
+    "141.ALT.08",
+    "Z08.toleranz",
+    "Z08.5",
+    "S1911.astra",
+    "R200.anderserzaehlen",
+    "R200.alpha",
+    "FPHUD200.routine"
+   ],
+   "belege": [
+    "[Kanon §1](../../02_DESIGN_KANON.md#1-spielerfahrung-und-prioritätensystem)",
+    "[Abnahme .252](../../recherche/AVERETH_252_VALIDIERUNGSVEREINFACHUNG_ABNAHME.md)",
+    "[.265](../../recherche/AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md)"
+   ],
+   "umgesetzt": "Claim+State .252, Spielerhoheit/Reisefluss .265",
+   "rest": "erweiterte Routineautonomie, „Anders erzählen“ als eigene Bedienung",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-F14",
+   "feld": "Technik",
+   "forschung": "F",
+   "status": "zurückgestellt",
+   "titel": "Restpunkte ohne Verbraucher (Knochenverbrauch aus Prosa, Naturgefahren/Stürze)",
+   "kennungen": [
+    "FPFIX161.G2",
+    "FP208.natur"
+   ],
+   "belege": [
+    "[Review .161 G2](../../patch_plans_10b/REVIEW_FIX161_USER_QOL_GPT.md)",
+    "[Fachplan .208](../../patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md)"
+   ],
+   "umgesetzt": "",
+   "rest": "automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln",
+   "gate": "belegter Spielbedarf",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-Q01",
+   "feld": "QS",
+   "forschung": "F",
+   "status": "umgesetzt",
+   "titel": "Qualitätspraxis (Golden-Tests aus Logs, Regressionen, Replay, A/B, Livetests)",
+   "kennungen": [
+    "141.QS.01",
+    "141.QS.02",
+    "141.QS.03",
+    "141.QS.04",
+    "141.QS.08",
+    "141.QS.10",
+    "141.QS.11"
+   ],
+   "belege": [
+    "[Arbeitsweise Testfolge](../../01_ARBEITSWEISE_GPT_CODEX.md#testfolge)"
+   ],
+   "umgesetzt": "Replaykorpora, isolierte ST-Smokes, natürliche Serien",
+   "rest": "",
+   "gate": "",
+   "leitplanke": "",
+   "siehe": []
+  },
+  {
+   "id": "H-Q02",
+   "feld": "QS",
+   "forschung": "F",
+   "status": "teilweise",
+   "titel": "Kreative Freiheit testen, abgelehnte Deltas, Latenz und Promptwachstum je Release",
+   "kennungen": [
+    "141.QS.05",
+    "141.QS.06",
+    "141.QS.07",
+    "141.QS.09",
+    "RSTUI.timelines"
+   ],
+   "belege": [
+    "[Codebeleg C06](codebelege_ausgabe.md)",
+    "[Messungen](../../testrun_10b/durchschnittsmessungen/README.md)"
+   ],
+   "umgesetzt": "#audit, Messordner",
+   "rest": "feste Release-Latenzprüfung, Kennzahl unsichtbare Wände",
+   "gate": "Forschung F",
+   "leitplanke": "",
+   "siehe": []
+  }
+ ],
+ "entscheidungen": [
+  {
+   "id": "V-01",
+   "art": "ersetzt",
+   "titel": "#71 Umstellung der Startklassen",
+   "grund": "Als isolierte Katalogidee am 21.10. „ignorieren“; am 22.10. durch Patch-9-Nutzerentscheidung ersetzt: neue Kampagnen haben Warrior/Mage/Rogue (9A, .33–.35). Die 33er-Roadmap nennt #71 trotzdem „ausdrücklich verworfen“.",
+   "kennungen": [
+    "141.PRG.71",
+    "S1022.71"
+   ],
+   "belege": [
+    "[Klärung 22.10.](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/91d2f47f8a74e5cc3065445c81f78b5f272a4745/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[33er-Roadmap §4 (veraltet)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)",
+    "[Codebeleg C01](codebelege_ausgabe.md)"
+   ],
+   "seit": "22.10.2026 / .33",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-02",
+   "art": "verworfen",
+   "titel": "Harte Traglast / Packverwaltung",
+   "grund": "bürokratisch; Kanon §4/§10",
+   "kennungen": [
+    "141.ALT.03"
+   ],
+   "belege": [
+    "[Kanon §10](../../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse)",
+    "[Codebeleg C20](codebelege_ausgabe.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "neue Nutzerentscheidung",
+   "siehe": []
+  },
+  {
+   "id": "V-03",
+   "art": "verworfen",
+   "titel": "Waffenhaltbarkeit / Reparaturpflicht",
+   "grund": "nicht empfohlen; Schmiedeszene bleibt freiwilliges Rollenspiel",
+   "kennungen": [
+    "141.ALT.04"
+   ],
+   "belege": [
+    "[141-Index 118–130](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[33 Kandidaten §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-04",
+   "art": "verworfen",
+   "titel": "Hunger und Durst",
+   "grund": "Bedürfnisbürokratie",
+   "kennungen": [
+    "141.ALT.05"
+   ],
+   "belege": [
+    "[141-Index 118–130](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)",
+    "[Codebeleg C20](codebelege_ausgabe.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-05",
+   "art": "verworfen",
+   "titel": "Geskriptete Kampagne, Pflicht-Hauptquest, starres Dungeon-Drehbuch",
+   "grund": "Spielerhoheit; stabile lokale Konflikte erlaubt",
+   "kennungen": [
+    "141.ALT.06",
+    "S141.4.2.questketten"
+   ],
+   "belege": [
+    "[Kanon §10](../../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse)",
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-06",
+   "art": "verworfen",
+   "titel": "Starrer Narrator-Längen-Cap (150 Wörter)",
+   "grund": "Richtwert statt Cap; Bosskampf darf länger sein",
+   "kennungen": [
+    "S141.4.2.laengencap"
+   ],
+   "belege": [
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-07",
+   "art": "verworfen",
+   "titel": "Persistentes turn.mode-Feld / Router-Framework",
+   "grund": "abgeleitetes Ausführungsprofil statt neuem Zustandsfeld",
+   "kennungen": [
+    "S141.2.turnmode"
+   ],
+   "belege": [
+    "[141-Archiv §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-F04"
+   ]
+  },
+  {
+   "id": "V-08",
+   "art": "verworfen",
+   "titel": "Persistenter Fold-Cache",
+   "grund": "Replay-Risiko; höchstens kurzlebig nach Messung",
+   "kennungen": [
+    "S141.4.2.foldmemo"
+   ],
+   "belege": [
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-F07"
+   ]
+  },
+  {
+   "id": "V-09",
+   "art": "verworfen",
+   "titel": "Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik",
+   "grund": "Eignung nur aus autorisierten Aktionen vor der Narration",
+   "kennungen": [
+    "S141.4.2.xlite"
+   ],
+   "belege": [
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-F06"
+   ]
+  },
+  {
+   "id": "V-10",
+   "art": "verworfen",
+   "titel": "Gegner-Intent bei jedem Zug als Großumbau",
+   "grund": "nur besonders starke Angriffe ankündigen",
+   "kennungen": [
+    "S141.4.2.intent"
+   ],
+   "belege": [
+    "[141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-K05"
+   ]
+  },
+  {
+   "id": "V-11",
+   "art": "verworfen",
+   "titel": "Globale Temperamentmaschine / Fluchtloops",
+   "grund": "keine globale Zwangsregel",
+   "kennungen": [
+    "141.NPC.11"
+   ],
+   "belege": [
+    "[Kanon §10](../../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-12",
+   "art": "verworfen",
+   "titel": "Vektordatenbank als Pflicht, parallele ST-Memory, dauerlaufende LLM-Agenten",
+   "grund": "Swipe-Festigkeit, Kosten, zweite Wahrheit",
+   "kennungen": [
+    "S3010.7a.nichtverfolgen"
+   ],
+   "belege": [
+    "[Recherche §5](../../recherche/AI_RPG_RECHERCHE_20261028.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-13",
+   "art": "ausgeschlossen",
+   "titel": "Katalog unerwünschter Auswüchse (Kanon §10, 33er §4)",
+   "grund": "Pflicht-Continues, Beweistrophäen, Traglast, versteckte Levelanpassung, Farm-Nerfs ohne Beschluss, NPC-Vollsimulation, zweite Zustandsbank, Autopilot, feste Skillbäume, formale Privatquests",
+   "kennungen": [
+    "S33.4.nichtgewuenscht",
+    "KAN.10"
+   ],
+   "belege": [
+    "[Kanon §10](../../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse)",
+    "[33 Kandidaten §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-14",
+   "art": "verworfen",
+   "titel": "Beziehungs-/Sympathiepunkte, automatische attitude aus Flirt",
+   "grund": "Kanon E3: kein Beziehungs- oder Temperamentspunktesystem; F9 c",
+   "kennungen": [
+    "S0511.attitude"
+   ],
+   "belege": [
+    "[Kanon §3](../../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding)",
+    "[NPC-Fachplan §1](../../patch_plans_10b/NPC_E2_E3_FACHPLAN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-C03"
+   ]
+  },
+  {
+   "id": "V-15",
+   "art": "archiviert",
+   "titel": "Dynamische GM-Alpha und Transaktionskoordinator B/C1",
+   "grund": "natürlicher Test: Funktionsverlust; Prüfstrenge verfehlte Ziel",
+   "kennungen": [
+    "S2111.dyngm"
+   ],
+   "belege": [
+    "[Experimentarchiv](../../recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md)"
+   ],
+   "seit": "17.11.2026",
+   "reaktivierung": "keine Wiederaufnahme ohne neuen Auftrag",
+   "siehe": []
+  },
+  {
+   "id": "V-16",
+   "art": "verworfen",
+   "titel": "User15-D2 (sichtbarer Kostenbonus auf P2)",
+   "grund": "Nutzerentscheidung; Faktor bleibt",
+   "kennungen": [
+    "KAN.user15D2"
+   ],
+   "belege": [
+    "[Kanon .219](../../02_DESIGN_KANON.md#reise-und-skillfortschritt-ab-219)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-17",
+   "art": "ausgeschlossen",
+   "titel": "Dungeon-Seitenkammern und Schleifen (D1a)",
+   "grund": "lineare Abschnittsfolge verbindlich seit .190",
+   "kennungen": [
+    "KAN.D1a"
+   ],
+   "belege": [
+    "[Kanon §7](../../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-18",
+   "art": "ausgeschlossen",
+   "titel": "Bedingtes Mitgehen (D2 .190)",
+   "grund": "„Ich folge ihr“ ist GO",
+   "kennungen": [
+    "KAN.D2"
+   ],
+   "belege": [
+    "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-19",
+   "art": "verworfen",
+   "titel": "Einheitlicher Ankunftsbeleg A4 (D4)",
+   "grund": "nicht umgesetzt; nur im natürlichen Lauf prüfbar",
+   "kennungen": [
+    "KAN.D4"
+   ],
+   "belege": [
+    "[Kanon §2](../../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)",
+    "[Review .190](../../patch_plans_10b/REVIEW_BUILD190_GESAMTARCHITEKTUR_OPUS.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-20",
+   "art": "verworfen",
+   "titel": "PULSE nach Zeitexposition/Hybrid und separater Reisewurf",
+   "grund": "Nutzerentscheidung 04.11.: nachrichtenbasiert, ein Gate",
+   "kennungen": [
+    "S33.pulse.zeit"
+   ],
+   "belege": [
+    "[33 Kandidaten W5/W6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-B01"
+   ]
+  },
+  {
+   "id": "V-21",
+   "art": "ersetzt",
+   "titel": "λ-Gefahrenmodell je Minute für Rast/Warten",
+   "grund": "durch PULSE Paket C (ein Fenster vor der Buchung) ersetzt",
+   "kennungen": [
+    "RAIR.4.1"
+   ],
+   "belege": [
+    "[Recherche §4.1](../../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a)",
+    "[Kanon §8 Paket C](../../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-22",
+   "art": "verworfen",
+   "titel": "Layout B (Seitenpanel ab 1240 px)",
+   "grund": "doppelte Information, nur breite Bildschirme (D1)",
+   "kennungen": [
+    "RUI01.layoutB"
+   ],
+   "belege": [
+    "[UI-01 §4](../../recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md)",
+    "[Kanon §9 D1](../../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-23",
+   "art": "verworfen",
+   "titel": "Sprachausgabe (TTS)",
+   "grund": "Nutzerentscheidung 29.11.",
+   "kennungen": [
+    "RSTUI.tts"
+   ],
+   "belege": [
+    "[ST-UI-Analyse](../../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-A12"
+   ]
+  },
+  {
+   "id": "V-24",
+   "art": "verworfen",
+   "titel": "SillyTavern-Fremdfunktionen im Zug",
+   "grund": "Zusatzaufrufe, zweiter modellgeschriebener Zustand",
+   "kennungen": [
+    "RSTUI.fremd"
+   ],
+   "belege": [
+    "[ST-UI-Analyse §2/§7](../../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-A03"
+   ]
+  },
+  {
+   "id": "V-25",
+   "art": "verworfen",
+   "titel": "„Engine bucht zuerst“ / vorab gebuchte Ankunft",
+   "grund": "Nutzerentscheidung 29.11.: Architektur A bleibt; Planner-Fehlerquote zu hoch",
+   "kennungen": [
+    "RDISK.vorab"
+   ],
+   "belege": [
+    "[Diskussion 29.11.](../../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)",
+    "[Phase 1](../../recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "Wiederöffnungskriterium Phase 1 §7.4",
+   "siehe": []
+  },
+  {
+   "id": "V-26",
+   "art": "verworfen",
+   "titel": "Personenkarten mit Persönlichkeitsankern oder Haltung",
+   "grund": "wirkt wie Tracker; Kanon schließt Beziehungssystem aus (F9 b/c)",
+   "kennungen": [
+    "RUIEV.F9bc"
+   ],
+   "belege": [
+    "[F9](../../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-27",
+   "art": "verworfen",
+   "titel": "Räumliche Dungeonkarte",
+   "grund": "behauptet Geometrie, die die Engine nicht kennt (F8 b)",
+   "kennungen": [
+    "RUIEV.F8b"
+   ],
+   "belege": [
+    "[F8](../../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-A06"
+   ]
+  },
+  {
+   "id": "V-28",
+   "art": "verworfen",
+   "titel": "Monster: Bestiarium-Datenbank, LLM-Statblock je Art, Ökosimulation, Moralzahl",
+   "grund": "zweite Wahrheit; Reskin auf Ankern genügt",
+   "kennungen": [
+    "RMON.MF"
+   ],
+   "belege": [
+    "[Monsteranalyse §5](../../recherche/MONSTERDESIGN_ANALYSE_20261028.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-A09"
+   ]
+  },
+  {
+   "id": "V-29",
+   "art": "ausgeschlossen",
+   "titel": "Party-Ausschlüsse",
+   "grund": "Ziel natürliche Kooperation (D1–D12)",
+   "kennungen": [
+    "RPARTY.aus"
+   ],
+   "belege": [
+    "[Party §12](../../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-30",
+   "art": "verworfen",
+   "titel": "Validierungs- und Architektur-Ausschlüsse (.251/.261)",
+   "grund": "verschiebt Fehlerklassen, verliert Autorität",
+   "kennungen": [
+    "R251.aus",
+    "R261G.aus"
+   ],
+   "belege": [
+    "[.251 §6/§7](../../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md)",
+    "[.261 §9](../../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-31",
+   "art": "verworfen",
+   "titel": "Balance ohne Datenbeleg (Bossbuff, Rüstungsnerf, Rüstungsgewicht)",
+   "grund": "Simulation zeigt keinen Nutzen",
+   "kennungen": [
+    "R195.aus"
+   ],
+   "belege": [
+    "[.195 §7.4](../../recherche/AUSRUESTUNG_KAMPFBALANCE_ANALYSE_195_2026-11-15.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-32",
+   "art": "ersetzt",
+   "titel": "Nicht gewählte E-Rang-Varianten",
+   "grund": "durch E-Fachentscheidungen .263 ersetzt",
+   "kennungen": [
+    "R263.ersetzt"
+   ],
+   "belege": [
+    "[E-Entscheidungen](../../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-33",
+   "art": "verworfen",
+   "titel": "PULSE-Frequenzhebel ohne Beleg",
+   "grund": "kein belegter Vorteil; .269 änderte die Formel erst nach User19",
+   "kennungen": [
+    "RPULSENPC.aus"
+   ],
+   "belege": [
+    "[PULSE/NPC §8/§10](../../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": [
+    "H-B02"
+   ]
+  },
+  {
+   "id": "V-34",
+   "art": "verworfen",
+   "titel": "Shopangebote über canon:true, Pflicht-Verhandlungsphase",
+   "grund": "Flag hat andere Bedeutung; keine dritte Verhandlungsmechanik",
+   "kennungen": [
+    "FPSHOP.canon"
+   ],
+   "belege": [
+    "[Engine-Shops §5.2](../../patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md)",
+    "[Board-Fachplan](../../patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-35",
+   "art": "verworfen",
+   "titel": "Stille Teilbuchung der Bewegung bei Angriff mit Annäherung",
+   "grund": "würde Zug und Risiko ändern",
+   "kennungen": [
+    "FP192.still"
+   ],
+   "belege": [
+    "[Fachplan .192 §3](../../patch_plans_10b/FACHPLAN_KAMPF_BEWEGUNG_ANGRIFF_192.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-36",
+   "art": "verworfen",
+   "titel": "Satzparser und neue Sonderwortlisten für Bewegung",
+   "grund": "Spielerhoheit .265; Swipe statt Validator",
+   "kennungen": [
+    "R265.satzparser"
+   ],
+   "belege": [
+    "[Kanon §1](../../02_DESIGN_KANON.md#1-spielerfahrung-und-prioritätensystem)",
+    "[Arbeitsweise](../../01_ARBEITSWEISE_GPT_CODEX.md#spielerhoheit-im-review-und-bei-der-implementierung)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  },
+  {
+   "id": "V-37",
+   "art": "ausgeschlossen",
+   "titel": "Stealth-Ressource, Geräuschtabelle, Observer-KI, Dauerstealth",
+   "grund": "keine Simulationsbürokratie",
+   "kennungen": [
+    "FPSTEALTH.aus"
+   ],
+   "belege": [
+    "[Stealth §7](../../patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md)"
+   ],
+   "seit": "",
+   "reaktivierung": "",
+   "siehe": []
+  }
+ ]
+}

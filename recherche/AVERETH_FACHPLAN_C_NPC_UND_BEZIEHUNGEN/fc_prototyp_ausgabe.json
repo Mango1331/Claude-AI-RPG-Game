@@ -1,0 +1,148 @@
+[
+ {
+  "u": 35,
+  "turn": 15,
+  "at": "loc.glimmerdeep_grotto.l1_s3",
+  "input": "lets keep going. we should sneak now and hit them before they see us",
+  "budget_used": 2059,
+  "dropped": [
+   "present",
+   "party",
+   "relevant",
+   "lore"
+  ],
+  "interlocutor_tokens_now": 307,
+  "interlocutor_tokens_proposed": 276,
+  "social_allowance": 0,
+  "social_used": 0,
+  "companions_kept": 0,
+  "companions_total": 2,
+  "cards": [
+   {
+    "id": "npc.doran",
+    "current": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 11:48] Fight at Glimmerdeep Grotto › part 3 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+    "proposed": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; in his party; 2 fights at his side (Glimmerdeep Grotto); own wounds: red blistered stripe on his ankle from …\n  last personal: [D1, 09:18] the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Dora…\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes"
+   },
+   {
+    "id": "npc.brenna",
+    "current": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; MEDIUM\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 11:48] Fight at Glimmerdeep Grotto › part 3 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+    "proposed": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; MEDIUM\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; in his party; 2 fights at his side (Glimmerdeep Grotto)\n  last personal: [D1, 10:48] Brenna set the watch order on the road: anything the stranger hears before she calls it, he calls out; she took point.\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes"
+   }
+  ],
+  "companions": [],
+  "merged_variant": {
+   "tokens_now_header_plus_roster": 138,
+   "tokens_merged": 161,
+   "text": "COMPANIONS HERE (his party; their own records):\nDoran [npc.doran] · mage · Starter Arcane Staff · follow · combat ready · MEDIUM, aware\nBrenna [npc.brenna] · warrior · Hand-axe · follow · combat ready · MEDIUM, aware\nSera [npc.sera] · rogue · Starter Dagger · follow · combat ready · MEDIUM, aware · 2 fights at his side; the stranger met the rest of Doran's party: Brenna (hand-ax…\nTam [npc.tam] · rogue · Starter Dagger · follow · combat ready · MEDIUM, aware · 2 fights at his side; the stranger met the rest of Doran's party: Brenna (hand-ax…\nHERE NOW — Mineral Slime A [mon.glimmerdeep_grotto_c1_l1_e2_1] SHORT, aware · Mineral Slime B [mon.glimmerdeep_grotto_c1_l1_e2_2] SHORT, aware"
+  }
+ },
+ {
+  "u": 41,
+  "turn": 17,
+  "at": "loc.glimmerdeep_grotto.l1_s4",
+  "input": "then lets return and turn the quest in ",
+  "budget_used": 2174,
+  "dropped": [
+   "present",
+   "party",
+   "goals",
+   "relevant",
+   "lore"
+  ],
+  "interlocutor_tokens_now": 306,
+  "interlocutor_tokens_proposed": 285,
+  "social_allowance": 0,
+  "social_used": 0,
+  "companions_kept": 0,
+  "companions_total": 2,
+  "cards": [
+   {
+    "id": "npc.doran",
+    "current": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+    "proposed": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; in his party; 3 fights at his side (Glimmerdeep Grotto), the boss among them; own wounds: red blistered stripe on his ankle from …\n  last personal: [D1, 09:18] the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Dora…\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes"
+   },
+   {
+    "id": "npc.brenna",
+    "current": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; LONG\n  toward Alaric: no established attitude; has seen him, does NOT know his name; awareness: aware\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the gray-green mound about the size of a sle (Mineral Slime A) status dead [witnessed]; the gray-green mound about the size of a sle (Mineral Slime B) status de…",
+    "proposed": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; LONG\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; in his party; 3 fights at his side (Glimmerdeep Grotto), the boss among them\n  last personal: [D1, 10:48] Brenna set the watch order on the road: anything the stranger hears before she calls it, he calls out; she took point.\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes"
+   }
+  ],
+  "companions": [],
+  "merged_variant": {
+   "tokens_now_header_plus_roster": 120,
+   "tokens_merged": 143,
+   "text": "COMPANIONS HERE (his party; their own records):\nSera [npc.sera] · rogue · Starter Dagger · follow · combat ready · LONG, aware · 3 fights at his side; the stranger met the rest of Doran's party: Brenna (hand-ax…\nTam [npc.tam] · rogue · Starter Dagger · follow · combat ready · LONG, aware · 3 fights at his side; the stranger met the rest of Doran's party: Brenna (hand-ax…\nDoran [npc.doran] · mage · Starter Arcane Staff · follow · combat ready · MEDIUM, aware\nBrenna [npc.brenna] · warrior · Hand-axe · follow · combat ready · LONG, aware\nHERE NOW — Glimmer Queen [mon.glimmerdeep_grotto_c1_l1_e3] MEDIUM, aware"
+  }
+ },
+ {
+  "u": 47,
+  "turn": 19,
+  "at": "loc.glassmere.guild_hall",
+  "input": "it was nice working with all of you *i say smiling* maybe we can work ",
+  "budget_used": 1338,
+  "dropped": [
+   "present",
+   "relevant",
+   "lore"
+  ],
+  "interlocutor_tokens_now": 298,
+  "interlocutor_tokens_proposed": 333,
+  "social_allowance": 62,
+  "social_used": 62,
+  "companions_kept": 1,
+  "companions_total": 2,
+  "cards": [
+   {
+    "id": "npc.doran",
+    "current": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: no established attitude; has seen him, does NOT know his name\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the glimmerdeep_grotto_c1_l1_e1 1 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 2 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 3 status d…",
+    "proposed": "• Doran [npc.doran] — person, has been caught under a mineral slime before; knows their habits; older of two young men in matching boiled-leather vests, easy unhurried g…\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; travelled in his party; 3 fights at his side (Glimmerdeep Grotto), the boss among them; Clear Glimmerdeep Grotto, Level 1: saw his turn-in; own wound…\n  last personal: [D1, 09:18] the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things until they stop'), Sera (maps and locks), and Tam (torches and rope, Dora…\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes; Alaric completed contract Clear Glimmerdeep Grotto, Level 1"
+   },
+   {
+    "id": "npc.brenna",
+    "current": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; SHORT\n  toward Alaric: no established attitude; has seen him, does NOT know his name\n  last meaningful: [Day 1, 12:03] Fight at Glimmerdeep Grotto › part 4 of level 1: the stranger with Doran (survived), Brenna (survived), Sera (survived), Tam (survived)…\n  knows: the glimmerdeep_grotto_c1_l1_e1 1 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 2 status dead [witnessed]; the glimmerdeep_grotto_c1_l1_e1 3 status d…",
+    "proposed": "• Brenna [npc.brenna] — person, adventurer; woman with a whetstone and a hand-axe, looks people over without hurry; SHORT\n  toward Alaric: has seen him, does NOT know his name\n  shared with Alaric: met D1, 09:18, Adventurers' Guild hall; travelled in his party; 3 fights at his side (Glimmerdeep Grotto), the boss among them; Clear Glimmerdeep Grotto, Level 1: saw his turn-in\n  last personal: [D1, 10:48] Brenna set the watch order on the road: anything the stranger hears before she calls it, he calls out; she took point.\n  knows: Alaric appearance Human, about eighteen; wears simple traveler's clothes; Alaric completed contract Clear Glimmerdeep Grotto, Level 1"
+   }
+  ],
+  "companions": [
+   {
+    "id": "npc.tam",
+    "text": "• Tam [npc.tam] — rogue; met D1, 09:18, Adventurers' Guild hall; travelled in his party; 3 fights at his side (Glimmerdeep Grotto), the boss among them; Clear Glimm…; last personal: the stranger met the rest of Doran's party: Brenna (hand-axe, 'I hit things unt…"
+   }
+  ],
+  "merged_variant": {
+   "tokens_now_header_plus_roster": 64,
+   "tokens_merged": 0,
+   "text": ""
+  }
+ },
+ {
+  "u": 77,
+  "turn": 32,
+  "at": "loc.glassmere.guild_hall",
+  "input": "Abgeben: Thin the Barrow Ghouls",
+  "budget_used": 1318,
+  "dropped": [
+   "relevant",
+   "lore"
+  ],
+  "interlocutor_tokens_now": 133,
+  "interlocutor_tokens_proposed": 109,
+  "social_allowance": 82,
+  "social_used": 0,
+  "companions_kept": 0,
+  "companions_total": 0,
+  "cards": [
+   {
+    "id": "npc.clerk",
+    "current": "• Clerk [npc.clerk] — person, clerk; voice: dry, unhurried advice while he keeps writing; manner: offers unprompted advice about the board's contracts; narrow man with i…\n  toward Alaric: no established attitude; knows him by name (Alaric Red); awareness: aware\n  knows: Alaric accepted contract Clear Glimmerdeep Grotto, Level 1 [witnessed]; the clerk alaric s name wrote 'Red, Alaric. Novice.' in the registration ledger [witness…",
+    "proposed": "• Clerk [npc.clerk] — person, clerk; voice: dry, unhurried advice while he keeps writing; manner: offers unprompted advice about the board's contracts; narrow man with i…\n  toward Alaric: knows him by name\n  shared with Alaric: met D1, 09:15, Adventurers' Guild hall; Thin the Barrow Ghouls: saw his turn-in; Clear Glimmerdeep Grotto, Level 1: saw his turn-in\n  knows: Alaric accepted contract Thin the Barrow Ghouls; Alaric completed contract Thin the Barrow Ghouls"
+   }
+  ],
+  "companions": [],
+  "merged_variant": {
+   "tokens_now_header_plus_roster": 13,
+   "tokens_merged": 0,
+   "text": ""
+  }
+ }
+]

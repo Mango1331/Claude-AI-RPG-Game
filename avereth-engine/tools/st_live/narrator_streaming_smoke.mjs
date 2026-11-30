@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { Driver } from './live/driver.mjs';
+import { PORTS } from './sandbox.mjs';
 
 const action = 'I climb down into the old burrow.';
 const draft = '#status';
@@ -88,14 +89,15 @@ export async function scriptedNarratorResponse(res, purpose, request, text, burr
     return true;
 }
 
+// the mock of this sandbox (run_c.mjs listens on PORTS.mock: 5001, or AVERETH_MOCK_PORT beside a running sandbox)
 async function configure(page, stream) {
-    await page.evaluate(stream => {
+    await page.evaluate(({ stream, url }) => {
         const c = SillyTavern.getContext();
         if (c.mainApi !== 'openai' || c.chatCompletionSettings.chat_completion_source !== 'custom' ||
-            c.chatCompletionSettings.custom_url !== 'http://127.0.0.1:5001/v1') throw Error('Mock route required');
+            c.chatCompletionSettings.custom_url !== url) throw Error('Mock route required');
         Object.assign(c.chatCompletionSettings, { stream_openai: stream, openai_max_tokens: 4096 });
         c.powerUserSettings.smooth_streaming = false;
-    }, stream);
+    }, { stream, url: `http://127.0.0.1:${PORTS.mock}/v1` });
 }
 
 async function seed(page, prefix) {

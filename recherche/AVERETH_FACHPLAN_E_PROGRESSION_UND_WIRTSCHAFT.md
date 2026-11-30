@@ -1,6 +1,6 @@
 # Avereth – Fachplan E: Progression, Dungeonbalance, Klassenentwicklung und Wirtschaft
 
-**30.11.2026 · Claude · modulare Fachplanung. Keine Produktimplementierung, keine D+-Freigabe, keine eigenmächtige Balanceänderung, keine Providerrequests.** Kanon, Roadmap, zentrales Register und geltende F/E-Werte bleiben unverändert; alle Zahlen dieses Plans sind als Kanon, Zielrichtung, Beispielwert oder nicht freigegebene Mechanik gekennzeichnet.
+**30.11.2026 · Claude · modulare Fachplanung. Keine Produktimplementierung, keine D+-Freigabe, keine eigenmächtige Balanceänderung, keine Providerrequests.** Kanon, Roadmap und geltende F/E-Werte bleiben unverändert; die bestätigten Detailentscheidungen und GPT-E-01–07 sind im Register dokumentiert (§5); alle Zahlen dieses Plans sind als Kanon, Zielrichtung, Beispielwert oder nicht freigegebene Mechanik gekennzeichnet.
 
 [Forschung E](AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidungen E](AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Nutzerentscheidungen D](AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Fachplan D (O1–O12 bestätigt)](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidungen C](AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Fachplan C (C-F1–C-F7 bestätigt)](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) · [Forschung G](AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [.277-Abnahme](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Belegordner: Simulator, Rohdaten, Tabellen, Reproduktion](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT/README.md)
 
@@ -19,13 +19,13 @@ Evidenzmarken wie in Forschung E: **SIM** Offline-Simulation mit der Produktkamp
 
 ## 0. Kurzfassung
 
-1. **Neun Module E0–E8.** Kurzfristig umsetzbar nach dem ausstehenden GPT-Diffreview zu .277 und gesondertem Auftrag: **E1** (Questreferenz einer Etagenräumung aus dem Etagenprofil, plausible E-NPC-Erstausrüstung; klein), **E2** (obere F-/E-Etagen als neuer Weltinhalt plus kleine Erweiterung der Etagenstruktur um feste Rollenspannen, gemischte Begegnungen, Bossgefolge und Startbänder), **E3** (Belohnungswerte für die D-Phase-1-Umsetzung nach Fachplan D: R-A-Orientierung, Räumungsreferenz, Gegenstandsränge; T1 und Ablage sind dort bereits festgelegt). Später und eigenständig: E4 Tatenaufzeichnung mit Gruppenbeiträgen, E5 Wirtschaftsrahmen, E6 D-Vorbereitung, E7 Begleiterentwicklung, E8 B+-Leitplanken. E0 (natürliche Beobachtung) läuft vor und neben allen Modulen.
+1. **Neun Module E0–E8.** Kurzfristig umsetzbar nach dem abgeschlossenen GPT-Diffreview zu .277 und gesondertem Auftrag: **E1** (Questreferenz einer Etagenräumung aus dem Etagenprofil, plausible E-NPC-Erstausrüstung; klein), **E2** (obere F-/E-Etagen als neuer Weltinhalt plus kleine Erweiterung der Etagenstruktur um feste Rollenspannen, gemischte Begegnungen, Bossgefolge und Startbänder), **E3** (Belohnungswerte für die D-Phase-1-Umsetzung nach Fachplan D: R-A-Orientierung, Räumungsreferenz, Gegenstandsränge; T1 und Ablage sind dort bereits festgelegt). Später und eigenständig: E4 Tatenaufzeichnung mit Gruppenbeiträgen, E5 Wirtschaftsrahmen, E6 D-Vorbereitung, E7 Begleiterentwicklung, E8 B+-Leitplanken. E0 (natürliche Beobachtung) läuft vor und neben allen Modulen.
 2. **Kalibrierbefund obere Etagen [X, SIM .276]:** Für einen starken Solisten der oberen Bandhälfte muss eine Etage **1–5 Level unter ihm** liegen: F (Spieler L10–14) **Diener 7–9, Wächter 9–10, Boss 10–11**; E (Spieler L25–29) **Diener 20–22, Wächter 22–23, Boss 23–24**, je fünf Abschnitte mit 1–2 Gegnern und höchstens einem Gefolgsmann beim Boss. Eine um 1–2 Level schwerere Variante ist als tiefere Ebene für Gruppen und sehr starke Solisten geeignet.
 3. **Spielweise wiegt mehr als die Etagenzahl [X, SIM]:** Wer bei weniger als 40 % LP einen Trank oder Defensivskill als Hauptaktion nutzt (Politik aus Forschung E, hier „vorsichtig“), räumt dieselbe Etage oft 20–75 Punkte seltener als wer weiterkämpft und rechtzeitig rastet („entschlossen“). Tränke vor der Rast sparen nur Zeit und schicken den Solisten mit weniger Reserven in den Bosskampf. Ein F-Heiltrank (30 LP) heilt bei L11 rund 13 % der LP, kostet im Kampf aber die ganze Hauptaktion. Ressourcenmanagement entsteht daher **zwischen** den Kämpfen; das ist der Kern der Kalibrierung, keine Aufforderung zu einem Balancepatch.
 4. **Kandidatenprofil trifft das Solo-Ziel für Goblin- und Grufttypen [X, SIM]:** Ein starker F-Solist L11 (Profil „entschlossen“, Rast nach Bedarf) räumt die Kandidatenetage Goblinfeste zu 83/100/55 % (Warrior/Mage/Rogue), die Gruft zu 77/97/68 %, mit Hinterhaltseröffnung zu 97–100 %; ohne Rast zu 0–5 %, mit 2,1–2,2 Rasten je Etage. Gruppen aus 3–4 L10 räumen 71 von 72 Kandidatenzellen ohne Rast zu ≥ 95 %. Angemessen entwickelte, nicht starke Solisten (L7–9) bleiben überwiegend unter 50 %. Im E-Kandidaten räumen Warrior offen 55–80 %, Rogue 40–53 %, mit Hinterhalt 95–100 %.
-5. **Bosskörperplan und Gefolge sind die stärksten Einzelhebel [X, SIM]:** Ein Bär als Boss (Tierbau) bleibt für Warrior und Rogue offen bei 32–37 %, mit Gefolgswolf unter 30 %; ein Fernkampfgefolge (Schamane) kostet bis 15 Punkte in F und bis 50 Punkte für den E-Warrior und ist die einzige Ursache von Gruppenfehlschlägen. Neue Etagen wählen Bosse nach Körperplan und zunächst Nahkampfgefolge.
+5. **Bosskörperplan und Gefolge sind die stärksten Einzelhebel [X, SIM]:** Ein Bär als Boss (Tierbau) bleibt für Warrior und Rogue offen bei 32–37 %, mit Gefolgswolf unter 30 %; ein Fernkampfgefolge (Schamane) kostet bis 15 Punkte in F und bis 50 Punkte für den E-Warrior und ist die einzige Ursache von Gruppenfehlschlägen. Erste neue solo-geeignete Etagen wählen Bosse nach Körperplan und zunächst gelegentlich passendes Nahkampfgefolge; spätere andere Gefolgetypen oder ausgewiesene Gruppeninhalte bleiben gesonderte Möglichkeiten.
 6. **Fortschritt während der Expedition ist groß [X, SIM]:** Ein starker L11-Solist steigt in einer oberen F-Etage im Mittel auf L14,6 und überschreitet oft die E-Grenze; die Skill-Meisterschaft wächst kaum mit (0,8 Beförderungen). Das ist Folge der geltenden XP-Regeln, kein Anlass für einen Nerf (E-D1); obere Etagen sind deshalb Inhalt für wenige Durchgänge je Charakter.
-7. **.277-Vorprobe:** .277 wurde während dieser Arbeit technisch abgenommen (Produkt `cd5a9536`, Zweigkopf `27bd6846`; GPT-Diffreview ausstehend). Gegen genau diesen Kopf liefert der Simulator in allen 138 Vorprobenzeilen dieselben Räumquoten und Rasten wie gegen .276, weil sein Kampfpfad weder First Strike noch gemeldete Mehrbandgruppen benutzt; die Kampfwerte selbst hat .277 nicht geändert. Die **endgültige Kalibrierung** braucht deshalb die Simulator-Erweiterungen für reguläre Initiative, gemeinsame Gruppenbindung über mehrere Bänder und den Produkthinterhalt ([§A6](#a6)).
+7. **.277-Vorprobe:** .277 wurde während dieser Arbeit technisch abgenommen (Produkt `cd5a9536`, Zweigkopf `27bd6846`; GPT-Diffreview: GO mit Beobachtungsvorbehalten). Gegen genau diesen Kopf liefert der Simulator in allen 138 Vorprobenzeilen dieselben Räumquoten und Rasten wie gegen .276, weil sein Kampfpfad weder First Strike noch gemeldete Mehrbandgruppen benutzt; die Kampfwerte selbst hat .277 nicht geändert. Die **endgültige Kalibrierung** braucht deshalb die Simulator-Erweiterungen für reguläre Initiative, gemeinsame Gruppenbindung über mehrere Bänder und den Produkthinterhalt sowie individuelle XP-/PP-Entwicklung und realistischere Strategien ([§A6](#a6)).
 8. **Klassenentwicklung (Teil B):** qualitative Rangleitbilder F–S; organische Entwicklung über gebuchte **Entwicklungsbelege** (Skillnutzung, Taten, Lernquellen, Evolution) statt Bäumen; keine höheren Fähigkeiten durch Levelaufstieg allein. Schutz- und Kontrollbeiträge sind heute mechanisch kaum vorhanden (alle Defensivwirkungen wirken auf den Handelnden selbst) und werden zunächst nur messbar gemacht und aufgezeichnet.
 9. **Wirtschaft (Teil C):** Rangrichtwerte als Tabelle statt Formel, Sortimentsprofile je Anbieter und Ort, Einzelstücke mit Herkunft, freiwillige Dienste und Lehrer, Anfertigung aus Material später. ×1,4 (Waffen) und ×2,5 (Wirtschaft) bleiben Planungsrichtungen; vor D eine explizite D-Tabelle.
 10. **Schnittstellen (Teil D):** Fachplan D ist für Vertrag v2, T1, Gegenstandsbelohnung, Leistungsschlüssel und Tatenablage maßgeblich; Fachplan E ergänzt die exakte Räumungsreferenz (W3 als Punktspanne in Ds Klemmregel), R-A-Werte, Kampf-/Dungeontaten und Beitragsmessung. Zu C: Begleiterentwicklung über das `agenda`-Anliegen; zu G: Wertrahmen für Unikate, Meister und Anfertigung, neue Dungeons aus Weltankern als möglicher Ort oberer Etagen.
@@ -34,11 +34,11 @@ Evidenzmarken wie in Forschung E: **SIM** Offline-Simulation mit der Produktkamp
 
 ## 1. Grundlagen und Abgrenzung
 
-**Produktstand.** Forschungs- und Simulationsbasis ist .276 (`d2a4ba58`, isolierter Worktree). .277 (K1–K4: Partylohn-Klassifikation, Namenswissen, Heimlichkeit mit eigener Gruppe, eine Eintrittsgruppe je Gate-Pfad, UI-Konsolidierung, Ortskenntnis, User21-Fortsetzung R2-05…R2-08) wurde während dieser Arbeit **technisch abgenommen** (Produkt `cd5a9536`, Zweigkopf `27bd6846`, GPT-Diffreview ausstehend, keine persönliche Spielfreigabe); der Kopf wurde nur gelesen und für eine markierte Vorprobe benutzt. Für diesen Plan maßgeblich aus .277: **R2-05** First Strike für beide Seiten abgeschafft (ein offener Angriff erfolgt im eigenen Initiativzug; ein echter Hinterhalt behält seine Opening Action), **R2-06** eine Gruppe über mehrere Bänder bleibt eine Gruppe mit individuellen Positionen, **K1.3** keine Heimlichkeitsprobe gegen eigene Begleiter.
+**Produktstand.** Forschungs- und Simulationsbasis ist .276 (`d2a4ba58`, isolierter Worktree). .277 (K1–K4: Partylohn-Klassifikation, Namenswissen, Heimlichkeit mit eigener Gruppe, eine Eintrittsgruppe je Gate-Pfad, UI-Konsolidierung, Ortskenntnis, User21-Fortsetzung R2-05…R2-08) wurde während dieser Arbeit **technisch abgenommen** (Produkt `cd5a9536`, Zweigkopf `27bd6846`, GPT-Diffreview: GO mit Beobachtungsvorbehalten; persönliche lokale Spielfreigabe/Installation wird hier nicht unabhängig behauptet); der Kopf wurde nur gelesen und für eine markierte Vorprobe benutzt. Für diesen Plan maßgeblich aus .277: **R2-05** First Strike für beide Seiten abgeschafft (ein offener Angriff erfolgt im eigenen Initiativzug; ein echter Hinterhalt behält seine Opening Action), **R2-06** eine Gruppe über mehrere Bänder bleibt eine Gruppe mit individuellen Positionen, **K1.3** keine Heimlichkeitsprobe gegen eigene Begleiter.
 
 **Verwendete Entscheidungen [Z].** Forschung E: E-D1-A … E-B3-A (ENT-99–115). Forschung D: N1-B … N14-B (ENT-73–86) und die Fachplan-D-Detailentscheidungen O1–O12 mit GPT-Präzisierungen (bestätigt 30.11.2026). Forschung C: C1 … C12 (u. a. PARTY-06 soziale Begleiterschicht, ENT-97/98); Fachplan C mit den bestätigten Detailentscheidungen C-F1–C-F7 (u. a. `agenda`-Anliegen, gemeinsame Kampfgeschichte aus tatsächlicher Teilnahme, C-F3-B). Register-Sachideen PROG-11–14, QUEST-14, HANDEL-09, PARTY-07.
 
-**Parallel veröffentlicht und berücksichtigt.** Fachplan B (Welt und PULSE), Fachplan C mit Bestätigung C-F1–C-F7, Fachplan D mit Bestätigung O1–O12, Forschung G (Vielfalt und Entdeckungen; Entscheidungen G1–G13 noch offen) und die technische .277-Abnahme. Wo Fachplan D bereits technische Regeln festlegt (T1, Gegenstandsbelohnung, Leistungsschlüssel, Tatenablage, Beförderung), verweist dieser Plan darauf und ergänzt nur E-spezifische Werte.
+**Parallel veröffentlicht und berücksichtigt.** Fachplan B (Welt und PULSE), Fachplan C mit Bestätigung C-F1–C-F7, Fachplan D mit Bestätigung O1–O12, Forschung G (Vielfalt und Entdeckungen; G1–G13 sowie GPT-G-01–07 inzwischen bestätigt, ENT-148–160; [Entscheidungsdokument](AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md)) und die technische .277-Abnahme. Wo Fachplan D bereits technische Regeln festlegt (T1, Gegenstandsbelohnung, Leistungsschlüssel, Tatenablage, Beförderung), verweist dieser Plan darauf und ergänzt nur E-spezifische Werte.
 
 **Natürliche Evidenzlage.** Persönliche Läufe User08–21 ausschließlich Mage; User21 als Gruppe; kein natürlicher E-Lauf, keine natürliche Skill-Evolution, Tränke im natürlichen Dungeonspiel ungenutzt (Forschung E, Beleg 06). Alle Aussagen zu Warrior/Rogue, E-Solisten und oberen Etagen sind daher **SIM** und müssen natürlich bestätigt werden ([§6](#belege-vor-freigabe)).
 
@@ -60,7 +60,7 @@ Evidenzmarken wie in Forschung E: **SIM** Offline-Simulation mit der Produktkamp
 | **E7** | Begleiterentwicklung über Lernen, Kauf aus eigenen Mitteln, Evolution | Engine | natürliche C-/E-Erfahrung (E-N2) | mittel | [N] |
 | **E8** | B+-Leitplanken: Half-Divine, Domänen, Passive-Kapazität, A/S-Seltenheit | Forschung | eigene Forschung | – | [N] |
 
-Abhängigkeiten in [§3](#abhaengigkeiten), Abnahme in [§4](#abnahme), offene Entscheidungen in [§5](#entscheidungen), natürliche Belege in [§6](#belege-vor-freigabe). Teil A–D folgen danach.
+Abhängigkeiten in [§3](#abhaengigkeiten), Abnahme in [§4](#abnahme), bestätigte Entscheidungen und noch offene Wirkungsfragen in [§5](#entscheidungen), natürliche Belege in [§6](#belege-vor-freigabe). Teil A–D folgen danach.
 
 ---
 
@@ -119,7 +119,7 @@ Abhängigkeiten in [§3](#abhaengigkeiten), Abnahme in [§4](#abnahme), offene E
 | Feld | Regel |
 |---|---|
 | `spans` | optional je Ebene; fehlt es, gilt `spansFor(rank)` wie heute → bestehende Etagen bit-identisch. Validierung: jede Spanne im Rangband der Ebene, `minion.lo ≤ guard.lo ≤ boss.lo`, `boss.hi ≤ Bandende`. |
-| `with[]` | weitere Mitglieder **derselben** Begegnung (gleicher Slot, gleicher Zyklus). Level aus der Slotspanne oder eigener `span`; `count` Zahl oder `[lo, hi]`; Typ `normal`. |
+| `with[]` | weitere Mitglieder **derselben** Begegnung (gleicher Slot, gleicher Zyklus). Level aus der Slotspanne oder eigener `span`; `count` Zahl oder `[lo, hi]`; Typ `normal`. O-A4-A: Gesamtzahl gleichzeitig kämpfender Gegner einschließlich `with` und Gefolge berücksichtigen; in ersten gewöhnlichen Abschnitten überwiegend 1–2, nicht je Teilgruppe. |
 | `retinue[]` | nur an `guard`/`boss`; Level aus der Dienerspanne; zunächst **höchstens ein Gefolgsmann** je Etage (Validator: Summe der Gefolgs-`count` ≤ 1; E-D1 „gelegentlich“). Ein Gefolgsmann wandert nie (kein `wanderSlot`). |
 | `band` | Startband der Individuen dieser Teilgruppe; die Begegnung bleibt eine Gruppe (R2-06, `creature.new` mit Bändern je Individuum). |
 | `reference` | optional: veröffentlichbarer Questtyp einer Räumung (§D1); Level wird nie frei gesetzt, sondern abgeleitet. |
@@ -127,7 +127,7 @@ Abhängigkeiten in [§3](#abhaengigkeiten), Abnahme in [§4](#abnahme), offene E
 
 **Eingriffspunkte (Namen geprüft im .277-Kopf):** `establishEvents` (eigene `spans` übernehmen statt `spansFor`), `floorRun` (Mitglieder aus `with`/`retinue` ziehen; Schlüssel `…|slot|with<k>|<j>` bzw. `…|ret<k>|<j>`, damit vorhandene Ziehungen unverändert bleiben), `slotEntityEvents` (Level und Band je Individuum statt Index in `slot.levels`), `slotSay`/`encounterRoster` (gemischte Begegnung nennen, ohne verborgene Mitglieder zu verraten), `resolved`/`clearEvents` (alle Mitglieder einschließlich Gefolge), `wanderSlot` (nur Dienerslots ohne Gefolge), Guild-Texte `dungeonText` (nur Rang-/Gefahrenwörter, keine Slots), Content-Prüfung (Validator oben).
 
-**Besitzstand [K]:** `dungeon.established` ist ein gebuchtes Ereignis. Bereits etablierte Dungeons laufender Kampagnen ändern sich durch neuen Content nicht. Daraus folgt die Empfehlung, obere Etagen als **eigene neue Dungeons** (bzw. Teile neuer Dungeons) anzulegen; eine tiefere Ebene unter einem bestehenden Dungeon wirkt nur in neuen Kampagnen (offene Entscheidung O-A1).
+**Besitzstand [K]:** `dungeon.established` ist ein gebuchtes Ereignis. Bereits etablierte Dungeons laufender Kampagnen ändern sich durch neuen Content nicht. Daraus folgt die Empfehlung, obere Etagen als **eigene neue Dungeons** (bzw. Teile neuer Dungeons) anzulegen; eine tiefere Ebene unter einem bestehenden Dungeon wirkt nur in neuen Kampagnen (O-A1-A bestätigt: erste Einführung in neuen Dungeons).
 
 <a name="a3"></a>
 
@@ -158,7 +158,7 @@ Je Dienerabschnitt 1–2 Gegner (Kandidat); im Raster wurden zusätzlich 2–3 G
 
 **Aus dem Produkt (unverändert benutzt) [K]:** Charaktererzeugung und Level (tools/sim/combat.mjs), Ausrüstungsprofile (itemProfile), Begleiter nach Vorlage `adventurer` (materialise), Gegnerskalierung (scaleCreature), Initiative, Angriffe, Effekte, alle NPC-/Kreaturzüge einschließlich Partylinie (initEncounter/runCombat), Kampf-XP (defeatXp/splitPool), Tränke (itemAction, außerhalb des Kampfes restoreOf/restoreEffect), Erholungsraten (`rules.recovery`), Heimlichkeitsprobe (`checkChance`: AGI/(AGI + 5) gegen Kreaturenwahrnehmung), Rank-Evolution und E-Technik (developSkill/composeSkill/defineSkill/learnSkill).
 
-**Nachgebildet [X]:** Expeditionsablauf (Abschnitt für Abschnitt), Slotziehung wie `floorRun` (gleiches Hashschema), Rast mit einem PULSE-Fenster je Rast (Dungeonbasis 15 %, Serie, Gefahrenanteil 30 %: ein freier Diener kommt), **Wachstum während der Expedition** (Levelaufstieg aus tatsächlich gewonnener XP ohne Auffüllen; 18 PP je in einem gewonnenen qualifizierten Kampf benutzten Skill, Beförderung nach `f_balance.promotion_progress`), Hinterhalt als **eine** Probe je Kampf (Erfolg: alle Gegner ahnungslos, Eröffnung mit Flächen- oder Einzelskill gegen ein erreichbares Ziel; ist die Eröffnung nicht legal, offener Kampf).
+**Nachgebildet [X, historischer Simulatorstand; nicht als exakte Produktabbildung zu lesen]:** Expeditionsablauf (Abschnitt für Abschnitt), Slotziehung wie `floorRun` (gleiches Hashschema), Rast mit einem PULSE-Fenster je Rast (Dungeonbasis 15 %, Serie, Gefahrenanteil 30 %: ein freier Diener kommt), **Wachstum während der Expedition** (Levelaufstieg aus tatsächlich gewonnener XP ohne Auffüllen; vereinfachte pauschale 18 PP je verwendetem Skill bei angenommenem qualifizierten Kampf; tatsächliche individuelle Affinität, Ziel- und Nutzungsnachweise sowie PP-Berechtigung fehlen teilweise (GPT-E-03), Beförderung nach `f_balance.promotion_progress`), Hinterhalt als **eine** Probe je Kampf (Erfolg: alle Gegner ahnungslos, Eröffnung mit Flächen- oder Einzelskill gegen ein erreichbares Ziel; ist die Eröffnung nicht legal, offener Kampf).
 
 **Spielerprofile [X]:**
 
@@ -171,7 +171,7 @@ Je Dienerabschnitt 1–2 Gegner (Kandidat); im Raster wurden zusätzlich 2–3 G
 
 Rast in allen Profilen „bei Bedarf“: unter 70 % LP oder 50 % Ressource, bis 90 % LP bzw. 80 % Ressource, höchstens 8 Stunden; Begleiter unter 70 % LP lösen ebenfalls eine Rast aus.
 
-**Nicht simuliert:** Erzählung, Gelände und Deckung, Verhandlung, Flucht- und Umkehrentscheidungen, Fallen, andere Abenteurergruppen, Rückzug zur Stadt und Wiederkehr, gezielte Gegnerfokussierung über das Produktverhalten hinaus, Heimlichkeit von Gruppen (K1.3), Beutewechsel während der Expedition.
+**Zusätzliche historische Simulationsgrenzen (GPT-E-02/03/05):** Begleiter steigen im Werkzeug mit dem PC um dieselbe Levelzahl auf statt aus individuellen XP-Konten; PP werden pauschal modelliert; Wachstum wird bei L29 künstlich begrenzt. Keine dieser Annahmen ist eine Produktregel. **Nicht simuliert:** Erzählung, Gelände und Deckung, Verhandlung, Flucht- und Umkehrentscheidungen, Fallen, andere Abenteurergruppen, Rückzug zur Stadt und Wiederkehr, gezielte Gegnerfokussierung über das Produktverhalten hinaus, Heimlichkeit von Gruppen (K1.3), Beutewechsel während der Expedition.
 
 **Umfang:** Raster K: 2 × 576 Zeilen (n = 30); Kandidatenmatrix: 2.100 Zeilen (F n = 60, E n = 40); Vorprobe .277: 138 Zeilen. Alle Zufallsquellen sind Seeds oder deterministische Hashes; gleiche Slotschlüssel in allen Profilen (gepaarter Vergleich).
 
@@ -281,9 +281,9 @@ Gegen den technisch abgenommenen .277-Kopf `27bd6846` sind alle **138** Vorprobe
 
 ## A6. Kalibrierverfahren auf .277+
 
-1. **Voraussetzung:** .277 ist technisch abgenommen; nach dem GPT-Diffreview (und etwaigen Korrekturen) den Simulator gegen den dann gültigen Stand neu laufen lassen (Bibliothek und Skripte im Belegordner nehmen jeden Produktcheckout als Argument).
-2. **Erweiterungen des Simulators vor der Kalibrierung:** (a) offener Angriff im eigenen Initiativzug nach R2-05 statt neutralem Einstieg; (b) Gegner einer Begegnung als **eine** Gruppe über mehrere Bänder per `creature.new` mit Bändern (R2-06) statt direkter Positionierung; (c) Hinterhalt über den Produktpfad (Heimlichkeitsprobe des Engines, `unaware`, Opening Action) statt eigener Probe; (d) Gruppen-Heimlichkeit nach K1.3.
-3. **Lauf:** Raster K und Kandidatenmatrix mit denselben Slotschlüsseln; Abweichung je Zelle gegen .276 ausweisen. Ziele aus A1 prüfen; nur Spannen, Abschnittszahl, Gegnerzahl je Abschnitt, Gefolge und Bosskörperplan variieren – keine Kampf-, XP- oder PULSE-Werte.
+1. **Voraussetzung:** .277 ist technisch abgenommen, unabhängiger GPT-Diffreview GO mit Beobachtungsvorbehalten. Feste .277-Produktbasis verwenden; später auf dem technisch abgenommenen Zielbuild gezielt erneut prüfen, ohne laufende .278-Implementierung zu beeinflussen (Bibliothek und Skripte im Belegordner nehmen jeden Produktcheckout als Argument).
+2. **Erweiterungen des Simulators vor der Kalibrierung:** (a) offener Angriff im eigenen Initiativzug nach R2-05 statt neutralem Einstieg; (b) Gegner einer Begegnung als **eine** Gruppe über mehrere Bänder per `creature.new` mit Bändern (R2-06) statt direkter Positionierung; (c) Hinterhalt über den Produktpfad (Heimlichkeitsprobe des Engines, `unaware`, Opening Action) statt eigener Probe; (d) Gruppen-Heimlichkeit nach K1.3; (e) tatsächlich gewählte Major-/Minor-Phase und Aktionsreihenfolge (GPT-E-01); (f) individuelle XP, Level, Attribute und Ressourcen jedes Begleiters über reale Produktbuchungen statt PC-Levelkopplung (GPT-E-02); (g) `fightProgress`, `ppAward`, `advancePp` und tatsächliche Qualifikation/Skillziele nutzen (GPT-E-03); (h) klassengerechte situationsabhängige Profile, Zielpriorisierung, defensive Vorbereitung, Bewegung, Reichweite, Tränke, Rückzug und Abbruch (GPT-E-04); (i) L29 als explizite Forschungsgrenze dokumentieren, Überschreiten separat als nicht freigegebenen Rangzugang messen, kein Produktcap ableiten (GPT-E-05).
+3. **Lauf:** Raster K und Kandidatenmatrix mit denselben Slotschlüsseln; Abweichung je Zelle gegen .276 ausweisen. Ziele aus A1 prüfen; Spannen, Abschnittszahl, Gesamtzahl gleichzeitiger Gegner, Gefolge und Bosskörperplan variieren – keine Kampf-, XP-, PP- oder PULSE-Werte. Profilvergleiche gepaart und Messunsicherheit/Fehlerfälle offenlegen; alte Rohdaten unverändert bewahren.
 4. **Entscheidung:** pro Beispieletage Spannenprofil wählen; Tierbau-Typ mit schwerem Boss nur mit leichterem Boss (Wächterrolle) oder als ausgewiesener Gruppeninhalt (O-A2).
 5. **Natürliche Bestätigung:** vor breiter Einführung mindestens eine obere F-Etage natürlich solo und in Gruppe spielen ([§6](#belege-vor-freigabe)).
 
@@ -329,7 +329,7 @@ Gegen den technisch abgenommenen .277-Kopf `27bd6846` sind alle **138** Vorprobe
 
 | Baustein | Heute [K] | Weiterentwicklung |
 |---|---|---|
-| Aktive Skills | P1–P5 (×1,2 Kraft je Stufe), Complexity-Grenzen je Rang, Rank-Evolution F→E, Kombinationsdurchbruch, Techniken aus Quellen | höhere Form E→D und Signaturtechnik (C) nur aus Lernmoment + Meisterschaft + Beleg [N] |
+| Aktive Skills | P1–P5 (P5-Power-Faktor insgesamt ×1,2 gegenüber P1, keine ×1,2-Steigerung je Stufe), Complexity-Grenzen je Rang, Rank-Evolution F→E, Kombinationsdurchbruch, Techniken aus Quellen | höhere Form E→D und Signaturtechnik (C) nur aus Lernmoment + Meisterschaft + Beleg [N] |
 | Passive | Ordinary/Rare/Legendary, 4 Plätze bis B | Freischaltung weiter über Belege; Plätze ab B offen [N] |
 | Klassenmerkmal | E-Klasse ab L15, Normal/Rare (O1 +8/+12) | zweite Klassenentwicklung ab D als Vertiefung/benachbarte Richtung [N]; Rare-Pfade über Taten erst nach O-B1 |
 | Entwicklungsrichtung | Evolution/Direction bei der E-Klasse | Grundlage der Richtungen im Entwicklungsindex (unten) |
@@ -355,7 +355,7 @@ Gegen den technisch abgenommenen .277-Kopf `27bd6846` sind alle **138** Vorprobe
 | Außergewöhnliche Techniken | höhere Formen (Rank-Evolution E→D) und Signaturtechniken (C) nur aus Lehrer/Quelle + Meisterschaft P5 + Tatbeleg |
 | Zahlen | +5 freie Punkte je Level und lineare Ableitungen bleiben [K]; Passive-Plätze bis B vier [Z]; B+ offen |
 
-**Meisterschaftstempo [Z E-K2]:** beobachten. Simulationsbefund dieses Plans [X]: In einer oberen F-Etage erhält ein starker L11-Solist im Mittel nur 0,8 (L13: 0,2) Skillbeförderungen, weil der Kampf-PP-Anspruch an Gegner ≥ eigenes Level − 4 gebunden ist und das Level in der Etage schneller steigt als die Gegner. Auf E-Etagen (Gegner 20–24, Spieler 26+) gibt es keine qualifizierten Kämpfe mehr. Das bestätigt E-K2 (Level schneller als Meisterschaft) und ist Messgröße für E0, keine Änderung.
+**Meisterschaftstempo [Z E-K2]:** beobachten. Simulationsbefund dieses Plans [X]: In einer oberen F-Etage erhält ein starker L11-Solist im Mittel nur 0,8 (L13: 0,2) Skillbeförderungen, weil der Kampf-PP-Anspruch an Gegner ≥ eigenes Level − 4 gebunden ist und das Level in der Etage schneller steigt als die Gegner. Die bisherige Simulation meldet bei diesen E-Profilen keine Skillbeförderungen; daraus folgt nicht, dass keine qualifizierten Kämpfe stattfinden. Die vereinfachte PP-Modellierung muss vor einer Aussage über das tatsächliche Meisterschaftstempo korrigiert werden (GPT-E-03). E0 bleibt Beobachtung, keine Regeländerung.
 
 <a name="b3"></a>
 
@@ -383,18 +383,18 @@ Gegen den technisch abgenommenen .277-Kopf `27bd6846` sind alle **138** Vorprobe
 | Solo-Räumung einer Etage | `dungeon.cleared` mit Credit `pc`, in keiner Begegnung der Etage ein Partymitglied | Rang und Spannenprofil der Etage | Kandidat [Z] |
 | Sieg über deutlich Stärkere | Gegner ≥ +5 Level oder höherer Rang, persönlicher Schaden ≥ 50 % [K-Regel] | Level-/Rangabstand | Kandidat [Z] |
 | Überlebensleistung | Sieg nach ≤ 10 % LP ohne Trank in diesem Kampf | tiefster LP-Anteil | Kandidat [X] |
-| Gruppenschutz (heute indirekt) | Anteil der auf ihn gezogenen Treffer, während ein Verbündeter < 25 % LP stand | `hits_drawn_share` | messen, nicht werten [N] |
-| Rettung | D Phase 2: BRING einer gefährdeten Person, oder Kill des Gegners, dessen nächstes Ziel ein Verbündeter < 10 % LP war | Ereignisfolge | Kandidat ab D Phase 2 [N] |
+| Gruppenschutz (heute indirekt) | Anteil tatsächlich auf ihn gerichteter Treffer, während ein Verbündeter < 25 % LP stand; allein kein Beleg außergewöhnlichen Schutzes | `hits_drawn_share` | messen, nicht werten [N] |
+| Rettung | D Phase 2: BRING einer gefährdeten Person oder tatsächlich belegte Rettung im Kampf; ein Kill zählt nicht aufgrund hypothetischer, ungebuchter nächster Zielwahl | Ereignisfolge | Kandidat ab D Phase 2 [N] |
 | Erkenntnis/Erkundung | N13: belegte Entdeckung bzw. LEARN | Questbaustein | Kandidat ab D Phase 2/3 [N] |
 | **ausgeschlossen** | Kill-, Auftrags-, Tageszähler; bloße Anwesenheit; gemeinsamer Bosssieg; Prosa | – | [Z] |
 
-Abstufungen (bemerkenswert/außergewöhnlich) und jede Wirkung bleiben ungebucht, bis der Nutzer nach natürlicher E-Erfahrung entscheidet (O-B1). Forschung G schlägt zusätzlich die freiwillige Erschwernis („allein“, „ohne Rast“) als Tat ohne Lootbonus vor (G-13, offen); sie passt in dieselbe Ablage.
+Abstufungen (bemerkenswert/außergewöhnlich) und jede Wirkung bleiben ungebucht, bis der Nutzer nach natürlicher E-Erfahrung entscheidet (O-B1). G10-B / ENT-157 bestätigt Taten aus tatsächlich vollbrachter besonderer Leistung (auch ohne vorherige Challenge-Erklärung), ohne Lootbonus oder Klassenwirkung. Dieselbe Ablage, keine zweite Tatmechanik.
 
 <a name="b4"></a>
 
 ## B4. Rangpassende NPC-Ausrüstung und Begleiterentwicklung
 
-**E1-Teil N1 [Z E-N1-A], exakte Regel:** In `rulesetTwoPerson` (src/engine.js), Zweig `tpl.gear_from_starter_kit`: Hat die Person Level ≥ 15 und ist ihre Rolle aktiv kämpfend (Vorlage `adventurer`, kein Hinweis auf ehemalig/arm in Beruf oder Worten), werden Waffe und Rüstung **ihrer Klasse** aus der E-Tabelle gewählt statt aus dem F-Starterkit. Qualität deterministisch aus `hash32(key|gear|slot)` mit Gewichten [X]:
+**E1-Teil N1 [Z E-N1-A, O-D2-A], geplante Regel:** In `rulesetTwoPerson` (src/engine.js), Zweig `tpl.gear_from_starter_kit`: Hat die Person Level im freigegebenen E-Band (15–29) und ist ihre Rolle aktiv kämpfend (Vorlage `adventurer`, kein Hinweis auf ehemalig/arm in Beruf oder Worten), werden Waffe und Rüstung **ihrer Klasse** aus der E-Tabelle gewählt statt aus dem F-Starterkit. Qualität deterministisch aus `hash32(key|gear|slot)` mit als Ausgangswert bestätigten, später kalibrierbaren Gewichten [X]; etablierte Ausrüstung und glaubwürdige individuelle Weltinformationen haben Vorrang:
 
 | Qualität | crude | common | fine | superior | exceptional |
 |---|---:|---:|---:|---:|---:|
@@ -503,7 +503,7 @@ Globale Angebot-/Nachfrage-Simulation, Pflicht-Engine-Shops, Preisdeckel, Zwangs
 
 **[Z] E-W3-A, QUEST-14.** **[K] heute:** Das Board-Modell setzt `level` frei im Rangband des Boards (bei einer Räumung beobachtet 150–900 Quest-XP für dieselbe Etage); `bookBoard` (src/v4/guild.js) bindet eine Räumung über `clearTarget` an `quest.clear = {dungeon, floor}`; `questXp(level, qtype)` = roundHalfUp(level × 15 × Typ) × 5. **Fachplan D §5.4:** Level aus der etablierten Gefahrenspanne, bei Dungeons aus dem Etagenprofil; liegt die Generatorzahl außerhalb, setzt die Engine den nächsten Randwert und vermerkt es im `audit`.
 
-**Ergänzung E [Z Richtung, X Variante]:** Für eine **Räumung** (`quest.clear`) ist die Spanne des Etagenprofils nach E-W3 eine **Punktspanne**, damit dieselbe Etage nicht wegen freier Zahlwahl unterschiedliche Quest-XP erzeugt. Ds Klemmregel bleibt unverändert und setzt so den Referenzwert:
+**Ergänzung E [Z Richtung und bestätigte Variante O-D1-A, W3-a]:** Für eine **Räumung** (`quest.clear`) ist die Spanne des Etagenprofils nach E-W3 eine **Punktspanne**, damit dieselbe Etage nicht wegen freier Zahlwahl unterschiedliche Quest-XP erzeugt. Ds Klemmregel bleibt unverändert und setzt so den Referenzwert:
 
 ```
 clearSpan(floor) = [ref, ref]   mit  ref = (floor.spans.boss || floor.spans.guard || floor.spans.minion)[0]
@@ -512,7 +512,7 @@ qtype            = floor.reference?.qtype || 'standard'      // veröffentlichba
 
 | Variante | Referenz | F1 heute (Boss 5–9) | F_K (10–11) | E_K (23–24) | Urteil |
 |---|---|---|---|---|---|
-| **W3-a** untere Bossgrenze | Bandwert, ohne Spoiler | 5 → 750 XP | 10 → 1.500 XP | 23 → 3.450 XP | **empfohlen**: stabil, konservativ, nahe heutiger Boardpraxis |
+| **W3-a (bestätigt)** untere Bossgrenze | Bandwert, ohne Spoiler | 5 → 750 XP | 10 → 1.500 XP | 23 → 3.450 XP | **empfohlen**: stabil, konservativ, nahe heutiger Boardpraxis |
 | W3-b Mitte der Bossspanne | – | 7 → 1.050 | 10 → 1.500 | 23 → 3.450 | höher bei breiten Spannen |
 | W3-c obere Wächter-/Bossgrenze | – | 9 → 1.350 | 11 → 1.650 | 24 → 3.600 | verrät den Höchstwert |
 
@@ -535,7 +535,7 @@ qtype            = floor.reference?.qtype || 'standard'      // veröffentlichba
 
 Kein automatischer Mehrlohn je zusätzlichem Baustein (Fachplan D §5.4).
 
-**T1 [Z E-B2-A] nach Fachplan D §3.4 (bestätigt):** `settle.partial = { pay_cp: floor(payout_cp × 50 / 100), xp: floor(settle.full.xp × 50 / 100) }`, bei Veröffentlichung fixiert, stets abwärts gerundet; Teilung Geld über `settleQuest` mit dem gezahlten Betrag als Pool (Sonderansprüche zuerst, K1.1; Hälfte-Abrede `floor(pool/2)`, O5-C), XP über `splitPool(xp, participants)` in der Reihenfolge der Arbeitsquellen; `promotion: "full_only"` (N14). Rechenbeispiele mit E-Werten [X]:
+**T1 [Z E-B2-A] nach Fachplan D §3.4 (bestätigt):** `settle.partial = { pay_cp: floor(payout_cp × 50 / 100), xp: floor(settle.full.xp × 50 / 100) }`, bei Veröffentlichung fixiert, stets abwärts gerundet; Teilung Geld über `settleQuest` mit dem gezahlten Betrag als Pool (Sonderansprüche zuerst, K1.1; Hälfte-Abrede `floor(pool/2)`, O5-C), XP über `splitPool(xp, participants)` in der Reihenfolge der Arbeitsquellen; `promotion: "full_only"` (N14). Rechenbeispiele mit E-Werten [X]: T1 nur bei vorab zulässiger, eigenständig wertvoller ausgeschriebener Teilstufe nach Fachplan D; die Räumungsbeispiele sind reine Rechenbeispiele, keine Freigabe allgemeiner Teilräumung.
 
 | Vertrag | voll | T1 |
 |---|---|---|
@@ -566,15 +566,17 @@ Begleiterentwicklung (E7) folgt den sozialen Regeln C3/C4/C11/C12 und Fachplan C
 
 <a name="d6"></a>
 
-## D6. Schnittstelle zu Forschung G (Entscheidungen G1–G13 offen)
+## D6. Schnittstelle zu Forschung G (G1–G13 bestätigt)
 
 | G-Idee | Bezug zu Fachplan E |
 |---|---|
 | G-12 neue Dungeons aus Weltankern, obere Bandhälfte nach E-D2 | möglicher Ort oberer Etagen (O-A1-A „eigene neue Dungeons“); Etagenstruktur und Kalibrierung aus Teil A |
 | G-10 Gründungsmerkmal, G-15 Bosssignatur | Bosskörperplan und -signatur sind der stärkste Hebel (A5); Signaturen erst mit KAMPF-04 |
-| G-13 freiwillige Erschwernis | Tatkandidat in `career.deeds` ohne Lootbonus (B3) |
+| G-13 freiwillige Erschwernis (G10-B) | Tat aus tatsächlicher Leistung auch ohne vorab aktivierte Challenge; `career.deeds` ohne Lootbonus (B3) |
 | G-16 Trophäe mit Geschichte, Unikat, Meister, Anfertigung | Wertrahmen aus C3–C5 (Herkunft, Qualitätsgrenze des Handwerkers, Honorar) |
-| G1 „weltverankert statt gewürfelt“ | deckungsgleich mit W4 (Einzelstücke mit gebuchter Herkunft) |
+| G1 „weltverankert statt gewürfelt“ | deckungsgleich mit W4 (Einzelstücke mit gebuchter Herkunft), bestehende zufällige Beute unverändert |
+
+**GPT-E-07:** E liefert Wirtschafts- und Mechanikrahmen, G die besonderen Inhalte. Gemeinsame D/G-Ankergrundlage, ein Effektsystem für F/E-Unikatmerkmale (anfangs ein Merkmal, gemeinsame Caps, tatsächliche Ausrüstungspfade), freiwillige Anfertigung ohne Grind, Meister über bestehende Lernregeln und NPC-Zustimmung; lokale Eigenarten und Spezialisten ohne Lager-/Marktsimulation. Keine konkurrierenden Systeme; G11-A Bossbeute zunächst beobachten. G-Fachplan und Produktumfang gesondert beauftragen.
 
 ---
 
@@ -597,10 +599,10 @@ C-/E-Erfahrung ─► E7 Begleiter
 | Modul | hängt ab von | blockiert |
 |---|---|---|
 | E1 | .277-Diffreview, Auftrag | – (unabhängig klein) |
-| E2 | .277-Diffreview, Simulator-Erweiterung §A6, O-A1/O-A2; bei O-A1 über Weltanker zusätzlich G-Entscheidungen | natürliche Prüfung oberer Etagen |
+| E2 | .277-Diffreview, Simulator-Erweiterung §A6, bestätigte O-A1/O-A2; bei Weltankern gemeinsame D/G-Grundlage | natürliche Prüfung oberer Etagen |
 | E3 | D Phase 1 nach Fachplan D, E1 (W3 für Räumungen) | D Phase 2 |
 | E4 | D Phase 2 (N9), E3 | Klassenwirkung (O-B1) |
-| E5 | E0 (E-W2), E1; Forschung G (Unikate, Meister, Anfertigung) | E6, G2/G3 |
+| E5 | E0 (E-W2), E1; bestätigte G-Richtungen und späterer G-Fachplan (Unikate, Meister, Anfertigung) | E6, G2/G3 |
 | E6 | E5, natürliche E-Erfahrung, D-Freigabe | E8 |
 | E7 | E0, C-Bewährung | – |
 
@@ -613,7 +615,7 @@ C-/E-Erfahrung ─► E7 Begleiter
 | **E1 W3** | Räumungsvertrag: Punktspanne = untere Bossgrenze, über Ds Klemmregel gesetzt; `qtype` aus Profil; Audit bei Boardabweichung; gleiche Etage → gleiche Quest-XP | alte Verträge unverändert; keine Slot-/Gegnerinformation im Board; Revision/Reload gleich | ein Board mit Räumung; Spieler versteht Gefahr ohne Spoiler |
 | **E1 N1** | neue E-Abenteurer: Qualitätsverteilung ±5 Punkte der Gewichte über 1.000 Schlüssel | arme/ehemalige E-Personen, bekannte NPCs, `armed`-Fakt, Reload, Partybeitritt, Tod → kein zweiter Satz | E-Begleiter im Partybereich plausibel ausgestattet |
 | **E2** | Kalibrierziele A1 auf .277+ für alle Klassen, V und A, mit/ohne Gefolge; Gruppe 3/4; Glimmerdeep F1 unverändert | bestehende Etagen bit-identisch (`spans` fehlt); keine PC-/Gruppenskalierung; Gefolge wandert nie; Clear erst nach allen Mitgliedern | mindestens eine obere F-Etage solo (je Klasse wünschenswert) und in Gruppe; Rasten, Tränke, Tode, Dauer messen |
-| **E3** | Räumung: Punktspanne W3 in Ds Klemmregel, `audit` bei Boardabweichung; R-A-Orientierung im Audit; T1-Rechenbeispiele mit E-Werten (D2); Prüfungen aus Fachplan D §3.4/§8/§10 gelten | keine Doppelvergütung, keine nachträgliche Teilstufe, Abbruch ≠ Scheitern (N12); Gegenstand ≤ fine im Vertragsrang | ein Vertrag mit Teilstufe natürlich abgerechnet |
+| **E3** | Räumung: Punktspanne W3 in Ds Klemmregel, `audit` bei Boardabweichung; R-A-Orientierung im Audit; T1-Rechenbeispiele nur für zulässige vorab ausgeschriebene Teilstufen (D2); Prüfungen aus Fachplan D §3.4/§8/§10 gelten | keine Doppelvergütung, keine nachträgliche Teilstufe, Abbruch ≠ Scheitern (N12); Gegenstand ≤ fine im Vertragsrang | ein Vertrag mit Teilstufe natürlich abgerechnet |
 | **E4** | Tatschlüssel einmalig in `career.deeds`; Beitragskennzahlen aus Kampflog reproduzierbar | `classQuality()` unverändert (Regression mit/ohne Taten, Fachplan D §12.2); keine Taten aus Zählern/Prosa | Taten erscheinen plausibel im Karrierebestand |
 | **E5** | Tabellen vollständig je Rang/Familie/Qualität; D-Profil verweigert ohne Tabelle | gespeicherte Angebote/Preise unverändert; F-Gearpreis kanonisch | E-Käufe, Lehrer, Dienste natürlich genutzt |
 | **E6–E8** | eigene Fachpläne | – | ausreichende natürliche E-Erfahrung |
@@ -622,21 +624,67 @@ Zusätzlich je Ausbau: neue Kampagne, reguläre Suite, gezielte Hosttests, unabh
 
 <a name="entscheidungen"></a>
 
-## 5. Offene Nutzerentscheidungen
+## 5. Bestätigte Nutzerentscheidungen und GPT-Präzisierungen
 
-| ID | Frage | Optionen | Empfehlung |
-|---|---|---|---|
-| **O-A1** | Wo entstehen obere Etagen? | A eigene neue Dungeons · B tiefere Ebenen bestehender Dungeons (nur neue Kampagnen) · C beides | **A** (wirkt in laufenden Kampagnen, E-D3 sauber) |
-| **O-A2** | Schwerer Körperplan als Boss (Bär) | A als Wächter, Boss leichter · B ausgewiesener Gruppeninhalt · C wie andere Etagen | **A** für Soloetagen, B als eigene Gruppenetage |
-| **O-A3** | Kalibrierreferenz Spielweise | A Profil „entschlossen“ (A) · B „vorsichtig“ (V) · C beide als Band | **C**: Ziel mit A erreichen, V als Untergrenze ausweisen |
-| **O-A4** | Gruppengröße je Dienerabschnitt | A 1–2 (Kandidat) · B 2–3 | **A** für die erste Etage je Rang, B nur in tieferen Ebenen |
-| **O-A6** | Spannenprofil | A nur Kandidat (F_K/E_K) · B nur schwerer (F_H/E_H) · C Kandidat als erste, schwerer als tiefere Ebene | **C** |
-| **O-A7** | Art des Bossgefolges | A zunächst Nahkampfgefolge (SHORT/MEDIUM, kein schwerer Körperplan) · B jedes artgerechte Gefolge | **A**; Fernkampfgefolge erst in tieferen Ebenen |
-| **O-A5** | Tränke/Defensivskills im Kampf | A beobachten (E0) · B Trinken als Nebenaktion · C prozentuale Heilung · D Schutz für Verbündete | **A**, Entscheidung nach natürlichem E-Spiel |
-| **O-D1** | Questreferenz W3 | W3-a · W3-b · W3-c | **W3-a** |
-| **O-D2** | E-NPC-Qualitätsgewichte | 10/60/25/5/0 · strenger 20/65/15/0/0 · großzügiger 5/50/35/10/0 | **10/60/25/5/0** |
-| **O-B1** | Wirkung von Taten auf Klasse | später nach natürlicher E-Erfahrung | offen lassen |
-| **O-W1** | Einkommensdelle F→E (E-W2) | weiter beobachten (beschlossen) | – |
+**Nutzerentscheidung 30.11.2026:** O-A1-A, O-A2-A, O-A3-C, O-A4-A, O-A6-C, O-A7-A, O-A5-A, O-D1-A, O-D2-A; O-B1 bleibt offen, O-W1 wird weiter beobachtet. GPT-E-01–07 bestätigt. E-D1–E-B3 und G1–G13 gelten weiter. Keine zusätzliche Produktimplementierung aus E. Alle bisherigen Simulationen und Zahlen bleiben als historische experimentelle Belege erhalten.
+
+### O-A1-A – Obere Etagen zunächst in neuen eigenständigen Dungeons
+
+Erste Einführung in neuen eigenständigen Dungeons, optional später über Weltanker. Bestehende Einstiegsdungeons bleiben mechanisch unverändert (E-D3, G4-B). Tiefere Erweiterungen bestehender Dungeons später gesondert beurteilen; keine Änderung laufender .277-Spielstände. [ENT-162](../ideenregister/REGISTER.md#ent-162).
+
+### O-A2-A – Schwere Körperpläne zunächst als Wächter oder Einzelgegner
+
+Bei ersten solo-geeigneten oberen F/E-Etagen schwere Körperpläne (z. B. Bär) zunächst als Wächter oder Einzelgegner mit vergleichsweise leichterem Boss. Besonders schwere ausgewiesene Gruppeninhalte bleiben spätere Möglichkeit; tatsächliche Körperpläne und Aktionsökonomie statt Level allein kalibrieren. [ENT-163](../ideenregister/REGISTER.md#ent-163).
+
+### O-A3-C – Dungeons mit mehreren realistischen Spielweisen kalibrieren
+
+Entschlossenes und vorsichtiges Profil als Vergleichsband, ergänzt um situationsabhängige klassengerechte Strategien, Zielpriorisierung, Beweglichkeit, Reichweite, defensive Vorbereitung, Ressourcen und Rückzug. GPT-E-01–05: tatsächliche .277+ Eröffnungs-/Initiative-, Ambush-, Mehrbandgruppen-, Haupt-/Nebenaktions- und Heimlichkeitspfade nutzen; individuelle NPC-XP/Level/Attribute statt Kopplung an PC, tatsächliche PP-Berechtigung/Affinität über Produktfunktionen; künstliche L29-Simulationsgrenze ausdrücklich als solche ausweisen; Ergebnisse zu Meisterschaft, Level und Räumquoten neu messen, keine Kampf-/XP-/PP-Änderung. Feste Quoten bleiben Orientierung, keine Freigabewerte. [ENT-164](../ideenregister/REGISTER.md#ent-164).
+
+### O-A4-A – Erste obere Etagen überwiegend mit ein bis zwei Gegnern pro Abschnitt
+
+Für erste obere F/E-Etagen überwiegend 1–2 gleichzeitig kämpfende Gegner je gewöhnlichem Abschnitt, gemischte Teilgruppen mitzählen. Gelegentlich passende größere Begegnung zulässig; systematisch größere Gruppen eher für schwierigere Inhalte. Keine universelle Gegnerquote, keine PC-Skalierung. [ENT-165](../ideenregister/REGISTER.md#ent-165).
+
+### O-A6-C – Kandidatenprofil vor schwierigeren Folgeetagen
+
+F_K/E_K als erste Kalibrierkandidaten, F_H/E_H für tiefere oder anspruchsvollere Inhalte. F_K 7–9/9–10/10–11, F_H 8–10/10–11/11–12, E_K 20–22/22–23/23–24, E_H 22–24/24–25/25–26 (Diener/Wächter/Boss) bleiben experimentelle Ausgangswerte, nicht beschlossene Gegnerlevel. Erst nach produktnaher Offline-Kalibrierung und natürlicher Bewährung weiter freigeben. [ENT-166](../ideenregister/REGISTER.md#ent-166).
+
+### O-A7-A – Gelegentlich zunächst passendes Nahkampfgefolge beim Boss
+
+Erste Kalibrierstufe überwiegend geeignetes Nahkampfgefolge, nicht bei jedem Boss. Fernkämpfer/Schamanen später bewusst nach Ökologie und Schwierigkeit einsetzen; nicht dauerhaft ausschließen. Tatsächliche gleichzeitige Gegnerzahl und gemeinsame Gruppenbindung berücksichtigen. [ENT-167](../ideenregister/REGISTER.md#ent-167).
+
+### O-A5-A – Tränke und defensive Fähigkeiten natürlich beobachten
+
+E0: Kaufmöglichkeiten, tatsächliche Tranknutzung, Defensivskills und Rast in natürlichen Läufen beobachten. Keine Änderung der Aktionsslots, Heilformeln oder Defensivwerte. Schutz von Verbündeten als spätere mögliche qualitative Erweiterung erhalten, nicht für die erste F/E-Etappe freigegeben. [ENT-168](../ideenregister/REGISTER.md#ent-168).
+
+### O-D1-A – Feste Questreferenz W3-a aus unterer Bossgrenze
+
+Bei neu veröffentlichten Räumungsverträgen untere Grenze der festgelegten Boss-Spanne der Etage als Punktspanne, mit fachlich passender fester qtype; nicht die gezogene Bossstufe des Zyklus. Ersatz durch Wächter-/Dienerspanne nur wenn kein Bossprofil existiert. Vorhandene XP-Formel, Vergütungsrichtwerte und bereits gebuchte Verträge unverändert. Kein Spoiler konkreter Gegnerwerte. E1 separat beauftragen. [ENT-169](../ideenregister/REGISTER.md#ent-169).
+
+### O-D2-A – Rangpassende E-NPC-Erstausrüstung mit kalibrierbaren Qualitätsgewichten
+
+10/60/25/5/0 (crude/common/fine/superior/exceptional) als erster kalibrierbarer Ausgangswert für neu materialisierte aktiv kämpfende E-Abenteurer. Etablierte Ausrüstung und glaubwürdige Weltinformationen haben Vorrang; arme, ehemalige und nicht kämpfende Personen nicht pauschal aufwerten, wohlhabende Veteranen mit belegter besserer Ausrüstung möglich. Keine automatische Aufwertung bestehender Begleiter beim Rangaufstieg, kein zweiter Satz bei Rückkehr, kein PC-Scaling. E1 separat beauftragen. [ENT-170](../ideenregister/REGISTER.md#ent-170).
+
+### O-B1-offen – Klassenwirkung neuer Taten bleibt offen
+
+Tatsächlich bedeutsame Taten zunächst einmalig im gemeinsamen D/E/G-Tatenbuch erfassen, keine Klassenwirkung oder Rare-Credit aus bloßer Teilnahme. GPT-E-06: Beiträge nachvollziehbar messen; erlittene Treffer allein beweisen keine Schutzleistung, hypothetische gegnerische Zielwahl zählt nur bei tatsächlich gebuchtem Beleg. Besondere Taten aus realen Leistungen auch ohne vorherige Challenge-Aktivierung (G10-B). Klassenwirkung erst nach längerer natürlicher E-Erfahrung gesondert entscheiden. [ENT-171](../ideenregister/REGISTER.md#ent-171).
+
+### O-W1-beobachten – Einkommensdelle F→E weiter natürlich beobachten
+
+E-W2 bleibt bestätigt: erst tatsächlich gewählte Aufträge, Verkäufe, Kaufkraft und freiwillige Ausgaben nach Beförderung untersuchen. Keine vorsorgliche Änderung von XP, Preisen, Materialwerten oder Löhnen; D+-Tabellen und weitere Ränge nicht freigegeben. [ENT-172](../ideenregister/REGISTER.md#ent-172).
+
+### GPT-Präzisierungen
+
+- **GPT-E-01:** Endgültige Kalibrierung über tatsächliche .277+-Eröffnungs-, Initiative-, Ambush-, Mehrbandgruppen-, Haupt-/Nebenaktions- und Gruppenheimlichkeitspfade; 138 identische Vorproben beweisen die geänderten Pfade nicht.
+- **GPT-E-02:** Jeder Begleiter erhält seine tatsächlichen individuellen XP-/Level-/Attribut-/Ressourcenbuchungen. Die alte Simulatorkopplung an das PC-Level ist keine Produktregel.
+- **GPT-E-03:** Individuelle PP-Berechtigung, Affinität, getroffene Ziele, offensive/defensive Qualifikation und Progression über vorhandene Produktfunktionen; keine pauschalen 18 PP. P5-Power ist insgesamt ×1,2 gegenüber P1.
+- **GPT-E-04:** Vergleich mehrerer vernünftiger situations- und klassengerechter Strategien einschließlich Rückzug, statt Schlussfolgerungen aus nur zwei festen HP-Politiken.
+- **GPT-E-05:** L29 ist künstliche Forschungsgrenze, kein nachgewiesenes Produktcap; Rangübergang und Level-/Skilltempo getrennt messen. Keine vorsorgliche XP-Änderung.
+- **GPT-E-06:** Nur belegte außergewöhnliche Leistungen als Taten; Trefferanteil allein und hypothetische Zielwahl begründen keine Schutz-/Rettungstat; Klassenwirkung offen.
+- **GPT-E-07:** Bestätigte G1–G13 und GPT-G-01–07 in E berücksichtigen: gemeinsame Weltankergrundlage D/G, Unikatmerkmale unter bestehenden Caps für erste F/E-Einführung, freiwillige Anfertigung ohne Grind, besondere Lehrquellen mit NPC-Autonomie, lokale Eigenarten und Spezialisten, gemeinsame Taten aus tatsächlich belegter Leistung. E liefert Wirtschafts- und Mechanikrahmen, G besondere Inhalte; keine konkurrierenden Lern-, Ausrüstungs-, Handwerks- oder Tatensysteme. G- und E-Produktumfang separat freigeben. [ENT-173](../ideenregister/REGISTER.md#ent-173).
+
+**Zusätzliche Abnahme der Kalibrierung:** nachweislich verwendete Produktpfade, individuelle NPC-XP/PP (einschließlich unterschiedlicher Ausgangslevel, Tod/Flucht und fehlender Berechtigung), offensive/defensive Skillqualifikation, tatsächliche Ambush-/Initiativephase, gemeinsam gebundene Mehrbandgruppen, gepaarte Strategieprofile und transparente Grenze bei nicht freigegebenen Rängen. Vorläufige Räumquoten und Wachstumszahlen nicht als endgültige Balance verwenden.
+
+Die Offline-Kalibrierung und Fachplan G können unabhängig von einer Produktimplementierung bearbeitet werden. E1/E2/E3 und jede weitere Produktänderung benötigen einen späteren ausdrücklichen Auftrag.
 
 <a name="belege-vor-freigabe"></a>
 

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 161 Entscheidungen.
+**Stand 2026-11-30:** 164 Einträge (28 umgesetzt, 46 teilweise, 89 nicht umgesetzt, 1 ungeklärt) · 173 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -398,6 +398,18 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-159](ideenregister/REGISTER.md#ent-159) | Feste Legenden mit historischen Spuren | festgelegt | Nutzer (Forschung G, 30.11.2026) | gilt |
 | [ENT-160](ideenregister/REGISTER.md#ent-160) | Forschung G vollständig und kollisionsfrei im Register erhalten | festgelegt | Nutzer (Forschung G, 30.11.2026) | gilt |
 | [ENT-161](ideenregister/REGISTER.md#ent-161) | Seltenheit per Dürreschutz/Pity, Neu-Würfeln, Echtzeit-Events, Belohnungsmultiplikator für freiwillige Erschwernis | verworfen | Reviewer (Claude, Forschung G, 30.11.2026) | gilt |
+| [ENT-162](ideenregister/REGISTER.md#ent-162) | Obere Etagen zunächst in neuen eigenständigen Dungeons | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-163](ideenregister/REGISTER.md#ent-163) | Schwere Körperpläne zunächst als Wächter oder Einzelgegner | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-164](ideenregister/REGISTER.md#ent-164) | Dungeons mit mehreren realistischen Spielweisen kalibrieren | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-165](ideenregister/REGISTER.md#ent-165) | Erste obere Etagen überwiegend mit ein bis zwei Gegnern pro Abschnitt | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-166](ideenregister/REGISTER.md#ent-166) | Kandidatenprofil vor schwierigeren Folgeetagen | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-167](ideenregister/REGISTER.md#ent-167) | Gelegentlich zunächst passendes Nahkampfgefolge beim Boss | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-168](ideenregister/REGISTER.md#ent-168) | Tränke und defensive Fähigkeiten natürlich beobachten | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-169](ideenregister/REGISTER.md#ent-169) | Feste Questreferenz W3-a aus unterer Bossgrenze | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-170](ideenregister/REGISTER.md#ent-170) | Rangpassende E-NPC-Erstausrüstung mit kalibrierbaren Qualitätsgewichten | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-171](ideenregister/REGISTER.md#ent-171) | Klassenwirkung neuer Taten bleibt offen | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-172](ideenregister/REGISTER.md#ent-172) | Einkommensdelle F→E weiter natürlich beobachten | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
+| [ENT-173](ideenregister/REGISTER.md#ent-173) | Gemeinsame E/G-Architektur für Wirtschaft, Lernen und besondere Inhalte | festgelegt | Nutzer (Fachplan E, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

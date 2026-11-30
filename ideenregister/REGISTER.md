@@ -3681,3 +3681,111 @@
 - **Wiederaufnahme nur:** nur durch ausdrückliche Nutzerentscheidung
 - **Siehe:** [WELT-24](#welt-24), [QUEST-04](#quest-04), [PROG-08](#prog-08), [ENT-22](#ent-22), [ENT-35](#ent-35), [ENT-148](#ent-148), [ENT-157](#ent-157)
 - **Belege:** [Forschung G (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md) · [Forschung G Prototyp G02](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/ausgaben/g02_seltenheitsmodelle.json) · [Forschung G Beleg 03](../recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN/03_EXTERNE_RECHERCHE.md) · [GPT-Gegenreview und Nutzerentscheidungen](../recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md)
+
+<a name="ent-162"></a>
+
+### ENT-162 · Obere Etagen zunächst in neuen eigenständigen Dungeons
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A1-A: Erste Einführung in neuen eigenständigen Dungeons, optional später über Weltanker. Bestehende Einstiegsdungeons bleiben mechanisch unverändert (E-D3, G4-B). Tiefere Erweiterungen bestehender Dungeons später gesondert beurteilen; keine Änderung laufender .277-Spielstände. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [WELT-24](#welt-24), [ENT-100](#ent-100), [ENT-101](#ent-101), [ENT-151](#ent-151)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-163"></a>
+
+### ENT-163 · Schwere Körperpläne zunächst als Wächter oder Einzelgegner
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A2-A: Bei ersten solo-geeigneten oberen F/E-Etagen schwere Körperpläne (z. B. Bär) zunächst als Wächter oder Einzelgegner mit vergleichsweise leichterem Boss. Besonders schwere ausgewiesene Gruppeninhalte bleiben spätere Möglichkeit; tatsächliche Körperpläne und Aktionsökonomie statt Level allein kalibrieren. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [MON-01](#mon-01), [KAMPF-04](#kampf-04), [ENT-99](#ent-99), [ENT-100](#ent-100)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-164"></a>
+
+### ENT-164 · Dungeons mit mehreren realistischen Spielweisen kalibrieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A3-C: Entschlossenes und vorsichtiges Profil als Vergleichsband, ergänzt um situationsabhängige klassengerechte Strategien, Zielpriorisierung, Beweglichkeit, Reichweite, defensive Vorbereitung, Ressourcen und Rückzug. GPT-E-01–05: tatsächliche .277+ Eröffnungs-/Initiative-, Ambush-, Mehrbandgruppen-, Haupt-/Nebenaktions- und Heimlichkeitspfade nutzen; individuelle NPC-XP/Level/Attribute statt Kopplung an PC, tatsächliche PP-Berechtigung/Affinität über Produktfunktionen; künstliche L29-Simulationsgrenze ausdrücklich als solche ausweisen; Ergebnisse zu Meisterschaft, Level und Räumquoten neu messen, keine Kampf-/XP-/PP-Änderung. Feste Quoten bleiben Orientierung, keine Freigabewerte. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-01](#prog-01), [PROG-04](#prog-04), [PROG-10](#prog-10), [PROG-11](#prog-11), [PARTY-05](#party-05), [KAMPF-09](#kampf-09), [KAMPF-17](#kampf-17), [ENT-99](#ent-99), [ENT-105](#ent-105), [ENT-108](#ent-108), [ENT-116](#ent-116)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-165"></a>
+
+### ENT-165 · Erste obere Etagen überwiegend mit ein bis zwei Gegnern pro Abschnitt
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A4-A: Für erste obere F/E-Etagen überwiegend 1–2 gleichzeitig kämpfende Gegner je gewöhnlichem Abschnitt, gemischte Teilgruppen mitzählen. Gelegentlich passende größere Begegnung zulässig; systematisch größere Gruppen eher für schwierigere Inhalte. Keine universelle Gegnerquote, keine PC-Skalierung. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [KAMPF-17](#kampf-17), [ENT-99](#ent-99)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-166"></a>
+
+### ENT-166 · Kandidatenprofil vor schwierigeren Folgeetagen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A6-C: F_K/E_K als erste Kalibrierkandidaten, F_H/E_H für tiefere oder anspruchsvollere Inhalte. F_K 7–9/9–10/10–11, F_H 8–10/10–11/11–12, E_K 20–22/22–23/23–24, E_H 22–24/24–25/25–26 (Diener/Wächter/Boss) bleiben experimentelle Ausgangswerte, nicht beschlossene Gegnerlevel. Erst nach produktnaher Offline-Kalibrierung und natürlicher Bewährung weiter freigeben. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [ENT-100](#ent-100), [ENT-101](#ent-101)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-167"></a>
+
+### ENT-167 · Gelegentlich zunächst passendes Nahkampfgefolge beim Boss
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A7-A: Erste Kalibrierstufe überwiegend geeignetes Nahkampfgefolge, nicht bei jedem Boss. Fernkämpfer/Schamanen später bewusst nach Ökologie und Schwierigkeit einsetzen; nicht dauerhaft ausschließen. Tatsächliche gleichzeitige Gegnerzahl und gemeinsame Gruppenbindung berücksichtigen. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-11](#prog-11), [KAMPF-04](#kampf-04), [KAMPF-17](#kampf-17), [ENT-99](#ent-99)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-168"></a>
+
+### ENT-168 · Tränke und defensive Fähigkeiten natürlich beobachten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-A5-A: E0: Kaufmöglichkeiten, tatsächliche Tranknutzung, Defensivskills und Rast in natürlichen Läufen beobachten. Keine Änderung der Aktionsslots, Heilformeln oder Defensivwerte. Schutz von Verbündeten als spätere mögliche qualitative Erweiterung erhalten, nicht für die erste F/E-Etappe freigegeben. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [KAMPF-11](#kampf-11), [KAMPF-15](#kampf-15), [PROG-01](#prog-01), [PROG-08](#prog-08), [ENT-105](#ent-105), [ENT-106](#ent-106)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-169"></a>
+
+### ENT-169 · Feste Questreferenz W3-a aus unterer Bossgrenze
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-D1-A: Bei neu veröffentlichten Räumungsverträgen untere Grenze der festgelegten Boss-Spanne der Etage als Punktspanne, mit fachlich passender fester qtype; nicht die gezogene Bossstufe des Zyklus. Ersatz durch Wächter-/Dienerspanne nur wenn kein Bossprofil existiert. Vorhandene XP-Formel, Vergütungsrichtwerte und bereits gebuchte Verträge unverändert. Kein Spoiler konkreter Gegnerwerte. E1 separat beauftragen. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [QUEST-14](#quest-14), [QUEST-11](#quest-11), [ENT-111](#ent-111), [ENT-113](#ent-113)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-170"></a>
+
+### ENT-170 · Rangpassende E-NPC-Erstausrüstung mit kalibrierbaren Qualitätsgewichten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-D2-A: 10/60/25/5/0 (crude/common/fine/superior/exceptional) als erster kalibrierbarer Ausgangswert für neu materialisierte aktiv kämpfende E-Abenteurer. Etablierte Ausrüstung und glaubwürdige Weltinformationen haben Vorrang; arme, ehemalige und nicht kämpfende Personen nicht pauschal aufwerten, wohlhabende Veteranen mit belegter besserer Ausrüstung möglich. Keine automatische Aufwertung bestehender Begleiter beim Rangaufstieg, kein zweiter Satz bei Rückkehr, kein PC-Scaling. E1 separat beauftragen. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PARTY-07](#party-07), [PROG-03](#prog-03), [ENT-107](#ent-107), [ENT-108](#ent-108)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-171"></a>
+
+### ENT-171 · Klassenwirkung neuer Taten bleibt offen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-B1-offen: Tatsächlich bedeutsame Taten zunächst einmalig im gemeinsamen D/E/G-Tatenbuch erfassen, keine Klassenwirkung oder Rare-Credit aus bloßer Teilnahme. GPT-E-06: Beiträge nachvollziehbar messen; erlittene Treffer allein beweisen keine Schutzleistung, hypothetische gegnerische Zielwahl zählt nur bei tatsächlich gebuchtem Beleg. Besondere Taten aus realen Leistungen auch ohne vorherige Challenge-Aktivierung (G10-B). Klassenwirkung erst nach längerer natürlicher E-Erfahrung gesondert entscheiden. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-08](#prog-08), [ENT-104](#ent-104), [ENT-106](#ent-106), [ENT-157](#ent-157), [ENT-124](#ent-124)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-172"></a>
+
+### ENT-172 · Einkommensdelle F→E weiter natürlich beobachten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** O-W1-beobachten: E-W2 bleibt bestätigt: erst tatsächlich gewählte Aufträge, Verkäufe, Kaufkraft und freiwillige Ausgaben nach Beförderung untersuchen. Keine vorsorgliche Änderung von XP, Preisen, Materialwerten oder Löhnen; D+-Tabellen und weitere Ränge nicht freigegeben. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [PROG-12](#prog-12), [PROG-13](#prog-13), [HANDEL-09](#handel-09), [ENT-110](#ent-110), [ENT-112](#ent-112)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)
+
+<a name="ent-173"></a>
+
+### ENT-173 · Gemeinsame E/G-Architektur für Wirtschaft, Lernen und besondere Inhalte
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan E)
+- **Inhalt/Grund:** GPT-E-07: Bestätigte G1–G13 und GPT-G-01–07 in E berücksichtigen: gemeinsame Weltankergrundlage D/G, Unikatmerkmale unter bestehenden Caps für erste F/E-Einführung, freiwillige Anfertigung ohne Grind, besondere Lehrquellen mit NPC-Autonomie, lokale Eigenarten und Spezialisten, gemeinsame Taten aus tatsächlich belegter Leistung. E liefert Wirtschafts- und Mechanikrahmen, G besondere Inhalte; keine konkurrierenden Lern-, Ausrüstungs-, Handwerks- oder Tatensysteme. G- und E-Produktumfang separat freigeben. Beschlossene Planungsrichtung, keine zusätzliche Implementierungsfreigabe.
+- **Siehe:** [WELT-24](#welt-24), [WELT-25](#welt-25), [PROG-15](#prog-15), [PROG-16](#prog-16), [HANDEL-08](#handel-08), [PROG-08](#prog-08), [ENT-148](#ent-148), [ENT-149](#ent-149), [ENT-152](#ent-152), [ENT-153](#ent-153), [ENT-154](#ent-154), [ENT-155](#ent-155), [ENT-157](#ent-157)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#entscheidungen)

@@ -10,6 +10,7 @@ import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../sr
 import { rec, foldChat } from '../../src/host.js';
 import { travelOptions, travelById } from '../../src/v4/travel_options.js';
 import { actionPrefix, validateActionSelection, reconcileHudPlan } from '../../src/action_input.js';
+import { normalizeEvent } from '../../tools/replay/replay.mjs';
 
 const content = await loadProductContent();
 const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
@@ -239,7 +240,8 @@ test('UI-1 case 45 (Z): the trap roll belongs to the player turn: a second readi
         return c;
     };
     const a = await read(), b = await read();
-    assert.equal(JSON.stringify(rec(a[50]).events), JSON.stringify(rec(b[50]).events));
+    // the same events; only the named diagnostic fields of the replay check (extract.applied: its measured ms) may differ
+    assert.equal(JSON.stringify(rec(a[50]).events.map(normalizeEvent)), JSON.stringify(rec(b[50]).events.map(normalizeEvent)));
     assert.equal(JSON.stringify(outcome(a.slice(0, 50)).conditionals), conditionals, 'the roll stays the player turn\'s');
     const fa = foldChat(a).state, fb = foldChat(JSON.parse(JSON.stringify(b))).state;
     assert.deepEqual([fa.scene.at, fa.clock.minute, fa.features['feat.1'].status], [fb.scene.at, fb.clock.minute, fb.features['feat.1'].status]);

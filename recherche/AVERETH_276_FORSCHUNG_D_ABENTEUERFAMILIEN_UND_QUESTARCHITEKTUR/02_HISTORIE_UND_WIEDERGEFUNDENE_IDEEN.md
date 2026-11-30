@@ -84,6 +84,8 @@
 
 ## 7. Register der Forschung H (Quest- und Abenteuerthemen)
 
+**Nachtrag nach der H-Konsolidierung (`6823a292`):** Kanonisch sind jetzt die Kennungen des zentralen [Ideenregisters](../../ideenregister/REGISTER.md). Zuordnung: IK-D02/H-D03 → QUEST-01 · IK-D01/H-D04 → QUEST-02 · IK-D03/H-D05 → QUEST-03 · IK-D04 → QUEST-04 · H-D07 → QUEST-06 · H-D02 → QUEST-09 · IK-D05/H-D06 → QUEST-10 · IK-F01 → TECH-02 · H-E07 → PROG-08 · IK-B04 → WELT-05 · IK-B05 → WELT-06 · IK-G03 → WELT-07 · IK-B03 → WELT-04 · IK-E09 → KAMPF-07 · H-A05 → UI-04. Verworfene Richtungen: ENT-02, ENT-06, ENT-20, ENT-24, ENT-31, ENT-56. Die Tabelle unten zeigt die Kennungen der drei Ursprungsberichte.
+
 | Thema | H Claude (IK/EV) | H Auftrag D (QUEST/WELT/PROG/VERW) | H Auftrag B (H/V) |
 |---|---|---|---|
 | Neue Familien, Meilensteine, alternative Wege | IK-D02 offen | QUEST-01 offen | H-D03 offen; H-D02 teilweise (Zielbausteine) |

@@ -31,12 +31,28 @@ export function makeBlocks(E) {
         // Jagd/Kampf: exakt die vorhandene Enginezählung (guild.js defeatTally) über eine Pseudovertragsform.
         defeat: {
             latch: false, exclusive: (o) => [`defeat:${o.population || o.kind}`],
-            evaluate(s, v, o, content) {
+            evaluate(s, v, o, content, ctx = null) {
                 const pseudo = { objectives: [{ verb: 'DEFEAT', what: o.kind, qty: o.qty, unit: null, where: o.where || null }],
                     history: [{ status: 'active', turn: v.since }], source: v.source || {}, ...(o.population ? { hunt: { at: o.population, age: o.age || 'adult' } } : {}),
                     ...(o.count_rule ? { count_rule: o.count_rule } : {}) };
                 const t = E.guild.defeatTally(s, content, pseudo)[0];
-                return { met: t.done >= t.qty, evidence: `${t.done}/${t.qty} (Enginezählung)` };
+                // Spezifisch vor allgemein (Idee 04 §7e, 30.10.2026): ein Individuum, das zum Todeszeitpunkt Ziel eines eigenen
+                // aktiven Einzelauftrags war, gehört nicht zur Zählmenge der Populationsjagd. Entschieden wird nur nach
+                // Annahme- und Todeszug, also replay-stabil; ein späterer Abbruch verteilt den Kill nicht neu.
+                const deathTurn = (id) => E.knowledge.truth(s, id, 'status').find((f) => f.o === 'dead')?.since?.turn;
+                const claimed = (ctx?.ventures || []).filter((w) => w.id !== v.id).flatMap((w) => w.objectives.filter((x) => x.block === 'defeat_individual')
+                    .filter((x) => { const d = deathTurn(x.entity); return d !== undefined && d >= v.since && w.since <= d && (w.ended === undefined || w.ended >= d)
+                        && s.entities[x.entity]?.population_at === o.population; }).map((x) => x.entity));
+                const done = t.done - new Set(claimed).size;
+                return { met: done >= t.qty, evidence: `${done}/${t.qty} (Enginezählung${claimed.length ? `, ohne Einzelziel ${claimed.join(', ')}` : ''})` };
+            },
+        },
+        // Einzelziel (z. B. Rudelalpha): genau dieses Individuum ist nach der Annahme gestorben.
+        defeat_individual: {
+            latch: false, exclusive: (o) => [`entity:${o.entity}`],
+            evaluate(s, v, o) {
+                const f = E.knowledge.truth(s, o.entity, 'status').find((x) => x.o === 'dead');
+                return { met: !!f && (f.since?.turn ?? 0) >= v.since, evidence: f ? `tot seit Zug ${f.since?.turn}` : 'lebt' };
             },
         },
         // Dungeonräumung: vorhandene Ebenenräumung mit Gutschrift (living.js clearDone).
@@ -182,9 +198,9 @@ export function acceptConflict(blocks, active, candidate) {
  * Abschluss: Auszahlung des Auftraggebers je Vorhaben, Leistungsgutschrift (XP, Tatenbuch) je Tat nur einmal.
  * Gibt die Prototyp-Events zurück; das Produkt würde Geld/XP über seine bestehenden Events buchen.
  */
-export function closeVenture(blocks, s, content, v, ledger, { accept_partial = false } = {}) {
+export function closeVenture(blocks, s, content, v, ledger, { accept_partial = false, ctx = null } = {}) {
     if (ledger.closed.has(v.id)) return { ok: false, why: 'bereits abgeschlossen', events: [] };
-    const results = assess(blocks, s, content, v, ledger);
+    const results = assess(blocks, s, content, v, ledger, ctx);
     let out = outcome(results, v);
     // Freiwilliger Abschluss mit einer bereits erreichten Teilstufe (Spielerentscheidung, z. B. Abbruch an der Gildentheke)
     if (out.result === 'open' && out.partial_available && accept_partial) out = { result: 'partial', tier: out.partial_available };

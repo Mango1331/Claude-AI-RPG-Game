@@ -1,5 +1,5 @@
 Forschung D – Zielbausteine gegen 4.3.0-c.6.6.276 (Checkout d2a4ba58)
-33 PASS, 0 FAIL
+38 PASS, 0 FAIL
 
 PASS | S1 Jagd = Enginezählung | vor dem Sieg: Engine und Baustein nicht erfüllt
 PASS | S1 Jagd = Enginezählung | nach dem Sieg: Engine READY und Baustein erfüllt (gleiche Semantik)
@@ -34,3 +34,8 @@ PASS | S7 Schutz bis zur Frist | Zugkontext: Wache über die Frist erfüllt
 PASS | S7 Schutz bis zur Frist | Zugkontext: späte Rückkehr verfallen statt gutgeschrieben
 PASS | S8 Persönliches Ziel (Stufe 3) | ohne Auftraggeber, Geld oder Abgabe offen
 PASS | S8 Persönliches Ziel (Stufe 3) | Erkenntnis selbst ist der Erfolg; keine Zahlung, keine Pflichtabgabe
+PASS | S9 Alpha parallel zur Rudeljagd | Einzelziel und Populationsjagd kollidieren nicht bei Annahme
+PASS | S9 Alpha parallel zur Rudeljagd | Alpha zählt für den Alphavertrag
+PASS | S9 Alpha parallel zur Rudeljagd | derselbe Kill zählt nicht zusätzlich für die Rudeljagd (1/2) | 1/2 (Enginezählung, ohne Einzelziel mon.proto_alpha)
+PASS | S9 Alpha parallel zur Rudeljagd | späterer Abbruch verteilt den Kill nicht neu
+PASS | S9 Alpha parallel zur Rudeljagd | zweiter gewöhnlicher Wolf erfüllt die Rudeljagd (2/2) | 2/2 (Enginezählung, ohne Einzelziel mon.proto_alpha)

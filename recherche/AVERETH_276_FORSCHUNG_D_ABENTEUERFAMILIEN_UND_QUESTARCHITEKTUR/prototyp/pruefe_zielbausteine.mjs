@@ -277,6 +277,35 @@ function guardRun(block = 'outlast') {
     check(S, 'Erkenntnis selbst ist der Erfolg; keine Zahlung, keine Pflichtabgabe', res.ok && res.pay === 0);
 }
 
+// ------------------------------------------------------------------------------------------------ S9 Alpha und Rudel
+{
+    const S = 'S9 Alpha parallel zur Rudeljagd';
+    const r = new Run();
+    const pop = 'proto.wolf_den';
+    const cull = venture({ id: 'proto.cull', since: 0, objectives: [{ id: 'o1', block: 'defeat', population: pop, kind: 'wolf', qty: 2, count_rule: 'killed' }],
+        tiers: { full: [['o1']] }, reward: { full: { cp: 60, deeds: [], xp_per_deed: 0 } } });
+    const alpha = venture({ id: 'proto.alpha', since: 0, objectives: [{ id: 'o1', block: 'defeat_individual', entity: 'mon.proto_alpha' }],
+        tiers: { full: [['o1']] }, reward: { full: { cp: 90, deeds: ['slain:mon.proto_alpha'], xp_per_deed: 150 } } });
+    check(S, 'Einzelziel und Populationsjagd kollidieren nicht bei Annahme', acceptConflict(B, [cull], alpha) === null);
+    const wolf = (id, extra = {}) => ({ t: 'entity.created', d: { entity: { id, kind: 'creature', species: 'wolf', anchor: 'wolf', name: 'Wolf', population_at: pop, at: pop, profile: { level: 2 }, ...extra } } });
+    r.turn('setup', (s, emit) => {
+        emit({ t: 'place.created', d: { place: { id: pop, name: 'Wolf den', kind: 'site', parent: realm, realm, tags: [], by: 'guild', created: { turn: 0, minute: 0 }, population: { anchor: 'wolf', species: 'wolf', levels: [1, 4] } } } });
+        emit(wolf('mon.proto_alpha', { name: 'Greymane' })); emit(wolf('mon.proto_w1')); emit(wolf('mon.proto_w2'));
+    });
+    cull.since = alpha.since = r.state().turn;
+    r.ventures.push(cull, alpha);
+    const ctx = () => ({ ventures: r.ventures });
+    r.turn('I kill the alpha and one wolf.', (s, emit) => { emit(go(pop)); for (const id of ['mon.proto_alpha', 'mon.proto_w1']) for (const e of kill(s, id)) emit(e); });
+    const res = (v) => assess(B, r.state(), content, v, r.ledger(), ctx())[0];
+    check(S, 'Alpha zählt für den Alphavertrag', res(alpha).met === true);
+    check(S, 'derselbe Kill zählt nicht zusätzlich für die Rudeljagd (1/2)', res(cull).met === false && /1\/2/.test(res(cull).evidence), res(cull).evidence);
+    alpha.ended = r.state().turn + 1; // Alphavertrag wird später aufgegeben
+    r.turn('I give up the alpha contract.', () => {});
+    check(S, 'späterer Abbruch verteilt den Kill nicht neu', res(cull).met === false);
+    r.turn('I kill another wolf.', (s, emit) => { for (const e of kill(s, 'mon.proto_w2')) emit(e); });
+    check(S, 'zweiter gewöhnlicher Wolf erfüllt die Rudeljagd (2/2)', res(cull).met === true, res(cull).evidence);
+}
+
 // ------------------------------------------------------------------------------------------------ Ausgabe
 const out = [`Forschung D – Zielbausteine gegen ${pkg.version} (${ENGINE})`, `${pass} PASS, ${fail} FAIL`, '', ...rows].join('\n');
 console.log(out);

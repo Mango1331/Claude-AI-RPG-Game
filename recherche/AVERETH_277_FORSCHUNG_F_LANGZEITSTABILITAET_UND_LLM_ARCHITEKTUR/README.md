@@ -37,6 +37,8 @@ Vorbereitung einmalig: `git worktree add --detach /tmp/p277 cd5a9536642524b8cb8e
 | `szenengroesse.mjs` | Anwesende je Spielerzug (Kontrolle der Verdrängungsmessung) | `ENGINE=$ENGINE node szenengroesse.mjs <chat.jsonl>` |
 | `langlauf_auswertung.sh` | Alle Messskripte über alle Momentaufnahmen der Langläufe | `langlauf_auswertung.sh $ENGINE <runs> <out>` |
 | `langlauf_tabellen.py` | Markdown-Tabellen aus den Messergebnissen | `python3 -I langlauf_tabellen.py <out>` |
+| `kerntabelle.py` | Kernwerte je Kampagnenlänge (Spanne über die Profile), Hostzeit je Zug und Kostentabelle §6.2 | `python3 -I kerntabelle.py <out> <zugkosten.jsonl>` |
+| `promptwachstum.py` | Median der P/X-Nutzerteile um jede Momentaufnahme aus den Aufrufprotokollen der Läufe | `python3 -I promptwachstum.py <runs> <out.json>` |
 
 Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen mit `kampagnen_regie.mjs` deterministisch neu (gleiche Engine, gleiches Profil, gleicher Seed, gleiche Länge; die Fülltexte stammen aus den archivierten Läufen im Repository).
 
@@ -50,11 +52,13 @@ Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen 
 | `extractor_korpus_zusammenfassung.json` | Zugarten, Deltatypen, Annahme, Null- und Verwurfsanteile der 1.082 Antworten |
 | `mutationstest_quest107_500.json` | Mutationstest auf `quest`, 500 Nachrichten |
 | `x_gegenprobe_kompakt_user22.json` | 24 User22-Antworten: Weltwirkung mit und ohne Nullfelder (24/24 gleich); das gespeicherte `extraction.raw` ist die normalisierte Antwort, deshalb weichen in 2/24 Fällen nur die Verwurfsprotokolle vom Original ab |
-| `langlauf/promptwachstum_aus_calls.json` | Median der P/X-Nutzerteile je Länge und Profil aus den protokollierten Aufrufen |
+| `langlauf/promptwachstum_aus_calls.json` | Median der P/X-Nutzerteile je Länge und Profil aus den protokollierten Aufrufen (`promptwachstum.py`) |
 | `langlauf/katalog_wachstum.json` | Abschnitte der P/X-Nutzerteile je Momentaufnahme |
 | `langlauf/kontext_verdraengung.json` | Erzählerblock: geliefert, verworfen, Überlauf, mit Kontrolle kleiner Szene |
 | `langlauf/invarianten/*.json` | Invariantenprüfung der Langläufe |
 | `langlauf/messung/*.json` | Messungen je Profil und Länge (`messung`, `speicher`, `fold`, `hypothese`) |
+| `langlauf/zugkosten.jsonl` | Engine-Arbeit eines erzählten Zuges je Momentaufnahme (`zugkosten_reihe.sh`, vier Züge je Zeile; erste Zeile User22) |
+| `langlauf/tabellen.md` | Vollausgabe aller Momentaufnahmen (`langlauf_tabellen.py`) |
 
 ## Langläufe (Parameter)
 

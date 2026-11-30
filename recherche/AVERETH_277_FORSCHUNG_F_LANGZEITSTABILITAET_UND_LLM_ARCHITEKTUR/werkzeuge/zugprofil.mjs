@@ -29,4 +29,4 @@ for (let t = 0; t < Number(args.turns || 5); t++) {
     const t3 = performance.now(), f1 = foldStats();
     rows.push({ prepare_ms: +(t1 - t0).toFixed(1), reply_ms: +(t2 - t1).toFixed(1), extraction_ms: +(t3 - t2).toFixed(1), total_ms: +(t3 - t0).toFixed(1), folds: f1.calls - f0.calls, fold_ms: +(f1.ms - f0.ms).toFixed(1), action: r.action });
 }
-console.log(JSON.stringify({ chat: path.basename(args.chat), messages: chat.length, rows }));
+console.log(JSON.stringify({ chat: path.basename(path.dirname(path.resolve(args.chat))) + '/' + path.basename(args.chat), messages: chat.length, rows }));

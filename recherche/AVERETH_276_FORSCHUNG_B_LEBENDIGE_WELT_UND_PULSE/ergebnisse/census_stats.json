@@ -1,0 +1,123 @@
+{
+ "rolls": 494,
+ "open": 103,
+ "kinds_by_frame": {
+  "travel": {
+   "meeting": 15,
+   "strange": 3,
+   "trace": 8,
+   "danger": 12,
+   "obstacle": 4
+  },
+  "wild": {
+   "strange": 8,
+   "obstacle": 5,
+   "meeting": 7,
+   "danger": 6,
+   "trace": 9
+  },
+  "street": {
+   "life": 3
+  },
+  "inside": {
+   "life": 11,
+   "meeting": 6,
+   "trouble": 1
+  },
+  "dungeon": {
+   "danger": 1,
+   "trace": 1,
+   "strange": 3
+  }
+ },
+ "open_by_exposure": {
+  "travel": 42,
+  "scene": 57,
+  "pause": 4
+ },
+ "persisted_by_kind": {
+  "meeting": {
+   "opens_with_outcome": 28,
+   "persons": 18,
+   "threads": 15,
+   "creatures": 4,
+   "places": 13,
+   "objects": 3,
+   "npc_reentries": 5
+  },
+  "danger": {
+   "opens_with_outcome": 18,
+   "creatures": 7,
+   "slots": 1,
+   "threads": 14,
+   "fight": 1,
+   "persons": 11,
+   "objects": 1,
+   "places": 7,
+   "features": 1
+  },
+  "strange": {
+   "opens_with_outcome": 14,
+   "threads": 13,
+   "persons": 1,
+   "places": 1
+  },
+  "trace": {
+   "opens_with_outcome": 18,
+   "threads": 13,
+   "places": 6,
+   "objects": 6,
+   "persons": 2,
+   "npc_reentries": 3,
+   "creatures": 1,
+   "features": 1
+  },
+  "obstacle": {
+   "opens_with_outcome": 9,
+   "threads": 7,
+   "features": 6,
+   "persons": 3,
+   "places": 6,
+   "creatures": 2
+  },
+  "life": {
+   "opens_with_outcome": 14,
+   "threads": 7,
+   "objects": 1,
+   "places": 3,
+   "npc_reentries": 4,
+   "persons": 3
+  },
+  "trouble": {
+   "opens_with_outcome": 1,
+   "threads": 1,
+   "persons": 1
+  }
+ },
+ "opens_with_known_npc_reentry": 12,
+ "rolls_with_known_npc_reentry": 64,
+ "sequences": 87,
+ "consecutive_open_pairs": 49,
+ "consecutive_same_kind": 1,
+ "open_triples": 28,
+ "triples_with_repeat": 4,
+ "gap_rolls_median": 3,
+ "gap_1_share": 0.367,
+ "inside_rolls": 234,
+ "inside_rolls_at_outdoor_town_places": 45,
+ "outdoor_town_places_read_inside": {
+  "verge": 18,
+  "the_millrace_embankment_at_the_lower_mill": 1,
+  "chandlers_row": 1,
+  "fish_gate_ferry": 1,
+  "ashbridge_gate": 1,
+  "drain_corner": 2,
+  "corner_by_the_grain_market": 1,
+  "market_square": 12,
+  "west_gate": 1,
+  "alderwatch_market_square": 4,
+  "old_bridge": 3
+ },
+ "rolls_per_sequence_median": 4,
+ "rolls_per_sequence_max": 26
+}

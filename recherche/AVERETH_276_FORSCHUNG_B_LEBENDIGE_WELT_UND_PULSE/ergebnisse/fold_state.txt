@@ -1,0 +1,38 @@
+=== testrun_10b/user-20261126-085419-218/originals/chat.jsonl
+errors 0 turn 47 day 2 at loc.ashbridge.ashbridge_market_district
+npcs 6 alive 6 named 0
+current facts 67 agenda 0 occupation 6 claims 0 knowledge rows 19
+threads 9
+   thread.t8.1 sign open loc.mossback_warrens  | Faint high quick chattering voices sound from somewhere inside the hill, too far down to c
+   thread.t17.1 sign resolved loc.mossback_warrens.l1_s2  | Small voices scream and hammer on wood from behind the palisade gate in the goblin hollow
+   thread.t25.1 sign open loc.mossback_warrens.l1_s4  | Fresh tracks by the passage mouth, more than the fighting left, all pointing down: remaini
+   thread.t26.1 sign open loc.mossback_warrens  | A low hum in the stone, like a struck note held too long, rose and fell once from the hill
+   thread.t35.1 promise resolved loc.the_east_road_by_the_fish_cart npc.npcfisherman_cart,pc | The fisherman asks Alaric to give a hand with the stuck cart: "Give us a hand, or are you 
+   thread.t37.1 sign resolved loc.the_widened_causeway_by_the_side_path  | Fresh wolf tracks and drag marks lead from the ruined eel-baskets down the side path towar
+   thread.t40.1 mystery open realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats  | Tomas, the man who went missing checking the upper weirs, is named; his basket sits by the
+   thread.t43.1 threat open realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats  | An ox-sized reedflat wolf, scarred across the face, was among the pack and slipped away al
+   thread.t43.2 promise open realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats npc.npcweirworker,pc | The fisherman asks that the Guild in town be told Tomas is missing; he cannot leave the ne
+memories 45 meaningful 8
+open pulse windows 25:dungeon/trace 26:dungeon/strange 35:travel/meeting 37:travel/trace 38:wild/danger
+threads born in a PULSE-open turn 4 [
+  'sign:Fresh tracks by the passage mouth, more than the f',
+  'sign:A low hum in the stone, like a struck note held to',
+  'promise:The fisherman asks Alaric to give a hand with the ',
+  'sign:Fresh wolf tracks and drag marks lead from the rui'
+]
+places 37 kinds {"realm":5,"settlement":8,"site":17,"interior":4,"wilderness":2,"district":1}
+absent known people with a place 4 clerk@loc.ashbridge.guild_hall · innkeeper@loc.ashbridge.the_copper_kettle · fisherman@realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats · merchant@loc.ashbridge.ashbridge_market_district.hargun_sons_hides_fangs_parts_bought_fair
+=== testrun_10b/user-20261129-173129-270/originals/chat.jsonl
+errors 0 turn 23 day 1 at loc.old_crown_catacombs.l1_s2
+npcs 2 alive 2 named 0
+current facts 22 agenda 0 occupation 2 claims 0 knowledge rows 5
+threads 4
+   thread.t8.1 threat open loc.old_crown_catacombs npc.chapel_warden | The warden says three of the dead were walking last he heard, up near the landing; they do
+   thread.t13.1 sign open loc.old_crown_catacombs.l1_s1  | The bare long-toed footprints recur in the spiral passage, several overprinting each other
+   thread.t15.1 sign open loc.old_crown_catacombs.l1_s3  | a dull wooden knocking sounded twice far ahead in the passage, then never again
+   thread.t18.1 sign open loc.old_crown_catacombs.l1_s4  | On the lower landing a shadow crossed the far wall, and from below came a single slow knoc
+memories 19 meaningful 3
+open pulse windows 13:dungeon/trace
+threads born in a PULSE-open turn 1 [ 'sign:The bare long-toed footprints recur in the spiral ' ]
+places 31 kinds {"realm":5,"settlement":8,"site":14,"interior":4}
+absent known people with a place 2 clerk@loc.alderwatch.guild_hall · warden@loc.old_crown_catacombs

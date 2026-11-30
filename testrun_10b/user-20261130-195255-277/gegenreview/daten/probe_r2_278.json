@@ -1,0 +1,76 @@
+[
+ {
+  "case": "A_dokument_from_objekt",
+  "why": "Extractor-Regel extract-5.27: Lesen mit from = gelesenes Ding (Gildenplakette)",
+  "expected_learned": true,
+  "learned": false,
+  "ok": false,
+  "source": null,
+  "rejected": [
+   "knowledge_source: A direct report needs its speaker and listener here."
+  ],
+  "plate_held": true
+ },
+ {
+  "case": "B_dokument_ohne_from",
+  "why": "Lesen ohne from, Antwort nennt die Gildenplakette",
+  "expected_learned": true,
+  "learned": true,
+  "ok": true,
+  "source": "witnessed",
+  "rejected": [],
+  "plate_held": true
+ },
+ {
+  "case": "C_plakette_nur_erwaehnt",
+  "why": "Plakette nur beiläufig erwähnt, niemand liest: GPT-277-01-Leck?",
+  "expected_learned": false,
+  "learned": true,
+  "ok": false,
+  "source": "witnessed",
+  "rejected": [],
+  "plate_held": true
+ },
+ {
+  "case": "D_kenner_anwesend_schweigt",
+  "why": "Schreiber kennt den Namen und ist anwesend, sagt ihn aber nicht: GPT-277-01-Leck?",
+  "expected_learned": false,
+  "learned": true,
+  "ok": false,
+  "source": "witnessed",
+  "rejected": [],
+  "plate_held": true
+ },
+ {
+  "case": "E_kenner_sagt_es",
+  "why": "Schreiber nennt den Namen hörbar (from = Schreiber, told)",
+  "expected_learned": true,
+  "learned": true,
+  "ok": true,
+  "source": "told:npc.pclerk",
+  "rejected": [],
+  "plate_held": true
+ },
+ {
+  "case": "F_eigene_worte",
+  "why": "Alaric stellt sich vor (Spielereingabe enthält den Namen)",
+  "expected_learned": true,
+  "learned": true,
+  "ok": true,
+  "source": "told:pc",
+  "rejected": [],
+  "plate_held": true
+ },
+ {
+  "case": "G_selbstbezug_from_gleich_who",
+  "why": "from = who (Extractor setzt den Lernenden als Quelle)",
+  "expected_learned": false,
+  "learned": false,
+  "ok": true,
+  "source": null,
+  "rejected": [
+   "knowledge_source: A direct report needs its speaker and listener here."
+  ],
+  "plate_held": true
+ }
+]

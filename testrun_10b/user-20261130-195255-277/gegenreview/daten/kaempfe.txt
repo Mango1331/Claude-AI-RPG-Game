@@ -1,0 +1,83 @@
+
+### M25 encounter.started enc.t12 round=2 current=pc order=['Goblin Lookout B', 'Dole', 'Goblin Lookout A', 'Alaric'] ambush=False target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R1 Goblin Lookout B attack → Dole [Crude knife] band=ENGAGED | Dole 15 dmg hp 100→85
+  R1 Dole attack → Goblin Lookout B [Weapon Strike] band=ENGAGED | Goblin Lookout B 18 dmg hp 63→45
+  R1 Goblin Lookout A attack → Dole [Crude spear] band=ENGAGED | Dole 10 dmg hp 85→75
+  R1 Alaric attack → Goblin Lookout A [Arcane Wave] band=SHORT | Goblin Lookout A 27 dmg hp 54→27 | Goblin Lookout B 23 dmg hp 45→22
+  R1 Alaric move move away 0 → -1
+  R2 Goblin Lookout B move move closer 1 → 0
+  R2 Dole attack → Goblin Lookout A [Weapon Strike] band=ENGAGED | Goblin Lookout A 21 dmg hp 27→6
+  R2 Goblin Lookout A attack → Dole [Crude spear] band=ENGAGED | Dole 12 dmg hp 75→63
+  LINE {'Alaric': -1, 'Dole': 1, 'Goblin Lookout A': 1, 'Goblin Lookout B': 0}
+   Alaric                   side=pc       hp=80/80 mp=58 sta=100 band=ENGAGED def=False prio=null lvl=1 init=7 atk=0 range=None sapient=True temp=None model=character
+   Goblin Lookout A         side=hostile  hp=6/54 mp=None sta=None band=MEDIUM def=False prio=null lvl=2 init=8 atk=13 range=ENGAGED sapient=False temp=cautious model=creature
+   Goblin Lookout B         side=hostile  hp=22/63 mp=None sta=None band=SHORT def=False prio=null lvl=3 init=9 atk=16 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=63/100 mp=60 sta=90 band=MEDIUM def=False prio=null lvl=2 init=9 atk=6 range=None sapient=True temp=cautious model=character
+
+### M27 encounter.updated enc.t12 round=3 current=pc order=['Goblin Lookout B', 'Dole', 'Goblin Lookout A', 'Alaric'] ambush=False target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R2 Alaric attack → Goblin Lookout A [Basic Attack] band=MEDIUM | Goblin Lookout A 21 dmg hp 6→0
+  R3 Goblin Lookout B move move closer 0 → -1
+  R3 Goblin Lookout B attack → Alaric [Crude knife] band=ENGAGED | Alaric 12 dmg hp 80→68
+  R3 Dole move move closer 1 → 0
+  LINE {'Alaric': -1, 'Dole': 0, 'Goblin Lookout A': 1, 'Goblin Lookout B': -1}
+   Alaric                   side=pc       hp=68/80 mp=58 sta=100 band=ENGAGED def=False prio=null lvl=1 init=7 atk=0 range=None sapient=True temp=None model=character
+   Goblin Lookout A         side=hostile  hp=0/54 mp=None sta=None band=MEDIUM def=True prio=null lvl=2 init=8 atk=13 range=ENGAGED sapient=False temp=cautious model=creature
+   Goblin Lookout B         side=hostile  hp=22/63 mp=None sta=None band=ENGAGED def=False prio=null lvl=3 init=9 atk=16 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=63/100 mp=60 sta=90 band=SHORT def=False prio=null lvl=2 init=9 atk=6 range=None sapient=True temp=cautious model=character
+
+### M29 encounter.updated enc.t12 round=4 current=npc.dole order=['Goblin Lookout B', 'Dole', 'Goblin Lookout A', 'Alaric'] ambush=False target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R3 Alaric attack → Goblin Lookout B [Flame Lance] band=ENGAGED | Goblin Lookout B 42 dmg hp 22→0
+  LINE {'Alaric': -1, 'Dole': 0, 'Goblin Lookout A': 1, 'Goblin Lookout B': -1}
+   Alaric                   side=pc       hp=68/80 mp=42 sta=100 band=ENGAGED def=False prio=null lvl=1 init=7 atk=0 range=None sapient=True temp=None model=character
+   Goblin Lookout A         side=hostile  hp=0/54 mp=None sta=None band=MEDIUM def=True prio=null lvl=2 init=8 atk=13 range=ENGAGED sapient=False temp=cautious model=creature
+   Goblin Lookout B         side=hostile  hp=0/63 mp=None sta=None band=ENGAGED def=True prio=null lvl=3 init=9 atk=16 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=63/100 mp=60 sta=90 band=SHORT def=False prio=null lvl=2 init=9 atk=6 range=None sapient=True temp=cautious model=character
+
+### M35 encounter.started enc.t16 round=1 current=pc order=['Dole', 'Goblin Spearman A', 'Goblin Spearman B', 'Alaric'] ambush=True target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5) opening=true
+  intents {}
+  R0 Alaric attack → Goblin Spearman A [Arcane Wave] band=MEDIUM | Goblin Spearman A 47 dmg hp 45→0 | Goblin Spearman B 46 dmg hp 54→8 note="Opening Action (true Ambush: every strike is a Critical Hit ×1.5)"
+  R1 Dole move move closer 1 → 2
+  R1 Dole attack → Goblin Spearman B [Weapon Strike] band=ENGAGED | Goblin Spearman B 19 dmg hp 8→0
+  LINE {'Alaric': 0, 'Dole': 2, 'Goblin Spearman A': 2, 'Goblin Spearman B': 2}
+   Alaric                   side=pc       hp=68/85 mp=29 sta=100 band=ENGAGED def=False prio=null lvl=2 init=7 atk=0 range=None sapient=True temp=None model=character
+   Goblin Spearman A        side=hostile  hp=0/45 mp=None sta=None band=MEDIUM def=True prio=null lvl=1 init=8 atk=11 range=ENGAGED sapient=False temp=cautious model=creature
+   Goblin Spearman B        side=hostile  hp=0/54 mp=None sta=None band=MEDIUM def=True prio=null lvl=2 init=8 atk=13 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=63/100 mp=60 sta=85 band=MEDIUM def=False prio=null lvl=2 init=9 atk=6 range=None sapient=True temp=cautious model=character
+
+### M43 encounter.started enc.t20 round=2 current=pc order=['Palisade Chief', 'Dole', 'Alaric'] ambush=False target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R1 Palisade Chief move move closer 2 → 1
+  R1 Palisade Chief attack → Dole [Crude spear] band=ENGAGED | Dole 27 dmg hp 74→47
+  R1 Dole attack → Palisade Chief [Weapon Strike] band=ENGAGED | Palisade Chief 20 dmg hp 173→153
+  R1 Alaric attack → Palisade Chief [Flame Lance] band=SHORT | Palisade Chief 46 dmg hp 153→107
+  R1 Alaric move move away 0 → -1
+  R2 Palisade Chief move move closer 1 → 0
+  R2 Dole move move closer 1 → 0
+  R2 Dole attack → Palisade Chief [Weapon Strike] band=ENGAGED | Palisade Chief 20 dmg hp 107→87
+  LINE {'Alaric': -1, 'Dole': 0, 'Palisade Chief': 0}
+   Alaric                   side=pc       hp=76/85 mp=32 sta=100 band=ENGAGED def=False prio=null lvl=2 init=7 atk=0 range=None sapient=True temp=None model=character
+   Palisade Chief           side=hostile  hp=87/173 mp=None sta=None band=SHORT def=False prio=null lvl=7 init=12 atk=30 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=47/115 mp=60 sta=90 band=SHORT def=False prio=null lvl=3 init=10 atk=6 range=None sapient=True temp=cautious model=character
+
+### M45 encounter.updated enc.t20 round=3 current=pc order=['Palisade Chief', 'Dole', 'Alaric'] ambush=False target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R2 Alaric attack → Palisade Chief [Flame Lance] band=SHORT | Palisade Chief 50 dmg hp 87→37
+  R2 Alaric move move away -1 → -2
+  R3 Palisade Chief move move closer 0 → -1
+  R3 Dole move move closer 0 → -1
+  R3 Dole attack → Palisade Chief [Weapon Strike] band=ENGAGED | Palisade Chief 18 dmg hp 37→19
+  LINE {'Alaric': -2, 'Dole': -1, 'Palisade Chief': -1}
+   Alaric                   side=pc       hp=76/85 mp=16 sta=100 band=ENGAGED def=False prio=null lvl=2 init=7 atk=0 range=None sapient=True temp=None model=character
+   Palisade Chief           side=hostile  hp=19/173 mp=None sta=None band=SHORT def=False prio=null lvl=7 init=12 atk=30 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=47/115 mp=60 sta=85 band=SHORT def=False prio=null lvl=3 init=10 atk=6 range=None sapient=True temp=cautious model=character
+
+### M47 encounter.updated enc.t20 round=4 current=npc.dole order=['Palisade Chief', 'Dole', 'Alaric'] ambush=False target awareness: aware -> no Ambush; the trigger action waits for Alaric's Turn opening=null
+  intents {}
+  R3 Alaric attack → Palisade Chief [Basic Attack] band=SHORT | Palisade Chief 23 dmg hp 19→0
+  LINE {'Alaric': -2, 'Dole': -1, 'Palisade Chief': -1}
+   Alaric                   side=pc       hp=76/85 mp=16 sta=100 band=ENGAGED def=False prio=null lvl=2 init=7 atk=0 range=None sapient=True temp=None model=character
+   Palisade Chief           side=hostile  hp=0/173 mp=None sta=None band=SHORT def=True prio=null lvl=7 init=12 atk=30 range=ENGAGED sapient=False temp=cautious model=creature
+   Dole                     side=ally     hp=47/115 mp=60 sta=85 band=SHORT def=False prio=null lvl=3 init=10 atk=6 range=None sapient=True temp=cautious model=character

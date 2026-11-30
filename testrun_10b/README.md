@@ -1,6 +1,6 @@
 # Avereth – aktuelle Testbasis
 
-**User22 auf .277: natürlicher Zwischenstand hochgeladen (M0–62, T1–27).** [GPT-Review](user-20261130-195255-277/REVIEW.md) · [Performance](user-20261130-195255-277/PERFORMANCE.md) · [Manifest und Archivstatus](user-20261130-195255-277/README.md). Originale archiviert und gegen das Manifest geprüft (ST-Log mit redigiertem Benutzerordner); Claude-Gegenreview in Arbeit. User21 (.276) bleibt separat erhalten. .278 wird unabhängig entwickelt, kein automatisches Update des lokalen Spielstands.
+**User22 auf .277: natürlicher Zwischenstand hochgeladen (M0–62, T1–27).** [GPT-Review](user-20261130-195255-277/REVIEW.md) · [Performance](user-20261130-195255-277/PERFORMANCE.md) · [Manifest und Archivstatus](user-20261130-195255-277/README.md). Originale archiviert und gegen das Manifest geprüft (ST-Log mit redigiertem Benutzerordner). [Claude-Gegenreview](user-20261130-195255-277/CODEX_GEGENREVIEW.md) mit Korrekturpaketvorschlag U22-a/b und Nutzerentscheidungen U1–U6; keine Produktänderung. User21 (.276) bleibt separat erhalten. .278 wird unabhängig entwickelt, kein automatisches Update des lokalen Spielstands.
 
 | Quelle | Zweck |
 |---|---|

@@ -1,0 +1,16 @@
+--- a/src/combat.js
++++ b/src/combat.js
+@@ -1170,6 +1170,13 @@
+     if (me.model === 'creature') {
+         const r = attackAction(ctx, npcId, target, null, { move });
+         if (r.illegal) {
++            // U22-GEGENREVIEW (isolierte Simulationskopie, kein Produkt): U22_DASH=1 – ein Nahkämpfer, der nach einem
++            // Schritt nicht erreicht, geht einen zweiten Schritt statt anzugreifen (Sprint; kein Angriff in diesem Zug)
++            if (move && process.env.U22_DASH === '1') {
++                const a = moveAction(ctx, npcId, 'closer', target);
++                const b = !a.illegal && distance(enc, npcId, target) !== 'ENGAGED' ? moveAction(ctx, npcId, 'closer', target) : null;
++                return b && !b.illegal ? { steps: [{ ...a, why: 'dash' }, { ...b, why: 'dash' }] } : { ...a, why: 'closing distance' };
++            }
+             if (move) return { ...moveAction(ctx, npcId, 'closer',target), why: 'closing distance' };
+             return { round: enc.round, actor: npcId, kind: 'hold', why: r.illegal };
+         }

@@ -1,0 +1,54 @@
+[
+ {
+  "case": "M54_original",
+  "why": "Original: leave (seq 2) vor Doles Thread (seq 3)",
+  "rejected": [
+   "thread_source#3: The named speaker must be present for this report."
+  ],
+  "threads": [
+   "Maren asks how the shaman's drum went quiet under Alaric's feet; she h"
+  ],
+  "memories": []
+ },
+ {
+  "case": "M54_reihenfolge_wie_prosa",
+  "why": "gleiche Deltas, Thread vor leave (wie in der Prosa: erst Satz an der Tür, dann geht er)",
+  "rejected": [],
+  "threads": [
+   "Dole offers to guide Alaric through Mossback Warrens level two if Alar",
+   "Maren asks how the shaman's drum went quiet under Alaric's feet; she h"
+  ],
+  "memories": []
+ },
+ {
+  "case": "M36_original",
+  "why": "Original-Erinnerung mit \"Alaric's\" und \"cut down the staggered survivor himself\"",
+  "rejected": [
+   "time_authority#1: Event minutes need an open event and a narrated delay.",
+   "engine_owned_combat#4: a memory of deaths the engine has not booked (1 staggered survivor himself dead: the engine's fights have 0 dead)"
+  ],
+  "threads": [],
+  "memories": []
+ },
+ {
+  "case": "M36_ohne_alaric",
+  "why": "gleiche Erinnerung ohne den Namen Alaric",
+  "rejected": [
+   "time_authority#1: Event minutes need an open event and a narrated delay."
+  ],
+  "threads": [],
+  "memories": [
+   "Dole saw the widening ring of arcane force fell two goblins at once from the tunnel mouth,"
+  ]
+ },
+ {
+  "case": "M36_goblin_genannt",
+  "why": "gleiche Erinnerung, Überlebender als goblin benannt",
+  "rejected": [
+   "time_authority#1: Event minutes need an open event and a narrated delay.",
+   "engine_owned_combat#4: a memory of deaths the engine has not booked (1 staggered goblin himself dead: the engine's fights have 0 dead)"
+  ],
+  "threads": [],
+  "memories": []
+ }
+]

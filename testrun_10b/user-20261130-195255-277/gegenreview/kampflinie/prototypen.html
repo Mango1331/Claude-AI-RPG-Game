@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampflinie Prototypen</title>
+<style>
+/* Offline-Prototyp (User22-Gegenreview), kein Produktcode. Daten: frames.json aus den echten Snapshots; alle Bänder
+   aus der Produktfunktion lineBand. Diese Seite rechnet keine Distanzen. */
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#66666b;--line:#d8d6d0;--pc:#2f6fd6;--ally:#2f9e6b;--hostile:#c8463d;--shade:#e6efff;--ghost:#9a9aa0;--focus:#e0a100}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--card:#1e1e22;--ink:#ececf0;--muted:#a0a0a8;--line:#3a3a40;--pc:#6aa0ff;--ally:#4cc492;--hostile:#ff7a6e;--shade:#1f2c46;--ghost:#77777f;--focus:#ffc94d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}
+h2{font-size:15px;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--pc);box-shadow:inset 0 0 0 1px var(--pc)}
+.ctx{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.ctx b{font-weight:600}
+section.v{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.note{color:var(--muted);font-size:13px;margin:6px 0 0}
+.track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cell{min-height:118px;border-left:1px solid var(--line);padding:4px 3px 6px;display:flex;flex-direction:column;gap:4px;align-items:stretch;position:relative}
+.cell:first-child{border-left:0}
+.cell.inrange{background:var(--shade)}
+.cell .xl{font-size:11px;color:var(--muted);text-align:center}
+.cell .bl{font-size:10px;color:var(--muted);text-align:center;letter-spacing:.02em;overflow-wrap:anywhere}
+.cell .bl .abbr{display:none}
+.chip{border:1.5px solid currentColor;border-radius:7px;padding:3px 4px;font-size:12px;line-height:1.2;background:var(--card);overflow:hidden}
+.chip .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;color:var(--ink)}
+.chip .hp{display:block;height:4px;background:var(--line);border-radius:2px;margin-top:3px}
+.chip .hp i{display:block;height:100%;border-radius:2px;background:currentColor}
+.chip .rel{font-size:10.5px;color:var(--muted);display:block;margin-top:2px}
+.chip.pc{color:var(--pc)} .chip.ally{color:var(--ally)} .chip.hostile{color:var(--hostile)}
+.chip.down{opacity:.45;text-decoration:line-through}
+.chip.target{outline:2.5px solid var(--focus);outline-offset:1px}
+.chip.ghost{border-style:dashed;color:var(--ghost);background:transparent}
+.chip.ghost .nm{color:var(--ghost);font-weight:500}
+.arrow{font-size:11px;color:var(--muted);text-align:center}
+ol.ev{margin:8px 0 0;padding-left:18px;font-size:13px}
+ol.ev li.mv{color:var(--muted)}
+ol.ev li.only{color:var(--hostile)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+td.side-pc{color:var(--pc)} td.side-ally{color:var(--ally)} td.side-hostile{color:var(--hostile)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+@media (max-width:560px){.cell{min-height:104px}.chip{font-size:11px}.chip .rel{display:none}.cell .bl .full{display:none}.cell .bl .abbr{display:inline;font-weight:600}}
+</style>
+</head>
+<body>
+<main>
+<h1>Kampflinie: vier Darstellungen</h1>
+<p class="lead">Offline-Prototyp aus den echten User22-Kampfständen (.277, Snapshots nach jedem Zug). Positionen sind <code>enc.line.x</code>, Bänder kommen aus der Produktfunktion <code>lineBand</code>. Die Seite rechnet keine eigene Geometrie.</p>
+<nav id="frames" aria-label="Kampfstand wählen"></nav>
+<div class="ctx" id="ctx"></div>
+<section class="v"><h2>A · Linie</h2><div id="A"></div><p class="note">Jede Spalte ist ein Linienpunkt (schmal: E/S/M/L = ENGAGED/SHORT/MEDIUM/LONG zu Alaric). Mehrere Figuren im selben Feld stehen im Nahkampf (ENGAGED). Unter jeder Figur steht ihr Band zu Alaric.</p></section>
+<section class="v"><h2>B · Linie mit den Bewegungen der Runde</h2><div id="B"></div><ol class="ev" id="Bev"></ol><p class="note">Gestrichelt ist die Position vor der Bewegung. Rot markiert ist ein Gegnerzug, der nur aus Bewegung bestand.</p></section>
+<section class="v"><h2>C · Gewähltes Ziel und Reichweite</h2><div id="C"></div><p class="note" id="Cnote"></p></section>
+<section class="v"><h2>D · Kompaktliste (schmale Breite)</h2><div id="D"></div></section>
+<div class="legend"><span style="--c:var(--pc)">Alaric</span><span style="--c:var(--ally)">Begleiter</span><span style="--c:var(--hostile)">Gegner</span><span style="--c:var(--focus)">gewähltes Ziel</span><span style="--c:var(--shade)">in Reichweite des Skills</span></div>
+</main>
+<script>
+const FRAMES = [{"fight": "enc.t12", "M": 25, "round": 2, "current": "Alaric", "order": ["Goblin Lookout B", "Dole", "Goblin Lookout A", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "MEDIUM"}, {"x": -2, "band": "SHORT"}, {"x": -1, "band": "ENGAGED"}, {"x": 0, "band": "SHORT"}, {"x": 1, "band": "MEDIUM"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Arcane Wave", "range": "MEDIUM", "area": "target_band", "target": "Goblin Lookout A", "then": ["move away"]}, "text": "Ich erledige sie von hinten wenn du sie von mir weghältst", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -1, "hp": 80, "max": 80, "down": false, "toPc": "ENGAGED", "toTarget": "MEDIUM"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": 1, "hp": 63, "max": 100, "down": false, "toPc": "MEDIUM", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e1_1", "label": "Goblin Lookout A", "side": "hostile", "x": 1, "hp": 6, "max": 54, "down": false, "toPc": "MEDIUM", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e1_2", "label": "Goblin Lookout B", "side": "hostile", "x": 0, "hp": 22, "max": 63, "down": false, "toPc": "SHORT", "toTarget": "SHORT"}], "events": [{"round": 1, "actor": "Goblin Lookout B", "kind": "attack", "change": null, "target": "Dole", "skill": "Crude knife", "dmg": [{"target": "Dole", "final": 15}]}, {"round": 1, "actor": "Dole", "kind": "attack", "change": null, "target": "Goblin Lookout B", "skill": "Weapon Strike", "dmg": [{"target": "Goblin Lookout B", "final": 18}]}, {"round": 1, "actor": "Goblin Lookout A", "kind": "attack", "change": null, "target": "Dole", "skill": "Crude spear", "dmg": [{"target": "Dole", "final": 10}]}, {"round": 1, "actor": "Alaric", "kind": "attack", "change": null, "target": "Goblin Lookout A", "skill": "Arcane Wave", "dmg": [{"target": "Goblin Lookout A", "final": 27}, {"target": "Goblin Lookout B", "final": 23}]}, {"round": 1, "actor": "Alaric", "kind": "move", "change": "0 → -1", "target": null, "skill": null, "dmg": []}, {"round": 2, "actor": "Goblin Lookout B", "kind": "move", "change": "1 → 0", "target": null, "skill": null, "dmg": []}, {"round": 2, "actor": "Dole", "kind": "attack", "change": null, "target": "Goblin Lookout A", "skill": "Weapon Strike", "dmg": [{"target": "Goblin Lookout A", "final": 21}]}, {"round": 2, "actor": "Goblin Lookout A", "kind": "attack", "change": null, "target": "Dole", "skill": "Crude spear", "dmg": [{"target": "Dole", "final": 12}]}]}, {"fight": "enc.t12", "M": 27, "round": 3, "current": "Alaric", "order": ["Goblin Lookout B", "Dole", "Goblin Lookout A", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "MEDIUM"}, {"x": -2, "band": "SHORT"}, {"x": -1, "band": "ENGAGED"}, {"x": 0, "band": "SHORT"}, {"x": 1, "band": "MEDIUM"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Basic Attack", "range": "MEDIUM", "area": null, "target": "Goblin Lookout A", "then": []}, "text": "Focus Goblin B *i say to Doll*", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -1, "hp": 68, "max": 80, "down": false, "toPc": "ENGAGED", "toTarget": "MEDIUM"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": 0, "hp": 63, "max": 100, "down": false, "toPc": "SHORT", "toTarget": "SHORT"}, {"id": "mon.mossback_warrens_c1_l1_e1_1", "label": "Goblin Lookout A", "side": "hostile", "x": 1, "hp": 0, "max": 54, "down": true, "toPc": "MEDIUM", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e1_2", "label": "Goblin Lookout B", "side": "hostile", "x": -1, "hp": 22, "max": 63, "down": false, "toPc": "ENGAGED", "toTarget": "MEDIUM"}], "events": [{"round": 2, "actor": "Alaric", "kind": "attack", "change": null, "target": "Goblin Lookout A", "skill": "Basic Attack", "dmg": [{"target": "Goblin Lookout A", "final": 21}]}, {"round": 3, "actor": "Goblin Lookout B", "kind": "move", "change": "0 → -1", "target": null, "skill": null, "dmg": []}, {"round": 3, "actor": "Goblin Lookout B", "kind": "attack", "change": null, "target": "Alaric", "skill": "Crude knife", "dmg": [{"target": "Alaric", "final": 12}]}, {"round": 3, "actor": "Dole", "kind": "move", "change": "1 → 0", "target": null, "skill": null, "dmg": []}]}, {"fight": "enc.t12", "M": 29, "round": 4, "current": "Dole", "order": ["Goblin Lookout B", "Dole", "Goblin Lookout A", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "MEDIUM"}, {"x": -2, "band": "SHORT"}, {"x": -1, "band": "ENGAGED"}, {"x": 0, "band": "SHORT"}, {"x": 1, "band": "MEDIUM"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Flame Lance", "range": "LONG", "area": null, "target": "Goblin Lookout B", "then": []}, "text": "Flame Lance → Goblin Lookout B · 16 MP", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -1, "hp": 68, "max": 80, "down": false, "toPc": "ENGAGED", "toTarget": "ENGAGED"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": 0, "hp": 63, "max": 100, "down": false, "toPc": "SHORT", "toTarget": "SHORT"}, {"id": "mon.mossback_warrens_c1_l1_e1_1", "label": "Goblin Lookout A", "side": "hostile", "x": 1, "hp": 0, "max": 54, "down": true, "toPc": "MEDIUM", "toTarget": "MEDIUM"}, {"id": "mon.mossback_warrens_c1_l1_e1_2", "label": "Goblin Lookout B", "side": "hostile", "x": -1, "hp": 0, "max": 63, "down": true, "toPc": "ENGAGED", "toTarget": "ENGAGED"}], "events": [{"round": 3, "actor": "Alaric", "kind": "attack", "change": null, "target": "Goblin Lookout B", "skill": "Flame Lance", "dmg": [{"target": "Goblin Lookout B", "final": 42}]}]}, {"fight": "enc.t16", "M": 35, "round": 1, "current": "Alaric", "order": ["Dole", "Goblin Spearman A", "Goblin Spearman B", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "LONG"}, {"x": -2, "band": "MEDIUM"}, {"x": -1, "band": "SHORT"}, {"x": 0, "band": "ENGAGED"}, {"x": 1, "band": "SHORT"}, {"x": 2, "band": "MEDIUM"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Arcane Wave", "range": "MEDIUM", "area": "target_band", "target": "Goblin Spearman A", "then": []}, "text": "ill ambush them you pick up whats left ", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": 0, "hp": 68, "max": 85, "down": false, "toPc": "ENGAGED", "toTarget": "MEDIUM"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": 2, "hp": 63, "max": 100, "down": false, "toPc": "MEDIUM", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e2_1", "label": "Goblin Spearman A", "side": "hostile", "x": 2, "hp": 0, "max": 45, "down": true, "toPc": "MEDIUM", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e2_2", "label": "Goblin Spearman B", "side": "hostile", "x": 2, "hp": 0, "max": 54, "down": true, "toPc": "MEDIUM", "toTarget": "ENGAGED"}], "events": [{"round": 0, "actor": "Alaric", "kind": "attack", "change": null, "target": "Goblin Spearman A", "skill": "Arcane Wave", "dmg": [{"target": "Goblin Spearman A", "final": 47}, {"target": "Goblin Spearman B", "final": 46}]}, {"round": 1, "actor": "Dole", "kind": "move", "change": "1 → 2", "target": null, "skill": null, "dmg": []}, {"round": 1, "actor": "Dole", "kind": "attack", "change": null, "target": "Goblin Spearman B", "skill": "Weapon Strike", "dmg": [{"target": "Goblin Spearman B", "final": 19}]}]}, {"fight": "enc.t20", "M": 43, "round": 2, "current": "Alaric", "order": ["Palisade Chief", "Dole", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "MEDIUM"}, {"x": -2, "band": "SHORT"}, {"x": -1, "band": "ENGAGED"}, {"x": 0, "band": "SHORT"}, {"x": 1, "band": "MEDIUM"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Flame Lance", "range": "LONG", "area": null, "target": "Palisade Chief", "then": ["move away"]}, "text": "keep your distance for now. ill tell you when to move in. ", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -1, "hp": 76, "max": 85, "down": false, "toPc": "ENGAGED", "toTarget": "SHORT"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": 0, "hp": 47, "max": 115, "down": false, "toPc": "SHORT", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e3", "label": "Palisade Chief", "side": "hostile", "x": 0, "hp": 87, "max": 173, "down": false, "toPc": "SHORT", "toTarget": "ENGAGED"}], "events": [{"round": 1, "actor": "Palisade Chief", "kind": "move", "change": "2 → 1", "target": null, "skill": null, "dmg": []}, {"round": 1, "actor": "Palisade Chief", "kind": "attack", "change": null, "target": "Dole", "skill": "Crude spear", "dmg": [{"target": "Dole", "final": 27}]}, {"round": 1, "actor": "Dole", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Weapon Strike", "dmg": [{"target": "Palisade Chief", "final": 20}]}, {"round": 1, "actor": "Alaric", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Flame Lance", "dmg": [{"target": "Palisade Chief", "final": 46}]}, {"round": 1, "actor": "Alaric", "kind": "move", "change": "0 → -1", "target": null, "skill": null, "dmg": []}, {"round": 2, "actor": "Palisade Chief", "kind": "move", "change": "1 → 0", "target": null, "skill": null, "dmg": []}, {"round": 2, "actor": "Dole", "kind": "move", "change": "1 → 0", "target": null, "skill": null, "dmg": []}, {"round": 2, "actor": "Dole", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Weapon Strike", "dmg": [{"target": "Palisade Chief", "final": 20}]}]}, {"fight": "enc.t20", "M": 45, "round": 3, "current": "Alaric", "order": ["Palisade Chief", "Dole", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "SHORT"}, {"x": -2, "band": "ENGAGED"}, {"x": -1, "band": "SHORT"}, {"x": 0, "band": "MEDIUM"}, {"x": 1, "band": "LONG"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Flame Lance", "range": "LONG", "area": null, "target": "Palisade Chief", "then": ["move away"]}, "text": "Flame Lance → Palisade Chief → Zurückweichen · 16 MP", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -2, "hp": 76, "max": 85, "down": false, "toPc": "ENGAGED", "toTarget": "SHORT"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": -1, "hp": 47, "max": 115, "down": false, "toPc": "SHORT", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e3", "label": "Palisade Chief", "side": "hostile", "x": -1, "hp": 19, "max": 173, "down": false, "toPc": "SHORT", "toTarget": "ENGAGED"}], "events": [{"round": 2, "actor": "Alaric", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Flame Lance", "dmg": [{"target": "Palisade Chief", "final": 50}]}, {"round": 2, "actor": "Alaric", "kind": "move", "change": "-1 → -2", "target": null, "skill": null, "dmg": []}, {"round": 3, "actor": "Palisade Chief", "kind": "move", "change": "0 → -1", "target": null, "skill": null, "dmg": []}, {"round": 3, "actor": "Dole", "kind": "move", "change": "0 → -1", "target": null, "skill": null, "dmg": []}, {"round": 3, "actor": "Dole", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Weapon Strike", "dmg": [{"target": "Palisade Chief", "final": 18}]}]}, {"fight": "enc.t20", "M": 47, "round": 4, "current": "Dole", "order": ["Palisade Chief", "Dole", "Alaric"], "lo": -3, "hi": 3, "cells": [{"x": -3, "band": "SHORT"}, {"x": -2, "band": "ENGAGED"}, {"x": -1, "band": "SHORT"}, {"x": 0, "band": "MEDIUM"}, {"x": 1, "band": "LONG"}, {"x": 2, "band": "LONG"}, {"x": 3, "band": "LONG"}], "selection": {"skill": "Basic Attack", "range": "MEDIUM", "area": null, "target": "Palisade Chief", "then": []}, "text": "Basic Attack → Palisade Chief", "combatants": [{"id": "pc", "label": "Alaric", "side": "pc", "x": -2, "hp": 76, "max": 85, "down": false, "toPc": "ENGAGED", "toTarget": "SHORT"}, {"id": "npc.dole", "label": "Dole", "side": "ally", "x": -1, "hp": 47, "max": 115, "down": false, "toPc": "SHORT", "toTarget": "ENGAGED"}, {"id": "mon.mossback_warrens_c1_l1_e3", "label": "Palisade Chief", "side": "hostile", "x": -1, "hp": 0, "max": 173, "down": true, "toPc": "SHORT", "toTarget": "ENGAGED"}], "events": [{"round": 3, "actor": "Alaric", "kind": "attack", "change": null, "target": "Palisade Chief", "skill": "Basic Attack", "dmg": [{"target": "Palisade Chief", "final": 23}]}]}];
+const BANDS = ['ENGAGED','SHORT','MEDIUM','LONG'];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chip(c, {target, ghost} = {}) {
+  const pct = c.max ? Math.max(0, Math.round(100 * c.hp / c.max)) : 0;
+  const cls = ['chip', c.side, c.down ? 'down' : '', target ? 'target' : '', ghost ? 'ghost' : ''].join(' ');
+  const rel = ghost ? 'vorher' : c.id === 'pc' ? 'du' : (c.toPc + ' zu Alaric');
+  return `<div class="${cls}" title="${esc(c.label)}"><span class="nm">${esc(c.label)}</span>${ghost ? '' : `<span class="hp"><i style="width:${pct}%"></i></span>`}<span class="rel">${esc(rel)}</span></div>`;
+}
+function track(f, {moves = false, range = false} = {}) {
+  const ghosts = {};
+  if (moves) for (const e of f.events) if (e.kind === 'move' && e.change) {
+    const [from] = e.change.split(/\s*(?:→|->)\s*/).map(Number);
+    const c = f.combatants.find((x) => x.label === e.actor);
+    if (c && Number.isFinite(from)) (ghosts[from] ||= []).push({...c});
+  }
+  const inRange = (cell) => range && f.selection?.range && BANDS.indexOf(cell.band) <= BANDS.indexOf(f.selection.range);
+  const cols = f.cells.map((cell) => {
+    const here = f.combatants.filter((c) => c.x === cell.x);
+    const g = (ghosts[cell.x] || []).filter((c) => c.x !== cell.x);
+    return `<div class="cell ${inRange(cell) ? 'inrange' : ''}"><div class="xl">x = ${cell.x}</div><div class="bl"><span class="full">${esc(cell.band)} zu Alaric</span><span class="abbr" title="${esc(cell.band)} zu Alaric">${esc(cell.band[0])}</span></div>`
+      + g.map((c) => chip(c, {ghost: true})).join('')
+      + here.map((c) => chip(c, {target: range && c.label === f.selection?.target})).join('') + '</div>';
+  });
+  return `<div class="track" style="--n:${f.cells.length}">${cols.join('')}</div>`;
+}
+function draw(i) {
+  const f = FRAMES[i];
+  document.querySelectorAll('#frames button').forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  const sel = f.selection;
+  $('ctx').innerHTML = `<b>${esc(f.fight)}</b> · Stand nach M${f.M} · Runde ${f.round} · am Zug: <b>${esc(f.current)}</b> · Reihenfolge: ${f.order.map(esc).join(' › ')}<br>`
+    + `Gewählt: ${sel ? `<b>${esc(sel.skill)}</b>${sel.target ? ' → ' + esc(sel.target) : ''}${sel.then?.length ? ' · danach ' + sel.then.map((s) => esc({'move away': 'zurückweichen', 'move closer': 'annähern'}[s] || s)).join(', ') : ''}` : '—'} · Text: „${esc(f.text)}“`;
+  $('A').innerHTML = track(f);
+  $('B').innerHTML = track(f, {moves: true});
+  const turns = {};
+  for (const e of f.events) (turns[e.round + '|' + e.actor] ||= []).push(e);
+  $('Bev').innerHTML = f.events.map((e) => {
+    const steps = turns[e.round + '|' + e.actor];
+    const hostile = f.combatants.find((c) => c.label === e.actor)?.side === 'hostile';
+    const only = hostile && e.kind === 'move' && !steps.some((s) => s.kind === 'attack');
+    const what = e.kind === 'move' ? `bewegt sich ${esc(e.change)}${only ? ' (nur Bewegung, kein Angriff)' : ''}` : `${esc(e.skill || e.kind)} → ${esc(e.target)}${e.dmg.length ? ' · ' + e.dmg.map((d) => esc(d.target) + ' −' + d.final).join(', ') : ''}`;
+    return `<li class="${e.kind === 'move' ? 'mv' : ''} ${only ? 'only' : ''}">R${e.round} ${esc(e.actor)}: ${what}</li>`;
+  }).join('');
+  $('C').innerHTML = track(f, {range: true});
+  $('Cnote').textContent = sel?.range ? `${sel.skill}: Reichweite ${sel.range}${sel.area ? ' (Fläche: ' + sel.area + ')' : ''}. Hinterlegt sind die Felder, deren Band zu Alaric höchstens ${sel.range} ist.` : 'Keine Fähigkeit gewählt.';
+  const rows = [...f.combatants].sort((a, b) => a.x - b.x).map((c) => `<tr><td class="side-${c.side}">${esc(c.label)}${c.down ? ' (besiegt)' : ''}</td><td>${c.x}</td><td>${c.id === 'pc' ? '—' : esc(c.toPc)}</td><td>${c.toTarget ? esc(c.toTarget) : '—'}</td><td>${c.hp}/${c.max}</td></tr>`).join('');
+  $('D').innerHTML = `<table><thead><tr><th>Figur</th><th>x</th><th>zu Alaric</th><th>zu ${esc(sel?.target || 'Ziel')}</th><th>LP</th></tr></thead><tbody>${rows}</tbody></table>`;
+  try { localStorage.setItem('kl.frame', String(i)); } catch {}
+}
+$('frames').innerHTML = FRAMES.map((f, i) => `<button type="button" data-i="${i}">${esc(f.fight.replace('enc.', ''))} · M${f.M}</button>`).join('');
+$('frames').onclick = (e) => { const b = e.target.closest('button'); if (b) draw(Number(b.dataset.i)); };
+let start = 4; try { const v = Number(localStorage.getItem('kl.frame')); if (Number.isInteger(v) && FRAMES[v]) start = v; } catch {}
+draw(Math.min(start, FRAMES.length - 1));
+</script>
+</body>
+</html>

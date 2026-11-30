@@ -1,0 +1,1040 @@
+[
+ {
+  "fight": "enc.t12",
+  "M": 25,
+  "round": 2,
+  "current": "Alaric",
+  "order": [
+   "Goblin Lookout B",
+   "Dole",
+   "Goblin Lookout A",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "MEDIUM"
+   },
+   {
+    "x": -2,
+    "band": "SHORT"
+   },
+   {
+    "x": -1,
+    "band": "ENGAGED"
+   },
+   {
+    "x": 0,
+    "band": "SHORT"
+   },
+   {
+    "x": 1,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Arcane Wave",
+   "range": "MEDIUM",
+   "area": "target_band",
+   "target": "Goblin Lookout A",
+   "then": [
+    "move away"
+   ]
+  },
+  "text": "Ich erledige sie von hinten wenn du sie von mir weghältst",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -1,
+    "hp": 80,
+    "max": 80,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "MEDIUM"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": 1,
+    "hp": 63,
+    "max": 100,
+    "down": false,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_1",
+    "label": "Goblin Lookout A",
+    "side": "hostile",
+    "x": 1,
+    "hp": 6,
+    "max": 54,
+    "down": false,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_2",
+    "label": "Goblin Lookout B",
+    "side": "hostile",
+    "x": 0,
+    "hp": 22,
+    "max": 63,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "SHORT"
+   }
+  ],
+  "events": [
+   {
+    "round": 1,
+    "actor": "Goblin Lookout B",
+    "kind": "attack",
+    "change": null,
+    "target": "Dole",
+    "skill": "Crude knife",
+    "dmg": [
+     {
+      "target": "Dole",
+      "final": 15
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Lookout B",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Goblin Lookout B",
+      "final": 18
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Goblin Lookout A",
+    "kind": "attack",
+    "change": null,
+    "target": "Dole",
+    "skill": "Crude spear",
+    "dmg": [
+     {
+      "target": "Dole",
+      "final": 10
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Lookout A",
+    "skill": "Arcane Wave",
+    "dmg": [
+     {
+      "target": "Goblin Lookout A",
+      "final": 27
+     },
+     {
+      "target": "Goblin Lookout B",
+      "final": 23
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Alaric",
+    "kind": "move",
+    "change": "0 → -1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 2,
+    "actor": "Goblin Lookout B",
+    "kind": "move",
+    "change": "1 → 0",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 2,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Lookout A",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Goblin Lookout A",
+      "final": 21
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "actor": "Goblin Lookout A",
+    "kind": "attack",
+    "change": null,
+    "target": "Dole",
+    "skill": "Crude spear",
+    "dmg": [
+     {
+      "target": "Dole",
+      "final": 12
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fight": "enc.t12",
+  "M": 27,
+  "round": 3,
+  "current": "Alaric",
+  "order": [
+   "Goblin Lookout B",
+   "Dole",
+   "Goblin Lookout A",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "MEDIUM"
+   },
+   {
+    "x": -2,
+    "band": "SHORT"
+   },
+   {
+    "x": -1,
+    "band": "ENGAGED"
+   },
+   {
+    "x": 0,
+    "band": "SHORT"
+   },
+   {
+    "x": 1,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Basic Attack",
+   "range": "MEDIUM",
+   "area": null,
+   "target": "Goblin Lookout A",
+   "then": []
+  },
+  "text": "Focus Goblin B *i say to Doll*",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -1,
+    "hp": 68,
+    "max": 80,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "MEDIUM"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": 0,
+    "hp": 63,
+    "max": 100,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "SHORT"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_1",
+    "label": "Goblin Lookout A",
+    "side": "hostile",
+    "x": 1,
+    "hp": 0,
+    "max": 54,
+    "down": true,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_2",
+    "label": "Goblin Lookout B",
+    "side": "hostile",
+    "x": -1,
+    "hp": 22,
+    "max": 63,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "MEDIUM"
+   }
+  ],
+  "events": [
+   {
+    "round": 2,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Lookout A",
+    "skill": "Basic Attack",
+    "dmg": [
+     {
+      "target": "Goblin Lookout A",
+      "final": 21
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "actor": "Goblin Lookout B",
+    "kind": "move",
+    "change": "0 → -1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 3,
+    "actor": "Goblin Lookout B",
+    "kind": "attack",
+    "change": null,
+    "target": "Alaric",
+    "skill": "Crude knife",
+    "dmg": [
+     {
+      "target": "Alaric",
+      "final": 12
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "actor": "Dole",
+    "kind": "move",
+    "change": "1 → 0",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   }
+  ]
+ },
+ {
+  "fight": "enc.t12",
+  "M": 29,
+  "round": 4,
+  "current": "Dole",
+  "order": [
+   "Goblin Lookout B",
+   "Dole",
+   "Goblin Lookout A",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "MEDIUM"
+   },
+   {
+    "x": -2,
+    "band": "SHORT"
+   },
+   {
+    "x": -1,
+    "band": "ENGAGED"
+   },
+   {
+    "x": 0,
+    "band": "SHORT"
+   },
+   {
+    "x": 1,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Flame Lance",
+   "range": "LONG",
+   "area": null,
+   "target": "Goblin Lookout B",
+   "then": []
+  },
+  "text": "Flame Lance → Goblin Lookout B · 16 MP",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -1,
+    "hp": 68,
+    "max": 80,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": 0,
+    "hp": 63,
+    "max": 100,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "SHORT"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_1",
+    "label": "Goblin Lookout A",
+    "side": "hostile",
+    "x": 1,
+    "hp": 0,
+    "max": 54,
+    "down": true,
+    "toPc": "MEDIUM",
+    "toTarget": "MEDIUM"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e1_2",
+    "label": "Goblin Lookout B",
+    "side": "hostile",
+    "x": -1,
+    "hp": 0,
+    "max": 63,
+    "down": true,
+    "toPc": "ENGAGED",
+    "toTarget": "ENGAGED"
+   }
+  ],
+  "events": [
+   {
+    "round": 3,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Lookout B",
+    "skill": "Flame Lance",
+    "dmg": [
+     {
+      "target": "Goblin Lookout B",
+      "final": 42
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fight": "enc.t16",
+  "M": 35,
+  "round": 1,
+  "current": "Alaric",
+  "order": [
+   "Dole",
+   "Goblin Spearman A",
+   "Goblin Spearman B",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "LONG"
+   },
+   {
+    "x": -2,
+    "band": "MEDIUM"
+   },
+   {
+    "x": -1,
+    "band": "SHORT"
+   },
+   {
+    "x": 0,
+    "band": "ENGAGED"
+   },
+   {
+    "x": 1,
+    "band": "SHORT"
+   },
+   {
+    "x": 2,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Arcane Wave",
+   "range": "MEDIUM",
+   "area": "target_band",
+   "target": "Goblin Spearman A",
+   "then": []
+  },
+  "text": "ill ambush them you pick up whats left ",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": 0,
+    "hp": 68,
+    "max": 85,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "MEDIUM"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": 2,
+    "hp": 63,
+    "max": 100,
+    "down": false,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e2_1",
+    "label": "Goblin Spearman A",
+    "side": "hostile",
+    "x": 2,
+    "hp": 0,
+    "max": 45,
+    "down": true,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e2_2",
+    "label": "Goblin Spearman B",
+    "side": "hostile",
+    "x": 2,
+    "hp": 0,
+    "max": 54,
+    "down": true,
+    "toPc": "MEDIUM",
+    "toTarget": "ENGAGED"
+   }
+  ],
+  "events": [
+   {
+    "round": 0,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Spearman A",
+    "skill": "Arcane Wave",
+    "dmg": [
+     {
+      "target": "Goblin Spearman A",
+      "final": 47
+     },
+     {
+      "target": "Goblin Spearman B",
+      "final": 46
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Dole",
+    "kind": "move",
+    "change": "1 → 2",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 1,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Goblin Spearman B",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Goblin Spearman B",
+      "final": 19
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fight": "enc.t20",
+  "M": 43,
+  "round": 2,
+  "current": "Alaric",
+  "order": [
+   "Palisade Chief",
+   "Dole",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "MEDIUM"
+   },
+   {
+    "x": -2,
+    "band": "SHORT"
+   },
+   {
+    "x": -1,
+    "band": "ENGAGED"
+   },
+   {
+    "x": 0,
+    "band": "SHORT"
+   },
+   {
+    "x": 1,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Flame Lance",
+   "range": "LONG",
+   "area": null,
+   "target": "Palisade Chief",
+   "then": [
+    "move away"
+   ]
+  },
+  "text": "keep your distance for now. ill tell you when to move in. ",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -1,
+    "hp": 76,
+    "max": 85,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "SHORT"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": 0,
+    "hp": 47,
+    "max": 115,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e3",
+    "label": "Palisade Chief",
+    "side": "hostile",
+    "x": 0,
+    "hp": 87,
+    "max": 173,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   }
+  ],
+  "events": [
+   {
+    "round": 1,
+    "actor": "Palisade Chief",
+    "kind": "move",
+    "change": "2 → 1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 1,
+    "actor": "Palisade Chief",
+    "kind": "attack",
+    "change": null,
+    "target": "Dole",
+    "skill": "Crude spear",
+    "dmg": [
+     {
+      "target": "Dole",
+      "final": 27
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 20
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Flame Lance",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 46
+     }
+    ]
+   },
+   {
+    "round": 1,
+    "actor": "Alaric",
+    "kind": "move",
+    "change": "0 → -1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 2,
+    "actor": "Palisade Chief",
+    "kind": "move",
+    "change": "1 → 0",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 2,
+    "actor": "Dole",
+    "kind": "move",
+    "change": "1 → 0",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 2,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 20
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fight": "enc.t20",
+  "M": 45,
+  "round": 3,
+  "current": "Alaric",
+  "order": [
+   "Palisade Chief",
+   "Dole",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "SHORT"
+   },
+   {
+    "x": -2,
+    "band": "ENGAGED"
+   },
+   {
+    "x": -1,
+    "band": "SHORT"
+   },
+   {
+    "x": 0,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 1,
+    "band": "LONG"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Flame Lance",
+   "range": "LONG",
+   "area": null,
+   "target": "Palisade Chief",
+   "then": [
+    "move away"
+   ]
+  },
+  "text": "Flame Lance → Palisade Chief → Zurückweichen · 16 MP",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -2,
+    "hp": 76,
+    "max": 85,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "SHORT"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": -1,
+    "hp": 47,
+    "max": 115,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e3",
+    "label": "Palisade Chief",
+    "side": "hostile",
+    "x": -1,
+    "hp": 19,
+    "max": 173,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   }
+  ],
+  "events": [
+   {
+    "round": 2,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Flame Lance",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 50
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "actor": "Alaric",
+    "kind": "move",
+    "change": "-1 → -2",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 3,
+    "actor": "Palisade Chief",
+    "kind": "move",
+    "change": "0 → -1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 3,
+    "actor": "Dole",
+    "kind": "move",
+    "change": "0 → -1",
+    "target": null,
+    "skill": null,
+    "dmg": []
+   },
+   {
+    "round": 3,
+    "actor": "Dole",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Weapon Strike",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 18
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "fight": "enc.t20",
+  "M": 47,
+  "round": 4,
+  "current": "Dole",
+  "order": [
+   "Palisade Chief",
+   "Dole",
+   "Alaric"
+  ],
+  "lo": -3,
+  "hi": 3,
+  "cells": [
+   {
+    "x": -3,
+    "band": "SHORT"
+   },
+   {
+    "x": -2,
+    "band": "ENGAGED"
+   },
+   {
+    "x": -1,
+    "band": "SHORT"
+   },
+   {
+    "x": 0,
+    "band": "MEDIUM"
+   },
+   {
+    "x": 1,
+    "band": "LONG"
+   },
+   {
+    "x": 2,
+    "band": "LONG"
+   },
+   {
+    "x": 3,
+    "band": "LONG"
+   }
+  ],
+  "selection": {
+   "skill": "Basic Attack",
+   "range": "MEDIUM",
+   "area": null,
+   "target": "Palisade Chief",
+   "then": []
+  },
+  "text": "Basic Attack → Palisade Chief",
+  "combatants": [
+   {
+    "id": "pc",
+    "label": "Alaric",
+    "side": "pc",
+    "x": -2,
+    "hp": 76,
+    "max": 85,
+    "down": false,
+    "toPc": "ENGAGED",
+    "toTarget": "SHORT"
+   },
+   {
+    "id": "npc.dole",
+    "label": "Dole",
+    "side": "ally",
+    "x": -1,
+    "hp": 47,
+    "max": 115,
+    "down": false,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   },
+   {
+    "id": "mon.mossback_warrens_c1_l1_e3",
+    "label": "Palisade Chief",
+    "side": "hostile",
+    "x": -1,
+    "hp": 0,
+    "max": 173,
+    "down": true,
+    "toPc": "SHORT",
+    "toTarget": "ENGAGED"
+   }
+  ],
+  "events": [
+   {
+    "round": 3,
+    "actor": "Alaric",
+    "kind": "attack",
+    "change": null,
+    "target": "Palisade Chief",
+    "skill": "Basic Attack",
+    "dmg": [
+     {
+      "target": "Palisade Chief",
+      "final": 23
+     }
+    ]
+   }
+  ]
+ }
+]

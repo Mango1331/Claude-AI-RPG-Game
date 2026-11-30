@@ -1,0 +1,208 @@
+[
+ {
+  "case": "M16_original",
+  "why": "Originalantwort M16 und Original-Delta (60:40, share/amount null)",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [],
+  "events": []
+ },
+ {
+  "case": "M16_sprecher_markiert",
+  "why": "gleicher Inhalt, Sprecher im selben Absatz markiert, gemeinsame Arbeit genannt",
+  "rejected": [],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "npc.dole",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "Sixty-forty, my share's the sixty, and we work the warrens together,"
+    }
+   }
+  ],
+  "events": [
+   "party.agreement"
+  ]
+ },
+ {
+  "case": "M16_sprecher_markiert_kampf",
+  "why": "wie oben, mit Kampfwort (fight together)",
+  "rejected": [],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "npc.dole",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "Sixty-forty, my share's the sixty, and we fight the goblins together,"
+    }
+   }
+  ],
+  "events": [
+   "party.agreement"
+  ]
+ },
+ {
+  "case": "M18_original",
+  "why": "Originalantwort M18, accept half ohne offenes Agreement, zusammengezogenes Zitat",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [],
+  "events": []
+ },
+ {
+  "case": "M18_einzelzitat",
+  "why": "Originalantwort M18, nur das erste Redestück zitiert",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [],
+  "events": []
+ },
+ {
+  "case": "M18_markiert_ohne_offer",
+  "why": "Annahme markiert, aber kein offenes PC-Angebot gebucht (M17 Planner commands=[])",
+  "rejected": [
+   "party_decision: Identify one current offer from the other party."
+  ],
+  "agreements": [],
+  "events": []
+ },
+ {
+  "case": "Folge_6040_angenommen_und_abgegeben",
+  "why": "markiertes 60:40-Angebot angenommen; Auszahlung bei der echten Abgabe (Lohn 160 cp)",
+  "accept_done": true,
+  "accept_line": "PARTY — Dole · accept · Annehmen",
+  "accepted_phase": "accepted",
+  "accepted_terms": {
+   "quest": "quest.clear_mossback_warrens_level_1",
+   "combat": true,
+   "text": "Sixty-forty, my share's the sixty, and we fight the goblins together,"
+  },
+  "payout_standard_invite": {
+   "dole_paid": 80,
+   "alaric_kept": 80
+  },
+  "payout_6040_vertrag": {
+   "dole_paid": 80,
+   "alaric_kept": 80
+  },
+  "erwartet_bei_6040": {
+   "dole": 96,
+   "alaric": 64
+  }
+ },
+ {
+  "case": "M17_als_PC_angebot",
+  "why": "M17-Eingabe als party offer half (Planner hätte das liefern müssen)",
+  "done": true,
+  "line": "PARTY — Dole · offer · split fifty-fifty and we can team up The proposal is open. Let the partner answer freely. Put their name with their spoken decision in the same paragraph, so its speaker and terms are clear. No journey or other player action has been chosen by making this offer.",
+  "reason": null,
+  "open_terms": [
+   {
+    "quest": "quest.clear_mossback_warrens_level_1",
+    "combat": true,
+    "text": "split fifty-fifty and we can team up",
+    "half": true
+   }
+  ]
+ },
+ {
+  "case": "M18_original_nach_PC_angebot",
+  "why": "Original-M18 mit Original-Zitat, offenes PC-Angebot vorhanden",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "pc",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "split fifty-fifty and we can team up",
+     "half": true
+    }
+   }
+  ]
+ },
+ {
+  "case": "M18_einzelzitat_nach_PC_angebot",
+  "why": "Original-M18, nur \"Fifty-fifty.\" zitiert",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "pc",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "split fifty-fifty and we can team up",
+     "half": true
+    }
+   }
+  ]
+ },
+ {
+  "case": "M18_markiert_nach_PC_angebot",
+  "why": "Sprechermarke, aber nur \"Fifty-fifty,\" zitiert (keine eindeutige Annahme)",
+  "rejected": [
+   "party_decision: Quote a definite response to the unchanged terms."
+  ],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "pc",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "split fifty-fifty and we can team up",
+     "half": true
+    }
+   }
+  ]
+ },
+ {
+  "case": "M18_eindeutig_nach_PC_angebot",
+  "why": "eindeutige Annahme mit Sprechermarke im selben Absatz",
+  "rejected": [],
+  "agreements": [
+   {
+    "phase": "accepted",
+    "proposer": "pc",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "split fifty-fifty and we can team up",
+     "half": true
+    }
+   }
+  ]
+ },
+ {
+  "case": "M18_pronomen_nach_PC_angebot",
+  "why": "eindeutige Annahme, Sprecher nur per Pronomen, Name im vorigen Absatz (Stil von M16/M18)",
+  "rejected": [
+   "party_decision: The decision needs words from the identified speaker."
+  ],
+  "agreements": [
+   {
+    "phase": "open",
+    "proposer": "pc",
+    "terms": {
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "text": "split fifty-fifty and we can team up",
+     "half": true
+    }
+   }
+  ]
+ }
+]

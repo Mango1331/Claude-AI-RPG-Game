@@ -1,0 +1,63 @@
+[
+ {
+  "case": "M24_original",
+  "why": "Original-Delta: s = Hüterin (falsches Subjekt), from = Plakette",
+  "entity_updates": [],
+  "rejected": [
+   "identity_subject: \"Alaric\" is Alaric's name, not the guard's: what someone learns of him is about pc"
+  ],
+  "keeper_knows": false,
+  "dole_knows": false,
+  "maren_knows": false,
+  "sources": {}
+ },
+ {
+  "case": "M24_subjekt_richtig_from_plakette",
+  "why": "richtiges Subjekt, from = Plakette (Extractor-Regel extract-5.27)",
+  "entity_updates": [],
+  "rejected": [
+   "knowledge_source: A direct report needs its speaker and listener here."
+  ],
+  "keeper_knows": false,
+  "dole_knows": false,
+  "maren_knows": false,
+  "sources": {}
+ },
+ {
+  "case": "M24_subjekt_richtig_ohne_from",
+  "why": "richtiges Subjekt, ohne from (documentRead über Prosa)",
+  "entity_updates": [],
+  "rejected": [],
+  "keeper_knows": true,
+  "dole_knows": false,
+  "maren_knows": false,
+  "sources": {
+   "npc.ledger_keeper": "witnessed"
+  }
+ },
+ {
+  "case": "M24_hueterin_und_dole",
+  "why": "Hüterin liest (ohne from), dann Dole hört \"Alaric.\" von ihr (told)",
+  "entity_updates": [],
+  "rejected": [],
+  "keeper_knows": true,
+  "dole_knows": true,
+  "maren_knows": false,
+  "sources": {
+   "npc.ledger_keeper": "witnessed",
+   "npc.dole": "told:npc.ledger_keeper"
+  }
+ },
+ {
+  "case": "M24_nur_dole_ohne_quelle",
+  "why": "Dole ohne from (kein eigener Leser): Kontrollfall",
+  "entity_updates": [],
+  "rejected": [],
+  "keeper_knows": false,
+  "dole_knows": true,
+  "maren_knows": false,
+  "sources": {
+   "npc.dole": "witnessed"
+  }
+ }
+]

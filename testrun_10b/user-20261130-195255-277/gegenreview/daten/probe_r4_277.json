@@ -1,0 +1,52 @@
+[
+ {
+  "stand": "nach M24: Lookouts in Sicht, noch kein Kampf (vor M25)",
+  "encounter": null,
+  "current": null,
+  "options": [
+   "Ziel bevorzugen · Goblin Lookout A",
+   "Ziel bevorzugen · Goblin Lookout B",
+   "Person schützen · Alaric",
+   "Ohne Ziel- oder Schutzpriorität",
+   "Vorne (normale Position)",
+   "Hinten beginnen",
+   "Wache (kein belegter Wachbonus, kann Erholung kosten)",
+   "Wache beenden"
+  ]
+ },
+ {
+  "stand": "nach M25/M26: Kampf läuft, Alarics Zug",
+  "encounter": "enc.t12",
+  "current": "pc",
+  "options": [
+   "Ziel bevorzugen · Goblin Lookout A",
+   "Ziel bevorzugen · Goblin Lookout B",
+   "Person schützen · Alaric",
+   "Ohne Ziel- oder Schutzpriorität"
+  ]
+ },
+ {
+  "stand": "nach M42: Chief in Sicht, noch kein Kampf (vor M43)",
+  "encounter": null,
+  "current": null,
+  "options": [
+   "Ziel bevorzugen · Palisade Chief",
+   "Person schützen · Alaric",
+   "Ohne Ziel- oder Schutzpriorität",
+   "Vorne (normale Position)",
+   "Hinten beginnen",
+   "Wache (kein belegter Wachbonus, kann Erholung kosten)",
+   "Wache beenden"
+  ]
+ },
+ {
+  "stand": "nach M43/M44: Kampf gegen den Chief, Alarics Zug",
+  "encounter": "enc.t20",
+  "current": "pc",
+  "options": [
+   "Ziel bevorzugen · Palisade Chief",
+   "Person schützen · Alaric",
+   "Ohne Ziel- oder Schutzpriorität"
+  ]
+ }
+]

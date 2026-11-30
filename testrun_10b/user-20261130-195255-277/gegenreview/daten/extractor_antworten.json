@@ -1,0 +1,1084 @@
+[
+ {
+  "M": 6,
+  "answer": {
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "travel",
+     "evidence": "Alaric followed the road into Ashbridge, through the gate and up to the Guild hall",
+     "minutes": 20
+    },
+    {
+     "seq": 2,
+     "type": "arrive",
+     "at": "loc.ashbridge.guild_hall",
+     "evidence": "a wider street ran uphill toward a hall of grey stone with a carved lintel and a sign: a shield crossed by a sword and a staff",
+     "with": []
+    }
+   ]
+  }
+ },
+ {
+  "M": 8,
+  "answer": {
+   "expected": {
+    "1": {
+     "standpoint": "walk up to the counter"
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "person.new",
+     "who": "npc.clerk",
+     "ref": "npc.clerk",
+     "name": null,
+     "role": "clerk",
+     "desc": [
+      "woman at the Guild counter, flat rehearsed speech, patient, a little bored"
+     ],
+     "armed": null,
+     "present": true,
+     "relevant": true,
+     "threat": false,
+     "at": "loc.ashbridge.guild_hall",
+     "band": "ENGAGED"
+    },
+    {
+     "seq": 2,
+     "type": "aware",
+     "who": "npc.clerk",
+     "level": "aware",
+     "evidence": "she slid a form across the counter and answered him directly"
+    },
+    {
+     "seq": 3,
+     "type": "learn",
+     "from": "pc",
+     "who": "npc.clerk",
+     "s": "npc.clerk",
+     "p": "name",
+     "o": "Alaric Red",
+     "how": "told"
+    },
+    {
+     "seq": 4,
+     "type": "fact",
+     "s": "npc.clerk",
+     "p": "registration_fee",
+     "o": "two silver, once"
+    },
+    {
+     "seq": 5,
+     "type": "fact",
+     "s": "npc.clerk",
+     "p": "registration_covers",
+     "o": "listing, rank certification and a contract slip; everyone starts Guild rank Novice"
+    },
+    {
+     "seq": 6,
+     "type": "fact",
+     "s": "npc.clerk",
+     "p": "power_rank",
+     "o": "a separate measured strength, read off at the measuring stone, not granted by the Guild"
+    }
+   ]
+  }
+ },
+ {
+  "M": 10,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "learn",
+     "from": "the registration form",
+     "who": "the clerk",
+     "s": "name",
+     "o": "Alaric Red",
+     "how": "witnessed"
+    }
+   ]
+  }
+ },
+ {
+  "M": 12,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "person.new",
+     "ref": "npc.maren",
+     "name": "Maren",
+     "role": "clerk",
+     "desc": [
+      "desk clerk of the Ashbridge Guild hall, mornings",
+      "works with quill and papers at the counter"
+     ],
+     "armed": null,
+     "present": true,
+     "relevant": true,
+     "threat": false,
+     "at": null,
+     "band": "ENGAGED"
+    },
+    {
+     "seq": 2,
+     "type": "learn",
+     "who": "npc.maren",
+     "from": "npc.maren",
+     "s": "pc",
+     "p": "name",
+     "o": "Red",
+     "how": "told"
+    },
+    {
+     "seq": 3,
+     "type": "fact",
+     "s": "npc.maren",
+     "p": "occupation",
+     "o": "desk clerk, mornings"
+    },
+    {
+     "seq": 4,
+     "type": "fact",
+     "s": "npc.maren",
+     "p": "voice",
+     "o": "dry, matter-of-fact, mild warmth beneath"
+    },
+    {
+     "seq": 5,
+     "type": "time",
+     "during": "scene",
+     "evidence": "brief exchange of names at the counter",
+     "minutes": 2
+    }
+   ]
+  }
+ },
+ {
+  "M": 14,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "scene",
+     "evidence": "Alaric reads the fresh top-row postings on the Novice board",
+     "minutes": 3
+    }
+   ]
+  }
+ },
+ {
+  "M": 16,
+  "answer": {
+   "expected": {
+    "1": {
+     "handled_by": "npc.maren"
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "person.new",
+     "ref": "npc.dole",
+     "name": "Dole",
+     "role": "woodcutter",
+     "desc": [
+      "wiry young man, about Alaric's age",
+      "smell of pitch and sawdust",
+      "woodcutter's axe slung at his belt"
+     ],
+     "armed": "woodcutter's axe at his belt",
+     "present": true,
+     "relevant": true,
+     "threat": false,
+     "at": null,
+     "band": "SHORT",
+     "distinct_from": null
+    },
+    {
+     "seq": 2,
+     "type": "quest.detail",
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "note": "Maren: half a day east off the old quarry track; the seal turns ready on its own once the level is clear; bring the slip back for payout. Goblins there fight in groups; the first floor is the shallow end but not empty.",
+     "schedule": null
+    },
+    {
+     "seq": 3,
+     "type": "party",
+     "act": "offer",
+     "who": "npc.dole",
+     "object": null,
+     "qty": null,
+     "loot": null,
+     "goods": null,
+     "claim": null,
+     "due": null,
+     "priority": null,
+     "target": null,
+     "agreement": null,
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "combat": true,
+     "share": null,
+     "amount": null,
+     "money": null,
+     "quote": "Sixty-forty, my share's the sixty, and I'll have you at the door by midday."
+    }
+   ]
+  }
+ },
+ {
+  "M": 18,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "party",
+     "act": "accept",
+     "who": "npc.dole",
+     "share": "half",
+     "amount": null,
+     "agreement": null,
+     "quote": "Fifty-fifty. For a mage, all right. You light things up, I swing the axe."
+    },
+    {
+     "seq": 2,
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "east gate",
+       "kind": "site",
+       "parent": "loc.ashbridge"
+      }
+     },
+     "by": "npc.maren",
+     "how": "told",
+     "where": "east and two streets down",
+     "false": null
+    },
+    {
+     "seq": 3,
+     "type": "thread",
+     "id": null,
+     "text": "Dole needs ten minutes at home to tell his mother where he's gone, then will meet Alaric at the east gate in about half an hour ÔÇö or Alaric can come along now.",
+     "kind": "promise",
+     "status": "open",
+     "recall_at": null,
+     "player_words": null,
+     "who": [
+      "npc.dole",
+      "pc"
+     ],
+     "reporter": "npc.dole"
+    },
+    {
+     "seq": 4,
+     "type": "time",
+     "during": "scene",
+     "evidence": "handshake and short exchange at the Guild counter",
+     "minutes": 5
+    }
+   ]
+  }
+ },
+ {
+  "M": 22,
+  "answer": {
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "leave",
+     "who": "npc.dole"
+    },
+    {
+     "seq": 2,
+     "type": "place.reported",
+     "place": {
+      "new": {
+       "name": "Bread Row",
+       "kind": "district",
+       "parent": "loc.ashbridge"
+      }
+     },
+     "by": "npc.dole",
+     "how": "told",
+     "where": "one street past the well",
+     "false": null
+    },
+    {
+     "seq": 3,
+     "type": "arrive",
+     "at": "loc.ashbridge.east_gate",
+     "evidence": "Alaric reached the east gate to find Dole leaning on the stone"
+    },
+    {
+     "seq": 4,
+     "type": "enter",
+     "who": "npc.dole",
+     "evidence": "Dole leaning on the stone at the east gate, a heel of dark bread in one hand"
+    },
+    {
+     "seq": 5,
+     "type": "object.new",
+     "name": "heel of dark bread",
+     "kind": "resource",
+     "qty": 1,
+     "unit": "loaf heel",
+     "holder": "npc.dole",
+     "effect": null,
+     "for_quest": null,
+     "in": null,
+     "equipment": null,
+     "teaches": null
+    },
+    {
+     "seq": 6,
+     "type": "time",
+     "during": "scene",
+     "evidence": "meeting Dole at the east gate and taking the bread",
+     "minutes": 5
+    },
+    {
+     "seq": 7,
+     "type": "time",
+     "during": "travel",
+     "evidence": "the quarry track ran east out of Ashbridge ... Midday came and went ... the track climbed a last shallow rise",
+     "minutes": 180,
+     "scene": "loc.mossback_warrens"
+    },
+    {
+     "seq": 8,
+     "type": "arrive",
+     "at": "loc.mossback_warrens",
+     "with": [
+      "npc.dole"
+     ],
+     "evidence": "there it was: a moss-grown hill ... its eastern face broken by a dark opening ... a rough palisade across the mouth"
+    },
+    {
+     "seq": 9,
+     "type": "fact",
+     "s": "npc.dole",
+     "p": "armed",
+     "o": "woodcutter's axe"
+    },
+    {
+     "seq": 10,
+     "type": "quest.detail",
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "note": "Dole: goblins came down from the warrens the summer the quarry's stone ran out; the track stopped being safe after dusk.",
+     "schedule": null
+    },
+    {
+     "seq": 11,
+     "type": "thread",
+     "id": "thread.t9.1",
+     "text": "Dole kept his word: he told his mother and caught Alaric up at the east gate with bread.",
+     "kind": "promise",
+     "status": "resolved",
+     "resolution": "He met Alaric at the east gate, bringing bread from his mother.",
+     "who": [
+      "npc.dole",
+      "pc"
+     ],
+     "reporter": null,
+     "recall_at": null,
+     "player_words": null
+    }
+   ]
+  }
+ },
+ {
+  "M": 24,
+  "answer": {
+   "scene": "loc.mossback_warrens.l1_s1",
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "person.new",
+     "ref": "npc.ledger_keeper",
+     "name": null,
+     "role": "guard",
+     "desc": [
+      "woman in a Guild cloak at a plank table between palisade posts",
+      "heavy ledger book open before her, brazier at her feet"
+     ],
+     "armed": null,
+     "present": true,
+     "relevant": true,
+     "threat": false,
+     "at": "loc.mossback_warrens",
+     "band": "SHORT"
+    },
+    {
+     "seq": 2,
+     "type": "learn",
+     "from": "obj.guild_plate",
+     "who": "npc.ledger_keeper",
+     "s": "npc.ledger_keeper",
+     "p": "name",
+     "o": "Alaric",
+     "how": "witnessed"
+    },
+    {
+     "seq": 3,
+     "type": "learn",
+     "from": "npc.dole",
+     "who": "npc.ledger_keeper",
+     "s": "npc.ledger_keeper",
+     "p": "name",
+     "o": "Dole",
+     "how": "told"
+    },
+    {
+     "seq": 4,
+     "type": "fact",
+     "s": "npc.ledger_keeper",
+     "p": "limit",
+     "o": "eight may enter the warrens at once; those chased out still count until clear"
+    },
+    {
+     "seq": 5,
+     "type": "time",
+     "during": "scene",
+     "evidence": "plate checked, names entered, gate passed",
+     "minutes": 10
+    },
+    {
+     "seq": 6,
+     "type": "arrive",
+     "at": "loc.mossback_warrens.l1_s1",
+     "with": [
+      "npc.dole"
+     ]
+    },
+    {
+     "seq": 7,
+     "type": "fact",
+     "s": "npc.dole",
+     "p": "voice",
+     "o": "whispers low, keeps to the wall, wary of light giving them away"
+    },
+    {
+     "seq": 8,
+     "type": "creature.new",
+     "ref": "mossback_warrens_c1_l1_e1",
+     "species": "goblin lookout",
+     "anchor": "goblin",
+     "desc": [
+      "two goblins scraping and giggling around the tunnel bend",
+      "one hushing the other's giggle"
+     ],
+     "count": 2,
+     "present": true,
+     "band": "SHORT",
+     "stronger": null,
+     "threat": null,
+     "population": "independent",
+     "life_stage": "adult",
+     "armed": null
+    }
+   ]
+  }
+ },
+ {
+  "M": 26,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "fact",
+     "s": "mon.mossback_warrens_c1_l1_e1_1",
+     "p": "armed",
+     "o": "knife"
+    },
+    {
+     "seq": 2,
+     "type": "fact",
+     "s": "mon.mossback_warrens_c1_l1_e1_2",
+     "p": "armed",
+     "o": "spear"
+    },
+    {
+     "seq": 3,
+     "type": "position",
+     "who": "mon.mossback_warrens_c1_l1_e1_1",
+     "band": "ENGAGED",
+     "cover": "none",
+     "evidence": "the knife-goblin was short-range with Alaric, close enough to smell the wet-moss stink of it, blade already starting its swing"
+    },
+    {
+     "seq": 4,
+     "type": "position",
+     "who": "mon.mossback_warrens_c1_l1_e1_2",
+     "band": "SHORT",
+     "cover": "none",
+     "evidence": "the spear-goblin and Dole were locked together further back down the tunnel"
+    }
+   ]
+  }
+ },
+ {
+  "M": 28,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "position",
+     "who": "mon.mossback_warrens_c1_l1_e1_2",
+     "band": "ENGAGED",
+     "cover": "none",
+     "evidence": "the knife-goblin was on Alaric... close enough to feel breath"
+    },
+    {
+     "seq": 2,
+     "type": "position",
+     "who": "npc.dole",
+     "band": "SHORT",
+     "cover": "none",
+     "evidence": "came up the tunnel at a half-run... stood a body's length behind the knife-goblin's back"
+    }
+   ]
+  }
+ },
+ {
+  "M": 30,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "quest.detail",
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "note": "The two dead goblins were lookouts posted at the tunnel bend; no one coming to relieve them knows they are dead yet, but relief will come. Dole offers the choice of going at the next stretch quiet and slow, or before they are wise.",
+     "schedule": null
+    },
+    {
+     "seq": 2,
+     "type": "fact",
+     "s": "npc.dole",
+     "p": "voice/manner",
+     "o": "spits, speaks in clipped whispers, wipes his axe on the dead"
+    }
+   ]
+  }
+ },
+ {
+  "M": 34,
+  "answer": {
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "travel",
+     "evidence": "quiet approach along the left wall through the winding tunnel",
+     "minutes": 12
+    },
+    {
+     "seq": 2,
+     "type": "arrive",
+     "at": "loc.mossback_warrens.l1_s2",
+     "with": [
+      "npc.dole"
+     ],
+     "evidence": "the tunnel opened into a chamber where the ceiling lifted and roots hung through gaps in the stone"
+    },
+    {
+     "seq": 3,
+     "type": "creature.new",
+     "ref": "mossback_warrens_c1_l1_e2",
+     "species": "goblin spearman",
+     "anchor": "goblin",
+     "desc": [
+      "broad-shouldered goblin poking at a small fire pit where skins crackle",
+      "goblin scratching its ear with its spear haft, watching the smoke"
+     ],
+     "count": 2,
+     "present": true,
+     "band": "MEDIUM",
+     "population": "independent",
+     "armed": "long spear",
+     "threat": null
+    },
+    {
+     "seq": 4,
+     "type": "aware",
+     "who": "mossback_warrens_c1_l1_e2",
+     "level": "unaware",
+     "scope": "all",
+     "evidence": "Neither had looked toward the tunnel mouth yet; the fire's got their eyes full"
+    },
+    {
+     "seq": 5,
+     "type": "position",
+     "who": "mossback_warrens_c1_l1_e2",
+     "band": "MEDIUM",
+     "cover": "none",
+     "scope": "all",
+     "evidence": "two goblins stood at ease by a small fire pit in the chamber ahead"
+    }
+   ]
+  }
+ },
+ {
+  "M": 36,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "event",
+     "evidence": "the ambush wave, Dole's charge and the looting of the dead",
+     "minutes": 5
+    },
+    {
+     "seq": 2,
+     "type": "fact",
+     "s": "npc.dole",
+     "p": "loot",
+     "o": "snapped both goblin spears and took two coppers off the dead goblins' belts"
+    },
+    {
+     "seq": 3,
+     "type": "fact",
+     "s": "npc.dole",
+     "p": "assessment",
+     "o": "figures two more chunks of this level remain, with the goblin chief deeper down"
+    },
+    {
+     "seq": 4,
+     "type": "memory",
+     "text": "Dole saw Alaric's widening ring of arcane force fell two goblins at once from the tunnel mouth, and cut down the staggered survivor himself",
+     "who": [
+      "npc.dole"
+     ],
+     "imp": 7
+    }
+   ]
+  }
+ },
+ {
+  "M": 40,
+  "answer": {
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "travel",
+     "evidence": "quiet walk down the sloping tunnel behind the fire pit to the wider chamber",
+     "minutes": 8
+    },
+    {
+     "seq": 2,
+     "type": "arrive",
+     "at": "loc.mossback_warrens.l1_s3",
+     "with": [
+      "npc.dole"
+     ],
+     "evidence": "the tunnel opened into a wider stretch where the ceiling sagged and old root-work hung in curtains"
+    },
+    {
+     "seq": 3,
+     "type": "fact",
+     "s": "loc.mossback_warrens.l1_s3",
+     "p": "goblin_sign",
+     "o": "dozens of three-toed goblin prints in the mud, old and new, recent tracks going down toward the chief"
+    },
+    {
+     "seq": 4,
+     "type": "fact",
+     "s": "loc.mossback_warrens.l1_s3",
+     "p": "goblin_use",
+     "o": "a goblin gathering room: rack of broken spears, hide shields, a heap of gnawed bones; no goblins in it now"
+    },
+    {
+     "seq": 5,
+     "type": "object.new",
+     "name": "small round shield, wooden face bound in dented iron",
+     "kind": "item",
+     "qty": 1,
+     "holder": "here",
+     "in": "heap of gnawed bones",
+     "equipment": true
+    },
+    {
+     "seq": 6,
+     "type": "object.new",
+     "name": "wax-sealed clay jar",
+     "kind": "item",
+     "qty": 1,
+     "holder": "here"
+    },
+    {
+     "seq": 7,
+     "type": "passage",
+     "from": "loc.mossback_warrens.l1_s3",
+     "to": {
+      "new": {
+       "name": "wider mouth ahead",
+       "kind": "interior",
+       "parent": "loc.mossback_warrens"
+      }
+     },
+     "name": "wider mouth ahead"
+    },
+    {
+     "seq": 8,
+     "type": "passage",
+     "from": "loc.mossback_warrens.l1_s3",
+     "to": {
+      "new": {
+       "name": "narrow crack to the right",
+       "kind": "interior",
+       "parent": "loc.mossback_warrens"
+      }
+     },
+     "name": "narrow crack to the right",
+     "feature": "drip-sound crack"
+    }
+   ]
+  }
+ },
+ {
+  "M": 42,
+  "answer": {
+   "scene": "loc.mossback_warrens.l1_s4",
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "travel",
+     "evidence": "quiet advance down the sloping mossy passage to the great chamber",
+     "minutes": 10
+    },
+    {
+     "seq": 2,
+     "type": "arrive",
+     "at": "loc.mossback_warrens.l1_s4",
+     "with": [
+      "npc.dole"
+     ],
+     "evidence": "The tunnel opened into the biggest chamber yet, and they stopped at the shadow of its mouth."
+    },
+    {
+     "seq": 3,
+     "type": "creature.new",
+     "ref": "mossback_warrens_c1_l1_e3",
+     "species": "goblin chief",
+     "anchor": "goblin",
+     "across": "a head taller than any goblin they had killed, broad as a man, grey-green hide gone near black across the shoulders",
+     "desc": [
+      "scaled goblin chief striking a boar-spear butt against the palisade logs"
+     ],
+     "count": 1,
+     "present": true,
+     "band": "MEDIUM",
+     "stronger": true,
+     "threat": null,
+     "population": "independent",
+     "life_stage": "adult",
+     "armed": "boar-spear with an iron head"
+    },
+    {
+     "seq": 4,
+     "type": "aware",
+     "who": "mossback_warrens_c1_l1_e3",
+     "level": "unaware",
+     "evidence": "it watched the far fire, its back three-parts to them, and the torch-smoke drifted between it and the tunnel mouth"
+    },
+    {
+     "seq": 5,
+     "type": "position",
+     "who": "mossback_warrens_c1_l1_e3",
+     "band": "MEDIUM",
+     "cover": "none",
+     "evidence": "behind the waist-high palisade at the middle of the chamber, back three-parts turned"
+    },
+    {
+     "seq": 6,
+     "type": "fact",
+     "s": "loc.mossback_warrens.l1_s4",
+     "p": "feature",
+     "o": "crude waist-high palisade of sharpened logs across the chamber floor, torches in iron brackets, fire pit at the far end"
+    }
+   ]
+  }
+ },
+ {
+  "M": 44,
+  "answer": {
+   "expected": {},
+   "deltas": []
+  }
+ },
+ {
+  "M": 46,
+  "answer": {
+   "expected": {},
+   "deltas": []
+  }
+ },
+ {
+  "M": 48,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "quest.ready",
+     "quest": "quest.clear_mossback_warrens_level_1",
+     "note": "Dole: \"That's the level done, near as I know it\"; the shaman's war-drum below stopped clean, and Dole called the level theirs",
+     "alternative": null,
+     "depends_on": null
+    },
+    {
+     "seq": 2,
+     "type": "memory",
+     "text": "The Palisade Chief went down to Alaric's bolt through fire-split scale; Dole split the spoils fair ÔÇö a copper and a healing draught each ÔÇö and the war-drum below fell silent.",
+     "who": [
+      "npc.dole",
+      "pc"
+     ],
+     "imp": 8
+    }
+   ]
+  }
+ },
+ {
+  "M": 50,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "object.move",
+     "object": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.2",
+     "qty": 1,
+     "to": "npc.dole"
+    },
+    {
+     "seq": 2,
+     "type": "person.named",
+     "who": "npc.dole",
+     "name": "Dole Merrow"
+    }
+   ]
+  }
+ },
+ {
+  "M": 52,
+  "answer": {
+   "scene": "loc.ashbridge.guild_hall",
+   "expected": {
+    "1": {
+     "arrived": true
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "travel",
+     "evidence": "They went back the way they'd come, through the goblin tunnels",
+     "minutes": 15
+    },
+    {
+     "seq": 2,
+     "type": "arrive",
+     "at": "loc.mossback_warrens",
+     "evidence": "Daylight at the warren mouth came down like a bucket of cold water",
+     "with": [
+      "npc.dole"
+     ]
+    },
+    {
+     "seq": 3,
+     "type": "time",
+     "during": "travel",
+     "evidence": "Ashbridge. Half an hour if we don't dawdle",
+     "minutes": 30
+    },
+    {
+     "seq": 4,
+     "type": "arrive",
+     "at": "loc.ashbridge.guild_hall",
+     "evidence": "the Guild hall on its corner with the charter-board by the door",
+     "with": [
+      "npc.dole"
+     ]
+    },
+    {
+     "seq": 5,
+     "type": "enter",
+     "who": "npc.maren",
+     "evidence": "Behind the counter, a woman with a quill behind one ear looked up from a stack of papers ÔÇö Maren, by the desk plaque"
+    },
+    {
+     "seq": 6,
+     "type": "learn",
+     "from": "obj.guild_plate",
+     "who": "npc.maren",
+     "s": "Alaric",
+     "p": "name",
+     "o": "Alaric",
+     "how": "witnessed"
+    }
+   ]
+  }
+ },
+ {
+  "M": 54,
+  "answer": {
+   "expected": {
+    "1": {
+     "handled_by": "npc.maren"
+    }
+   },
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "scene",
+     "evidence": "Maren takes the slip, counts out the payout, makes two ledger entries",
+     "minutes": 5
+    },
+    {
+     "seq": 2,
+     "type": "leave",
+     "who": "npc.dole"
+    },
+    {
+     "seq": 3,
+     "type": "thread",
+     "reporter": "npc.dole",
+     "id": null,
+     "text": "Dole offers to guide Alaric through Mossback Warrens level two if Alaric finds him first; he knows the tunnels now, near enough.",
+     "kind": "request",
+     "status": "open",
+     "recall_at": "loc.ashbridge",
+     "player_words": null,
+     "who": [
+      "npc.dole",
+      "pc"
+     ]
+    },
+    {
+     "seq": 4,
+     "type": "thread",
+     "reporter": "npc.maren",
+     "id": null,
+     "text": "Maren asks how the shaman's drum went quiet under Alaric's feet; she heard it from the hall that morning and wants to know who stopped it.",
+     "kind": "mystery",
+     "status": "open",
+     "recall_at": "loc.ashbridge.guild_hall",
+     "player_words": null,
+     "who": [
+      "npc.maren"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "M": 60,
+  "answer": {
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "fact",
+     "s": "npc.maren",
+     "p": "manner",
+     "o": "unhurried, patient questioning; eleven years at the counter"
+    }
+   ]
+  }
+ },
+ {
+  "M": 62,
+  "answer": {
+   "scene": "loc.ashbridge.guild_hall",
+   "expected": {},
+   "deltas": [
+    {
+     "seq": 1,
+     "type": "time",
+     "during": "scene",
+     "evidence": "Maren's questions and talk at the counter",
+     "minutes": 5
+    },
+    {
+     "seq": 2,
+     "type": "fact",
+     "s": "npc.maren",
+     "p": "manner",
+     "o": "measured, probing questions; weighs a man before she trusts him"
+    },
+    {
+     "seq": 3,
+     "type": "fact",
+     "s": "loc.mossback_warrens",
+     "p": "level_two_status",
+     "o": "level two keeps its shaman and drum; Maren keeps listing it Rank E on the board"
+    },
+    {
+     "seq": 4,
+     "type": "quest.detail",
+     "quest": "quest.thin_the_reedbed_serpents",
+     "note": "Maren advises the reedbed serpents are best taken before dusk; the Tannery Run beast hunts at any hour; the Barrow Field wolves can wait till morning.",
+     "schedule": "reedbed serpents best before dusk"
+    },
+    {
+     "seq": 5,
+     "type": "memory",
+     "text": "Maren noted that whatever quieted the war-drum never came up after them ÔÇö eleven years, and the drum plays until something answers it.",
+     "who": [
+      "npc.maren"
+     ],
+     "imp": 7
+    }
+   ]
+  }
+ }
+]

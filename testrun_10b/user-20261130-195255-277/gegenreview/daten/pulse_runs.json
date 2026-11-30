@@ -1,0 +1,500 @@
+[
+ {
+  "run": "user-20261122-161817-205",
+  "messages": 65,
+  "rolls": 13,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.alderwatch.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 17.39,
+    "open": true,
+    "kind": "trace",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "objects": 1,
+     "places": 1
+    }
+   },
+   {
+    "M": 39,
+    "T": 18,
+    "at": "loc.old_crown_catacombs.l1_s2",
+    "exposure": "pause",
+    "p": 19.5,
+    "roll": 4.98,
+    "open": true,
+    "kind": "strange",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1
+    }
+   },
+   {
+    "M": 57,
+    "T": 26,
+    "at": "loc.alderwatch.guild_hall",
+    "exposure": "scene",
+    "p": 10.4,
+    "roll": 1.43,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1,
+     "places": 1
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261123-042623-207",
+  "messages": 27,
+  "rolls": 7,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 40.81,
+    "open": true,
+    "kind": "obstacle",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1,
+     "creatures": 1,
+     "features": 1,
+     "places": 2
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261123-075443-207",
+  "messages": 31,
+  "rolls": 4,
+  "open": [],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261124-014928-208",
+  "messages": 27,
+  "rolls": 6,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.alderwatch.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 20.52,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "persons": 1,
+     "creatures": 1,
+     "places": 1
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261125-212154-213",
+  "messages": 23,
+  "rolls": 4,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 42.07,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "persons": 3
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261126-010332-215",
+  "messages": 27,
+  "rolls": 6,
+  "open": [
+   {
+    "M": 13,
+    "T": 7,
+    "at": "loc.alderwatch.guild_hall",
+    "exposure": "scene",
+    "p": 7.8,
+    "roll": 6.92,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "persons": 2
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261126-085419-218",
+  "messages": 127,
+  "rolls": 23,
+  "open": [
+   {
+    "M": 61,
+    "T": 25,
+    "at": "loc.mossback_warrens.l1_s4",
+    "exposure": "scene",
+    "p": 26.25,
+    "roll": 6.26,
+    "open": true,
+    "kind": "trace",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "features": 1
+    }
+   },
+   {
+    "M": 63,
+    "T": 26,
+    "at": "loc.mossback_warrens.l1_s4",
+    "exposure": "scene",
+    "p": 15,
+    "roll": 2.03,
+    "open": true,
+    "kind": "strange",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1
+    }
+   },
+   {
+    "M": 83,
+    "T": 35,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 60,
+    "roll": 49.23,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "persons": 2,
+     "places": 2
+    }
+   },
+   {
+    "M": 87,
+    "T": 37,
+    "at": "loc.the_east_road_by_the_fish_cart",
+    "exposure": "travel",
+    "p": 40.25,
+    "roll": 37.45,
+    "open": true,
+    "kind": "trace",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "places": 1
+    }
+   },
+   {
+    "M": 89,
+    "T": 38,
+    "at": "loc.the_widened_causeway_by_the_side_path",
+    "exposure": "scene",
+    "p": 20,
+    "roll": 1.44,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "creatures": 4
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261126-233937-220",
+  "messages": 39,
+  "rolls": 10,
+  "open": [
+   {
+    "M": 17,
+    "T": 9,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 56,
+    "roll": 17.65,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 3,
+     "persons": 1
+    }
+   },
+   {
+    "M": 21,
+    "T": 11,
+    "at": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+    "exposure": "scene",
+    "p": 23,
+    "roll": 20.78,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 2,
+     "creatures": 1
+    }
+   },
+   {
+    "M": 35,
+    "T": 15,
+    "at": "loc.east_fold_below_the_moss_grown_hill",
+    "exposure": "scene",
+    "p": 23,
+    "roll": 16.1,
+    "open": true,
+    "kind": "strange",
+    "narrated": "none",
+    "persisted": {}
+   }
+  ],
+  "first_party": {
+   "M": 24,
+   "T": 12,
+   "event": "delta.rejected",
+   "act": "offer",
+   "who": "npc.dammar",
+   "proposer": null,
+   "quote": "Unless you'd rather I stopped here a while. In case. A man on the track's worth something if you come out of that place "
+  },
+  "open_before_first_party": [
+   {
+    "M": 17,
+    "T": 9,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 56,
+    "roll": 17.65,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 3,
+     "persons": 1
+    }
+   },
+   {
+    "M": 21,
+    "T": 11,
+    "at": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+    "exposure": "scene",
+    "p": 23,
+    "roll": 20.78,
+    "open": true,
+    "kind": "danger",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 2,
+     "creatures": 1
+    }
+   }
+  ]
+ },
+ {
+  "run": "user-20261128-051828-263",
+  "messages": 23,
+  "rolls": 7,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.alderwatch.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 46.51,
+    "open": true,
+    "kind": "trace",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1,
+     "places": 1
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261129-004725-268",
+  "messages": 23,
+  "rolls": 7,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "travel",
+    "p": 50.75,
+    "roll": 12.38,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "places": 1
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261129-173129-270",
+  "messages": 53,
+  "rolls": 6,
+  "open": [
+   {
+    "M": 27,
+    "T": 13,
+    "at": "loc.old_crown_catacombs.l1_s1",
+    "exposure": "pause",
+    "p": 15,
+    "roll": 13.04,
+    "open": true,
+    "kind": "trace",
+    "narrated": "likely",
+    "persisted": {
+     "threads": 1
+    }
+   }
+  ],
+  "first_party": null,
+  "open_before_first_party": []
+ },
+ {
+  "run": "user-20261130-143042-276",
+  "messages": 49,
+  "rolls": 7,
+  "open": [
+   {
+    "M": 13,
+    "T": 7,
+    "at": "loc.glassmere.guild_hall",
+    "exposure": "scene",
+    "p": 5,
+    "roll": 1.89,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1
+    }
+   }
+  ],
+  "first_party": {
+   "M": 14,
+   "T": 7,
+   "event": "party.agreement",
+   "act": "open",
+   "who": "npc.doran",
+   "proposer": "npc.doran",
+   "quote": "We split the fifty and whatever carries out four ways, evenly. You'd be the fifth."
+  },
+  "open_before_first_party": [
+   {
+    "M": 13,
+    "T": 7,
+    "at": "loc.glassmere.guild_hall",
+    "exposure": "scene",
+    "p": 5,
+    "roll": 1.89,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1
+    }
+   }
+  ]
+ },
+ {
+  "run": "user-20261130-195255-277",
+  "messages": 63,
+  "rolls": 11,
+  "open": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "scene",
+    "p": 6,
+    "roll": 5.32,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1
+    }
+   }
+  ],
+  "first_party": {
+   "M": 16,
+   "T": 8,
+   "event": "delta.rejected",
+   "act": "offer",
+   "who": "npc.dole",
+   "proposer": null,
+   "quote": "Sixty-forty, my share's the sixty, and I'll have you at the door by midday."
+  },
+  "open_before_first_party": [
+   {
+    "M": 15,
+    "T": 8,
+    "at": "loc.ashbridge.guild_hall",
+    "exposure": "scene",
+    "p": 6,
+    "roll": 5.32,
+    "open": true,
+    "kind": "meeting",
+    "narrated": "likely",
+    "persisted": {
+     "persons": 1
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,1070 @@
+
+=== M0 NARR Avereth Engine Test v4 2026-11-30T18:53:27.393Z T=None route=None
+  TEXT *Cool wind moves through the rough grass around Alaric Red's boots.*
+
+*The last thing that belongs to Earth is still there in memory—an old life, a world without visible mana, Classes, or this impossible second beginning. The present is different: the smell of soil and distant woodsmoke, an unfamiliar sky, and stone walls beyond the public road.*
+
+*Alaric Red is already standing on an uncultivated roadside verge outside the nearby city. Cultivated fields and fenced holdings begin farther away. No one is close enough to have witnessed the instant of arrival.*
+
+*The body is Human, healthy, and eighteen years old. Simple traveler's clothes are already being worn; a small pouch holding five silver rests at the belt. The memories are still from Earth.*
+
+*A translucent interface opens across Alaric Red's vision.*
+
+`SYSTEM INITIALIZATION COMPLETE`
+`Origin: Earth`
+`World: Avereth`
+`Race: Human`
+`Age: 18`
+`Level: 1 | Rank: F`
+
+`BASE STATS`
+`STR 5 | VIT 5 | AGI 5 | INT 5 | PER 5 | WIL 5`
+
+`Location: Public roadside verge outside Ashbridge, Duskreach`
+`Arrival Witnesses: NONE`
+`Starting Possessions: Simple Traveler's Clothes | Small Pouch | 5 Silver`
+`Local Common Language: Integrated`
+`Mandatory Quest: NONE`
+
+`CHARACTER CREATION — STEP 1/2`
+`Choose your Base Class:`
+
+`Warrior   — Favored Stats: STR / VIT`
+`Mage      — Favored Stats: INT / WIL`
+`Rogue   — Favored Stats: AGI / PER`
+
+`Your chosen Class immediately applies +1 to both Favored Stats at Level 1.`
+`After choosing a Class, select exactly 2 Skills from that Class's Base Skill Pool.`
+
+`Reply with your Class choice.`
+
+*The System waits. Story time does not move during Character Creation.*
+
+  EV campaign.started {"seed": 1426990816, "minute": 540, "entities": [{"id": "pc", "kind": "pc", "name": "Alaric", "full_name": "Alaric Red", "race": "Human", "age": 18, "origin": "Earth", "descriptors": ["alaric", "stranger", "traveler"], "status": "alive", "location": "loc.ashbridge", "sheet": {"level": 1, "class": null, "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 5, "PER": 5, "WIL": 5}, "skills": {}, "equipment": {"clothing": "simple_travelers_clothes"}, "inventory": {"small_pouch": 1}, "coin_cp": 50, "xp": 0,…
+
+=== M1 USER Alaric Red 2026-11-30T18:53:33.990Z T=1 route=v3
+  IR {"v": "ir-1", "route": "v3", "reason": "creation", "links": [], "acts": [{"act": "creation.class", "source": "parser", "class": "mage"}]}
+  TEXT Mage
+  EV creation.class_selected {"class": "mage", "favored": ["INT", "WIL"], "basic_attack": "mage.basic_attack"}
+  PERF {"engine_ms": 2, "folds": 1, "fold_ms": 0}
+
+=== M2 SYS Avereth System 30.11.2026, 19:53:34 T=None route=None
+  PANEL ```
+[SYSTEM // CHARACTER CREATION — STEP 2/2]
+CLASS SELECTED: MAGE — favored INT +1, WIL +1 · Basic Attack granted (P1)
+STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Max HP 80 | Max MP 72 | Max STA 100 | Initiative 7
+Choose exactly 2 Skills from the Mage Base Pool (for example "Arcane Bolt + Arcane Ward"):
+- Arcane Bolt [Offensive] | Cost 10 MP | Range MEDIUM | Raw = 10 + INT × 1.875 + MATK
+- Arcane Ward [Defensive] | Cost 10 MP | Effect: create a Barrier with Barrier HP equal to: 6 + (WIL × 1.50). The Barrier absorbs physical or magical damage and lasts until destroyed or until the start of the Mage's next turn.
+- Flame Lance [Offensive] | Cost 16 MP | Range LONG | Raw = 16 + INT × 2.375 + MATK
+- Arcane Wave [Offensive] | Cost 14 MP | Range MEDIUM AREA chosen band | opponents only, plus explicitly attacked NPC targets; bystanders spared | Raw = 8 + INT × 1.25 + MATK | Effect: Choose a…
+
+=== M3 USER Alaric Red 2026-11-30T18:53:39.645Z T=2 route=v3
+  IR {"v": "ir-1", "route": "v3", "reason": "creation", "links": [], "acts": [{"act": "creation.skills", "source": "parser", "skills": ["mage.flame_lance", "mage.arcane_wave"]}]}
+  TEXT Flame Lance + Arcane Wave
+  EV creation.completed {"skills": ["mage.flame_lance", "mage.arcane_wave"], "equip": {"weapon": "starter_arcane_staff_r2", "armor": "starter_light_robes"}, "items": {}, "hp": 80, "mp": 72, "sta": 100}
+  PERF {"engine_ms": 1, "folds": 1, "fold_ms": 0}
+
+=== M4 SYS Avereth System 30.11.2026, 19:53:39 T=None route=None
+  PANEL ```
+[SYSTEM // CHARACTER CREATION COMPLETE]
+SKILLS SELECTED: Flame Lance (P1), Arcane Wave (P1)
+STARTER GEAR EQUIPPED: Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)
+Alaric | Human | Level 1 | XP 0/100 | Power Rank F | Class: Mage
+HP 80/80 | MP 72/72 | STA 100/100
+STR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 0
+ATK 0 | MATK 10 | DEF 3 (base 1) | MDEF 4 (base 1) | Initiative 7 (floor(1.5 × AGI))
+Active Effects: none | Domain: NOT YET UNLOCKED
+Equipment: Simple Traveler's Clothes, Starter Arcane Staff [F] (MATK 10), Starter Light Robes [F] (DEF 2, MDEF 3)
+Carried: Small Pouch | Coin 5 Silver
+The story begins with your next message: write what Alaric does.
+```
+
+=== M5 USER Alaric Red 2026-11-30T18:53:54.338Z T=3 route=v4
+  ACTION_INPUT {"v": 1, "id": "9848664a-93fd-4c8e-9464-9d25b0f1ab82", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "814c4a30", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "24bcb7e4-483a-475b-a4a0-8d50e4375fcf", "kind": "go", "move": "go", "to": "loc.ashbridge.guild_hall", "label": "Adventurers' Guild hall, Ashbridge"}, "text": "Reise: Adventurers' Guild hall, Ashbridge", "label": "Reise: Adventurers' Guild hall, Ashbridge…
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "24bcb7e4-483a-475b-a4a0-8d50e4375fcf", "kind": "go", "move": "go", "to": "loc.ashbridge.guild_hall", "label": "Adventurers' Guild hall, Ashbridge", "source": "hud"}]}
+  TEXT Reise: Adventurers' Guild hall, Ashbridge
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": "loc.ashbridge.guild_hall", "quote": "I go to Adventurers' Guild hall, Ashbridge"}], "dropped": []}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I go to Adventurers' Guild hall, Ashbridge"}
+  EV pulse.rolled {"v": 2, "turn": 3, "at": "loc.ashbridge.verge", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 0, "p": 3, "roll": 56.73, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 9, "folds": 1, "fold_ms": 0}
+
+=== M6 NARR Avereth Engine Test v4 2026-11-30T18:54:18.882Z T=None route=None
+  TEXT The road bent toward the city the way roads do, worn pale by cartwheels and packed hard enough that the morning frost had melted off it first. Alaric followed it in. The staff across his back was a stranger's weight still, knocking lightly against his shoulder at each stride, and the robes under his travel cloak smelled of new dye and wool.
+
+Ashbridge announced itself before he saw the walls: a smell of river mud and smoke from tanneries downstream, the clatter of a mill, geese being driven along the verge by a barefoot boy who gave him one glance and no greeting. Then the gate. Two guards in quilted jacks stood under the arch, waving through a line of farmers with hurdle-creels and a drover whose sheep complained the whole way. One guard watched Alaric pass — the staff drew the eye — and looked back to the traffic without comment.
+
+Inside, morning business was in full swing. A woman beat a rug from an upper window. Bread smoke drifted from an oven mouth. A dog scratched itself in a doorway. Carts filled the market square's near half, and between two timber-framed houses a wider street ran uphill toward a hall of grey stone with a carved lintel and a sign: a shield crossed by a sword and a staff, painted fresh over older paint.
+
+The Guild hall's door stood open on noise. Inside it was cooler, stone-flagged, lit by high windows. To the left a long counter where a woman with ink-stained fingers sorted papers; to the right, a broad board papered with notices, three men reading it and arguing in low voices about a number. A young pair in matched leather gear came out past Alaric, laughing about something, and the door swung shut behind them.
+
+The woman at the counter looked up from her papers as his boots found the flags.
+  EV time.advanced {"minutes": 20, "why": "travel", "travellers": ["pc"]}
+  EV scene.moved {"at": "loc.ashbridge.guild_hall", "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "reset_present": true, "track_history": true}
+  EV memory.recorded {"memory": {"id": "m.t3.m6.ep", "turn": 3, "minute": 560, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Reise: Adventurers' Guild hall, Ashbridge\"", "who": ["pc"], "about": [], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 2, "kind": "episode", "msg": 6}}
+  EV pulse.outcome {"v": 2, "turn": 3, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 11089, "repaired": false, "deltas": 2, "rejected": 0}
+
+=== M7 USER Alaric Red 2026-11-30T18:57:17.833Z T=4 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": [{"seq": 1, "to": {"scene": "the counter"}, "quote": "i walk up to the counter", "within": null, "act": "go", "source": "planner"}, {"seq": 2, "quote": "im here to register", "act": "guild.register", "source": "planner"}]}
+  TEXT *i walk up to the counter and say* Hello my Name is Alaric Red and im here to register
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 5174, "failed": false, "commands": [{"seq": 1, "type": "go", "to": {"scene": "the counter"}, "quote": "i walk up to the counter", "within": null}, {"seq": 2, "type": "guild.register", "quote": "im here to register"}], "dropped": []}
+  EV offer.created {"offer": {"id": "offer.registration", "seller": "guild", "at": "loc.ashbridge.guild_hall", "status": "open", "canon": true, "turn": 4, "lines": [{"id": "l1", "what": "Guild registration fee", "kind": "service", "service": "guild_registration", "qty": 1, "price_cp": 20}]}}
+  EV decision.opened {"decision": {"id": "dec.registration", "kind": "registration", "what": "Guild registration", "offer": "offer.registration", "at": "loc.ashbridge.guild_hall", "turn": 4, "price_cp": 20}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "i walk up to the counter"}
+  EV cmd.resolved {"seq": 2, "type": "guild.register", "status": "pending", "reason": "fee", "quote": "im here to register"}
+  PERF {"engine_ms": 13, "folds": 1, "fold_ms": 1}
+
+=== M8 NARR Avereth Engine Test v4 2026-11-30T18:57:41.680Z T=None route=None
+  TEXT "Ink first," the woman said, and slid a sheet across the counter before he'd finished the sentence — a plain form, dense with hand-lettered lines. "Name as you mean to be called. It goes in the ledger and it stays there."
+
+She set a quill down beside it, then folded her hands and gave him the rest in the flat rhythm of something said many times a week. "Registration is two silver, once. It covers your listing, your rank certification, and a contract slip. The Guild's ranks run Novice up to Legend — everyone starts Novice, whatever they were before. That's the Guild's rank. Your Power rank is a separate thing, how strong you actually measure. We read it off you at the measuring stone, but we don't grant it. F for most new faces, and no, it doesn't matter what Class you are."
+
+A man at the board behind him muttered something about a number again; one of the three laughed short and went back to the papers.
+
+The clerk tapped the form once with a finger. "You sign, you pay the two silver, and you're in. Take work off the board, bring back what the contract asks for, get paid. The Guild doesn't tell you what to do and it doesn't pull you out of trouble when you pick the wrong job. Questions before you decide?"
+
+Her eyes went to the staff on his back, then back to his face, patient, a little bored.
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "fact", "s": "npc.clerk", "p": "registration_fee", "o": "two silver, once"}, "rule": "guild_canon", "reason": "the Guild's fees and payouts are the engine's canon, not a fact of the story"}
+  EV delta.rejected {"item": {"scene": null, "seq": 5, "type": "fact", "s": "npc.clerk", "p": "registration_covers", "o": "listing, rank certification and a contract slip; everyone starts Guild rank Novice"}, "rule": "guild_canon", "reason": "the Guild's ranks are the engine's canon, not a fact of the story"}
+  EV delta.rejected {"item": {"scene": null, "seq": 6, "type": "fact", "s": "npc.clerk", "p": "power_rank", "o": "a separate measured strength, read off at the measuring stone, not granted by the Guild"}, "rule": "domain_fact", "reason": "\"power_rank\" is state with its own delta (arrive/enter/leave, intent, the Guild's rank), not a fact"}
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "person.new", "who": "npc.clerk", "ref": "npc.clerk", "name": null, "role": "clerk", "desc": ["woman at the Guild counter, flat rehearsed speech, patient, a little bored"], "armed": null, "present": true, "relevant": true, "threat": false, "at": "loc.ashbridge.guild_hall", "band": "ENGAGED", "distinct_from": null}, "rule": "schema", "reason": "$.deltas[0] (person.new): : unexpected property \"who\""}
+  EV delta.rejected {"item": {"scene": null, "seq": 2, "type": "aware", "who": "npc.clerk", "level": "aware", "evidence": "she slid a form across the counter and answered him directly", "scope": null}, "rule": "npc_continuity", "reason": "dependent claim about a rejected person reintroduction"}
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "learn", "from": "pc", "who": "npc.clerk", "s": "npc.clerk", "p": "name", "o": "Alaric Red", "how": "told"}, "rule": "npc_continuity", "reason": "dependent claim about a rejected person reintroduction"}
+  EV delta.rejected {"item": {"seq": 1, "type": "expected", "standpoint": "walk up to the counter"}, "rule": "standpoint_evidence", "reason": "its words are not in the reply"}
+  EV memory.recorded {"memory": {"id": "m.t4.m8.ep", "turn": 4, "minute": 560, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i walk up to the counter and say* Hello my Name is Alaric Red and im here to register\"", "who": ["pc"], "about": [], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 2, "kind": "episode", "msg": 8}}
+  EV pulse.outcome {"v": 2, "turn": 4, "rolled": false, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 37783, "repaired": false, "deltas": 5, "rejected": 7}
+
+=== M9 USER Alaric Red 2026-11-30T19:04:21.057Z T=5 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": [{"seq": 1, "offer": "offer.registration", "lines": ["l1"], "qty": null, "party_words": null, "agreed_cp": 20, "price_evidence": {"basis": "total", "quote": "the 2 silver", "currency_quote": "silver"}, "quote": "i pay the 2 silver and finish the registration", "act": "offer.accept", "source": "planner"}]}
+  TEXT *i pay the 2 silver and finish the registration*
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 6565, "failed": false, "commands": [{"seq": 1, "type": "offer.accept", "offer": "offer.registration", "lines": ["l1"], "qty": null, "party_words": null, "agreed_cp": 20, "price_evidence": {"basis": "total", "quote": "the 2 silver", "currency_quote": "silver"}, "quote": "i pay the 2 silver and finish the registration"}], "dropped": []}
+  EV transaction.completed {"offer": "offer.registration", "lines": ["l1"], "cp": 20, "seller": "guild"}
+  EV coin.changed {"id": "pc", "value": 30, "delta": -20, "why": "Guild registration fee"}
+  EV offer.closed {"id": "offer.registration", "status": "accepted"}
+  EV guild.registered {"registered_name": "Alaric", "rank": "Novice", "branch": "loc.ashbridge", "power_rank": "F"}
+  EV object.created {"object": {"id": "obj.guild_plate", "name": "Guild plate", "kind": "document", "stack": false, "qty": 1, "unit": null, "holder": {"entity": "pc"}, "marks": [{"text": "Novice stamp", "by": "guild", "turn": 5}], "for_quests": [], "source": {"turn": 5, "how": "guild"}}}
+  EV fact.asserted {"fact": {"id": "f.pc.guild_rank.d0460f90.t5", "s": "pc", "p": "guild_rank", "o": "Novice", "since": {"turn": 5, "minute": 560}, "until": null, "visibility": "public", "importance": 0.7, "hard": false, "source": {"kind": "engine"}}}
+  EV decision.closed {"id": "dec.registration", "status": "accepted"}
+  EV cmd.resolved {"seq": 1, "type": "offer.accept", "status": "resolved", "quote": "i pay the 2 silver and finish the registration"}
+  EV pulse.rolled {"v": 2, "turn": 5, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 1, "p": 4, "roll": 95.11, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 14, "folds": 1, "fold_ms": 0}
+
+=== M10 NARR Avereth Engine Test v4 2026-11-30T19:04:51.641Z T=None route=None
+  TEXT The two silver crossed the counter with a double click. The clerk counted them by eye, swept them into a drawer, and turned the form around to check his signature before the ink had fully dried.
+
+"Alaric Red. Right." She copied the name into a fat ledger, ruled a line under it, and jerked her thumb toward the end of the counter, where a fist-sized crystal sat in a tarnished bronze cradle. "Hand on the stone. Just hold it there."
+
+The crystal was cool under his palm. For a moment nothing happened; then a pale glow stirred inside it, climbing and settling, and the clerk read it off without ceremony.
+
+"Rank F. Standard." She made a note. From a drawer beneath the counter she took a small metal plate — dull silver-grey, stamped with the Guild's shield and a fresh-punched number — and slid it across to him with his contract slip. "Plate. Don't lose it; replacing one costs more than joining did. The slip shows your standing when you take a contract. Board's over there, work's posted at dawn, and you bring back whatever the job asks for. That's the whole trade."
+
+She was already reaching for the next paper in her stack, a signal as clear as any dismissal. Behind him, one of the men at the board pulled a notice free and the others groaned about it. The high windows laid pale bars of light across the flags, and the hall's noise carried on — boots, low argument, a door swinging somewhere.
+
+The board stood ten paces off, papered with notices.
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "learn", "from": "the registration form", "who": "the clerk", "s": "name", "o": "Alaric Red", "how": "witnessed"}, "rule": "schema", "reason": "$.deltas[0] (learn): : missing required \"p\""}
+  EV memory.recorded {"memory": {"id": "m.t5.m10.ep", "turn": 5, "minute": 560, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i pay the 2 silver and finish the registration*\"", "who": ["pc"], "about": [], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 2, "kind": "episode", "msg": 10}}
+  EV pulse.outcome {"v": 2, "turn": 5, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 8915, "repaired": false, "deltas": 0, "rejected": 1}
+
+=== M11 USER Alaric Red 2026-11-30T19:08:21.402Z T=6 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": []}
+  TEXT perfect thank you *i say smiling and then add* whats your name?
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 2386, "failed": false, "commands": [], "dropped": []}
+  EV pulse.rolled {"v": 2, "turn": 6, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 2, "p": 5, "roll": 81.58, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 10, "folds": 1, "fold_ms": 1}
+
+=== M12 NARR Avereth Engine Test v4 2026-11-30T19:08:41.258Z T=None route=None
+  TEXT The quill paused over her paper. She looked up at him with mild surprise, the way someone does when a transaction tries to become a conversation.
+
+"Maren," she said. "Desk clerk, mornings. If you've a contract to hand in, ask for me or the other desk, either's fine." A small shrug. "There's no other desk yet, but there will be by harvest."
+
+She went back to her papers, though a corner of her mouth had eased. "Board's still over there, Red. Dawn postings go fast."
+
+Behind him the hall's noise rolled on — the three men at the board had thinned to one, a broad-shouldered woman shouldered through the door with mud on her boots, and the high windows had crept their bars of light another hand's width across the flags. The board waited, ten paces off, thick with notices.
+  EV entity.created {"entity": {"id": "npc.maren", "kind": "npc", "name": "Maren", "source_ref": "npc.maren", "descriptors": ["clerk", "desk clerk of the ashbridge guild hall, ", "works with quill and papers at the count"], "traits": "desk clerk of the Ashbridge Guild hall, mornings, works with quill and papers at the counter", "status": "alive", "location": "loc.ashbridge", "created": {"turn": 6, "minute": 560}, "source": {"kind": "narration", "msg": 12}, "card": {}, "template": "commoner"}}
+  EV scene.entered {"id": "npc.maren", "band": "ENGAGED"}
+  EV scene.tactical {"id": "npc.maren", "relevant": true, "threat": false}
+  EV fact.asserted {"fact": {"id": "f.npc_maren.occupation.17f953b4.t6", "s": "npc.maren", "p": "occupation", "o": "clerk", "since": {"turn": 6, "minute": 560}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 12}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 2, "type": "learn", "who": "npc.maren", "from": "npc.maren", "s": "pc", "p": "name", "o": "Red", "how": "told"}, "rule": "knowledge_source", "reason": "A direct report needs its speaker and listener here."}
+  EV fact.ended {"id": "f.npc_maren.occupation.17f953b4.t6", "until": {"turn": 6, "minute": 560}, "reason": "superseded by npc.maren occupation desk clerk, mornings"}
+  EV fact.asserted {"fact": {"id": "f.t6.m12.d3_2.1", "s": "npc.maren", "p": "occupation", "o": "desk clerk, mornings", "since": {"turn": 6, "minute": 560}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 12, "because": null}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "fact", "s": "npc.maren", "p": "voice", "o": "dry, matter-of-fact, mild warmth beneath"}, "rule": "anchor_first_contact", "reason": "voice of npc.maren: a lasting trait only from a later encounter (nothing shared with Alaric before this presence began)"}
+  EV time.advanced {"minutes": 2, "why": "narration"}
+  EV knowledge.gained {"who": "npc.maren", "about": "f.pc.appearance", "stance": "knows", "source": "witnessed", "turn": 6, "minute": 562}
+  EV memory.recorded {"memory": {"id": "m.t6.seen.npc.maren", "turn": 6, "minute": 562, "text": "first saw {pc} at Adventurers' Guild hall, Ashbridge", "who": ["npc.maren", "pc"], "witnesses": ["npc.maren"], "seen": ["npc.maren"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 4, "kind": "meeting"}}
+  EV memory.recorded {"memory": {"id": "m.t6.m12.ep", "turn": 6, "minute": 562, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"perfect thank you *i say smiling and then add* whats your name?\"", "who": ["pc"], "about": ["npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 12}}
+  EV pulse.outcome {"v": 2, "turn": 6, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 1, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 25622, "repaired": false, "deltas": 5, "rejected": 2}
+
+=== M13 USER Alaric Red 2026-11-30T19:09:19.419Z T=7 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": [{"seq": 1, "rank": null, "quote": "i go look at the questboard", "act": "board.read", "source": "planner"}]}
+  TEXT *i go look at the questboard*
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 3330, "failed": false, "commands": [{"seq": 1, "type": "board.read", "rank": null, "quote": "i go look at the questboard"}], "dropped": []}
+  EV offer.created {"offer": {"id": "offer.manuals.locashbridgeguild_hall", "seller": "npc.maren", "at": "loc.ashbridge.guild_hall", "status": "open", "canon": true, "stock": "manuals", "turn": 7, "lines": [{"id": "strike", "what": "Primer of Strike", "kind": "goods", "qty": 1, "price_cp": 80, "profile": {"kind": "skill_source", "source": "manual", "title": "manual", "rank": "F", "fn": "strike", "tags": [], "aspects": [], "value_cp": 120}}, {"id": "bolt", "what": "Primer of Bolt", "kind": "goods", "qty": 1, "price…
+  EV place.created {"place": {"id": "realm.duskreach.reedbeds_at_the_eel_weirs_south_of_ashbridge", "name": "reedbeds at the eel-weirs south of Ashbridge", "kind": "site", "parent": "realm.duskreach", "realm": "realm.duskreach", "tags": [], "known": "reported", "reports": [], "by": "guild", "created": {"turn": 7, "minute": 562}, "population": {"anchor": "serpent", "species": "marsh serpent", "levels": [4, 7]}}}
+  EV quest.created {"quest": {"id": "quest.thin_the_reedbed_serpents", "title": "Thin the Reedbed Serpents", "kind": "guild_contract", "client": "Eel fishers of the Duskreach flats", "giver": null, "rank": "Novice", "level": 4, "qtype": "standard", "payout_cp": 110, "reward": "110 cp", "task": "Kill 4 marsh serpents at reedbeds at the eel-weirs south of Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.", "desired_end_state": "4 marsh serpents killed at reedbeds a…
+  EV place.created {"place": {"id": "realm.duskreach.tannery_run_west_bank_of_ashbridge", "name": "tannery run, west bank of Ashbridge", "kind": "site", "parent": "realm.duskreach", "realm": "realm.duskreach", "tags": [], "known": "reported", "reports": [], "by": "guild", "created": {"turn": 7, "minute": 562}, "population": {"anchor": "feline", "species": "great feline", "levels": [4, 7]}}}
+  EV quest.created {"quest": {"id": "quest.a_single_beast_at_the_tannery_run", "title": "A Single Beast at the Tannery Run", "kind": "guild_contract", "client": "Tanner Yorvo of Ashbridge", "giver": null, "rank": "Novice", "level": 5, "qtype": "dangerous", "payout_cp": 150, "reward": "150 cp", "task": "Kill 1 great feline at tannery run, west bank of Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.", "desired_end_state": "1 great feline killed at tannery run, we…
+  EV place.created {"place": {"id": "realm.duskreach.old_barrow_field_north_of_ashbridge", "name": "old barrow field north of Ashbridge", "kind": "site", "parent": "realm.duskreach", "realm": "realm.duskreach", "tags": [], "known": "reported", "reports": [], "by": "guild", "created": {"turn": 7, "minute": 562}, "population": {"anchor": "wolf", "species": "wolf", "levels": [4, 7]}}}
+  EV quest.created {"quest": {"id": "quest.drive_down_the_barrow_field_wolves", "title": "Drive Down the Barrow Field Wolves", "kind": "guild_contract", "client": "Freeholders of Barrow Field", "giver": null, "rank": "Novice", "level": 6, "qtype": "dangerous", "payout_cp": 180, "reward": "180 cp", "task": "Kill 5 wolves at old barrow field north of Ashbridge. Only engine-recorded kills of this population count. Return to the Guild to claim payment.", "desired_end_state": "5 wolves killed at old barrow field north …
+  EV quest.created {"quest": {"id": "quest.clear_mossback_warrens_level_1", "title": "Clear Mossback Warrens Level 1", "kind": "guild_contract", "client": "Adventurers' Guild of Ashbridge", "giver": null, "rank": "Novice", "level": 4, "qtype": "dangerous", "payout_cp": 160, "reward": "160 cp", "task": "Clear level 1 of Mossback Warrens. Risk: groups and stronger foes; a matching rank does not guarantee a safe solo expedition.", "desired_end_state": "Level 1 of Mossback Warrens is clear.", "objectives": [{"id": "o1…
+  EV board.refreshed {"key": "loc.ashbridge|Novice", "branch": "loc.ashbridge", "rank": "Novice", "day": 1, "listings": ["quest.thin_the_reedbed_serpents", "quest.a_single_beast_at_the_tannery_run", "quest.drive_down_the_barrow_field_wolves", "quest.clear_mossback_warrens_level_1"]}
+  EV board.shown {"branch": "loc.ashbridge", "rank": "Novice", "listings": ["quest.thin_the_reedbed_serpents", "quest.a_single_beast_at_the_tannery_run", "quest.drive_down_the_barrow_field_wolves", "quest.clear_mossback_warrens_level_1"]}
+  EV place.updated {"id": "loc.mossback_warrens", "set": {"known": "reported"}, "report": {"by": null, "how": "written", "where": "the Guild's notice: Clear Mossback Warrens Level 1", "turn": 7, "minute": 562}}
+  EV cmd.resolved {"seq": 1, "type": "board.read", "status": "resolved", "quote": "i go look at the questboard"}
+  PERF {"engine_ms": 14, "folds": 1, "fold_ms": 1}
+
+=== M14 NARR Avereth Engine Test v4 2026-11-30T19:20:56.950Z T=None route=None
+  TEXT The board was old oak gone grey with handling, notices layered three deep, the top row pinned fresh. A woman with sawdust on her sleeves was leaving as Alaric came up; she tugged one paper free without breaking stride and was out the door. The remaining top-row postings sat at eye height, each with a wax seal and a reward line inked large.
+
+**Thin the Reedbed Serpents** — 110 copper · Kill four marsh serpents at the eel-weirs south of Ashbridge, for the eel fishers of the Duskreach flats.
+
+**A Single Beast at the Tannery Run** — 150 copper · One great feline on the west bank, for Tanner Yorvo of Ashbridge.
+
+**Drive Down the Barrow Field Wolves** — 180 copper · Five wolves at the old barrow field north of town, for the freeholders of Barrow Field.
+
+**Clear Mossback Warrens, Level 1** — 160 copper · Clear the first level of the goblin warrens east of Ashbridge. Guild-posted. Risk of groups and stronger foes.
+
+Each notice carried a small stamped line at the bottom: *Rank: Novice. Claim at the desk.*
+
+The last one had been read hard — the paper worn soft at the corners, someone's thumbprint in charcoal on the margin. Below the fresh row, older postings had faded to brown ghosts, their rewards long claimed.
+
+At the counter behind him, Maren's quill scratched on.
+  EV time.advanced {"minutes": 3, "why": "narration"}
+  EV memory.recorded {"memory": {"id": "m.t7.m14.ep", "turn": 7, "minute": 565, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i go look at the questboard*\"", "who": ["pc"], "about": ["npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 14}}
+  EV pulse.outcome {"v": 2, "turn": 7, "rolled": false, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 16170, "repaired": false, "deltas": 1, "rejected": 0}
+
+=== M15 USER Alaric Red 2026-11-30T19:23:05.300Z T=8 route=v4
+  ACTION_INPUT {"v": 1, "id": "60db9b34-dce8-4166-a1c5-522d54e5b6be", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "1a9c6a92", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "266a33e3-60d2-4922-b05f-8f39dd263720", "kind": "quest.accept", "quest": "quest.clear_mossback_warrens_level_1"}, "text": "Annehmen: Clear Mossback Warrens Level 1", "label": "Annehmen: Clear Mossback Warrens Level 1"}
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "266a33e3-60d2-4922-b05f-8f39dd263720", "kind": "quest.accept", "quest": "quest.clear_mossback_warrens_level_1", "source": "hud"}]}
+  TEXT Annehmen: Clear Mossback Warrens Level 1
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "quest.accept", "quest": "quest.clear_mossback_warrens_level_1"}], "dropped": []}
+  EV quest.status {"id": "quest.clear_mossback_warrens_level_1", "from": "listed", "to": "active", "taker": "pc", "at": "loc.ashbridge.guild_hall", "step": 1}
+  EV board.refreshed {"key": "loc.ashbridge|Novice", "branch": "loc.ashbridge", "rank": "Novice", "day": 1, "listings": ["quest.thin_the_reedbed_serpents", "quest.a_single_beast_at_the_tannery_run", "quest.drive_down_the_barrow_field_wolves"]}
+  EV object.created {"object": {"id": "obj.slip.clear_mossback_warrens_level_1", "name": "Guild contract slip: Clear Mossback Warrens Level 1", "kind": "document", "stack": false, "qty": 1, "unit": null, "holder": {"entity": "pc"}, "marks": [], "for_quests": ["quest.clear_mossback_warrens_level_1"], "source": {"turn": 8, "how": "guild"}}}
+  EV fact.asserted {"fact": {"id": "f.pc.accepted.quest.clear_mossback_warrens_level_1", "s": "pc", "p": "accepted_contract", "o": "Clear Mossback Warrens Level 1", "since": {"turn": 8, "minute": 565}, "until": null, "visibility": "public", "importance": 0.7, "hard": false, "source": {"kind": "engine"}}}
+  EV knowledge.gained {"who": "npc.maren", "about": "f.pc.accepted.quest.clear_mossback_warrens_level_1", "stance": "knows", "source": "witnessed", "turn": 8, "minute": 565}
+  EV cmd.resolved {"seq": 1, "type": "quest.accept", "status": "resolved", "quote": null}
+  EV pulse.rolled {"v": 2, "turn": 8, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 3, "p": 6, "roll": 5.32, "open": true, "kind": "meeting", "leg": null}
+  PERF {"engine_ms": 8, "folds": 1, "fold_ms": 1}
+
+=== M16 NARR Avereth Engine Test v4 2026-11-30T19:23:33.433Z T=None route=None
+  TEXT He drew the notice from the board and carried it to the counter. Maren read it, stamped the Guild seal at the foot, and copied a line into her ledger.
+
+"Mossback Warrens, first level." She held out the contract slip, a stiff paper with the seal already gone waxy-grey at its edge. "Half a day east, off the old quarry track. The Guild pays when the level's clear — not for half of it, not for most of it. Clear." Her quill pointed at the slip. "Keep that on you. The seal turns ready on its own once the work's done. Bring it back here and I'll pay out."
+
+She pulled the ledger toward herself again, then paused. "Goblins in there fight in groups. First floor's the shallow end, but shallow isn't empty. People go in thinking four of anything is easy arithmetic."
+
+Behind him, boots came up short of the counter. A young man stood there — wiry, maybe Alaric's age, a woodcutter's axe slung at his belt and a smell of pitch and sawdust about him. He'd clearly been loitering near the board long enough to read over shoulders.
+
+"That's the warrens one, isn't it," he said. Not quite a question. He shifted the axe on his belt. "I know the quarry track. My uncle cut stone out there before the warrens went bad." He glanced between Alaric and Maren, jaw working. "Sixty-forty, my share's the sixty, and I'll have you at the door by midday."
+
+Maren didn't look up from her ledger. "Negotiate outside, Dole. This is a desk."
+
+The young man — Dole — stepped back half a pace and waited, arms folding, watching Alaric.
+  EV entity.created {"entity": {"id": "npc.dole", "kind": "npc", "name": "Dole", "source_ref": "npc.dole", "descriptors": ["woodcutter", "wiry young man, about alaric's age", "smell of pitch and sawdust", "woodcutter's axe slung at his belt"], "traits": "wiry young man, about Alaric's age, smell of pitch and sawdust, woodcutter's axe slung at his belt", "status": "alive", "location": "loc.ashbridge", "created": {"turn": 8, "minute": 565}, "source": {"kind": "narration", "msg": 16}, "card": {}, "template": "laborer"…
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV scene.tactical {"id": "npc.dole", "relevant": true, "threat": false}
+  EV fact.asserted {"fact": {"id": "f.npc_dole.occupation.dfa6b579.t8", "s": "npc.dole", "p": "occupation", "o": "woodcutter", "since": {"turn": 8, "minute": 565}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 16}}}
+  EV fact.asserted {"fact": {"id": "f.npc_dole.armed.1b80779b.t8", "s": "npc.dole", "p": "armed", "o": "woodcutter's axe at his belt", "since": {"turn": 8, "minute": 565}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 16}}}
+  EV quest.detailed {"id": "quest.clear_mossback_warrens_level_1", "note": "Maren: half a day east off the old quarry track; the seal turns ready on its own once the level is clear; Goblins there fight in groups; the first floor is the shallow end but not empty.", "schedule": null}
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "party", "act": "offer", "who": "npc.dole", "object": null, "qty": null, "loot": null, "goods": null, "claim": null, "due": null, "priority": null, "target": null, "agreement": null, "quest": "quest.clear_mossback_warrens_level_1", "combat": true, "share": null, "amount": null, "money": null, "quote": "Sixty-forty, my share's the sixty, and I'll have you at the door by midday."}, "rule": "party_decision", "reason": "The decision needs words from the ide…
+  EV scene.awareness {"id": "npc.maren", "level": "aware"}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.pc.appearance", "stance": "knows", "source": "witnessed", "turn": 8, "minute": 565}
+  EV memory.recorded {"memory": {"id": "m.t8.seen.npc.dole", "turn": 8, "minute": 565, "text": "first saw {pc} at Adventurers' Guild hall, Ashbridge", "who": ["npc.dole", "pc"], "witnesses": ["npc.dole"], "seen": ["npc.dole"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 4, "kind": "meeting"}}
+  EV memory.recorded {"memory": {"id": "m.t8.m16.ep", "turn": 8, "minute": 565, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Annehmen: Clear Mossback Warrens Level 1\"", "who": ["pc"], "about": ["npc.maren", "npc.dole"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 16}}
+  EV pulse.outcome {"v": 2, "turn": 8, "rolled": true, "open": true, "kind": "meeting", "narrated": "likely", "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 1, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 37846, "repaired": false, "deltas": 3, "rejected": 1}
+
+=== M17 USER Alaric Red 2026-11-30T19:28:46.307Z T=9 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": []}
+  TEXT *i step back with dole and look at him* split fifty-fifty and we can team up
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 4820, "failed": false, "commands": [], "dropped": []}
+  EV pulse.rolled {"v": 2, "turn": 9, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 0, "p": 3, "roll": 24.43, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 13, "folds": 1, "fold_ms": 1}
+
+=== M18 NARR Avereth Engine Test v4 2026-11-30T19:29:10.870Z T=None route=None
+  TEXT Dole's jaw shifted. He looked at Alaric properly for the first time — the staff, the robes, the red eyes — and something in his arithmetic changed behind his face.
+
+"Fifty-fifty." He said it like he was tasting it. "For a mage, all right. You light things up, I swing the axe." He stuck out a hand, rough and sap-sticky. "Dole. And before you ask, yes, I've been down the quarry track a dozen times, no, I've never been inside the warrens. Nobody who's been inside is standing here offering."
+
+The handshake was quick and hard. He stepped back and hitched the axe higher on his belt.
+
+"Now, or straight off? It's a half-day walk, and I'd rather be at the door while the sun's still climbing. I need ten minutes at home first — tell my mother where I've gone, so she doesn't hear it from someone else when I don't come back." A crooked grin. "Half hour. I'll meet you at the east gate, or come with me, whichever suits."
+
+Behind the counter, Maren turned a page without looking up. "Gate's east and two streets down," she said, to the ledger as much as to anyone. "Dole's mother makes better bread than he deserves."
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "party", "act": "accept", "who": "npc.dole", "share": "half", "amount": null, "agreement": null, "quote": "Fifty-fifty. For a mage, all right. You light things up, I swing the axe.", "object": null, "qty": null, "loot": null, "goods": null, "claim": null, "due": null, "priority": null, "target": null, "quest": null, "combat": null, "money": null}, "rule": "party_decision", "reason": "The decision needs words from the identified speaker."}
+  EV place.created {"place": {"id": "loc.ashbridge.east_gate", "name": "east gate", "kind": "site", "parent": "loc.ashbridge", "realm": "realm.duskreach", "tags": [], "by": "reply", "created": {"turn": 9, "minute": 565}, "known": "reported", "reports": []}}
+  EV place.updated {"id": "loc.ashbridge.east_gate", "set": {}, "report": {"by": "npc.maren", "how": "told", "where": "east and two streets down", "turn": 9, "minute": 565}}
+  EV thread.set {"thread": {"id": "thread.t9.1", "text": "Dole needs ten minutes at home to tell his mother where he's gone, then will meet Alaric at the east gate in about half an hour — or Alaric can come along now.", "kind": "promise", "status": "open", "since": {"turn": 9, "minute": 565}, "updated": {"turn": 9, "minute": 565}, "source": {"kind": "narration", "msg": 18}, "at": "loc.ashbridge.guild_hall", "who": ["npc.dole", "pc"], "report": {"text": "Dole needs ten minutes at home to tell his mother where he…
+  EV time.advanced {"minutes": 5, "why": "narration"}
+  EV memory.recorded {"memory": {"id": "m.t9.m18.ep", "turn": 9, "minute": 570, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i step back with dole and look at him* split fifty-fifty and we can team up\"", "who": ["pc"], "about": ["npc.maren", "npc.dole"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 18}}
+  EV pulse.outcome {"v": 2, "turn": 9, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 1, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 1, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 38326, "repaired": false, "deltas": 4, "rejected": 1}
+
+=== M19 USER Alaric Red 2026-11-30T19:30:25.024Z T=None route=v4
+  IR {"v": "ir-1", "route": "v3", "reason": "command", "links": [], "acts": [{"act": "command", "source": "parser", "name": "party", "arg": "invite npc.dole"}]}
+  TEXT #party invite npc.dole
+  EV party.agreement {"id": "party.npc.dole.289152c8", "who": "npc.dole", "phase": "accepted", "standard": true, "terms": {"combat": true, "quest": null, "text": "Travel and fight together; equal shares of shared quest work. Personal gear stays personal."}, "situation": "[\"loc.ashbridge.guild_hall\",\"alive\",null,[\"quest.clear_mossback_warrens_level_1\"]]", "proposer": "pc", "source": {"actor": "pc", "quote": "#party invite npc.dole", "at": "loc.ashbridge.guild_hall", "turn": 9}, "answer": {"actor": "npc.dole", "…
+  EV party.member {"who": "npc.dole", "mode": "follow", "at": "loc.ashbridge.guild_hall", "request": null, "previous": 0, "source": {"actor": "pc", "quote": "#party invite npc.dole", "turn": 9, "at": "loc.ashbridge.guild_hall"}, "agreement": "party.npc.dole.289152c8", "standard": true, "combat": true, "priority": null, "watch": false, "formation": null}
+  EV entity.sheet_set {"id": "npc.dole", "sheet": {"level": 2, "class": null, "training": "untrained", "stats": {"STR": 8, "VIT": 8, "AGI": 6, "INT": 5, "PER": 5, "WIL": 5}, "skills": {}, "equipment": {"weapon": {"id": "npc_weapon", "name": "S axe", "slot": "weapon", "family": "melee", "atk": 6, "matk": 0}}, "inventory": {}, "coin_cp": 0, "xp": 0, "free_points": 0, "hp": 100, "mp": 60, "sta": 100, "template": "laborer", "generated": {"from": "npc_templates.json ruleset_2", "status": "proposed", "ruleset": 2, "trainin…
+  EV object.created {"object": {"id": "obj.npc.dole.weapon", "kind": "item", "name": "S axe", "qty": 1, "holder": {"entity": "npc.dole"}, "profile": {"id": "npc_weapon", "name": "S axe", "slot": "weapon", "family": "melee", "atk": 6, "matk": 0, "kind": "gear"}, "source": {"how": "equipped", "from": "npc.dole"}}}
+  EV item.equipped {"id": "npc.dole", "slot": "weapon", "item": {"id": "npc_weapon", "name": "S axe", "slot": "weapon", "family": "melee", "atk": 6, "matk": 0, "object": "obj.npc.dole.weapon"}}
+  PERF {"engine_ms": 8, "folds": 1, "fold_ms": 2}
+
+=== M20 SYS Avereth System 30.11.2026, 20:30:43 T=None route=None
+  PANEL ```
+[SYSTEM // PARTY]
+Dole joined the party.
+```
+
+=== M21 USER Alaric Red 2026-11-30T19:31:32.456Z T=10 route=v4
+  ACTION_INPUT {"v": 1, "id": "3a9215ee-8d7d-4e92-b5a4-91c37f8b2a6e", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "93ff4f5d", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "0e410c27-f67c-4302-b736-c3d34b89f10d", "kind": "go", "move": "go", "to": "loc.mossback_warrens", "gate": true, "label": "Zum Tor: Mossback Warrens"}, "text": "lets go now", "label": "Reise: Zum Tor: Mossback Warrens"}
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "0e410c27-f67c-4302-b736-c3d34b89f10d", "kind": "go", "move": "go", "to": "loc.mossback_warrens", "gate": true, "label": "Zum Tor: Mossback Warrens", "source": "hud"}]}
+  TEXT lets go now
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": "loc.mossback_warrens", "quote": "I go to the gate of Mossback Warrens", "gateFirst": true}], "dropped": []}
+  EV dungeon.established {"dungeon": {"id": "loc.mossback_warrens", "name": "Mossback Warrens", "since": {"turn": 10, "minute": 570}, "seed": "1426990816|loc.mossback_warrens", "gate": {"names": ["warren mouth", "palisade gate", "palisade", "mossy hill"], "text": "the palisaded mouth of the warrens in the hillside", "requires": "guild", "fee_cp": 0, "keeper": "the Guild's ledger-keeper at the palisade"}, "capacity": 8, "reset_min": 4320, "floors": {"1": {"rank": {"min": "F", "max": "F"}, "spans": {"minion": [1, 5], "gua…
+  EV intent.set {"intent": {"id": "intent.1", "goal": "reach Mossback Warrens", "place": "loc.mossback_warrens", "status": "active", "since": {"turn": 10, "minute": 570}, "updated": {"turn": 10, "minute": 570}, "quote": "I go to the gate of Mossback Warrens", "why": "he set off for it"}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I go to the gate of Mossback Warrens"}
+  EV pulse.rolled {"v": 2, "turn": 10, "at": "loc.ashbridge.guild_hall", "exposure": "travel", "frame": "travel", "phase": "day", "base": 10, "region": "outdoor", "misses_before": 0, "p": 10, "roll": 38.79, "open": false, "kind": null, "leg": 1}
+  PERF {"engine_ms": 9, "folds": 1, "fold_ms": 1}
+
+=== M22 NARR Avereth Engine Test v4 2026-11-30T19:31:58.658Z T=None route=None
+  TEXT "Right, then." Dole was already moving for the door. "Ten minutes. My mother's on Bread Row, one street past the well — I'll catch you up at the east gate before you've found it."
+
+He was true to his word in a fashion. Alaric reached the east gate to find Dole leaning on the stone, a heel of dark bread in one hand and a second one held out, still warm through the cloth.
+
+"She wouldn't let me leave without them." He tore off a bite. "Eat while you walk."
+
+The quarry track ran east out of Ashbridge between hedgerows still wet with morning, and then the town was behind them and the land opened into low hills with gorse and old stone walls going soft into the grass. Dole talked most of it — his uncle's quarry, the year the stone ran out, the summer the goblins came down and the track stopped being safe after dusk — but he talked the way a man talks who's filling silence for his own sake, and he stopped whenever anything rustled in the hedgerow to listen.
+
+Midday came and went with the sun high and the wind carrying the smell of warm bracken. The track climbed a last shallow rise, and there it was: a moss-grown hill, older and rounder than the others, its eastern face broken by a dark opening. Someone had built a rough palisade across the mouth once — sharpened logs, now grey and leaning — with a gate gone off its hinges and dragged aside. Beyond the gate, the darkness went back into the hill and out of sight.
+
+Dole's chatter stopped. He took the axe off his belt and held it low.
+
+"Well," he said. "There's the door."
+  EV scene.left {"id": "npc.dole"}
+  EV place.created {"place": {"id": "loc.ashbridge.bread_row", "name": "Bread Row", "kind": "district", "parent": "loc.ashbridge", "realm": "realm.duskreach", "tags": [], "by": "reply", "created": {"turn": 10, "minute": 570}, "known": "reported", "reports": []}}
+  EV place.updated {"id": "loc.ashbridge.bread_row", "set": {}, "report": {"by": "npc.dole", "how": "told", "where": "one street past the well", "turn": 10, "minute": 570}}
+  EV entity.updated {"id": "npc.maren", "set": {"at": "loc.ashbridge.guild_hall"}}
+  EV scene.moved {"at": "loc.ashbridge.east_gate", "location": "loc.ashbridge", "place": "east gate", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.ashbridge.east_gate", "set": {"known": "visited", "visited": {"turn": 10, "minute": 570}}}
+  EV scene.entered {"id": "npc.dole", "band": null}
+  EV entity.updated {"id": "npc.dole", "set": {"at": "loc.ashbridge.east_gate"}}
+  EV object.created {"object": {"id": "obj.t22.heel_of_dark_bread", "name": "heel of dark bread", "kind": "resource", "stack": true, "qty": 1, "unit": "loaf heel", "use": "food", "fresh_until": 3450, "holder": {"entity": "npc.dole"}, "marks": [], "for_quests": [], "source": {"turn": 10, "how": "story"}}}
+  EV time.advanced {"minutes": 5, "why": "narration"}
+  EV time.advanced {"minutes": 180, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV scene.moved {"at": "loc.mossback_warrens", "location": "realm.duskreach", "place": "Mossback Warrens", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.mossback_warrens", "set": {"visited": {"turn": 10, "minute": 755}}}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV place.updated {"id": "loc.mossback_warrens", "set": {"known": "visited", "visited": {"turn": 10, "minute": 755}}}
+  EV intent.set {"intent": {"id": "intent.1", "goal": "reach Mossback Warrens", "place": "loc.mossback_warrens", "status": "done", "since": {"turn": 10, "minute": 570}, "updated": {"turn": 10, "minute": 755}, "quote": "I go to the gate of Mossback Warrens", "why": "he arrived at Mossback Warrens"}}
+  EV fact.asserted {"fact": {"id": "f.t10.m22.d9_3.1", "s": "npc.dole", "p": "armed", "o": "woodcutter's axe", "since": {"turn": 10, "minute": 755}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 22, "because": null}}}
+  EV quest.detailed {"id": "quest.clear_mossback_warrens_level_1", "note": "Dole: goblins came down from the warrens the summer the quarry's stone ran out; the track stopped being safe after dusk.", "schedule": null}
+  EV thread.set {"thread": {"id": "thread.t9.1", "text": "Dole needs ten minutes at home to tell his mother where he's gone, then will meet Alaric at the east gate in about half an hour — or Alaric can come along now.", "kind": "promise", "status": "resolved", "since": {"turn": 9, "minute": 565}, "updated": {"turn": 10, "minute": 755}, "source": {"kind": "narration", "msg": 18}, "at": "loc.ashbridge.guild_hall", "resolution": "He met Alaric at the east gate, bringing bread from his mother.", "who": ["npc.dole",…
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 755}
+  EV memory.recorded {"memory": {"id": "m.t10.m22.ep", "turn": 10, "minute": 755, "text": "Mossback Warrens: {pc}: \"lets go now\"", "who": ["pc"], "about": ["npc.dole"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens", "importance": 3, "kind": "episode", "msg": 22}}
+  EV pulse.outcome {"v": 2, "turn": 10, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 1, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 1, "places": 1, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 82590, "repaired": false, "deltas": 11, "rejected": 0}
+
+=== M23 USER Alaric Red 2026-11-30T19:34:38.709Z T=11 route=v4
+  ACTION_INPUT {"v": 1, "id": "0a968790-4e18-450d-9a12-a0b01fe54da6", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "74183956", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "6deb9604-62c3-490e-bd2f-542732c950a2", "kind": "go", "move": "go", "to": "loc.mossback_warrens", "enter": true, "label": "Eintreten: Mossback Warrens"}, "text": "Reise: Eintreten: Mossback Warrens", "label": "Reise: Eintreten: Mossback Warrens"}
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "6deb9604-62c3-490e-bd2f-542732c950a2", "kind": "go", "move": "go", "to": "loc.mossback_warrens", "enter": true, "label": "Eintreten: Mossback Warrens", "source": "hud"}]}
+  TEXT Reise: Eintreten: Mossback Warrens
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": "loc.mossback_warrens", "quote": "I enter Mossback Warrens"}], "dropped": []}
+  EV dungeon.ahead {"id": "loc.mossback_warrens", "ahead": {"turn": 11, "cycle": 1, "floor": 1, "slot": "scouts", "ref": "mossback_warrens_c1_l1_e1"}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I enter Mossback Warrens"}
+  PERF {"engine_ms": 7, "folds": 1, "fold_ms": 1}
+
+=== M24 NARR Avereth Engine Test v4 2026-11-30T19:35:05.025Z T=None route=None
+  TEXT The ledger-keeper turned out to be a woman in a Guild cloak sitting at a plank table wedged between two palisade posts, a heavy book open before her and a brazier at her feet giving more smoke than heat. She took Alaric's Guild plate, turned it to the light, and ran a finger down a column of the book.
+
+"Alaric. Two of you." A mark in the column. "Eight's the limit inside. If you come out fast and something's chasing you, it still counts against the eight until you're out. Go on."
+
+Dole had no plate to show. He gave the keeper his name — "Dole, of Bread Row, she knows my mother" — and she wrote it in a second column without argument, more interested in her fire than in him.
+
+The gate gap was wide enough for one. Inside, the daylight lasted only a few steps, and then the tunnel swallowed it. The air came cool and wet, thick with the smell of moss and something animal underneath, and the walls sweated in the dark. Their footsteps sounded wrong — flat, close, returning from further down than the dark should allow.
+
+Dole kept his shoulder near the wall and his voice down to almost nothing. "Torch?" he breathed, and then, before anything could be answered, "no — light gives them warning same as us." He stopped. Ahead, the tunnel bent left, and around the bend, faint but real, came a scraping. Two sets of it. Then a short, wet giggle, cut off by a second giggle hushing the first.
+
+Dole's free hand found Alaric's sleeve and gripped it. The scraping came nearer around the bend — unhurried, careless, the walk of things that had no reason to expect company.
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "fact", "s": "npc.ledger_keeper", "p": "limit", "o": "eight may enter the warrens at once; those chased out still count until clear"}, "rule": "engine_owned_fact", "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"}
+  EV entity.created {"entity": {"id": "npc.ledger_keeper", "kind": "npc", "name": null, "source_ref": "npc.ledger_keeper", "descriptors": ["guard", "woman in a guild cloak at a plank table ", "heavy ledger book open before her, brazi"], "traits": "woman in a Guild cloak at a plank table between palisade posts, heavy ledger book open before her, brazier at her feet", "status": "alive", "location": "realm.duskreach", "created": {"turn": 11, "minute": 755}, "source": {"kind": "narration", "msg": 24}, "card": {}, "temp…
+  EV scene.entered {"id": "npc.ledger_keeper", "band": "SHORT"}
+  EV scene.tactical {"id": "npc.ledger_keeper", "relevant": true, "threat": false}
+  EV fact.asserted {"fact": {"id": "f.npc_ledger_keeper.occupation.fd22d071.t11", "s": "npc.ledger_keeper", "p": "occupation", "o": "guard", "since": {"turn": 11, "minute": 755}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 24}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 2, "type": "learn", "from": "obj.guild_plate", "who": "npc.ledger_keeper", "s": "npc.ledger_keeper", "p": "name", "o": "Alaric", "how": "witnessed"}, "rule": "identity_subject", "reason": "\"Alaric\" is Alaric's name, not the guard's: what someone learns of him is about pc"}
+  EV claim.created {"claim": {"id": "c.t11.m24.d3_2.1", "s": "npc.ledger_keeper", "p": "name", "o": "Dole", "truth": "unknown", "source": {"kind": "narration", "msg": 24}}}
+  EV knowledge.gained {"who": "npc.ledger_keeper", "about": "c.t11.m24.d3_2.1", "stance": "believes", "source": "told:npc.dole", "turn": 11, "minute": 755}
+  EV time.advanced {"minutes": 10, "why": "narration"}
+  EV place.created {"place": {"id": "loc.mossback_warrens.l1_s1", "name": "part 1 of level 1", "kind": "interior", "parent": "loc.mossback_warrens", "realm": "realm.duskreach", "tags": [], "by": "dungeon", "level": 1, "section": 1, "created": {"turn": 11, "minute": 765}}}
+  EV link.set {"link": {"id": "link.1", "a": "loc.mossback_warrens", "b": "loc.mossback_warrens.l1_s1", "name": null, "both": true, "hidden": false, "feature": null, "dir": null, "since": {"turn": 11, "minute": 765}, "found": {"turn": 11, "minute": 765, "how": "dungeon"}, "by": "dungeon"}}
+  EV knowledge.gained {"who": "npc.ledger_keeper", "about": "f.pc.appearance", "stance": "knows", "source": "witnessed", "turn": 11, "minute": 765}
+  EV memory.recorded {"memory": {"id": "m.t11.seen.npc.ledger_keeper", "turn": 11, "minute": 765, "text": "first saw {pc} at Mossback Warrens", "who": ["npc.ledger_keeper", "pc"], "witnesses": ["npc.ledger_keeper"], "seen": ["npc.ledger_keeper"], "location": "realm.duskreach", "place": "Mossback Warrens", "importance": 4, "kind": "meeting"}}
+  EV entity.updated {"id": "npc.ledger_keeper", "set": {"at": "loc.mossback_warrens"}}
+  EV scene.moved {"at": "loc.mossback_warrens.l1_s1", "location": "realm.duskreach", "place": "Mossback Warrens › part 1 of level 1", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.mossback_warrens.l1_s1", "set": {"visited": {"turn": 11, "minute": 765}}}
+  EV dungeon.part {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "at": "loc.mossback_warrens.l1_s1"}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV fact.asserted {"fact": {"id": "f.t11.m24.d7_3.1", "s": "npc.dole", "p": "voice", "o": "whispers low, keeps to the wall, wary of light giving them away", "since": {"turn": 11, "minute": 765}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 24, "because": null}}}
+  EV entity.created {"entity": {"id": "mon.mossback_warrens_c1_l1_e1_1", "kind": "creature", "name": null, "descriptors": ["two goblins scraping and giggling around", "one hushing the other's giggle", "mossback_warrens_c1_l1_e1 1"], "traits": "two goblins scraping and giggling around the tunnel bend, one hushing the other's giggle", "status": "alive", "location": "realm.duskreach", "created": {"turn": 11, "minute": 765}, "source": {"kind": "narration", "msg": 24}, "card": {}, "species": "goblin lookout", "anchor": …
+  EV scene.entered {"id": "mon.mossback_warrens_c1_l1_e1_1", "band": "SHORT"}
+  EV entity.created {"entity": {"id": "mon.mossback_warrens_c1_l1_e1_2", "kind": "creature", "name": null, "descriptors": ["two goblins scraping and giggling around", "one hushing the other's giggle", "mossback_warrens_c1_l1_e1 2"], "traits": "two goblins scraping and giggling around the tunnel bend, one hushing the other's giggle", "status": "alive", "location": "realm.duskreach", "created": {"turn": 11, "minute": 765}, "source": {"kind": "narration", "msg": 24}, "card": {}, "species": "goblin lookout", "anchor": …
+  EV scene.entered {"id": "mon.mossback_warrens_c1_l1_e1_2", "band": "SHORT"}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"life_stage": "adult"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"life_stage": "adult"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"group": "mossback_warrens_c1_l1_e1"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"group": "mossback_warrens_c1_l1_e1"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"level": 2, "type": "normal", "slot": {"dungeon": "loc.mossback_warrens", "cycle": 1, "floor": 1, "id": "scouts", "role": "minion"}}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"level": 3, "type": "normal", "slot": {"dungeon": "loc.mossback_warrens", "cycle": 1, "floor": 1, "id": "scouts", "role": "minion"}}}
+  EV dungeon.slot {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "slot": "scouts", "set": {"entities": ["mon.mossback_warrens_c1_l1_e1_1", "mon.mossback_warrens_c1_l1_e1_2"], "at": "loc.mossback_warrens.l1_s1", "met_turn": 11}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"profile": {"model": "creature", "anchor": "goblin", "body_plan": "Goblin-like", "level": 2, "rank": "F", "type": "normal", "max_hp": 54, "atk": 13, "def": 1, "mdef": 1, "init": 8, "attack": {"name": "Crude spear", "damage_type": "physical", "range": "ENGAGED", "weapon": true}, "temperament": "cautious", "gear": {"weapon": {"name": "Crude spear", "item": "Crude Goblin Lookout Spear", "attack": "Crude spear", "family": "melee", "slot": "weapon", "…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"profile": {"model": "creature", "anchor": "goblin", "body_plan": "Goblin-like", "level": 3, "rank": "F", "type": "normal", "max_hp": 63, "atk": 16, "def": 2, "mdef": 2, "init": 9, "attack": {"name": "Crude knife", "damage_type": "physical", "range": "ENGAGED", "weapon": true}, "temperament": "cautious", "gear": {"weapon": {"name": "Crude knife", "item": "Crude Goblin Lookout Knife", "attack": "Crude knife", "family": "melee", "slot": "weapon", "…
+  EV time.advanced {"minutes": 15, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 780}
+  EV memory.recorded {"memory": {"id": "m.t11.m24.ep", "turn": 11, "minute": 780, "text": "Mossback Warrens › part 1 of level 1: {pc}: \"Reise: Eintreten: Mossback Warrens\"", "who": ["pc"], "about": ["npc.dole", "mon.mossback_warrens_c1_l1_e1_1", "mon.mossback_warrens_c1_l1_e1_2"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens › part 1 of level 1", "importance": 3, "kind": "episode", "msg": 24}}
+  EV pulse.outcome {"v": 2, "turn": 11, "rolled": false, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 1, "creatures": 2, "features": 0, "objects": 0, "places": 1, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 37250, "repaired": false, "deltas": 8, "rejected": 2}
+
+=== M25 USER Alaric Red 2026-11-30T19:37:52.108Z T=12 route=v3
+  ACTION_INPUT {"v": 1, "id": "fa95237d-e2ea-40dc-b30e-0641bba049e9", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "15af0771", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "120671a0-187c-4ea3-90cf-f9eb8f8179fc", "kind": "phase", "steps": [{"id": "120671a0-187c-4ea3-90cf-f9eb8f8179fc", "kind": "attack", "skill": "mage.arcane_wave", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_1", "band": "SHORT"}, {"kind": "m…
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "120671a0-187c-4ea3-90cf-f9eb8f8179fc", "kind": "phase", "steps": [{"id": "120671a0-187c-4ea3-90cf-f9eb8f8179fc", "kind": "attack", "skill": "mage.arcane_wave", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_1", "band": "SHORT"}, {"kind": "move", "id": "e6d450e3-bddd-43a3-99f5-9d46834c77af", "dir": "away", "target": null}], "source": "hud"}]}
+  TEXT Ich erledige sie von hinten wenn du sie von mir weghältst
+  EV encounter.started {"encounter": {"id": "enc.t12", "phase": "ACTIVE", "round": 2, "order": ["mon.mossback_warrens_c1_l1_e1_2", "npc.dole", "mon.mossback_warrens_c1_l1_e1_1", "pc"], "turn_index": 3, "current": "pc", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 1, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 6, "PER": 5, "WIL": 6}, "max_hp": 80, "max_mp": 72, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "init"…
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e1_1", "level": "aware"}
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e1_2", "level": "aware"}
+  EV scene.awareness {"id": "npc.dole", "level": "aware"}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 58}
+  EV resource.changed {"id": "npc.dole", "resource": "hp", "value": 63}
+  EV resource.changed {"id": "npc.dole", "resource": "sta", "value": 90}
+  PERF {"engine_ms": 16, "folds": 1, "fold_ms": 1}
+
+=== M26 NARR Avereth Engine Test v4 2026-11-30T19:38:23.877Z T=None route=None
+  TEXT "I'll take them from behind if you keep them off me" — Dole heard it, gave one quick nod, and then the bend delivered the goblins and there was no more time for plans.
+
+The first one came around the corner low and fast, knife leading, and ran straight into Dole. The blade opened a red line across Dole's forearm and he grunted and swung from the hip; the axe head caught the knife-goblin across the ribs and knocked it back a stumbling step. Behind it, the second one — spear, wiry, crook-toothed — thrust past Dole's guard and pricked his thigh before Dole could turn into it.
+
+Alaric's staff came up. Power left him in a widening ring, heat and pressure together, and it swept down the tunnel past Dole and broke over both goblins. The spear-carrier's legs buckled and it shrieked, grabbing at a burn across its chest; the knife-goblin took the wave across its back and its shriek rose higher. Alaric was already stepping backward, boots quiet on the damp stone, putting a body's length between himself and the bend.
+
+The knife-goblin came for him instead of Dole — it saw the staff, it saw the step back, and it came, short legs eating ground, knife up. Between it and Alaric, Dole wheeled on the spear-carrier, whose wound had left it slow, and his axe cracked into its shoulder. It reeled, spear drooping, and still had the meanness left in it to jab again; the point skidded off Dole's hip bone and he swore through his teeth.
+
+Then the knife-goblin was short-range with Alaric, close enough to smell the wet-moss stink of it, blade already starting its swing — and the spear-goblin and Dole were locked together further back down the tunnel.
+  EV fact.asserted {"fact": {"id": "f.t12.m26.d1.1", "s": "mon.mossback_warrens_c1_l1_e1_1", "p": "armed", "o": "knife", "since": {"turn": 12, "minute": 780}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 26, "because": null}}}
+  EV fact.asserted {"fact": {"id": "f.t12.m26.d2_2.1", "s": "mon.mossback_warrens_c1_l1_e1_2", "p": "armed", "o": "spear", "since": {"turn": 12, "minute": 780}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 26, "because": null}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "position", "who": "mon.mossback_warrens_c1_l1_e1_1", "band": "ENGAGED", "cover": "none", "evidence": "the knife-goblin was short-range with Alaric, close enough to smell the wet-moss stink of it, blade already starting its swing", "cluster": null, "scope": null}, "rule": "world_rule", "reason": "positions of combatants are engine-owned during ACTIVE combat"}
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "position", "who": "mon.mossback_warrens_c1_l1_e1_2", "band": "SHORT", "cover": "none", "evidence": "the spear-goblin and Dole were locked together further back down the tunnel", "cluster": null, "scope": null}, "rule": "world_rule", "reason": "positions of combatants are engine-owned during ACTIVE combat"}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 25982, "repaired": false, "deltas": 4, "rejected": 2}
+
+=== M27 USER Alaric Red 2026-11-30T19:40:10.874Z T=13 route=v3
+  ACTION_INPUT {"v": 1, "id": "ced23c6b-c07d-465f-b747-2e6bb2c1599b", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "560444d9", "encounter": "enc.t12", "mode": "hud_roleplay", "selection": {"id": "bbcd6410-01ff-4084-a72f-79a8fdf70674", "kind": "attack", "skill": "mage.basic_attack", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_1"}, "text": "Focus Goblin B *i say to Doll*", "label": "Basic Attack → Goblin Lookout A"}
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "bbcd6410-01ff-4084-a72f-79a8fdf70674", "kind": "attack", "skill": "mage.basic_attack", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_1", "source": "hud"}]}
+  TEXT Focus Goblin B *i say to Doll*
+  EV encounter.updated {"encounter": {"id": "enc.t12", "phase": "ACTIVE", "round": 3, "order": ["mon.mossback_warrens_c1_l1_e1_2", "npc.dole", "mon.mossback_warrens_c1_l1_e1_1", "pc"], "turn_index": 3, "current": "pc", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 1, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 6, "PER": 5, "WIL": 6}, "max_hp": 80, "max_mp": 72, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "init"…
+  EV resource.changed {"id": "pc", "resource": "hp", "value": 68}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"party_resolution": {"encounter": "enc.t12", "actor": "pc", "members": ["pc", "npc.dole"]}}}
+  EV entity.status {"id": "mon.mossback_warrens_c1_l1_e1_1", "status": "dead"}
+  EV fact.asserted {"fact": {"id": "f.mon.mossback_warrens_c1_l1_e1_1.status.t13", "s": "mon.mossback_warrens_c1_l1_e1_1", "p": "status", "o": "dead", "since": {"turn": 13, "minute": 780}, "until": null, "visibility": "public", "importance": 0.9, "hard": true, "source": {"kind": "engine", "encounter": "enc.t12"}}}
+  EV knowledge.gained {"who": "pc", "about": "f.mon.mossback_warrens_c1_l1_e1_1.status.t13", "stance": "knows", "source": "witnessed", "turn": 13, "minute": 780}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.mon.mossback_warrens_c1_l1_e1_1.status.t13", "stance": "knows", "source": "witnessed", "turn": 13, "minute": 780}
+  EV knowledge.gained {"who": "mon.mossback_warrens_c1_l1_e1_2", "about": "f.mon.mossback_warrens_c1_l1_e1_1.status.t13", "stance": "knows", "source": "witnessed", "turn": 13, "minute": 780}
+  PERF {"engine_ms": 9, "folds": 1, "fold_ms": 1}
+
+=== M28 NARR Avereth Engine Test v4 2026-11-30T19:41:13.208Z T=None route=None
+  TEXT "Focus on the one with the knife!" The words were still leaving him as the staff came level — and the bolt of force leapt from its tip down the tunnel, past the knife-goblin's ear, and took the spear-carrier square in the chest. It went backward into the tunnel wall, slid down it, and did not get up. The spear clattered on wet stone and lay still.
+
+Dole's answer was a bark of breath, half relief, half something else. "One down—" and then the knife-goblin was on Alaric.
+
+It had watched its fellow die and it made no sound about it. It closed the last of the gap in a rush and drove the crude blade in under the edge of his robe, a hot line across his side, and giggled once — a high, wet sound, close enough to feel breath.
+
+Dole was already moving. He wrenched himself out of the dead goblin's tangle and came up the tunnel at a half-run, axe low, boots loud in the dark, until he stood a body's length behind the knife-goblin's back — close, near enough to swing, but not touching it yet.
+
+The goblin stayed on Alaric, knife drawn back for another go, red eyes flicking between the staff in front of it and the woodcutter behind.
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "position", "who": "mon.mossback_warrens_c1_l1_e1_2", "band": "ENGAGED", "cover": "none", "evidence": "the knife-goblin was on Alaric... close enough to feel breath", "cluster": null, "scope": null}, "rule": "world_rule", "reason": "positions of combatants are engine-owned during ACTIVE combat"}
+  EV delta.rejected {"item": {"scene": null, "seq": 2, "type": "position", "who": "npc.dole", "band": "SHORT", "cover": "none", "evidence": "came up the tunnel at a half-run... stood a body's length behind the knife-goblin's back", "cluster": null, "scope": null}, "rule": "npc_presence", "reason": "The recorded state does not permit npc.dole here."}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 14866, "repaired": false, "deltas": 2, "rejected": 2}
+
+=== M29 USER Alaric Red 2026-11-30T19:42:39.847Z T=14 route=v3
+  ACTION_INPUT {"v": 1, "id": "6e2cb2b7-0772-4f7f-b8df-4226f21d02ce", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "3884fcb3", "encounter": "enc.t12", "mode": "hud_roleplay", "selection": {"id": "518d8d0d-2c43-4239-b1d9-9e6f04543cb2", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_2"}, "text": "Flame Lance → Goblin Lookout B · 16 MP", "label": "Flame Lance → Goblin Lookout B · 16 M…
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "518d8d0d-2c43-4239-b1d9-9e6f04543cb2", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e1_2", "source": "hud"}]}
+  TEXT Flame Lance → Goblin Lookout B · 16 MP
+  EV encounter.updated {"encounter": {"id": "enc.t12", "phase": "ACTIVE", "round": 4, "order": ["mon.mossback_warrens_c1_l1_e1_2", "npc.dole", "mon.mossback_warrens_c1_l1_e1_1", "pc"], "turn_index": 1, "current": "npc.dole", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 1, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 6, "PER": 5, "WIL": 6}, "max_hp": 80, "max_mp": 72, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, …
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 42}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"party_resolution": {"encounter": "enc.t12", "actor": "pc", "members": ["pc", "npc.dole"]}}}
+  EV entity.status {"id": "mon.mossback_warrens_c1_l1_e1_2", "status": "dead"}
+  EV fact.asserted {"fact": {"id": "f.mon.mossback_warrens_c1_l1_e1_2.status.t14", "s": "mon.mossback_warrens_c1_l1_e1_2", "p": "status", "o": "dead", "since": {"turn": 14, "minute": 780}, "until": null, "visibility": "public", "importance": 0.9, "hard": true, "source": {"kind": "engine", "encounter": "enc.t12"}}}
+  EV knowledge.gained {"who": "pc", "about": "f.mon.mossback_warrens_c1_l1_e1_2.status.t14", "stance": "knows", "source": "witnessed", "turn": 14, "minute": 780}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.mon.mossback_warrens_c1_l1_e1_2.status.t14", "stance": "knows", "source": "witnessed", "turn": 14, "minute": 780}
+  EV xp.changed {"id": "pc", "xp": 165, "amount": 165, "reason": "Combat XP (Goblin Lookout A 130, Goblin Lookout B 200)"}
+  EV level.up {"id": "pc", "level": 2, "xp_after": 65, "free_points": 5, "favored": [], "rank": "F"}
+  EV xp.changed {"id": "npc.dole", "xp": 165, "amount": 165, "reason": "Combat XP (Goblin Lookout A 130, Goblin Lookout B 200)"}
+  EV skill.progress {"id": "pc", "skill": "mage.arcane_wave", "name": "Arcane Wave", "gained": 18, "from": {"prof": 1, "pp": 0}, "to": {"prof": 1, "pp": 18}, "need": 75, "why": "an attack on a foe in enc.t12", "key": "fight:enc.t12:pc:mage.arcane_wave"}
+  EV skill.progress {"id": "pc", "skill": "mage.basic_attack", "name": "Basic Attack", "gained": 18, "from": {"prof": 1, "pp": 0}, "to": {"prof": 1, "pp": 18}, "need": 50, "why": "an attack on a foe in enc.t12", "key": "fight:enc.t12:pc:mage.basic_attack"}
+  EV skill.progress {"id": "pc", "skill": "mage.flame_lance", "name": "Flame Lance", "gained": 18, "from": {"prof": 1, "pp": 0}, "to": {"prof": 1, "pp": 18}, "need": 75, "why": "an attack on a foe in enc.t12", "key": "fight:enc.t12:pc:mage.flame_lance"}
+  EV growth.noted {"fight": "enc.t12", "marks": {"mage.basic_attack": {"prof": 1, "patterns": ["reach", "riposte"]}}, "pairs": ["mage.arcane_wave+mage.basic_attack", "mage.basic_attack+mage.flame_lance"]}
+  EV career.recorded {"source": "fight:enc.t12", "stats": {"fights_won": 1, "foes_defeated": 2, "stronger_defeated": 2, "extraordinary_wins": 0}, "feats": [], "style": {"Arcane": 3, "offense": 3}}
+  EV encounter.ended {"id": "enc.t12", "summary": {"defeated": ["mon.mossback_warrens_c1_l1_e1_1", "mon.mossback_warrens_c1_l1_e1_2"], "escaped": [], "xp_awarded": 165, "xp_pool": 330, "xp_shares": {"pc": 165, "npc.dole": 165}, "reason": "resolved", "agreements": [], "pc_dead": false, "pc_escaped": false, "pp": [{"id": "pc", "skill": "mage.arcane_wave", "gained": 18, "from": {"prof": 1, "pp": 0}, "to": {"prof": 1, "pp": 18}, "need": 75}, {"id": "pc", "skill": "mage.basic_attack", "gained": 18, "from": {"prof": 1, "p…
+  EV scene.position {"id": "npc.dole", "band": "SHORT", "cover": "none"}
+  EV entity.updated {"id": "npc.dole", "set": {"wary": {"turn": 14, "minute": 780, "encounter": "enc.t12"}}}
+  EV memory.recorded {"memory": {"id": "m.enc.t12", "turn": 14, "minute": 780, "text": "Fight at Mossback Warrens › part 1 of level 1: {pc} with Dole (survived) (Arcane Wave, Basic Attack, Flame Lance) vs the two goblins scraping and giggling around — killed; the two goblins scraping and giggling around — killed.", "who": ["pc", "mon.mossback_warrens_c1_l1_e1_1", "mon.mossback_warrens_c1_l1_e1_2", "npc.dole"], "witnesses": ["pc", "npc.dole"], "seen": ["pc", "npc.dole"], "location": "realm.duskreach", "place": "Mossb…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_1", "set": {"looted": "enc.t12"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e1_2", "set": {"looted": "enc.t12"}}
+  EV object.created {"object": {"id": "obj.loot.enc_t12.mon_mossback_warrens_c1_l1_e1_1.1", "name": "F-Rank Crude Goblin Lookout Spear", "kind": "item", "stack": false, "qty": 1, "unit": null, "holder": {"entity": "pc"}, "marks": [], "for_quests": [], "source": {"turn": 14, "how": "loot", "encounter": "enc.t12"}, "rank": "F", "gear": {"slot": "weapon", "atk": 2, "matk": 0, "def": 0, "mdef": 0}, "use": "equipment", "profile": {"kind": "gear", "base": null, "title": null, "rank": "F", "quality": "common", "slot": "we…
+  EV object.created {"object": {"id": "obj.loot.enc_t12.mon_mossback_warrens_c1_l1_e1_2.2", "name": "F-Rank Crude Goblin Lookout Knife", "kind": "item", "stack": false, "qty": 1, "unit": null, "holder": {"entity": "pc"}, "marks": [], "for_quests": [], "source": {"turn": 14, "how": "loot", "encounter": "enc.t12"}, "rank": "F", "gear": {"slot": "weapon", "atk": 2, "matk": 0, "def": 0, "mdef": 0}, "use": "equipment", "profile": {"kind": "gear", "base": null, "title": null, "rank": "F", "quality": "common", "slot": "we…
+  EV coin.changed {"id": "pc", "value": 32, "delta": 2, "why": "loot"}
+  EV coin.changed {"id": "npc.dole", "value": 2, "delta": 2, "why": "loot"}
+  EV quest.party_work {"id": "quest.clear_mossback_warrens_level_1", "source": "loc.mossback_warrens/1/1/scouts", "members": ["pc", "npc.dole"], "standard": ["npc.dole"]}
+  PERF {"engine_ms": 17, "folds": 1, "fold_ms": 2}
+
+=== M30 NARR Avereth Engine Test v4 2026-11-30T19:43:09.617Z T=None route=None
+  TEXT The staff did not swing. It only leveled at the thing in front of him, and fire answered — a lance of it, hissing in the wet dark, that took the knife-goblin full in the chest and threw it backward off its feet. It hit the tunnel wall and slid down it the same way its fellow had, and the giggle in it was gone before it landed. The smell of burnt moss and worse filled the tunnel.
+
+Dole stood a body's length from the body, axe still up, breathing hard through his nose. He looked at the dead goblin, then at the staff, then at the two dark shapes further down. "Both," he said. "Huh." He spat to the side and finally lowered the axe. "That's both."
+
+The little death-quiet after was filled by things only Alaric could see: the weight of experience settling into him, the boundary of Level 2 coming and going, five free points of himself suddenly his to place. And in the magic pouch at his hip, unasked: a crude spear, a crude knife, two copper pieces. Dole had his own two coppers already, scooped without ceremony from the spear-goblin's belt.
+
+He tore a strip from his own shirt and bound his forearm, hissing once as he cinched it with his teeth. Then he crouched by the knife-goblin, close, and nodded at the bend ahead where the tunnel went on.
+
+"They were lookouts," he whispered. "Sitting right at the bend, giggling, not watching. Nobody coming to relieve them knows they're dead yet — but they will." He wiped his axe on the dead thing's vest. "Your call how we go at the next stretch. Quiet and slow, or before they're wise."
+
+The tunnel bent on into the dark, and somewhere past it, water dripped in a slow count.
+  EV quest.detailed {"id": "quest.clear_mossback_warrens_level_1", "note": "The two dead goblins were lookouts posted at the tunnel bend; no one coming to relieve them knows they are dead yet, but relief will come. Dole offers the choice of going at the next stretch quiet and slow, or before they are wise.", "schedule": null}
+  EV fact.asserted {"fact": {"id": "f.t14.m30.d2.1", "s": "npc.dole", "p": "voice_manner", "o": "spits, speaks in clipped whispers, wipes his axe on the dead", "since": {"turn": 14, "minute": 780}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 30, "because": null}}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 14778, "repaired": false, "deltas": 2, "rejected": 0}
+
+=== M31 USER Alaric Red 2026-11-30T19:43:50.911Z T=None route=v3
+  IR {"v": "ir-1", "route": "v3", "reason": "command", "links": [], "acts": [{"act": "command", "source": "parser", "name": "assign", "arg": "int 4 wil 1"}]}
+  TEXT #assign int 4 wil 1
+  EV stat.assigned {"id": "pc", "stat": "INT", "amount": 4}
+  EV stat.assigned {"id": "pc", "stat": "WIL", "amount": 1}
+  PERF {"engine_ms": 6, "folds": 1, "fold_ms": 2}
+
+=== M32 SYS Avereth System 30.11.2026, 20:43:51 T=None route=None
+  PANEL ```
+[SYSTEM // ASSIGN]
+INT +4 -> 10
+WIL +1 -> 7
+Free Stat Points left: 0 (current HP/MP/STA are not refilled)
+```
+
+=== M33 USER Alaric Red 2026-11-30T19:44:33.690Z T=15 route=v4
+  ACTION_INPUT {"v": 1, "id": "3ad4b152-c2d7-487a-a281-169929c48f03", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "cfda784b", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "3cb2577d-d1f5-4825-8b23-3ff487bcb02d", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 2 of level 1", "stealth": true}, "text": "lets continue but quieter", "label": "Reise: Weiter (unerkundet): part 2 of level 1 · l…
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "3cb2577d-d1f5-4825-8b23-3ff487bcb02d", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 2 of level 1", "stealth": true, "source": "hud"}]}
+  TEXT lets continue but quieter
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": {"new": "on"}, "quote": "I go on", "manner": {"kind": "stealth", "scope": "action"}}], "dropped": []}
+  EV dungeon.ahead {"id": "loc.mossback_warrens", "ahead": {"turn": 15, "cycle": 1, "floor": 1, "slot": "warband", "ref": "mossback_warrens_c1_l1_e2"}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I go on"}
+  PERF {"engine_ms": 12, "folds": 1, "fold_ms": 2}
+
+=== M34 NARR Avereth Engine Test v4 2026-11-30T19:44:58.372Z T=None route=None
+  TEXT Dole took the point without argument. He moved along the left wall with his axe head down against his chest, and after a few steps Alaric found his own rhythm matching it — weight on the outside foot, staff held close, breath through the nose. The drip past the bend kept its slow count, and under it there was nothing but the small sounds of the two of them: leather, cloth, once the click of a stone under Dole's boot that froze them both for a ten-count against the mossy wall.
+
+Old tracks showed in the wet floor — bare, three-toed prints, many of them, going both ways — and further on a smear on the wall where something greasy had been dragged. No consequence, no stop. The tunnel narrowed, widened, narrowed again, and the moss grew thicker until the walls looked furred in what little light leaked through the gloom, giving off a cold, swampy smell like a pond in shadow.
+
+Then the tunnel opened, and Dole's hand came up flat: stop.
+
+Ahead, in a chamber where the ceiling lifted and roots hung through gaps in the stone like rotten rope, two goblins stood at ease. Bigger through the shoulders than the lookouts had been. Each held a long spear, butt on the ground, and they were occupied — one poking at a small fire pit where something skins cracked and spat, the other scratching at its ear with the haft and watching the smoke. Neither had looked toward the tunnel mouth yet.
+
+Dole eased back a half-step so his shoulder nearly touched Alaric's, and his whisper came barely louder than the drip.
+
+"Spears. Two." His eyes flicked to the fire, the hanging roots, the dark mouths of two side passages beyond. "Fire's got their eyes full. Say how you want it."
+  EV place.created {"place": {"id": "loc.mossback_warrens.l1_s2", "name": "part 2 of level 1", "kind": "interior", "parent": "loc.mossback_warrens", "realm": "realm.duskreach", "tags": [], "by": "dungeon", "level": 1, "section": 2, "created": {"turn": 15, "minute": 780}}}
+  EV link.set {"link": {"id": "link.2", "a": "loc.mossback_warrens.l1_s1", "b": "loc.mossback_warrens.l1_s2", "name": null, "both": true, "hidden": false, "feature": null, "dir": null, "since": {"turn": 15, "minute": 780}, "found": {"turn": 15, "minute": 780, "how": "dungeon"}, "by": "dungeon"}}
+  EV time.advanced {"minutes": 12, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 43, "why": "travel", "fraction": 480}
+  EV scene.moved {"at": "loc.mossback_warrens.l1_s2", "location": "realm.duskreach", "place": "Mossback Warrens › part 2 of level 1", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.mossback_warrens.l1_s2", "set": {"visited": {"turn": 15, "minute": 792}}}
+  EV dungeon.part {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "at": "loc.mossback_warrens.l1_s2"}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV entity.created {"entity": {"id": "mon.mossback_warrens_c1_l1_e2_1", "kind": "creature", "name": null, "descriptors": ["broad-shouldered goblin poking at a smal", "goblin scratching its ear with its spear", "mossback_warrens_c1_l1_e2 1"], "traits": "broad-shouldered goblin poking at a small fire pit where skins crackle, goblin scratching its ear with its spear haft, watching the smoke", "status": "alive", "location": "realm.duskreach", "created": {"turn": 15, "minute": 792}, "source": {"kind": "narration", "msg…
+  EV scene.entered {"id": "mon.mossback_warrens_c1_l1_e2_1", "band": "MEDIUM"}
+  EV entity.created {"entity": {"id": "mon.mossback_warrens_c1_l1_e2_2", "kind": "creature", "name": null, "descriptors": ["broad-shouldered goblin poking at a smal", "goblin scratching its ear with its spear", "mossback_warrens_c1_l1_e2 2"], "traits": "broad-shouldered goblin poking at a small fire pit where skins crackle, goblin scratching its ear with its spear haft, watching the smoke", "status": "alive", "location": "realm.duskreach", "created": {"turn": 15, "minute": 792}, "source": {"kind": "narration", "msg…
+  EV scene.entered {"id": "mon.mossback_warrens_c1_l1_e2_2", "band": "MEDIUM"}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"life_stage": "adult"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"life_stage": "adult"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"group": "mossback_warrens_c1_l1_e2"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"group": "mossback_warrens_c1_l1_e2"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"armed": "long spear"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"armed": "long spear"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"level": 1, "type": "normal", "slot": {"dungeon": "loc.mossback_warrens", "cycle": 1, "floor": 1, "id": "warband", "role": "minion"}}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"level": 2, "type": "normal", "slot": {"dungeon": "loc.mossback_warrens", "cycle": 1, "floor": 1, "id": "warband", "role": "minion"}}}
+  EV dungeon.slot {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "slot": "warband", "set": {"entities": ["mon.mossback_warrens_c1_l1_e2_1", "mon.mossback_warrens_c1_l1_e2_2"], "at": "loc.mossback_warrens.l1_s2", "met_turn": 15}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"profile": {"model": "creature", "anchor": "goblin", "body_plan": "Goblin-like", "level": 1, "rank": "F", "type": "normal", "max_hp": 45, "atk": 11, "def": 1, "mdef": 1, "init": 8, "attack": {"name": "Long spear", "damage_type": "physical", "range": "ENGAGED", "weapon": true}, "temperament": "cautious", "gear": {"weapon": {"name": "Long spear", "item": "Goblin Spearman Long Spear", "attack": "Long spear", "family": "melee", "slot": "weapon", "atk…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"profile": {"model": "creature", "anchor": "goblin", "body_plan": "Goblin-like", "level": 2, "rank": "F", "type": "normal", "max_hp": 54, "atk": 13, "def": 1, "mdef": 1, "init": 8, "attack": {"name": "Long spear", "damage_type": "physical", "range": "ENGAGED", "weapon": true}, "temperament": "cautious", "gear": {"weapon": {"name": "Long spear", "item": "Goblin Spearman Long Spear", "attack": "Long spear", "family": "melee", "slot": "weapon", "atk…
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "aware", "who": "mossback_warrens_c1_l1_e2", "level": "unaware", "scope": "all", "evidence": "Neither had looked toward the tunnel mouth yet; the fire's got their eyes full", "ref": "mossback_warrens_c1_l1_e2"}, "rule": "group_unclear", "reason": "the evidence \"Neither had looked toward the tunnel mouth yet; the fire's g\" is not in the reply"}
+  EV delta.rejected {"item": {"scene": null, "seq": 5, "type": "position", "who": "mossback_warrens_c1_l1_e2", "band": "MEDIUM", "cover": "none", "scope": "all", "evidence": "two goblins stood at ease by a small fire pit in the chamber ahead", "cluster": null, "ref": "mossback_warrens_c1_l1_e2"}, "rule": "group_unclear", "reason": "the evidence \"two goblins stood at ease by a small fire pit in the chamber\" is not in the reply"}
+  EV time.advanced {"minutes": 3, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 43, "why": "travel", "fraction": 2100}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 795}
+  EV scene.concealed {"ids": ["pc"]}
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e2_1", "level": "unaware"}
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e2_2", "level": "unaware"}
+  EV check.recorded {"label": "Stealth (AGI 5) vs Detection of broad-shouldered goblin poking at a smal (PER 5)", "actor_score": 5, "opposition": 5, "chance": 50, "roll": 21, "success": true, "note": null, "by": "engine", "what": "arrival stealth", "at": "loc.mossback_warrens.l1_s2", "turn": 15, "seq": 1}
+  EV memory.recorded {"memory": {"id": "m.t15.m34.ep", "turn": 15, "minute": 795, "text": "Mossback Warrens › part 2 of level 1: {pc}: \"lets continue but quieter\"", "who": ["pc"], "about": ["npc.dole", "mon.mossback_warrens_c1_l1_e2_1", "mon.mossback_warrens_c1_l1_e2_2"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens › part 2 of level 1", "importance": 3, "kind": "episode", "msg": 34}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 20370, "repaired": false, "deltas": 5, "rejected": 2}
+
+=== M35 USER Alaric Red 2026-11-30T19:49:32.922Z T=16 route=v3
+  ACTION_INPUT {"v": 1, "id": "8e39f10c-f576-44a3-9d05-2ca0183a82b4", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "0291ff37", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "6dfdf136-f999-4cb0-9c6b-8734c2c55609", "kind": "attack", "skill": "mage.arcane_wave", "approach": false, "target": "mon.mossback_warrens_c1_l1_e2_1", "band": "MEDIUM"}, "text": "ill ambush them you pick up whats left ", "label": "Arcane Wave → MEDIUM · …
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "6dfdf136-f999-4cb0-9c6b-8734c2c55609", "kind": "attack", "skill": "mage.arcane_wave", "approach": false, "target": "mon.mossback_warrens_c1_l1_e2_1", "band": "MEDIUM", "source": "hud"}]}
+  TEXT ill ambush them you pick up whats left 
+  EV encounter.started {"encounter": {"id": "enc.t16", "phase": "ACTIVE", "round": 1, "order": ["npc.dole", "mon.mossback_warrens_c1_l1_e2_1", "mon.mossback_warrens_c1_l1_e2_2", "pc"], "turn_index": 3, "current": "pc", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 2, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 10, "PER": 5, "WIL": 7}, "max_hp": 85, "max_mp": 108, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "ini…
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e2_1", "level": "aware"}
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e2_2", "level": "aware"}
+  EV scene.awareness {"id": "npc.dole", "level": "aware"}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 29}
+  EV resource.changed {"id": "npc.dole", "resource": "sta", "value": 85}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"party_resolution": {"encounter": "enc.t16", "actor": "pc", "members": ["pc", "npc.dole"]}}}
+  EV entity.status {"id": "mon.mossback_warrens_c1_l1_e2_1", "status": "dead"}
+  EV fact.asserted {"fact": {"id": "f.mon.mossback_warrens_c1_l1_e2_1.status.t16", "s": "mon.mossback_warrens_c1_l1_e2_1", "p": "status", "o": "dead", "since": {"turn": 16, "minute": 795}, "until": null, "visibility": "public", "importance": 0.9, "hard": true, "source": {"kind": "engine", "encounter": "enc.t16"}}}
+  EV knowledge.gained {"who": "pc", "about": "f.mon.mossback_warrens_c1_l1_e2_1.status.t16", "stance": "knows", "source": "witnessed", "turn": 16, "minute": 795}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.mon.mossback_warrens_c1_l1_e2_1.status.t16", "stance": "knows", "source": "witnessed", "turn": 16, "minute": 795}
+  EV knowledge.gained {"who": "mon.mossback_warrens_c1_l1_e2_2", "about": "f.mon.mossback_warrens_c1_l1_e2_1.status.t16", "stance": "knows", "source": "witnessed", "turn": 16, "minute": 795}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"party_resolution": {"encounter": "enc.t16", "actor": "npc.dole", "members": ["pc", "npc.dole"]}}}
+  EV entity.status {"id": "mon.mossback_warrens_c1_l1_e2_2", "status": "dead"}
+  EV fact.asserted {"fact": {"id": "f.mon.mossback_warrens_c1_l1_e2_2.status.t16", "s": "mon.mossback_warrens_c1_l1_e2_2", "p": "status", "o": "dead", "since": {"turn": 16, "minute": 795}, "until": null, "visibility": "public", "importance": 0.9, "hard": true, "source": {"kind": "engine", "encounter": "enc.t16"}}}
+  EV knowledge.gained {"who": "pc", "about": "f.mon.mossback_warrens_c1_l1_e2_2.status.t16", "stance": "knows", "source": "witnessed", "turn": 16, "minute": 795}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.mon.mossback_warrens_c1_l1_e2_2.status.t16", "stance": "knows", "source": "witnessed", "turn": 16, "minute": 795}
+  EV xp.changed {"id": "pc", "xp": 163, "amount": 98, "reason": "Combat XP (Goblin Spearman A 65, Goblin Spearman B 130)"}
+  EV xp.changed {"id": "npc.dole", "xp": 262, "amount": 97, "reason": "Combat XP (Goblin Spearman A 65, Goblin Spearman B 130)"}
+  EV level.up {"id": "npc.dole", "level": 3, "xp_after": 62, "free_points": 5, "favored": [], "rank": "F"}
+  EV stat.assigned {"id": "npc.dole", "stat": "STR", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "VIT", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "AGI", "amount": 1}
+  EV skill.progress {"id": "pc", "skill": "mage.arcane_wave", "name": "Arcane Wave", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}, "need": 75, "why": "an attack on a foe in enc.t16", "key": "fight:enc.t16:pc:mage.arcane_wave"}
+  EV growth.noted {"fight": "enc.t16", "marks": {"mage.arcane_wave": {"prof": 1, "patterns": ["reach"]}}}
+  EV career.recorded {"source": "fight:enc.t16", "stats": {"fights_won": 1, "foes_defeated": 2, "stronger_defeated": 0, "extraordinary_wins": 0}, "feats": [], "style": {"Arcane": 1, "offense": 1}}
+  EV encounter.ended {"id": "enc.t16", "summary": {"defeated": ["mon.mossback_warrens_c1_l1_e2_1", "mon.mossback_warrens_c1_l1_e2_2"], "escaped": [], "xp_awarded": 98, "xp_pool": 195, "xp_shares": {"pc": 98, "npc.dole": 97}, "reason": "resolved", "agreements": [], "pc_dead": false, "pc_escaped": false, "pp": [{"id": "pc", "skill": "mage.arcane_wave", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}, "need": 75}], "noted": {"skills": ["mage.arcane_wave"]}}}
+  EV scene.position {"id": "npc.dole", "band": "MEDIUM", "cover": "none"}
+  EV entity.updated {"id": "npc.dole", "set": {"wary": {"turn": 16, "minute": 795, "encounter": "enc.t16"}}}
+  EV memory.recorded {"memory": {"id": "m.enc.t16", "turn": 16, "minute": 795, "text": "Fight at Mossback Warrens › part 2 of level 1: {pc} with Dole (survived) (Arcane Wave) vs the broad-shouldered goblin poking at a smal — killed; the broad-shouldered goblin poking at a smal — killed.", "who": ["pc", "mon.mossback_warrens_c1_l1_e2_1", "mon.mossback_warrens_c1_l1_e2_2", "npc.dole"], "witnesses": ["pc", "npc.dole"], "seen": ["pc", "npc.dole"], "location": "realm.duskreach", "place": "Mossback Warrens › part 2 of lev…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_1", "set": {"looted": "enc.t16"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e2_2", "set": {"looted": "enc.t16"}}
+  EV coin.changed {"id": "pc", "value": 34, "delta": 2, "why": "loot"}
+  EV coin.changed {"id": "npc.dole", "value": 4, "delta": 2, "why": "loot"}
+  EV quest.party_work {"id": "quest.clear_mossback_warrens_level_1", "source": "loc.mossback_warrens/1/1/warband", "members": ["pc", "npc.dole"], "standard": ["npc.dole"]}
+  PERF {"engine_ms": 16, "folds": 1, "fold_ms": 2}
+
+=== M36 NARR Avereth Engine Test v4 2026-11-30T19:50:22.978Z T=None route=None
+  TEXT Dole's grin showed teeth in the dark. "Loot's mine after, then." He melted back against the wall, axe ready, and waited on Alaric's timing.
+
+Alaric stepped to the tunnel mouth, staff up, and let the arcane force go — not a lance this time but a widening ring of it, rolling out of the dark and across the chamber. It caught the fire-watcher first, full in the side, and the crack of it was like a green branch snapping; the goblin left its feet and came down against the fire pit, scattering skins and embers, and did not move again. The second had barely turned its head toward the sound when the same wave took it, hammering it back a full step, spear haft skidding across the floor — hurt, staggered, still standing, blood dark on its shoulder.
+
+Dole was already running. Three long strides, axe swinging up out of its arc, and he cut the staggered goblin down through the collarbone before it could find its feet or its spear. It dropped where it stood, and the chamber went quiet except for the fire pit spitting and the slow drip from the tunnel behind.
+
+Dole stood over it, breathing hard, and looked back at Alaric with something new in his face. "That ring o' yours," he said. "Both at once, from the doorway. Useful trick in a hole like this."
+
+He went to work while Alaric's breath steadied — snapped both long spears under his boot and tossed the halves aside, nothing in them worth the carrying, and flicked two coppers off the dead goblins' belts, one apiece into his palm. He nudged the fire pit apart with his boot, more out of caution than care.
+
+"Two more chunks of this level, near as I figure," he said, wiping the axe. "Deeper's where the chief'll be. Eat somethin' first, or press on while they're deaf?"
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "time", "during": "event", "evidence": "the ambush wave, Dole's charge and the looting of the dead", "minutes": 5}, "rule": "time_authority", "reason": "Event minutes need an open event and a narrated delay."}
+  EV fact.asserted {"fact": {"id": "f.t16.m36.d2.1", "s": "npc.dole", "p": "loot", "o": "snapped both goblin spears and took two coppers off the dead goblins' belts", "since": {"turn": 16, "minute": 795}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 36, "because": null}}}
+  EV fact.asserted {"fact": {"id": "f.t16.m36.d3_2.1", "s": "npc.dole", "p": "assessment", "o": "figures two more chunks of this level remain, with the goblin chief deeper down", "since": {"turn": 16, "minute": 795}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 36, "because": null}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "memory", "text": "Dole saw Alaric's widening ring of arcane force fell two goblins at once from the tunnel mouth, and cut down the staggered survivor himself", "who": ["npc.dole"], "imp": 7}, "rule": "engine_owned_combat", "reason": "a memory of deaths the engine has not booked (1 staggered survivor himself dead: the engine's fights have 0 dead)"}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 49738, "repaired": false, "deltas": 4, "rejected": 2}
+
+=== M37 USER Alaric Red 2026-11-30T19:51:15.582Z T=17 route=v4
+  IR {"v": "ir-1", "route": "v3", "reason": "command", "links": [], "acts": [{"act": "command", "source": "parser", "name": "rest", "arg": "60"}]}
+  TEXT #rest 60
+  EV cmd.interpreted {"version": "interp-4.6", "source": "native", "ms": null, "failed": false, "commands": [{"seq": 1, "quote": "#rest 60", "type": "activity", "kind": "rest", "minutes": 60}], "dropped": []}
+  EV pulse.rolled {"v": 2, "turn": 17, "at": "loc.mossback_warrens.l1_s2", "exposure": "pause", "frame": "dungeon", "phase": "day", "base": 15, "region": "dungeon", "misses_before": 0, "p": 15, "roll": 29.38, "open": false, "kind": null, "leg": null, "safety": "dungeon", "floor": 1}
+  EV time.advanced {"minutes": 60, "why": "rest"}
+  EV resource.changed {"id": "pc", "resource": "hp", "value": 76, "why": "rest"}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 45, "why": "rest"}
+  EV resource.changed {"id": "npc.dole", "resource": "hp", "value": 74, "why": "rest"}
+  EV resource.changed {"id": "npc.dole", "resource": "sta", "value": 100, "why": "rest"}
+  EV cmd.resolved {"seq": 1, "type": "activity", "status": "resolved", "cap": 75, "quote": "#rest 60"}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 855}
+  PERF {"engine_ms": 7, "folds": 1, "fold_ms": 2}
+
+=== M38 SYS Avereth System 30.11.2026, 20:51:15 T=None route=None
+  PANEL ```
+[SYSTEM // REST]
+1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 14:15 (afternoon). Recovery booked: HP 68→76/85, MP 29→45/108; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time.
+TIME — rest for 60 minutes: 60 min (now Day 1, 14:15 (afternoon))
+RECOVERY — Dole · HP 63→74/115, STA 85→100/100
+RECOVERY — HP 68→76/85, MP 29→45/108
+```
+
+=== M39 USER Alaric Red 2026-11-30T19:51:43.921Z T=18 route=v4
+  ACTION_INPUT {"v": 1, "id": "98e18f4b-0e6b-4673-83df-4dbf256c5e8b", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "c84825c6", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "8ede6b26-7557-44bf-9b8f-611aa219db63", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 3 of level 1", "stealth": true}, "text": "lets keep going but still quiet", "label": "Reise: Weiter (unerkundet): part 3 of level…
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "8ede6b26-7557-44bf-9b8f-611aa219db63", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 3 of level 1", "stealth": true, "source": "hud"}]}
+  TEXT lets keep going but still quiet
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": {"new": "on"}, "quote": "I go on", "manner": {"kind": "stealth", "scope": "action"}}], "dropped": []}
+  EV dungeon.ahead {"id": "loc.mossback_warrens", "ahead": null}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I go on"}
+  PERF {"engine_ms": 13, "folds": 1, "fold_ms": 2}
+
+=== M40 NARR Avereth Engine Test v4 2026-11-30T19:52:11.004Z T=None route=None
+  TEXT They went on quiet. Dole kept the point, and Alaric kept his staff close and his steps soft, and the tunnel behind the fire pit bent down at a slight grade, the moss thicker here, the cold wet smell of it stronger, as if the hill were breathing slowly around them. The drips came more often now, somewhere left of the passage, and once something small scurried out of the staff's faint glow and was gone into a crack before either of them could turn.
+
+The passage ended at a low lip of stone, and past it the tunnel opened into a wider stretch where the ceiling sagged and old root-work hung in curtains. No fire here. No goblins. But the floor told its story plainly enough: dozens of bare three-toed prints churned into the mud, old and new, and along the left wall a rough rack of broken spears, split shields of thick hide, a heap of gnawed bones stacked with something like intent. The goblins of the warren used this room — for stores, or drill, or just to gather — and were not in it now.
+
+Against the far wall, half under the bones, something caught a dull gleam. A shield, small and round, wooden face bound in dented iron, propped where someone had tossed it. And beside the rack, a clay jar sealed with wax, its sides crusted but whole.
+
+Dole crouched at the lip of the room and read the tracks the way he'd read timber. "Lots come through here," he breathed. "Recent-ish, going down. That'll be toward the chief." His eyes ticked to the jar, the shield, then to the dark on the far side where two ways left the room — a wider mouth ahead, and a narrow crack to the right where the drip-sound was coming from. "Nothing's watching. Take your pick, but pick quiet."
+  EV place.created {"place": {"id": "loc.mossback_warrens.l1_s3", "name": "part 3 of level 1", "kind": "interior", "parent": "loc.mossback_warrens", "realm": "realm.duskreach", "tags": [], "by": "dungeon", "level": 1, "section": 3, "created": {"turn": 18, "minute": 855}}}
+  EV link.set {"link": {"id": "link.3", "a": "loc.mossback_warrens.l1_s2", "b": "loc.mossback_warrens.l1_s3", "name": null, "both": true, "hidden": false, "feature": null, "dir": null, "since": {"turn": 18, "minute": 855}, "found": {"turn": 18, "minute": 855, "how": "dungeon"}, "by": "dungeon"}}
+  EV time.advanced {"minutes": 8, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 46, "why": "travel", "fraction": 420}
+  EV scene.moved {"at": "loc.mossback_warrens.l1_s3", "location": "realm.duskreach", "place": "Mossback Warrens › part 3 of level 1", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.mossback_warrens.l1_s3", "set": {"visited": {"turn": 18, "minute": 863}}}
+  EV dungeon.part {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "at": "loc.mossback_warrens.l1_s3"}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV fact.asserted {"fact": {"id": "f.t18.m40.d3.1", "s": "loc.mossback_warrens.l1_s3", "p": "goblin_sign", "o": "dozens of three-toed goblin prints in the mud, old and new, recent tracks going down toward the chief", "since": {"turn": 18, "minute": 863}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 40, "because": null}}}
+  EV fact.asserted {"fact": {"id": "f.t18.m40.d4_2.1", "s": "loc.mossback_warrens.l1_s3", "p": "goblin_use", "o": "a goblin gathering room: rack of broken spears, hide shields, a heap of gnawed bones; no goblins in it now", "since": {"turn": 18, "minute": 863}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 40, "because": null}}}
+  EV object.created {"object": {"id": "obj.t40.small_round_shield_wooden_face_bound_in_dented_iron", "name": "small round shield, wooden face bound in dented iron", "kind": "item", "stack": false, "qty": 1, "unit": null, "use": "equipment", "profile": {"kind": "gear", "base": "shield", "title": null, "rank": "F", "quality": "crude", "slot": "offhand", "family": null, "atk": 0, "matk": 0, "def": 3, "mdef": 2, "value_cp": 40}, "holder": {"loc": "loc.mossback_warrens.l1_s3"}, "marks": [], "for_quests": [], "in_name": …
+  EV object.created {"object": {"id": "obj.t40.wax_sealed_clay_jar", "name": "wax-sealed clay jar", "kind": "item", "stack": false, "qty": 1, "unit": null, "use": "tool", "holder": {"loc": "loc.mossback_warrens.l1_s3"}, "marks": [], "for_quests": [], "source": {"turn": 18, "how": "story"}}}
+  EV delta.rejected {"item": {"scene": null, "seq": 7, "type": "passage", "from": "loc.mossback_warrens.l1_s3", "to": {"new": {"name": "wider mouth ahead", "kind": "interior", "parent": "loc.mossback_warrens"}}, "name": "wider mouth ahead", "hidden": null, "one_way": null, "dir": null, "feature": null}, "rule": "dungeon_way", "reason": "the engine keeps the ways of Mossback Warrens: he goes on, back, down or out along its parts, never by a way the story tells"}
+  EV delta.rejected {"item": {"scene": null, "seq": 8, "type": "passage", "from": "loc.mossback_warrens.l1_s3", "to": {"new": {"name": "narrow crack to the right", "kind": "interior", "parent": "loc.mossback_warrens"}}, "name": "narrow crack to the right", "feature": "drip-sound crack", "hidden": null, "one_way": null, "dir": null}, "rule": "dungeon_way", "reason": "the engine keeps the ways of Mossback Warrens: he goes on, back, down or out along its parts, never by a way the story tells"}
+  EV time.advanced {"minutes": 7, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 46, "why": "travel", "fraction": 4200}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 870}
+  EV scene.concealed {"ids": ["pc"]}
+  EV check.recorded {"label": "Stealth", "automatic": true, "success": true, "note": "only his own party here (automatic, no roll)", "by": "engine", "what": "arrival stealth", "at": "loc.mossback_warrens.l1_s3", "turn": 18, "seq": 1}
+  EV memory.recorded {"memory": {"id": "m.t18.m40.ep", "turn": 18, "minute": 870, "text": "Mossback Warrens › part 3 of level 1: {pc}: \"lets keep going but still quiet\"", "who": ["pc"], "about": ["npc.dole"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens › part 3 of level 1", "importance": 3, "kind": "episode", "msg": 40}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 34355, "repaired": false, "deltas": 8, "rejected": 2}
+
+=== M41 USER Alaric Red 2026-11-30T20:04:56.832Z T=19 route=v4
+  ACTION_INPUT {"v": 1, "id": "59aad9b5-3045-4549-bce8-495a3a063991", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "e1b4eb9d", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "c148fb0c-c008-4378-9aeb-c3b86590ae12", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 4 of level 1", "stealth": true}, "text": "Reise: Weiter (unerkundet): part 4 of level 1 · leise gehen", "label": "Reise: Weiter (…
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "c148fb0c-c008-4378-9aeb-c3b86590ae12", "kind": "go", "move": "go", "to": {"new": "on"}, "label": "Weiter (unerkundet): part 4 of level 1", "stealth": true, "source": "hud"}]}
+  TEXT Reise: Weiter (unerkundet): part 4 of level 1 · leise gehen
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": {"new": "on"}, "quote": "I go on", "manner": {"kind": "stealth", "scope": "action"}}], "dropped": []}
+  EV dungeon.ahead {"id": "loc.mossback_warrens", "ahead": {"turn": 19, "cycle": 1, "floor": 1, "slot": "chief", "ref": "mossback_warrens_c1_l1_e3"}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I go on"}
+  PERF {"engine_ms": 13, "folds": 1, "fold_ms": 2}
+
+=== M42 NARR Avereth Engine Test v4 2026-11-30T20:05:57.440Z T=None route=None
+  TEXT They left the jar and the shield where they lay. Dole gave the bone-heap a wide, careful berth — old bones in a goblin storeroom were the kind of thing that rattled — and took the wider mouth ahead, keeping to the wall, axe low.
+
+The passage beyond sloped down and the moss thickened until it grew in hanging beard from the ceiling, brushing their hair as they passed. The drip behind them faded and something else replaced it: a heavy, rhythmic sound, far off but growing, like a log knocking against a post. Knock. Pause. Knock-knock. Dole glanced back once, and neither of them needed words for it — that was no drip.
+
+The tunnel opened into the biggest chamber yet, and they stopped at the shadow of its mouth.
+
+Torches burned in iron brackets along the walls, the first real light of the warren, and the smoke of them hung thick under the low roof. Down the middle of the floor ran a crude palisade of sharpened logs, a barrier waist-high, and behind it the chamber went back and back into torch-glow. Hides were strung between posts. A fire pit glowed at the far end.
+
+And there stood the chief.
+
+It was a head taller than any goblin they had killed, broad as a man and scaled thicker, grey-green hide gone near black across the shoulders. A boar-spear with an iron head sat in its fists, and it was striking that spear butt against the palisade logs — knock, pause, knock-knock — slow, steady, like a thing keeping time with its own thoughts. Whatever it watched, it watched the far fire, its back three-parts to them, and the torch-smoke drifted between it and the tunnel mouth.
+
+Dole's whisper came thin as thread. "That's the big one. That's the whole level, that is." His knuckles whitened on the axe haft. "Your ring took two at once. One o' him's another matter." He swallowed. "Say the word and how."
+  EV place.created {"place": {"id": "loc.mossback_warrens.l1_s4", "name": "part 4 of level 1", "kind": "interior", "parent": "loc.mossback_warrens", "realm": "realm.duskreach", "tags": [], "by": "dungeon", "level": 1, "section": 4, "created": {"turn": 19, "minute": 870}}}
+  EV link.set {"link": {"id": "link.4", "a": "loc.mossback_warrens.l1_s3", "b": "loc.mossback_warrens.l1_s4", "name": null, "both": true, "hidden": false, "feature": null, "dir": null, "since": {"turn": 19, "minute": 870}, "found": {"turn": 19, "minute": 870, "how": "dungeon"}, "by": "dungeon"}}
+  EV time.advanced {"minutes": 10, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 47, "why": "travel", "fraction": 3600}
+  EV scene.moved {"at": "loc.mossback_warrens.l1_s4", "location": "realm.duskreach", "place": "Mossback Warrens › part 4 of level 1", "reset_present": true, "track_history": true}
+  EV place.updated {"id": "loc.mossback_warrens.l1_s4", "set": {"visited": {"turn": 19, "minute": 880}}}
+  EV dungeon.part {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "at": "loc.mossback_warrens.l1_s4"}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "creature.new", "ref": "mossback_warrens_c1_l1_e3", "species": "goblin chief", "anchor": "goblin", "across": "a head taller than any goblin they had killed, broad as a man, grey-green hide gone near black across the shoulders", "desc": ["scaled goblin chief striking a boar-spear butt against the palisade logs"], "count": 1, "present": true, "band": "MEDIUM", "stronger": true, "threat": null, "population": "independent", "life_stage": "adult", "armed": "…
+  EV delta.rejected {"item": {"scene": null, "seq": 4, "type": "aware", "who": "mossback_warrens_c1_l1_e3", "level": "unaware", "evidence": "it watched the far fire, its back three-parts to them, and the torch-smoke drifted between it and the tunnel mouth", "scope": null}, "rule": "creature_continuity", "reason": "dependent claim about a creature this reply could not book"}
+  EV delta.rejected {"item": {"scene": null, "seq": 5, "type": "position", "who": "mossback_warrens_c1_l1_e3", "band": "MEDIUM", "cover": "none", "evidence": "behind the waist-high palisade at the middle of the chamber, back three-parts turned", "cluster": null, "scope": null}, "rule": "creature_continuity", "reason": "dependent claim about a creature this reply could not book"}
+  EV fact.asserted {"fact": {"id": "f.t19.m42.d6.1", "s": "loc.mossback_warrens.l1_s4", "p": "feature", "o": "crude waist-high palisade of sharpened logs across the chamber floor, torches in iron brackets, fire pit at the far end", "since": {"turn": 19, "minute": 880}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 42, "because": null}}}
+  EV time.advanced {"minutes": 5, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 48, "why": "travel", "fraction": 300}
+  EV entity.created {"entity": {"id": "mon.mossback_warrens_c1_l1_e3", "kind": "creature", "name": null, "descriptors": ["mossback_warrens_c1_l1_e3"], "traits": "", "status": "alive", "location": "realm.duskreach", "created": {"turn": 19, "minute": 885}, "source": {"kind": "narration", "msg": 42}, "card": {}, "species": "goblin chief", "anchor": "goblin"}}
+  EV scene.entered {"id": "mon.mossback_warrens_c1_l1_e3", "band": "MEDIUM"}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e3", "set": {"life_stage": "adult"}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e3", "set": {"level": 7, "type": "elite", "slot": {"dungeon": "loc.mossback_warrens", "cycle": 1, "floor": 1, "id": "chief", "role": "guard"}, "name": "Palisade Chief", "known_name": null}}
+  EV dungeon.slot {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "slot": "chief", "set": {"entities": ["mon.mossback_warrens_c1_l1_e3"], "at": "loc.mossback_warrens.l1_s4", "met_turn": 19}}
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e3", "set": {"profile": {"model": "creature", "anchor": "goblin", "body_plan": "Goblin-like", "level": 7, "rank": "F", "type": "elite", "max_hp": 173, "atk": 30, "def": 3, "mdef": 3, "init": 12, "attack": {"name": "Crude spear", "damage_type": "physical", "range": "ENGAGED", "weapon": true}, "temperament": "cautious", "gear": {"weapon": {"name": "Crude spear", "item": "Crude Goblin Chief Spear", "attack": "Crude spear", "family": "melee", "slot": "weapon", "atk…
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 885}
+  EV scene.concealed {"ids": []}
+  EV scene.awareness {"id": "mon.mossback_warrens_c1_l1_e3", "level": "aware"}
+  EV check.recorded {"label": "Stealth (AGI 5) vs Detection of Palisade Chief (PER 5)", "actor_score": 5, "opposition": 5, "chance": 50, "roll": 59, "success": false, "note": null, "by": "engine", "what": "arrival stealth", "at": "loc.mossback_warrens.l1_s4", "turn": 19, "seq": 1}
+  EV memory.recorded {"memory": {"id": "m.t19.m42.ep", "turn": 19, "minute": 885, "text": "Mossback Warrens › part 4 of level 1: {pc}: \"Reise: Weiter (unerkundet): part 4 of level 1 · leise gehen\"", "who": ["pc"], "about": ["npc.dole", "mon.mossback_warrens_c1_l1_e3"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens › part 4 of level 1", "importance": 3, "kind": "episode", "msg": 42}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 56459, "repaired": false, "deltas": 6, "rejected": 3}
+
+=== M43 USER Alaric Red 2026-11-30T20:07:47.720Z T=20 route=v3
+  ACTION_INPUT {"v": 1, "id": "e659ca09-ba78-4a4d-849c-13b3c2b8ac92", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "a3d24ece", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "2653079c-d210-4a1c-82da-4494704e640c", "kind": "phase", "steps": [{"id": "2653079c-d210-4a1c-82da-4494704e640c", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3"}, {"kind": "move", "id": "ba02fd…
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "2653079c-d210-4a1c-82da-4494704e640c", "kind": "phase", "steps": [{"id": "2653079c-d210-4a1c-82da-4494704e640c", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3"}, {"kind": "move", "id": "ba02fdea-bd75-490c-96c9-e53a33320907", "dir": "away", "target": null}], "source": "hud"}]}
+  TEXT keep your distance for now. ill tell you when to move in. 
+  EV encounter.started {"encounter": {"id": "enc.t20", "phase": "ACTIVE", "round": 2, "order": ["mon.mossback_warrens_c1_l1_e3", "npc.dole", "pc"], "turn_index": 2, "current": "pc", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 2, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 10, "PER": 5, "WIL": 7}, "max_hp": 85, "max_mp": 108, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "init": 7, "type": "normal", "actions": {…
+  EV scene.awareness {"id": "npc.dole", "level": "aware"}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 32}
+  EV resource.changed {"id": "npc.dole", "resource": "hp", "value": 47}
+  EV resource.changed {"id": "npc.dole", "resource": "sta", "value": 90}
+  PERF {"engine_ms": 15, "folds": 1, "fold_ms": 2}
+
+=== M44 NARR Avereth Engine Test v4 2026-11-30T20:08:22.166Z T=None route=None
+  TEXT The spear stopped knocking.
+
+Mid-word, Dole froze, and Alaric saw it too — the chief's head had come around, slow, the torchlight sliding across scaled hide and a face like wet stone. It had heard them. Or smelled them. It pulled the boar-spear free of the palisade and came around the barrier's end at a heavy, unhurried walk, and there was nothing cautious in the way it came.
+
+"Move!" Dole barked, and met it.
+
+The spear came down like a fence post falling. Dole got his axe up sidewise and the shaft of it took the blow across the shoulder — it still threw him back a step, breath punched out of him, and he staggered clear on the second beat. His answer was quick and low, a chop into the chief's thigh that bit through scale and made the thing grunt. Then heat left Alaric's staff — the lance of flame crossed the chamber and burst against the chief's chest, scales blackening, the smell of burnt hide rolling off it, and this time the grunt became a roar.
+
+Alaric gave ground, backing toward the tunnel mouth, and the chief turned its head to follow him — one heavy step that direction — and that was all the opening Dole needed. He came in from the flank with his teeth set and laid the axe across the back of the chief's shoulder, a two-handed cut that landed with a sound like splitting green wood. The chief rocked, spun to face him, spear whirling up for another stroke, and Dole was already inside the arc, hacking at the thigh again.
+
+The chamber rang with it. The chief stood bleeding from three wounds now, black blood down its leg and shoulder, still on its feet, still coming, and Dole was panting hard and holding his ground a spear-length away.
+
+Alaric's turn, staff warm in his hands, MP burned low.
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 15826, "repaired": false, "deltas": 0, "rejected": 0}
+
+=== M45 USER Alaric Red 2026-11-30T20:11:12.224Z T=21 route=v3
+  ACTION_INPUT {"v": 1, "id": "f99f3515-90a3-4a7b-813c-01d63a44549d", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "547826cd", "encounter": "enc.t20", "mode": "hud_roleplay", "selection": {"id": "0a5e179d-5d94-4be2-9f7e-2fb61c841bc6", "kind": "phase", "steps": [{"id": "0a5e179d-5d94-4be2-9f7e-2fb61c841bc6", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3"}, {"kind": "move", "id": "6…
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "0a5e179d-5d94-4be2-9f7e-2fb61c841bc6", "kind": "phase", "steps": [{"id": "0a5e179d-5d94-4be2-9f7e-2fb61c841bc6", "kind": "attack", "skill": "mage.flame_lance", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3"}, {"kind": "move", "id": "62421c50-9f23-468f-be86-b54a4a9392fd", "dir": "away", "target": null}], "source": "hud"}]}
+  TEXT Flame Lance → Palisade Chief → Zurückweichen · 16 MP
+  EV encounter.updated {"encounter": {"id": "enc.t20", "phase": "ACTIVE", "round": 3, "order": ["mon.mossback_warrens_c1_l1_e3", "npc.dole", "pc"], "turn_index": 2, "current": "pc", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 2, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 10, "PER": 5, "WIL": 7}, "max_hp": 85, "max_mp": 108, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "init": 7, "type": "normal", "actions": {…
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 16}
+  EV resource.changed {"id": "npc.dole", "resource": "sta", "value": 85}
+  PERF {"engine_ms": 15, "folds": 1, "fold_ms": 3}
+
+=== M46 NARR Avereth Engine Test v4 2026-11-30T20:11:44.144Z T=None route=None
+  TEXT The Flame Lance crossed the chamber and burst against the chief's chest, and this time the scales split. Blackened hide cracked open under the fire and the thing lurched, its roar breaking into something wetter. It came on anyway — a heavy dragging step, spear leveled now, closing the gap Alaric opened as he backed toward the tunnel mouth, its breath rasping through the torch-smoke.
+
+Dole met it. He came in low from the flank while the spear tracked Alaric, and swung the axe two-handed into the wounded thigh — the same leg, the same split scale — and buried it deep. The chief's whole weight shifted. The boar-spear tip dipped and scraped stone, and the thing stood swaying over Dole, black blood pooling under its foot, chest heaving, still up.
+
+Dole wrenched the axe free and gave ground himself, breathing through his teeth, axe trembling in his grip. "It's nearly done," he got out. "Nearly — look at it."
+
+The chief dragged its spearhead up off the stone. It turned its ruined face from Dole to Alaric and back, hunched behind its weapon, blood ticking onto the floor between them — a big thing made small by its wounds, and still not lying down.
+
+SHORT from both of them. Alaric's staff burned warm. MP drained low. His call.
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 13082, "repaired": false, "deltas": 0, "rejected": 0}
+
+=== M47 USER Alaric Red 2026-11-30T20:13:49.666Z T=22 route=v3
+  ACTION_INPUT {"v": 1, "id": "500849e1-5ef4-43f7-b84d-db5c6122b9cb", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "87fa2e74", "encounter": "enc.t20", "mode": "hud_roleplay", "selection": {"id": "f7e13e2d-ed95-42e3-ab30-f15c3407cc24", "kind": "attack", "skill": "mage.basic_attack", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3"}, "text": "Basic Attack → Palisade Chief", "label": "Basic Attack → Palisade Chief"}
+  IR {"v": "ir-1", "route": "v3", "reason": "hud", "links": [], "acts": [{"id": "f7e13e2d-ed95-42e3-ab30-f15c3407cc24", "kind": "attack", "skill": "mage.basic_attack", "approach": false, "target": "mon.mossback_warrens_c1_l1_e3", "source": "hud"}]}
+  TEXT Basic Attack → Palisade Chief
+  EV encounter.updated {"encounter": {"id": "enc.t20", "phase": "ACTIVE", "round": 4, "order": ["mon.mossback_warrens_c1_l1_e3", "npc.dole", "pc"], "turn_index": 1, "current": "npc.dole", "combatants": {"pc": {"id": "pc", "name": "Alaric", "side": "pc", "model": "character", "fixed": {"level": 2, "rank": "F", "class": "mage", "stats": {"STR": 5, "VIT": 5, "AGI": 5, "INT": 10, "PER": 5, "WIL": 7}, "max_hp": 85, "max_mp": 108, "max_sta": 100, "atk": 0, "matk": 10, "def": 3, "mdef": 4, "init": 7, "type": "normal", "actio…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e3", "set": {"party_resolution": {"encounter": "enc.t20", "actor": "pc", "members": ["pc", "npc.dole"]}}}
+  EV entity.status {"id": "mon.mossback_warrens_c1_l1_e3", "status": "dead"}
+  EV fact.asserted {"fact": {"id": "f.mon.mossback_warrens_c1_l1_e3.status.t22", "s": "mon.mossback_warrens_c1_l1_e3", "p": "status", "o": "dead", "since": {"turn": 22, "minute": 885}, "until": null, "visibility": "public", "importance": 0.9, "hard": true, "source": {"kind": "engine", "encounter": "enc.t20"}}}
+  EV knowledge.gained {"who": "pc", "about": "f.mon.mossback_warrens_c1_l1_e3.status.t22", "stance": "knows", "source": "witnessed", "turn": 22, "minute": 885}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.mon.mossback_warrens_c1_l1_e3.status.t22", "stance": "knows", "source": "witnessed", "turn": 22, "minute": 885}
+  EV xp.changed {"id": "pc", "xp": 511, "amount": 348, "reason": "Combat XP (Palisade Chief 695)"}
+  EV level.up {"id": "pc", "level": 3, "xp_after": 311, "free_points": 5, "favored": [], "rank": "F"}
+  EV level.up {"id": "pc", "level": 4, "xp_after": 11, "free_points": 5, "favored": [], "rank": "F"}
+  EV xp.changed {"id": "npc.dole", "xp": 409, "amount": 347, "reason": "Combat XP (Palisade Chief 695)"}
+  EV level.up {"id": "npc.dole", "level": 4, "xp_after": 109, "free_points": 5, "favored": [], "rank": "F"}
+  EV stat.assigned {"id": "npc.dole", "stat": "STR", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "VIT", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "AGI", "amount": 1}
+  EV skill.progress {"id": "pc", "skill": "mage.flame_lance", "name": "Flame Lance", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}, "need": 75, "why": "an attack on a foe in enc.t20", "key": "fight:enc.t20:pc:mage.flame_lance"}
+  EV skill.progress {"id": "pc", "skill": "mage.basic_attack", "name": "Basic Attack", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}, "need": 50, "why": "an attack on a foe in enc.t20", "key": "fight:enc.t20:pc:mage.basic_attack"}
+  EV growth.noted {"fight": "enc.t20", "marks": {}, "pairs": ["mage.basic_attack+mage.flame_lance"]}
+  EV career.recorded {"source": "fight:enc.t20", "stats": {"fights_won": 1, "foes_defeated": 1, "stronger_defeated": 1, "extraordinary_wins": 1}, "feats": [{"key": "giant:8ec43bec", "kind": "giant", "title": "Giant Slayer", "context": "goblin@loc.mossback_warrens", "source": "fight:enc.t20", "turn": 22, "minute": 885, "facts": {"fight": "enc.t20", "level": 2, "gap": 5, "personal": 1, "extreme": false}}], "style": {"Arcane": 2, "offense": 2}}
+  EV encounter.ended {"id": "enc.t20", "summary": {"defeated": ["mon.mossback_warrens_c1_l1_e3"], "escaped": [], "xp_awarded": 348, "xp_pool": 695, "xp_shares": {"pc": 348, "npc.dole": 347}, "reason": "resolved", "agreements": [], "pc_dead": false, "pc_escaped": false, "pp": [{"id": "pc", "skill": "mage.flame_lance", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}, "need": 75}, {"id": "pc", "skill": "mage.basic_attack", "gained": 18, "from": {"prof": 1, "pp": 18}, "to": {"prof": 1, "pp": 36}…
+  EV scene.position {"id": "npc.dole", "band": "SHORT", "cover": "none"}
+  EV entity.updated {"id": "npc.dole", "set": {"wary": {"turn": 22, "minute": 885, "encounter": "enc.t20"}}}
+  EV memory.recorded {"memory": {"id": "m.enc.t20", "turn": 22, "minute": 885, "text": "Fight at Mossback Warrens › part 4 of level 1: {pc} with Dole (survived) (Flame Lance, Basic Attack) vs Palisade Chief — killed.", "who": ["pc", "mon.mossback_warrens_c1_l1_e3", "npc.dole"], "witnesses": ["pc", "npc.dole"], "seen": ["pc", "npc.dole"], "location": "realm.duskreach", "place": "Mossback Warrens › part 4 of level 1", "importance": 7, "kind": "combat"}}
+  EV object.created {"object": {"id": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "name": "fine F-Rank Healing Potion", "kind": "item", "qty": 1, "stack": false, "unit": null, "holder": {"entity": "pc"}, "marks": [], "for_quests": [], "source": {"turn": 22, "how": "special_reward", "encounter": "enc.t20", "foe": "mon.mossback_warrens_c1_l1_e3"}, "rank": "F", "use": "consumable", "profile": {"kind": "restore", "base": "item.healing_potion", "title": "Healing potion", "rank": "F", "quality": "fine", "effect":…
+  EV object.created {"object": {"id": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.2", "name": "fine F-Rank Healing Potion", "kind": "item", "qty": 1, "stack": false, "unit": null, "holder": {"entity": "pc"}, "marks": [], "for_quests": [], "source": {"turn": 22, "how": "special_reward", "encounter": "enc.t20", "foe": "mon.mossback_warrens_c1_l1_e3"}, "rank": "F", "use": "consumable", "profile": {"kind": "restore", "base": "item.healing_potion", "title": "Healing potion", "rank": "F", "quality": "fine", "effect":…
+  EV entity.updated {"id": "mon.mossback_warrens_c1_l1_e3", "set": {"looted": "enc.t20", "reward": {"tier": "guardian", "first": true, "solo": false, "cycle": 1}}}
+  EV coin.changed {"id": "pc", "value": 36, "delta": 2, "why": "loot"}
+  EV coin.changed {"id": "npc.dole", "value": 5, "delta": 1, "why": "loot"}
+  EV quest.party_work {"id": "quest.clear_mossback_warrens_level_1", "source": "loc.mossback_warrens/1/1/chief", "members": ["pc", "npc.dole"], "standard": ["npc.dole"]}
+  EV dungeon.cleared {"id": "loc.mossback_warrens", "cycle": 1, "floor": 1, "credit": "pc", "pc": 3, "others": 0, "total": 3, "turn": 22, "minute": 885}
+  PERF {"engine_ms": 16, "folds": 1, "fold_ms": 2}
+
+=== M48 NARR Avereth Engine Test v4 2026-11-30T20:14:19.889Z T=None route=None
+  TEXT The bolt left his staff as a crackle of pale light, crossed the smoke, and took the chief high in the chest. The scale there had already been split by fire — the light punched through it, and the boar-spear clattered from its hands. It stood one more heartbeat, swaying, looking at them the way a felled tree looks at the woodcutter. Then it went down, all that bulk at once, and the floor jumped when it landed. Dust rolled off its blackened back and settled.
+
+The torches hissed. Nobody spoke.
+
+Dole leaned on his axe and stared at the carcass. "Well," he managed, breath still ragged. "Well. That's the level done, near as I know it." He limped over and nudged the chief's arm with his boot, then crouched by the broken spear lying beside it, iron head snapped from the shaft. "Nothing in that but kindling." He fished a single copper from a fold of the chief's belt-hide and tossed it to Alaric, keeping one for himself.
+
+By the fire pit, tucked in a hide-wrapped bundle, sat two small clay flasks — fine work, stoppered with wax, the liquid inside glowing faintly when the light caught it. Dole whistled at those. "Healing draughts, good ones. Split fair, I'd say — one each." He pushed one across to Alaric and pocketed the other.
+
+Somewhere deep below, the war-drum that had been knocking away at the world's edges all this while stopped. Not faded — stopped, clean, and the silence it left was louder than the beating had been.
+
+Dole noticed it too, and his shoulders came down a good inch. "There it goes. That's the shaman's drum, that is, or I'm my mother's cousin. Level's yours." He grinned, tired and gap-toothed. "Ours, I mean."
+
+Warmth ran through Alaric — the System's quiet arithmetic of survival, strength settling into him, two levels deep.
+  EV quest.ready {"id": "quest.clear_mossback_warrens_level_1", "note": "Dole: \"That's the level done, near as I know it\"; the shaman's war-drum below stopped clean, and Dole called the level theirs"}
+  EV memory.recorded {"memory": {"id": "m.t22.m48.d2.1", "turn": 22, "minute": 885, "text": "The Palisade Chief went down to {pc}'s bolt through fire-split scale; Dole split the spoils fair — a copper and a healing draught each — and the war-drum below fell silent.", "who": ["npc.dole", "pc"], "witnesses": ["pc", "npc.dole"], "seen": ["pc", "npc.dole"], "location": "realm.duskreach", "place": "Mossback Warrens › part 4 of level 1", "importance": 8, "kind": "narrated", "msg": 48}}
+  EV object.marked {"id": "obj.slip.clear_mossback_warrens_level_1", "mark": "READY — the Guild seal shows the contract fulfilled", "by": "guild", "turn": 22}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 42707, "repaired": false, "deltas": 2, "rejected": 0}
+
+=== M49 USER Alaric Red 2026-11-30T20:18:08.005Z T=23 route=v4
+  ACTION_INPUT {"v": 1, "id": "e48687d1-5fd8-4678-b695-0a1b677fd662", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "059be418", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "f220b78a-8c69-4efd-b711-cf7414eafd25", "kind": "give", "object": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "to": "npc.dole"}, "text": "Geben: fine F-Rank Healing Potion an Dole", "label": "Geben: fine F-Rank Healing Potion an Dole"}
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "f220b78a-8c69-4efd-b711-cf7414eafd25", "kind": "give", "object": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "to": "npc.dole", "source": "hud"}]}
+  TEXT Geben: fine F-Rank Healing Potion an Dole
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "give", "object": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "to": "npc.dole"}], "dropped": []}
+  EV object.moved {"id": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "to": {"entity": "npc.dole"}, "delivery_origin": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.1", "delivery_capacity": 1}
+  EV cmd.resolved {"seq": 1, "type": "give", "status": "resolved", "quote": null}
+  EV pulse.rolled {"v": 2, "turn": 23, "at": "loc.mossback_warrens.l1_s4", "exposure": "scene", "frame": "dungeon", "phase": "day", "base": 15, "region": "dungeon", "misses_before": 1, "p": 17.25, "roll": 47.53, "open": false, "kind": null, "leg": null, "floor": 1}
+  PERF {"engine_ms": 14, "folds": 1, "fold_ms": 2}
+
+=== M50 NARR Avereth Engine Test v4 2026-11-30T20:18:41.496Z T=None route=None
+  TEXT The clay flask changed hands, still cool and faintly glowing through the wrap.
+
+Dole turned it over twice, as if to check it was real. "This is the good one." He looked up at Alaric, then at the chief's carcass, then back. "You're giving me the good one." He stopped turning it and closed his fist around it. "You're hurt yourself — I saw you take that scrape at the lookouts." But he didn't offer it back. He tucked it inside his jerkin, careful, against the chest, and patted it flat. "Dole," he said, and stuck out a pitch-stained hand. "Since we're splitting spoils and all. Dole Merrow. Folk just say Dole."
+
+His grip was bark-rough, quick. He let go and wiped his palm on his trouser leg, embarrassed by it after the fact.
+
+"Right." He nodded at the two ways out — the tunnel they'd come through, and the downward passage at the chamber's far side, where the air came up cooler and damp, smelling of wet moss and something older. "That's the deep stair, that one. Level two. Shamans and worse live down there, and I've got a wife in Ashbridge who'll skin me if I die on a Sunday." He hefted his axe onto his shoulder. "But you're the one with the fire, so. Your call which way. I'm not proud — I'll follow you up or down."
+  EV delta.rejected {"item": {"scene": null, "seq": 1, "type": "object.move", "object": "obj.reward.enct20.monmossback_warrens_c1_l1_e3.2", "qty": 1, "to": "npc.dole"}, "rule": "pc_inventory", "reason": "what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion"}
+  EV entity.updated {"id": "npc.dole", "set": {"name": "Dole Merrow", "known_name": "Dole Merrow", "descriptors": ["dole merrow"]}}
+  EV memory.recorded {"memory": {"id": "m.t23.m50.ep", "turn": 23, "minute": 885, "text": "Mossback Warrens › part 4 of level 1: {pc}: \"Geben: fine F-Rank Healing Potion an Dole\"", "who": ["pc"], "about": ["npc.dole"], "witnesses": ["pc"], "seen": ["pc"], "location": "realm.duskreach", "place": "Mossback Warrens › part 4 of level 1", "importance": 3, "kind": "episode", "msg": 50}}
+  EV pulse.outcome {"v": 2, "turn": 23, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "slots": 0, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 37721, "repaired": false, "deltas": 2, "rejected": 1}
+
+=== M51 USER Alaric Red 2026-11-30T20:19:58.492Z T=24 route=v4
+  ACTION_INPUT {"v": 1, "id": "701e439b-a9a0-4e47-b0e4-72dcf1a87c0c", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "911835d0", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "7bffab23-75dc-4ab6-ab18-b3cecb53fb71", "kind": "go", "move": "go", "to": "loc.ashbridge.guild_hall", "label": "Hinaus und weiter: Adventurers' Guild hall, Ashbridge"}, "text": "lets go back and turn it in. before your wife comes and kills me too haha", …
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "7bffab23-75dc-4ab6-ab18-b3cecb53fb71", "kind": "go", "move": "go", "to": "loc.ashbridge.guild_hall", "label": "Hinaus und weiter: Adventurers' Guild hall, Ashbridge", "source": "hud"}]}
+  TEXT lets go back and turn it in. before your wife comes and kills me too haha
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "go", "to": "loc.ashbridge.guild_hall", "quote": "I leave the dungeon and go on to Adventurers' Guild hall, Ashbridge"}], "dropped": []}
+  EV intent.set {"intent": {"id": "intent.2", "goal": "reach Adventurers' Guild hall, Ashbridge", "place": "loc.ashbridge.guild_hall", "status": "active", "since": {"turn": 24, "minute": 885}, "updated": {"turn": 24, "minute": 885}, "quote": "I leave the dungeon and go on to Adventurers' Guild hall, Ashbridge", "why": "he set off for it"}}
+  EV cmd.resolved {"seq": 1, "type": "go", "status": "authorized", "quote": "I leave the dungeon and go on to Adventurers' Guild hall, Ashbridge"}
+  PERF {"engine_ms": 16, "folds": 1, "fold_ms": 2}
+
+=== M52 NARR Avereth Engine Test v4 2026-11-30T20:21:25.023Z T=None route=None
+  TEXT Dole laughed — a startled bark of it, too loud for the chamber, and he clapped a hand over his own mouth. "She would, too. She's got a temper like a kicked beehive, Berta. Come on, then, before the drum-pausing gives anything down there ideas."
+
+They went back the way they'd come, through the goblin tunnels with their moss-slick walls and the smell of old smoke. The palisades stood open and silent now, the scraping-and-giggling corners empty, and the walk out had an easier shape to it than the walk in. Dole kept low to the wall out of habit and whispered the first hundred paces, then gave it up. By the last stretch of tunnel he was talking normally again, mostly about Berta's stew and how Sunday was the wrong day to die for a number of practical reasons.
+
+Daylight at the warren mouth came down like a bucket of cold water. The mossy hill, the grey afternoon, birds — actual birds, singing. Dole stood in the entrance a moment and just breathed.
+
+"Right," he said. "Ashbridge. Half an hour if we don't dawdle, and I intend to dawdle exactly none."
+
+The road ran down through open country, hedgerows and a mill in the middle distance, a carter with a load of turnips who gave them a nod. Ashbridge rose out of the low ground before long — chimney smoke, a market square winding down for the day, and the Guild hall on its corner with the charter-board by the door and the Duskreach crown worked into the lintel.
+
+Inside it was cool and smelled of ink and candlewax. Behind the counter, a woman with a quill behind one ear looked up from a stack of papers — Maren, by the desk plaque. Her eyes went from Alaric's face to the Guild plate in his hand to the smear of black goblin blood down his robes, and she set her quill down.
+
+"Well," she said. "Contract slip, and I'll want the whole story. You're back early for a level-one clearing — and you," she added, nodding past him at Dole, "are not on the ledger for this one."
+  EV time.advanced {"minutes": 15, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 17, "why": "travel", "fraction": 2400}
+  EV scene.moved {"at": "loc.mossback_warrens", "location": "realm.duskreach", "place": "Mossback Warrens", "reset_present": true, "track_history": true}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV time.advanced {"minutes": 30, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 20, "why": "travel", "fraction": 600}
+  EV scene.moved {"at": "loc.ashbridge.guild_hall", "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "reset_present": true, "track_history": true}
+  EV scene.entered {"id": "npc.dole", "band": "SHORT"}
+  EV intent.set {"intent": {"id": "intent.2", "goal": "reach Adventurers' Guild hall, Ashbridge", "place": "loc.ashbridge.guild_hall", "status": "done", "since": {"turn": 24, "minute": 885}, "updated": {"turn": 24, "minute": 930}, "quote": "I leave the dungeon and go on to Adventurers' Guild hall, Ashbridge", "why": "he arrived at Adventurers' Guild hall, Ashbridge"}}
+  EV scene.entered {"id": "npc.maren", "band": null}
+  EV entity.updated {"id": "npc.dole", "set": {"known_name": null}}
+  EV delta.rejected {"item": {"scene": null, "seq": 6, "type": "learn", "from": "obj.guild_plate", "who": "npc.maren", "s": "Alaric", "p": "name", "o": "Alaric", "how": "witnessed"}, "rule": "knowledge_source", "reason": "A direct report needs its speaker and listener here."}
+  EV time.advanced {"minutes": 15, "why": "travel", "travellers": ["pc", "npc.dole"]}
+  EV resource.changed {"id": "pc", "resource": "mp", "value": 21, "why": "travel", "fraction": 2700}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 945}
+  EV memory.recorded {"memory": {"id": "m.t24.m52.ep", "turn": 24, "minute": 945, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"lets go back and turn it in. before your wife comes and kills me too haha\"", "who": ["pc"], "about": ["npc.dole", "npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 52}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 17206, "repaired": false, "deltas": 6, "rejected": 1}
+
+=== M53 USER Alaric Red 2026-11-30T20:21:55.733Z T=25 route=v4
+  ACTION_INPUT {"v": 1, "id": "afb23453-82cf-4ec7-a5b1-0473d8089173", "revision": 1, "origin": {"avatar_url": "Avereth Engine Test v4.png", "file_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms", "ch_name": "Avereth Engine Test v4", "campaign": 1426990816}, "base_revision": "95446add", "encounter": null, "mode": "hud_roleplay", "selection": {"id": "4a18e3e2-6adf-46b6-be72-52c1ed2a1677", "kind": "quest.turn_in", "quest": "quest.clear_mossback_warrens_level_1"}, "text": "Abgeben: Clear Mossback Warrens Level 1", "label": "Abgeben: Clear Mossback Warrens Level 1"}
+  IR {"v": "ir-1", "route": "v4", "reason": "hud", "links": [], "acts": [{"id": "4a18e3e2-6adf-46b6-be72-52c1ed2a1677", "kind": "quest.turn_in", "quest": "quest.clear_mossback_warrens_level_1", "source": "hud"}]}
+  TEXT Abgeben: Clear Mossback Warrens Level 1
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 0, "failed": false, "commands": [{"seq": 1, "type": "quest.turn_in", "quest": "quest.clear_mossback_warrens_level_1"}], "dropped": []}
+  EV proof.checked {"quest": "quest.clear_mossback_warrens_level_1", "ok": true, "reason": null, "mode": "dungeon_clear"}
+  EV coin.changed {"id": "pc", "value": 196, "delta": 160, "why": "Guild payout: Clear Mossback Warrens Level 1"}
+  EV transaction.completed {"to": "pc", "from": "guild", "cp": 160, "for": "Clear Mossback Warrens Level 1", "quest": "quest.clear_mossback_warrens_level_1", "at": "loc.ashbridge.guild_hall"}
+  EV xp.changed {"id": "pc", "xp": 461, "amount": 450, "reason": "Quest XP: Clear Mossback Warrens Level 1", "quest": "quest.clear_mossback_warrens_level_1"}
+  EV level.up {"id": "pc", "level": 5, "xp_after": 61, "free_points": 5, "favored": [], "rank": "F"}
+  EV xp.changed {"id": "npc.dole", "xp": 559, "amount": 450, "reason": "Quest XP: Clear Mossback Warrens Level 1", "quest": "quest.clear_mossback_warrens_level_1"}
+  EV level.up {"id": "npc.dole", "level": 5, "xp_after": 159, "free_points": 5, "favored": [], "rank": "F"}
+  EV stat.assigned {"id": "npc.dole", "stat": "STR", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "VIT", "amount": 2}
+  EV stat.assigned {"id": "npc.dole", "stat": "AGI", "amount": 1}
+  EV party.claim {"id": "quest.clear_mossback_warrens_level_1/npc.dole", "who": "npc.dole", "source": "quest.clear_mossback_warrens_level_1", "agreement": null, "amount": 80, "paid": 0, "previous": 0}
+  EV coin.changed {"id": "pc", "value": 116, "delta": -80, "why": "Shared quest reward quest.clear_mossback_warrens_level_1"}
+  EV coin.changed {"id": "npc.dole", "value": 85, "delta": 80, "why": "Shared quest reward quest.clear_mossback_warrens_level_1"}
+  EV transaction.completed {"from": "pc", "to": "npc.dole", "cp": 80, "for": "Shared quest reward quest.clear_mossback_warrens_level_1", "at": "loc.ashbridge.guild_hall", "claim": "quest.clear_mossback_warrens_level_1/npc.dole"}
+  EV party.claim {"id": "quest.clear_mossback_warrens_level_1/npc.dole", "who": "npc.dole", "source": "quest.clear_mossback_warrens_level_1", "agreement": null, "amount": 80, "paid": 80, "previous": 1, "revision": 1}
+  EV quest.status {"id": "quest.clear_mossback_warrens_level_1", "from": "active", "to": "completed", "at": "loc.ashbridge.guild_hall", "step": 1}
+  EV fact.asserted {"fact": {"id": "f.pc.completed.quest.clear_mossback_warrens_level_1", "s": "pc", "p": "completed_contract", "o": "Clear Mossback Warrens Level 1", "since": {"turn": 25, "minute": 945}, "until": null, "visibility": "public", "importance": 0.7, "hard": false, "source": {"kind": "engine"}}}
+  EV knowledge.gained {"who": "npc.dole", "about": "f.pc.completed.quest.clear_mossback_warrens_level_1", "stance": "knows", "source": "witnessed", "turn": 25, "minute": 945}
+  EV knowledge.gained {"who": "npc.maren", "about": "f.pc.completed.quest.clear_mossback_warrens_level_1", "stance": "knows", "source": "witnessed", "turn": 25, "minute": 945}
+  EV cmd.resolved {"seq": 1, "type": "quest.turn_in", "status": "resolved", "quote": null}
+  EV pulse.rolled {"v": 2, "turn": 25, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 1, "p": 4, "roll": 58.23, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 14, "folds": 1, "fold_ms": 3}
+
+=== M54 NARR Avereth Engine Test v4 2026-11-30T20:22:19.097Z T=None route=None
+  TEXT Maren took the slip, held it up to the candlelight, and watched the seal shift from amber to green. "READY and confirmed," she said, and reached for the strongbox under the counter. Coins counted out on the worn wood in two neat stacks — a gold and six silver. "One hundred sixty copper for the level-one clearing."
+
+She pushed one stack across to Dole without being asked. "Party share, per the ledger rules. You did come back alive, which is more than half the folk who take this one can say."
+
+Dole stared at the eight silver like she'd handed him a live eel. "There's a share? For me?" He looked at Alaric, then at the coins, then picked them up quickly before anyone changed their mind. "Berta's not going to believe this. I'm going to be a legend at the tannery." He swept the silver into his belt-pouch, beaming.
+
+Maren dipped her quill and made two entries in the big ledger, unhurried. "Clearing logged, payout logged." Then she looked up properly at Alaric — the robes, the staff, the red eyes, the blood he hadn't bothered wiping off. "You handled a palisade chief with a level-one contract. That's worth knowing." She set the quill down. "The board's got fresh work up if you want it. Reedbed serpents, a beast problem at the Tannery Run, wolves on the Barrow Field. Or you can tell me how the shaman's drum got quiet under your feet, because I heard it from here this morning and I'd like to know who stopped it."
+
+Dole was already halfway to the door, silver-weighted and cheerful. "I'm off to Berta before dark makes me a liar. Alaric — " he paused, hand on the doorframe, and grinned. "If you go down to level two, find me first. I know the tunnels now, near enough." The door swung shut behind him and the street noise came in briefly with the smell of bread from the baker's next door.
+  EV time.advanced {"minutes": 5, "why": "narration"}
+  EV scene.left {"id": "npc.dole"}
+  EV entity.updated {"id": "npc.dole", "set": {"at": null}}
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "thread", "reporter": "npc.dole", "id": null, "text": "Dole offers to guide Alaric through Mossback Warrens level two if Alaric finds him first; he knows the tunnels now, near enough.", "kind": "request", "status": "open", "recall_at": "loc.ashbridge", "who": ["npc.dole", "pc"], "resolution": null}, "rule": "thread_source", "reason": "The named speaker must be present for this report."}
+  EV thread.set {"thread": {"id": "thread.t25.1", "text": "Maren asks how the shaman's drum went quiet under Alaric's feet; she heard it from the hall that morning and wants to know who stopped it.", "kind": "mystery", "status": "open", "since": {"turn": 25, "minute": 950}, "updated": {"turn": 25, "minute": 950}, "source": {"kind": "narration", "msg": 54}, "at": "loc.ashbridge.guild_hall", "recall_at": "loc.ashbridge.guild_hall", "who": ["npc.maren"], "report": {"text": "Maren asks how the shaman's drum went qu…
+  EV scene.awareness {"id": "npc.maren", "level": "aware"}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 950}
+  EV object.marked {"id": "obj.slip.clear_mossback_warrens_level_1", "mark": "COMPLETED — paid out by the Guild", "by": "guild", "turn": 25}
+  EV memory.recorded {"memory": {"id": "m.t25.m54.ep", "turn": 25, "minute": 950, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"Abgeben: Clear Mossback Warrens Level 1\"", "who": ["pc"], "about": ["npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 54}}
+  EV pulse.outcome {"v": 2, "turn": 25, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 1, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 73119, "repaired": false, "deltas": 4, "rejected": 1}
+
+=== M55 USER Alaric Red 2026-11-30T20:24:56.424Z T=None route=v4
+  IR {"v": "ir-1", "route": "v3", "reason": "command", "links": [], "acts": [{"act": "command", "source": "parser", "name": "party", "arg": "disband"}]}
+  TEXT #party disband
+  EV party.member {"who": "npc.dole", "mode": "left", "at": "loc.ashbridge.guild_hall", "request": null, "previous": 1, "source": {"actor": "pc", "quote": "#party disband", "turn": 25, "at": "loc.ashbridge.guild_hall"}, "agreement": "party.npc.dole.289152c8", "standard": true, "combat": true, "priority": null, "watch": false, "formation": null, "revision": 1, "lastSeen": {"turn": 25, "minute": 950, "at": "loc.ashbridge.guild_hall", "sheet": {"level": 5, "class": null, "training": "untrained", "stats": {"STR": 14,…
+  PERF {"engine_ms": 12, "folds": 1, "fold_ms": 3}
+
+=== M56 SYS Avereth System 30.11.2026, 21:24:56 T=None route=None
+  PANEL ```
+[SYSTEM // PARTY]
+The party has disbanded.
+```
+
+=== M57 USER Alaric Red 2026-11-30T20:25:16.908Z T=None route=v3
+  IR {"v": "ir-1", "route": "v3", "reason": "command", "links": [], "acts": [{"act": "command", "source": "parser", "name": "assign", "arg": "int 7 wil 3 agi 3 per 2"}]}
+  TEXT #assign int 7 wil 3 agi 3 per 2
+  EV stat.assigned {"id": "pc", "stat": "INT", "amount": 7}
+  EV stat.assigned {"id": "pc", "stat": "WIL", "amount": 3}
+  EV stat.assigned {"id": "pc", "stat": "AGI", "amount": 3}
+  EV stat.assigned {"id": "pc", "stat": "PER", "amount": 2}
+  PERF {"engine_ms": 9, "folds": 1, "fold_ms": 5}
+
+=== M58 SYS Avereth System 30.11.2026, 21:25:17 T=None route=None
+  PANEL ```
+[SYSTEM // ASSIGN]
+INT +7 -> 17
+WIL +3 -> 10
+AGI +3 -> 8
+PER +2 -> 7
+Free Stat Points left: 0 (current HP/MP/STA are not refilled)
+```
+
+=== M59 USER Alaric Red 2026-11-30T20:25:42.030Z T=26 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": []}
+  TEXT *i offer my hand with a smile* then have a good day Dole im sure we will see each other around again soon enough
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 20683, "failed": false, "commands": [], "dropped": []}
+  EV pulse.rolled {"v": 2, "turn": 26, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 2, "p": 5, "roll": 41.02, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 22, "folds": 1, "fold_ms": 5}
+
+=== M60 NARR Avereth Engine Test v4 2026-11-30T20:26:50.989Z T=None route=None
+  TEXT Dole was already through the door. Alaric's hand closed on cool air and the last of the street noise, and through the narrowing gap came a cheerful wave from the middle of the square, silver-heavy and bound for Berta. Then the door settled back into its frame and the hall was quiet again, candle-wax and ink.
+
+The doorframe held the ghost of a grin for a moment longer. The baker's next door pounded dough somewhere out of sight; a cart rumbled past toward the mill road.
+
+Maren watched the door a heartbeat, then pulled a fresh sheet toward her. "Tannery man, that one. Good hands, no head for numbers." She squared the paper against the counter's edge and looked at Alaric properly — the blood down his robes, the staff, the eyes. "Now. The shaman's drum. I've sat at this counter eleven years and I have heard that drum start up under a dozen parties, and I have heard what comes up the tunnel after it." She tapped the ledger with two fingers. "This morning it stopped. Mid-beat, like a hand laid on the skin. And half an hour later you two walk out with the level-one slip green." She waited, unhurried, quill resting in the ink pot. "I'm not prying for the ledger. But the next party I send down that hill will want to know what's changed down there, and you're the only soul in Ashbridge who can tell me."
+  EV fact.asserted {"fact": {"id": "f.t26.m60.d1.1", "s": "npc.maren", "p": "manner", "o": "unhurried, patient questioning; eleven years at the counter", "since": {"turn": 26, "minute": 950}, "until": null, "visibility": "public", "importance": 0.5, "hard": false, "source": {"kind": "narration", "msg": 60, "because": null}}}
+  EV memory.recorded {"memory": {"id": "m.t26.m60.ep", "turn": 26, "minute": 950, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"*i offer my hand with a smile* then have a good day Dole im sure we will see each other around again soon enough\"", "who": ["pc"], "about": ["npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 60}}
+  EV pulse.outcome {"v": 2, "turn": 26, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 13074, "repaired": false, "deltas": 1, "rejected": 0}
+
+=== M61 USER Alaric Red 2026-11-30T20:28:04.496Z T=27 route=v4
+  IR {"v": "ir-1", "route": "v4", "reason": "planner", "links": [], "acts": []}
+  TEXT I dont know. we didnt dare go to investigate the drum and level 2 further before we went back here
+  EV cmd.interpreted {"version": "plan-c0.2", "source": "json", "ms": 5357, "failed": false, "commands": [], "dropped": []}
+  EV pulse.rolled {"v": 2, "turn": 27, "at": "loc.ashbridge.guild_hall", "exposure": "scene", "frame": "inside", "phase": "day", "base": 3, "region": "settlement", "misses_before": 3, "p": 6, "roll": 75.73, "open": false, "kind": null, "leg": null}
+  PERF {"engine_ms": 14, "folds": 1, "fold_ms": 3}
+
+=== M62 NARR Avereth Engine Test v4 2026-11-30T20:28:31.951Z T=None route=None
+  TEXT Maren's quill came up out of the ink pot and hovered there, dripping. "You didn't dare," she repeated. "You went into the palisade, got the chief, and came back up, and you didn't go and look."
+
+She set the quill down and leaned a hip against the counter. "You'd be surprised how rare that is. Most who stop a drum want to know why. Some go down to level two on the strength of a good morning and come back as a story I tell new parties." She studied him a moment longer — the black smear on the robes, the steady way he stood. "Whatever quieted it, it didn't come up after you. That's the part I care about. Eleven years, and the rule holds: the drum plays until something answers it."
+
+She pulled the ledger back toward herself and squared it. "So. The warrens keep their level two, shaman and whatever else, and I'll keep writing it Rank E on the board. No hero will thank you for not going deeper, but the ones who come back might."
+
+From the square outside came the clatter of shutters, the baker's boy calling the last loaves half-price. Maren glanced at the candle mark against the window light.
+
+"Afternoon's getting on. Board's still up if you want work today — serpents in the reedbed are best taken before dusk, the Tannery Run beast doesn't care what hour it is, and the Barrow Field wolves will keep till morning." She left the ledger open and waited, hands flat on the counter. "Or you walk out of here a paid man with a clean slip and no debts. Both are respectable."
+  EV delta.rejected {"item": {"scene": null, "seq": 3, "type": "fact", "s": "loc.mossback_warrens", "p": "level_two_status", "o": "level two keeps its shaman and drum; Maren keeps listing it Rank E on the board"}, "rule": "engine_owned_fact", "reason": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"}
+  EV time.advanced {"minutes": 5, "why": "narration"}
+  EV delta.rejected {"item": {"scene": null, "seq": 2, "type": "fact", "s": "npc.maren", "p": "manner", "o": "measured, probing questions; weighs a man before she trusts him"}, "rule": "anchor_scope", "reason": "manner of npc.maren: already set in this presence; it changes at most once in a later one"}
+  EV quest.detailed {"id": "quest.thin_the_reedbed_serpents", "note": "Maren advises the reedbed serpents are best taken before dusk; the Tannery Run beast hunts at any hour; the Barrow Field wolves can wait till morning.", "schedule": "reedbed serpents best before dusk"}
+  EV memory.recorded {"memory": {"id": "m.t27.m62.d5.1", "turn": 27, "minute": 955, "text": "Maren noted that whatever quieted the war-drum never came up after them — eleven years, and the drum plays until something answers it.", "who": ["npc.maren"], "witnesses": ["pc", "npc.maren"], "seen": ["pc", "npc.maren"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 7, "kind": "narrated", "msg": 62}}
+  EV dungeon.booked {"id": "loc.mossback_warrens", "to": 955}
+  EV memory.recorded {"memory": {"id": "m.t27.m62.ep", "turn": 27, "minute": 955, "text": "Adventurers' Guild hall, Ashbridge: {pc}: \"I dont know. we didnt dare go to investigate the drum and level 2 further before we went back here\"", "who": ["pc"], "about": ["npc.maren"], "witnesses": ["pc"], "seen": ["pc"], "location": "loc.ashbridge", "place": "Adventurers' Guild hall, Ashbridge", "importance": 3, "kind": "episode", "msg": 62}}
+  EV pulse.outcome {"v": 2, "turn": 27, "rolled": true, "open": false, "kind": null, "narrated": null, "heuristic": true, "persisted": {"threads": 0, "npc_reentries": 0, "persons": 0, "creatures": 0, "features": 0, "objects": 0, "places": 0, "fight": false, "rejected_pulse": 0}}
+  EV extract.applied {"version": "extract-5.27", "source": "extractor", "ms": 33423, "repaired": false, "deltas": 5, "rejected": 2}

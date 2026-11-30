@@ -1,0 +1,1096 @@
+{
+ "summary": {
+  "narrator": {
+   "requests": 25,
+   "responses": 24,
+   "aborted": 1,
+   "prompt": 273462,
+   "completion": 10304,
+   "cached": 0,
+   "max_prompt": 11861
+  },
+  "extractor": {
+   "requests": 24,
+   "responses": 24,
+   "aborted": 0,
+   "prompt": 363545,
+   "completion": 9220,
+   "cached": 0,
+   "max_prompt": 15909
+  },
+  "planner": {
+   "requests": 7,
+   "responses": 7,
+   "aborted": 0,
+   "prompt": 94093,
+   "completion": 193,
+   "cached": 0,
+   "max_prompt": 14235
+  },
+  "board": {
+   "requests": 1,
+   "responses": 1,
+   "aborted": 0,
+   "prompt": 2568,
+   "completion": 1162,
+   "cached": 0,
+   "max_prompt": 2568
+  },
+  "party_decision": {
+   "requests": 1,
+   "responses": 1,
+   "aborted": 0,
+   "prompt": 248,
+   "completion": 27,
+   "cached": 0,
+   "max_prompt": 248
+  }
+ },
+ "total": {
+  "requests": 58,
+  "responses": 57,
+  "aborted": 1,
+  "prompt": 733916,
+  "completion": 20906,
+  "cached": 0
+ },
+ "rows": [
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 55009,
+   "response": {
+    "created_utc": "18:53:55",
+    "finish": "stop",
+    "prompt_tokens": 10061,
+    "completion_tokens": 402,
+    "total_tokens": 10463,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 63055,
+   "response": {
+    "created_utc": "18:54:19",
+    "finish": "stop",
+    "prompt_tokens": 13871,
+    "completion_tokens": 156,
+    "total_tokens": 14027,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 55569,
+   "response": {
+    "created_utc": "18:57:19",
+    "finish": "stop",
+    "prompt_tokens": 12865,
+    "completion_tokens": 46,
+    "total_tokens": 12911,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 57579,
+   "response": {
+    "created_utc": "18:57:24",
+    "finish": "stop",
+    "prompt_tokens": 10610,
+    "completion_tokens": 320,
+    "total_tokens": 10930,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 63246,
+   "response": {
+    "created_utc": "18:57:51",
+    "finish": "stop",
+    "prompt_tokens": 13925,
+    "completion_tokens": 456,
+    "total_tokens": 14381,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 55746,
+   "response": {
+    "created_utc": "19:04:22",
+    "finish": "stop",
+    "prompt_tokens": 12911,
+    "completion_tokens": 78,
+    "total_tokens": 12989,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 59202,
+   "response": {
+    "created_utc": "19:04:28",
+    "finish": "stop",
+    "prompt_tokens": 10933,
+    "completion_tokens": 345,
+    "total_tokens": 11278,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 62738,
+   "response": {
+    "created_utc": "19:04:52",
+    "finish": "stop",
+    "prompt_tokens": 13795,
+    "completion_tokens": 186,
+    "total_tokens": 13981,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 55620,
+   "response": {
+    "created_utc": "19:08:23",
+    "finish": "stop",
+    "prompt_tokens": 12878,
+    "completion_tokens": 6,
+    "total_tokens": 12884,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60830,
+   "response": {
+    "created_utc": "19:08:30",
+    "finish": "stop",
+    "prompt_tokens": 11242,
+    "completion_tokens": 192,
+    "total_tokens": 11434,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 61683,
+   "response": {
+    "created_utc": "19:08:42",
+    "finish": "stop",
+    "prompt_tokens": 13589,
+    "completion_tokens": 457,
+    "total_tokens": 14046,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 55648,
+   "response": {
+    "created_utc": "19:09:20",
+    "finish": "stop",
+    "prompt_tokens": 12902,
+    "completion_tokens": 29,
+    "total_tokens": 12931,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "board",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "3000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.6",
+   "stream": "false",
+   "chars": 12508,
+   "response": {
+    "created_utc": "19:09:23",
+    "finish": "stop",
+    "prompt_tokens": 2568,
+    "completion_tokens": 1162,
+    "total_tokens": 3730,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60149,
+   "response": null,
+   "aborted": true
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 59241,
+   "response": {
+    "created_utc": "19:20:26",
+    "finish": "stop",
+    "prompt_tokens": 11057,
+    "completion_tokens": 327,
+    "total_tokens": 11384,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69438,
+   "response": {
+    "created_utc": "19:21:05",
+    "finish": "stop",
+    "prompt_tokens": 15479,
+    "completion_tokens": 81,
+    "total_tokens": 15560,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 59764,
+   "response": {
+    "created_utc": "19:23:06",
+    "finish": "stop",
+    "prompt_tokens": 11108,
+    "completion_tokens": 483,
+    "total_tokens": 11591,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 68591,
+   "response": {
+    "created_utc": "19:23:34",
+    "finish": "stop",
+    "prompt_tokens": 15339,
+    "completion_tokens": 641,
+    "total_tokens": 15980,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 60187,
+   "response": {
+    "created_utc": "19:28:49",
+    "finish": "stop",
+    "prompt_tokens": 14073,
+    "completion_tokens": 15,
+    "total_tokens": 14088,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 59369,
+   "response": {
+    "created_utc": "19:28:54",
+    "finish": "stop",
+    "prompt_tokens": 11092,
+    "completion_tokens": 314,
+    "total_tokens": 11406,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67299,
+   "response": {
+    "created_utc": "19:29:13",
+    "finish": "stop",
+    "prompt_tokens": 15058,
+    "completion_tokens": 640,
+    "total_tokens": 15698,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "party_decision",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "200",
+   "reasoning_effort": "'low'",
+   "temperature": "0.3",
+   "stream": "false",
+   "chars": 1576,
+   "response": {
+    "created_utc": "19:30:26",
+    "finish": "stop",
+    "prompt_tokens": 248,
+    "completion_tokens": 27,
+    "total_tokens": 275,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60564,
+   "response": {
+    "created_utc": "19:31:34",
+    "finish": "stop",
+    "prompt_tokens": 11373,
+    "completion_tokens": 420,
+    "total_tokens": 11793,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69283,
+   "response": {
+    "created_utc": "19:32:00",
+    "finish": "stop",
+    "prompt_tokens": 15502,
+    "completion_tokens": 1196,
+    "total_tokens": 16698,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60906,
+   "response": {
+    "created_utc": "19:34:40",
+    "finish": "stop",
+    "prompt_tokens": 11497,
+    "completion_tokens": 442,
+    "total_tokens": 11939,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67157,
+   "response": {
+    "created_utc": "19:35:09",
+    "finish": "stop",
+    "prompt_tokens": 15036,
+    "completion_tokens": 602,
+    "total_tokens": 15638,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60098,
+   "response": {
+    "created_utc": "19:37:53",
+    "finish": "stop",
+    "prompt_tokens": 11522,
+    "completion_tokens": 545,
+    "total_tokens": 12067,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67468,
+   "response": {
+    "created_utc": "19:38:28",
+    "finish": "stop",
+    "prompt_tokens": 15171,
+    "completion_tokens": 381,
+    "total_tokens": 15552,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 61029,
+   "response": {
+    "created_utc": "19:40:12",
+    "finish": "stop",
+    "prompt_tokens": 11690,
+    "completion_tokens": 465,
+    "total_tokens": 12155,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67073,
+   "response": {
+    "created_utc": "19:41:14",
+    "finish": "stop",
+    "prompt_tokens": 15082,
+    "completion_tokens": 188,
+    "total_tokens": 15270,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60528,
+   "response": {
+    "created_utc": "19:42:41",
+    "finish": "stop",
+    "prompt_tokens": 11613,
+    "completion_tokens": 500,
+    "total_tokens": 12113,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67865,
+   "response": {
+    "created_utc": "19:43:10",
+    "finish": "stop",
+    "prompt_tokens": 15298,
+    "completion_tokens": 240,
+    "total_tokens": 15538,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 61797,
+   "response": {
+    "created_utc": "19:44:35",
+    "finish": "stop",
+    "prompt_tokens": 11763,
+    "completion_tokens": 404,
+    "total_tokens": 12167,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69181,
+   "response": {
+    "created_utc": "19:44:59",
+    "finish": "stop",
+    "prompt_tokens": 15584,
+    "completion_tokens": 328,
+    "total_tokens": 15912,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60017,
+   "response": {
+    "created_utc": "19:49:56",
+    "finish": "stop",
+    "prompt_tokens": 11463,
+    "completion_tokens": 459,
+    "total_tokens": 11922,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 68144,
+   "response": {
+    "created_utc": "19:50:24",
+    "finish": "stop",
+    "prompt_tokens": 15382,
+    "completion_tokens": 373,
+    "total_tokens": 15755,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 62252,
+   "response": {
+    "created_utc": "19:51:46",
+    "finish": "stop",
+    "prompt_tokens": 11819,
+    "completion_tokens": 427,
+    "total_tokens": 12246,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69071,
+   "response": {
+    "created_utc": "19:52:12",
+    "finish": "stop",
+    "prompt_tokens": 15609,
+    "completion_tokens": 600,
+    "total_tokens": 16209,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 62343,
+   "response": {
+    "created_utc": "20:04:58",
+    "finish": "stop",
+    "prompt_tokens": 11831,
+    "completion_tokens": 524,
+    "total_tokens": 12355,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69484,
+   "response": {
+    "created_utc": "20:06:19",
+    "finish": "stop",
+    "prompt_tokens": 15700,
+    "completion_tokens": 536,
+    "total_tokens": 16236,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 62014,
+   "response": {
+    "created_utc": "20:07:49",
+    "finish": "stop",
+    "prompt_tokens": 11861,
+    "completion_tokens": 550,
+    "total_tokens": 12411,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 68090,
+   "response": {
+    "created_utc": "20:08:23",
+    "finish": "stop",
+    "prompt_tokens": 15358,
+    "completion_tokens": 113,
+    "total_tokens": 15471,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 61587,
+   "response": {
+    "created_utc": "20:11:16",
+    "finish": "stop",
+    "prompt_tokens": 11819,
+    "completion_tokens": 375,
+    "total_tokens": 12194,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67551,
+   "response": {
+    "created_utc": "20:11:45",
+    "finish": "stop",
+    "prompt_tokens": 15247,
+    "completion_tokens": 90,
+    "total_tokens": 15337,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 61243,
+   "response": {
+    "created_utc": "20:13:52",
+    "finish": "stop",
+    "prompt_tokens": 11621,
+    "completion_tokens": 467,
+    "total_tokens": 12088,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 68343,
+   "response": {
+    "created_utc": "20:14:41",
+    "finish": "stop",
+    "prompt_tokens": 15467,
+    "completion_tokens": 344,
+    "total_tokens": 15811,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60752,
+   "response": {
+    "created_utc": "20:18:10",
+    "finish": "stop",
+    "prompt_tokens": 11459,
+    "completion_tokens": 377,
+    "total_tokens": 11836,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 67412,
+   "response": {
+    "created_utc": "20:18:51",
+    "finish": "stop",
+    "prompt_tokens": 15290,
+    "completion_tokens": 169,
+    "total_tokens": 15459,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 62225,
+   "response": {
+    "created_utc": "20:20:00",
+    "finish": "stop",
+    "prompt_tokens": 11846,
+    "completion_tokens": 615,
+    "total_tokens": 12461,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 70218,
+   "response": {
+    "created_utc": "20:21:26",
+    "finish": "stop",
+    "prompt_tokens": 15909,
+    "completion_tokens": 407,
+    "total_tokens": 16316,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60520,
+   "response": {
+    "created_utc": "20:21:57",
+    "finish": "stop",
+    "prompt_tokens": 11468,
+    "completion_tokens": 486,
+    "total_tokens": 11954,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69824,
+   "response": {
+    "created_utc": "20:22:26",
+    "finish": "stop",
+    "prompt_tokens": 15806,
+    "completion_tokens": 564,
+    "total_tokens": 16370,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 60672,
+   "response": {
+    "created_utc": "20:26:00",
+    "finish": "stop",
+    "prompt_tokens": 14235,
+    "completion_tokens": 6,
+    "total_tokens": 14241,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60320,
+   "response": {
+    "created_utc": "20:26:04",
+    "finish": "stop",
+    "prompt_tokens": 11383,
+    "completion_tokens": 493,
+    "total_tokens": 11876,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 68821,
+   "response": {
+    "created_utc": "20:26:52",
+    "finish": "stop",
+    "prompt_tokens": 15504,
+    "completion_tokens": 133,
+    "total_tokens": 15637,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "planner",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "2000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 60655,
+   "response": {
+    "created_utc": "20:28:08",
+    "finish": "stop",
+    "prompt_tokens": 14229,
+    "completion_tokens": 13,
+    "total_tokens": 14242,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "narrator",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4096",
+   "reasoning_effort": "'low'",
+   "temperature": "0.9",
+   "stream": "false",
+   "chars": 60171,
+   "response": {
+    "created_utc": "20:28:11",
+    "finish": "stop",
+    "prompt_tokens": 11331,
+    "completion_tokens": 372,
+    "total_tokens": 11703,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  },
+  {
+   "role": "extractor",
+   "model": "'zai-org/GLM-5.3-Flash'",
+   "max_tokens": "4000",
+   "reasoning_effort": "'low'",
+   "temperature": "0.1",
+   "stream": "false",
+   "chars": 69034,
+   "response": {
+    "created_utc": "20:28:38",
+    "finish": "stop",
+    "prompt_tokens": 15544,
+    "completion_tokens": 339,
+    "total_tokens": 15883,
+    "cached_tokens": 0
+   },
+   "aborted": false
+  }
+ ]
+}

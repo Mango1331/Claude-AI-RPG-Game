@@ -1,0 +1,424 @@
+[
+ {
+  "M": 6,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 8,
+  "original": [
+   "domain_fact:fact#6",
+   "guild_canon:fact#4",
+   "guild_canon:fact#5",
+   "npc_continuity:aware#2",
+   "npc_continuity:learn#3",
+   "schema:person.new#1",
+   "standpoint_evidence:expected#1"
+  ],
+  "replay": [
+   "domain_fact:fact#6",
+   "guild_canon:fact#4",
+   "guild_canon:fact#5",
+   "identity_subject:learn#3",
+   "standpoint_evidence:expected#1"
+  ],
+  "same": false,
+  "error": null,
+  "reasons": [
+   {
+    "k": "guild_canon:fact#4",
+    "why": "the Guild's fees and payouts are the engine's canon, not a fact of the story"
+   },
+   {
+    "k": "guild_canon:fact#5",
+    "why": "the Guild's ranks are the engine's canon, not a fact of the story"
+   },
+   {
+    "k": "domain_fact:fact#6",
+    "why": "\"power_rank\" is state with its own delta (arrive/enter/leave, intent, the Guild's rank), not a fact"
+   },
+   {
+    "k": "identity_subject:learn#3",
+    "why": "\"Alaric Red\" is Alaric's name, not the clerk's: what someone learns of him is about pc"
+   },
+   {
+    "k": "standpoint_evidence:expected#1",
+    "why": "its words are not in the reply"
+   }
+  ]
+ },
+ {
+  "M": 10,
+  "original": [
+   "schema:learn#1"
+  ],
+  "replay": [
+   "knowledge_source:learn#1"
+  ],
+  "same": false,
+  "error": null,
+  "reasons": [
+   {
+    "k": "knowledge_source:learn#1",
+    "why": "A direct report needs its speaker and listener here."
+   }
+  ]
+ },
+ {
+  "M": 12,
+  "original": [
+   "anchor_first_contact:fact#4",
+   "knowledge_source:learn#2"
+  ],
+  "replay": [
+   "anchor_first_contact:fact#4",
+   "knowledge_source:learn#2"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "knowledge_source:learn#2",
+    "why": "A direct report needs its speaker and listener here."
+   },
+   {
+    "k": "anchor_first_contact:fact#4",
+    "why": "voice of npc.maren: a lasting trait only from a later encounter (nothing shared with Alaric before this presence began)"
+   }
+  ]
+ },
+ {
+  "M": 14,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 16,
+  "original": [
+   "party_decision:party#3"
+  ],
+  "replay": [
+   "party_decision:party#3"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "party_decision:party#3",
+    "why": "The decision needs words from the identified speaker."
+   }
+  ]
+ },
+ {
+  "M": 18,
+  "original": [
+   "party_decision:party#1"
+  ],
+  "replay": [
+   "party_decision:party#1"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "party_decision:party#1",
+    "why": "The decision needs words from the identified speaker."
+   }
+  ]
+ },
+ {
+  "M": 22,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 24,
+  "original": [
+   "engine_owned_fact:fact#4",
+   "identity_subject:learn#2"
+  ],
+  "replay": [
+   "engine_owned_fact:fact#4",
+   "identity_subject:learn#2"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "engine_owned_fact:fact#4",
+    "why": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
+   },
+   {
+    "k": "identity_subject:learn#2",
+    "why": "\"Alaric\" is Alaric's name, not the guard's: what someone learns of him is about pc"
+   }
+  ]
+ },
+ {
+  "M": 26,
+  "original": [
+   "world_rule:position#3",
+   "world_rule:position#4"
+  ],
+  "replay": [
+   "world_rule:position#3",
+   "world_rule:position#4"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "world_rule:position#3",
+    "why": "positions of combatants are engine-owned during ACTIVE combat"
+   },
+   {
+    "k": "world_rule:position#4",
+    "why": "positions of combatants are engine-owned during ACTIVE combat"
+   }
+  ]
+ },
+ {
+  "M": 28,
+  "original": [
+   "npc_presence:position#2",
+   "world_rule:position#1"
+  ],
+  "replay": [
+   "npc_presence:position#2",
+   "world_rule:position#1"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "world_rule:position#1",
+    "why": "positions of combatants are engine-owned during ACTIVE combat"
+   },
+   {
+    "k": "npc_presence:position#2",
+    "why": "The recorded state does not permit npc.dole here."
+   }
+  ]
+ },
+ {
+  "M": 30,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 34,
+  "original": [
+   "group_unclear:aware#4",
+   "group_unclear:position#5"
+  ],
+  "replay": [
+   "group_unclear:aware#4",
+   "group_unclear:position#5"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "group_unclear:aware#4",
+    "why": "the evidence \"Neither had looked toward the tunnel mouth yet; the fire's g\" is not in the reply"
+   },
+   {
+    "k": "group_unclear:position#5",
+    "why": "the evidence \"two goblins stood at ease by a small fire pit in the chamber\" is not in the reply"
+   }
+  ]
+ },
+ {
+  "M": 36,
+  "original": [
+   "engine_owned_combat:memory#4",
+   "time_authority:time#1"
+  ],
+  "replay": [
+   "engine_owned_combat:memory#4",
+   "time_authority:time#1"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "time_authority:time#1",
+    "why": "Event minutes need an open event and a narrated delay."
+   },
+   {
+    "k": "engine_owned_combat:memory#4",
+    "why": "a memory of deaths the engine has not booked (1 staggered survivor himself dead: the engine's fights have 0 dead)"
+   }
+  ]
+ },
+ {
+  "M": 40,
+  "original": [
+   "dungeon_way:passage#7",
+   "dungeon_way:passage#8"
+  ],
+  "replay": [
+   "dungeon_way:passage#7",
+   "dungeon_way:passage#8"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "dungeon_way:passage#7",
+    "why": "the engine keeps the ways of Mossback Warrens: he goes on, back, down or out along its parts, never by a way the story tells"
+   },
+   {
+    "k": "dungeon_way:passage#8",
+    "why": "the engine keeps the ways of Mossback Warrens: he goes on, back, down or out along its parts, never by a way the story tells"
+   }
+  ]
+ },
+ {
+  "M": 42,
+  "original": [
+   "creature_continuity:aware#4",
+   "creature_continuity:position#5",
+   "dungeon_sight:creature.new#3"
+  ],
+  "replay": [
+   "creature_continuity:aware#4",
+   "creature_continuity:position#5",
+   "dungeon_sight:creature.new#3"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "dungeon_sight:creature.new#3",
+    "why": "A threshold sighting needs a view of identifiable individuals of the entrance encounter and their actual distance."
+   },
+   {
+    "k": "creature_continuity:aware#4",
+    "why": "dependent claim about a creature this reply could not book"
+   },
+   {
+    "k": "creature_continuity:position#5",
+    "why": "dependent claim about a creature this reply could not book"
+   }
+  ]
+ },
+ {
+  "M": 44,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 46,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 48,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 50,
+  "original": [
+   "pc_inventory:object.move#1"
+  ],
+  "replay": [
+   "pc_inventory:object.move#1"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "pc_inventory:object.move#1",
+    "why": "what Alaric holds leaves him only through his own command (give, drop, sell, use) or a coercion"
+   }
+  ]
+ },
+ {
+  "M": 52,
+  "original": [
+   "knowledge_source:learn#6"
+  ],
+  "replay": [
+   "knowledge_source:learn#6"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "knowledge_source:learn#6",
+    "why": "A direct report needs its speaker and listener here."
+   }
+  ]
+ },
+ {
+  "M": 54,
+  "original": [
+   "thread_source:thread#3"
+  ],
+  "replay": [
+   "thread_source:thread#3"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "thread_source:thread#3",
+    "why": "The named speaker must be present for this report."
+   }
+  ]
+ },
+ {
+  "M": 60,
+  "original": [],
+  "replay": [],
+  "same": true,
+  "error": null,
+  "reasons": []
+ },
+ {
+  "M": 62,
+  "original": [
+   "anchor_scope:fact#2",
+   "engine_owned_fact:fact#3"
+  ],
+  "replay": [
+   "anchor_scope:fact#2",
+   "engine_owned_fact:fact#3"
+  ],
+  "same": true,
+  "error": null,
+  "reasons": [
+   {
+    "k": "engine_owned_fact:fact#3",
+    "why": "a known Guild contract keeps payout and formal status/completion in the engine domain; use quest.detail/quest.progress/quest.ready for story progress instead of overriding that state with a free fact"
+   },
+   {
+    "k": "anchor_scope:fact#2",
+    "why": "manner of npc.maren: already set in this presence; it changes at most once in a later one"
+   }
+  ]
+ }
+]

@@ -1,0 +1,17 @@
+{
+ "chat": "chat_5000.jsonl",
+ "messages": 5001,
+ "states_checked": 252,
+ "record_checks": 4960,
+ "resume_checks": 26,
+ "ms": 620035,
+ "verletzungen": 0,
+ "hinweise": 0,
+ "found": [
+  {
+   "sev": "info",
+   "id": "M4.edit_effect",
+   "msg": "an edit of message 2502 without restore: record kept, state unchanged"
+  }
+ ]
+}

@@ -17,7 +17,7 @@ Keine Kanon-, Register- oder Produktänderung, keine kostenpflichtigen Providerr
 4. **Lange Kampagnen kosten Kontinuität, bevor sie Zeit kosten.** Die Planner- und Extractor-Kataloge wachsen ohne Obergrenze mit bekannten Orten, gehaltenen Gegenständen und Verträgen, bei 2.500 Nachrichten um ≈ 3.700 und bei 5.000 um ≈ 4.650 Tokens je Extractor-Aufruf. Der budgetierte Erzählerblock bleibt im Rahmen. Ab ≈ 1.000 Nachrichten verwirft er aber auch bei natürlicher Szenengröße in den Profilen `party`, `quest`, `erinnerung` und `mixed` in 67–80 % der Züge den Begleiterblock, die Personenkontinuität in 20–70 %. Ursache sind höher eingestufte, mitwachsende Abschnitte, vor allem die festen Questanweisungen aktiver Verträge, dazu Populationen und Figurenkarten (§2.4). Im begegnungsreichen Profil `npc` sind es nur 3–27 %.
 
 **Tragfähigkeit langer Kampagnen** (Langläufe in 9 Profilen bis 5.000 Nachrichten, §2.2, §8.2):
-- **Konsistenz:** Die Engine bleibt konsistent. Die Invariantenprüfungen bis 2.500 Nachrichten fanden keine Verletzung (die Prüfung des 5.000er-Laufs läuft noch), und das Neuladen war in allen 41 Momentaufnahmen bytegleich. Ein Swipe kostet auch bei 5.000 Nachrichten nur 240 ms, eine Edit-Neufaltung 77 ms.
+- **Konsistenz:** Die Engine bleibt konsistent. Die Invariantenprüfungen fanden in allen Langläufen bis 5.000 Nachrichten keine Verletzung, und das Neuladen war in allen 41 Momentaufnahmen bytegleich. Ein Swipe kostet auch bei 5.000 Nachrichten nur 240 ms, eine Edit-Neufaltung 77 ms.
 - **Grenze:** Begrenzend ist die Hostzeit der Ganzchat-Speicherung. Auf der persönlichen Route wird sie ab ≈ 2.500 Nachrichten erheblich (≈ 30 % der Modellzeit), bei 5.000 Nachrichten sind es ≈ 35 s je Zug und damit mehr als die Hälfte der Modellzeit. Auf einer schnellen Route mit Streaming verdoppelt sie die Wartezeit schon ab ≈ 1.000 Nachrichten.
 
 **Was davon belastbar und was theoretisch ist** steht je Hebel in [§9.2](#92-belastbare-und-theoretische-einsparpotenziale). Der Kern: Nachgewiesen sind die Verteilungen (Prompt-Anatomie, Extractor-Ausgabe, Speicherzusammensetzung) und die Offline-Kosten der Engine-Pfade. Theoretisch sind alle Aussagen über Modellqualität bei veränderten Prompts oder Schemata. Diese brauchen einen bezahlten, kontrollierten A/B-Vergleich, den dieser Auftrag nicht enthält.
@@ -749,6 +749,7 @@ Der Kern ist seit der Validierungsvereinfachung (.252–.260) stabil; das Wachst
 | `party`, 300 Nachrichten (synthetisch) | 151 | 0 | 0 |
 | sechs Profile mit je 1.000 Nachrichten (`erinnerung`, `gegenstaende`, `handel`, `party`, `quest`, `npc`) | je 501–514 Zustände, 967–995 Record-Prüfungen, 25–26 Fortsetzungen | 0 | 0 |
 | `npc`, `reisen`, `kampf`, `mixed` mit je 2.500 Nachrichten (jeder 5. Zug) | 252–253 Zustände, 2.462–2.485 Record-Prüfungen, je 26 Fortsetzungen | 0 | 0 |
+| `mixed`, 5.000 Nachrichten (jeder 10. Zug) | 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 10 min | 0 | 0 |
 
 **Mutationstest** ([`werkzeuge/mutationen.mjs`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/mutationen.mjs), `quest`, 500 Nachrichten, [Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/mutationstest_quest107_500.json)): Von 9 eingespielten Defektklassen wurden alle 8 echten Defekte erkannt.
 

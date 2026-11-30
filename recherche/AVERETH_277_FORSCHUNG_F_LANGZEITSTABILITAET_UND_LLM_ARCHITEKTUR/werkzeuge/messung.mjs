@@ -68,6 +68,8 @@ gc();
 const h1 = process.memoryUsage().heapUsed;
 out.fold = { ms: fold.ms, min: fold.min, failures: fold.result.failures.length, us_per_event: +(1000 * fold.ms / Math.max(1, events)).toFixed(2) };
 out.state_bytes = bytes(state);
+const mu = process.memoryUsage();
+out.memory = { rss_mb: +(mu.rss / 1e6).toFixed(0), heap_used_mb: +(mu.heapUsed / 1e6).toFixed(0), note: 'Node-Prozess nach Laden des Chats und Fold (enthält den geparsten Chat)' };
 out.state_heap_bytes_approx = h1 - h0;
 out.state_parts = Object.fromEntries(Object.entries(state).map(([k, v]) => [k, bytes(v)]).sort((a, b) => b[1] - a[1]).slice(0, 12));
 out.counts = { entities: Object.keys(state.entities).length, npcs: Object.values(state.entities).filter((e) => e.kind === 'npc').length, creatures: Object.values(state.entities).filter((e) => e.kind === 'creature').length, places: Object.keys(state.places || {}).length, known_places: Object.values(state.places || {}).filter((p) => p.known !== 'unknown').length, quests: Object.keys(state.quests).length, objects: Object.keys(state.objects || {}).length, offers: Object.keys(state.offers || {}).length, memories: state.memories.length, facts: Object.keys(state.facts).length, knowledge_rows: Object.values(state.knowledge).reduce((a, k) => a + Object.keys(k).length, 0), threads: Object.keys(state.threads).length, minute: state.clock.minute, level: state.entities.pc.sheet.level };

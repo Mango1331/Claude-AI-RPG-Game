@@ -156,6 +156,20 @@ if (mid) {
     found.push({ sev: 'info', id: 'M4.edit_effect', msg: `an edit of message ${mid} without restore: ${edited.failures.length ? 'fold blocked at ' + edited.failures[0].index : 'record kept, ' + (same(edited.state, full.state) ? 'state unchanged' : 'state changed')}` });
 }
 
+// M5 regenerate: a new generation of the last narrated player message reuses its booked record (no new dice, no second
+// planner call, no second booking): the state before the reply is unchanged
+const { prepareGenerationAsync } = await imp('src/v4/runtime.js');
+const lastU = chat.findLastIndex((m, i) => m.is_user && rec(m)?.events?.length && chat[i + 1] && !chat[i + 1].is_user && !chat[i + 1].is_system);
+if (lastU > 0) {
+    const c = structuredClone(chat.slice(0, lastU + 1));
+    const before = JSON.stringify(foldChat(c).state);
+    let calls = 0;
+    const r = await prepareGenerationAsync(c, content, { type: 'regenerate', settings: { planner: true }, llm: async () => { calls++; return null; } });
+    if (calls) add('verletzung', 'M5.regenerate_reuse', `regenerate asked a model ${calls}× again`, lastU);
+    if (JSON.stringify(foldChat(c).state) !== before) add('verletzung', 'M5.regenerate_reuse', 'regenerate changed the booked state', lastU);
+    if (!['context', 'panels', 'abort'].includes(r.action)) add('hinweis', 'M5.regenerate_action', `regenerate answered ${r.action}`, lastU);
+}
+
 const summary = { chat: path.basename(args.chat), messages: chat.length, states_checked: checkedStates, record_checks: eventChecks, resume_checks: m2, ms: Math.round(performance.now() - t0),
     verletzungen: found.filter((f) => f.sev === 'verletzung').length, hinweise: found.filter((f) => f.sev === 'hinweis').length, found };
 if (args.json) fs.writeFileSync(args.json, JSON.stringify(summary, null, 1));

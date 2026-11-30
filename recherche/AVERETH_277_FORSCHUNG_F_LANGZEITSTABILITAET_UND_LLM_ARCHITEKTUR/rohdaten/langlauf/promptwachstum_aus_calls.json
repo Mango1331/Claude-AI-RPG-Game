@@ -1,0 +1,248 @@
+{
+ "erinnerung_109": {
+  "100": {
+   "planner_user_median": 6848,
+   "extractor_user_median": 9498,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "300": {
+   "planner_user_median": 7765,
+   "extractor_user_median": 9799,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "500": {
+   "planner_user_median": 9539,
+   "extractor_user_median": 12068,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 10798,
+   "extractor_user_median": 15003,
+   "n_plan": 31,
+   "n_extract": 31
+  }
+ },
+ "gegenstaende_108": {
+  "100": {
+   "planner_user_median": 8523,
+   "extractor_user_median": 11067,
+   "n_plan": 39,
+   "n_extract": 38
+  },
+  "300": {
+   "planner_user_median": 9547,
+   "extractor_user_median": 12841,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "500": {
+   "planner_user_median": 10425,
+   "extractor_user_median": 14069,
+   "n_plan": 41,
+   "n_extract": 38
+  },
+  "1000": {
+   "planner_user_median": 12583,
+   "extractor_user_median": 17808,
+   "n_plan": 31,
+   "n_extract": 31
+  }
+ },
+ "handel_106": {
+  "100": {
+   "planner_user_median": 7411,
+   "extractor_user_median": 9171,
+   "n_plan": 38,
+   "n_extract": 37
+  },
+  "300": {
+   "planner_user_median": 10216,
+   "extractor_user_median": 12833,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "500": {
+   "planner_user_median": 11000,
+   "extractor_user_median": 14460,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 13421,
+   "extractor_user_median": 18684,
+   "n_plan": 30,
+   "n_extract": 30
+  }
+ },
+ "kampf_102": {
+  "100": {
+   "planner_user_median": 8792,
+   "extractor_user_median": 10461,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "300": {
+   "planner_user_median": 9448,
+   "extractor_user_median": 11649,
+   "n_plan": 41,
+   "n_extract": 38
+  },
+  "500": {
+   "planner_user_median": 9698,
+   "extractor_user_median": 12492,
+   "n_plan": 39,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 10811,
+   "extractor_user_median": 14859,
+   "n_plan": 60,
+   "n_extract": 59
+  }
+ },
+ "mixed_101": {
+  "100": {
+   "planner_user_median": 8349,
+   "extractor_user_median": 10685,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "300": {
+   "planner_user_median": 8297,
+   "extractor_user_median": 11863,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "500": {
+   "planner_user_median": 8729,
+   "extractor_user_median": 12708,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 12263,
+   "extractor_user_median": 18217,
+   "n_plan": 60,
+   "n_extract": 61
+  },
+  "2500": {
+   "planner_user_median": 17802,
+   "extractor_user_median": 26671,
+   "n_plan": 100,
+   "n_extract": 100
+  }
+ },
+ "npc_103": {
+  "100": {
+   "planner_user_median": 6841,
+   "extractor_user_median": 9030,
+   "n_plan": 39,
+   "n_extract": 38
+  },
+  "300": {
+   "planner_user_median": 6630,
+   "extractor_user_median": 9406,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "500": {
+   "planner_user_median": 7410,
+   "extractor_user_median": 10613,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 9835,
+   "extractor_user_median": 14235,
+   "n_plan": 60,
+   "n_extract": 61
+  },
+  "2500": {
+   "planner_user_median": 12181,
+   "extractor_user_median": 17688,
+   "n_plan": 50,
+   "n_extract": 51
+  }
+ },
+ "party_105": {
+  "100": {
+   "planner_user_median": 7267,
+   "extractor_user_median": 9202,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "300": {
+   "planner_user_median": 9871,
+   "extractor_user_median": 12208,
+   "n_plan": 38,
+   "n_extract": 37
+  },
+  "500": {
+   "planner_user_median": 10636,
+   "extractor_user_median": 13980,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "1000": {
+   "planner_user_median": 14389,
+   "extractor_user_median": 19464,
+   "n_plan": 30,
+   "n_extract": 30
+  }
+ },
+ "quest_107": {
+  "100": {
+   "planner_user_median": 7389,
+   "extractor_user_median": 9426,
+   "n_plan": 39,
+   "n_extract": 35
+  },
+  "300": {
+   "planner_user_median": 9585,
+   "extractor_user_median": 12928,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "500": {
+   "planner_user_median": 10836,
+   "extractor_user_median": 15157,
+   "n_plan": 40,
+   "n_extract": 39
+  },
+  "1000": {
+   "planner_user_median": 12390,
+   "extractor_user_median": 17057,
+   "n_plan": 31,
+   "n_extract": 30
+  }
+ },
+ "reisen_104": {
+  "100": {
+   "planner_user_median": 6168,
+   "extractor_user_median": 8234,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "300": {
+   "planner_user_median": 7138,
+   "extractor_user_median": 10708,
+   "n_plan": 41,
+   "n_extract": 40
+  },
+  "500": {
+   "planner_user_median": 6161,
+   "extractor_user_median": 9466,
+   "n_plan": 40,
+   "n_extract": 41
+  },
+  "1000": {
+   "planner_user_median": 11484,
+   "extractor_user_median": 18081,
+   "n_plan": 61,
+   "n_extract": 60
+  }
+ }
+}

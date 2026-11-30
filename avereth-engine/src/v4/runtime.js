@@ -6,7 +6,7 @@ import {extractJsonObject} from './json.js';
 import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
 import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
 import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard } from './guild.js';
-import { hasPartyTerms } from '../party.js';
+import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
 import { partyControl } from './party_actions.js';
 import { nativeAction } from './native_actions.js';
 import { ordinaryChoice, localApproach } from './travel_continuation.js';
@@ -458,7 +458,9 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         (!before.party?.members[pc.who] || before.party.members[pc.who].mode==='left'));
     if(pc?.type==='party' && (!recruitment || rest.every(c=>c.seq>pc.seq)) && pc.needs==null && rest.every(c=>['go','other'].includes(c.type)) && (recruitment || pc.act === 'disband' || ['wait','follow','leave'].includes(pc.act) && before.party?.members[pc.who] && before.party.members[pc.who].mode!=='left')){
         const local=await partyControl(before,content,{act:recruitment?'invite':pc.act==='leave'?'remove':pc.act,ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),
-            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc)) ? pc : null},
+            // .279 (K2.2): the ordinary equal share with one partner ("split fifty-fifty and we can team up") is the
+            // ordinary invitation, no special term
+            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc) && !ordinaryEqualSplit(before,msg.mes,pc.who)) ? pc : null},
             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
         const receipt={v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
         if (!rest.length) return receipt;
@@ -583,7 +585,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
         if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
         const {state,command} = step.value;
         const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,
-            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) ? command : null},
+            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) && !ordinaryEqualSplit(state,msg.mes,command.who) ? command : null},
             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
         if (receipt.party_call) calls.push(receipt.party_call);
         step = sequence.next(receipt);

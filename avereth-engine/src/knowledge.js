@@ -242,9 +242,12 @@ const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.ful
  */
 function speakerOf(state, people, para, at, end) {
     const after = para.slice(end).split(/(?<=[.!?…])\s/)[0];
-    const firstAfter = mentionsIn(state, people, after)[0];
-    if (firstAfter) return firstAfter.id;
     const before = para.slice(0, at);
+    // a tag led by a pronoun ('," she said, and pushed one stack across to Dole') is the person told of before it, not
+    // the next name in the sentence
+    const tagged = PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, ''));
+    const firstAfter = tagged ? null : mentionsIn(state, people, after)[0];
+    if (firstAfter) return firstAfter.id;
     const sentence = before.slice(Math.max(before.lastIndexOf('. '), before.lastIndexOf('! '), before.lastIndexOf('? '), before.lastIndexOf('\u201d '), -1) + 1);
     const lastBefore = mentionsIn(state, people, sentence).at(-1);
     if (lastBefore) return lastBefore.id;
@@ -288,6 +291,30 @@ function readsDocument(state, id, doc, prose, people) {
             return actor?.id === id;
         });
     });
+}
+
+// .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
+const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
+/**
+ * Does this reply have this person say something in their own direct speech before it tells them leaving? A speaker who
+ * goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing his
+ * leave first); being here at the start is no licence for anything later. Without a sentence of leaving, their speech is
+ * enough.
+ */
+export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || []) {
+    const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
+    let offset = 0, said = null, left = null;
+    for (const para of paragraphs(prose)) {
+        const at = String(prose).indexOf(para, offset);
+        offset = at + para.length;
+        for (const q of para.matchAll(QUOTES)) if (said === null && speakerOf(state, people, para, q.index, q.index + q[0].length) === id) said = at + q.index;
+        if (left === null && mentionsIn(state, people, para).some((m) => m.id === id)) {
+            const outside = para.replace(QUOTES, (m) => ' '.repeat(m.length));
+            const d = DEPARTURE.exec(outside);
+            if (d) left = at + d.index;
+        }
+    }
+    return said !== null && (left === null || said < left);
 }
 
 /**

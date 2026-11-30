@@ -25,6 +25,41 @@ const negated = /\b(?:not|never|no deal|cannot|\w+n['’]t|refuse|decline|reject
 const halfShare = /\b(?:half each|halves|half (?:of|the)|fifty.fifty|split (?:it |the (?:pay|reward|money) )?(?:evenly|equally)|equal shares)\b/i;
 const together = /\b(?:together|join|team up|come with|go with|travel with|fight with|help (?:me|you)|two of us|with (?:me|you)|half each|split|share|partner|companion)\b/i;
 const escapedName = name => String(name || '').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// .279 (K2.3): the narrator calls a person by their given name as well ("Dole said" for Dole Merrow); that word names
+// them when no one else here bears it
+const nameOf = (s, id) => {
+    const full = String(s.entities[id]?.name || '').trim();
+    const given = full.split(/\s+/)[0];
+    const own = given && given !== full && given.length > 2
+        && !s.scene.present.some((x) => x !== id && String(s.entities[x]?.name || '').split(/\s+/)[0].toLowerCase() === given.toLowerCase());
+    return full ? (own ? `(?:${escapedName(full)}|${escapedName(given)})` : escapedName(full)) : '';
+};
+// .279 (User22 R3, K2.1): a share the engine cannot book (60:40, sixty-forty, 70 percent, two-thirds, a third): never stored
+// or paid as anything else (until .278 a correctly attributed 60:40 was booked with its text alone and paid out as the
+// ordinary equal share). Fifty-fifty and half are the supported equal and half shares.
+const WORD_TENS = '(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
+const UNSUPPORTED_SHARE = new RegExp([
+    // a pair of numbers, never fifty-fifty and never a time of day ("at 10:30", "10:30 am")
+    '(?<!\\b(?:at|by|until|till|from)\\s)\\b(?!50\\s*[:/]\\s*50\\b)\\d{1,3}\\s*[:/]\\s*\\d{1,3}\\b(?!\\s*(?:am|pm|a\\.m|p\\.m|o.clock|hours?)\\b)',
+    `\\b(?!fifty[\\s-]fifty\\b)${WORD_TENS}[\\s-]${WORD_TENS}\\b`,
+    '\\b\\d{1,3}\\s*(?:%|percent\\b|per cent\\b)',
+    `\\b${WORD_TENS}(?:[\\s-](?:one|two|three|four|five|six|seven|eight|nine))?\\s+(?:percent|per cent)\\b`,
+    '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
+    '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
+].join('|'), 'i');
+export function unsupportedShare(words) {
+    const m = UNSUPPORTED_SHARE.exec(String(words || ''));
+    return m ? m[0] : null;
+}
+const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
+// .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
+const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\b/i;
+/** Is this the ordinary equal share of a party he and this one partner would form (nothing else named)? */
+export function ordinaryEqualSplit(s, words, who) {
+    const others = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left' && m.who !== who).length;
+    return others === 0 && EQUAL_SPLIT.test(String(words || '')) && !unsupportedShare(words)
+        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(String(words || ''));
+}
 
 // A quote belongs to one paragraph of dialogue. A named tag or the speaker's
 // own introduction establishes identity, never a name addressed in the speech.
@@ -36,9 +71,9 @@ function evidenceOf(s, who, source, words, actor, listener) {
     if (passage) {
         // The dialogue tag can identify the addressee independently of "you".
         if (s.scene.present.some(id=>id!==listener && id!==who && s.entities[id]?.name &&
-            new RegExp('\\b(?:tells?|asks?|says? to|repl(?:y|ies) to|turns? to)\\s+'+escapedName(s.entities[id].name)+'\\s*[,.:]?\\s*$','i').test(passage.before))) return null;
+            new RegExp('\\b(?:tells?|asks?|says? to|repl(?:y|ies) to|turns? to)\\s+'+nameOf(s,id)+'\\s*[,.:]?\\s*$','i').test(passage.before))) return null;
         const speakers = s.scene.present.filter(id => {
-            const name = escapedName(s.entities[id]?.name);
+            const name = nameOf(s, id);
             return name && (new RegExp('\\b'+name+'\\s+(?:'+SPEECH_TAG+'\\b[^.!?]*|:)\\s*$','i').test(passage.before)
                 || new RegExp('^\\s*,?\\s*(?:'+name+'\\s+'+SPEECH_TAG+'|'+SPEECH_TAG+'\\s+'+name+')\\b','i').test(passage.after));
         });
@@ -47,7 +82,7 @@ function evidenceOf(s, who, source, words, actor, listener) {
     if (!passage) {
         const scope=sentenceOf(source,at.start,at.end);
         const statement=source.slice(scope.start,scope.end);
-        if (new RegExp('^\\s*'+escapedName(s.entities[who].name)+'\\b','i').test(statement) && narratedEvent(source,words).ok)
+        if (new RegExp('^\\s*'+nameOf(s,who)+'\\b','i').test(statement) && narratedEvent(source,words).ok)
             return statement;
     }
     const previous = source.lastIndexOf('\n\n', at.start);
@@ -58,12 +93,12 @@ function evidenceOf(s, who, source, words, actor, listener) {
     // A possessive description of someone else's name is not an introduction.
     const introduces = name => new RegExp("(?:^|[.!?]\\s*|[\"“])(?:I am|I['’]m|(?:my )?name(?: is|['’]s)) "+escapedName(name)+'\\b','i').test(paragraph);
     const names = s.scene.present.filter(id => {
-        const n = escapedName(s.entities[id]?.name);
+        const n = nameOf(s, id);
         return n && (new RegExp('\\b'+n+"(?:'s|’s|\\b)",'i').test(outside)
             || introduces(s.entities[id].name));
     });
     // Prefer an explicit speech tag to a name merely mentioned in narration.
-    const tagged = names.filter(id => new RegExp('\\b'+escapedName(s.entities[id].name)+'\\s+(?:said|says|offers?|offered|replied|asks?|agrees?|accepts?|declines?|refuses?|answers?|calls?|tells?)\\b','i').test(outside));
+    const tagged = names.filter(id => new RegExp('\\b'+nameOf(s,id)+'\\s+(?:said|says|offers?|offered|replied|asks?|agrees?|accepts?|declines?|refuses?|answers?|calls?|tells?)\\b','i').test(outside));
     const introduced = names.filter(id => introduces(s.entities[id].name));
     const owners = tagged.length ? tagged : introduced.length ? introduced : names;
     if (owners.length !== 1 || owners[0] !== who) return null;
@@ -79,7 +114,7 @@ function statementOf(words,quote) {
 
 function addressedTo(s,words,expected) {
     return !s.scene.present.some(id => id!==expected && s.entities[id]?.name &&
-        new RegExp('(?:^|[.!?]\\s*)'+escapedName(s.entities[id].name)+'\\s*[:,]','i').test(words.trim()));
+        new RegExp('(?:^|[.!?]\\s*)'+nameOf(s,id)+'\\s*[:,]','i').test(words.trim()));
 }
 
 function targetsPerson(s,words,target,actor) {
@@ -240,6 +275,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
     const sourceRef = { actor, quote:['accept','decline'].includes(c.act) ? statement : c.quote, turn:s.turn, at:s.scene.at };
     const memberEvent = (mode, extras={}) => emit({t:'party.member',d:{...member,who,mode,at:s.scene.at,source:sourceRef,previous:member?.revision || 0, ...extras}});
     if (c.act === 'offer') {
+        const odd = unsupportedShare(statement) || unsupportedShare(c.quote);
+        if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
         if ((!together.test(c.quote) && !member) || no.test(statement) || negated.test(statement)) return failure('Quote the specific voluntary offer.');
         let terms = termsFrom(s, content, c, words, actor);
         if (!terms) return failure('The work and compensation must match the quoted terms.');
@@ -261,6 +298,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         emit({t:'party.agreement',d:{id,who,phase:'open',terms,...(amends?{amends:c.agreement}:{}),...(installmentOn?{installmentOn}:{}),proposer:actor,source:sourceRef,previous:0}});
     } else if (['accept','decline'].includes(c.act)) {
         if (!agreement || agreement.who !== who || agreement.phase !== 'open' || agreement.proposer === actor) return failure('Identify one current offer from the other party.');
+        const odd = c.act === 'accept' && (unsupportedShare(agreement.terms?.text) || unsupportedShare(statement));
+        if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
         const answer=withoutAddress(s,statement);
         if (c.act === 'accept' ? !nativeAccept && !unchangedAnswer(s,content,agreement,words,statement,actor) :
             answer.includes('?') || qualified.test(answer) || !(decisionOf(answer)==='refuse' || /^(?:no thanks|I (?:decline|refuse|won't|will not))\b/i.test(answer)))
@@ -405,7 +444,9 @@ export function partyDecision(s, content, command, source, actor, emit, contract
     }
     const response = c.act === 'offer' && actor === 'pc'
         ? ' The proposal is open. Let the partner answer freely. Put their name with their spoken decision in the same paragraph, so its speaker and terms are clear. No journey or other player action has been chosen by making this offer.'
-        : '';
+        // .279 (K2.3): an NPC's offer waits for his answer; their own words keep their name beside them
+        : c.act === 'offer' ? ' The proposal is open; Alaric answers it himself. When they speak of it again, put their name with their words in the same paragraph.'
+            : '';
     return {status:'resolved',done:true,line:'PARTY — '+person.name+' · '+c.act+' · '+c.quote+response};
 }
 
@@ -430,7 +471,10 @@ export function reduceParty(s,t,d) {
 export function partySummary(s) {
     const lines = membersOf(s).filter(m=>m.mode!=='left').map(m => {
         const e = s.entities[m.who];
-        return [m.who,e?.name,m.mode,m.combat?'combat ready':'traveller',m.agreement,
+        // .279 (User22 M54, K5.3): a member who went off stays a member, never shown as here
+        const away = !s.scene.present.includes(m.who)
+            ? 'NOT PRESENT'+(m.lastSeen?.at && s.places?.[m.lastSeen.at] ? ' (last seen at '+s.places[m.lastSeen.at].name+')' : '') : null;
+        return [m.who,e?.name,m.mode,away,m.combat?'combat ready':'traveller',m.agreement,
             m.request?'asked, awaiting reply: '+m.request.quote:null].filter(Boolean).join(' · ');
     });
     for (const a of agreementsOf(s).filter(a=>a.phase==='open' || (s.party.members[a.who]?.mode!=='left' && s.party.members[a.who]?.agreement===a.id)))

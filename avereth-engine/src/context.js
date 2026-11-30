@@ -330,7 +330,8 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
     });
     const words = normText(scan);
     const away = Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
-        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || mentioned(state.entities[m.who].known_name ?? state.entities[m.who].name ?? '', words)))
+        // .279 (K5.3): his own word for them is enough ("where did Dole go" for Dole Merrow)
+        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || [state.entities[m.who].known_name ?? state.entities[m.who].name ?? ''].flatMap((n) => [n, n.split(' ')[0]]).some((n) => mentioned(n, words))))
         .map((m) => {
             const where = m.lastSeen?.at || m.at;
             fields[m.who] = ['away'];

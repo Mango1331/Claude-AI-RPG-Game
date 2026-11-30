@@ -210,6 +210,8 @@ export function turnChanges(before, after, player, answer, content) {
     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
         const t = e.d.item?.type, rule = e.d.rule;
         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
+        // .279 (K2.1): a share like 60:40 is a discussion, never booked as another share
+        else if (t === 'party' && rule === 'party_share') add('note', 'warn', 'Partyabsprache: Anteil wie 60:40 ist nicht buchbar – nichts vereinbart, das Gespräch bleibt offen');
         else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" or "Nicht angekommen" */ }
         // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
         // coin); a payment, purchase or sale not done is told from its own step above

@@ -126,11 +126,16 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
         // a count of the dead of a kind
         const m = COUNTED_THEM.exec(c) || COUNTED_DEAD.exec(c) || KILLED_COUNT.exec(c) || DEAD_COUNT.exec(c);
         if (!m || !at(m.index) || NEGATED.test(c.slice(Math.max(0, m.index - 12), m.index + m[0].length))) return null;
-        const noun = m[2].trim().replace(/^(?:of\s+)?(?:the|them|those)\s+/, '');
+        // .279 (User22 M36, K5.1): a reflexive pronoun closing the phrase is no part of it ("cut down the staggered
+        // survivor himself" is a survivor, never a kind called "survivor himself")
+        const noun = m[2].trim().replace(/^(?:of\s+)?(?:the|them|those)\s+/, '').replace(/\s+(?:himself|herself|itself|themselves|themself|myself|yourself|ourselves)$/, '');
         const claimed = countOf(m[1], noun);
         if (claimed === null) return null;
         const pronoun = /^(?:them|those|they)$/.test(noun);
-        const kind = pronoun ? here(creatures) : ofKind(noun);
+        // a word for a fighter of this fight ("the survivor", "the last attacker", "the stragglers") counts against the
+        // dead here, as "them" does; a kind it names counts against that kind
+        const fighterWord = /(?:^|\s)(?:survivors?|stragglers?|attackers?|enemy|enemies|foes?|assailants?|opponents?|last one|other one|others|rest)$/.test(noun);
+        const kind = pronoun || fighterWord ? here(creatures) : ofKind(noun);
         // a kind the engine never fought, killed by someone else than Alaric, is the world's lore
         if (!kind.length && !ALARIC.test(c)) return null;
         const fell = dead(kind).length;

@@ -33,7 +33,7 @@ import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving } from '../knowledge.js';
 // .279 (K1.2): the predicates of a name
 const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
@@ -1909,7 +1909,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const r = cPath && rulesetOf(s)>=2 && partyDecision(s,content,{...d,who},prose,who,e=>{
                     grant('owner.party_decision');emit(e);
                 },contractReady);
-                if (!r?.done) reject(d,'party_decision',r?.reason || 'Unsupported campaign.');
+                // .279 (K2.1): a share the engine cannot book is a discussion, told as such to the narrator and the player
+                if (!r?.done && r?.code === 'unsupported_share') { reject(d, 'party_share', r.reason); if (!corrections.includes(r.reason)) corrections.push(r.reason); }
+                else if (!r?.done) reject(d,'party_decision',r?.reason || 'Unsupported campaign.');
                 break;
             }
             case 'thread': {
@@ -1956,7 +1958,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (npcs.length) who = ids.filter((x) => x !== 'pc' || faceToFace).slice(0, 3);
                 }
                 const reporter=d.reporter ? mapRef(d.reporter) : null;
-                if (reporter && (s.entities[reporter]?.kind!=='npc' || !s.scene.present.includes(reporter))) {
+                // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
+                // has them say before going, whatever order the report lists it in; nothing they say after it, and no
+                // later presence is assumed
+                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose);
+                if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
                 }
                 v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(who ? { who } : {}) }] }, d);

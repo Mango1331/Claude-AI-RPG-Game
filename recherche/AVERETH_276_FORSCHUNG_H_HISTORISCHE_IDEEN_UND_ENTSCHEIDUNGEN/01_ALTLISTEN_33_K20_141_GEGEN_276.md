@@ -22,13 +22,13 @@ Quellen der Listen:
 | W9 | Gerüchte und Informationsverbreitung | teilweise | Quellenwissen `told/rumor/inferred` mit Haltung `suspects` (`delta.js:581–610`); keine Verbreitung außerhalb der Szene | Weitergabe ohne Szene → **IK-B04** |
 | W10 | Story Sifting als Erzählhinweis | offen | Kein Sifting-Modul; Threads/Erinnerungsauswahl vorhanden (`threads.js`, `context.js` RELEVANT) | **IK-B05** |
 | T4 | Spielgefühl systematisch messen | teilweise | Usertest-Feedbackreviews je Run; die Kennzahlen „unsichtbare Wände je 100 Eingaben“ und 5-Gramm-Wiederholung ([Recherche §4.9](../AI_RPG_RECHERCHE_20261028.md#49-spielgefühl-messen)) nicht als Werkzeug vorhanden | **IK-F06** |
-| Q1 | Engine-Shops | zurückgestellt (Alternativentwurf) | Kanon §2 „Ein Engine-Shop ist ein separat zu entscheidender Alternativentwurf“; vorhanden sind Siedlungsgewerbe (`settlement.js` `findTrades`/`knownShops`), kanonische F-Preise und Handels-HUD .207 | **IK-E12** |
+| Q1 | Engine-Shops | zurückgestellt (Alternativentwurf) | Kanon §2 „Ein Engine-Shop ist ein separat zu entscheidender Alternativentwurf“; vorhanden sind Siedlungsgewerbe (`settlement.js` `findTrades`/`knownShops`), kanonische F-Preise und Handels-HUD .207 | **IK-E10** |
 | Q2 | Direkte Engine-Anzeigen für Boards/Offerten | teilweise | Strukturiertes Board im HUD (`host.js:510`), native Annahme/Handelsaktionen (Kanon §9); reines erneutes Boardlesen läuft weiter mit Erzählung (`runtime.js:592–598` nur Fehlerpanel ohne LLM) | **IK-F05** |
 | Q3 | Sichere Engine-only Rest/Wait/Fast Travel | teilweise | Native Rast mit PULSE, „Bis zum Abend“, `#go` für bekannte Ziele (Kanon §9, UI F1–F12); kein Teleport | Rest: allgemeiner Wartebefehl ohne Erzählung bewusst nicht; kein Eintrag |
 | T1 | LLM-Aufrufe, Latenz, Kosten | teilweise | Performanceforschung .203, Streaming .204, F2-Systemaktionen .273 | Laufend in Forschung F; kein eigener Eintrag |
-| Q4 | Erkundung/Suche und Chase | teilweise | Chase/Flucht seit .154 im Code (`combat.js`, Tests `tests/v4/c66*.test.js`); Wahrnehmung/Search .221; natürliche Chase-Abnahme nicht dokumentiert | Chase-Naturprobe/C1–C3 → **IK-E10**; Funde → **IK-G03** |
+| Q4 | Erkundung/Suche und Chase | teilweise | Chase/Flucht seit .154 im Code (`combat.js`, Tests `tests/v4/c66*.test.js`); Wahrnehmung/Search .221; natürliche Chase-Abnahme nicht dokumentiert | Chase-Naturprobe/C1–C3 → **IK-E08**; Funde → **IK-G03** |
 | Q5 | UI, Journal, Karte, Questfokus, Quick Replies | teilweise | UI E0–E10 .271–.275 (Aktionsbereich, Dungeonkarte, Personenkarten, Wege & Ziele); `#journal`, `#map` vorhanden | Weltkarte/Journal → **UI-I1/UI-I2** |
-| K1 | Main-/Minor-Aktionsökonomie | umgesetzt .208/.209 | Kanon §5 „seit .208 umgesetzt“; [Roadmap 28.11.](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/07_ROADMAP_NACH_10B_ENTWURF.md) „seit .209“ | Kleine Datumsabweichung .208/.209 (Experiment/Produkt) dokumentieren |
+| K1 | Main-/Minor-Aktionsökonomie | umgesetzt .208 | Kanon §5 „seit .208 umgesetzt“; [Abnahme .208](../ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) (Kampfzug); .209 nur kompaktes Kampf-HUD. Die [Roadmap 28.11.](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/07_ROADMAP_NACH_10B_ENTWURF.md) schreibt ungenau „seit .209“ | Erweiterungen → **IK-E03** |
 | K2 | Plausible Monsterkörper, Bewaffnung, Loot | umgesetzt .184/.186/.193 | Kanon §4 Monster A1, A2, Bossloot V1; `loot.js:101–102` | Restpunkt A2-4 → siehe [Beleg 02](02_FACHPLAENE_RESTIDEEN.md) |
 | K3 | Monster-Sapienz, Populationen, Kulturen | teilweise | Populationen .132 (`population.js`); Kreaturen im Kampf stets `sapient: false` (`combat.js:88`, `envelope.js:37`) | **IK-G01** |
 | K4 | Spezialfähigkeiten, Schwächen, Bossphasen | offen | Kein Monster-Resistenz-/Status-/Phasencode (`monsters.json` ohne `resist`; Resistenz nur über Passive, `combat.js:413`) | **IK-G02** |
@@ -114,12 +114,12 @@ Quellen der Listen:
 | | sichere Schnellreise | teilweise | `#go` bekannte Ziele, kompakte Rückwege; kein Teleport (bewusst) |
 | 57–70 NPCs/Städte | persistente wichtige NPCs, Dienstrollen | umgesetzt | E2-A/B |
 | | kleine Tagesroutinen | offen | **IK-B06** |
-| | zuverlässige Standardshops, begrenzt persistente Sortimente | teilweise | Siedlungsgewerbe, Angebote mit Lots (`trade.js:335`) → **IK-E12** |
+| | zuverlässige Standardshops, begrenzt persistente Sortimente | teilweise | Siedlungsgewerbe, Angebote mit Lots (`trade.js:335`) → **IK-E10** |
 | | bedeutsames Memory, Ereignisreferenzen | umgesetzt | Wichtigkeitsschwelle `knowledge.js:49`, `sharedMoments` |
 | | grobe Relations | umgesetzt (verdeckt) | verdeckte Haltung; kein Punktesystem (Kanon §3 E3) |
 | | Gerüchteausbreitung | teilweise | **IK-B04** |
 | | vereinfachte Fraktionsinteressen | offen | **IK-B03** |
-| | wiederkehrende Abenteurer | teilweise | Dungeon-Gruppen; außerhalb → **IK-B07** |
+| | wiederkehrende Abenteurer | teilweise | Dungeon-Gruppen; außerhalb → **IK-B08** |
 | | keine globale Temperamentmaschine | verworfen (bestätigt) | Kanon §10 |
 | 71–87 Progression/Loot | #71 Startklassenumbau | **verworfen** | Nutzerentscheidung; nur historisch belegt → Entscheidungsregister |
 | | organische Klassenentwicklung, Skill-Bausteine, Training, Skill Stones, permanente Besonderheiten | umgesetzt Patch 9A–9D | Kanon §5/§8 |
@@ -158,9 +158,9 @@ Quellen der Listen:
 | Idee | Status .276 | Beleg |
 |---|---|---|
 | Skill-/Gegnerbuttons im Combat-HUD | umgesetzt .203/.209 | Kompaktes Aktions-HUD, Kampfaktionen |
-| Spielerentscheidung statt Reparaturrequests („So übernehmen/Bearbeiten“) | ersetzt | Grundsatz Kanon §1 (.265): Swipe statt Repair-/Bestätigungsrunden; Validierungsvereinfachung .251/.252 statt Übernahmedialog |
+| Spielerentscheidung statt Reparaturrequests („So übernehmen/Bearbeiten“) | teilweise ersetzt | Grundsatz Kanon §1 (.265): Swipe statt Repair-/Bestätigungsrunden; Validierungsvereinfachung .251/.252; die Vorschlagskarte selbst fehlt → **IK-A01** |
 | Tolerantere Reisen und Weltfolgen | umgesetzt (Grundsatz) | Kanon §1 „Verbindliche Gewichtung ab .265“ |
-| Standardshops und kleine Zahlungen | teilweise | `#pay`-Karte, Handels-HUD .207; Engine-Shop → **IK-E12** |
+| Standardshops und kleine Zahlungen | teilweise | `#pay`-Karte, Handels-HUD .207; Engine-Shop → **IK-E10** |
 | Automatischer Weltabschluss-Status | umgesetzt .203 | `action_status.js`, `action_persistence.js` |
 | Weitere vereinfachende HUD-Hilfen | umgesetzt in E-Etappen | UI-Masterplan |
 
@@ -174,9 +174,9 @@ Quellen der Listen:
 | `#npc pin/unpin` | offen (nie entschieden) | `#npc` ist Infopanel; Pins → **IK-C01** |
 | Lebenszyklus/History-Kompression | zurückgestellt | **IK-F01** |
 | Mehrbandige AoE | zurückgestellt | **IK-E06** |
-| Kampf: Angriff mit Annäherung (Varianten A–D, .192) | teilweise/offen | Detail in [Beleg 02](02_FACHPLAENE_RESTIDEEN.md); → **IK-E04** |
-| Preis-/Planner-Belege P1a–P1e | ersetzt/ungeklärt | Detail in [Beleg 02](02_FACHPLAENE_RESTIDEEN.md) |
-| Erkundungsloot, Tatenbuch, Bossstärke, weitere Klassen-/Statprogression | gemischt | Tatenbuch → **IK-F01**; Bossstärke/Progression → Forschung E |
-| Kapitulations-Zusatzwurf | zurückgestellt | **IK-E11** |
-| Ausrüstungs-Rang-/Qualitätskalibrierung (.195) | siehe Beleg 02 | → **IK-E03** |
+| Kampf: Angriff mit Annäherung (Varianten A–D, .192) | teilweise/offen | Detail in [Beleg 02](02_FACHPLAENE_RESTIDEEN.md); → **IK-E02** |
+| Preis-/Planner-Belege P1a–P1e | zurückgestellt (Z5 seit .185), nicht umgesetzt | Rabattsperre `trade.js:123–124` unverändert; Detail in [Beleg 02](02_FACHPLAENE_RESTIDEEN.md) → **IK-E11** |
+| Erkundungsloot, Tatenbuch, Bossstärke, weitere Klassen-/Statprogression | gemischt | Tatenbuch → **IK-F01**/**IK-E12**; Bossstärke → **IK-D04**; Progression → **IK-E01** |
+| Kapitulations-Zusatzwurf | zurückgestellt | **IK-E09** |
+| Ausrüstungs-Rang-/Qualitätskalibrierung (.195) | ersetzt | F-fine-Schild .198 (`f_shield_fine_def: 5`), E-Waffen 20/25/31 aus .263 (`e_weapon_values`); Rest nur als D+-Orientierung in **IK-E01** |
 | Campfunde L2, Tokenverbrauch T7 | zurückgestellt | **IK-G03**, **IK-F04** |

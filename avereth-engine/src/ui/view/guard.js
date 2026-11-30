@@ -8,8 +8,10 @@
 //
 // Clicks (B6, B7): a click can redraw the area under the pointer (a confirmation takes the place of its button, a pane
 // opened by a tab pushes the tab row up). The second click of a double-click, and a quick second click at about the same
-// place, act only on the control the first click hit; whatever appeared there in between ignores it. A deliberate
-// click later, and every keyboard activation, act as before; no ordinary action gets a dialog of its own.
+// place, act only on the control the first click hit; an action that appeared there in between (a confirmation, a
+// button of the pane, a travel card) ignores it. Opening or closing a disclosure or a tab that appeared there sends and
+// books nothing, so it acts. A deliberate click later, and every keyboard activation, act as before; no ordinary action
+// gets a dialog of its own.
 
 /** The keys the area handles itself (moving in the tab row and in select lists, activating a control). */
 export const AREA_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', 'Enter', ' ', 'Spacebar']);
@@ -48,7 +50,8 @@ export function clickGuard({ within = 600, sequence = 1500, radius = 12 } = {}) 
         const close = first && Math.hypot(c.x - first.x, c.y - first.y) <= radius;
         const again = close && c.t - first.t <= (c.detail > 1 ? sequence : within);
         if (again) {
-            if (c.key !== first.key) return false;     // something new under the pointer: not what he clicked
+            // an action new under the pointer is not what he clicked; a disclosure or a tab only shows something
+            if (c.key !== first.key) return !!c.toggle;
             if (c.toggle && c.detail > 1) return false; // a double-click on a tab or a disclosure toggles once
             first = { ...first, t: c.t };
             return true;

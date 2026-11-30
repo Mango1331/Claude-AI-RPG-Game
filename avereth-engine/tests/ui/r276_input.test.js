@@ -47,6 +47,11 @@ test('B7: a double-click on a tab opens its pane; nothing in the pane is hit by 
     const k = clickGuard();
     k(click('#avereth-tab-quests', { toggle: true }));
     assert.equal(k(click('#avereth-tab-quests', { detail: 2, t: 160, toggle: true })), false);
+    // a disclosure or a tab that came under the pointer only shows something: it opens (no send, no booking, no draft)
+    const d = clickGuard();
+    d(click('SUMMARY:Ossen · follow', { toggle: true }));
+    assert.equal(d(click('SUMMARY:Taktik anfragen', { t: 120, toggle: true })), true, 'the pane grew upwards: "Taktik anfragen" opens');
+    assert.equal(d(click('data-party-action=wait|data-ref=npc.ossen', { t: 200 })), false, 'an action there does not act');
 });
 
 test('Quick repeated clicks on the same control still act (no extra dialog, no lost step)', () => {

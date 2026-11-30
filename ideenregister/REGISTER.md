@@ -3149,3 +3149,111 @@
 - **Inhalt/Grund:** R2-05: First Strike (seit c.6.6.7) entfällt für Alaric und NPCs. Offene Angriffe folgen der regulären Initiative und werden im eigenen Zug mit den Bändern dieses Zuges ausgeführt; gewählte Angriffe, Ziele und kombinierte Haupt-/Nebenaktion werden korrekt auf den regulären Zug übertragen. Echte Ambush Opening Actions bleiben einschließlich Krit. Historischer Anlass (Flächenangriff unter aufschließenden Gegnern) und Schutzfälle berücksichtigt: Unmögliches beim Erklären bucht nichts, unterwegs unmöglich Gewordenes bucht nichts und lässt neu wählen. Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).
 - **Siehe:** [KAMPF-09](#kampf-09)
 - **Belege:** [GPT-Abschlussreview User21-Fortsetzung](../testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md) · [Claude-Gegenreview User21-Fortsetzung (R2-05–08)](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) · [Abnahme und Installation .277](../recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)
+
+<a name="ent-117"></a>
+
+### ENT-117 · Variabler Boardplatz: Ersatzjagd ohne zusätzlichen Aufruf
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O1-B: Ersatzjagd aus derselben Generatorantwort; wenn auch diese ungültig ist, vier gültige Angebote. Kein zusätzlicher Aufruf für die Quote. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-05](#quest-05), [ENT-73](#ent-73)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-118"></a>
+
+### ENT-118 · Questanker als reservierte Identität
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O2-B: Orte nach .277 im Weltbestand; Personen, Objekte und Einzelkreaturen als reservierte Identität bis zum zulässigen Weltvorgang. Keine vorweggenommene Begegnung oder sichtbarer Fund. Vorhandene Identitäten haben Vorrang. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-01](#quest-01), [ENT-74](#ent-74)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-119"></a>
+
+### ENT-119 · Organisch erweiterbares Suchgebiet
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O3-B: Ab D1b können belegte, ankerbezogene Hinweise den Suchbereich erweitern. Keine neue Zielidentität, keine zwingende Spurenfolge oder Pflichtgespräche. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-01](#quest-01), [ENT-85](#ent-85)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-120"></a>
+
+### ENT-120 · Aufgabe und Teilabrechnung getrennt
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O4-C: Aufgabe allein beendet ohne Abrechnung. Erreichte Teilstufe und Betrag anbieten; ausdrücklich gewählte Abrechnung beendet den Vertrag. Ein klar formulierter kombinierter Wunsch genügt im selben Zug. Bei unmöglichem Vollziel ist die autorisierte Abgabe der erreichten Teilstufe möglich, keine automatische Zahlung durch Weltvorgang. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-13](#quest-13), [ENT-75](#ent-75), [ENT-114](#ent-114)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-121"></a>
+
+### ENT-121 · Teilabrechnung nach angenommener Partnervergütung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O5-C: Gewöhnlich bleibt der vereinbarte Festbetrag bestehen; ausdrücklich vereinbarte Bedingungen (z. B. volle Erfüllung) gelten. Hälftige Beteiligung am tatsächlich erzielten Erlös. Keine neue Vertragsarchitektur oder nachträgliche Kürzung. Bereits entstandene Ansprüche und Zahlungen bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [PARTY-01](#party-01), [ENT-70](#ent-70), [ENT-114](#ent-114)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-122"></a>
+
+### ENT-122 · Suchziel auch ohne bekannten Namen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O6-B: Person kann anhand belegter Beschreibung, Rolle oder eindeutiger Merkmale gesucht werden; stabile interne ID, keine erfundene Namenskenntnis. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-01](#quest-01), [ENT-85](#ent-85)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-123"></a>
+
+### ENT-123 · Leistungsschlüssel mit konkretem Beleg und Leistungsbezug
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O7-A: Konkretes Belegevent statt Tag; dieselbe tatsächliche Leistung höchstens einmal Abenteuer-XP und Tat. Wiederholte Ankunft allein ist keine neue wertvolle Leistung. Zweck, neue Erkenntnis und tatsächliche Handlung entscheiden; bei teilweise überlappenden Mehrzielverträgen nur neue Leistung vergüten, Aufteilung vor Einführung fachlich präzisieren. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-03](#quest-03), [QUEST-09](#quest-09), [PROG-08](#prog-08), [ENT-79](#ent-79), [ENT-81](#ent-81)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-124"></a>
+
+### ENT-124 · Zunächst keine Gegenstandsbelohnung bei Teilabschluss
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O8-A: Nur vorab vereinbarte anteilige Münzen und Quest-XP. Gesonderte kleinere Gegenstandsbelohnung später ausdrücklich entscheiden; keine automatische Halbierung oder Ersatzware. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-09](#quest-09), [ENT-114](#ent-114), [ENT-115](#ent-115)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-125"></a>
+
+### ENT-125 · Enginegeprüfte und frei ausgestaltete Teilziele
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O9-C: Zulässige Bausteinkombinationen je Familie mit eigenständig wertvollem Teilziel; konkrete Ausgestaltung frei. Keine Pflichtteilstufe oder bloße Wegstrecke als Belohnungsgrund. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-09](#quest-09), [QUEST-13](#quest-13), [ENT-75](#ent-75)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-126"></a>
+
+### ENT-126 · Ermittlungen zuerst verankert, langfristig auch offen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O10-C: Erste mechanisch überprüfbare Ermittlungsfamilie D3 mit verankerter Wahrheit (L-1). Langfristig auch hybride oder offene Ursachen aus tatsächlichem Weltgeschehen; gesondert planen und freigeben, kein vorab festgeschriebenes Weltdrehbuch. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-01](#quest-01), [QUEST-09](#quest-09), [ENT-85](#ent-85)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-127"></a>
+
+### ENT-127 · Gewaltfreie Lösungen nur bei passenden Vertragszielen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O11-B: Vorab ausgeschriebene überprüfbare Endbedingungen pro geeigneter Vertragsart; keine Umdeutung gewöhnlicher Tötungsaufträge. Konkrete Bedingungen ab D3 fachlich festlegen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-09](#quest-09), [ENT-78](#ent-78)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-128"></a>
+
+### ENT-128 · Alte Liefer- und Eskortepfade erst nach Bewährung prüfen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan D, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan D)
+- **Inhalt/Grund:** O12-B: Gemeinsame Mechanismen erhalten; Stilllegung nach D2a-Bewährung und gesonderter Entscheidung. Keine vorzeitige Entfernung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [QUEST-02](#quest-02), [ENT-80](#ent-80)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 155 Einträge (28 umgesetzt, 46 teilweise, 80 nicht umgesetzt, 1 ungeklärt) · 116 Entscheidungen.
+**Stand 2026-11-30:** 155 Einträge (28 umgesetzt, 46 teilweise, 80 nicht umgesetzt, 1 ungeklärt) · 128 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -344,6 +344,18 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-114](ideenregister/REGISTER.md#ent-114) | Optionale vordefinierte Teilstufe: 50 % Geld und 50 % Quest-XP | festgelegt | Nutzer (Forschung E, 30.11.2026) | gilt |
 | [ENT-115](ideenregister/REGISTER.md#ent-115) | Gewöhnliche Gegenstandsbelohnungen im Vertragsrang, zunächst höchstens fine | festgelegt | Nutzer (Forschung E, 30.11.2026) | gilt |
 | [ENT-116](ideenregister/REGISTER.md#ent-116) | First Strike für beide Seiten abgeschafft | festgelegt | Nutzer (User21-Fortsetzung R2-05, 30.11.2026) | gilt |
+| [ENT-117](ideenregister/REGISTER.md#ent-117) | Variabler Boardplatz: Ersatzjagd ohne zusätzlichen Aufruf | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-118](ideenregister/REGISTER.md#ent-118) | Questanker als reservierte Identität | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-119](ideenregister/REGISTER.md#ent-119) | Organisch erweiterbares Suchgebiet | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-120](ideenregister/REGISTER.md#ent-120) | Aufgabe und Teilabrechnung getrennt | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-121](ideenregister/REGISTER.md#ent-121) | Teilabrechnung nach angenommener Partnervergütung | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-122](ideenregister/REGISTER.md#ent-122) | Suchziel auch ohne bekannten Namen | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-123](ideenregister/REGISTER.md#ent-123) | Leistungsschlüssel mit konkretem Beleg und Leistungsbezug | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-124](ideenregister/REGISTER.md#ent-124) | Zunächst keine Gegenstandsbelohnung bei Teilabschluss | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-125](ideenregister/REGISTER.md#ent-125) | Enginegeprüfte und frei ausgestaltete Teilziele | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-126](ideenregister/REGISTER.md#ent-126) | Ermittlungen zuerst verankert, langfristig auch offen | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-127](ideenregister/REGISTER.md#ent-127) | Gewaltfreie Lösungen nur bei passenden Vertragszielen | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
+| [ENT-128](ideenregister/REGISTER.md#ent-128) | Alte Liefer- und Eskortepfade erst nach Bewährung prüfen | festgelegt | Nutzer (Fachplan D, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

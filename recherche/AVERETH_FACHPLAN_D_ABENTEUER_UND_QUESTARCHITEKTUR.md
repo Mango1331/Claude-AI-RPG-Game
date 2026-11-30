@@ -9,7 +9,7 @@
 - Nutzerentscheidungen C2/C4/C5/C6/C11 aus C
 - .277-Zielregeln ENT-69 (organisches Ortswissen) und ENT-70 (Partyvergütung)
 
-Alles Weitere ist als **offene Detailentscheidung** gekennzeichnet (§17).
+Die Detailentscheidungen O1–O12 und GPT-D-01–04 wurden am 30.11.2026 ausdrücklich vom Nutzer bestätigt (§17). Noch nicht implementiert; keine Implementierungsfreigabe.
 
 **Produktbasis (fest):**
 - Abgenommener Produktstand `.276` [`d2a4ba58`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d2a4ba580d5c4f5113994746bf5f48b801e61443).
@@ -155,7 +155,7 @@ Alles Weitere ist als **offene Detailentscheidung** gekennzeichnet (§17).
 ### 2.4 Board und Teilabrechnung
 
 - Board: B1 variabler Platz plus Ersatzjagd in derselben Antwort (**empfohlen**); B2 Board mit vier gültigen Angeboten nach .208 (Rückfall); B3 zweiter Aufruf nur für den Platz (**verworfen**, N1).
-- Teilabrechnung: P1 `quest.turn_in` mit `partial: true` bei ausdrücklicher Wahl (**empfohlen**); P2 `quest.abandon` an der Theke rechnet eine erreichte Teilstufe mit ab (**empfohlen zusätzlich**, sichtbar angekündigt); P3 nur UI-Knopf (ergänzend).
+- Teilabrechnung: P1 `quest.turn_in` mit `partial: true` bei ausdrücklicher Wahl (**empfohlen**); P2 automatische Teilabrechnung durch `quest.abandon` ist verworfen (O4-C); die Gilde bietet eine erreichte Teilstufe an, der Spieler entscheidet; P3 nur UI-Knopf (ergänzend).
 
 ## 3. Datenmodell
 
@@ -206,7 +206,7 @@ Alles Weitere ist als **offene Detailentscheidung** gekennzeichnet (§17).
 
 **Suchbereich `scope`:**
 - Ankerorte des Vertrags und deren Teilbaum.
-- Optional dazu Orte, die während des Spiels durch einen belegten Hinweis mit dem Anker verknüpft wurden: Fakt, Thread oder `place.reported` mit dem Anker als Subjekt („Spurenkette“, offene Detailentscheidung O3).
+- Optional dazu Orte, die während des Spiels durch einen belegten Hinweis mit dem Anker verknüpft wurden: Fakt, Thread oder `place.reported` mit dem Anker als Subjekt („Spurenkette“, O3-B beschlossen ab D1b).
 - Außerhalb des Suchbereichs ist keine Bindung möglich.
 
 **Vorhandene Identitäten haben Vorrang (N2):**
@@ -224,7 +224,7 @@ Alles Weitere ist als **offene Detailentscheidung** gekennzeichnet (§17).
 | `FIND` | D1b | gebundene Ankerperson lebend gemeinsam mit Alaric anwesend, **identifiziert** | `quest.anchor_bound` + `scene.entered` | ja | – | Person tot vor Bindung | `find:<person>:<turn>.<seq>` |
 | `REACH` verborgen (Lokalisierung) | D1b | wie `REACH`, Ziel war nur als Gebiet offengelegt | wie `REACH` | ja | – | wie `REACH` | `locate:<place>` |
 | `BRING` | D2 | gebundene Person lebend **gemeinsam** mit Alaric am Zielort angekommen (`with` oder folgendes Partymitglied) | `scene.moved` + Mitreisende | ja | `person:<anchor>` | Person tot | `bring:<person>:<dest>:<turn>.<seq>` |
-| `HANDOVER` | D2 | Gildenfracht durch Alarics autorisierte Übergabe bei der gebundenen Empfänger-ID | `quest.delivered` (vorhanden) | ja (Quittung) | `object:<cargo>` | Fracht verbraucht, verkauft, geöffnet (wenn versiegelt) oder Empfänger tot | `handover:<cargo>` |
+| `HANDOVER` | D2 | Gildenfracht durch Alarics autorisierte Übergabe bei der gebundenen Empfänger-ID | `quest.delivered` (vorhanden) | ja (Quittung) | `object:<cargo>` | Fracht endgültig verloren/zerstört/verbraucht, unwiderruflich verletzte Siegelbedingung oder Empfänger tot | `handover:<cargo>` |
 | `DEFEAT_ONE` | D2 | gebundenes Individuum nach Annahme tot | `fact status dead` | nein | `entity:<anchor>` | Individuum durch andere getötet | `kill:<entity>` |
 | `GUARD` | D3 | Geschützte leben, Alaric ist im Moment der Fristüberschreitung am Ort | geordnete Zeitbuchung | ja | `guard:<person/place>` | Geschützter tot; Frist ohne Anwesenheit verstrichen | `guard:<place>:<until>` |
 | `LEARN` | D3 | Alaric kennt den verankerten (geheimen) Fakt mit Haltung `knows` aus zulässiger Quelle | `knowledge.gained` | nein | – | – | `learn:<fact>` |
@@ -287,7 +287,7 @@ Spiel ──► Weltvorgänge: Ankunft, Begegnung, Fund, Kampf, Übergabe …
       └─ Unmöglichkeit: quest.impossible (Weltbeleg)
 Vertragsschein ──► READY (Vollbedingung) | TEILSTUFE ERREICHT | UNERFÜLLBAR (slipMarks)
 Abgabe an Gilde ──► voll | Teil (ausdrücklich) ──► Lohn, Quest-XP, Partyanteile, Bericht, (D2) Taten
-Aufgabe an Gilde ──► erreichte Teilstufe wird abgerechnet, sonst nichts
+Aufgabe an Gilde ──► keine automatische Abrechnung; ausdrücklicher Teilabschluss auch im selben Zug möglich
 ```
 
 Revision entfernt jede Stufe mit ihrem Zug. Fehlt nach Unmöglichkeit eine erreichte Teilstufe, setzt die Engine sofort `failed` (N12).
@@ -449,7 +449,7 @@ Nach dem Einrasten nennt die Engine-Zeile den Fortschritt („the seal is in his
 
 ### 8.1 Einrastprüfer (Eventreihenfolge)
 
-`latchObjectives(s, content, turnEvents)` läuft an der Stelle von `slipMarks` (`world.js:2367`), unmittelbar davor. Für jeden aktiven v2-Vertrag und jedes einrastende, noch offene Ziel:
+`latchObjectives(s, content, turnEvents)` wertet die geordneten Ereignisse am fachlich richtigen Zeitpunkt aus. Vor jeder davon abhängigen Folgehandlung (insbesondere bedingter Abgabe im selben Zug) müssen die bis dahin gültigen Zielbelege verfügbar sein; abschließend kann `slipMarks` die Projektion lesen (GPT-D-01). Für jeden aktiven v2-Vertrag und jedes einrastende, noch offene Ziel:
 - Er durchläuft die geordneten Events des Zuges ab dem ersten Event nach der Annahme. Für Annahmen im selben Zug zählt die Position des Annahmeevents.
 - Er bucht `quest.objective` beim **ersten** Event, an dem der Baustein erfüllt ist. `REACH` z. B. nach einem `scene.moved` auf den Ankerort.
 - **Stopp an Halten:** Nach einem PULSE- oder D9-Fallenhalt werden spätere Events des Zuges nicht mehr betrachtet. Diese Events werden ohnehin nicht gebucht.
@@ -474,7 +474,7 @@ HUD und Questbereich zeigen Ziele mit ✓ und Teilstufe. Neue Bedienflächen gib
 | Teilstufe erreicht, Vollziel unmöglich | Teilabrechnung T1 (N3) | Teilabrechnung T1 |
 | nichts erreicht | Ablehnung (wie heute) | Ablehnung |
 
-Dazu kommt `quest.abandon` an der Theke (P2): Ist die Teilstufe erreicht, wird sie abgerechnet und in der Thekenzeile ausdrücklich genannt; sonst wie heute. Ob P2 gilt, ist die offene Entscheidung O4.
+O4-C: `quest.abandon` bleibt eine Aufgabe ohne automatische Teilabrechnung. Eine erreichte Teilstufe samt Betrag wird als Option genannt. Ein eindeutig gewählter Teilabschluss (auch zusammen mit der Bitte, den Auftrag zu beenden) genügt ohne Pflichtbestätigung im selben Zug.
 
 **Bedingte Abgabe auf dem Weg:**
 - Bestehende Logik (`hallAhead`).
@@ -492,7 +492,7 @@ Dazu kommt `quest.abandon` an der Theke (P2): Ist die Teilstufe erreicht, wird s
 
 ### 8.4 Unmöglichkeit und Fehlschlag (N12)
 
-- **Unmöglichkeit** stellt die Engine fest. Ursachen: Ankerobjekt verbraucht, zerstört oder verkauft; Ankerperson tot; Empfänger tot; versiegelte Fracht geöffnet (D2); Frist verstrichen (D3).
+- **Unmöglichkeit** stellt die Engine fest. Ursachen: Ankerobjekt endgültig verloren, verbraucht oder zerstört; Verkauf allein ist kein Unmöglichkeitsbeleg; Ankerperson tot; Empfänger tot; versiegelte Fracht geöffnet (D2); Frist verstrichen (D3).
   - Gebucht wird `quest.impossible` mit Ursache (Event-Verweis).
   - Ist keine Teilstufe erreicht, folgt sofort `quest.status failed`. Es gibt keine Strafe, der Vertragsschein bleibt als Erinnerung.
   - Ist eine Teilstufe erreicht, bleibt der Vertrag aktiv, bis Alaric an der Gilde abrechnet.
@@ -514,7 +514,7 @@ Neues Ortswissen der Gilde: Ein von Alaric besuchter, zuvor nur der Gilde unbeka
 - Optional `reward.item: { base, quality ≤ fine, rank: Vertragsrang }` aus dem plausiblen Bestand des Auftraggebers.
 - Die Engine erzeugt das Profil bei der Veröffentlichung (`itemProfile`) und zeigt es im Aushang.
 - Ausgehändigt wird es bei voller Abrechnung als `object.created`, Halter pc, Herkunft `quest_reward`.
-- Bei Teilabrechnung gibt es keinen Gegenstand (offene Detailentscheidung O8).
+- Bei Teilabrechnung gibt es zunächst keinen Gegenstand (O8-A).
 - Bossloot und bestehende Beute bleiben unberührt.
 
 ### 8.7 Beförderung (N14)
@@ -543,9 +543,9 @@ Ein späterer Abbruch von `p` verteilt nichts neu. Fremde Siege zählen weiterhi
 ### 9.3 Leistungsschlüssel
 
 - Jedes erfüllte Ziel trägt einen Leistungsschlüssel aus seinem **Belegevent** (§3.3). Beim Abschluss werden die Schlüssel an `quest.status` gespeichert.
-- Abenteuer-XP gibt es nur für Schlüssel, die noch kein abgeschlossener Vertrag trägt.
+- Abenteuer-XP gibt es nur für tatsächlich neue Leistungen. Bei teilweise überlappenden Mehrzielverträgen ist die Zuordnung vor Einführung explizit festzulegen (GPT-D-04); keine doppelte Vollvergütung und kein pauschaler Verlust sämtlicher XP.
   - Beispiel: Zwei Auftraggeber zahlen für dieselbe Erkundung desselben Gangs. Beide zahlen ihren Lohn, die Quest-XP gibt es einmal.
-  - Ein späterer neuer Besuch erzeugt einen neuen Schlüssel.
+  - Ein späterer Besuch kann ein neues Belegevent erzeugen, ist aber nicht allein deshalb eine neue vergütbare Leistung oder besondere Tat (O7-A).
 - Taten (§12) verwenden dieselben Schlüssel.
 
 ### 9.4 Idempotenz und Revision
@@ -561,14 +561,14 @@ Ein späterer Abbruch von `p` verteilt nichts neu. Fremde Siege zählen weiterhi
 
 - Einrastende Ziele rufen `recordWork(s, emit, q, source, members)` mit `source = Leistungsschlüssel` auf.
 - `members` sind Alaric plus die tatsächlich anwesenden, nicht ausgetretenen, mitwirkenden Partymitglieder in diesem Moment.
-- **Ankerpersonen** des betreffenden Ziels sind ausgenommen: Schützling, Gefundene, Empfängerin. Sie sind keine Mitwirkenden **wegen ihrer Rolle** (N8).
+- Ankerpersonen erhalten keinen Anteil allein wegen ihrer Rolle (Schützling, Gefundene, Empfängerin). Nachweisbare freiwillige Mitwirkung am tatsächlichen Ziel zählt wie bei anderen Beteiligten; keine pauschale Sperre (N8, GPT-D-03).
 - Wirkt dieselbe Person an einer anderen Arbeitsquelle tatsächlich mit, etwa als Kämpferin in einer Jagdbegegnung desselben Vertrags, gilt die normale Partyregel. Es gibt keine pauschale Rollensperre.
 
 ### 10.2 Teilabrechnung mit K1.1
 
 - `settleQuest` erhält den **gezahlten** Betrag als Pool, nicht `q.payout_cp`.
 - `questFee` für eine Hälfte-Abrede rechnet auf diesen Betrag: `floor(pool/2)`.
-- Festbetrag und Rate bleiben vereinbarte Ansprüche, auch wenn sie den Teilbetrag übersteigen. Alaric zahlt dann aus eigenen Mitteln, wie heute schon für Festbeträge sichtbar. Ob ein Festbetrag bei Teilabrechnung anteilig sinkt, ist die offene Entscheidung O5.
+- O5-C: Festbetrag und Rate bleiben nach ihren angenommenen Bedingungen bestehen, auch wenn sie den Teilbetrag übersteigen. Eine ausdrücklich vereinbarte Voraussetzung voller Erfüllung bleibt bindend. Bereits entstandene Ansprüche und Zahlungen bleiben. Keine nachträgliche Kürzung oder neue Vertragsarchitektur; Unterdeckung und Zahlungsfähigkeit vor Implementierung anhand bestehender Anspruchslogik prüfen.
 - Abwesenheit hält den Anteil offen, Tod sperrt die Auszahlung, frühere Zahlungen bleiben (ENT-70).
 
 ### 10.3 Zustimmung
@@ -711,7 +711,7 @@ Ein Gegenstand des Auftraggebers wird an einem Ort geborgen. Grundlage ist die I
 - **Alternativ:** Höchstens zwei Vollbedingungen. Beispiel „Zoll an der Furt“ (D3, N6): `[DEFEAT_ONE Anführer]` oder `[ausgeschriebene gewaltfreie Bedingung]`.
   - Die gewaltfreie Bedingung wird vertragsspezifisch formuliert, z. B. „Anführer kapituliert gebucht **und** Gruppe verlässt die Furt dauerhaft, belegt durch Ortsfakt nach 24 h ohne Rückkehr“.
   - Bloße Flucht genügt nicht (N6).
-- **Unerwartete Entwicklung:** Die Welt verändert Anker durch gültige Vorgänge (tot, verkauft, verlagert über eine Spurenkette O3). Die Bausteine erkennen Unmöglichkeit.
+- **Unerwartete Entwicklung:** Die Welt verändert Anker durch gültige Vorgänge (tot, verkauft, verlagert über eine Spurenkette O3). Die Bausteine erkennen belegte endgültige Unmöglichkeit; Verkauf oder Verlagerung allein genügen nicht.
 
 ### 13.9 Natürliche organische Folgeaufträge (N10, D2)
 
@@ -727,14 +727,14 @@ Private Threads nur zwischen Alaric und einer Person werden kein Auftrag. Bren (
 
 | Etappe | Umfang | Voraussetzung | Neue/geänderte Module | Nicht enthalten |
 |---|---|---|---|---|
-| **D1a · Aufsuchen und Bergung** | Vertrag v2, `objectives.js` (`REACH`, `RECOVER`, Adapter `DEFEAT`/`CLEAR`), `anchors.js` (Orte, Objekte), `contract_terms.js` (T1, Schlüssel), variabler Platz mit Ersatzjagd, Bindung von Objekten (`object.new` + `anchor`, Suchfund), Einrastprüfer (Eventreihenfolge), Vertragsschein-Marken, Teilabrechnung (P1/P2), Bericht, `promotion()` N14, Validierung, UI-Zielzeilen | .277 nach GPT-Diffreview (K3, K1.1) | `guild.js` (Profil, Prüfung, Buchung, `contractReady`, `completeContract`, `promotion`, `slipMarks`), `runtime.js` (`boardFor`), `known.js` (`boardPlaceEvents`), `world.js` (Einrasten, Bindung), `commands.js` (Theke), `extract.js`/`content/deltas.json` (`anchor`), `catalog.js`/`context.js` (Ankerzeilen), `domain.js` (Fold), `ownership.js`, `validate.js`, `party_rewards.js` (Pool-Parameter) | Personen, Lieferung, Eskorte, Taten, Folgeaufträge |
+| **D1a · Aufsuchen und Bergung** | Vertrag v2, `objectives.js` (`REACH`, `RECOVER`, Adapter `DEFEAT`/`CLEAR`), `anchors.js` (Orte, Objekte), `contract_terms.js` (T1, Schlüssel), variabler Platz mit Ersatzjagd, Bindung von Objekten (`object.new` + `anchor`, Suchfund), Einrastprüfer (Eventreihenfolge), Vertragsschein-Marken, Teilabrechnung (P1, kein automatisches P2), Bericht, `promotion()` N14, Validierung, UI-Zielzeilen | .277 nach GPT-Diffreview (K3, K1.1) | `guild.js` (Profil, Prüfung, Buchung, `contractReady`, `completeContract`, `promotion`, `slipMarks`), `runtime.js` (`boardFor`), `known.js` (`boardPlaceEvents`), `world.js` (Einrasten, Bindung), `commands.js` (Theke), `extract.js`/`content/deltas.json` (`anchor`), `catalog.js`/`context.js` (Ankerzeilen), `domain.js` (Fold), `ownership.js`, `validate.js`, `party_rewards.js` (Pool-Parameter) | Personen, Lieferung, Eskorte, Taten, Folgeaufträge |
 | **D1b · Suche und Lokalisierung** | Personenanker und Identifikation, `FIND`, verborgene Ankerorte mit HIDDEN-Katalog | D1a natürlich bewährt | `anchors.js` (Personen), `world.js` (`person.new`/`enter`/`person.named` mit `anchor`), Erzähler-/Extractorzeilen | `BRING` |
 | **D2a · Personen und Übergaben** | `BRING` (Rettung, Eskorte), `HANDOVER` (Gildenfracht, Empfänger-ID), Ankerpersonen ohne Rollenanteil | D1b | `delivery.js` (Empfänger-ID-Vergleich), `party_rewards.js` (Ausschluss Ankerperson je Ziel) | Altprofil-Reaktivierung |
 | **D2b · Einzelziele, Folgen, Taten** | `DEFEAT_ONE` + N7-Mengenfilter, `localMatters` (N10), `career.deeds` (N9), Gegenstandsbelohnung `fine` (E-B3) | D2a | `guild.js` (`defeatTally`), `feats.js`, Board-Prompt | Klassenwirkung |
 | **D3 · Zeit, Wahrheit, Gewaltfreiheit** | `GUARD` (Frist, Eventreihenfolge), `LEARN` (L-1), vertragsspezifische gewaltfreie Bedingungen (N6), persönliche Vorhaben (N5) | D2, B-Gefahrenfenster, C-Absichten | neue Bausteine, `goal.set` | Fraktionsuhren, Verhandlungszusatzwurf |
 
 **Warum D1a schon spielerisch wertvoll ist:**
-- Jedes Board erhält ein Angebot jenseits des Tötens: eine echte Reise zu einem benannten Ort, mit PULSE, Population und Gelände unterwegs, oder die Suche nach einem bestimmten Gegenstand.
+- Ein geeigneter variabler Boardplatz ermöglicht ein Angebot jenseits des Tötens: eine echte Reise zu einem benannten Ort, mit PULSE, Population und Gelände unterwegs, oder die Suche nach einem bestimmten Gegenstand.
 - Ausgang und Fundumstände entstehen im Spiel.
 - Teilerfolg, Unmöglichkeit und Bericht sind erstmals mechanisch belegt.
 - Spätere Familien teilen dieselbe Infrastruktur und brauchen nur je einen weiteren Baustein.
@@ -768,11 +768,11 @@ R = muss abgelehnt werden oder darf nichts buchen; G = muss gelingen. Die Etappe
 | T07 (D1a) | Objektbindung | Bindung außerhalb des Suchbereichs, vor Annahme, ohne `anchor`; gleichnamiges Marktobjekt | Fund im Suchbereich → `object.created` mit reservierter ID, Eigentümer Auftraggeber | Weltanwendung |
 | T08 (D1a) | Besitz bei Abgabe | Abgabe nach Weitergabe; stille Übernahme ohne Abgabe | angekündigte Übernahme bei der Abgabe; Behalten möglich | Befehl |
 | T09 (D1a) | T1-Beträge | Teilbetrag neu berechnet; Rundung aufwärts | `floor(pay/2)`, `floor(xp/2)` fix bei Veröffentlichung | Einheit |
-| T10 (D1a) | Teilabrechnung | automatische Teilzahlung bei möglichem Vollziel; erzählte Teilvergütung | nur `partial: true` bzw. Aufgabe an der Theke (P2) oder Unmöglichkeit | Befehl |
+| T10 (D1a) | Teilabrechnung | automatische Teilzahlung bei möglichem Vollziel; erzählte Teilvergütung | ausdrücklich gewählter Teilabschluss; autorisierte Abgabe bei unmöglichem Vollziel; bloße Aufgabe ohne Zahlung | Befehl |
 | T11 (D1a) | Beförderung | Teilabschluss zählt als Vertrag | nur `result: full` zählt; Altverträge unverändert | Einheit |
 | T12 (D1a) | Unmöglichkeit | Abschluss nach Vernichtung; Geld- oder Rangstrafe | `quest.impossible`; ohne Teilstufe `failed`; mit Teilstufe einlösbar | Einheit |
 | T13 (D1a) | Bericht | Wissen ohne Bezug, Gerücht oder Geheimnis an die Theke | auftragsbezogene `knows`-Fakten an anwesende Thekenpersonen | Einheit |
-| T14 (D1a) | Party K1.1 bei T1 | Hälfte-Abrede auf Vollbetrag; Ankerperson erhält Rollenanteil | Hälfte auf gezahlten Betrag; gewöhnliche Anteile `splitPool` | Einheit (User21-Fixture) |
+| T14 (D1a) | Party K1.1 bei T1 | Hälfte-Abrede auf Vollbetrag; Ankerperson erhält Anteil allein wegen Rolle | Hälfte auf gezahlten Betrag; gewöhnliche Anteile `splitPool` | Einheit (User21-Fixture) |
 | T15 (D1a) | Revision | Einrastung, Bindung oder Offenlegung bleibt nach Swipe, Regenerate oder Edit | verworfen; Neufalten identisch | Replay, Mock |
 | T16 (D1a) | Neue Kampagne | – | Start, Lesen, Annahme, Bergung, Abgabe, Speichern, Laden, Fortsetzen, Revision | Mock-Kampagne |
 | T17 (D1a) | Kosten | zusätzlicher Modellaufruf | Promptzuwachs gemessen und im Budget (§5.5) | Messung |
@@ -799,31 +799,68 @@ Vorhandene Mechanikregressionen bleiben bestehen: Jagdzählung, Räumung, Liefer
 | **E** | R-A-Lohnorientierung je Familie, T1 (beschlossen), Gegenstandsränge (E-B3), E-W3 Etagenprofil, spätere Klassenwirkung der Taten | Leistungsschlüssel, Taten, Messdaten zu Nichtkampfeinnahmen |
 | **F** | Messung echter Promptgrößen und Antwortlängen des Boards | Messpunkte T17 |
 
-## 17. Bestätigte Entscheidungen und offene Detailentscheidungen
+## 17. Bestätigte Detailentscheidungen und GPT-Präzisierungen
 
-**Bestätigt** (Nutzer):
-- N1–N14 (ENT-73–ENT-86);
-- E-B1/E-B2/E-B3 (ENT-113–ENT-115), E-K1/E-K3 (ENT-104/ENT-106), E-W3 (ENT-111);
-- U1/U2/U4/U9/U12 (ENT-57/58/60/65/68);
-- C2/C4/C5/C6/C11 (ENT-88/90/91/92/97);
-- ENT-69/ENT-70.
+**Nutzerentscheidung 30.11.2026:** Alle zwölf GPT-Empfehlungen und vier fachlichen Präzisierungen bestätigt. N1–N14, E-B1–B3, E-K1/K3, E-W3, U1/U2/U4/U9/U12, C2/C4/C5/C6/C11 und ENT-69/70 gelten weiter. Die nachfolgenden Variantenbuchstaben beziehen sich auf den GPT-Gegenreview, nicht auf die ursprüngliche Claude-Variantentabelle. Keine Produktimplementierung beauftragt.
 
-**Offen** (vor der jeweiligen Etappe zu entscheiden, mit Empfehlung):
+### O1-B – Variabler Boardplatz: Ersatzjagd ohne zusätzlichen Aufruf
 
-| ID | Frage | Empfehlung | Etappe |
-|---|---|---|---|
-| O1 | Ersatz für ungültigen variablen Platz: Ersatzjagd in derselben Antwort oder Board mit vier Angeboten? | Ersatzjagd, sonst vier | D1a |
-| O2 | Objektanker: Reservierung mit Entstehung bei Fund (A2) oder verborgenes Weltobjekt (A1)? | A2 | D1a |
-| O3 | Suchbereich: nur Ankerorte oder zusätzlich „Spurenkette“ über belegte Hinweise mit Anker als Subjekt? | Spurenkette ab D1b | D1b |
-| O4 | Rechnet die Aufgabe an der Theke eine erreichte Teilstufe automatisch ab (P2)? | ja, ausdrücklich angekündigt | D1a |
-| O5 | Festbetrag eines Partners bei Teilabrechnung: unverändert oder anteilig? | unverändert (Alarics Zusage) | D1a |
-| O6 | Offenlegungsstufen: reichen `name`/`area`/`spec`, oder braucht es eine Personenbeschreibung ohne Namen („a woman in grey“)? | drei Stufen; Beschreibung ist Teil von `spec` | D1b |
-| O7 | Leistungsschlüssel einer Ankunft: je Zug und Schritt oder je Tag? | je Belegevent (Zug.Schritt) | D1a |
-| O8 | Gegenstandsbelohnung bei Teilabrechnung | keine | D2b |
-| O9 | Teilstufen-Zulässigkeit: Liste zulässiger Kombinationen je Familie oder generische Regel „eigenständige Teilleistung“? | Liste je Familie | D1a |
-| O10 | `L-1` (verankerte Wahrheit) oder `L-2` (offene Ursache) für Gildenaufklärung | L-1 | D3 |
-| O11 | Konkrete gewaltfreie Endbedingungen (N6) | je Vertragsart fachlich, ab D3 | D3 |
-| O12 | Altprofile Lieferung/Eskorte stilllegen | erst nach D2a-Bewährung gesondert | nach D2a |
+Ersatzjagd aus derselben Generatorantwort; wenn auch diese ungültig ist, vier gültige Angebote. Kein zusätzlicher Aufruf für die Quote. [ENT-117](../ideenregister/REGISTER.md#ent-117).
+ 
+### O2-B – Questanker als reservierte Identität
+
+Orte nach .277 im Weltbestand; Personen, Objekte und Einzelkreaturen als reservierte Identität bis zum zulässigen Weltvorgang. Keine vorweggenommene Begegnung oder sichtbarer Fund. Vorhandene Identitäten haben Vorrang. [ENT-118](../ideenregister/REGISTER.md#ent-118).
+ 
+### O3-B – Organisch erweiterbares Suchgebiet
+
+Ab D1b können belegte, ankerbezogene Hinweise den Suchbereich erweitern. Keine neue Zielidentität, keine zwingende Spurenfolge oder Pflichtgespräche. [ENT-119](../ideenregister/REGISTER.md#ent-119).
+ 
+### O4-C – Aufgabe und Teilabrechnung getrennt
+
+Aufgabe allein beendet ohne Abrechnung. Erreichte Teilstufe und Betrag anbieten; ausdrücklich gewählte Abrechnung beendet den Vertrag. Ein klar formulierter kombinierter Wunsch genügt im selben Zug. Bei unmöglichem Vollziel ist die autorisierte Abgabe der erreichten Teilstufe möglich, keine automatische Zahlung durch Weltvorgang. [ENT-120](../ideenregister/REGISTER.md#ent-120).
+ 
+### O5-C – Teilabrechnung nach angenommener Partnervergütung
+
+Gewöhnlich bleibt der vereinbarte Festbetrag bestehen; ausdrücklich vereinbarte Bedingungen (z. B. volle Erfüllung) gelten. Hälftige Beteiligung am tatsächlich erzielten Erlös. Keine neue Vertragsarchitektur oder nachträgliche Kürzung. Bereits entstandene Ansprüche und Zahlungen bleiben. [ENT-121](../ideenregister/REGISTER.md#ent-121).
+ 
+### O6-B – Suchziel auch ohne bekannten Namen
+
+Person kann anhand belegter Beschreibung, Rolle oder eindeutiger Merkmale gesucht werden; stabile interne ID, keine erfundene Namenskenntnis. [ENT-122](../ideenregister/REGISTER.md#ent-122).
+ 
+### O7-A – Leistungsschlüssel mit konkretem Beleg und Leistungsbezug
+
+Konkretes Belegevent statt Tag; dieselbe tatsächliche Leistung höchstens einmal Abenteuer-XP und Tat. Wiederholte Ankunft allein ist keine neue wertvolle Leistung. Zweck, neue Erkenntnis und tatsächliche Handlung entscheiden; bei teilweise überlappenden Mehrzielverträgen nur neue Leistung vergüten, Aufteilung vor Einführung fachlich präzisieren. [ENT-123](../ideenregister/REGISTER.md#ent-123).
+ 
+### O8-A – Zunächst keine Gegenstandsbelohnung bei Teilabschluss
+
+Nur vorab vereinbarte anteilige Münzen und Quest-XP. Gesonderte kleinere Gegenstandsbelohnung später ausdrücklich entscheiden; keine automatische Halbierung oder Ersatzware. [ENT-124](../ideenregister/REGISTER.md#ent-124).
+ 
+### O9-C – Enginegeprüfte und frei ausgestaltete Teilziele
+
+Zulässige Bausteinkombinationen je Familie mit eigenständig wertvollem Teilziel; konkrete Ausgestaltung frei. Keine Pflichtteilstufe oder bloße Wegstrecke als Belohnungsgrund. [ENT-125](../ideenregister/REGISTER.md#ent-125).
+ 
+### O10-C – Ermittlungen zuerst verankert, langfristig auch offen
+
+Erste mechanisch überprüfbare Ermittlungsfamilie D3 mit verankerter Wahrheit (L-1). Langfristig auch hybride oder offene Ursachen aus tatsächlichem Weltgeschehen; gesondert planen und freigeben, kein vorab festgeschriebenes Weltdrehbuch. [ENT-126](../ideenregister/REGISTER.md#ent-126).
+ 
+### O11-B – Gewaltfreie Lösungen nur bei passenden Vertragszielen
+
+Vorab ausgeschriebene überprüfbare Endbedingungen pro geeigneter Vertragsart; keine Umdeutung gewöhnlicher Tötungsaufträge. Konkrete Bedingungen ab D3 fachlich festlegen. [ENT-127](../ideenregister/REGISTER.md#ent-127).
+ 
+### O12-B – Alte Liefer- und Eskortepfade erst nach Bewährung prüfen
+
+Gemeinsame Mechanismen erhalten; Stilllegung nach D2a-Bewährung und gesonderter Entscheidung. Keine vorzeitige Entfernung. [ENT-128](../ideenregister/REGISTER.md#ent-128).
+ 
+### Verbindliche GPT-Präzisierungen für die spätere Implementierung
+
+- **GPT-D-01:** Ziele in Eventreihenfolge vor abhängigen Folgeschritten auswerten, insbesondere Ankunft und Abgabe im selben Zug; kein zusätzlicher Pflichtzug.
+- **GPT-D-02:** Verkauf oder momentaner Besitzverlust allein machen einen Auftrag nicht endgültig unmöglich. Rückerwerb bleibt möglich; endgültiger Verlust oder unwiderruflich verletzte Vertragsbedingung ist erforderlich.
+- **GPT-D-03:** Tatsächliche freiwillige Mitwirkung bestimmt Ansprüche; keine pauschale Rollensperre für Ankerpersonen.
+- **GPT-D-04:** Teilweise überlappende Mehrzielverträge: nur neue tatsächliche Leistungen vergüten, keine Doppel-XP und kein pauschaler vollständiger XP-Verlust. Konkrete Zuordnung vor Freigabe komplexer Mehrzielverträge festlegen, kein allgemeines neues XP-System.
+
+Zusätzliche Abnahme: kombinierte Ankunft/Abgabe, Verkauf mit Rückerwerb gegenüber endgültigem Verlust, freiwillig mitwirkende Ankerperson, teilweise überlappende Mehrzielverträge. Technische Detailparameter bleiben im jeweiligen Paket zu konkretisieren; die bestätigten Richtungen nicht erneut zur Entscheidung stellen.
+
+---
 
 ## 18. Risiken und Gegenmaßnahmen
 

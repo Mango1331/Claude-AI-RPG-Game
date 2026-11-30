@@ -4,7 +4,8 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| **.276, aktueller Teststand** | [Abnahme und Installation](AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](AVERETH_276_GPT_DIFFREVIEW.md) · [Diff/Bilder](abnahme_276/README.md) |
+| **.277, technisch abgenommen (GPT-Diffreview ausstehend)** | [Abnahme und Installation](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Diffs](abnahme_277/README.md) |
+| **.276, letzter freigegebener Teststand (User21)** | [Abnahme und Installation](AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](AVERETH_276_GPT_DIFFREVIEW.md) · [Diff/Bilder](abnahme_276/README.md) |
 | UI-Grundabnahme .275 und offene Beobachtungen | [Gesamtabnahme](AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [Unabhängiger Gegenreview mit Befunden](AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Soll-Ist-Matrix und Belege](gegenreview_275/README.md); alle Detailpläne/M1–M5 im [UI-Archiv](archiv/README.md#ui-ausbau-271275). |
 | E-Rang und Progression | [Verbindliche E-Entscheidungen](AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Abnahme](AVERETH_263_E_RANK_IMPLEMENTIERUNG_ABNAHME.md) · [Gegenreview](AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md); weitere Rangforschung im [Archiv](archiv/README.md#rankfundament-und-e-rang-262263). |
 | Künftige Analysen während User21 | [Forschung A–H, Arbeitsrahmen und Startpakete](../07_ROADMAP_NACH_10B_ENTWURF.md) · [Ideenkatalog](../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md). Neue abgeschlossene Berichte je Auftrag hier verlinken; keine Produktfreigabe daraus ableiten. |

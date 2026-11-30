@@ -1,7 +1,7 @@
 {
  "meta": {
   "stand": "2026-11-30",
-  "produkt": "d2a4ba580d5c4f5113994746bf5f48b801e61443",
+  "produkt": "cd5a9536642524b8cb8e47140aae1e6258445928",
   "ursprung": "Zusammenführung der drei H-Berichte (INV, REG, HIS) am 30.11.2026",
   "hinweis": "Einzige gepflegte Quelle für Ideen, Umsetzungs- und Entscheidungsstand. Keine Implementierungsfreigabe."
  },
@@ -3041,7 +3041,7 @@
     "durch": "Nutzer",
     "hinweis": ".190–.265"
    },
-   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung",
+   "besitzstand": "Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung; .277 (R2-08): redundantes within eines lokalen Szenenfokus kanonisiert, fremder Ort als CANNOT GO",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -3084,6 +3084,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E1",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#e1"
+    ],
+    [
+     "Claude-Gegenreview User21-Fortsetzung (R2-05–08)",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
@@ -3754,15 +3762,15 @@
    "id": "WELT-23",
    "domaene": "WELT",
    "titel": "Organische Ortskenntnis getrennt vom Weltbestand (Startwissen)",
-   "status": "nicht umgesetzt",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": ".277-Zielrichtung; Implementierungsauftrag vorbereitet, nicht ausgeführt"
+    "hinweis": "E1-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "",
-   "rest": "E1-B: Startort, Startstadt, genanntes Reich, öffentlich auffindbare örtliche Gilde; andere Städte/Dungeons/Orte erst durch glaubwürdige Information oder Entdeckung bekannt. Gemeinsame, revisionssichere Wissensgrundlage für UI, #go und Freitext.",
-   "bedingung": "Gezielte Umsetzung und Abnahme nach gesondertem Start des Claude-Auftrags.",
+   "besitzstand": ".277 (K3): neue Kampagne kennt Standort, Startstadt mit Gildenhalle und Reich; übrige Orte bestehen mit fester Identität als „unknown“ und werden nur durch Bericht (place.reported), gelesenes Gildenbrett oder Ankunft bekannt (Ereignisse, revisionssicher). Resolver ohne zweiten Ort gleichen Namens; Wege & Ziele, #go und Modellkataloge nur Bekanntes; Freitext darf zu einem genannten Ort aufbrechen.",
+   "rest": "",
+   "bedingung": "Natürliche Bewährung in User22 beobachten (meldet der Extractor erzählte Orte; findet der Spieler genug Ziele).",
    "leitplanke": "Kanonische Weltidentitäten behalten; Narrator kann Auskunft geben; keine Pflichtsuche, keine Duplikate oder Spoiler. K3 bei größerem Eingriff gesondert entscheiden.",
    "einwaende": [],
    "spielerwunsch": "",
@@ -3806,6 +3814,10 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung N13",
      "recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "",
@@ -3815,14 +3827,14 @@
    "id": "NPC-02",
    "domaene": "NPC",
    "titel": "Stabile NPC-Identität, Wiederbegegnung und Rollenwissen",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "R2-02; Umsetzung/Abnahme ausstehend"
+    "hinweis": "R2-02; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252",
-   "rest": "Namenswissen (Teilname/voller Name) und legitimer Erwerb in Engine/Extractor; tatsächliches Namensetikett in NPC-Erinnerungen und anderen Verbrauchern, keine Namenslecks oder automatische Partykenntnis.",
+   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252. .277 (K1.2): Rufname/Nachname/voller Name getrennt, Erwerb nur aus Quelle im Zug (eigene Worte, anwesender Kenner, genanntes eigenes Dokument), kein Leak durch Anwesenheit oder Beitritt; Karten und memoryText mit dem bekannten Namen.",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -3878,10 +3890,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung C4",
      "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten."
   },
   {
    "id": "NPC-03",
@@ -4595,13 +4611,13 @@
    "id": "NPC-14",
    "domaene": "NPC",
    "titel": "Gemeinsame Geschichte als deterministische Kartenzeile",
-   "status": "nicht umgesetzt",
+   "status": "teilweise",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung C, 30.11.2026)",
     "hinweis": "C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag"
    },
-   "besitzstand": "",
+   "besitzstand": ".277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.",
    "rest": "Kompakte perspektivgebundene Geschichte aus bestehenden Events, Erinnerungen, Fakten und tatsächlichen Absprachen/Teilnahmen; auch in #npc und Personenkarten nur dem Spieler bekannte Erlebnisse. Persönlicher Moment und bedeutsame Wendepunkte, Routinekämpfe/Reisen zusammenfassen. Clerk: bezeugte Abgaben; R2-07 in .277 bleibt separater Minimalfix.",
    "beobachtung": "Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags.",
    "bedingung": "C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.",
@@ -4669,6 +4685,14 @@
     [
      "Forschung C Registerpflegevorschlag (Reviewer)",
      "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Claude-Gegenreview User21-Fortsetzung (R2-05–08)",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -4838,14 +4862,14 @@
    "id": "PARTY-01",
    "domaene": "PARTY",
    "titel": "Dauerhafte Party, gemeinsamer Kampf, Teilung",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "R2-01/E2-B; Umsetzung/Abnahme ausstehend"
+    "hinweis": "R2-01/E2-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). User21: gewöhnlicher Anteil fehlt bei questgebundener Abrede ohne Gebühr.",
-   "rest": "Einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest. Sachbeute ohne abweichende Geldabrede bleibt gewöhnlicher Anteil; bestehende Ansprüche, Austritt, Abwesenheit, Tod und Zahlungen schützen.",
+   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). .277 (K1.1): einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest (feeAgreement: nur Abrede mit eigener Vergütung ist Sonderanspruch), Sachbeute-Abrede lässt Geldanteil, Dedupe; User21 5 × 10 cp.",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -4884,6 +4908,10 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E2",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#e2"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "U14, U18",
@@ -5646,13 +5674,13 @@
    "titel": "Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten",
    "status": "teilweise",
    "entscheidung": {
-    "stand": "gewünscht",
-    "durch": "Nutzer (Spielerfeedback)",
-    "hinweis": "nie entschieden"
+    "stand": "beschlossen",
+    "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
+    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); Monstertaktik nicht entschieden"
    },
-   "besitzstand": ".208: offener Erstschlag verbraucht genau eine eigene Phase, echter Hinterhalt getrennt",
-   "rest": "Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler)",
-   "bedingung": "Beobachtung User21; Forschung E",
+   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug.",
+   "rest": "einfache Monstertaktik (nicht jeder rennt zum Spieler), Tier- vs. Intelligenzverhalten",
+   "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
    "einwaende": [],
    "spielerwunsch": "User02, User04, User18",
@@ -5661,7 +5689,9 @@
    "siehe": [
     "ENT-99",
     "KAMPF-11",
-    "PROG-11"
+    "PROG-11",
+    "KAMPF-17",
+    "ENT-116"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5701,6 +5731,18 @@
     [
      "User21 Fortsetzung: Claude-Gegenreview K4",
      "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "GPT-Abschlussreview User21-Fortsetzung",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md"
+    ],
+    [
+     "Claude-Gegenreview User21-Fortsetzung (R2-05–08)",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
@@ -5983,14 +6025,14 @@
    "id": "KAMPF-16",
    "domaene": "KAMPF",
    "titel": "Schleichprobe ohne eigene kooperierende Begleiter als Beobachter",
-   "status": "nicht umgesetzt",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": ".277-Zielrichtung; Implementierungsauftrag vorbereitet, nicht ausgeführt"
+    "hinweis": "R2-03; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "",
-   "rest": "R2-03: eigene anwesende lebende Party nicht in gegnerische Beobachterauswahl einbeziehen; ihre Awareness nicht ändern. Nur Begleiter: kein unnötiger Widerstandswurf. scene.concealed-Verbraucher und NPC-Darstellung prüfen.",
+   "besitzstand": ".277 (K1.3): eigene anwesende Party keine Gegenbeobachter, Awareness unverändert; nur Begleiter: automatisch ohne Wurf; scene.concealed-Verbraucher (Karte, Erinnerung, Erstsicht, Name) behandeln die Party als sehend.",
+   "rest": "",
    "bedingung": "Gezielte Umsetzung und Abnahme nach gesondertem Start des Claude-Auftrags.",
    "leitplanke": "Alleingang und übrige Beobachterregeln unverändert. Kein Gruppenschleichen, keine zusätzlichen individuellen Proben oder bewusstes Verbergen vor der Party.",
    "einwaende": [],
@@ -6016,10 +6058,56 @@
     [
      "Beschlossener .277-Zuschnitt, Auftrag vorbereitet",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#pakete"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "",
    "beobachtung": "User21: Sera statt Queen als PER-Gegenseite; allgemeiner Fehler auch ohne Gegner."
+  },
+  {
+   "id": "KAMPF-17",
+   "domaene": "KAMPF",
+   "titel": "Zusammengehörige Gegnergruppe über mehrere Distanzbänder; Zielwahl sichtbarer Nichtkämpfer",
+   "status": "umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (User21-Fortsetzung R2-06, K4-Auftrag 30.11.2026)",
+    "hinweis": "umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
+   },
+   "besitzstand": ".277 (R2-06): creature.new mit bands (ein Band je Individuum, delta-1.16): eine Gruppe über mehrere Bänder, individuelle Positionen, kein Cluster bei verteilter Gruppe; keine Gruppierung nach Art/Population/Nähe. Kampf-HUD: sichtbarer angreifbarer Nichtkämpfer (kein Gefährte) als Ziel wählbar, Eintritt erst durch den gesendeten Angriff.",
+   "rest": "",
+   "bedingung": "Natürliche Nutzung von bands durch den Extractor in User22 beobachten.",
+   "leitplanke": "Keine Gruppen-KI, keine automatische Gruppierung; neutrale, abseits bleibende oder fliehende Wesen bleiben draußen.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "–",
+   "codebelege": [],
+   "siehe": [
+    "KAMPF-09",
+    "KAMPF-12"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "GPT-Abschlussreview User21-Fortsetzung",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md"
+    ],
+    [
+     "Claude-Gegenreview User21-Fortsetzung (R2-05–08)",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ]
+   ],
+   "quellen_d": "",
+   "beobachtung": "User21 M64–M67: zwei Ghule einer Grabung als getrennte creature.new (B SHORT, C MEDIUM), Kampf gegen B endete, C sah zu; HUD ohne Zielknopf für C."
   },
   {
    "id": "MON-01",
@@ -8039,14 +8127,14 @@
    "id": "QUEST-11",
    "domaene": "QUEST",
    "titel": "Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege)",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "R2-04; Umsetzung/Abnahme ausstehend"
+    "hinweis": "R2-04; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Patch 8, .157, .190",
-   "rest": "Gemeinsame Eintrittsgruppe in Karte, Torblick, Gebührenangebot, Reiseoptionen, Eintritt und bestätigter Ankunft; Belegung nicht doppelt zählen.",
+   "besitzstand": "Patch 8, .157, .190. .277 (K1.4): eine Eintrittsgruppe (entryGroup/entryCompany) für Torkarte, Torblick, OPEN/FULL, Gebührenangebot, Reiseoptionen, Eintrittsprüfung und Ankunft; Gezählte gehen mit hinein, außer „allein“.",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -8081,6 +8169,10 @@
     [
      "Beschlossener .277-Zuschnitt, Auftrag vorbereitet",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#pakete"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2."
@@ -9017,14 +9109,14 @@
    "id": "UI-01",
    "domaene": "UI",
    "titel": "Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "User21 UI-01b/04/05/09/10, E4-C; Umsetzung/Abnahme ausstehend"
+    "hinweis": "User21 UI-01b/04/05/09/10, E4-C; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige",
-   "rest": "Ortstypen, kompakte Dungeonziele, Charakterreiter ohne Doppelungen, Skills aufklappbar, alte Charakter-/Party-HUDs standardmäßig ausblenden; einzigartige Weltinformationen und gespeicherte historische Daten erhalten. Kampfabschluss nur PC-Fortschritt; Begleiterentwicklung bleibt gebucht und im Partybereich nachvollziehbar. Verteilfläche entfernen, #assign und Punktestand erhalten.",
+   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden).",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -9082,6 +9174,10 @@
     [
      "User21 Spielerfeedback",
      "testrun_10b/user-20261130-143042-276/originals/feedback.txt"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
@@ -9228,14 +9324,14 @@
    "id": "UI-06",
    "domaene": "UI",
    "titel": "Schematische Dungeonkarte",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "User21 UI-08; Umsetzung/Abnahme ausstehend"
+    "hinweis": "User21 UI-08; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "F8 .274; Reste N13/C13 siehe H-A16",
-   "rest": "Knotenbeschriftung und Linienführung im vorhandenen schematischen Konzept korrigieren, keine Geometrie oder Spoiler.",
+   "besitzstand": "F8 .274; .277: deckende Kästen, Wege enden am Rand, Beschriftung höchstens zwei Zeilen („Teil n“). Reste N13/C13 siehe H-A16.",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -9282,6 +9378,10 @@
     [
      "User21 Spielerfeedback",
      "testrun_10b/user-20261130-143042-276/originals/feedback.txt"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "Q5",
@@ -9291,14 +9391,14 @@
    "id": "UI-07",
    "domaene": "UI",
    "titel": "Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen",
-   "status": "teilweise",
+   "status": "umgesetzt",
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "User21 UI-03/07, E3-B; Umsetzung/Abnahme ausstehend"
+    "hinweis": "User21 UI-03/07, E3-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Aktionsbereich mit Reitern E0–E10; ST-Quick-Replies bewusst nicht verwendet",
-   "rest": "Entwürfe von Bestätigungen unterscheiden, Party-Checkboxen nebeneinander/Umbruch, Reiter beim Start erzählter Züge schließen, Verwaltung/Entwurf/Bestätigung/Fehler offen lassen. Bestehenden Klick-/Tastatur-/Generierungsschutz erhalten.",
+   "besitzstand": "Aktionsbereich mit Reitern E0–E10; ST-Quick-Replies bewusst nicht verwendet. .277: Entwürfe (✎) von Auswahl/Rückfrage (…) unterschieden mit Legende, Party-Checkboxen nebeneinander, Reiter schließen beim Start erzählter Züge (Systemaktion, Entwurf, Bestätigung, Fehlversuch lassen offen).",
+   "rest": "",
    "bedingung": "",
    "leitplanke": "",
    "einwaende": [],
@@ -9350,6 +9450,10 @@
     [
      "User21 Spielerfeedback",
      "testrun_10b/user-20261130-143042-276/originals/feedback.txt"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
@@ -12399,7 +12503,7 @@
    "art": "ersetzt",
    "entscheider": "Nutzer",
    "gueltig": "gilt",
-   "grund": "User18: separates HUD unnötig; .267 entfernte den Editor (AP8). Die integrierte Verteilfläche im Charakterbereich (E8, .274) war Bestandteil des vom Nutzer am 29.11. beauftragten UI-Masterplans E0–E10 – kein Verstoß gegen eine Nutzerentscheidung. Ob die integrierte Darstellung dauerhaft bleibt, wird nach User21 entschieden. User21-Feedback und bestätigte .277-Zielrichtung vom 30.11.2026: integrierte Verteilfläche entfernen, #assign, Punktestand und Hinweis behalten. Produkt .276 enthält die Fläche noch; Umsetzung/Abnahme ausstehend.",
+   "grund": "User18: separates HUD unnötig; .267 entfernte den Editor (AP8). Die integrierte Verteilfläche im Charakterbereich (E8, .274) war Bestandteil des vom Nutzer am 29.11. beauftragten UI-Masterplans E0–E10 – kein Verstoß gegen eine Nutzerentscheidung. Ob die integrierte Darstellung dauerhaft bleibt, wird nach User21 entschieden. User21-Feedback und bestätigte .277-Zielrichtung vom 30.11.2026: integrierte Verteilfläche entfernen, #assign, Punktestand und Hinweis behalten. Umgesetzt in .277: Verteilfläche entfernt, #assign, Punktestand und Hinweis erhalten.",
    "aliase": [
     "INV:V-38"
    ],
@@ -12440,6 +12544,10 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E4",
      "testrun_10b/user-20261130-143042-276/PATCHENTSCHEIDUNG_277.md#e4"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -13130,7 +13238,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (User21/.277, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E1-B: Alaric kennt zunächst seinen tatsächlichen Standort, die in der Begrüßung genannte Startstadt und das Reich. Die örtliche Gilde ist ohne verpflichtende Suchzüge öffentlich auffindbar. Andere Ziele erst durch belegten Bericht, Gespräch, Karte, Gildeninformation oder Erkundung bekannt. Weltbestand, Spielerwissen, Narratorwissen und Erreichbarkeit getrennt; gemeinsame Wissensgrundlage für HUD, Freitext, #go und typisierte Auswahl. Keine doppelten Ortsidentitäten oder neuen Pflichtzüge; Ortswissen revisionssicher. K3 nur bei überschaubarem Eingriff in .277, sonst Ursache und Fachentscheidung gesondert vorlegen. Beschlossene Zielregel; .276 bleibt tatsächlicher Produktstand bis zur Abnahme.",
+   "grund": "E1-B: Alaric kennt zunächst seinen tatsächlichen Standort, die in der Begrüßung genannte Startstadt und das Reich. Die örtliche Gilde ist ohne verpflichtende Suchzüge öffentlich auffindbar. Andere Ziele erst durch belegten Bericht, Gespräch, Karte, Gildeninformation oder Erkundung bekannt. Weltbestand, Spielerwissen, Narratorwissen und Erreichbarkeit getrennt; gemeinsame Wissensgrundlage für HUD, Freitext, #go und typisierte Auswahl. Keine doppelten Ortsidentitäten oder neuen Pflichtzüge; Ortswissen revisionssicher. K3 nur bei überschaubarem Eingriff in .277, sonst Ursache und Fachentscheidung gesondert vorlegen. Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
    "aliase": [],
    "seit": "30.11.2026 (User21/.277)",
    "reaktivierung": "",
@@ -13147,6 +13255,10 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -13156,7 +13268,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (User21/.277, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E2-B: Gildenvergütung und Sachbeute sind getrennt. Questbezogene Abrede ohne finanziellen Sonderanspruch zählt bei tatsächlicher Arbeit gewöhnlich. Nur ausdrücklich angenommene, belegte abweichende Vergütung verändert den Geldanspruch; eine ausschließlich als Bezahlung vereinbarte Sachbeute kann ihn ausschließen, aber niemals stillschweigend. Keine neue Vertragsarchitektur, wenn die Ausnahme nicht sicher im bestehenden Modell ausdrückbar ist. Abwesenheit, Tod, Austritt, erworbene Ansprüche und frühere Zahlung bewahren. Beschlossene Zielregel; .276 bleibt tatsächlicher Produktstand bis zur Abnahme.",
+   "grund": "E2-B: Gildenvergütung und Sachbeute sind getrennt. Questbezogene Abrede ohne finanziellen Sonderanspruch zählt bei tatsächlicher Arbeit gewöhnlich. Nur ausdrücklich angenommene, belegte abweichende Vergütung verändert den Geldanspruch; eine ausschließlich als Bezahlung vereinbarte Sachbeute kann ihn ausschließen, aber niemals stillschweigend. Keine neue Vertragsarchitektur, wenn die Ausnahme nicht sicher im bestehenden Modell ausdrückbar ist. Abwesenheit, Tod, Austritt, erworbene Ansprüche und frühere Zahlung bewahren. Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
    "aliase": [],
    "seit": "30.11.2026 (User21/.277)",
    "reaktivierung": "",
@@ -13172,6 +13284,10 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -13181,7 +13297,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (User21/.277, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E3-B: Nach erfolgreichem Start eines erzählten Zuges schließen, nicht erst nach Narration/Extraktion. Systemaktionen und Verwaltungsketten, Entwürfe, noch ausstehende Bestätigung und Fehlversuche lassen Reiter offen. Doppelklick-, Tastatur- und Generierungsschutz bewahren. Beschlossene Zielregel; .276 bleibt tatsächlicher Produktstand bis zur Abnahme.",
+   "grund": "E3-B: Nach erfolgreichem Start eines erzählten Zuges schließen, nicht erst nach Narration/Extraktion. Systemaktionen und Verwaltungsketten, Entwürfe, noch ausstehende Bestätigung und Fehlversuche lassen Reiter offen. Doppelklick-, Tastatur- und Generierungsschutz bewahren. Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
    "aliase": [],
    "seit": "30.11.2026 (User21/.277)",
    "reaktivierung": "",
@@ -13197,6 +13313,10 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -13206,7 +13326,7 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (User21/.277, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "E4-C: Redundante alte Charakter- und Party-HUDs standardmäßig ausblenden, gespeicherte historische Zustände nicht löschen. Optionale vollständige Wiederanzeige möglich. Einzigartige Weltinformationen zugänglich halten; vorher tatsächliche Felder vergleichen. Kampf-/Systemmeldungen, Kampfsteuerung, Zugkarte und nötiger Status bleiben. Charakterreiter auf Attribute/Kampfwerte, kompakte aufklappbare Fähigkeiten, Passive/Effekte konzentrieren; Verteilfläche entfernen, freie Punkte und #assign bleiben (ENT-40). Beschlossene Zielregel; .276 bleibt tatsächlicher Produktstand bis zur Abnahme.",
+   "grund": "E4-C: Redundante alte Charakter- und Party-HUDs standardmäßig ausblenden, gespeicherte historische Zustände nicht löschen. Optionale vollständige Wiederanzeige möglich. Einzigartige Weltinformationen zugänglich halten; vorher tatsächliche Felder vergleichen. Kampf-/Systemmeldungen, Kampfsteuerung, Zugkarte und nötiger Status bleiben. Charakterreiter auf Attribute/Kampfwerte, kompakte aufklappbare Fähigkeiten, Passive/Effekte konzentrieren; Verteilfläche entfernen, freie Punkte und #assign bleiben (ENT-40). Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
    "aliase": [],
    "seit": "30.11.2026 (User21/.277)",
    "reaktivierung": "",
@@ -13224,6 +13344,10 @@
     [
      "User21 unabhängiger Gegenreview",
      "testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   },
@@ -14427,6 +14551,35 @@
     [
      "Forschung E (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-116",
+   "titel": "First Strike für beide Seiten abgeschafft",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "R2-05: First Strike (seit c.6.6.7) entfällt für Alaric und NPCs. Offene Angriffe folgen der regulären Initiative und werden im eigenen Zug mit den Bändern dieses Zuges ausgeführt; gewählte Angriffe, Ziele und kombinierte Haupt-/Nebenaktion werden korrekt auf den regulären Zug übertragen. Echte Ambush Opening Actions bleiben einschließlich Krit. Historischer Anlass (Flächenangriff unter aufschließenden Gegnern) und Schutzfälle berücksichtigt: Unmögliches beim Erklären bucht nichts, unterwegs unmöglich Gewordenes bucht nichts und lässt neu wählen. Umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend).",
+   "aliase": [],
+   "seit": "30.11.2026 (User21-Fortsetzung)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "GPT-Abschlussreview User21-Fortsetzung",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md"
+    ],
+    [
+     "Claude-Gegenreview User21-Fortsetzung (R2-05–08)",
+     "testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Abnahme und Installation .277",
+     "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
     ]
    ]
   }

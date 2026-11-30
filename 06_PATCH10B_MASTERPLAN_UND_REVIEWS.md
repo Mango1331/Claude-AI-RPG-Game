@@ -4,6 +4,7 @@ Nur Wegweiser; aktueller Stand in [03](03_AKTUELLER_PROJEKTSTAND.md), künftige 
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| .277 User21-Korrekturen K1–K4 (technisch abgenommen; GPT-Diffreview ausstehend) | [Abnahme/Installation](recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Gegenreview R2-01–04](testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Gegenreview R2-05–08](testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) |
 | .276 Konsolidierung und GPT-GO für User21 | [Abnahme/Installation](recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Diffreview](recherche/AVERETH_276_GPT_DIFFREVIEW.md) |
 | .271–.275 UI E0–E10 (abgeschlossen; Vorgeschichte von .276) | [Gesamtabnahme](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [Masterplan-Gegenreview](recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Planungs- und Meilensteinarchiv](recherche/archiv/README.md#ui-ausbau-271275) |
 | .263 E-Rang / F→E-Spiel | [Entscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) |

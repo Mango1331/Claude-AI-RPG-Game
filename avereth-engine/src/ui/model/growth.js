@@ -1,0 +1,40 @@
+// E8 (UI masterplan §6.6, action catalog §3.6 and §3.7): what the Charakter pane offers him, from the projected state:
+// the free Stat Points (one #assign, atomic, confirmed), the developments the engine offers (a Passive, a Skill or its
+// evolution, the E class choice: accepted or declined for good, confirmed; with full Passive slots the Passive he gives
+// up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
+// teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
+import { developmentOffers } from '../../v4/skill_growth.js';
+import { classOffer, classText } from '../../v4/class_growth.js';
+import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
+import { carriedObjects, heldUnits } from '../../v4/trade.js';
+import { profileOf } from '../../v4/items.js';
+import { openGoals, teachingCommitment } from '../../v4/growth.js';
+import { skillOf } from '../../content.js';
+import { sceneHandle } from '../../v4/scene_handles.js';
+import { statusOf } from '../../knowledge.js';
+
+const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
+export const LEARN_DURATIONS = [{ value: '60', label: '1 Stunde' }, { value: '120', label: '2 Stunden' }, { value: '240', label: '4 Stunden' }, { value: 'until:evening', label: 'Bis zum Abend' }];
+/** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
+export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
+
+export function growthModel(s, content) {
+    const sh = s.entities.pc.sheet;
+    const calm = !s.encounter && !s.pending_combat?.length && s.entities.pc.status !== 'dead';
+    const stats = content.rules.stats.map((k) => ({ key: k, label: STAT_DE[k] || k, value: sh.stats?.[k] ?? 0 }));
+    const held = passivesOf(sh);
+    const full = held.length >= passiveSlots(content);
+    const offers = developmentOffers(s).map((d) => d.kind === 'skill'
+        ? { id: d.id, kind: 'skill', name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
+        : { id: d.id, kind: 'passive', name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Alle Passiv-Plätze sind belegt; ein gewöhnliches Passiv verdrängt keines.' : null });
+    const cls = classOffer(s);
+    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Klassenwahl (Rang E)', text: 'Eine Entwicklung der Klasse; Ablehnen verschiebt die Wahl nur.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, text: classText(o) })) });
+    // learning: a manual he holds, a Skill he knows, a core stat; a teacher here who committed to teach him
+    const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
+        .map((o) => ({ id: o.id, name: o.name }));
+    const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
+    const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
+        .map((id) => ({ id, label: sceneHandle(s, content, id) }));
+    const goals = openGoals(s).map((g) => ({ id: g.id, label: g.target?.name || g.target?.fn || g.id }));
+    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals } };
+}

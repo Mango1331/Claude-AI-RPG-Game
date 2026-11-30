@@ -169,7 +169,57 @@ export const SELECTION_TYPES = {
         },
         bound(s) { return [{ seq: 1, type: 'give', object: s.object, to: s.to, qty: s.qty ?? null }]; },
     },
+    // E8 (action catalog §3.6): his answer to a development the engine offers (a Passive, a Skill or its evolution, the E
+    // class choice: one of its options as `offer`); final, confirmed in the pane; checked by the handler on a copy
+    'development.accept': {
+        fields: ['offer', 'replace'],
+        confirm: true,
+        check(s, state, content) { return growthCheck(state, content, { type: 'development.accept', offer: s.offer, replace: s.replace ?? null }); },
+        bound(s) { return [{ seq: 1, type: 'development.accept', offer: s.offer, replace: s.replace ?? null }]; },
+    },
+    'development.decline': {
+        fields: ['offer'],
+        confirm: true,
+        check(s, state, content) { return growthCheck(state, content, { type: 'development.decline', offer: s.offer }); },
+        bound(s) { return [{ seq: 1, type: 'development.decline', offer: s.offer }]; },
+    },
+    // E8 (action catalog §3.7): studying a manual he holds, practising a Skill he knows, training a stat, a teacher who
+    // committed to teach him: the planner's activity with its duration; a turn with its story (never a system action:
+    // only the turn path grants what learning earns, runtime.js withGrowth)
+    study: {
+        fields: ['learn', 'material', 'minutes', 'until'],
+        check(s, state, content) { return learnCheck(state, content, s, { kind: 'study', material: s.material ?? null, teacher: null }); },
+        bound(s) { return [{ seq: 1, type: 'activity', kind: 'study', learn: s.learn ?? null, material: s.material ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
+        ignored: ['what', 'learn_rank', 'teacher', 'tags', 'aspects'],
+    },
+    train: {
+        fields: ['learn', 'teacher', 'minutes', 'until'],
+        check(s, state, content) { return learnCheck(state, content, s, { kind: 'train', material: null, teacher: s.teacher ?? null }); },
+        bound(s) { return [{ seq: 1, type: 'activity', kind: 'train', learn: s.learn ?? null, teacher: s.teacher ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
+        ignored: ['what', 'learn_rank', 'material', 'tags', 'aspects'],
+    },
 };
+/** E8: the handler's answer on a private copy; its refusal is shown as the engine words it (development lines). */
+function growthCheck(state, content, command) {
+    const why = storyBlocked(state);
+    if (why) return refusal(why);
+    if (typeof command.offer !== 'string' || (command.replace != null && typeof command.replace !== 'string')) return refusal('Ungültige Auswahl');
+    const r = previewCommand(state, content, command);
+    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
+    return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
+}
+const LEARN_UNTIL = ['noon', 'evening', 'end_of_day', 'night', 'dawn', 'morning'];
+function learnCheck(state, content, s, { kind, material, teacher }) {
+    const why = storyBlocked(state);
+    if (why) return refusal(why);
+    const timed = (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440 ? 1 : 0) + (LEARN_UNTIL.includes(s.until) ? 1 : 0);
+    if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Eine Dauer wählen.');
+    if (s.learn != null && typeof s.learn !== 'string') return refusal('Ungültige Auswahl');
+    const command = { type: 'activity', kind, what: null, minutes: s.minutes ?? null, until: s.until ?? null, learn: s.learn ?? null, learn_rank: null, teacher, tags: null, aspects: null, material };
+    const r = previewCommand(state, content, command);
+    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
+    return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
+}
 /** A story command of the table is refused in a fight or a beginning one (planner.js: story commands wait), at creation. */
 function storyBlocked(state) {
     if (state.encounter || state.pending_combat?.length) return 'Nicht während eines Kampfes.';

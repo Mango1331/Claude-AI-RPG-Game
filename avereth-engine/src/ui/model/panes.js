@@ -14,6 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
+import { formatCoin } from '../../economy.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
 
@@ -43,6 +44,18 @@ export function questsModel(s, content) {
     }
     return out;
 }
+/**
+ * E8 (action catalog §3.4): the payment cards open now (the card's own rules, as display.js lists them: free route, needs
+ * confirmation, this turn, this place): amount, payee, purpose and the wallet after it. Paying is exactly #pay <id>.
+ */
+export function paymentsModel(s, content) {
+    const coin = s.entities?.pc?.sheet?.coin_cp ?? 0;
+    return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
+        && Number.isInteger(d.amount_cp) && d.amount_cp > 0 && d.turn === s.turn && d.at === s.scene?.at)
+        .map((d) => ({ id: d.id, amount: d.amount_cp, amountText: formatCoin(d.amount_cp, content), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
+            what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: coin >= d.amount_cp, afterText: formatCoin(Math.max(0, coin - d.amount_cp), content) }));
+}
+
 /** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */
 export const boardHere = (s) => !!hallOf(s, s?.scene?.at) && !s?.encounter && !s?.pending_combat?.length;
 

@@ -318,6 +318,35 @@
 #avereth-action-composer.av-ui button.av-btn-small { padding: .16em .5em; font-size: .92em; }
 #avereth-action-composer.av-ui .av-row { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; margin: .15em 0 .35em; }
 #avereth-action-composer.av-ui .av-card .av-why { display: block; margin-top: .2em; }
+/* E8: payment cards in the status bar, the Stat Point steppers, the class options */
+#avereth-action-composer.av-ui .av-payments { display: flex; flex-direction: column; gap: .2em; margin-top: .25em; padding-top: .25em; border-top: 1px dashed var(--av-line); }
+#avereth-action-composer.av-ui .av-payment { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; color: var(--av-warn); }
+#avereth-action-composer.av-ui .av-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: .25em .6em; margin: .2em 0; }
+#avereth-action-composer.av-ui .av-point { display: flex; align-items: center; gap: .3em; }
+#avereth-action-composer.av-ui .av-point > span:first-child { flex: 1; }
+#avereth-action-composer.av-ui .av-pt-n { min-width: 2em; text-align: center; color: var(--av-gold); }
+#avereth-action-composer.av-ui .av-option-row { display: flex; flex-wrap: wrap; gap: .3em; align-items: baseline; margin: .15em 0; }
+/* E9: the schematic Dungeon map (a schema of known parts and ways; never a claimed geometry) */
+#avereth-action-composer.av-ui .av-map-scroll { overflow-x: auto; max-width: 100%; padding: .2em 0; }
+#avereth-action-composer.av-ui svg.av-map { display: block; font: 11px var(--av-body, inherit); }
+.av-map .av-map-level { fill: var(--av-ink-faint); font-size: 10px; letter-spacing: .05em; }
+.av-map .av-map-way { stroke: var(--av-line-strong); stroke-width: 2; }
+.av-map .av-map-back { stroke: var(--av-gold); stroke-width: 3; }
+.av-map .av-map-blocked { stroke: var(--av-bad); stroke-dasharray: 5 4; }
+.av-map marker path { fill: var(--av-line-strong); }
+.av-map .av-map-node rect { fill: rgba(40,32,24,.9); stroke: var(--av-line-strong); stroke-width: 1.2; }
+.av-map .av-map-node text { fill: var(--av-ink); }
+.av-map .av-map-seen rect { stroke-dasharray: 4 3; fill: rgba(30,25,20,.6); }
+.av-map .av-map-gate rect { stroke: var(--av-bronze, #b07a46); }
+.av-map .av-map-here rect { stroke: var(--av-gold-hi); stroke-width: 2.5; fill: rgba(120,92,52,.55); }
+.av-map .av-map-go { cursor: pointer; }
+.av-map .av-map-go:hover rect, .av-map .av-map-go:focus rect { stroke: var(--av-gold); fill: rgba(96,76,50,.75); }
+.av-map .av-map-go:focus { outline: none; }
+.av-map .av-map-note { fill: var(--av-warn); font-weight: 700; }
+.av-map .av-map-danger { fill: var(--av-bad); }
+.av-map .av-map-stub line { stroke: var(--av-ink-faint); stroke-dasharray: 3 3; }
+.av-map .av-map-stub text { fill: var(--av-ink-dim); }
+.av-map .av-map-sealed text { fill: var(--av-bad); }
 #avereth-action-composer.av-ui :is(select, input[type="number"], input[type="search"], input[type="text"]) {
   background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .18em .4em; color-scheme: dark;
 }

@@ -1874,8 +1874,13 @@ export function previewQuestAcceptance(state, content, quest) {
  */
 export function previewCommand(state, content, command) {
     const s = structuredClone(state), ctx = newTurnContext(content), events = [];
-    ctx.env = { commands: [], text: '' };
-    const r = HANDLERS[command.type](s, content, { seq: 1, ...command }, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
+    // the context commandSequence gives a planner-path handler (no PULSE window, no dice: a preview rolls nothing)
+    ctx.auth.c = true;
+    ctx.engineLines = [];
+    const c = { seq: 1, ...command };
+    ctx.env = { msg: s.turn, commands: [c], text: '' };
+    ctx.pulse = null;
+    const r = HANDLERS[command.type](s, content, c, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
     return { ...r, events };
 }
 

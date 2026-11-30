@@ -5,6 +5,7 @@ import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
 import { systemPreview } from './ui/model/system_actions.js';
 import { sceneHandle } from './v4/scene_handles.js';
+import { dungeonOf } from './v4/dungeon.js';
 import { tradeObject } from './v4/trade.js';
 import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
 import {surrenderAssets,negotiators,describeTerms} from './v4/surrender.js';
@@ -244,12 +245,17 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         return sendSystem(text);
     }
     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
+    const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
+        const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
     const hub=installHub(box,{state,content,generating:()=>generating,tell,
         panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
-        counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s)}),
+        counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
+            map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
         actions:{
             travelOption:id=>travelById(state(),content(),id),
             travel:id=>{const o=travelById(state(),content(),id);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
+            // E9: a map node is the travel option of "Wege & Ziele" with that key (the map has no way of its own)
+            travelKey:key=>{const o=travelOptions(state(),content()).options.find(x=>x.key===key);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
             equip:id=>sendSystem('#equip '+id),
@@ -263,6 +269,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             take:id=>systemAction('#take '+id,{type:'take',object:id}),
             drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
+            // E8: one atomic #assign (system action, confirmed in the pane); the free points are checked again by #assign
+            assign:pairs=>{const s=state(),free=s?.entities?.pc?.sheet?.free_points||0,sum=pairs.reduce((a,[,n])=>a+n,0);
+                if(s?.encounter || s?.pending_combat?.length){tell('Nicht während eines Kampfes.');return;}
+                if(!sum || sum>free){tell(`Nur ${free} freie Attributpunkte.`);return;}
+                sendSystem('#assign '+pairs.map(([k,n])=>`${k} ${n}`).join(' '));},
+            accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
+            decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
+            learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
+            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
         }});
     function updateStatus(){
         partyPanel.update();

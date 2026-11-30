@@ -1,0 +1,79 @@
+{
+ "A person (no scene) then arrive": {
+  "roadLine": "THE ROAD — PULSE (the engine's; day): on this leg toward Mossback Warrens ONE concrete thing happens: a MEETING: people ",
+  "endAt": "loc.mossback_warrens",
+  "moves": [
+   "loc.mossback_warrens"
+  ],
+  "npcCreated": [
+   {
+    "id": "npc.peddler",
+    "at": "loc.ashbridge.guild_hall",
+    "present": false
+   }
+  ],
+  "threads": [
+   {
+    "at": "loc.ashbridge.guild_hall",
+    "kind": "rumor"
+   }
+  ],
+  "rejected": []
+ },
+ "B person at a road site (scene) then arrive": {
+  "roadLine": "THE ROAD — PULSE (the engine's; day): on this leg toward Mossback Warrens ONE concrete thing happens: a MEETING: people ",
+  "endAt": "loc.mossback_warrens",
+  "moves": [
+   "loc.mossback_warrens"
+  ],
+  "npcCreated": [],
+  "threads": [],
+  "rejected": [
+   "person.new:scene_context:the narrative setting is not the location reached at this step",
+   "thread:scene_context:the narrative setting is not the location reached at this step"
+  ]
+ },
+ "C arrive at road site, person, arrive at Warrens": {
+  "roadLine": "THE ROAD — PULSE (the engine's; day): on this leg toward Mossback Warrens ONE concrete thing happens: a MEETING: people ",
+  "endAt": "loc.mossback_warrens",
+  "moves": [
+   "loc.bricklane_crossroads",
+   "loc.mossback_warrens"
+  ],
+  "npcCreated": [
+   {
+    "id": "npc.peddler",
+    "at": "loc.bricklane_crossroads",
+    "present": false
+   }
+  ],
+  "threads": [
+   {
+    "at": "loc.bricklane_crossroads",
+    "kind": "rumor"
+   }
+  ],
+  "rejected": []
+ },
+ "D person remote (present:false) then arrive": {
+  "roadLine": "THE ROAD — PULSE (the engine's; day): on this leg toward Mossback Warrens ONE concrete thing happens: a MEETING: people ",
+  "endAt": "loc.mossback_warrens",
+  "moves": [
+   "loc.mossback_warrens"
+  ],
+  "npcCreated": [
+   {
+    "id": "npc.peddler",
+    "at": null,
+    "present": false
+   }
+  ],
+  "threads": [
+   {
+    "at": "loc.ashbridge.guild_hall",
+    "kind": "rumor"
+   }
+  ],
+  "rejected": []
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "playerTurnEvents": [
+  "turn.begun",
+  "cmd.interpreted",
+  "dungeon.established",
+  "dungeon.ahead",
+  "cmd.resolved",
+  "outcome.recorded"
+ ],
+ "pulse": {
+  "rolled": false,
+  "reason": "dungeon_ahead",
+  "exposure": "travel"
+ },
+ "aheadReserved": true,
+ "roadLine": "THE ROAD — this leg toward Old Crown Catacombs is uneventful: no ambush, attack or obstacl",
+ "aheadLine": "DUNGEON AHEAD (the engine's) — inside level 1: 2 risen bones. If the journey reaches this "
+}

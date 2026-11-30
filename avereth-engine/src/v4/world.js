@@ -172,6 +172,21 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
     };
 }
 
+// .278 C-0 (Fachplan C §4.4, GPT-C-03): what an occupation fact of a person says: a change of work the story shows, a
+// past experience, a doing of the moment, or a role. Read by its phrasing, never by its length alone
+const ROLE_CHANGE = /\b(?:now (?:works?|serves?|runs?|keeps?|is (?:a|an|the))|has become|became|took up|turned to|new (?:job|post|work|trade)|was made|appointed)\b/i;
+const EXPERIENCE = /\b(?:has|have|had)\s+(?:been|done|seen|fought|survived|lost|hunted|worked|served|faced|met|killed|escaped|travelled|traveled)\b|\b(?:before|once|formerly|used to|in (?:his|her|their) youth|years ago)\b|^(?:ex-|former\b|retired\b|veteran of\b)/i;
+// a doing: what the person is at now (an -ing at the start that goes on to its object, "carrying crates to the wharf";
+// "a travelling merchant" is a role) or a time of the moment
+const DOING = /^(?:currently |now |just )?\w+ing\s+(?:\w+\s+)?(?:the|a|an|his|her|their|to|at|on|in|for|with|across|over|through|from|into|by)\b|\b(?:today|tonight|right now|at the moment|this (?:morning|evening|week)|for now|for the day|on (?:this|tonight's) (?:job|watch|shift))\b/i;
+export function roleReading(text) {
+    const t = String(text || '').trim();
+    if (!t || ROLE_CHANGE.test(t)) return 'occupation';
+    if (EXPERIENCE.test(t)) return 'experience';
+    if (DOING.test(t)) return 'doing';
+    return 'occupation';
+}
+
 // ------------------------------------------------------------------------------------------------ places
 /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
 function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
@@ -1819,7 +1834,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const scoped = (combatant || fighters) && FIGHT_MOMENT.test(normPredicate(d.p)) && !LASTING_MARK.test(String(d.o ?? ''));
                 // Patch 3: a wound of Alaric's lives while he is hurt; at full health it is healed (a scar is no wound)
                 const hurt = !scoped && pcWound(d) ? { hurt: deriveCharacter(s.entities.pc.sheet, content).maxHp } : null;
-                v3({ facts: [{ s: subject, p: anchorP || d.p, o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
+                // .278 C-0 (Fachplan C §4.4, C3-A, GPT-C-03): a person's occupation is their lasting role; what they are doing
+                // now or have been through is kept as that (doing, experience), never as a change of their work. A change of
+                // work the story shows ("now works the ferry") replaces it as before; no rule of length decides it
+                const role = explicitTravel && s.entities[subject]?.kind === 'npc' && named === 'occupation' && typeof object === 'string' ? roleReading(object) : null;
+                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
                 break;
             }
             case 'learn': {

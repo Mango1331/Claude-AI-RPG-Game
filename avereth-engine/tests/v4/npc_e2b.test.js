@@ -60,7 +60,8 @@ test('E2-B B1: User01 I61 – the GO back to the Guild hall (authorized) brings 
     const card = compactOf(ctx, BRENNA);
     assert.ok(card[0].includes('NOT YET SHOWN') && !card[0].includes('NOT PRESENT'));
     assert.ok(card.some((l) => /knows him by name/.test(l)), 'her identity level');
-    assert.ok(card.some((l) => /last meaningful:/.test(l)), 'their shared history');
+    // .278 C-0 (Fachplan C §4.2): her latest personal moment with him now stands as "last personal"
+    assert.ok(card.some((l) => /last (?:meaningful|personal):/.test(l)), 'their shared history');
     assert.ok(!section(ctx, 'npc_compact')?.npcIds.includes(MARDA), 'Marda, not addressed, keeps no compact slot');
     assert.ok(o.extra.some((l) => l.startsWith('KNOWN AT') && l.includes(BRENNA) && l.includes(DORAN)), 'the extractor keeps the whole KNOWN AT list');
     assert.ok(!p.events.some((e) => e.t === 'scene.entered'), 'no entry from the card');
@@ -203,11 +204,13 @@ test('E2-B B3: attitude + open agreement + meaningful memory + knows – all fou
     const s = at(u1, 69);
     applyEvent(s, { t: 'thread.set', d: { thread: { id: 'thread.t30.9', text: 'Brenna said Alaric may ask her about dinner again once he has more lines in her ledger', kind: 'promise', status: 'open', since: { turn: s.turn, minute: s.clock.minute }, updated: { turn: s.turn, minute: s.clock.minute }, source: { kind: 'narration', msg: 66 }, at: HALL, who: ['pc', BRENNA] } } });
     const card = compactOf(buildContext(s, content, { input: u1[69].mes, outcome: s.last.outcome, budget: 1400 }), BRENNA);
-    assert.ok(card.length <= 4);
+    // .278 C-0 (Fachplan C §4.5): five lines at most (the head, toward Alaric, three of their history); the line of what
+    // they lived through together has its own cap of 214, every other line keeps 170
+    assert.ok(card.length <= 5);
     assert.match(card[1], /toward Alaric: .*knows him by name; between you: Brenna said Alaric may ask her about dinner again/);
-    assert.ok(card.some((l) => /^ {2}last meaningful:/.test(l)));
+    assert.ok(card.some((l) => /^ {2}last (?:meaningful|personal):/.test(l)));
     assert.ok(card.some((l) => /^ {2}knows:/.test(l)), 'knows is not displaced');
-    assert.ok(card.every((l) => l.length <= 170), card.map((l) => l.length).join(','));
+    assert.ok(card.every((l) => l.length <= (/^ {2}shared with Alaric:/.test(l) ? 214 : 170)), card.map((l) => l.length).join(','));
 });
 
 // --------------------------------------------------------------------------------------------------------- R9: B4

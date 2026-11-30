@@ -114,6 +114,9 @@ export function threadById(state, id) {
 }
 
 const AGREEMENTS = new Set(['promise', 'debt']);
+// .278 C-0: the kinds whose words an update keeps (an intention of C-2 will join them), and the words of a real change
+const KEEPS = new Set(['request']);
+const CHANGE = /\b(?:instead|rather than|no longer|not (?:tonight|today|tomorrow|there|then|at|by)|changed?|moved|move[sd]? (?:it|the meeting)|now (?:at|on|by|in|tomorrow|tonight)|postponed?|put off|cancel(?:s|led|ed)?|call(?:s|ed)? (?:it )?off|withdr[ae]w\w*)\b/i;
 /**
  * Does the text name this person? Their name or known name does; their role word (first descriptor) only when it is
  * theirs alone: no other living person of the record has it, and the text names no other person by name (.178, GPT
@@ -195,9 +198,16 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     const id = cur?.id || newThreadId(state);
     // a resolution keeps the matter's words and adds how it ended; an update may say it better, an agreement's never
     // (D1: its words are what was agreed; a later report's wording is not taken over)
-    const report = reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report;
+    // .278 C-0 (Fachplan C §4.6, C5-B, ENT-139): a request keeps what was asked, as an agreement keeps what was agreed: its
+    // words (the place, the time and the conditions in them) and its place to recall; a later wording without a change
+    // the story shows is kept beside it as the latest update. Only a change the update itself says (instead, no longer,
+    // moved, now at, called off …) replaces the words and, when it names one, the place
+    const kept = !!cur && KEEPS.has(cur.kind) && status === 'open' && !reported && normText(String(th.text)) !== normText(cur.text);
+    const changed = kept && CHANGE.test(String(th.text));
+    const update = kept && !changed ? { text: String(th.text), by: th.reporter || null, at, source: src, kind: 'update' } : null;
+    const report = update || (reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report);
     if (cur?.status==='resolved' && reported) return {events:[]};
-    const text = (status === 'resolved' || agreement || reported) && cur ? cur.text : String(th.text);
+    const text = (status === 'resolved' || agreement || reported || (kept && !changed)) && cur ? cur.text : String(th.text);
     // NPC E2-B (R7): the parties of an agreement stay with it: an update adds parties, never drops one; a resolution
     // keeps them; a thread without parties gets them by its id or its exact words only (matchThread)
     const parties = !(reported && cur) && Array.isArray(th.who) && th.who.length ? th.who : null;
@@ -205,7 +215,7 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     const thread = {
         id, text, kind: cur?.kind || th.kind || 'mystery', status, since: cur?.since || at, updated: at, source: cur?.source || src,
         at: cur?.at ?? place ?? null,
-        ...(cur?.recall_at || th.recall_at ? { recall_at: cur?.recall_at || th.recall_at } : {}),
+        ...(cur?.recall_at || th.recall_at ? { recall_at: changed && th.recall_at ? th.recall_at : cur?.recall_at || th.recall_at } : {}),
         ...(cur?.player_words || th.player_words ? { player_words: cur?.player_words || th.player_words } : {}),
         ...(status === 'resolved' ? { resolution: String(th.resolution || th.text) } : {}),
         ...(who ? { who } : {}),

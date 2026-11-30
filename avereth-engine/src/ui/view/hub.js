@@ -139,7 +139,8 @@ export function personCardsHtml(people) {
         badges: [x.dead ? badge('tot', 'dim') : x.hostile ? badge('feindlich', 'bad') : '', x.party ? badge(x.party === 'wait' ? 'wartet' : 'folgt', 'good') : ''].filter(Boolean),
         meta: [x.role, x.band, x.awareness && x.awareness !== 'unknown' ? AWARE[x.awareness] || x.awareness : null].filter(Boolean).join(' · '),
         body: `${x.agreements.length ? `<ul class="av-list av-agreements">${x.agreements.map((t) => `<li>${esc(t.length > 160 ? `${t.slice(0, 159)}…` : t)}</li>`).join('')}</ul>` : ''}`
-            + `${x.moments.length ? disclosure('Gemeinsam erlebt', `<ul class="av-list">${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.text.slice(0, 159)}…` : m.text)}</li>`).join('')}</ul>`) : ''}`,
+            // .278 C-0: the shared history (as Alaric lived it) above the latest moments
+            + `${x.history || x.moments.length ? disclosure('Gemeinsam erlebt', `${x.history ? `<p class="av-dim av-history">${esc(x.history)}</p>` : ''}${x.moments.length ? `<ul class="av-list">${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.text.slice(0, 159)}…` : m.text)}</li>`).join('')}</ul>` : ''}`) : ''}`,
         actions: act(x) })).join('')}</div>`;
 }
 

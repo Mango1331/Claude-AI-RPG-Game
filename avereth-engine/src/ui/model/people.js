@@ -5,7 +5,7 @@
 // ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
 // (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
 import { sceneHandle, sideOf, attackTargetHere } from '../../v4/scene_handles.js';
-import { statusOf, truth, momentsWith } from '../../knowledge.js';
+import { statusOf, truth, momentsWith, sharedHistory, historyText, playerLabel } from '../../knowledge.js';
 import { agreementsWith } from '../../context.js';
 import { tradePartners } from '../../trade_input.js';
 import { partyControls } from '../../v4/party_actions.js';
@@ -14,7 +14,7 @@ import { formatClock } from '../../util.js';
 
 /** The awareness the HUD shows (one of the three the engine records, else unknown). */
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
-export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'moments', 'actions'];
+export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'history', 'moments', 'actions'];
 
 export function peopleModel(s, content) {
     const calm = !s.encounter && !s.pending_combat?.length;
@@ -29,13 +29,15 @@ export function peopleModel(s, content) {
         const between = e.kind === 'npc' ? agreementsWith(s, id) : { open: [] };
         // .277 (User21 R2-07): the last three moments they shared, their memories and the turn-ins this person saw
         const moments = momentsWith(s, id).slice(-3).map((m) => ({ when: formatClock(m.minute).split(' (')[0], text: m.text }));
+        // .278 C-0 (Fachplan C §4.2, §6): what they lived through together, as Alaric lived it (#npc says the same)
+        const history = e.kind === 'npc' ? historyText(s, id, sharedHistory(s, id, { viewer: 'pc' }), { form: 'player', name: (x) => playerLabel(s, x) }) || null : null;
         const npc = e.kind === 'npc' && !dead;
         return {
             id, label: sceneHandle(s, content, id), kind: e.kind,
             role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null,
             band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id), dead, hostile,
             party: member && member.mode !== 'left' ? member.mode : null,
-            agreements: between.open.map((t) => t.text), moments,
+            agreements: between.open.map((t) => t.text), history, moments,
             actions: {
                 talk: npc, trade: calm && npc && partners.has(id), give: calm && npc && !hostile && carries,
                 // not offered against his own companions (free text stays open for anything); in a running fight the fight's

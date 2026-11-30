@@ -18,6 +18,7 @@ import { className, classText, classOffer } from './v4/class_growth.js';
 import {
     knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
+    sharedHistory, historyText, salience, personalMoment, normPredicate,
 } from './knowledge.js';
 import { rank, pack, Bm25 } from './retrieval.js';
 import { threadCurrent } from './threads.js';
@@ -45,13 +46,30 @@ const RECORD_PREDICATES = new Set(['occupation', 'appearance', 'voice', 'manner'
 const SPEECH_PREDICATES = new Set(['says', 'said', 'remark', 'remarked', 'claims', 'claimed', 'reports', 'reported', 'mentions', 'mentioned', 'tells', 'told', 'rumor', 'rumour']);
 const MAX_EPISODES = 3; // the player's own words from before the history window: the most relevant three
 
-function attitudeLabel(v) {
+/** The V3 card's attitude words (V3 campaigns keep their card as it was). */
+function legacyAttitude(v) {
     if (v === undefined || v === null) return 'no established attitude';
     if (v <= -60) return `hostile (${v})`;
     if (v <= -20) return `wary/unfriendly (${v})`;
     if (v < 20) return `neutral (${v >= 0 ? '+' : ''}${v})`;
     if (v < 60) return `friendly (+${v})`;
     return `trusting (+${v})`;
+}
+
+/**
+ * .278 C-0 (Fachplan C §4.1, C1-B): the attitude value is the engine's stance for fights (scene_handles.js sideOf: on his
+ * side from +20; policy.js opensViolence: may open violence from -20). Only such a stance is shown, plainly marked as
+ * the engine's; below that, or none, nothing is shown (no "no established attitude"); never for one of his party (the
+ * party decides their side). The value and its rules are unchanged.
+ */
+function engineStance(state, id) {
+    const member = state.party?.members?.[id];
+    if (member && member.mode !== 'left') return '';
+    const rel = state.relations?.[`rel.${id}.attitude.pc`];
+    const v = rel?.value;
+    if (v === undefined || v === null || (v > -20 && v < 20)) return '';
+    const why = rel.history?.at(-1)?.why;
+    return `ENGINE STANCE: ${v <= -20 ? `hostile (${v}; may open violence)` : `on his side (+${v}; counted with him in a fight)`}${why ? ` (last change: ${why})` : ''}`;
 }
 
 // in a fight the narrator names every combatant by the player's target label ("Cellar Rat B": the player writes
@@ -231,7 +249,9 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         // .277 (User21 R2-02): someone who knows only his surname knows him as that, and not as "Alaric"
         const idText = ident.partial === 'surname' ? `knows him only as "${ident.label}", NOT his given name`
             : ident.level === 'name' ? (ident.label === state.entities.pc.name ? 'knows him by name' : 'knows him by name (' + ident.label + ')') : ident.level === 'seen' ? 'has seen him, does NOT know his name' : 'has never seen him';
-        lines.push(`  toward Alaric: ${attitudeLabel(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; ${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}`);
+        // .278 C-0: what this person knows of his name comes first, so no cap of the line cuts it; the engine's stance follows
+        const stance = v4 ? engineStance(state, id) : '';
+        lines.push(`  toward Alaric: ${v4 ? '' : `${legacyAttitude(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; `}${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}${stance ? `; ${stance}` : ''}`);
         if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content)).join('; ')}`);
         // NPC E2-B (R8, D4): what Alaric and this person agreed between them, open or settled
         const between = v4 ? agreementsWith(state, id) : { open: [], settled: null, resolved: [] };
@@ -240,23 +260,35 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         // the mark stands in the date, where no cap of the line can cut it
         const since = (m) => (settledSince(state, id, m, between.resolved) ? '; settled since' : '');
         const moments = sharedMoments(state, id);
-        const lastMoment = moments.at(-1);
-        if (lastMoment) lines.push(`  last meaningful: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
+        // .278 C-0 (Fachplan C §4.2, C4-B, C10-B): what they lived through together, from this person's side, in place of the
+        // last fight report; the latest personal moment of the two of them; a fight report only when asked for (focus words)
+        const history = v4 ? sharedHistory(state, id) : null;
+        const shared = history ? historyText(state, id, history, { form: 'card' }) : '';
+        if (shared) lines.push(`  shared with Alaric: ${shared}`);
+        const ownMoment = history?.lastPersonal || null;
+        const lastMoment = v4 ? ownMoment || (shared ? null : moments.filter((m) => m.kind !== 'combat').at(-1) || null) : moments.at(-1);
+        if (lastMoment) lines.push(`  ${v4 && lastMoment === ownMoment ? 'last personal' : 'last meaningful'}: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
         const subjects = absent ? ['pc'] : ['pc', ...state.scene.present, state.scene.location];
         const personal = knowledgeOf(state, id);
         // A later observation by this person supersedes a false earlier guess about the same single-valued property.
         // Keep both records as history; a fact this person never learned cannot correct a belief on their card.
         const witnessed = v4 ? personal.filter(r => r.is_fact && !r.outdated && r.visibility !== 'secret'
             && r.stance === 'knows' && r.source === 'witnessed' && FUNCTIONAL.has(r.p)) : [];
-        const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret'
-            && (subjects.includes(r.s) || subjects.includes(r.o) || (!absent && tokenize(propText(state, r, content)).some((w) => focusWords.has(w)))));
+        // .278 C-0 (C10-B): the death of a creature of a fight is the fight's, not a person's knowledge worth a card line,
+        // unless this turn's words are about it
+        const asked = (r) => !absent && tokenize(propText(state, r, content)).some((w) => focusWords.has(w));
+        const creatureFate = (r) => v4 && state.entities[r.s]?.kind === 'creature' && normPredicate(r.p) === 'status';
+        const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret' && (!creatureFate(r) || asked(r))
+            && (subjects.includes(r.s) || subjects.includes(r.o) || asked(r)));
         const known = rows.filter((r) => r.stance === 'knows').slice(absent ? -3 : -5).map((r) => `${propText(state, r, content)}${r.outdated ? ' (OUTDATED: the world changed since)' : ''} [${r.source}]`);
         const believed = rows.filter(r => r.stance !== 'knows' && !(r.true === false &&
             witnessed.some(f => f.s === r.s && f.p === r.p && f.turn > r.turn))).slice(-3).map((r) => `${propText(state, r, content)} [${r.stance}${r.true === false ? ' — actually FALSE' : ''}]`);
         if (known.length) lines.push(`  knows: ${known.join('; ')}`);
         if (believed.length) lines.push(`  believes/suspects: ${believed.join('; ')}`);
         // other meaningful moments that matter to this turn's words (never routine ones: "Kest nodded" is not canon)
-        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
+        // .278 C-0: a fight report of theirs comes back only for a word of the fight, never for a name alone (the person's, his)
+        const names = new Set(tokenize(`${e.name || ''} ${e.known_name || ''} ${state.entities.pc?.name || ''}`));
+        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && (!v4 || m.kind !== 'combat' || !shared || tokenize(m.text).some((w) => focusWords.has(w) && w.length > 3 && !names.has(w))) && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
         if (also.length && !absent) lines.push(`  also remembers: ${also.map((m) => `[${day(m.minute)}${since(m)}] ${memoryText(state, m, id)}`).join(' | ')}`);
         if (cues.agenda) lines.push(`  agenda: ${cues.agenda}`);
         const secrets = knowledgeOf(state, id).filter((r) => r.is_fact && !r.outdated && r.visibility === 'secret' && r.s !== 'pc');
@@ -266,6 +298,43 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     if (intent) lines.push(`  declared intent for its next turn: ${intent}`);
     return lines.join('\n');
 }
+
+const PARTY_WORDS = /\b(?:party|companions?|comrades?|friends|the others|my (?:group|team|crew|people))\b/i;
+/** .278 C-0: the companion block (see buildContext): its text and what of each person it carries (diagnosis). */
+function companionLines(state, content, memberIds, focusNpcIds, scan) {
+    const fields = {};
+    const lines = memberIds.map((id) => {
+        const e = state.entities[id], m = state.party.members[id];
+        const name = e.known_name ?? e.name;
+        const head = `${sceneHandle(state, content, id)} [${id}]${!focusNpcIds.includes(id) ? (name ? ` (known name: ${name})` : ' (not introduced)') : ''}`;
+        const parts = [head, e.sheet.class, e.sheet.equipment?.weapon?.name || 'unarmed', m.mode, m.combat ? 'combat ready' : 'traveller'];
+        if (!state.encounter) parts.push(`${state.scene.positions[id]?.band || 'distance unknown'}, ${state.scene.awareness[id] || 'awareness unknown'}`);
+        fields[id] = ['mechanics'];
+        // the person's own: an anchor, a turning point, the short history; one with a card of their own carries it there
+        if (!state.encounter && !focusNpcIds.includes(id)) {
+            const anchor = ['voice', 'manner', 'interest'].map((p) => truth(state, id, p)[0]?.o).find(Boolean);
+            const h = sharedHistory(state, id);
+            const turning = h.turningPoints.at(-1);
+            const own = [anchor ? `${anchor}` : '', turning ? memoryText(state, turning, id) : '', historyText(state, id, h, { form: 'short' })].filter(Boolean).join('; ');
+            if (own) { parts.push(own.length > 80 ? `${own.slice(0, 79)}…` : own); fields[id].push(...[anchor && 'anchor', turning && 'turning_point', 'history'].filter(Boolean)); }
+        }
+        return parts.join(' · ');
+    });
+    const words = normText(scan);
+    const away = Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
+        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || mentioned(state.entities[m.who].known_name ?? state.entities[m.who].name ?? '', words)))
+        .map((m) => {
+            const where = m.lastSeen?.at || m.at;
+            fields[m.who] = ['away'];
+            return `AWAY — ${playerSafeName(state, m.who)} [${m.who}] · ${m.mode === 'wait' ? 'waits' : 'away'}${where && state.places?.[where] ? ` at ${placeName(state, where)}` : ''}${m.lastSeen?.minute != null ? ` (last seen ${day(m.lastSeen.minute)})` : ''} · NOT PRESENT: no part in this scene and no knowledge of it`;
+        });
+    if (!lines.length && !away.length) return null;
+    return { text: `${lines.length ? `COMPANIONS HERE (his party; their own records):\n${lines.join('\n')}` : 'COMPANIONS (his party):'}${away.length ? `\n${away.join('\n')}` : ''}`, fields };
+}
+/** .278 C-0: the social rows of a compact card (diagnosis). */
+const socialRows = (text) => [['ENGINE STANCE', 'stance'], ['shared with Alaric:', 'history'], ['last personal:', 'last_personal'], ['last meaningful:', 'last_meaningful'], ['between you:', 'agreement'], ['knows:', 'knows'], ['also remembers:', 'also_remembers']]
+    .filter(([k]) => String(text).includes(k)).map(([, v]) => v);
+const playerSafeName = (state, id) => state.entities[id]?.known_name ?? state.entities[id]?.name ?? entityLabel(state, id);
 
 /** Known people named in the player's message or the last reply who are not in the scene (continuity, at most 3). */
 function namedAbsent(state, scan) {
@@ -570,7 +639,7 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
         const place = t.at && (isLocationId(state, content, t.at) || state.places?.[t.at]) ? t.at : null;
         // NPC E2-B: an agreement is about its parties (retrieval by person)
         const parties = (t.who || []).filter((x) => x !== 'pc');
-        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'}): ${t.report.text}` : ''}` });
+        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later ${t.report.kind === 'update' ? 'wording (the matter as first asked stands)' : `report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'})`}: ${t.report.text}` : ''}` });
         else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
     }
     return mergeIdentical(items);
@@ -785,10 +854,13 @@ export function buildContext(state, content, opts = {}) {
     const groupResolution=!!state.encounter?.line || !!opts.outcome?.ended?.xp_shares;
     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
     if (!npcFight && !privateQuestsOf(state)) add('help', 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money. Already recorded handovers: ' + ((state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.cp} cp (${x.gift.why})`).join('; ') || 'none'), 0);
-    const companions = (state.scene.present || []).filter(id => {
+    const memberIds = (state.scene.present || []).filter(id => {
         const member = state.party?.members[id];
         return member && member.mode !== 'left' && state.entities[id]?.sheet;
-    }).map(id => {
+    });
+    // .278 C-0 (Fachplan C §4.9): a V4 campaign shows its companions in one block of their own (below); the header line
+    // stays a V3 campaign's
+    const companions = v4 ? [] : memberIds.map(id => {
         const person = state.entities[id], weapon = person.sheet.equipment?.weapon?.name;
         return [person.name || id, person.sheet.class, weapon, state.party.members[id].mode, state.party.members[id].combat ? 'combat ready' : 'traveller'].filter(Boolean).join(' · ');
     });
@@ -827,13 +899,20 @@ export function buildContext(state, content, opts = {}) {
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
     if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
+    // .278 C-0 (Fachplan C §4.9, C-F5-C, C11/C12): one line per companion here with what the engine needs of them (class,
+    // weapon, mode, readiness, distance, awareness) and, for one without a card of their own, a short line of their own
+    // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
+    // the header's companions and their roster entries. A companion who waits elsewhere is named only when his words or
+    // the last reply speak of them or of his party: where he last saw them, NOT PRESENT
+    const companionBlock = v4 ? companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`) : null;
+    if (companionBlock) add('companions', companionBlock.text, 0);
     if (v4 && others.length && !state.encounter) {
-        const roster=others.map(id => {
+        const roster=others.filter(id => !memberIds.includes(id)).map(id => {
             const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
             const name = e.kind==='npc' ? (e.known_name ?? e.name) : null;
             return `${sceneHandle(state,content,id)} [${id}] ${e.kind==='npc' && !focusNpcIds.includes(id) ? (name ? '(known name: '+name+') ' : '(not introduced) ') : ''}${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
         });
-        add('roster','HERE NOW — '+roster.join(' · '),0);
+        if (roster.length) add('roster','HERE NOW — '+roster.join(' · '),0);
     }
     const details = others.map(id => {
         const card = npcCard(state, content, id, focusWords);
@@ -844,9 +923,10 @@ export function buildContext(state, content, opts = {}) {
     }).filter(Boolean);
     if (details.length) add('present', [presentHead, ...details].join('\n'), 1);
     else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
+    // .278 C-0: KNOWN PEOPLE is packed below with its own social share (C-F2-B)
     const continuity = v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
-    if (continuity.length) add('npc_continuity', `KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:\n${continuity.map(x => x.text).join('\n')}`, 1);
-    const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText));
+    // a companion away from him has his short line in the companion block, not a full card here
+    const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(v4 && state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
     if (absent.length) add('named', `NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):\n${absent.map((id) => npcCard(state, content, id, focusWords, { absent: true })).join('\n')}`, 2);
     add('combat', combatBlock(state, content, opts), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
@@ -1047,11 +1127,30 @@ export function buildContext(state, content, opts = {}) {
         const allowance = Math.min(215, Math.floor(budget * 0.16), budget - used);
         add('private_recall', privateRecall(state, opts.outcome, allowance), 0.5);
     }
+    // .278 C-0 (Fachplan C §5.1, C-F2-B, ENT-137): the people he knows who are not here (KNOWN PEOPLE) take a social share
+    // of their own, by the situation, never a new must-have section: none in a fight; the orientation of 180 tokens or
+    // 13 % of the budget; half again in a personal conversation (someone he speaks to by name or acts with); never more
+    // than the room the engine's must-haves and his own recall leave. What did not fit is named in the diagnosis
+    const social = { allowance: 0, used: 0, entries: [], dropped: [] };
+    if (continuity.length) {
+        const conversation = scored.some((x) => x.score >= 400);
+        const base = Math.min(180, Math.floor(budget * 0.13));
+        const recall = sections.find((x) => x.name === 'private_recall')?.tokens || 0;
+        social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall));
+        const head = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
+        let t = estimateTokens(head);
+        const kept = [];
+        for (const x of continuity) {
+            const n = estimateTokens(x.text) + 1;
+            if (t + n <= social.allowance) { kept.push(x); t += n; social.entries.push(x.id); } else social.dropped.push(x.id);
+        }
+        if (kept.length) { add('npc_continuity', `${head}\n${kept.map((x) => x.text).join('\n')}`, 0.6); social.used = t; }
+    }
     const kept = new Set(sections.filter((s) => s.priority === 0));
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
     }
-    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
+    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
     const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
     const text = final.map((s) => s.text).join('\n\n');
     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,
@@ -1060,6 +1159,9 @@ export function buildContext(state, content, opts = {}) {
         diagnostics: { v: 1, budget, rulesBudget: rulesCap, tokens: estimateTokens(text), budgetedTokens: used,
             overflow: Math.max(0, used - budget), separateTokens: final.filter(x => x.own).reduce((n,x) => n+x.tokens,0), focusNpcIds,
             ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}),
+            // .278 C-0 (Fachplan C §9.1 0.10): what of each person the narrator got (their card's social rows, the
+            // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
+            ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
             delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe) } };
 }
 
@@ -1122,8 +1224,11 @@ function interlocutorScores(state, input, lastReply, outcome) {
             const named=mentioned(e.name || '', normText(input));
             const recent=mentioned(e.name || '', normText(lastReply));
             const hits=moments.slice(-3).reduce((n,m)=>n+tokenize(m.text).filter(w=>words.has(w)).length,0);
-            return {id,score:(named?1000:0)+(actionIds.has(id)?400:0)+(recent?50:0)+Math.min(30,hits), minute:last?.minute ?? -1};
-        }).filter(x=>x.score>0 || x.minute>=0 || state.scene.present.filter(id=>state.entities[id]?.kind === 'npc').length===1).sort((a,b)=>b.score-a.score || b.minute-a.minute || a.id.localeCompare(b.id));
+            // .278 C-0 (Fachplan C §4.5, C7-A): a tie is settled by how much the person matters (salience) and their latest
+            // personal moment with him, not by the last fight report; only then by id
+            const own=moments.filter(m=>personalMoment(m,id)).at(-1);
+            return {id,score:(named?1000:0)+(actionIds.has(id)?400:0)+(recent?50:0)+Math.min(30,hits), minute:last?.minute ?? -1, salience:salience(state,id), personal:own?.minute ?? -1};
+        }).filter(x=>x.score>0 || x.minute>=0 || state.scene.present.filter(id=>state.entities[id]?.kind === 'npc').length===1).sort((a,b)=>b.score-a.score || b.salience-a.salience || b.personal-a.personal || b.minute-a.minute || a.id.localeCompare(b.id));
 }
 /**
  * NPC E2-B (R6): the people known at the place the turn's last GO goes to, when that GO is authorized and no GO of the
@@ -1143,7 +1248,8 @@ export function arrivalPeople(state, outcome, input = '') {
     const rank = (id) => {
         const e = state.entities[id];
         const met = memoriesOf(state, id).filter((m) => (m.who || []).includes('pc') || (m.witnesses || []).includes('pc'));
-        return [mentioned(e.name || '', words) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
+        // .278 C-0 (C7-A): after a name of his message and an open agreement, how much the person matters (salience)
+        return [mentioned(e.name || '', words) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, salience(state, id), sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
     };
     const ids = offered.filter((id) => state.entities[id]?.kind === 'npc' && statusOf(state, id) !== 'dead' && !state.scene.present.includes(id))
         .map((id) => ({ id, r: rank(id) }))
@@ -1183,7 +1289,10 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false } = {
     const agreed = toward && state.entities[id]?.kind === 'npc' ? agreementText(agreementsWith(state, id)) : null;
     const room = toward ? 170 - toward.length - '; between you: '.length : 0;
     if (agreed && room >= 40) toward = `${toward}; between you: ${cap(agreed, room)}`;
-    return [head, ...[toward, ...['last meaningful:', 'knows:', 'also remembers:'].map(find).filter(Boolean).slice(0, 2)].filter(Boolean).map((r) => cap(r, 170))].join('\n');
+    // .278 C-0 (Fachplan C §4.5, §5.1): at most five lines: the head, toward Alaric, then three of what they lived through
+    // together (its own longer cap), the latest personal moment, what the person knows, what else this turn's words recall
+    const recall = ['shared with Alaric:', 'last personal:', 'last meaningful:', 'knows:', 'also remembers:'].map(find).filter(Boolean).slice(0, 3);
+    return [head, ...[toward, ...recall].filter(Boolean).map((r) => cap(r, r.trimStart().startsWith('shared with Alaric:') ? 214 : 170))].join('\n');
 }
 
 /**

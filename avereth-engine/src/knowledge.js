@@ -7,7 +7,7 @@
 //  * memories:  episodic records with participants and witnesses; a character only "remembers" what it witnessed
 //               (Generative Agents: per-agent memory stream, perception-scoped).
 // NPCs never read world truth directly: the context builder only shows them their own knowledge rows.
-import { normText, hash32 } from './util.js';
+import { normText, hash32, formatClock } from './util.js';
 import { sceneHandle } from './v4/scene_handles.js';
 
 // Predicates are normalised so that "state"/"condition" and "status" are the same slot. FUNCTIONAL predicates hold
@@ -294,6 +294,119 @@ export function momentsWith(state, id) {
     return [...mems, ...turnIns].sort((a, b) => a.minute - b.minute || a.turn - b.turn);
 }
 
+// ------------------------------------------------------------------------------------------------ .278 C-0 history
+const both = (m, a, b) => { const all = [...(m.who || []), ...(m.witnesses || [])]; return all.includes(a) && all.includes(b); };
+// the day of a moment of the history ("D3"): a span of days reads by its days; the hour adds nothing to it
+const dayOf = (minute) => formatClock(minute ?? 0).split(' (')[0].split(',')[0].replace('Day ', 'D');
+const firstPart = (place) => String(place || '').split(' › ')[0].split(',')[0].trim();
+/** A narrated moment of this person and Alaric of their own (the person acts in it, not only one of a crowd named). */
+export function personalMoment(m, id) {
+    const who = m.who || [];
+    return (m.kind || 'narrated') === 'narrated' && isMeaningful(m) && who.includes(id) && both(m, id, 'pc') && who.filter((x) => x !== 'pc').length <= 2;
+}
+/** The person's party spans as the fold keeps them (party.js reduceParty), or the one span of an older record. */
+const spansOf = (member) => (member ? (member.spans?.length ? member.spans : member.mode !== 'left' ? [{ from: null }] : []) : []);
+
+/**
+ * .278 C-0 (Fachplan C §4.2; C4-B, C10-B, C-F3-B, GPT-C-01): what Alaric and this person lived through together, as
+ * the engine booked it, from one side: viewer = the person (the narrator's card: their own experience), 'pc' (Alaric's:
+ * #npc and the person card). A projection only (no store): the first meeting; the time in his party (the fold's spans);
+ * the fights in which both actually fought on his side (memory.fight: side and participation, not the XP shares; the
+ * fallen and the fled stay in it, a foe is never an ally, a mere witness never a comrade), a boss only from its profile,
+ * who of their side fell or fled, a near-death only as the engine booked its HP; the contracts the person worked on or
+ * saw him turn in, the person's own share; their own booked wounds; turning points (a moment of importance 8 and up)
+ * one by one; the latest personal moment; the open agreements between them. Nothing the person did not live through.
+ */
+export function sharedHistory(state, id, { viewer = id } = {}) {
+    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
+    const meeting = mems.find((m) => m.kind === 'meeting' && (m.who || []).includes(id));
+    const member = state.party?.members?.[id];
+    const fights = mems.filter((m) => m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id));
+    const fell = new Set(), fled = new Set();
+    for (const m of fights) for (const [who, fate] of Object.entries(m.fight.fates || {})) {
+        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who)) continue;
+        if (fate === 'died') fell.add(who);
+        else if (fate === 'fled') fled.add(who);
+    }
+    const ownFates = fights.map((m) => m.fight.fates?.[id]).filter(Boolean);
+    const contracts = [];
+    for (const q of Object.values(state.quests || {})) {
+        if (q.kind !== 'guild_contract') continue;
+        const worked = Object.values(q.party_work || {}).flat().includes(id) || (q.standard_workers || []).includes(id);
+        const saw = state.knowledge?.[id]?.[`f.pc.completed.${q.id}`]?.source === 'witnessed';
+        if (!worked && !saw) continue;
+        // the share is the person's own (a payment to someone else only when that person saw the settlement: not here)
+        const paid = Object.values(state.party?.claims || {}).filter((c) => c.who === id && (c.source === q.id || c.quest === q.id)).reduce((n, c) => n + (c.paid || 0), 0);
+        contracts.push({ quest: q.id, title: q.title, worked, sawTurnIn: saw, ownShare: paid || null });
+    }
+    const wounds = currentFacts(state, (f) => f.s === id && ['injury', 'wound'].includes(f.p) && f.visibility !== 'secret').map((f) => String(f.o));
+    const turningPoints = mems.filter((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat');
+    const personal = mems.filter((m) => personalMoment(m, id));
+    const agreements = Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id));
+    return {
+        viewer,
+        met: meeting ? { minute: meeting.minute, place: firstPart(meeting.place) } : null,
+        party: member ? { now: member.mode !== 'left' ? member.mode : null, spans: spansOf(member) } : null,
+        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).length),
+            lastMinute: fights.at(-1).minute, fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
+        contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null, agreements,
+    };
+}
+
+/**
+ * The history as one line: 'card' (the narrator's card, ≤ 200 characters: the person's side), 'short' (≤ 80: the
+ * companion block, the arrival card, KNOWN PEOPLE), 'player' (Alaric's side for #npc and the person card, ≤ 400). Names: the
+ * names the viewer knows (memoryText for Alaric; the others' names as the record has them for the narrator, as Alaric
+ * knows them for the player).
+ */
+export function historyText(state, id, h = sharedHistory(state, id), { form = 'card', name = null } = {}) {
+    const label = name || ((x) => state.entities[x]?.known_name || state.entities[x]?.name || entityLabel(state, x));
+    const parts = [];
+    const short = form === 'short';
+    // the first meeting: on the narrator's card only when no time in his party says more (it began there mostly)
+    if (h.met && !short && (form === 'player' || !h.party)) parts.push(`met ${dayOf(h.met.minute)}${h.met.place ? ` at ${h.met.place}` : ''}`);
+    if (h.party) {
+        const first = h.party.spans[0]?.from, last = h.party.spans.at(-1);
+        const since = first?.minute != null ? ` since ${dayOf(first.minute)}` : '';
+        if (h.party.now) parts.push(short ? null : `in his party${since}${h.party.spans.length > 1 ? ` (${h.party.spans.length} times)` : ''}`);
+        else parts.push(`travelled in his party${first?.minute != null ? ` ${dayOf(first.minute)}${last?.to?.minute != null && dayOf(last.to.minute) !== dayOf(first.minute) ? `–${dayOf(last.to.minute)}` : ''}` : ''}`);
+    }
+    if (h.fights) {
+        const f = h.fights;
+        let t = `${f.count} fight${f.count > 1 ? 's' : ''} at his side`;
+        if (!short && f.places.length) t += ` (${f.places.slice(0, 2).join(', ')})`;
+        if (f.boss) t += ', the boss among them';
+        if (f.fell.length) t += `; ${f.fell.map(label).join(', ')} fell`;
+        if (!short && f.fled.length) t += `; ${f.fled.map(label).join(', ')} fled`;
+        if (!short && f.nearDeath) t += '; came near death once';
+        parts.push(t);
+    }
+    const contracts = short ? h.contracts.slice(-1) : h.contracts.slice(-2);
+    for (const c of contracts) parts.push(`${c.title}: ${c.worked ? 'worked' : 'saw his turn-in'}${c.worked && c.sawTurnIn && !short ? ', saw his turn-in' : ''}${!short && c.ownShare ? `, own share ${c.ownShare} cp` : ''}`);
+    // a person's wounds are on the narrator's card (their own); the player sees what Alaric knows of them elsewhere
+    if (!short && form !== 'player' && h.wounds.length) parts.push(`own wounds: ${h.wounds.slice(-2).join('; ')}`);
+    const line = parts.filter(Boolean).join('; ');
+    // the player's view (#npc, the person card) has no prompt to fit: it is cut only where a page would run over
+    const max = short ? 80 : form === 'player' ? 400 : 200;
+    return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+}
+
+/**
+ * .278 C-0 (Fachplan C §4.5, C7-A): how much this person matters for picking context, a level and nothing else (no
+ * score, nothing shown, never a reason for a hint): 4 a companion now, 3 important (once in his party, a turning point,
+ * an open agreement), 2 known (his name for them, an anchor, a personal moment), 1 met, 0 background.
+ */
+export function salience(state, id) {
+    const member = state.party?.members?.[id];
+    if (member && member.mode !== 'left' && statusOf(state, id) !== 'dead') return 4;
+    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
+    if (member || mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat')
+        || Object.values(state.threads || {}).some((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id))) return 3;
+    const e = state.entities[id];
+    if ((e?.known_name ?? e?.name) || ['voice', 'manner', 'interest'].some((p) => truth(state, id, p).length) || mems.some((m) => personalMoment(m, id))) return 2;
+    return mems.length ? 1 : 0;
+}
+
 /**
  * Memory text as a given viewer remembers it. Memory texts refer to the PC as "{pc}"; a viewer who never learned
  * Alaric's name or never saw him remembers "the stranger" / "someone unseen" instead (no knowledge leaks).
@@ -430,8 +543,12 @@ export function npcContinuity(state, scan = '') {
             const last = history.at(-1);
             const facts = currentFacts(state, f => f.s === e.id && f.visibility !== 'secret'
                 && ['status', 'bindings', 'plans', 'residence'].includes(f.p)).slice(-4);
-            const moment = history.filter(isMeaningful).at(-1);
-            return { id: e.id, score: full ? 3 : short ? 2 : local ? 1 : 0,
-                text: `${label} [${e.id}] — NOT PRESENT; last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}. ${facts.map(f => `${f.p}: ${f.o}`).join('; ')}${moment ? `; remembers: ${memoryText(state, moment, e.id)}` : ''}` };
-        }).filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3);
+            // .278 C-0 (Fachplan C §4.2, C10-B): their own short history with him and their latest personal moment, in place
+            // of the last report of a fight (the history counts the fights)
+            const h = sharedHistory(state, e.id);
+            const together = historyText(state, e.id, h, { form: 'short' });
+            const moment = h.lastPersonal || history.filter((m) => isMeaningful(m) && (m.kind !== 'combat' || !together)).at(-1);
+            return { id: e.id, score: full ? 3 : short ? 2 : local ? 1 : 0, salience: salience(state, e.id),
+                text: `${label} [${e.id}] — NOT PRESENT; last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}. ${facts.map(f => `${f.p}: ${f.o}`).join('; ')}${together ? `; shared with Alaric: ${together}` : ''}${moment ? `; remembers: ${memoryText(state, moment, e.id)}` : ''}` };
+        }).filter(x => x.score).sort((a, b) => b.score - a.score || b.salience - a.salience).slice(0, 3);
 }

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import zlib from 'node:zlib';
 import { scenarios, measure as currentMeasure, render, cards, WAT, BRENNA, MANNER, INTEREST, VOICE, anchors, wat, fact, content, u1 } from './npc_e3_compact_lib.js';
-import { npcCues, buildContext, playerActionsBlock } from '../../src/context.js';
+import { npcCues, buildContext, playerActionsBlock, agreementsWith } from '../../src/context.js';
 import { foldChat, rec } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { setFactEvents } from '../../src/knowledge.js';
@@ -22,6 +22,47 @@ const witnessRows = [
     ['Marren [npc.marren]', "Marren stitched and washed the stranger's boar-tusk gash", "Marren stitched and washed Alaric's boar-tusk gash"],
     ['Hedwin [npc.npcmillpond_farmer]', "Hedwin's boy Wat asked the stranger to cut the dead wolf's good ear off", "Hedwin's boy Wat asked Alaric to cut the dead wolf's good ear off"],
 ];
+// .278 C-0 (Fachplan C §4.1, §4.2, §4.5, §5.1): the compact card's own changes, each reviewed one by one, projected back
+// onto the .199 capture: (1) the attitude words below the engine's stance are no longer shown (toward Alaric; the room
+// they took decides whether "between you" fits); (2) the new "shared with Alaric" row; (3) the latest personal moment
+// with him in place of the last meaningful one (the same memory here, its row 2 characters longer); (4) a third recall
+// row. A creature's death as a person's knowledge (hedwin_original) is asserted on its own in B08.
+const legacyAttitude = (v) => v === undefined || v === null ? 'no established attitude' : v <= -60 ? `hostile (${v})` : v <= -20 ? `wary/unfriendly (${v})` : v < 20 ? `neutral (${v >= 0 ? '+' : ''}${v})` : v < 60 ? `friendly (+${v})` : `trusting (+${v})`;
+const capTo = (t, n) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+function agreedText(state, id) {
+    const b = agreementsWith(state, id);
+    if (b.open.length) return b.open[0].text;
+    if (b.settled) return `settled — ${b.settled.text}${b.settled.resolution && b.settled.resolution.toLowerCase() !== b.settled.text.toLowerCase() ? ` (${b.settled.resolution})` : ''}`;
+    return null;
+}
+function c0Card(state, id, rows) {
+    const [head, ...rest] = rows;
+    let toward = rest.find((r) => r.startsWith('  toward Alaric:'));
+    if (toward) {
+        const rel = state.relations[`rel.${id}.attitude.pc`];
+        const why = rel?.history?.at(-1)?.why;
+        // the engine's stance rides at the end of the row (a cap may have cut it anywhere)
+        const body = toward.replace(/^ {2}toward Alaric: /, '').split('; between you: ')[0].replace(/; E(?:NGINE STANCE:.*|[A-Z ]*…)$/, '');
+        toward = `  toward Alaric: ${legacyAttitude(rel?.value)}${why ? ` (last change: ${why})` : ''}; ${body}`;
+        const agreed = agreedText(state, id), room = 170 - toward.length - '; between you: '.length;
+        if (agreed && room >= 40) toward = `${toward}; between you: ${capTo(agreed, room)}`;
+        toward = capTo(toward, 170);
+    }
+    const recall = rest.filter((r) => !r.startsWith('  toward Alaric:') && !r.startsWith('  shared with Alaric:'))
+        .map((r) => (r.startsWith('  last personal:') ? capTo(r.replace('  last personal:', '  last meaningful:'), 170) : r)).slice(0, 2);
+    return [head, ...(toward ? [toward] : []), ...recall];
+}
+function c0Back(state, ctx, block) {
+    const ids = block.startsWith('CURRENT') ? ctx.diagnostics.focusNpcIds : ctx.diagnostics.arrivalNpcIds;
+    const out = [];
+    let id = null, card = [], index = 0;
+    const flush = () => { if (card.length) out.push(...c0Card(state, id, card)); card = []; };
+    for (const row of block.split('\n')) {
+        if (row.startsWith('• ')) { flush(); id = ids[index++]; card.push(row); } else if (id) card.push(row); else out.push(row);
+    }
+    flush();
+    return out.join('\n');
+}
 function measure(x) {
     // The .199 byte capture includes the Guild block. Exercise that same packing
     // scenario with an explicit Guild interaction; User18 tests cover outdoor omission.
@@ -31,7 +72,10 @@ function measure(x) {
     const old = "PLAYER ACTIONS (the engine resolved Alaric's message; narrate exactly these, in this order; he decides nothing else):";
     const blocks = ctx.text.split('\n\n').map(block => {
         let historical = block, section;
-        if (block.startsWith('WHERE —') && !block.split('\n').includes('TRAVEL THIS TURN — GOES — to the long house by the mill.')) {
+        if (/^(CURRENT INTERLOCUTORS|ARRIVING AT)/.test(block)) {
+            historical = c0Back(x.state, ctx, block);
+            section = block.startsWith('CURRENT') ? 'npc_compact' : 'npc_arrival';
+        } else if (block.startsWith('WHERE —') && !block.split('\n').includes('TRAVEL THIS TURN — GOES — to the long house by the mill.')) {
             // The original Marren GO above stays byte-identical. The other V4 examples predate any continuation assessment.
             const here = placeName(x.state, x.state.scene.at);
             const now = `TRAVEL THIS TURN — no booked route from ${here}; this turn has no continuation assessment. Keep his established place unless actually displaced by an external cause.`;
@@ -133,8 +177,20 @@ test('B07: punctuation and terminal negations remain intact, never half an ancho
     }
 });
 test('B08: no/none anchors and naturally fitting single anchors remain byte-identical', () => {
-    for (const key of ['no_anchors', 'wat_original', 'hedwin_original', 'marren_original', 'clerk_original'])
+    for (const key of ['no_anchors', 'wat_original', 'marren_original', 'clerk_original'])
         assert.deepEqual(measure(cases[key]).cards, base[key].cards, key);
+    // .278 C-0 (C10-B): a creature's death a person saw is the fight's, not their card's knowledge: Hedwin's card leaves
+    // the wolf's "status dead" row out, and the next recall row takes its place; all else as captured
+    const hedwin = measure(cases.hedwin_original).cards, was = base.hedwin_original.cards;
+    for (const [id, c] of Object.entries(was)) {
+        const now = hedwin[id];
+        if (c.rows.some((r) => /^ {2}knows: .*status dead/.test(r))) {
+            const at = c.rows.findIndex((r) => /^ {2}knows: .*status dead/.test(r));
+            assert.deepEqual(now.rows.filter((r, i) => i !== at), c.rows.filter((r, i) => i !== at), id);
+            assert.match(now.rows[at], /^ {2}also remembers:/, id);
+            assert.ok(!now.rows.some((r) => /status dead/.test(r)), id);
+        } else assert.deepEqual(now, c, id);
+    }
 });
 test('B09: current functional value replaces history without reactivating it', () => {
     whole('replaced', 'interest', 'likes wooden boats, never birds');
@@ -160,21 +216,40 @@ test('B12: Brenna and original Clerk preserve agreements, knowledge, real memory
         assert.deepEqual(m.cards, base[key].cards);
     }
     const brenna = cards(render(cases.brenna))[BRENNA].join('\n');
-    assert.match(brenna, /between you:/); assert.match(brenna, /last meaningful:/); assert.match(brenna, /knows:/);
+    // .278 C-0: the real memory is her latest personal moment with him, beside their shared history
+    assert.match(brenna, /between you:/); assert.match(brenna, /last personal:/); assert.match(brenna, /shared with Alaric:/); assert.match(brenna, /knows:/);
     assert.match(render(cases.clerk_original).text, /between you:/);
-    assert.match(render(cases.agreement_fallback).text, /open between you:/);
+    // .278 C-0: without the attitude words below the engine's stance the agreement now fits on the compact card's toward
+    // line; the detail fallback ("open between you") is only needed where it does not
+    assert.match(render(cases.agreement_fallback).text, /(?:open )?between you:/);
 });
 test('B13: routine memory below significance threshold creates no meaningful moment', () => {
-    assert.doesNotMatch(cards(render(cases.routine))[WAT].join('\n'), /last meaningful:/);
+    assert.doesNotMatch(cards(render(cases.routine))[WAT].join('\n'), /last (?:meaningful|personal):/);
 });
+// .278 C-0 (Fachplan C §5.1, C-F2-B): the people sections change on purpose (shorter and longer cards, the companion block,
+// KNOWN PEOPLE with its own social share), and with them what else of the lower priorities fits the budget (a named
+// absent person, lore, retrieval). Everything else must stay as captured: every other section present with the same size
+// and nothing else dropped
+const SOCIAL = new Set(['npc_compact', 'npc_arrival', 'roster', 'companions', 'present', 'npc_continuity', 'named', 'relevant', 'lore', 'private_recall']);
+function sameOutsidePeople(m, b, key) {
+    // (sizes too, except the resolved section: its .201 length adjustment above is the measure's own, as before)
+    const own = (xs) => xs.filter((x) => !SOCIAL.has(x.name ?? x)).map((x) => (x.name ? (x.name === 'resolved' ? [x.name] : [x.name, x.tokens]) : x));
+    assert.deepEqual(own(m.sections), own(b.sections), `${key}: the other sections and their size`);
+    assert.deepEqual(own(m.dropped), own(b.dropped), `${key}: nothing else dropped`);
+    assert.deepEqual(m.focus, b.focus, key); assert.deepEqual(m.arrival, b.arrival, key);
+}
 test('B14: private facts and absent people retain existing knowledge and absence boundaries', () => {
-    assert.deepEqual(measure(cases.absent), base.absent);
+    const absent = measure(cases.absent);
+    assert.deepEqual(absent.cards, base.absent.cards);
+    sameOutsidePeople(absent, base.absent, 'absent');
     assert.deepEqual(cards(render(cases.private))[WAT], cards(render(cases.birds))[WAT]);
     assert.ok(!cards(render(cases.private))[WAT].join('\n').includes('buried emerald cipher'));
     assert.match(render(cases.absent).text, /NOT PRESENT/);
 });
 test('B15: combat, legacy and full detail unchanged; #system only existing compact heads differ', () => {
-    for (const key of ['combat', 'legacy', 'absent']) assert.deepEqual(measure(cases[key]), base[key], key);
+    for (const key of ['combat', 'legacy', 'absent']) { const m = measure(cases[key]); assert.deepEqual(m.cards, base[key].cards, key); sameOutsidePeople(m, base[key], key); }
+    // a legacy (V3) campaign keeps its whole block as captured
+    assert.deepEqual(measure(cases.legacy), base.legacy, 'legacy');
     const m = measure(cases.system);
     assert.deepEqual(m.focus, base.system.focus); assert.deepEqual(m.arrival, base.system.arrival);
     const withoutCompact = x => withoutPresence(x.blocks);
@@ -182,6 +257,9 @@ test('B15: combat, legacy and full detail unchanged; #system only existing compa
 });
 test('B16: every card <= old length, <= 4 rows of 170; unchanged body, slots and critical sections', () => {
     for (const [key, x] of Object.entries(cases)) {
+        // .278 C-0 (Fachplan C §5.1): the card as sent has at most five rows, the shared history up to 214 characters
+        for (const rows of Object.values(cards(render(x)))) assert.ok(rows.length <= 5 && rows.every((r) => r.length <= (r.startsWith('  shared with Alaric:') ? 214 : 170)), key);
+        if (key === 'hedwin_original') continue; // B08: its one reviewed row
         const m = measure(x);
         assert.deepEqual(m.focus, base[key].focus, key); assert.deepEqual(m.arrival, base[key].arrival, key);
         assert.ok(Object.keys(m.cards).length <= 2);
@@ -190,11 +268,7 @@ test('B16: every card <= old length, <= 4 rows of 170; unchanged body, slots and
             assert.ok(c.chars <= base[key].cards[id].chars, key);
             assert.deepEqual(c.rows.slice(1), base[key].cards[id].rows.slice(1), `${key} body`);
         }
-        const comparable = xs => xs.filter(name => !['roster','npc_continuity','present'].includes(name));
-        assert.deepEqual(comparable(m.sections.map(s => s.name)), comparable(base[key].sections.map(s => s.name)), key);
-        assert.deepEqual(comparable(m.dropped), comparable(base[key].dropped), key);
-        const otherBlocks = value => withoutPresence(value.blocks);
-        assert.deepEqual(otherBlocks(m), otherBlocks(base[key]), key+' outside the compact cards');
+        sameOutsidePeople(m, base[key], key);
     }
 });
 test('B17: same context after JSON reload, with no change to facts/events/RNG/state', () => {

@@ -193,7 +193,12 @@ test('H: the fight with the two wolves is the run\'s: the same events, dice and 
         assert.deepEqual(stored(r.at[21].rec.events), atCurrentXp(f.events21));
         const expectedEnd = atCurrentXp(noTotal(f.events23));
         expectedEnd.find(e => e.t === 'outcome.recorded').d.outcome.levelups = ['Level 2'];
-        assert.deepEqual(noTotal(r.at[23].rec.events.filter(e => e.t !== 'level.up')), expectedEnd);
+        // .278 C-0 (Fachplan C §4.2, C10-B): the fight memory now carries the engine's record of the fight (who stood on
+        // which side, who fell); the recorded run predates it. Every other event and field stays the run's.
+        const noRecord = (evs) => evs.map((e) => (e.t === 'memory.recorded' && e.d.memory?.fight ? { ...e, d: { ...e.d, memory: (({ fight, ...m }) => m)(e.d.memory) } } : e));
+        assert.deepEqual(noRecord(noTotal(r.at[23].rec.events.filter(e => e.t !== 'level.up'))), expectedEnd);
+        const record = r.at[23].rec.events.find((e) => e.t === 'memory.recorded' && e.d.memory?.fight)?.d.memory.fight;
+        assert.deepEqual(record && [record.allies, record.foes.length, Object.values(record.fates), record.pc_dead], [[], 2, ['died', 'died'], false]);
         assert.deepEqual(r.at[23].rec.events.filter(e => e.t === 'level.up').map(e => [e.d.level, e.d.xp_after, e.d.free_points]), [[2, WOLVES_XP - 100, 5]]);
         assert.deepEqual([f.events23.find((e) => e.t === 'xp.changed').d.xp, r.at[23].rec.events.find((e) => e.t === 'xp.changed').d.xp], [35, WOLVES_XP]);
         assert.deepEqual([r.at[20].panel, r.at[22].panel], [f.panel20, f.panel22]);

@@ -16,7 +16,7 @@ import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats
 import { passiveLines, passiveOffers } from './v4/passive_growth.js';
 import { promotionPp, effectFactor, affinityFor } from './skills.js';
 import { assignStat } from './progression.js';
-import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf } from './knowledge.js';
+import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf, sharedHistory, historyText } from './knowledge.js';
 import { applyEvent } from './state.js';
 import { skillSummary } from './context.js';
 import { clone, itemLabel, joinList, normText, formatClock, roundHalfUp, ENGINE_VERSION } from './util.js';
@@ -370,9 +370,12 @@ function npc(state, content, arg) {
     const agreed = Object.values(state.threads || {}).filter((x) => x.status === 'open' && ['promise', 'debt'].includes(x.kind)
         && (x.who || []).includes('pc') && (x.who || []).includes(e.id)).map((x) => `- ${x.text}`);
     const st = statusOf(state, e.id);
+    // .278 C-0 (Fachplan C §4.2, §6, GPT-C-06): what they lived through together, as Alaric lived it (no one's thoughts,
+    // no hidden reading of the person: their own wounds, notes or anchors are not shown)
+    const together = e.kind === 'npc' && state.meta?.runtime === 'v4' ? historyText(state, e.id, sharedHistory(state, e.id, { viewer: 'pc' }), { form: 'player', name: (id) => playerLabel(state, id) }) : '';
     // only as much of a name as the story has said (delta.js known_name)
     return [`[SYSTEM // NPC] ${label}`, `Known as: ${[...new Set([label, ...clues])].join(', ')}${st === 'dead' ? ' | DEAD' : ''}${state.scene.present.includes(e.id) ? ' | present' : ''}`,
-        rows.length ? `Alaric knows:\n${rows.join('\n')}` : 'Alaric knows nothing beyond what he has seen.', agreed.length ? `Open between you:\n${agreed.join('\n')}` : '', mems.length ? `Shared moments:\n${mems.join('\n')}` : ''].filter(Boolean).join('\n');
+        rows.length ? `Alaric knows:\n${rows.join('\n')}` : 'Alaric knows nothing beyond what he has seen.', together ? `Lived through together: ${together}` : '', agreed.length ? `Open between you:\n${agreed.join('\n')}` : '', mems.length ? `Shared moments:\n${mems.join('\n')}` : ''].filter(Boolean).join('\n');
 }
 
 function log(state, content, arg) {

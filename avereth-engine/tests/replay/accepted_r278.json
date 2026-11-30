@@ -1,13 +1,19 @@
 {
  "inherits": "accepted_r277.json",
  "engine": "4.3.0-c.6.6.278",
- "purpose": ".278 B1 (Fachplan B package 1: U1, U2, U6, U7; ENT-57/58/62/63/129-135; GPT-B-01-05): records of the quick runs that differ from their .277 output, each classified by the exact kind of its difference and checked with that difference removed: protocol (the window's new diagnosis fields halt/passing on a closed or non-travel window; the new nullable delta fields arrive.open and unseen echoed as null in a rejected item), semantic (a town place that is open ground has the street's frame; an open travel window that is a passing event tells the road in passing; a halt is decided when the GO is authorized and the GO line says the stop). No record of a confirmed arrival, a fight, money, a quest or a fold changes.",
+ "purpose": ".278 B1 (Fachplan B package 1: U1, U2, U6, U7; ENT-57/58/62/63/129-135; GPT-B-01-05) and C-0 (Fachplan C stage C-0: ENT-136-147; GPT-C-01-06): every record of the ten replay runs that differs from its .277 output, each classified by the exact kind of its difference and checked with that difference removed. protocol: the window's new diagnosis fields (halt/passing/cue) on a closed or non-travel window; the new nullable delta fields arrive.open and unseen echoed as null in a rejected item; C-0: the fight memory carries the engine's record of the fight (allies/foes/bosses/fates), the source of each person's shared history. semantic: a town place that is open ground has the street's frame; an open travel window that is a passing event tells the road in passing; a halt is decided when the GO is authorized, the GO line says the stop, the later steps of the turn are refused 'road halted' (no desk turn-in waits on an arrival the road rules out) and the unreached place's KNOWN AT is left out; the leg out of a Dungeon to a place outside gets its own travel window. No record of a confirmed arrival, a fight's dice or outcome, money paid, a quest state or a fold changes.",
  "cases": {
   "b16-rogue-sale#13": {
    "category": "protocol",
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:fccf759da20adc5774828089c2f499fedbe50ea05324c36fe6ae370e702b49cb",
    "previous": "sha256:d806feab63546d87978b9367d8ed3d22a294cb08cc543acfed54e36a5637c248"
+  },
+  "b16-rogue-sale#19": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.sprout; mon.sprout died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:246f112e93abadc15fde3142e9bfcd0d87615946432774e5b572ac7cb5b1452c",
+   "previous": "sha256:18326240d50a2b95468e81809c86beb3eaf74bbabb41fef052f6ce29d0951e38"
   },
   "b16-rogue-sale#21": {
    "category": "protocol",
@@ -21,11 +27,29 @@
    "fingerprint": "sha256:07da171de46f76f8f37420d3dcb7692d97e9602d40ca814193aee96b7f280a3b",
    "previous": "sha256:0cf51a9e1b73abd3651ded5350bbca7ec210b39479e4fe24eadb2ccd8c1fc2d9"
   },
+  "b16-rogue-sale#37": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.otterhound_second_bar; mon.otterhound_second_bar died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:c23689a0d3d69aa374baaf29f3226f789d3cee3a9ed2dfc28b8f584fa1a008dc",
+   "previous": "sha256:f8931d02e3bbc4d8f911a7f3c21e6107f65b9382ceb48ec55e8ab1947a15dcac"
+  },
+  "b16-rogue-sale#51": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monotterhound_willows; mon.monotterhound_willows died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:701f24fbb78fa617fffc4ee1b16c55d8347abaf9509f3b5e1f7b00d212c6ff87",
+   "previous": "sha256:4aa8679202dc6bfac6c8c21c6eed4a8c0ab53a589f7030f375ff24253487b94b"
+  },
   "b16-rogue-sale#57": {
    "category": "protocol",
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:49b0cc5eb59efa08b7b462f85165e3e5fac78d5732877d6671dbe83b4731d722",
    "previous": "sha256:2821cc4be0674212f64d7707846a69b69e2e99348a1187d5ee8364029fe2f7b2"
+  },
+  "b16-rogue-sale#63": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monotterhound_island, mon.monotterhound_crossing; mon.monotterhound_island died, mon.monotterhound_crossing died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:57e9e860df2c08dab4ebe26c0b7989a9119566aa05b143bd33a3e126f2abe2b7",
+   "previous": "sha256:36d89bfa6120969af67884fe2b10ada8f273a2e58529a0d918d6305ac4a744c9"
   },
   "b16-rogue-sale#67": {
    "category": "protocol",
@@ -38,6 +62,500 @@
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:b3dfd467303a7986df281bae649ec519ee5a145c9b73436a154b67a95f763a53",
    "previous": "sha256:1d77ad7904ef1eaa9a2ec5f3e574d00a27d6ef4f0ee9ac03485272505a906401"
+  },
+  "b17-mage#11": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:2d09273232562e9df08f4de0b64c967f6e6608c46dab8ed8900ea36859ad2402",
+   "previous": "sha256:727fa1dfdd62773181507a28a65b960192b04b95f826937d9a891ccff1637ce3"
+  },
+  "b17-mage#15": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolfyearling; mon.wolfyearling died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b29dc9e6255cb1a6e8ebe7db56f1967604d1338ec49dfad1397d0e6f53ccf763",
+   "previous": "sha256:55fd095a5079b9d68f5f58be8fb951643c62f7fb72cf89c74db614a2644bc804"
+  },
+  "b17-mage#17": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5e2dbd190153ad3399959242930d346af85e35cdd24540433ce3d94df7a620f2",
+   "previous": "sha256:7014cc537fba9089841ff9eda63c813732c58010ae1cfd26fde8a0fac8041e81"
+  },
+  "b17-mage#25": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:da5111cb6591dffbe437ccae9298502884b19ab76f71103fb3a7f902ca8fac28",
+   "previous": "sha256:9eed4182e0238ce1392bd59318096052b1fdeed51daf615b53fee1b5668d0fa8"
+  },
+  "b17-mage#26": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:6afcbf7cd2ee8cdc1d556b863bb4e7e3f29d5a6ae5042ee13253b4aecfd3f542",
+   "previous": "sha256:dfd76a16a75a9e50f709e75704128d131ad1d8c56503faa81ca441763a0ed41e"
+  },
+  "b17-mage#29": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.addernear_bank; mon.addernear_bank died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:bdced9701a55cb58d86707d2feeec6254dd7392cd9fa5a69bcdf3caffd80bb19",
+   "previous": "sha256:57286e35ad33ffb94e927434133a39035171921a4d1d3924b8adb703e9fad72f"
+  },
+  "b17-mage#37": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monadder2; mon.monadder2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b2dd57f8b6762058fc47e61a2ec6ea62c4df0e77a4ba1b6c4c9e9a442479e3f9",
+   "previous": "sha256:e626316ca7efbbadd90f94ef776e0a910e87b5c1592b0ef167afc92d377a2ff0"
+  },
+  "b17-mage#43": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monadder3; mon.monadder3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:93ba2731915ef57ac20f1c285067d1e36ffa9ad2ca7eb9dd783ad575fb3f7530",
+   "previous": "sha256:8ccdbc8e207126a0f08b793794429278885c33ac79f96493cf614deb948361d8"
+  },
+  "b17-mage#49": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monbigadder5; mon.monbigadder5 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:20430a4dd0688237859d72a321fe1c75dac83038d8b3fdeb53583d43e83edcd5",
+   "previous": "sha256:47cf28fdfa50eb00ad96fdbdd4bafca6638ec7c994652cb72ecff54dea9b510f"
+  },
+  "b17-mage#51": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:6d97a2884ee2094ca3d0f118b16a5e77a835b75cacff2d58eca6f1893a29188a",
+   "previous": "sha256:f5deee03514a5f6899e2ae4ba2b6f10d272dede1eb722f8f8f59d3c5a6da61f6"
+  },
+  "b17-mage#55": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:89f6f17d9d88ffd3035bea2b8b14ef8dba2b13382deabb4dd0116fae0bc6b4a0",
+   "previous": "sha256:d1cbcb369987db9d4e31795f5b3d8b2bfc4d57ba0e3ec359f2815c45c7fbe50d"
+  },
+  "b17-mage#57": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:54a52bfb8db9c01a240bb02af070b9c0dcc09abc09c803db24caff96606362be",
+   "previous": "sha256:56ae7f71e4750542d582811188096e75e7c62874d94dd250fc53cc285b7cfc1f"
+  },
+  "b17-mage#63": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.fen_adder_holt; mon.fen_adder_holt died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:0a5640185b6dbc847457b78754fed2c4c92f19509a091b9f55eef3d6ace9a53f",
+   "previous": "sha256:03e81e0b2bbdb6ad95538755522fca8538d6e39c732256f761c7e3158cd4e4f2"
+  },
+  "b17-mage#67": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c523583a795cd5c1190556b2f26e6efd716ac61904fb3e6daab0e0843a184473",
+   "previous": "sha256:dab32c42bf04390ad536d9fa0924f9c820b456cf01e067beebdf1c4654567f98"
+  },
+  "b17-mage#75": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:75890ca016f01ffe8b847c0cc343e40494dacc7d2ecaa246a5ffa5147e585c2a",
+   "previous": "sha256:7b6339746a8cdde9a9c2ea758b9829b4064f901af20636f9877479d6d029cda0"
+  },
+  "b17-mage#79": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creatureyearling_wolf; mon.creatureyearling_wolf died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b5b2d1b97bc4c0911ae8729d6ce4aff50540e8b119b28c9ee7b85e4b82fb9f57",
+   "previous": "sha256:a8986b2b11d844d1efffea1ee15e4fba406a9c794ed1c4984b93703dc4addb95"
+  },
+  "b17-mage#81": {
+   "category": "semantic",
+   "reason": ".278 B1 1A/1B (U1, GPT-B-02): the open danger window of leg 2 is a halt short of Adventurers' Guild hall, Ashbridge, decided when the GO is authorized (pulse.rolled now precedes the step's own events): his later step of the same turn, quest.turn_in (conditional on arrive_guild_hall) until .277, is refused 'road halted' and told as NOT DONE (until .277 it waited for an arrival the ROAD line ruled out): no desk turn-in of quest.take_the_starved_yearling_at_the_lowfields_crofts is set up on the arrival (conditional, desk, booked turn-in and expected key left out), nothing of it was paid; the GO line says the stop as the ROAD line does; the KNOWN AT of the unreached place is left out (known_at and its line); the step carries go.halt; draw, chance and kind unchanged",
+   "fingerprint": "sha256:97854a7660f830388bbdd6df8dcea3fb29fba52300d1430eaa922ebc39855341",
+   "previous": "sha256:e75b0d96b40adfba32503cc2fd00d78d29f8b8222a88bd0289ad95fd0dcbbd87"
+  },
+  "b17-mage#89": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:a3d50c02d397e1795df4b48eae4981215127e5ef930320a6a44e0e2bed3fdd24",
+   "previous": "sha256:245c16c4a28568802474349bb77d6a1df3ad0d7b3c499bb8daceddff75f0f20b"
+  },
+  "b17-mage#90": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:ec606eda1927ae5750c440ba8c998e6614409d6c18e009bd36131a02694bc393",
+   "previous": "sha256:d2789b3250d10334a2cdfa3891580b730a65e88b511b40d5c5381b8713e43b71"
+  },
+  "b17-mage#93": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.adder_bank; mon.adder_bank died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:58692d0407228255ed727eb73bd41df1b8a59f1a4c3f82bbc182720156f08c72",
+   "previous": "sha256:726118edfa4ba38e48d6fc1d40d6fa82e017e7f79fe02311f1bc69e88a6c3499"
+  },
+  "b17-mage#107": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monbigadder; mon.monbigadder died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:5c17814e32ec4a8727245df4862e0a0371e731f5064c7c1a8f11b463723cc0ea"
+  },
+  "b17-mage#109": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7bdec3346a89471194db1dff2c298437c3b7fbc06c540b30bf014251e91b2d4d",
+   "previous": "sha256:d7b66d52fd154546f7e515d025ef1740d312f64a2c3d8b30fd289447a113c999"
+  },
+  "b17-mage#110": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:4ec234915bbccc6604b55498b591b59db545e5b7dd5846f6e0054adde44fc775",
+   "previous": "sha256:3ffaf634fa18c473bab677b9d7af75af1678865bdc81bb0596c487fa250b899a"
+  },
+  "b17-mage#121": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:ffed5b562c4d32f95267a79ca483ded0a60162fe6ab2a77915d5c24583080b7f",
+   "previous": "sha256:444857fbb6944150bf81416814c623f0b50b0cab392808bc3c463db88dea0e13"
+  },
+  "b17-mage#125": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.adder_stool; mon.adder_stool died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:4f6eddeeb309e3283e82d1fefc6c24c30ec56f260e7798402ed9bb8608553af0",
+   "previous": "sha256:1db5e78f425d893e50c98ae57965b98b0d9cbcf76053e2b8e970a801afefc10e"
+  },
+  "b17-mage#131": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monadder_stool4; mon.monadder_stool4 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:621c98ab3301b1ce3c0cdb4f98bb7aa38bd8692287c2ec49e5b3d3f0ebf9e07e",
+   "previous": "sha256:23ef2817fe66189333c466a52ba9bf3fd31094a009d2c524a0d77c3258693043"
+  },
+  "b17-mage#135": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monadder_fifth; mon.monadder_fifth died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:a24a6d84eef80d0516d034e93d57703d86bdf5c8b4921e9155601d35ef735c0f"
+  },
+  "b17-mage#137": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c8d4d8260c8be0ac1c5f295bf2bfb7e6d2721590096dc388ea165c77af6ec8d5",
+   "previous": "sha256:727e0ab4530c2200c39eabfb64800ed80430a0c274e56d7884440229ff2d0f72"
+  },
+  "b17-mage#145": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:9909b806aabece52c5302bd0b825af5d20ba7c235b90b19774a873759da9ace9",
+   "previous": "sha256:053528286ee1e3503cea7fb44c53741de6c4587e429d789775b5d509736e9451"
+  },
+  "b17-mage#153": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.gnoll_lookout; mon.gnoll_lookout died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:84b78c506eb5dbb64bfa1b75c7a9f77915c10373907e8927173ccacda4a41581",
+   "previous": "sha256:b99e13b7f6da1b97b7d4ebb92919428ca030905f6900bfaaaea00c3afdc946cd"
+  },
+  "b17-mage#167": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.group_quarry_gnoll_workers_1, mon.group_quarry_gnoll_workers_2, mon.group_quarry_gnoll_workers_3; mon.group_quarry_gnoll_workers_1 died, mon.group_quarry_gnoll_workers_2 died, mon.group_quarry_gnoll_workers_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9ff8524fa60e8601e6657adfdcacfa5c121b91e968d929c63091c042d7184c8d",
+   "previous": "sha256:864524cd3e4f502e90cf885c28d64cc45f1d243a798a1c4a60c7f685ee854faa"
+  },
+  "b17-mage#178": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:535687598c1a3542504634d7ba6df2e12ec6d5f89ae1345bbec0014e95707424",
+   "previous": "sha256:a8f6fc958132289970eb1651212a52731e055277c40bb8cf0c1722cce8a9b067"
+  },
+  "b17-mage#179": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:22bb09ed3b9f3e1da53c81cf9e74cbb7879097b3fe0939902abf0dfc65ecb7a3",
+   "previous": "sha256:7e949dae7b99e71d735574f9a1adb67009628e8db8895fcef67bb0bab0061692"
+  },
+  "b17-mage#181": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:43b3434e348912416783a517e878de0542ec7b138cd6bc6c3ed1d251c9c8b8aa",
+   "previous": "sha256:79c5dc96eeb4bbae984e678a928f03d12fd3714d962f895eddfad6675b2ff93f"
+  },
+  "b17-mage#183": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7bf64e4f038b90881bdb1206000f668c9f7537adfdd38bd40975e53da154f435",
+   "previous": "sha256:abb1a3fdb7242f1279af92f238b26b42d9aa7f1b3079cdbd7a29d851a089f55e"
+  },
+  "b17-mage#195": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monquarry_gnoll_den_pair_1, mon.monquarry_gnoll_den_pair_2; mon.monquarry_gnoll_den_pair_1 died, mon.monquarry_gnoll_den_pair_2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b72e28831e9b9a1e56be7db15999aa74b90930e1ee497737672518c0b7f5fc6c",
+   "previous": "sha256:760e7e381091670689fb49566291e3ef20a236bf6572279efe48ed0d3a9f81c0"
+  },
+  "b17-mage#199": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open meeting window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:cfd5f874e10a9c021dc6cc739f24f511f2cefc51faa11f4c3536ced1bf8694fc",
+   "previous": "sha256:6ec01047f0c3165243afcb6f49ea1da473eee58e072e6815897f5ad0aa276f30"
+  },
+  "b17-mage#200": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:7c20ab7312ff6f1fc13c65ce11a25c2a6478c162b00361a2816a51a536731b7c",
+   "previous": "sha256:749d09654c0353ec7012b56f9158052eac163f8f36bd8f0138a91e9e665f2340"
+  },
+  "b17-mage#204": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:c3c5417efdc7cf0c2728593a60aaef7a8ddeee45288c80a737122146b7872310",
+   "previous": "sha256:c634bab12ad939f7ad28a6bd212621c4035230d69953eb665710512c1e8a6a8d"
+  },
+  "b17-mage#206": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:0c84e78154a4f1fbf45f61a3cf0f73cc3fc079c8da7020bfd1d356be09edf5bc",
+   "previous": "sha256:4f610594e2955ee87246caaf1b340dea63bbd07b05fac42f676a360c75909b82"
+  },
+  "b17-warrior#5": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.alderwatch.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 51.86 stays closed; nothing else changed",
+   "fingerprint": "sha256:db7fd1aa6d524336b86906481980c98396fa6faee4fa1399ec708079cfdce134",
+   "previous": "sha256:58c804e0f76ee5381f764670cd4fddb97b3cee0b24c268c2c128ecbc3446b84e"
+  },
+  "b17-warrior#10": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:199a7005cce4316ee0ce21de79b83b0c644acbd03d29bc868380d6c6ca9bfedc",
+   "previous": "sha256:43d43cb4fee25ca0a1b327885a7989ede9caa42790d9ea3f79d229161d546ed4"
+  },
+  "b17-warrior#20": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:11a80f96c7bde2109e2e142f16e76024aab4a89d29a888a59960ae50c551e13b",
+   "previous": "sha256:869cd7151fac5f4afdf3ea3b0e241d17417ed15336759add9110c6505e0d80a9"
+  },
+  "b17-warrior#28": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:067325b10793a28fb1ef04124e3d79068642b171d91a6bf6b9815c6e0fc3a6e7"
+  },
+  "b17-warrior#29": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7fc9c80e0055e5ba6dd895f1283579283272c6135ed52069715af724431af177",
+   "previous": "sha256:fc3259839753a095c7c746928b2cfc538c91b138e48953a3f2b63487f5d252f5"
+  },
+  "b17-warrior#37": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolfgrey_flanked_heavy; mon.wolfgrey_flanked_heavy died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d5c917e1827ecf2db8064c46a5444dc0c0ed0e1a66a85f0adfba26d282f29275",
+   "previous": "sha256:1acfc4c8c1d0f0e818b937f37fb8e20312956bdbd8e6029845440e592aa21bbb"
+  },
+  "b17-warrior#42": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:7cb3b8ba210d7a94afc4490e98b82793030505c7a82955de3083c3097bc493f7",
+   "previous": "sha256:466bc9ca28a56dea2d64fca80a92b6227c701111f33ab66984bf55f77f456906"
+  },
+  "b17-warrior#51": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monlean_wolf, mon.monscarred_dark_male; mon.monlean_wolf died, mon.monscarred_dark_male died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:7caf1b8f3cf6343e5a32f9f5d55fafa08a7415a0099915f848feb6531e326b1e",
+   "previous": "sha256:569dcc1f55fc1f7e45ccad8f1476dee2c0e25cc7b5e223d0308d169692f6740c"
+  },
+  "b17-warrior#63": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:01796ac23a1ded6cea15bcfd045d81c499573eaf603242e3e8d94415fd4a743c",
+   "previous": "sha256:64ba480abcc5f5464a9438da76a485edcbe36ba7b0bc64af52c1bdb23fac49dc"
+  },
+  "b17-warrior#81": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b4ed822714a69e1157c92018e9b3f5f359a8f241bb6e9aba780f327bbcc70429",
+   "previous": "sha256:3b1b0d41cb1d6682fce0cb5378fa71517d90610a0e118a740ed7f622c09ec8a8"
+  },
+  "b17-warrior#87": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7210d44886a0c0686cadaa4cc162d69bdf11932341861edcb23221bb03ba0b3f",
+   "previous": "sha256:01a6db9ea288583bd76401fc385d35338668ddc82a5df0db9aa68ee50aafe468"
+  },
+  "b17-warrior#99": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolf_feeding; mon.wolf_feeding died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:31eeab137734f96a205b51085b7618e076d65f03bb6ee2e069622b75703e246a",
+   "previous": "sha256:a6b85d28826ca883a6aa7483b7fead8757bc127465dfd118d2a90e97be9bc526"
+  },
+  "b17-warrior#109": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monfifth_barrowfield_wolf; mon.monfifth_barrowfield_wolf died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:2db68f840ee7d9b017a7ed7c6e2cc0c82bce7b6287f061eba95cbd3f6f65cc81",
+   "previous": "sha256:81e5f60e0c3fa0df03c58893628fef6d6e98b2df557728ee50e86ee341be5848"
+  },
+  "b17-warrior#113": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:d94fa49d269ca204874dca65886ae69e2529e0380c8cb7b9119edf12cd345d0e",
+   "previous": "sha256:c45d0c00020feab80c6c97f38c3f105d2e4e77cb95ce0bb53660ac4c9bb2570b"
+  },
+  "b17-warrior#134": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:4878dd72cf94f16857fb624e7b0f154783b4145d788279e29bc26776eed88b7b",
+   "previous": "sha256:47e2c5f0c40395ffa23b7febfe52f0548ab19278a08c7e0e64eea28476b69e0a"
+  },
+  "b17-warrior#141": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:9cc513c4a3981140b5cecd990f8884c1a5186b1474d42f4a5d1e8856a4851770",
+   "previous": "sha256:3eb59d9912800368ec028d12da55be9b889628f8b8e86fcee2d628dcd29b27f5"
+  },
+  "b17-warrior#149": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:ae7c77238513380505e5009a4785447f52a42f478f1aefc5d953490c620dcbb8",
+   "previous": "sha256:68b57662ba8787ed103012bc668739b3953bd9b67a6f96a50b87aa0de9c11949"
+  },
+  "b17-warrior#155": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturemarsh_adder; mon.creaturemarsh_adder died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:44b325ef4cd81c9ce5faf7fd2a5e44fb7d7580b873d8317c661c8945fe98650e",
+   "previous": "sha256:874a279ae5c38c5292d7317e0cfc48a20d8f89f47f297f5f8735518a48a5709e"
+  },
+  "b17-warrior#157": {
+   "category": "semantic",
+   "reason": ".278 B1 1A/1B (U1, GPT-B-02): the open obstacle (cue crossing, a blocking one) window of leg 1 is a halt short of Adventurers' Guild hall, Crownheart, decided when the GO is authorized (pulse.rolled now precedes the step's own events): his later step of the same turn, quest.turn_in (conditional on arrive_guild_hall) until .277, is refused 'road halted' and told as NOT DONE (until .277 it waited for an arrival the ROAD line ruled out): no desk turn-in of quest.cull_the_marsh_adder_at_the_reed_flats_eel_weirs is set up on the arrival (conditional, desk, booked turn-in and expected key left out), nothing of it was paid; the GO line says the stop as the ROAD line does, which names the obstacle as blocking the way; the step carries go.halt; draw, chance and kind unchanged",
+   "fingerprint": "sha256:a7f9cddbde0014637ce1d4fefdc48c353ac25b1f6f891b862ddac1b4b17f0cd5",
+   "previous": "sha256:397e2f5c714a0e41f40b4a12383fbcf01685da3ee1dcfe5e2ae0ee04ed60342c"
+  },
+  "b17-warrior#169": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.waspboom1_1, mon.waspboom1_2; mon.waspboom1_1 died, mon.waspboom1_2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:1fc193478997d1dfccbc9b9e2f2c98d7e1cca1e5bc0c14ec20aba2eb5ce2706f",
+   "previous": "sha256:c719d628403557ae4b4a1a5eb69f315a953679096354bec792463d3dd88b16bb"
+  },
+  "b17-warrior#181": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.waspemerged; mon.waspemerged died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:e1cc22da0b51b88340e5680f0355c4fe22eec0fd54ce72d195377641d73f0c04",
+   "previous": "sha256:267aa48c8bb46ef5e0c13b6e58aa26c90c98d4cc7bc49e88f95ac21ef90c7f58"
+  },
+  "b17-warrior#185": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:ab73679b966f1d66e14d9640cb92d5c9f06f7d108a93c72fd64caed7cfa566a0",
+   "previous": "sha256:c9817e2af1831b83a81c34e333903614a987cfeb2c9e20c59bd8dcf85a651e6f"
+  },
+  "b17-warrior#189": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:14cd2cd079068c67eef96d8ec8168dac9ec853c2f68b4cf6b7efd120d92551f3",
+   "previous": "sha256:189fb0125a964442f718858b669f82ee9020e5a12cf0206f3b68d99c80059652"
+  },
+  "b17-warrior#191": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:cbda5de20be0be72e694e30377530a6c8ed2070c1c8cd9e697e702fdf0bc78a2",
+   "previous": "sha256:c018d50bf38826ad955c4c59e9e9daae73d6833a0addb1dcddc6f1d380443674"
+  },
+  "b17-warrior#192": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:7ebed77d42aee6730920195e45f8adaf97664032e305ab2c5464d76a904c9791",
+   "previous": "sha256:25b8ce156057bb1ed1054cf3cae42c018789725dfde86bf89eb9ab7f087ce936"
+  },
+  "b17-warrior#199": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creepwasp1; mon.creepwasp1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:7147e1a3639726f7d8439dfeb6a5c2c43bcdf4b99d47708af52156c3c4bce331",
+   "previous": "sha256:9c56aa3f8234fc2440690b1d69d2627d72d1696a8c72119a385c8397e1edd00c"
+  },
+  "b17-warrior#205": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monwasp2; mon.monwasp2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9a9fea727e850595f0c287d98bae138a95b259b71951795d4898f383ade55404",
+   "previous": "sha256:1e935995b3b4e570d8c964ed514f5410365f62505a807f0fb679793d1c388d78"
+  },
+  "b17-warrior#211": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monmonwasp6; mon.monmonwasp6 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:1e39cdff9387c4078b4c1eaa5cb4dc0a70a3aa512fa4cde70986f9715437bb9c",
+   "previous": "sha256:23e7de3e0bfd006d10cba2f3b0d876f35e95af6d6ca0090cbc0fae0e6fb404f0"
+  },
+  "b17-warrior#213": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b2338e90cdec08cf1f2b50a5fedf5d912547aa55cb503165415a05ef598c4c1f",
+   "previous": "sha256:bbfd771f1ddf4b7a8f32599b3116dff93073e0c6e2666b10faed049f9196c82b"
+  },
+  "b17-warrior#235": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar1; mon.boar1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:7237f7a1dfceb726227fbdb66436087b3d1f92ae09e13f58fecbd0745ccb0b00",
+   "previous": "sha256:9dc534ddc9b814d2cdc60d6b7e82eb1f0ecc6d6b752f91f2e73ddd769b73af06"
+  },
+  "b17-warrior#241": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7205818fd14f7e791e7481d5cc31788f7bdaba5b1de76d6aacbd3fa8e7e072ce",
+   "previous": "sha256:c3acf10b8cfb98d9b9fb5376bb0939cc7bda2c5113bc1944fef0042984d2e232"
+  },
+  "b17-warrior#251": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar2; mon.boar2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:f85f12a4d9a73dea8afb2b699d69cfed9b02a238fac11f13905bc005243860a1"
+  },
+  "b17-warrior#253": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e728ac83c0bee4b7e0bc8c32f3839c27f95c90a39c1b86d844cb96892460922f",
+   "previous": "sha256:9b8b3da59c29eeca4578c2f7caa4606cd636e03b121923e8bc43f03afe678ebd"
+  },
+  "b17-warrior#266": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:549907b1a9349b41e1537836de032a9625779384ef28397d6c4533a1f08d778d",
+   "previous": "sha256:2f3c6dbbdba9536491ddf3fc004af78749bcbe5bf5fda3734ea3ecfd979409f1"
+  },
+  "b17-warrior#271": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c903b70f279588ac3f23f04d1b731de5a4bbeba50e7d99ebc80eddb687b3b8f1",
+   "previous": "sha256:b8e4796a27053e023f57b51620d837eca200857efa79c5b09dc8d01d44dcd6d3"
+  },
+  "b17-warrior#279": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturebramble_wolf_pack_1, mon.creaturebramble_wolf_pack_2, mon.creaturebramble_wolf_pack_3; mon.creaturebramble_wolf_pack_1 died, mon.creaturebramble_wolf_pack_2 died, mon.creaturebramble_wolf_pack_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:3d5af72608eba13d44099375b201bcc8d55b324ec0312695269e1b50846fa566",
+   "previous": "sha256:67d08b2a3d6b625c7a5efc8d5b7192f12b30a1351935a414671d3cf2baf7a9cc"
+  },
+  "b17-warrior#289": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monfourth_bramble_wolf; mon.monfourth_bramble_wolf died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:7f638002f7bb4e31bc22047bf696c13b5ca3bda3568ad7d5aa22836ad56958f7",
+   "previous": "sha256:d7872ff109e982962c946321b6cc8530071fe3e36064eb3e70fad8a28ba1af8b"
+  },
+  "b17-warrior#291": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5a1e3666e9ed35ac7e125500f2e32f599f33b90940e74b7d90e5f1be53ae9af7",
+   "previous": "sha256:b1b44e3d7499e42623c964fd6c47b11de813f4159244769243ee6d480c406a99"
+  },
+  "b17-warrior#294": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:ab7235c6c149c116e76d920ca3755bf52d3becc4a140fff607e7fa6797a6ebf1",
+   "previous": "sha256:e276448c7a460c4dbd41336c432ab374271de6e3cd1845f112b1d92b2eff789c"
+  },
+  "b17-warrior#299": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e3d10a8f1d47c2e93d32591d2af4dfee014164dac07d68d9f4f06c4e71be8af9",
+   "previous": "sha256:36e8f5908163800128fb4fa2c96df09e2d2f583dbeec903b3c030c820b261d37"
+  },
+  "b17-warrior#303": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:127313e8886fa184cf31f00aff1dff038eb8f1c905af294deb05b5d5cfb5065f",
+   "previous": "sha256:fac6d6f58efe29ca0aeeea7420ddbba2950669dcf85654e81c4b42dbc360158f"
+  },
+  "b17-warrior#331": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturebig_marsh_adder; mon.creaturebig_marsh_adder died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:302b67133caca33779067da97e09423e7ecd63da36e4e46e4b3864a747992f55",
+   "previous": "sha256:31d22c7d4502d739c6ea1e35991257ad42716137ef36a4133dbfa1f5275f6b32"
+  },
+  "b17-warrior#335": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:8ca1bd3986f909d2b6b442a32834fd14f9e294fb7544dc247c92a06d879765f5",
+   "previous": "sha256:b3691678242170e951b5b5de122e86cd0ec06a0369c4f48794b27b98eae8b4f8"
   },
   "b18-mage#5": {
    "category": "semantic",
@@ -57,6 +575,11 @@
    "fingerprint": "sha256:fafc65af7bb66b200b2c2eca72a5b221bea77c2626a3a2164800778a3af95d47",
    "previous": "sha256:33ee30b6ec21de57c26f01c62e2108907bf67dde5582f640a5cbc376b286e90e"
   },
+  "b18-mage#17": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.addergrey_adder; mon.addergrey_adder died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:2c36e487114aca3ebb844910e7a6a6517eb76dae39d2d4bf91c11ac1e3677c9f"
+  },
   "b18-mage#19": {
    "category": "protocol",
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
@@ -69,11 +592,302 @@
    "fingerprint": "sha256:49f34c4bb3f9c4e400cdb1c3a537bcdbc2796d887e6700b78fb30253c2cc5ee6",
    "previous": "sha256:101a933b18fbd3c5ae1dcc0525ee10cff675494732fd67d009288a9da2318b34"
   },
+  "b18-mage#35": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.pike1; mon.pike1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:62c9aab8cfc11295705d87161e8bdc2841c3083b45eb60a48f543798862ca5a2",
+   "previous": "sha256:d8ce28fc47a1854766664b55ce9cb8942f032b0c1fdb972e35b49326f046830a"
+  },
+  "b18-mage#43": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monpike2; mon.monpike2 survived), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d78a62fa2d493cd88110cf88fefb53d3e6f13e0cf5ff88058ee0b966acb7ab5b"
+  },
+  "b18-rogue#13": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:d2a29225b1e994b39089c4953655b85e632d7d62e8fc3e0053259df92e2f330e",
+   "previous": "sha256:9c30400bdfb6e1167f92404af8c29896efaef11ecc3b65b4ea57b285dc3c94e6"
+  },
+  "b18-rogue#14": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:764d4490bffe3b6d4add39e79a66127c350a376b9949310b1f95db9e87637abc",
+   "previous": "sha256:1cb78617815de5500d57b652975bfcc76494d8c18e3851246be28f0e33e28fc3"
+  },
+  "b18-rogue#23": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolflone_orchard; mon.wolflone_orchard died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:7e9797ef6a956813269dd3ad9508c3f677b410582b4beef8df3bc4a57749f01e",
+   "previous": "sha256:876f9b60342f7ce3d0863554d49cb5e87caffe6f9fe3a2d9274d0ecf42ce267a"
+  },
+  "b18-rogue#25": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:cb4089ee592155ad2dd7534f9010032f1fbadfc8390448ea62b0ec558ebcc363",
+   "previous": "sha256:45a7f7130e8b424d5af29c23434f5fb2e1e6569b677d376a40c4df1ac831b6ab"
+  },
+  "b18-rogue#35": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:cf5a62f7f21c05fba473bdda9218eacbb933f176c6459e0e8f9d7083414639a0",
+   "previous": "sha256:75712f3f8b3797afe6f9060be1a6516927d5ff63cfe8c4532ef1b65cc2ab7139"
+  },
+  "b18-rogue#39": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e9d357e5ae14369964937b09a8cc72a630faeb5d1bb373d76d61fb2ab064e4c4",
+   "previous": "sha256:a4f41dd2f99cfc3d57d11f6da17459ac8ee52fde8478de6f927527aaaedcf53d"
+  },
+  "b18-rogue#47": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtlenear_willow; mon.turtlenear_willow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:f18395cfecc1ac3f72540d7ee03c4af3c6db9c26a0202b138fb44e620a568ada"
+  },
+  "b18-rogue#61": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtlefar_trunk; mon.turtlefar_trunk died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d2dffcd8960d8d846dd5e56fcb15362bb487e55e7500628d7452fc5d4f4bcc02",
+   "previous": "sha256:0f547801527d5303e9390eb8920ccb3b7cb033be26d39adf1a28c70d9ce58bc9"
+  },
+  "b18-rogue#69": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monturtle3; mon.monturtle3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:bfae5fd655341dfa15f50aaec30130d333eda2584391628a8e7488159585ddb5"
+  },
+  "b18-rogue#89": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:922fdd56a931ba256d274b92f33fb7f27b4618ee79d1bba20fb2debcdbcac86b",
+   "previous": "sha256:db5e9aef3c262d82fd5b736e76d095f674da4005691424b2860ac76ee6b3e859"
+  },
+  "b18-rogue#90": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:673347c1aa350c9d19c18bb8b661eca58f9b9ea41a96ced26a531287ec1bca85",
+   "previous": "sha256:fc76d2d9a96c3f8a9a922bd25a7bf8ba44d7c5e4a6985a29a572b423c329a565"
+  },
+  "b18-rogue#94": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:403aafe8103ca94ef53004215fc7760093e94f0dc4b1b180276acd8f7940f5b0",
+   "previous": "sha256:ef0cb1ccc4c9b62d196836238ee363d3d51ee6f2ea8b629cf6a6a6d16e3989f4"
+  },
+  "b18-rogue#96": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:db6448536cfaad65791cdeffab6dc6f986eaeac47bcb6a4bf666bd984405aae6"
+  },
+  "b18-rogue#97": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:05b4fd6e43677db6da0fe5624f7ddc7c680a56ec9cc6809d600889ea2091d569",
+   "previous": "sha256:18068579eae14b1aea16fc14460393243c58fcb5cd833c0b5bec8902b24ed406"
+  },
+  "b18-rogue#103": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtlesmaller_ridged; mon.turtlesmaller_ridged died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:3416544a80f581f9cf989459dbe43a5110d836d0d42e6a533416728c2daf5b3e"
+  },
+  "b18-rogue#113": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtlebig_mossback; mon.turtlebig_mossback died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:90bdb8041020ee387fd62eef32a73402525819c5d85e60b0ac3b352b840a8258",
+   "previous": "sha256:bb89969aff6f7b9760cd42b2b04f6d48f2b03aa5ae5db64c60269e0ce47cbb45"
+  },
+  "b18-rogue#120": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:6f648fc5475fdb8fbd266a2caaed3f0d9005c66841b83196e8cb332c73d1ee88",
+   "previous": "sha256:be07bb76a36d3267ea09ecf03efe3cc18ac91f40ba1c5aa2a4ddaa5f32781acd"
+  },
+  "b18-rogue#124": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:88f0447d580a991ad0652fedb7f17dc1f70658d1c359e5d953bee4ea67c3da27",
+   "previous": "sha256:5f0b3b916b3c9bc5bacc6c1a43ee829b83dbebcc945569a22ad973abfa44b400"
+  },
+  "b18-rogue#127": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:989946562c7fc87a44e0ed817e215cd1adc8c5097cec4d918f71c9a950f3934f",
+   "previous": "sha256:8e754459d9a4f90bb3b9714006c52f190568a000ca6656cd685c316f19e61f2f"
+  },
+  "b18-rogue#129": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open meeting window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:27f8acb5752137dd1bd6e72794096f2daff33e8540073ccc932249fcc8273025",
+   "previous": "sha256:9da90fed79d2288233f998894d9a6e8d9716bc710d6ebecf2afc9c6723a78a24"
+  },
+  "b18-rogue#137": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:dfd57ab3d490fdb512389b6c752cb0d609c68061b25492f49db9e0c9dd77a1fc",
+   "previous": "sha256:88d543ec907909acbf150896cb26610d799b61b60c185140a39151a70b9c4e63"
+  },
+  "b18-rogue#138": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:c1caab8da6f85b8d17818168a73cc958a8bd6453ad693c19293604c63cffd511",
+   "previous": "sha256:a50de3b65552a91f5aa6b3aeb7e58784fa04f66c74bda16544a242fd2cf8c799"
+  },
+  "b18-rogue#153": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturemillpond_turtles_1, mon.creaturemillpond_turtles_2, mon.creaturemillpond_turtles_3; mon.creaturemillpond_turtles_1 died, mon.creaturemillpond_turtles_2 died, mon.creaturemillpond_turtles_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:e43193ce1d1f362c92a3a3e0fa2dd26f6398a28788d0b8a570237c0f6e7332b8",
+   "previous": "sha256:db77e074feea7872142b3e5cbaefa8e2fcca46df91d5f2c97b50dd2d5d0140af"
+  },
+  "b18-rogue#157": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturemillpond_turtle_big; mon.creaturemillpond_turtle_big died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:f937a8f3c2d9557cf65f31a5529d83043a185b967781a7264b746d582811306e",
+   "previous": "sha256:f8c58f0c941135deff2c1a8e071bdd111b2fad67971fb71c26889f1141eb6fea"
+  },
+  "b18-rogue#181": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monturtle4; mon.monturtle4 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:678d97c374f9c0f1b613e3fd8b5af70ae40aa6817fb60f8d68f7506398af47d6",
+   "previous": "sha256:1c566e86862530783130ca79ca457bba8862ef023f6e4b7af93a08c08698c2a8"
+  },
+  "b18-rogue#185": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open trace window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:78571724192683fe030391a7cdf874b49af93ef6bc44e86f9940e346a6c39c5d",
+   "previous": "sha256:74d0f8f142bbffd3b8476e44745d5bc802ff78d14adad211faf277bdb93336ac"
+  },
+  "b18-rogue#201": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:93e3b2faf8d2270e7199cc43575b77f88356b23504add63eedb66b6124dcbc90",
+   "previous": "sha256:820aef5fd388a482047716caff0d8e1acb8cee5c03f8710f4402bb0c054f557c"
+  },
+  "b18-rogue#207": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtlesunning; mon.turtlesunning died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:cb2fc1873ab27b3642b32da523fac141719894a65837bf87ac78e509cbb5cc20",
+   "previous": "sha256:a32b942e782e63271c19005548beb68ccfa7f5d594fb55bc0b0c72b587c5cf9b"
+  },
+  "b18-rogue#228": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:1aaa6b1355a89cd470629a54c31660217efce0c5db79db526264233288c9f333",
+   "previous": "sha256:aebd0f62bf17c622d48b8c99ff77482de7655d9f841c616e9d2fdef218639529"
+  },
+  "b18-rogue#231": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monturtlewake; mon.monturtlewake died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:774d361d789a5713511bcd361ace3988d65305c8e5330a09d4e6465c9cd96d59",
+   "previous": "sha256:aeb12bd3693763f5f69cd49328f37efd48d6bb7844fd1b356fffc6f42a02bd1f"
+  },
+  "b18-rogue#241": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monturtleinlet; mon.monturtleinlet died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:18fbc7e695fd146c34df6d50b08732227e3ca943c8fde02c74f1844fd2651244",
+   "previous": "sha256:46d9193a10c72d0a27f311021c6bd79cfd1eb4d3fa1284b23108194f02f61257"
+  },
+  "b18-rogue#251": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.moncutturtle; mon.moncutturtle died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9a51c55d7bb4573553c8c9904b640365f9edb421ab2183f6c631c9cb9b4dc449",
+   "previous": "sha256:9f5c17b46a77fb9d851d4890bd7bd113a05629807c62bcbeebbb5caed9e1afb0"
+  },
+  "b18-rogue#255": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:121a0ef20e8178bfe46c12053c558fb344cf143036930fa010010ed9bf0e7f52",
+   "previous": "sha256:4b1649de3d18a7d7537005d75bb66b60051fddeb5a61b5728e0c9c657485e798"
+  },
+  "b18-rogue#268": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:26d1ecd7e451b727ea313b1faff181417967cd086495bd872b1e379998d72b9a",
+   "previous": "sha256:b1b455e0c14430ea4913c9d9a97836b28274eca8a4283d99778c49c5ea37ac67"
+  },
+  "b18-rogue#271": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b1fad4618cf26376c6ae977e5fb301c435d8229eea9b8ba71cc5c9952824b92d",
+   "previous": "sha256:22d41034e112c32d3e4ea2080ae43304003c0c3ea4dd0858c1afe5edd7b27ac0"
+  },
+  "b18-rogue#272": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:3df9a44496d0cddf64aeab4c6d071e04df80395981c21a9439dad404f1b60c87",
+   "previous": "sha256:629c0aa405bbb93b8e2d41256ee7608b5ce2dfc0957a7139212d2a3d49978e87"
+  },
+  "b18-rogue#274": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:9750b223829926a9a91366aab8248596bf633e86d63bb49757c82a8d83558df8"
+  },
+  "b18-rogue#281": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturemillpondturtle1; mon.creaturemillpondturtle1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:708352f327d9b47e210117adcba7c8901f465982775fa53bc9e8a42b33295fab",
+   "previous": "sha256:7e6473a26bee84934fbdc26e4cc72f46e50da2577c3e373a6e52d908f78a497f"
+  },
+  "b18-rogue#287": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:deeb1d8e4e55821e45a8739c7d17ea7404d5c0c7868e1519ba8437473999b996",
+   "previous": "sha256:eec0d246e18b822f6af3954e8b60cc63c93674bda66359c162d0377b23651600"
+  },
+  "b18-rogue#293": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creatureturtle2; mon.creatureturtle2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:746354d68f3283881526881a468c18e34befb3a5991f320693103069dc4f8d71"
+  },
+  "b18-rogue#303": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.moncreatureturtle3; mon.moncreatureturtle3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:c38ddc2796eb9070aecc1ee7fdce5739d4c15db3dee3d5eae68b4bb35a559ba9"
+  },
+  "b18-rogue#311": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5544dfb1e249dcbb4f4cf330f37245d07bdec4b5cba9406c7ff0946595d2efa4",
+   "previous": "sha256:b86d7c2dd8f962e0ec8fe1cff9da4538abfac6703147550299314f9f1af91bf2"
+  },
+  "b18-rogue#320": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:b2c1ee238770b35df975a6b8a787625562be23965e4d16d745dccd945fd2a748",
+   "previous": "sha256:a167146a3c19a6f52494002b3aaa774b54e3098e520e309ba83ddda87cb9e7a2"
+  },
+  "b18-rogue#327": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:8d46557fb626597b1627518be7b5890d2f7cf76b0b4fbbc905156d6e7014d343",
+   "previous": "sha256:9ac990d46ed9f03db95321b18f49b36d914560b32e1e7d3ee30998c29cf1282a"
+  },
+  "b18-rogue#381": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:650047951a7c75fc8447aaf02f482a4115d047dcab4be8b2fe40464c4923d371",
+   "previous": "sha256:cfd125cd7619396c75b61b76fb2f5a06f4f8a86bc469622c94a9922e4895f96d"
+  },
+  "b18-rogue#388": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:a0623b460a50e6b8e72657c8ac94294258fa330c7ef07abbfe1fd17aae725805",
+   "previous": "sha256:cd2db4c37f1ea431c33e8038974fa5b22bc912d63bfc5ceff3696dfbc0b59fc7"
+  },
+  "b18-rogue#391": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.turtle_cut; mon.turtle_cut died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:a18a7ea7f109be82e5929b61190a4ccdf651f048c626ea7c796f99effc0b19ca"
+  },
   "b19-mage#5": {
    "category": "semantic",
    "reason": ".278 B1 1C (U7, D5-A): loc.ashbridge.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 78.78 stays closed; nothing else changed",
    "fingerprint": "sha256:de9d188bfe24f03983c7285bf540580d8cfdf652a713ef9907ace8711c014865",
    "previous": "sha256:f40016e4b1abe32dcc6aca9d0b4ca98ccdaca3600d98d4f86991d8f6ceb8559a"
+  },
+  "b19-mage#23": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolfquarry_gaunt; mon.wolfquarry_gaunt died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:417106ad362c584e6f655b26af0381c65ae4e9c5fbd5d175b715d1011bd1ebe6",
+   "previous": "sha256:c06eb8ea4038f302066597431455e89045380b9e11cacc0a7ca26a7d0da9c67b"
   },
   "b19-mage#25": {
    "category": "protocol",
@@ -86,6 +900,12 @@
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:73a0fee46cca9d32b0a1f4415f9f1e2405573fcfb47e5fe9492261d0966195b3",
    "previous": "sha256:608011b20037bf4ef20dff6bb93b89ec92621e1061924f562c535e6cffa1c8e4"
+  },
+  "b19-mage#31": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.wolfquarrysecond; mon.wolfquarrysecond died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b154aeee70d7920a87644ca428a16146bf170fd2ef5529b6a6fc856f8374476b",
+   "previous": "sha256:41554274de71b24f58c0a547534227f5ca059aae2ff85e0395ace3f9e21fc7bb"
   },
   "b19-mage#35": {
    "category": "protocol",
@@ -117,10 +937,28 @@
    "fingerprint": "sha256:d7f3d3b78312bf0848080a97e9a8cc9f0a44d6f724e220f1902e6cd634db2145",
    "previous": "sha256:4900ceb646f03c0eab7a20544ae486955d0d162f31345367a12079fd5e26b15a"
   },
+  "b19-mage#57": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.otterhound_pool; mon.otterhound_pool died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:fa7ab1c4a55570cd236239a7aee67a174472ead2891c17de562ba7eb2f1d67c3",
+   "previous": "sha256:fdb8f083d1880348f4459779e7df6a9e69b389cea3a87cf2362e804fb9acc133"
+  },
+  "b19-mage#67": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cotterhoundgrey; mon.cotterhoundgrey died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:e977247cd83116884346e32603427b43955434d225ad152ccfae8e8e4567410d",
+   "previous": "sha256:03e3860fc336b06f4ccc9bae6eb21842be6832a6712aae1fb3c399bee73a3f5b"
+  },
   "b19-mage#68": {
    "category": "protocol",
    "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
    "fingerprint": "sha256:ee737aeeea0f516b051d8c4e17df281665c8afb257948910907708769fd5ccf7"
+  },
+  "b19-mage#73": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monottersleekdark; mon.monottersleekdark died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9a93c7d59cc02c9a14f7a4741fd02bf9c6b3bfc72312b42bbc57c57464415db7",
+   "previous": "sha256:d0fefd31c0f21e6b922cfedf66164911a5aa2680a3909668a7116caae81c5f0f"
   },
   "b19-mage#81": {
    "category": "protocol",
@@ -133,6 +971,12 @@
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:aba732c4c9584838202faaa066e44a8d5eb70cddba7574ff3c7399b6c4f345d5",
    "previous": "sha256:0b90d48d580a1a7e8b30fe8cdfeb8cbdc719b0f9eda2416959f14919b0a363f9"
+  },
+  "b19-mage#91": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturegrey_muzzled_otterhound; mon.creaturegrey_muzzled_otterhound died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:328cf52878c1a87d825232c5fcc5fc983d6de1e86baef206877494bfac645d98",
+   "previous": "sha256:4610d6ad47332ac1767de2fa4da60b97ca73d3f5aa0e6b2560d5db043da81bcd"
   },
   "b19-mage#97": {
    "category": "semantic",
@@ -158,6 +1002,11 @@
    "fingerprint": "sha256:fa410d8e54d73caf5046d9d3fa5ec53ceb670c274e989c9a58f62aa42e07c152",
    "previous": "sha256:861800a97f7fa6878cb5e4c1d4a6cd188154bebf9ef01235dab2cc2b71975053"
   },
+  "b19-mage#125": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creatureotterhound_scarred_brute; mon.creatureotterhound_scarred_brute died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:04852ef71e658dc5fdde42e0e96aeb90ee79ca2fba7f00d737b1f51af19e0d40"
+  },
   "b19-mage#127": {
    "category": "semantic",
    "reason": ".278 B1 1A (U1, ENT-57): the open strange window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
@@ -175,6 +1024,12 @@
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:287b9ee764499fe4b0942dbf06db84d38a858a04990c50c2e536ddb7b58302eb",
    "previous": "sha256:666b85a99a051accdaf6a33dca173bc288a77fa2678961b61fdb617170808812"
+  },
+  "b19-mage#187": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cotterhoundweir1, mon.cotterhoundweir2; mon.cotterhoundweir1 died, mon.cotterhoundweir2 survived), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:895517725cb1fd221fc8787a79bfe1b54350a026be9ff17ecb16272b8a2db303",
+   "previous": "sha256:7a774ae0dd08d243476d4ead1d6266741945d5c879d43a185fcb5db22a1c3af2"
   },
   "b19-rogue#5": {
    "category": "semantic",
@@ -194,6 +1049,11 @@
    "fingerprint": "sha256:203ae3d0f892b0ffcaa9192f4c5f25e1cc8e8350016d143f49847f96d086c57f",
    "previous": "sha256:53b65c66b808e281e5233445f9582ce19073c9877a4ddc1d66bab4f3fefceee3"
   },
+  "b19-rogue#29": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.grey_lynx; mon.grey_lynx died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:c3d40592c8c38816d4c7f33118a685f8c1ffa4e466b0a91bc339ab25acb80f98"
+  },
   "b19-rogue#31": {
    "category": "protocol",
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
@@ -210,6 +1070,840 @@
    "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
    "fingerprint": "sha256:645f57934480e0a1846772ba86172fd4dd91dba1b8d625e41ccb979bd0ddb90b",
    "previous": "sha256:a2ed7fe5f01f6b84bc6db9db98c29333257d00fe08562dd7961c6523ba141e37"
+  },
+  "b19-rogue#63": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.herontrio_1, mon.herontrio_2, mon.herontrio_3; mon.herontrio_1 survived, mon.herontrio_2 survived, mon.herontrio_3 survived), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:36bf9aaa60554f3bc1091210299893264702d9aa84b2200ec33eafa76a4dd83f"
+  },
+  "b19-warrior#5": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.alderwatch.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 27.42 stays closed; nothing else changed",
+   "fingerprint": "sha256:d210bc42c8fa2ddeecbfef793f6d2b5f8457eaf697940873e28c7bfc5725549c",
+   "previous": "sha256:c13aac1fd21e5b76a0a91eb98cd277e61bbb2940bf88acb4e7c3a9f3dd8a9a29"
+  },
+  "b19-warrior#13": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open meeting window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:ba1727fe8796b86910140956b42b379d3eab276713104922221b9fe9ec36c847",
+   "previous": "sha256:72110a7b7e1309972b745d2bb66af98174a6ec7935647987c6b51d3d7eeb99a8"
+  },
+  "b19-warrior#35": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.harrier; mon.harrier died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:e42576f25c79c3cc362348ccecf17b1e6d0a69439964ff907ba25761460d945e",
+   "previous": "sha256:84ec98cf095cf9f22bbb2f9f0bf0955256f91f55971365ccac897e6528d78b95"
+  },
+  "b19-warrior#37": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5313a59b8fd0265e0307689a7d2adc931dcd6ef7f9f3bdadac4f7ab06cdb140d",
+   "previous": "sha256:0bc57f57b8808f3a9c516b4b77e3817137e01a81f4fc40234f335faa86550210"
+  },
+  "b19-warrior#47": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:d3f6bdd82fd9595ba4a1bb79e88f7905068e9977de104a9bef26c9325a56cc6d",
+   "previous": "sha256:6bf0a2d63b3840463909e802089c284fa9ef166b1a894078f53e3665f7d6cc65"
+  },
+  "b19-warrior#69": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_hummock; mon.boar_hummock died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:aa10b20e8471b4f3c3368a26f109f94037153c665ae99b23d7b8e0ee051c8789",
+   "previous": "sha256:77f68644583bda8bace6dc782fd1f1c0b49a721a75897d20903be8a8f1b9daa0"
+  },
+  "b19-warrior#75": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e1a6dc417593cb11980924ab564a258bd5fe536dcf7c9d881e9ff92964aa4c1f",
+   "previous": "sha256:e2f26b3fbba11474f3420484d1b1fb9a9c7d3be0c7146319da5c8dbf7bccc8fc"
+  },
+  "b19-warrior#80": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:b7826877c0c78a00e090f32d47370825414376ccdfc7f684d6161b2d61473ae0",
+   "previous": "sha256:c26dbc39c854a660415aeea91ab56bcc0a8e9bff13a501e1ee72f5ce47d2f769"
+  },
+  "b19-warrior#81": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:d535782be223e21a18ca800e60a69be0cc9970eeda1857c52d0cb079a10334aa",
+   "previous": "sha256:76bcf70d21c6da51a3effb3beb5d2538f435829d55b59af59e05062ff6293df7"
+  },
+  "b19-warrior#84": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:1f89d26bfe0fdaf8ee49d71a10b1a98112e02aca26a9b84286eff651a8b0c3e8",
+   "previous": "sha256:56907a7a2f11c1bf78252d6d64b81198a072baea966f29f7b079b63d9415a6c9"
+  },
+  "b19-warrior#87": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:acd0d420f4e7492f77ad9990a1ce096ad959ac6d382f88db86897498f44e12f2",
+   "previous": "sha256:03663d9462f81b7ec0b8a4443e6d6ff31961984131e89ee681a9c12ee6f09c08"
+  },
+  "b19-warrior#91": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:3f2b08e387511f2beba02099ae4d4631e5ac953a8b0ce9bf4eeb2a5284de4634",
+   "previous": "sha256:2c54bd892052087157b4b7c25c2e8e4674cfe3aabadaceb6c2a60f531a067a12"
+  },
+  "b19-warrior#101": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_sow_windfall; mon.boar_sow_windfall died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:15de572d557150c84970fdee7ad0ab3e298a096b7aa25dbe6b20321786963d6f",
+   "previous": "sha256:3f0dbf9471dd4916889701ff3a2ed2710b09ad979a888614a8654148a90f131d"
+  },
+  "b19-warrior#115": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e041c9cc7daa70343f6e673be697c625a22a8cf3c03f5e6bdf65b30fa2c73f2b",
+   "previous": "sha256:5a1c644be400d8a7ddbd28c7dec9fc30e8b1dd845a93fcaf488f8ac3596089d9"
+  },
+  "b19-warrior#125": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturewest_corner_boar; mon.creaturewest_corner_boar died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b3c1a31f996fc0aa27c019f2cd1a4dabcbddd739f22f45c86926b4e928e2fae5",
+   "previous": "sha256:2c637f080f4f204c411c1e5e8f8936fbfd72977bc7063209296486660f28a291"
+  },
+  "b19-warrior#149": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boargray_sow; mon.boargray_sow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9f2218327e0cfb1947f8030d36e65b6ae3cc88a6ce446c8ae295ec4e2992bd81"
+  },
+  "b19-warrior#153": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5d1c36933e41d27576ae4865541fbaada57389980d42f46b95d2b64311eada08",
+   "previous": "sha256:845c216be876c1c4be42fa9ae547106800642266ceede01cb6e23d8f2047d6ac"
+  },
+  "b19-warrior#163": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:3194f280559cb4a472a59f71dabc5cbae9deb0cda312ac3f2df8aa3b085d2de5",
+   "previous": "sha256:5b57f55424b681f8e95a4846c95cde81e7cac76a1f10761732b849df02ec065c"
+  },
+  "b19-warrior#165": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:99a63e8606b03a0df99f7c57c25ec4cc866dcec7c8dae1488475c7a638be6c49",
+   "previous": "sha256:9b10d1e067e6115925a7b897deaf5c2aae38b30f40a4238e7282dff141ed9f88"
+  },
+  "b19-warrior#168": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:80b8d10ea6bc39b76d0d4200a5db8403821c79045e8eeec2b7833d2209dafcf5",
+   "previous": "sha256:b541ee50c8c7fb45b40c40a95381b3602bb1c41d30a913ca25299988b89258fa"
+  },
+  "b19-warrior#169": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.alderwatch.dorn_fells_tanner_yard is an open place of the town (its name is an open place's, no building's), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 49.99 stays closed; nothing else changed",
+   "fingerprint": "sha256:449e723ab306c48541bacf374720f24d6120e9d596cde0d6c848c10466094cd8",
+   "previous": "sha256:eab5385901f19acd6a4ed699da66592f83f84cce8bda2d050ede28d73604e979"
+  },
+  "b19-warrior#175": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open meeting window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:5342f391749461673a0c476e062f50fd3fcffe5b4550cd57822d5a18adebf774",
+   "previous": "sha256:c420272310bba4a377243a3f1495c561c288a54af5558216d9d807e26b75fab6"
+  },
+  "b19-warrior#191": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_sow_wallow; mon.boar_sow_wallow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:f5dd6c0d53bdb49d8deba247b131021f552774c5c6260b364dbf704516a1f22a",
+   "previous": "sha256:19b553c1a1497b2369b3f3357cd68d41408347fb07f62b6f57ba67b7041a4cc3"
+  },
+  "b19-warrior#208": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:5333cd793a1f69e8e6be670107cf699e2a6074278cc571212781b2dfbf94df09",
+   "previous": "sha256:08ba137e1a5d4621b86493b262012b43ade1d1828b13d51501407986c6cd4b36"
+  },
+  "b19-warrior#209": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:4684b4c9e6fc1959fe27fdfc300a23092410c5b6169346d3d9376bda9a5077c0",
+   "previous": "sha256:088433853ddcec8922e0bcf6631e6dc848fdcd0982ea119c0f63f5c10b331669"
+  },
+  "b19-warrior#213": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open meeting window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:4fa0f0d6f89f7667ae84b6cdfae1fddc3db17809dc6660480d49ac45482f7a74",
+   "previous": "sha256:b658a8a627a308ff5c791ac0dd82bb2b1655e3f47f6c615d7b4b57916007d8c2"
+  },
+  "b19-warrior#219": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cryearling_boar; mon.cryearling_boar died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:203216df66a2c18e4bc97d6cdcaf1af5f8dbbaa91e47afcf8ded628037e7e659"
+  },
+  "b19-warrior#227": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monyoung_sow; mon.monyoung_sow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9c0340cf495b7efa6733f4ff7a56e8ed1a22933eef23e72f7010a63dc80b24d5"
+  },
+  "b19-warrior#237": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_yearling_near; mon.boar_yearling_near died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:920fb2a7b15f98741cd1f93e0e183b0bb75b2a24a6bef499f7a0fe2112b9aa98"
+  },
+  "b19-warrior#243": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:1d425ab34e57f687d5e63fc5a9f06221ad90cdaf3ad2de2a0b4eab58993b07d7",
+   "previous": "sha256:8a12cf6cdac46a6a3878bfe8ce0c28eb7953c707f9ff84254449b7aeb4a0c45d"
+  },
+  "b19-warrior#244": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:9d17c3f9cadd84e5a65ef39a5abc19c672d3f9159aecfe534e050c8e8b4654aa",
+   "previous": "sha256:ef014460f569d908c492e8dadaa8762a4ff623869ca2c80bf9d16c438f5b951e"
+  },
+  "b19-warrior#249": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:364d826d70e5ec6b397000883fd39470a37b19adca1f58f41c217479da89aa10",
+   "previous": "sha256:c819d6666cff8112c1510b7e700547e78588aeded2bb1c6702e59770bca0ec1c"
+  },
+  "b19-warrior#252": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:52562957ae202e8f6e6a503014d8cd1e4a1dc3717a25242500e8c7a30c98897d",
+   "previous": "sha256:2f221383c0ea9202588413f8313da1b084abef8076be82a4fdab14456fde0852"
+  },
+  "b19-warrior#255": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:dad18d19b4c1f04a643f6b03a6912235d7123fd8bce4fdf38d42a0eeba731c60",
+   "previous": "sha256:116b1e134b53ca48f4661aaf9e929e515cd571b399df156245171e05cfd0c52d"
+  },
+  "b19-warrior#262": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:8052ef0b1c36469c962b1cd8b7c4f0c57f82938fae9a56a9f326a47fb7fabe85",
+   "previous": "sha256:3efade1246293d42b7a9d37b83d18a6f48129de69c262638e0505d1a1b04220e"
+  },
+  "b19-warrior#281": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.crthird_terrace_sow; mon.crthird_terrace_sow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:170ef82c8f62013e478a85a11729cbf55038f4e48be29879908806194f33983a"
+  },
+  "b19-warrior#289": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monthird_terrace_longheaded_boar; mon.monthird_terrace_longheaded_boar died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:147124fe756598e1be5e97c8dd3af661b6667b68fb0414b87d8350c5ad7ef70f",
+   "previous": "sha256:7147056a07c8c7266b9deec596e7917aff41b7e71e04acc61d0c03994124f6c4"
+  },
+  "b19-warrior#294": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:d544da4f054529dccc08c9fe49e0c9cf59b6fde01a3814814b749fccf1bb8d4f",
+   "previous": "sha256:3bb3b81a7c39becef628a56a01014448fae5277f96fb9620b0a444a367a589fa"
+  },
+  "b19-warrior#307": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monhuge_boar_third_terrace; mon.monhuge_boar_third_terrace died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b30c5cd88e75e0912db93a72e8ffad6c370bfb111b1138125aae3c6b151af505",
+   "previous": "sha256:57365d9d78c1e474ea29706f545dc42152df371d41a59fbb3ce44700249b44e7"
+  },
+  "b19-warrior#309": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:7b09f39009248274c59e945157c9368935788bbf1696622fe0f66efe31570fc5",
+   "previous": "sha256:897810e43881001198fc47e342db0eee891cd7e26d59f527c8d2fff83f495e11"
+  },
+  "b19-warrior#314": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:61076b4f450b884ac22727ff1a1b4846e8e8544852c57584025a9c3f820b89da",
+   "previous": "sha256:f1a37f0c3b373c4d89d6210aa84b4222a26809d5864725dee11d39ccee7b597e"
+  },
+  "b19-warrior#316": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:d730dcfcca6145bb528263c010f6e91d40e46d2a11e61559e9cb89678f9dbe90",
+   "previous": "sha256:eb530639d2ae0e75eb9b10a22bf94313b83cb02f162ca0baa123b47bb2d6cc3a"
+  },
+  "b19-warrior#327": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:2e5ca5a793b2e7429f81285171498559f50f2d0130c66891e02d107673faa6a5",
+   "previous": "sha256:a694f5a2dde222f0c0a9ae1f145e25def7096d8daf332c2263727f77a8d522f9"
+  },
+  "b19-warrior#329": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:70405022e5a8d0a1fd3dde7cbea53e91b5b89616b3bc93a24e26dc6ab0c0d33d",
+   "previous": "sha256:213391fc6642c4e0b20aa8078271b4f9483259238b28104cc1a69706458be2fd"
+  },
+  "b19-warrior#355": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:41918ec8fe101a597147df9a0a136727df1d2d7c048697f925c62d91715d8f9b",
+   "previous": "sha256:b05bbed0ffa8d006e6ca85e6c1022b6c7c04f625b477bcb99ef6ca97d3a734d5"
+  },
+  "b19-warrior#365": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_old_notched; mon.boar_old_notched died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:03656146b63370ffcbd1585469e3e2852065d075aa6960c4f164bb3fdb1cbbc8",
+   "previous": "sha256:7afd12ef9032fa353f5e8e53788d45e2cee96e30b14bf9518e761e797eba4d1c"
+  },
+  "b19-warrior#383": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.crbig_boar_wallow; mon.crbig_boar_wallow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:6c070a7c9032ad2dd1f6412dc1fd430fb41d039dd40f8cbd3e8cdbbf5e0fc0d3",
+   "previous": "sha256:43b82ac10b1c48f046ab7a79928ff749531c29bc2c5fd3e873619002a0d89b3f"
+  },
+  "b19-warrior#390": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:a007f5b28c8873c8b7c8760134bbfa9752fe8b1758e8f5d78f4540837de1777c",
+   "previous": "sha256:bf6d4fd15de728809c34addb9cafe3f832278f08ffb505e837f601fe769b82e3"
+  },
+  "b19-warrior#397": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.crpigs_behind_2, mon.crpigs_behind_1; mon.crpigs_behind_2 died, mon.crpigs_behind_1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:e94b27ffddd6f2b2494e7b81e70a94f97a997f19e5f5195e6a293c71db42002c"
+  },
+  "b19-warrior#399": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:8915fe0cfa96fa36de36cb174d33303133c160f0fbee416f879957f0265890ff",
+   "previous": "sha256:3d93db9f21ff53978b5d0d11951d2a197a02b34507e44e32b5c7ec968ea6e979"
+  },
+  "b17-rogue#13": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:d203d96a5e1e961a537f4bc541f7adba568731847008980cd4510d4120c8e145",
+   "previous": "sha256:3cd24d33b6933d17dda2231908593b85b6a2e0372985beae18ab54e897eb6a97"
+  },
+  "b17-rogue#14": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:9669119550961eaf6f0b0dd0e635b062743e192aa0a5a5d79e7889a158460126",
+   "previous": "sha256:61f050136a3ebb4611fd5bc85ceb789ca8ba0421f33b272aa9b5e9ce9076b0c4"
+  },
+  "b17-rogue#15": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.crebanded_water_snake; mon.crebanded_water_snake died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:1c93a6cb7b23386603d3b2a125aaa984f894ed7060ec3d0ae8a5902585811e6d",
+   "previous": "sha256:b1c78b66bb1cdae3a41e9165781b97fddc334b0684f8123ee98d0d25a0cae351"
+  },
+  "b17-rogue#21": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:6cdad0a27da0e8c2ff999499ef6e350bededcf6d3b172a3b44fd605da8e520d8",
+   "previous": "sha256:4dccdce37eef069dad297f04e280a64edb5d0578efe11d999e1b30acc11ee2a3"
+  },
+  "b17-rogue#33": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:29b29a69fe2618fdeb64419cfe145c016ada0caf3a37c654ee6fdba5dd5d4722",
+   "previous": "sha256:502f143012963588a40f47f7f88d4a857d09ccae655f30db7c2aeb59d1df84da"
+  },
+  "b17-rogue#39": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cbogstrider1; mon.cbogstrider1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:73eb7209ce2b58ad01486e2562cc3983b04c1f49f6ad8a9cdae015c9a8cc08eb",
+   "previous": "sha256:78274415d7f858290c2daa097f94c7692c3fe97145a0f5b8d8c5f1fd4037a76c"
+  },
+  "b17-rogue#45": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cbogstrider2; mon.cbogstrider2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:12d2af184d3a251501b2346a24ccac45a2fec4a45215e7fa21dc2d8c704f5111",
+   "previous": "sha256:cb54b7e1301743a2d02602bf2a0871e5ef05a7435ec573e7e5bcd4113ae1b248"
+  },
+  "b17-rogue#57": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.csmallstrider; mon.csmallstrider died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:0964dac20a18956ae515982a666191ba4a265133c5c16be930456e91fd86438e",
+   "previous": "sha256:0ade85912af75e2e4e795107eeff50946db71081df1ee4dece029e2945c66379"
+  },
+  "b17-rogue#65": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.cbigstrider; mon.cbigstrider died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d89446d11831dbb5351d6f4bad24a420ca34c65d6c17fa360f1adbadded9969e",
+   "previous": "sha256:5e940745fc9859ba8a580c938a16363c041fbbaf7b88d333f4583b3244c62df6"
+  },
+  "b17-rogue#76": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:ea0574051364f8249a3787303e7213d31684e3491352538b8d641d19b8e149b3",
+   "previous": "sha256:f634c4d0d3c40d96ce2830b5d4cbc78333c749a3685056920f3caf88d3ecb33a"
+  },
+  "b17-rogue#81": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b5b7c5f2c5f4ff274dbd462a4ecef310ed52271fd447146bef59595747a4600f",
+   "previous": "sha256:7d77bb40d93b9a39fc4ffc0eeffa32001aa77970d2a0be08c253089b423b728c"
+  },
+  "b17-rogue#85": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monfifth_strider; mon.monfifth_strider died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:8fed8a0544429092bd869f75dc7a1659a0febcaa780b63747264da6f826369c9",
+   "previous": "sha256:18454f8beabc3e14ea728d7b3a722f002a90a0c7c90588fc9241e15cc1b1be53"
+  },
+  "b17-rogue#91": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:67c4daab18a07facf037aa4097eb1be820ea217abb79a9d8e375eafc075e16b4",
+   "previous": "sha256:cb6c637c31722f7fea71bdb6a8048930af7faef3b494605067389d52bb4ffd08"
+  },
+  "b17-rogue#100": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:124431be2b75beafaf89acd159f8939379e77f74479f0748a29a9eb7754ccbd8",
+   "previous": "sha256:c86faed1dbb17b56ab88f07bb8ae4a3d66c10612114d651a40f907151dfcd3ef"
+  },
+  "b17-rogue#101": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:91d0ea30c925b71fd921d494b4ace02bb8cc0dc55ca264e4c666d858a5837999",
+   "previous": "sha256:229ec4c204467e5aa95300e3bcf64377b660b9a5663811559f80368f50808eee"
+  },
+  "b17-rogue#105": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:6e54f1fba814d5ab99bd4248770b9962d3dad63175ae963518b1858b5c47c367",
+   "previous": "sha256:88fe38c74cf3ffa07564f40fd5363fe6444af8b676baaff049137f420f3e9eaf"
+  },
+  "b17-rogue#113": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.snakebanded_water; mon.snakebanded_water died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d2d10e244707881c36b35b3ea708cf850663ec777ca02f9a00b1d6b6d1f09a09",
+   "previous": "sha256:4fac32fb7a5973a65845224a1c88ee48e6e2be359cba863e21d5f8cc12b2b2f0"
+  },
+  "b17-rogue#115": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:715f5b6176a0501e0d83972430556e31d8982c14ee16ec90e6fcecc1401d184e",
+   "previous": "sha256:e292b7aed6c114227d61d2734a927938474e01ba929ff312a0121fcaf3aad32b"
+  },
+  "b17-rogue#121": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e23ca668de34a161c32e3504534878f5e548dbea3b78bab1b65e8fd16135cf6b",
+   "previous": "sha256:8b3c5afba68ea4ec70370cb187a9cb4c0d75565bb642a8c2a0997d64b9c3d605"
+  },
+  "b17-rogue#125": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creepstrider_hidden; mon.creepstrider_hidden died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:36ff9c007d3a6bdc1c3aefa49ccbe44e28b2a34e3811fddada1bc08a5e8ccda1",
+   "previous": "sha256:ec155905f64d8ddabd5867bce44c80c36a7239bb167134883af6103a3e1f6e58"
+  },
+  "b17-rogue#135": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.striderdensmall, mon.striderdenbig; mon.striderdensmall died, mon.striderdenbig died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9f1552efe5ad85478213a7ffcf0c0d7b869c978c3c024b30ddaf2d9f661414df",
+   "previous": "sha256:195c7fdd8e60d6f885f77c04a3d41700cf33eb248a4cd2954681ab5fc1fcf56b"
+  },
+  "b17-rogue#147": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monstridertornpair_1, mon.monstridertornpair_2; mon.monstridertornpair_1 died, mon.monstridertornpair_2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:5c550c69ad3e3f1ce068f941f8e9a1dc2b3970b0e4a82280b13931e9543062e4",
+   "previous": "sha256:f77490fd9e06857542b2342c84b4bd236e3c8c0fbfe095ebaab3479b8732e6e6"
+  },
+  "b17-rogue#151": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monstridertornbig; mon.monstridertornbig died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:eb3c9c640b040a0bfaf038f80cdacb10fb9b02d82729edf65c00132ab005dccf",
+   "previous": "sha256:2ba6d3adc2e84bff47b8624618f7fd53c48b9c2d85350495f3bb7577ca96e309"
+  },
+  "b17-rogue#155": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:75fc44236c151750fb8637c058832441e328ed62e24b9cf5b11646690136fa77",
+   "previous": "sha256:e722a349e92426abca58ee41a8b97dd0724eb2f14a278ecdc95b893fe071e9cc"
+  },
+  "b17-rogue#161": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:833609e9be67caaa58e8dff751441405247084c3f421775fa555c0a189b3831c",
+   "previous": "sha256:8015083ba0b47b2d63a6ea7ad84ee5e144a488e784fa9196c1cf63689c623585"
+  },
+  "b17-rogue#171": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:e8d05c50575e7b28bbfaf2bc11906f8fec040cdb8e159855a47c5d92d1aa5e20",
+   "previous": "sha256:01dba516dcbb1721a3f45de2cb7af7c2b0461feaac79541794225146a747d29b"
+  },
+  "b17-rogue#175": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:1c37d111aba59814d1206c52a91ba7646c3c9709f68103920f7e94de3a0a5796",
+   "previous": "sha256:5bc8ebc6be258ab914ec79b9ba85eb42f021b8faf70d5d97360ae701da1ed847"
+  },
+  "b17-rogue#183": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.glimmerdeep_grotto_c1_l1_e1_1, mon.glimmerdeep_grotto_c1_l1_e1_2, mon.glimmerdeep_grotto_c1_l1_e1_3; mon.glimmerdeep_grotto_c1_l1_e1_1 died, mon.glimmerdeep_grotto_c1_l1_e1_2 died, mon.glimmerdeep_grotto_c1_l1_e1_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:356fb62d64f870e2a2e6965ced763d329e303d8fd4d70f80cf11008dc1a74eb9",
+   "previous": "sha256:2d3673994b033408f8d730287f3c980d4e153f7013a6f13b52105605d6819460"
+  },
+  "b17-rogue#185": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.glimmerdeep_grotto_c1_l1_e1_1, mon.glimmerdeep_grotto_c1_l1_e1_2, mon.glimmerdeep_grotto_c1_l1_e1_3; mon.glimmerdeep_grotto_c1_l1_e1_1 died, mon.glimmerdeep_grotto_c1_l1_e1_2 died, mon.glimmerdeep_grotto_c1_l1_e1_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:31e2c09c60ce892e8c36c3fe7f93393399dd3aab28634be6f423533ff5d5313d",
+   "previous": "sha256:a16ab8e5bc8cd687dc58cee242be406ffb64117dca0b709c5dad4cecc17b3a41"
+  },
+  "b17-rogue#187": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.glimmerdeep_grotto_c1_l1_e1_1, mon.glimmerdeep_grotto_c1_l1_e1_2, mon.glimmerdeep_grotto_c1_l1_e1_3; mon.glimmerdeep_grotto_c1_l1_e1_1 died, mon.glimmerdeep_grotto_c1_l1_e1_2 died, mon.glimmerdeep_grotto_c1_l1_e1_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9b2283dc915ef58f1bc04a5639c553fcc3119ed96677670a8bf891c1cf70d940",
+   "previous": "sha256:e99846a644460b9f1a18f973f181d70fec3a32ef68ba5d2478642a45bb2c7c76"
+  },
+  "b17-rogue#197": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.glimmerdeep_grotto_c1_l1_e2_1, mon.glimmerdeep_grotto_c1_l1_e2_2; mon.glimmerdeep_grotto_c1_l1_e2_1 died, mon.glimmerdeep_grotto_c1_l1_e2_2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:70b10ed0e05b4382247087452abf9dcb1b865d5fa3ac9c791f1e63dcd3fe0931"
+  },
+  "b17-rogue#200": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:f7e595e10320434c0e397d6217c974a6bd42598aa192435609163c9a3f56686d",
+   "previous": "sha256:7f26a34277c7d0e1798a8819f126eb4254379c74cf34fe8e06e90f00e9ae4418"
+  },
+  "b17-rogue#213": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.glimmerdeep_grotto_c1_l1_e3; mon.glimmerdeep_grotto_c1_l1_e3 died; boss mon.glimmerdeep_grotto_c1_l1_e3), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:5cc4e75024c6707e73412919103f964bc521be861e4dea2f7bf11e73f80ca88c",
+   "previous": "sha256:4851564de035dc0d3ce30e4676041e91c78b42ca303dd0ae8d33a2134a83d38b"
+  },
+  "b17-rogue#217": {
+   "category": "semantic",
+   "reason": ".278 B1 1B (U2, GPT-B-02): the leg out of the Dungeon toward a place outside (leg 2) is a journey leg of its own and gets its travel window, decided when the GO is authorized (until .277 the whole way was not eligible, reason dungeon_leg): closed here (roll 46.93 ≥ 10 %), so nothing happens on it; every other event and line unchanged",
+   "fingerprint": "sha256:ea3902ce78b18b97fb2ce5313ef2e617796daf927e45c48a07530c37c468a7d8",
+   "previous": "sha256:a8ae0e34aaa8377a00bc59c5f8c9bbe4a540923fd0490551531311f1fa98395d"
+  },
+  "b17-rogue#220": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:5e57df7c3dfa4e0ef205f690ba925708703adcc65a3241e3b7ab621fcbc8f8cd",
+   "previous": "sha256:596ad4e93b24ce290319cc9c811577da5cf9290829de8c4da99346866f633cd4"
+  },
+  "b17-rogue#227": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:090f3b686aa4b44727013f07b3d2eeb67542fc411949284e6df7fcf84a93c906",
+   "previous": "sha256:cde2e7b9b75254991d501bdbe60ed2e0bfbbc05e8b6236945479424e89032079"
+  },
+  "b17-rogue#229": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:048c2b6acb62974f436c58ed6de39b491532591c6aa2e8602bbd5376798331e7",
+   "previous": "sha256:8cb65ff45b763f2ee5e006d7dce99dbcd7d9b893f39bb0a0be94f2e4076b17ef"
+  },
+  "b17-rogue#243": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.strider_shifting_reeds; mon.strider_shifting_reeds died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:b24b0aa2c0358901f218b3495a9d46c201d8cf8f3a978effbf78763e48139076",
+   "previous": "sha256:2d9ccbe068949397e606a5496f5ca1dacfdb69e6f468095c64948a1561a94a39"
+  },
+  "b17-rogue#247": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:69391ab7f161b3d34ba28fc6971377eb88de6b6c855dae0c95d870a825af91d4",
+   "previous": "sha256:88f2b894a6950b7e46426ef5d7a96c191f913f548991df9a9e6a235a243bc3c8"
+  },
+  "b17-rogue#257": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.strider_tall; mon.strider_tall died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:cd16f8d13e326853f708c3c204ecd90012e68baca4464b88a881e2a5acc64eb8",
+   "previous": "sha256:98e02ab563ebe1df66d0c8a3080f4568fcabab243c4026d2fa217f8ccf1da249"
+  },
+  "b17-rogue#263": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monstrider_mound; mon.monstrider_mound died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d291c0685da383d06ea4db8937cbc3e1ffb554dbe62d28aca6168cce721d674a",
+   "previous": "sha256:87c562756c2b3418f4b20cb9fe1fae7c8e37a9bfaa86ec2bfc7ff981ee1772a1"
+  },
+  "b17-rogue#269": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monweir_strider; mon.monweir_strider died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:ffb010101b3ba73ae6b353b4a36742cf505a3690654688393513b024e97e54a3"
+  },
+  "b17-rogue#271": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:148cbe0ade07d8c68857647d49ff0abe619d29221915a631fad8c87625495d01",
+   "previous": "sha256:7cfe4bfebf9a103cfd3febd1137a256f0cca57dd9236260af111ec518c23197f"
+  },
+  "b17-rogue#275": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:4b854f1dc87ca1a3c8b5e79b37f493f2a8d37970e15aa62dc416d87ef4375145",
+   "previous": "sha256:61ee384f6863630f427f6f4630962f2e9f46e022cce05ad8254849e970892018"
+  },
+  "b17-rogue#278": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:7af37f7629bdaa070604abdc1fc21c85f13e4c8b129c356c5a5920b03d0bb45d",
+   "previous": "sha256:1566103a739f01df7a59e166a88ca975ea0463952cc93514193451ff23df366f"
+  },
+  "b18-warrior#11": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:fa869c107c11a87cd705cc0e95d1229c35d668bc488baaad61ab8623a21ff5cc",
+   "previous": "sha256:0a8f0f7c9c8c8bacebf56297f67227b3e0c501576d044fafb549c54e3c711f4f"
+  },
+  "b18-warrior#25": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creatureserpent; mon.creatureserpent died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:ceb9151ceb0a13c68cda68542ef39d6c4e353fc3f701e21fb55b51c9b8b37dfc",
+   "previous": "sha256:6d722d524b13e19e485e5efeaca4d1a7d460781a744b0f3e847946963bef1501"
+  },
+  "b18-warrior#30": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:414639ee70b3dd58d2f71ae3d04541326dbb0298241a495f153ee3b485a11f5f",
+   "previous": "sha256:9d713351c63abeb17c5993f3d45de8e407b65f420fa79a41cbe8975b489e0777"
+  },
+  "b18-warrior#31": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:30dded217cca5182de70bb77e025d3cc03ee6bf4b24896f9e0c9906ad56b3e58",
+   "previous": "sha256:176dcb62ad4cc7460c2410c58584b33aef38799c7cb44267575f9af19c0b66f1"
+  },
+  "b18-warrior#63": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:0d89df4f480fa469b77d5ad6e62660ec528036d7f91c4363333ffbddbdf69c0b",
+   "previous": "sha256:535f7a460a85fe1529e24820530ef21d459a2cc06030432b37d6e21b4f4ee545"
+  },
+  "b18-warrior#69": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.mongrey_predator_1; mon.mongrey_predator_1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:bd6e6e39aae0f75d82678ad688fd277f10488fd1b76427ae5efe4ba002c04de7",
+   "previous": "sha256:23bac5adaab727b7d206b00589fc48af90d2a642c6529e6761f5d7b9ed0baab4"
+  },
+  "b18-warrior#79": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturequarry_boar_1; mon.creaturequarry_boar_1 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:9e81c3d3ac3f65e81c833427a531428bb948827c535036bd92657311f35557e4",
+   "previous": "sha256:e0a952e9165e68d34ee93b5e3e7b244cf19e3224dff59c4f774f75a30f5c2309"
+  },
+  "b18-warrior#101": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monquarry_boar_2; mon.monquarry_boar_2 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:eb8344d163fadc3b3b354be3b70dfc15b891e758d6cacad6424a3e3a60ad7c4c",
+   "previous": "sha256:3803867f450e3b54836d06ec0ed03a219f0b87301e38756cf19f2114b18d57ca"
+  },
+  "b18-warrior#106": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:49d9d757b67819227deccf135af957db98dec93ab4a006444b8c357f3170556e",
+   "previous": "sha256:9f4b20a4cbfc8789cb9c0028c4b6d2c9e2d1ed8635905ebc021e23c3b6cc875d"
+  },
+  "b18-warrior#111": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:3912fd37fe56a3aaba3d34ad6ce98fd962f0e242d34b38484688486c1db6edd8",
+   "previous": "sha256:3632bd51050fd74d9a430bf0c45ba593217674b81d3da0446c7d09aec99c1c32"
+  },
+  "b18-warrior#131": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monquarry_boar_d; mon.monquarry_boar_d died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:5d12dfe640d90baadad3b8842ce385d69f4bf0700b6a5c7d5448f2fc025e4271",
+   "previous": "sha256:9a6fc896b5fa83ccc7ffc92075e73c46abf54c3f24d8538069cf11997ab4e80d"
+  },
+  "b18-warrior#153": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.monquarry_boar_c; mon.monquarry_boar_c died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:46001c58408139ba051df133512b1aca99f0943c5490cd8d558a4e7a22cc86ef",
+   "previous": "sha256:fc5e1b044e9dd23e7be03eedb32fca06131e3502ddb209448343d7535a1cc1d6"
+  },
+  "b18-warrior#157": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:2c28ad90700dd12813ed5303ef60812d866c77ecb621ce624da8bd500fc662ba",
+   "previous": "sha256:f97cf124e916c9106e3475627c4a21f5bf8e04b9eaaa3b1cf7ba76b9023d6f57"
+  },
+  "b18-warrior#158": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:a4c2cdfd6d4ea1315b67baac29e2280892feb4def9b441dcdaf9908977296e47",
+   "previous": "sha256:14b68681a7144ba420811dbd4794c42f444f28de115ae2314ccefb4152147c5c"
+  },
+  "b18-warrior#164": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:d95e32c0ce4886931a667197c781b965997a4a1c8ab68d8fb7660980d8112376",
+   "previous": "sha256:99760dd90ce2daa0d3eefd829cac351412713fa3dbdb064bdf98a31556e5f1c8"
+  },
+  "b18-warrior#179": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:297e4e1c0e983b368f5e4f8bcaeda0a88b6204ef9f84950c5fd4a4ba2851841d",
+   "previous": "sha256:dece596c9f17bcfd6dcb380362cf54f28581d62fb70a76bb2a8fc60f39fe7e37"
+  },
+  "b18-warrior#180": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:83fd00064b9769c20d8096f0af569ab5094db5e6e0c51990616d1d1b741c4377",
+   "previous": "sha256:952195b9f689891f2d24b93a715a3971ebeb20851ba4854f4366881f5b991995"
+  },
+  "b18-warrior#183": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:544d4ce29899fa5d01d20e7675ea05052a09ecd1453d0581bd75623d917ae5ad",
+   "previous": "sha256:10717f8e7abf2348937ce2f04589b0bc71083b245adc0273b010bf4011422709"
+  },
+  "b18-warrior#189": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:2eb0e1d82fe85b72ae11a5ad18433b80d290296b9a5eead22162fc63df0927b5",
+   "previous": "sha256:5cb0f253801383af8ad52c19b9cbb7f9d6a3ddae7980679cdfe6b7f7ea00f989"
+  },
+  "b18-warrior#190": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:7f39633d2f68309f3c44fd00c0e376cc08c6de32f25cfaf531f38927d091fbc7"
+  },
+  "b18-warrior#195": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:af7e9dc16d7ff8123c7647d41b10a8c185e69afbf0a2148c8eb5bad713525dcb",
+   "previous": "sha256:211d961706b065ff76fc42c08a983f8543ef11ce7de8fa18f1146065b4b5dd0c"
+  },
+  "b18-warrior#202": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:e0811714ef3bca55cba76c90904b6624a33cf932fd15f7448e9c7cd8dad294fc",
+   "previous": "sha256:a447c5b6548e44310ffd6e3c43c32e0d5327bbd8b390897421fe14a2d5583665"
+  },
+  "b18-warrior#215": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.creaturebig_sow; mon.creaturebig_sow died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:ad67bb448a5b7e30f686b7c8d1ac1d63cba841ea3a271ab7dbdca924fcdd69c3",
+   "previous": "sha256:08490d97360b972d04a48b89ba371aacea94444c1e5b6f96ea0a16d5fef4f5e7"
+  },
+  "b18-warrior#221": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:797f1eb89ad688f9a824b4c4b51dee2b08a4d3120633cbd59b3185043cfd1ecf",
+   "previous": "sha256:c26d4a696c2520f6609bf379f57c666b2963110e0a498ed7397a200262407146"
+  },
+  "b18-warrior#225": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c1c99407963bab0e78917437aa413e7027a9a0a1c5fb907c4390e80cc6ccbe6d",
+   "previous": "sha256:0438bf98e3da5b4ea1716110fb4e16c3bea51c2c0f99e0487405964f54b14902"
+  },
+  "b18-warrior#226": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:03df8941f86e7ba311c0e2bd5239f79da063f68c61ce9a80165f0a15c1b56191",
+   "previous": "sha256:8d879a0c81e2d9f1f6e439c902d1efaf5d836fca7bea18352aba0d1f7200af67"
+  },
+  "b18-warrior#228": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:f55279d2697f0b3382456db521dd6ca12cd16279b1ec90d9c28b88e5f72270d0",
+   "previous": "sha256:af70ced67579e1ad8d4ca3624e82b5d640d26ba5ed6be2a7b4d5f026092ad8dd"
+  },
+  "b18-warrior#234": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:c71c1e8ee9f3c8133562e36102f5298f802cd903e25858e405eb7c2f3f0b479c",
+   "previous": "sha256:33f5531ad95a570761fb98491cdf5f198fd38d2c3efe8a9974be66bbca839136"
+  },
+  "b18-warrior#239": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:71be99b8e1845710d3671999537d13d19dae91530c2844494bac44abbd2cc5e2",
+   "previous": "sha256:66ae68999c074c88819dc8839670d315f94a0aba9626c29f52be3d9ccaba9edc"
+  },
+  "b18-warrior#249": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.serpentbanded; mon.serpentbanded died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:973d83210025ceabd46b45a65e4bb54db716493fd22f0e7b3175b4755bfccf60",
+   "previous": "sha256:bc41b2c9bf90cee317a68f3587e8a7013c8017a74aff5af843512817d1929472"
+  },
+  "b18-warrior#251": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:bee913963bbf1e9a16b9193422ca720b7579b6c975fc025d2b424c1dde24e960",
+   "previous": "sha256:c82e6f61f2c2d238828f1af4d8b53fda00feed26593ecd5182287e20634a524c"
+  },
+  "b18-warrior#261": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:0bc84de4046dbd3e112fb5acbeafa746c54d3e6fe6e750277b257dc9b33ea30c",
+   "previous": "sha256:79f19ddd67cd3b2c7752a6180693d53e6c9b890f2c27aa6ab9e29a63d206a2f1"
+  },
+  "b18-warrior#277": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_ferns; mon.boar_ferns died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:5276869c6a333b54cb986c95fb002b65dec57a587b5c8c28e6b9cff6e25da0de"
+  },
+  "b18-warrior#279": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:23ae42b23bc36f398385fd3ef91f54e2a8d8ed515c575dba58230053ace90710",
+   "previous": "sha256:3f6efaade6a0d8aa5a360ae72ed3f284b9a451686ef20985491adb537c1e6333"
+  },
+  "b18-warrior#281": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c1a4867c770e2f247f669ca0c639c30c76c587b9405905402a941f90f87b52c5",
+   "previous": "sha256:25437f586a4b456f084e1f69cdb4e1e9b0b2779401d4de772631acf61efca52d"
+  },
+  "b18-warrior#294": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:ff7987bf472dd7c1a2ca2fa318d2f6260a030cb36c3fb2bdf8d6690aa9ac6d04",
+   "previous": "sha256:44672b809d6075a83697d657e606638cf361c968fad150b0d56cb10a0042ad25"
+  },
+  "b18-warrior#309": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.crstreambed_boars_2, mon.monboar_second, mon.crstreambed_boars_3; mon.crstreambed_boars_2 died, mon.monboar_second died, mon.crstreambed_boars_3 died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:d0f2433a859f93dd50b1106f31422143d6e0e21ec64e92cd826875518fdae951",
+   "previous": "sha256:940fa29504729685e1897b77de0e887bed1bb49afb43183a68c791da208daadd"
+  },
+  "b18-warrior#313": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5b7e2dcf4153454ad54db00d41dfb884f7fdc12392496fbd4b4341541c04af2c",
+   "previous": "sha256:95523447361698d1fefb6d2c5fedb8d0b2e2afd2c54e27ff53f99731eadbea1c"
+  },
+  "b18-warrior#324": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:bb380210ac47f9b85ef48add66927b3c08f4d73b31ccb94eb611418f7ea42965",
+   "previous": "sha256:6796fdf3bbee101b6e5ea6012c9fa67bebc5884264c62edfc901250846f0916b"
+  },
+  "b18-warrior#331": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c52b9cb5853c564f6af84261396cfcd8858d49de026c237d254f0278fa1919e1",
+   "previous": "sha256:9630183e743b387969bb470f50fb0731bd6cf449d91b87c8ab75b48cbd763e27"
+  },
+  "b18-warrior#334": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:153326b7eb801e14d27e2f23d946b5facc0b9a3f2195bd1b8fdc24aedad7b274",
+   "previous": "sha256:ac374b0f599b2c10a1bda9978fbaa138fb14ce1e5fb936983cd7ae1095636cb9"
+  },
+  "b18-warrior#355": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_big_sow, mon.crbig_boar; mon.boar_big_sow died, mon.crbig_boar fled), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:982fcc97a8fe2ce9d1bc529ca4d63264c401e5a02f4c44eceaf1420a7a2de54f",
+   "previous": "sha256:50eea77d0ce4c84b971a4a4a0ed3ad4b1798f64fda34d22d667dab32760c6782"
+  },
+  "b18-warrior#373": {
+   "category": "protocol",
+   "reason": ".278 C-0 (Fachplan C §4.2, C10-B, GPT-C-02): the fight memory carries the engine's own record of the fight (allies none; foes mon.boar_bull_oak_fold; mon.boar_bull_oak_fold died), from which the shared history of each person is derived; text, importance, who and every other event of the record unchanged (checked with the field removed)",
+   "fingerprint": "sha256:0f0a4a66029f1c6e6c488172216d4c3ad1e6480fb93ac47c9243f17640a981e6"
+  },
+  "b18-warrior#389": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:51e4037a5a6710fccd4bb4062bbb9247332a0d78d1ef26471bfd4c4e660a0af4",
+   "previous": "sha256:98ed17b74f0da089935bf3af4f53bcc169e5c465664dad447dd0b98aa60f535a"
+  },
+  "b18-warrior#391": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:693308c9d9d8fb2c0ed8fab369792a838fe96fa0dca4e9d06651714240c755c5",
+   "previous": "sha256:e66722d858571c56757c0ab797dc7e6cdcfb261a566336940038195cf64c9260"
   }
  }
 }

@@ -414,7 +414,17 @@ export function reduceParty(s,t,d) {
     const store = t==='party.member' ? p.members : t==='party.agreement' ? p.agreements : p.claims;
     const key = t==='party.member' ? d.who : d.id;
     if (!key || (store[key]?.revision || 0)!==d.previous) throw Error('Party decision no longer matches its source revision.');
-    store[key] = {...structuredClone(d),revision:d.previous+1};
+    if (t !== 'party.member') { store[key] = {...structuredClone(d),revision:d.previous+1}; return; }
+    // .278 C-0 (Fachplan C §4.2): the spans of his party a person was in, derived here from the member's own events (no
+    // event of its own): one opens when the person comes into the party, it closes when they leave it
+    const before = store[key];
+    const spans = (before?.spans || []).map((x) => ({ ...x }));
+    const was = !!before && before.mode !== 'left', is = !!d.mode && d.mode !== 'left';
+    const now = { turn: s.turn ?? 0, minute: s.clock?.minute ?? 0, at: s.scene?.at ?? null };
+    if (!was && is) spans.push({ from: now });
+    else if (was && !is && spans.length && !spans.at(-1).to) spans.at(-1).to = now;
+    const { spans: _ignored, ...rest } = structuredClone(d);
+    store[key] = {...rest,revision:d.previous+1,...(spans.length ? { spans } : {})};
 }
 
 export function partySummary(s) {

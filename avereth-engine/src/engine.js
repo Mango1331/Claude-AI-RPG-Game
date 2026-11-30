@@ -1002,6 +1002,23 @@ function combatBoard(enc) {
     };
 }
 
+/**
+ * .278 C-0 (Fachplan C §4.2, C-F3-B, GPT-C-01): who fought on which side, as the encounter booked it: allies are those
+ * who actually fought on his side (his party's participants and anyone on the ally side), never a foe, never someone who
+ * only watched; their fate (died, fled, surrendered, terms, survived) whatever their XP share; a boss or guardian only by
+ * its profile; a near-death only as the engine's HP booked it at the end (no downed state of its own). For the shared
+ * history (knowledge.js sharedHistory); no rule reads it.
+ */
+function fightRecord(s, enc, summary) {
+    const all = Object.values(enc.combatants).filter((c) => c.id !== 'pc');
+    const allies = all.filter((c) => c.side === 'ally' || enc.participation?.[c.id]).map((c) => c.id);
+    const foes = all.filter((c) => c.side === 'hostile' && !allies.includes(c.id)).map((c) => c.id);
+    const fateOf = (c) => (s.entities[c.id]?.status === 'dead' ? 'died' : c.current.peace ? 'terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
+    const bosses = foes.filter((id) => ['boss', 'guardian'].includes(enc.combatants[id].fixed?.type) && (summary.defeated || []).includes(id));
+    const near = allies.filter((id) => { const c = enc.combatants[id]; return s.entities[id]?.status !== 'dead' && c.fixed?.max_hp > 0 && c.current.hp > 0 && c.current.hp / c.fixed.max_hp <= 0.15; });
+    return { allies, foes, bosses, fates: Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])])), ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead };
+}
+
 function fightMemory(s, content, enc, summary) {
     const foes = Object.values(enc.combatants).filter((c) => c.id !== 'pc');
     const fate = (c) => (s.entities[c.id].status === 'dead' ? 'killed' : c.current.peace ? 'accepted terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
@@ -1014,7 +1031,7 @@ function fightMemory(s, content, enc, summary) {
     return {
         id: `m.${enc.id}`, turn: s.turn, minute: s.clock.minute, text, who: ['pc', ...foes.map((c) => c.id)], witnesses,
         seen: seenBy(s, witnesses), location: s.scene.location, place: s.scene.place,
-        importance: 7, kind: 'combat',
+        importance: 7, kind: 'combat', fight: fightRecord(s, enc, summary),
     };
 }
 

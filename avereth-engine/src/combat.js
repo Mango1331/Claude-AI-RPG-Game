@@ -233,6 +233,8 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
     c.current.cover = pos.cover || 'none';
     if (side === 'hostile') c.fixed.defeat_xp = hostileXp(c, state, content, enc.pc_rank);
     enc.combatants[id] = c;
+    // .279 (GPT-278-03): who comes into a fight already under way has seen nothing of it before (the place in its log)
+    if (enc.log?.length) c.current.joined_log = enc.log.length;
     if (enc.line) {
         const line=enc.line;
         line.x[id] ??= line.x.pc + bandIndex(pos.band);

@@ -294,6 +294,27 @@ function noRoleWords(answer) {
     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
 }
 
+// .279 (GPT-278-02): the reply's own order of a journey with a newcomer in it. On the way: the sentence that first names
+// the newcomer tells the road ("a drover falls in beside him on the road"), or the reply told him on the way before it
+// (setting out, the road, the miles) and has not told him arrive in between. Words in direct speech count for neither.
+const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
+const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
+const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
+function toldOnTheWay(prose, d) {
+    const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
+    const words = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string')
+        .flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w));
+    if (!words.length) return false;
+    const sentences = text.split(/(?<=[.!?…])\s+|\n+/);
+    const names = (t) => { const low = normText(t); return words.some((w) => new RegExp(`(?:^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(low)); };
+    const at = sentences.findIndex(names);
+    if (at < 0) return false;
+    if (ON_THE_WAY.test(sentences[at])) return true;
+    const before = sentences.slice(0, at).join(' ');
+    const road = ON_THE_WAY.exec(before);
+    return !!road && !ARRIVING.test(before.slice(road.index));
+}
+
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
@@ -1248,8 +1269,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const passingEvidence = (d) => {
         if (!localSceneDelta(d) || atStart(d)) return false;
         const at = sceneOf(d);
-        if (at != null && at !== 'here') return true;
-        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
+        // .279 (GPT-278-02): a step told at his target is there, not on the way
+        if (at != null && at !== 'here') return !(typeof at === 'string' && auth.gos.at(-1)?.to && samePlace(s, at, auth.gos.at(-1).to, content));
+        // .279 (GPT-278-02): a newcomer with no place of its own is on the way only where the reply tells it there: after
+        // the reply has him on the way and before it has him arrive (a clerk he meets at the hall before he sets out stays
+        // at the hall); no word of the way, or no word of the newcomer, moves nobody
+        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref))) && toldOnTheWay(prose, d);
         if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
         return false;
     };
@@ -1425,8 +1450,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'arrive': {
                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
                 // .278 B1 (1A, GPT-B-02): past a halt on the road he gets nowhere in this reply; the first place the reply
-                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself
-                if (haltNew && usableRoad && !String(d.forced_by || '').trim()) {
+                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself.
+                // .279 (GPT-278-01): the halt belongs to the step PULSE interrupted (go.halt, set where its window was
+                // decided): no arrival at its target or beyond, also when he already stood on the road (then no new point
+                // on the way is needed: he stays where it met him). A place an earlier step of the message reached before
+                // it, and a move the story forces on him, stand
+                const haltedGo = (auth.gos || []).find((g) => g.halt === 'road');
+                const reachedBefore = haltedGo && (auth.gos || []).some((g) => (g.seq ?? 0) < (haltedGo.seq ?? 0) && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
+                // the road he already stands on is no step beyond the halt
+                const staying = typeof d.at === 'string' && samePlace(s, d.at, s.scene.at, content);
+                const halted = (haltNew && usableRoad) || (!!haltedGo && !staying);
+                if (halted && !reachedBefore && !String(d.forced_by || '').trim()) {
                     if (roadStop) {
                         bookRoadStop(d.at);
                         if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
@@ -2558,7 +2592,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // shelter that kept the weather off and the watch with its check and what came of an unseen group (diagnosis only)
         const b1 = {
             ...(typeof pulse.halt === 'boolean' ? { halt: pulse.halt } : {}),
-            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked } : {}),
+            // .279 (GPT-278-01): halted where he already stood on the road, that is the stop
+            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked ?? ((auth.gos || []).some((g) => g.halt === 'road') && s.places[s.scene.at]?.kind === 'realm' ? s.scene.at : null) } : {}),
             ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: passBooked, arrived_after_passing: !!passBooked && !!arrived && arrived !== passBooked && s.scene.at === arrived } : {}),
             ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
             ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }

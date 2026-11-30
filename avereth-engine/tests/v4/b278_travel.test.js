@@ -212,12 +212,26 @@ test('B1 1B (U2, V-a): a halt on the way out from the town comes before the Dung
 });
 
 test('B1 1B (U2): without a halt the way out has its window first, then the gate, its reservation and the traps as before: a passing event and the Dungeon\'s encounter in one reply', async () => {
-    const pass = await toCatacombs(OPEN('strange'));
+    const SEARCH = { type: 'activity', kind: 'search', what: 'the first hall', minutes: null, until: null, quote: 'search the first hall' };
+    const pass = await toCatacombs(OPEN('strange'), [SEARCH]);
     const o = outcomeOf(pass);
     assert.deepEqual([o.auth.pulse.exposure, o.auth.pulse.rolled, o.auth.pulse.passing], ['travel', true, true], 'until .277: dungeon_ahead, no draw');
     const ev = userEvents(pass);
-    assert.ok(ev.indexOf('pulse.rolled') < ev.indexOf('dungeon.ahead') || !ev.includes('dungeon.ahead') || ev.includes('pulse.rolled'), 'the road first');
+    // .279 (GPT-278-04): the window's decision is taken before the Dungeon's steps and governs them; one that does not
+    // stop him is stored afterwards as its diagnosis (pulse.rolled), so the event's position proves nothing (until .278
+    // an or-condition here held whenever pulse.rolled existed). Tested instead: whose decision it is (the leg, decided
+    // where it began, before he moved) and what it does (the same message with a halt books none of the dependent steps)
+    const decided = lastUser(pass).events.find((e) => e.t === 'pulse.rolled').d;
+    assert.deepEqual([decided.exposure, decided.leg, decided.at, decided.halt, decided.passing], ['travel', 1, HALL, false, true]);
     assert.ok(ev.includes('dungeon.ahead'), 'the Dungeon\'s reservation, the one encounter reference of the turn');
+    assert.notEqual(o.resolutions[1].reason, 'road halted', 'his later step goes on');
+    const halted = await toCatacombs(OPEN('danger'), [SEARCH]);
+    const hev = userEvents(halted);
+    assert.ok(hev.indexOf('pulse.rolled') >= 0 && hev.indexOf('pulse.rolled') < hev.indexOf('cmd.resolved'), 'a halt is booked at once, with the step it stops');
+    assert.ok(!hev.includes('dungeon.ahead') && !hev.includes('offer.created'), 'no reservation, no gate offer behind a halt');
+    assert.ok(!(outcomeOf(halted).conditionals || []).some((k) => k.kind === 'spring'), 'no trap');
+    assert.equal(outcomeOf(halted).resolutions[1].reason, 'road halted');
+    assert.equal(lastUser(halted).events.find((e) => e.t === 'pulse.rolled').d.leg, 1);
     assert.ok(o.extra.some((l) => /DUNGEON AHEAD/.test(l)));
     assert.ok(o.extra.some((l) => /in passing/.test(l)));
     const closed = await toCatacombs({ open: false });

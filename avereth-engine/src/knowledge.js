@@ -436,9 +436,18 @@ export function sharedHistory(state, id, { viewer = id } = {}) {
     const meeting = mems.find((m) => m.kind === 'meeting' && (m.who || []).includes(id));
     const member = state.party?.members?.[id];
     const fights = mems.filter((m) => m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id));
+    // .279 (GPT-278-03): of each fight the viewer knows what fell inside their own part of it (fight.when: joined a
+    // fight under way, left it early or died; fight.fate_at: when each fate fell). A record from before .279 has no
+    // such spans: as before, the whole fight
+    const saw = (m, other) => {
+        const r = m.fight.fate_at?.[other];
+        if (r == null) return true;
+        const [from, to] = m.fight.when?.[viewer] || [null, null];
+        return (from == null || r >= from) && (to == null || r <= to);
+    };
     const fell = new Set(), fled = new Set();
     for (const m of fights) for (const [who, fate] of Object.entries(m.fight.fates || {})) {
-        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who)) continue;
+        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who) || !saw(m, who)) continue;
         if (fate === 'died') fell.add(who);
         else if (fate === 'fled') fled.add(who);
     }
@@ -461,7 +470,7 @@ export function sharedHistory(state, id, { viewer = id } = {}) {
         viewer,
         met: meeting ? { minute: meeting.minute, place: firstPart(meeting.place) } : null,
         party: member ? { now: member.mode !== 'left' ? member.mode : null, spans: spansOf(member) } : null,
-        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).length),
+        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).some((b) => saw(m, b))),
             lastMinute: fights.at(-1).minute, fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
         contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null, agreements,
     };

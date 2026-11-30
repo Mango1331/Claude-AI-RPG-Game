@@ -600,7 +600,8 @@ test('.279: the accepted list names every record of the ten runs that differs fr
     const prior = readAccepted(new URL('./accepted_r278.json', import.meta.url).pathname);
     const by = (re) => Object.values(R279.cases).filter((c) => re.test(c.reason)).length;
     assert.equal(by(/^\.279 K1 \(User22 R2/), 8, 'protocol: name sources (K1)');
-    assert.equal(Object.keys(R279.cases).length, 8);
+    assert.equal(by(/^\.279 GPT-278-03: the record of a fight keeps when each one was in it/), 112, 'protocol: the spans of a fight (GPT-278-03)');
+    assert.equal(Object.keys(R279.cases).length, 120);
     for (const [id, c] of Object.entries(R279.cases)) {
         assert.ok(['protocol', 'semantic'].includes(c.category), id);
         assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);

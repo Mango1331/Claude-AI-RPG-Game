@@ -1016,7 +1016,20 @@ function fightRecord(s, enc, summary) {
     const fateOf = (c) => (s.entities[c.id]?.status === 'dead' ? 'died' : c.current.peace ? 'terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
     const bosses = foes.filter((id) => ['boss', 'guardian'].includes(enc.combatants[id].fixed?.type) && (summary.defeated || []).includes(id));
     const near = allies.filter((id) => { const c = enc.combatants[id]; return s.entities[id]?.status !== 'dead' && c.fixed?.max_hp > 0 && c.current.hp > 0 && c.current.hp / c.fixed.max_hp <= 0.15; });
-    return { allies, foes, bosses, fates: Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])])), ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead };
+    const fates = Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])]));
+    // .279 (GPT-278-03): when each one was in it, by the place in the fight's own log: the fate of each one who did not
+    // simply stay to the end (a death, a flight, a surrender) and the span of Alaric and of each ally (from joining a
+    // fight under way, to leaving it). A person knows of the fight what fell inside their own span
+    const log = enc.log || [], at = {};
+    log.forEach((r, i) => {
+        for (const k of r.strikes || []) if (k.defeated && at[k.target] == null) at[k.target] = i;
+        if ((r.escaped || r.kind === 'surrender') && at[r.actor] == null) at[r.actor] = i;
+    });
+    const fateAt = Object.fromEntries(Object.entries(fates).filter(([id, f]) => f !== 'survived' && at[id] != null).map(([id]) => [id, at[id]]));
+    const span = (id) => [enc.combatants[id]?.current?.joined_log ?? null, (id === 'pc' ? (summary.pc_dead || enc.combatants.pc?.current?.escaped) : fates[id] !== 'survived') ? at[id] ?? null : null];
+    const when = Object.fromEntries(['pc', ...allies].map((id) => [id, span(id)]).filter(([, w]) => w[0] != null || w[1] != null));
+    return { allies, foes, bosses, fates, ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead,
+        ...(Object.keys(fateAt).length ? { fate_at: fateAt } : {}), ...(Object.keys(when).length ? { when } : {}) };
 }
 
 function fightMemory(s, content, enc, summary) {

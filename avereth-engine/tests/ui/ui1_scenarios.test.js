@@ -236,7 +236,12 @@ test('UI-1 case 42: after a trap caught him, the stop room offers its ways, "Zum
 test('UI-1 case 45 (Z): the trap roll belongs to the player turn: a second reading of the same reply books the same events once; reload folds the same', async () => {
     const chat = structuredClone(U20.chat.slice(0, 51));
     delete chat[49].extra.avereth;
-    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(U20.answers['49'])) });
+    // .279 (GPT-278-01): the turn is played on the original's quiet road. Today's PULSE draws a halt on this leg out of
+    // the Catacombs; the original reply (.270) has him reach the hall, which .278 still booked past the halt and .279
+    // refuses. This case is about the trap roll, not the road
+    const force = content.rules.pulse.force;
+    content.rules.pulse.force = { open: false };
+    try { await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(U20.answers['49'])) }); } finally { content.rules.pulse.force = force; }
     const conditionals = JSON.stringify(outcome(chat.slice(0, 50)).conditionals);
     const read = async () => {
         const c = structuredClone(chat);

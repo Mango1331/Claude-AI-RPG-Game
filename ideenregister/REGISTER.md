@@ -3257,3 +3257,66 @@
 - **Inhalt/Grund:** O12-B: Gemeinsame Mechanismen erhalten; Stilllegung nach D2a-Bewährung und gesonderter Entscheidung. Keine vorzeitige Entfernung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
 - **Siehe:** [QUEST-02](#quest-02), [ENT-80](#ent-80)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md#17-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-129"></a>
+
+### ENT-129 · Zuschauer an tatsächlich belebten offenen Stadtorten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D1-A: Offene Stadtplätze wie Straßen behandeln, Zuschauer aber nur bei plausibel tatsächlicher Belebung; kein automatischer Menschenandrang am verlassenen Platz. Gezielter Kampf unverändert, Flächenwirkung nach bestehender Mechanik. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-03](#welt-03), [ENT-63](#ent-63)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-130"></a>
+
+### ENT-130 · Alaric kann ausdrücklich selbst Wache halten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D2-A: Bewusst gewähltes Wachbleiben und Beobachten, nicht jedes Warten, ermöglicht die vorhandene Wahrnehmungsprüfung. Wachende verzichten auf Erholung. Erfolg kann Hinterhalt verhindern und Vorbereitung verbessern, ohne garantierte Mindestdistanz oder First Strike; räumlich belegte Lage bleibt maßgeblich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-11](#welt-11), [ENT-62](#ent-62)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-131"></a>
+
+### ENT-131 · Tatsächlich genutzter Wetterschutz bei Rast
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D3-B: Natürlicher oder baulicher Schutz und tatsächlich verwendetes Zelt/Plane können Wetterfolgen mindern. Besitz oder bloßer Ortsname allein ist kein sicherer Nutzungsbeleg. Aufbau kann Teil derselben Rast sein, kein Pflichtzug. Nur Wetter, nicht jedes Hindernis, wird dadurch nicht unterbrechend; Gefahr bleibt möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-03](#welt-03), [WELT-11](#welt-11), [ENT-62](#ent-62)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-132"></a>
+
+### ENT-132 · Gerüchte aus allen plausiblen Wissensquellen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D4-C: Berufe wie Wirt, Händler, Gildenpersonal, Fährmann und Torwache bevorzugen, nicht als abschließende Zugangsliste. Andere Personen mit eigenem Erlebnis oder plausibler Informationskette ebenfalls zulassen. Nur tatsächlich öffentlich wahrnehmbare Teile eines Ereignisses, keine vollständigen Engine-Records, keine Privatkenntnis oder automatische Wissensbuchung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-05](#welt-05), [ENT-65](#ent-65)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-133"></a>
+
+### ENT-133 · Offene Stadtorte über gespeichertes Merkmal klassifizieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D5-A: Kleines strukturiertes Merkmal für belegte offene/innere Orte; vorhandene Ortsarten, Tags und explizite Merkmale vor Namensheuristik. Fehlende Angabe ist nicht automatisch ein sicherer Innenraum; gesicherte Innenräume behalten Schutz. Verbraucher gezielt prüfen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-03](#welt-03), [ENT-63](#ent-63)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-134"></a>
+
+### ENT-134 · Mechanische PULSE-Grundlage vor Ereignisausbau separat abnehmen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D6-A: Paket 1 getrennt von Paket 2 implementieren und technisch abnehmen; Paket 2 mit C koordinieren. Keine Pflicht zu persönlichem Spieltest nach jedem Teilpaket; Buildreihenfolge übergreifend später festlegen. Durchgangsort nur bei belegter Unterwegs-Situation, Abschied am Start bleibt dort; belegte Weiterreise ohne künstlichen Pflichtzug, keine erfundene Ankunft. Halt nur bei echter Gefahr oder tatsächlicher Blockade mit neuer Spielerentscheidung, vor späteren Buchungen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-02](#welt-02), [WELT-06](#welt-06), [WELT-15](#welt-15), [ENT-57](#ent-57), [ENT-58](#ent-58), [ENT-68](#ent-68)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-135"></a>
+
+### ENT-135 · Gildenwissen mit nachvollziehbarer öffentlicher oder direkter Quelle
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
+- **Inhalt/Grund:** D7-C: Direkte belegte Berichte und plausibel verbreitete öffentliche Ereignisse der eigenen Siedlung können Folgeaufträge begründen; Öffentlichkeit, Informationsweg, verstrichene Zeit und Zuständigkeit beachten. Kandidat mit Herkunft, keine automatische Kenntnisbuchung der Thekenperson, keine geheimen Details. Gemeinsamer B/C-Hinweisplatz begrenzt nur zusätzliche Anregung, niemals natürliche NPC-Reaktion. Unveränderten Anlass nicht nach Ablauf der letzten acht Schlüssel wieder anbieten. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [WELT-05](#welt-05), [WELT-06](#welt-06), [NPC-06](#npc-06), [QUEST-10](#quest-10), [ENT-65](#ent-65), [ENT-68](#ent-68), [ENT-82](#ent-82), [ENT-92](#ent-92)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)

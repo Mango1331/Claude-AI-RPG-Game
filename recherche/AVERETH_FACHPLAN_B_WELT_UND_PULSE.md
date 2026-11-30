@@ -75,7 +75,7 @@ Geprüft per Diff `d2a4ba58..27bd6846` [C]:
 | Begriff | Bedeutung | technisch |
 |---|---|---|
 | Fenster | das eine PULSE-Ergebnis des Zugs: offen oder geschlossen, mit grober Art | `pulse.rolled` (Bestand) |
-| **Halt** | ein offenes Fenster, das die Reise oder Rast **anhält**: Reise bei `danger`/`obstacle`, Rast wie Paket C | neu: `pulse.rolled.halt`, `auth.pulse.halt` |
+| **Halt** | ein offenes Fenster, das die Reise oder Rast **anhält**: Reise bei echter `danger` oder tatsächlich blockierendem `obstacle`, Rast wie Paket C | neu: `pulse.rolled.halt`, `auth.pulse.halt` |
 | **Unterwegs-Ereignis** | offenes Reisefenster ohne Halt (`meeting`, `trace`, `strange`) | neu: `pulse.rolled.passing` |
 | Weltbeleg | worauf ein Ereignis zeigt: Population, Slot, früheres Geschehen, Fund, Atmosphäre | neu: `pulse.rolled.anchor` (Diagnose) |
 | Hinweis | höchstens eine optionale Anknüpfung je Zug (B oder C) | neu: `auth.hint` im vorhandenen `outcome.recorded` |
@@ -110,7 +110,7 @@ Probe [`u2_order.json`](AVERETH_FACHPLAN_B_WELT_UND_PULSE/u2_order.json) [P]: Be
 
 ### 2.4 Gemeinsamer Hinweisplatz mit Forschung C (C6, U12)
 
-**Regel:** höchstens **eine** optionale Hinweiszeile je geeignetem Zug.
+**Regel:** höchstens **eine** zusätzliche optionale Engine-Hinweiszeile je geeignetem Zug. Gewöhnliche NPC-Reaktionen, Dialog und autonome Handlungen sind dadurch nicht beschränkt (GPT-B-04).
 
 **Reihenfolge:**
 1. Offenes Fenster mit Halt, also Gefahr oder Rastunterbrechung: kein Hinweis. Das Ereignis selbst dominiert.
@@ -127,7 +127,7 @@ Probe [`u2_order.json`](AVERETH_FACHPLAN_B_WELT_UND_PULSE/u2_order.json) [P]: Be
 | Absicht (C5) | `intent:<id>@<turn>` |
 | Weltbeleg | `anchor:<slot\|population\|place>:<id>` |
 
-**Sperre:** Ein Schlüssel aus `s.hint_recent` wird nicht erneut angeboten. Ändert sich der Thread oder entsteht eine neue gemeinsame Erinnerung, entsteht auch ein neuer Schlüssel und damit ein neuer zulässiger Anlass („neue relevante Entwicklung“, C6). Ein Raumwechsel oder `scene.since` allein erzeugt keinen neuen Schlüssel (C-Präzisierung).
+**Sperre:** Ein bereits angebotener unveränderter Anlass wird nicht allein durch Herausfallen aus den letzten acht Schlüsseln erneut angeboten (GPT-B-04). Eine abgeleitete Projektion der letzten angebotenen Belegversion je relevanter Identität ist mit C abzustimmen; keine zweite Datenbank. Ändert sich der Thread oder entsteht eine neue gemeinsame Erinnerung, entsteht auch ein neuer Schlüssel und damit ein neuer zulässiger Anlass („neue relevante Entwicklung“, C6). Ein Raumwechsel oder `scene.since` allein erzeugt keinen neuen Schlüssel (C-Präzisierung).
 
 **Auswahl** ohne neuen Würfel:
 - mit Fenster: über den vorhandenen Wurfwert, nach dem Muster von `eventCue` (`roll × 100 mod n`)
@@ -187,12 +187,12 @@ Heute verhindert nur der .181-Halt diese Fehlbuchung, weil jedes offene Fenster 
 
 | Modul | Änderung |
 |---|---|
-| `pulse.js` `settle` | `halt = open && (exposure === 'travel' ? ['danger', 'obstacle'].includes(kind) : !!interrupt)`; `passing = open && exposure === 'travel' && !halt`. Beides in `pulse.rolled` und `auth.pulse` |
+| `pulse.js` `settle` | `halt = open && (exposure === 'travel' ? dangerOrBlockingObstacle : !!interrupt)` (GPT-B-02: die konkrete blockierende Spielart wird vor abhängigen Buchungen bestimmt; bloßes Wetter oder passierbare Schwierigkeiten sind kein Halt); `passing = open && exposure === 'travel' && !halt`. Beides in `pulse.rolled` und `auth.pulse` |
 | `pulse.js` `lineFor` (travel) | Haltezeile wie heute, nur bei `halt`; Hindernis heißt dort ausdrücklich „the way is blocked“. **Neue Unterwegs-Zeile** für `passing` (unten) |
 | `pulse.js` neu `pulseClaimLeg` | Gegenstück zu `pulseClaimPause`: Die erste Reiseexposition entscheidet bei der Etappenautorisierung. `pulseFinish` übernimmt den Anspruch und würfelt nicht neu. Ein Halt setzt `P.haltedAt = seq` |
 | `commands.js` `resolveCommands` | spätere Schritte nach `ctx.pulse.haltedAt` wie `cutShort`: `refused`, Grund `road halted`, Zeile „NOT DONE — … stopped on the road in step N“ |
 | `world.js` Reisestopp (1127–1183) | `stopRoad` verlangt `pulse.halt` statt `pulse.open`. Bei Halt sind Ankünfte hinter dem Halt unzulässig; das ist neu und analog zu D9 `go.stop`. Heute lässt .181 ein trotzdem gemeldetes `arrive` gewinnen |
-| `world.js` neu `bookPassingPoint` | bei `passing`: vor der ersten lokalen Meldung, die nicht ausdrücklich am Startort spielt, wird der Durchgangspunkt gebucht (Ortsauflösung wie `stopPlaceFor`, .270 G2: genannter Straßenort, sonst Reichsstraße). Anders als `bookRoadStop` bleibt eine spätere `arrive` am Ziel zulässig. Ohne weitere `arrive` bleibt Alaric dort („On the way to …“), wie bei .181 |
+| `world.js` neu `bookPassingPoint` | bei `passing`: vor der ersten lokalen Meldung, die nicht ausdrücklich am Startort spielt, wird der Durchgangspunkt gebucht (Ortsauflösung wie `stopPlaceFor`, .270 G2: genannter Straßenort, sonst Reichsstraße). Anders als `bookRoadStop` bleibt eine spätere `arrive` am Ziel zulässig. Fehlt ein `arrive`, muss der bestehende Ankunftspfad eine eindeutig erzählte Weiterreise möglichst zuverlässig erfassen; nur bei tatsächlich fehlendem Ankunftsbeleg bleibt Alaric unterwegs. Kein Pflicht-Continue, keine erfundene Ankunft (GPT-B-01) |
 | `movement.js` 75 | Abschnittsvorschau des Dungeons: `!pulse.halt` statt `!pulse.open` |
 | `context.js` `arrivalPeople` | keine Ankunftskarte bei `pulse.halt`; bei `passing` bleibt sie |
 | `travel_continuation.js` | unverändert (liest `interrupt`) |
@@ -205,7 +205,7 @@ Das ist etwa so lang wie die heutige offene Zeile.
 
 **Extraktion:** keine Pflichtänderung. Die Zeile bittet um einen Ortsbezug, und die Probe zeigt, dass eine benannte Zwischenankunft korrekt verarbeitet wird (Variante C). Fehlt sie, setzt die Option `bookPassingPoint` den Punkt selbst.
 
-**Bekannte Grenze** (wie bei .181): Eine Meldung ohne Ortsangabe, die tatsächlich am Startort spielte (Abschied vom Clerk), wird dem Durchgangspunkt zugeordnet, wenn sie nach dem Aufbruch steht. Eine Abnahmeprobe dafür ist in §10 aufgeführt.
+**Schutzfall GPT-B-01:** Ein tatsächlicher Abschied am Startort bleibt dort; nicht allein die Position einer Meldung in der Antwort als Beleg für den Durchgangspunkt verwenden. Bei unklarer Szenenbindung keine erfundene Ortsverlagerung. Abnahme prüft Start, Durchgangspunkt und Ziel chronologisch.
 
 **Zeit:** am Durchgangspunkt keine Reisezeit-Untergrenze. Die Untergrenze gilt wie heute bei der Ankunft am Ziel; erzählte Zeit wird nicht doppelt gebucht.
 
@@ -266,12 +266,12 @@ Das ist etwa so lang wie die heutige offene Zeile.
 1. Ortsart `settlement`/`district` → `street`; `interior` → `inside`.
 2. Tags: `guild_hall` → `inside`; **neu** `open` → `open`.
 3. Gewährtes Quartier hier (`services` lodging, 24 h) → `inside`.
-4. **Optional:** Extraktionsmerkmal `open: true|false` für neue Orte der Art `site` in einer Siedlung. Das Muster ist `equipment` (.269). Es ist eine kleine Schemaänderung mit Replayfolgen.
+4. **Beschlossen (D5-A):** Extraktionsmerkmal `open: true|false` für neue Orte der Art `site` in einer Siedlung. Das Muster ist `equipment` (.269). Es ist eine kleine Schemaänderung mit Replayfolgen.
 5. **Letzte Stufe:** Namenswörter aus `rules.json` `settlement.open_words` (square, market, marketplace, gate, bridge, quay, dock, harbour, wharf, ferry, verge, green, yard, crossroads, street, lane, row), ganze Wörter. **Gebäudewörter haben Vorrang** (shop, store, smithy, forge, workshop, inn, tavern, alehouse, house, hall, chapel, temple, warehouse, office). So bleibt „weapon shop on the market square“ ein Innenraum. Ein Marktstand (stall) zählt als offen.
 
 **Saat:** `seedPlaces` setzt beim Stadtrand (`verge`) künftig `tags: ['open']`. Das betrifft nur neue Kampagnen; ältere bekommen das Merkmal über Stufe 5.
 
-**Verbraucher:** `sceneFrame`, `pauseSafety`, `crowdCount` und `settlementLife` behandeln `open` wie `street`. Für `crowdCount` ist das eine Kampfwirkung (Zuschauer auf dem Marktplatz) und wird gezielt getestet (§12, D1).
+**Verbraucher:** `sceneFrame`, `pauseSafety`, `crowdCount` und `settlementLife` behandeln `open` wie `street`. Für `crowdCount` ist das eine Kampfwirkung (Zuschauer auf tatsächlich belebten offenen Plätzen), nicht automatisch eine Menschenmenge an jedem offenen Ort (D1-A). Gezielte Abnahme; unbekannte Ortsangabe bedeutet nicht automatisch sichere Unterkunft.
 
 **Außerhalb der Siedlung:** Wildnis- und Reiseregeln wie heute.
 
@@ -289,12 +289,12 @@ Das ist etwa so lang wie die heutige offene Zeile.
 | Variante | Wirkung | Bewertung |
 |---|---|---|
 | W-a deterministisch | Bei Wache werden Neuankömmlinge des unterbrechenden Gefahrenfensters nie als verborgen gebucht; Mindestentfernung MEDIUM | einfach, aber eine Garantie (U6: „keine Garantie“) |
-| **W-b Erkennungsprüfung** | Meldet die Antwort die Gruppe als verborgen oder schleichend, prüft die **vorhandene** Erkennung des wachen Wächters (PER-basiert, `checkChance` und Würfelstrom wie Stealth/Detection) gegen die Verborgenheit der Gruppe. Erfolg: Verborgenheit fällt, Mindestentfernung MEDIUM, die Wachenden sind wach. Misserfolg: wie heute | **empfohlen**: mechanisch wirksam, keine Garantie, keine Chancenänderung |
+| **W-b Erkennungsprüfung** | Meldet die Antwort die Gruppe als verborgen oder schleichend, prüft die **vorhandene** Erkennung des wachen Wächters (PER-basiert, `checkChance` und Würfelstrom wie Stealth/Detection) gegen die Verborgenheit der Gruppe. Erfolg: rechtzeitige Entdeckung, Vorbereitung und ggf. Wegfall der Verborgenheit; Entfernung nach belegter räumlicher Lage, keine garantierte Mindestdistanz und kein First Strike. Misserfolg: wie heute | **empfohlen**: mechanisch wirksam, keine Garantie, keine Chancenänderung |
 | W-c Wache senkt die Chance | – | durch U6 ausgeschlossen |
 
 **Wer wacht:**
 - ein anwesender Begleiter mit Taktik `watch`, im Modus `follow` und am Leben (Bestand)
-- oder Alaric selbst, wenn er statt zu schlafen wartet (`wait`, keine Erholung; §12, D2)
+- oder Alaric selbst bei ausdrücklich gewähltem Wachbleiben und Beobachten (`wait` mit belegter Wachabsicht, keine Erholung; D2-A). Gewöhnliches Warten zählt nicht automatisch.
 
 Der Kreis der Wächter wird bei der Entscheidung in `pulseClaimPause` als `interrupt.watch: [ids]` festgehalten, deterministisch und vor der Erholungsbuchung.
 
@@ -304,8 +304,8 @@ Der Kreis der Wächter wird bei der Entscheidung in `pulseClaimPause` als `inter
 
 **Geschütztes Lager:**
 - Neue Sicherheitsstufe `sheltered` zwischen `safe` und `exposed`.
-- Belegt durch Schutzwörter im Ortsnamen (overhang, lee, hollow, cave mouth, thicket, lean-to; `rules.json` `pulse.pause.shelter_words`) oder durch ein mitgeführtes Zelt bzw. eine Plane (Gegenstandswörter tent, tarp).
-- **Wirkung:** `obstacle` (Wetter) geschieht, **unterbricht aber nicht**: Er bleibt trocken, und das Unwetter zieht draußen vorbei. danger und strange unterbrechen wie bei `exposed`.
+- Belegt durch Schutzwörter im Ortsnamen (overhang, lee, hollow, cave mouth, thicket, lean-to; `rules.json` `pulse.pause.shelter_words`) oder ein tatsächlich verwendetes Zelt bzw. eine Plane (Besitz allein genügt nicht; D3-B). Aufbau im selben Rastzug möglich, keine Pflichtaktion. Natürlicher Schutz muss zur tatsächlichen Lage passen.
+- **Wirkung:** Ein tatsächlich durch den Schutz abgefangenes Wetterereignis (`obstacle`) geschieht, **unterbricht aber nicht**: Er bleibt trocken, und das Unwetter zieht draußen vorbei. danger und strange unterbrechen wie bei `exposed`.
 - **Bewusst nicht** über `PAUSE_BARRED`: Das Sperren von `obstacle` würde dessen Gewicht auf die übrigen Arten verteilen und den Gefahrenanteil erhöhen [C: `kindOf`].
 - Ein Dach in der Wildnis (`roofed`, Paket C) bleibt Kanon und `safe`.
 
@@ -424,11 +424,11 @@ Umsetzung von §2.4:
 | Bericht an der Gilde | eine Abgabe enthält den Bericht (N4) → Gildenpersonal kennt den berichteten Inhalt |
 | Ortsbericht | Ort `reported`/`visited` mit Bericht im Gebiet |
 
-**Ausgeschlossen:** Privatwissen Alarics, Gedanken, Geheimes, Inhalte ohne Zeugen. Alarics Name nur, wenn eine Quelle ihn kannte (.277 K1.2).
+**Ausgeschlossen:** Privatwissen Alarics, Gedanken, Geheimes, Inhalte ohne Zeugen. Nur der tatsächlich öffentlich wahrnehmbare Teil eines Ereignisses ist Kandidat, nicht der gesamte Engine-Record (GPT-B-05). Alarics Name nur, wenn eine Quelle ihn kannte (.277 K1.2).
 
 **Kontakt:**
-- Gespräch nach 2E mit einer Person, deren Rolle zu den kontaktreichen Gewerben gehört.
-- Erkannt über die vorhandene `settlement.trades`-Wortliste und Rollen (inn, market, general, Gildenhalle mit Clerk-Rolle; Vorschlag zusätzlich Fährmann und Torwache, §12 D4).
+- Gespräch nach 2E mit einer Person, die plausiblen Informationszugang hat; kontaktreiche Rollen sind bevorzugte, aber nicht exklusive Quellen (D4-C).
+- Rollen wie Wirt, Händler, Gildenpersonal, Fährmann und Torwache sind Relevanzsignale. Andere Personen zählen bei nachvollziehbarem Erlebnis oder Informationsweg; keine abschließende Berufsliste.
 - Ein Gerücht je Gespräch und Siedlung, mit Sperre über `s.hint_recent` (Schlüssel `rumor:<quelle>@<turn>`).
 
 **Zeile (Entwurf):**
@@ -440,7 +440,7 @@ Umsetzung von §2.4:
 - Ein genannter Weltort läuft über `reportPlace` (`unknown`/`reported`, .277).
 - Die Engine verändert den Inhalt nie. Falsche Versionen entstehen nur aus erzählten Behauptungen.
 
-**D-Schnittstelle (N10):** `publicMatters` ist der „B-Wissenspfad“ der Gilde. [Fachplan D §11.2](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) führt diese Quelle in `localMatters` als „öffentliche lokale Gerüchte nach U9, sobald B sie bucht“. Gemeint ist hier die abgeleitete Liste mit Herkunft. Eine Wissensbuchung der Thekenperson ohne erzählten Vorgang entsteht dadurch nicht (U9); die Alternative steht in §12 (D7). Der Boardgenerator darf höchstens eine kurze, ID-gebundene Lage als optionale Grundlage eines Folgeauftrags nutzen (QUEST-10). Bedingung: Die Gilde kennt die Lage nachvollziehbar, entweder durch einen Bericht oder durch ein öffentliches Geschehen in ihrer Siedlung. Es gibt keine Neugenerierung des Boards wegen eines Gerüchts und keinen Pflichtauftrag.
+**D-Schnittstelle (N10):** `publicMatters` ist der „B-Wissenspfad“ der Gilde. [Fachplan D §11.2](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) führt diese Quelle in `localMatters` als „öffentliche lokale Gerüchte nach U9, sobald B sie bucht“. Gemeint ist hier die abgeleitete Liste mit Herkunft. Eine Wissensbuchung der Thekenperson ohne erzählten Vorgang entsteht dadurch nicht (U9); D7-C bestätigt beide Wege: belegte direkte Mitteilung oder plausibel öffentlich verbreitete Lage mit Quelle, Zeit, örtlicher Zuständigkeit und glaubwürdigem Informationsweg. Der Boardgenerator darf höchstens eine kurze, ID-gebundene Lage als optionale Grundlage eines Folgeauftrags nutzen (QUEST-10). Bedingung: Die Gilde kennt die Lage nachvollziehbar, entweder durch einen Bericht oder durch ein öffentliches Geschehen in ihrer Siedlung. Es gibt keine Neugenerierung des Boards wegen eines Gerüchts und keinen Pflichtauftrag.
 
 ### 5.2 3B · Abgeleitete Entwicklungsstände (WELT-22) – erst bei natürlichem Bedarf
 
@@ -542,8 +542,8 @@ D = Unit/Replay · H = isolierter ST-Host-Smoke · N = natürlicher Lauf. Rot au
 | Paket | Prüfung | D | H | N |
 |---|---|---|---|---|
 | alle | genau ein `pulse.rolled` je geeignetem Zug; gleicher Wurf bei Swipe, Regenerate, Edit, Reload; Würfelstrom unverändert; Chance und Artenverteilung unverändert (U3) | ✓ | ✓ | – |
-| alle | neue Felder optional; Fold älterer Kampagnen fehlerfrei; Save/Reload identisch | ✓ | ✓ | – |
-| 1A | `danger`/`obstacle` auf Reise: Stopp (.181/.270), spätere Schritte `road halted`, gemeldete Ankunft hinter dem Halt **abgelehnt** (neu) | ✓ | ✓ | ✓ |
+| alle | neue Felder optional; Fold neuer Kampagne innerhalb des jeweiligen Builds; Save/Reload und Revision identisch; keine historische Kompatibilitätspflicht | ✓ | ✓ | – |
+| 1A | echte Gefahr/tatsächlich blockierendes Hindernis auf Reise: Stopp (.181/.270), spätere Schritte `road halted`, gemeldete Ankunft hinter dem Halt **abgelehnt** (neu) | ✓ | ✓ | ✓ |
 | 1A | `meeting`/`trace`/`strange`: Ankunft in derselben Antwort möglich; Begegnung am Durchgangspunkt; **Variante A der Probe: Händler nicht mehr in der Gildenhalle**; Variante B nicht mehr verworfen | ✓ | ✓ | ✓ |
 | 1A Schutz | ausdrücklich am Startort gemeldete Abschiedsmeldung bleibt am Startort; kein Handel, Folgen oder Betreten ohne Spielerwahl; keine Ankunftskarte bei Halt | ✓ | – | ✓ |
 | 1B | Hinweg mit Halt: kein `dungeon.ahead`, kein Gate-Angebot, keine Fallenwürfe, keine Gebühr | ✓ | ✓ | ✓ |
@@ -552,8 +552,8 @@ D = Unit/Replay · H = isolierter ST-Host-Smoke · N = natürlicher Lauf. Rot au
 | 1B Schutz | höchstens eine Begegnungsreferenz je Zug; DUNGEON-AHEAD-Züge im Dungeon weiter ohne Wurf; keine Slot-Verbrauchsänderung | ✓ | – | – |
 | 1C | Stadtrand, Marktplatz, Tor, Brücke `open`; „weapon shop on the market square“ und Gildenhalle `inside`; Rast am Stadtrand `street`; echte Zimmer `safe` | ✓ | ✓ | – |
 | 1C Schutz | `crowdCount` auf offenen Plätzen: Zuschauer nur bei Flächenangriffen unter Leuten, gezielter Kampf unverändert | ✓ | ✓ | – |
-| 1D | Wache: Erkennungsprüfung nur bei gemeldeter Verborgenheit; Erfolg ohne Hinterhalt, mindestens MEDIUM; Misserfolg wie heute; Chance unverändert; Wächter ohne Erholung | ✓ | ✓ | ✓ |
-| 1D | geschütztes Lager: `obstacle` läuft ohne Unterbrechung; danger/strange unterbrechen; Dach in der Wildnis bleibt `safe` | ✓ | – | ✓ |
+| 1D | Wache: Erkennungsprüfung nur bei gemeldeter Verborgenheit; Erfolg: rechtzeitige Entdeckung, kein garantierter Mindestabstand; Misserfolg wie heute; Chance unverändert; Wächter ohne Erholung | ✓ | ✓ | ✓ |
+| 1D | geschütztes Lager: abgefangenes Wetter läuft ohne Unterbrechung, anderes blockierendes Hindernis bleibt wirksam; danger/strange unterbrechen; Dach in der Wildnis bleibt `safe` | ✓ | – | ✓ |
 | 2A | Dungeon-Spur nennt höchstens die Minion-Art; nie Guard, Boss, Anzahl, Stufen, Räume; draußen nur etablierte Populationen; ohne Beleg heutiger Text | ✓ | – | ✓ |
 | 2B/2C | Spielart aus vorhandenem Wurf; Motivzeile nur bei unabhängigem Motiv; zusammenhängende Wiederholung bleibt erlaubt | ✓ | – | ✓ |
 | 2D | Thread nur aus demselben Gebiet; verblasste örtliche Threads nie; `promise`/`debt` nur sozial; Person nur mit Wohn- oder Arbeitsbezug und gemeinsamer Erinnerung, „NOT YET SHOWN“, nie Party, Tote oder anderswo Belegte | ✓ | ✓ | ✓ |
@@ -574,7 +574,7 @@ D = Unit/Replay · H = isolierter ST-Host-Smoke · N = natürlicher Lauf. Rot au
 1. **.277 abschließen:** GPT-Diffreview, danach User22 nach Nutzerfreigabe. B wird nicht in .277 gezogen.
 2. **Build B1 (Paket 1):** K-3 Diagnose → G-1 Halt und Durchgangspunkt mit K-4 → G-2 kombinierte Wege → K-1 Stadtorte → K-2 geschütztes Lager → G-3 Wache. Je Schritt Rot/Grün, am Ende Node-Suite, gezielte Host-Smokes (Reise, Dungeon hin und zurück, Rast) und neue Kampagne mit Revision.
    - Kanon nach Abnahme nachziehen: §2 Ausnahme .181 → Halt nur Gefahr/Hindernis plus Unterwegs-Ereignis; §7/§8 F1-a → U2; §8 Rastsicherheit (`street`, `sheltered`, Wache).
-3. **Build B2 (Paket 2)** gemeinsam mit C Stufe 0/2: Hinweisplatz zuerst mit B-Quellen, C-Quellen anschließen, sobald C5/C4 vorhanden. Paket 1 und 2 dürfen bei überschaubarem Umfang gemeinsam abgenommen werden.
+3. **Build B2 (Paket 2)** gemeinsam mit C Stufe 0/2: Hinweisplatz zuerst mit B-Quellen, C-Quellen anschließen, sobald C5/C4 vorhanden. Paket 1 und 2 werden getrennt implementiert und technisch abgenommen (D6-A). Persönlicher Spieltest nicht nach jedem Teilpaket verpflichtend.
 4. **Build B3a (Gerüchte)** nach natürlichen Läufen mit B2; Abstimmung mit D Phase 2 (N10).
 5. **B3b (Entwicklungsstände)** erst nach Bedarfsbeleg. **B3c (Kalender)** mit Forschung G.
 
@@ -582,21 +582,47 @@ Jeder Build bekommt einen unabhängigen GPT-Diffreview und eine Nutzerfreigabe. 
 
 ---
 
-## 12. Noch notwendige Nutzerentscheidungen
+## 12. Bestätigte Detailentscheidungen und GPT-Präzisierungen
 
-Detailfragen, die erst in der technischen Planung entstanden sind; keine der Entscheidungen U1–U12 wird neu geöffnet.
+**Nutzerentscheidung 30.11.2026:** Alle sieben GPT-Empfehlungen und GPT-B-01–05 bestätigt. U1–U12 bleiben gültig. Variantenbuchstaben beziehen sich auf den GPT-Gegenreview. Keine Produktimplementierung beauftragt.
 
-| # | Frage | Optionen | Empfehlung |
-|---|---|---|---|
-| D1 | Zuschauer im Kampf auf offenen Stadtplätzen (Nebenwirkung von U7) | a) wie Straße (Zuschauer möglich) · b) nur Straße und Viertel wie heute | **a**, konsistent mit U7 |
-| D2 | Zählt Alarics eigenes Wachbleiben (Warten statt Schlafen, keine Erholung) als Wache? | a) ja · b) nur Begleiter | **a** |
-| D3 | Belege für ein geschütztes Lager | a) Schutzwörter im Ortsnamen · b) zusätzlich mitgeführtes Zelt oder Plane | **b** |
-| D4 | Kontaktreiche Rollen für Gerüchte | a) Wirt, Händler, Gildenpersonal · b) zusätzlich Fährmann und Torwache | **b** |
-| D5 | Extraktionsmerkmal `open` für neue Stadtorte (kleine Schemaänderung, Replayfolgen) | a) Merkmal plus Wörter als letzte Stufe · b) nur Wörter | **a** |
-| D6 | Paket 1 und 2 in einem Build oder getrennt | a) getrennt · b) gemeinsam, wenn überschaubar | **a** für erste Bewährung |
-| D7 | Woraus darf die Gilde öffentliche Lagen kennen (Schnittstelle zu Fachplan D §11.2)? | a) abgeleitete öffentliche Lagen der eigenen Siedlung mit Herkunft (`publicMatters`) · b) nur erzählte und gebuchte Weitergaben an Thekenpersonen | **a**; b ist strenger, macht Folgeaufträge aus Gerüchten aber sehr selten |
+### D1-A – Zuschauer an tatsächlich belebten offenen Stadtorten
 
-Außerdem formal: Kanonanpassung nach Abnahme (§11) und die Parameter des Kalenders mit Forschung G.
+Offene Stadtplätze wie Straßen behandeln, Zuschauer aber nur bei plausibel tatsächlicher Belebung; kein automatischer Menschenandrang am verlassenen Platz. Gezielter Kampf unverändert, Flächenwirkung nach bestehender Mechanik. [ENT-129](../ideenregister/REGISTER.md#ent-129).
+
+### D2-A – Alaric kann ausdrücklich selbst Wache halten
+
+Bewusst gewähltes Wachbleiben und Beobachten, nicht jedes Warten, ermöglicht die vorhandene Wahrnehmungsprüfung. Wachende verzichten auf Erholung. Erfolg kann Hinterhalt verhindern und Vorbereitung verbessern, ohne garantierte Mindestdistanz oder First Strike; räumlich belegte Lage bleibt maßgeblich. [ENT-130](../ideenregister/REGISTER.md#ent-130).
+
+### D3-B – Tatsächlich genutzter Wetterschutz bei Rast
+
+Natürlicher oder baulicher Schutz und tatsächlich verwendetes Zelt/Plane können Wetterfolgen mindern. Besitz oder bloßer Ortsname allein ist kein sicherer Nutzungsbeleg. Aufbau kann Teil derselben Rast sein, kein Pflichtzug. Nur Wetter, nicht jedes Hindernis, wird dadurch nicht unterbrechend; Gefahr bleibt möglich. [ENT-131](../ideenregister/REGISTER.md#ent-131).
+
+### D4-C – Gerüchte aus allen plausiblen Wissensquellen
+
+Berufe wie Wirt, Händler, Gildenpersonal, Fährmann und Torwache bevorzugen, nicht als abschließende Zugangsliste. Andere Personen mit eigenem Erlebnis oder plausibler Informationskette ebenfalls zulassen. Nur tatsächlich öffentlich wahrnehmbare Teile eines Ereignisses, keine vollständigen Engine-Records, keine Privatkenntnis oder automatische Wissensbuchung. [ENT-132](../ideenregister/REGISTER.md#ent-132).
+
+### D5-A – Offene Stadtorte über gespeichertes Merkmal klassifizieren
+
+Kleines strukturiertes Merkmal für belegte offene/innere Orte; vorhandene Ortsarten, Tags und explizite Merkmale vor Namensheuristik. Fehlende Angabe ist nicht automatisch ein sicherer Innenraum; gesicherte Innenräume behalten Schutz. Verbraucher gezielt prüfen. [ENT-133](../ideenregister/REGISTER.md#ent-133).
+
+### D6-A – Mechanische PULSE-Grundlage vor Ereignisausbau separat abnehmen
+
+Paket 1 getrennt von Paket 2 implementieren und technisch abnehmen; Paket 2 mit C koordinieren. Keine Pflicht zu persönlichem Spieltest nach jedem Teilpaket; Buildreihenfolge übergreifend später festlegen. Durchgangsort nur bei belegter Unterwegs-Situation, Abschied am Start bleibt dort; belegte Weiterreise ohne künstlichen Pflichtzug, keine erfundene Ankunft. Halt nur bei echter Gefahr oder tatsächlicher Blockade mit neuer Spielerentscheidung, vor späteren Buchungen. [ENT-134](../ideenregister/REGISTER.md#ent-134).
+
+### D7-C – Gildenwissen mit nachvollziehbarer öffentlicher oder direkter Quelle
+
+Direkte belegte Berichte und plausibel verbreitete öffentliche Ereignisse der eigenen Siedlung können Folgeaufträge begründen; Öffentlichkeit, Informationsweg, verstrichene Zeit und Zuständigkeit beachten. Kandidat mit Herkunft, keine automatische Kenntnisbuchung der Thekenperson, keine geheimen Details. Gemeinsamer B/C-Hinweisplatz begrenzt nur zusätzliche Anregung, niemals natürliche NPC-Reaktion. Unveränderten Anlass nicht nach Ablauf der letzten acht Schlüssel wieder anbieten. [ENT-135](../ideenregister/REGISTER.md#ent-135).
+
+### GPT-Präzisierungen
+
+- **GPT-B-01:** Durchgangsort korrekt binden, Abschied bleibt am Startort; eindeutig erzählte Ankunft im bestehenden Pfad zuverlässig erfassen, keine Pflichtnachricht und keine erfundene Ankunft.
+- **GPT-B-02:** Nur tatsächliche Blockade bzw. echte Gefahr hält an; passierbare Schwierigkeiten nicht. Engine entscheidet vor abhängigen Buchungen.
+- **GPT-B-03:** Wache verbessert Erkennung und Vorbereitung, keine garantierte Mindestdistanz oder neue Eröffnungsaktion; tatsächliche Lage wahren.
+- **GPT-B-04:** Ein zusätzlicher gemeinsamer Hinweis begrenzt nicht die Autonomie. Unveränderten Anlass auch nach acht anderen Hinweisen nicht automatisch wieder anbieten; abgeleitete Belegversion mit C abstimmen.
+- **GPT-B-05:** Gerüchte nur aus öffentlich wahrnehmbaren Teilen eines Vorgangs ableiten, kein vollständiger Engine-Record und kein implizites Geheimwissen.
+
+**Zusätzliche Abnahmefälle:** unbelebter Platz; gewöhnliches Warten vs. Wache; Zelt nur im Besitz vs. tatsächlich benutzt; passierbares vs. blockierendes Hindernis; nahe entdeckter Gegner; Startabschied und belegte Zielankunft; unveränderter Anlass nach mehr als acht Hinweisen; mehrere organische NPC-Reaktionen; private Details eines öffentlichen Kampfes; direkte und plausibel öffentliche Gildenquelle. Kalenderparameter mit G und gemeinsame Implementierungsreihenfolge bleiben gesondert zu klären.
 
 ---
 
@@ -607,4 +633,4 @@ Außerdem formal: Kanonanpassung nach Abnahme (§11) und die Parameter des Kalen
   - Entscheidungen ENT-57 bis ENT-68
 - **Pflegeempfehlung:** Bei der nächsten Registerpflege jeweils `siehe` auf diesen Fachplan setzen. Der Umsetzungsstand bleibt „nicht umgesetzt“.
 - **Neue Ideen:** Dieser Plan führt keine neuen Ideen ein. Die Detailfragen D1–D7 gehören nach ihrer Entscheidung als Präzisierung zu den bestehenden Einträgen.
-- **Register selbst:** Hier wird nichts geändert, weil parallele Aufträge dasselbe Register pflegen.
+- **Register:** D1–D7 und GPT-Präzisierungen sind nach Nutzerbestätigung in den oben verlinkten ENT-Einträgen erfasst. Umsetzungsstatus unverändert.

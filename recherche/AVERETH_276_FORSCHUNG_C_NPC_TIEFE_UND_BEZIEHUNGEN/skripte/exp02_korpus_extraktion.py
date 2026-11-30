@@ -148,9 +148,23 @@ def main(roots):
             runs.append(r)
     # cumulative exports of the same chat (an earlier state is an exact prefix of a later one): keep only the later one
     ok = [r for r in runs if 'error' not in r]
+    def personal(r):
+        return '/user-2026' in r['path'] or '/user12/' in r['path']
+    def common(x, y):
+        n = 0
+        for p, q in zip(x, y):
+            if p != q:
+                break
+            n += 1
+        return n
     for a in ok:
         for b in ok:
-            if a is not b and len(a['_sig']) < len(b['_sig']) and a['_sig'] == b['_sig'][:len(a['_sig'])]:
+            if a is b or len(a['_sig']) >= len(b['_sig']):
+                continue
+            if a['_sig'] == b['_sig'][:len(a['_sig'])]:
+                a['cumulative_prefix_of'] = b['path']
+            # persönliche Läufe: derselbe Spielstand auf einem späteren Build mit Revision (gemeinsamer Anfang >= 50 %)
+            elif personal(a) and personal(b) and common(a['_sig'], b['_sig']) >= len(a['_sig']) // 2:
                 a['cumulative_prefix_of'] = b['path']
     for r in ok:
         r.pop('_sig', None)

@@ -1,30 +1,6 @@
 {
  "runs": [
   {
-   "events": 194,
-   "turns": 11,
-   "extractions": 9,
-   "npcs": 4,
-   "npcs_entered_2plus": 2,
-   "attitude_events": 0,
-   "attitude_rejected": 0,
-   "attitude_samples": [],
-   "anchors_accepted": 0,
-   "anchors_by_pred": {},
-   "anchors_rejected": {},
-   "memories": {
-    "meeting": 4,
-    "episode": 9,
-    "narrated_meaningful": 1
-   },
-   "social_meaningful_with_pc": 1,
-   "pc_promises_debts": 0,
-   "npcs_learned_pc_name": 2,
-   "party_members": 2,
-   "path": "testrun_10b/user-20261128-163231-265/originals/avereth-events.json.gz",
-   "build": ""
-  },
-  {
    "events": 746,
    "turns": 36,
    "extractions": 33,
@@ -1910,26 +1886,26 @@
   }
  ],
  "total": {
-  "turns": 1369,
-  "extractions": 1248,
-  "npcs": 388,
-  "npcs_entered_2plus": 125,
+  "turns": 1358,
+  "extractions": 1239,
+  "npcs": 384,
+  "npcs_entered_2plus": 123,
   "attitude_events": 49,
   "attitude_rejected": 1,
   "anchors_accepted": 84,
-  "social_meaningful_with_pc": 139,
+  "social_meaningful_with_pc": 138,
   "pc_promises_debts": 69,
-  "npcs_learned_pc_name": 115,
-  "party_members": 12,
-  "mem_meeting": 376,
-  "mem_episode": 1115,
-  "mem_narrated_meaningful": 150,
+  "npcs_learned_pc_name": 113,
+  "party_members": 10,
+  "mem_meeting": 372,
+  "mem_episode": 1106,
   "mem_combat_meaningful": 57,
   "anchor_rej_anchor_first_contact": 18,
+  "mem_narrated_meaningful": 149,
   "anchor_rej_anchor_absent": 12,
   "anchor_rej_anchor_value": 11,
   "anchor_rej_anchor_mood": 2,
   "anchor_rej_anchor_scope": 6
  },
- "run_count": 60
+ "run_count": 59
 }

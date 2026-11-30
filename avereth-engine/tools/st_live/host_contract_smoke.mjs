@@ -92,8 +92,13 @@ export async function hostContractFinish({ page, turn, swiped }) {
         const displayRendered = withDisplay.length > 0 && withDisplay.every((x) => {
             const el = shown.find((s) => s.id === x.i);
             if (!el) return true; // not in the rendered window
+            // .277 (decision E4): the old character panel (the HUD panel before the World panel) and the party line are
+            // hidden unless the player shows them again; their words are stored, not shown
+            const legacy = document.body.classList.contains('av-legacy-hud');
+            const stored = legacy ? x.d : x.d.replace(/<details class="avereth-hud"><summary>(?!World)[\s\S]*?(?=<details class="avereth-hud"><summary>World)/, ' ')
+                .replace(/<div class="avereth-party">[\s\S]*?<\/div>/g, ' ');
             // the visible words of the stored text: markup (a system panel's tags and attributes) is never shown as text
-            const plain = x.d.replace(/<[^>]*>/g, ' ').replace(/&[a-z0-9#]+;/gi, ' ');
+            const plain = stored.replace(/<[^>]*>/g, ' ').replace(/&[a-z0-9#]+;/gi, ' ');
             const probe = plain.replace(/[`*_#>|]/g, ' ').split(/\s+/).filter((w) => w.length > 5).slice(0, 4);
             const ok = probe.every((w) => el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w));
             if (!ok) misses.push({ i: x.i, probe, missing: probe.filter((w) => !(el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w))), shown: el.text.slice(0, 300), display: x.d.slice(0, 300) });

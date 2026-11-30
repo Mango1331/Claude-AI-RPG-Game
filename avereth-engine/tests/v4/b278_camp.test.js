@@ -106,6 +106,11 @@ test('B1 1C (D1-A): bystanders only where an open place is plausibly busy: the m
     // the narrator hears the quiet place as quiet, never a made-up crowd
     const life = settlementLife({ ...s, clock: { minute: s.clock.minute - 12 * 60 }, scene: { ...s.scene, at: deserted } }, content);
     assert.match(life, /This open place is quiet now/);
+    // the quiet verge (half the street's people) is told as quieter than the streets, the market square as busy as they
+    const lifeAt = (id) => settlementLife({ ...s, clock: { minute: s.clock.minute - 12 * 60 }, scene: { ...s.scene, at: id } }, content);
+    assert.match(lifeAt(VERGE), /This open place is quieter than the streets: people pass now and then/);
+    assert.doesNotMatch(lifeAt(VERGE), /as busy as the streets/);
+    assert.match(lifeAt(square), /This open place is about as busy as the streets: /);
 });
 
 test('B1 1C (D5-A): the extractor\'s open mark (arrive.open) of a new site of a settlement is kept with the place and read first', async () => {

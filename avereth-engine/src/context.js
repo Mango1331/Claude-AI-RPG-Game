@@ -1127,16 +1127,19 @@ export function buildContext(state, content, opts = {}) {
         const allowance = Math.min(215, Math.floor(budget * 0.16), budget - used);
         add('private_recall', privateRecall(state, opts.outcome, allowance), 0.5);
     }
-    // .278 C-0 (Fachplan C §5.1, C-F2-B, ENT-137): the people he knows who are not here (KNOWN PEOPLE) take a social share
-    // of their own, by the situation, never a new must-have section: none in a fight; the orientation of 180 tokens or
-    // 13 % of the budget; half again in a personal conversation (someone he speaks to by name or acts with); never more
-    // than the room the engine's must-haves and his own recall leave. What did not fit is named in the diagnosis
+    // .278 C-0 (Fachplan C §5.1, C-F2-B, ENT-137, T-01): the people he knows who are not here (KNOWN PEOPLE) take a social
+    // share of their own, by the situation, never a new must-have section: none in a fight; the orientation of 180 tokens
+    // or 13 % of the budget; half again in a personal conversation (someone he speaks to by name or acts with); never more
+    // than the room the engine's must-haves, his own recall and the scene's own sections of priority 1 (ACTIVE SCENE, the
+    // party, the settlement, quests, goals) leave: it displaces none of them, only retrieved text (named, relevant, lore)
+    // as before. What did not fit is named in the diagnosis
     const social = { allowance: 0, used: 0, entries: [], dropped: [] };
     if (continuity.length) {
         const conversation = scored.some((x) => x.score >= 400);
         const base = Math.min(180, Math.floor(budget * 0.13));
         const recall = sections.find((x) => x.name === 'private_recall')?.tokens || 0;
-        social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall));
+        const scene = sections.filter((x) => x.priority === 1).reduce((n, x) => n + x.tokens, 0);
+        social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall - scene));
         const head = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
         let t = estimateTokens(head);
         const kept = [];
@@ -1144,7 +1147,8 @@ export function buildContext(state, content, opts = {}) {
             const n = estimateTokens(x.text) + 1;
             if (t + n <= social.allowance) { kept.push(x); t += n; social.entries.push(x.id); } else social.dropped.push(x.id);
         }
-        if (kept.length) { add('npc_continuity', `${head}\n${kept.map((x) => x.text).join('\n')}`, 0.6); social.used = t; }
+        // priority 1 as until .277, added after the scene's own sections of priority 1: packed after them
+        if (kept.length) { add('npc_continuity', `${head}\n${kept.map((x) => x.text).join('\n')}`, 1); social.used = t; }
     }
     const kept = new Set(sections.filter((s) => s.priority === 0));
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {

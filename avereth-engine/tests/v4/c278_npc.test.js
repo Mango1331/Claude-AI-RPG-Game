@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent } from '../helpers.js';
-import { foldChat, rec } from '../../src/host.js';
+import { foldChat, rec, turnBlock } from '../../src/host.js';
+import { loadRun } from '../../tools/replay/replay.mjs';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 import { applyEvent } from '../../src/state.js';
 import { turnContext } from '../../src/engine.js';
@@ -286,4 +287,13 @@ test('C-0 T-04 (C-F2-B, ENT-137): the social share is the situation\'s and the d
     const ctx = ctxOf(IN_DUNGEON, 'Doran, what do you think?', 6000);
     assert.ok(ctx.diagnostics.social.cards[DORAN].includes('history'));
     assert.ok(!ctx.dropped.includes('resolved') && !ctx.dropped.includes('report'), 'no mechanical must-have gives way');
+});
+
+test('C-0 T-01: at the product budget the social share takes no room from the scene: KNOWN PEOPLE never displaces ACTIVE SCENE', () => {
+    // replay corpus b17-mage #177 (budget 1400): at .277 KNOWN PEOPLE did not fit and ACTIVE SCENE stayed; a share packed
+    // before the scene's own sections would have taken its room (measured with tools/context_measure.mjs)
+    const chat = loadRun('b17-mage').chat;
+    const { context } = turnBlock(chat, 177, content, { budget: 1400, rulesBudget: 800 });
+    assert.ok(context.sections.some((x) => x.name === 'present'), 'ACTIVE SCENE kept');
+    assert.ok(context.diagnostics.social.allowance <= 1400 - context.diagnostics.budgetedTokens + context.diagnostics.social.used);
 });

@@ -191,9 +191,11 @@ export function settlementLife(state, content) {
     if (out) {
         // .278 B1 (1C, D1-A): an open place is as busy as it plausibly is, never a crowd made up where it has none
         const open = townExposure(state, content) === 'open';
-        const busy = crowdCount(state, content);
+        const busy = crowdCount(state, content), full = c.bystanders[size]?.[part] ?? 0;
+        // a quieter open place (a verge, a green: half the street's people) is told as quieter, not as the streets' crowd
         const how = !open ? `The street here is ${c.crowd[size][part]}`
-            : busy ? `This open place is about as busy as the streets: ${c.crowd[size][part]}` : `This open place is quiet now: whoever is about is as the place has them; no crowd unless the story shows one`;
+            : busy && busy >= full ? `This open place is about as busy as the streets: ${c.crowd[size][part]}`
+                : busy ? `This open place is quieter than the streets: people pass now and then, fewer than in the streets` : `This open place is quiet now: whoever is about is as the place has them; no crowd unless the story shows one`;
         lines.push(`${how}. The crowd is ambient: show it in passing (faces, voices, traffic, smells); it is no list of people, and nobody in it is stored or needs a name until they matter (Alaric speaks to them, they act, trade or are in danger).`);
         const trades = c.trades.filter((tr) => atLeast(content, size, tr.min));
         lines.push(`Everyday trades a ${size} has (no search needed to find them by day; Alaric chooses where he goes): ${trades.map((tr) => tr.name.split(' (')[0]).join(', ')}.`);

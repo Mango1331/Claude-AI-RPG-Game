@@ -49,7 +49,8 @@
   "E": "Progression F–S und Wirtschaft",
   "F": "Performance",
   "G": "Explorative Spielideen",
-  "H": "Historische Ideen und Entscheidungen (abgeschlossen)"
+  "H": "Historische Ideen und Entscheidungen (abgeschlossen)",
+  "I": "Weltgestaltung und Contentvielfalt"
  },
  "alias_praefixe": {
   "INV": "Bericht „Ideen- und Entscheidungsinventur“ (Auftrag B): H-…, V-…",
@@ -3027,7 +3028,12 @@
    "siehe": [
     "MON-05",
     "KAMPF-07",
-    "MON-07"
+    "MON-07",
+    "ENT-209",
+    "ENT-210",
+    "ENT-211",
+    "ENT-212",
+    "ENT-222"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3061,10 +3067,18 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung I, Beleg 05",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": "K3, MON C1–C4",
-   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen."
+   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1)."
   },
   {
    "id": "WELT-09",
@@ -3390,10 +3404,14 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung I, Beleg 03",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/03_SIEDLUNGSBAUKASTEN.md"
     ]
    ],
    "quellen_d": "DOR, CRAFT #4",
-   "beobachtung": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch)."
+   "beobachtung": "Forschung G: Siedlungseigenart als WELT-25 vorgeschlagen (wirkt beim ersten Besuch). Forschung I: Siedlungsbaukasten mit zehn Siedlungsarten, zwölf Gesellschaftsformen und größenabhängigem Viertel-Rahmen ohne feste Viertelzahl."
   },
   {
    "id": "WELT-14",
@@ -3599,9 +3617,13 @@
     [
      "Forschung B (Abschlussbericht)",
      "recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md"
+    ],
+    [
+     "Forschung I, Beleg 01",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md"
     ]
    ],
-   "beobachtung": "Forschung B: bekannter Weg −3 Prozentpunkte mit geringer simulierter Wirkung; keine Änderung der Routenbewertung beschlossen."
+   "beobachtung": "Forschung B: bekannter Weg −3 Prozentpunkte mit geringer simulierter Wirkung; keine Änderung der Routenbewertung beschlossen. Forschung I: Wegstufen und Wegkanten (WELT-28) wären die geforderte kanonische Geografie; Routenbewertung selbst bleibt offen."
   },
   {
    "id": "WELT-18",
@@ -3761,7 +3783,8 @@
     "ENT-64",
     "WELT-13",
     "WELT-25",
-    "ENT-155"
+    "ENT-155",
+    "ENT-208"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3786,6 +3809,10 @@
     [
      "Bestätigte Forschung-G-Entscheidung",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g8"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": "",
@@ -3919,7 +3946,7 @@
    },
    "besitzstand": "",
    "rest": "Stabile, nicht beliebig neu erzeugbare Weltidentitäten tragen seltene Fundstätten und Besonderheiten, unabhängig von angenommenem Gildenauftrag; gemeinsame D-Ankergrundlage, keine zweite Datenbank. Inhalt bei Entstehung fest aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon). Hinweise durch Gerüchte, Karten, Spuren und NPCs; sichtbare Funde direkt, verborgene mit belegter Erkundung/Suche; einmalig. Langfristig wenige feste Legendenanker.",
-   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert.",
+   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker.",
    "bedingung": "Nach .277 (K3) und Fachplan D D1a (Anker Weltbestand/Spielerwissen/Begegnung, searchFinds-Erweiterung); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.",
    "einwaende": [],
@@ -3945,7 +3972,9 @@
     "ENT-74",
     "ENT-148",
     "ENT-149",
-    "ENT-159"
+    "ENT-159",
+    "ENT-223",
+    "ENT-224"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3970,6 +3999,14 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g1"
+    ],
+    [
+     "Forschung I, Beleg 06",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/06_DUNGEONS_UND_BESONDERE_ORTE.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": ""
@@ -3986,7 +4023,7 @@
    },
    "besitzstand": "",
    "rest": "Jede Siedlung erhält bei Entstehung eine feste Eigenart (Spezialgewerbe, Brauch, örtliche Besonderheit, Wahrzeichen), beim ersten Besuch sichtbar. Inhaltssiedlungen handgeschrieben, im Spiel entstandene aus kleinem Katalog per Seed.",
-   "beobachtung": "",
+   "beobachtung": "Forschung I: G-K2-Vorschläge für alle acht Inhaltssiedlungen und ein 16×16×16-Katalog für organische Siedlungen (O-G12-A).",
    "bedingung": "Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Keine automatisch gebuchten NPCs, Waren, Preise oder Aufträge; Eigenart ist Weltlage und Angebotsrahmen, Buchung nur durch tatsächlichen Vorgang (U8-Grundsatz).",
    "einwaende": [],
@@ -3999,7 +4036,11 @@
     "HANDEL-09",
     "QUEST-10",
     "ENT-64",
-    "ENT-155"
+    "ENT-155",
+    "ENT-200",
+    "ENT-201",
+    "ENT-202",
+    "ENT-221"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4016,6 +4057,14 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g8"
+    ],
+    [
+     "Forschung I, Beleg 03",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/03_SIEDLUNGSBAUKASTEN.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": ""
@@ -6716,10 +6765,14 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung I, Beleg 11",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/11_HISTORISCHE_ENTWUERFE.md"
     ]
    ],
    "quellen_d": "MON A3/A4/M-E, A1-γ",
-   "beobachtung": "Forschung G: Bestiarium (UI-I4) als Spielerwissen statt Artendatenbank; Populationsbesonderheiten als Einträge."
+   "beobachtung": "Forschung G: Bestiarium (UI-I4) als Spielerwissen statt Artendatenbank; Populationsbesonderheiten als Einträge. Forschung I (Beleg 11): MA-01, MA-02, MA-09–MA-12 und MA-14 sind durch A1 (.184) und A2 (.186) de facto beantwortet, MA-07 und MA-16 teilweise; offen bleiben MA-03–MA-06, MA-08, MA-13, MA-15, MA-17, MA-18."
   },
   {
    "id": "MON-06",
@@ -6795,7 +6848,7 @@
    },
    "besitzstand": "",
    "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
-   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss.",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7).",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
    "einwaende": [],
@@ -6832,6 +6885,10 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g3"
+    ],
+    [
+     "Forschung I, Beleg 05",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"
     ]
    ],
    "quellen_d": ""
@@ -7422,10 +7479,14 @@
     [
      "Bericht D §3 (PROG-09)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Forschung I, Hauptbericht",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md"
     ]
    ],
    "quellen_d": "C261 §10.6",
-   "beobachtung": ""
+   "beobachtung": "Forschung I: neue eigenständige obere F-Dungeons je Startregion könnten als Brücke zu E-Einstiegen dienen; keine Entscheidung."
   },
   {
    "id": "PROG-10",
@@ -7532,7 +7593,11 @@
     "KAMPF-11",
     "ENT-99",
     "ENT-100",
-    "ENT-101"
+    "ENT-101",
+    "ENT-213",
+    "ENT-214",
+    "ENT-215",
+    "ENT-225"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7569,10 +7634,18 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Forschung I, Hauptbericht",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet."
+   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte."
   },
   {
    "id": "PROG-12",
@@ -10545,10 +10618,14 @@
     [
      "04 UI-Ideenvorrat (vor Umstellung)",
      "https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026"
+    ],
+    [
+     "Forschung I, Beleg 02",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md"
     ]
    ],
    "nutzen": "Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.",
-   "beobachtung": ""
+   "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen."
   },
   {
    "id": "UI-I2",
@@ -11126,7 +11203,9 @@
    "forschung": "F",
    "codebelege": [],
    "siehe": [
-    "NPC-10"
+    "NPC-10",
+    "ENT-226",
+    "ENT-227"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11168,10 +11247,14 @@
     [
      "Bericht HIS §4 (IK-F04)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
-   "beobachtung": ""
+   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen."
   },
   {
    "id": "TECH-06",
@@ -11897,6 +11980,204 @@
     ]
    ],
    "beobachtung": ""
+  },
+  {
+   "id": "WELT-28",
+   "domaene": "WELT",
+   "titel": "Regionsgerüst und Wegnetz mit Wegstufen (Gerüst + organisches Wachstum)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung I, 30.11.2026)",
+    "hinweis": "I-G1, I-G2, I-G3, I-G4, I-G5, GPT-I-01, GPT-I-02 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.",
+   "beobachtung": "Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest.",
+   "bedingung": "Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen.",
+   "leitplanke": "Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "I",
+   "codebelege": [
+    "src/v4/domain.js PLACE_KINDS, seedPlaces",
+    "src/v4/guild.js bookBoard (Habitat-Elternort)",
+    "content/rules.json time.engine_clock"
+   ],
+   "siehe": [
+    "WELT-09",
+    "WELT-13",
+    "WELT-17",
+    "WELT-23",
+    "WELT-24",
+    "UI-I1",
+    "UI-08",
+    "ENT-16",
+    "ENT-69",
+    "ENT-195",
+    "ENT-196",
+    "ENT-197",
+    "ENT-198",
+    "ENT-199",
+    "ENT-219",
+    "ENT-220"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung I, Beleg 01 Geografie und Reise",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md"
+    ],
+    [
+     "Forschung I, Beleg 02 Kartenentwürfe",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-29",
+   "domaene": "WELT",
+   "titel": "Reichsrichtungen, Teilkulturen und Kulturkarten als Lore",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung I, 30.11.2026)",
+    "hinweis": "I-K1, I-K2, I-K3, I-K4, I-K5, I-K6, GPT-I-08 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Je Reich eine gewählte Gestaltungsrichtung mit Teilkulturen (Hauptstadt, Provinz, Grenze, Berufsgruppen) als schlüsselwortgetriggerte Lorebook-Einträge; Kulturkarte (Werte, Tabus, Anrede, Dienstleistung, Haltung zu Rang/Gilde/Monstern, Namen, Baustoffe, Spannungen) ohne Enginefunktion.",
+   "beobachtung": "",
+   "bedingung": "Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten.",
+   "leitplanke": "Keine Monokultur und kein Einzelklischee je Reich; keine Ruf- oder Haltungszahl (ENT-09, ENT-20); keine politische Hintergrundsimulation (ENT-08, ENT-66).",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "I",
+   "codebelege": [],
+   "siehe": [
+    "WELT-25",
+    "WELT-08",
+    "ENT-08",
+    "ENT-09",
+    "ENT-20",
+    "ENT-66",
+    "ENT-203",
+    "ENT-204",
+    "ENT-205",
+    "ENT-206",
+    "ENT-207",
+    "ENT-208",
+    "ENT-226"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung I, Beleg 04 Reiche und Kulturen",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/04_REICHE_UND_KULTUREN.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "WELT-30",
+   "domaene": "WELT",
+   "titel": "Legendeninhalte als Überlieferungen vor dem Legendenanker",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung I, 30.11.2026)",
+    "hinweis": "I-L1, I-L2, GPT-I-05, GPT-I-06 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Konkrete Legenden (z. B. L0–L6) zunächst nur als Überlieferungen mit Trägern im Lorebook; Weltwahrheit erst mit G-L2/D3 als geheimer Fakt; Überreste als Weltanker (G-M1).",
+   "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant.",
+   "bedingung": "Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker.",
+   "leitplanke": "Keine automatisch ausgelöste Hauptquest (ENT-02), keine Pflichtkette (ENT-159), keine Engine-Verfälschung (ENT-20), unauflösbare Legenden erlaubt.",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "I",
+   "codebelege": [],
+   "siehe": [
+    "WELT-24",
+    "QUEST-12",
+    "ENT-02",
+    "ENT-20",
+    "ENT-159",
+    "ENT-216",
+    "ENT-217",
+    "ENT-223",
+    "ENT-224"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung I, Beleg 07 Legenden",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/07_LEGENDEN_UND_HISTORISCHE_KONTINUITAET.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "MON-09",
+   "domaene": "MON",
+   "titel": "Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung I, 30.11.2026)",
+    "hinweis": "I-M1, I-M2, I-M3, I-M4, GPT-I-04 bestätigt; Planungsrichtung, keine Implementierungsfreigabe."
+   },
+   "besitzstand": "",
+   "rest": "Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.",
+   "beobachtung": "",
+   "bedingung": "Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag.",
+   "leitplanke": "Kein Bestiarium als Inhaltsdatenbank, keine Ökosimulation, keine Moral-/Temperamentzahl (ENT-22); Bestiarium bleibt Spielerwissen (UI-I4).",
+   "einwaende": [],
+   "spielerwunsch": "",
+   "forschung": "I",
+   "codebelege": [
+    "src/v4/envelope.js actorTraits (sapient = kind !== 'creature')"
+   ],
+   "siehe": [
+    "WELT-08",
+    "MON-05",
+    "MON-07",
+    "UI-I4",
+    "ENT-22",
+    "ENT-209",
+    "ENT-210",
+    "ENT-211",
+    "ENT-212",
+    "ENT-222"
+   ],
+   "klassifikation": "",
+   "kennungen": [],
+   "aliase": [],
+   "belege": [
+    [
+     "Forschung I, Beleg 05 Monsterökologie",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
   }
  ],
  "entscheidungen": [
@@ -17298,6 +17579,735 @@
     [
      "Fachplan E, Kalibrierung V2",
      "recherche/AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT.md#a6"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-195",
+   "titel": "Geografiemodell Gerüst und Wachstum",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-G1: A – Wenige feste Landschaften, Hauptwege und Beziehungen; lokale Orte wachsen organisch hinein. Keine vollständig handgeschriebene Weltkarte. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-196",
+   "titel": "Organische Kenntnis der Startlandschaft",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-G2: A – Startlandschaft zunächst unbekannt; beim ersten natürlichen Anlass bekannt. Startwissen gemäß ENT-69; kein Pflichtzug. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-23",
+    "ENT-69"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-197",
+   "titel": "Nord- und Südrand offenlassen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-G3: A – Nord- und Südrand bewusst offen lassen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-198",
+   "titel": "Lokale Gewässer",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-G4: A – Lokale Flüsse bei Ashbridge und Alderwatch sowie Glassmere-See festlegen; kontinentales Flusssystem offen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-199",
+   "titel": "Wegstufen W0–W5",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-G5: A – Wegstufen statt Kilometer; konsistente Hin- und Rückwege mit flexibler tatsächlicher Reisedauer bei belegter Ursache. W0 keine zusätzliche Zeit für gewöhnliche Szenenbewegung; W5 mit Reisegrenzen und PULSE abstimmen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-200",
+   "titel": "Eigenart aller acht Inhaltssiedlungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-S1: A – Vorschläge für Alderwatch, Glassmere, Ashbridge, Crownheart, Asterhall, Blackgate, Cinder Throne und Thornheart übernehmen und im Detail ausarbeiten; praktische Einführung zuerst in den Startstädten. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "ENT-155"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-201",
+   "titel": "Katalog organischer Siedlungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-S2: A – Beleg 03 §8 als Startkatalog gemeinsam mit G-K2/O-G12-A nutzen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "ENT-185"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-202",
+   "titel": "Einzeln bestätigte natürliche Kanonkandidaten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-S3: A – Ashbridge als Flussstadt mit Gerbereien; Aalfischerei ohne dominierendes Motiv; alter Steinbruch als Vorgeschichte von Mossback ohne Dungeonmechanikänderung; graue Tempelwächterkleidung; blaue Akademiekleidung; wiederkehrende Gasthausnamen als Namensvorrat, nicht automatisch feste Orte; Kronstraßenamt und Kronobstgärten als regionale Eigenart. Andere zufällig entstandene Details bleiben kampagnengebunden. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "WELT-29",
+    "ENT-101"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-203",
+   "titel": "Kulturelle Reichsrichtungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K1: A – Valedorn V-A Grundton, V-B Hauptstadt/Adel, V-C Flussstädte; Caelreth C-A+C-B, C-C im Westen, ländlich bäuerlich-skeptisch; Duskreach D-A, D-B Blackgate/Ostforts, D-C Moor und Hügel; Dominion A-A, A-C Konfliktquelle, A-B gedämpft; Court F-A, F-C für Menschen, F-B selten/später. Teilkulturen statt Monokulturen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-204",
+   "titel": "Kulturkarten im Lorebook",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K2: A – Schlüsselwortgetriggerte Kulturkarten nach Tokenmessung, keine Ruf- oder Haltungszahl. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "TECH-05"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-205",
+   "titel": "Kleinere Herrschaften offenlassen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K3: A – Kleinere Herrschaften nicht vorab füllen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-206",
+   "titel": "Stadttext zu anderen Völkern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K4: A – Menschen anderer Reiche und passende sapiente Monster an Grenzmärkten; keine automatische Einführung klassischer Fantasyvölker. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "WELT-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-207",
+   "titel": "Einheitliche Gildensymbole",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K5: A – Einheitliches Gildenwappen und einheitliche Plakette festlegen; konkreter Entwurf noch offen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-208",
+   "titel": "Eigene Wochentagsnamen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-K6: A – Eigene Wochentagsnamen mit Kalenderpaket WELT-21; konkrete Namen und Kalenderparameter noch offen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-21",
+    "WELT-29"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-209",
+   "titel": "Intelligente Monster: Lore zuerst",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-M1: A – Narratorführung und Artkarten zuerst; mechanische Sapienz und Verhandlung M-S1/M-S2 bei natürlichem Bedarf. Keine sofortige Hybrid-NPC-Architektur oder Kampfwertänderung. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-210",
+   "titel": "Sapienzformen der Monsterreiche",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-M2: A – Gemäß Beleg 04 §5–6, mit individuellen Abweichungen; keine automatische Eigenschaft aus Reichszugehörigkeit. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-211",
+   "titel": "Kobolde als eigenes Volk im Dominion",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-M3: A – Eigenes Volk des Ashen Scale Dominion mit Eidtradition; Art und Körperplan getrennt, kein Automatismus für individuelle Loyalität oder Feindschaft. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-212",
+   "titel": "Gildenaufträge gegen Angehörige von Monsterreichen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-M4: A – Aufträge gegen konkrete Taten auf menschlichem Gebiet, nicht gegen Arten: nur ohne wirksamen Eid-/Paktschutz (z. B. Gesetzlose/Eidbrecher); keine Gildenaufträge innerhalb anerkannter Monsterreiche. Zugehörigkeit allein bewirkt weder Immunität noch Feindschaft; konkrete Tat, Zuständigkeit und Schutzabrede prüfen. Unabhängige Goblinpopulationen bleiben unberührt. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08",
+    "QUEST-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-213",
+   "titel": "Erste neue obere F-Dungeons",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-D1: A – D1 Howling Cleft und D2 Scarp Hold zuerst, D3 Bellwater Crypt/D4 Singing Seam danach. Profile und gemischte Slots nach aktueller Kampfkorrektur gezielt kalibrieren; experimentelle Werte nicht als Produktregel übernehmen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-11",
+    "ENT-162",
+    "ENT-194"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-214",
+   "titel": "Dauerhaftes gewaltfreies Dungeonende zurückstellen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-D2: A – Für erste neue Dungeons kein dauerhafter gewaltfreier Endstatus; später gesondert entscheiden, gewaltfreie Begegnungen bleiben zulässig. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-11",
+    "QUEST-04"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-215",
+   "titel": "Einstiegsdungeons unverändert",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-D3: A – Bestehende Einstiegsdungeons vorerst auch in ihrer Lore nicht umbauen; spätere Lore-Vertiefung gesondert entscheiden. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-11",
+    "ENT-101"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-216",
+   "titel": "Legenden zuerst als Überlieferungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-L1: A – Überlieferungs-Lore ohne offenbartes Weltwissen; tatsächliche Weltwahrheit und einmalige Funde später über G-L2/D3. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-30",
+    "WELT-24"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-217",
+   "titel": "Erste Legenden L0–L3",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-L2: A – Der Hohle König, Die Asche der Brücke, Die Kompanie vom Grauen Furt und Die Schule ohne Dach zuerst; L4–L6 bleiben Vorrat. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-30"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-218",
+   "titel": "Registervorschlag Forschung I übernehmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "I-R1: A – Vier neue Ideen, zehn Belegergänzungen, Entscheidungen und GPT-I-01–09 übernehmen. MON-08 für separaten J-Vorschlag freihalten; keine Produktimplementierung. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-29",
+    "WELT-30",
+    "MON-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-219",
+   "titel": "Weltgerüst und Wissensgrenzen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-01: Weltgerüst, Spielerwissen, Narratorwissen und Erreichbarkeit getrennt. Geografische Daten dürfen keine unbekannten Ziele offenbaren. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-23",
+    "ENT-69"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-220",
+   "titel": "Flexible Wegstufen ohne Pflichtzüge",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-02: Wegstufen als konsistente Reisegrößen, keine universellen Reisezeiten. Keine neuen Pflichtzüge, zusätzliche PULSE-Lotterie oder künstliche Verlängerung gewöhnlicher Szenenbewegung. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17",
+    "WELT-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-221",
+   "titel": "Eine Siedlungsarchitektur G-K2",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-03: Siedlungseigenart ausschließlich über G-K2; keine zweite Siedlungsdatenbank, automatische NPC-Erzeugung oder simulierten Warenbestände. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "ENT-155",
+    "ENT-185"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-222",
+   "titel": "Sapienz und mechanische Autorität",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-04: Sapienz, Spezies, Körperplan, Rang, Zugehörigkeit und tatsächliche Feindschaft getrennt; Artkarte allein erzeugt keine mechanische Verhandlungsberechtigung. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-223",
+   "titel": "Drei Zugänge als Gestaltungsheuristik",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-05: Drei-Zugänge-Regel nur als Gestaltungs-/Prüfheuristik für bedeutsame verborgene Inhalte, nicht Pflicht für jeden Weltanker. Keine drei verpflichtenden Hinweise oder Suchhandlungen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "WELT-30"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-224",
+   "titel": "Legendenwahrheit und einmalige Funde verankern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-06: Falsche, widersprüchliche und unvollständige Überlieferungen erlaubt; einzigartige tatsächliche Belohnungen und Weltwahrheiten benötigen D/G-Ankergrundlage. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-30",
+    "WELT-24"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-225",
+   "titel": "E-Kalibrierung und Slotarchitektur",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-07: Neue Dungeons über bestehende E-Kalibrierung und tatsächliche Slotarchitektur. Keine parallele Balanceentwicklung oder Änderung der Einstiegsdungeons. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-11",
+    "ENT-101",
+    "ENT-194"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-226",
+   "titel": "Lore und Kontext gegen Forschung F prüfen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-08: Zusätzliche Lore und Kontextzeilen gegen Forschung F prüfen. Keine Verdrängung relevanter Begleiter-, Quest-, Szenen- oder Autoritätsinformationen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-05",
+    "WELT-29"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-227",
+   "titel": "Prompt-Hygiene ohne Vertragsverlust",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung I, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-I-09: Promptbeispiele neutralisieren, ohne Planner-/Extractor-Verträge oder ihre Schutzfälle abzuschwächen. Keine pauschale Entfernung nützlicher Beispiele; I-P0 eigener Produktauftrag. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-05",
+    "PLAN-06"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
     ]
    ]
   }

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 164 Einträge (33 umgesetzt, 44 teilweise, 86 nicht umgesetzt, 1 ungeklärt) · 194 Entscheidungen.
+**Stand 2026-11-30:** 168 Einträge (33 umgesetzt, 44 teilweise, 90 nicht umgesetzt, 1 ungeklärt) · 227 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -35,6 +35,9 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [WELT-25](ideenregister/REGISTER.md#welt-25) | Siedlungseigenart: feste lokale Identität jeder Siedlung | nicht umgesetzt | beschlossen · Nutzer (Forschung G, 30.11.2026) | Jede Siedlung erhält bei Entstehung eine feste Eigenart (Spezialgewerbe, Brauch, örtliche Besonderheit, Wahrzeichen), beim ersten Besuch sichtbar. Inhaltssiedlungen handgeschrieben, im Spiel entstandene aus kleinem Katalog per Seed.; Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. |
 | [WELT-26](ideenregister/REGISTER.md#welt-26) | Freiwillige Zwischenzeit auf ausdrücklichen Spielerwunsch | nicht umgesetzt | zurückgestellt · Reviewer (GPT, Forschung G, 30.11.2026) | G-42: längere Zwischenzeit für Lernen, Erholung oder Aufenthalt; keine erzwungenen Zeitsprünge oder automatische Hintergrundsimulation.; Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung. |
 | [WELT-27](ideenregister/REGISTER.md#welt-27) | Regionale Folgen besonderer Bossereignisse | nicht umgesetzt | zurückgestellt · Reviewer (GPT, Forschung G, 30.11.2026) | G-43: lokale erzählerische Folgen gebuchter Bossereignisse, später ggf. mechanisch bei gesondertem Nachweis. Keine automatische Weltänderung durch bloßen Zeitablauf.; Späterer Bedarfsbeleg und gesonderte Nutzerentscheidung. |
+| [WELT-28](ideenregister/REGISTER.md#welt-28) | Regionsgerüst und Wegnetz mit Wegstufen (Gerüst + organisches Wachstum) | nicht umgesetzt | beschlossen · Nutzer (Forschung I, 30.11.2026) | Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.; Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen. |
+| [WELT-29](ideenregister/REGISTER.md#welt-29) | Reichsrichtungen, Teilkulturen und Kulturkarten als Lore | nicht umgesetzt | beschlossen · Nutzer (Forschung I, 30.11.2026) | Je Reich eine gewählte Gestaltungsrichtung mit Teilkulturen (Hauptstadt, Provinz, Grenze, Berufsgruppen) als schlüsselwortgetriggerte Lorebook-Einträge; Kulturkarte (Werte, Tabus, Anrede, Dienstleistung, Haltung zu Rang/Gilde/Monstern, Namen, Baustoffe, Spannungen) ohne Enginefunktion.; Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten. |
+| [WELT-30](ideenregister/REGISTER.md#welt-30) | Legendeninhalte als Überlieferungen vor dem Legendenanker | nicht umgesetzt | beschlossen · Nutzer (Forschung I, 30.11.2026) | Konkrete Legenden (z. B. L0–L6) zunächst nur als Überlieferungen mit Trägern im Lorebook; Weltwahrheit erst mit G-L2/D3 als geheimer Fakt; Überreste als Weltanker (G-M1).; Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker. |
 
 ### NPC – NPC-Gedächtnis und Beziehungen
 
@@ -89,6 +92,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [MON-05](ideenregister/REGISTER.md#mon-05) | Artkonsistenz, Artkarte, Content-Ehrlichkeit; Nutzerentscheidungen der Monsteranalyse | nicht umgesetzt | zur Entscheidung · Nutzer | A3 Artkonsistenz, A4 Elite-Text ohne Mechanik, M-E Artkarte; acht Entscheidungen plus zehn Fragen unbeantwortet |
 | [MON-06](ideenregister/REGISTER.md#mon-06) | Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite | nicht umgesetzt | zurückgestellt · Nutzer (Bossloot U1–U11) | – |
 | [MON-07](ideenregister/REGISTER.md#mon-07) | Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer) | nicht umgesetzt | beschlossen · Nutzer (Forschung G, 30.11.2026) | Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.; Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit. |
+| [MON-09](ideenregister/REGISTER.md#mon-09) | Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan | nicht umgesetzt | beschlossen · Nutzer (Forschung I, 30.11.2026) | Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.; Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag. |
 
 ### PROG – Progression und Ränge
 
@@ -426,6 +430,39 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-192](ideenregister/REGISTER.md#ent-192) | Individuelles Begleiterwachstum getrennt von Gruppensummen ausweisen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
 | [ENT-193](ideenregister/REGISTER.md#ent-193) | Rangübertritte aus Kampf- und Quest-XP getrennt vollständig erfassen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
 | [ENT-194](ideenregister/REGISTER.md#ent-194) | Gemischte Dungeonbegegnungen am echten Slotpfad abnehmen | festgelegt | Nutzer (E-Kalibrierung V2, 30.11.2026) | gilt |
+| [ENT-195](ideenregister/REGISTER.md#ent-195) | Geografiemodell Gerüst und Wachstum | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-196](ideenregister/REGISTER.md#ent-196) | Organische Kenntnis der Startlandschaft | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-197](ideenregister/REGISTER.md#ent-197) | Nord- und Südrand offenlassen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-198](ideenregister/REGISTER.md#ent-198) | Lokale Gewässer | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-199](ideenregister/REGISTER.md#ent-199) | Wegstufen W0–W5 | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-200](ideenregister/REGISTER.md#ent-200) | Eigenart aller acht Inhaltssiedlungen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-201](ideenregister/REGISTER.md#ent-201) | Katalog organischer Siedlungen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-202](ideenregister/REGISTER.md#ent-202) | Einzeln bestätigte natürliche Kanonkandidaten | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-203](ideenregister/REGISTER.md#ent-203) | Kulturelle Reichsrichtungen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-204](ideenregister/REGISTER.md#ent-204) | Kulturkarten im Lorebook | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-205](ideenregister/REGISTER.md#ent-205) | Kleinere Herrschaften offenlassen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-206](ideenregister/REGISTER.md#ent-206) | Stadttext zu anderen Völkern | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-207](ideenregister/REGISTER.md#ent-207) | Einheitliche Gildensymbole | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-208](ideenregister/REGISTER.md#ent-208) | Eigene Wochentagsnamen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-209](ideenregister/REGISTER.md#ent-209) | Intelligente Monster: Lore zuerst | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-210](ideenregister/REGISTER.md#ent-210) | Sapienzformen der Monsterreiche | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-211](ideenregister/REGISTER.md#ent-211) | Kobolde als eigenes Volk im Dominion | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-212](ideenregister/REGISTER.md#ent-212) | Gildenaufträge gegen Angehörige von Monsterreichen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-213](ideenregister/REGISTER.md#ent-213) | Erste neue obere F-Dungeons | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-214](ideenregister/REGISTER.md#ent-214) | Dauerhaftes gewaltfreies Dungeonende zurückstellen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-215](ideenregister/REGISTER.md#ent-215) | Einstiegsdungeons unverändert | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-216](ideenregister/REGISTER.md#ent-216) | Legenden zuerst als Überlieferungen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-217](ideenregister/REGISTER.md#ent-217) | Erste Legenden L0–L3 | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-218](ideenregister/REGISTER.md#ent-218) | Registervorschlag Forschung I übernehmen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-219](ideenregister/REGISTER.md#ent-219) | Weltgerüst und Wissensgrenzen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-220](ideenregister/REGISTER.md#ent-220) | Flexible Wegstufen ohne Pflichtzüge | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-221](ideenregister/REGISTER.md#ent-221) | Eine Siedlungsarchitektur G-K2 | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-222](ideenregister/REGISTER.md#ent-222) | Sapienz und mechanische Autorität | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-223](ideenregister/REGISTER.md#ent-223) | Drei Zugänge als Gestaltungsheuristik | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-224](ideenregister/REGISTER.md#ent-224) | Legendenwahrheit und einmalige Funde verankern | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-225](ideenregister/REGISTER.md#ent-225) | E-Kalibrierung und Slotarchitektur | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-226](ideenregister/REGISTER.md#ent-226) | Lore und Kontext gegen Forschung F prüfen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-227](ideenregister/REGISTER.md#ent-227) | Prompt-Hygiene ohne Vertragsverlust | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

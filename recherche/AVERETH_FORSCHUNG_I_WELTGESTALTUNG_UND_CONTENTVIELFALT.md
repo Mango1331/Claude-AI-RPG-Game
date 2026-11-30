@@ -1,6 +1,6 @@
 # Avereth – Forschung I: Weltgestaltung, Geografie, Kulturen, Ökologie und nachhaltige Content-Vielfalt
 
-**30.11.2026 · Forschungsbericht. Keine Produktimplementierung, keine Kanon- oder Registeränderung, keine Providerrequests, keine neuen Remote-Branches. Alle neu entwickelten Inhalte sind Vorschläge bis zur Nutzerbestätigung.**
+**30.11.2026 · Forschungsbericht; Nutzerentscheidungen nach GPT-Gegenreview bestätigt und im Register übernommen. Keine Produktimplementierung, keine Änderung des Design-Kanons oder der Produkt-Lore, keine Providerrequests, keine neuen Remote-Branches. Nicht bestätigte konkrete Beispiele bleiben Vorschläge.**
 
 **Verifizierte Basis:** `main` `ca01c709` (Arbeitsbeginn) · technisch abgenommenes Produkt **.277** `cd5a9536` (Content, Lorebook v0.14, Engine-Code nur lesend in einem lokalen Checkout) · **.278** (Fachplan B Paket 1 und C-0, Produkt `208b9b1d`) wurde während der Arbeit technisch abgenommen (`main` `a5a03aff`) und vor der Veröffentlichung abgeglichen. Es ändert keine Weltinhalte außer neuen Wortlisten für offene Stadtorte, Schutz und Wache (`rules.json`). Zur selben Zeit erschienen Forschung F und J; die Bezüge stehen in §16.
 
@@ -37,7 +37,7 @@
 8. **Die meisten Vorschläge brauchen keine neue Engine.** Von über dreißig Vorschlägen sind die meisten Lore, Narratorführung, Content in vorhandenen Feldern oder bereits bestätigte Mechanik (G-K2, G-M1, G-M6, E2, B 3A, D3). Wirklich neu wären nur: Landschaftszuordnung organischer Orte (klein), Wegkanten mit Wegstufen (mittel) und Verhandlungsfähigkeit sapienter Kreaturen (klein–mittel) (§10, §14).
 9. **Ein modularer Contentbaukasten** mit sechs Umsetzungsarten, Schemata (Landschaft, Wegkante, Siedlungseigenart, Kultur, Art, Dungeon, Legende, Paketmanifest), Regeln „Saatgut statt Drehbuch“ und einem Prüfskript steht für spätere Coding-Agents bereit (§10, Beleg 08).
 10. **Natürliche Kampagnen** liefern vor allem gewöhnliches Lokales (Gasthäuser, Wirtsleute, Habitate, Wege) und einzelne wiederkehrende Motive; Details und Widersprüche in §2.4 und Beleg 10.
-11. **Elf Contentpakete I-P0–I-P10** und **24 offene Nutzerentscheidungen** (§13, §15); ein Registervorschlag (vier neue Einträge, zehn Ergänzungen) ist in einer Wegwerfkopie geprüft, aber nicht angewendet (§16).
+11. **Elf Contentpakete I-P0–I-P10** und **24 bestätigte Nutzerentscheidungen** und neun GPT-Präzisierungen (§13, §15); vier neue Einträge und zehn Belegergänzungen im Register übernommen (§16).
 
 ---
 
@@ -635,7 +635,7 @@ Skala ++ sehr gut · + gut · ○ neutral · − Risiko. „Spielwert“ stützt
 
 ## 15. Offene Weltgestaltungsfragen und Nutzerentscheidungen
 
-Empfehlung jeweils zuerst **[V]**; keine dieser Entscheidungen ist getroffen.
+Historische Auswahlvarianten der ursprünglichen Forschung; die bestätigte Planungsrichtung folgt im Entscheidungsabschnitt. Die Optionen selbst bleiben als Beleg erhalten.
 
 | # | Frage | Optionen |
 |---|---|---|
@@ -668,14 +668,62 @@ Empfehlung jeweils zuerst **[V]**; keine dieser Entscheidungen ist getroffen.
 
 ---
 
-## 16. Registerbezug (Vorschlag, nicht angewendet)
+<a name="bestaetigte-nutzerentscheidungen-forschung-i"></a>
+
+### Bestätigte Nutzerentscheidungen Forschung I (30.11.2026)
+
+Alle 24 Entscheidungen mit Variante A bestätigt, I-S3 gemäß GPT-Einzelempfehlungen und I-M4 mit GPT-Präzisierung. GPT-I-01 bis GPT-I-09 ausdrücklich übernommen. Planungsrichtungen, keine Produktimplementierungsfreigabe; nicht bestätigte konkrete Beispiele bleiben Entwürfe.
+
+| Kennung | Bestätigter Inhalt | Register |
+|---|---|---|
+| I-G1 | A – Wenige feste Landschaften, Hauptwege und Beziehungen; lokale Orte wachsen organisch hinein. Keine vollständig handgeschriebene Weltkarte. | [ENT-195](../ideenregister/REGISTER.md#ent-195) |
+| I-G2 | A – Startlandschaft zunächst unbekannt; beim ersten natürlichen Anlass bekannt. Startwissen gemäß ENT-69; kein Pflichtzug. | [ENT-196](../ideenregister/REGISTER.md#ent-196) |
+| I-G3 | A – Nord- und Südrand bewusst offen lassen. | [ENT-197](../ideenregister/REGISTER.md#ent-197) |
+| I-G4 | A – Lokale Flüsse bei Ashbridge und Alderwatch sowie Glassmere-See festlegen; kontinentales Flusssystem offen. | [ENT-198](../ideenregister/REGISTER.md#ent-198) |
+| I-G5 | A – Wegstufen statt Kilometer; konsistente Hin- und Rückwege mit flexibler tatsächlicher Reisedauer bei belegter Ursache. W0 keine zusätzliche Zeit für gewöhnliche Szenenbewegung; W5 mit Reisegrenzen und PULSE abstimmen. | [ENT-199](../ideenregister/REGISTER.md#ent-199) |
+| I-S1 | A – Vorschläge für Alderwatch, Glassmere, Ashbridge, Crownheart, Asterhall, Blackgate, Cinder Throne und Thornheart übernehmen und im Detail ausarbeiten; praktische Einführung zuerst in den Startstädten. | [ENT-200](../ideenregister/REGISTER.md#ent-200) |
+| I-S2 | A – Beleg 03 §8 als Startkatalog gemeinsam mit G-K2/O-G12-A nutzen. | [ENT-201](../ideenregister/REGISTER.md#ent-201) |
+| I-S3 | A – Ashbridge als Flussstadt mit Gerbereien; Aalfischerei ohne dominierendes Motiv; alter Steinbruch als Vorgeschichte von Mossback ohne Dungeonmechanikänderung; graue Tempelwächterkleidung; blaue Akademiekleidung; wiederkehrende Gasthausnamen als Namensvorrat, nicht automatisch feste Orte; Kronstraßenamt und Kronobstgärten als regionale Eigenart. Andere zufällig entstandene Details bleiben kampagnengebunden. | [ENT-202](../ideenregister/REGISTER.md#ent-202) |
+| I-K1 | A – Valedorn V-A Grundton, V-B Hauptstadt/Adel, V-C Flussstädte; Caelreth C-A+C-B, C-C im Westen, ländlich bäuerlich-skeptisch; Duskreach D-A, D-B Blackgate/Ostforts, D-C Moor und Hügel; Dominion A-A, A-C Konfliktquelle, A-B gedämpft; Court F-A, F-C für Menschen, F-B selten/später. Teilkulturen statt Monokulturen. | [ENT-203](../ideenregister/REGISTER.md#ent-203) |
+| I-K2 | A – Schlüsselwortgetriggerte Kulturkarten nach Tokenmessung, keine Ruf- oder Haltungszahl. | [ENT-204](../ideenregister/REGISTER.md#ent-204) |
+| I-K3 | A – Kleinere Herrschaften nicht vorab füllen. | [ENT-205](../ideenregister/REGISTER.md#ent-205) |
+| I-K4 | A – Menschen anderer Reiche und passende sapiente Monster an Grenzmärkten; keine automatische Einführung klassischer Fantasyvölker. | [ENT-206](../ideenregister/REGISTER.md#ent-206) |
+| I-K5 | A – Einheitliches Gildenwappen und einheitliche Plakette festlegen; konkreter Entwurf noch offen. | [ENT-207](../ideenregister/REGISTER.md#ent-207) |
+| I-K6 | A – Eigene Wochentagsnamen mit Kalenderpaket WELT-21; konkrete Namen und Kalenderparameter noch offen. | [ENT-208](../ideenregister/REGISTER.md#ent-208) |
+| I-M1 | A – Narratorführung und Artkarten zuerst; mechanische Sapienz und Verhandlung M-S1/M-S2 bei natürlichem Bedarf. Keine sofortige Hybrid-NPC-Architektur oder Kampfwertänderung. | [ENT-209](../ideenregister/REGISTER.md#ent-209) |
+| I-M2 | A – Gemäß Beleg 04 §5–6, mit individuellen Abweichungen; keine automatische Eigenschaft aus Reichszugehörigkeit. | [ENT-210](../ideenregister/REGISTER.md#ent-210) |
+| I-M3 | A – Eigenes Volk des Ashen Scale Dominion mit Eidtradition; Art und Körperplan getrennt, kein Automatismus für individuelle Loyalität oder Feindschaft. | [ENT-211](../ideenregister/REGISTER.md#ent-211) |
+| I-M4 | A – Aufträge gegen konkrete Taten auf menschlichem Gebiet, nicht gegen Arten: nur ohne wirksamen Eid-/Paktschutz (z. B. Gesetzlose/Eidbrecher); keine Gildenaufträge innerhalb anerkannter Monsterreiche. Zugehörigkeit allein bewirkt weder Immunität noch Feindschaft; konkrete Tat, Zuständigkeit und Schutzabrede prüfen. Unabhängige Goblinpopulationen bleiben unberührt. | [ENT-212](../ideenregister/REGISTER.md#ent-212) |
+| I-D1 | A – D1 Howling Cleft und D2 Scarp Hold zuerst, D3 Bellwater Crypt/D4 Singing Seam danach. Profile und gemischte Slots nach aktueller Kampfkorrektur gezielt kalibrieren; experimentelle Werte nicht als Produktregel übernehmen. | [ENT-213](../ideenregister/REGISTER.md#ent-213) |
+| I-D2 | A – Für erste neue Dungeons kein dauerhafter gewaltfreier Endstatus; später gesondert entscheiden, gewaltfreie Begegnungen bleiben zulässig. | [ENT-214](../ideenregister/REGISTER.md#ent-214) |
+| I-D3 | A – Bestehende Einstiegsdungeons vorerst auch in ihrer Lore nicht umbauen; spätere Lore-Vertiefung gesondert entscheiden. | [ENT-215](../ideenregister/REGISTER.md#ent-215) |
+| I-L1 | A – Überlieferungs-Lore ohne offenbartes Weltwissen; tatsächliche Weltwahrheit und einmalige Funde später über G-L2/D3. | [ENT-216](../ideenregister/REGISTER.md#ent-216) |
+| I-L2 | A – Der Hohle König, Die Asche der Brücke, Die Kompanie vom Grauen Furt und Die Schule ohne Dach zuerst; L4–L6 bleiben Vorrat. | [ENT-217](../ideenregister/REGISTER.md#ent-217) |
+| I-R1 | A – Vier neue Ideen, zehn Belegergänzungen, Entscheidungen und GPT-I-01–09 übernehmen. MON-08 für separaten J-Vorschlag freihalten; keine Produktimplementierung. | [ENT-218](../ideenregister/REGISTER.md#ent-218) |
+| GPT-I-01 | Weltgerüst, Spielerwissen, Narratorwissen und Erreichbarkeit getrennt. Geografische Daten dürfen keine unbekannten Ziele offenbaren. | [ENT-219](../ideenregister/REGISTER.md#ent-219) |
+| GPT-I-02 | Wegstufen als konsistente Reisegrößen, keine universellen Reisezeiten. Keine neuen Pflichtzüge, zusätzliche PULSE-Lotterie oder künstliche Verlängerung gewöhnlicher Szenenbewegung. | [ENT-220](../ideenregister/REGISTER.md#ent-220) |
+| GPT-I-03 | Siedlungseigenart ausschließlich über G-K2; keine zweite Siedlungsdatenbank, automatische NPC-Erzeugung oder simulierten Warenbestände. | [ENT-221](../ideenregister/REGISTER.md#ent-221) |
+| GPT-I-04 | Sapienz, Spezies, Körperplan, Rang, Zugehörigkeit und tatsächliche Feindschaft getrennt; Artkarte allein erzeugt keine mechanische Verhandlungsberechtigung. | [ENT-222](../ideenregister/REGISTER.md#ent-222) |
+| GPT-I-05 | Drei-Zugänge-Regel nur als Gestaltungs-/Prüfheuristik für bedeutsame verborgene Inhalte, nicht Pflicht für jeden Weltanker. Keine drei verpflichtenden Hinweise oder Suchhandlungen. | [ENT-223](../ideenregister/REGISTER.md#ent-223) |
+| GPT-I-06 | Falsche, widersprüchliche und unvollständige Überlieferungen erlaubt; einzigartige tatsächliche Belohnungen und Weltwahrheiten benötigen D/G-Ankergrundlage. | [ENT-224](../ideenregister/REGISTER.md#ent-224) |
+| GPT-I-07 | Neue Dungeons über bestehende E-Kalibrierung und tatsächliche Slotarchitektur. Keine parallele Balanceentwicklung oder Änderung der Einstiegsdungeons. | [ENT-225](../ideenregister/REGISTER.md#ent-225) |
+| GPT-I-08 | Zusätzliche Lore und Kontextzeilen gegen Forschung F prüfen. Keine Verdrängung relevanter Begleiter-, Quest-, Szenen- oder Autoritätsinformationen. | [ENT-226](../ideenregister/REGISTER.md#ent-226) |
+| GPT-I-09 | Promptbeispiele neutralisieren, ohne Planner-/Extractor-Verträge oder ihre Schutzfälle abzuschwächen. Keine pauschale Entfernung nützlicher Beispiele; I-P0 eigener Produktauftrag. | [ENT-227](../ideenregister/REGISTER.md#ent-227) |
+
+---
+
+## 16. Registerbezug (übernommen)
+
+Vier neue Ideen WELT-28, WELT-29, WELT-30, MON-09 sowie zehn Belegergänzungen übernommen. ENT-195–ENT-227 dokumentieren 24 Nutzerentscheidungen und neun bestätigte GPT-Präzisierungen. MON-08 bleibt für den separaten J-Vorschlag frei. Die ursprüngliche Vorschlagsdatei und ihr Wegwerfkopien-Prüfskript bleiben unveränderte historische Belege. Weitere Statusänderungen erst bei tatsächlicher Umsetzung.
+
+### Ursprünglicher Registervorschlag (historischer Beleg)
 
 Datei: [`register_vorschlag_forschung_i.json`](AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/register_vorschlag_forschung_i.json); Prüfskript [`skripte/i03_registervorschlag_pruefen.py`](AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/skripte/i03_registervorschlag_pruefen.py) wendet den Vorschlag in einer **Wegwerfkopie** an und lässt `register.py --ohne-git --schreiben` dort laufen.
 
 - **Neuer Forschungsbereich:** I „Weltgestaltung und Contentvielfalt“.
 - **Neue Einträge (Vorschlag, Stand „vorgeschlagen“, Reviewer Claude):** **WELT-28** Regionsgerüst und Wegnetz mit Wegstufen · **WELT-29** Reichsrichtungen, Teilkulturen und Kulturkarten als Lore · **WELT-30** Legendeninhalte als Überlieferungen vor dem Legendenanker · **MON-09** Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan. MON-08 ist durch den Registervorschlag von Forschung J belegt (rangbezogene Kreaturenwahrnehmung); beide Vorschläge sind nicht angewendet.
 - **Ergänzungen bestehender Einträge (Beobachtung + Beleg):** WELT-08, WELT-13, WELT-17, WELT-24, WELT-25, MON-05 (sieben der acht offenen Entscheidungen sind durch A1/A2 de facto beantwortet), MON-07, PROG-11, PROG-09, UI-I1.
-- **Keine neuen Entscheidungen (ENT):** Nutzerentscheidungen dieser Forschung stehen aus (§15).
+- **Historischer Vorschlagsstand:** Vor der Nutzerbestätigung enthielt der Vorschlag noch keine ENT-Entscheidungen; aktueller Stand siehe oben.
 - **Prüfergebnis:** siehe [README des Belegordners](AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/README.md#registervorschlag).
 
 **Parallel veröffentlichte Forschungen (Abgleich anhand der Kurzfassungen):**

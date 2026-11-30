@@ -26,7 +26,7 @@ export class Chat4 {
      * @param {{seed?: number, greeting?: string, listings?: object[]|null, boardFails?: boolean}} opts listings: what the
      *   Board generator answers (a fixture's listings, ids removed as the generator never writes ids)
      */
-    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, planner } = {}) {
+    constructor(content, { seed = 7, greeting = GREETING, listings = null, boardFails = false, legacyPrivateQuests = false, fProgression = false, fBalance = false, starterAoe = false, organicPlaces = false, planner } = {}) {
         this.content = content;
         this.chat = [{ mes: greeting, is_user: false, is_system: false, extra: {} }];
         ensureCampaign(this.chat, content, { seed, runtime: 'v4', planner });
@@ -34,6 +34,9 @@ export class Chat4 {
         if (!starterAoe) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.starter_aoe;
         if (!fBalance) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.f_balance;
         if (!fProgression) delete rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.f_progression;
+        // .277 (E1-B): historical movement and place scenarios play in a world Alaric already knows; tests of the organic
+        // start knowledge opt in (organicPlaces) and keep the places of the world he has not learned of yet
+        if (!organicPlaces) for (const p of rec(this.chat[0]).events.find(e => e.t === 'campaign.started').d.places || []) if (p.known === 'unknown') delete p.known;
         // Rule-1 fixtures replay the old campaign-start format; product campaigns keep the new flag.
         if (content.start.ruleset === 1 || legacyPrivateQuests) {
             const start = rec(this.chat[0]).events.find(e => e.t === 'campaign.started');

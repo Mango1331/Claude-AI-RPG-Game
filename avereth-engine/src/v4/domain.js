@@ -642,8 +642,11 @@ export function supportedRanks(state, content, settlement) {
  * The place tree a V4 campaign starts with (plan §6.1): every realm, every settlement of the content (lore.json) under
  * its realm, the engine's fixed Guild hall node in each settlement with a branch (rules.guild.branch_kinds), and the
  * spot the campaign begins at, outside its city. Deterministic: the same content gives the same tree.
+ * .277 (decision E1-B, organic): Alaric comes from Earth. He knows his start city, its Guild hall, its realm and the spot
+ * he stands at; every other place of the world exists with known 'unknown' until a report, the Guild's board or his own
+ * arrival makes it known (src/v4/known.js). The world's stock stays the same.
  */
-export function seedPlaces(content, loc, startName) {
+export function seedPlaces(content, loc, startName, { organic = false } = {}) {
     const places = [];
     const branch = content.rules.guild?.branch_kinds || [];
     for (const f of content.factions.values()) {
@@ -665,6 +668,10 @@ export function seedPlaces(content, loc, startName) {
     }
     const at = `${loc.id}.verge`;
     places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: [], by: 'content' });
+    if (organic) {
+        const known = new Set([loc.id, `${loc.id}.guild_hall`, loc.realm, at].filter(Boolean));
+        for (const p of places) if (!known.has(p.id)) p.known = 'unknown';
+    }
     return { places, at };
 }
 

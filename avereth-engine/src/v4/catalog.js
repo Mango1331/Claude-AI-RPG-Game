@@ -114,7 +114,11 @@ export function catalogPlaces(state, extra = [], { hidden = false } = {}) {
         const d = dungeonOf(state, id);
         return !d || d === id || (d === mine && (roomKnown(state, id) || secret.has(id)));
     };
-    const add = (id) => { if (id && state.places[id] && id !== at && !ids.includes(id) && state.places[id].kind !== 'realm' && fits(id)) ids.push(id); };
+    // .277 (E1-B): a place of the world he has not learned of yet is not named to the models as one of his places (it is
+    // found by its name when the story or the player names it: src/v4/place_book.js resolvePlaceRef); this turn's own
+    // destinations (extra) always are
+    const unknown = (id) => state.places[id]?.known === 'unknown' && !knownPlace(state, id);
+    const add = (id, own = false) => { if (id && state.places[id] && id !== at && !ids.includes(id) && state.places[id].kind !== 'realm' && fits(id) && (own || !unknown(id))) ids.push(id); };
     // Patch 7: the ways from here first, so a long list of the land does not hide them; and the land outside the
     // dungeon (its realm too: the way out of a ruin in the wilds)
     for (const e of exitsFrom(state, at, { hidden })) add(e.to);
@@ -147,7 +151,7 @@ export function catalogPlaces(state, extra = [], { hidden = false } = {}) {
     nearDungeons(state, town, realm).slice(0, 2).forEach((id) => add(id));
     // Patch 2: the places he knows by report, a few, newest report first (wherever he is: he may set off for them)
     reportedPlaces(state).slice(0, 4).forEach((p) => add(p.id));
-    for (const id of extra) add(id);
+    for (const id of extra) add(id, true);
     return ids.map((id) => placeEntry(state, id));
 }
 

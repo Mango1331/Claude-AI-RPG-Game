@@ -36,7 +36,7 @@ import { LOOT_WORDS, lootedHere } from './loot.js';
 import { shopSearch, findTrades } from './settlement.js';
 import { journeyReady, knownAt, personLabel } from './catalog.js';
 import { continueOptions, setIntentEvents, endIntentEvents, activeIntents, goSetsGoal } from './intents.js';
-import { knownByName } from './known.js';
+import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
 import { stepFields, GATE_WORDS } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
@@ -1770,7 +1770,10 @@ const HANDLERS = {
             ctx.boardShown = { branch, rank, failed: true };
             return { status: 'resolved', reason: 'generator_failed', line: `READS the board${when} — BOARD RESULT UNCONFIRMED (technical generation failure): no official notices were established by this read. This is not an empty board, closure, delivery schedule or waiting requirement in the world; invent none. The player may retry reading immediately, without waiting in-game.` };
         }
-        if (!ahead) emit({ t: 'board.shown', d: { branch, rank, listings: listed.map((q) => q.id) } });
+        if (!ahead) {
+            emit({ t: 'board.shown', d: { branch, rank, listings: listed.map((q) => q.id) } });
+            for (const e of boardPlaceEvents(s, listed.map((q) => q.id))) emit(e); // .277 (E1-B): its places are known now
+        }
         else ctx.conditionals.push({ seq: c.seq, kind: 'board', condition: 'arrive_guild_hall', hall, branch, rank, listings: listed.map((q) => q.id) });
         ctx.boardShown = { branch, rank, listings: listed.map((q) => q.id) };
         // Patch 8: a cull's number and a Dungeon level to clear show on the board (src/v4/guild.js goalText)

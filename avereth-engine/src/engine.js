@@ -71,7 +71,9 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
         ...st.initial_facts.map((f) => ({ id: `f.pc.${f.p}`, s: f.s, p: f.p, o: f.o, visibility: f.visibility })),
     ].map((f) => ({ ...f, since: at, until: null, importance: 0.9, hard: false, source: { kind: 'campaign_start' } }));
     const knowledge = facts.map((f) => ({ who: 'pc', about: f.id, stance: 'knows', source: 'self', ...at }));
-    const v4 = runtime === 'v4' ? seedPlaces(content, loc, startPlace(content, loc)) : null;
+    // .277 (decision E1-B): a campaign of the product rules knows at its start only where Alaric is, his start city with
+    // its Guild hall and its realm; the world's other places exist and are learned in play (src/v4/domain.js seedPlaces)
+    const v4 = runtime === 'v4' ? seedPlaces(content, loc, startPlace(content, loc), { organic: ruleset >= 2 }) : null;
     return [{
         t: 'campaign.started',
         d: {

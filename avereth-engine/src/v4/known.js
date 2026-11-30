@@ -7,8 +7,9 @@
 // marks the place "false"; the world's facts stay untouched. Arriving at it, under whatever new words, is the same id.
 import { normText } from '../util.js';
 
-/** Statuses of a known place: by report, seen (he has been there), or the report proved wrong. */
-export const KNOWN = { reported: 'reported', visited: 'visited', false: 'false' };
+/** Statuses of a known place: by report, seen (he has been there), the report proved wrong, or (.277, E1-B) a place of the
+ * world he has not learned of yet. */
+export const KNOWN = { reported: 'reported', visited: 'visited', false: 'false', unknown: 'unknown' };
 
 /** A place of this realm with this name (a reported one only, unless any will do). */
 export function knownByName(s, name, realm, { reportedOnly = false } = {}) {
@@ -37,7 +38,9 @@ export function reportPlace(s, d, emit, { by = null, place }) {
         if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: { known: KNOWN.false }, report: { ...report, how: 'disproved' } } });
         return { id: r.id };
     }
-    // a place he has stood at (or one the world was built with) needs no report; a reported one collects its sources
+    // a place he has stood at (or one the world was built with) needs no report; a reported one collects its sources;
+    // .277 (E1-B): a place of the world he had not learned of is known now, by this report
+    if (p.known === KNOWN.unknown) emit({ t: 'place.updated', d: { id: r.id, set: { known: KNOWN.reported }, report } });
     if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: {}, report } });
     return { id: r.id };
 }
@@ -58,10 +61,28 @@ export function reportedTarget(s, auth, expected, ref, seq = null, scene = null)
     return go.to;
 }
 
-/** The places of the reported kind on the way up from id (itself first). */
+/**
+ * .277 (E1-B): reading a Guild board tells him where its contracts lie: a place of the world he had not learned of (a
+ * content Dungeon to clear, a hunting ground) is known by the Guild's written report from this reading on.
+ */
+export function boardPlaceEvents(s, listings) {
+    const out = [], seen = new Set();
+    for (const id of listings || []) {
+        const q = s.quests?.[id];
+        for (const at of [q?.hunt?.at, q?.clear?.dungeon, q?.dungeon]) {
+            const p = at && s.places?.[at];
+            if (!p || seen.has(at) || p.known !== KNOWN.unknown) continue;
+            seen.add(at);
+            out.push({ t: 'place.updated', d: { id: at, set: { known: KNOWN.reported }, report: { by: null, how: 'written', where: q.title ? `the Guild's notice: ${String(q.title).slice(0, 120)}` : null, turn: s.turn, minute: s.clock.minute } } });
+        }
+    }
+    return out;
+}
+
+/** The places of the reported kind (and, .277, those of the world not learned of yet) on the way up from id (itself first). */
 function reportedUp(s, id) {
     const out = [];
-    for (let cur = id, i = 0; cur && s.places[cur] && i < 12; cur = s.places[cur].parent, i++) if (s.places[cur].known === KNOWN.reported) out.push(cur);
+    for (let cur = id, i = 0; cur && s.places[cur] && i < 12; cur = s.places[cur].parent, i++) if ([KNOWN.reported, KNOWN.unknown].includes(s.places[cur].known)) out.push(cur);
     return out;
 }
 
@@ -72,7 +93,7 @@ export function visitEvents(s, id) {
 
 /** "the old Dungeon (reported by the chartmaker: two days into the Weald)" for the catalog, the context and the HUD. */
 export function knownNote(s, p, label = (id) => s.entities[id]?.name || s.entities[id]?.descriptors?.[0] || id) {
-    if (!p?.known || p.known === KNOWN.visited) return '';
+    if (!p?.known || p.known === KNOWN.visited || p.known === KNOWN.unknown) return '';
     const last = (p.reports || []).filter((r) => r.how !== 'disproved').at(-1);
     if (p.known === KNOWN.false) return 'reported, but the report proved false';
     const who = last?.by ? label(last.by) : null;
@@ -88,7 +109,7 @@ export function reportedPlaces(s) {
 
 /** The short form for a goal's line: "by report, not seen: two days south into the Weald…". */
 export function knownShort(s, p) {
-    if (!p?.known || p.known === KNOWN.visited) return '';
+    if (!p?.known || p.known === KNOWN.visited || p.known === KNOWN.unknown) return '';
     if (p.known === KNOWN.false) return 'the report proved false';
     const where = (p.reports || []).filter((r) => r.how !== 'disproved').at(-1)?.where;
     return `by report, not seen${where ? `: ${where.length > 80 ? `${where.slice(0, 79)}…` : where}` : ''}`;

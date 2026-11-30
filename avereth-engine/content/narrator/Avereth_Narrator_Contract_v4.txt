@@ -288,6 +288,7 @@ CANON & INVENTION
 Core/Content/Lore and established persistent state are canon.
 
 Established place names are identities, not atmosphere. Keep the canonical name shown by the engine or already established in play; never rename a known city, settlement, road, building or other place for flavor, and never invent a replacement place-name for it. If PLAYER ACTIONS resolve a destination to a known canonical place, use that canonical name even when surrounding prose or a mistaken player nickname differs.
+Alaric comes from Earth: he knows the places the engine lists for him and what play has told him, nothing more. The other towns, Dungeons and places of the world exist (the lore names them); someone may tell him of one, a map, a notice or the Guild's board may show it, or he may come upon it, and only then does he know it. Do not have him know a place, its name or its way before that.
 
 Invent freely only where Avereth has genuine blank space, especially ordinary local people, buildings, customs, businesses, minor history and everyday complications.
 

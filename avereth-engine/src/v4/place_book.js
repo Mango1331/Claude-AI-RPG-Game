@@ -23,6 +23,8 @@ export function knownPlace(s, id) {
     if (!p) return false;
     // review of .190 (G4): a place whose report proved false is no place he knows (the report stays a memory)
     if (p.known === 'false') return false;
+    // .277 (E1-B): a place of the world he has not learned of yet; a town's Guild hall is found in any town he knows
+    if (p.known === 'unknown') return (p.tags || []).includes('guild_hall') && !!p.parent && p.parent !== id && knownPlace(s, p.parent);
     if (isRoom(s, id)) return roomKnown(s, id);
     return true;
 }
@@ -104,6 +106,10 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
     const exact = pool.filter((id) => label(s.places[id].name) === q);
     if (exact.length === 1) return { existing: exact[0] };
     if (exact.length > 1) return { ambiguous: exact };
+    // .277 (E1-B): a place of the world he has not learned of yet, named exactly, is that place (never a second one of
+    // its name); whether he now knows it is the caller's (a report, his arrival: src/v4/known.js)
+    const world = Object.keys(s.places).filter((id) => s.places[id].known === 'unknown' && inScope(s, id, from) && label(s.places[id].name) === q);
+    if (world.length === 1) return { existing: world[0], unknown: true };
     const gate = dungeonByHeadWord(s, n.name, from);
     if (typeof gate === 'string') return { existing: gate };
     if (gate?.ambiguous) return { ambiguous: gate.ambiguous };

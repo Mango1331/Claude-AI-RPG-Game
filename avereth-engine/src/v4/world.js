@@ -47,7 +47,7 @@ import { creatureContract } from './population.js';
 import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks } from './guild.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral } from './finance_evidence.js';
-import { reportPlace, knownByName, reportedTarget, visitEvents } from './known.js';
+import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
 import { reachedEvents, setIntentEvents } from './intents.js';
 import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
 import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
@@ -3396,6 +3396,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 }
                 if (k.kind === 'board') {
                     emit({ t: 'board.shown', d: { branch: k.branch, rank: k.rank, listings: k.listings } });
+                    for (const e of boardPlaceEvents(s, k.listings)) emit(e); // .277 (E1-B): its places are known now
                     emit({ t: 'cmd.completed', d: { seq: k.seq, ok: true, reason: null } });
                     continue;
                 }

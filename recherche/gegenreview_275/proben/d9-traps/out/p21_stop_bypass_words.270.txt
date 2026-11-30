@@ -1,0 +1,6 @@
+FAIL by id                                  stop=l1_s2 → at=l1_s2 hp 52->44 feat.1=feat.1:found/disabled@l1_s2 checks=["feat.1:10:false"] rejected=["expected#1:arrival_evidence:undefined"]
+PASS by id                                  stop=l1_s2 → at=l1_s2 hp 52->52 feat.1=feat.1:found/disabled@l1_s2 checks=["feat.1:10:true"] rejected=["expected#1:arrival_evidence:undefined"]
+FAIL in other words, parent omitted         stop=l1_s2 → at=l1_s1 hp 52->52 feat.1=feat.1:hidden/active@l1_s2 checks=[] rejected=[]
+PASS in other words, parent omitted         stop=l1_s2 → at=l1_s1 hp 52->52 feat.1=feat.1:hidden/active@l1_s2 checks=[] rejected=[]
+FAIL in other words, parent = the Dungeon   stop=l1_s2 → at=l1_s1 hp 52->52 feat.1=feat.1:hidden/active@l1_s2 checks=[] rejected=[]
+PASS in other words, parent = the Dungeon   stop=l1_s2 → at=l1_s1 hp 52->52 feat.1=feat.1:hidden/active@l1_s2 checks=[] rejected=[]

@@ -1,0 +1,80 @@
+{
+ "chats": 170,
+ "turns": 2997,
+ "turnsWithGo": 1587,
+ "completedOk": 100,
+ "dupUnderstoodTurns": 10,
+ "extraction": {
+  "n": 4154,
+  "median_s": 6.758,
+  "p90_s": 26.635,
+  "max_s": 168.465
+ }
+}
+refused steps at the player turn (top 30):
+   72 activity: arrival pending
+   62 go: invalid local habitat scope
+   39 go: there is no way down here: the way down to level N
+   27 sell: arrival pending
+   26 quest.turn_in: Old Crown Catacombs, level N: not cleared yet; the
+   24 sell: nobody to sell to
+   21 buy: arrival pending
+   13 journey.continue: no established journey
+   12 quest.turn_in: not at a Guild hall
+    8 give: he does not hold it
+    6 take: he holds it already
+    6 activity: room not booked
+    5 go: needs step N
+    5 equip: he does not hold it
+    5 board.read: no Guild board here
+    5 take: someone holds it
+    5 give: nobody to give it to
+    4 other: Stat Points are spent only with the command #assig
+    4 quest.turn_in: already_completed
+    3 pay: nobody to pay
+    3 quest.turn_in: needs step N
+    3 sell: he does not hold it
+    2 quest.turn_in: the engine counts N of N droveway wolves
+    2 equip: needs step N
+    2 sell: the bid is below his price limit
+    2 use: he does not hold it
+    2 offer.accept: not enough coin
+    2 attempt: arrival pending
+    2 activity: needs step N
+    2 take: unknown object
+conditionals refused at the desk on arrival (cmd.completed ok:false):
+   13 quest.turn_in: Old Crown Catacombs, level N: not cleared yet; the Guild pay
+    2 quest.turn_in: the engine counts N of N droveway wolves
+    1 quest.turn_in: Old Crown Catacombs, level N: cleared by others; the Guild p
+    1 quest.turn_in: Glimmerdeep Grotto, level N: not cleared yet; the Guild pays
+    1 quest.turn_in: the engine counts N of N marsh serpent
+conditionals expired (cmd.expired):
+    3 quest.turn_in
+    2 give
+    1 take
+duplicate refused/unclear lines examples: [
+ {
+  "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "dup": "to sell the claws and fangs|sell|refused|arrival pending"
+ },
+ {
+  "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "dup": "offer him my marsh cat pelt, claw and fang for sale — what will he give for the lot?|sell|refused|arrival pending"
+ },
+ {
+  "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "dup": "plus my wolf fangs at a copper apiece|sell|clarify|limit per unit"
+ },
+ {
+  "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+  "dup": "offer her the two twists of grave dust, asking what she'll pay|sell|refused|nobody to sell to"
+ },
+ {
+  "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "dup": "Sell everything to the blacksmith for 120 cp as a new deal.|sell|refused|the bid is below his price limit"
+ },
+ {
+  "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "dup": "I lay out my surplus loot for Fenner|sell|refused|nobody to sell to"
+ }
+]

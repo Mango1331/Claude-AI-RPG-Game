@@ -1,0 +1,3 @@
+uses=0 {"steps":[],"recentDead":"RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing):"}
+uses=2 {"steps":["panels/turn 13/calls 0","panels/turn 14/calls 0"],"recentDead":"RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing):"}
+uses=3 {"steps":["panels/turn 13/calls 0","panels/turn 14/calls 0","panels/turn 15/calls 0"],"recentDead":null}

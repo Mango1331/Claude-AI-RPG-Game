@@ -1,0 +1,13 @@
+baseline:
+# pass 109 # fail 0 
+[M1 #use and #drop draw PULSE] pass=109 fail=0 
+[M1b every admin command draws PULSE (only #equip exempt as on .270)] pass=107 fail=2 | red: E7 F2/GPR5: \#take of a free ground object books the planned take; no PULSE, no time, no m;E7 F2/GPR5: \#drop and \#unequip book the planned drop and unequip; worn gear comes back t;
+[M3 #take quantity above the stack accepted] pass=109 fail=0 
+[M4 #drop quantity above the pack accepted] pass=109 fail=0 
+[M5 #use takes the number after the id] pass=109 fail=0 
+[M9 an open PULSE window of a native rest is not narrated] pass=108 fail=1 | red: native rest routes an open, interrupting PULSE to narration with partial time booked;
+[M10 fight/pending guard removed from nativeAction] pass=109 fail=0 
+[M11 #use accepts any carried thing (no restorative/food check)] pass=108 fail=1 | red: E7 refusals: a keeper's thing, a tool through \#use, a fight; each a German reason first a;
+[M12 dead-PC guard removed] pass=108 fail=1 | red: E7 (review of .275): a dead PC: no system action (a potion books nothing: the campaign has;
+[M13 #rest until dawn mapped to 06:00 of the same day only (minutes null, until morning)] pass=108 fail=1 | red: E6: \#rest until morning books the minutes of the planner's `until` (06:00 dawn, 08:00 mor;
+private copy restored (identical to p275)

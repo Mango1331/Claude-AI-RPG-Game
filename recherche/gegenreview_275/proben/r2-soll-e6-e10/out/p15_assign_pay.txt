@@ -1,0 +1,10 @@
+#assign: action/calls/events ["panels",[],["stat.assigned","stat.assigned"]]
+  turn / minute / free points [[39,39],[785,785],[10,7]]
+  reload equal true
+  over-asking: panel / events ["[SYSTEM // ASSIGN]\nNOT APPLIED — 99 points asked, only 10 free Stat Points available. Nothing was assigned.\nUs",[]]
+  in a fight: free points 0
+
+card open after #status 1
+#pay: action/calls/events ["panels",[],["decision.closed","coin.changed","transaction.completed"]]
+  turn / minute / coin [[12,12],[570,570],[28,23]]
+p15_assign_pay exit=0

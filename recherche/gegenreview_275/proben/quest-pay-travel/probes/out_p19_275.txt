@@ -1,0 +1,90 @@
+
+== state
+{
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "trapHidden": true,
+ "res": [
+  "1:go:authorized",
+  "2:activity:refused(walk stopped)",
+  "3:quest.turn_in:refused(walk stopped)"
+ ]
+}
+
+== display_text of the reply (what the chat shows)
+[
+ "ACTION NOT POSSIBLE — \"rest an hour there\" → activity: arrival pending",
+ "MP 59 + 2 = 61/164 · travel",
+ "He climbs back to part 3 of the level and stops to listen.",
+ "Alaric — L5 Mage · HP 52/100 · MP 61/164 · STA 100/100 · 6 SilverLevel: 5 Mage · Power Rank F · Guild Rank NoviceResources: HP 52/100 (wounded) · MP 61/164 · STA 100/100 · XP 410/500Stats: STR 5 · VIT 5 · AGI 9 · INT 16 · PER 8 · WIL 9Combat: ATK 0 · MATK 10 · DEF 3 · MDEF 5 · Initiative 13Equipped: Simple Traveler's Clothes · Starter Arcane Staff · Starter Light RobesCarried: Small Pouch · Guild plate · Guild contract slip: Clear Old Crown Catacombs Level 1 · F-Rank Restless Skeleton Bone ×5 · F-Rank Restless Skeleton Grave Dust ×2 · F-Rank Skeletal Gravekeeper Bone · F-Rank Gallery Warden Trophy · F-Rank Armoured Skeleton Bone · +1 more (#bag)Coin: 6 SilverQuests: Clear Old Crown Catacombs Level 1 (active · Novice · reward 90 cp)Effects: —SkillsBasic Attack P1 (36/50 PP) · Rank F · free · MEDIUM · Raw Power 4 + INT 16×1.25 + MATK 10 = 34 · none. This is a minimal class cantrip/arcane discharge.[SYSTEM // SKILL] Basic Attack",
+ "Category Offensive | Rank F | Complexity 1 | Proficiency P1 (PP 36/50) | Tags Arcane",
+ "Cost: 0 MP",
+ "Range: MEDIUM",
+ "Base Power 4 | Scaling INT ×1.25 | Uses MATK | magical",
+ "A legal attack always lands (no Hit or Crit roll; only a true Ambush Opening Action crits ×1.5)",
+ "Current Raw Power: 4 + INT 16×1.25 + MATK 10 = 34",
+ "Effect: none. This is a minimal class cantrip/arcane discharge.",
+ "Proficiency Progress: PP 36/50 · Affinity ×1.5 (highest of its tags)Flame Lance P1 (18/75 PP) · Rank F · 16 MP · LONG · Raw Power 16 + INT 16×2.375 + MATK 10 = 64 · no additional status effect.[SYSTEM // SKILL] Flame Lance"
+]
+
+== stored raw panel of the reply (record)
+[
+ "`UNDERSTOOD — \"I go to the guild hall\" → go (allowed)`",
+ "`UNDERSTOOD — \"rest an hour there\" → activity (refused: walk stopped)`",
+ "`UNDERSTOOD — \"turn the contract in\" → quest.turn_in (refused: walk stopped)`"
+]
+
+== #log: panels
+{
+ "lines": 9,
+ "leaks": [
+  "[Day 1, 12:50] Old Crown Catacombs › part 2 of level 1: Alaric: \"*i continue deeper into the dungeon*\""
+ ]
+}
+
+== #audit: panels
+{
+ "lines": 3,
+ "leaks": []
+}
+
+== #journal: panels
+{
+ "lines": 13,
+ "leaks": [
+  "  (sign) The bare long-toed footprints recur in the spiral passage, several overprinting each other, all leading down, none coming back up; the trail ends at the swept ring's edge in the round chamber [here]"
+ ]
+}
+
+== #quests: panels
+{
+ "lines": 6,
+ "leaks": []
+}
+
+== #status: panels
+{
+ "lines": 7,
+ "leaks": []
+}
+
+== #map: panels
+{
+ "lines": 9,
+ "leaks": [
+  "- part 1 of level 1: out to Old Crown Catacombs · part 2 of level 1",
+  "- part 2 of level 1: part 1 of level 1 · part 3 of level 1",
+  "- part 3 of level 1: part 2 of level 1 · part 4 of level 1"
+ ]
+}
+
+== #log 5: panels
+{
+ "lines": 6,
+ "leaks": []
+}
+
+== #audit 3: panels
+{
+ "lines": 3,
+ "leaks": []
+}

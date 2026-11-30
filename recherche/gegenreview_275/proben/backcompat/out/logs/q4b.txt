@@ -1,0 +1,23 @@
+p270 u20 free: context · requests plan[47717,8808] · []
+p270 hall quest.accept (old kind, hud_free): context · requests plan[47717,9427,797] · [[1,"quest.accept","resolved",null]]
+p270 hall free: context · requests plan[47717,9427] · []
+p275 u20 free: context · requests plan[47717,8808] · []
+p275 hall quest.accept (old kind, hud_free): context · requests plan[47717,9427,797] · [[1,"quest.accept","resolved",null]]
+p275 hall free: context · requests plan[47717,9427] · []
+p275 u20 go (hud_free): context · requests plan[47717,8808,977] · [[1,"go","authorized",null]]
+p275 hall board.read (hud_free): context · requests plan[47717,9434,752] · [[1,"board.read","resolved",null]]
+p275 hall free 2: context · requests plan[47717,9434] · []
+u20 free: planner request bytes equal on both builds: true | narrator block equal: true | result equal: true
+hall quest.accept (old kind, hud_free): planner request bytes equal on both builds: true | narrator block equal: true | result equal: true
+hall free: planner request bytes equal on both builds: true | narrator block equal: true | result equal: true
+travel choice vs free text (.275): system prompt equal true | user prompt equal true | extra messages 1
+--- the extra message of the travel choice:
+HOST HUD SELECTION (typed player input, not story): {"id":"sel-1","kind":"go","move":"go","to":"loc.alderwatch.guild_hall","label":"Hinaus und weiter: Adventurers' Guild hall, Alderwatch"}
+Consider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"sel-1","decision":"use","seqs":[1]}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.
+Bind this travel step as {"type":"go","to":"loc.alderwatch.guild_hall"}; how he goes (gate, entry, stealth) is the host's.
+--- the scripted planner answered with a stealth manner; commands executed: [{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"}]
+board.read vs free text (.275): system equal true | user equal true | extra messages 1
+--- the extra message of board.read:
+HOST HUD SELECTION (typed player input, not story): {"id":"sel-1","kind":"board.read"}
+Consider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"sel-1","decision":"use","seqs":[1]}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.
+the binding text of the new kind equals the old kind's (selection JSON aside): true

@@ -1,0 +1,95 @@
+######## .275 none
+after take: 24A 25U 26A
+BEFORE EDIT flags: 24A 25U 26A
+  cards in DOM (last 3): ["22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","26: ⚱ + rusted old sword"]
+AFTER EDIT flags: 24A 25U(unpl) 26A(in)
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+AFTER REGENERATE flags: 24A 25U 26A
+  model calls of the replay: ["plan","extract"]
+  clock minute: 645
+  new reply index: 26
+  reply extraction: applied
+  turnPairs tail: [[23,24],[25,26]]
+  card on the new reply: ["26: ◷ +10 min · Day 1, 10:45"]
+  cards in DOM (last 3): ["22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","26: ◷ +10 min · Day 1, 10:45"]
+  System panel of the new reply: ""
+P display (player message): "*I leave the old sword where it lies and look around the room*"
+new reply display: "He leaves the sword in the dust and looks over the burial niches for a while. Alaric — L3 Mage · HP 34/90 · MP 44/72 · STA 100/100 · 3 Silver Level : 3 Mage · Power Rank F · Guild Rank Novice Resources : HP 34/90 (badly wounded) · MP 44/72 · STA 100/100 · XP 240/300 Stats : STR 5 · VIT 5 · AGI 5 · I"
+status bar: "AlaricStufe 3 · Mage · Rang F · Gilde NoviceHP34/90MP44/72STA100/100XP240/3003 Silverpart 1 of level 1Day 1, 10:45 · Tag10 freie Attributpunkte"
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 system
+after take: 24A 25U 26A
+BEFORE EDIT flags: 24A 25U 26A 27U 28S 29U 30S
+  cards in DOM (last 3): ["26: ⚱ + rusted old sword","28: ⚱ + Starter Arcane Staff ⚱ − rusted old sword ⚱ Ausgerüstet (weapon): rusted old sword","30: ⚱ + rusted old sword ⚱ Abgelegt (weapon): rusted old sword"]
+AFTER EDIT flags: 24A 25U(unpl) 26A(in) 27U(in) 28S(in) 29U(in) 30S(in)
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+AFTER REGENERATE flags: 24A 25U 26A(in) 27U(in) 28S(in) 29U(in) 30A
+  model calls of the replay: ["plan","extract"]
+  clock minute: 645
+  new reply index: 30
+  reply extraction: applied
+  turnPairs tail: [[21,22],[23,24]]
+  card on the new reply: []
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+  System panel of the new reply: ""
+P display (player message): "*I leave the old sword where it lies and look around the room*"
+new reply display: "He leaves the sword in the dust and looks over the burial niches for a while. Alaric — L3 Mage · HP 34/90 · MP 44/72 · STA 100/100 · 3 Silver Level : 3 Mage · Power Rank F · Guild Rank Novice Resources : HP 34/90 (badly wounded) · MP 44/72 · STA 100/100 · XP 240/300 Stats : STR 5 · VIT 5 · AGI 5 · I"
+status bar: "AlaricStufe 3 · Mage · Rang F · Gilde NoviceHP34/90MP44/72STA100/100XP240/3003 Silverpart 1 of level 1Day 1, 10:45 · Tag10 freie Attributpunkte"
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 narrated
+after take: 24A 25U 26A
+BEFORE EDIT flags: 24A 25U 26A 27U 28A
+  cards in DOM (last 3): ["24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","26: ⚱ + rusted old sword","28: ◷ +5 min · Day 1, 10:40"]
+AFTER EDIT flags: 24A 25U(unpl) 26A(in) 27U(in) 28A(in)
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+AFTER REGENERATE flags: 24A 25U 26A(in) 27U(in) 28A
+  model calls of the replay: ["plan","extract"]
+  clock minute: 645
+  new reply index: 28
+  reply extraction: applied
+  turnPairs tail: [[21,22],[23,24]]
+  card on the new reply: []
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+  System panel of the new reply: ""
+P display (player message): "*I leave the old sword where it lies and look around the room*"
+new reply display: "He leaves the sword in the dust and looks over the burial niches for a while. Alaric — L3 Mage · HP 34/90 · MP 44/72 · STA 100/100 · 3 Silver Level : 3 Mage · Power Rank F · Guild Rank Novice Resources : HP 34/90 (badly wounded) · MP 44/72 · STA 100/100 · XP 240/300 Stats : STR 5 · VIT 5 · AGI 5 · I"
+status bar: "AlaricStufe 3 · Mage · Rang F · Gilde NoviceHP34/90MP44/72STA100/100XP240/3003 Silverpart 1 of level 1Day 1, 10:45 · Tag10 freie Attributpunkte"
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED turnpairs_inactive system
+after take: 24A 25U 26A
+BEFORE EDIT flags: 24A 25U 26A 27U 28S 29U 30S
+  cards in DOM (last 3): ["26: ⚱ + rusted old sword","28: ⚱ + Starter Arcane Staff ⚱ − rusted old sword ⚱ Ausgerüstet (weapon): rusted old sword","30: ⚱ + rusted old sword ⚱ Abgelegt (weapon): rusted old sword"]
+AFTER EDIT flags: 24A 25U(unpl) 26A(in) 27U(in) 28S(in) 29U(in) 30S(in)
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+AFTER REGENERATE flags: 24A 25U 26A(in) 27U(in) 28S(in) 29U(in) 30A
+  model calls of the replay: ["plan","extract"]
+  clock minute: 645
+  new reply index: 30
+  reply extraction: applied
+  turnPairs tail: [[23,24],[25,30]]
+  card on the new reply: ["30: ◷ +10 min · Day 1, 10:45"]
+  cards in DOM (last 3): ["22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","30: ◷ +10 min · Day 1, 10:45"]
+  System panel of the new reply: ""
+P display (player message): "*I leave the old sword where it lies and look around the room*"
+new reply display: "He leaves the sword in the dust and looks over the burial niches for a while. Alaric — L3 Mage · HP 34/90 · MP 44/72 · STA 100/100 · 3 Silver Level : 3 Mage · Power Rank F · Guild Rank Novice Resources : HP 34/90 (badly wounded) · MP 44/72 · STA 100/100 · XP 240/300 Stats : STR 5 · VIT 5 · AGI 5 · I"
+status bar: "AlaricStufe 3 · Mage · Rang F · Gilde NoviceHP34/90MP44/72STA100/100XP240/3003 Silverpart 1 of level 1Day 1, 10:45 · Tag10 freie Attributpunkte"
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED turnpairs_inactive narrated
+after take: 24A 25U 26A
+BEFORE EDIT flags: 24A 25U 26A 27U 28A
+  cards in DOM (last 3): ["24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","26: ⚱ + rusted old sword","28: ◷ +5 min · Day 1, 10:40"]
+AFTER EDIT flags: 24A 25U(unpl) 26A(in) 27U(in) 28A(in)
+  cards in DOM (last 3): ["20: ♥ HP −32 (48/80) ♥ MP −14 (58/72)Details (3)position abgelehnt (world_rule)position abgele","22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×"]
+AFTER REGENERATE flags: 24A 25U 26A(in) 27U(in) 28A
+  model calls of the replay: ["plan","extract"]
+  clock minute: 645
+  new reply index: 28
+  reply extraction: applied
+  turnPairs tail: [[23,24],[25,28]]
+  card on the new reply: ["28: ◷ +10 min · Day 1, 10:45"]
+  cards in DOM (last 3): ["22: ♥ HP −14 (34/80) ♥ MP −14 (44/72)","24: ✦ XP +540 ✦ Stufe 3 erreicht · 10 freie Attributpunkte ⚱ + F-Rank Restless Skeleton Bone ×","28: ◷ +10 min · Day 1, 10:45"]
+  System panel of the new reply: ""
+P display (player message): "*I leave the old sword where it lies and look around the room*"
+new reply display: "He leaves the sword in the dust and looks over the burial niches for a while. Alaric — L3 Mage · HP 34/90 · MP 44/72 · STA 100/100 · 3 Silver Level : 3 Mage · Power Rank F · Guild Rank Novice Resources : HP 34/90 (badly wounded) · MP 44/72 · STA 100/100 · XP 240/300 Stats : STR 5 · VIT 5 · AGI 5 · I"
+status bar: "AlaricStufe 3 · Mage · Rang F · Gilde NoviceHP34/90MP44/72STA100/100XP240/3003 Silverpart 1 of level 1Day 1, 10:45 · Tag10 freie Attributpunkte"
+errors: {"dom":0,"emitter":[],"toasts":[]}

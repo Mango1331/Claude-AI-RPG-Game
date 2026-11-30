@@ -1,0 +1,5 @@
+rank now F
+pane model {"name":"fine E-rank arcane staff, dark","equippable":true,"compare":"E · fine · MATK equipped 10, +10 → 20 · staff is an E-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it"}
+button in the pane true
+handler preview {"ok":false,"reason":"Sein Rang reicht dafür nicht."}
+p8b_equip_rank exit=0

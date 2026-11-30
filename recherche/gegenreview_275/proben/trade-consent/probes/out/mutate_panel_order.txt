@@ -1,0 +1,8 @@
+references to the panel in tests and tools:
+  (none)
+122:            for (const id of tradePartners(s)) party.add(new Option(personLabel(s,content,id),id));
+MUTANT tests/ui/e2_design.test.js: # pass 3 # fail 0 
+MUTANT tests/ui/e3_hub.test.js: # pass 5 # fail 0 
+MUTANT tests/ui/e10_people.test.js: # pass 5 # fail 0 
+MUTANT tests/v4/trade_hud_207.test.js: # pass 9 # fail 0 
+private copy restored

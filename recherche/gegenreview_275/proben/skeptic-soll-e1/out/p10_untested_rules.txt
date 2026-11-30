@@ -1,0 +1,22 @@
+
+=== a KNOWN bar on the way part 2 -> part 1
+  option "Zum Ausgang: Old Crown Catacombs" disabled=versperrt: fallen portcullis
+  option "Hinaus und weiter: Adventurers' Guild hall, Alderwatch" disabled=versperrt: fallen portcullis
+  option "Hinaus und weiter: Alderwatch" disabled=versperrt: fallen portcullis
+  typed: action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0
+  #go: action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+
+=== a HIDDEN bar on the way part 2 -> part 1
+  option "Zum Ausgang: Old Crown Catacombs" disabled=-
+  option "Hinaus und weiter: Adventurers' Guild hall, Alderwatch" disabled=-
+  option "Hinaus und weiter: Alderwatch" disabled=-
+  typed: action=context notice="" events=4 resolutions=[["go","refused","blocked"]] line="1. BLOCKED — the way to Adventurers' Guild hall, Alderwatch is barred by fallen portcullis (feat.8): going there does not get him past it. He may come up to it "
+  #go: action=context notice="" events=4 resolutions=[["go","refused","blocked"]] line="1. BLOCKED — the way to Adventurers' Guild hall, Alderwatch is barred by fallen portcullis (feat.8): going there does not get him past it. He may come up to it "
+
+=== inside the Dungeon with a journey goal set (scene.approaching) and an active goal elsewhere
+  groups: exits[Zum Ausgang: Old Crown Catacombs | part 3 of level 1 | Hinab (unerkundet): part 1 of level 2]  out[Hinaus und weiter: Crownheart | Hinaus und weiter: Adventurers' Guild hall, Alderwatch | Hinaus und weiter: Alderwatch]
+  any "underway"/"Weiter nach"/"Zurück zum Weg" option inside: false
+  continue selection valid inside: false
+
+=== R3c rule 3: the avoided trap of this turn named by its NAME (no id) while the report stands at part 3
+  features: feat.1@l1_s2(disabled) | rejected: elsewhere

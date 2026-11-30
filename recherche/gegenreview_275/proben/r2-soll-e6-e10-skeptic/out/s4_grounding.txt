@@ -1,0 +1,4 @@
+{"between":"nothing","system_result":null,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","rejected":["no_go:arrive"],"planner_hint":["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]}
+{"between":"#use obj.t23.trail_ration","system_result":"panels","at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","rejected":["no_go:arrive"],"planner_hint":[]}
+{"between":"#unequip weapon","system_result":"panels","at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","rejected":["no_go:arrive"],"planner_hint":[]}
+{"between":"#status","system_result":"panels","at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","rejected":["no_go:arrive"],"planner_hint":[]}

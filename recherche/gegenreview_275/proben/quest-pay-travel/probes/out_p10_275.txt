@@ -1,0 +1,58 @@
+
+== a. turn-in outside a hall
+{
+ "res": [
+  "1:quest.turn_in:refused(not at a Guild hall)"
+ ],
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I turn the contract in\" → quest.turn_in: not at a Guild hall"
+ ],
+ "card": {
+  "items": [],
+  "details": [],
+  "world": null
+ }
+}
+
+== b. turn-in in the hall, not ready
+{
+ "res": [
+  "1:quest.turn_in:refused(Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared)"
+ ],
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I turn the contract in\" → quest.turn_in: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared"
+ ],
+ "card": {
+  "items": [],
+  "details": [],
+  "world": null
+ }
+}
+
+== c. pay somebody not here
+{
+ "res": [
+  "1:pay:refused(nobody to pay)"
+ ],
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I pay the clerk ten copper\" → pay: nobody to pay"
+ ],
+ "card": {
+  "items": [],
+  "details": [],
+  "world": null
+ }
+}
+
+== d. GO refused (the way down is sealed / not here)
+{
+ "res": [
+  "1:go:authorized"
+ ],
+ "panel": [],
+ "card": {
+  "items": [],
+  "details": [],
+  "world": null
+ }
+}

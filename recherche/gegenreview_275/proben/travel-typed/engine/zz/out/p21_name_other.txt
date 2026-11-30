@@ -1,0 +1,9 @@
+(a) settlement renamed "Guild Hollow" Siedlung
+  #go  : quote="#go loc.crownheart" -> gos=[{"to":"loc.crownheart","newName":null}]  | line: 1. GOES — to Guild Hollow (the story decides whether and where he arrives). Carry the way forward in this repl
+  typed: quote="I go to Guild Hollow" -> gos=[{"to":"loc.crownheart.guild_hall","newName":null}]  | line: 1. GOES — to Adventurers' Guild hall, Guild Hollow (the story decides whether and where he arrives). Carry the
+(b) other Dungeon named "Mossback Warrens" -> Hinaus und weiter: Mossback Warrens
+  #go  : quote="#go loc.mossback_warrens" -> gos=[{"to":"loc.mossback_warrens","newName":null,"enter_gate":false}]  | line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this 
+  typed: quote="I leave the dungeon and go on to Mossback Warrens" -> gos=[{"to":"loc.mossback_warrens","newName":null,"enter_gate":false}]  | line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this 
+(b) other Dungeon named "Dragon's Mouth" -> Hinaus und weiter: Dragon's Mouth
+  #go  : quote="#go loc.mossback_warrens" -> gos=[{"to":"loc.mossback_warrens","newName":null,"enter_gate":false}]  | line: 1. GOES — to Dragon's Mouth (the story decides whether and where he arrives). Carry the way forward in this re
+  typed: quote="I leave the dungeon and go on to Dragon's Mouth" -> gos=[{"to":"loc.mossback_warrens","newName":null,"way_in":true,"enter_gate":true}]  | line: 1. GOES — to Dragon's Mouth (the story decides whether and where he arrives). Carry the way forward in this re

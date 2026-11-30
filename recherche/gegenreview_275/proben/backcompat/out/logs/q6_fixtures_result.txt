@@ -1,0 +1,50 @@
+set=fixtures {"chats":9,"states":506,"enabled":497,"creation":27,"combat":38,"dead":0,"no_campaign":9,"unsupported":0,"fold_failures":0} projection: folds 980 verify mismatches 0
+projection.current: guarded 506 (throw 0) · raw 0 (throw 0)
+projection.revision: guarded 506 (throw 0) · raw 0 (throw 0)
+statusModel: guarded 497 (throw 0) · raw 506 (throw 0)
+questsModel: guarded 497 (throw 0) · raw 506 (throw 0)
+presentModel: guarded 497 (throw 0) · raw 506 (throw 0)
+inventoryModel: guarded 497 (throw 0) · raw 506 (throw 9)
+sheetModel: guarded 497 (throw 0) · raw 506 (throw 9)
+paymentsModel: guarded 497 (throw 0) · raw 506 (throw 0)
+boardHere: guarded 0 (throw 0) · raw 506 (throw 0)
+growthModel: guarded 497 (throw 0) · raw 506 (throw 9)
+dungeonMapModel: guarded 497 (throw 0) · raw 506 (throw 0)
+peopleModel: guarded 497 (throw 0) · raw 506 (throw 0)
+restPlaceLine: guarded 497 (throw 0) · raw 506 (throw 0)
+travelOptions: guarded 497 (throw 0) · raw 506 (throw 0)
+backgroundCandidates: guarded 506 (throw 0) · raw 506 (throw 0)
+tabStates: guarded 497 (throw 0) · raw 506 (throw 0)
+placeKey: guarded 497 (throw 0) · raw 0 (throw 0)
+projection.turns: guarded 497 (throw 0) · raw 0 (throw 0)
+availableActions: guarded 497 (throw 0) · raw 0 (throw 0)
+partyControls: guarded 497 (throw 0) · raw 0 (throw 0)
+tradePartners: guarded 497 (throw 0) · raw 0 (throw 0)
+statusHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+tradePartners#: guarded 497 (throw 0) · raw 0 (throw 0)
+questsHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+presentHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+inventoryHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+inventoryHtml(drop): guarded 497 (throw 0) · raw 0 (throw 0)
+systemPreview(drop): guarded 2266 (throw 0) · raw 0 (throw 0)
+systemPreview(unequip): guarded 1437 (throw 0) · raw 0 (throw 0)
+sheetHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+dungeonMapHtml: guarded 497 (throw 0) · raw 0 (throw 0)
+turnCardHtml: guarded 4577 (throw 0) · raw 0 (throw 0)
+travelCommands: guarded 3473 (throw 0) · raw 0 (throw 0)
+validate(go option): guarded 3470 (throw 0) · raw 0 (throw 0)
+mapLines: guarded 164 (throw 0) · raw 0 (throw 0)
+systemPreview(take): guarded 38 (throw 0) · raw 0 (throw 0)
+systemPreview(equip): guarded 443 (throw 0) · raw 0 (throw 0)
+systemPreview(use): guarded 142 (throw 0) · raw 0 (throw 0)
+odd texts (undefined / NaN / [object Object]): none 
+exceptions: 
+{"kind":"raw","name":"inventoryModel","where":"fixture:user20@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"fixture:user20@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"fixture:user20@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}
+{"kind":"raw","name":"inventoryModel","where":"fixture:s01_stadt@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"fixture:s01_stadt@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"fixture:s01_stadt@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}
+{"kind":"raw","name":"inventoryModel","where":"fixture:s02_gildenbrett@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"fixture:s02_gildenbrett@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"fixture:s02_gildenbrett@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}

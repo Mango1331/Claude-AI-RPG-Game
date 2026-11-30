@@ -1,0 +1,12 @@
+{
+ "files": 192,
+ "chats": 192,
+ "replies": 4472,
+ "repliesUnique": 1886,
+ "rawDeltas": 7290,
+ "dungeonDeltas": 0,
+ "how": {},
+ "bookedHidden": 0,
+ "bookedDungeon": 0,
+ "ex": []
+}

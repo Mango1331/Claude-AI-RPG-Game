@@ -1,0 +1,17 @@
+object.new qty "2\"><img src=x onerror=alert(1)>" -> booked qty undefined (undefined); ground row qty undefined; elements in "Am Boden": []
+object.new qty "3 <img src=x onerror=alert(2)>" -> booked qty undefined (undefined); ground row qty undefined; elements in "Am Boden": []
+object.new qty 3 -> booked qty 3 (number); ground row qty 3; elements in "Am Boden": []
+object.new qty "7" -> booked qty undefined (undefined); ground row qty undefined; elements in "Am Boden": []
+hostile "5\"><img src=x onerror=alert(3)>" in ground qty / item units / meter: injected []
+hostile "<img src=x onerror=alert(4)>" in ground qty / item units / meter: injected []
+hostile ["5\"><b onmouseover=alert(5)>"] in ground qty / item units / meter: injected []
+hostile {} in ground qty / item units / meter: injected []
+hostile "2" in ground qty / item units / meter: injected []
+hostile [7] in ground qty / item units / meter: injected []
+hostile 1e+21 in ground qty / item units / meter: injected []
+hostile null in ground qty / item units / meter: injected []
+bg file "a\") ; background:url(javascript:alert(1)" -> url("backgrounds/a%22)%20%3B%20background%3Aurl(javascript%3Aalert(1)")  one url token: true
+bg file "x\\\" y.jpg" -> url("backgrounds/x%5C%22%20y.jpg")  one url token: true
+bg file "o'neil (2).png" -> url("backgrounds/o'neil%20(2).png")  one url token: true
+bg file "line\nbreak.jpg" -> url("backgrounds/line%0Abreak.jpg")  one url token: true
+bg file "ü ß #?.webp" -> url("backgrounds/%C3%BC%20%C3%9F%20%23%3F.webp")  one url token: true

@@ -1,0 +1,42 @@
+{
+ "total": 1887,
+ "same": 1887,
+ "by": {
+  "free": {
+   "n": 882,
+   "same": 882,
+   "beforeDiff": 0,
+   "differ": 0,
+   "errA": 0,
+   "errB": 0,
+   "unexpected": 38
+  },
+  "reply": {
+   "n": 855,
+   "same": 855,
+   "beforeDiff": 0,
+   "differ": 0,
+   "errA": 3,
+   "errB": 3,
+   "unexpected": 0
+  },
+  "typed": {
+   "n": 44,
+   "same": 44,
+   "beforeDiff": 0,
+   "differ": 0,
+   "errA": 0,
+   "errB": 0,
+   "unexpected": 0
+  },
+  "command": {
+   "n": 106,
+   "same": 106,
+   "beforeDiff": 0,
+   "differ": 0,
+   "errA": 0,
+   "errB": 0,
+   "unexpected": 1
+  }
+ }
+}

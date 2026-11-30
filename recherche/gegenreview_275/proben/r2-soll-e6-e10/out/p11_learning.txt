@@ -1,0 +1,14 @@
+(1) typed study valid true
+  calls of the typed turn []
+  typed booked ["time.advanced","growth.opened","growth.session","growth.progress","dungeon.booked"]
+  equal typed vs planned true
+  pane lists the manual / the teacher [[{"id":"obj.primer","name":"Primer of the Bolt"}],[{"id":"npc.mira","label":"Mira"}]]
+
+(2) teachers in the pane without a commitment []
+  typed train with that teacher Nicht möglich: Mira has not agreed to teach him (no training paid for, no promise to teach him on record); nothing is booked, no time passes for it. Asking is words: the story may let them answer.
+
+(3) manual profile {"kind":"skill_source","source":"manual","title":"manual","rank":"E","fn":"bolt","tags":["Arcane"],"aspects":[],"value_cp":240}
+  as the archived E character ok
+  as an F character (level 5) Nicht möglich: it is an E-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not activate it
+  the pane still lists the manual [{"id":"obj.primer","name":"E-rank Primer of the Bolt"}]
+p11_learning exit=0

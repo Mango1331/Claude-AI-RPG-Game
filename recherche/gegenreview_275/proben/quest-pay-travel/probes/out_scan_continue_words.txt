@@ -1,0 +1,23 @@
+{"chats":170,"turnsWithWords":56,"continueCmd":22,"goCmd":25,"both":0,"neither":9}
+{"authorized":53,"refused":13,"clarify":0}
+quotes of authorized journey.continue (top 14): [["i follow the lane behind",8],["i pull up the hood",8],["then im off down the",7],["i follow the directions i",5],["aye well get you to",4],["i take the slower sheltered",2],["i continue with the flock",1],["i continue north along the",1],["i walk on along the",1],["i set out with hult",1],["i travel to gorrans smithy",1],["take ferros punt across the",1],["ill walk past the turnips",1],["i head down the ladder",1]]
+journey.continue examples: [
+ "I continue with the flock down the eastern lane to the herdown, watching the treeline as the sheep quicken tow",
+ "I continue north along the droveway toward Brackenholme, watching the verges — I won't take a wolf pack of L4–",
+ "I keep walking east toward the Harrow ford, aiming for that wayside bench for the night.",
+ "I light a fire with the provided flint and wood, then sleep on the bench until morning and continue east towar",
+ "*i follow the directions i was given and continue forward to look for the wolves*",
+ "We go on together through the first gallery to the next chamber on this level.",
+ "*i follow the directions i was given and continue forward to look for the wolves*",
+ "We go on together through the first gallery to the next chamber on this level."
+]
+go examples: [
+ "I continue down through the dark wood toward Glassmere, looking for lodging for the night so I can rest and re",
+ "I finish my breakfast, thank the innkeeper, and set out for the Old Crown Catacombs to continue my active cont",
+ "I continue along the weir-line, scanning the reeds for the next bog strider.",
+ "I spend my 5 free stat points with #assign STR 2 VIT 2 WIL 1, then continue along the passage running deeper i",
+ "I spend my 10 free stat points with #assign STR 3 VIT 3 WIL 2 AGI 2, then continue carefully down the deeper p",
+ "I continue down the wide straight passage at the far end of the gallery, shield up and lantern forward.",
+ "*i continue deeper as i look for more enemies on level 1 of the dungeon*",
+ "*i continue to sneak and go for the passage that ran right*"
+]

@@ -1,0 +1,146 @@
+
+== s08_handel user 51 -> reply 52: plan
+[
+ "{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"quote\":\"I take my E-rank bear pelt and claw to a buyer at the market\",\"within\":null}",
+ "{\"seq\":2,\"type\":\"sell\",\"object\":\"obj.loot.bear.pelt.e\",\"qty\":1,\"to\":null,\"min_cp\":null,\"price_evidence\":null,\"quote\":\"show the actual materials, and ask what they would pay me for them\"}",
+ "{\"seq\":3,\"type\":\"sell\",\"object\":\"obj.loot.bear.claw.e\",\"qty\":4,\"to\":null,\"min_cp\":null,\"price_evidence\":null,\"quote\":\"show the actual materials, and ask what they would pay me for them\"}"
+]
+
+== resolutions
+[
+ {
+  "seq": 1,
+  "type": "go",
+  "status": "authorized",
+  "quote": "I take my E-rank bear pelt and claw to a buyer at the market"
+ },
+ {
+  "seq": 2,
+  "type": "sell",
+  "status": "refused",
+  "reason": "arrival pending",
+  "quote": "show the actual materials, and ask what they would pay me for them"
+ },
+ {
+  "seq": 3,
+  "type": "sell",
+  "status": "refused",
+  "reason": "arrival pending",
+  "quote": "show the actual materials, and ask what they would pay me for them"
+ }
+]
+
+== card
+{
+ "items": [
+  "Ort: provisioner's stall on the north row of the market",
+  "+15 min · Day 1, 13:00",
+  "MP +5 (472/472)",
+  "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus",
+  "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"
+ ],
+ "details": [
+  "bid abgelehnt (offer)",
+  "bid abgelehnt (offer)"
+ ],
+ "world": null
+}
+
+== panel shown
+[
+ "ACTION NOT POSSIBLE — \"show the actual materials, and ask what they would pay me for them\" → sell: arrival pending",
+ "ACTION NOT POSSIBLE — \"show the actual materials, and ask what they would pay me for them\" → sell: arrival pending"
+]
+
+== s09_party user 15 -> reply 16: plan
+[
+ "{\"seq\":1,\"type\":\"quest.accept\",\"quest\":\"quest.cull_the_millpond_gnashers\",\"quote\":\"Ill take the Cull the Millpond Gnashers.\"}",
+ "{\"seq\":2,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.sera\",\"agreement\":null,\"quest\":\"quest.cull_the_millpond_gnashers\",\"share\":\"half\",\"amount\":null,\"quote\":\"if you want to team up we can\",\"loot\":null,\"go",
+ "{\"seq\":3,\"type\":\"party\",\"act\":\"invite\",\"who\":\"npc.npcwiry_adventurer\",\"agreement\":null,\"quest\":\"quest.cull_the_millpond_gnashers\",\"share\":\"half\",\"amount\":null,\"quote\":\"if you want to team up we can\",\""
+]
+
+== resolutions
+[
+ {
+  "seq": 1,
+  "type": "quest.accept",
+  "status": "resolved",
+  "quote": "Ill take the Cull the Millpond Gnashers."
+ },
+ {
+  "seq": 2,
+  "type": "party",
+  "status": "clarify",
+  "reason": "No active membership.",
+  "quote": "if you want to team up we can"
+ },
+ {
+  "seq": 3,
+  "type": "party",
+  "status": "clarify",
+  "reason": "No active membership.",
+  "quote": "if you want to team up we can"
+ }
+]
+
+== card
+{
+ "items": [
+  "+5 min · Day 1, 09:55",
+  "+ Guild contract slip: Cull the Millpond Gnashers",
+  "Auftrag angenommen: Cull the Millpond Gnashers"
+ ],
+ "details": [
+  "party abgelehnt (party_decision)"
+ ],
+ "world": null
+}
+
+== panel shown
+[
+ "ACTION NEEDS CLARIFICATION — \"if you want to team up we can\" → party: No active membership.",
+ "ACTION NEEDS CLARIFICATION — \"if you want to team up we can\" → party: No active membership.",
+ "QUESTION — No active membership. (only this step waits; the rest of the message was taken)",
+ "QUESTION — No active membership. (only this step waits; the rest of the message was taken)"
+]
+
+== s01_stadt user 109 -> reply 110: plan
+[
+ "{\"seq\":1,\"type\":\"go\",\"to\":{\"new\":\"the market district\"},\"quote\":\"i nod and walk to the market district\",\"within\":null}",
+ "{\"seq\":2,\"type\":\"activity\",\"kind\":\"search\",\"what\":\"a shop that would buy animal and monster loot\",\"minutes\":null,\"until\":null,\"quote\":\"looking for a shop that would buy animal and monster loot\",\"learn"
+]
+
+== resolutions
+[
+ {
+  "seq": 1,
+  "type": "go",
+  "status": "authorized",
+  "quote": "i nod and walk to the market district"
+ },
+ {
+  "seq": 2,
+  "type": "activity",
+  "status": "refused",
+  "reason": "arrival pending",
+  "quote": "looking for a shop that would buy animal and monster loot"
+ }
+]
+
+== card
+{
+ "items": [
+  "Ort: Ashbridge market district",
+  "+15 min · Day 2, 14:30",
+  "Nicht ausgeführt: „looking for a shop that would buy animal and monster loot“ – die Ankunft steht noch aus"
+ ],
+ "details": [
+  "aware abgelehnt (npc_presence)"
+ ],
+ "world": null
+}
+
+== panel shown
+[
+ "ACTION NOT POSSIBLE — \"looking for a shop that would buy animal and monster loot\" → activity: arrival pending"
+]

@@ -1,0 +1,545 @@
+
+== pane at the full gate
+[
+ {
+  "label": "Eintreten: Old Crown Catacombs",
+  "sub": "voll",
+  "disabled": "Old Crown Catacombs ist voll"
+ }
+]
+
+== G1 full: enter + rest inside (no needs)
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:refused(gate)",
+   "2:activity:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":60,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":252,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. CANNOT ENTER — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out. He stays at the gate of Old Crown Catacombs.",
+  "2. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 14:20 (afternoon). Recovery booked: HP 224→252/285, MP 407→472/472; tell what came back as it came back, never that it did not"
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out",
+  "TIME — rest for 60 minutes: 60 min (now Day 1, 14:20 (afternoon))",
+  "RECOVERY — HP 224→252/285, MP 407→472/472"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 60,
+  "pass": null,
+  "offers": [],
+  "decisions": []
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 60,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I enter the Old Crown Catacombs\" → go: gate",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out",
+  "RECOVERY — HP 224→252/285, MP 407→472/472"
+ ],
+ "card": [
+  "+1 h · Day 1, 14:20",
+  "HP +28 (252/285)",
+  "MP +65 (472/472)"
+ ]
+}
+
+== G2 full: enter + rest inside (needs 1)
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:refused(gate)",
+   "2:activity:refused(needs step 1)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "lines": [
+  "1. CANNOT ENTER — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out. He stays at the gate of Old Crown Catacombs.",
+  "2. NOT DONE — \"rest an hour inside\": it was to follow step 1, which did not happen; it does not happen in this reply (someone else's help does not do it for him)."
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [],
+  "decisions": []
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 0,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I enter the Old Crown Catacombs\" → go: gate",
+  "ACTION NOT POSSIBLE — \"rest an hour inside\" → activity: needs step 1",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out"
+ ],
+ "card": []
+}
+
+== G3 full: enter, then back to the hall and turn in
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:refused(gate)",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. CANNOT ENTER — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out. He stays at the gate of Old Crown Catacombs.",
+  "2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a",
+  "3. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY sea",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the t"
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [],
+  "decisions": []
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 748,
+  "quest": "completed",
+  "minutes": 60,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":748,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_cata",
+   "xp.changed:{\"id\":\"pc\",\"xp\":840,\"amount\":450,\"reason\":\"Quest XP: Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_ol",
+   "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"s",
+   "cmd.completed:{\"seq\":3,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I enter the Old Crown Catacombs\" → go: gate",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: FULL · Inside: 4/2 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTRY REFUSED — Old Crown Catacombs is full: 4 adventurers are inside and it holds at most 2 at once; he has to wait until some come out",
+  "COIN +9 Silver → 7 Gold 4 Silver 8 Copper · Guild payout: Clear the Old Crown Catacombs, Level 1",
+  "+450 XP → XP 840/2200 · Quest XP: Clear the Old Crown Catacombs, Level 1",
+  "QUEST COMPLETED — Clear the Old Crown Catacombs, Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear the Old Crown Catacombs, Level 1 → filed at the Guild desk",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)",
+  "XP +450",
+  "Münzen +9 Silver",
+  "− Guild contract slip: Clear the Old Crown Catacombs, Level 1",
+  "Auftrag abgeschlossen: Clear the Old Crown Catacombs, Level 1"
+ ]
+}
+
+== G4 full: #go (the same id means going in)
+{
+ "action": "not_executed",
+ "notice": "Dieses Ziel ist von hier aus nicht verfügbar.",
+ "player": {
+  "action_error": "Dieses Ziel ist von hier aus nicht verfügbar.",
+  "resolutions": [],
+  "gos": [],
+  "conditionals": [],
+  "pulse": null,
+  "booked": []
+ },
+ "lines": [],
+ "engine_lines": [],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [],
+  "decisions": []
+ }
+}
+
+== pane at the gate with a fee
+[
+ {
+  "label": "Eintreten: Old Crown Catacombs",
+  "sub": "Gebühr 10 cp fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)"
+ }
+]
+
+== F1 fee: enter only
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:pending(fee)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.gate.old_crown_catacombs\",\"kind\":\"payment\",\"what\":\"the entry fee of Old Crown Catacombs"
+  ]
+ },
+ "lines": [
+  "1. ENTRY FEE — the temple wardens asks 10 cp (1 Silver) to let him into Old Crown Catacombs (the gate's fixed fee, offer.gate.old_crown_catacombs); he has not agreed to pay: he is still at the gate. Let the kee"
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [
+   [
+    "offer.gate.old_crown_catacombs",
+    "open"
+   ]
+  ],
+  "decisions": [
+   [
+    "dec.gate.old_crown_catacombs",
+    "payment",
+    null
+   ]
+  ]
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 0,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "card": []
+}
+
+== F2 fee: enter + rest inside (no needs)
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:pending(fee)",
+   "2:activity:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=pause",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.gate.old_crown_catacombs\",\"kind\":\"payment\",\"what\":\"the entry fee of Old Crown Catacombs",
+   "time.advanced:{\"minutes\":60,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":252,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. ENTRY FEE — the temple wardens asks 10 cp (1 Silver) to let him into Old Crown Catacombs (the gate's fixed fee, offer.gate.old_crown_catacombs); he has not agreed to pay: he is still at the gate. Let the kee",
+  "2. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 14:20 (afternoon). Recovery booked: HP 224→252/285, MP 407→472/472; tell what came back as it came back, never that it did not"
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)",
+  "TIME — rest for 60 minutes: 60 min (now Day 1, 14:20 (afternoon))",
+  "RECOVERY — HP 224→252/285, MP 407→472/472"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 60,
+  "pass": null,
+  "offers": [
+   [
+    "offer.gate.old_crown_catacombs",
+    "open"
+   ]
+  ],
+  "decisions": [
+   [
+    "dec.gate.old_crown_catacombs",
+    "payment",
+    null
+   ]
+  ]
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 60,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)",
+  "RECOVERY — HP 224→252/285, MP 407→472/472"
+ ],
+ "card": [
+  "+1 h · Day 1, 14:20",
+  "HP +28 (252/285)",
+  "MP +65 (472/472)"
+ ]
+}
+
+== F3 fee: enter, then pay the fee (pay after the pending GO)
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:pending(fee)",
+   "2:pay:refused(nobody to pay)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.gate.old_crown_catacombs\",\"kind\":\"payment\",\"what\":\"the entry fee of Old Crown Catacombs"
+  ]
+ },
+ "lines": [
+  "1. ENTRY FEE — the temple wardens asks 10 cp (1 Silver) to let him into Old Crown Catacombs (the gate's fixed fee, offer.gate.old_crown_catacombs); he has not agreed to pay: he is still at the gate. Let the kee",
+  "2. CANNOT PAY — the one he means to pay is not here."
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [
+   [
+    "offer.gate.old_crown_catacombs",
+    "open"
+   ]
+  ],
+  "decisions": [
+   [
+    "dec.gate.old_crown_catacombs",
+    "payment",
+    null
+   ]
+  ]
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 0,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"pay the fee\" → pay: nobody to pay",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "card": []
+}
+
+== F4 fee: typed "Eintreten" in roleplay mode
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:pending(fee)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.gate.old_crown_catacombs\",\"kind\":\"payment\",\"what\":\"the entry fee of Old Crown Catacombs"
+  ]
+ },
+ "lines": [
+  "1. ENTRY FEE — the temple wardens asks 10 cp (1 Silver) to let him into Old Crown Catacombs (the gate's fixed fee, offer.gate.old_crown_catacombs); he has not agreed to pay: he is still at the gate. Let the kee"
+ ],
+ "engine_lines": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "minutes": 0,
+  "pass": null,
+  "offers": [
+   [
+    "offer.gate.old_crown_catacombs",
+    "open"
+   ]
+  ],
+  "decisions": [
+   [
+    "dec.gate.old_crown_catacombs",
+    "payment",
+    null
+   ]
+  ]
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "quest": "active",
+  "minutes": 0,
+  "pass": null
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 4/6 · His party: 1 · Cycle 1: renews in 2d 21h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: 10 cp (the gate's own offer; paid only when he agrees)",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "card": []
+}

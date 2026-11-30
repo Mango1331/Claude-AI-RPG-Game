@@ -1,0 +1,2 @@
+GO hall, then turn-in (usual order)    | plan: go:authorized quest.turn_in:refused(walk stopped) | stop l1_s2 → at=guild_hall hp 52->44 +70 min quest=active coin=[] completed=[]
+turn-in planned BEFORE the GO          | plan: quest.turn_in:refused(not at a Guild hall) go:authorized | stop l1_s2 → at=guild_hall hp 52->44 +70 min quest=active coin=[] completed=[]

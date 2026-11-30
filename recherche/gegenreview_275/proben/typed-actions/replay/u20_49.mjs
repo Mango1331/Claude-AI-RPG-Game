@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+const root = process.argv[2];
+const { loadProductContent } = await import(`${root}/tests/helpers.js`);
+const { prepareGenerationAsync } = await import(`${root}/src/v4/runtime.js`);
+const { rec } = await import(`${root}/src/host.js`);
+const content = await loadProductContent();
+const U = JSON.parse(gunzipSync(fs.readFileSync('/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/tests/v4/fixtures/user20_270.json.gz')));
+const chat = structuredClone(U.chat.slice(0, 49));
+const m = structuredClone(U.chat[49]); delete m.extra.avereth; chat.push(m);
+const raw = rec(U.chat[49]).plan.raw;
+await prepareGenerationAsync(chat, content, { type: 'normal', llm: async ({ purpose }) => raw.shift() });
+const o = rec(chat[49]).events.findLast((e) => e.t === 'outcome.recorded').d.outcome;
+console.log(root.split('/').at(-1), '| conditionals:', JSON.stringify(o.conditionals.map((c) => [c.kind, c.seq, c.feature || c.quest || '', c.success ?? ''])), '| gos:', JSON.stringify(o.auth.gos.map((g) => [g.seq, g.to, g.stop || null])));
+for (const a of o.actions) console.log('   ', a.slice(0, 170));

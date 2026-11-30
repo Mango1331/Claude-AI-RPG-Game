@@ -1,0 +1,7 @@
+(1) same message again → same rolls: [["feat.1",10,true],["feat.9",78,false]] == [["feat.1",10,true],["feat.9",78,false]] | rng after fold 20 20 | outcome equal: true
+(2) swipe → same trap result: ["disabled",52,"loc.alderwatch.guild_hall",880] == ["disabled",52,"loc.alderwatch.guild_hall",880] | check.recorded count 1 | feature history ["established","sprung, he avoided it"] | reload equal: true
+(3) GO to part 2 (no intent event): rng before 18 → after fold 19 | events with rng_to: cmd.resolved:19
+(4) .270 record: {"stop":[null,"loc.old_crown_catacombs.l1_s2"],"conditionals":[["spring","l1_s2",true,null,null],["turn_in",null,null,null,null]]} build 4.3.0-c.6.6.270
+    reply 50 on .275: {"at":"loc.old_crown_catacombs.l1_s2","minute":835,"hp":52,"features":"feat.1:found/disabled@l1_s2","moved":["loc.old_crown_catacombs.l1_s3","loc.old_crown_catacombs.l1_s2"],"checks":["feat.1:10:true"],"time":["15(travel)"],"rejected":["feature#3:elsewhere:undefined","time#4:past_stop:undefined","time#5:past_stop:undefined","expected#2:arrival_evidence:undefined"],"expired":["3:the condition did not happen in this reply"],"completed":[],"coin":[],"quest":"active"}
+    message 51 on .275: quest.turn_in:refused(not at a Guild hall) board.read:refused(no Guild board here)
+    next way out (#go hall) from l1_s2 : go:authorized springs [] stop [ null ]

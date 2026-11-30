@@ -1,0 +1,6 @@
+# every '#go <id>' player message in testrun_10b chat exports (the .270 'Bekannte Wege' button sends '#go <id>', src/action_composer.js:94 on .270)
+./openrouter-20261127-elm-250/chat.jsonl.gz "mes":"#go loc.alderwatch.the_slaked_lime"
+./openrouter-20261127-elm-250/chat.jsonl.gz "mes":"#go loc.alderwatch.market_square"
+./openrouter-20261127-willow-247/chat.jsonl.gz "mes":"#go loc.alderwatch.the_slaked_lime"
+./openrouter-20261127-willow-247/chat.jsonl.gz "mes":"#go loc.alderwatch.market_square"
+# chat files scanned: 199

@@ -1,0 +1,2 @@
+warrior@438 (wolf SHORT, aware): rest pane line "Unter freiem Himmel: Eine Rast kann gestört werden." | #rest 120 with the window forced open -> panels, PULSE no draw (held)
+s06_dungeon end (two risen bones): rest pane line "Im Dungeon: Eine Rast kann jederzeit unterbrochen werden." | #rest 120 with the window forced open -> panels, PULSE no draw (held)

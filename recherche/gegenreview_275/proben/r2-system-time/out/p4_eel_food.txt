@@ -1,0 +1,7 @@
+decision point before message 491: Guild plank office; F-Rank Eel-weir Snake Skin (obj.loot.eel_weir_snake.skin.f) x1: group "food", useAs system; object use (none: by name) -> useOf food; source {"turn":217,"how":"loot","encounter":"enc.t217"}
+F-Rank Eel-weir Snake Fang: group "food", useAs system
+preview: {"ok":true,"line":"EATS — 1 portion of F-Rank Eel-weir Snake Skin; none left. No other meal is eaten or used up."}
+#use obj.loot.eel_weir_snake.skin.f -> panels, calls 0: [SYSTEM // USE] ⏎ 1. EATS — 1 portion of F-Rank Eel-weir Snake Skin; none left. No other meal is eaten or used up.
+units after: 1 (before 1); events turn.begun,cmd.interpreted,object.consumed,cmd.resolved,outcome.recorded
+
+spoiled food before message 257: bowl of stew with brown bread (fresh_until 3832, now 3905) -> panels, calls 0: [SYSTEM // USE] ⏎ 1. EATS — 1 bowl of bowl of stew with brown bread; none left. It has spoiled (kept too long): he eats it anyway, as he chose; the story tells how it sits. No other meal is eaten or used up.

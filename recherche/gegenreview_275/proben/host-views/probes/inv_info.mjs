@@ -1,0 +1,37 @@
+// Offline: the inventory models of candidate probe states (which rows offer system actions, stacks, confirms).
+import fs from 'node:fs';
+import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
+const engine = process.argv[2];
+const { foldChat } = await import(path.join(engine, 'src/host.js'));
+const { inventoryModel, questsModel, presentModel } = await import(path.join(engine, 'src/ui/model/panes.js'));
+const { growthModel } = await import(path.join(engine, 'src/ui/model/growth.js'));
+const { availableActions } = await import(path.join(engine, 'src/action_input.js'));
+const { loadProductContent } = await import(path.join(engine, 'tests/helpers.js'));
+const content = await loadProductContent();
+const SC = JSON.parse(gunzipSync(fs.readFileSync(path.join(engine, 'tests/ui/fixtures/scenarios.json.gz')))).scenarios;
+const U20 = JSON.parse(gunzipSync(fs.readFileSync(path.join(engine, 'tests/v4/fixtures/user20_270.json.gz'))));
+const show = (name, chat) => {
+    const s = foldChat(chat).state;
+    const usable = availableActions(s, content).actions.filter((a) => a.kind === 'use').map((a) => a.object);
+    const m = inventoryModel(s, content, { usable });
+    console.log('==', name, 'at', s.places[s.scene.at]?.name, 'worn', m.worn.map((w) => `${w.slot}:${w.name}${w.unequip ? '[Ablegen]' : ''}`).join(', '));
+    for (const g of m.groups) for (const i of g.items) console.log('  ', g.label, '|', i.id, '|', i.name, 'x' + i.units, '|', [i.useAs && 'use:' + i.useAs, i.equippable && 'equip', i.drop && (i.quest ? 'drop-ask' : 'drop'), i.give && 'give', i.quest && 'QUEST'].filter(Boolean).join(' '));
+    const q = questsModel(s, content);
+    console.log('   quests:', q.map((x) => `${x.id} ${x.status} ready=${x.ready} turnIn=${JSON.stringify(x.turnIn)} abandon=${JSON.stringify(x.abandon)}`).join(' ; '));
+    const p = presentModel(s, content);
+    console.log('   present:', p.people.length, 'ground:', p.ground.map((o) => `${o.id}${o.take ? '[take]' : ''}`).join(','), 'features:', p.features.map((f) => f.name).join(','));
+    const g = growthModel(s, content);
+    console.log('   growth: free', g.free, 'offers', g.offers.map((o) => o.kind + ':' + o.name).join(','), 'calm', g.calm);
+};
+show('s07[0..25] market', SC.s07_kampf.chat.slice(0, 25));
+show('s07[0..75]', SC.s07_kampf.chat.slice(0, 75));
+show('s07 full fight', SC.s07_kampf.chat);
+show('s01[0..67] hall', SC.s01_stadt.chat.slice(0, 67));
+show('s01 full town', SC.s01_stadt.chat);
+show('s06 dungeon', SC.s06_dungeon.chat);
+show('s08 trade', SC.s08_handel.chat);
+show('s09 party', SC.s09_party.chat);
+show('s10 charakter', SC.s10_charakter.chat);
+show('u20[0..25]', U20.chat.slice(0, 25));
+show('u20[0..49]', U20.chat.slice(0, 49));

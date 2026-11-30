@@ -1,0 +1,445 @@
+===== HV-01 | R2 | A double click on a control that "asks again" confirms it: the confirming button is drawn under the pointer (D3 second step bypassed)
+{
+ "id": "HV-01",
+ "category": "R2",
+ "title": "A double click on a control that \"asks again\" confirms it: the confirming button is drawn under the pointer (D3 second step bypassed)",
+ "verified": "verified by run (probe po: real mouse, two clicks 130 ms apart at the same spot, 7 controls x 4 window sizes)",
+ "decision": "D3 (a second step for loss of property/money or a final character decision)",
+ "evidence": [
+  "12 of 28 double clicks sent the action. \"Aufgeben…\" (give up a contract): 7 of 8 (market state at 1180x900, 1000x800, 1600x900, 760x900; Guild hall at 1000x800, 1600x900, 760x900): quest active -> abandoned, a narrated turn (narrator + extract call); in the hall the slip is consumed and a contract that was \"BEREIT\" for 180 cp is gone.",
+  "\"Fallen lassen\" of a contract piece: 1 of 4 (1180x900): the Guild contract slip lies on the ground. \"Später\" (class choice): 4 of 4: the turn \"Ablehnen\" is sent.",
+  "Not affected by the layout of these states: \"Wählen…\" 0/4, \"Geben…\" 0/4, \"Verteilen…\" 0/4 (the second click lands on the question text).",
+  "measures.json -> probes.po.cases (secondClickHits: button \"Ja, aufgeben\" data-av-abandon-yes / \"Ja, fallen lassen\" data-av-drop-yes / \"Ja, später\" data-av-decline-yes; sentMessages 2).",
+  "Keyboard path is safe: the focus goes to \"Abbrechen\" (probes.pd.confirmByKeyboard)."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/hub.js:106-109 (confirm row of \"Aufgeben…\")",
+  "avereth-engine/src/ui/view/hub.js:168-169 (drop of a contract piece)",
+  "avereth-engine/src/ui/view/hub.js:197,201-206 (ask(): accept/decline)",
+  "avereth-engine/src/ui/view/hub.js:345-347,353-354,380-387 (click handlers: no guard time, no check of the click count)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=po AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json)",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_o_1000x800_quests_AufgebeninderH_sent.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_o_1180x900_quests_Aufgeben_sent.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_o_1180x900_inventory_FallenlassenAu_sent.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_k_confirm_cut_1180x900_FallenlassenAuftrag.jpg (the pointer rests on \"Ja, fallen lassen\" after ONE click)"
+ ],
+ "natural_impact": "Every player who double-clicks buttons (habit, or an impatient second click) gives up a contract at the first try; \"Aufgeben…\" stands in the same card as \"Abgeben (180 cp)\" and differs by two letters. The loss is real (no payout; in the hall the contract is returned). Deterministic at all target sizes for \"Aufgeben…\".",
+ "fix_direction": "A confirm row must not accept a pointer click for a short time after it is drawn (or ignore clicks with event.detail > 1), and/or draw \"Abbrechen\" where the opening button was. No patch proposed here.",
+ "counter_probe": "Probe po after the fix: 0 of 28 sent; plus a slow second click (>= 600 ms) on \"Ja, …\" still confirms."
+}
+===== HV-02 | R2 | A double click on a tab acts inside the pane: the hub grows upwards, so the second click hits a pane control (companion removed from the party; unasked travel draft that the next typed message carries out)
+{
+ "id": "HV-02",
+ "category": "R2",
+ "title": "A double click on a tab acts inside the pane: the hub grows upwards, so the second click hits a pane control (companion removed from the party; unasked travel draft that the next typed message carries out)",
+ "verified": "verified by run (probe pk: 56 real double clicks on tabs; probe ps: one natural sequence) and by DOM measurement (231 pane openings: element under the old tab position)",
+ "decision": "Architecture rule \"opening/reading/choosing/cancelling must not change the game or cause a call\"; D1 (layout A); D3",
+ "evidence": [
+  "Party scenario, 1180x900: double click on the tab \"Party\" -> \"#party remove npc.npcwiry_adventurer\" sent, panel \"[SYSTEM // PARTY] Dann Weaver left the party.\" (three hostile bandits present). probes.pk.dbl: tab party, secondClickHits button \"Entfernen · Dann Weaver\", sentMessages 2.",
+  "Static measurement over 231 pane openings (hall, party, charakter, u20; five sizes and chat width 100 %): the old tab position lies inside the opened pane in 229; on a control in 30: \"Wege & Ziele\" 21 of 28 (a travel card or \"Mehr\"), \"Party\" 6 of 28 (always \"Entfernen · Dann Weaver\": party scenario at 1600x900, 1180x900, 1000x800, 600x900, and at 1600/1180 with chat width 100 %), \"Handel\" 2 (the confirm button, disabled there), \"Aufträge\" 1.",
+  "\"Wege & Ziele\": 6 of 7 double clicks made a travel draft (chip \"Reise: …\"), nothing sent yet. Natural continuation (probe ps, Guild hall with a ready contract): double click on the tab -> draft \"Reise: the eel-weirs on the Duskreach reed flats\"; Escape closes the pane, the draft stays; the typed sentence \"I ask the clerk whether there is more work for a Novice.\" + Enter is sent as \"Auswahl + Rollenspiel\": Alaric travels to the eel-weirs (+60 min), the question is not planned (calls: narrator, extract).",
+  "The tab row itself moves by up to 365 px when panes are switched (1180x900 town: closed y 766, Wege 401, Aufträge 720, Anwesende 700, Inventar 401, Party 725, Rasten 663, Charakter 401)."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/hub.js:236 (order: status bar, tabs, reason, panes: the pane is below the tab row while the composer is anchored above the input)",
+  "avereth-engine/src/ui/view/hub.js:280-283 (tab click)",
+  "avereth-engine/src/ui_party.js:39-49 (party buttons send at once; only \"pay\" asks again)",
+  "avereth-engine/src/action_composer.js:142-153,534-535 (a travel card makes a draft at once)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pk AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; the sequence: part ps ; the static data: measures.json -> measures.<scenario>.<size>.pane_*.underOldTab",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_k_dblclick_party_1180x900_party.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/party_1180x900_pane_party.jpg (after ONE click: the pointer rests on \"Entfernen · Dann Weaver\")",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_s_typed_with_unasked_draft.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_s_after_send.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_k_dblclick_hall_1180x900_wege.jpg"
+ ],
+ "natural_impact": "A double click on a tab is an ordinary gesture for some players. With companions it removes one from the party at four of five window sizes (re-inviting is the person's own decision); on \"Wege & Ziele\" it leaves a travel draft that the next message executes with the typed text as roleplay only.",
+ "fix_direction": "Keep the tab row where it is when a pane opens (pane above the tab row, or the tab row directly above the input), or ignore pointer clicks on pane controls for a short time after the pane opened; ask again for \"Entfernen\"/\"Party auflösen\".",
+ "counter_probe": "Probe pk after the fix: 0 sends, 0 drafts in 56 double clicks; measures: underOldTab.control null for every pane."
+}
+===== HV-03 | R2 | The arrow keys of the tab row (and of a focused select in the hub) also trigger SillyTavern's swipe hotkey: one key press regenerates the last reply (narrator and extractor calls) and the world follows the new swipe; the accepted smoke hub272 does this itself and still reports "no call"
+{
+ "id": "HV-03",
+ "category": "R2",
+ "title": "The arrow keys of the tab row (and of a focused select in the hub) also trigger SillyTavern's swipe hotkey: one key press regenerates the last reply (narrator and extractor calls) and the world follows the new swipe; the accepted smoke hub272 does this itself and still reports \"no call\"",
+ "verified": "verified by run (probe pl in three scenarios; the lead reviewer's own hub272 run artifacts) and code reading (SillyTavern hotkeys)",
+ "decision": "Plan §6.3 keyboard (\"Tab-Reihe als tablist mit Pfeiltasten … keine globalen Tastenkürzel, die ST belegen\"); architecture rule \"opening/reading/choosing must not change the game or cause a call\"",
+ "evidence": [
+  "Keyboard only: input -> 3x Shift+Tab -> first tab -> ONE ArrowRight. Town: focus moves to \"Aufträge\" AND a generation starts (status \"Erzählung läuft\"), calls narrator, extract, extract; last reply swipes 1 -> 2, 1522 -> 113 characters; state: place Ashbridge market district -> Guild hall, minute 2310 -> 2295, events 965 -> 954 (the mock's reading of the new text). Hall: place Guild hall -> Mossback Warrens, minute 1155 -> 1035. Fight: narrator + extract, the fight reply replaced, events unchanged. ArrowLeft on the tab row swipes back (no call, state as before).",
+  "A focused select of the hub (rest duration): ArrowRight changes 30 -> 60 and swipes (narrator, extract, extract).",
+  "Baseline: SillyTavern does the same with the focus in the empty input (its own documented hotkey); the hub adds a tablist whose arrow keys are meant to move between tabs.",
+  "False green in the accepted smoke: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T08-19-44-306Z/hub272/result.json: checks.hub272_openReadCloseNoCall = true, but calls[18] narrator (lastUser \"…my bear pelt to the hide buyer and ask for a firm copper bid for that one pelt.\" = the last player message of s08_handel) and calls[19] extract follow the smoke's own ArrowRight; the check compares calls.length at once."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/hub.js:284-292 (keydown: arrows get preventDefault() but no stopPropagation(); Escape two lines below has both, with the comment about SillyTavern's document handler)",
+  "avereth-engine/tools/st_live/hub272_smoke.mjs:77-81 (ArrowRight, then the \"no call\" check without waiting)",
+  "SillyTavern 1.19.1 public/scripts/RossAscends-mods.js:959-969,1107-1135 (ArrowLeft/ArrowRight swipe unless an input, textarea or contenteditable other than #send_textarea has the focus; a button or select does not count)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pl AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; measures.json -> probes.pl",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_l_town_after_swipe.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_l_hall_after_swipe.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_d_confirm_focus.jpg (after the arrow presses of probe d: swipe 2/2, Alaric back at Mossback Warrens)"
+ ],
+ "natural_impact": "A keyboard user who moves along the tabs as the plan describes pays one narrator and one or two extractor calls per key press with the real provider, gets the last reply replaced without asking, and the composer is locked while it generates; the new swipe's world reading can differ from the first. Mouse users are affected when they press an arrow key after clicking a tab or while a hub select has the focus.",
+ "fix_direction": "Stop the propagation of the keys the hub handles (as it already does for Escape) and of arrow keys inside the hub's selects; let hub272 wait (idle) before it asserts \"no call\".",
+ "counter_probe": "Probe pl after the fix: generationStarted false, calls [] and swipes unchanged in all three scenarios and for the select; hub272 with a wait of >= 2 s before openReadCloseNoCall."
+}
+===== HV-04 | R2 | The turn card of the newest reply is not in view after a turn: it is inserted after SillyTavern has scrolled to the bottom
+{
+ "id": "HV-04",
+ "category": "R2",
+ "title": "The turn card of the newest reply is not in view after a turn: it is inserted after SillyTavern has scrolled to the bottom",
+ "verified": "verified by run (probe pm: every pane closed, three window sizes, three kinds of turns, with a time trace; probe pe with a pane open)",
+ "decision": "D5/F6 (turn card: plain text and the important numbers directly visible); E4",
+ "evidence": [
+  "Panes closed. Visible part of the newest card after the turn: 1180x900: narrated #go 14.5 of 64 px, #unequip 0 of 43 px, #rest 0 of 43 px; 1000x800: 0/43, 0/43, 0/43; 1600x900: 0/43, 0/43, 0/43. The chat is 50-53 px above its bottom each time (fromBottom).",
+  "Trace (1180x900, #go): t=1094 ms reply added, chat at the bottom, no card; t=1230 ms card inserted, fromBottom 71, card 0/64 visible; t=1673 ms world reading applied, card text changes, fromBottom 51. Nothing scrolls afterwards.",
+  "With a pane open (probe pe): \"Abgeben\" in the hall: card 12.2 of 85.4 px visible at 1180x900, 12.5 of 64 px at 1000x800.",
+  "The implementer's own acceptance picture shows the same: recherche/abnahme_273/shots/ops273_turnin_card_1180.jpg (only the top edge of \"WAS HAT SICH GEÄNDERT?\" above the hub). The smokes assert only that the card exists."
+ ],
+ "files": [
+  "avereth-engine/index.js:1056-1067 (cards(): a 100 ms timer after the render events, decorateTurnCards, no scrolling)",
+  "avereth-engine/src/ui/view/turncard.js:35-60 (the card is put after .mes_text)",
+  "avereth-engine/tools/st_live/ops273_smoke.mjs:82 (turnCardTold: text only)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pm AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; measures.json -> probes.pm.cases[*].narratedTurn/systemAction/rest (card, fromBottom, trace) and probes.pe",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_m_1180x900_after_turn.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_m_1000x800_after_system_action.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_e_1180x900_after_turnin.jpg",
+  "/home/user/Claude-AI-RPG-Game/recherche/abnahme_273/shots/ops273_turnin_card_1180.jpg"
+ ],
+ "natural_impact": "In ordinary play every turn that has a card ends with the card below the visible chat; the player must scroll about 50-70 px after each reply to see what changed (XP, coin, place, time), or misses it.",
+ "fix_direction": "When the newest card is inserted or changed and the chat stood at its bottom before, scroll the chat to the bottom again (also after the world reading changes the card).",
+ "counter_probe": "Probe pm after the fix: card visible h/h and fromBottom 0 in all nine turns, also after the world reading; unchanged scroll position when the player had scrolled up before the reply."
+}
+===== HV-05 | R2 | D1 "one tab row" is not met at the default desktop layout: two tab rows at 1180x900 in every campaign scenario (SillyTavern chat column 590 px), at 760 px with a trader or companions, at 1600 px with nine tabs
+{
+ "id": "HV-05",
+ "category": "R2",
+ "title": "D1 \"one tab row\" is not met at the default desktop layout: two tab rows at 1180x900 in every campaign scenario (SillyTavern chat column 590 px), at 760 px with a trader or companions, at 1600 px with nine tabs",
+ "verified": "verified by run (DOM measurement of 60 closed hubs; fresh load compared with resize)",
+ "decision": "D1; plan §6.3 \"Fenstergrößen: ab 1100 px volle Zeilen; 760-1100 px Statusleiste zweizeilig; unter 760 px Tabs nur als Symbole\"; §6.4 \"Eine Tab-Reihe\"; F11",
+ "evidence": [
+  "Tab rows (tabs shown) at chat width 50 % (SillyTavern default): 1180x900: 2 rows in town (7), hall (8), dungeon (8), u20 (8), fight (8), trade (8), party (8), charakter (9), fresh campaign (7). 760x900: 2 rows in trade, party, charakter; 1 row in the others. 1600x900: 2 rows in charakter (9 tabs), else 1. 600x900: 2 rows everywhere. 1000x800: 1 row everywhere (SillyTavern's mobile layout below 1001 px makes the column 1000 px wide).",
+  "With chat width 100 % (1180 and 1600 px columns): 1 row everywhere. So the cause is the width of SillyTavern's column (50 vw above 1000 px), which the composer's container queries follow; the plan's window rule \"full rows from 1100 px\" is not met with SillyTavern's default: at 1180x900 the status bar is 85-105 px high (three text lines, meters 2 x 2).",
+  "A window resized to 760/1000/1180 measures exactly as a fresh load at that size (probes.reload).",
+  "The acceptance text says \"Eine Statusleiste und eine Reiterzeile\" (recherche/abnahme_272/M2_ABNAHME_272.md:29); hub272 checks only role=\"tablist\". The second row is visible in the implementer's own picture recherche/abnahme_272/shots/hub272_town_travel_1180.jpg."
+ ],
+ "files": [
+  "avereth-engine/style.css:434 (.av-tabs flex-wrap: wrap)",
+  "avereth-engine/style.css:460-473 (container queries: labels become icons only below 460 px of composer width)",
+  "avereth-engine/tools/st_live/hub272_smoke.mjs:54 (tablist: role only)"
+ ],
+ "proof": "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/tables.md Table A and B; measures.json -> measures.<scenario>.<size>.closed.tabRows / tabs / sheld.w",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1180x900_closed.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_760x900_closed.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/charakter_1600x900_pane_karte.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1180x900_w100_pane_wege.jpg (one row at 100 % chat width)"
+ ],
+ "natural_impact": "Low for play (29 px more height, \"Charakter\" alone in a second row), but it is the main target size with default settings and a binding layout decision reported as met.",
+ "fix_direction": "Compact the tabs by the composer's width much earlier (short labels or icons with counts below about 900 px of composer width), or one row that scrolls sideways; measure rows in hub272.",
+ "counter_probe": "measures: tabRows == 1 for every scenario at 1600x900, 1180x900, 1000x800 and 760x900 with chat width 50 %."
+}
+===== HV-06 | R3 | Height budget: an open pane leaves 116-316 px of chat at the target sizes, with a draft 31-230 px; with hostile creatures present the closed hub already takes 26-34 % of the window
+{
+ "id": "HV-06",
+ "category": "R3",
+ "title": "Height budget: an open pane leaves 116-316 px of chat at the target sizes, with a draft 31-230 px; with hostile creatures present the closed hub already takes 26-34 % of the window",
+ "verified": "verified by run (910 measured states)",
+ "decision": "D1; plan §6.3 (pane at most 46 % of the window height: met, max 44.6 %; the input is never covered: met in all 910 states)",
+ "evidence": [
+  "Closed hub (px, share of the window) at 1180x900: town 191 (21 %), fight 207 (23 %), trade 211 (23 %), charakter 227 (25 %), dungeon 286 (32 %), party 306 (34 %). The 95 px more in dungeon and party are the block \"Kampf beginnen\" (skills, note, targets), open whenever foes are present.",
+  "Tallest pane open, chat left: 1180x900: town 269, trade 249, charakter 233, dungeon 174, party 154 px; 1000x800: town 231, trade 212, charakter 196, dungeon 136, party 116 px; 760x900: 316/267/251/220/172 px.",
+  "Pane plus travel draft (chip row and send row add 86 px): party 1000x800: hub 693 px = 87 % of the window, chat left 31 px; party 1180x900: 757 px, 68 px left; trade 1000x800: 126 px; town 1000x800: 146 px; town 1180x900: 183 px.",
+  "The chat stays at its bottom when a pane opens (441 of 441 pane openings: fromBottom 0, the last reply's end in view); the pane does not close when a draft is chosen."
+ ],
+ "files": [
+  "avereth-engine/style.css:445 (pane max-height min(46vh, 28em))",
+  "avereth-engine/src/action_composer.js:333-335 (\"Kampf beginnen\" open while foes are present)",
+  "avereth-engine/src/action_composer.js:386 (chip and send row below the pane)"
+ ],
+ "proof": "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/tables.md Table B and D",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/party_1000x800_draft_wege.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/dungeon_1000x800_pane_charakter.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/dungeon_1180x900_closed.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1000x800_draft_wege.jpg"
+ ],
+ "natural_impact": "While a pane is open the last reply cannot be read at 1000x800 and hardly at 1180x900 in a dungeon or with companions; with a draft chosen in a scene with foes almost nothing of the chat is left until the pane is closed (Esc or the tab).",
+ "fix_direction": "Observe in the play test; candidates: close the pane when a draft is chosen, fold \"Kampf beginnen\" while a pane is open, status bar in one line on wide columns.",
+ "counter_probe": "measures: chatClientH with pane and draft >= a chosen minimum (for example 200 px) at 1180x900 and 1000x800."
+}
+===== HV-07 | R3 | While the world reading of a normal journey still runs, the turn card says "Reise unterbrochen: <Ziel> nicht erreicht"; it turns into "Ort: <Ziel>" only when the reading is applied
+{
+ "id": "HV-07",
+ "category": "R3",
+ "title": "While the world reading of a normal journey still runs, the turn card says \"Reise unterbrochen: <Ziel> nicht erreicht\"; it turns into \"Ort: <Ziel>\" only when the reading is applied",
+ "verified": "verified by run (probe pq with a 6 s extractor delay; probe pm trace) and code reading",
+ "decision": "F6 (plain text of what actually happened)",
+ "evidence": [
+  "Travel draft from the hall, extractor answer delayed 6 s: narration \"He leaves the hall and walks the short way. He arrives without trouble.\"; card while extraction.status is pending: chips [\"⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht\", \"! Weltabgleich läuft\"]; after the reading: [\"⌖ Ort: public roadside verge outside Ashbridge\", \"◷ +15 min · Day 1, 19:30\", \"♥ MP +2 (24/176)\"].",
+  "\"Abgeben\" shows its booked chips plus \"Weltabgleich läuft\" during the reading (fine)."
+ ],
+ "files": [
+  "avereth-engine/src/ui/model/turn_changes.js:57-64 (every authorised walk whose destination is not the place yet reads as interrupted, also while answer.extraction.status is pending)",
+  "avereth-engine/src/ui/model/turn_changes.js:141-142 (the separate note \"Weltabgleich läuft\")"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pq AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; measures.json -> probes.pq",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_q_travel_card_while_world_pending.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_q_travel_card_after_world.jpg"
+ ],
+ "natural_impact": "With a real extractor the reading takes seconds: on every successful journey the card contradicts the narration for that time (if the player sees the card at all, HV-04).",
+ "fix_direction": "While the reading is pending say that the arrival is still being read instead of \"unterbrochen … nicht erreicht\".",
+ "counter_probe": "Probe pq: no chip with \"nicht erreicht\" while extraction.status is pending; unchanged wording for a real stop (D9/GPR1 cases of tests/ui/e4_turncard.test.js)."
+}
+===== HV-08 | R3 | Every one-click system action is echoed in the chat as a 31 px headline with its raw command ("unequip weapon", "party remove npc.npcwiry_adventurer", "equip item.starter_arcane_staff_r2")
+{
+ "id": "HV-08",
+ "category": "R3",
+ "title": "Every one-click system action is echoed in the chat as a 31 px headline with its raw command (\"unequip weapon\", \"party remove npc.npcwiry_adventurer\", \"equip item.starter_arcane_staff_r2\")",
+ "verified": "verified by run (probe pm commandEcho; screenshots)",
+ "decision": "F2 / GPR5 (\"success, refusal and partial execution are immediately understandable in the UI\"); D2",
+ "evidence": [
+  "DOM of the echo: <h1 id=\"unequipweapon\">unequip weapon</h1>, font-size 31 px, the message is 117 px high (SillyTavern renders the leading \"#\" as a Markdown heading). The answer is the English monospace block \"[SYSTEM // UNEQUIP] 1. UNEQUIPS — Starter Arcane Staff.\" plus both HUD panels, the party line and the turn card.",
+  "Typed \"#\" commands looked like this before; new since .273 is that buttons produce them, with internal ids. A typed draft of a pane gets a readable line (\"Abgeben: Clear Mossback Warrens Level 1 · Auswahl + Rollenspiel\")."
+ ],
+ "files": [
+  "avereth-engine/src/action_composer.js:218-225 (sendSystem writes \"#…\" into the input and clicks send; no display text)",
+  "avereth-engine/src/action_composer.js:27-32 (displayInput exists for typed drafts only)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pm AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; measures.json -> probes.pm.cases[*].commandEcho",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_m_1180x900_command_echo.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_k_dblclick_party_1180x900_party.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_f_after_regenerate.jpg"
+ ],
+ "natural_impact": "Each inventory click adds about 450 px to the chat, led by a headline with an internal id; a few clicks push the story far up.",
+ "fix_direction": "Give the echo of a system action a quiet display text (the German label of the button) instead of the raw command.",
+ "counter_probe": "After a click on \"Ablegen\": the user message contains no h1 and no id; its height is below 60 px."
+}
+===== HV-09 | R3 | Quick clicking: a click right after a panel appears is swallowed during the save; the pane redraws only 0.4-0.9 s after the panel, so an impatient second click about a second later hits the next row
+{
+ "id": "HV-09",
+ "category": "R3",
+ "title": "Quick clicking: a click right after a panel appears is swallowed during the save; the pane redraws only 0.4-0.9 s after the panel, so an impatient second click about a second later hits the next row",
+ "verified": "verified by run (probes pi, pc)",
+ "decision": "GPR5 (refusal immediately understandable)",
+ "evidence": [
+  "Series of 9 system actions (probe pi): clicking 0 ms after the panel appears: 10 clicks refused with \"Speichern läuft; Text bleibt als Entwurf erhalten\"; 150 ms: 5 refused; 600 ms: 0. One action takes 0.6-0.8 s until its panel shows. The refusal stands only in the small status line and speaks of a text draft.",
+  "Probe pc: one click on \"Fallen lassen\": input cleared after 119 ms, both messages after 835 ms, the acted row gone from the pane after 1671 ms. Two clicks at the same spot: 150/300/600 ms apart: one drop; 1200 ms apart: the second click hits \"Fallen lassen\" of the next row: the stack \"F-Rank Risen Bones Bone ×3\" is dropped too (two commands). In a burst of 12 clicks 70 ms apart, clicks 6-9 hit the stale button (\"Er trägt das nicht bei sich.\") and click 10 drops the next item.",
+  "With foes in the scene a dropped thing is not offered for \"Aufheben\" (\"Gegner in der Nähe: im eigenen Text nehmen\"); with a trader neither."
+ ],
+ "files": [
+  "avereth-engine/src/action_composer.js:218-225,249-253 (sendSystem, systemAction)",
+  "avereth-engine/src/action_status.js:6 (\"Speichern läuft; Text bleibt als Entwurf erhalten\")",
+  "avereth-engine/src/ui/view/hub.js:428-453 (refresh draws the open pane; it runs after the save, not when the panel is booked)"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=pi AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) and part pc ; measures.json -> probes.pi.series, probes.pc.spaced, probes.pc.systemActionTiming",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_i_gap0_end.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_c_after_spaced_clicks.jpg"
+ ],
+ "natural_impact": "A fast player loses clicks without a clear sign and now and then acts on the wrong row; dropping needs no second step (F2), so a stack can go to the ground where it cannot be picked up by a button.",
+ "fix_direction": "Redraw the pane as soon as the action is booked (or mark the row busy), and show the \"busy\" reason at the control.",
+ "counter_probe": "Probe pc spaced clicks: no second drop for gaps up to 1500 ms; probe pi: refusals carry a reason fit for a click."
+}
+===== HV-10 | R3 | Dungeon map at the default desktop width: the current section and the next step are cut off (sideways scroll starts at 0), every section label is cut to "part N of leve…", a long stair line runs behind other boxes
+{
+ "id": "HV-10",
+ "category": "R3",
+ "title": "Dungeon map at the default desktop width: the current section and the next step are cut off (sideways scroll starts at 0), every section label is cut to \"part N of leve…\", a long stair line runs behind other boxes",
+ "verified": "verified by run (measurement and screenshots)",
+ "decision": "F8 / E9 (schematic map of known parts)",
+ "evidence": [
+  "u20 (level 1 with four parts, Alaric in part 4) at 1180x900: the drawing is 702 px wide in a 553 px area: the box \"part 4 of le…\" (here) is cut by 13 px and the stub \"↓ ?\" (the unexplored way down, a button) lies 51 px outside; nothing hints at the scroll. Same at 600x900; fight and charakter: 596 px in 553 px.",
+  "Labels: short(name, 15) cuts every Living Dungeon name \"part N of level M\" (17 characters) to \"part N of leve…\": the level digit is always the part that is lost (the row label \"Ebene N\" and the tooltip still tell it).",
+  "charakter: the line from \"part 4\" of level 1 to \"part 1\" of level 2 passes behind \"part 3\" and \"part 2\" of level 2."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/dungeon_map_svg.js:7 (W 118, BOX_W 100)",
+  "avereth-engine/src/ui/view/dungeon_map_svg.js:23 (column 0 is the gate's: every level starts in column 1)",
+  "avereth-engine/src/ui/view/dungeon_map_svg.js:30 (short: 15 characters)",
+  "avereth-engine/style.css:330 (.av-map-scroll overflow-x auto)"
+ ],
+ "proof": "measures.json -> measures.u20.1180x900.pane_karte.map / hubScan.outside",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/u20_1180x900_pane_karte.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/charakter_1600x900_pane_karte.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/dungeon_1180x900_pane_karte.jpg"
+ ],
+ "natural_impact": "In a typical level (four parts) at the default desktop size the map does not show where he is going next without a sideways scroll that nothing announces; \"Wege & Ziele\" and \"Als Liste\" still work.",
+ "fix_direction": "Scroll the current node into view when the map is drawn, do not reserve an empty first column per level, shorten the names by their pattern instead of by length.",
+ "counter_probe": "measures: the node with class av-map-here and the stubs lie inside .av-map-scroll at 1180x900 for u20[0..49] and s07."
+}
+===== HV-11 | R3 | Light SillyTavern theme: the hub keeps its dark surface, but its <small> texts take the theme's body colour: the "/max" of HP, MP, STA, XP and the counts of pane headings disappear; the party line under replies is light ink on the light message
+{
+ "id": "HV-11",
+ "category": "R3",
+ "title": "Light SillyTavern theme: the hub keeps its dark surface, but its <small> texts take the theme's body colour: the \"/max\" of HP, MP, STA, XP and the counts of pane headings disappear; the party line under replies is light ink on the light message",
+ "verified": "verified by run (theme colours set through SillyTavern's own colour pickers; computed styles and screenshots)",
+ "decision": "D2; plan §6.3 (\"Ressourcen … immer mit Zahl\"; selection and surfaces independent of the SillyTavern theme)",
+ "evidence": [
+  "Computed with body colour rgb(38,38,44) on a light ground: hub colour rgb(236,228,212) on its own dark gradient (fine); .av-meter-num small: rgb(38,38,44), opacity 0.7 (on the dark hub: invisible); .av-h small (heading counts): the same; .av-tab-count and .av-mark small have their own colours (visible); .mes_text [class*=\"avereth-party\"]: rgb(185,173,150), opacity 0.7 on the light message.",
+  "Cause: SillyTavern style.css:660 \"small { color: var(--SmartThemeBodyColor); opacity: 0.7; }\". The opacity also applies in dark themes (the 8.5 px \"/max\" numbers at 70 %).",
+  "No light theme ships with SillyTavern 1.19.1 (Azure, Cappuccino, Celestial Macaron, Dark Lite, Dark V 1.0 are dark); the colours were set as a user would in \"UI Theme\"."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/components.js:39 (<small>/max</small> in the meter)",
+  "avereth-engine/src/ui/view/components.js:42 (<small> count in headings)",
+  "avereth-engine/style.css:296 (.av-meter-num: no rule for its small)",
+  "avereth-engine/style.css:376 (.mes_text [class*=\"avereth-party\"] { color: var(--av-ink-dim) })"
+ ],
+ "proof": "cd /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/engine && AVERETH_VIEWS_PARTS=trade,light,nobase AVERETH_ST_SANDBOX=/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox node tools/st_live/isolated.mjs --mode views   (result: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/<stamp>/views/views.json; all my runs merged in /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json) ; measures.json -> scenarios.trade.lightColours",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1180x900_light_pane_inventar.jpg (HP \"209\" without \"/280\"; headings without counts)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/fight_1180x900_light_closed.jpg (party line \"Ossen · dead …\" pale)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1180x900_pane_inventar.jpg (dark, for comparison)"
+ ],
+ "natural_impact": "Only with a light theme in the personal profile: the maximum values are missing in the status bar.",
+ "fix_direction": "Give every <small> inside .av-ui its own colour and opacity; put the party line on a panel or use the theme's colour.",
+ "counter_probe": "lightColours.meterMax and headingCount carry an Avereth ink colour; the screenshot shows \"209/280\"."
+}
+===== HV-12 | R3 | Small type and small controls at device scale 1: the hub's base is 12.75 px, most secondary text is 8.5-11.2 px, small buttons are 19-22 px high and stand 4 px apart
+{
+ "id": "HV-12",
+ "category": "R3",
+ "title": "Small type and small controls at device scale 1: the hub's base is 12.75 px, most secondary text is 8.5-11.2 px, small buttons are 19-22 px high and stand 4 px apart",
+ "verified": "verified by run (computed font sizes and control boxes in 910 states)",
+ "decision": "Plan §6.3 typography (\"Größen relativ zur ST-Schrift\"); F11",
+ "evidence": [
+  "SillyTavern body 15 px; composer .85em = 12.75 px. Below 12 px: \"/max\" numbers 8.5 px (opacity .7), tags (\"besucht\", \"Auftrag\") 8.9, badges (\"AKTIV\", \"FEINDLICH\") 9.2, tab counts 9.9, \"Ablegen\" inside chips 10.0, meter labels and numbers 10.2, card descriptions (.av-option-sub) 10.2, reason line of closed tabs 10.2, status meta/place/time/coin 10.5, group headings 10.5, card meta 10.5, turn card head 10.6, chips of worn gear 10.8, notes 11.0, turn card chips 11.0, card texts and reasons 11.2, small buttons 11.7.",
+  "Controls below 24x24 px: .av-btn-small (all pane actions) min height 19.2 px, the +/- steppers 20 px wide, checkboxes 15x15 px; \"Ausrüsten\" and \"Fallen lassen\" (acts at once) are neighbours with a 4 px gap; the party buttons touch."
+ ],
+ "files": [
+  "avereth-engine/style.css:179 (.avereth-action-composer font-size .85em)",
+  "avereth-engine/style.css:268-276,291,318,421-427,440 (the em sizes)"
+ ],
+ "proof": "python3 /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/scripts/table.py /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/measures.json fonts",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1180x900_pane_inventar.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1180x900_confirm_verteilen.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/crops/town_1180_wege_crop.jpg (2x enlargement)"
+ ],
+ "natural_impact": "Readable on a desktop monitor but small; numbers after the slash and tags are at the limit; misclicks between neighbouring small buttons are likely.",
+ "fix_direction": "Observe in the play test; a base of 1em and a floor of about 11 px for secondary text, 24 px for buttons that act at once.",
+ "counter_probe": "measures: fontsBelow12 empty or only decorative; smallControls without buttons that act at once."
+}
+===== HV-13 | R3 | A player cannot see what a button will do: system action (acts at once), typed turn (sends a narrated turn at once), second step, draft and jump share one look; the only signs are "…" and a hover tooltip
+{
+ "id": "HV-13",
+ "category": "R3",
+ "title": "A player cannot see what a button will do: system action (acts at once), typed turn (sends a narrated turn at once), second step, draft and jump share one look; the only signs are \"…\" and a hover tooltip",
+ "verified": "verified by run (screenshots, probes pa/pb) and code reading",
+ "decision": "D3; GPR5",
+ "evidence": [
+  "Inventory row: \"Benutzen\" (acts at once, title \"sofort, ohne Erzählung\") against \"Benutzen…\" (title \"als Spielzug mit Erzählung\": a draft), \"Fallen lassen\" (at once), \"Geben…\" (second step). No legend in the pane (the quests pane has one for \"Abgeben und Aufgeben\").",
+  "One person card: \"Ansprechen…\" writes \"I speak to Ossen. (Target: Ossen, npc.ossen.)\" into the input, \"Handel\" switches the pane, \"Geben…\" switches to the inventory, \"Einladen\" sends \"#party invite\" at once, \"Angreifen…\" marks a target.",
+  "\"Gildenbrett lesen\" sends a narrated turn at once and has no \"…\"; \"Abgeben (180 cp)\" too (primary style, covered by the note).",
+  "Party pane: \"Hier warten · X\", \"Entfernen · X\", \"Party auflösen\" send at once, no second step, 0 px apart.",
+  "What works well: a draft is clear once chosen (chip \"Reise: …\", \"Entfernen\", \"Optionaler Text im ST-Eingabefeld\", \"Aktion senden\"); with text in the input a system action is refused (\"Eingabetext zuerst senden oder leeren.\") and a typed turn waits as a draft."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/hub.js:128-132 (person card buttons)",
+  "avereth-engine/src/ui/view/hub.js:174-178 (inventory buttons, titles)",
+  "avereth-engine/src/ui/view/hub.js:98 (\"Gildenbrett lesen\")",
+  "avereth-engine/src/ui_party.js:39-49,91"
+ ],
+ "proof": "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1000x800_pane_inventar.jpg, /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1180x900_pane_anwesende.jpg, /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/party_1180x900_pane_party.jpg; measures.json -> probes.pa, probes.pb",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1000x800_pane_inventar.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1180x900_pane_anwesende.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/party_1180x900_pane_party.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1000x800_draft_wege.jpg"
+ ],
+ "natural_impact": "The first clicks are trial and error; \"Fallen lassen\", \"Einladen\", \"Entfernen\" and \"Gildenbrett lesen\" act before the player knows it.",
+ "fix_direction": "One visible mark per kind (for example a small sign for \"sofort\", \"…\" kept for a second step or draft) and a one-line legend per pane.",
+ "counter_probe": "A reading test in the personal play test; no automated probe."
+}
+===== HV-14 | R4 | German frame, English content and engine lines side by side
+{
+ "id": "HV-14",
+ "category": "R4",
+ "title": "German frame, English content and engine lines side by side",
+ "verified": "verified by run (pane texts in measures.json -> texts; screenshots)",
+ "decision": "none (no decision on the language of engine lines)",
+ "evidence": [
+  "Status bar: \"Stufe 21 · Mage · Rang E · Gilde Novice\", \"13 Gold 9 Silver 3 Copper\", \"Day 1, 13:00 · Tag\". Quest card: \"NOT READY FOR TURN-IN: …\" next to \"Abgeben nur in einer Gildenhalle.\". Charakter pane: German labels (\"Werte\", \"Fähigkeiten\") with \"STR 5 · … · Free Stat Points 0\", formulas \"Raw Power 4 + INT 6×1.25 + MATK 10 = 21.5\"; confirm \"Endgültig verteilen: STR +2?\" under \"Stärke\".",
+  "Inventory: \"clothing: … Ablegen\", \"weapon:\", \"armor:\". Trade: \"Guthaben 1393 cp\" beside \"13 Gold 9 Silver 3 Copper\"; \"SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)\". Present: \"adventurer · SHORT\", \"merchant · ENGAGED\" (range bands without a label).",
+  "Fight: \"COMBAT · Round 4 · Alaric's turn\", \"Target / HP / Range / Cover / awareness\", \"Attack\", \"Defense\" with German buttons \"Ausweichen (−25 % Distanzschaden bis zum nächsten Zug)\". Reply HUD in English (\"Level\", \"Resources\", \"Carried\"), turn card German with \"Probe misslungen: signs that someone has been here recently\" and the detail \"aware abgelehnt (npc_presence)\". System panels English (\"[SYSTEM // UNEQUIP] 1. UNEQUIPS — …\"). Drafts for the input in English with an id: \"I speak to Ossen. (Target: Ossen, npc.ossen.)\"."
+ ],
+ "files": [
+  "avereth-engine/src/ui/view/hub.js",
+  "avereth-engine/src/hud.js",
+  "avereth-engine/src/ui/model/people.js:53-56"
+ ],
+ "proof": "measures.json -> texts.<scenario>.<tab>",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/dungeon_1000x800_pane_charakter.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/fight_1180x900_closed.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/hall_1180x900_pane_handel.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/town_1180x900_hud_expanded.jpg"
+ ],
+ "natural_impact": "Readable for a bilingual player; uneven.",
+ "fix_direction": "Decide the language of engine lines later; cheap first steps: slot names, currency, \"NOT READY FOR TURN-IN\", the range label.",
+ "counter_probe": "none"
+}
+===== HV-15 | R4 | Status bar: the place line is cut at 22em at every hub width and has no tooltip; inside a dungeon it names only the part
+{
+ "id": "HV-15",
+ "category": "R4",
+ "title": "Status bar: the place line is cut at 22em at every hub width and has no tooltip; inside a dungeon it names only the part",
+ "verified": "verified by run (11 of 60 closed states with an ellipsis)",
+ "decision": "Plan §6.4 (\"Ort mit Siedlung\")",
+ "evidence": [
+  "\"provisioner's stall on the north row of the market · Alderwatch\" (304 px) and \"public roadside verge outside Alderwatch · Alderwatch\" (266 px) in a 230 px box at hub widths 588 to 1598 px: the settlement is what is cut.",
+  "Dungeon: \"part 1 of level 1\" without \"Old Crown Catacombs\" (the World HUD of the reply has it)."
+ ],
+ "files": [
+  "avereth-engine/style.css:425 (.av-status-world > span max-width 22em)",
+  "avereth-engine/src/ui/view/hub.js:35"
+ ],
+ "proof": "measures.json -> measures.trade.*.closed.hubScan.over",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/trade_1000x800_pane_inventar.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/dungeon_1180x900_closed.jpg"
+ ],
+ "natural_impact": "Minor.",
+ "fix_direction": "Let the line use the free width, add a title; in a dungeon prefix its name.",
+ "counter_probe": "no ellipsis at hub widths >= 760 px for these two places."
+}
+===== HV-16 | R4 | Small host behaviours: "Regenerate" after a system action removes its panel; a transient warning status; Escape from the input; an input listener that throws without a chat; a command left in the input without a connection
+{
+ "id": "HV-16",
+ "category": "R4",
+ "title": "Small host behaviours: \"Regenerate\" after a system action removes its panel; a transient warning status; Escape from the input; an input listener that throws without a chat; a command left in the input without a connection",
+ "verified": "verified by run (probes pf, pn, px, pd, pi run 1, pr)",
+ "decision": "none",
+ "evidence": [
+  "Regenerate (SillyTavern menu) after \"#use\", \"#drop\", \"#assign\": no model call, nothing booked twice or undone, fold errors 0; the System panel message is deleted and not written again, the status line stays at \"Aktion wird aufgelöst\" until the next message; a second Regenerate changes nothing; the next message sends. No swipe arrow is shown on a System answer.",
+  "Between a reply and the start of its world reading the status line shows \"Weltabgleich offen – Abschluss prüfen / fortsetzen\" for about 100 ms (probe px trace, t=3949 ms).",
+  "Escape with the focus in the input does not close an open pane (it closes it from the tab row and from inside the pane, focus back on the tab).",
+  "Page load with a restored, non-empty input draft: uncaught \"Action HUD requires an identified single-character chat\" (updateRest -> draft() -> chatOrigin before any chat is open): once per reload in two of two reloads with text in the input, none with an empty input. The same listener is in .270 (src/action_composer.js:107-121 there): not a regression of .271-.275.",
+  "After a page reload SillyTavern is not connected until the connection is made again: a system action then leaves \"#equip item.starter_arcane_staff_r2\" in the input (SillyTavern sends nothing), later clicks answer \"Eingabetext zuerst senden oder leeren.\".",
+  "A page reload at the very moment a panel appears (0 ms): the chat on disk ends with the command message without its panel and the action is not booked (weapon still worn); at 120 and 400 ms it is booked. No lock, no error in either case."
+ ],
+ "files": [
+  "avereth-engine/src/action_composer.js:161-179 (updateRest on every input event)",
+  "avereth-engine/src/action_composer.js:218-225",
+  "avereth-engine/src/ui/view/hub.js:284-293"
+ ],
+ "proof": "measures.json -> probes.pn, probes.pf, probes.px.trace, probes.pd.escInTextarea, probes.pi_run1_INVALID_…, probes.pr",
+ "screenshots": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_f_after_regenerate.jpg",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/host-views/shots/probe_n_use_the_ration_regenerate1.jpg"
+ ],
+ "natural_impact": "Cosmetic or rare.",
+ "fix_direction": "Guard updateRest with enabled(); write the panel again or hide Regenerate after a system answer.",
+ "counter_probe": "no page error on reload with text in the input."
+}

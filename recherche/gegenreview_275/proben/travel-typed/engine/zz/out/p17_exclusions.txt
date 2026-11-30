@@ -1,0 +1,43 @@
+1. disproved report. before: "reported" offered: true
+   after place.updated known=false: "false" | in options: false | travelById: null
+  #go: action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  typed: action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0
+2. from town loc.ashbridge.ashbridge_market_district | realm of here: realm.duskreach | known rooms of Mossback Warrens: [
+  'loc.mossback_warrens.l1_s1',
+  'loc.mossback_warrens.l1_s2',
+  'loc.mossback_warrens.l1_s3',
+  'loc.mossback_warrens.l1_s4'
+]
+  #go realm.duskreach (exists=true, kind=realm): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.mossback_warrens.l1_s1 (exists=true, kind=interior): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.old_crown_catacombs.l1_s1 (exists=false, kind=undefined): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.nowhere (exists=false, kind=undefined): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+   inside loc.old_crown_catacombs.l1_s4 | rooms of this Dungeon in state: [
+  'loc.old_crown_catacombs.l1_s1',
+  'loc.old_crown_catacombs.l1_s2',
+  'loc.old_crown_catacombs.l1_s3',
+  'loc.old_crown_catacombs.l1_s4'
+]
+  #go loc.old_crown_catacombs.l1_s1 (exists=true): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.old_crown_catacombs.l1_s2 (exists=true): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.old_crown_catacombs.l2_s1 (exists=false): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go loc.crownheart (exists=true): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+  #go realm.valedorn_crown (exists=true): action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0
+3. intents: loc.crownheart:active, loc.crownheart.guild_hall:paused, loc.alderwatch.verge:active, loc.old_crown_catacombs.l1_s1:active, realm.valedorn_crown:active, loc.marrows_ford:done, loc.mossback_warrens.l1_s1:active | approaching: -
+   out group: [
+  'loc.crownheart',
+  'loc.crownheart.guild_hall',
+  'loc.alderwatch.verge',
+  'loc.alderwatch.guild_hall',
+  'loc.alderwatch [Mehr]'
+]
+   shown (not more): 4 of limit 4 | #go reaches a "Mehr" one: true
+   with a KNOWN bar between part 2 and part 1: [
+  'Zum Ausgang: Old Crown Catacombs -> versperrt: fallen portcullis',
+  'Hinaus und weiter: Crownheart -> versperrt: fallen portcullis',
+  "Hinaus und weiter: Adventurers' Guild hall, Crownheart -> versperrt: fallen portcullis",
+  'Hinaus und weiter: public roadside verge outside Alderwatch -> versperrt: fallen portcullis',
+  "Hinaus und weiter: Adventurers' Guild hall, Alderwatch -> versperrt: fallen portcullis",
+  'Hinaus und weiter: Alderwatch -> versperrt: fallen portcullis'
+]
+  #go hall behind the known bar: action=not_executed notice="Dieses Ziel ist von hier aus nicht verfügbar." events=0

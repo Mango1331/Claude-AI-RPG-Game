@@ -1,0 +1,22 @@
+diff --git a/avereth-engine/src/v4/pulse.js b/avereth-engine/src/v4/pulse.js
+index d6e21d28..4f370a8c 100644
+--- a/avereth-engine/src/v4/pulse.js
++++ b/avereth-engine/src/v4/pulse.js
+@@ -388,6 +388,8 @@ function toward(s, go) {
+ /** The one narrator line of this turn's window (ctx.extra): none for a quiet scene. */
+ function lineFor(s, content, d, exposure, held, later) {
+     if (exposure.type === 'travel') {
++        // R3a (UI-1): a step whose walk a hidden trap stops never gets on the road (THE WAY tells where it ends)
++        if (exposure.leg.go?.stop) return null;
+         const to = toward(s, exposure.leg.go);
+         // the held and quiet lines are Patch 5's own (ROAD AHEAD is this frame); only the open one is PULSE's
+         if (held.length) return `THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${to}: the story shows how they take it; nothing new meets him on this leg.`;
+@@ -423,6 +425,8 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
+     if (P.dungeonAhead) return 'dungeon_ahead';
+     // a leg from inside a Dungeon (going up and out) keeps package A's rule: no window on it
+     if (P.dungeon && exposure.type === 'travel') return 'dungeon_leg';
++    // GPR2 (UI-1): the walk of this leg stops at a hidden trap before it reaches the road: no window for a leg not taken
++    if (exposure.type === 'travel' && exposure.leg.go?.stop) return 'halt';
+     if (ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
+         || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn)) return 'hard_stop';
+     const types = ordered.map((c) => c.type);

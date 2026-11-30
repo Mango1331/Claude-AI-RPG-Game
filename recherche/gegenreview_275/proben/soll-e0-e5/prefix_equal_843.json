@@ -1,0 +1,22 @@
+{
+ "file": "001-guild-warrior.chat.jsonl.gz",
+ "messages": 843,
+ "step": 1,
+ "prefixesChecked": 843,
+ "different": 0,
+ "firstDiff": null,
+ "prefixesWithFoldFailures": 0,
+ "revisionChecked": 34,
+ "revisionDifferent": 0,
+ "stats": {
+  "reads": 877,
+  "folds": 843,
+  "full": 1,
+  "resumed": 842,
+  "checkpoints": [
+   841,
+   843
+  ]
+ },
+ "seconds": 41.7
+}

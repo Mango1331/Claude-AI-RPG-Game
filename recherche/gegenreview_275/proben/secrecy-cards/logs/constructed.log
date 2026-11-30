@@ -1,0 +1,42 @@
+
+===== A  engine-named stranger made present (leader of another company; name set by the engine, known_name null)
+.275 card : Rook Tallow | role=null | band=MEDIUM | awareness=unknown | hostile=false | actions=talk,trade,give,attack,invite
+.270 HUD  : Risen Bones A (MEDIUM) [awareness: unknown] · Risen Bones B (MEDIUM) [awareness: unknown] · Rook Tallow (MEDIUM) [awareness: unknown]
+known_name "" (name not yet said): .275 card : Leader Of The Millward Blades | role=null | band=MEDIUM | awareness=unknown | hostile=false | actions=talk,trade,give,attack,invite
+
+===== B  occupation fact with visibility secret on a present person
+.275 card : Fence For The Crows | role=fence for the Crows | band=ENGAGED | awareness=unknown | hostile=false | actions=talk,trade,give,attack,invite
+.270 HUD  : Ossen (adventurer, SHORT) [awareness: unknown] · Fence For The Crows (fence for the Crows, ENGAGED) [awareness: unknown]
+.270 #npc : [SYSTEM // NPC] the merchant | Known as: the merchant, merchant, stallholder at the provisioner's stall o | present | Alaric knows nothing beyond what he has seen. | Shared moments: | - [Day 1, 09:30] first saw Alaric at provisioner's stall on the north row of the market
+
+===== C  a creature in scene.concealed (present, unseen)
+concealed: mon.mossback_warrens_c1_l1_e1_1
+.275 card : Goblin Scout A | role=null | band=MEDIUM | awareness=aware | hostile=true | actions=attack
+.275 fight targets: Goblin Scout A, Goblin Scout B, Goblin Scout C
+.270 fight targets: Goblin Scout A, Goblin Scout B, Goblin Scout C
+.270 HUD  : Goblin Scout A (MEDIUM) [awareness: aware] · Goblin Scout B (MEDIUM) [awareness: aware] · Goblin Scout C (MEDIUM) [awareness: aware]
+
+===== D  foe in a running fight (archived User20 state after message 20)
+.275 card : Restless Skeleton A | role=null | band=SHORT | awareness=aware | hostile=true | actions= | fight band: ENGAGED | scene band: SHORT
+.275 card : Restless Skeleton B | role=null | band=SHORT | awareness=aware | hostile=true | actions= | fight band: ENGAGED | scene band: SHORT
+.275 card : Restless Skeleton C | role=null | band=SHORT | awareness=aware | hostile=true | actions= | fight band: ENGAGED | scene band: SHORT
+.270 combat HUD: ⚔ COMBAT · Round 2 · Alaric's turn · Dungeon level 1 Alaric · HP 48/80 · MP 58/72 · STA 100/100 Target HP Range Cover / awareness Restless Skeleton A 24/48 ENGAGED — aware Restless Skeleton B 15/42 ENGAGED — aware Restless Skeleton C 13/36 ENGAGED — aware Turn order · Restless Skeleton B › Restless Skeleton A › Restless Skeleton
+.275 Anwesende pane text: Personen und Kreaturen 3 Restless Skeleton A feindlich SHORT · bemerkt ihn Restless Skeleton B feindlich SHORT · bemerkt ihn Restless Skeleton C feindlich SHORT · bemerkt ihn Am Boden 1 rusted old sword
+
+===== E  dead hero (s07_kampf at 25, PC marked dead as the product test does)
+.275 card : Ossen | role=adventurer | band=null | awareness=unknown | hostile=false | actions=talk,give
+.275 card : Merchant | role=merchant | band=ENGAGED | awareness=unknown | hostile=false | actions=talk,give,attack
+partyControls: [] tactics: [[]]
+party pane lines: ["Ossen · follow · L3 mage · Rank F","HP 90/90 · MP 120/120 · STA 100/100","XP 0 · Basic Attack P1, Flame Lance P1, Arcane Ward P1","Starter Arcane Staff, Starter Light Robes","0 cp","accepted · Ossen · Travel and fight together; equal shares of shared quest work. Personal gear stays personal."]
+inventory actions with a dead PC: [{"n":"trail ration","useAs":"system","drop":true,"give":true,"equippable":false},{"n":"Small Pouch","useAs":null,"drop":true,"give":true,"equippable":false},{"n":"Guild plate","useAs":null,"drop":true,"give":true,"equippable":false}] recipients: 2
+status bar dead flag: true
+
+===== F  attitude and the tactic options (party pane)
+.275 before: Person schützen · Alaric
+.270 before: Person schützen · Alaric
+.275 with attitude 25: Person schützen · Alaric ; Person schützen · Merchant
+.270 with attitude 25: Person schützen · Alaric ; Person schützen · Merchant
+
+===== G  a claim still due
+.275 controls: [{"act":"pay","ref":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen 165","label":"Anspruch bezahlen · Ossen · 165 cp · Rid the Coldwell Boathouses of the Dock Bear"}]
+.270 controls: [{"act":"pay","ref":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen 165","label":"Anspruch bezahlen · Ossen · 165 cp · Rid the Coldwell Boathouses of the Dock Bear"}]

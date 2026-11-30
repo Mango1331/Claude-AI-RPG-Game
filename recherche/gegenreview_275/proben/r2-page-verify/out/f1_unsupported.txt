@@ -1,0 +1,7 @@
+=== p275 fresh-page
+build / mode: ["4.3.0-c.6.6.275","fresh-page"]
+2 message in the old (unsupported) campaign: {"narrated":0,"aborted":1,"composerHidden":true,"status":"Bereit","toasts":["UNSUPPORTED CAMPAIGN — it was started with an older F rule configurati"]}
+=== p275 after-turn
+build / mode: ["4.3.0-c.6.6.275","after-turn"]
+1 turn in the current campaign: {"narrated":1,"aborted":0,"composerHidden":false,"status":"Gespeichert","toasts":[]}
+2 message in the old (unsupported) campaign: {"narrated":0,"aborted":1,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}

@@ -1,0 +1,4 @@
+[st-isolated] smoke ops273: node tools/st_live/run_c.mjs (1 switches) → /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T08-37-58-952Z/ops273
+[st-isolated] ops273: OK 75/75 – /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T08-37-58-952Z/ops273/run.log
+[st-isolated] report: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T08-37-58-952Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (ops273 75/75)

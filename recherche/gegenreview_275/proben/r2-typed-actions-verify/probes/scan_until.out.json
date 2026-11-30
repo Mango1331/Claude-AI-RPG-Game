@@ -1,0 +1,690 @@
+{
+ "files": 106,
+ "until_acts": [
+  {
+   "file": "openrouter-20261127-t-232/chat.jsonl.gz",
+   "i": 75,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:30",
+   "booked": "630:sleep",
+   "quote": "i go to sleep until morning"
+  },
+  {
+   "file": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "i": 75,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:30",
+   "booked": "630:sleep",
+   "quote": "i go to sleep until morning"
+  },
+  {
+   "file": "openrouter-20261127-ab-234/chat.jsonl.gz",
+   "i": 75,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:30",
+   "booked": "630:sleep",
+   "quote": "i go to sleep until morning"
+  },
+  {
+   "file": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "i": 97,
+   "kind": "rest",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:45",
+   "booked": "615:rest",
+   "quote": "I sit down in the safe public space and rest until the next morning."
+  },
+  {
+   "file": "user-20261126-085419-218/originals/chat.jsonl",
+   "i": 75,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:30",
+   "booked": "630:sleep",
+   "quote": "i go to sleep until morning"
+  },
+  {
+   "file": "openrouter-20261128-ortsidentitaet-264/Bank/chat.jsonl.gz",
+   "i": 21,
+   "kind": "rest",
+   "until": "evening",
+   "learn": null,
+   "before": "d1 10:40",
+   "booked": "",
+   "quote": "I'll stop at that shrine for the evening"
+  },
+  {
+   "file": "openrouter-20261127-ad-234/chat.jsonl.gz",
+   "i": 75,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:30",
+   "booked": "630:sleep",
+   "quote": "i go to sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 21,
+   "kind": "wait",
+   "until": "dawn",
+   "learn": null,
+   "before": "d1 12:45",
+   "booked": "1035:wait",
+   "quote": "I settle at the shuttered window over the race, sword across my knees, and watch the race "
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 25,
+   "kind": "wait",
+   "until": "night",
+   "learn": null,
+   "before": "d2 06:00",
+   "booked": "960:wait",
+   "quote": "settle in at the shuttered window to watch through the coming night"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 37,
+   "kind": "rest",
+   "until": "morning",
+   "learn": null,
+   "before": "d2 22:15",
+   "booked": "585:rest",
+   "quote": "I settle in by the hearth as Hessa insists, staying inside the rest of the night and resti"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 133,
+   "kind": "wait",
+   "until": "dawn",
+   "learn": null,
+   "before": "d3 17:27",
+   "booked": "753:wait",
+   "quote": "I sit watch by the fire through the night"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 165,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d4 20:20",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 205,
+   "kind": "rest",
+   "until": "done",
+   "learn": null,
+   "before": "d5 09:56",
+   "booked": "",
+   "quote": "rest by the fire until I've recovered"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 207,
+   "kind": "rest",
+   "until": "dawn",
+   "learn": null,
+   "before": "d5 11:56",
+   "booked": "1084:rest",
+   "quote": "I rest here by the fire until daybreak"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 245,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d6 15:16",
+   "booked": "164:wait",
+   "quote": "I settle in behind the slab below the west crown, keeping low and still, watching the path"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 257,
+   "kind": "sleep",
+   "until": "dawn",
+   "learn": null,
+   "before": "d6 21:20",
+   "booked": "520:sleep",
+   "quote": "I climb to the loft and sleep until first light."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 345,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d7 18:47",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 347,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d7 20:47",
+   "booked": "673:sleep",
+   "quote": "I go up to the small room and sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 389,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d8 20:29",
+   "booked": "",
+   "quote": "I'll take both, and sleep till morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 393,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d8 20:29",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 395,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d8 20:44",
+   "booked": "676:sleep",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 419,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d9 18:15",
+   "booked": "",
+   "quote": "settle by the drovers' camp fire for the night to recover"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 421,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d9 18:45",
+   "booked": "795:sleep",
+   "quote": "settle there to rest for the night"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 515,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d10 21:20",
+   "booked": "640:sleep",
+   "quote": "climb up to sleep on the loft straw till morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 531,
+   "kind": "wait",
+   "until": "night",
+   "learn": null,
+   "before": "d11 14:25",
+   "booked": "",
+   "quote": "wait for the wolves to come down"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 533,
+   "kind": "wait",
+   "until": "dawn",
+   "learn": null,
+   "before": "d11 15:55",
+   "booked": "845:wait",
+   "quote": "I'll sit the whole dark on the bank until first light"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 569,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d12 12:05",
+   "booked": "1195:sleep",
+   "quote": "bed down at the fold tonight"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 579,
+   "kind": "sleep",
+   "until": "dawn",
+   "learn": null,
+   "before": "d13 15:00",
+   "booked": "",
+   "quote": "sleep until first light"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 605,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d14 01:00",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 607,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d14 01:00",
+   "booked": "420:sleep",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 653,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d15 17:27",
+   "booked": "",
+   "quote": "wait out of sight for the boars near dusk"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 655,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d15 17:42",
+   "booked": "18:wait",
+   "quote": "I settle into cover downwind of the wallow and wait for the boars to come through at dusk."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 27,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d1 13:10",
+   "booked": "290:wait",
+   "quote": "I hold my position behind the racks, watching the cracked rail corner through midday and a"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 73,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:26",
+   "booked": "",
+   "quote": "I'll take the room"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 87,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 22:16",
+   "booked": "584:sleep",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 149,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d2 16:36",
+   "booked": "924:sleep",
+   "quote": "I accept the loft and the blanket, thank him, and settle in to sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 251,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d3 22:50",
+   "booked": "550:sleep",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 313,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d4 19:58",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 315,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d4 20:18",
+   "booked": "702:sleep",
+   "quote": "I lie down in my bed in the inn room and sleep through until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 65,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 19:55",
+   "booked": "",
+   "quote": "planning to rest there overnight"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 67,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 20:10",
+   "booked": "710:sleep",
+   "quote": "I bed down by the hearth and sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 91,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d2 12:47",
+   "booked": "313:wait",
+   "quote": "Staying till dusk suits me — I'll set up near the broken pen corner and watch the far reed"
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 111,
+   "kind": "wait",
+   "until": "dawn",
+   "learn": null,
+   "before": "d2 19:45",
+   "booked": "",
+   "quote": "then keep the watch through the night as agreed"
+  },
+  {
+   "file": "archiv/user-20261106-072640/originals/chat.jsonl.gz",
+   "i": 69,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:10",
+   "booked": "650:sleep",
+   "quote": "i then go to sleep until morning"
+  },
+  {
+   "file": "archiv/user-20261105-050449/originals/chat.jsonl",
+   "i": 61,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:34",
+   "booked": "626:sleep",
+   "quote": "then go to sleep until morning"
+  },
+  {
+   "file": "archiv/user-20261104-162404/originals/chat.jsonl",
+   "i": 57,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 18:27",
+   "booked": "",
+   "quote": "ill take all three please"
+  },
+  {
+   "file": "archiv/user-20261104-162404/originals/chat.jsonl",
+   "i": 61,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 18:37",
+   "booked": "803:sleep",
+   "quote": "i sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 73,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 17:52",
+   "booked": "848:sleep",
+   "quote": "I sleep through the night until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 173,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d2 17:49",
+   "booked": "",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 233,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d3 04:02",
+   "booked": "238:sleep",
+   "quote": "I sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 259,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d3 17:20",
+   "booked": "",
+   "quote": "then set out for Crownheart in the morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 261,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d3 17:20",
+   "booked": "880:sleep",
+   "quote": "sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 265,
+   "kind": "work",
+   "until": "done",
+   "learn": null,
+   "before": "d4 12:00",
+   "booked": "",
+   "quote": "I lend a shoulder and help push the wagon free of the mud."
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 269,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d4 19:00",
+   "booked": "780:sleep",
+   "quote": "sleep on the bench until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 413,
+   "kind": "wait",
+   "until": "night",
+   "learn": null,
+   "before": "d6 07:49",
+   "booked": "851:wait",
+   "quote": "wait for Dremm to return tonight"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 415,
+   "kind": "wait",
+   "until": "morning",
+   "learn": null,
+   "before": "d6 22:00",
+   "booked": "600:wait",
+   "quote": "I'll sit the night—bank the fire and fetch the blanket. I'm waiting for Dremm"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 497,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d7 18:03",
+   "booked": "",
+   "quote": "If a room is available, I sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 507,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d7 20:18",
+   "booked": "",
+   "quote": "another night's sleep until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 531,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d8 04:13",
+   "booked": "227:sleep",
+   "quote": "I take the pallet and sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 613,
+   "kind": "work",
+   "until": "done",
+   "learn": null,
+   "before": "d8 14:10",
+   "booked": "",
+   "quote": "I take the bait and start walking the lines, watching the third for whatever's twisting th"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 627,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d8 17:00",
+   "booked": "900:sleep",
+   "quote": "sleeping until morning"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 649,
+   "kind": "work",
+   "until": "done",
+   "learn": null,
+   "before": "d9 10:17",
+   "booked": "",
+   "quote": "set to work on the sagging span"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 651,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d9 16:47",
+   "booked": "",
+   "quote": "Once lodged, I sleep until morning."
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 653,
+   "kind": "sleep",
+   "until": "morning",
+   "learn": null,
+   "before": "d9 17:02",
+   "booked": "898:sleep",
+   "quote": "get me to my bunk once I've eaten"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 43,
+   "kind": "wait",
+   "until": "evening",
+   "learn": null,
+   "before": "d1 13:23",
+   "booked": "277:wait",
+   "quote": "I'll take cover behind the hawthorn and wait for dusk"
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 11,
+   "kind": "wait",
+   "until": "noon",
+   "learn": null,
+   "before": "d1 09:40",
+   "booked": "140:wait",
+   "quote": "I'll wait in the hall until the board turns over at noon"
+  },
+  {
+   "file": "openrouter-20261127-sage-248/chat.jsonl.gz",
+   "i": 97,
+   "kind": "rest",
+   "until": "morning",
+   "learn": null,
+   "before": "d1 21:45",
+   "booked": "615:rest",
+   "quote": "I sit down in the safe public space and rest until the next morning."
+  }
+ ],
+ "learn_acts": 12,
+ "learn_acts_by_hour": {
+  "7": 2,
+  "8": 2,
+  "11": 1,
+  "18": 5,
+  "20": 2
+ },
+ "player_turns": 2513,
+ "turns_by_band": {
+  "06-17": 2259,
+  "18-18": 72,
+  "19-21": 132,
+  "22-05": 50
+ }
+}

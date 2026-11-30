@@ -1,0 +1,26 @@
+{"chats":157,"states_before_a_player_turn":4455,"states_where_270_offered_routes":2828,"route_ids_270":4938,"refused_by_275":24,"same_plain_go_command":4914,"command_differs":0,"archived_player_messages_that_were_go":4}
+step kinds on .275 for the .270 ids: {"here":4274,"exits":640}
+REFUSED {"chat":"fixture:s01_stadt","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"fixture:s10_charakter","before_message":89,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l2_s3","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz","before_message":61,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.old_crown_catacombs_upper_stair","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz","before_message":63,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.old_crown_catacombs_upper_stair","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz","before_message":65,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.old_crown_catacombs_upper_stair","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz","before_message":67,"at":"loc.old_crown_catacombs.second_gallery_of_the_old_crown_catacombs","id":"loc.old_crown_catacombs.deeper_passage_of_the_old_crown_catacombs.low_burial_chamber","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz","before_message":83,"at":"loc.glimmerdeep_grotto","id":"loc.glimmerdeep_grotto.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz","before_message":33,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz","before_message":35,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/alderwatch-211/original-chat.jsonl.gz","before_message":35,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/alderwatch-211/original-chat.jsonl.gz","before_message":37,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/alderwatch-211/original-chat.jsonl.gz","before_message":39,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/anzeige-urkunde/original-chat.jsonl.gz","before_message":33,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/anzeige-urkunde/original-chat.jsonl.gz","before_message":35,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/revision-zahlung-211/original-chat.jsonl.gz","before_message":35,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/revision-zahlung-211/original-chat.jsonl.gz","before_message":37,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261124-langzeit-211/revision-zahlung-211/original-chat.jsonl.gz","before_message":39,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l1_s1","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261127-ab-234/chat.jsonl.gz","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261127-ad-234/chat.jsonl.gz","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261127-k-229/chat.jsonl.gz","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261127-s-232/chat.jsonl.gz","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261127-t-232/chat.jsonl.gz","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz","before_message":89,"at":"loc.old_crown_catacombs","id":"loc.old_crown_catacombs.l2_s3","option":[],"blocked":null}
+REFUSED {"chat":"testrun_10b/user-20261126-085419-218/originals/chat.jsonl","before_message":65,"at":"loc.mossback_warrens","id":"loc.mossback_warrens.l1_s4","option":[],"blocked":null}

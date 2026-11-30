@@ -1,0 +1,21 @@
+TAP version 13
+# worn {"clothing":"simple_travelers_clothes","weapon":"starter_arcane_staff_r2","armor":"starter_light_robes"}
+# worn model [{"slot":"clothing","name":"Simple Traveler's Clothes","unequip":true},{"slot":"weapon","name":"Starter Arcane Staff","unequip":true},{"slot":"armor","name":"Starter Light Robes","unequip":true}]
+# \#unequip weapon => panels [{"group":"items","tone":"good","text":"+ Starter Arcane Staff"},{"group":"items","tone":"gold","text":"Abgelegt (weapon): Starter Arcane Staff"}]
+# equippable {"id":"item.starter_arcane_staff_r2","name":"Starter Arcane Staff","units":1,"use":"equipment","quest":false,"usable":false,"equippable":true,"useAs":null,"drop":true,"give":true,"compare":"F · MATK equipped 0, +10 → 10"}
+# \#equip item.starter_arcane_staff_r2 => panels [{"group":"items","tone":"dim","text":"− Starter Arcane Staff"},{"group":"items","tone":"gold","text":"Ausgerüstet (weapon): Starter Arcane Staff"}]
+# Subtest: lead: turn card of \#unequip then \#equip
+ok 1 - lead: turn card of \#unequip then \#equip
+  ---
+  duration_ms: 48.838417
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 301.299595

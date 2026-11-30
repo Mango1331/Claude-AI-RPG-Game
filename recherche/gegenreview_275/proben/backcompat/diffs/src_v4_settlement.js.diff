@@ -1,0 +1,26 @@
+diff --git a/avereth-engine/src/v4/settlement.js b/avereth-engine/src/v4/settlement.js
+index f090154d..e22de9b4 100644
+--- a/avereth-engine/src/v4/settlement.js
++++ b/avereth-engine/src/v4/settlement.js
+@@ -59,6 +59,21 @@ function knownShops(state, town, trade) {
+     return out;
+ }
+ 
++/**
++ * E5 (UI masterplan §6.7, F7 b): the trade a place of a settlement is known for, read only and only for the look of the
++ * scene (a background image): first the work of the people found there, then the place's name, by the same trade words
++ * the shop search uses (knownShops). Null when none fits. Never a game rule.
++ */
++export function placeTrade(state, content, place) {
++    const c = cfg(content);
++    const p = state.places?.[place];
++    if (!c || !p) return null;
++    const keepers = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.status !== 'dead' && whereIs(state, e) === place);
++    const work = keepers.flatMap((e) => [...Object.values(state.facts || {}).filter((f) => f.s === e.id && f.p === 'occupation').map((f) => f.o), e.descriptors?.[0]].filter(Boolean));
++    for (const w of work) { const t = c.trades.find((tr) => wordsRe(tr.words).test(normText(w))); if (t) return t.key; }
++    return c.trades.find((tr) => wordsRe(tr.words).test(normText(p.name)))?.key || null;
++}
++
+ /** Where a person is to be found: their place, the scene they are in, or the place of their latest memory there. */
+ function whereIs(state, e) {
+     if (e.at) return e.at;

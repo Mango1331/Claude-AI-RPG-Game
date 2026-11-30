@@ -1,0 +1,25 @@
+// A worn starter piece of an old campaign: #unequip → #drop → #take → #equip on .275. Is it his again, wearable, same values?
+import { ROOTS, mod, productContent, fixtures, canonical } from './lib.mjs';
+const root = ROOTS.p275;
+const host = await mod(root, 'src/host.js'), runtime = await mod(root, 'src/v4/runtime.js'), trade = await mod(root, 'src/v4/trade.js'), derived = await mod(root, 'src/derived.js'), panes = await mod(root, 'src/ui/model/panes.js');
+const content = await productContent(root);
+const [fxName, endArg, slot] = process.argv.slice(2);
+const chat = structuredClone(fixtures()[fxName].chat.slice(0, Number(endArg)));
+const fold = () => host.foldChat(chat).state;
+const send = async (mes) => { const msg = { mes, is_user: true, is_system: false, extra: {} }; chat.push(msg); const r = await runtime.prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => { throw new Error('no llm'); } }); if (r.action === 'panels') { msg.is_system = true; chat.push({ name: 'Avereth System', is_user: false, is_system: true, mes: r.panels.join('\n'), extra: { type: 'comment', avereth_panel: true } }); } console.log(`${mes}  →  ${r.action}: ${JSON.stringify(r.panels || r.notice).slice(0, 230)}`); return fold(); };
+const stats = (s) => { const d = derived.deriveCharacter(s.entities.pc.sheet, content); return { atk: d.atk, matk: d.matk, def: d.def, mdef: d.mdef, maxHp: d.maxHp, maxMp: d.maxMp }; };
+const s0 = fold();
+console.log('worn before:', JSON.stringify(s0.entities.pc.sheet.equipment), 'derived', JSON.stringify(stats(s0)));
+let s = await send(`#unequip ${slot}`);
+const inv = () => panes.inventoryModel(fold(), content).groups.flatMap((g) => g.items);
+const piece = inv().find((i) => i.equippable);
+console.log('in the bag, equippable:', JSON.stringify(piece && { id: piece.id, name: piece.name }), 'derived', JSON.stringify(stats(s)));
+s = await send(`#drop ${piece.id}`);
+const laid = Object.values(s.objects).filter((o) => o.laid_by_pc && o.holder?.loc === s.scene.at).at(-1);
+console.log('laid:', JSON.stringify(laid).slice(0, 400));
+s = await send(`#take ${laid.id}`);
+const again = inv().find((i) => i.name === piece.name);
+console.log('taken back; pane row:', JSON.stringify(again && { id: again.id, use: again.use, equippable: again.equippable, drop: again.drop }));
+s = await send(`#equip ${again.id}`);
+console.log('worn after :', JSON.stringify(s.entities.pc.sheet.equipment), 'derived', JSON.stringify(stats(s)));
+console.log('same derived values as before:', canonical(stats(s)) === canonical(stats(s0)), ' fold errors:', host.foldChat(chat).errors.length);

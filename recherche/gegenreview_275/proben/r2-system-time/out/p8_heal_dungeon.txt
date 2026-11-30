@@ -1,0 +1,5 @@
+U20 end: loc.old_crown_catacombs.l1_s2; HP 52; pulse {"misses":1,"counts":{"outdoor":1,"settlement":3,"dungeon":1}}; free minion slot on this level: false
+system: two "Benutzen" clicks            | HP 100 | +0 min | PULSE no PULSE context ; no PULSE context | streak counts.dungeon 1 | model calls before narration 0 | narrated panels,panels
+typed "Benutzen…" twice (with a reply)   | HP 100 | +0 min | PULSE rolled p=17.25 roll=57.22 open=false ; no draw (repeat) | streak counts.dungeon 2 | model calls before narration 0 | narrated context,context
+free text, one message, qty 2            | HP 100 | +0 min | PULSE rolled p=17.25 roll=57.22 open=false | streak counts.dungeon 2 | model calls before narration plan | narrated context
+free text, two messages                  | HP 100 | +0 min | PULSE rolled p=17.25 roll=57.22 open=false ; rolled p=19.5 roll=3.61 open=true strange | streak counts.dungeon 0 | model calls before narration plan,plan | narrated context,context

@@ -1,0 +1,12 @@
+import { load, scenarios } from './lib.mjs';
+const E = await load(process.argv[2] || 'p275');
+const SC = scenarios();
+const [name, idx] = [process.argv[3], Number(process.argv[4])];
+const s = E.foldChat(SC[name].chat, idx).state;
+console.log('at', s.scene.at, 'present', s.scene.present, 'coin', s.entities.pc.sheet.coin_cp, 'turn', s.turn);
+console.log('partners', E.ti.tradePartners(s), 'order', E.ti.tradePartnerOrder ? E.ti.tradePartnerOrder(s) : '(n/a .270)');
+for (const o of Object.values(s.offers)) if (o.status === 'open') console.log(JSON.stringify(o, null, 1));
+console.log('inventory', JSON.stringify(s.entities.pc.sheet.inventory), 'equipment', JSON.stringify(s.entities.pc.sheet.equipment));
+for (const o of Object.values(s.objects)) console.log(' obj', o.id, o.name, 'qty', o.qty, 'holder', JSON.stringify(o.holder), o.for_quests?.length ? 'quest' : '');
+console.log('party', JSON.stringify(s.party || null).slice(0, 1500));
+console.log('saleStock', E.ti.saleStock(s, E.content).map(o => `${o.id}×${E.trade.heldUnits(s, o.id)}`));

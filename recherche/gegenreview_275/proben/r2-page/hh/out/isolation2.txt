@@ -1,0 +1,38 @@
+===== none
+mutation: (none)
+pane open: true
+1 ordinary message while the model throws: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+2 the next message: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+pane closed: true
+3 with the pane closed: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+PASS  control: no mutation, all narrated
+emitter errors: []
+
+all checks passed
+===== people_throws
+mutation: people_throws
+pane open: true
+[Avereth] interceptor failed Error: injected: people model failed
+1 ordinary message while the model throws: {"sent":1,"narrated":0,"aborted":1,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":["Avereth Engine: injected: people model failed"]}
+[Avereth] interceptor failed Error: injected: people model failed
+2 the next message: {"sent":1,"narrated":0,"aborted":1,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":["Avereth Engine: injected: people model failed"]}
+pane closed: true
+3 with the pane closed: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+PASS  RED: with the pane open a throwing pane model aborts every ordinary message; closing the pane ends it  [[1,1,1]]
+emitter errors: []
+
+all checks passed
+===== turncard_throws
+mutation: turncard_throws
+pane open: true
+[Avereth] turn cards Error: injected: turn card model failed
+1 ordinary message while the model throws: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+[Avereth] turn cards Error: injected: turn card model failed
+2 the next message: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+pane closed: true
+[Avereth] turn cards Error: injected: turn card model failed
+3 with the pane closed: {"sent":1,"narrated":1,"aborted":0,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"toasts":[]}
+PASS  control: a throwing turn-card model does not stop a message (guarded caller)
+emitter errors: []
+
+all checks passed

@@ -1,0 +1,17 @@
+
+[typed "Hinaus und weiter" from inside] go: [{"to":"loc.glimmerdeep_grotto","mode":"dungeon","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":false}}] resolutions: [["go","authorized",""]]
+[typed "Hinaus und weiter" from inside] target lines: ["GO 1: loc.glimmerdeep_grotto. Its access (the cleft where the stream runs out of the rock, under the academy's watch) is loc.glimmerdeep_grotto. Only a crossing reaches an interior section.","Entry requires the keeper's fee of 10 cp."]
+[typed "Hinaus und weiter" from inside] reported loc.glimmerdeep_grotto.l1_s1; now at: loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected: [["passage","the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid"],["arrival_evidence","reported arrival has no corresponding arrive delta; movement was not booked"]]
+[typed "Hinaus und weiter" from inside] coin delta: 0 | inside the other Dungeon: false
+
+[#go from inside] go: [{"to":"loc.glimmerdeep_grotto","mode":"dungeon","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":false}}] resolutions: [["go","authorized",""]]
+[#go from inside] target lines: ["GO 1: loc.glimmerdeep_grotto. Its access (the cleft where the stream runs out of the rock, under the academy's watch) is loc.glimmerdeep_grotto. Only a crossing reaches an interior section.","Entry requires the keeper's fee of 10 cp."]
+[#go from inside] reported loc.glimmerdeep_grotto.l1_s1; now at: loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected: [["passage","the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid"],["arrival_evidence","reported arrival has no corresponding arrive delta; movement was not booked"]]
+[#go from inside] coin delta: 0 | inside the other Dungeon: false
+
+contrast start: loc.alderwatch.guild_hall
+
+[typed "Zum Tor: Glimmerdeep Grotto" from the town] go: [{"to":"loc.glimmerdeep_grotto","mode":"dungeon","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":true},"way_in":true}] resolutions: [["go","authorized",""]]
+[typed "Zum Tor: Glimmerdeep Grotto" from the town] target lines: ["GO 1: loc.glimmerdeep_grotto. Its access (the cleft where the stream runs out of the rock, under the academy's watch) is loc.glimmerdeep_grotto. Only a crossing reaches an interior section.","Entry requires the keeper's fee of 10 cp."]
+[typed "Zum Tor: Glimmerdeep Grotto" from the town] reported loc.glimmerdeep_grotto.l1_s1; now at: loc.alderwatch.guild_hall (Adventurers' Guild hall); rejected: [["schema","$.deltas[0] (arrive): .at: matches none of anyOf"]]
+[typed "Zum Tor: Glimmerdeep Grotto" from the town] coin delta: 0 | inside the other Dungeon: false

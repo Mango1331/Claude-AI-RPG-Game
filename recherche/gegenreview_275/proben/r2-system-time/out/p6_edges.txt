@@ -1,0 +1,45 @@
+--- several commands in one message (story mode)
+ two admin commands                           | "#take obj.t20.rusted_old_sword #status" → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nFinish the current encounter before using this command. Nothing was changed. / [SYSTEM // STATUS]\nAlaric | Human | Level 3 | XP 240/300 | Power Rank F | Class: Mage\nHP 34/90 | MP 44/72 | STA 100/100\nSTR 5 | V
+ take + drop                                  | "#use obj.test.healing_potion #drop obj.t23.trail_ration" → panels | turn 11→11 | events -
+      panel: "[SYSTEM // USE]\nFinish the current encounter before using this command. Nothing was changed. / [SYSTEM // DROP]\nFinish the current encounter before using this command. Nothing was changed."
+ status + take (display first)                | "#status #take obj.t20.rusted_old_sword" → panels | turn 12→12 | events -
+      panel: "[SYSTEM // STATUS]\nAlaric | Human | Level 3 | XP 240/300 | Power Rank F | Class: Mage\nHP 34/90 | MP 44/72 | STA 100/100\nSTR 5 | VIT 5 | AGI 5 | INT 6 | PER 5 | WIL 6 | Free Stat Points 10\nATK 0 | MATK 10 | DEF 3 (base 1) | MD
+ words after the id                           | "#take obj.t20.rusted_old_sword and then I walk on" → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story."
+ two lines                                    | "#use obj.test.healing_potion\n#rest 60" → panels | turn 11→11 | events -
+      panel: "[SYSTEM // USE]\nFinish the current encounter before using this command. Nothing was changed. / [SYSTEM // REST]\nFinish the current encounter before using this command. Nothing was changed."
+--- ids and quantities
+ unknown id                                   | "#take obj.nothing"                      → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story."
+ no argument                                  | "#take"                                  → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story."
+ by name instead of id                        | "#take rusted old sword"                 → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story."
+ quantity above the stack (take)              | "#take obj.t20.rusted_old_sword 3"       → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nThere are 1 of rusted old sword here."
+ quantity 0                                   | "#take obj.t20.rusted_old_sword 0"       → panels | turn 12→12 | events -
+      panel: "[SYSTEM // TAKE]\nThere are 1 of rusted old sword here."
+ drop more than carried                       | "#drop obj.test.healing_potion 5"        → panels | turn 11→11 | events -
+      panel: "[SYSTEM // DROP]\nHe carries 2 of healing potion."
+ drop one of two                              | "#drop obj.test.healing_potion 1"        → panels | turn 11→12 | events turn.begun,cmd.interpreted,object.moved,cmd.resolved,outcome.recorded
+      panel: "[SYSTEM // DROP]\n1. DROPS — healing potion (1); it stays here, not his gear until he takes it again."
+ use with a quantity                          | "#use obj.test.healing_potion 2"         → panels | turn 11→12 | events turn.begun,cmd.interpreted,resource.changed,object.consumed,cmd.resolved,outcome.recorded
+      panel: "[SYSTEM // USE]\n1. USES — healing potion: HP 30 → 60 (+30); 1 left. The engine booked it; no other effect."
+ use by name                                  | "#use healing potion"                    → panels | turn 11→11 | events -
+      panel: "[SYSTEM // USE]\nUse #use <inventory id> for a healing item or food he carries."
+ potion at full HP (typed, no preview)        | "#use obj.test.healing_potion"           → panels | turn 11→12 | events turn.begun,cmd.interpreted,cmd.resolved,outcome.recorded
+      panel: "[SYSTEM // USE]\n1. CANNOT USE — his HP is full (80/80): the healing potion would do nothing; nothing was drunk or used up, it stays his."
+ equip a non-gear thing (typed)               | "#equip obj.test.healing_potion"         → panels | turn 11→12 | events turn.begun,cmd.interpreted,cmd.resolved,outcome.recorded
+      panel: "[SYSTEM // EQUIP]\n1. CANNOT EQUIP — the engine knows no gear values for healing potion."
+ unequip nothing                              | "#unequip ring"                          → panels | turn 11→11 | events -
+      panel: "[SYSTEM // UNEQUIP]\nUse #unequip <slot or worn item>, e.g. #unequip weapon. Only what he wears now."
+ drop worn template gear                      | "#drop item.starter_arcane_staff"        → panels | turn 11→11 | events -
+      panel: "[SYSTEM // DROP]\nUse #drop <inventory id> [quantity] for something in his pack (take worn gear off first with #unequip)."
+--- other modes
+ running fight                                | "#use obj.t23.trail_ration"              → panels | turn 38→38 | events -
+      panel: "[SYSTEM // USE]\nFinish the current encounter before using this command. Nothing was changed."
+ creation (s01@1)                             | "#take obj.x"                            → panels | turn 0→0 | events -
+      panel: "[SYSTEM // TAKE]\nFinish creating the character first. Nothing was changed."
+ creation (s01@1)                             | "#rest 60"                               → panels | turn 0→0 | events -
+      panel: "[SYSTEM // REST]\nFinish creating the character first. Nothing was changed."

@@ -1,0 +1,39 @@
+=== ENGINE engine
+A. s06_dungeon end: at loc.old_crown_catacombs.l1_s1, mode story, encounter false, pending 0, foes at hand (tacticalHere hostile): mon.old_crown_catacombs_c1_l1_e1_1, mon.old_crown_catacombs_c1_l1_e1_2; HP 30/80, 3 healing potions
+  #use potion (1)                    -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 13 -> 14 | PULSE none (no PULSE context) | calls [] | HP 60 MP 72 | pending 0 enc false
+      panel: [SYSTEM // USE] ⏎ 1. USES — healing potion: HP 30 → 60 (+30); 2 left. The engine booked it; no other effect.
+  #use potion (2)                    -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 14 -> 15 | PULSE none (no PULSE context) | calls [] | HP 80 MP 72 | pending 0 enc false
+      panel: [SYSTEM // USE] ⏎ 1. USES — healing potion: HP 60 → 80 (+20; 10 beyond his maximum of 80 is lost); 1 left. The engine booked it; no other effect.
+  => after two clicks: HP 30 -> 80, clock 695 -> 695, pulse.rolled events 0, foes still at hand 2, pending 0
+  #unequip weapon                    -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 13 -> 14 | PULSE none (no PULSE context) | calls [] | HP 30 MP 72 | pending 0 enc false
+      panel: [SYSTEM // UNEQUIP] ⏎ 1. UNEQUIPS — Starter Arcane Staff.
+  #equip item.starter_arcane_staff_r2 -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 14 -> 15 | PULSE none (no PULSE context) | calls [] | HP 30 MP 72 | pending 0 enc false
+      panel: [SYSTEM // EQUIP] ⏎ 1. EQUIPS — Starter Arcane Staff (weapon; MATK 10). F · MATK equipped 0, +10 → 10
+  #drop potion 1                     -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 13 -> 14 | PULSE none (no PULSE context) | calls [] | HP 30 MP 72 | pending 0 enc false
+      panel: [SYSTEM // DROP] ⏎ 1. DROPS — healing potion (1); it stays here, not his gear until he takes it again.
+  #take obj.test.healing_potion_t14_1 (own, laid down) -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 14 -> 14 | PULSE none (no PULSE context) | calls [] | HP 30 MP 72 | pending 0 enc false
+      panel: [SYSTEM // TAKE] ⏎ Not with foes at hand: picking it up is a turn of the story. Nothing was taken.
+  #rest 60                           -> panels   min 60 | d0 11:35 -> d0 12:35 | turn 13 -> 14 | PULSE no draw: held (pause) | calls [] | HP 38 MP 72 | pending 0 enc false
+      panel: [SYSTEM // REST] ⏎ 1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 12:35 (midday). Recovery booked: HP 30→38/80; tell what came back as it came back, never that it did not. Narrate it as done, a
+  #rest 480                          -> panels   min 480 | d0 11:35 -> d0 19:35 | turn 13 -> 14 | PULSE no draw: held (pause) | calls [] | HP 80 MP 72 | pending 0 enc false
+      panel: [SYSTEM // REST] ⏎ 1. RESTS for 480 minutes — resolved by the engine: 480 minutes pass; it is now Day 1, 19:35 (evening). Recovery booked: HP 30→80/80; tell what came back as it came back, never that it did not. Narrate it as done
+  #rest until dawn                   -> panels   min 1105 | d0 11:35 -> d1 06:00 | turn 13 -> 14 | PULSE no draw: held (pause) | calls [] | HP 80 MP 72 | pending 0 enc false
+      panel: [SYSTEM // REST] ⏎ 1. RESTS until dawn — resolved by the engine: 1105 minutes pass; it is now Day 2, 06:00 (early morning). Recovery booked: HP 30→80/80; tell what came back as it came back, never that it did not. Narrate it as do
+  typed use (hud_roleplay)           -> context  min 0 | d0 11:35 -> d0 11:35 | turn 13 -> 14 | PULSE no draw: held (scene) | calls [] | HP 60 MP 72 | pending 0 enc false
+  reply with a hostile delta: extraction applied; events combat.pending,combat.pending,memory.recorded,combat.pending_cleared,encounter.started,scene.awareness,scene.awareness,extract.applied; rejected []; pending_combat 0; minutes 0
+  #use potion (after the reply)      -> panels   min 0 | d0 11:35 -> d0 11:35 | turn 14 -> 14 | PULSE none (no PULSE context) | calls [] | HP 60 MP 72 | pending 0 enc true
+      panel: [SYSTEM // USE] ⏎ Finish the current encounter before using this command. Nothing was changed.
+  free text use                      -> context  min 0 | d0 11:35 -> d0 11:35 | turn 13 -> 14 | PULSE no draw: held (scene) | calls [plan] | HP 60 MP 72 | pending 0 enc false
+B. U20 end: at loc.old_crown_catacombs.l1_s2, HP 52/100, foes at hand 0, pulse state {"v":1,"misses":1,"recent":[{"turn":13,"frame":"dungeon","kind":"trace"}],"pause":null,"counts":{"outdoor":1,"settlement":3,"dungeon":1}}
+  #use potion (1)                    -> panels   min 0 | d0 15:15 -> d0 15:15 | turn 23 -> 24 | PULSE none (no PULSE context) | calls [] | HP 82 MP 72 | pending 0 enc false
+      panel: [SYSTEM // USE] ⏎ 1. USES — healing potion: HP 52 → 82 (+30); 2 left. The engine booked it; no other effect.
+  #use potion (2)                    -> panels   min 0 | d0 15:15 -> d0 15:15 | turn 24 -> 25 | PULSE none (no PULSE context) | calls [] | HP 100 MP 72 | pending 0 enc false
+      panel: [SYSTEM // USE] ⏎ 1. USES — healing potion: HP 82 → 100 (+18; 12 beyond his maximum of 100 is lost); 1 left. The engine booked it; no other effect.
+  #use potion (3)                    -> panels   min 0 | d0 15:15 -> d0 15:15 | turn 25 -> 26 | PULSE none (no PULSE context) | calls [] | HP 100 MP 72 | pending 0 enc false
+      panel: [SYSTEM // USE] ⏎ 1. CANNOT USE — his HP is full (100/100): the healing potion would do nothing; nothing was drunk or used up, it stays his.
+  => system: HP 52 -> 100, minutes 0, PULSE draws 0, pulse state {"v":1,"misses":1,"recent":[{"turn":13,"frame":"dungeon","kind":"trace"}],"pause":null,"counts":{"outdoor":1,"settlement":3,"dungeon":1}}
+  typed use (1)                      -> context  min 0 | d0 15:15 -> d0 15:15 | turn 23 -> 24 | PULSE rolled p=17.25 roll=57.22 open=false (scene/dungeon) | calls [] | HP 82 MP 72 | pending 0 enc false
+  typed use (2)                      -> context  min 0 | d0 15:15 -> d0 15:15 | turn 24 -> 25 | PULSE no draw: repeat (scene) | calls [] | HP 100 MP 72 | pending 0 enc false
+  typed use (3)                      -> not_executed min 0 | d0 15:15 -> d0 15:15 | turn 25 -> 25 | PULSE none (no PULSE context) | calls [] | HP 100 MP 72 | pending 0 enc false
+      refused: his HP is full (100/100): the healing potion would do nothing
+  => narrated: HP 52 -> 100, minutes 0, pulse state {"v":1,"misses":2,"recent":[{"turn":13,"frame":"dungeon","kind":"trace"}],"pause":null,"counts":{"outdoor":1,"settlement":3,"dungeon":2}}

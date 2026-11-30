@@ -1,0 +1,6 @@
+player text: "*i turn in the contract slip from the dungeon and then go look at the questboard again*"
+resolutions: [[1,"quest.turn_in","refused","not at a Guild hall"],[2,"board.read","refused","no Guild board here"]]
+action lines: ["1. CANNOT TURN IN — \"Clear Old Crown Catacombs Level 1\": contracts are turned in at a Guild hall.","2. NO BOARD HERE — the Guild's contract board hangs inside a Guild hall and he is not in one; he sees no listing this turn."]
+reply rejections: []
+reply event types: ["memory.recorded","extract.applied"]
+card items: [] | details: [] | html empty: true

@@ -1,0 +1,42 @@
+U20@25 | HP 34 | sheet.inventory {"small_pouch":1,"obj.guild_plate":1,"obj.slip.clear_old_crown_catacombs_level_1":1,"obj.loot.restless_skeleton.bone.f":5,"obj.loot.restless_skeleton.dust.f":2}
+    consumable obj.loot.restless_skeleton.bone.f                F-Rank Restless Skeleton Bone      units 5 useAs null 
+    consumable obj.loot.restless_skeleton.dust.f                F-Rank Restless Skeleton Grave Dust units 2 useAs null 
+    tool       item.small_pouch                                 Small Pouch                        units 1 useAs turn 
+    tool       obj.guild_plate                                  Guild plate                        units 1 useAs turn 
+    tool       obj.slip.clear_old_crown_catacombs_level_1       Guild contract slip: Clear Old Crown Catacombs Level 1 units 1 useAs turn QUEST
+s01_stadt end | HP 87 | sheet.inventory {"small_pouch":1,"obj.guild_plate":1,"obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_2.1":1,"obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_3.2":1,"obj.loot.enc_t17.mon_mossback_warrens_c1_l1_e2_1.1":
+    equipment  obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_2.1 F-Rank Crude Goblin Scout Knife    units 1 useAs null 
+    equipment  obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_3.2 F-Rank Crude Goblin Scout Knife    units 1 useAs null 
+    equipment  obj.loot.enc_t17.mon_mossback_warrens_c1_l1_e2_1.1 F-Rank Crude Goblin Warrior Knife  units 1 useAs null 
+    equipment  obj.loot.enc_t17.mon_mossback_warrens_c1_l1_e2_3.2 F-Rank Crude Goblin Warrior Spear  units 1 useAs null 
+    equipment  obj.reward.enct22.monmossback_warrens_c1_l1_e3.1 superior F-Rank sceptre            units 1 useAs null 
+    consumable obj.loot.reedflat_wolf.pelt.f                    F-Rank Reedflat Wolf Pelt          units 10 useAs null 
+    consumable obj.loot.reedflat_wolf.fang.f                    F-Rank Reedflat Wolf Fang          units 20 useAs null 
+    tool       item.small_pouch                                 Small Pouch                        units 1 useAs turn 
+    tool       obj.guild_plate                                  Guild plate                        units 1 useAs turn 
+s08_handel end | HP 209 | sheet.inventory {"small_pouch":1,"obj.guild_plate":1,"obj.slip.clear_the_old_crown_catacombs_level_1":1,"obj.t23.trail_ration":1,"obj.loot.bear.pelt.e":1,"obj.loot.bear.claw.e":4}
+    consumable obj.loot.bear.pelt.e                             E-Rank Bear Pelt                   units 1 useAs null 
+    consumable obj.loot.bear.claw.e                             E-Rank Bear Claw                   units 4 useAs null 
+    food       obj.t23.trail_ration                             trail ration                       units 1 useAs system 
+    tool       item.small_pouch                                 Small Pouch                        units 1 useAs turn 
+    tool       obj.guild_plate                                  Guild plate                        units 1 useAs turn 
+    tool       obj.slip.clear_the_old_crown_catacombs_level_1   Guild contract slip: Clear the Old Crown Catacombs, Level 1 units 1 useAs turn QUEST
+s10 end | HP 224 | sheet.inventory {"small_pouch":1,"obj.guild_plate":1,"obj.slip.clear_the_old_crown_catacombs_level_1":1,"obj.t23.trail_ration":1,"starter_arcane_staff_r2":1,"obj.loot.risen_bones.bone.f":3,"obj.loot.risen_bones.dust.
+    equipment  item.starter_arcane_staff_r2                     Starter Arcane Staff               units 1 useAs null 
+    consumable obj.loot.risen_bones.bone.f                      F-Rank Risen Bones Bone            units 3 useAs null 
+    consumable obj.loot.risen_bones.dust.f                      F-Rank Risen Bones Grave Dust      units 1 useAs null 
+    consumable obj.loot.restless_skeleton.bone.f                F-Rank Restless Skeleton Bone      units 3 useAs null 
+    consumable obj.loot.restless_skeleton.dust.f                F-Rank Restless Skeleton Grave Dust units 1 useAs null 
+    consumable obj.loot.armoured_skeleton.bone.f                F-Rank Armoured Skeleton Bone      units 1 useAs null 
+    consumable obj.loot.ghast.claw.e                            E-Rank Ghast Claw                  units 1 useAs null 
+    consumable obj.loot.ghast.dust.e                            E-Rank Ghast Grave Dust            units 1 useAs null 
+    consumable obj.loot.return_stone.enc_t36.mon_old_crown_catacombs_c1_l2_e2 Return Stone                       units 1 useAs null 
+    consumable obj.loot.ghoul_lord.claw.e                       E-Rank Ghoul Lord Claw             units 1 useAs null 
+    consumable obj.loot.ghoul_lord.dust.e                       E-Rank Ghoul Lord Grave Dust       units 1 useAs null 
+    food       obj.t23.trail_ration                             trail ration                       units 1 useAs system 
+    tool       item.small_pouch                                 Small Pouch                        units 1 useAs turn 
+    tool       obj.guild_plate                                  Guild plate                        units 1 useAs turn 
+    tool       obj.slip.clear_the_old_crown_catacombs_level_1   Guild contract slip: Clear the Old Crown Catacombs, Level 1 units 1 useAs turn QUEST
+    tool       obj.reward.enct31.monold_crown_catacombs_c1_l1_e3.1 F-Rank Gallery Warden Trophy       units 1 useAs turn 
+    tool       obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.1 E-Rank Skill Stone                 units 1 useAs turn 
+    tool       obj.reward.enct36.monold_crown_catacombs_c1_l2_e2.2 E-Rank Ossuary Lord Trophy         units 1 useAs turn 

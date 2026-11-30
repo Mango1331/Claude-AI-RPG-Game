@@ -1,0 +1,187 @@
+
+== trap / GO
+{
+ "res": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "gos": [
+  "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s1 hall"
+ ],
+ "cond": [
+  "1:spring:feat.9:FAIL[arrive]",
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "line1": "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": [
+   true,
+   "active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s1",
+  "hp": 38,
+  "coin": 60,
+  "quest": "active",
+  "feat9": [
+   false,
+   "disabled"
+  ],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "check.recorded",
+  "resource.changed",
+  "time.advanced",
+  "resource.changed",
+  "cmd.expired"
+ ],
+ "rejected": [
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "HP 52 + -14 = 38/100 · loose flagstone (feat.9)",
+  "MP 59 + 2 = 61/164 · travel"
+ ]
+}
+
+== trap / journey.continue
+{
+ "res": [
+  "1:journey.continue:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "gos": [
+  "1->loc.alderwatch.guild_hall hall"
+ ],
+ "cond": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "line1": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets and whether he arri",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": [
+   true,
+   "active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "hp": 52,
+  "coin": 150,
+  "quest": "completed",
+  "feat9": [
+   true,
+   "active"
+  ],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "proof.checked",
+  "coin.changed",
+  "transaction.completed",
+  "xp.changed",
+  "quest.status",
+  "cmd.completed",
+  "time.advanced",
+  "resource.changed"
+ ],
+ "rejected": [],
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== bar / GO
+{
+ "res": [
+  "1:go:refused(blocked)",
+  "2:quest.turn_in:refused(not at a Guild hall)"
+ ],
+ "gos": [],
+ "cond": [],
+ "line1": "1. BLOCKED — the way to Adventurers' Guild hall, Alderwatch is barred by dropped portcullis (feat.8): going there does not get him past it. He may come up to it and see i",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": null,
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": null,
+  "failures": 0
+ },
+ "reply": [],
+ "rejected": [
+  "arrive:no_go"
+ ],
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I go on to the guild hall\" → go: blocked",
+  "ACTION NOT POSSIBLE — \"turn the contract in\" → quest.turn_in: not at a Guild hall",
+  "NOT ARRIVED — Alaric remains at part 4 of level 1; Adventurers' Guild hall, Alderwatch was not reached."
+ ]
+}
+
+== bar / journey.continue
+{
+ "res": [
+  "1:journey.continue:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "gos": [
+  "1->loc.alderwatch.guild_hall hall"
+ ],
+ "cond": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "line1": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets and whether he arri",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": null,
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat9": null,
+  "failures": 0
+ },
+ "reply": [
+  "cmd.expired"
+ ],
+ "rejected": [
+  "arrive:passage",
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "NOT ARRIVED — Alaric remains at part 4 of level 1; Adventurers' Guild hall, Alderwatch was not reached."
+ ]
+}

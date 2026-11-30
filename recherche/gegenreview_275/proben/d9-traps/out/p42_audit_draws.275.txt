@@ -1,0 +1,2 @@
+trap  RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275
+none  RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275

@@ -1,0 +1,4 @@
+s07@25: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market; food obj.t23.trail_ration
+#rest 60, #rest 60                           context:rolled p=6 roll=2.62 open=true life | panels:no draw (pause_block)
+#rest 60, #use food (system), #rest 60       context:rolled p=6 roll=2.62 open=true life | panels:no PULSE context | panels:rolled p=3 roll=95.08 open=false
+#rest 60, eat (free text), #rest 60          context:rolled p=6 roll=2.62 open=true life | context:rolled p=3 roll=84.85 open=false | panels:rolled p=4 roll=95.08 open=false

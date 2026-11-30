@@ -1,0 +1,837 @@
+
+## quest.turn_in | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/150 quest=completed turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; proof.checked ; coin.changed ; transaction.completed ; xp.changed ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1 ¦ +450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1 ¦ LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2 ¦ QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.turn_in | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=none | reply=hall
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## board.read | trap=none | reply=s3
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=none | reply=s2
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=pass | reply=hall
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=pass | reply=s3
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=pass | reply=s2
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=fail | reply=hall
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=fail | reply=s3
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## board.read | trap=fail | reply=s2
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=active knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST ACCEPTED — Cull the Millpond Snapping Turtles (Novice) ¦ ITEM + Guild contract slip: Cull the Millpond Snapping Turtles ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## quest.accept | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.accept | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=abandoned turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; quest.status ; object.consumed ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST GIVEN UP — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → handed in at the desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## quest.abandon | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## quest.abandon | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=none | reply=hall
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## give | trap=none | reply=s3
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=none | reply=s2
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=pass | reply=hall
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=pass | reply=s3
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=pass | reply=s2
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=fail | reply=hall
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=fail | reply=s3
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## give | trap=fail | reply=s2
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:FAIL[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=none | reply=hall
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## drop | trap=none | reply=s3
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=none | reply=s2
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=pass | reply=hall
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=pass | reply=s3
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=pass | reply=s2
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=fail | reply=hall
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=fail | reply=s3
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## drop | trap=fail | reply=s2
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(max) | trap=none | reply=hall
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 8 = 67/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=none | reply=s3
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=none | reply=s2
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; decision.closed | rejected: expected:arrival_evidence | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; decision.closed | rejected: expected:arrival_evidence | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(max) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:FAIL[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  
+
+## buy(no max) | trap=none | reply=hall
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## buy(no max) | trap=none | reply=s3
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=none | reply=s2
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## buy(no max) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=none | reply=hall
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## sell | trap=none | reply=s3
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=none | reply=s2
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=pass | reply=hall
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=pass | reply=s3
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=pass | reply=s2
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=fail | reply=hall
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=fail | reply=s3
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## sell | trap=fail | reply=s2
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=none | reply=hall
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## pay | trap=none | reply=s3
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=none | reply=s2
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=pass | reply=hall
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=pass | reply=s3
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=pass | reply=s2
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=fail | reply=hall
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=fail | reply=s3
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## pay | trap=fail | reply=s2
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=none | reply=hall
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## activity(rest) | trap=none | reply=s3
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=none | reply=s2
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## activity(rest) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=none | reply=hall
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach Crownheart:active min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## intent.set | trap=none | reply=s3
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=none | reply=s2
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=pass | reply=hall
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=pass | reply=s3
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=pass | reply=s2
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=fail | reply=hall
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=fail | reply=s3
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## intent.set | trap=fail | reply=s2
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=none | reply=hall
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach public roadside verge outside Alderwatch:active min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  
+
+## go(2nd) | trap=none | reply=s3
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=none | reply=s2
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:FAIL[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:FAIL[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  
+
+## go(2nd) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:FAIL[arrive] ; 2:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  

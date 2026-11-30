@@ -1,0 +1,4 @@
+#go town, arrival at the town itself          → at=loc.alderwatch                 feat.1:found/disabled@l1_s2  rejected=[]  [path alderwatch]
+#go town, arrival at its Guild hall           → at=loc.alderwatch.guild_hall      feat.1:hidden/active@l1_s2 << CONTRADICTION rejected=["expected#1:arrival_evidence:undefined"]  [path alderwatch]
+#go town, arrival at its verge                → at=loc.alderwatch.verge           feat.1:hidden/active@l1_s2 << CONTRADICTION rejected=["expected#1:arrival_evidence:undefined"]  [path alderwatch]
+#go town, arrival at a new place of the town  → at=loc.alderwatch.alderwatch_lower_gate feat.1:hidden/active@l1_s2 << CONTRADICTION rejected=["expected#1:arrival_evidence:undefined"]  [path alderwatch]

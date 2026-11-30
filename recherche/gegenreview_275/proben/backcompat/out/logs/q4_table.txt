@@ -1,0 +1,10 @@
+turn | planner system | planner user | narrator block | extractor system | extractor user (stored record) | extractor user (fresh record)
+user20#15 "*i travel to the Catacombs*+" | 47717/47717 B identical | 9761/9761 B identical | 8731/8731 B identical | 53090/53090 B identical | 13659/13659 B identical | 13659/13659 B identical
+s01_stadt#109 "*i nod and walk to the market district" | 47717/47717 B identical | 11850/11850 B identical | 10983/10983 B identical | 53090/53090 B identical | 15215/15215 B identical | 15215/15215 B identical
+s05_pulse_halt#23 "I head along the ford road towards Ald" | 47717/47717 B identical | 7048/7048 B identical | 7685/7685 B identical | 53090/53090 B identical | 11940/11940 B identical | 11746/11746 B identical
+s08_handel#51 "I take my E-rank bear pelt and claw to" | 47717/47717 B identical | 13892/13892 B identical | 11872/11872 B identical | 53090/53090 B identical | 17843/17843 B identical | 17843/17843 B identical
+s09_party#39 "I head back to the guild hall with the" | 47717/47717 B identical | 9013/9013 B identical | 10210/10210 B identical | 53090/53090 B identical | 13080/13080 B identical | 13080/13080 B identical
+s06_dungeon#25 "I look around for signs that someone h" | 47717/47717 B identical | 7864/7864 B identical | 7648/7648 B identical | 53090/53090 B identical | 10401/10401 B identical | 10401/10401 B identical
+s10_charakter#87 "I take stock of my mana and what I can" | 47717/47717 B identical | 11253/11253 B identical | 10009/10009 B identical | 53090/53090 B identical | 17068/17068 B identical | 17068/17068 B identical
+user20#49 "*i turn back and exit the dungeon. I t" | 47717/47717 B identical | 8271/8271 B identical | 10390/11056 B DIFFERENT | 53090/53090 B identical | 15190/15190 B identical | 15190/15250 B DIFFERENT
+{"fixture_player_turns":244,"planner_requests":184,"narrator_blocks":194,"extractor_requests":410,"bytes_compared_as_text":38898044,"texts_that_differ":2}

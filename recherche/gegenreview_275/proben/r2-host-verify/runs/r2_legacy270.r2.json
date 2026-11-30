@@ -1,0 +1,1157 @@
+{
+ "started": "2026-11-30T10:53:31.465Z",
+ "parts": [
+  "legacy270"
+ ],
+ "results": {
+  "legacy270": {
+   "version": "4.3.0-c.6.6.270",
+   "static": [
+    {
+     "scn": "town",
+     "foldErrors": 0,
+     "summaries": [
+      "Rasten",
+      "Party · 0",
+      "Bekannte Wege"
+     ]
+    },
+    {
+     "scn": "town",
+     "summary": "Rasten",
+     "spot": [
+      340,
+      793
+     ],
+     "movedPx": 64,
+     "under": {
+      "control": "button",
+      "text": "Rast beginnen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "town",
+     "summary": "Party · 0",
+     "spot": [
+      344,
+      819
+     ],
+     "movedPx": 18,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": false
+     }
+    },
+    {
+     "scn": "town",
+     "summary": "Bekannte Wege",
+     "spot": [
+      360,
+      844
+     ],
+     "movedPx": 50,
+     "under": {
+      "control": "button",
+      "text": "public roadside verge outside Ashbridge",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "hall",
+     "foldErrors": 0,
+     "summaries": [
+      "Rasten",
+      "Party · 0",
+      "Bekannte Wege",
+      "Handel · 1 Angebot"
+     ]
+    },
+    {
+     "scn": "hall",
+     "summary": "Rasten",
+     "spot": [
+      340,
+      767
+     ],
+     "movedPx": 63,
+     "under": {
+      "control": "button",
+      "text": "Rast beginnen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "hall",
+     "summary": "Party · 0",
+     "spot": [
+      344,
+      793
+     ],
+     "movedPx": 101,
+     "under": {
+      "control": null,
+      "element": "fieldset",
+      "inPane": false
+     }
+    },
+    {
+     "scn": "hall",
+     "summary": "Bekannte Wege",
+     "spot": [
+      360,
+      819
+     ],
+     "movedPx": 25,
+     "under": {
+      "control": "button",
+      "text": "Ashbridge",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "hall",
+     "summary": "Handel · 1 Angebot",
+     "spot": [
+      360,
+      844
+     ],
+     "movedPx": 351,
+     "under": {
+      "control": "button",
+      "text": "Kaufen",
+      "data": "",
+      "disabled": true,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "party",
+     "foldErrors": 0,
+     "summaries": [
+      "Rasten",
+      "Party · 2",
+      "Bekannte Wege",
+      "Handel"
+     ]
+    },
+    {
+     "scn": "party",
+     "summary": "Rasten",
+     "spot": [
+      340,
+      767
+     ],
+     "movedPx": 63,
+     "under": {
+      "control": "button",
+      "text": "Rast beginnen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "party",
+     "summary": "Party · 2",
+     "spot": [
+      344,
+      793
+     ],
+     "movedPx": 278,
+     "under": {
+      "control": "button",
+      "text": "Party auflösen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "party",
+     "summary": "Bekannte Wege",
+     "spot": [
+      360,
+      819
+     ],
+     "movedPx": 25,
+     "under": {
+      "control": "button",
+      "text": "Alderwatch",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "party",
+     "summary": "Handel",
+     "spot": [
+      341,
+      844
+     ],
+     "movedPx": 233,
+     "under": {
+      "control": "button",
+      "text": "Gebot erfragen",
+      "data": "",
+      "disabled": true,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "trade",
+     "foldErrors": 0,
+     "summaries": [
+      "Rasten",
+      "Party · 1",
+      "Bekannte Wege",
+      "Handel"
+     ]
+    },
+    {
+     "scn": "trade",
+     "summary": "Rasten",
+     "spot": [
+      340,
+      767
+     ],
+     "movedPx": 63,
+     "under": {
+      "control": "button",
+      "text": "Rast beginnen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "trade",
+     "summary": "Party · 1",
+     "spot": [
+      344,
+      793
+     ],
+     "movedPx": 152,
+     "under": {
+      "control": "button",
+      "text": "Hier warten · Ossen",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "trade",
+     "summary": "Bekannte Wege",
+     "spot": [
+      360,
+      819
+     ],
+     "movedPx": 25,
+     "under": {
+      "control": "button",
+      "text": "Adventurers' Guild hall",
+      "data": "",
+      "disabled": false,
+      "inPane": false
+     }
+    },
+    {
+     "scn": "trade",
+     "summary": "Handel",
+     "spot": [
+      341,
+      844
+     ],
+     "movedPx": 265,
+     "under": {
+      "control": "button",
+      "text": "Gebot erfragen",
+      "data": "",
+      "disabled": true,
+      "inPane": false
+     }
+    }
+   ],
+   "dynamic": [
+    {
+     "scn": "town",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      2310,
+      2340
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      2310,
+      2340
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      2310,
+      2340
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      2310,
+      2340
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge.verge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge.verge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge.verge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "town",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge.verge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      1155,
+      1185
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      1155,
+      1185
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      1155,
+      1185
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      1155,
+      1185
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.ashbridge",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      737,
+      767
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      737,
+      767
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      737,
+      767
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      737,
+      767
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Party · 2",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Die Welt hat sich geändert. Auswahl prüfen."
+    },
+    {
+     "scn": "party",
+     "label": "Party · 2",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party disband",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "left"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Party · 2",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party disband",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "left"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Party · 2",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party disband",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "left"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      780,
+      810
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Rasten",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      780,
+      810
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      780,
+      810
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Rasten",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#rest 30",
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": [
+      780,
+      810
+     ],
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Party · 1",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Die Welt hat sich geändert. Auswahl prüfen."
+    },
+    {
+     "scn": "trade",
+     "label": "Party · 1",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party wait npc.ossen",
+     "calls": [],
+     "party": [
+      {
+       "npc.ossen": "follow"
+      },
+      {
+       "npc.ossen": "wait"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Party · 1",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party wait npc.ossen",
+     "calls": [],
+     "party": [
+      {
+       "npc.ossen": "follow"
+      },
+      {
+       "npc.ossen": "wait"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Party · 1",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party wait npc.ossen",
+     "calls": [],
+     "party": [
+      {
+       "npc.ossen": "follow"
+      },
+      {
+       "npc.ossen": "wait"
+      }
+     ],
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch.guild_hall",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Bekannte Wege",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch.guild_hall",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch.guild_hall",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "label": "Bekannte Wege",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#go loc.alderwatch.guild_hall",
+     "calls": [
+      "narrator",
+      "extract",
+      "extract"
+     ],
+     "party": null,
+     "at": null,
+     "minute": null,
+     "chip": null,
+     "textarea": "",
+     "status": "Gespeichert"
+    }
+   ],
+   "restSelect": {
+    "label": "town (.270): Rasten open, focused rest select, ArrowRight",
+    "focus": {
+     "focus": "select",
+     "value": "30"
+    },
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 1041
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1585
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1997
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "at": [
+     "loc.ashbridge.ashbridge_market_district",
+     "loc.ashbridge.guild_hall"
+    ],
+    "minute": [
+     2310,
+     2295
+    ],
+    "valueAfter": "60"
+   },
+   "baselineInput": {
+    "label": "town (.270): focus in the empty input, ArrowRight",
+    "focus": "textarea#send_textarea",
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 1182
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1755
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 2340
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "at": [
+     "loc.ashbridge.ashbridge_market_district",
+     "loc.ashbridge.guild_hall"
+    ],
+    "minute": [
+     2310,
+     2295
+    ]
+   }
+  }
+ },
+ "notes": []
+}

@@ -1,0 +1,34 @@
+=== p275
+build: 4.3.0-c.6.6.275
+before: rest button disabled / reason: [false,""]
+slash commands run by the host: ["/echo hello"]
+events: ["generation_started"]
+after /echo: rest button disabled / reason: [true,"Erzählung läuft."]
+after /echo: "Aktion senden" disabled: true
+click Benutzen (ration): clicked
+click Gildenbrett/Aufgeben…: missing
+answers: {"use":"Erzählung läuft.","travel":"Erzählung läuft.","chip":null,"board":"Erzählung läuft."}
+PASS  RED on .275: after one slash command every hub action answers "Erzählung läuft." although nothing runs
+PASS  the rest button is locked with "Erzählung läuft." after a slash command (both builds)
+after a chat switch: rest reason: Erzählung läuft.
+PASS  a chat switch does not release the flag
+after a narrated turn: rest reason / status: ["","Gespeichert"]
+PASS  the next narrated turn releases it
+dom errors: []
+
+all checks passed
+=== p270
+build: 4.3.0-c.6.6.270
+before: rest button disabled / reason: [false,""]
+slash commands run by the host: ["/echo hello"]
+events: ["generation_started"]
+after /echo: rest button disabled / reason: [true,"Erzählung läuft."]
+after /echo: "Aktion senden" disabled: true
+PASS  the rest button is locked with "Erzählung läuft." after a slash command (both builds)
+after a chat switch: rest reason: Erzählung läuft.
+PASS  a chat switch does not release the flag
+after a narrated turn: rest reason / status: ["","Gespeichert"]
+PASS  the next narrated turn releases it
+dom errors: []
+
+all checks passed

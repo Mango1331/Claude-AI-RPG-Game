@@ -1,0 +1,26 @@
+
+== User20 (.270), the turn after the trap stop (messages 51 -> 52)
+player : *i turn in the contract slip from the dungeon and then go look at the questboard again*
+panel  : ACTION NOT POSSIBLE — "i turn in the contract slip from the dungeon" → quest.turn_in: not at a Guild hall
+         ACTION NOT POSSIBLE — "go look at the questboard again" → board.read: no Guild board here
+card   : [] | details: [] | card HTML empty: true
+
+== User 268, "*i walk down the steps*" (messages 21 -> 22)
+player : *i walk down the steps*
+panel  : NOT ARRIVED — Alaric remains at the flooded den under the brambles; first gallery of Mossback Warrens, level 1 was not reached.
+card   : [] | details: ["arrive abgelehnt (passage)","fact abgelehnt (scene_context)","thread abgelehnt (scene_context)","expected abgelehnt (arrival_evidence)","time abgelehnt (travel_time)"] | card HTML empty: true
+
+== User 263, "*i enter the dungeon*" (messages 21 -> 22)
+player : *i enter the dungeon*
+panel  : NOT ARRIVED — Alaric remains at Landing before the iron-banded door; First hall of the catacombs was not reached.
+card   : [] | details: ["arrive abgelehnt (passage)","fact abgelehnt (scene_context)","fact abgelehnt (scene_context)","thread abgelehnt (scene_context)","passage abgelehnt (schema)","passage abgelehnt (schema)","expected abgelehnt (arrival_evidence)"] | card HTML empty: true
+
+== s01_stadt, the room upstairs (messages 73 -> 74)
+player : just the room *i say and pay 4 copper*
+panel  : NOT ARRIVED — Alaric remains at The Copper Kettle; Upstairs room at the Copper Kettle was not reached.
+card   : ["+2 h · Day 1, 21:30","Münzen −4 Copper"] | details: ["arrive abgelehnt (no_go)","enter abgelehnt (scene_context)","time abgelehnt (time_cap)"] | card HTML empty: false
+
+== s07_kampf, purchase not booked (messages 21 -> 22)
+player : I ask the provisioner for one trail ration and its total price.
+panel  : NOT BOUGHT — one trail ration: no agreed price or price limit. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.
+card   : ["Neu hier: Merchant"] | details: [] | card HTML empty: false

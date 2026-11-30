@@ -1,0 +1,28 @@
+
+s08_handel@55 at provisioner's stall on the north row of the market (encounter false)
+  card Ossen: no Angreifen…
+  card Merchant (nicht feindlich): Angreifen… -> {"fightControlDrawn":false,"open":false,"targetsInList":[],"aimButtons":[],"markedIsInList":false,"skillsAfterChoosing":"(no skill buttons: the control is not drawn)"}
+
+s01_stadt@67 at Adventurers' Guild hall, Ashbridge (encounter false)
+  card Clerk (nicht feindlich): Angreifen… -> {"fightControlDrawn":false,"open":false,"targetsInList":[],"aimButtons":[],"markedIsInList":false,"skillsAfterChoosing":"(no skill buttons: the control is not drawn)"}
+
+s02_gildenbrett@15 at Adventurers' Guild hall, Alderwatch (encounter false)
+  card Clerk (nicht feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Clerk","Dann Weaver","Sera"],"aimButtons":["Clerk [pressed]","Dann Weaver","Sera"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+  card Dann Weaver (nicht feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Clerk","Dann Weaver","Sera"],"aimButtons":["Clerk","Dann Weaver [pressed]","Sera"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+  card Sera (nicht feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Clerk","Dann Weaver","Sera"],"aimButtons":["Clerk","Dann Weaver","Sera [pressed]"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+
+s07_kampf@25 at provisioner's stall on the north row of the market (encounter false)
+  card Ossen: no Angreifen…
+  card Merchant (nicht feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Merchant"],"aimButtons":["Merchant [pressed]"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: hint \"No active hostile relationship with that target.\"","Flame Lance: hint \"No active hostile relationship with that target.\"","Arcane Wave: hint \"No active hostile relationship with that target.\""]}
+
+s09_party@41 at Alderwatch east gate (encounter false)
+  card Dann Weaver: no Angreifen…
+  card Sera: no Angreifen…
+  card Bandit A (feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Bandit A","Bandit B","Bandit C"],"aimButtons":["Bandit A [pressed]","Bandit B","Bandit C"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+  card Bandit B (feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Bandit A","Bandit B","Bandit C"],"aimButtons":["Bandit A","Bandit B [pressed]","Bandit C"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+  card Bandit C (feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Bandit A","Bandit B","Bandit C"],"aimButtons":["Bandit A","Bandit B","Bandit C [pressed]"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+
+user20@13 at Adventurers' Guild hall, Alderwatch (encounter false)
+  card Clerk (nicht feindlich): Angreifen… -> {"fightControlDrawn":true,"open":true,"targetsInList":["Clerk"],"aimButtons":["Clerk [pressed]"],"markedIsInList":true,"skillsAfterChoosing":["Basic Attack: draft made","Flame Lance: draft made","Arcane Wave: draft made"]}
+
+user20@53 at Old Crown Catacombs › part 2 of level 1 (encounter false)

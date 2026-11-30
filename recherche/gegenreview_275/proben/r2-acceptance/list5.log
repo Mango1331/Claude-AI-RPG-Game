@@ -1,0 +1,7 @@
+
+## G3 attitude badge in role -> e10 test of 588de253
+   RED  tests=5 pass=4 fail=1
+   red: E10 (F9) secrecy: hidden facts, his attitude, an NPC's values and possessions and anchors change nothing of the cards
+
+## G3 attitude badge in role -> e10 test of 8deac0ba (claimed green before)
+   GREEN (survived)  tests=4 pass=4 fail=0

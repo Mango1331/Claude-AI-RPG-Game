@@ -1,0 +1,5 @@
+place loc.alderwatch.verge => "the Alone Oak by the road" | at loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market | following [ 'npc.ossen standard=true' ]
+option: go:loc.alderwatch.verge: "the Alone Oak by the road" scope action party [ 'Ossen' ]
+#go   : quote="#go loc.alderwatch.verge" go.mode=local go.followers=["npc.ossen"] go.solo=false | after confirmed arrival: at=loc.alderwatch.verge present=["pc","npc.ossen"] ossen.at=loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+typed : quote="I go to the Alone Oak by the road" go.mode=local go.followers=["npc.ossen"] go.solo=true | after confirmed arrival: at=loc.alderwatch.verge present=["pc"] ossen.at=loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+planned: quote="We walk to the Alone Oak by the road" go.mode=local go.followers=["npc.ossen"] go.solo=true | after confirmed arrival: at=loc.alderwatch.verge present=["pc"] ossen.at=loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market

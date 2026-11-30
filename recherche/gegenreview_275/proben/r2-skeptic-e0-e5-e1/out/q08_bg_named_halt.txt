@@ -1,0 +1,5 @@
+#2 at=loc.alderwatch.verge kind=site place="public roadside verge outside Alderwatch" -> avereth_street > avereth_city > avereth_default
+#6 at=loc.alderwatch.guild_hall kind=site place="Adventurers' Guild hall, Alderwatch" -> avereth_guild_hall > avereth_street > avereth_city > avereth_default
+#16 at=loc.roadside_west_of_alderwatch kind=wilderness place="roadside west of Alderwatch" -> avereth_wilderness > avereth_default
+#20 at=loc.old_crown_catacombs kind=site place="Old Crown Catacombs" -> avereth_old_crown_catacombs_gate > avereth_dungeon_gate > avereth_default
+#22 at=loc.wayside_shrine_at_the_stream_crossing kind=site place="wayside shrine at the stream crossing" -> avereth_wilderness > avereth_default

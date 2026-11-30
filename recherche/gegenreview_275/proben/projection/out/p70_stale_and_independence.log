@@ -1,0 +1,53 @@
+== node p70_stale_and_independence.mjs
+{
+ "blindSpot": {
+  "staleHeadReturned": true,
+  "projectedQuests": 5,
+  "projectedHasQuest": true,
+  "trueQuests": 5,
+  "trueHasQuest": false,
+  "revisionStale": true
+ },
+ "verify": {
+  "constructorVerifyRecorded": 0,
+  "foldsSinceTheChange": 1,
+  "explicitVerifySame": false
+ },
+ "selection": {
+  "uiAccepts": true,
+  "truthAccepts": false,
+  "truthReason": "Dieser Vertrag ist hier nicht mehr annehmbar",
+  "composerBindAccepts": false
+ },
+ "turnPathWithStaleStamp": {
+  "action": "not_executed",
+  "notice": "Die Welt hat sich seit der Auswahl geändert",
+  "events": 0,
+  "action_error": "Die Welt hat sich seit der Auswahl geändert",
+  "llmCalls": 0,
+  "questStatusAfter": "(no such quest)"
+ },
+ "turnPathWithTrueStampAndStaleSelection": {
+  "action": "not_executed",
+  "notice": "Dieser Vertrag ist hier nicht mehr annehmbar",
+  "events": 0
+ },
+ "healedByNextMessage": {
+  "sameAsFullFold": false,
+  "revisionRight": true
+ },
+ "independence": {
+  "action": [
+   "context",
+   "context",
+   "context"
+  ],
+  "sameRecordFreshVsNone": true,
+  "sameRecordStaleVsNone": true,
+  "sameStateStaleVsNone": true,
+  "questStatus": "active",
+  "staleProjectionShowed": "loc.alderwatch.verge",
+  "truthIs": "loc.alderwatch.guild_hall"
+ }
+}
+exit 0

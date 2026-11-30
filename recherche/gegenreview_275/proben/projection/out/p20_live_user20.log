@@ -1,0 +1,60 @@
+== node p20_live_user20.mjs
+0 A recorded events
+1 U panels
+2 S (archived panel row; the live one was posted by the step before)
+3 U panels
+4 S (archived panel row; the live one was posted by the step before)
+5 U context
+6 A extraction applied
+7 U context
+8 A extraction applied
+9 U context
+10 A extraction applied
+11 U context
+12 A extraction applied
+13 U context typed:quest.accept
+14 A extraction applied
+15 U context
+16 A extraction applied
+17 U context
+18 A extraction applied
+19 U context typed:phase
+20 A extraction applied
+21 U context typed:attack
+22 A extraction applied
+23 U context typed:attack
+24 A extraction applied
+25 U panels
+26 S (archived panel row; the live one was posted by the step before)
+27 U context
+28 A extraction applied
+29 U context
+30 A extraction applied
+31 U context
+32 A extraction applied
+33 U context typed:attack
+34 A extraction applied
+35 U context typed:attack
+36 A extraction applied
+37 U panels
+38 S (archived panel row; the live one was posted by the step before)
+39 U context
+40 A extraction applied
+41 U context typed:attack
+42 A extraction applied
+43 U context typed:phase
+44 A extraction applied
+45 U panels
+46 S (archived panel row; the live one was posted by the step before)
+47 U context
+48 A extraction applied
+49 U context
+50 A extraction applied
+51 U context
+52 A extraction failed
+notes: none
+live chat 53 messages (archive 53); fold failures 0; place loc.alderwatch.guild_hall; turn 23
+projection reads 194, mismatches 0; model calls 35; audit points 194
+in-place record changes the stamp did not see: 0
+projection stats {"reads":414,"folds":159,"full":2,"resumed":157,"mismatches":[],"invalidations":0,"checkpoints":[51,53],"memo":0}
+exit 0

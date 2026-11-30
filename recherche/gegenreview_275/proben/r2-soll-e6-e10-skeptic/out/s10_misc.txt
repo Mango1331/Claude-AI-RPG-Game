@@ -1,0 +1,9 @@
+(a) inventory U20@25 [{"id":"obj.loot.restless_skeleton.bone.f","name":"F-Rank Restless Skeleton Bone","use":"consumable","useAs":null},{"id":"obj.loot.restless_skeleton.dust.f","name":"F-Rank Restless Skeleton Grave Dust","use":"consumable","useAs":null},{"id":"item.small_pouch","name":"Small Pouch","use":"tool","useAs":"turn"},{"id":"obj.guild_plate","name":"Guild plate","use":"tool","useAs":"turn"},{"id":"obj.slip.clear_old_crown_catacombs_level_1","name":"Guild contract slip: Clear Old Crown Catacombs Level 1","use":"tool","useAs":"turn"}]
+(a) typed use item.small_pouch {"action":"context","calls":[],"booked":["pulse.rolled"],"resolved":["use:resolved"],"action_error":null}
+(a) typed use obj.guild_plate {"action":"context","calls":[],"booked":["pulse.rolled"],"resolved":["use:resolved"],"action_error":null}
+(a) typed use obj.slip.clear_old_crown_catacombs_level_1 {"action":"context","calls":[],"booked":["pulse.rolled"],"resolved":["use:resolved"],"action_error":null}
+(b) class decision dec.class.e ["class.e.arcane","class.e.defense"]
+(b) after Später {"action":"context","calls":[],"booked":["pulse.rolled"],"still_open":true,"same_options":true}
+(b) after a later planned turn {"still_open":true,"same_options":true}
+(c) s09_party@37 {"encounter":false,"pending":0,"foes_at_hand":["npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"]}
+(c) #unequip weapon {"action":"panels","calls":[],"panel":"[SYSTEM // UNEQUIP]\n1. UNEQUIPS — Starter Arcane Staff.","booked":["item.equipped","item.changed"]}

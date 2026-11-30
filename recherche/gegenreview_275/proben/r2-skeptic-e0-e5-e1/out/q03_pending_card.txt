@@ -1,0 +1,5 @@
+arrived journeys: 29; card while the reading runs says "nicht erreicht": 29
+  u20 5->6: pending ["Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht","Weltabgleich läuft"] | applied: at loc.alderwatch.guild_hall
+  u20 15->16: pending ["Reise unterbrochen: Old Crown Catacombs nicht erreicht","Weltabgleich läuft"] | applied: at loc.old_crown_catacombs
+  s01_stadt 5->6: pending ["Reise unterbrochen: Adventurers' Guild hall, Ashbridge nicht erreicht","Weltabgleich läuft"] | applied: at loc.ashbridge.guild_hall
+  s01_stadt 15->16: pending ["Reise unterbrochen: Mossback Warrens nicht erreicht","Weltabgleich läuft"] | applied: at loc.mossback_warrens

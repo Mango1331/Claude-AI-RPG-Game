@@ -1,0 +1,7 @@
+contract piece ["obj.slip.clear_the_old_crown_catacombs_level_1","Guild contract slip: Clear the Old Crown Catacombs, Level 1",["quest.clear_the_old_crown_catacombs_level_1"]]
+system drop events ["turn.begun","cmd.interpreted","object.moved","cmd.resolved","outcome.recorded"]
+equal handler booking system vs planned true
+quests changed by the drop false
+ground offers it back (Aufheben) [[true,null]]
+taken back: holder / quests equal to the start [{"entity":"pc"},true]
+p14_quest_piece exit=0

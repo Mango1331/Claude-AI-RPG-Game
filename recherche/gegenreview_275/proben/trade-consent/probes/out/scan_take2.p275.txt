@@ -1,0 +1,10 @@
+s01_stadt@33 at=l1_s2 ground=["carved wooden token:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false
+s01_stadt@35 at=l1_s2 ground=["carved wooden token:foes"] otherPeopleHere=[] placeKeepers=[] enc=false
+s01_stadt@45 at=l1_s3 ground=["smoked grey meat strips:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false
+s01_stadt@95 at=the_eel_weirs_on_the_duskreach_reed_flats ground=["intact weir basket:foes"] otherPeopleHere=["npc.npcweirworker"] placeKeepers=[] enc=false
+s01_stadt@99 at=the_eel_weirs_on_the_duskreach_reed_flats ground=["intact weir basket:TAKE"] otherPeopleHere=["npc.npcweirworker"] placeKeepers=[] enc=false
+s07_kampf@43 at=deylmeres_readings_requisites ground=["E-rank Frost Ward skill stone, grey with a pale blue thread:trader"] otherPeopleHere=["npc.deylmere","npc.mistress_corr"] placeKeepers=[] enc=false
+s07_kampf@61 at=l1_s3 ground=["warden's ledger:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false
+user20@25 at=l1_s1 ground=["rusted old sword:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false
+user20@31 at=l1_s2 ground=["dead lantern:TAKE","rotted leather satchel:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false
+user20@49 at=l1_s4 ground=["bronze lettered strip:TAKE"] otherPeopleHere=[] placeKeepers=[] enc=false

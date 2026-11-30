@@ -1,0 +1,10 @@
+distinct chat files 602 | extractor reports with raw deltas 4662
+reports with an arrive and a travel/untagged time delta: 356
+  every such time delta stands before the last arrive: 326
+  at least one stands after the last arrive: 30 (only after: 23 )
+    ('openrouter-20261127-birch-247/chat-0.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])
+    ('openrouter-20261127-birch-247/chat.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])
+    ('openrouter-20261127-elm-250/chat-0.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])
+    ('openrouter-20261127-elm-250/chat.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])
+    ('openrouter-20261127-hearth-243/chat.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])
+    ('openrouter-20261127-heron-250/chat-0.jsonl.gz', [('arrive', None, None), ('time', 10, 'travel')])

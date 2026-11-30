@@ -1,0 +1,18 @@
+honest ration ×1: context | coin 30->28 | events transaction.completed {"offer":"offer.t22.3","lines":["l1"],"cp":2,"seller":"npc.npcstallholder"} | coin.changed {"id":"pc","value":28,"delta":-2,"why":"trail ration"} | object.created {"object":{"id":"obj.t23.trail_ration","name":"trail ration","kind":"item","stack":fa
+units 2 (lot is 1): not_executed / Die ausgewählte Ware ist in dieser Menge nicht verfügbar. | coin 30->30 | events (none)
+units 2 with terms and total rewritten to match: not_executed / Die ausgewählte Ware ist in dieser Menge nicht verfügbar. | coin 30->30 | events (none)
+units 1.5: not_executed / Ungültige Position oder Menge. | coin 30->30 | events (none)
+units -1: not_executed / Ungültige Position oder Menge. | coin 30->30 | events (none)
+units "1" (string): not_executed / Ungültige Position oder Menge. | coin 30->30 | events (none)
+total lowered to 1 cp: not_executed / Position, Preis oder Ort hat sich geändert. | coin 30->30 | events (none)
+total 0 and term price 0: not_executed / Position, Preis oder Ort hat sich geändert. | coin 30->30 | events (none)
+party swapped to the companion: not_executed / Dieses Angebot ist hier nicht mehr offen. | coin 30->30 | events (none)
+direction turned to sell: not_executed / Position, Preis oder Ort hat sich geändert. | coin 30->30 | events (none)
+the same row twice: not_executed / Ungültige Position oder Menge. | coin 30->30 | events (none)
+an extra field (max_cp) in the selection: not_executed / Position, Preis oder Ort hat sich geändert. | coin 30->30 | events (none)
+mode hud_free: not_executed / Preis und Menge ausdrücklich bestätigen oder den freien Handelsentwurf verwenden. | coin 30->30 | events (none)
+another place in "at": not_executed / Position, Preis oder Ort hat sich geändert. | coin 30->30 | events (none)
+15 primers honestly (1200 cp of 1228): context | coin 1228->28 | events transaction.completed {"offer":"offer.manuals.localderwatchguild_hall","lines":["strike"],"units":[1 | coin.changed {"id":"pc","value":28,"delta":-1200,"why":"15 Primer of Strike"} | object.created {"object":{"id":"obj.t31.primer_of_strike","name":"Primer of Strike","kind":"item","s
+16 primers (1280 cp of 1228): (the honest draft is refused: Gesamtpreis 1280 cp übersteigt dein Guthaben.)
+15 primers, total rewritten to 80: not_executed / Position, Preis oder Ort hat sich geändert. | coin 1228->1228 | events (none)
+the outfitter's staff, offer id swapped to the manuals: not_executed / Dieses Angebot ist hier nicht mehr offen. | coin 1228->1228 | events (none)

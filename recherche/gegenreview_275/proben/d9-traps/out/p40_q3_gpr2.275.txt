@@ -1,0 +1,40 @@
+quest.turn_in      FAIL: quest.turn_in:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: quest.turn_in:conditional[arrive_guild_hall] conds=["turn_in"] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+go verge           FAIL: go:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: go:authorized conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)","intent.set(reach Adventurers' Guild hall, Alderwatch)","intent.set(reach public roadside verge outside Alderwatch)"] gos=2
+buy max_cp         FAIL: buy:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: buy:conditional[arrive_and_price] conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)","decision.opened(purchase)"] gos=1
+give               FAIL: give:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: give:conditional[hand_over] conds=["give"] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+pay                FAIL: pay:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: pay:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+sell               FAIL: sell:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: sell:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+drop               FAIL: drop:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: drop:resolved conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)","object.moved"] gos=1
+use                FAIL: use:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: use:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+equip              FAIL: equip:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: equip:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+activity rest      FAIL: activity:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: activity:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+activity search    FAIL: activity:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: activity:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+board.read         FAIL: board.read:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: board.read:conditional[arrive_guild_hall] conds=["board"] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+quest.accept       FAIL: quest.accept:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: quest.accept:conditional[arrive_guild_hall] conds=["accept"] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+quest.abandon      FAIL: quest.abandon:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: quest.abandon:conditional[arrive_guild_hall] conds=["abandon"] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+intent.set         FAIL: intent.set:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: intent.set:resolved conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)","intent.set(find a smith)"] gos=1
+party invite       FAIL: party:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: party:refused(arrival pending) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+journey.continue   FAIL: journey.continue:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: journey.continue:authorized conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=2
+guild.promote      FAIL: guild.promote:refused(walk stopped) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+                   PASS: guild.promote:refused(not at a Guild hall) conds=[] booked=["intent.set(reach Adventurers' Guild hall, Alderwatch)"] gos=1
+
+# steps before the GO
+FAIL 1.drop:resolved 2.go:authorized 3.quest.turn_in:refused(walk stopped) booked object.moved,intent.set
+PASS 1.drop:resolved 2.go:authorized 3.quest.turn_in:conditional booked object.moved,intent.set

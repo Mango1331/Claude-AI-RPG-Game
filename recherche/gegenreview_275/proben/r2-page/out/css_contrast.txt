@@ -1,0 +1,223 @@
+pair                                                                                         backdrop ratio need
+ink text on composer top                                                                     black    13.64 4.5 
+ink text on composer top                                                                     stDark   13.51 4.5 
+ink text on composer top                                                                     white    12.12 4.5 
+dim text on composer top                                                                     black     7.79 4.5 
+dim text on composer top                                                                     stDark    7.71 4.5 
+dim text on composer top                                                                     white     6.92 4.5 
+faint text on composer top                                                                   black     4.38 4.5   BELOW
+faint text on composer top                                                                   stDark    4.33 4.5   BELOW
+faint text on composer top                                                                   white     3.89 4.5   BELOW
+gold text on composer top                                                                    black     8.26 4.5 
+gold text on composer top                                                                    stDark    8.18 4.5 
+gold text on composer top                                                                    white     7.33 4.5 
+goldHi text on composer top                                                                  black    12.25 4.5 
+goldHi text on composer top                                                                  stDark   12.13 4.5 
+goldHi text on composer top                                                                  white    10.88 4.5 
+warn text on composer top                                                                    black     8.44 4.5 
+warn text on composer top                                                                    stDark    8.36 4.5 
+warn text on composer top                                                                    white     7.50 4.5 
+bad text on composer top                                                                     black     5.88 4.5 
+bad text on composer top                                                                     stDark    5.82 4.5 
+bad text on composer top                                                                     white     5.22 4.5 
+good text on composer top                                                                    black     7.78 4.5 
+good text on composer top                                                                    stDark    7.70 4.5 
+good text on composer top                                                                    white     6.91 4.5 
+ink text on composer bottom                                                                  black    14.88 4.5 
+ink text on composer bottom                                                                  stDark   14.74 4.5 
+ink text on composer bottom                                                                  white    13.16 4.5 
+dim text on composer bottom                                                                  black     8.49 4.5 
+dim text on composer bottom                                                                  stDark    8.41 4.5 
+dim text on composer bottom                                                                  white     7.51 4.5 
+faint text on composer bottom                                                                black     4.77 4.5 
+faint text on composer bottom                                                                stDark    4.73 4.5 
+faint text on composer bottom                                                                white     4.22 4.5   BELOW
+gold text on composer bottom                                                                 black     9.01 4.5 
+gold text on composer bottom                                                                 stDark    8.92 4.5 
+gold text on composer bottom                                                                 white     7.96 4.5 
+goldHi text on composer bottom                                                               black    13.36 4.5 
+goldHi text on composer bottom                                                               stDark   13.24 4.5 
+goldHi text on composer bottom                                                               white    11.81 4.5 
+warn text on composer bottom                                                                 black     9.21 4.5 
+warn text on composer bottom                                                                 stDark    9.12 4.5 
+warn text on composer bottom                                                                 white     8.14 4.5 
+bad text on composer bottom                                                                  black     6.41 4.5 
+bad text on composer bottom                                                                  stDark    6.36 4.5 
+bad text on composer bottom                                                                  white     5.67 4.5 
+good text on composer bottom                                                                 black     8.48 4.5 
+good text on composer bottom                                                                 stDark    8.40 4.5 
+good text on composer bottom                                                                 white     7.50 4.5 
+ink text on pane top                                                                         black    13.49 4.5 
+ink text on pane top                                                                         stDark   13.48 4.5 
+ink text on pane top                                                                         white    13.43 4.5 
+dim text on pane top                                                                         black     7.70 4.5 
+dim text on pane top                                                                         stDark    7.69 4.5 
+dim text on pane top                                                                         white     7.66 4.5 
+faint text on pane top                                                                       black     4.33 4.5   BELOW
+faint text on pane top                                                                       stDark    4.32 4.5   BELOW
+faint text on pane top                                                                       white     4.31 4.5   BELOW
+gold text on pane top                                                                        black     8.16 4.5 
+gold text on pane top                                                                        stDark    8.16 4.5 
+gold text on pane top                                                                        white     8.13 4.5 
+goldHi text on pane top                                                                      black    12.11 4.5 
+goldHi text on pane top                                                                      stDark   12.11 4.5 
+goldHi text on pane top                                                                      white    12.06 4.5 
+warn text on pane top                                                                        black     8.35 4.5 
+warn text on pane top                                                                        stDark    8.34 4.5 
+warn text on pane top                                                                        white     8.31 4.5 
+bad text on pane top                                                                         black     5.81 4.5 
+bad text on pane top                                                                         stDark    5.81 4.5 
+bad text on pane top                                                                         white     5.79 4.5 
+good text on pane top                                                                        black     7.69 4.5 
+good text on pane top                                                                        stDark    7.69 4.5 
+good text on pane top                                                                        white     7.66 4.5 
+ink text on pane bottom                                                                      black    14.78 4.5 
+ink text on pane bottom                                                                      stDark   14.77 4.5 
+ink text on pane bottom                                                                      white    14.70 4.5 
+dim text on pane bottom                                                                      black     8.43 4.5 
+dim text on pane bottom                                                                      stDark    8.43 4.5 
+dim text on pane bottom                                                                      white     8.39 4.5 
+faint text on pane bottom                                                                    black     4.74 4.5 
+faint text on pane bottom                                                                    stDark    4.74 4.5 
+faint text on pane bottom                                                                    white     4.71 4.5 
+gold text on pane bottom                                                                     black     8.94 4.5 
+gold text on pane bottom                                                                     stDark    8.94 4.5 
+gold text on pane bottom                                                                     white     8.90 4.5 
+goldHi text on pane bottom                                                                   black    13.27 4.5 
+goldHi text on pane bottom                                                                   stDark   13.26 4.5 
+goldHi text on pane bottom                                                                   white    13.20 4.5 
+warn text on pane bottom                                                                     black     9.14 4.5 
+warn text on pane bottom                                                                     stDark    9.14 4.5 
+warn text on pane bottom                                                                     white     9.10 4.5 
+bad text on pane bottom                                                                      black     6.37 4.5 
+bad text on pane bottom                                                                      stDark    6.37 4.5 
+bad text on pane bottom                                                                      white     6.34 4.5 
+good text on pane bottom                                                                     black     8.42 4.5 
+good text on pane bottom                                                                     stDark    8.42 4.5 
+good text on pane bottom                                                                     white     8.38 4.5 
+ink on card top (pane)                                                                       black    12.30 4.5 
+ink on card top (pane)                                                                       stDark   12.30 4.5 
+ink on card top (pane)                                                                       white    12.24 4.5 
+gold card-meta on card top (pane)                                                            black     7.44 4.5 
+gold card-meta on card top (pane)                                                            stDark    7.44 4.5 
+gold card-meta on card top (pane)                                                            white     7.41 4.5 
+dim on card bottom (pane)                                                                    black     8.62 4.5 
+dim on card bottom (pane)                                                                    stDark    8.61 4.5 
+dim on card bottom (pane)                                                                    white     8.58 4.5 
+ink on button top                                                                            black     9.07 4.5 
+ink on button top                                                                            stDark    9.07 4.5 
+ink on button top                                                                            white     9.07 4.5 
+ink on button bottom                                                                         black    12.75 4.5 
+ink on button bottom                                                                         stDark   12.75 4.5 
+ink on button bottom                                                                         white    12.75 4.5 
+ink on button hover top                                                                      black     6.61 4.5 
+ink on button hover top                                                                      stDark    6.61 4.5 
+ink on button hover top                                                                      white     6.60 4.5 
+ink on button hover bottom                                                                   black    11.33 4.5 
+ink on button hover bottom                                                                   stDark   11.33 4.5 
+ink on button hover bottom                                                                   white    11.33 4.5 
+ink on button pressed top                                                                    black     5.08 4.5 
+ink on button pressed top                                                                    stDark    5.07 4.5 
+ink on button pressed top                                                                    white     5.07 4.5 
+ink on button pressed bottom                                                                 black     9.34 4.5 
+ink on button pressed bottom                                                                 stDark    9.33 4.5 
+ink on button pressed bottom                                                                 white     9.33 4.5 
+ink on send/primary top                                                                      black     3.97 4.5   BELOW
+ink on send/primary top                                                                      stDark    3.97 4.5   BELOW
+ink on send/primary top                                                                      white     3.97 4.5   BELOW
+ink on send/primary bottom                                                                   black     7.10 4.5 
+ink on send/primary bottom                                                                   stDark    7.10 4.5 
+ink on send/primary bottom                                                                   white     7.10 4.5 
+ink on danger top                                                                            black     8.65 4.5 
+ink on danger top                                                                            stDark    8.65 4.5 
+ink on danger top                                                                            white     8.64 4.5 
+ink on danger bottom                                                                         black    12.21 4.5 
+ink on danger bottom                                                                         stDark   12.21 4.5 
+ink on danger bottom                                                                         white    12.20 4.5 
+DISABLED ink on button top (opacity .45)                                                     black     3.20 4.5   BELOW
+DISABLED ink on button top (opacity .45)                                                     stDark    3.20 4.5   BELOW
+DISABLED ink on button top (opacity .45)                                                     white     3.20 4.5   BELOW
+DISABLED reason "Gesperrt: …" (warn) inside a disabled option card (opacity .45)             black     2.34 4.5   BELOW
+DISABLED reason "Gesperrt: …" (warn) inside a disabled option card (opacity .45)             stDark    2.34 4.5   BELOW
+DISABLED reason "Gesperrt: …" (warn) inside a disabled option card (opacity .45)             white     2.34 4.5   BELOW
+DISABLED option-sub (dim) inside a disabled option card (opacity .45)                        black     2.23 4.5   BELOW
+DISABLED option-sub (dim) inside a disabled option card (opacity .45)                        stDark    2.23 4.5   BELOW
+DISABLED option-sub (dim) inside a disabled option card (opacity .45)                        white     2.23 4.5   BELOW
+tab (dim) on composer                                                                        black     7.79 4.5 
+tab (dim) on composer                                                                        stDark    7.71 4.5 
+tab (dim) on composer                                                                        white     6.92 4.5 
+active tab (gold-hi) on its tint                                                             black     9.77 4.5 
+active tab (gold-hi) on its tint                                                             stDark    9.66 4.5 
+active tab (gold-hi) on its tint                                                             white     8.58 4.5 
+tab count (faint, .78em) on composer                                                         black     4.38 4.5   BELOW
+tab count (faint, .78em) on composer                                                         stDark    4.33 4.5   BELOW
+tab count (faint, .78em) on composer                                                         white     3.89 4.5   BELOW
+DISABLED tab (dim at .45) on composer                                                        black     2.62 4.5   BELOW
+DISABLED tab (dim at .45) on composer                                                        stDark    2.62 4.5   BELOW
+DISABLED tab (dim at .45) on composer                                                        white     2.54 4.5   BELOW
+draft chip (gold-hi) on its tint                                                             black    10.91 4.5 
+draft chip (gold-hi) on its tint                                                             stDark   10.77 4.5 
+draft chip (gold-hi) on its tint                                                             white     9.37 4.5 
+badge "bereit"/"Angebot": #1a140c on gold                                                    -         8.75 4.5 
+turn card chip good                                                                          black     8.18 4.5 
+turn card chip good                                                                          stDark    8.10 4.5 
+turn card chip good                                                                          white     7.33 4.5 
+turn card chip bad                                                                           black     6.18 4.5 
+turn card chip bad                                                                           stDark    6.13 4.5 
+turn card chip bad                                                                           white     5.54 4.5 
+turn card chip goldHi                                                                        black    12.88 4.5 
+turn card chip goldHi                                                                        stDark   12.77 4.5 
+turn card chip goldHi                                                                        white    11.54 4.5 
+turn card chip warn                                                                          black     8.87 4.5 
+turn card chip warn                                                                          stDark    8.80 4.5 
+turn card chip warn                                                                          white     7.95 4.5 
+turn card chip dim                                                                           black     8.18 4.5 
+turn card chip dim                                                                           stDark    8.11 4.5 
+turn card chip dim                                                                           white     7.34 4.5 
+turn card chip ink                                                                           black    14.34 4.5 
+turn card chip ink                                                                           stDark   14.22 4.5 
+turn card chip ink                                                                           white    12.86 4.5 
+turn card head (gold) on card                                                                black     8.28 4.5 
+turn card head (gold) on card                                                                stDark    8.18 4.5 
+turn card head (gold) on card                                                                white     7.12 4.5 
+OLDER turn card (opacity .8) chip dim                                                        black     5.78 4.5 
+OLDER turn card (opacity .8) chip dim                                                        stDark    5.61 4.5 
+OLDER turn card (opacity .8) chip dim                                                        white     3.30 4.5   BELOW
+OLDER turn card (opacity .8) chip bad                                                        black     4.48 4.5   BELOW
+OLDER turn card (opacity .8) chip bad                                                        stDark    4.35 4.5   BELOW
+OLDER turn card (opacity .8) chip bad                                                        white     2.57 4.5   BELOW
+map node text (ink) on node                                                                  black    12.77 4.5 
+map node text (ink) on node                                                                  stDark   12.76 4.5 
+map node text (ink) on node                                                                  white    12.76 4.5 
+map node text (ink) on "here" node                                                           black     7.98 4.5 
+map node text (ink) on "here" node                                                           stDark    7.98 4.5 
+map node text (ink) on "here" node                                                           white     7.96 4.5 
+map level label (faint, 10px) on pane                                                        black     4.33 4.5   BELOW
+map level label (faint, 10px) on pane                                                        stDark    4.32 4.5   BELOW
+map level label (faint, 10px) on pane                                                        white     4.31 4.5   BELOW
+map stub text (dim) on pane                                                                  black     7.70 4.5 
+map stub text (dim) on pane                                                                  stDark    7.69 4.5 
+map stub text (dim) on pane                                                                  white     7.66 4.5 
+OLDER HUD body (ink at .7)                                                                   black     7.62 4.5 
+OLDER HUD body (ink at .7)                                                                   stDark    7.29 4.5 
+OLDER HUD body (ink at .7)                                                                   white     3.04 4.5   BELOW
+OLDER HUD "Stand · " (faint at .7)                                                           black     2.93 4.5   BELOW
+OLDER HUD "Stand · " (faint at .7)                                                           stDark    2.83 4.5   BELOW
+OLDER HUD "Stand · " (faint at .7)                                                           white     1.28 4.5   BELOW
+FOCUS outer ring gold-hi vs pane                                                             black    12.11 3 
+FOCUS outer ring gold-hi vs pane                                                             stDark   12.11 3 
+FOCUS outer ring gold-hi vs pane                                                             white    12.06 3 
+FOCUS inner ring #14110e vs button top                                                       black     1.64 3   BELOW
+FOCUS inner ring #14110e vs button top                                                       stDark    1.64 3   BELOW
+FOCUS inner ring #14110e vs button top                                                       white     1.64 3   BELOW
+FOCUS outer ring gold-hi vs inner ring                                                       black    13.37 3 
+FOCUS outer ring gold-hi vs inner ring                                                       stDark   13.37 3 
+FOCUS outer ring gold-hi vs inner ring                                                       white    13.37 3 
+.161 FOCUS in messages: white ring vs dark HUD                                               black    17.30 3 
+.161 FOCUS in messages: white ring vs dark HUD                                               stDark   17.09 3 
+.161 FOCUS in messages: white ring vs dark HUD                                               white    14.88 3 
+.161 HOVER in messages: white text on black                                                  black    21.00 4.5 
+.161 HOVER in messages: white text on black                                                  stDark   21.00 4.5 
+.161 HOVER in messages: white text on black                                                  white    21.00 4.5 
+
+39 of 220 pair/backdrop combinations below their threshold

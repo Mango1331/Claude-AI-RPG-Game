@@ -1,0 +1,1107 @@
+ENGINE /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine
+
+== T1 plan2 pass, arrives HALL
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  150
+ ],
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "completed",
+ "slip": {
+  "consumed": "guild"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 60,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: Adventurers' Guild hall, Alderwatch",
+   "+1 h · Day 1, 14:40",
+   "MP +8 (67/164)",
+   "XP +450",
+   "Stufe 6 erreicht · 5 freie Attributpunkte",
+   "Münzen +9 Silver",
+   "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+   "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1",
+   "Falle ausgewichen: swept ring with chipped stone bowl"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T2 plan2 pass, stops at the gate CATA (arrived:false + arrive CATA)
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs\",\"reset_present\":true,\"tr",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 19h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "card": {
+  "items": [
+   "Ort: Old Crown Catacombs",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Old Crown Catacombs)",
+   "+15 min · Day 1, 13:55",
+   "MP +2 (61/164)",
+   "Falle ausgewichen: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T3 plan2 pass, no arrival
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s4",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 0,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": {
+  "items": [
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T4 plan2 pass, stops in the town, not the hall
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.alderwatch",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 60,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: Alderwatch",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Alderwatch)",
+   "+1 h · Day 1, 14:40",
+   "MP +8 (67/164)",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T4b plan2 pass, reply claims another hall (Crownheart)
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s4",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 0,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [
+   "arrive:passage"
+  ],
+  "system": []
+ },
+ "panel": [
+  "NOT ARRIVED — Alaric remains at part 4 of level 1; Adventurers' Guild hall, Crownheart was not reached."
+ ],
+ "card": {
+  "items": [
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [
+   "arrive abgelehnt (passage)"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T4c plan2 pass, stops at part 3 (before the trap room)
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 15,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s3\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 3 of level 1",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 3 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "MP +2 (61/164)",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T4d plan2 pass, stops at part 1 (beyond the trap room)
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s1",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s1\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 1 of level 1",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 1 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 1 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "MP +2 (61/164)",
+   "Falle ausgewichen: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T5 plan2 FAIL, reply tells arrival at HALL
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s2 hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s2",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  44
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s2\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 2 of level 1",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":1000000000,\"chance\":0,\"roll\":10,",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":44,\"why\":\"swept ring with chipped stone bowl (feat.1)\"}",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}"
+  ],
+  "rejected": [
+   "expected:arrival_evidence"
+  ],
+  "system": []
+ },
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 2 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "HP −8 (44/100)",
+   "MP +2 (61/164)",
+   "Falle ausgelöst: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 1000000000 · 0 % · d100 10",
+   "expected abgelehnt (arrival_evidence)"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T6 plan2 FAIL, reply reaches S3 only
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s2 hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 15,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s3\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 3 of level 1",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 3 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "MP +2 (61/164)",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T7 plan2 FAIL, reply reaches S2
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s2 hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s2",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  44
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s2\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 2 of level 1",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":1000000000,\"chance\":0,\"roll\":10,",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":44,\"why\":\"swept ring with chipped stone bowl (feat.1)\"}",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 2 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "HP −8 (44/100)",
+   "MP +2 (61/164)",
+   "Falle ausgelöst: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 1000000000 · 0 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T7b plan2 FAIL, no arrival
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s2 hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s4",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 0,
+ "trap": [
+  true,
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": {
+  "items": [
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T8 plan3 pass, arrives CATA then HALL
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs",
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  150
+ ],
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "completed",
+ "slip": {
+  "consumed": "guild"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 60,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs\",\"reset_present\":true,\"tr",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":3,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: Adventurers' Guild hall, Alderwatch",
+   "+1 h · Day 1, 14:40",
+   "MP +8 (67/164)",
+   "XP +450",
+   "Stufe 6 erreicht · 5 freie Attributpunkte",
+   "Münzen +9 Silver",
+   "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+   "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1",
+   "Falle ausgewichen: swept ring with chipped stone bowl"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T9 plan3 pass, arrives CATA only
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs",
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]",
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  52
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs\",\"reset_present\":true,\"tr",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}",
+   "cmd.expired:{\"seq\":3,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel",
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 19h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none",
+  "ENTER DUNGEON? — he goes in when he says so (this card books nothing)"
+ ],
+ "card": {
+  "items": [
+   "Ort: Old Crown Catacombs",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Old Crown Catacombs)",
+   "+15 min · Day 1, 13:55",
+   "MP +2 (61/164)",
+   "Falle ausgewichen: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T10 plan3 FAIL, reply tells CATA and HALL
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:refused(walk stopped)",
+   "3:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs stop=loc.old_crown_catacombs.l1_s2"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "rolled open=true kind=strange exp=scene",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s2",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  44
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s2\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 2 of level 1",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":1000000000,\"chance\":0,\"roll\":10,",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":44,\"why\":\"swept ring with chipped stone bowl (feat.1)\"}",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}"
+  ],
+  "rejected": [
+   "arrive:passage",
+   "expected:arrival_evidence"
+  ],
+  "system": []
+ },
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 59 + 2 = 61/164 · travel",
+  "NOT ARRIVED — Alaric remains at part 2 of level 1; Adventurers' Guild hall, Alderwatch was not reached."
+ ],
+ "card": {
+  "items": [
+   "Ort: part 2 of level 1",
+   "Reise unterbrochen: Old Crown Catacombs nicht erreicht (Halt in part 2 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "HP −8 (44/100)",
+   "MP +2 (61/164)",
+   "Falle ausgelöst: swept ring with chipped stone bowl",
+   "Weiterreise nicht ausgeführt: „go to the guild hall“ – der Weg endete vorzeitig",
+   "Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 1000000000 · 0 % · d100 10",
+   "arrive abgelehnt (passage)",
+   "expected abgelehnt (arrival_evidence)"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== T11 plan3 FAIL, reply reaches S2 only
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:refused(walk stopped)",
+   "3:quest.turn_in:refused(walk stopped)"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs stop=loc.old_crown_catacombs.l1_s2"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:FAIL[arrive]"
+  ],
+  "pulse": "rolled open=true kind=strange exp=scene",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60,
+  60
+ ],
+ "at": "loc.old_crown_catacombs.l1_s2",
+ "quest": "active",
+ "slip": {
+  "entity": "pc"
+ },
+ "hp": [
+  52,
+  44
+ ],
+ "minutes": 15,
+ "trap": [
+  false,
+  "disabled"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s2\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 2 of level 1",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":1000000000,\"chance\":0,\"roll\":10,",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":44,\"why\":\"swept ring with chipped stone bowl (feat.1)\"}",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 59 + 2 = 61/164 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: part 2 of level 1",
+   "Reise unterbrochen: Old Crown Catacombs nicht erreicht (Halt in part 2 of level 1)",
+   "+15 min · Day 1, 13:55",
+   "HP −8 (44/100)",
+   "MP +2 (61/164)",
+   "Falle ausgelöst: swept ring with chipped stone bowl",
+   "Weiterreise nicht ausgeführt: „go to the guild hall“ – der Weg endete vorzeitig",
+   "Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig"
+  ],
+  "details": [
+   "swept ring with chipped stone bowl: AGI 9 gegen 1000000000 · 0 % · d100 10"
+  ],
+  "world": null
+ },
+ "failures": 0,
+ "extractionResult": {
+  "changed": true,
+  "applied": true
+ }
+}

@@ -1,0 +1,7 @@
+U20 after message 24: turn 12; dead here 3
+0 system action(s) first -> narrated turn 13: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_c
+1 system action(s) first -> narrated turn 14: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_c
+2 system action(s) first -> narrated turn 15: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_c
+3 system action(s) first -> narrated turn 16: (no RECENT DEAD line)
+4 system action(s) first -> narrated turn 17: (no RECENT DEAD line)
+the same four steps as ONE free-text message, then the narrated turn 14: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_c

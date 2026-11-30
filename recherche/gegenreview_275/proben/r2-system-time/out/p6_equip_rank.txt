@@ -1,0 +1,4 @@
+PC level 3; object profile {"kind":"gear","base":"martial_weapon","title":null,"rank":"D","quality":"common","slot":"weapon","family":"melee","atk":15,"matk":0,"def":0,"mdef":0,"value_cp":300}
+pane: equippable true; compare "D · common · ATK equipped 0, +15 → 15 · MATK equipped 10, -10 → 0 · it is a D-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not wear or wield it"
+systemPreview (not used by the equip button): {"ok":false,"reason":"Sein Rang reicht dafür nicht."}
+#equip -> panels | turn 12 -> 13 | events turn.begun,cmd.interpreted,cmd.resolved,outcome.recorded | [SYSTEM // EQUIP] ⏎ 1. CANNOT EQUIP — D-Rank steel longsword is a D-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not wear or wield it. It stays in his pack.

@@ -1,0 +1,8 @@
+at realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats
+situation: out => gate
+first card: "the stake-house" => "Eintreten: the eel-weirs on the Duskreach reed flats" | sub "Zugang prüft die Engine" | tags ["Dungeon"]
+note under the pane (gate): false => true
+tab "Karte" shown: false => true | map model: none => nodes the eel-weirs on the Duskreach reed flats, the stake-house
+background: avereth_wilderness > avereth_default => avereth_realm_duskreach_the_eel_weirs_on_the_duskreach_reed_flats_gate > avereth_dungeon_gate > avereth_default
+status place: the eel-weirs on the Duskreach reed flats => the eel-weirs on the Duskreach reed flats | rest line: Unter freiem Himmel: Eine Rast kann gestört werden. => Unter freiem Himmel: Eine Rast kann gestört werden.
+all differing keys: travel, travelPane, stealth, go, map, mapHtml, mapLines, background, questsHtml, tabs

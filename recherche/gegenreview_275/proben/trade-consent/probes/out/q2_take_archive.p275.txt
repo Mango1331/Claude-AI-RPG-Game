@@ -1,0 +1,17 @@
+
+=== openrouter-20261127-al-235/chat.jsonl.gz@9: at "Adventurers' Guild hall" present=["Clerk"]
+   last reply: The hall smelled of tallow, old paper and oiled leather. A woman behind the counter — thick-armed, gray streaking her braid, a quill tucked behind one ear — looked up from a ledger and took his hand in a grip that had shaken a hundred like it. "Alaric Red. Fresh face, that's plain enough." She let go and set the ledger aside. "Registration, then. Two silver, one-time, and it puts you on the rolls at Novice rank. That
+   "measuring stone" (source "story", laid_by_pc=false, for_quests=[]) -> #take: panels | [SYSTEM // TAKE] ⏎ 1. TAKES — measuring stone along. | holder now {"entity":"pc"}
+
+=== openrouter-20261124-kontinuitaet-pilot-210/original-chat.jsonl.gz@27: at "Far bank of the mill causeway" present=["Villager C"]
+   last reply: He waved; the woman raised a hand back, then said something to the old man again, and both of them stayed in the doorway watching him cross. The stones took him slow and dry enough. He went crown to crown, staff in the left hand, well clear of the soft post, and only the two lowest stones let water slop over his boot soles. The current pulled at his hem where it came through, nothing worse. On the far side he stood a
+   "washed-down oak spar" (source "story", laid_by_pc=false, for_quests=[]) -> #take: panels | [SYSTEM // TAKE] ⏎ 1. TAKES — washed-down oak spar along. | holder now {"entity":"pc"}
+
+=== openrouter-20261127-rook-250/chat.jsonl.gz@15: at "old bridge" present=["Fisherman"]
+   last reply: The track past the hawthorn holds its mud well enough. Keeping low along the thorn side, boots on the grass fringe rather than the churned middle, Alaric works his way down the slope to where the bank flattens against the water. The prints answer him plainly. There's been traffic here within the day — the edges of the impressions still sharp, rain since dawn having done nothing to blur the fresher ones. At least thre
+   "punched leather strap piece" (source "story", laid_by_pc=false, for_quests=[]) -> #take: panels | [SYSTEM // TAKE] ⏎ 1. TAKES — punched leather strap piece along. | holder now {"entity":"pc"}
+
+=== openrouter-20261124-kontinuitaet-b-210/original-chat.jsonl.gz@23: at "Halloran kitchen" present=["Dann","Lia Halloran"]
+   last reply: "Alaric." She said the name as if weighing it, then shook her head slowly. "A gift, he says. In this season." She turned back to the broth, and her shoulders were less square than they had been. "Then I'll owe you a gift in return, and I don't forget debts. Sit down before you drip through the floor." Dann dragged a stool over with his foot. "The ford's out, that's certain," he said. "Creek's up past its stones by no
+   "bowl of broth" (source "story", laid_by_pc=false, for_quests=[]) -> #take: panels | [SYSTEM // TAKE] ⏎ 1. TAKES — bowl of broth (1 bowl) along. | holder now {"entity":"pc"}
+   "half a dark loaf" (source "story", laid_by_pc=false, for_quests=[]) -> #take: panels | [SYSTEM // TAKE] ⏎ 1. TAKES — half a dark loaf (1 loaf) along. | holder now {"entity":"pc"}

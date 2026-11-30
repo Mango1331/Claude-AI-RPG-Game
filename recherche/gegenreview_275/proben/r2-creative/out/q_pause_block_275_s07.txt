@@ -1,0 +1,4 @@
+(nothing) between two rests: first rest ["pulse.rolled(p 6, roll 2.62, open true)"] | second rest [] | pulse state {"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","turn":12}
+#use obj.t23.trail_ration between two rests: first rest ["pulse.rolled(p 6, roll 2.62, open true)"] | second rest ["pulse.rolled(p 3, roll 95.08, open false)"] | pulse state {"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","turn":14}
+#unequip weapon between two rests: first rest ["pulse.rolled(p 6, roll 2.62, open true)"] | second rest ["pulse.rolled(p 3, roll 95.08, open false)"] | pulse state {"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","turn":14}
+#status between two rests: first rest ["pulse.rolled(p 6, roll 2.62, open true)"] | second rest [] | pulse state {"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","turn":12}

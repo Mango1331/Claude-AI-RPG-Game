@@ -1,0 +1,15 @@
+state user20#4 at loc.alderwatch.verge; option "Zum Tor: Old Crown Catacombs" gate=true
+1 planner words the bound step as entering ("I enter ...")
+   gos=[{"to":"loc.old_crown_catacombs","gate":true,"way_in":true,"manner":null,"section":false}] resolutions=[[1,"go","authorized",""]]
+2 planner adds its own manner (stealth) and within to the bound step
+   gos=[{"to":"loc.old_crown_catacombs","gate":true,"way_in":true,"manner":null,"section":false}] resolutions=[[1,"go","authorized",""]]
+3 planner binds another destination
+   REFUSED: "Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert" events=0
+4 planner binds the same place by words ({new})
+   REFUSED: "Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert" events=0
+5 planner drops the travel, keeps another act
+   REFUSED: "Auswahlbindung fehlt oder ist doppelt" events=0
+6 player chose stealth; planner binds without it
+   gos=[{"to":"loc.old_crown_catacombs","gate":true,"way_in":true,"manner":{"kind":"stealth","scope":"destination"},"section":false}] resolutions=[[1,"go","authorized",""]]
+7 planner adds a second leg INTO the Dungeon after the bound gate step
+   REFUSED: "NOT EXECUTED — planner failed (the action could not be matched to the exact words): the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input." events=0

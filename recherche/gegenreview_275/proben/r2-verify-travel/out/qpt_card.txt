@@ -1,0 +1,8 @@
+A free text "I enter the Old Crown Catacombs" from the hall: go.to=loc.old_crown_catacombs section=loc.old_crown_catacombs.l1_s1 -> at=loc.old_crown_catacombs.l1_s1 (first burial gallery)
+   card: ["Ort: first burial gallery","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in first burial gallery)","+1 h · Day 1, 10:50"]
+   reply events: ["scene.moved:loc.old_crown_catacombs.l1_s1"]
+B typed "Eintreten: Old Crown Catacombs" at the gate: -> at=loc.old_crown_catacombs.l1_s1
+   card: ["Ort: part 1 of level 1","+15 min · Day 1, 13:35","MP +6 (413/472)"]
+C before: goals ["reach Alderwatch:active"]
+C free text "I walk on to Alderwatch", arrival at the verge: at=loc.alderwatch.verge (public roadside verge outside Alderwatch); engine goals ["reach Alderwatch:done"]
+   card: ["Ort: public roadside verge outside Alderwatch","Reise unterbrochen: Alderwatch nicht erreicht (jetzt in public roadside verge outside Alderwatch)","+1 h · Day 1, 17:10"]

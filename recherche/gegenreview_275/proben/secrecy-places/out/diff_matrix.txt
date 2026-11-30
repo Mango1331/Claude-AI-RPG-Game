@@ -1,0 +1,79 @@
+pairs run: 422; identical: 416; with a visible difference: 6
+
+### U20@40 part4 sealed end (trap on way out)  ×  T1 the track of every level much longer (more parts ahead)  (l1: 11 l2: 6)
+    travel.groups.0.options.2.sub:   =>  die Abschnittsregel des Dungeons entscheidet
+    travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+    travel.groups.0.options.2.to.new: down  =>  on
+    travel.groups.0.options.2.label: Hinab  =>  Weiter (unerkundet): part 5 of level 1
+    travel.groups.0.options.2.disabled: versiegelt, bis der Wächter dieser Ebene fällt  =>  "__undef__"
+    travel.options.2.sub:   =>  die Abschnittsregel des Dungeons entscheidet
+    travel.options.2.key: go:new:down  =>  go:new:on
+    travel.options.2.to.new: down  =>  on
+    travel.options.2.label: Hinab  =>  Weiter (unerkundet): part 5 of level 1
+    travel.options.2.disabled: versiegelt, bis der Wächter dieser Ebene fällt  =>  "__undef__"
+    travelPane.count: 3  =>  4
+    travelPane.html: …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:down" aria-pressed="false" disabled aria-disabled="true"><span class="av-option-title">Hinab</span><span class="av-tags"><span class="av-tag av-tag-dungeon">Dungeon</span></span><span class="av-why">Gesperrt: versiegelt,…  =>  …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:on" aria-pressed="false"><span class="av-option-title">Weiter (unerkundet): part 5 of level 1</span><span class="av-option-sub">die Abschnittsregel des Dungeons entscheidet</span><span class="av-tags"><span class="av-tag…
+    … 8 more
+
+### U20@48 part4 cleared (trap on the combined way out)  ×  T1 the track of every level much longer (more parts ahead)  (l1: 11 l2: 6)
+    travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+    travel.groups.0.options.2.to.new: down  =>  on
+    travel.groups.0.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    travel.options.2.key: go:new:down  =>  go:new:on
+    travel.options.2.to.new: down  =>  on
+    travel.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    travelPane.html: …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:down" aria-pressed="false"><span class="av-option-title">Hinab (unerkundet): part 1 of level 2</span><span class="av-option-sub">die Abschnittsregel des Dungeons entscheidet</span><span class="av-tags"><span class="av-ta…  =>  …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:on" aria-pressed="false"><span class="av-option-title">Weiter (unerkundet): part 5 of level 1</span><span class="av-option-sub">die Abschnittsregel des Dungeons entscheidet</span><span class="av-tags"><span class="av-tag…
+    stealth.2.0: go:new:down  =>  go:new:on
+    map.stubs.0.key: go:new:down  =>  go:new:on
+    map.stubs.0.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    map.stubs.0.down: true  =>  false
+    mapHtml: …-anchor="middle">part 4 of leve…</text></g><g class="av-map-stub" role="button" tabindex="0" data-av-map-travel="go:new:down" aria-label="Hinab (unerkundet): part 1 of level 2"><title>Hinab (unerkundet): part 1 of level 2</title><line x1="584" y1="107" x2="602" y2="116"/><text x="606" y="120">↓ ?</text></g></svg></div><details class="av-m…  =>  …-anchor="middle">part 4 of leve…</text></g><g class="av-map-stub" role="button" tabindex="0" data-av-map-travel="go:new:on" aria-label="Weiter (unerkundet): part 5 of level 1"><title>Weiter (unerkundet): part 5 of level 1</title><line x1="584" y1="107" x2="602" y2="98"/><text x="606" y="102">→ ?</text></g></svg></div><details class="av-mo…
+
+### s07@62 l1 end sealed  ×  T1 the track of every level much longer (more parts ahead)  (l1: 11 l2: 6)
+    travel.groups.0.options.2.sub:   =>  die Abschnittsregel des Dungeons entscheidet
+    travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+    travel.groups.0.options.2.to.new: down  =>  on
+    travel.groups.0.options.2.label: Hinab  =>  Weiter (unerkundet): part 5 of level 1
+    travel.groups.0.options.2.disabled: versiegelt, bis der Wächter dieser Ebene fällt  =>  "__undef__"
+    travel.groups.0.options.2.party: "__undef__"  =>  ["Ossen"]
+    travel.options.2.sub:   =>  die Abschnittsregel des Dungeons entscheidet
+    travel.options.2.key: go:new:down  =>  go:new:on
+    travel.options.2.to.new: down  =>  on
+    travel.options.2.label: Hinab  =>  Weiter (unerkundet): part 5 of level 1
+    travel.options.2.disabled: versiegelt, bis der Wächter dieser Ebene fällt  =>  "__undef__"
+    travel.options.2.party: "__undef__"  =>  ["Ossen"]
+    … 10 more
+
+### s07@74 l2 end (last level)  ×  T1 the track of every level much longer (more parts ahead)  (l1: 11 l2: 6)
+    travel.groups.0.options.2: "__undef__"  =>  {"tags":["Dungeon"],"sub":"die Abschnittsregel des Dungeons entscheidet","rank":2,"key":"go:new:on","kind":"go","to":{"new":"on"},"label":"Weiter (unerkundet): part 4 of level 2","group":"exits","scope":"action","party":["Ossen"]}
+    travel.groups.1.options.0.rank: 2  =>  3
+    travel.groups.1.options.1.rank: 3  =>  4
+    travel.options.2.tags.0: besucht  =>  Dungeon
+    travel.options.2.tags.1: Gilde  =>  "__undef__"
+    travel.options.2.sub: durch Old Crown Catacombs hinaus  =>  die Abschnittsregel des Dungeons entscheidet
+    travel.options.2.key: go:loc.alderwatch.guild_hall:  =>  go:new:on
+    travel.options.2.to: loc.alderwatch.guild_hall  =>  {"new":"on"}
+    travel.options.2.label: Hinaus und weiter: Adventurers' Guild hall, Alderwatch  =>  Weiter (unerkundet): part 4 of level 2
+    travel.options.2.group: out  =>  exits
+    travel.options.2.scope: destination  =>  action
+    travel.options.3.tags.0: "__undef__"  =>  besucht
+    … 15 more
+
+### s01@51 Mossback part4 end  ×  T1 the track of every level much longer (more parts ahead)  (l1: 11 l2: 6)
+    travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+    travel.groups.0.options.2.to.new: down  =>  on
+    travel.groups.0.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    travel.options.2.key: go:new:down  =>  go:new:on
+    travel.options.2.to.new: down  =>  on
+    travel.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    travelPane.html: …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:down" aria-pressed="false"><span class="av-option-title">Hinab (unerkundet): part 1 of level 2</span><span class="av-option-sub">die Abschnittsregel des Dungeons entscheidet</span><span class="av-tags"><span class="av-ta…  =>  …v-tag av-tag-besucht">besucht</span></span></button><button type="button" class="av-option" data-avereth-travel="go:new:on" aria-pressed="false"><span class="av-option-title">Weiter (unerkundet): part 5 of level 1</span><span class="av-option-sub">die Abschnittsregel des Dungeons entscheidet</span><span class="av-tags"><span class="av-tag…
+    stealth.2.0: go:new:down  =>  go:new:on
+    map.stubs.0.key: go:new:down  =>  go:new:on
+    map.stubs.0.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+    map.stubs.0.down: true  =>  false
+    mapHtml: …hor="middle">chief&#39;s chamber</text></g><g class="av-map-stub" role="button" tabindex="0" data-av-map-travel="go:new:down" aria-label="Hinab (unerkundet): part 1 of level 2"><title>Hinab (unerkundet): part 1 of level 2</title><line x1="584" y1="107" x2="602" y2="116"/><text x="606" y="120">↓ ?</text></g></svg></div><details class="av-m…  =>  …hor="middle">chief&#39;s chamber</text></g><g class="av-map-stub" role="button" tabindex="0" data-av-map-travel="go:new:on" aria-label="Weiter (unerkundet): part 5 of level 1"><title>Weiter (unerkundet): part 5 of level 1</title><line x1="584" y1="107" x2="602" y2="98"/><text x="606" y="102">→ ?</text></g></svg></div><details class="av-mo…
+
+### s05@24 on the way  ×  T9 every other Dungeon of the world: full, sealed, cleared, other fee  (1)
+    quests.0.readyText: NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: cleared by others; the Guild pays for the level cleared
+    quests.0.goal: Clear Old Crown Catacombs, level 1: not cleared yet  =>  Clear Old Crown Catacombs, level 1: cleared by others
+    questsHtml: …-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 110 cp</div><p>Clear Old Crown Catacombs, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-act…  =>  …-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 110 cp</div><p>Clear Old Crown Catacombs, level 1: cleared by others</p><p class="av-dim">NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: cleared by others; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av…

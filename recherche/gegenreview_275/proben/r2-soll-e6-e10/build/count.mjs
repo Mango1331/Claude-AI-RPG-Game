@@ -1,0 +1,20 @@
+// Count and validate the rows (no output file).
+import { rowsDecisions } from './rows_dec.mjs';
+import { rowsGPR5 } from './rows_gpr5.mjs';
+import { rowsCatalog } from './rows_cat.mjs';
+import { rowsPackages } from './rows_pkg.mjs';
+import { rowsStages } from './rows_stage.mjs';
+const all = [...rowsDecisions, ...rowsGPR5, ...rowsCatalog, ...rowsPackages, ...rowsStages];
+const ST = ['vollstaendig', 'sinnvolle_abweichung', 'teilweise', 'nicht_umgesetzt', 'fehlerhaft', 'zurueckgestellt'];
+const bad = all.filter((x) => !ST.includes(x.status) || !['verbindlich', 'vorschlag'].includes(x.binding) || ['item', 'requirement', 'evidence', 'deviation', 'note'].some((k) => typeof x[k] !== 'string'));
+console.log('rows', all.length, 'bad', bad.length, bad.map((x) => x.item));
+const items = new Map(); for (const x of all) items.set(x.item, (items.get(x.item) || 0) + 1);
+console.log('duplicate items', [...items].filter(([, n]) => n > 1));
+const by = (rows) => Object.fromEntries(ST.map((s) => [s, rows.filter((x) => x.status === s).length]));
+console.log('all', by(all));
+console.log('verbindlich', by(all.filter((x) => x.binding === 'verbindlich')), 'vorschlag', by(all.filter((x) => x.binding === 'vorschlag')));
+for (const [name, rows] of Object.entries({ rowsDecisions, rowsGPR5, rowsCatalog, rowsPackages, rowsStages })) console.log(name, rows.length, by(rows));
+console.log('non-complete rows:');
+for (const x of all.filter((x) => !['vollstaendig'].includes(x.status))) console.log(' ', x.status.padEnd(20), x.binding === 'verbindlich' ? 'V' : 'S', x.item);
+const missingDev = all.filter((x) => ['sinnvolle_abweichung', 'teilweise', 'fehlerhaft', 'nicht_umgesetzt', 'zurueckgestellt'].includes(x.status) && !x.deviation);
+console.log('non-complete rows without deviation text', missingDev.map((x) => x.item));

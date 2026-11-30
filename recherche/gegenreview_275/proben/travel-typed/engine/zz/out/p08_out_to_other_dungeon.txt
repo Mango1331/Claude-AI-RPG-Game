@@ -1,0 +1,20 @@
+inside loc.old_crown_catacombs.l1_s4 -> option: {
+  key: 'go:loc.mossback_warrens:',
+  label: 'Hinaus und weiter: Mossback Warrens',
+  group: 'out',
+  gate: undefined,
+  scope: 'destination',
+  disabled: undefined
+}
+command of the option: [{"seq":1,"type":"go","to":"loc.mossback_warrens","quote":"Hinaus und weiter: Mossback Warrens"}] (no gateFirst)
+#go picks: go:loc.mossback_warrens:
+
+typed: go={"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false},"scope":"loc.mossback_warrens"}
+  action line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without con
+  narrator target lines: ["GO 1: loc.mossback_warrens. Its access (the palisaded mouth of the warrens in the hillside) is loc.mossback_warrens. Only a crossing reaches an interior section."]
+  reply reports arrival in loc.mossback_warrens.l1_s1: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0
+
+#go: go={"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false},"scope":"loc.mossback_warrens"}
+  action line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without con
+  narrator target lines: ["GO 1: loc.mossback_warrens. Its access (the palisaded mouth of the warrens in the hillside) is loc.mossback_warrens. Only a crossing reaches an interior section."]
+  reply reports arrival in loc.mossback_warrens.l1_s1: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0

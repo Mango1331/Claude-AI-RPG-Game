@@ -1,0 +1,11 @@
+start at loc.alderwatch.guild_hall stone {"loc":"loc.alderwatch.deylmeres_readings_requisites"} deylmere.at loc.alderwatch.deylmeres_readings_requisites offers of deylmere [
+  'offer.t34.5:repriced:E-rank manual of the arcane arts, complete working diagrams, transcription guaranteed,E-rank arcane skill stone, the only one in the case',
+  "offer.t36.6:repriced:Mana Dart, refined — manual of the bolt technique, Deylmere's transcription of Master Hallowene's notes,Aether Ward — manual of basic barrier work",
+  "offer.t38.7:open:Mana Sense — manual, Deylmere's transcription",
+  'offer.t42.8:accepted:E-rank Frost Ward skill stone, ice-aspected barrier'
+]
+wareOnSale(stone): null
+go -> context [["go","authorized",null]]
+
+[arrive only (the keeper not shown)] extraction applied at loc.alderwatch.deylmeres_readings_requisites present ["pc","npc.ossen"]
+   #take -> panels | [SYSTEM] ⏎ Unknown command #take. Use #help. | stone holder {"loc":"loc.alderwatch.deylmeres_readings_requisites"} | coin 658 -> 658 | events 

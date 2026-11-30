@@ -1,0 +1,25 @@
+worn before: {"clothing":"simple_travelers_clothes","weapon":"starter_arcane_staff_r2","armor":"starter_light_robes"} derived {"atk":0,"matk":10,"def":3,"mdef":5,"maxHp":100,"maxMp":164}
+#unequip weapon  →  panels: ["[SYSTEM // UNEQUIP]\n1. UNEQUIPS — Starter Arcane Staff."]
+in the bag, equippable: {"id":"item.starter_arcane_staff_r2","name":"Starter Arcane Staff"} derived {"atk":0,"matk":0,"def":3,"mdef":5,"maxHp":100,"maxMp":164}
+#drop item.starter_arcane_staff_r2  →  panels: ["[SYSTEM // DROP]\n1. DROPS — Starter Arcane Staff; it stays here, not his gear until he takes it again."]
+laid: {"marks":[],"for_quests":[],"id":"obj.t55.starter_arcane_staff","name":"Starter Arcane Staff","kind":"item","stack":false,"qty":1,"unit":null,"holder":{"loc":"loc.old_crown_catacombs.l1_s2"},"delivery_origin":"obj.t55.starter_arcane_staff","delivery_capacity":1,"source":{"turn":25,"how":"dropped","item":"starter_arcane_staff_r2"},"laid_by_pc":true}
+#take obj.t55.starter_arcane_staff  →  panels: ["[SYSTEM // TAKE]\n1. TAKES — Starter Arcane Staff along."]
+taken back; pane row: {"id":"obj.t55.starter_arcane_staff","use":"equipment","equippable":false,"drop":true}
+#equip obj.t55.starter_arcane_staff  →  panels: ["[SYSTEM // EQUIP]\n1. EQUIPS — Starter Arcane Staff (weapon; MATK 10). F · MATK equipped 0, +10 → 10"]
+worn after : {"clothing":"simple_travelers_clothes","armor":"starter_light_robes","weapon":"starter_arcane_staff_r2"} derived {"atk":0,"matk":10,"def":3,"mdef":5,"maxHp":100,"maxMp":164}
+same derived values as before: true  fold errors: 0
+
+object before: {"id":"item.small_pouch","template":"small_pouch","name":"Small Pouch","qty":1,"holder":{"entity":"pc"}}
+#drop item.small_pouch → panels ["[SYSTEM // DROP]\n1. DROPS — Small Pouch; it stays here, not his gear until he takes it again."]
+   events: [{"t":"turn.begun","d":{"turn":6,"input_hash":"c339722b","input":"#drop item.small_pouch"}},{"t":"cmd.interpreted","d":{"version":"interp-4.6","source":"native","ms":null,"failed":false,"commands":[{"seq":1,"quote":"#drop item.small_pouch","type":"drop","object":"item.small_pouch"}],"dropped":[]}},{"t":"item.changed","d":{"id":"pc","item":"small_pouch","qty":-1,"why":"dropped"}},{"t":"object.created","d":{"object":{"id":"obj.t11.small_pouch","name":"Small Pouch","kind":"item","stack":false,"qty":1,"unit":null,"holder":{"loc":"loc.alderwatch.guild_hall"},"delivery_origin":"obj.t11.small_pouch","delivery_capacity":1,"marks":[],"for_quests":[],"source":{"turn":6,"how":"dropped","item":"small_pouch"}}}},{"t":"cmd.resolved","d":{"seq":1,"type":"drop","status":"resolved","quote":"#drop item.small_pouch"}},"outcome.recorded"]
+laid: [{"marks":[],"for_quests":[],"id":"obj.t11.small_pouch","name":"Small Pouch","kind":"item","stack":false,"qty":1,"unit":null,"holder":{"loc":"loc.alderwatch.guild_hall"},"delivery_origin":"obj.t11.small_pouch","delivery_capacity":1,"source":{"turn":6,"how":"dropped","item":"small_pouch"},"laid_by_pc":true}]
+#take obj.t11.small_pouch → panels ["[SYSTEM // TAKE]\n1. TAKES — Small Pouch along."]
+   events: [{"t":"turn.begun","d":{"turn":7,"input_hash":"02746e99","input":"#take obj.t11.small_pouch"}},{"t":"cmd.interpreted","d":{"version":"interp-4.6","source":"native","ms":null,"failed":false,"commands":[{"seq":1,"quote":"#take obj.t11.small_pouch","type":"take","object":"obj.t11.small_pouch"}],"dropped":[]}},{"t":"object.moved","d":{"id":"obj.t11.small_pouch","to":{"entity":"pc"}}},{"t":"cmd.resolved","d":{"seq":1,"type":"take","status":"resolved","quote":"#take obj.t11.small_pouch"}},"outcome.recorded"]
+object after: {"marks":[],"for_quests":[],"id":"obj.t11.small_pouch","name":"Small Pouch","kind":"item","stack":false,"qty":1,"unit":null,"holder":{"entity":"pc"},"delivery_origin":"obj.t11.small_pouch","delivery_capacity":1,"source":{"turn":6,"how":"dropped","item":"small_pouch"}}
+carried before: [{"id":"item.small_pouch","name":"Small Pouch","template":"small_pouch","units":1,"holder":{"entity":"pc"}},{"id":"obj.guild_plate","name":"Guild plate","units":1,"holder":{"entity":"pc"}}]
+carried after : [{"id":"obj.guild_plate","name":"Guild plate","units":1,"holder":{"entity":"pc"}},{"id":"obj.t11.small_pouch","name":"Small Pouch","units":1,"holder":{"entity":"pc"}}]
+state differences (without last/inputs/turn/seq/rng):
+   /entities/pc/sheet/inventory/small_pouch 1 => undefined
+   /entities/pc/sheet/inventory/obj.t11.small_pouch undefined => 1
+   /objects/obj.t11.small_pouch undefined => {"marks":[],"for_quests":[],"id":"obj.t11.small_pouch","name":"Small Pouch","kind":"item","stack":false,"qty":1,"unit":null,"holder":{"entity":"pc"},"delivery_o…
+   /item_names/obj.t11.small_pouch undefined => "Small Pouch"

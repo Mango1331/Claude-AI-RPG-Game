@@ -1,0 +1,3 @@
+rejected [] | facts about the room ["marking: an arrow scratched into the wall, pointing to the exit"]
+map node here {"id":"loc.old_crown_catacombs.l1_s1","name":"part 1 of level 1","gate":false,"here":true,"visited":true,"level":1,"section":1,"notes":[{"name":"slab across the side passage","kind":"obstacle","status":"active"}],"danger":0,"travel":null} 
+map lines ["Eingang: Old Crown Catacombs","Ebene 1: part 1 of level 1 (hier)"]

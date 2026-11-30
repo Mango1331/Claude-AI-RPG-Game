@@ -1,0 +1,22 @@
+a  hall (authorized destination)         at=loc.alderwatch.guild_hall          feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+   springs [{"seq":1,"feature":"feat.1","at":"l1_s2","success":true,"passed":true,"roll":10,"index":2,"path":["l1_s4","l1_s3","l1_s2","l1_s1","old_crown_catacombs","guild_hall"]}] 
+   lines [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way ",
+  'HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS',
+  'THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on',
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c"
+]
+b1 part 3 (before the trap room)         at=loc.old_crown_catacombs.l1_s3      feat.1=hidden/active checks=[] rejected=[] → ok
+b2 part 2 (the trap room)                at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+b3 part 1 (after the trap room)          at=loc.old_crown_catacombs.l1_s1      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+b4 gate / dungeon root (after)           at=loc.old_crown_catacombs            feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+c1 town instead of its hall              at=loc.alderwatch                     feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+c2 the realm road                        at=realm.valedorn_crown               feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+c3 a new stop on the road                at=loc.wayside_shrine_on_the_west_road feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+c4 another place of the town (verge)     at=loc.alderwatch.verge               feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+d1 part 3, then hall                     at=loc.alderwatch.guild_hall          feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d2 gate, then town                       at=loc.alderwatch                     feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d3 town, then hall                       at=loc.alderwatch.guild_hall          feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+d4 realm road, then hall                 at=loc.alderwatch.guild_hall          feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+d5 part 3, then town                     at=loc.alderwatch                     feat.1=hidden/active checks=[] rejected=[] → CONTRADICTION: beyond the trap room, trap still hidden+active
+e  no arrival                            at=loc.old_crown_catacombs.l1_s4      feat.1=hidden/active checks=[] rejected=[] → ok

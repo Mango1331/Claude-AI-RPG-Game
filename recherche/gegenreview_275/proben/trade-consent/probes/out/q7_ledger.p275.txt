@@ -1,0 +1,18 @@
+ok      buy ration ×1 (trade pane): coin [pc 30→28] tx [pc→npc.npcstallholder:2] things trail ration {}→{"pc":1}
+ok      buy ration, then the reply hands it over and takes the coin: coin [pc 30→28] tx [pc→npc.npcstallholder:2] things trail ration {}→{"pc":1}
+ok      buy primer ×2 (160 cp): coin [pc 1228→1068] tx [pc→npc.npcguild_clerk_a:160] things Primer of Strike {}→{"pc":2}
+ok      sell the lot to the hide buyer (352 cp): coin [pc 120→472] tx [npc.npchide_buyer→pc:352] things F-Rank Risen Bones Bone {"pc":3}→{"npc.npchide_buyer":3}; F-Rank Risen Bones Grave Dust {"pc":1}→{"npc.npchide_buyer":1}; F-Rank Restless Skeleton Bone {"pc":3}→{"npc.npchide_buyer":3}; F-Rank Restless Skeleton Grave Dust {"pc":1}→{"npc.npchide_buyer":1}; F-Rank Armoured Skeleton Bone {"pc":1}→{"npc.npchide_buyer":1}
+ok      give 2 of 5 potions (typed): coin [no purse changed] tx [] things healing potion {"pc":5}→{"pc":3,"npc.npcstallholder":2}
+ok      give the whole stack (typed, no quantity): coin [no purse changed] tx [] things healing potion {"pc":5}→{"npc.ossen":5}
+ok      give a sheet item (small pouch) (typed): coin [no purse changed] tx [] things Small Pouch {"pc":1}→{"npc.npcstallholder":1}
+ok      give the old staff (sheet gear) to the companion (typed): coin [no purse changed] tx [] things Starter Arcane Staff {"npc.ossen":1,"pc":1}→{"npc.ossen":2}
+ok      payment card 5 cp to the merchant, then #pay: coin [pc 28→23] tx [pc→npc.npcstallholder:5] things (none)
+ok      payment card 5 cp to Ossen, then #pay: coin [pc 28→23] tx [pc→npc.ossen:5] things (none) · Ossen's own purse after: see coin line
+ok      #party pay the claim (165 cp): coin [pc 1558→1393, npc.ossen 0→165] tx [pc→npc.ossen:165] things (none)
+ok      #party pay part of the claim (100 cp), then the rest: coin [pc 1558→1393, npc.ossen 0→165] tx [pc→npc.ossen:100,pc→npc.ossen:65] things (none)
+ok      #party invite, accepted: coin [npc.sera ∅→0] tx [] things Bow {}→{"npc.sera":1}; Starter Light Armor {}→{"npc.sera":1}
+ok      #take the old sword from the floor: coin [no purse changed] tx [] things rusted old sword {"loc":1}→{"pc":1}
+ok      #drop 2 of 5 potions, then #take 1 back: coin [no purse changed] tx [] things healing potion {"pc":5}→{"pc":4,"loc":1}
+ok      #use one potion (HP lowered): coin [no purse changed] tx [] things healing potion {"pc":5}→{"pc":4}
+
+all flows balance

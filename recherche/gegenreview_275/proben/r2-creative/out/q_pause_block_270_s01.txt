@@ -1,0 +1,3 @@
+(nothing) between two rests: first rest ["pulse.rolled(p 15, roll 71.54, open false)"] | second rest [] | pulse state {"at":"loc.ashbridge.ashbridge_market_district","turn":47}
+#equip obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_2.1 between two rests: first rest ["pulse.rolled(p 15, roll 71.54, open false)"] | second rest ["pulse.rolled(p 15, roll 63.04, open false)"] | pulse state {"at":"loc.ashbridge.ashbridge_market_district","turn":49}
+#status between two rests: first rest ["pulse.rolled(p 15, roll 71.54, open false)"] | second rest [] | pulse state {"at":"loc.ashbridge.ashbridge_market_district","turn":47}

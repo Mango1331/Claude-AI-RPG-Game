@@ -1,0 +1,7 @@
+typed "Zum Tor": enter.gate=true -> after a reply that takes him inside: at=loc.old_crown_catacombs (Old Crown Catacombs) rejected=["passage: he set out for the gate of Old Crown Catacombs; going in is his next step"]
+#go <dungeon>: enter.gate=true -> after a reply that takes him inside: at=loc.old_crown_catacombs (Old Crown Catacombs) rejected=["passage: he set out for the gate of Old Crown Catacombs; going in is his next step"]
+typed "Zum Tor" + leise: enter.gate=true -> after a reply that takes him inside: at=loc.old_crown_catacombs (Old Crown Catacombs) rejected=["passage: he set out for the gate of Old Crown Catacombs; going in is his next step"]
+free text "I go to the Old Crown Catacombs" (planner, no gate word): enter.gate=false -> after a reply that takes him inside: at=loc.old_crown_catacombs.l1_s1 (first burial gallery) rejected=[]
+gate arrival: at=loc.old_crown_catacombs situation=gate | enter card: Eintreten: Old Crown Catacombs / freier Zugang
+  typed "Eintreten": [["go","authorized",null]] section: loc.old_crown_catacombs.l1_s1 | line: 1. GOES — on into part 1 of level 1 of Old Crown Catacombs (the engine's next part: the story names and shapes it; it tells no other room, passage, st
+  after the reply: at=loc.old_crown_catacombs.l1_s1 rejected=[] coin events=0

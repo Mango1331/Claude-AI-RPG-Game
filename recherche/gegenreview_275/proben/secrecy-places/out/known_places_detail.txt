@@ -1,0 +1,30 @@
+archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz @214
+   far(Mehr): "hollow under the alder roots" [loc.flattened_patch_in_the_reeds.hollow_under_the_alder_roots] kind interior parent loc.flattened_patch_in_the_reeds; made in message 56; events around: fact.asserted, place.created, place.updated(loc.flattened_patch_in_the_reeds.hollow_under_the_alder_roots), delta.rejected
+   words of the name in that reply: hollow, under, alder, roots of [hollow, under, alder, roots]; people placed there: —; he is at realm.caelreth.the_caelreth_droveway
+archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz @64
+   exits: "Descending worn stair" [loc.old_crown_catacombs.descending_worn_stair] kind interior parent loc.old_crown_catacombs; made in message 54; events around: dungeon.part(loc.old_crown_catacombs), place.created, link.set, place.created
+   words of the name in that reply: descending, worn, stair of [descending, worn, stair]; people placed there: —; he is at loc.old_crown_catacombs.old_crown_catacombs_entrance_passage
+archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz @64
+   exits: "Level burial corridor" [loc.old_crown_catacombs.level_burial_corridor] kind interior parent loc.old_crown_catacombs; made in message 54; events around: link.set, place.created, link.set, place.updated(loc.old_crown_catacombs.level_burial_corridor)
+   words of the name in that reply: level, burial, corridor of [level, burial, corridor]; people placed there: —; he is at loc.old_crown_catacombs.old_crown_catacombs_entrance_passage
+archiv/user-20261104-162404/originals/chat.jsonl @23
+   exits: "passage beyond the fallen vein" [loc.glimmerdeep_grotto.passage_beyond_the_fallen_vein] kind interior parent loc.glimmerdeep_grotto; made in message 22; events around: time.advanced, place.created, link.set, place.updated(loc.glimmerdeep_grotto.passage_beyond_the_fallen_vein)
+   words of the name in that reply: passage, beyond, fallen, vein of [passage, beyond, fallen, vein]; people placed there: —; he is at loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber
+archiv/user-20261105-050449/originals/chat.jsonl @23
+   exits: "Glimmerdeep Grotto, level 1 — way on down" [loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_way_on_down] kind interior parent loc.glimmerdeep_grotto; made in message 22; events around: place.created, link.set, place.updated(loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_way_on_down)
+   words of the name in that reply: down of [glimmerdeep, grotto, level, down]; people placed there: —; he is at loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber
+archiv/user-20261106-072640/originals/chat.jsonl.gz @65
+   far(Mehr): "Ruined chapel above Old Crown Catacombs" [loc.ruined_chapel_above_old_crown_catacombs] kind site parent realm.valedorn_crown; made in message 16; events around: place.updated(loc.old_crown_catacombs), place.created, place.updated(loc.ruined_chapel_above_old_crown_catacombs), place.created
+   words of the name in that reply: chapel of [ruined, chapel, above, crown, catacombs]; people placed there: —; he is at loc.alderwatch.guild_hall
+openrouter-20261124-langzeit-211/halloran-210/interrupted-disk-chat.jsonl.gz @41
+   far(Mehr): "Widow Marek's house" [loc.ashbridge.widow_mareks_house] kind site parent loc.ashbridge; made in message 32; events around: delta.rejected, place.created, entity.created, fact.asserted
+   words of the name in that reply: widow, marek, house of [widow, marek, house]; people placed there: Widow Marek; he is at loc.halloran_steading.halloran_house
+openrouter-20261124-langzeit-211/halloran-210/original-chat.jsonl.gz @40
+   far(Mehr): "Widow Marek's house" [loc.ashbridge.widow_mareks_house] kind site parent loc.ashbridge; made in message 32; events around: delta.rejected, place.created, entity.created, fact.asserted
+   words of the name in that reply: widow, marek, house of [widow, marek, house]; people placed there: Widow Marek; he is at loc.halloran_steading
+openrouter-20261127-e-224/chat.jsonl.gz @41
+   here: "burnt ruin with tunnel breach" [loc.east_fold_below_the_moss_grown_hill.burnt_ruin_with_tunnel_breach] kind interior parent loc.east_fold_below_the_moss_grown_hill; made in message 36; events around: entity.updated(mon.mongoblin_quern_guard), place.created, delta.rejected, thread.set
+   words of the name in that reply: burnt, ruin, with, tunnel, breach of [burnt, ruin, with, tunnel, breach]; people placed there: —; he is at loc.east_fold_below_the_moss_grown_hill
+openrouter-20261127-g-226/chat.jsonl.gz @43
+   here: "burnt ruin with tunnel breach" [loc.east_fold_below_the_moss_grown_hill.burnt_ruin_with_tunnel_breach] kind interior parent loc.east_fold_below_the_moss_grown_hill; made in message 36; events around: entity.updated(mon.mongoblin_quern_guard), place.created, delta.rejected, thread.set
+   words of the name in that reply: burnt, ruin, with, tunnel, breach of [burnt, ruin, with, tunnel, breach]; people placed there: —; he is at loc.east_fold_below_the_moss_grown_hill

@@ -1,0 +1,23 @@
+User20 (53)
+  load (first read and 12 cards)                               38.89 ms · 26 fold calls · 2 from message 0 · 106 messages folded
+  nothing changed                                               0.39 ms · 0 fold calls · 0 from message 0 · 0 messages folded
+  regenerate 1: last answer deleted (MESSAGE_DELETED)           3.76 ms · 3 fold calls · 1 from message 0 · 30 messages folded
+  regenerate 1: new answer arrived                              2.44 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  regenerate 2: last answer deleted (MESSAGE_DELETED)          10.65 ms · 3 fold calls · 1 from message 0 · 30 messages folded
+  regenerate 2: new answer arrived                               2.6 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  regenerate 3: last answer deleted (MESSAGE_DELETED)           3.72 ms · 3 fold calls · 1 from message 0 · 30 messages folded
+  regenerate 3: new answer arrived                               2.4 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  swipe of the last answer (text and record object)             2.36 ms · 3 fold calls · 0 from message 0 · 4 messages folded
+  one further turn (2 messages appended)                        2.37 ms · 3 fold calls · 0 from message 0 · 4 messages folded
+guild-warrior (843)
+  load (first read and 12 cards)                               366.3 ms · 26 fold calls · 2 from message 0 · 1684 messages folded
+  nothing changed                                               2.64 ms · 0 fold calls · 0 from message 0 · 0 messages folded
+  regenerate 1: last answer deleted (MESSAGE_DELETED)          54.53 ms · 3 fold calls · 1 from message 0 · 808 messages folded
+  regenerate 1: new answer arrived                             35.16 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  regenerate 2: last answer deleted (MESSAGE_DELETED)          80.82 ms · 3 fold calls · 1 from message 0 · 808 messages folded
+  regenerate 2: new answer arrived                             76.39 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  regenerate 3: last answer deleted (MESSAGE_DELETED)          67.46 ms · 3 fold calls · 1 from message 0 · 808 messages folded
+  regenerate 3: new answer arrived                             28.35 ms · 3 fold calls · 0 from message 0 · 3 messages folded
+  swipe of the last answer (text and record object)            42.77 ms · 3 fold calls · 0 from message 0 · 4 messages folded
+  one further turn (2 messages appended)                       25.71 ms · 3 fold calls · 0 from message 0 · 4 messages folded
+exit 0

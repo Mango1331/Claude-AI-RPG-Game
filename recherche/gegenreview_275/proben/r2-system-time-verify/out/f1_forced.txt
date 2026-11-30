@@ -1,0 +1,9 @@
+force null @188 #rest 480: panels | +480 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force null @188 #rest 60: panels | +60 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force null @201 #rest 60: context | +60 min | PULSE rolled p=15 roll=3.56 open=true trace
+force {"open":true} @188 #rest 480: panels | +480 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force {"open":true} @188 #rest 60: panels | +60 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force {"open":true} @201 #rest 60: context | +60 min | PULSE rolled p=15 roll=3.56 open=true trace
+force {"open":true,"kind":"danger"} @188 #rest 480: panels | +480 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force {"open":true,"kind":"danger"} @188 #rest 60: panels | +60 min | PULSE no draw (held: mon.wolvesnightpack_1,mon.wolvesnightpack_2,mon.monwolvesnightpack_3,mon.monwolvesnightpack_4)
+force {"open":true,"kind":"danger"} @201 #rest 60: context | +40 min | PULSE rolled p=15 roll=3.56 open=true danger

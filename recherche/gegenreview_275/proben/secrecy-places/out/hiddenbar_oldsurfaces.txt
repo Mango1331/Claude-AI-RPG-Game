@@ -1,0 +1,9 @@
+## .270
+HUD Exits : part 3 of level 1, blocked by (SECRETBAR portcullis)
+#map      : - part 3 of level 1: part 2 of level 1 · part 4 of level 1, blocked by (SECRETBAR portcullis) / - part 4 of level 1: part 3 of level 1, blocked by (SECRETBAR portcullis)
+(no Wege & Ziele, no Karte in this build)
+## .275
+HUD Exits : part 3 of level 1, blocked by (SECRETBAR portcullis)
+#map      : - part 3 of level 1: part 2 of level 1 · part 4 of level 1, blocked by (SECRETBAR portcullis) / - part 4 of level 1: part 3 of level 1, blocked by (SECRETBAR portcullis)
+Wege&Ziele: part 3 of level 1 | Zum Ausgang: Old Crown Catacombs | Hinab (unerkundet): part 1 of level 2 | Hinaus und weiter: Adventurers' Guild hall, Alderwatch | Hinaus und weiter: Alderwatch
+Karte     : SECRETBAR in the markup: false

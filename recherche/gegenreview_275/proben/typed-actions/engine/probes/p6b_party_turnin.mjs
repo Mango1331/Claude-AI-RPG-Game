@@ -1,0 +1,24 @@
+// the turn-in of a contract with a companion's share: what the pane says, what the check previews, what is booked
+import fs from 'node:fs';
+import { load, scripted } from './lib.mjs';
+const root = process.cwd();
+const { content, foldChat, rec, prepareGenerationAsync, ai } = await load(root);
+const { questsModel } = await import(`${root}/src/ui/model/panes.js`);
+const { questsHtml } = await import(`${root}/src/ui/view/hub.js`);
+const base = JSON.parse(fs.readFileSync('probes/hall_ready.json', 'utf8')), BEAR = 'quest.rid_the_coldwell_boathouses_of_the_dock_bear';
+const s = foldChat(base).state;
+const q = questsModel(s, content).find((x) => x.id === BEAR);
+console.log('pane:', JSON.stringify({ ready: q.ready, turnIn: q.turnIn, reward: q.reward }), '| button:', questsHtml([q]).match(/<button[^>]*data-av-turnin[^>]*>([^<]*)</)?.[1]);
+const v = ai.validateActionSelection({ id: 'x', kind: 'quest.turn_in', quest: BEAR }, s, content);
+console.log('check preview:', JSON.stringify(v.preview));
+const a = structuredClone(base), b = structuredClone(base), text = `Abgeben: ${q.title}`;
+a.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: ai.actionPrefix(a), encounter: null, mode: 'hud_roleplay', selection: { id: 'sel', kind: 'quest.turn_in', quest: BEAR }, text, label: text } } });
+const calls = [];
+await prepareGenerationAsync(a, content, { type: 'normal', llm: scripted([], calls, { strict: false }) });
+b.push({ mes: 'I turn the bear contract in at the desk.', is_user: true, is_system: false, extra: {} });
+await prepareGenerationAsync(b, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'quest.turn_in', quest: BEAR, quote: 'I turn the bear contract in at the desk.' }] }) }], [], { strict: false }) });
+const strip = (c) => JSON.stringify((rec(c.at(-1))?.events || []).filter((e) => !['turn.begun', 'cmd.interpreted'].includes(e.t)).map((e) => { const d = structuredClone(e.d); if (e.t === 'cmd.resolved') delete d.quote; if (e.t === 'outcome.recorded') { for (const x of d.outcome?.resolutions || []) delete x.quote; d.outcome.actions = d.outcome.actions.map((x) => x.replace(/"[^"]*"/g, '"…"')); } return [e.t, d]; }));
+const sa = foldChat(a).state;
+console.log(`typed: calls [${calls}] coin ${s.entities.pc.sheet.coin_cp} -> ${sa.entities.pc.sheet.coin_cp}; events ${rec(a.at(-1)).events.map((e) => e.t).join(',')}`);
+console.log(`typed vs planned: ${strip(a) === strip(b) ? 'EQUAL' : 'DIFFER'}; claims ${JSON.stringify(sa.party.claims)}`);
+console.log('line:', rec(a.at(-1)).events.findLast((e) => e.t === 'outcome.recorded').d.outcome.actions[0].slice(0, 330));

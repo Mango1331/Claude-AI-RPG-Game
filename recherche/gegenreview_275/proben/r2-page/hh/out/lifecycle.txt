@@ -1,0 +1,38 @@
+PASS  A before: a travel draft and an open give row in chat "market"  [Reise: Adventurers' Guild hall, Alderwatch]
+PASS  A chat switch: no pane open, no chip of the other chat  [ | null]
+PASS  A chat switch: the second step of the other chat is gone when the pane opens
+PASS  A back in "market": its own draft is there again (drafts are per chat), the pane is closed  [Reise: Adventurers' Guild hall, Alderwatch (town had: Reise: Adventurers' Guild hall, Ashbridge)]
+PASS  A back in "market": the give row is gone
+[Avereth] world completion {"id":26,"committed_at_ms":2224.21041,"persisted_at_ms":2280.143726,"extraction_validation_wait_ms":91,"save_readback_ms":56,"total_ms":147,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+PASS  A the kept draft is sent in its own chat with its selection  [{"mes":"Reise: Adventurers' Guild hall, Alderwatch","system":false,"input":{"kind":"go","mode":"hud_roleplay"},"events":["turn.begun","cmd.interpreted","cmd.resolved","pulse.rolled"],"error":null}]
+PASS  B plain chat: composer hidden, no turn card
+B plain chat send: {"user":1,"narrated":0,"aborted":1,"toasts":[],"interceptorErrors":[],"generateErrors":[],"emitter":[],"last":"Just talking.","events":["character_message_rendered","generation_ended","chat_changed","generation_started","generation_after_commands","message_sent","user_message_rendered","generation_ended"]}
+C creation tabs: travel× quests× present× inventory× rest× sheet×
+C reason line: Wege & Ziele, Aufträge, Anwesende, Inventar, Rasten, Charakter: Charaktererstellung läuft.
+C creation status bar: AlaricStufe 1 · Mage · Rang FHP80/80MP60/72STA100/100XP0/1005 Silverpublic roadside verge outside Ashbridge · AshbridgeDay 1, 09:00 · Tag
+PASS  C creation: all tabs closed with "Charaktererstellung läuft."
+PASS  C a closed tab opens nothing
+D dead tabs: travel× quests present inventory party rest× sheet
+D reason line: Wege & Ziele, Rasten: Alaric ist tot.
+D status bar class: av-status av-dead
+D inventory buttons offered to a dead hero: ["Ablegen","Ablegen","Ablegen","Benutzen","Fallen lassen","Geben…","Fallen lassen","Geben…","Fallen lassen","Geben…","Fallen lassen","Geben…"]
+D answers: {"use":"Alaric ist tot; die Kampagne ist beendet.","drop":"Alaric ist tot; die Kampagne ist beendet.","unequip":"Alaric ist tot; die Kampagne ist beendet.","afterEquipClick":"Alaric ist tot; die Kampagne ist beendet.","sent":0,"lastUser":"I buy one trail ration at the quoted price, up to eight copper.","last":"Two copper crossed the plank, and the stallholder swept them into his apron before sliding"}
+E fight tabs: travel× quests× present inventory party rest× map sheet
+PASS  E F3: the fight controls stand in the last fight message only (not in the action area)  [inMessage=true inComposer=false]
+E buttons a fight leaves enabled in the readable panes: {"present":[],"inventory":[],"sheet":[]}
+PASS  E F3: no attack, no give, no take, no use, no equip offered by the panes in a fight
+F pending tabs: travel× quests× present inventory party rest× sheet
+PASS  F attack about to begin: travel, quests, trade, rest closed like in a fight
+PASS  G no listener accumulates over chat switches  [{"ev":{"stream_token_received":1,"message_received":3,"generation_started":2,"generation_ended":4,"chat_completion_settings_ready":1,"generation_stopped":1,"message_edited":3,"chat_changed":4,"message_deleted":3,"message_swiped":3,"generation_after_commands":2,"message_sent":1,"character_message_rendered":2,"user_message_rendered":1,"message_updated":2},"doc":4,"ta":3}]
+PASS  H off: action area hidden, cards removed
+H off: a message goes through SillyTavern alone: {"user":1,"narrated":1,"record":false}
+PASS  H on again: action area back, cards back  [8 cards; status Bereit]
+dom errors: []
+emitter errors: []
+toasts: []
+
+all checks passed
+
+real	0m8.639s
+user	0m3.164s
+sys	0m0.279s

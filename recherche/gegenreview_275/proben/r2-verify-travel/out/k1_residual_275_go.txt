@@ -1,0 +1,6 @@
+=== build 275
+### step 3 = go: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":false}
+   res fail: 1:go:authorized 2:go:authorized 3:go:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:go:authorized
+   state fail: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"entity":"pc"},"intents":["reach Adventurers' Guild hall, Alderwatch:active"],"coin":null,"quest":"active"}
+   state pass: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"entity":"pc"},"intents":["reach Adventurers' Guild hall, Alderwatch:paused","reach public roadside verge outside Alderwatch:active"],"coin":null,"quest":"active"}

@@ -1,0 +1,25 @@
+=== build 275: at loc.old_crown_catacombs.l1_s4; other Dungeon loc.mossback_warrens (first section loc.mossback_warrens.l1_s1); coin undefined
+option: {"label":"Hinaus und weiter: Mossback Warrens","group":"out","scope":"destination"}; command: [{"seq":1,"type":"go","to":"loc.mossback_warrens","quote":"Hinaus und weiter: Mossback Warrens"}]
+typed "Hinaus und weiter": go={to:loc.mossback_warrens, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts o
+   reply walks him in: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0
+#go: go={to:loc.mossback_warrens, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts o
+   reply walks him in: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0
+free text from inside: go={to:loc.mossback_warrens, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts o
+   reply walks him in: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0
+from outside (at loc.alderwatch.guild_hall): option {"label":"Zum Tor: Mossback Warrens","group":"far","gate":true}
+typed "Zum Tor": go={to:loc.mossback_warrens, mode:dungeon, way_in:true, enter.gate:true} line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts o
+   reply walks him in: now at=loc.alderwatch.guild_hall (Adventurers' Guild hall); rejected=["schema: $.deltas[0] (arrive): .at: matches none of anyOf"]; coin events=0
+=== build 270: at loc.old_crown_catacombs.l1_s4; other Dungeon loc.mossback_warrens (first section loc.mossback_warrens.l1_s1); coin undefined
+free text from inside: go={to:loc.mossback_warrens, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts o
+   reply walks him in: now at=loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected=[]; coin events=0
+=== build 275: at loc.old_crown_catacombs.l1_s4; other Dungeon loc.glimmerdeep_grotto (first section loc.glimmerdeep_grotto.l1_s1); coin undefined
+option: {"label":"Hinaus und weiter: Glimmerdeep Grotto","group":"out","scope":"destination"}; command: [{"seq":1,"type":"go","to":"loc.glimmerdeep_grotto","quote":"Hinaus und weiter: Glimmerdeep Grotto"}]
+typed "Hinaus und weiter": go={to:loc.glimmerdeep_grotto, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts
+   reply walks him in: now at=loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected=["passage: the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid","arrival_evidence: reported arrival has no corresponding arrive delta; movement was not booked"]; coin events=0
+#go: go={to:loc.glimmerdeep_grotto, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts
+   reply walks him in: now at=loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected=["passage: the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid","arrival_evidence: reported arrival has no corresponding arrive delta; movement was not booked"]; coin events=0
+free text from inside: go={to:loc.glimmerdeep_grotto, mode:dungeon, way_in:false, enter.gate:false} line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts
+   reply walks him in: now at=loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected=["passage: the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid","arrival_evidence: reported arrival has no corresponding arrive delta; movement was not booked"]; coin events=0
+from outside (at loc.alderwatch.guild_hall): option {"label":"Zum Tor: Glimmerdeep Grotto","group":"far","gate":true}
+typed "Zum Tor": go={to:loc.glimmerdeep_grotto, mode:dungeon, way_in:true, enter.gate:true} line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts
+   reply walks him in: now at=loc.alderwatch.guild_hall (Adventurers' Guild hall); rejected=["schema: $.deltas[0] (arrive): .at: matches none of anyOf"]; coin events=0

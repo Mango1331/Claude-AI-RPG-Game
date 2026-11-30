@@ -1,0 +1,12 @@
+cards [{"id":"npc.ossen","label":"Ossen","role":"adventurer","band":null,"aware":"unknown","party":"follow","hostile":false,"agr":1,"mom":1,"act":["talk","trade","give"]},{"id":"npc.npcstallholder","label":"Merchant","role":"merchant","band":"ENGAGED","aware":"unknown","party":null,"hostile":false,"agr":0,"mom":1,"act":["talk","trade","give","attack","invite"]}]
+  #npc Ossen: agreements and moments of the card are in #npc true
+  #npc Merchant: agreements and moments of the card are in #npc true
+HUD Present text Present : Ossen (adventurer) · Merchant (merchant, ENGAGED) [awareness: unknown]  Active quests : Clear the Old Crown Catacombs, Level 1 — Clear Old Crown Catacombs, level 1: not cleared yet  Here : Ossen wants to split the catacombs job two ways, half each, and knows where the stairs are; Alaric has not answered. (promise)   Party · Ossen · foll
+
+invitee npc.npcstallholder
+1st invite: calls / panel / events [["party_decision"],"[SYSTEM // PARTY]\nnull declined the invitation.",["party.agreement"]]
+  relations changed by the request false
+2nd invite (same situation): calls / panel [[],"[SYSTEM // PARTY]\nnull has already declined this invitation."]
+  card still offers Einladen after the decline true
+#party wait: calls / panel [[],"[SYSTEM // PARTY]\nOssen waits here."]
+exit=0

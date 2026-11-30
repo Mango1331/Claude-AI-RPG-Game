@@ -1,0 +1,29 @@
+(a) gift: ration holder {"entity":"npc.ossen"} | ground [] | inventory [
+  'Small Pouch{Benutzen…,Fallen lassen,Geben…}',
+  'Guild plate{Benutzen…,Fallen lassen,Geben…}',
+  'Guild contract slip: Clear the Old Crown Catacombs, Level 1{Benutzen…,Fallen lassen,Geben…}'
+]
+    #take preview {"ok":false,"reason":"Die Engine hat das abgelehnt."}
+    #take panel "[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened" | holder after {"entity":"npc.ossen"}
+(b) narrated draught: rejected [] | holder {"entity":"pc"} | profile {"kind":"restore","base":"item.healing_potion","title":"Healing potion","rank":"F","quality":"common","effect":"heal","resource":"hp","amount":30,"uses":1,"value_cp":24} | inventory [
+  'small healing draught{Benutzen,Fallen lassen,Geben…}',
+  'trail ration{Benutzen,Fallen lassen,Geben…}',
+  'Small Pouch{Benutzen…,Fallen lassen,Geben…}',
+  'Guild plate{Benutzen…,Fallen lassen,Geben…}',
+  'Guild contract slip: Clear the Old Crown Catacombs, Level 1{Benutzen…,Fallen lassen,Geben…}'
+]
+    click "Benutzen" == own words: true | HP 60 60 | {"t":"resource.changed","d":{"id":"pc","resource":"hp","value":60,"why":"small healing draught (30 HP)"}} {"t":"object.consumed","d":{"id":"obj.t26.small_healing_draught","by":"pc"}}
+(c) improvised spear: rejected [] | object {"holder":{"entity":"pc"},"profile":{"kind":"gear","base":"martial_weapon","title":null,"rank":"F","quality":"crude","balance":114,"slot":"weapon","family":"melee","atk":6,"matk":0,"def":0,"mdef":0,"value_cp":48},"source":{"turn":12,"how":"taken"}} | inventory [
+  'crude improvised spear{Ausrüsten,Fallen lassen,Geben…}',
+  'trail ration{Benutzen,Fallen lassen,Geben…}',
+  'Small Pouch{Benutzen…,Fallen lassen,Geben…}',
+  'Guild plate{Benutzen…,Fallen lassen,Geben…}',
+  'Guild contract slip: Clear the Old Crown Catacombs, Level 1{Benutzen…,Fallen lassen,Geben…}'
+]
+    click "Ausrüsten" == own words: true | weapon {"id":"obj.t26.crude_improvised_spear","object":"obj.t26.crude_improvised_spear","name":"crude improvised spear","rank":"F","slot":"weapon","family":"melee","atk":6,"matk":0,"def":0,"mdef":0} {"id":"obj.t26.crude_improvised_spear","object":"obj.t26.crude_improvised_spear","name":"crude improvised spear","rank":"F","slot":"weapon","family":"melee","atk":6,"matk":0,"def":0,"mdef":0}
+(d/e) rejected [] | ground [ 'Guild plate [Aufheben]', 'note for Ossen (trader)' ] | note {"holder":{"loc":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"},"source":{"turn":12,"how":"story"}} | plate laid_by_pc true
+    pane text [" → Day 1, 09:15"," → Day 1, 09:30","Guild plate → Aufheben","note for Ossen → Ein Händler ist hier: kaufen oder im eigenen Text erfragen"]
+    click/#take: "[SYSTEM // TAKE]\nA trader is here: what lies in a shop or by a seller is bought or asked for in the story. Nothing was taken." | own words: ["1. TAKES — note for Ossen along."] holder {"entity":"pc"}
+(f) rejected [] | ground [ 'rusted old sword [Aufheben]' ] | features [{"id":"feat.1","name":"side door barred with a rusted sword","kind":"obstacle","status":"active"}]
+    drafts ["I try to get past the side door barred with a rusted sword.","I examine the side door barred with a rusted sword."]
+    "Aufheben" on the sword: "[SYSTEM // TAKE]\n1. TAKES — rusted old sword along." | sword {"entity":"pc"} | the barred door ["side door barred with a rusted sword:active"]

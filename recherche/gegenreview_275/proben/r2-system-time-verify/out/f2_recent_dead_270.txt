@@ -1,0 +1,25 @@
+U20@24: turn 12, mode story, dead here: 3
+[A] k=0 
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[A] k=1 #take obj.t20.rusted_old_sword -> panels turn.begun=false calls=0
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[A] k=2 #take obj.t20.rusted_old_sword -> panels turn.begun=false calls=0 ; #drop obj.loot.restless_skeleton.dust.f 1 -> panels turn.begun=false calls=0
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[A] k=3 #take obj.t20.rusted_old_sword -> panels turn.begun=false calls=0 ; #drop obj.loot.restless_skeleton.dust.f 1 -> panels turn.begun=false calls=0 ; #unequip weapon -> panels turn.begun=false calls=0
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[A] k=4 #take obj.t20.rusted_old_sword -> panels turn.begun=false calls=0 ; #drop obj.loot.restless_skeleton.dust.f 1 -> panels turn.begun=false calls=0 ; #unequip weapon -> panels turn.begun=false calls=0 ; #equip starter_arcane_staff_r2 -> panels turn.begun=false calls=0
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[B] k=0 
+      -> narrated turn 13 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[B] k=1 #rest 30 -> context turn.begun=true calls=0 (window OPEN: told)
+      -> narrated turn 14 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[B] k=2 #rest 30 -> context turn.begun=true calls=0 (window OPEN: told) ; #rest 30 -> panels turn.begun=true calls=0
+      -> narrated turn 15 (calls plan): RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[B] k=3 #rest 30 -> context turn.begun=true calls=0 (window OPEN: told) ; #rest 30 -> panels turn.begun=true calls=0 ; #rest 30 -> panels turn.begun=true calls=0
+      -> narrated turn 16 (calls plan): (no RECENT DEAD line)
+[B] k=4 #rest 30 -> context turn.begun=true calls=0 (window OPEN: told) ; #rest 30 -> panels turn.begun=true calls=0 ; #rest 30 -> panels turn.begun=true calls=0 ; #rest 30 -> panels turn.begun=true calls=0
+      -> narrated turn 17 (calls plan): (no RECENT DEAD line)
+[free text] narrated turn #1 -> turn 13: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[free text] narrated turn #2 -> turn 14: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[free text] narrated turn #3 -> turn 15: RECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (r
+[free text] narrated turn #4 -> turn 16: (no RECENT DEAD line)

@@ -1,0 +1,2937 @@
+{
+ "partners s08_handel@23": {
+  "partners": [
+   "npc.npcstallholder",
+   "npc.ossen"
+  ],
+  "first_shown": "npc.npcstallholder"
+ },
+ "partners s08_handel@55": {
+  "partners": [
+   "npc.npcstallholder",
+   "npc.ossen"
+  ],
+  "first_shown": "npc.npcstallholder"
+ },
+ "partners s07_kampf@25": {
+  "partners": [
+   "npc.npcstallholder",
+   "npc.ossen"
+  ],
+  "first_shown": "npc.npcstallholder"
+ },
+ "partners s07_kampf@31": {
+  "partners": [
+   "npc.garrick",
+   "npc.npcguild_clerk_a",
+   "npc.npcoutfitter"
+  ],
+  "first_shown": "npc.npcguild_clerk_a"
+ },
+ "partners s07_kampf@43": {
+  "partners": [
+   "npc.deylmere",
+   "npc.mistress_corr"
+  ],
+  "first_shown": "npc.deylmere"
+ },
+ "partners s09_party@20": {
+  "partners": [
+   "npc.npcguild_counter_woman",
+   "npc.npcwiry_adventurer",
+   "npc.sera"
+  ],
+  "first_shown": "npc.npcguild_counter_woman"
+ },
+ "partners s09_party@37": {
+  "partners": [
+   "npc.npcambush_leader",
+   "npc.npcambush_second",
+   "npc.npcambush_third",
+   "npc.npcwiry_adventurer",
+   "npc.sera"
+  ],
+  "first_shown": "npc.npcambush_leader"
+ },
+ "A buy ration x1": {
+  "label": "I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": "offer.t22.3",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 2,
+   "terms": [
+    {
+     "name": "trail ration",
+     "units": 1,
+     "cp": 2,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "b1bb2789",
+      "input": "I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t22.3",
+        "lines": [
+         "l1"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npcstallholder",
+         "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+         "offer": "offer.t22.3",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 2,
+         "terms": [
+          {
+           "name": "trail ration",
+           "units": 1,
+           "cp": 2,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.t22.3",
+      "lines": [
+       "l1"
+      ],
+      "cp": 2,
+      "seller": "npc.npcstallholder"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 28,
+      "delta": -2,
+      "why": "trail ration"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t23.trail_ration",
+       "name": "trail ration",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": "portion",
+       "use": "food",
+       "fresh_until": 20730,
+       "profile": null,
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 11,
+        "how": "bought",
+        "from": "npc.npcstallholder"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t22.3",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — trail ration for 2 cp; he pays the merchant."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.npcstallholder"
+        ],
+        "goods": [
+         {
+          "what": "trail ration",
+          "units": 1,
+          "seller": "npc.npcstallholder"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -2,
+         "before": 30,
+         "after": 28,
+         "why": "trail ration"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   28
+  ]
+ },
+ "A2 buy ration x1 + roleplay text": {
+  "label": "I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": "offer.t22.3",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 2,
+   "terms": [
+    {
+     "name": "trail ration",
+     "units": 1,
+     "cp": 2,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "0e0e44d2",
+      "input": "I buy 1 × trail ration from the stallholder for 2 cp in total.\n\"Thanks, keep the wrapping.\""
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t22.3",
+        "lines": [
+         "l1"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npcstallholder",
+         "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+         "offer": "offer.t22.3",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 2,
+         "terms": [
+          {
+           "name": "trail ration",
+           "units": 1,
+           "cp": 2,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.t22.3",
+      "lines": [
+       "l1"
+      ],
+      "cp": 2,
+      "seller": "npc.npcstallholder"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 28,
+      "delta": -2,
+      "why": "trail ration"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t23.trail_ration",
+       "name": "trail ration",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": "portion",
+       "use": "food",
+       "fresh_until": 20730,
+       "profile": null,
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 11,
+        "how": "bought",
+        "from": "npc.npcstallholder"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t22.3",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — trail ration for 2 cp; he pays the merchant."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.npcstallholder"
+        ],
+        "goods": [
+         {
+          "what": "trail ration",
+          "units": 1,
+          "seller": "npc.npcstallholder"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -2,
+         "before": 30,
+         "after": 28,
+         "why": "trail ration"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   28
+  ]
+ },
+ "A3 buy ration x2": {
+  "draft_refused": "Die ausgewählte Ware ist in dieser Menge nicht verfügbar."
+ },
+ "B ask catalogue": {
+  "label": "I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are available.",
+  "selection": {
+   "kind": "trade.ask",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": null,
+   "rows": []
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "ea6e742c",
+      "input": "I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are available."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "other",
+        "what": "request trade terms",
+        "quote": "I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are available."
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "other",
+      "status": "resolved",
+      "quote": "I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are available."
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. DOES — \"I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are av\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "other",
+         "status": "resolved",
+         "quote": "I ask merchant, stallholder at the provisioner's stall on the north row what wares and prices are available."
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": []
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": []
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   30
+  ]
+ },
+ "C ask bid pouch": {
+  "label": "I ask merchant, stallholder at the provisioner's stall on the north row for a bid on 1 × Small Pouch. The goods stay mine until I accept.",
+  "selection": {
+   "kind": "trade.ask",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": null,
+   "rows": [
+    {
+     "id": "item.small_pouch",
+     "units": 1
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "71e4bcd6",
+      "input": "I ask merchant, stallholder at the provisioner's stall on the north row for a bid on 1 × Small Pouch. The goods stay mine until I accept."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "sell",
+        "object": "item.small_pouch",
+        "to": "npc.npcstallholder",
+        "qty": 1,
+        "inquiry": true
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "decision.opened",
+     "d": {
+      "decision": {
+       "id": "dec.t11.1",
+       "kind": "sale",
+       "what": "Small Pouch",
+       "object": "item.small_pouch",
+       "seller": "npc.npcstallholder",
+       "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+       "turn": 11,
+       "min_cp": null,
+       "qty": 1,
+       "seq": 1
+      }
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "sell",
+      "status": "pending",
+      "reason": "no_price",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. WANTS TO SELL — Small Pouch; no price is agreed."
+       ],
+       "extra": [
+        "OPEN DECISION — Alaric offers Small Pouch for sale; no price is agreed. Let the buyer name a price, then stop: he has not agreed to sell."
+       ],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "sell",
+         "status": "pending",
+         "reason": "no_price",
+         "quote": null
+        }
+       ],
+       "expected_keys": {
+        "1": "sell"
+       },
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": []
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": []
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   30
+  ]
+ },
+ "D haggle offer": {
+  "label": "I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ration. I have not accepted the deal.",
+  "selection": {
+   "kind": "trade.ask",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": "offer.t22.3",
+   "rows": []
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "fc1b07a8",
+      "input": "I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ration. I have not accepted the deal."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "other",
+        "what": "request trade terms",
+        "quote": "I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ration. I have not accepted the deal."
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "other",
+      "status": "resolved",
+      "quote": "I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ration. I have not accepted the deal."
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. DOES — \"I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ra\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "other",
+         "status": "resolved",
+         "quote": "I ask merchant, stallholder at the provisioner's stall on the north row for better terms on trail ration. I have not accepted the deal."
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": []
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": []
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   30
+  ]
+ },
+ "E hud_free ask bid pouch": {
+  "label": "I ask merchant, stallholder at the provisioner's stall on the north row for a bid on 1 × Small Pouch. The goods stay mine until I accept.",
+  "selection": {
+   "kind": "trade.ask",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": null,
+   "rows": [
+    {
+     "id": "item.small_pouch",
+     "units": 1
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 11,
+      "input_hash": "11ed7cdf",
+      "input": "What would you give me for this pouch?"
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "sell",
+        "object": "item.small_pouch",
+        "to": "npc.npcstallholder",
+        "qty": 1,
+        "inquiry": true
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "decision.opened",
+     "d": {
+      "decision": {
+       "id": "dec.t11.1",
+       "kind": "sale",
+       "what": "Small Pouch",
+       "object": "item.small_pouch",
+       "seller": "npc.npcstallholder",
+       "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+       "turn": 11,
+       "min_cp": null,
+       "qty": 1,
+       "seq": 1
+      }
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "sell",
+      "status": "pending",
+      "reason": "no_price",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 11,
+      "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 62.39,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. WANTS TO SELL — Small Pouch; no price is agreed."
+       ],
+       "extra": [
+        "OPEN DECISION — Alaric offers Small Pouch for sale; no price is agreed. Let the buyer name a price, then stop: he has not agreed to sell."
+       ],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "sell",
+         "status": "pending",
+         "reason": "no_price",
+         "quote": null
+        }
+       ],
+       "expected_keys": {
+        "1": "sell"
+       },
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 62.39,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": []
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": []
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": []
+  },
+  "coin": [
+   30,
+   30
+  ]
+ },
+ "E2 accept in hud_free": {
+  "label": "I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcstallholder",
+   "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+   "offer": "offer.t22.3",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 2,
+   "terms": [
+    {
+     "name": "trail ration",
+     "units": 1,
+     "cp": 2,
+     "object": null
+    }
+   ]
+  },
+  "action": "not_executed",
+  "notice": "Preis und Menge ausdrücklich bestätigen oder den freien Handelsentwurf verwenden.",
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": "Preis und Menge ausdrücklich bestätigen oder den freien Handelsentwurf verwenden.",
+   "events": [],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   30,
+   30
+  ]
+ },
+ "F sell lot (bid)": {
+  "label": "I sell 3 × F-Rank Risen Bones Bone, 1 × F-Rank Risen Bones Grave Dust, 3 × F-Rank Restless Skeleton Bone, 1 × F-Rank Restless Skeleton Grave Dust, 1 × F-Rank Armoured Skeleton Bone to buyer of hides and monster parts, broad woman with sawdust in her grey hair for 352 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npchide_buyer",
+   "at": "loc.alderwatch.alderwatch_market_district",
+   "offer": "offer.t60.3",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 3
+    },
+    {
+     "id": "l2",
+     "units": 1
+    },
+    {
+     "id": "l3",
+     "units": 3
+    },
+    {
+     "id": "l4",
+     "units": 1
+    },
+    {
+     "id": "l5",
+     "units": 1
+    }
+   ],
+   "direction": "sell",
+   "total_cp": 352,
+   "terms": [
+    {
+     "name": "F-Rank Risen Bones Bone",
+     "units": 3,
+     "cp": null,
+     "object": "obj.loot.risen_bones.bone.f"
+    },
+    {
+     "name": "F-Rank Risen Bones Grave Dust",
+     "units": 1,
+     "cp": null,
+     "object": "obj.loot.risen_bones.dust.f"
+    },
+    {
+     "name": "F-Rank Restless Skeleton Bone",
+     "units": 3,
+     "cp": null,
+     "object": "obj.loot.restless_skeleton.bone.f"
+    },
+    {
+     "name": "F-Rank Restless Skeleton Grave Dust",
+     "units": 1,
+     "cp": null,
+     "object": "obj.loot.restless_skeleton.dust.f"
+    },
+    {
+     "name": "F-Rank Armoured Skeleton Bone",
+     "units": 1,
+     "cp": null,
+     "object": "obj.loot.armoured_skeleton.bone.f"
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 28,
+      "input_hash": "55a811e7",
+      "input": "I sell 3 × F-Rank Risen Bones Bone, 1 × F-Rank Risen Bones Grave Dust, 3 × F-Rank Restless Skeleton Bone, 1 × F-Rank Restless Skeleton Grave Dust, 1 × F-Rank Armoured Skeleton Bone to buyer of hides and monster parts, broad woman with sawdu"
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t60.3",
+        "lines": [
+         "l1",
+         "l2",
+         "l3",
+         "l4",
+         "l5"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npchide_buyer",
+         "at": "loc.alderwatch.alderwatch_market_district",
+         "offer": "offer.t60.3",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 3
+          },
+          {
+           "id": "l2",
+           "units": 1
+          },
+          {
+           "id": "l3",
+           "units": 3
+          },
+          {
+           "id": "l4",
+           "units": 1
+          },
+          {
+           "id": "l5",
+           "units": 1
+          }
+         ],
+         "direction": "sell",
+         "total_cp": 352,
+         "terms": [
+          {
+           "name": "F-Rank Risen Bones Bone",
+           "units": 3,
+           "cp": null,
+           "object": "obj.loot.risen_bones.bone.f"
+          },
+          {
+           "name": "F-Rank Risen Bones Grave Dust",
+           "units": 1,
+           "cp": null,
+           "object": "obj.loot.risen_bones.dust.f"
+          },
+          {
+           "name": "F-Rank Restless Skeleton Bone",
+           "units": 3,
+           "cp": null,
+           "object": "obj.loot.restless_skeleton.bone.f"
+          },
+          {
+           "name": "F-Rank Restless Skeleton Grave Dust",
+           "units": 1,
+           "cp": null,
+           "object": "obj.loot.restless_skeleton.dust.f"
+          },
+          {
+           "name": "F-Rank Armoured Skeleton Bone",
+           "units": 1,
+           "cp": null,
+           "object": "obj.loot.armoured_skeleton.bone.f"
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "object.moved",
+     "d": {
+      "id": "obj.loot.risen_bones.bone.f",
+      "to": {
+       "entity": "npc.npchide_buyer"
+      }
+     }
+    },
+    {
+     "t": "object.moved",
+     "d": {
+      "id": "obj.loot.risen_bones.dust.f",
+      "to": {
+       "entity": "npc.npchide_buyer"
+      }
+     }
+    },
+    {
+     "t": "object.moved",
+     "d": {
+      "id": "obj.loot.restless_skeleton.bone.f",
+      "to": {
+       "entity": "npc.npchide_buyer"
+      }
+     }
+    },
+    {
+     "t": "object.moved",
+     "d": {
+      "id": "obj.loot.restless_skeleton.dust.f",
+      "to": {
+       "entity": "npc.npchide_buyer"
+      }
+     }
+    },
+    {
+     "t": "object.moved",
+     "d": {
+      "id": "obj.loot.armoured_skeleton.bone.f",
+      "to": {
+       "entity": "npc.npchide_buyer"
+      }
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 472,
+      "delta": 352,
+      "why": "sold F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1"
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "to": "pc",
+      "from": "npc.npchide_buyer",
+      "cp": 352,
+      "for": "F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1",
+      "at": "loc.alderwatch.alderwatch_market_district",
+      "offer": "offer.t60.3"
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t60.3",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 28,
+      "at": "loc.alderwatch.alderwatch_market_district",
+      "exposure": "scene",
+      "frame": "street",
+      "phase": "evening",
+      "base": 5,
+      "region": "settlement",
+      "misses_before": 1,
+      "p": 6,
+      "roll": 83.61,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. SELLS — F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1 to the merchant for 352 cp (3 Gold 5 Silver 2 Copper): the coin is his now, the things are the merchant's (the engine booked both)."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "street",
+         "phase": "evening",
+         "p": 6,
+         "roll": 83.61,
+         "misses": 1,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.npchide_buyer"
+        ],
+        "goods": []
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "sale",
+         "delta": 352,
+         "before": 120,
+         "after": 472,
+         "why": "sold F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   120,
+   472
+  ]
+ },
+ "F2 sell part of lot": {
+  "draft_refused": "the buyer has named no price for this selection"
+ },
+ "F3 sell lot units-1": {
+  "draft_refused": "the buyer has named no price for this selection"
+ },
+ "G buy staff 350": {
+  "label": "I buy 1 × fine E-rank arcane staff, dark ashwood with caged focus crystal from merchant, man with burn-scarred forearms for 350 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcoutfitter",
+   "at": "loc.alderwatch.guild_hall",
+   "offer": "offer.t30.4",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 350,
+   "terms": [
+    {
+     "name": "fine E-rank arcane staff, dark ashwood with caged focus crystal",
+     "units": 1,
+     "cp": 350,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 15,
+      "input_hash": "2ea91435",
+      "input": "I buy 1 × fine E-rank arcane staff, dark ashwood with caged focus crystal from merchant, man with burn-scarred forearms for 350 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t30.4",
+        "lines": [
+         "l1"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npcoutfitter",
+         "at": "loc.alderwatch.guild_hall",
+         "offer": "offer.t30.4",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 350,
+         "terms": [
+          {
+           "name": "fine E-rank arcane staff, dark ashwood with caged focus crystal",
+           "units": 1,
+           "cp": 350,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.t30.4",
+      "lines": [
+       "l1"
+      ],
+      "cp": 350,
+      "seller": "npc.npcoutfitter"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 878,
+      "delta": -350,
+      "why": "fine E-rank arcane staff, dark ashwood with caged focus crystal"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with_caged_focus_crystal",
+       "name": "fine E-rank arcane staff, dark ashwood with caged focus crystal",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": null,
+       "use": "equipment",
+       "profile": {
+        "kind": "gear",
+        "base": "arcane_focus",
+        "title": "staff",
+        "rank": "E",
+        "quality": "fine",
+        "slot": "weapon",
+        "family": "focus",
+        "atk": 0,
+        "matk": 20,
+        "def": 0,
+        "mdef": 0,
+        "value_cp": 280
+       },
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 15,
+        "how": "bought",
+        "from": "npc.npcoutfitter"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t30.4",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 15,
+      "at": "loc.alderwatch.guild_hall",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 1,
+      "p": 4,
+      "roll": 15.47,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — fine E-rank arcane staff, dark ashwood with caged focus crystal for 350 cp (3 Gold 5 Silver); he pays the merchant."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 4,
+         "roll": 15.47,
+         "misses": 1,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.npcoutfitter"
+        ],
+        "goods": [
+         {
+          "what": "fine E-rank arcane staff, dark ashwood with caged focus crystal",
+          "units": 1,
+          "seller": "npc.npcoutfitter"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -350,
+         "before": 1228,
+         "after": 878,
+         "why": "fine E-rank arcane staff, dark ashwood with caged focus crystal"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   1228,
+   878
+  ]
+ },
+ "H buy primer x2": {
+  "label": "I buy 2 × Primer of Strike from clerk, broad woman with iron-grey braids for 160 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcguild_clerk_a",
+   "at": "loc.alderwatch.guild_hall",
+   "offer": "offer.manuals.localderwatchguild_hall",
+   "rows": [
+    {
+     "id": "strike",
+     "units": 2
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 160,
+   "terms": [
+    {
+     "name": "Primer of Strike",
+     "units": 2,
+     "cp": 160,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 15,
+      "input_hash": "d5305995",
+      "input": "I buy 2 × Primer of Strike from clerk, broad woman with iron-grey braids for 160 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.manuals.localderwatchguild_hall",
+        "lines": [
+         "strike"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npcguild_clerk_a",
+         "at": "loc.alderwatch.guild_hall",
+         "offer": "offer.manuals.localderwatchguild_hall",
+         "rows": [
+          {
+           "id": "strike",
+           "units": 2
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 160,
+         "terms": [
+          {
+           "name": "Primer of Strike",
+           "units": 2,
+           "cp": 160,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.manuals.localderwatchguild_hall",
+      "lines": [
+       "strike"
+      ],
+      "units": [
+       2
+      ],
+      "cp": 160,
+      "seller": "npc.npcguild_clerk_a"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 1068,
+      "delta": -160,
+      "why": "2 Primer of Strike"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t31.primer_of_strike",
+       "name": "Primer of Strike",
+       "kind": "item",
+       "stack": true,
+       "qty": 2,
+       "unit": null,
+       "use": "tool",
+       "profile": {
+        "kind": "skill_source",
+        "source": "manual",
+        "title": "manual",
+        "rank": "F",
+        "fn": "strike",
+        "tags": [],
+        "aspects": [],
+        "value_cp": 120
+       },
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 15,
+        "how": "bought",
+        "from": "npc.npcguild_clerk_a"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.manuals.localderwatchguild_hall",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 15,
+      "at": "loc.alderwatch.guild_hall",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 1,
+      "p": 4,
+      "roll": 15.47,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — 2 Primer of Strike for 160 cp (1 Gold 6 Silver); he pays the clerk."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 4,
+         "roll": 15.47,
+         "misses": 1,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": [
+         {
+          "what": "Primer of Strike",
+          "units": 2,
+          "seller": "npc.npcguild_clerk_a"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -160,
+         "before": 1228,
+         "after": 1068,
+         "why": "2 Primer of Strike"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   1228,
+   1068
+  ]
+ },
+ "H2 buy two primers": {
+  "label": "I buy 1 × Primer of Strike, 1 × Primer of Ward from clerk, broad woman with iron-grey braids for 160 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.npcguild_clerk_a",
+   "at": "loc.alderwatch.guild_hall",
+   "offer": "offer.manuals.localderwatchguild_hall",
+   "rows": [
+    {
+     "id": "strike",
+     "units": 1
+    },
+    {
+     "id": "ward",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 160,
+   "terms": [
+    {
+     "name": "Primer of Strike",
+     "units": 1,
+     "cp": 80,
+     "object": null
+    },
+    {
+     "name": "Primer of Ward",
+     "units": 1,
+     "cp": 80,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 15,
+      "input_hash": "2aa3ab20",
+      "input": "I buy 1 × Primer of Strike, 1 × Primer of Ward from clerk, broad woman with iron-grey braids for 160 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.manuals.localderwatchguild_hall",
+        "lines": [
+         "strike",
+         "ward"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.npcguild_clerk_a",
+         "at": "loc.alderwatch.guild_hall",
+         "offer": "offer.manuals.localderwatchguild_hall",
+         "rows": [
+          {
+           "id": "strike",
+           "units": 1
+          },
+          {
+           "id": "ward",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 160,
+         "terms": [
+          {
+           "name": "Primer of Strike",
+           "units": 1,
+           "cp": 80,
+           "object": null
+          },
+          {
+           "name": "Primer of Ward",
+           "units": 1,
+           "cp": 80,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.manuals.localderwatchguild_hall",
+      "lines": [
+       "strike",
+       "ward"
+      ],
+      "cp": 160,
+      "seller": "npc.npcguild_clerk_a"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 1068,
+      "delta": -160,
+      "why": "Primer of Strike, Primer of Ward"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t31.primer_of_strike",
+       "name": "Primer of Strike",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": null,
+       "use": "tool",
+       "profile": {
+        "kind": "skill_source",
+        "source": "manual",
+        "title": "manual",
+        "rank": "F",
+        "fn": "strike",
+        "tags": [],
+        "aspects": [],
+        "value_cp": 120
+       },
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 15,
+        "how": "bought",
+        "from": "npc.npcguild_clerk_a"
+       }
+      }
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t31.primer_of_ward",
+       "name": "Primer of Ward",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": null,
+       "use": "tool",
+       "profile": {
+        "kind": "skill_source",
+        "source": "manual",
+        "title": "manual",
+        "rank": "F",
+        "fn": "ward",
+        "tags": [],
+        "aspects": [],
+        "value_cp": 120
+       },
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 15,
+        "how": "bought",
+        "from": "npc.npcguild_clerk_a"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.manuals.localderwatchguild_hall",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 15,
+      "at": "loc.alderwatch.guild_hall",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 1,
+      "p": 4,
+      "roll": 15.47,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — Primer of Strike, Primer of Ward for 160 cp (1 Gold 6 Silver); he pays the clerk."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 4,
+         "roll": 15.47,
+         "misses": 1,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [],
+        "goods": [
+         {
+          "what": "Primer of Strike",
+          "units": 1,
+          "seller": "npc.npcguild_clerk_a"
+         },
+         {
+          "what": "Primer of Ward",
+          "units": 1,
+          "seller": "npc.npcguild_clerk_a"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -160,
+         "before": 1228,
+         "after": 1068,
+         "why": "Primer of Strike, Primer of Ward"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   1228,
+   1068
+  ]
+ },
+ "I wrong party for offer": {
+  "draft_refused": "Dieses Angebot ist hier nicht mehr offen."
+ },
+ "J deylmere offer.t38.7 whole": {
+  "label": "I buy 1 × Mana Sense — manual, Deylmere's transcription from Deylmere, arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions, small for 130 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.deylmere",
+   "at": "loc.alderwatch.deylmeres_readings_requisites",
+   "offer": "offer.t38.7",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 130,
+   "terms": [
+    {
+     "name": "Mana Sense — manual, Deylmere's transcription",
+     "units": 1,
+     "cp": 130,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 21,
+      "input_hash": "ccce8398",
+      "input": "I buy 1 × Mana Sense — manual, Deylmere's transcription from Deylmere, arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions, small for 130 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t38.7",
+        "lines": [
+         "l1"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.deylmere",
+         "at": "loc.alderwatch.deylmeres_readings_requisites",
+         "offer": "offer.t38.7",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 130,
+         "terms": [
+          {
+           "name": "Mana Sense — manual, Deylmere's transcription",
+           "units": 1,
+           "cp": 130,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.t38.7",
+      "lines": [
+       "l1"
+      ],
+      "cp": 130,
+      "seller": "npc.deylmere"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 748,
+      "delta": -130,
+      "why": "Mana Sense — manual, Deylmere's transcription"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t43.mana_sense_manual_deylmeres_transcription",
+       "name": "Mana Sense — manual, Deylmere's transcription",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": null,
+       "use": "tool",
+       "profile": null,
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 21,
+        "how": "bought",
+        "from": "npc.deylmere"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t38.7",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 21,
+      "at": "loc.alderwatch.deylmeres_readings_requisites",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 42.28,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — Mana Sense — manual, Deylmere's transcription for 130 cp (1 Gold 3 Silver); he pays Deylmere."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 42.28,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.deylmere"
+        ],
+        "goods": [
+         {
+          "what": "Mana Sense — manual, Deylmere's transcription",
+          "units": 1,
+          "seller": "npc.deylmere"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -130,
+         "before": 878,
+         "after": 748,
+         "why": "Mana Sense — manual, Deylmere's transcription"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   878,
+   748
+  ]
+ },
+ "J deylmere offer.t42.8 whole": {
+  "label": "I buy 1 × E-rank Frost Ward skill stone, ice-aspected barrier from Deylmere, arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions, small for 220 cp in total.",
+  "selection": {
+   "kind": "trade.accept",
+   "party": "npc.deylmere",
+   "at": "loc.alderwatch.deylmeres_readings_requisites",
+   "offer": "offer.t42.8",
+   "rows": [
+    {
+     "id": "l1",
+     "units": 1
+    }
+   ],
+   "direction": "buy",
+   "total_cp": 220,
+   "terms": [
+    {
+     "name": "E-rank Frost Ward skill stone, ice-aspected barrier",
+     "units": 1,
+     "cp": 220,
+     "object": null
+    }
+   ]
+  },
+  "action": "context",
+  "notice": null,
+  "err": null,
+  "record": {
+   "route": "v4",
+   "action_error": null,
+   "events": [
+    {
+     "t": "turn.begun",
+     "d": {
+      "turn": 21,
+      "input_hash": "26814d66",
+      "input": "I buy 1 × E-rank Frost Ward skill stone, ice-aspected barrier from Deylmere, arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions, small for 220 cp in total."
+     }
+    },
+    {
+     "t": "cmd.interpreted",
+     "d": {
+      "version": "plan-c0.2",
+      "source": "json",
+      "ms": 0,
+      "failed": false,
+      "commands": [
+       {
+        "seq": 1,
+        "type": "offer.accept",
+        "offer": "offer.t42.8",
+        "lines": [
+         "l1"
+        ],
+        "hudTrade": {
+         "kind": "trade.accept",
+         "party": "npc.deylmere",
+         "at": "loc.alderwatch.deylmeres_readings_requisites",
+         "offer": "offer.t42.8",
+         "rows": [
+          {
+           "id": "l1",
+           "units": 1
+          }
+         ],
+         "direction": "buy",
+         "total_cp": 220,
+         "terms": [
+          {
+           "name": "E-rank Frost Ward skill stone, ice-aspected barrier",
+           "units": 1,
+           "cp": 220,
+           "object": null
+          }
+         ]
+        }
+       }
+      ],
+      "dropped": []
+     }
+    },
+    {
+     "t": "transaction.completed",
+     "d": {
+      "offer": "offer.t42.8",
+      "lines": [
+       "l1"
+      ],
+      "cp": 220,
+      "seller": "npc.deylmere"
+     }
+    },
+    {
+     "t": "coin.changed",
+     "d": {
+      "id": "pc",
+      "value": 658,
+      "delta": -220,
+      "why": "E-rank Frost Ward skill stone, ice-aspected barrier"
+     }
+    },
+    {
+     "t": "object.created",
+     "d": {
+      "object": {
+       "id": "obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier",
+       "name": "E-rank Frost Ward skill stone, ice-aspected barrier",
+       "kind": "item",
+       "stack": false,
+       "qty": 1,
+       "unit": null,
+       "use": "tool",
+       "profile": {
+        "kind": "skill_source",
+        "source": "stone",
+        "title": "Skill Stone",
+        "rank": "E",
+        "fn": "ward",
+        "tags": [],
+        "aspects": [
+         "Ice"
+        ],
+        "value_cp": 800
+       },
+       "holder": {
+        "entity": "pc"
+       },
+       "marks": [],
+       "for_quests": [],
+       "source": {
+        "turn": 21,
+        "how": "bought",
+        "from": "npc.deylmere"
+       }
+      }
+     }
+    },
+    {
+     "t": "offer.closed",
+     "d": {
+      "id": "offer.t42.8",
+      "status": "accepted"
+     }
+    },
+    {
+     "t": "cmd.resolved",
+     "d": {
+      "seq": 1,
+      "type": "offer.accept",
+      "status": "resolved",
+      "quote": null
+     }
+    },
+    {
+     "t": "pulse.rolled",
+     "d": {
+      "v": 2,
+      "turn": 21,
+      "at": "loc.alderwatch.deylmeres_readings_requisites",
+      "exposure": "scene",
+      "frame": "inside",
+      "phase": "day",
+      "base": 3,
+      "region": "settlement",
+      "misses_before": 2,
+      "p": 5,
+      "roll": 42.28,
+      "open": false,
+      "kind": null,
+      "leg": null
+     }
+    },
+    {
+     "t": "outcome.recorded",
+     "d": {
+      "outcome": {
+       "kind": "v4",
+       "actions": [
+        "1. ACCEPTS the offer — E-rank Frost Ward skill stone, ice-aspected barrier for 220 cp (2 Gold 2 Silver); he pays Deylmere."
+       ],
+       "extra": [],
+       "resolutions": [
+        {
+         "seq": 1,
+         "type": "offer.accept",
+         "status": "resolved",
+         "quote": null
+        }
+       ],
+       "expected_keys": {},
+       "auth": {
+        "go": null,
+        "gos": [],
+        "roam": false,
+        "take": [],
+        "takeNames": {},
+        "gather": false,
+        "rest": false,
+        "timeCap": 120,
+        "pulse": {
+         "v": 2,
+         "governs": true,
+         "rolled": true,
+         "exposure": "scene",
+         "eligible": true,
+         "frame": "inside",
+         "phase": "day",
+         "p": 5,
+         "roll": 42.28,
+         "misses": 2,
+         "open": false,
+         "kind": null
+        },
+        "c": true,
+        "booked_min": 0,
+        "recovered": false
+       },
+       "conditionals": [],
+       "booked": {
+        "registration": false,
+        "grants": [],
+        "turnIns": [],
+        "accepted": [],
+        "sellers": [
+         "npc.deylmere"
+        ],
+        "goods": [
+         {
+          "what": "E-rank Frost Ward skill stone, ice-aspected barrier",
+          "units": 1,
+          "seller": "npc.deylmere"
+         }
+        ]
+       },
+       "board": null,
+       "search_checks": [],
+       "check_die": null,
+       "interp_failed": false,
+       "dropped": [],
+       "coin": [
+        {
+         "kind": "purchase",
+         "delta": -220,
+         "before": 878,
+         "after": 658,
+         "why": "E-rank Frost Ward skill stone, ice-aspected barrier"
+        }
+       ]
+      },
+      "situations": []
+     }
+    }
+   ],
+   "panels": null,
+   "plan_dropped": null
+  },
+  "coin": [
+   878,
+   658
+  ]
+ }
+}

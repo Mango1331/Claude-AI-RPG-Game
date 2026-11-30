@@ -1,0 +1,9 @@
+A=p270 B=p275
+{"player_turns":656,"replies":547,"kinds":{"command":106,"planned":480,"typed:quest.accept/hud_roleplay":26,"typed:phase/hud_roleplay":7,"typed:attack/hud_roleplay":26,"v4":3,"typed:trade.accept/hud_roleplay":5,"typed:quest.accept/hud_free":3},"plan_requests":518,"extract_requests":547,"prompt_bytes_compared":100743307,"turns_with_unscripted_call":69,"turns_that_threw":0,"fresh_player_record_equals_stored_A":172,"replyA_equals_stored_A":306,"turns_differing_between_builds":2}
+sections differing: {"player.result":2,"player.record":2,"player.state_after":2,"replyA.record":2,"replyA.display":2,"replyA.state_after":2,"replyB.extractor_request":2,"replyB.requests":2,"replyB.record":2,"replyB.display":2,"replyB.state_after":2}
+
+DIFF fixture:user20#49  [planned] "*i turn back and exit the dungeon. I then make my way back to the guild hall and" stored_build=4.3.0-c.6.6.270
+   sections: player.result, player.record, player.state_after, replyA.record, replyA.display, replyA.state_after, replyB.extractor_request, replyB.requests, replyB.record, replyB.display, replyB.state_after
+
+DIFF testrun_10b/user-20261129-173129-270/originals/chat.jsonl#49  [planned] "*i turn back and exit the dungeon. I then make my way back to the guild hall and" stored_build=4.3.0-c.6.6.270
+   sections: player.result, player.record, player.state_after, replyA.record, replyA.display, replyA.state_after, replyB.extractor_request, replyB.requests, replyB.record, replyB.display, replyB.state_after

@@ -1,0 +1,248 @@
+
+== b. free-text turn-in outside a hall (no GO)
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(not at a Guild hall)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60
+ ],
+ "quest": "active"
+}
+
+== c. state
+{
+ "n": 14,
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "active",
+ "coin": 30
+}
+
+== c. free-text turn-in in the hall, not ready
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  30,
+  30
+ ],
+ "quest": "active",
+ "lines": [
+  "1. TURNS IN — \"Clear Old Crown Catacombs Level 1\": the desk refuses it, Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared."
+ ]
+}
+
+== d. at the hall
+{
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 60,
+ "quest": "active",
+ "held": [
+  "Guild plate×1",
+  "Guild contract slip: Clear Old Crown Catacombs Level 1×1",
+  "F-Rank Restless Skeleton Bone×5",
+  "F-Rank Restless Skeleton Grave Dust×2",
+  "F-Rank Skeletal Gravekeeper Bone×1",
+  "F-Rank Gallery Warden Trophy×1",
+  "F-Rank Armoured Skeleton Bone×1",
+  "antler-handled knife×1"
+ ]
+}
+
+== d. turned in
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_cat",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_o",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_ha"
+  ]
+ },
+ "coin": [
+  60,
+  150
+ ],
+ "quest": "completed",
+ "slip": {
+  "consumed": "guild"
+ },
+ "held": [
+  "Guild plate×1",
+  "F-Rank Restless Skeleton Bone×5",
+  "F-Rank Restless Skeleton Grave Dust×2",
+  "F-Rank Skeletal Gravekeeper Bone×1",
+  "F-Rank Gallery Warden Trophy×1",
+  "F-Rank Armoured Skeleton Bone×1",
+  "antler-handled knife×1"
+ ]
+}
+
+== e. regenerate of the same message
+{
+ "action": "context",
+ "calls": [],
+ "coin": 150,
+ "payouts": 1
+}
+
+== d2. second turn-in by id
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(already_completed)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  150,
+  150
+ ]
+}
+
+== d2. second turn-in without a name
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(already_completed)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  150,
+  150
+ ]
+}
+
+== g. two contracts
+[
+ [
+  "quest.clear_old_crown_catacombs_level_1",
+  90,
+  true,
+  null
+ ],
+ [
+  "quest.test_second",
+  40,
+  true,
+  null
+ ]
+]
+
+== g1. GO + turn-in without a name, two ready
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:clarify(which contract?)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60
+ ],
+ "quests": [
+  "active",
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NEEDS CLARIFICATION — \"turn in my contracts\" → quest.turn_in: which contract?",
+  "QUESTION — which contract does he turn in: Clear Old Crown Catacombs Level 1 or Survey the Old Mill? (only this step waits; the rest of the message was taken)",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== g2. GO + two named turn-ins
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]",
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  190
+ ],
+ "quests": [
+  "completed",
+  "completed"
+ ],
+ "payouts": [
+  90,
+  40
+ ],
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "COIN +4 Silver → 1 Gold 9 Silver · Guild payout: Survey the Old Mill",
+  "+450 XP → XP 210/700 · Quest XP: Survey the Old Mill",
+  "LEVEL UP → Level 7 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Survey the Old Mill (Novice)",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}

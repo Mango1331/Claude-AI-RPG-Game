@@ -1,0 +1,12 @@
+e7 keeper probe: a kept object exists in MARKET@25 ["obj.npc.ossen.weapon","npc.ossen",true]
+#drop obj.t23.trail_ration 9 -> ["[SYSTEM // DROP]\nHe carries 1 of trail ration.","events",0,"calls",0]
+#take obj.t20.rusted_old_sword 9 -> ["[SYSTEM // TAKE]\nThere are 1 of rusted old sword here.","events",0,"calls",0]
+#use obj.t23.trail_ration 3 -> ["[SYSTEM // USE]\n1. EATS — 1 portion of trail ration; none left. No other meal is eaten or used up.","events",5,"calls",0]
+#drop obj.t23.trail_ration 0 -> ["[SYSTEM // DROP]\nHe carries 1 of trail ration.","events",0,"calls",0]
+sword holder/in [{"loc":"loc.old_crown_catacombs.l1_s1"},null,{"ok":true}]
+features here []
+stones in s10_charakter@43 [["obj.t34.e_rank_arcane_skill_stone",{"entity":"npc.deylmere"},"tool","skill_source"],["obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread",{"loc":"loc.alderwatch.deylmeres_readings_requisites"},"tool","skill_source"]]
+inventory useAs [["fine E-rank arcane staff, dark","equipment",null,true],["trail ration","food","system",false],["Small Pouch","tool","turn",false],["Guild plate","tool","turn",false],["Guild contract slip: Clear the","tool","turn",false]]
+catalogue items by use|restore {"equipment|-":15,"consumable|-":1,"tool|-":1}
+consumables without restore (first 12) ["standard_arrow"]
+p3 exit=0

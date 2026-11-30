@@ -1,0 +1,3 @@
+k=0: request 63769 chars; mentions: {"skeleton":10,"Restless Skeleton B":2,"Skeleton":1,"mon.old_crown_catacombs_c1_l1_e1_1":1,"Restless Skeleton A":1,"mon.old_crown_catacombs_c1_l1_e1_2":1,"mon.old_crown_catacombs_c1_l1_e1_3":1,"Restless Skeleton C":1}
+    ECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): mon.old_crown_catacombs_c1_l1_e1_1 [Restless Skeleton A] (restless skeleton, yellow-white bone
+k=3: request 62798 chars; mentions: {"skeleton":8,"Restless Skeleton B":1,"Skeleton":2}

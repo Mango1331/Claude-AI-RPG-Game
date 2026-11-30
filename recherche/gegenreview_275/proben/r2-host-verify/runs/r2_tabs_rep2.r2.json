@@ -1,0 +1,459 @@
+{
+ "started": "2026-11-30T11:01:48.033Z",
+ "parts": [
+  "tabs"
+ ],
+ "results": {
+  "tabs": {
+   "cases": [
+    {
+     "scn": "town",
+     "tabs": [
+      "travel@766",
+      "quests@766",
+      "present@766",
+      "inventory@766",
+      "party@766",
+      "rest@766",
+      "sheet@794"
+     ],
+     "n": 7,
+     "rows": 2,
+     "labelsShown": 7,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 670,
+      "w": 588,
+      "h": 191
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 766,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 676,
+      "w": 572,
+      "h": 85
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 633
+    },
+    {
+     "scn": "hall",
+     "tabs": [
+      "travel@766",
+      "quests@766",
+      "present@766",
+      "inventory@766",
+      "party@766",
+      "trade@766",
+      "rest@794",
+      "sheet@794"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 670,
+      "w": 588,
+      "h": 191
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 766,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 676,
+      "w": 572,
+      "h": 85
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 633
+    },
+    {
+     "scn": "dungeon",
+     "tabs": [
+      "travel@670",
+      "quests@670",
+      "present@670",
+      "inventory@670",
+      "party@670",
+      "rest@670",
+      "map@699",
+      "sheet@699"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 575,
+      "w": 588,
+      "h": 286
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 670,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 581,
+      "w": 572,
+      "h": 85
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 538
+    },
+    {
+     "scn": "fight",
+     "tabs": [
+      "travel(x)@768",
+      "quests(x)@768",
+      "present@768",
+      "inventory@768",
+      "party@768",
+      "rest(x)@768",
+      "map@796",
+      "sheet@796"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 655,
+      "w": 588,
+      "h": 207
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 768,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 661,
+      "w": 572,
+      "h": 103
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 618
+    },
+    {
+     "scn": "trade",
+     "tabs": [
+      "travel@766",
+      "quests@766",
+      "present@766",
+      "inventory@766",
+      "party@766",
+      "trade@794",
+      "rest@794",
+      "sheet@794"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 650,
+      "w": 588,
+      "h": 211
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 766,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 657,
+      "w": 572,
+      "h": 105
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 613
+    },
+    {
+     "scn": "party",
+     "tabs": [
+      "travel@670",
+      "quests@670",
+      "present@670",
+      "inventory@670",
+      "party@670",
+      "trade@699",
+      "rest@699",
+      "sheet@699"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 555,
+      "w": 588,
+      "h": 306
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 670,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 561,
+      "w": 572,
+      "h": 105
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 518
+    },
+    {
+     "scn": "charakter",
+     "tabs": [
+      "travel@748",
+      "quests@748",
+      "present@748",
+      "inventory@748",
+      "party@748",
+      "trade@776",
+      "rest@776",
+      "map@776",
+      "sheet@776"
+     ],
+     "n": 9,
+     "rows": 2,
+     "labelsShown": 9,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 634,
+      "w": 588,
+      "h": 227
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 748,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 641,
+      "w": 572,
+      "h": 103
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 597
+    },
+    {
+     "scn": "u20",
+     "tabs": [
+      "travel@766",
+      "quests@766",
+      "present@766",
+      "inventory@766",
+      "party@766",
+      "rest@766",
+      "map@794",
+      "sheet@794"
+     ],
+     "n": 8,
+     "rows": 2,
+     "labelsShown": 8,
+     "chatWidthSetting": 50,
+     "sheldWidthVar": "50vw",
+     "sheld": {
+      "x": 295,
+      "y": 35,
+      "w": 590,
+      "h": 864
+     },
+     "composer": {
+      "x": 296,
+      "y": 670,
+      "w": 588,
+      "h": 191
+     },
+     "tabrow": {
+      "x": 304,
+      "y": 766,
+      "w": 572,
+      "h": 54
+     },
+     "statusbar": {
+      "x": 304,
+      "y": 676,
+      "w": 572,
+      "h": 85
+     },
+     "vw": 1180,
+     "vh": 900,
+     "chatClientH": 633
+    }
+   ],
+   "town100": {
+    "tabs": [
+     "travel@794",
+     "quests@794",
+     "present@794",
+     "inventory@794",
+     "party@794",
+     "rest@794",
+     "sheet@794"
+    ],
+    "n": 7,
+    "rows": 1,
+    "labelsShown": 7,
+    "chatWidthSetting": 100,
+    "sheldWidthVar": "100vw",
+    "sheld": {
+     "x": 0,
+     "y": 35,
+     "w": 1180,
+     "h": 864
+    },
+    "composer": {
+     "x": 1,
+     "y": 734,
+     "w": 1178,
+     "h": 127
+    },
+    "tabrow": {
+     "x": 9,
+     "y": 794,
+     "w": 1162,
+     "h": 26
+    },
+    "statusbar": {
+     "x": 9,
+     "y": 740,
+     "w": 1162,
+     "h": 50
+    },
+    "vw": 1180,
+    "vh": 900,
+    "chatClientH": 697
+   },
+   "town50again": {
+    "tabs": [
+     "travel@766",
+     "quests@766",
+     "present@766",
+     "inventory@766",
+     "party@766",
+     "rest@766",
+     "sheet@794"
+    ],
+    "n": 7,
+    "rows": 2,
+    "labelsShown": 7,
+    "chatWidthSetting": 50,
+    "sheldWidthVar": "50vw",
+    "sheld": {
+     "x": 295,
+     "y": 35,
+     "w": 590,
+     "h": 864
+    },
+    "composer": {
+     "x": 296,
+     "y": 670,
+     "w": 588,
+     "h": 191
+    },
+    "tabrow": {
+     "x": 304,
+     "y": 766,
+     "w": 572,
+     "h": 54
+    },
+    "statusbar": {
+     "x": 304,
+     "y": 676,
+     "w": 572,
+     "h": 85
+    },
+    "vw": 1180,
+    "vh": 900,
+    "chatClientH": 633
+   }
+  }
+ },
+ "notes": []
+}

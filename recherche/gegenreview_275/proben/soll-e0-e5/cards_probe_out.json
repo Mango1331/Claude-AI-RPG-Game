@@ -1,0 +1,167 @@
+{
+ "turns": 237,
+ "withCard": 182,
+ "emptyModel": 55,
+ "chanceInVisibleChip": [],
+ "undefinedInText": [],
+ "pulse": [
+  {
+   "turn": "user20 5/6",
+   "pulse": {
+    "reason": null,
+    "rolled": true,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.rolled",
+    "pulse.outcome"
+   ],
+   "card": [
+    "Ort: Adventurers' Guild hall, Alderwatch",
+    "+15 min · Day 1, 09:15"
+   ]
+  },
+  {
+   "turn": "user20 7/8",
+   "pulse": {
+    "reason": "hard_stop",
+    "rolled": false,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.outcome"
+   ],
+   "card": []
+  },
+  {
+   "turn": "user20 9/10",
+   "pulse": {
+    "reason": null,
+    "rolled": true,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.rolled",
+    "pulse.outcome"
+   ],
+   "card": [
+    "Münzen −2 Silver",
+    "+ Guild plate"
+   ]
+  },
+  {
+   "turn": "user20 11/12",
+   "pulse": {
+    "reason": "board",
+    "rolled": false,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.outcome"
+   ],
+   "card": [
+    "+5 min · Day 1, 09:20"
+   ]
+  },
+  {
+   "turn": "user20 13/14",
+   "pulse": {
+    "reason": null,
+    "rolled": true,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.rolled",
+    "pulse.outcome"
+   ],
+   "card": [
+    "+ Guild contract slip: Clear Old Crown Catacombs Level 1",
+    "Auftrag angenommen: Clear Old Crown Catacombs Level 1"
+   ]
+  },
+  {
+   "turn": "user20 15/16",
+   "pulse": {
+    "reason": null,
+    "rolled": true,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.rolled",
+    "pulse.outcome"
+   ],
+   "card": [
+    "Ort: Old Crown Catacombs",
+    "+1 h · Day 1, 10:20"
+   ]
+  },
+  {
+   "turn": "user20 17/18",
+   "pulse": {
+    "reason": "dungeon_ahead",
+    "rolled": false,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.outcome"
+   ],
+   "card": [
+    "Ort: part 1 of level 1",
+    "+15 min · Day 1, 10:35"
+   ]
+  },
+  {
+   "turn": "user20 27/28",
+   "pulse": {
+    "reason": null,
+    "rolled": true,
+    "event": null
+   },
+   "pulseEvents": [
+    "pulse.rolled",
+    "pulse.outcome"
+   ],
+   "card": [
+    "+2 h · Day 1, 12:35",
+    "HP +18 (52/90)",
+    "MP +42 (86/140)"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "turn": "user20 27/28",
+   "input": "#rest 120",
+   "card": [
+    "+2 h · Day 1, 12:35",
+    "HP +18 (52/90)",
+    "MP +42 (86/140)"
+   ]
+  },
+  {
+   "turn": "s01_stadt 29/30",
+   "input": "*I rest for 2 hours*",
+   "card": [
+    "+2 h · Day 1, 15:30",
+    "HP +18 (81/90)",
+    "MP +38 (68/128)"
+   ]
+  },
+  {
+   "turn": "s05_pulse_halt 21/22",
+   "input": "I leave the catacombs behind and travel east to the wayside ",
+   "card": [
+    "Ort: wayside shrine at the stream crossing",
+    "+4 h · Day 1, 14:40",
+    "Nicht ausgeführt: „I'll stop at that shrine for the evening“ – die Ankunft steht noch aus"
+   ]
+  }
+ ],
+ "halts": {
+  "not at a Guild hall": 1,
+  "no Guild board here": 1,
+  "arrival pending": 11,
+  "the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls": 2,
+  "already_completed": 1
+ }
+}

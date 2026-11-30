@@ -1,0 +1,10 @@
+
+at loc.old_mill.store (inside): arch → Cellar | chute → Pit | iron door → Strong room [GESPERRT: versperrt: locked iron door] | Zum Ausgang: Old mill | Hinaus und weiter: Alderwatch
+
+at loc.old_mill.cellar (inside): Hinaus: Old mill | ladder → Loft | arch → Store room | Hinaus und weiter: Alderwatch
+
+at loc.old_mill.pit (inside): Zum Ausgang: Old mill [GESPERRT: kein bekannter offener Weg] | Hinaus und weiter: Alderwatch [GESPERRT: kein bekannter offener Weg]
+
+at loc.old_mill (town): Adventurers' Guild hall, Alderwatch | public roadside verge outside Alderwatch | Alderwatch | Crownheart | Marrow's Ford | Zum Tor: Old Crown Catacombs | Crowan's Mill millpond and sluice, two miles east of Alderwatch | the stone culvert under the Well Road, half a day's ride north of Alderwatch | the old barrow field by the Weeping Ford, west of Alderwatch | Adventurers' Guild hall, Crownheart
+
+pairs 62; identical 62

@@ -1,0 +1,60 @@
+
+## 1 combined way out, trap CATCHES him (stop)   [stop=l1_s2 pulse=dungeon_leg]
+   · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+   · 2. NOT DONE — "turn the quest in": the walk of step 1 stops in part 2 of level 1, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   · KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)
+   → drives-on line: false; stop line: true; THE ROAD: false; TURNS IN: false  
+
+## 2 combined way out, trap AVOIDED   [stop=- pulse=dungeon_leg]
+   · 1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+   · 2. TURNS IN, when he reaches the Guild hall — "Clear Old Crown Catacombs Level 1": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get that far; if he does not reach part 2 of level 1 in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.
+   · KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)
+   · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.
+   → drives-on line: true; stop line: false; THE ROAD: true; TURNS IN: true  
+
+## 3 two GO steps (User20 plan), trap CATCHES him in leg 2   [stop=-,l1_s2 pulse=dungeon_leg]
+   · 1. GOES — to part 3 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+   · 2. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+   · 3. NOT DONE — "turn the quest in": the walk of step 2 stops in part 2 of level 1, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   · KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)
+   → drives-on line: false; stop line: true; THE ROAD: false; TURNS IN: false  
+
+## 4 two GO steps (User20 plan), trap AVOIDED   [stop=-,- pulse=dungeon_leg]
+   · 1. GOES — to part 3 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+   · 2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+   · 3. TURNS IN, when he reaches the Guild hall — "Clear Old Crown Catacombs Level 1": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his. If the reply does not reach the hall, nothing is turned in.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get that far; if he does not reach part 2 of level 1 in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.
+   · KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)
+   · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.
+   → drives-on line: true; stop line: false; THE ROAD: true; TURNS IN: true  
+
+## 5 trap in the destination room, CATCHES him   [stop=- pulse=undefined]
+   · 1. GOES — to part 2 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — through part 3 of level 1: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   · PULSE (the engine's; level 1) — ONE thing happens around him that he notices: something STRANGE: an odd light, sound, draught or old magic of this place; it has no effect on him unless he acts on it. No foe: the level's foes come only as the engine adds them. It moves him nowhere and binds him to nothing; what he does about it is his decision.
+   → drives-on line: false; stop line: false; THE ROAD: false; TURNS IN: false  
+
+## 6 trap in the destination room, AVOIDED   [stop=- pulse=undefined]
+   · 1. GOES — to part 2 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — through part 3 of level 1: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   · PULSE (the engine's; level 1) — ONE thing happens around him that he notices: something STRANGE: an odd light, sound, draught or old magic of this place; it has no effect on him unless he acts on it. No foe: the level's foes come only as the engine adds them. It moves him nowhere and binds him to nothing; what he does about it is his decision.
+   → drives-on line: false; stop line: false; THE ROAD: false; TURNS IN: false  
+
+## 7 two GO steps, leg 1 ends in the trap room (avoided), leg 2 goes on through it   [stop=-,- pulse=dungeon_leg]
+   · 1. GOES — to part 2 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+   · 2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+   · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   · THE WAY — through part 3 of level 1: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   · THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   · KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)
+   · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.
+   → drives-on line: true; stop line: false; THE ROAD: true; TURNS IN: false  

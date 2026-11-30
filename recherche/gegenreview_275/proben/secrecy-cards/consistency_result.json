@@ -1,0 +1,1111 @@
+{
+ "pairs": 1617,
+ "shown": 1224,
+ "empty": 393,
+ "xpMismatch": [],
+ "sheetLag": [],
+ "missed": [
+  {
+   "name": "fx:user20_270",
+   "u": 25,
+   "r": 26,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:user20_270",
+   "u": 33,
+   "r": 34,
+   "mat": [
+    "fightStarted"
+   ]
+  },
+  {
+   "name": "fx:user20_270",
+   "u": 37,
+   "r": 38,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:user20_270",
+   "u": 45,
+   "r": 46,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 41,
+   "r": 42,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 55,
+   "r": 56,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 69,
+   "r": 70,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 79,
+   "r": 80,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 101,
+   "r": 102,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s01_stadt",
+   "u": 107,
+   "r": 108,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "fx:s02_gildenbrett",
+   "u": 13,
+   "r": 14,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s05_pulse_halt",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s06_dungeon",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s07_kampf",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s07_kampf",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s08_handel",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s08_handel",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s09_party",
+   "u": 13,
+   "r": 14,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s10_charakter",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "fx:s10_charakter",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261129-173129-270/originals/chat.jsonl",
+   "u": 25,
+   "r": 26,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261129-173129-270/originals/chat.jsonl",
+   "u": 33,
+   "r": 34,
+   "mat": [
+    "fightStarted"
+   ]
+  },
+  {
+   "name": "user-20261129-173129-270/originals/chat.jsonl",
+   "u": 37,
+   "r": 38,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261129-173129-270/originals/chat.jsonl",
+   "u": 45,
+   "r": 46,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "u": 13,
+   "r": 14,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "u": 33,
+   "r": 34,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "u": 57,
+   "r": 58,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "u": 65,
+   "r": 66,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+   "u": 75,
+   "r": 76,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261128-051828-263/originals/chat.jsonl",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261126-233937-220/originals/chat.jsonl",
+   "u": 25,
+   "r": 26,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-233937-220/originals/chat.jsonl",
+   "u": 33,
+   "r": 34,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 41,
+   "r": 42,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 55,
+   "r": 56,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 69,
+   "r": 70,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 79,
+   "r": 80,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 101,
+   "r": 102,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-085419-218/originals/chat.jsonl",
+   "u": 107,
+   "r": 108,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261126-010332-215/originals/chat.jsonl",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261124-014928-208/originals/chat.jsonl",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261123-075443-207/originals/chat.jsonl",
+   "u": 13,
+   "r": 14,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "user-20261122-161817-205/originals/chat.jsonl",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261122-161817-205/originals/chat.jsonl",
+   "u": 37,
+   "r": 38,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "user-20261122-161817-205/originals/chat.jsonl",
+   "u": 51,
+   "r": 52,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Sale/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Sale/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Return/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261128-e-rank-263/Return/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "u": 111,
+   "r": 112,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-sage-248/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-oriole-251/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-oriole-251/chat.jsonl.gz",
+   "u": 55,
+   "r": 56,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-quill-244/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 27,
+   "r": 28,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 41,
+   "r": 42,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 55,
+   "r": 56,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 69,
+   "r": 70,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 79,
+   "r": 80,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 101,
+   "r": 102,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "u": 107,
+   "r": 108,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "openrouter-20261127-juniper-249/chat.jsonl.gz",
+   "u": 11,
+   "r": 12,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 29,
+   "r": 30,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 61,
+   "r": 62,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 63,
+   "r": 64,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 111,
+   "r": 112,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 123,
+   "r": 124,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 125,
+   "r": 126,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 141,
+   "r": 142,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 157,
+   "r": 158,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 159,
+   "r": 160,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 213,
+   "r": 214,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 317,
+   "r": 318,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 323,
+   "r": 324,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 357,
+   "r": 358,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 389,
+   "r": 390,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 633,
+   "r": 634,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 697,
+   "r": 698,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 837,
+   "r": 838,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 35,
+   "r": 36,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 63,
+   "r": 64,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 109,
+   "r": 110,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 163,
+   "r": 164,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 165,
+   "r": 166,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 215,
+   "r": 216,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 227,
+   "r": 228,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "u": 337,
+   "r": 338,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "u": 37,
+   "r": 38,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "u": 75,
+   "r": 76,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "u": 117,
+   "r": 118,
+   "mat": [
+    "quests"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "u": 161,
+   "r": 162,
+   "mat": [
+    "free_points",
+    "stats"
+   ]
+  }
+ ],
+ "unpaired": [],
+ "questTrans": {
+  "guild_contract: none -> listed => (nothing)": 286,
+  "guild_contract: listed -> active => Auftrag angenommen": 59,
+  "guild_contract: active -> completed => Auftrag abgeschlossen": 36,
+  "guild_contract: listed -> expired => (nothing)": 43,
+  "guild_contract: active -> abandoned => Auftrag aufgegeben": 1
+ },
+ "groups": {
+  "items/gold": 202,
+  "res/good": 220,
+  "where/gold": 474,
+  "time/dim": 721,
+  "coin/dim": 93,
+  "items/good": 403,
+  "quest/good": 59,
+  "res/bad": 56,
+  "res/dim": 199,
+  "xp/gold": 262,
+  "check/good": 26,
+  "quest/gold": 79,
+  "coin/good": 85,
+  "where/warn": 45,
+  "note/warn": 81,
+  "people/dim": 191,
+  "check/bad": 18,
+  "items/dim": 125,
+  "note/bad": 8,
+  "quest/dim": 1
+ },
+ "detailKinds": {
+  "person.new abgelehnt (ambient)": 35,
+  "hostile abgelehnt (group_unclear)": 5,
+  "position abgelehnt (world_rule)": 83,
+  "<what>: N gegen N · N % · dN N": 4,
+  "creature.new abgelehnt (dungeon_sight)": 14,
+  "<what>: PER N gegen N · N % · dN N": 33,
+  "<what>: AGI N gegen N · N % · dN N": 4,
+  "expected abgelehnt (arrival_evidence)": 5,
+  "fact abgelehnt (anchor_first_contact)": 17,
+  "passage abgelehnt (dungeon_way)": 13,
+  "fact abgelehnt (world_rule)": 15,
+  "expected abgelehnt (met_evidence)": 42,
+  "coin.gift abgelehnt (guild_payout)": 16,
+  "fact abgelehnt (engine_owned_fact)": 120,
+  "expected abgelehnt (desk_handler)": 16,
+  "arrive abgelehnt (no_go)": 49,
+  "enter abgelehnt (scene_context)": 14,
+  "time abgelehnt (time_cap)": 10,
+  "position abgelehnt (group_unclear)": 5,
+  "aware abgelehnt (group_unclear)": 6,
+  "quest.ready abgelehnt (quest_count)": 12,
+  "aware abgelehnt (world_rule)": 3,
+  "intent abgelehnt (group_unclear)": 3,
+  "intent abgelehnt (attack_commitment)": 13,
+  "thread abgelehnt (world_rule)": 3,
+  "aware abgelehnt (npc_presence)": 4,
+  "learn abgelehnt (identity_subject)": 10,
+  "fact abgelehnt (guild_canon)": 49,
+  "fact abgelehnt (entity_fact)": 11,
+  "offer abgelehnt (offer)": 30,
+  "leave abgelehnt (world_rule)": 11,
+  "fact abgelehnt (domain_fact)": 14,
+  "party abgelehnt (party_decision)": 51,
+  "offer abgelehnt (schema)": 8,
+  "object.new abgelehnt (pc_inventory)": 28,
+  "place abgelehnt (schema)": 4,
+  "offer abgelehnt (gear_offer)": 4,
+  "fact abgelehnt (anchor_value)": 22,
+  "aware abgelehnt (creature_continuity)": 9,
+  "position abgelehnt (creature_continuity)": 8,
+  "quest.ready abgelehnt (quest_dependency)": 5,
+  "hostile abgelehnt (attack_commitment)": 29,
+  "quest.detail abgelehnt (schema)": 4,
+  "position abgelehnt (npc_presence)": 6,
+  "quest abgelehnt (schema)": 4,
+  "person.new abgelehnt (schema)": 6,
+  "fact abgelehnt (npc_continuity)": 17,
+  "leave abgelehnt (npc_continuity)": 4,
+  "coin.gift abgelehnt (schema)": 4,
+  "bid abgelehnt (offer)": 22,
+  "fact abgelehnt (schema)": 2,
+  "aware abgelehnt (schema)": 1,
+  "learn abgelehnt (knowledge_source)": 1,
+  "overreach abgelehnt (schema)": 2,
+  "thread abgelehnt (npc_continuity)": 2,
+  "arrive abgelehnt (passage)": 7,
+  "fact abgelehnt (scene_context)": 83,
+  "thread abgelehnt (scene_context)": 27,
+  "time abgelehnt (travel_time)": 3,
+  "passage abgelehnt (schema)": 2,
+  "creature.new abgelehnt (scene_context)": 5,
+  "aware abgelehnt (scene_context)": 7,
+  "person.new abgelehnt (scene_context)": 32,
+  "bid abgelehnt (scene_context)": 1,
+  "memory abgelehnt (engine_owned_combat)": 1,
+  "position abgelehnt (scene_context)": 3,
+  "expected abgelehnt (met_not_known_here)": 10,
+  "place.reported abgelehnt (dungeon_way)": 1,
+  "quest.detail abgelehnt (scene_context)": 3,
+  "memory abgelehnt (scene_context)": 8,
+  "leave abgelehnt (scene_context)": 3,
+  "fact abgelehnt (anchor_absent)": 4,
+  "fact abgelehnt (anchor_scope)": 9,
+  "object.mark abgelehnt (guild_completion)": 6,
+  "object.move abgelehnt (pc_inventory)": 17,
+  "coin.gift abgelehnt (coin_already_received)": 10,
+  "expected abgelehnt (met_without_arrival)": 4,
+  "learn abgelehnt (world_rule)": 1,
+  "quest.ready abgelehnt (quest)": 1,
+  "coin.gift abgelehnt (scene_context)": 5,
+  "attitude abgelehnt (scene_context)": 2,
+  "learn abgelehnt (entity_fact)": 1,
+  "learn abgelehnt (scene_context)": 2,
+  "<what>: STR N gegen N · N % · dN N": 2,
+  "offer abgelehnt (guild_canon_price)": 1,
+  "creature.new abgelehnt (dungeon_foe)": 2,
+  "creature.new abgelehnt (group_unclear)": 10,
+  "memory abgelehnt (engine_owned_memory)": 2,
+  "quest.progress abgelehnt (quest_dependency)": 2,
+  "object.move abgelehnt (engine_booked)": 1,
+  "enter abgelehnt (npc_presence)": 3,
+  "object.new abgelehnt (npc_continuity)": 1,
+  "object.move abgelehnt (object)": 1,
+  "guild.branch abgelehnt (guild_branch)": 2,
+  "offer abgelehnt (scene_context)": 5,
+  "coin.gift abgelehnt (engine_booked)": 3,
+  "object.new abgelehnt (scene_context)": 4,
+  "object.move abgelehnt (scene_context)": 3,
+  "person.named abgelehnt (scene_context)": 1,
+  "object.new abgelehnt (object)": 1,
+  "person.new abgelehnt (npc_identity)": 2,
+  "expected abgelehnt (sale_evidence)": 2,
+  "arrive abgelehnt (world_rule)": 3,
+  "fact abgelehnt (creature_continuity)": 2,
+  "hostile abgelehnt (creature_continuity)": 1,
+  "intent abgelehnt (creature_continuity)": 1,
+  "thread abgelehnt (engine_owned_combat)": 1,
+  "listing.gone abgelehnt (board_stable_player)": 1,
+  "aware abgelehnt (npc_continuity)": 2,
+  "creature.new abgelehnt (world_rule)": 1,
+  "creature.new abgelehnt (population)": 1,
+  "position abgelehnt (npc_continuity)": 1,
+  "recover abgelehnt (engine_recovery)": 1,
+  "coin.gift abgelehnt (pc_inventory)": 1,
+  "enter abgelehnt (world_rule)": 1
+ },
+ "checkTexts": {
+  "Probe gelungen: …": 24,
+  "Falle ausgewichen: …": 2,
+  "Probe misslungen: …": 18
+ },
+ "noteTexts": {
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)": 2,
+  "Nicht ausgeführt: …": 40,
+  "Kauf nicht erfolgt: …": 18,
+  "Verkauf nicht erfolgt: …": 16,
+  "Weltabgleich läuft": 2,
+  "Nicht aufgenommen: …": 1,
+  "Weltabgleich fehlgeschlagen – die Welt dieser Antwort ist noch nicht gebucht": 8,
+  "Übergabe nicht erfolgt (Bedingung nicht eingetreten)": 2
+ },
+ "peopleChips": 191,
+ "orphanReplyChange": [],
+ "uncovered": {
+  "stats": 131,
+  "class": 35,
+  "quests": 58,
+  "fightResources": 33,
+  "free_points": 145,
+  "pcStatus": 2
+ },
+ "uncoveredEx": {
+  "stats": {
+   "name": "fx:user20_270",
+   "u": 1,
+   "r": 2,
+   "items": [
+    "Neue Fähigkeit: Basic Attack"
+   ]
+  },
+  "class": {
+   "name": "fx:user20_270",
+   "u": 1,
+   "r": 2,
+   "items": [
+    "Neue Fähigkeit: Basic Attack"
+   ]
+  },
+  "quests": {
+   "name": "fx:user20_270",
+   "u": 11,
+   "r": 12,
+   "items": [
+    "+5 min · Day 1, 09:20"
+   ]
+  },
+  "fightResources": {
+   "name": "fx:user20_270",
+   "u": 21,
+   "r": 22,
+   "items": [
+    "HP −14 (34/80)",
+    "MP −14 (44/72)"
+   ]
+  },
+  "free_points": {
+   "name": "fx:user20_270",
+   "u": 23,
+   "r": 24,
+   "items": [
+    "XP +540",
+    "Stufe 3 erreicht · 10 freie Attributpunkte",
+    "+ F-Rank Restless Skeleton Bone ×5",
+    "+ F-Rank Restless Skeleton Grave Dust ×2"
+   ]
+  },
+  "pcStatus": {
+   "name": "user-20261124-014928-208/originals/chat.jsonl",
+   "u": 25,
+   "r": 26,
+   "items": [
+    "HP −8 (0/80)",
+    "MP −14 (44/72)"
+   ]
+  }
+ }
+}

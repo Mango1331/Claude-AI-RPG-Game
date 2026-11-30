@@ -1,0 +1,258 @@
+
+== 0. at the stop
+{
+ "at": "loc.old_crown_catacombs.l1_s2",
+ "hp": 44,
+ "coin": 60,
+ "feat1": [
+  false,
+  "disabled"
+ ],
+ "feat9": [
+  true,
+  "active"
+ ],
+ "intents": [
+  "reach Adventurers' Guild hall, Alderwatch:active"
+ ],
+ "continueOptions": [
+  "intent:reach Adventurers' Guild hall, Alderwatch"
+ ]
+}
+
+== A. free text, the planner reads journey.continue
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:journey.continue:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "goLine": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets and whether he arrives; it does not move him furt",
+ "extra": [
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "hp": 44,
+  "coin": 60,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ]
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "hp": 44,
+  "coin": 60,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   true,
+   "active"
+  ],
+  "intents": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":69,\"why\":\"travel\",\"fraction\":4200}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 61 + 8 = 69/164 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:55",
+  "MP +8 (69/164)"
+ ]
+}
+
+== B. free text, the planner reads a GO to the hall
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s1 hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.9:FAIL[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "goLine": "1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 1 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to A",
+ "extra": [
+  "HIDDEN DANGER, IF HE GETS IN — loose flagstone (feat.9), which he has not found, springs as he enters: his reaction AGI ",
+  "THE WAY — toward Adventurers' Guild hall, Alderwatch: the walk stops in part 1 of level 1, where what is said below happ",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are "
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "hp": 44,
+  "coin": 60,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ]
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s1",
+  "hp": 30,
+  "coin": 60,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   false,
+   "disabled"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ]
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s1\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 1 of level 1",
+   "check.recorded:{\"what\":\"Hidden loose flagstone\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":1000000000,\"chance\":0,\"roll\":78,\"success\":false,\"cl",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":30,\"why\":\"loose flagstone (feat.9)\"}",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":63,\"why\":\"travel\",\"fraction\":3300}"
+  ],
+  "rejected": [
+   "expected:arrival_evidence"
+  ],
+  "system": []
+ },
+ "panel": [
+  "HP 44 + -14 = 30/100 · loose flagstone (feat.9)",
+  "MP 61 + 2 = 63/164 · travel"
+ ],
+ "card": [
+  "Ort: part 1 of level 1",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 1 of level 1)",
+  "+15 min · Day 1, 14:10",
+  "HP −14 (30/100)",
+  "MP +2 (63/164)",
+  "Falle ausgelöst: loose flagstone"
+ ]
+}
+
+== C. journey.continue + turn-in
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:journey.continue:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "goLine": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets and whether he arrives; it does not move him furt",
+ "extra": [
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "hp": 44,
+  "coin": 60,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ]
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "hp": 44,
+  "coin": 150,
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "feat9": [
+   true,
+   "active"
+  ],
+  "intents": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":69,\"why\":\"travel\",\"fraction\":4200}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 61 + 8 = 69/164 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:55",
+  "MP +8 (69/164)",
+  "XP +450",
+  "Stufe 6 erreicht · 5 freie Attributpunkte",
+  "Münzen +9 Silver",
+  "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+  "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1"
+ ]
+}

@@ -1,0 +1,8 @@
+at the stop: l1_s2 | features feat.1:found/disabled@l1_s2 feat.9:hidden/active@l1_s1
+panel options at the stop (case 42): go:part 1 of level 1 | go:part 3 of level 1 | go:Zum Ausgang: Old Crown Catacombs | go:Hinaus und weiter: Adventurers' Guild hall, Alderwatch | go:Hinaus und weiter: Alderwatch
+
+#go hall (panel / GO): go:authorized | springs ["feat.9:FAIL"] | stop l1_s1
+   after the reply: at=l1_s1 hp=30 features=[feat.1:found/disabled@l1_s2 feat.9:found/disabled@l1_s1] checks=["feat.9:78:false"]
+
+"I continue on my way" (journey.continue): journey.continue:authorized | springs [] | stop -
+   after the reply: at=guild_hall hp=44 features=[feat.1:found/disabled@l1_s2 feat.9:hidden/active@l1_s1] checks=[]

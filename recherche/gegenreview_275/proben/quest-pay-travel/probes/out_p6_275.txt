@@ -1,0 +1,362 @@
+
+== 1. first reply: arrival and payout
+{
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "coin": 60,
+  "quest": "active",
+  "hp": 52,
+  "xp": 410,
+  "level": 5,
+  "minute": 820,
+  "trap": "active",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 0
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ }
+}
+
+== 1a. swipe to a new reply that arrives again
+{
+ "prepare": "context",
+ "plannerCalls": [],
+ "res": {
+  "changed": true,
+  "applied": true
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ },
+ "sameRoll": true
+}
+
+== 1b. swipe to a new reply that stops at the gate
+{
+ "prepare": "context",
+ "res": {
+  "changed": true,
+  "applied": true
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 60,
+  "quest": "active",
+  "hp": 52,
+  "xp": 410,
+  "level": 5,
+  "minute": 835,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 1
+ },
+ "expired": 1,
+ "card": [
+  "Ort: Old Crown Catacombs",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Old Crown Catacombs)",
+  "+15 min · Day 1, 13:55",
+  "MP +2 (61/164)",
+  "Falle ausgewichen: swept ring with chipped stone bowl",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ]
+}
+
+== 1c. swipe back to the first reply
+{
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ },
+ "panelHasPayout": true
+}
+
+== 1d. forward to the third again
+{
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 60,
+  "quest": "active",
+  "hp": 52,
+  "xp": 410,
+  "level": 5,
+  "minute": 835,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 1
+ }
+}
+
+== 1e. reload
+{
+ "same": true
+}
+
+== 1f. next message on swipe 1 (arrived, paid)
+{
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ }
+}
+
+== 2. regenerate
+{
+ "prepare": "context",
+ "plannerCalls": [],
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ }
+}
+
+== 3a. reply shown, world reading pending
+{
+ "status": "pending",
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "coin": 60,
+  "quest": "active",
+  "hp": 52,
+  "xp": 410,
+  "level": 5,
+  "minute": 820,
+  "trap": "active",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 0
+ },
+ "card": {
+  "items": [
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+   "Weltabgleich läuft"
+  ],
+  "details": [],
+  "world": "pending"
+ },
+ "panel": []
+}
+
+== 3b. world reading failed
+{
+ "res": {
+  "changed": true,
+  "applied": false,
+  "failed": "report is not valid JSON"
+ },
+ "calls": [
+  "extract",
+  "extract_repair"
+ ],
+ "status": "failed",
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s4",
+  "coin": 60,
+  "quest": "active",
+  "hp": 52,
+  "xp": 410,
+  "level": 5,
+  "minute": 820,
+  "trap": "active",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 0
+ },
+ "events": [
+  "extract.failed"
+ ],
+ "card": {
+  "items": [
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+   "Weltabgleich fehlgeschlagen – die Welt dieser Antwort ist noch nicht gebucht"
+  ],
+  "details": [],
+  "world": "failed"
+ },
+ "panel": [
+  "WORLD NOT RECORDED — the extractor gave no valid answer (report is not valid JSON). Nothing of this reply changed the game state; swipe to retry, or go on."
+ ],
+ "corrections": [
+  "The engine could not read what your last reply established: nothing of it changed the game state. The state above is authoritative.",
+  "Alaric is still at part 4 of level 1."
+ ]
+}
+
+== 3c. runExtraction on a failed record
+{
+ "changed": false
+}
+
+== 3d. retried: applied
+{
+ "ok": {
+  "changed": true,
+  "applied": true
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ },
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:40",
+  "MP +8 (67/164)",
+  "XP +450",
+  "Stufe 6 erreicht · 5 freie Attributpunkte",
+  "Münzen +9 Silver",
+  "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+  "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1",
+  "Falle ausgewichen: swept ring with chipped stone bowl"
+ ]
+}
+
+== 3e. read again / processed again
+{
+ "twice": {
+  "changed": false
+ },
+ "p2": {
+  "changed": false
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "coin": 150,
+  "quest": "completed",
+  "hp": 52,
+  "xp": 360,
+  "level": 6,
+  "minute": 880,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 1,
+  "checks": 1
+ }
+}
+
+== 4. failed trap: swipe
+{
+ "first": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "coin": 60,
+  "quest": "active",
+  "hp": 44,
+  "xp": 410,
+  "level": 5,
+  "minute": 835,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 1
+ },
+ "afterSwipe": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "coin": 60,
+  "quest": "active",
+  "hp": 44,
+  "xp": 410,
+  "level": 5,
+  "minute": 835,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 1
+ },
+ "sameRoll": true,
+ "sameResolutions": true,
+ "plannerCalls": []
+}
+
+== 4b. swipe later: the stored failed roll stands (no new roll, no payout)
+{
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "coin": 60,
+  "quest": "active",
+  "hp": 44,
+  "xp": 410,
+  "level": 5,
+  "minute": 835,
+  "trap": "disabled",
+  "failures": 0,
+  "errors": 0,
+  "payouts": 0,
+  "checks": 1
+ },
+ "res": [
+  "go:authorized:",
+  "quest.turn_in:refused:walk stopped"
+ ]
+}

@@ -1,0 +1,14 @@
+436 {"t":"scene.awareness","d":{"id":"mon.wolflead","level":"aware"}}
+436 {"t":"scene.awareness","d":{"id":"mon.wolfsecond","level":"aware"}}
+436 {"t":"combat.pending","d":{"by":"mon.wolflead","target":"pc","turn":201,"minute":13610}}
+436 {"t":"combat.pending_cleared","d":{}}
+437 {"t":"encounter.ended","d":{"id":"enc.t201r","summary":{"defeated":["mon.wolflead"],"escaped":[],"xp_awarded":510,"pc_dead":false,"pc_escaped":false,"pp":[{"skill":"warrior.cleave","gained":18,"from":{"prof":1,"pp":18},"to":{"prof":1,"pp":36},"need":75}]}}}
+438 {"t":"combat.intent","d":{"who":"mon.wolfsecond","intent":"flee"}}
+wary {"turn":202,"minute":13610,"encounter":"enc.t201r"} intent? null
+ent going away: claws on rock, diminishing, toward some deeper crack of the rise.
+
+The wind came back through the pines. The river was a far murmur again. He stood on the churned gravel with blood running warm inside his sleeve and the dead wolf at his feet, big as it had looked alive and bigger now, the smell of it thick in the still air.
+
+Warmth moved through him a moment later — the System's quiet accounting, the fight's weight settling into muscle and bone, a sense of having grown into his own grip. The pelt and fangs were his without any work of his hands, gone into the pouch the way such things went.
+
+The crevice dark stayed empty. Somewhere under the stone, the retreat had gone quiet.

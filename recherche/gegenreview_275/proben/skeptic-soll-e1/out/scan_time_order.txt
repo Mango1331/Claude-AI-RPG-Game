@@ -1,0 +1,10 @@
+distinct chat files 602 | extractor reports with raw deltas 4662
+reports with an arrive and a travel/untagged time delta: 771
+  every such time delta stands before the last arrive: 675
+  at least one stands after the last arrive: 96 (only after: 88 )
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 90, None)])
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 90, None)])
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 540, None)])
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 10, None)])
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 240, None)])
+    ('archiv/batch-20261103-103117Z/originals/001-guild-warrior.ch', [('arrive', None, None), ('time', 5, None)])

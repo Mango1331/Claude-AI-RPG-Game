@@ -1,0 +1,23 @@
+// Q8 (clean state, no held threat): s02_gildenbrett, overland to Crownheart; the reply does not confirm an arrival.
+import { content, chatOf, foldChat, rec, runGo, runTyped, runPlanned, reply, selectionOf, outcome, last } from './lib.mjs';
+import { travelOptions } from '../src/v4/travel_options.js';
+const pulse = (chat) => { const p = outcome(chat)?.auth?.pulse; return p && JSON.stringify({ exposure: p.exposure, rolled: p.rolled, reason: p.reason ?? null, frame: p.frame, p: p.p ?? null, roll: p.roll ?? null, open: p.open ?? null, misses: p.misses }); };
+const halt = (chat) => reply(chat, 'He takes the road out of town; by dusk he has made a few miles and stops at a milestone to rest his feet.', { scene: 'here', expected: { 1: { arrived: false, at: null, with: null } }, deltas: [], memory: null });
+const opt = (chat) => travelOptions(foldChat(chat).state, content).options.find((x) => x.to === 'loc.crownheart');
+const base = chatOf('s02_gildenbrett');
+const o = opt(base);
+const c1 = structuredClone(base);
+await runTyped(c1, selectionOf(o));
+console.log('T1 typed text=' + JSON.stringify(c1.at(-1).mes), '\n   pulse', pulse(c1));
+await halt(c1);
+const s1 = foldChat(c1).state;
+const o2 = opt(c1);
+console.log('   after the reply without arrival: at', s1.scene.at, '| pulse state', JSON.stringify(s1.pulse), '| option again:', o2?.key, JSON.stringify(o2?.label));
+const again = async (name, run) => { const c = structuredClone(c1); await run(c); console.log(`T2 ${name} text=${JSON.stringify(c.at(-1).mes)}\n   pulse ${pulse(c)} ${last(c)?.action_error || ''}`); return c; };
+const c2 = await again('typed, the same choice again', (c) => runTyped(c, selectionOf(o2)));
+await again('typed, own roleplay text    ', (c) => runTyped(c, selectionOf(o2), { text: 'Alaric shoulders his pack and goes on.' }));
+await again('free text (planner)         ', (c) => runPlanned(c, 'I press on toward Crownheart.', [{ seq: 1, type: 'go', to: o2.to, quote: 'I press on toward Crownheart' }]));
+await again('free text, same words as T1?', (c) => runPlanned(c, 'Reise: Crownheart', [{ seq: 1, type: 'go', to: o2.to, quote: 'Reise: Crownheart' }]));
+await halt(c2);
+const c3 = structuredClone(c2); await runTyped(c3, selectionOf(opt(c2)));
+console.log('T3 typed, the same choice a third time\n   pulse', pulse(c3), '| pulse state after T2:', JSON.stringify(foldChat(c2).state.pulse));

@@ -1,0 +1,9 @@
+button: Anspruch bezahlen · Ossen · 125 cp · Rid the Coldwell Boathouses of the Dock Bear
+1. locked between asking and yes -> sent [] reason shown: "Erzählung läuft."
+   after update(): yes disabled = true row still there = true
+   unlocked -> sent ["#party pay quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen 125"] panel open after sending: false
+2. closed and reopened: confirm row gone = true sent []
+3. 100 cp for a claim of 125: pay button = false
+   the companion not here: pay button = false
+   the companion dead: pay button = false
+   in a fight: button drawn = true disabled = true reason: "Partyverwaltung nach der Begegnung."

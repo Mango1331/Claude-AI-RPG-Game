@@ -1,0 +1,23 @@
+{
+ "started": "2026-11-30T10:52:56.003Z",
+ "parts": [
+  "cardshot"
+ ],
+ "results": {
+  "cardshot": {
+   "to": "loc.ashbridge.verge",
+   "narratedGo": null,
+   "goEnd": {
+    "fromBottom": 51,
+    "cardVisible": 15,
+    "cardH": 64
+   },
+   "unequipEnd": {
+    "fromBottom": 50,
+    "cardVisible": 0,
+    "cardH": 43
+   }
+  }
+ },
+ "notes": []
+}

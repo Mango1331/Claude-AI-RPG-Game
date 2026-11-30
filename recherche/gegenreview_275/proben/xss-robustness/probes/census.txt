@@ -1,0 +1,604 @@
+    1  s.career.feats.development:7188a9f2.context  ::  development:Arcane:2
+    1  s.career.feats.development:7188a9f2.facts.skill  ::  dyn.ascendant_flame_lance
+    1  s.career.feats.development:7188a9f2.key  ::  development:7188a9f2
+    1  s.career.feats.development:7188a9f2.kind  ::  development
+    1  s.career.feats.development:7188a9f2.source  ::  evolution:dyn.ascendant_flame_lance
+    1  s.career.feats.development:7188a9f2.title  ::  Remarkable Development
+    3  s.claims.*.id  ::  c.t6.m12.d3_2.1 | c.t16.m40.d3_2.1
+    3  s.claims.*.o  ::  Alaric | the Watch walks this row at the half-bell; it is q
+    3  s.claims.*.p  ::  name | knows
+    3  s.claims.*.s  ::  npc.npcwiry_adventurer
+    3  s.claims.*.source.kind  ::  narration
+    3  s.claims.*.truth  ::  unknown
+    9  s.creation.class  ::  mage
+   18  s.creation.skills[]  ::  mage.flame_lance | mage.arcane_wave
+    3  s.credits[].*  ::  quest.clear_mossback_warrens_level_1 | quest.thin_the_reedflat_wolves_at_the_eel_weirs | quest.rid_the_coldwell_boathouses_of_the_dock_bear
+    4  s.credits[].at  ::  loc.ashbridge.guild_hall | loc.alderwatch.guild_hall | loc.old_crown_catacombs.l1_s4
+    3  s.credits[].for  ::  Clear Mossback Warrens Level 1 | Thin the Reedflat Wolves at the Eel-Weirs | Rid the Coldwell Boathouses of the Dock Bear
+    4  s.credits[].from  ::  guild | null
+    1  s.credits[].gift.from  ::  null
+    1  s.credits[].gift.id  ::  gift.48.46ff636c
+    1  s.credits[].gift.said  ::  three silver coins
+    1  s.credits[].gift.why  ::  three old silver coins found in the burial coffer 
+    4  s.credits[].id  ::  credit.28.3d0dac80 | credit.44.4cbceaee | credit.22.b7993db8
+    2  s.decisions[].id  ::  dec.class.e
+    2  s.decisions[].kind  ::  class
+    4  s.decisions[].options[].description  ::  E-rank arcane class trait: MATK +8, Arcane MP cost | E-rank defense class trait: DEF +4, physical damag
+    4  s.decisions[].options[].direction  ::  arcane | defense
+    4  s.decisions[].options[].flavor  ::  Runes of pale blue light spiral up the caster's fo | The mage wears a quilted mantle over their robes,  | Robes hemmed with faintly glowing sigils, a staff 
+    4  s.decisions[].options[].id  ::  class.e.arcane | class.e.defense
+    4  s.decisions[].options[].name  ::  Spellweaver's Insight | Mage Warden | Arcane Ascendant
+    4  s.decisions[].options[].quality  ::  normal
+    4  s.decisions[].options[].rank  ::  E
+    2  s.decisions[].options[].trait.effects[].damage_type  ::  physical
+    8  s.decisions[].options[].trait.effects[].kind  ::  stat_bonus | cost_reduction | resist
+    2  s.decisions[].options[].trait.effects[].resource  ::  mp
+    4  s.decisions[].options[].trait.effects[].stat  ::  MATK | DEF
+    2  s.decisions[].options[].trait.effects[].tag  ::  Arcane
+    4  s.decisions[].options[].trait.scope  ::  always
+    2  s.decisions[].rank  ::  E
+    1  s.deeds[].stat  ::  AGI
+    1  s.deeds[].thing  ::  feat.1
+    6  s.dungeons.*.ahead.ref  ::  mossback_warrens_c1_l1_e3 | old_crown_catacombs_c1_l1_e1 | old_crown_catacombs_c1_l2_e2
+    6  s.dungeons.*.ahead.slot  ::  chief | bones | lord
+    5  s.dungeons.*.clears[].credit  ::  pc
+    5  s.dungeons.*.clears[].id  ::  loc.mossback_warrens | loc.old_crown_catacombs
+   12  s.dungeons.*.floors.*.manifest  ::  the war-drum deeper in the tunnels falls silent an | the green fire in the shaman's hollow gutters out  | the pale grave-light in the seal over the lower st
+   12  s.dungeons.*.floors.*.rank.max  ::  F | E
+   12  s.dungeons.*.floors.*.rank.min  ::  F | E
+   30  s.dungeons.*.floors.*.slots[].anchor  ::  goblin | goblin_shaman | skeleton
+   30  s.dungeons.*.floors.*.slots[].id  ::  scouts | warband | chief
+   12  s.dungeons.*.floors.*.slots[].name  ::  the Palisade Chief | the Moss Shaman | the Gallery Warden
+   30  s.dungeons.*.floors.*.slots[].role  ::  minion | guard | boss
+   12  s.dungeons.*.floors.*.slots[].species  ::  goblin chief | goblin shaman | armoured skeleton
+   36  s.dungeons.*.floors.*.slots[].species[]  ::  goblin scout | goblin lookout | goblin warrior
+    6  s.dungeons.*.gate.keeper  ::  the Guild's ledger-keeper at the palisade | the temple wardens
+   24  s.dungeons.*.gate.names[]  ::  warren mouth | palisade gate | palisade
+    1  s.dungeons.*.gate.requires  ::  guild
+    6  s.dungeons.*.gate.text  ::  the palisaded mouth of the warrens in the hillside | the stair beneath the ruined chapel, watched by th
+    6  s.dungeons.*.id  ::  loc.mossback_warrens | loc.old_crown_catacombs
+    6  s.dungeons.*.name  ::  Mossback Warrens | Old Crown Catacombs
+   12  s.dungeons.*.parties[].affiliation  ::  a crew of independent delvers | a Guild-registered company | hired blades of a local house
+   12  s.dungeons.*.parties[].id  ::  party.grey_pennants | party.three_oaks_company | party.wren_company
+   12  s.dungeons.*.parties[].leader  ::  Corvin Ash | Old Harl | Mira Fenwick
+   12  s.dungeons.*.parties[].name  ::  the Grey Pennants | the Three Oaks Company | the Wren Company
+    5  s.dungeons.*.run.floors.*.cleared.credit  ::  pc
+   30  s.dungeons.*.run.floors.*.slots[].anchor  ::  goblin | goblin_shaman | skeleton
+   17  s.dungeons.*.run.floors.*.slots[].at  ::  loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s4
+   28  s.dungeons.*.run.floors.*.slots[].entities[]  ::  mon.mossback_warrens_c1_l1_e1_1 | mon.mossback_warrens_c1_l1_e1_2 | mon.mossback_warrens_c1_l1_e1_3
+   30  s.dungeons.*.run.floors.*.slots[].id  ::  scouts | warband | chief
+   12  s.dungeons.*.run.floors.*.slots[].name  ::  the Palisade Chief | the Moss Shaman | the Gallery Warden
+   30  s.dungeons.*.run.floors.*.slots[].ref  ::  mossback_warrens_c1_l1_e1 | mossback_warrens_c1_l1_e2 | mossback_warrens_c1_l1_e3
+   30  s.dungeons.*.run.floors.*.slots[].role  ::  minion | guard | boss
+   30  s.dungeons.*.run.floors.*.slots[].species  ::  goblin scout | goblin warrior | goblin chief
+    1  s.dungeons.*.run.floors.*.slots[].taken.party  ::  party.grey_pennants
+    6  s.dungeons.*.seed  ::  3042268705|loc.mossback_warrens | 717544094|loc.old_crown_catacombs | 3509323178|loc.old_crown_catacombs
+    1  s.encounter.ambush_reason  ::  target awareness: unknown -> no Ambush; his declar
+    3  s.encounter.combatants.*.current.band  ::  ENGAGED
+    3  s.encounter.combatants.*.current.cover  ::  none
+    1  s.encounter.combatants.*.current.pp.last  ::  mage.flame_lance
+    1  s.encounter.combatants.*.current.pp.pairs[]  ::  mage.arcane_ward+mage.flame_lance
+    2  s.encounter.combatants.*.current.pp.used.*  ::  an attack on a foe | a defense under attack
+    1  s.encounter.combatants.*.fixed.attack.damage_type  ::  physical
+    1  s.encounter.combatants.*.fixed.attack.name  ::  Rending claws
+    1  s.encounter.combatants.*.fixed.attack.range  ::  ENGAGED
+    1  s.encounter.combatants.*.fixed.body_plan  ::  Ghoul / flesh-eating undead
+    2  s.encounter.combatants.*.fixed.class  ::  mage
+    3  s.encounter.combatants.*.fixed.rank  ::  E
+    1  s.encounter.combatants.*.fixed.temperament  ::  cautious
+    3  s.encounter.combatants.*.fixed.type  ::  normal | boss
+    2  s.encounter.combatants.*.fixed.weapon_family  ::  focus
+    3  s.encounter.combatants.*.id  ::  pc | mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    2  s.encounter.combatants.*.label  ::  Ossuary Lord | Ossen
+    3  s.encounter.combatants.*.model  ::  character | creature
+    3  s.encounter.combatants.*.name  ::  Alaric | Ossuary Lord | Ossen
+    3  s.encounter.combatants.*.side  ::  pc | hostile | ally
+    1  s.encounter.current  ::  pc
+    1  s.encounter.defeated[]  ::  npc.ossen
+    1  s.encounter.id  ::  enc.t36
+   11  s.encounter.log[].actor  ::  pc | mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    7  s.encounter.log[].band  ::  MEDIUM | ENGAGED
+    2  s.encounter.log[].change  ::  2 → 1 | 0 → 1
+    6  s.encounter.log[].cost.resource  ::  mp
+    2  s.encounter.log[].dir  ::  closer
+    2  s.encounter.log[].effects[]  ::  Barrier 62 HP (until destroyed or the start of Ala | Barrier 60 HP (until destroyed or the start of Oss
+    1  s.encounter.log[].focus  ::  mon.old_crown_catacombs_c1_l2_e2
+   11  s.encounter.log[].kind  ::  attack | move | skill
+    1  s.encounter.log[].note  ::  First Strike (an open attack that opens the fight:
+    2  s.encounter.log[].phase_slot  ::  minor | major
+    7  s.encounter.log[].raw_text  ::  16 + INT 46×2.375 + MATK 20 = 145.25 | 16 + INT 36×2.375 + MATK 6 = 107.5 | natural attack Raw = ATK 91
+    6  s.encounter.log[].skill  ::  mage.flame_lance | dyn.frost_ward | mage.arcane_ward
+    9  s.encounter.log[].skill_name  ::  Flame Lance | Rending claws | Rimed Aegis Ward
+   31  s.encounter.log[].strikes[].steps[]  ::  Raw 145.25 | ×1.2 Proficiency = 174.3 | MDEF 5: max(174.3-5, 174.3×0.10) = 169.3
+    7  s.encounter.log[].strikes[].target  ::  mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    7  s.encounter.log[].target  ::  mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    7  s.encounter.log[].weapon  ::  fine E-rank arcane staff, dark ashwood with caged  | Starter Arcane Staff | Rending claws
+    2  s.encounter.log[].why  ::  closing distance | struck by Ossuary Lord and hurt (51/155 HP): guard
+    3  s.encounter.order[]  ::  mon.old_crown_catacombs_c1_l2_e2 | pc | npc.ossen
+    1  s.encounter.pc_rank  ::  E
+    1  s.encounter.phase  ::  ACTIVE
+    1  s.encounter.pp.answer  ::  mage.flame_lance
+    1  s.encounter.pp.last  ::  mage.flame_lance
+    1  s.encounter.pp.pairs[]  ::  dyn.frost_ward+mage.flame_lance
+    1  s.encounter.pp.used.*  ::  an attack on a foe
+    1  s.encounter.trigger.actor  ::  pc
+    1  s.encounter.trigger.skill  ::  mage.flame_lance
+    1  s.encounter.trigger.target  ::  mon.old_crown_catacombs_c1_l2_e2
+   48  s.entities.*.anchor  ::  goblin | wolf | skeleton
+    1  s.entities.*.armed  ::  great cudgel
+   33  s.entities.*.at  ::  loc.ashbridge.guild_hall | loc.ashbridge.the_copper_kettle | realm.duskreach.the_eel_weirs_on_the_duskreach_ree
+  339  s.entities.*.descriptors[]  ::  alaric | stranger | traveler
+    5  s.entities.*.full_name  ::  Alaric Red
+   35  s.entities.*.group  ::  mossback_warrens_c1_l1_e1 | mossback_warrens_c1_l1_e2 | mon.goblin_young_pen
+  106  s.entities.*.id  ::  pc | npc.npcguild_clerk_ashbridge | mon.mossback_warrens_c1_l1_e1_1
+  106  s.entities.*.kind  ::  pc | npc | creature
+    1  s.entities.*.left.at  ::  realm.duskreach.the_eel_weirs_on_the_duskreach_ree
+   48  s.entities.*.life_stage  ::  adult | young
+  106  s.entities.*.location  ::  loc.ashbridge | realm.duskreach | loc.alderwatch
+   40  s.entities.*.looted  ::  enc.t10 | enc.t17 | enc.t22
+   28  s.entities.*.met_at  ::  loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s4
+   29  s.entities.*.name  ::  Alaric | Palisade Chief | Dann Weaver
+    9  s.entities.*.origin  ::  Earth
+   18  s.entities.*.party_resolution.actor  ::  pc | npc.ossen | npc.npcwiry_adventurer
+   18  s.entities.*.party_resolution.encounter  ::  enc.t26 | enc.t28 | enc.t31
+   39  s.entities.*.party_resolution.members[]  ::  pc | npc.ossen | npc.npcwiry_adventurer
+   12  s.entities.*.population_at  ::  realm.duskreach.the_eel_weirs_on_the_duskreach_ree | realm.valedorn_crown.the_coldwell_boathouses_and_r | realm.valedorn_crown.crowans_mill_millpond_and_slu
+   44  s.entities.*.profile.anchor  ::  goblin | wolf | skeleton
+   44  s.entities.*.profile.attack.damage_type  ::  physical
+   44  s.entities.*.profile.attack.name  ::  Crude spear | Crude knife | Great cudgel
+   44  s.entities.*.profile.attack.range  ::  ENGAGED
+   44  s.entities.*.profile.body_plan  ::  Goblin-like | Wolf / canid | Skeleton / animated bones
+    7  s.entities.*.profile.gear.source  ::  default | stated
+    7  s.entities.*.profile.gear.weapon.*  ::  Crude Goblin Scout Spear | Crude Goblin Scout Knife | Crude Goblin Warrior Knife
+    7  s.entities.*.profile.gear.weapon.attack  ::  Crude spear | Crude knife | Great cudgel
+    7  s.entities.*.profile.gear.weapon.family  ::  melee
+    7  s.entities.*.profile.gear.weapon.from  ::  loadout | great cudgel
+    7  s.entities.*.profile.gear.weapon.name  ::  Crude spear | Crude knife | Great cudgel
+    7  s.entities.*.profile.gear.weapon.slot  ::  weapon
+   44  s.entities.*.profile.model  ::  creature
+   44  s.entities.*.profile.rank  ::  F | E
+   23  s.entities.*.profile.temperament  ::  cautious | aggressive
+   44  s.entities.*.profile.type  ::  normal | elite | boss
+    3  s.entities.*.profile.variation  ::  strong
+    9  s.entities.*.race  ::  Human
+    5  s.entities.*.reward.tier  ::  guardian | boss
+   14  s.entities.*.sheet.class  ::  mage | rogue
+    1  s.entities.*.sheet.class_history[].id  ::  class.e.arcane
+    1  s.entities.*.sheet.class_history[].name  ::  Spellweaver's Insight
+    1  s.entities.*.sheet.class_history[].quality  ::  normal
+    1  s.entities.*.sheet.class_history[].rank  ::  E
+    9  s.entities.*.sheet.equipment.armor  ::  starter_light_robes
+    5  s.entities.*.sheet.equipment.armor.id  ::  npc_armor
+    5  s.entities.*.sheet.equipment.armor.name  ::  Starter Light Robes | Starter Light Armor
+    5  s.entities.*.sheet.equipment.armor.object  ::  obj.npc.ossen.armor | obj.npc.npcwiry_adventurer.armor | obj.npc.sera.armor
+    5  s.entities.*.sheet.equipment.armor.slot  ::  armor
+    9  s.entities.*.sheet.equipment.clothing  ::  simple_travelers_clothes
+    7  s.entities.*.sheet.equipment.weapon  ::  starter_arcane_staff_r2
+    7  s.entities.*.sheet.equipment.weapon.family  ::  focus | precision | bow
+    7  s.entities.*.sheet.equipment.weapon.id  ::  obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with | npc_weapon
+    7  s.entities.*.sheet.equipment.weapon.name  ::  fine E-rank arcane staff, dark ashwood with caged  | Starter Arcane Staff | Starter Dagger
+    7  s.entities.*.sheet.equipment.weapon.object  ::  obj.t31.fine_e_rank_arcane_staff_dark_ashwood_with | obj.npc.ossen.weapon | obj.npc.npcwiry_adventurer.weapon
+    2  s.entities.*.sheet.equipment.weapon.rank  ::  E
+    7  s.entities.*.sheet.equipment.weapon.slot  ::  weapon
+    1  s.entities.*.sheet.evolution.description  ::  E-rank arcane class trait: MATK +8, Arcane MP cost
+    1  s.entities.*.sheet.evolution.direction  ::  arcane
+    1  s.entities.*.sheet.evolution.flavor  ::  Runes of pale blue light spiral up the caster's fo
+    1  s.entities.*.sheet.evolution.id  ::  class.e.arcane
+    1  s.entities.*.sheet.evolution.name  ::  Spellweaver's Insight
+    1  s.entities.*.sheet.evolution.quality  ::  normal
+    1  s.entities.*.sheet.evolution.rank  ::  E
+    2  s.entities.*.sheet.evolution.trait.effects[].kind  ::  stat_bonus | cost_reduction
+    1  s.entities.*.sheet.evolution.trait.effects[].resource  ::  mp
+    1  s.entities.*.sheet.evolution.trait.effects[].stat  ::  MATK
+    1  s.entities.*.sheet.evolution.trait.effects[].tag  ::  Arcane
+    1  s.entities.*.sheet.evolution.trait.scope  ::  always
+    5  s.entities.*.sheet.generated.class_basis  ::  template
+    5  s.entities.*.sheet.generated.from  ::  npc_templates.json ruleset_2
+    5  s.entities.*.sheet.generated.rank  ::  F
+   10  s.entities.*.sheet.generated.starters[]  ::  mage.flame_lance | mage.arcane_ward | rogue.long_lunge
+    5  s.entities.*.sheet.generated.status  ::  proposed
+    5  s.entities.*.sheet.generated.temperament  ::  cautious
+    5  s.entities.*.sheet.generated.training  ::  trained
+    1  s.entities.*.sheet.generated.weapon  ::  established
+    5  s.entities.*.sheet.generated.weapon_family  ::  focus | precision | bow
+    1  s.entities.*.sheet.skill_history[].evolved_to  ::  dyn.ascendant_flame_lance
+    1  s.entities.*.sheet.skill_history[].id  ::  mage.flame_lance
+    1  s.entities.*.sheet.skill_history[].name  ::  Flame Lance
+    5  s.entities.*.sheet.template  ::  adventurer
+    5  s.entities.*.sheet.training  ::  trained
+   28  s.entities.*.slot.dungeon  ::  loc.mossback_warrens | loc.old_crown_catacombs
+   28  s.entities.*.slot.id  ::  scouts | warband | chief
+   28  s.entities.*.slot.role  ::  minion | guard | boss
+    5  s.entities.*.source_ref  ::  npc.ambush_leader | npc.ambush_second | npc.ambush_third
+   97  s.entities.*.source.kind  ::  narration
+   48  s.entities.*.species  ::  goblin scout | goblin warrior | goblin young
+  106  s.entities.*.status  ::  alive | dead
+   49  s.entities.*.template  ::  commoner | adventurer | bandit
+   97  s.entities.*.traits  ::  broad-shouldered woman with ink-stained fingers co | gray-green, knee-high, big-eared and lean, hide ar | bigger than the scouts by a head and half again as
+   28  s.entities.*.type  ::  normal | elite | boss
+    3  s.entities.*.variation  ::  strong
+    8  s.entities.*.wary.encounter  ::  enc.t41 | enc.t33 | enc.t19
+  309  s.facts.*.id  ::  f.pc.name | f.pc.appearance | f.pc.origin
+  309  s.facts.*.o  ::  Alaric | Human, about eighteen; wears simple traveler's clo | Earth (transmigrated; memories intact)
+  309  s.facts.*.p  ::  name | appearance | origin
+  309  s.facts.*.s  ::  pc | npc.npcguild_clerk_ashbridge | loc.mossback_warrens
+    3  s.facts.*.scope.fight  ::  enc.t10 | enc.t17 | enc.t22
+   42  s.facts.*.source.encounter  ::  enc.t10 | enc.t17 | enc.t22
+  309  s.facts.*.source.kind  ::  campaign_start | narration | engine
+  309  s.facts.*.visibility  ::  public | secret
+   10  s.features.*.at  ::  loc.mossback_warrens | loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s4
+   10  s.features.*.by  ::  reply
+   10  s.features.*.difficulty  ::  easy | moderate | hard
+   10  s.features.*.found.how  ::  seen | sprung
+    5  s.features.*.harm  ::  hp
+   11  s.features.*.history[].what  ::  established | sprung, he avoided it
+   10  s.features.*.id  ::  feat.1 | feat.2 | feat.3
+   10  s.features.*.kind  ::  hazard | obstacle
+   10  s.features.*.name  ::  slick moss | crude palisade of sharpened stakes | barricade before the descending tunnel
+    8  s.features.*.stat  ::  AGI | STR
+   10  s.features.*.status  ::  active | disabled
+    5  s.features.*.trigger  ::  enter
+    2  s.growth.done[].fn  ::  ward
+    2  s.growth.done[].id  ::  learn.1
+    2  s.growth.done[].key  ::  stone:obj.t43.e_rank_frost_ward_skill_stone_ice_as
+    2  s.growth.done[].keys[]  ::  stone:obj.t43.e_rank_frost_ward_skill_stone_ice_as
+    2  s.growth.done[].name  ::  Rimed Aegis Ward
+    2  s.growth.done[].skill  ::  dyn.frost_ward
+    1  s.growth.evidence.*.decision  ::  dec.skill.evo_mage_flame_lance_rank_enc_t33_enc_t3
+    2  s.growth.evidence.*.fights[]  ::  enc.t33 | enc.t36
+    1  s.growth.evidence.*.key  ::  evo:mage.flame_lance:rank:enc.t33+enc.t36
+    1  s.growth.evidence.*.kind  ::  evolution
+    1  s.growth.evidence.*.skill  ::  mage.flame_lance
+    1  s.growth.evidence.*.skill_booked  ::  dyn.ascendant_flame_lance
+    1  s.growth.evidence.*.status  ::  accepted
+    1  s.growth.evidence.*.step  ::  rank
+    1  s.growth.evidence.*.why  ::  Flame Lance at P5 and E power, used in 2 qualifyin
+   10  s.growth.marks.*[].fight  ::  enc.t10 | enc.t17 | enc.t41
+   13  s.growth.marks.*[].patterns[]  ::  reach | riposte | crowd
+    4  s.growth.pairs.*[].fight  ::  enc.t10 | enc.t17 | enc.t22
+   12  s.guild.boards.*.branch  ::  loc.ashbridge | loc.alderwatch
+   49  s.guild.boards.*.listings[]  ::  quest.cull_the_quarry_track_boars_2 | quest.cull_the_millpond_marsh_cat | quest.cull_the_bonefield_ridge_serpents
+   12  s.guild.boards.*.rank  ::  Novice | Proven
+    9  s.guild.membership.branch  ::  loc.ashbridge | loc.alderwatch
+    9  s.guild.membership.rank  ::  Novice | Proven
+    5  s.guild.membership.registered_name  ::  Alaric Red
+  103  s.inputs[].input  ::  *i shake my head and make my way over to the Eel W | i can help out *i say and push at the same time th | *i follow the directions i was given and continue 
+    9  s.intents.*.*  ::  reach Adventurers' Guild hall, Ashbridge | reach the eel-weirs on the Duskreach reed flats | reach Alderwatch
+    9  s.intents.*.id  ::  intent.1 | intent.2
+    9  s.intents.*.place  ::  loc.ashbridge.guild_hall | realm.duskreach.the_eel_weirs_on_the_duskreach_ree | loc.alderwatch
+    9  s.intents.*.quote  ::  make my way abck to the guild hall to turn the que | i shake my head and make my way over to the Eel We | I head along the ford road towards Alderwatch
+    9  s.intents.*.status  ::  done | active
+    9  s.intents.*.why  ::  he arrived at Adventurers' Guild hall, Ashbridge | he arrived at the eel-weirs on the Duskreach reed  | he set off for it
+   64  s.item_names.*  ::  Guild plate | Guild contract slip: Clear Mossback Warrens Level  | F-Rank Crude Goblin Scout Knife
+  248  s.knowledge.*.*.about  ::  f.pc.name | f.pc.appearance | f.pc.origin
+    6  s.knowledge.*.*.previous.source  ::  witnessed | told:pc
+    6  s.knowledge.*.*.previous.stance  ::  knows
+  248  s.knowledge.*.*.source  ::  self | witnessed | told
+  248  s.knowledge.*.*.stance  ::  knows | believes
+  248  s.knowledge.*.*.who  ::  pc | npc.npcguild_clerk_ashbridge | mon.mossback_warrens_c1_l1_e1_1
+    1  s.last.check.at  ::  loc.old_crown_catacombs.l1_s1
+    1  s.last.check.by  ::  engine
+    5  s.last.check.focus[]  ::  signs | someone | has
+    1  s.last.check.sig  ::  link.1:v
+    1  s.last.check.stat  ::  PER
+    1  s.last.check.what  ::  signs that someone has been here recently
+    9  s.last.input  ::  *i nod and walk to the market district looking for | *i look at the questboard* | I head along the ford road towards Alderwatch, loo
+   10  s.last.outcome.actions[]  ::  1. GOES — to the market district (the story decide | 2. NOT DONE — "looking for a shop that would buy a | 1. READS the Novice board — BOARD (these listings 
+    1  s.last.outcome.auth.go.*  ::  intent.2
+    1  s.last.outcome.auth.go.enter.dungeon  ::  loc.old_crown_catacombs
+    1  s.last.outcome.auth.go.enter.root  ::  loc.old_crown_catacombs
+    4  s.last.outcome.auth.go.mode  ::  travel | continue | dungeon
+    4  s.last.outcome.auth.go.name  ::  the market district | Alderwatch | Adventurers' Guild hall, Alderwatch
+    1  s.last.outcome.auth.go.newName  ::  the market district
+    3  s.last.outcome.auth.go.to  ::  loc.alderwatch | loc.alderwatch.guild_hall | loc.old_crown_catacombs
+    2  s.last.outcome.auth.go.with[]  ::  npc.npcwiry_adventurer | npc.sera
+    1  s.last.outcome.auth.gos[].*  ::  intent.2
+    1  s.last.outcome.auth.gos[].enter.dungeon  ::  loc.old_crown_catacombs
+    1  s.last.outcome.auth.gos[].enter.root  ::  loc.old_crown_catacombs
+    4  s.last.outcome.auth.gos[].mode  ::  travel | continue | dungeon
+    4  s.last.outcome.auth.gos[].name  ::  the market district | Alderwatch | Adventurers' Guild hall, Alderwatch
+    1  s.last.outcome.auth.gos[].newName  ::  the market district
+    3  s.last.outcome.auth.gos[].to  ::  loc.alderwatch | loc.alderwatch.guild_hall | loc.old_crown_catacombs
+    2  s.last.outcome.auth.gos[].with[]  ::  npc.npcwiry_adventurer | npc.sera
+    8  s.last.outcome.auth.pulse.exposure  ::  scene | travel
+    4  s.last.outcome.auth.pulse.frame  ::  inside | travel | dungeon
+    2  s.last.outcome.auth.pulse.held[]  ::  mon.old_crown_catacombs_c1_l1_e1_1 | mon.old_crown_catacombs_c1_l1_e1_2
+    1  s.last.outcome.auth.pulse.kind  ::  danger
+    4  s.last.outcome.auth.pulse.phase  ::  day
+    4  s.last.outcome.auth.pulse.reason  ::  board | held | repeat
+    2  s.last.outcome.auth.road  ::  open | quiet
+    1  s.last.outcome.board.branch  ::  loc.alderwatch
+    2  s.last.outcome.board.hp[].band  ::  ENGAGED
+    2  s.last.outcome.board.hp[].cover  ::  none
+    3  s.last.outcome.board.hp[].id  ::  mon.old_crown_catacombs_c1_l2_e2 | pc | npc.ossen
+    1  s.last.outcome.board.hp[].state  ::  defeated
+    2  s.last.outcome.board.labels.*  ::  Ossuary Lord | Ossen
+    4  s.last.outcome.board.listings[]  ::  quest.cull_the_millpond_gnashers | quest.cull_the_serpent_of_the_well_road | quest.cull_the_barrow_ghouls
+    3  s.last.outcome.board.order[].id  ::  mon.old_crown_catacombs_c1_l2_e2 | pc | npc.ossen
+    1  s.last.outcome.board.rank  ::  Novice
+   10  s.last.outcome.engine_lines[]  ::  SHOP — Guild: Primer of Strike · 1 for 80 cp · man | SHOP — Guild: Primer of Bolt · 1 for 80 cp · manua | SHOP — Guild: Primer of Guard · 1 for 80 cp · manu
+    5  s.last.outcome.expected_keys.*  ::  go | activity
+    5  s.last.outcome.extra[]  ::  THE ROAD — PULSE (the engine's; day): on this leg  | STILL HERE (PULSE) — Risen Bones A, Risen Bones B: | THE ROAD — this leg toward Adventurers' Guild hall
+    9  s.last.outcome.kind  ::  v4 | combat
+    1  s.last.outcome.known_at.*[]  ::  npc.npcchapel_warden
+    1  s.last.outcome.next  ::  Alaric's Turn (Round 4)
+    4  s.last.outcome.records[].actor  ::  pc | npc.ossen | mon.old_crown_catacombs_c1_l2_e2
+    3  s.last.outcome.records[].band  ::  ENGAGED
+    1  s.last.outcome.records[].change  ::  0 → 1
+    2  s.last.outcome.records[].cost.resource  ::  mp
+    1  s.last.outcome.records[].dir  ::  closer
+    1  s.last.outcome.records[].focus  ::  mon.old_crown_catacombs_c1_l2_e2
+    4  s.last.outcome.records[].kind  ::  move | attack
+    2  s.last.outcome.records[].phase_slot  ::  minor | major
+    3  s.last.outcome.records[].raw_text  ::  16 + INT 46×2.375 + MATK 20 = 145.25 | 16 + INT 36×2.375 + MATK 6 = 107.5 | natural attack Raw = ATK 91
+    2  s.last.outcome.records[].skill  ::  mage.flame_lance
+    3  s.last.outcome.records[].skill_name  ::  Flame Lance | Rending claws
+   13  s.last.outcome.records[].strikes[].steps[]  ::  Raw 145.25 | ×1.2 Proficiency = 174.3 | MDEF 5: max(174.3-5, 174.3×0.10) = 169.3
+    3  s.last.outcome.records[].strikes[].target  ::  mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    3  s.last.outcome.records[].target  ::  mon.old_crown_catacombs_c1_l2_e2 | npc.ossen
+    3  s.last.outcome.records[].weapon  ::  fine E-rank arcane staff, dark ashwood with caged  | Starter Arcane Staff | Rending claws
+    9  s.last.outcome.resolutions[].quote  ::  i nod and walk to the market district | looking for a shop that would buy animal and monst | i look at the questboard
+    3  s.last.outcome.resolutions[].reason  ::  arrival pending | not at a Guild hall | no Guild board here
+    9  s.last.outcome.resolutions[].status  ::  authorized | refused | resolved
+    9  s.last.outcome.resolutions[].type  ::  go | activity | board.read
+    1  s.last.outcome.search_checks[].at  ::  loc.old_crown_catacombs.l1_s1
+    1  s.last.outcome.search_checks[].by  ::  engine
+    5  s.last.outcome.search_checks[].focus[]  ::  signs | someone | has
+    1  s.last.outcome.search_checks[].sig  ::  link.1:v
+    1  s.last.outcome.search_checks[].stat  ::  PER
+    1  s.last.outcome.search_checks[].what  ::  signs that someone has been here recently
+    2  s.last.rejected[].*.buyer  ::  npc.hide_merchant
+    1  s.last.rejected[].*.evidence  ::  his eye caught on Alaric — the bloodstiff sleeve, 
+    1  s.last.rejected[].*.level  ::  aware
+    3  s.last.rejected[].*.lines[].object  ::  obj.loot.bear.pelt.e | obj.loot.bear.claw.e
+    1  s.last.rejected[].*.o  ::  level 1 galleries gone quiet, nothing stirs or rat
+    1  s.last.rejected[].*.p  ::  state
+    2  s.last.rejected[].*.phase  ::  firm
+    2  s.last.rejected[].*.pricing.basis  ::  total
+    2  s.last.rejected[].*.pricing.quote  ::  six hundred | five-fifty
+    1  s.last.rejected[].*.s  ::  loc.old_crown_catacombs.l1_s3
+    2  s.last.rejected[].*.said  ::  the lot, six hundred | five-fifty and the claws stay yours
+    5  s.last.rejected[].*.type  ::  aware | bid | fact
+    1  s.last.rejected[].*.what  ::  takes the lamp from dead Ossen's side as he leaves
+    1  s.last.rejected[].*.who  ::  npc.hargun_shopkeeper
+    5  s.last.rejected[].reason  ::  npc.merchant is not in the scene; aware describes  | 600 cp is no sum the reply carries (currency_missi | 550 cp is no sum the reply carries (currency_missi
+    5  s.last.rejected[].rule  ::  npc_presence | offer | engine_owned_fact
+   23  s.links.*.a  ::  loc.mossback_warrens | loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2
+   23  s.links.*.b  ::  loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3
+   23  s.links.*.by  ::  dungeon
+    2  s.links.*.dir  ::  down
+   23  s.links.*.found.how  ::  dungeon
+   23  s.links.*.id  ::  link.1 | link.2 | link.3
+    2  s.links.*.name  ::  the way down
+  306  s.memories[].about[]  ::  npc.npcguild_clerk_ashbridge | mon.mossback_warrens_c1_l1_e1_1 | mon.mossback_warrens_c1_l1_e1_2
+  240  s.memories[].id  ::  m.t3.seen.npc.npcguild_clerk_ashbridge | m.t3.m6.ep | m.t4.m8.ep
+  240  s.memories[].kind  ::  meeting | episode | combat
+  240  s.memories[].location  ::  loc.ashbridge | realm.duskreach | loc.alderwatch
+  240  s.memories[].place  ::  Adventurers' Guild hall, Ashbridge | Mossback Warrens | Mossback Warrens › goblin scout chamber
+  263  s.memories[].seen[]  ::  npc.npcguild_clerk_ashbridge | pc | npc.npccopper_kettle_innkeeper
+  240  s.memories[].text  ::  first saw {pc} at Adventurers' Guild hall, Ashbrid | Adventurers' Guild hall, Ashbridge: {pc}: "*i walk | Adventurers' Guild hall, Ashbridge: {pc}: "Hello m
+  346  s.memories[].who[]  ::  npc.npcguild_clerk_ashbridge | pc | mon.mossback_warrens_c1_l1_e1_1
+  263  s.memories[].witnesses[]  ::  npc.npcguild_clerk_ashbridge | pc | npc.npccopper_kettle_innkeeper
+    9  s.meta.campaign  ::  avereth
+    9  s.meta.content_version  ::  4.2.0
+    9  s.meta.runtime  ::  v4
+    9  s.mode  ::  story | combat
+   26  s.objects.*.anchor  ::  wolf | skeleton | ghoul
+   10  s.objects.*.for_quests[]  ::  quest.clear_mossback_warrens_level_1 | quest.thin_the_reedflat_wolves_at_the_eel_weirs | quest.clear_the_old_crown_catacombs_level_1
+    4  s.objects.*.gear.slot  ::  weapon
+   11  s.objects.*.holder.*  ::  loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3 | realm.duskreach.the_eel_weirs_on_the_duskreach_ree
+    7  s.objects.*.holder.consumed  ::  guild | equipped | pc
+   71  s.objects.*.holder.entity  ::  pc | npc.ossen | npc.deylmere
+   89  s.objects.*.id  ::  obj.guild_plate | obj.slip.clear_mossback_warrens_level_1 | obj.loot.enc_t10.mon_mossback_warrens_c1_l1_e1_2.1
+    7  s.objects.*.in_name  ::  goblin living hollow | tall glazed case against the back wall | warden's table
+   89  s.objects.*.kind  ::  document | item | resource
+   19  s.objects.*.marks[].by  ::  guild
+   19  s.objects.*.marks[].text  ::  Novice stamp | READY — the Guild seal shows the contract fulfille | COMPLETED — paid out by the Guild
+   26  s.objects.*.material  ::  pelt | fang | bone
+   89  s.objects.*.name  ::  Guild plate | Guild contract slip: Clear Mossback Warrens Level  | F-Rank Crude Goblin Scout Knife
+    4  s.objects.*.profile.aspects[]  ::  Ice
+    5  s.objects.*.profile.base  ::  arcane_focus | martial_weapon
+   14  s.objects.*.profile.family  ::  melee | focus | precision
+    5  s.objects.*.profile.fn  ::  ward | strike
+   10  s.objects.*.profile.id  ::  npc_weapon | npc_armor
+   28  s.objects.*.profile.kind  ::  gear | skill_source
+   10  s.objects.*.profile.name  ::  Starter Arcane Staff | Starter Light Robes | Starter Dagger
+    9  s.objects.*.profile.quality  ::  common | superior | fine
+   18  s.objects.*.profile.rank  ::  F | E
+   19  s.objects.*.profile.slot  ::  weapon | armor
+    9  s.objects.*.profile.source  ::  manual | stone
+   11  s.objects.*.profile.title  ::  staff | manual | Skill Stone
+   36  s.objects.*.rank  ::  F | E
+   37  s.objects.*.source.encounter  ::  enc.t10 | enc.t17 | enc.t22
+    6  s.objects.*.source.foe  ::  mon.mossback_warrens_c1_l1_e3 | mon.old_crown_catacombs_c1_l1_e3 | mon.old_crown_catacombs_c1_l2_e2
+   17  s.objects.*.source.from  ::  npc.ossen | npc.npcstallholder | npc.npcoutfitter
+   89  s.objects.*.source.how  ::  guild | loot | story
+   26  s.objects.*.species  ::  Reedflat Wolf | Risen Bones | Restless Skeleton
+    1  s.objects.*.text  ::  a palm-sized grey stone etched with a gate rune; c
+    6  s.objects.*.unit  ::  strips | portion | stone
+   34  s.objects.*.use  ::  equipment | tool | food
+   35  s.offers.*.at  ::  loc.ashbridge.guild_hall | loc.ashbridge.the_copper_kettle | loc.alderwatch.guild_hall
+   35  s.offers.*.id  ::  offer.registration | offer.manuals.locashbridgeguild_hall | offer.t72.3
+    2  s.offers.*.lines[].audit  ::  220 cp for a E-Rank Skill Stone is far below the g
+   24  s.offers.*.lines[].evidence.basis  ::  total
+   24  s.offers.*.lines[].evidence.reason  ::  literal
+   24  s.offers.*.lines[].evidence.source_reference.text_hash  ::  f87d37d2 | e5da1ade | ad94b11a
+   78  s.offers.*.lines[].id  ::  l1 | strike | bolt
+   78  s.offers.*.lines[].kind  ::  service | goods
+    2  s.offers.*.lines[].profile.aspects[]  ::  Ice
+    2  s.offers.*.lines[].profile.base  ::  arcane_focus
+    2  s.offers.*.lines[].profile.family  ::  focus
+   51  s.offers.*.lines[].profile.fn  ::  strike | bolt | guard
+   57  s.offers.*.lines[].profile.kind  ::  skill_source | gear
+    2  s.offers.*.lines[].profile.quality  ::  fine
+   57  s.offers.*.lines[].profile.rank  ::  F | E
+    2  s.offers.*.lines[].profile.slot  ::  weapon
+   55  s.offers.*.lines[].profile.source  ::  manual | stone
+   57  s.offers.*.lines[].profile.title  ::  manual | staff | Skill Stone
+   24  s.offers.*.lines[].said  ::  Bed's four copper, room's shared but clean, and I' | Stew's a copper with bread | Breakfast if you want it, it's a copper
+   13  s.offers.*.lines[].service  ::  guild_registration | lodging | meal
+   24  s.offers.*.lines[].terms  ::  firm
+   78  s.offers.*.lines[].what  ::  Guild registration fee | Primer of Strike | Primer of Bolt
+   35  s.offers.*.seller  ::  guild | npc.npcguild_clerk_ashbridge | npc.npccopper_kettle_innkeeper
+   35  s.offers.*.status  ::  accepted | open | repriced
+    9  s.offers.*.stock  ::  manuals
+    5  s.party.agreements.*.answer.actor  ::  npc.ossen | npc.npcwiry_adventurer | npc.sera
+    5  s.party.agreements.*.answer.decision  ::  accept
+    5  s.party.agreements.*.id  ::  party.npc.ossen.91cf43af | party.npc.npcwiry_adventurer.f31e47f7 | party.npc.sera.5ad674a3
+    5  s.party.agreements.*.phase  ::  accepted
+    5  s.party.agreements.*.proposer  ::  pc
+    5  s.party.agreements.*.situation  ::  ["loc.alderwatch.guild_hall","alive",null,["quest.
+    5  s.party.agreements.*.source.actor  ::  pc
+    5  s.party.agreements.*.source.at  ::  loc.alderwatch.guild_hall
+    5  s.party.agreements.*.source.quote  ::  #party invite npc.ossen | #party invite npc.npcwiry_adventurer | #party invite npc.sera
+    5  s.party.agreements.*.terms.text  ::  Travel and fight together; equal shares of shared 
+    5  s.party.agreements.*.who  ::  npc.ossen | npc.npcwiry_adventurer | npc.sera
+    1  s.party.claims.*.id  ::  quest.rid_the_coldwell_boathouses_of_the_dock_bear
+    1  s.party.claims.*.source  ::  quest.rid_the_coldwell_boathouses_of_the_dock_bear
+    1  s.party.claims.*.who  ::  npc.ossen
+    5  s.party.members.*.agreement  ::  party.npc.ossen.91cf43af | party.npc.npcwiry_adventurer.f31e47f7 | party.npc.sera.5ad674a3
+    5  s.party.members.*.at  ::  loc.alderwatch.guild_hall | loc.old_crown_catacombs.l2_s3
+    1  s.party.members.*.lastContact.at  ::  loc.old_crown_catacombs.l2_s3
+    1  s.party.members.*.lastContact.encounter  ::  enc.t36
+    5  s.party.members.*.lastSeen.at  ::  loc.old_crown_catacombs.l2_s2 | loc.alderwatch.guild_hall | realm.valedorn_crown.crowans_mill_millpond_and_slu
+    5  s.party.members.*.lastSeen.sheet.class  ::  mage | rogue
+    5  s.party.members.*.lastSeen.sheet.equipment.armor.id  ::  npc_armor
+    5  s.party.members.*.lastSeen.sheet.equipment.armor.name  ::  Starter Light Robes | Starter Light Armor
+    5  s.party.members.*.lastSeen.sheet.equipment.armor.object  ::  obj.npc.ossen.armor | obj.npc.npcwiry_adventurer.armor | obj.npc.sera.armor
+    5  s.party.members.*.lastSeen.sheet.equipment.armor.slot  ::  armor
+    5  s.party.members.*.lastSeen.sheet.equipment.weapon.family  ::  focus | precision | bow
+    5  s.party.members.*.lastSeen.sheet.equipment.weapon.id  ::  npc_weapon
+    5  s.party.members.*.lastSeen.sheet.equipment.weapon.name  ::  Starter Arcane Staff | Starter Dagger | Bow
+    5  s.party.members.*.lastSeen.sheet.equipment.weapon.object  ::  obj.npc.ossen.weapon | obj.npc.npcwiry_adventurer.weapon | obj.npc.sera.weapon
+    5  s.party.members.*.lastSeen.sheet.equipment.weapon.slot  ::  weapon
+    5  s.party.members.*.lastSeen.sheet.generated.class_basis  ::  template
+    5  s.party.members.*.lastSeen.sheet.generated.from  ::  npc_templates.json ruleset_2
+    5  s.party.members.*.lastSeen.sheet.generated.rank  ::  F
+   10  s.party.members.*.lastSeen.sheet.generated.starters[]  ::  mage.flame_lance | mage.arcane_ward | rogue.long_lunge
+    5  s.party.members.*.lastSeen.sheet.generated.status  ::  proposed
+    5  s.party.members.*.lastSeen.sheet.generated.temperament  ::  cautious
+    5  s.party.members.*.lastSeen.sheet.generated.training  ::  trained
+    1  s.party.members.*.lastSeen.sheet.generated.weapon  ::  established
+    5  s.party.members.*.lastSeen.sheet.generated.weapon_family  ::  focus | precision | bow
+    5  s.party.members.*.lastSeen.sheet.template  ::  adventurer
+    5  s.party.members.*.lastSeen.sheet.training  ::  trained
+    5  s.party.members.*.lastSeen.status  ::  alive | dead
+    5  s.party.members.*.mode  ::  follow | left
+    5  s.party.members.*.source.actor  ::  pc
+    5  s.party.members.*.source.at  ::  loc.alderwatch.guild_hall
+    5  s.party.members.*.source.quote  ::  #party invite npc.ossen | #party invite npc.npcwiry_adventurer | #party invite npc.sera
+    5  s.party.members.*.who  ::  npc.ossen | npc.npcwiry_adventurer | npc.sera
+  293  s.places.*.by  ::  content | engine | guild
+   27  s.places.*.dungeon.control  ::  the Adventurers' Guild of Ashbridge keeps its entr | a Glassmere academy of magic holds the cleft and l | the temple wardens of Alderwatch, who ask the Guil
+  126  s.places.*.dungeon.guild[]  ::  theme | rank | level:1
+   45  s.places.*.dungeon.levels.*.max  ::  F | E
+   45  s.places.*.dungeon.levels.*.min  ::  F | E
+   27  s.places.*.dungeon.rank.max  ::  E | F
+   27  s.places.*.dungeon.rank.min  ::  F
+   27  s.places.*.dungeon.theme  ::  goblin warrens: tunnels dug into a mossy hill, cru | crystal caverns: glittering grottos of mana-fed cr | undead catacombs: burial galleries, restless skele
+  293  s.places.*.id  ::  realm.valedorn_crown | realm.caelreth | realm.duskreach
+  293  s.places.*.kind  ::  realm | settlement | site
+   48  s.places.*.known  ::  reported | visited
+  293  s.places.*.name  ::  Valedorn Crown | Caelreth | Duskreach
+   27  s.places.*.near  ::  loc.ashbridge | loc.glassmere | loc.alderwatch
+  248  s.places.*.parent  ::  realm.valedorn_crown | loc.alderwatch | realm.caelreth
+   38  s.places.*.population.anchor  ::  boar | wolf | feline
+   38  s.places.*.population.species  ::  quarry track boar | reedflat wolf | millpond marsh cat
+  293  s.places.*.realm  ::  realm.valedorn_crown | realm.caelreth | realm.duskreach
+    8  s.places.*.reports[].by  ::  npc.npcguild_clerk_ashbridge | npc.npcfisherman_cart | npc.sera
+   11  s.places.*.reports[].how  ::  told
+   11  s.places.*.reports[].where  ::  the east road out, then follow the smoke of the ee | down the flat toward the smoke of the drying sheds | on the corner where the square met the shambles, a
+   72  s.places.*.sub  ::  city | capital | seat
+   54  s.places.*.tags[]  ::  guild_hall
+   27  s.places.*.where  ::  a moss-grown hill half a day's walk east of Ashbri | a cleft in the hills a morning's walk north of Gla | beneath a ruined chapel an hour's ride west of Ald
+   21  s.pulse.recent[].frame  ::  dungeon | travel | wild
+   21  s.pulse.recent[].kind  ::  strange | meeting | trace
+   13  s.quests.*.clear.dungeon  ::  loc.mossback_warrens | loc.old_crown_catacombs
+   63  s.quests.*.client  ::  Quarry track haulers' cartel of Ashbridge | Eel-weir fishers of the Duskreach reed flats | Millward Hessa of the Ashbridge millpond
+   50  s.quests.*.count_rule  ::  killed
+   63  s.quests.*.desired_end_state  ::  3 quarry track boars killed at the old quarry trac | 4 reedflat wolves killed at the eel-weirs on the D | 1 millpond marsh cat killed at the millpond pens a
+   29  s.quests.*.details[].note  ::  Clerk: Level One is the shallow floor, goblins mos | Clerk's guidance: reedflat wolves run in company — | The fisherman says the wolves are down by the weir
+    6  s.quests.*.details[].schedule  ::  wolves active at dusk-time | doors open at dawn | comes at evening, mostly, or grey mornings
+   13  s.quests.*.dungeon  ::  loc.mossback_warrens | loc.old_crown_catacombs
+   13  s.quests.*.history[].at  ::  loc.ashbridge.guild_hall | loc.alderwatch.guild_hall
+    4  s.quests.*.history[].by  ::  board
+   80  s.quests.*.history[].status  ::  listed | expired | active
+   42  s.quests.*.hunt.age  ::  adult
+   42  s.quests.*.hunt.at  ::  realm.duskreach.the_old_quarry_track_east_of_ashbr | realm.duskreach.the_eel_weirs_on_the_duskreach_ree | realm.duskreach.the_millpond_pens_at_ashbridge
+   63  s.quests.*.id  ::  quest.cull_the_quarry_track_boars | quest.thin_the_reedflat_wolves | quest.a_single_beast_at_the_millpond
+   63  s.quests.*.kind  ::  guild_contract
+   31  s.quests.*.notes[]  ::  Clerk: Level One is the shallow floor, goblins mos | Outcome achieved: The Palisade Chief is dead and t | Clerk's guidance: reedflat wolves run in company —
+   63  s.quests.*.objectives[].id  ::  o1
+   63  s.quests.*.objectives[].status  ::  open
+   50  s.quests.*.objectives[].unit  ::  boars | wolves | beast
+   63  s.quests.*.objectives[].verb  ::  DEFEAT
+   63  s.quests.*.objectives[].what  ::  quarry track boars | reedflat wolves | millpond marsh cat
+   63  s.quests.*.objectives[].where  ::  the old quarry track east of Ashbridge | the eel-weirs on the Duskreach reed flats | the millpond pens at Ashbridge
+   26  s.quests.*.party_work.*[]  ::  pc | npc.ossen | npc.npcwiry_adventurer
+   63  s.quests.*.qtype  ::  standard | dangerous | minor
+   63  s.quests.*.rank  ::  Novice | Proven
+    2  s.quests.*.ready_note  ::  The Palisade Chief is dead and the barricade befor | The Gallery Warden fell to the second Flame Lance,
+   63  s.quests.*.reward  ::  80 cp | 130 cp | 60 cp
+    6  s.quests.*.schedule.starts_at  ::  wolves active at dusk-time | doors open at dawn | comes at evening, mostly, or grey mornings
+   63  s.quests.*.source.board  ::  loc.ashbridge.guild_hall | loc.alderwatch.guild_hall
+   63  s.quests.*.source.branch  ::  loc.ashbridge | loc.alderwatch
+   50  s.quests.*.source.profile  ::  count_hunt_clear
+    5  s.quests.*.standard_workers[]  ::  npc.ossen | npc.npcwiry_adventurer | npc.sera
+   63  s.quests.*.status  ::  expired | completed | listed
+   10  s.quests.*.taker  ::  pc
+   63  s.quests.*.task  ::  Kill 3 quarry track boars at the old quarry track  | Kill 4 reedflat wolves at the eel-weirs on the Dus | Kill 1 millpond marsh cat at the millpond pens at 
+   63  s.quests.*.title  ::  Cull the Quarry Track Boars | Thin the Reedflat Wolves | A Single Beast at the Millpond
+    9  s.scene.at  ::  loc.ashbridge.ashbridge_market_district | loc.alderwatch.guild_hall | loc.roadside_west_of_alderwatch
+    5  s.scene.awareness.*  ::  aware
+   79  s.scene.history[]  ::  loc.ashbridge.verge | loc.ashbridge | loc.ashbridge.guild_hall
+    9  s.scene.location  ::  loc.ashbridge | loc.alderwatch | realm.valedorn_crown
+    9  s.scene.place  ::  Ashbridge market district | Adventurers' Guild hall, Alderwatch | On the way to Alderwatch
+   18  s.scene.positions.*.band  ::  SHORT | MEDIUM | ENGAGED
+   18  s.scene.positions.*.cover  ::  none | partial
+   28  s.scene.present[]  ::  pc | npc.npcguild_counter_woman | npc.npcwiry_adventurer
+   10  s.scene.relevant[]  ::  npc.npcguild_counter_woman | npc.npcwiry_adventurer | npc.sera
+    7  s.scene.threats[]  ::  npc.roadman_big_leader | npc.roadman_thin_spear | npc.roadwoman_bow
+    6  s.searches[].at  ::  loc.mossback_warrens.l1_s4 | realm.duskreach.the_eel_weirs_on_the_duskreach_ree | loc.old_crown_catacombs.l1_s1
+   26  s.searches[].focus[]  ::  loot | chief | chamber
+    6  s.searches[].sig  ::  link.4:v |  | link.1:v
+    1  s.services[].*  ::  offer.t72.3
+    1  s.services[].at  ::  loc.ashbridge.the_copper_kettle
+    1  s.services[].by  ::  npc.npccopper_kettle_innkeeper
+    1  s.services[].line  ::  l1
+    1  s.services[].service  ::  lodging
+    3  s.skill_defs.*.activation  ::  action
+    2  s.skill_defs.*.aspects[]  ::  Ice
+    1  s.skill_defs.*.attack.damage_type  ::  magical
+    1  s.skill_defs.*.attack.scaling[].stat  ::  INT
+    1  s.skill_defs.*.attack.scaling[].text  ::  2.375
+    1  s.skill_defs.*.attack.uses  ::  MATK
+    3  s.skill_defs.*.category  ::  Defensive | Offensive
+    3  s.skill_defs.*.cost.resource  ::  mp
+    3  s.skill_defs.*.effect_text  ::  A barrier that takes damage for him until his next | Flame Lance, mastered at Rank E.
+    2  s.skill_defs.*.effects[].kind  ::  barrier
+    2  s.skill_defs.*.effects[].stat  ::  INT
+    2  s.skill_defs.*.effects[].until  ::  destroyed_or_own_next_turn
+    3  s.skill_defs.*.flavor  ::  A lattice of translucent ice crystals blooms befor | A spear of fire leaps from the caster's hand, burn
+    3  s.skill_defs.*.id  ::  dyn.frost_ward | dyn.ascendant_flame_lance
+    3  s.skill_defs.*.name  ::  Rimed Aegis Ward | Ascendant Flame Lance
+    3  s.skill_defs.*.origin.kind  ::  stone | evolution
+    3  s.skill_defs.*.origin.note  ::  drawn from a Skill Stone (E-rank Frost Ward skill  | evolved from Flame Lance: Flame Lance at P5 and E 
+    1  s.skill_defs.*.range.band  ::  LONG
+    3  s.skill_defs.*.rank  ::  E
+    3  s.skill_defs.*.source_text  ::  Rimed Aegis Ward [Defensive] (dynamic, stone)
+Rank | Ascendant Flame Lance [Offensive] (dynamic, evolut
+    3  s.skill_defs.*.tags[]  ::  Arcane
+    3  s.skill_defs.*.target  ::  self | enemy
+    3  s.skill_defs.*.type_text  ::  Defensive | Magical / Ranged
+   36  s.threads.*.at  ::  loc.mossback_warrens | loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s4
+   36  s.threads.*.id  ::  thread.t8.1 | thread.t17.1 | thread.t25.1
+   36  s.threads.*.kind  ::  sign | promise | mystery
+   15  s.threads.*.recall_at  ::  loc.alderwatch.guild_hall | loc.roadside_west_of_alderwatch | loc.alderwatch.deylmeres_readings_requisites
+    2  s.threads.*.report.by  ::  npc.npcambush_leader | npc.chapel_warden
+    2  s.threads.*.report.source.kind  ::  narration
+    2  s.threads.*.report.text  ::  The tall bandit halves his demand: one silver and  | The warden says three of the dead were walking las
+    3  s.threads.*.resolution  ::  revealed as goblin young penned behind the gate, u | Alaric gave the asked hand; the cart rolled level  | the drag furrow ended at a flattened patch where t
+   36  s.threads.*.source.kind  ::  narration
+   36  s.threads.*.status  ::  open | resolved
+   36  s.threads.*.text  ::  Faint high quick chattering voices sound from some | Small voices scream and hammer on wood from behind | Fresh tracks by the passage mouth, more than the f
+   29  s.threads.*.who[]  ::  npc.npcfisherman_cart | pc | npc.npcweirworker

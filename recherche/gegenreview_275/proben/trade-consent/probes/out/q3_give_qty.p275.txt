@@ -1,0 +1,66 @@
+# root=p275 present=["pc","npc.ossen","npc.npcstallholder"] potion qty=5 coin=28
+typed give selection exists: true
+
+[typed] no qty (single field absent): check.ok=true -> action=context notice=
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[typed] qty 1: check.ok=true -> action=context notice=
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"qty":1,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   potion units before {"E:pc":5} after {"E:pc":4,"E:npc.npcstallholder":1}
+
+[typed] qty 2: check.ok=true -> action=context notice=
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"qty":2,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   potion units before {"E:pc":5} after {"E:pc":3,"E:npc.npcstallholder":2}
+
+[typed] qty 5 (= stack): check.ok=true -> action=context notice=
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[typed] qty 6 (over): check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty 0: check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty -1: check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty 1.5: check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty "2" (string): check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty NaN: check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[typed] qty 1e21: check.ok=false reason=Ungültige Menge -> action=not_executed notice=Ungültige Menge
+   events: (none)
+   potion units before {"E:pc":5} after {"E:pc":5}
+
+[planned] planned give no qty: action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[planned] planned give qty 1: action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"qty":1,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:pc":4,"E:npc.npcstallholder":1}
+
+[planned] planned give qty 6 (over): action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[planned] planned give qty 0: action=abort notice=NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input. calls=plan,plan_repair
+   events: (none)
+   resolutions: []
+   potion units before {"E:pc":5} after {"E:pc":5}

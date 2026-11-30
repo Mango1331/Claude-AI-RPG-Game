@@ -1,0 +1,10 @@
+user-20261129-004725-268/originals/chat.jsonl: 20 turns
+user-20261128-051828-263/originals/chat.jsonl: 20 turns
+user-20261126-233937-220/originals/chat.jsonl: 33 turns
+user-20261125-212154-213/originals/chat.jsonl: 20 turns
+user-20261124-014928-208/originals/chat.jsonl: 24 turns
+user-20261123-075443-207/originals/chat.jsonl: 26 turns
+user-20261126-010332-215/originals/chat.jsonl: 23 turns
+user-20261122-161817-205/originals/chat.jsonl: 59 turns
+testrun_10b/openrouter-20261127-heron-250/chat.jsonl.gz: 112 turns
+openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz: 78 turns

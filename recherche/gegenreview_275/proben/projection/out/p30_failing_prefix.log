@@ -1,0 +1,5 @@
+== node p30_failing_prefix.mjs
+comparisons 684, mismatches 0; fold calls: from a checkpoint 204, from message 0 1038
+fold calls resumed behind a failing message: 0; checkpoints kept behind a failing message: 0
+OK
+exit 0

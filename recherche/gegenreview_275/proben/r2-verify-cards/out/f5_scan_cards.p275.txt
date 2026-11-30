@@ -1,0 +1,151 @@
+{
+ "chats": 201,
+ "foldStopped": 0,
+ "pairsAll": 5457,
+ "pairsUnique": 2086,
+ "applied": 1911,
+ "appliedWithGo": 415,
+ "chipTurns": 85,
+ "chipCount": 97,
+ "chipTurnsApplied": 85,
+ "chipAppliedAllGosReached": 36,
+ "chipAppliedWithOrtNoInterrupted": 69,
+ "chipAppliedNotArrived": 7,
+ "chipAppliedNoStringGo": 42,
+ "chipDuplicateTurns": 3,
+ "byType": {
+  "activity": 63,
+  "buy": 12,
+  "sell": 19,
+  "take": 1,
+  "equip": 1,
+  "attempt": 1
+ },
+ "equipPairs": 14,
+ "unequipPairs": 1,
+ "equipTurns": 48
+}
+EXAMPLES [
+ {
+  "name": "fx:s08_handel",
+  "u": 51,
+  "r": 52,
+  "input": "I take my E-rank bear pelt and claw to a buyer at the market, show the actual materials, and ask wha",
+  "card": [
+   "Ort: provisioner's stall on the north row of the market",
+   "+15 min · Day 1, 13:00",
+   "MP +5 (472/472)",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 93,
+  "r": 94,
+  "input": "I pick up the silver coin from the plank and pocket it, then head for the Guild counter to sell the ",
+  "card": [
+   "Ort: Lower Weir Guild hall, Lower Weir",
+   "+15 min · Day 3, 12:37",
+   "Verkauf nicht erfolgt: „to sell the claws and fangs“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „to sell the claws and fangs“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 129,
+  "r": 130,
+  "input": "I set out south along the droveway, asking carters where the flocks pass and where the wolves have b",
+  "card": [
+   "Ort: the Caelreth droveway",
+   "+1 h 20 min · Day 3, 17:27",
+   "Nicht ausgeführt: „asking carters where the flocks pass and where the wolves ha“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 167,
+  "r": 168,
+  "input": "I go downstairs for a quick breakfast, then head along Mill Row to Tam Wicke the furrier and offer h",
+  "card": [
+   "Ort: furrier off the market square in Brackenholme",
+   "+15 min · Day 5, 06:35",
+   "Verkauf nicht erfolgt: „offer him my marsh cat pelt, claw and fang for sale — what w“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „offer him my marsh cat pelt, claw and fang for sale — what w“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „offer him my marsh cat pelt, claw and fang for sale — what w“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 287,
+  "r": 288,
+  "input": "I tell the clerk I'll find the fifth wolf, then travel back to the droveway and search for a wounded",
+  "card": [
+   "Ort: the Caelreth droveway",
+   "+2 h · Day 7, 11:30",
+   "Nicht ausgeführt: „search for a wounded wolf lying up near the fight site or th“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 289,
+  "r": 290,
+  "input": "I climb down into the old quarry and search the rubble and scuffed ground for the wounded fifth wolf",
+  "card": [
+   "Ort: the old quarry workings",
+   "+15 min · Day 7, 11:45",
+   "Nicht ausgeführt: „search the rubble and scuffed ground for the wounded fifth w“ – die Ankunft steht noch aus"
+  ]
+ }
+]
+EQUIP EXAMPLES [
+ {
+  "name": "fx:s07_kampf",
+  "u": 47,
+  "input": "I equip the fine E-rank arcane staff I bought, then return to the guild with Oss",
+  "card": [
+   "Ort: Adventurers' Guild hall, Alderwatch",
+   "+15 min · Day 1, 10:20",
+   "+ Starter Arcane Staff",
+   "− fine E-rank arcane staff, dark ashwood with caged focus crystal",
+   "Ausgerüstet (weapon): fine E-rank arcane staff, dark ashwood with caged focus crystal"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 113,
+  "input": "\"I'll wear it now,\" I say, and put on the fine mail shirt over my clothes, repla",
+  "card": [
+   "+ Starter Heavy Armor",
+   "− fine F-Rank mail shirt",
+   "Ausgerüstet (armor): fine F-Rank mail shirt"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 175,
+  "input": "I put on the superior hauberk and belt the fine longsword, keeping the starter b",
+  "card": [
+   "+ Starter Longsword",
+   "+ fine F-Rank mail shirt",
+   "− fine F-Rank longsword",
+   "− superior F-Rank hauberk",
+   "Ausgerüstet (weapon): fine F-Rank longsword",
+   "Ausgerüstet (armor): superior F-Rank hauberk"
+  ]
+ },
+ {
+  "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+  "u": 175,
+  "input": "I put on the superior hauberk and belt the fine longsword, keeping the starter b",
+  "card": [
+   "+ Starter Longsword",
+   "+ fine F-Rank mail shirt",
+   "− fine F-Rank longsword",
+   "− superior F-Rank hauberk",
+   "Ausgerüstet (weapon): fine F-Rank longsword",
+   "Ausgerüstet (armor): superior F-Rank hauberk"
+  ]
+ }
+]
+EXIT 0

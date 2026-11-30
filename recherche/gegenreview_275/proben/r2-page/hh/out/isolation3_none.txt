@@ -1,0 +1,7 @@
+mutation: (none)
+travel card: go:loc.alderwatch.guild_hall:
+after the travel card click: {"chipShown":"Reise: Adventurers' Guild hall, Alderwatch","sendRowShown":true,"status":"Bereit","clickError":null,"domErrors":[]}
+[Avereth] world completion {"id":26,"committed_at_ms":1218.976801,"persisted_at_ms":1300.074199,"extraction_validation_wait_ms":134,"save_readback_ms":81,"total_ms":215,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+the next typed message: {"sent":1,"narrated":1,"aborted":0,"input":{"kind":"go","mode":"hud_roleplay","label":"Reise: Adventurers' Guild hall, Alderwatch"},"events":["turn.begun","cmd.interpreted","cmd.resolved","pulse.rolled","outcome.recorded"],"place":["loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"],"toasts":[]}
+
+all checks passed

@@ -1,0 +1,13 @@
+baseline:
+# pass 18 # fail 0 
+[M1 #use and #drop draw PULSE (skipPulse only equip/take/unequip)] pass=18 fail=0 
+[M2 #take ignores a keeper (holder check removed from takeBlocked)] pass=17 fail=1 | red: E7 refusals: a keeper's thing, a tool through \#use, a fight; each a German reason first a;
+[M3 #take quantity above the stack accepted by the parser] pass=18 fail=0 
+[M4 #drop quantity above the pack accepted by the parser] pass=18 fail=0 
+[M5 #use takes more than one unit (the number after the id)] pass=18 fail=0 
+[M6 foes guard removed] pass=17 fail=1 | red: E7 F2 (review of .275): \#take only of a free thing nobody may keep: not by a trader (Deyl;
+[M7 laid_by_pc exception removed] pass=17 fail=1 | red: E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader h;
+[M8 rest keeps no PULSE (skipPulse for every native command)] pass=17 fail=1 | red: E6: \#rest until morning books the minutes of the planner's `until` (06:00 dawn, 08:00 mor;
+[M9 an open PULSE window of a native rest is not narrated (always a panel)] pass=18 fail=0 
+[M10 fight guard removed from nativeAction] pass=18 fail=0 
+private copy restored (identical to p275)

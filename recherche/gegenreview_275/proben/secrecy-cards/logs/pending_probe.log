@@ -1,0 +1,45 @@
+{
+  turnsWithTheChip: 65,
+  chips: 74,
+  heHadArrivedWhenTheCardSaysArrivalPending: 25,
+  notArrived: 40,
+  turnsWhereHeDiedAndNoChipSaysSo: 2
+}
+[
+ {
+  "name": "fx:s08_handel",
+  "u": 51,
+  "r": 52,
+  "card": [
+   "Ort: provisioner's stall on the north row of the market",
+   "+15 min · Day 1, 13:00",
+   "MP +5 (472/472)",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+  "u": 51,
+  "r": 52,
+  "card": [
+   "Ort: provisioner's stall on the north row of the market",
+   "+15 min · Day 1, 13:00",
+   "MP +5 (472/472)",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"
+  ]
+ },
+ {
+  "name": "openrouter-20261128-e-rank-263/Sale/chat.jsonl.gz",
+  "u": 51,
+  "r": 52,
+  "card": [
+   "Ort: provisioner's stall on the north row of the market",
+   "+15 min · Day 1, 13:00",
+   "MP +5 (472/472)",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus",
+   "Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"
+  ]
+ }
+]

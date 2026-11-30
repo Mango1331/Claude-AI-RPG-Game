@@ -1,0 +1,4 @@
+chats 74 | reply states 1600
+states with a hidden feature: 8, options differ without it: 0
+states with a hidden way: 0, options differ without it: 0
+inside states sampled: 132, planted hidden traps/bars on the known way out: 897, options differ: 0

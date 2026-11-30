@@ -1,0 +1,7 @@
+
+## T1b pane lists hidden features (featuresAt with hidden) -> e8_growth
+   RED  tests=10 pass=9 fail=1
+   red: E8: a known feature here offers drafts of his own words; nothing hidden is listed
+
+## T1c the same mutation against the e8 test of 8deac0ba (claimed green before)
+   GREEN (survived)  tests=6 pass=6 fail=0

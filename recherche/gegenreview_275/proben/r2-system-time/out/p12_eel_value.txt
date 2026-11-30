@@ -1,0 +1,2 @@
+batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz: 56 decision points (first after message 490); {"F-Rank Eel-weir Snake Skin":"1 × 6 cp, group food","F-Rank Eel-weir Snake Fang":"1 × 2 cp, group food"}
+user-20261119-010838/originals/Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms.jsonl: 0 decision points (first after message null); {}

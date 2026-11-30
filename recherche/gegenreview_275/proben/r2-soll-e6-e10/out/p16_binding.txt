@@ -1,0 +1,7 @@
+chosen + the SAME contract again {"ok":false,"reason":"Die ausgewählte Aktion steht nochmals im Plan"}
+chosen + ANOTHER contract turned in by his words {"ok":false,"reason":"Die ausgewählte Aktion steht nochmals im Plan"}
+chosen + an abandon of another contract true
+chosen + board.read true
+give chosen + a second give of another object true
+give chosen + the same object again {"ok":false,"reason":"Die ausgewählte Aktion steht nochmals im Plan"}
+p16_binding exit=0

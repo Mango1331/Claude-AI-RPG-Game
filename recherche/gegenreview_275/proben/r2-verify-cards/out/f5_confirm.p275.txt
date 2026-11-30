@@ -1,0 +1,21 @@
+
+s07_kampf 19/20: "I go to the provisioner's stall at the market to buy a trail ration."
+  GOs: ["the provisioner's stall at the market"] | scene.moved in the answer: ["loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"] | at after: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market | extraction: applied
+  refused steps: ["2:buy:arrival pending"]
+  card: ["Ort: provisioner's stall on the north row of the market","+15 min · Day 1, 09:30","Kauf nicht erfolgt: „to buy a trail ration“ – die Ankunft steht noch aus"]
+  card HTML present: true
+  stored System panel lines: ["`UNDERSTOOD — \"to buy a trail ration\" → buy (refused: arrival pending)`"]
+
+s08_handel 51/52: "I take my E-rank bear pelt and claw to a buyer at the market, show the actual materials, and ask what they wou"
+  GOs: ["loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"] | scene.moved in the answer: ["loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"] | at after: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market | extraction: applied
+  refused steps: ["2:sell:arrival pending","3:sell:arrival pending"]
+  card: ["Ort: provisioner's stall on the north row of the market","+15 min · Day 1, 13:00","MP +5 (472/472)","Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus","Verkauf nicht erfolgt: „show the actual materials, and ask what they would pay me fo“ – die Ankunft steht noch aus"]
+  card HTML present: true
+  stored System panel lines: ["`UNDERSTOOD — \"show the actual materials, and ask what they would pay me for them\" → sell (refused: arrival pending)`","`UNDERSTOOD — \"show the actual materials, and ask what they would pay me for them\" → sell (refused: arrival pending)`"]
+
+s01_stadt 109/110: "*i nod and walk to the market district looking for a shop that would buy animal and monster loot*"
+  GOs: ["the market district"] | scene.moved in the answer: ["loc.ashbridge.ashbridge_market_district"] | at after: loc.ashbridge.ashbridge_market_district | extraction: applied
+  refused steps: ["2:activity:arrival pending"]
+  card: ["Ort: Ashbridge market district","+15 min · Day 2, 14:30","Nicht ausgeführt: „looking for a shop that would buy animal and monster loot“ – die Ankunft steht noch aus"]
+  card HTML present: true
+  stored System panel lines: ["`UNDERSTOOD — \"looking for a shop that would buy animal and monster loot\" → activity (refused: arrival pending)`"]

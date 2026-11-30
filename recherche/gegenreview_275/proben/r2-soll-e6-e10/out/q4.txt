@@ -1,0 +1,8 @@
+s07_kampf@29 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":false,"kind":null,"exposure":"scene"},"offerAfter":["open"],"turn":[13,14]}
+s07_kampf@31 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":false,"kind":null,"exposure":"scene"},"offerAfter":["open"],"turn":[14,15]}
+s07_kampf@33 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":false,"kind":null,"exposure":"scene"},"offerAfter":["open"],"turn":[15,16]}
+s07_kampf@35 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":true,"kind":"trouble","exposure":"scene"},"offerAfter":["open"],"turn":[16,17]}
+s08_handel@35 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":true,"kind":"danger","exposure":"scene"},"offerAfter":["open"],"turn":[16,17]}
+s10_charakter@35 {"action":"context","calls":[],"booked":["pulse.rolled"],"pulse":{"rolled":true,"open":true,"kind":"trouble","exposure":"scene"},"offerAfter":["open"],"turn":[16,17]}
+states with an open class choice 63
+PULSE windows opened by "Später" 3

@@ -1,0 +1,5 @@
+== node p50_frozen_state.mjs
+states 594 (each unfrozen and frozen), calls 180014; states changed by a reader in the unfrozen run: 0
+writes into the frozen projected state: 0
+other errors (not writes): 0
+exit 0

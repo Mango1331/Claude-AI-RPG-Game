@@ -1,0 +1,10 @@
+engine: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/skeptic-soll-e1/engine (archived plan of M49: GO part 3, GO hall, turn-in; archived dice: the trap in part 2 is avoided)
+a time 15, arrive part 3, time 20, time 60 (no further arrival)
+   at=part 3 trap hidden=true/active told 95 min, booked 15 min [15/travel] rejected=[travel_time:20, travel_time:60]
+   next way (#go the gate): spring conditionals [["feat.1",false,78]]
+b arrive part 3, time 95
+   at=part 3 trap hidden=true/active told 95 min, booked 15 min [15/travel] rejected=[travel_time:95]
+c time 95, arrive part 3
+   at=part 3 trap hidden=true/active told 95 min, booked 95 min [95/travel] rejected=[]
+d arrive part 3 only (the suite's report)
+   at=part 3 trap hidden=true/active told 0 min, booked 15 min [15/travel] rejected=[]

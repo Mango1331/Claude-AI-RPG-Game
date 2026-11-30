@@ -1,0 +1,15 @@
+{
+  states: 497,
+  withPartners: 267,
+  firstChanged: 18,
+  companionFirst270: 18,
+  companionFirst275: 0,
+  badLabel: 0,
+  thrown: 0,
+  giveToHostile: 0,
+  tradeCardNotPartner: 0,
+  inviteMember: 0,
+  payCards: 0,
+  unnamedInvite: 248
+}
+[]

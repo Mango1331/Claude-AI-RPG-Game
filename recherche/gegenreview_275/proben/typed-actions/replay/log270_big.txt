@@ -1,0 +1,12 @@
+user-20261126-085419-218/originals/chat.jsonl: 108 turns
+user-20261105-050449/originals/chat.jsonl: 69 turns
+batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz: 786 turns
+batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz: 328 turns
+user-20261123-042623-207/originals/chat.jsonl: 24 turns
+openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz: 84 turns
+testrun_10b/openrouter-20261127-s-232/chat.jsonl.gz: 105 turns
+testrun_10b/openrouter-20261127-sage-248/chat.jsonl.gz: 97 turns
+testrun_10b/openrouter-20261127-oriole-251/chat.jsonl.gz: 74 turns
+testrun_10b/openrouter-20261127-juniper-249/chat.jsonl.gz: 76 turns
+testrun_10b/openrouter-20261127-elm-250/chat.jsonl.gz: 74 turns
+testrun_10b/openrouter-20261127-cypress-250/chat.jsonl.gz: 62 turns

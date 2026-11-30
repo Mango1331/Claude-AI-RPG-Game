@@ -1,0 +1,6 @@
+
+known blocker part 2 | part 1: journey.continue:authorized
+   after the reply: at=l1_s3 rejected=["arrive#1:passage:undefined","expected#1:arrival_evidence:undefined"]
+
+creatures left in part 1: journey.continue:authorized
+   after the reply: at=guild_hall rejected=[]

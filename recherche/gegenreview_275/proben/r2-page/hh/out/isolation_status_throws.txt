@@ -1,0 +1,31 @@
+mutation: status_throws
+[Avereth] world completion {"id":26,"committed_at_ms":1134.897181,"persisted_at_ms":1204.055522,"extraction_validation_wait_ms":113,"save_readback_ms":69,"total_ms":182,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+1 control turn: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":1}
+PASS  1 without a failing model a typed message is planned, narrated and read
+[Avereth] interceptor failed Error: injected: status model failed
+    at statusModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/status.js:16:75)
+    at Object.refresh (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/view/hub.js:430:39)
+    at Object.refresh (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/action_composer.js:322:13)
+    at renderDebug (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/index.js:796:21)
+    at globalThis.averethInterceptor (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/index.js:526:9)
+    at async Generate (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/r2-page/hh/harness/st.mjs:185:15)
+2 turn while the model throws: {"sent":1,"narrated":0,"aborted":1,"booked":4,"minute":570,"replyRecord":null,"status":"Gespeichert","toasts":["Avereth Engine: injected: status model failed"],"listenerErrors":[],"extractCalls":1}
+[Avereth] interceptor failed Error: injected: status model failed
+    at statusModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/status.js:16:75)
+    at Object.refresh (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/view/hub.js:430:39)
+    at Object.refresh (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/action_composer.js:322:13)
+    at renderDebug (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/index.js:796:21)
+    at globalThis.averethInterceptor (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/index.js:526:9)
+    at async Generate (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/r2-page/hh/harness/st.mjs:185:15)
+3 the next message: {"sent":1,"narrated":0,"aborted":1,"booked":4,"minute":570,"replyRecord":null,"status":"Gespeichert","toasts":["Avereth Engine: injected: status model failed"],"listenerErrors":[],"extractCalls":1}
+[Avereth] world completion {"id":30,"committed_at_ms":2568.311357,"persisted_at_ms":2621.061757,"extraction_validation_wait_ms":79,"save_readback_ms":53,"total_ms":131,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+4 after the model works again: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":2}
+PASS  RED: a throwing display model stops ordinary messages (aborted, no narration)
+   the player message was sent: true
+   events booked on the aborted player message: 4
+   toasts: ["Avereth Engine: injected: status model failed"]
+dom errors: []
+emitter errors: []
+interceptor errors: []
+
+all checks passed

@@ -1,0 +1,24 @@
+start at loc.alderwatch.guild_hall coin 30
+planned GO: [{"to":"loc.glimmerdeep_grotto","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":false}}] 
+now at loc.glimmerdeep_grotto living true gateState {"fee":10,"keeper":"the academy's gate-warden","occupancy":{"parties":0,"pc":0,"total":0}} coin 30 rejected []
+situation gate options: [
+  {
+    key: 'go:loc.glimmerdeep_grotto:enter',
+    label: 'Eintreten: Glimmerdeep Grotto',
+    sub: 'Gebühr 10 cp fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)',
+    disabled: undefined,
+    scope: 'action'
+  }
+]
+
+typed Eintreten: resolutions=[["go","pending","fee"]] gos=0 events=pulse.rolled
+  line: 1. ENTRY FEE — the academy's gate-warden asks 10 cp (1 Silver) to let him into Glimmerdeep Grotto (the gate's fixed fee, offer.gate.glimmerdeep_grotto); he has not agreed to pay: he is still at the gate. Let the keeper name this fee; stop there.
+  after a reply that walks him in: at=loc.glimmerdeep_grotto coin 30 -> 30 open offers=offer.manuals.localderwatchguild_hall,offer.gate.glimmerdeep_grotto decisions=dec.gate.glimmerdeep_grotto:payment: rejected=["schema: $.deltas[0] (arrive): .at: matches none of anyOf"]
+
+#go <gate>: resolutions=[["go","pending","fee"]] gos=0 events=pulse.rolled
+  line: 1. ENTRY FEE — the academy's gate-warden asks 10 cp (1 Silver) to let him into Glimmerdeep Grotto (the gate's fixed fee, offer.gate.glimmerdeep_grotto); he has not agreed to pay: he is still at the gate. Let the keeper name this fee; stop there.
+  after a reply that walks him in: at=loc.glimmerdeep_grotto coin 30 -> 30 open offers=offer.manuals.localderwatchguild_hall,offer.gate.glimmerdeep_grotto decisions=dec.gate.glimmerdeep_grotto:payment: rejected=["schema: $.deltas[0] (arrive): .at: matches none of anyOf"]
+
+typed Eintreten + leise: resolutions=[["go","pending","fee"]] gos=0 events=pulse.rolled
+  line: 1. ENTRY FEE — the academy's gate-warden asks 10 cp (1 Silver) to let him into Glimmerdeep Grotto (the gate's fixed fee, offer.gate.glimmerdeep_grotto); he has not agreed to pay: he is still at the gate. Let the keeper name this fee; stop there.
+  after a reply that walks him in: at=loc.glimmerdeep_grotto coin 30 -> 30 open offers=offer.manuals.localderwatchguild_hall,offer.gate.glimmerdeep_grotto decisions=dec.gate.glimmerdeep_grotto:payment: rejected=["schema: $.deltas[0] (arrive): .at: matches none of anyOf"]

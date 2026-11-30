@@ -1,0 +1,12 @@
+card Dann Weaver hostile false actions {"talk":true,"trade":true,"give":true,"attack":false,"invite":false}
+card Sera hostile false actions {"talk":true,"trade":true,"give":true,"attack":false,"invite":false}
+card Bandit A hostile true actions {"talk":true,"trade":true,"give":false,"attack":true,"invite":true}
+card Bandit B hostile true actions {"talk":true,"trade":true,"give":false,"attack":true,"invite":true}
+card Bandit C hostile true actions {"talk":true,"trade":true,"give":false,"attack":true,"invite":true}
+encounter false pending_combat []
+purpose party_decision
+--- system (493 chars)
+Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and cp (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any condition outside the supplied terms, decline. The choice of whether to join is always yours.
+--- user (488 chars)
+{"invitation":"party.npc.npcambush_leader.f65258e2","who":"npc.npcambush_leader","name":null,"traits":["bandit","tall man, grey at the temple","knuckle-scarred hand resting easy on his"],"occupation":["bandit"],"place":"Alderwatch east gate","terms":"Travel and fight together; equal shares of shared quest work. Personal gear stays personal.","source":"#party invite npc.npcambush_leader","quests":[{"id":"quest.cull_the_millpond_gnashers","title":"Cull the Millpond Gnashers","cp":65}]}
+-> panels [SYSTEM // PARTY] ⏎ null joined the party. | member "follow" | side now ally | threats now ["npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"]

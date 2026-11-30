@@ -1,0 +1,428 @@
+
+== R1 rest 120 + go hall + turn-in, OPEN danger
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved",
+   "2:go:refused(rest interrupted)",
+   "3:quest.turn_in:refused(rest interrupted)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=true kind=danger exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":29,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":237,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":441,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 120 minutes — CUT SHORT by the engine after 29 of the 120 minutes (REST INTERRUPTED below): it is now Day 1, 13:49 (midday). Recovery booked: HP 224→237/285, MP 407→441/472; tell what cam",
+  "2. NOT DONE — \"walk to the guild hall\": what ended his pause in step 1 came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.",
+  "3. NOT DONE — \"turn the contract in\": what ended his pause in step 1 came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.",
+  "REST INTERRUPTED (the engine's; day, out in the land) — at Day 1, 13:49 (midday), after 29 of the 120 min he chose for his rest (booked: 29 min, recovery for those minutes only): ONE group of this lan"
+ ],
+ "interrupt": {
+  "seq": 1,
+  "kind": "rest",
+  "after_min": 29,
+  "of_min": 120,
+  "at_end": false,
+  "cause": "danger",
+  "minute": 829,
+  "later": 2
+ },
+ "minutesAtPlayerTurn": 29,
+ "coinMid": 658,
+ "events": [
+  "cmd.interpreted:{\"version\":\"plan-c0.2\",\"source\":\"json\",\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"rest\",\"what\":null,\"minutes\":120,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"quote\":\"I rest for two hours\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.guild_hal",
+  "pulse.rolled:{\"v\":2,\"turn\":43,\"at\":\"loc.old_crown_catacombs\",\"exposure\":\"pause\",\"frame\":\"wild\",\"phase\":\"day\",\"base\":15,\"region\":\"outdoor\",\"misses_before\":1,\"p\":16,\"roll\":61.56,\"open\":true,\"kind\":\"danger\",\"leg\":null,\"safety\":\"exposed\",\"forced\":true,\"interrupt\":{\"seq\":1,\"kind\":\"rest\",\"after_min\":29,\"of_min\":120,\"a",
+  "time.advanced:{\"minutes\":29,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":237,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":441,\"why\":\"rest\"}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":37,\"quote\":\"I rest for two hours\"}",
+  "cmd.resolved:{\"seq\":2,\"type\":\"go\",\"status\":\"refused\",\"reason\":\"rest interrupted\",\"quote\":\"walk to the guild hall\"}",
+  "cmd.resolved:{\"seq\":3,\"type\":\"quest.turn_in\",\"status\":\"refused\",\"reason\":\"rest interrupted\",\"quote\":\"turn the contract in\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":829}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 120 minutes — CUT SHORT by the engine after 29 of the 120 minutes (REST INTERRUPTED below): it is now Day 1, 13:49 (midday). Recovery booked: HP 224→237/285, MP 407→441/472; tell what came back as it came back, never that it did not. Narrate the rest "
+ ],
+ "panelsUser": null,
+ "at": "loc.old_crown_catacombs",
+ "coin": 658,
+ "quest": [
+  "active"
+ ],
+ "minutes": 29,
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"walk to the guild hall\" → go: rest interrupted",
+  "ACTION NOT POSSIBLE — \"turn the contract in\" → quest.turn_in: rest interrupted",
+  "RECOVERY — HP 224→237/285, MP 407→441/472"
+ ]
+}
+
+== R2 rest 120 + go hall + turn-in, closed
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":120,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":281,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 15:20 (afternoon). Recovery booked: HP 224→281/285, MP 407→472/472; tell what came back as it came back, never tha",
+  "2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way ",
+  "3. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes"
+ ],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 120,
+ "coinMid": 658,
+ "events": [
+  "cmd.interpreted:{\"version\":\"plan-c0.2\",\"source\":\"json\",\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"rest\",\"what\":null,\"minutes\":120,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"quote\":\"I rest for two hours\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.guild_hal",
+  "pulse.rolled:{\"v\":2,\"turn\":43,\"at\":\"loc.old_crown_catacombs\",\"exposure\":\"pause\",\"frame\":\"wild\",\"phase\":\"day\",\"base\":15,\"region\":\"outdoor\",\"misses_before\":1,\"p\":16,\"roll\":61.56,\"open\":false,\"kind\":null,\"leg\":null,\"safety\":\"exposed\",\"forced\":true}",
+  "time.advanced:{\"minutes\":120,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":281,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}",
+  "intent.set:{\"intent\":{\"id\":\"intent.1\",\"goal\":\"reach Adventurers' Guild hall, Alderwatch\",\"place\":\"loc.alderwatch.guild_hall\",\"status\":\"active\",\"since\":{\"turn\":43,\"minute\":920},\"updated\":{\"turn\":43,\"minute\":920},\"quote\":\"walk to the guild hall\",\"why\":\"he set off for it\"}}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":150,\"quote\":\"I rest for two hours\"}",
+  "cmd.resolved:{\"seq\":2,\"type\":\"go\",\"status\":\"authorized\",\"quote\":\"walk to the guild hall\"}",
+  "cmd.resolved:{\"seq\":3,\"type\":\"quest.turn_in\",\"status\":\"conditional\",\"condition\":\"arrive_guild_hall\",\"quote\":\"turn the contract in\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":920}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 15:20 (afternoon). Recovery booked: HP 224→281/285, MP 407→472/472; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it "
+ ],
+ "panelsUser": null,
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 748,
+ "quest": [
+  "completed"
+ ],
+ "minutes": 180,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":748,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_cata",
+   "xp.changed:{\"id\":\"pc\",\"xp\":840,\"amount\":450,\"reason\":\"Quest XP: Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_ol",
+   "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"s",
+   "cmd.completed:{\"seq\":3,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "RECOVERY — HP 224→281/285, MP 407→472/472",
+  "COIN +9 Silver → 7 Gold 4 Silver 8 Copper · Guild payout: Clear the Old Crown Catacombs, Level 1",
+  "+450 XP → XP 840/2200 · Quest XP: Clear the Old Crown Catacombs, Level 1",
+  "QUEST COMPLETED — Clear the Old Crown Catacombs, Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear the Old Crown Catacombs, Level 1 → filed at the Guild desk"
+ ]
+}
+
+== R3 rest 20 (under 30: at its end) + pay + go, OPEN danger
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved",
+   "2:go:refused(rest interrupted)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=true kind=danger exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":20,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":233,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 20 minutes — resolved by the engine: 20 minutes pass; it is now Day 1, 13:40 (midday). Recovery booked: HP 224→233/285, MP 407→430/472; tell what came back as it came back, never that it ",
+  "2. NOT DONE — \"go to the stall\": what ended his pause in step 1 came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.",
+  "REST INTERRUPTED (the engine's; day, out in the land) — at the end of his 20 min rest (booked in full, with its recovery), at Day 1, 13:40 (midday): ONE group of this land's people or creatures comes "
+ ],
+ "interrupt": {
+  "seq": 1,
+  "kind": "rest",
+  "after_min": 20,
+  "of_min": 20,
+  "at_end": true,
+  "cause": "danger",
+  "minute": 820,
+  "later": 1
+ },
+ "minutesAtPlayerTurn": 20,
+ "coinMid": 658,
+ "events": [
+  "cmd.interpreted:{\"version\":\"plan-c0.2\",\"source\":\"json\",\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"rest\",\"what\":null,\"minutes\":20,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"quote\":\"I rest twenty minutes\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.provision",
+  "pulse.rolled:{\"v\":2,\"turn\":43,\"at\":\"loc.old_crown_catacombs\",\"exposure\":\"pause\",\"frame\":\"wild\",\"phase\":\"day\",\"base\":15,\"region\":\"outdoor\",\"misses_before\":1,\"p\":16,\"roll\":61.56,\"open\":true,\"kind\":\"danger\",\"leg\":null,\"safety\":\"exposed\",\"forced\":true,\"interrupt\":{\"seq\":1,\"kind\":\"rest\",\"after_min\":20,\"of_min\":20,\"at",
+  "time.advanced:{\"minutes\":20,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":233,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"rest\"}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":25,\"quote\":\"I rest twenty minutes\"}",
+  "cmd.resolved:{\"seq\":2,\"type\":\"go\",\"status\":\"refused\",\"reason\":\"rest interrupted\",\"quote\":\"go to the stall\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":820}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 20 minutes — resolved by the engine: 20 minutes pass; it is now Day 1, 13:40 (midday). Recovery booked: HP 224→233/285, MP 407→430/472; tell what came back as it came back, never that it did not. Narrate it as done, at that length; as it ends comes wh"
+ ],
+ "panelsUser": null,
+ "at": "loc.old_crown_catacombs",
+ "coin": 658,
+ "quest": [
+  "active"
+ ],
+ "minutes": 20,
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"go to the stall\" → go: rest interrupted",
+  "RECOVERY — HP 224→233/285, MP 407→430/472"
+ ]
+}
+
+== R4 go hall, then rest (arrival pending), closed
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:activity:refused(arrival pending)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way ",
+  "2. NOT DONE — \"rest there for an hour\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c"
+ ],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 0,
+ "coinMid": 658,
+ "events": [
+  "cmd.interpreted:{\"version\":\"plan-c0.2\",\"source\":\"json\",\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"go\",\"to\":\"loc.alderwatch.guild_hall\",\"quote\":\"I walk to the guild hall\",\"within\":null},{\"seq\":2,\"type\":\"activity\",\"kind\":\"rest\",\"what\":null,\"minutes\":60,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":n",
+  "intent.set:{\"intent\":{\"id\":\"intent.1\",\"goal\":\"reach Adventurers' Guild hall, Alderwatch\",\"place\":\"loc.alderwatch.guild_hall\",\"status\":\"active\",\"since\":{\"turn\":43,\"minute\":800},\"updated\":{\"turn\":43,\"minute\":800},\"quote\":\"I walk to the guild hall\",\"why\":\"he set off for it\"}}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"go\",\"status\":\"authorized\",\"quote\":\"I walk to the guild hall\"}",
+  "cmd.resolved:{\"seq\":2,\"type\":\"activity\",\"status\":\"refused\",\"reason\":\"arrival pending\",\"quote\":\"rest there for an hour\"}",
+  "pulse.rolled:{\"v\":2,\"turn\":43,\"at\":\"loc.old_crown_catacombs\",\"exposure\":\"travel\",\"frame\":\"travel\",\"phase\":\"day\",\"base\":10,\"region\":\"outdoor\",\"misses_before\":1,\"p\":11,\"roll\":61.56,\"open\":false,\"kind\":null,\"leg\":1,\"forced\":true}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is pas"
+ ],
+ "panelsUser": null,
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 658,
+ "quest": [
+  "active"
+ ],
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"rest there for an hour\" → activity: arrival pending",
+  "MP 407 + 23 = 430/472 · travel"
+ ]
+}
+
+== R5 #rest 120 on the road (s05), OPEN danger
+{
+ "action": "panels",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(held) exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":120,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 18:10 (evening). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came bac",
+  "STILL HERE (PULSE) — Toll-Taking Robber On The Road A, Bandit B, Bandit C, Bandit A: the threat is still present; no new foe is brought into this scene while it is."
+ ],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 120,
+ "coinMid": 30,
+ "events": [
+  "cmd.interpreted:{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"commands\":[{\"seq\":1,\"quote\":\"#rest 120\",\"type\":\"activity\",\"kind\":\"rest\",\"minutes\":120}],\"dropped\":[]}",
+  "time.advanced:{\"minutes\":120,\"why\":\"rest\"}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":150,\"quote\":\"#rest 120\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":1090}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 18:10 (evening). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came back, never that it did not. Narrate it as done, at that length; do"
+ ],
+ "panelsUser": [
+  "[SYSTEM // REST]\n1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 18:10 (evening). Recovery booked: nothing to recover (HP, MP and STA are full); tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time.\nTIME — rest for 120 minutes: 120 min (now Day 1, 18:10 (evening))\nRECOVERY — nothing to recover (HP, MP and STA are full)"
+ ]
+}
+
+== R6 #rest 120 at the gate (s10), closed
+{
+ "action": "panels",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":120,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":281,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 15:20 (afternoon). Recovery booked: HP 224→281/285, MP 407→472/472; tell what came back as it came back, never tha"
+ ],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 120,
+ "coinMid": 658,
+ "events": [
+  "cmd.interpreted:{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"commands\":[{\"seq\":1,\"quote\":\"#rest 120\",\"type\":\"activity\",\"kind\":\"rest\",\"minutes\":120}],\"dropped\":[]}",
+  "pulse.rolled:{\"v\":2,\"turn\":43,\"at\":\"loc.old_crown_catacombs\",\"exposure\":\"pause\",\"frame\":\"wild\",\"phase\":\"day\",\"base\":15,\"region\":\"outdoor\",\"misses_before\":1,\"p\":16,\"roll\":61.56,\"open\":false,\"kind\":null,\"leg\":null,\"safety\":\"exposed\",\"forced\":true}",
+  "time.advanced:{\"minutes\":120,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":281,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":472,\"full\":true,\"why\":\"rest\"}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":150,\"quote\":\"#rest 120\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":920}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 15:20 (afternoon). Recovery booked: HP 224→281/285, MP 407→472/472; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it "
+ ],
+ "panelsUser": [
+  "[SYSTEM // REST]\n1. RESTS for 120 minutes — resolved by the engine: 120 minutes pass; it is now Day 1, 15:20 (afternoon). Recovery booked: HP 224→281/285, MP 407→472/472; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short or add time.\nTIME — rest for 120 minutes: 120 min (now Day 1, 15:20 (afternoon))\nRECOVERY — HP 224→281/285, MP 407→472/472"
+ ]
+}
+
+== R7 #rest until morning at the gate (s10), OPEN obstacle
+{
+ "action": "panels",
+ "player": {
+  "action_error": null,
+  "resolutions": [],
+  "gos": [],
+  "conditionals": [],
+  "pulse": null,
+  "booked": []
+ },
+ "lines": [],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 0,
+ "coinMid": 658,
+ "events": [],
+ "panelsUser": [
+  "[SYSTEM // REST]\nUse #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day)."
+ ]
+}
+
+== R8 U20 inside: rest 60 + go hall + turn-in, forced open danger
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:activity:resolved",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "2->loc.alderwatch.guild_hall stop=loc.old_crown_catacombs.l1_s2 hall"
+  ],
+  "conditionals": [
+   "2:spring:feat.1:pass[arrive]",
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=true kind=strange exp=pause",
+  "booked": [
+   "time.advanced:{\"minutes\":60,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":62,\"why\":\"rest\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":83,\"why\":\"rest\"}"
+  ]
+ },
+ "lines": [
+  "1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 14:40 (afternoon). Recovery booked: HP 52→62/100, MP 59→83/164; tell what came back as it came back, never that it d",
+  "2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way ",
+  "3. TURNS IN, when he reaches the Guild hall — \"Clear Old Crown Catacombs Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READ",
+  "HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS; he avoids it, unhar",
+  "THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on ",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes",
+  "PULSE (the engine's; level 1) — before he settles or as his rest ends (at the end of step 1, before his next steps), ONE thing happens that he notices: something STRANGE: an odd light, sound, draught "
+ ],
+ "interrupt": null,
+ "minutesAtPlayerTurn": 60,
+ "coinMid": 60,
+ "events": [
+  "cmd.interpreted:{\"version\":\"plan-c0.2\",\"source\":\"json\",\"failed\":false,\"commands\":[{\"seq\":1,\"type\":\"activity\",\"kind\":\"rest\",\"what\":null,\"minutes\":60,\"until\":null,\"learn\":null,\"teacher\":null,\"tags\":null,\"aspects\":null,\"material\":null,\"quote\":\"I rest an hour\"},{\"seq\":2,\"type\":\"go\",\"to\":\"loc.alderwatch.guild_hall\",\"quo",
+  "pulse.rolled:{\"v\":2,\"turn\":22,\"at\":\"loc.old_crown_catacombs.l1_s4\",\"exposure\":\"pause\",\"frame\":\"dungeon\",\"phase\":\"day\",\"base\":15,\"region\":\"dungeon\",\"misses_before\":1,\"p\":17.25,\"roll\":4.96,\"open\":true,\"kind\":\"strange\",\"leg\":null,\"safety\":\"dungeon\",\"floor\":1,\"forced\":true}",
+  "time.advanced:{\"minutes\":60,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":62,\"why\":\"rest\"}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":83,\"why\":\"rest\"}",
+  "intent.set:{\"intent\":{\"id\":\"intent.1\",\"goal\":\"reach Adventurers' Guild hall, Alderwatch\",\"place\":\"loc.alderwatch.guild_hall\",\"status\":\"active\",\"since\":{\"turn\":22,\"minute\":880},\"updated\":{\"turn\":22,\"minute\":880},\"quote\":\"go to the guild hall\",\"why\":\"he set off for it\"}}",
+  "cmd.resolved:{\"seq\":1,\"type\":\"activity\",\"status\":\"resolved\",\"cap\":75,\"quote\":\"I rest an hour\"}",
+  "cmd.resolved:{\"seq\":2,\"type\":\"go\",\"status\":\"authorized\",\"quote\":\"go to the guild hall\"}",
+  "cmd.resolved:{\"seq\":3,\"type\":\"quest.turn_in\",\"status\":\"conditional\",\"condition\":\"arrive_guild_hall\",\"quote\":\"turn the contract in\"}",
+  "dungeon.booked:{\"id\":\"loc.old_crown_catacombs\",\"to\":880}",
+  "outcome.recorded:{\"outcome\":{\"kind\":\"v4\",\"actions\":[\"1. RESTS for 60 minutes — resolved by the engine: 60 minutes pass; it is now Day 1, 14:40 (afternoon). Recovery booked: HP 52→62/100, MP 59→83/164; tell what came back as it came back, never that it did not. Narrate it as done, at that length; do not cut it short "
+ ],
+ "panelsUser": null,
+ "at": "loc.old_crown_catacombs.l1_s4",
+ "coin": 60,
+ "quest": [
+  "active"
+ ],
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "cmd.expired:{\"seq\":3,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "RECOVERY — HP 52→62/100, MP 59→83/164"
+ ]
+}

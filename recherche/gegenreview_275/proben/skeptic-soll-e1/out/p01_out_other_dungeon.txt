@@ -1,0 +1,19 @@
+intents: reach the other dungeon -> loc.mossback_warrens [active]
+  option group=exits key=go:loc.old_crown_catacombs.l1_s3: label="part 3 of level 1" gate=undefined enter=undefined scope=action disabled=
+  option group=exits key=go:loc.old_crown_catacombs: label="Zum Ausgang: Old Crown Catacombs" gate=undefined enter=undefined scope=action disabled=
+  option group=exits key=go:new:down label="Hinab (unerkundet): part 1 of level 2" gate=undefined enter=undefined scope=action disabled=
+  option group=out key=go:loc.mossback_warrens: label="Hinaus und weiter: Mossback Warrens" gate=undefined enter=undefined scope=destination disabled=
+  option group=out key=go:loc.alderwatch.guild_hall: label="Hinaus und weiter: Adventurers' Guild hall, Alderwatch" gate=undefined enter=undefined scope=destination disabled=
+  option group=out key=go:loc.alderwatch: label="Hinaus und weiter: Alderwatch" gate=undefined enter=undefined scope=destination disabled=
+command of the option: [{"seq":1,"type":"go","to":"loc.mossback_warrens","quote":"Hinaus und weiter: Mossback Warrens"}]
+from outside (town): label= Zum Tor: Mossback Warrens gate= true cmd= [{"seq":1,"type":"go","to":"loc.mossback_warrens","quote":"Zum Tor: Mossback Warrens","gateFirst":true}]
+
+[typed] auth.gos: [{"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false}}]
+[typed] GOES line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+[typed] now at: loc.mossback_warrens (Mossback Warrens); rejected: [["arrival_evidence","reported arrival has no corresponding arrive delta; movement was not booked"]]
+[typed] coin events: 0 dungeon.entered events: 
+
+[#go] auth.gos: [{"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false}}]
+[#go] GOES line: 1. GOES — to Mossback Warrens (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+[#go] now at: loc.mossback_warrens (Mossback Warrens); rejected: [["arrival_evidence","reported arrival has no corresponding arrive delta; movement was not booked"]]
+[#go] coin events: 0 dungeon.entered events: 

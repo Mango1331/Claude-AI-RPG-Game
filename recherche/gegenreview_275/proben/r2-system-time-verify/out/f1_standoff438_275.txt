@@ -1,0 +1,17 @@
+ENGINE .275; after message 438: the rocky rise in the draw; mode story; enc false; pending 0; foes mon.wolfsecond[SHORT,aware,flee]; HP 236; turn 202; clock 13615
+archive next player message: "#assign STR 3 VIT 2"
+inventory pane: calm=true; worn clothing[Ablegen], armor[Ablegen], weapon[Ablegen]; instant use: wedge of cheese; equippable: Starter Longsword, fine F-Rank longsword; drop offered on 18 items
+ground: -; rest pane line: "Unter freiem Himmel: Eine Rast kann gestört werden."
+#rest 480                          -> panels | calls 0 | turn.begun true | +480 min | PULSE no draw (held: mon.wolfsecond) | HP 236->270 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // REST] | 1. RESTS for 480 minutes — resolved by the engine: 480 minutes pass; it is now Day 10, 18:55 (evening). Recovery booked: HP 236→270/270, STA 90→100/100
+#rest until dawn                   -> panels | calls 0 | turn.begun true | +1145 min | PULSE no draw (held: mon.wolfsecond) | HP 236->270 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // REST] | 1. RESTS until dawn — resolved by the engine: 1145 minutes pass; it is now Day 11, 06:00 (early morning). Recovery booked: HP 236→270/270, STA 90→100/1
+#use obj.t392.wedge_of_cheese      -> panels | calls 0 | turn.begun true | +0 min | PULSE no PULSE ctx | HP 236->236 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // USE] | 1. EATS — 1 wedge of wedge of cheese; none left. No other meal is eaten or used up.
+#unequip clothing                  -> panels | calls 0 | turn.begun true | +0 min | PULSE no PULSE ctx | HP 236->236 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // UNEQUIP] | 1. UNEQUIPS — Simple Traveler's Clothes.
+#drop obj.t392.wedge_of_cheese     -> panels | calls 0 | turn.begun true | +0 min | PULSE no PULSE ctx | HP 236->236 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // DROP] | 1. DROPS — wedge of cheese; it stays here, not his gear until he takes it again.
+#equip obj.t173.fine_f_rank_longsword -> panels | calls 0 | turn.begun true | +0 min | PULSE no PULSE ctx | HP 236->236 | foes after mon.wolfsecond[SHORT,aware,flee] | fight false
+      [SYSTEM // EQUIP] | 1. EQUIPS — fine F-Rank longsword (weapon; ATK 14). F · fine · ATK equipped 18, -4 → 14
+free text rest 480 -> context | calls plan | +480 min | PULSE no draw (held: mon.wolfsecond) | HP 236->270 | narrator gets: STILL HERE (PULSE) — Droveway Wolf T: the threat is still present; no new foe is brought into this scene while it is.

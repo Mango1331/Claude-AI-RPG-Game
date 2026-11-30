@@ -1,0 +1,69 @@
+## .270
+
+== U20@40 sealed end of level 1 (at loc.old_crown_catacombs.l1_s4)
+      HUD Location: Valedorn Crown — Old Crown Catacombs › part 4 of level 1
+      HUD Dungeon level: Dungeon level 1
+      HUD Dungeon cycle: cycle 1 (renews in 2d 20h) · inside: 1/6
+      HUD Dungeon: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled
+      HUD Exits: part 3 of level 1
+      HUD Levels: level 1 (F): 2 of ? threats dealt with; 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — defeated (1 dead); The Gallery Warden — met, alive; its guardian still stands
+      #go accepted in .270 (knownRoutes): ["loc.old_crown_catacombs.l1_s3"]
+
+== U20@48 + a hidden bar on the way to part 3 (at loc.old_crown_catacombs.l1_s4)
+      HUD Location: Valedorn Crown — Old Crown Catacombs › part 4 of level 1
+      HUD Dungeon level: Dungeon level 1
+      HUD Dungeon cycle: cycle 1 (renews in 2d 19h) · inside: 1/6
+      HUD Dungeon: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled
+      HUD Exits: part 3 of level 1, blocked by (SECRETBAR portcullis)
+      HUD Levels: level 1 (F): CLEARED this cycle (by him); 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — defeated (1 dead); The Gallery Warden — defeated (1 dead)
+      HUD On the ground: bronze lettered strip  — take by name; nothing collected automatically
+      #go accepted in .270 (knownRoutes): ["loc.old_crown_catacombs.l1_s3"]
+
+== s01@110 town + the old quarry track is a true Dungeon he does not know of (at loc.ashbridge.ashbridge_market_district)
+      HUD Location: Ashbridge, Duskreach — Ashbridge market district
+      #go accepted in .270 (knownRoutes): ["loc.ashbridge.guild_hall","loc.ashbridge","loc.ashbridge.the_copper_kettle","loc.ashbridge.verge"]
+      planner list entry (.270 catalogPlaces): {"id":"realm.duskreach.the_old_quarry_track_east_of_ashbridge","name":"the old quarry track east of Ashbridge — known only by report (told); not seen yet"}
+
+== s01@90 out + the place he stands at is a true Dungeon he does not know of (at realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats)
+      HUD Location: Duskreach — the eel-weirs on the Duskreach reed flats
+      HUD Dungeon level: Dungeon entrance
+      HUD Exits: none known yet (#map)
+      #go accepted in .270 (knownRoutes): []
+      #map: [SYSTEM // MAP] ⏎ the eel-weirs on the Duskreach reed flats — you are in the eel-weirs on the Duskreach reed flats ⏎ Way in: ⏎ - the eel-weirs on the Duskreach reed flats ⏎ Level unknown: ⏎ - the stake-house (seen, not entered)
+
+## .275
+
+== U20@40 sealed end of level 1 (at loc.old_crown_catacombs.l1_s4)
+      HUD Location: Valedorn Crown — Old Crown Catacombs › part 4 of level 1
+      HUD Dungeon level: Dungeon level 1
+      HUD Dungeon cycle: cycle 1 (renews in 2d 20h) · inside: 1/6
+      HUD Dungeon: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled
+      HUD Exits: part 3 of level 1
+      HUD Levels: level 1 (F): 2 of ? threats dealt with; 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — defeated (1 dead); The Gallery Warden — met, alive; its guardian still stands
+      #go accepted in .270 (knownRoutes): ["loc.old_crown_catacombs.l1_s3"]
+      .275 Wege & Ziele: part 3 of level 1 {besucht} | Zum Ausgang: Old Crown Catacombs {besucht,Auftrag,Dungeon} | Hinab [GESPERRT: versiegelt, bis der Wächter dieser Ebene fällt] {Dungeon} | Hinaus und weiter: Alderwatch
+
+== U20@48 + a hidden bar on the way to part 3 (at loc.old_crown_catacombs.l1_s4)
+      HUD Location: Valedorn Crown — Old Crown Catacombs › part 4 of level 1
+      HUD Dungeon level: Dungeon level 1
+      HUD Dungeon cycle: cycle 1 (renews in 2d 19h) · inside: 1/6
+      HUD Dungeon: Old Crown Catacombs — undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled
+      HUD Exits: part 3 of level 1, blocked by (SECRETBAR portcullis)
+      HUD Levels: level 1 (F): CLEARED this cycle (by him); 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — defeated (1 dead); The Gallery Warden — defeated (1 dead)
+      HUD On the ground: bronze lettered strip  — take by name; nothing collected automatically
+      #go accepted in .270 (knownRoutes): ["loc.old_crown_catacombs.l1_s3"]
+      .275 Wege & Ziele: part 3 of level 1 {besucht} | Zum Ausgang: Old Crown Catacombs {besucht,Auftrag,Dungeon} | Hinab (unerkundet): part 1 of level 2 {Dungeon} | Hinaus und weiter: Adventurers' Guild hall, Alderwatch {besucht,Gilde} | Hinaus und weiter: Alderwatch
+
+== s01@110 town + the old quarry track is a true Dungeon he does not know of (at loc.ashbridge.ashbridge_market_district)
+      HUD Location: Ashbridge, Duskreach — Ashbridge market district
+      #go accepted in .270 (knownRoutes): ["loc.ashbridge.guild_hall","loc.ashbridge","loc.ashbridge.the_copper_kettle","loc.ashbridge.verge"]
+      .275 Wege & Ziele: Adventurers' Guild hall, Ashbridge {besucht,Gilde} | public roadside verge outside Ashbridge {besucht} | The Copper Kettle {besucht} | Hargun & Sons — Hides, Fangs, Parts Bought Fair {gehört} | Ashbridge {besucht} | Zum Tor: Mossback Warrens {besucht,Dungeon} | the east road by the fish cart {besucht} | the widened causeway by the side path {besucht} | the eel-weirs on the Duskreach reed flats {besucht} | Blackgate | the stake-house {gehört} | Zum Tor: the old quarry track east of Ashbridge {gehört,Dungeon} | the millpond pens at Ashbridge {gehört} | the Bonefield common west of Ashbridge {gehört} | Adventurers' Guild hall, Blackgate {Gilde}
+      planner list entry (.270 catalogPlaces): {"id":"realm.duskreach.the_old_quarry_track_east_of_ashbridge","name":"the old quarry track east of Ashbridge — known only by report (told); not seen yet"}
+
+== s01@90 out + the place he stands at is a true Dungeon he does not know of (at realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats)
+      HUD Location: Duskreach — the eel-weirs on the Duskreach reed flats
+      HUD Dungeon level: Dungeon entrance
+      HUD Exits: none known yet (#map)
+      #go accepted in .270 (knownRoutes): []
+      .275 Wege & Ziele: Eintreten: the eel-weirs on the Duskreach reed flats {Dungeon} | Ashbridge {besucht} | Zum Tor: Mossback Warrens {besucht,Dungeon} | the east road by the fish cart {besucht} | the widened causeway by the side path {besucht} | Blackgate | the old quarry track east of Ashbridge {gehört} | the millpond pens at Ashbridge {gehört} | the Bonefield common west of Ashbridge {gehört} | Adventurers' Guild hall, Ashbridge {besucht,Gilde} | Adventurers' Guild hall, Blackgate {Gilde} | public roadside verge outside Ashbridge {besucht} | The Copper Kettle {besucht}
+      #map: [SYSTEM // MAP] ⏎ the eel-weirs on the Duskreach reed flats — you are in the eel-weirs on the Duskreach reed flats ⏎ Way in: ⏎ - the eel-weirs on the Duskreach reed flats ⏎ Level unknown: ⏎ - the stake-house (seen, not entered)

@@ -1,0 +1,10 @@
+{
+  states: 1741,
+  cards: 2962,
+  listedButNotInScene: 0,
+  cardsOfPeopleWhoseOwnPlaceIsElsewhere: 291,
+  deadOnCards: 679,
+  peopleOfThisPlaceNotInSceneAndNotListed: 96,
+  sceneConcealedEvents: 8,
+  ofThoseWithSomeoneOtherThanThePc: 0
+}

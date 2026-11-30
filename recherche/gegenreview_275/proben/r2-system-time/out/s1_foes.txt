@@ -1,0 +1,1 @@
+files 106; story decision points 3283; with foes at hand (no fight) 419 in 78 chats; of these a fight began in the next player turn or reply 262; a restorative with effect offered as "Benutzen" (system) 0; threats held for PULSE but not at hand 0; errors 0

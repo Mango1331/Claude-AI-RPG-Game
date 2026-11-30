@@ -1,0 +1,28 @@
+=== p275 real-ST order (first_message)
+build: 4.3.0-c.6.6.275
+first_message emitted on open: true
+1 one turn in campaign chat "market": {"user":1,"narrated":1,"aborted":0,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"The moment passes quietly.","toasts":[]}
+2 fresh chat opened: campaign record on greeting before any message: true
+2 composer hidden: false
+3 first message in the fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"```\n[SYSTEM // CHARACTER CREATION — STEP 1/2]\nNot a valid Ba","toasts":[]}
+4 second message in the fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"```\n[SYSTEM // CHARACTER CREATION — STEP 2/2]\nCLASS SELECTED","toasts":[]}
+5 back in "market": a turn: {"user":1,"narrated":1,"aborted":0,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"The moment passes quietly.","toasts":[]}
+6 second fresh chat opened: campaign on greeting: true
+6 first message in the second fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"```\n[SYSTEM // CHARACTER CREATION — STEP 1/2]\nNot a valid Ba","toasts":[]}
+dom errors: []
+emitter errors: []
+interceptor errors: []
+=== p275 reviewer order (no first_message)
+build: 4.3.0-c.6.6.275
+first_message emitted on open: false
+1 one turn in campaign chat "market": {"user":1,"narrated":1,"aborted":0,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"The moment passes quietly.","toasts":[]}
+2 fresh chat opened: campaign record on greeting before any message: false
+2 composer hidden: true
+3 first message in the fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","last":"Hello.","toasts":[]}
+4 second message in the fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","last":"Warrior","toasts":[]}
+5 back in "market": a turn: {"user":1,"narrated":1,"aborted":0,"campaignOnGreeting":true,"composerHidden":false,"status":"Gespeichert","last":"The moment passes quietly.","toasts":[]}
+6 second fresh chat opened: campaign on greeting: false
+6 first message in the second fresh chat: {"user":1,"narrated":0,"aborted":1,"campaignOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","last":"Hello there.","toasts":[]}
+dom errors: []
+emitter errors: []
+interceptor errors: []

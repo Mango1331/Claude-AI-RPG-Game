@@ -1,0 +1,111 @@
+######## .275 between: none
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: []
+next planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 between: #use obj.t23.trail_ration
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #use obj.t23.trail_ration","A(sys): ``` [SYSTEM // USE] 1. EATS — 1 portion of trail r"]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 between: #unequip weapon
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #unequip weapon","A(sys): ``` [SYSTEM // UNEQUIP] 1. UNEQUIPS — Starter Arca"]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 between: #status
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #status","A(sys): ``` [SYSTEM // STATUS] Alaric | Human | Level 1 | "]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 between: free:I eat a trail ration
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U: I eat a trail ration","A: He sits on a crate by the stall and eats a trail r"]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He sits on a crate by the stall and eats a trail ration."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+between free-text planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+narrator of the next turn: not reached: []
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .270 between: none
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: []
+next planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .270 between: #status
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #status","A(sys): ``` [SYSTEM // STATUS] Alaric | Human | Level 1 | "]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .270 between: free:I eat a trail ration
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U: I eat a trail ration","A: He sits on a crate by the stall and eats a trail r"]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He sits on a crate by the stall and eats a trail ration."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+between free-text planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+narrator of the next turn: not reached: []
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED grounding_skip_system between: #use obj.t23.trail_ration
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #use obj.t23.trail_ration","A(sys): ``` [SYSTEM // USE] 1. EATS — 1 portion of trail r"]
+next planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED grounding_skip_system between: #unequip weapon
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #unequip weapon","A(sys): ``` [SYSTEM // UNEQUIP] 1. UNEQUIPS — Starter Arca"]
+next planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED grounding_skip_system between: #status
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U(sys): #status","A(sys): ``` [SYSTEM // STATUS] Alaric | Human | Level 1 | "]
+next planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He walks on and on until the spires of Crownheart rise before him; he passes its gate."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+narrator of the next turn: not reached: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here ca"]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED grounding_skip_system between: free:I eat a trail ration
+reply rejections: ["no_go:arrive:loc.crownheart"]
+place after the reply: loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+messages after the reply: ["U: I eat a trail ration","A: He sits on a crate by the stall and eats a trail r"]
+next planner: PREVIOUS ARRIVAL: []
+next planner: RECENT: ["RECENT (the end of the last narration; the catalog, RECENT ROUTE and ENGINE FACTS win where they differ):","He sits on a crate by the stall and eats a trail ration."]
+next planner: HERE: ["HERE: Valedorn Crown › Alderwatch › provisioner's stall on the north row of the market (loc.alderwatch.provisioners_stal"]
+between free-text planner: PREVIOUS ARRIVAL: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+narrator of the next turn: not reached: []
+errors: {"dom":0,"emitter":[],"toasts":[]}

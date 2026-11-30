@@ -1,0 +1,12 @@
+start at loc.alderwatch.guild_hall stone {"loc":"loc.alderwatch.deylmeres_readings_requisites"} deylmere.at loc.alderwatch.deylmeres_readings_requisites offers of deylmere [
+  'offer.t34.5:repriced:E-rank manual of the arcane arts, complete working diagrams, transcription guaranteed,E-rank arcane skill stone, the only one in the case',
+  "offer.t36.6:repriced:Mana Dart, refined — manual of the bolt technique, Deylmere's transcription of Master Hallowene's notes,Aether Ward — manual of basic barrier work",
+  "offer.t38.7:open:Mana Sense — manual, Deylmere's transcription",
+  'offer.t42.8:accepted:E-rank Frost Ward skill stone, ice-aspected barrier'
+]
+wareOnSale(stone): null
+go -> context [["go","authorized",null]]
+
+[arrive only (the keeper not shown)] extraction applied at loc.alderwatch.deylmeres_readings_requisites present ["pc","npc.ossen"]
+   ground: [{"id":"obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread","name":"E-rank Frost Ward skill stone, grey with a pale blue thread","qty":1,"unit":"stone","sale":false,"take":true,"why":null}] takeBlocked: null
+   #take -> panels | [SYSTEM // TAKE] ⏎ 1. TAKES — E-rank Frost Ward skill stone, grey with a pale blue thread (1 stone) along. | stone holder {"entity":"pc"} | coin 658 -> 658 | events object.moved {"id":"obj.t42.e_rank_frost_ward_skill_stone_grey_with_a_pale_blue_thread","to":{"entity":"pc"}}

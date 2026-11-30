@@ -1,0 +1,424 @@
+
+== a. pane model inside the Dungeon
+{
+ "ready": true,
+ "turnIn": {
+  "ok": false,
+  "reason": "Abgeben nur in einer Gildenhalle."
+ },
+ "hall": "loc.alderwatch.guild_hall",
+ "hallName": "Adventurers' Guild hall, Alderwatch",
+ "readyText": "READY FOR TURN-IN: he cleared the level"
+}
+
+== a. pane html (text)
+Clear Old Crown Catacombs Level 1 bereit Novice · 90 cp Clear Old Crown Catacombs, level 1: cleared by him READY FOR TURN-IN: he cleared the level Abgeben nur in einer Gildenhalle. Abgeben Zur Halle: Adventurers&#39; Guild hall, Alderwatch Zum Ziel: Old Crown Catacombs Aufgeben… Abgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut.
+
+== a. buttons
+[
+ "<button type=\"button\" class=\"av-btn av-btn-small\" disabled=\"Abgeben nur in einer Gildenhalle.\" aria-disabled=\"true\">",
+ "<button type=\"button\" class=\"av-btn av-btn-small\" data-av-travel-to=\"loc.alderwatch.guild_hall\">",
+ "<button type=\"button\" class=\"av-btn av-btn-small\" data-av-travel-to=\"loc.old_crown_catacombs\">",
+ "<button type=\"button\" class=\"av-btn av-btn-small\" data-av-abandon=\"quest.clear_old_crown_catacombs_level_1\">"
+]
+
+== a. typed check
+{
+ "ok": false,
+ "reason": "Abgeben nur in einer Gildenhalle."
+}
+
+== a. "Zur Halle" option
+{
+ "key": "go:loc.alderwatch.guild_hall:",
+ "label": "Hinaus und weiter: Adventurers' Guild hall, Alderwatch",
+ "group": "out",
+ "disabled": null
+}
+
+== b. typed turn-in outside a hall
+{
+ "action": "not_executed",
+ "notice": "Abgeben nur in einer Gildenhalle.",
+ "coin": [
+  60,
+  60
+ ],
+ "events": 0
+}
+
+== b. free-text turn-in outside a hall (no GO)
+{
+ "action": "context",
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(not at a Guild hall)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60
+ ],
+ "quest": "active"
+}
+
+== c. state
+{
+ "n": 14,
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "active",
+ "coin": 30
+}
+
+== c. pane model in the hall, not ready
+{
+ "ready": false,
+ "turnIn": {
+  "ok": false,
+  "reason": "Noch nicht abgabebereit."
+ },
+ "hall": null,
+ "readyText": "NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared"
+}
+
+== c. typed check
+{
+ "ok": false,
+ "reason": "Noch nicht abgabebereit: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared."
+}
+
+== c. free-text turn-in in the hall, not ready
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  30,
+  30
+ ],
+ "quest": "active",
+ "lines": [
+  "1. TURNS IN — \"Clear Old Crown Catacombs Level 1\": the desk refuses it, Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared."
+ ]
+}
+
+== d. at the hall
+{
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 60,
+ "quest": "active",
+ "held": [
+  "Guild plate×1",
+  "Guild contract slip: Clear Old Crown Catacombs Level 1×1",
+  "F-Rank Restless Skeleton Bone×5",
+  "F-Rank Restless Skeleton Grave Dust×2",
+  "F-Rank Skeletal Gravekeeper Bone×1",
+  "F-Rank Gallery Warden Trophy×1",
+  "F-Rank Armoured Skeleton Bone×1",
+  "antler-handled knife×1"
+ ]
+}
+
+== d. pane model at the hall, ready
+{
+ "ready": true,
+ "turnIn": {
+  "ok": true
+ },
+ "hall": null,
+ "reward": 90
+}
+
+== d. typed preview
+{
+ "label": "Clear Old Crown Catacombs Level 1",
+ "pay": 90,
+ "net": 90
+}
+
+== d. turned in
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_cat",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_o",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_ha"
+  ]
+ },
+ "coin": [
+  60,
+  150
+ ],
+ "quest": "completed",
+ "slip": {
+  "consumed": "guild"
+ },
+ "held": [
+  "Guild plate×1",
+  "F-Rank Restless Skeleton Bone×5",
+  "F-Rank Restless Skeleton Grave Dust×2",
+  "F-Rank Skeletal Gravekeeper Bone×1",
+  "F-Rank Gallery Warden Trophy×1",
+  "F-Rank Armoured Skeleton Bone×1",
+  "antler-handled knife×1"
+ ]
+}
+
+== e. regenerate of the same message
+{
+ "action": "context",
+ "calls": [],
+ "coin": 150,
+ "payouts": 1
+}
+
+== d2. second turn-in by id
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(already_completed)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  150,
+  150
+ ]
+}
+
+== d2. second turn-in without a name
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(already_completed)"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "no(invalid) exp=scene",
+  "booked": []
+ },
+ "coin": [
+  150,
+  150
+ ]
+}
+
+== d2. typed check after completion
+{
+ "ok": false,
+ "reason": "Dieser Auftrag ist nicht (mehr) aktiv."
+}
+
+== d2. pane model after completion
+[]
+
+== g. two contracts
+[
+ [
+  "quest.clear_old_crown_catacombs_level_1",
+  90,
+  true,
+  true
+ ],
+ [
+  "quest.test_second",
+  40,
+  true,
+  true
+ ]
+]
+
+== g. pane model (inside the Dungeon)
+[
+ {
+  "id": "quest.clear_old_crown_catacombs_level_1",
+  "ready": true,
+  "turnIn": {
+   "ok": false,
+   "reason": "Abgeben nur in einer Gildenhalle."
+  },
+  "hall": "loc.alderwatch.guild_hall"
+ },
+ {
+  "id": "quest.test_second",
+  "ready": true,
+  "turnIn": {
+   "ok": false,
+   "reason": "Abgeben nur in einer Gildenhalle."
+  },
+  "hall": "loc.alderwatch.guild_hall"
+ }
+]
+
+== g1. GO + turn-in without a name, two ready
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:clarify(which contract?)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  60
+ ],
+ "quests": [
+  "active",
+  "active"
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NEEDS CLARIFICATION — \"turn in my contracts\" → quest.turn_in: which contract?",
+  "QUESTION — which contract does he turn in: Clear Old Crown Catacombs Level 1 or Survey the Old Mill? (only this step waits; the rest of the message was taken)",
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:40",
+  "MP +8 (67/164)"
+ ]
+}
+
+== g2. GO + two named turn-ins
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]",
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "coin": [
+  60,
+  190
+ ],
+ "quests": [
+  "completed",
+  "completed"
+ ],
+ "payouts": [
+  90,
+  40
+ ],
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "COIN +4 Silver → 1 Gold 9 Silver · Guild payout: Survey the Old Mill",
+  "+450 XP → XP 210/700 · Quest XP: Survey the Old Mill",
+  "LEVEL UP → Level 7 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Survey the Old Mill (Novice)",
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:40",
+  "MP +8 (67/164)",
+  "XP +900",
+  "Stufe 7 erreicht · 10 freie Attributpunkte",
+  "Münzen +1 Gold 3 Silver",
+  "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+  "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1",
+  "Auftrag abgeschlossen: Survey the Old Mill"
+ ]
+}
+
+== g3. pane model at the hall
+[
+ {
+  "id": "quest.clear_old_crown_catacombs_level_1",
+  "ready": true,
+  "turnIn": {
+   "ok": true
+  },
+  "reward": 90
+ },
+ {
+  "id": "quest.test_second",
+  "ready": true,
+  "turnIn": {
+   "ok": true
+  },
+  "reward": 40
+ }
+]
+
+== g3. typed turn-in of the second only
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:resolved"
+  ],
+  "gos": [],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=scene",
+  "booked": [
+   "coin.changed:{\"id\":\"pc\",\"value\":100,\"delta\":40,\"why\":\"Guild payout: Survey the Old Mill\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":40,\"for\":\"Survey the Old Mill\",\"quest\":\"quest.test_second\",\"at\":\"loc.alderwatch",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Survey the Old Mill\",\"quest\":\"quest.test_second\"}",
+   "quest.status:{\"id\":\"quest.test_second\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\":1}"
+  ]
+ },
+ "coin": [
+  60,
+  100
+ ],
+ "quests": [
+  "active",
+  "completed"
+ ]
+}

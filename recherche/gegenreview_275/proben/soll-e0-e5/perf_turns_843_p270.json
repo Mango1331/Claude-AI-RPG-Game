@@ -1,0 +1,8 @@
+{
+ "engine": "p270",
+ "messages": 843,
+ "fullFoldMs": 25.36,
+ "structuredCloneStateMs": 4.14,
+ "jsonCloneStateMs": 5.5,
+ "stateKB": 634
+}

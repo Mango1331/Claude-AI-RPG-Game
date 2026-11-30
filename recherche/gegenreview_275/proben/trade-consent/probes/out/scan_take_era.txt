@@ -1,0 +1,6 @@
+.208-.235 {"chats":44,"states":881,"offered":29,"alone":16,"person":13,"personNotHisOwn":10,"chatsWithPersonCase":6,"lyingAtInhabited":5} 
+   lying at an inhabited place at the end: bowl of broth @ Halloran kitchen | half a dark loaf @ Halloran kitchen | washed-down oak spar @ Far bank of the mill causeway | measuring stone @ Adventurers' Guild hall | intact weir basket @ the eel-weirs on the Duskreach reed flats
+.236-.261 {"chats":29,"states":544,"offered":17,"alone":15,"person":2,"personNotHisOwn":2,"chatsWithPersonCase":1,"lyingAtInhabited":0} 
+   lying at an inhabited place at the end: 
+.262-.270 {"chats":18,"states":320,"offered":3,"alone":3,"person":0,"personNotHisOwn":0,"chatsWithPersonCase":0,"lyingAtInhabited":3} 
+   lying at an inhabited place at the end: E-rank Frost Ward skill stone, grey with a pale blue thread @ Deylmere's Readings & Requisites | E-rank Frost Ward skill stone, grey with a pale blue thread @ Deylmere's Readings & Requisites | E-rank Frost Ward skill stone, grey with a pale blue thread @ Deylmere's Readings & Requisites

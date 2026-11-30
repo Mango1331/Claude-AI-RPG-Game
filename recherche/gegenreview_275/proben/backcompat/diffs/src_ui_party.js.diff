@@ -1,0 +1,66 @@
+diff --git a/avereth-engine/src/ui_party.js b/avereth-engine/src/ui_party.js
+index bdc6161c..c6fa2eda 100644
+--- a/avereth-engine/src/ui_party.js
++++ b/avereth-engine/src/ui_party.js
+@@ -1,5 +1,6 @@
+ import {partyControls,tacticOptions} from './v4/party_actions.js';
+ import {partyView,membersOf} from './party.js';
++import {sceneHandle} from './v4/scene_handles.js';
+ 
+ // Selections belong to this chat revision. Opening or reading the panel never sends input.
+ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}) {
+@@ -39,7 +40,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+             const b=el('button',parent,label);
+             b.type='button'; b.dataset.partyAction=act;
+             if (typeof ref==='string') b.dataset.ref=ref;
+-            b.onclick=()=>{
++            const go=()=>{
+                 if (revision()!==stamp) {draw();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+                 const message=blocked() || (act!=='tactic' && organisation);
+                 if (message) {reason.textContent=message;return;}
+@@ -48,22 +49,34 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+                 panel.open=false;
+                 send(['#party',act,value].filter(Boolean).join(' '));
+             };
++            // E10 (§6.9, D3): paying a claim is money out: asked again in the same row first
++            b.onclick=act!=='pay'?go:()=>{
++                if (b.nextElementSibling?.dataset?.partyConfirm) return;
++                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.setAttribute('role','group');
++                const text=document.createElement('span');text.textContent='Wirklich zahlen? Die Münzen gehen sofort über.';
++                const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, zahlen';yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
++                const no=document.createElement('button');no.type='button';no.textContent='Abbrechen';no.className='av-btn av-btn-small';no.onclick=()=>{row.remove();b.focus();};
++                row.append(text,' ',yes,' ',no);b.after(row);no.focus();
++            };
+             return b;
+         };
+         for (const m of members) {
+             const detail=el('details',body), lines=partyView(s,content(),false,m.who);
+             el('summary',detail,lines.shift() || m.who);
+             for (const line of lines) el('div',detail,line);
++            // E10 (§6.9): the contract work credited to this companion (quest.party_work); no new rule, display only
++            const worked=Object.values(s.quests||{}).filter(q=>q.status==='active' && Object.values(q.party_work||{}).flat().includes(m.who)).map(q=>q.title);
++            if (worked.length) el('div',detail,'Angerechnet: '+worked.join(', '));
+             const options=tacticOptions(s,m.who,content());
+             if (!options.length) continue;
+             const tactics=el('details',detail);tactics.dataset.partyTactics='';
+             el('summary',tactics,'Taktik anfragen');
+             const select=el('select',tactics);
+-            select.setAttribute('aria-label','Taktik für '+s.entities[m.who].name);
++            select.setAttribute('aria-label','Taktik für '+sceneHandle(s,content(),m.who));
+             for(const o of options) el('option',select,o.label).value=[m.who,o.kind,o.target].filter(Boolean).join(' ');
+             button(tactics,s.encounter?'Fragen und eigenen Zug abwarten':'Gefährten fragen','tactic',()=>select.value);
+         }
+-        const actions=partyControls(s);
++        const actions=partyControls(s,content());
+         if (!actions.length && !members.length) el('div',body,'Keine Gefährten oder verfügbaren Einladungen.');
+         const candidates=actions.filter(a=>a.act==='invite');
+         if(candidates.length) {
+@@ -72,7 +85,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+             for (const a of candidates) {
+                 const label=el('label',group);
+                 const check=el('input',label); check.type='checkbox';check.value=a.ref;
+-                label.append(s.entities[a.ref].name);
++                label.append(sceneHandle(s,content(),a.ref));
+             }
+             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
+         }

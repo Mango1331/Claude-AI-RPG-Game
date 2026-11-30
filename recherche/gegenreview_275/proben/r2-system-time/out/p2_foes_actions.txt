@@ -1,0 +1,15 @@
+state after message 438: the rocky rise in the draw; mode story; encounter false; pending 0; foes at hand null [SHORT, aware]; HP 236; clock d9 10:55; turn 202
+archive: next player message "#assign STR 3 VIT 2", then "I pursue the second wolf into the crevice with my sword ready, staying alert for"; fight events in 441/442: 
+inventory pane offers: worn clothing [Ablegen], armor [Ablegen], weapon [Ablegen]; Starter Longsword [Ausrüsten] [Fallen lassen]; fine F-Rank longsword [Ausrüsten] [Fallen lassen]; F-Rank Droveway Wolf Pelt [Fallen lassen]; F-Rank Droveway Wolf Fang [Fallen lassen]; F-Rank Marsh Cat Pelt [Fallen lassen]; F-Rank Marsh Cat Claw [Fallen lassen]; F-Rank Marsh Cat Fang [Fallen lassen]; F-Rank Droveway Wolf Pelt [Fallen lassen]; F-Rank Droveway Wolf Fang [Fallen lassen]; F-Rank Droveway Wolf Pelt [Fallen lassen]; F-Rank Droveway Wolf Fang [Fallen lassen]; wedge of cheese [Benutzen: sofort] [Fallen lassen]; Small Pouch [Fallen lassen]; Guild plate [Fallen lassen]; ale [Fallen lassen]; wooden bottle of well water [Fallen lassen]; Guild contract slip: Wolves on the Caelreth Droveway [Fallen lassen]; pottage [Fallen lassen]
+ground: -
+#use obj.t392.wedge_of_cheese            -> panels | model calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | foe still SHORT/aware | fight false | preview {"ok":true,"line":"EATS — 1 wedge of wedge of cheese; none left. No other meal is eaten or used up."}
+    panel: [SYSTEM // USE] ⏎ 1. EATS — 1 wedge of wedge of cheese; none left. No other meal is eaten or used up.
+#unequip clothing                        -> panels | model calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | foe still SHORT/aware | fight false
+    panel: [SYSTEM // UNEQUIP] ⏎ 1. UNEQUIPS — Simple Traveler's Clothes.
+#drop obj.t392.wedge_of_cheese           -> panels | model calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | foe still SHORT/aware | fight false
+    panel: [SYSTEM // DROP] ⏎ 1. DROPS — wedge of cheese; it stays here, not his gear until he takes it again.
+#rest 480                                -> panels | model calls 0 | +480 min -> d9 18:55 | PULSE no draw (held) | HP 270 | foe still SHORT/aware | fight false
+    panel: [SYSTEM // REST] ⏎ 1. RESTS for 480 minutes — resolved by the engine: 480 minutes pass; it is now Day 10, 18:55 (evening). Recovery booked: HP 236→270/270, STA 90→100/100; tell what came back as it came back, never that 
+#rest until dawn                         -> panels | model calls 0 | +1145 min -> d10 06:00 | PULSE no draw (held) | HP 270 | foe still SHORT/aware | fight false
+    panel: [SYSTEM // REST] ⏎ 1. RESTS until dawn — resolved by the engine: 1145 minutes pass; it is now Day 11, 06:00 (early morning). Recovery booked: HP 236→270/270, STA 90→100/100; tell what came back as it came back, never tha
+free text "I eat the wedge of cheese." -> context | calls plan | PULSE no draw (held) | narrator lines: STILL HERE (PULSE) — Droveway Wolf T: the threat is still present; no new foe is brought into this scene while it is.

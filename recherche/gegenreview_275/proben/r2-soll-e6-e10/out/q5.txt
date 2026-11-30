@@ -1,0 +1,10 @@
+s01_stadt@95 present [["Reedflat Wolf A","creature","neutral"],["Reedflat Wolf B","creature","neutral"],["Reedflat Wolf C","creature","neutral"],["Reedflat Wolf D","creature","neutral"],["Fisherman","npc","neutral"],["Reedflat Wolf F","creature","hostile"],["Reedflat Wolf G","creature","hostile"],["Reedflat Wolf H","creature","hostile"],["Reedflat Wolf I","creature","hostile"],["Reedflat Wolf J","
+  ground row {"take":false,"why":"foes"}
+  #take [SYSTEM // TAKE]
+Not with foes at hand: picking it up is a turn of the story. Nothing was taken.
+  holder after {"loc":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"}
+s01_stadt@99 present [["Reedflat Wolf A","creature","neutral"],["Reedflat Wolf B","creature","neutral"],["Reedflat Wolf C","creature","neutral"],["Reedflat Wolf D","creature","neutral"],["Weir Fisherman Working The Eel-Weirs","npc","neutral"],["Reedflat Wolf F","creature","neutral"],["Reedflat Wolf G","creature","neutral"],["Reedflat Wolf H","creature","neutral"],["Reedflat Wolf I","creature","neu
+  ground row {"take":true,"why":null}
+  #take [SYSTEM // TAKE]
+1. TAKES — intact weir basket along.
+  holder after {"entity":"pc"}

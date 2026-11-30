@@ -1,0 +1,101 @@
+{
+ "editPlayer": {
+  "onEditedV4": {
+   "changed": true,
+   "refused": null
+  },
+  "headEqualsFullFold": true,
+  "foldFailures": [],
+  "foldBlockOfProjection": null,
+  "flags": {
+   "inactive49": false,
+   "unplayed49": true,
+   "protected49": false,
+   "record49": true,
+   "inactive50": true
+  },
+  "cardBefore_49_50": [
+   "Ort: part 2 of level 1",
+   "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)",
+   "+1 h 35 min · Day 1, 15:15",
+   "MP +13 (72/164)",
+   "Falle ausgewichen: swept ring with chipped stone bowl",
+   "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+  ],
+  "cardAfter_49_50": "(no pair)",
+  "pairsAfter": [
+   "25/26",
+   "27/28",
+   "29/30",
+   "31/32",
+   "33/34",
+   "35/36",
+   "37/38",
+   "39/40",
+   "41/42",
+   "43/44",
+   "45/46",
+   "47/48"
+  ],
+  "revisionChanged": true,
+  "revisionIsActionPrefix": true,
+  "mismatches": 0,
+  "withoutInvalidate": true
+ },
+ "swipe": {
+  "rerenderedRows": [],
+  "headEqualsFullFoldOnNewSwipe": true,
+  "headEqualsFullFoldBack": true,
+  "lastPair": "51/52",
+  "cardBefore": [],
+  "cardOnEmptySwipe": [],
+  "cardBack": [],
+  "sameAfterBack": true,
+  "mismatches": 0
+ },
+ "deletion": {
+  "headEqualsFullFold": true,
+  "placeBefore": "part 2 of level 1",
+  "placeAfter": "part 4 of level 1",
+  "bgBefore": [
+   "avereth_old_crown_catacombs_inside",
+   "avereth_dungeon_inside"
+  ],
+  "bgAfter": [
+   "avereth_old_crown_catacombs_inside",
+   "avereth_dungeon_inside"
+  ],
+  "statusEqualsFold": true,
+  "pairs": 12,
+  "mismatches": 0
+ },
+ "brokenFold": {
+  "failingMessage": 11,
+  "failures": 1,
+  "block": {
+   "index": 11,
+   "type": "no.such.event"
+  },
+  "cards": {
+   "5/6": [
+    "Ort: Adventurers' Guild hall, Alderwatch",
+    "+15 min · Day 1, 09:15"
+   ],
+   "7/8": [],
+   "9/10": [
+    "Münzen −2 Silver",
+    "+ Guild plate"
+   ],
+   "11/12": null,
+   "13/14": null,
+   "15/16": null,
+   "17/18": null,
+   "19/20": null,
+   "21/22": null,
+   "23/24": null,
+   "25/26": null,
+   "27/28": null
+  }
+ },
+ "systemAction": "no system action with a panel in the fixtures"
+}

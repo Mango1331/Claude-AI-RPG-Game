@@ -1,0 +1,10 @@
+s01_stadt@27 window {"direct":"none","afterTwoClicks":"strange"}
+s01_stadt@27 {"direct":{"v":2,"turn":14,"at":"loc.mossback_warrens.l1_s1","exposure":"pause","frame":"dungeon","phase":"day","base":15,"region":"dungeon","misses_before":0,"p":15,"roll":40.9,"open":false,"kind":null,"leg":null,"safety":"dungeon","floor":1},"afterTwoClicks":{"v":2,"turn":16,"at":"loc.mossback_warrens.l1_s1","exposure":"pause","frame":"dungeon","phase":"day","base":15,"region":"dungeon","misses_
+s01_stadt@33 window {"direct":"strange","afterTwoClicks":"none"}
+s01_stadt@33 {"direct":{"v":2,"turn":16,"at":"loc.mossback_warrens.l1_s2","exposure":"pause","frame":"dungeon","phase":"day","base":15,"region":"dungeon","misses_before":1,"p":17.25,"roll":12.28,"open":true,"kind":"strange","leg":null,"safety":"dungeon","floor":1},"afterTwoClicks":{"v":2,"turn":18,"at":"loc.mossback_warrens.l1_s2","exposure":"pause","frame":"dungeon","phase":"day","base":15,"region":"dungeon",
+s01_stadt@57 window {"direct":"trace","afterTwoClicks":"none"}
+s01_stadt@63 window {"direct":"strange","afterTwoClicks":"none"}
+s01_stadt@93 window {"direct":"none","afterTwoClicks":"strange"}
+rests compared 19
+PULSE draw differs 19
+window opened in one and not the other 5

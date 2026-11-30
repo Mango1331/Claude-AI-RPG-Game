@@ -1,0 +1,33 @@
+TURN 1 narrator lines:
+   HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get that far; if he does not reach part 2 of level 1 in this reply, nothing springs. Tell exactly this; no other harm.
+   THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.
+AFTER TURN 1: {
+ "at": "loc.alderwatch",
+ "minute": 900,
+ "hp": 52,
+ "features": "feat.1:hidden/active@l1_s2",
+ "moved": [
+  "loc.alderwatch"
+ ],
+ "checks": [],
+ "time": [
+  "20(travel)",
+  "60(travel)"
+ ],
+ "rejected": [
+  "feature#4:elsewhere:undefined",
+  "feature#5:elsewhere:undefined"
+ ],
+ "expired": [],
+ "completed": [],
+ "coin": [],
+ "quest": "active"
+}
+feat.1 = {"hidden":true,"status":"active","history":[{"turn":14,"minute":767,"what":"established"}]}
+panel shown to the player: [ 'MP 59 + 3 = 62/164 · travel', 'MP 62 + 8 = 70/164 · travel' ]
+AFTER TURN 2 at loc.old_crown_catacombs
+TURN 3 resolutions [{"seq":1,"type":"go","status":"authorized","quote":"I go down and back to part 3"}] springs [{"seq":1,"feature":"feat.1","at":"l1_s2","success":false,"passed":false,"roll":78,"index":2,"path":["old_crown_catacombs","l1_s1","l1_s2","l1_s3"]}] stop [ 'loc.old_crown_catacombs.l1_s2' ]
+   1. GOES — toward part 3 of level 1: the walk ends in part 2 of level 1 (THE WAY below); part 3 of level 1 is not reached in this reply. Leave the next movement to Alaric.
+   HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 78) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.
+   THE WAY — toward part 3 of level 1 through part 1 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+AFTER TURN 3: {"at":"loc.old_crown_catacombs.l1_s2","minute":975,"hp":44,"features":"feat.1:found/disabled@l1_s2","moved":["loc.old_crown_catacombs.l1_s2"],"checks":["feat.1:78:false"],"time":["15(travel)"],"rejected":["expected#1:arrival_evidence:undefined"],"expired":[],"completed":[],"coin":[],"quest":"active"} hp 52 -> 44

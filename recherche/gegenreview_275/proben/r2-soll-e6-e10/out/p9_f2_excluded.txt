@@ -1,0 +1,18 @@
+(1) stone activation check ["refuse"]
+  #use <skill stone> ["[SYSTEM // USE]\n#use is for healing items and food. E-rank arcane skill stone is used in a turn of its own (the inventory's \"Benutzen\" or free text).",[]]
+  pane {"useAs":null,"drop":true,"give":true}
+  typed use (turn) false
+
+(2) returnStone reads it null
+  #use <return stone> ["[SYSTEM // USE]\n#use is for healing items and food. Return Stone is used in a turn of its own (the inventory's \"Benutzen\" or free text).",[]]
+
+(3) takeBlocked kept
+  #take <thing in a shut chest> ["[SYSTEM // TAKE]\nUse #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story.",[]]
+  handler preview {"ok":false,"reason":"Es liegt in einem verschlossenen Behälter."}
+  pane lists it on the ground false
+(4) #give obj.t23.trail_ration npc.ossen -> nativeAction null
+(4) #study obj.x 60 -> nativeAction null
+(4) #train STR 60 -> nativeAction null
+(4) #attempt feat.x -> nativeAction null
+(4) #buy x -> nativeAction null
+p9_f2_excluded exit=0

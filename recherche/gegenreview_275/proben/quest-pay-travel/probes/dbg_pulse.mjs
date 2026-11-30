@@ -1,0 +1,14 @@
+import { engine, rootOf, U20, scripted, say, sys, reply, ex, outcomeOf, show } from './lib.mjs';
+const E = await engine(rootOf(process.argv[2]));
+const HALL = 'loc.alderwatch.guild_hall', QUEST = 'quest.clear_old_crown_catacombs_level_1';
+const chat = structuredClone(U20.chat.slice(0, 49));
+const r = chat[30].extra.avereth; r.events = r.events.filter((e) => !(e.t === 'feature.set' && e.d.feature.id === 'feat.1'));
+show('pulse state before', E.foldChat(chat).state.pulse);
+const r0 = await sys(E, chat, '#go ' + HALL);
+show('#go', { action: r0.action, notice: r0.notice, pulse: outcomeOf(E, chat, chat.length - 1)?.auth?.pulse, gos: outcomeOf(E, chat, chat.length - 1)?.auth?.gos, ev: E.rec(chat.at(-1)).events.map((e) => e.t) });
+await reply(E, chat, 'He walks out and back to the Guild hall.', ex({ 1: true }, [HALL]));
+show('pulse state at hall', E.foldChat(chat).state.pulse);
+show('reply events', E.rec(chat.at(-1)).events.map((e) => e.t + (e.t === 'pulse.outcome' ? JSON.stringify(e.d) : '')));
+await say(E, chat, 'I turn the contract in at the desk.', [{ seq: 1, type: 'quest.turn_in', quest: QUEST, quote: 'I turn the contract in at the desk' }]);
+show('turn-in pulse', outcomeOf(E, chat, chat.length - 1)?.auth?.pulse);
+show('turn-in pulse.rolled', E.rec(chat.at(-1)).events.filter((e) => e.t === 'pulse.rolled').map((e) => e.d));

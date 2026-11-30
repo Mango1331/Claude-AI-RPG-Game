@@ -1,0 +1,20 @@
+import { content, foldChat, rec, AI, booked, resolved } from './h.mjs';
+import { withPrimer, typedL, plannedL, ACT } from './hc.mjs';
+const seed = withPrimer();
+await plannedL(seed, ACT('study', { material: 'obj.primer', minutes: 60 }), 'I study the primer for an hour.');
+seed.push({ mes: 'He studies.', is_user: false, is_system: false, extra: {} });
+const sel = { kind: 'study', material: 'obj.primer', minutes: 60 };
+const host = { seq: 1, ...ACT('study', { material: 'obj.primer', minutes: 60 }), quote: 'I read the primer' };
+const extra = { ...ACT('train', { material: 'obj.primer', minutes: 60 }), seq: 2, quote: 'I practise from the primer' };
+const a = structuredClone(seed);
+const r = await typedL(a, sel, { mode: 'hud_free', text: 'I read the primer. I practise from the primer.', plan: { commands: [host, extra], hud_binding: { id: 'sel-1', decision: 'use', seqs: [1] } } });
+const x = rec(a.at(-1));
+console.log('result', JSON.stringify(r.r).slice(0, 600));
+console.log('record keys', Object.keys(x), 'events', (x.events || []).map((e) => e.t));
+console.log('command', JSON.stringify(x.command).slice(0, 600));
+console.log('plan.dropped', JSON.stringify(x.plan?.dropped));
+// the same plan as plain free text
+const b = structuredClone(seed);
+await plannedL(b, [ACT('study', { material: 'obj.primer', minutes: 60 }), ACT('train', { material: 'obj.primer', minutes: 60 })], 'I read the primer. I practise from the primer.');
+const y = rec(b.at(-1));
+console.log('free text: events', (y.events || []).map((e) => e.t), 'command', JSON.stringify(y.command).slice(0, 400));

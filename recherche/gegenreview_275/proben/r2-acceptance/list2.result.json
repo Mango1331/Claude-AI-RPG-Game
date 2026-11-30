@@ -1,0 +1,105 @@
+[
+ {
+  "name": "T1 pane lists hidden features -> e8_growth",
+  "verdict": "GREEN (survived)",
+  "tests": 10,
+  "pass": 10,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ },
+ {
+  "name": "T2 background: a trap picture for a hidden trap here -> e5_background",
+  "verdict": "RED",
+  "tests": 9,
+  "pass": 8,
+  "fail": 1,
+  "failed": [
+   "E5: pure and blind to hidden things: no state change; the hidden features of a room decide nothing"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "G3 card badge from the attitude relation -> e10_people",
+  "verdict": "RED",
+  "tests": 5,
+  "pass": 3,
+  "fail": 2,
+  "failed": [
+   "E10 (F9): a card has only the allowed fields; the label is the scene's; agreements and shared moments as \\#npc has them",
+   "E10 (F9) secrecy: hidden facts, his attitude, an NPC's values and possessions and anchors change nothing of the cards"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "G3b card shows agreements of the person with anyone (not only with Alaric) -> e10_people",
+  "verdict": "RED",
+  "tests": 5,
+  "pass": 4,
+  "fail": 1,
+  "failed": [
+   "E10 (F9) secrecy: hidden facts, his attitude, an NPC's values and possessions and anchors change nothing of the cards"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "T8 party label from the raw name -> e2_design",
+  "verdict": "RED",
+  "tests": 3,
+  "pass": 2,
+  "fail": 1,
+  "failed": [
+   "E2: the party controls name a person he has no name for by the scene label, never \"null\""
+  ],
+  "importError": false,
+  "errs": [
+   "s02_gildenbrett: Einladen · null"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "K13 giveAmount treats 1 as no quantity -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 10,
+  "fail": 1,
+  "failed": [
+   "E7 (review of .275): the amount of a give row: 1 to the stack as that quantity (1 included), nothing else; no field, no quantity"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "gap: native refusal while an attack is about to begin removed (story mode) -> e7 + v4 native",
+  "verdict": "GREEN (survived)",
+  "tests": 23,
+  "pass": 23,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ },
+ {
+  "name": "gap: systemPreview fight refusal removed -> e7 e3",
+  "verdict": "RED",
+  "tests": 16,
+  "pass": 15,
+  "fail": 1,
+  "failed": [
+   "E7 refusals: a keeper's thing, a tool through \\#use, a fight; each a German reason first and a refusal panel without a turn"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ }
+]

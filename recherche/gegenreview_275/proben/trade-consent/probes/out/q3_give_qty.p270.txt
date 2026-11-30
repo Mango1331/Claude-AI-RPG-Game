@@ -1,0 +1,22 @@
+# root=p270 present=["pc","npc.ossen","npc.npcstallholder"] potion qty=5 coin=28
+typed give selection exists: false
+
+[planned] planned give no qty: action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[planned] planned give qty 1: action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"qty":1,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:pc":4,"E:npc.npcstallholder":1}
+
+[planned] planned give qty 6 (over): action=context notice= calls=plan
+   events: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"delivery_origin":"obj.test.healing_potion","delivery_capacity":5}
+   resolutions: [["give","resolved",null]]
+   potion units before {"E:pc":5} after {"E:npc.npcstallholder":5}
+
+[planned] planned give qty 0: action=abort notice=NOT EXECUTED — planner failed: the engine could not safely understand this input. No action, time or combat round was booked. Decide again or regenerate this input. calls=plan,plan_repair
+   events: (none)
+   resolutions: []
+   potion units before {"E:pc":5} after {"E:pc":5}

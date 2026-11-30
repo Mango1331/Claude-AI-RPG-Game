@@ -1,0 +1,897 @@
+{
+ "started": "2026-11-30T10:37:57.226Z",
+ "parts": [
+  "dblconfirm"
+ ],
+ "results": {
+  "dblconfirm": {
+   "cases": [
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "dbl",
+     "rep": 2,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "dbl",
+     "rep": 3,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g130",
+     "rep": 2,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g130",
+     "rep": 3,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": {
+      "control": "button",
+      "text": "Ja, aufgeben",
+      "data": "data-av-abandon-yes",
+      "disabled": false,
+      "inPane": true
+     },
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g300",
+     "rep": 2,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": {
+      "control": "button",
+      "text": "Ja, aufgeben",
+      "data": "data-av-abandon-yes",
+      "disabled": false,
+      "inPane": true
+     },
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Aufgeben… (Markt)",
+     "gesture": "g300",
+     "rep": 3,
+     "at": [
+      360,
+      755
+     ],
+     "underAfterFirst": {
+      "control": "button",
+      "text": "Ja, aufgeben",
+      "data": "data-av-abandon-yes",
+      "disabled": false,
+      "inPane": true
+     },
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "moved": {},
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "dbl",
+     "rep": 2,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "dbl",
+     "rep": 3,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g130",
+     "rep": 2,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g130",
+     "rep": 3,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g300",
+     "rep": 2,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "name": "Aufgeben… (Halle)",
+     "gesture": "g300",
+     "rep": 3,
+     "at": [
+      535,
+      755
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "dbl",
+     "rep": 2,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "g130",
+     "rep": 2,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": null,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": {
+      "control": "button",
+      "text": "Ja, fallen lassen",
+      "data": "data-av-drop-yes",
+      "disabled": false,
+      "inPane": true
+     },
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Fallen lassen (Auftragsstück)",
+     "gesture": "g300",
+     "rep": 2,
+     "at": [
+      355,
+      794
+     ],
+     "underAfterFirst": {
+      "control": "button",
+      "text": "Ja, fallen lassen",
+      "data": "data-av-drop-yes",
+      "disabled": false,
+      "inPane": true
+     },
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#drop obj.slip.clear_the_old_crown_catacombs_level_1",
+     "calls": [],
+     "quests": null,
+     "moved": {
+      "ip.clear_the_old_crown_catacombs_level_1": "pc -> loc:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+     },
+     "confirmRowsAfter": 0,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "dbl",
+     "rep": 2,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "g130",
+     "rep": 2,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Später (Klassenwahl)",
+     "gesture": "g300",
+     "rep": 2,
+     "at": [
+      347,
+      723
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Wählen… (Klasse)",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      354,
+      612
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Wählen… (Klasse)",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      354,
+      612
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Wählen… (Klasse)",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      354,
+      612
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 1,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Geben…",
+     "gesture": "dbl",
+     "rep": 1,
+     "at": [
+      532,
+      599
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 2,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Geben…",
+     "gesture": "g130",
+     "rep": 1,
+     "at": [
+      532,
+      599
+     ],
+     "underAfterFirst": null,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 2,
+     "status": "Bereit"
+    },
+    {
+     "scn": "trade",
+     "name": "Geben…",
+     "gesture": "g300",
+     "rep": 1,
+     "at": [
+      532,
+      599
+     ],
+     "underAfterFirst": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     },
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "moved": {},
+     "confirmRowsAfter": 2,
+     "status": "Bereit"
+    }
+   ],
+   "geometryAfterOneClick": {
+    "opener": {
+     "x": 321.921875,
+     "y": 744.375,
+     "width": 76.625,
+     "height": 21.75
+    },
+    "yes": {
+     "x": 328.65625,
+     "y": 734.6875,
+     "width": 94.96875,
+     "height": 26.625
+    },
+    "no": {
+     "x": 428.71875,
+     "y": 737.125,
+     "width": 73.5625,
+     "height": 21.75
+    },
+    "pointerOnYes": true,
+    "focus": "button"
+   }
+  }
+ },
+ "notes": []
+}

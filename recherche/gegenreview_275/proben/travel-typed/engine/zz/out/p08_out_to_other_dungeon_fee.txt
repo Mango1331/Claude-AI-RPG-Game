@@ -1,0 +1,20 @@
+inside loc.old_crown_catacombs.l1_s4 -> option: {
+  key: 'go:loc.glimmerdeep_grotto:',
+  label: 'Hinaus und weiter: Glimmerdeep Grotto',
+  group: 'out',
+  gate: undefined,
+  scope: 'destination',
+  disabled: undefined
+}
+command of the option: [{"seq":1,"type":"go","to":"loc.glimmerdeep_grotto","quote":"Hinaus und weiter: Glimmerdeep Grotto"}] (no gateFirst)
+#go picks: go:loc.glimmerdeep_grotto:
+
+typed: go={"to":"loc.glimmerdeep_grotto","mode":"dungeon","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":false},"scope":"loc.glimmerdeep_grotto"}
+  action line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without c
+  narrator target lines: ["GO 1: loc.glimmerdeep_grotto. Its access (the cleft where the stream runs out of the rock, under the academy's watch) is loc.glimmerdeep_grotto. Only a crossing reaches an interior section.","Entry requires the keeper's fee of 10 cp."]
+  reply reports arrival in loc.glimmerdeep_grotto.l1_s1: now at=loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected=["passage: the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid","arrival_evidence: reported arrival has no corresponding arrive delta; movement was not booked"]; coin events=0
+
+#go: go={"to":"loc.glimmerdeep_grotto","mode":"dungeon","enter":{"dungeon":"loc.glimmerdeep_grotto","root":"loc.glimmerdeep_grotto","gate":false},"scope":"loc.glimmerdeep_grotto"}
+  action line: 1. GOES — to Glimmerdeep Grotto (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without c
+  narrator target lines: ["GO 1: loc.glimmerdeep_grotto. Its access (the cleft where the stream runs out of the rock, under the academy's watch) is loc.glimmerdeep_grotto. Only a crossing reaches an interior section.","Entry requires the keeper's fee of 10 cp."]
+  reply reports arrival in loc.glimmerdeep_grotto.l1_s1: now at=loc.old_crown_catacombs.l1_s4 (part 4 of level 1); rejected=["passage: the academy's gate-warden has not let him past the gate: the entry fee (10 cp) is not paid","arrival_evidence: reported arrival has no corresponding arrive delta; movement was not booked"]; coin events=0

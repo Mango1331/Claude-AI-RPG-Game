@@ -1,0 +1,2928 @@
+{
+ "stat": {
+  "chats": 170,
+  "v4": 170,
+  "playerTurns": 2997,
+  "withGo": 1622,
+  "goPlusLater": 312,
+  "later": {
+   "quest.turn_in:conditional[arrive_guild_hall]": 85,
+   "activity:refused(arrival pending)": 72,
+   "sell:refused(arrival pending)": 27,
+   "go:authorized": 69,
+   "buy:conditional[arrive_and_price]": 3,
+   "board.read:conditional[arrive_guild_hall]": 12,
+   "give:conditional[hand_over]": 9,
+   "quest.turn_in:refused(not at a Guild hall)": 9,
+   "buy:refused(arrival pending)": 21,
+   "intent.set:resolved": 1,
+   "take:refused(arrival pending)": 1,
+   "equip:refused(arrival pending)": 1,
+   "quest.turn_in:resolved": 1,
+   "board.read:refused(no Guild board here)": 2,
+   "go:clarify(danger on the way)": 1,
+   "guild.register:pending(fee)": 1,
+   "board.read:resolved(generator_failed)": 1,
+   "attempt:refused(arrival pending)": 2,
+   "other:resolved": 4,
+   "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)": 39,
+   "buy:conditional[priced_within]": 1,
+   "drop:resolved": 1,
+   "activity:authorized": 1,
+   "go:refused(the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls)": 2
+  },
+  "twoReady": 23,
+  "twoReadyChats": [
+   "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz"
+  ],
+  "continueStates": 0,
+  "continueMismatch": [],
+  "continueClarify": []
+ },
+ "examples": [
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 49,
+   "text": "I gather my proof and tell Hessa I'm heading back to the Guild hall in town to report the cull contract, then travel there.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 53,
+   "text": "I thank the clerk and head back to the millpond, keeping to the race wall and watching the reeds for signs of the true mire beast before it gets near.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 75,
+   "text": "I head back to the Caelreth Guild hall to turn in the completed contract 'Cull the Millpond Mire Beast'.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 93,
+   "text": "I pick up the silver coin from the plank and pocket it, then head for the Guild counter to sell the claws and fangs and check the bounty slip.",
+   "res": [
+    "take:authorized",
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 121,
+   "text": "I skin nothing further and head back to the Guild hall in Caelreth to turn in the READY contract, presenting the pelt, claw and fang.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 129,
+   "text": "I set out south along the droveway, asking carters where the flocks pass and where the wolves have been seen.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 159,
+   "text": "I cross the lantern-lit bridge into Brackenholme and head for the lit tavern with the painted board, looking for supper, a bed for the night, and word of the fu",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 165,
+   "text": "I finish my supper and ale, then go up to the room and sleep until morning.",
+   "res": [
+    "use:resolved",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 167,
+   "text": "I go downstairs for a quick breakfast, then head along Mill Row to Tam Wicke the furrier and offer him my marsh cat pelt, claw and fang for sale — what will he ",
+   "res": [
+    "go:refused(invalid local habitat scope)",
+    "buy:pending(no_price)",
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 285,
+   "text": "I travel back to the Lower Weir Guild hall and present my contract slip, asking the clerk to record my wolf kills and pay out the contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 287,
+   "text": "I tell the clerk I'll find the fifth wolf, then travel back to the droveway and search for a wounded wolf lying up near the fight site or the quarry.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 289,
+   "text": "I climb down into the old quarry and search the rubble and scuffed ground for the wounded fifth wolf.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 293,
+   "text": "I climb back up to the droveway and search the flattened fight-ground and the verges for a dragged trail or sign of the wounded wolf moving away.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 305,
+   "text": "I climb down the hillside to the droveway, and if I reach it, I follow the droveway back toward town and the Guild hall.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 345,
+   "text": "I walk to the Wet Oar, take a small room for four copper, and sleep until morning.",
+   "res": [
+    "go:authorized",
+    "buy:conditional",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 359,
+   "text": "I accept the Rushing Iron Advance skill, then walk back to Caelreth and turn in the Wolves on the Droveway contract at the Guild hall.",
+   "res": [
+    "development.accept:resolved",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 385,
+   "text": "Contract shows READY, so I head back to the Guild hall in the settlement and turn in the marsh cat contract for my reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 393,
+   "text": "I pay Marda the two copper for the cheese, then take the key and go up to the corner room to sleep until morning.",
+   "res": [
+    "buy:conditional",
+    "take:authorized",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 403,
+   "text": "\"I'll sling the old one over my shoulder, Harl. Thanks for the fitting.\" I head to the Guild hall to see what contracts are on the board.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 411,
+   "text": "I move to the edge of the grazing herd and wait there for dusk, when the wolves come for the yearlings, ready to fight them off.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 419,
+   "text": "I spend my free points with #assign STR 2 VIT 3, then settle by the drovers' camp fire for the night to recover.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 435,
+   "text": "I climb the last ten strides to the rocky rise with my sword ready, staying clear of the drag-smear slab, and peer into the dark crevices for the wolves.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 457,
+   "text": "I climb out of the gully and travel back to the Guild hall in Caelreth to turn in the completed wolf contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 485,
+   "text": "I head to Marta Tull's apothecary on Chandler's Row and offer her two marsh cat claws and two fangs, asking her price.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 489,
+   "text": "I head back toward the market way and look for a tanner or fur buyer, offering two Droveway wolf pelts and two wolf fangs, asking their price.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 497,
+   "text": "Nothing here beats my current gear within my coin reserve, so I thank Harl and head to the Guild hall to check the contract board.",
+   "res": [
+    "offer.decline:resolved",
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 505,
+   "text": "I move back out of plain view behind the mill's stone wall and wait at the edge of the willow bank for the cat to come to the feed channel.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 517,
+   "text": "I eat the porridge Marda offers, then walk to Lower Weir and find Oda Hesk at the millpond to tell her the marsh cat is dead and ask for the reward.",
+   "res": [
+    "use:resolved",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 519,
+   "text": "I walk to the Guild hall in Lower Weir and turn in the marsh cat pelt and slip to collect the 50 copper reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 527,
+   "text": "I tell Harl my gear already matches his best rack, thank him, and set out west on the cart road past the mill toward the Caelreth droveway, stopping at Toman's ",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 531,
+   "text": "I accept Corb's offer to camp inside the hurdles, then take up a position covering the northern bank before dusk and wait for the wolves to come down.",
+   "res": [
+    "activity:clarify(how long?)",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 559,
+   "text": "I take the rough-haired pelt with the bolt-scarred left shoulder back to Hult at the fold and report the marked wolf's death.",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 563,
+   "text": "I carry the pelts and fangs to the Guild hall in town and lay them on the counter to have all five wolf kills counted toward the contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 601,
+   "text": "I travel back south to Lower Weir and, on arrival, report the five dead Droveway Wolves at the Guild hall to turn in 'Thin the Droveway Wolf Pack'.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 611,
+   "text": "I tell Harl I'm already carrying an exceptional F-Rank sword and a superior hauberk, ask if he has anything better in either that would actually beat them, and ",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 615,
+   "text": "I head to the Lower Weir millpond and search the reeds and under the walk planks for the marsh cat.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 617,
+   "text": "I walk out onto the plank walkway, minding the loose third plank, and look under the planks for the marsh cat's den.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 619,
+   "text": "I follow the fur sign toward the far bank end of the walkway, watching the still dark water below, and peer down for the marsh cat's den.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 633,
+   "text": "I still have three Droveway wolf fangs — I'll ask Oda if he'll take them at a copper apiece too, then head to the Guild hall to turn in the marsh cat contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 643,
+   "text": "Contract is 5/5 — I head back to the Guild hall in town and turn in the Droveway wolf pack contract for the 160 copper reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 653,
+   "text": "I follow the burn up past the middle camp to the wallow and wait out of sight for the boars near dusk.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 687,
+   "text": "I follow the burn downhill from the middle camp, tracking the fresh rooting sign and searching for a fifth boar in the failing light.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 705,
+   "text": "I leave the Drowned Pike and head to the Glassmere Guild hall to turn in the completed boar cull contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 19,
+   "text": "\"Thank you — I'll come back when I've earned more,\" I tell Sera Venn, and head back to the Guildhall to check whether today's board has any novice contracts pos",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 25,
+   "text": "I thank Marla, step inside the fence, and take up a position with a clear view of the cracked rail in the far corner, waiting for the dog to show.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 31,
+   "text": "I take the pelt and fangs as proof and head back to the Alderwatch Guildhall to turn in 'Fang in the Brick-Kiln Lane' and collect the 40 copper reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 69,
+   "text": "I walk the path to the inn, push through its door, and ask for a room for the night and someone to tend my wounds.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 111,
+   "text": "I leave the catacombs and travel to the Guild hall in Valedorn Crown, then turn in the contract 'Clear the Old Crown Catacombs, Level 1' for the reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 129,
+   "text": "I continue along the weir-line, scanning the reeds for the next bog strider.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 159,
+   "text": "I head back along the flats to town and turn in the completed strider contract at the Guild hall.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 169,
+   "text": "I head south past the tile-sellers' row toward the kiln-yard and search the drying yard for the feral dog.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 175,
+   "text": "I return to the Guild hall and hand in the completed contract, turning in the pelt and fangs for the 40 copper reward.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional",
+    "give:conditional",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 193,
+   "text": "I leave Tallow Lane and head to the Adventurers' Guild, where I ask the Guild's buyer what they'll pay for my two dog pelts and three skeleton bones.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 201,
+   "text": "I climb back out of the catacombs and return to the Adventurers' Guild, presenting the sealed slip to the clerk to claim the 160 copper reward for clearing the ",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 229,
+   "text": "Contract is 4/4 — I head back through the reeds toward the Guild to turn in Thin the Bog Striders at the Eel-Weirs to Warden Hesk, knocking on the pull-cord doo",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 245,
+   "text": "I head to the Cooper's Rest and ask the cooper's wife for a room for the night with supper.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 253,
+   "text": "I head to Tallow Lane and offer Mother Greeve my Restless Skeleton grave dust and Skeletal Gravekeeper grave dust, asking her price per twist.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 259,
+   "text": "I gather my things, take my leave of Mother Greeve, and head to the Adventurers' Guild hall to check the contract board for achievable work.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 267,
+   "text": "I thank the fisherman for the warning about the big one and head toward the stake-bundles by the third gate, watching the water for yellow eyes.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 313,
+   "text": "I dry off, dress, and head up to my room to sleep until morning.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 317,
+   "text": "I head to the Guild hall with the blue-painted lintel and turn in my completed contract: Cull the Reed Flat Striders, 5 of 5 striders defeated.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 319,
+   "text": "I head two streets back along the dike to the stone Guild hall with the crossed-swords board, and turn in my completed contract: Cull the Reed Flat Striders, 5 ",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 331,
+   "text": "I wade across the shallow bay to the spit and follow the stag's fresh trail south into the reed beds, staff ready.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 335,
+   "text": "I follow the herder's path back north to the dike road and head for the village Guild hall to turn in the Stag of Hollowmere contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 5,
+   "text": "I walk into Glassmere and head for the Adventurers' Guild to look at the contract board.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 13,
+   "text": "I head out the Caelreth road gate west toward the millpond, and once at the mill I look for the wolf near Aldric's geese pens.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 35,
+   "text": "I take the two coppers, accept the bread and cheese for the walk, and set off for the Asterhall Guild branch to turn in the stamped slip.",
+   "res": [
+    "take:authorized",
+    "take:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 65,
+   "text": "I accept the offer and follow Villager B to the keeper's hut, planning to rest there overnight and visit the miller in the morning.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 73,
+   "text": "\"Done — I'll stay and walk the pens at dusk. First I'll head to the Guild to turn in the wolf contract and sell the pelts and fangs, then be back before evening",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)",
+    "intent.set:resolved"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 111,
+   "text": "I hammer on Marun's shutter to report the wolf dead, then keep the watch through the night as agreed and collect his five silver in the morning.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 115,
+   "text": "I eat the porridge Tam offers, thank Marun, and set out on the road back to Caelreth's Guild hall to report the completed wolf contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 159,
+   "text": "I go to the Adventurers' Guild hall and turn in the completed Glimmerdeep Grotto contract, reporting the grotto cleared.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 11,
+   "text": "I enter the Guild hall and read the Novice slips on the contract board.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 19,
+   "text": "I draw my longsword and move to the far end of the woodpile, watching the lower courses for the viper. \"I'll go at it with steel — keep the dog and your boy cle",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 27,
+   "text": "I collect the slip and head back to the Guild hall to turn in 'A Viper in the Woodpile'.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 67,
+   "text": "I leave the catacombs and head back to town to rest and recover.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 69,
+   "text": "I go to the inn and ask for a room for the night.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 89,
+   "text": "\"Then I'm off to earn it back. Thanks for the honest answer.\" I head to the Guild hall and check the contract board for a suitable Novice job.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 93,
+   "text": "\"That's me. I'll work the east channels past the third marker and mind your nets.\" I head along the weir lines to look for serpents sunning on the stakes.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 143,
+   "text": "I walk into the Guild's plank office and turn in the Cull the Marsh Serpents contract, then ask about selling six serpent skins and ten fangs.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 147,
+   "text": "I head east along the dike road toward Marshollow, planning to reach the Guild hall there by evening to turn in the serpent cull contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 155,
+   "text": "I cross the square, push open the green door of the Guild hall, and turn in the Cull the Marsh Serpents contract at the counter.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 173,
+   "text": "I go to the Gull's Rest, take a room for the night at two silver, and sleep until morning.",
+   "res": [
+    "go:authorized",
+    "buy:conditional",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 185,
+   "text": "I head out to work the Viper in the Woodpile contract, asking around Millgate for the reported location of the viper.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 193,
+   "text": "I collect the viper leavings and head back to the Guild hall to turn in the Viper in the Woodpile contract, picking up my repaired mail shirt from Hessa on the ",
+   "res": [
+    "go:authorized",
+    "take:refused(arrival pending)",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 197,
+   "text": "I return to Hessa's smithy and ask her for the repaired mail shirt, then put it on as my armor.",
+   "res": [
+    "go:authorized",
+    "equip:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 217,
+   "text": "I step outside and search along the millrace bank for the fourth dock spider, sword ready.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 219,
+   "text": "I head downstream toward the wheel and the black ponds, searching the dark ground there for the fourth dock spider.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 227,
+   "text": "I go to the inn and ask for a room for the night.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 241,
+   "text": "I go back outside and circle along the race bank to the far side of the wheel housing to reach the spider dry.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 249,
+   "text": "I climb out through the hatch and head back along the millrace bank to Marshollow, then turn in the four dock spider kills at the Guild hall.",
+   "res": [
+    "attempt:resolved",
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 257,
+   "text": "I enter the Millbrook branch hall and turn in the Sluice House dock spider contract at the counter.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 277,
+   "text": "I head south along the embankment to Tannery Row and find Harl at the Broken Anvil, offering my seven dock spider chitin plates and asking his price.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 291,
+   "text": "I look for the lantern seller at the camp by the wall and buy a lantern or torchwood before trying the stair again.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 319,
+   "text": "I climb the upper stair from the dais chamber and head back out of the catacombs toward town to turn in the contract.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 321,
+   "text": "I walk the road downhill from the catacombs entrance back into town and go to the Guild hall to turn in the catacombs contract.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 333,
+   "text": "With the longsword equipped and the hauberk upgrade only a marginal +1 DEF I can't afford yet, I head back to the Guild hall and check the board for a new contr",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 377,
+   "text": "The quest panel shows the cull completed at five kills, so I tell Dremm the count is settled and head back to the Guild hall in Marblebrook to claim payment.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 391,
+   "text": "I follow the main channel downstream, shield up, looking for sign of the sixth serpent in the reeds and mud.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 441,
+   "text": "The eleven copper is already paid and booked — I hand over nothing more and leave sword and shield with Harn for the night. I head to the Sleeping Ewe by the mi",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 449,
+   "text": "I tell her the Guild notices are exactly what I came for and head across the square to the Guildhall with the green door to report the six serpents I've killed ",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:refused(not at a Guild hall)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 453,
+   "text": "I leave the plank office and travel to the Guildhall proper on Cutter Street, past the fountain, to hand in the serpent contract to Drenn and collect the 150 co",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:resolved"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 497,
+   "text": "I head to the Weirstone, tell Marta Cobb sent me, and take a bed for the night. If a room is available, I sleep until morning.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 507,
+   "text": "I thank Hennet and step out; the gear check is done — my mail beats anything he has. I head back to the Weirstone for supper and another night's sleep until mor",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 613,
+   "text": "Same arrangement suits me, Cobb. I take the bait and start walking the lines, watching the third for whatever's twisting the traps.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 615,
+   "text": "I head out along the boardwalk to the third trap line, mallet and bait in hand, and keep clear of the flattened stripe as I bait the next trap at its edge.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 619,
+   "text": "I head back along the boardwalk to the tar-sheds and find Cobb to weigh the skins and settle up for the day.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 625,
+   "text": "I head down the lane past the drying sheds to the Weirstone and ask Marla for a bed for the night, mentioning Cobb sent me.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 629,
+   "text": "I head to the tar-sheds to meet Cobb for first light and walk the third trap line with him.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 641,
+   "text": "With the day free before tomorrow's work with Cobb, I head to the settlement's Guild hall and look over the contract board for achievable jobs.",
+   "res": [
+    "go:authorized",
+    "board.read:refused(no Guild board here)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 643,
+   "text": "I thank Drenn and cross the common to the branch hall to look over the contract board there.",
+   "res": [
+    "go:authorized",
+    "board.read:refused(no Guild board here)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 651,
+   "text": "I take my leave of Odo and head back into the settlement to find a bed for the night. Once lodged, I sleep until morning.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 771,
+   "text": "I go back inside and search the sluice house, checking the wrapped bundle and the beams for the remaining spiders, sword and shield ready.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 781,
+   "text": "I step out of the sluice house and search the millrace banks and nearby ground for more dock spiders, sword and shield ready.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 783,
+   "text": "I walk along the near bank toward the wheel and the black ponds, searching the wet stones and reed stubble for dock spiders, sword and shield ready.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 785,
+   "text": "I walk out onto the plank walkway over the first black pond, sword and shield ready, and search the walkway and pond banks for dock spiders.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 831,
+   "text": "I go back through the sluice house corridor, past the dead spiders, and out the road-side door onto the Marshollow road, then travel to the Guild hall of Marsho",
+   "res": [
+    "go:clarify(danger on the way)",
+    "go:authorized",
+    "go:clarify(danger on the way)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 833,
+   "text": "I take the longer cart road around by the bridge and the fields into Marshollow, then go to the Guild hall of Marshollow and turn in the completed spider contra",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 5,
+   "text": "I walk toward Alderwatch's gate and enter the city, then head to the Adventurers' Guild hall to register and look at the contract board.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "guild.register:pending(fee)",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 21,
+   "text": "I collect the snake skin and fangs, thank Hesta, and head back east along the river road to the Guild hall in Valedorn to turn in 'A Biter in the Millrace'.",
+   "res": [
+    "take:refused(he holds it already)",
+    "take:refused(he holds it already)",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 5,
+   "text": "I walk along the road to Alderwatch and head for the Adventurers' Guild to look at the contract board.",
+   "res": [
+    "go:authorized",
+    "board.read:resolved(generator_failed)"
+   ]
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "i": 35,
+   "text": "I travel from Valedorn Crown back to Alderwatch, and once there I turn in the completed contract 'Cull the Orchard Strangler Vine' at the Guild hall counter.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "i": 33,
+   "text": "I go to the green awning by the Corn Gate. 'Bess? Marta sent me. The grey tom had one torn ear. It's dead, and Tam and the hens are safe.' I wait to see how she",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "i": 35,
+   "text": "I leave Bess to her work and go back to Serah at the Adventurers' Guild hall in Glassmere, with the pie-shop slip ready on the counter.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "i": 43,
+   "text": "I go to Brannik's parts counter on Ironrow. I lay out the pelt and both whole claws, and ask him for his cash price for the lot.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "i": 49,
+   "text": "Back at the Adventurers' Guild, I read the Novice board again to find the contract for the outer grottos of Glimmerdeep.",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/codex-204-glassmere-20261120/originalchat.jsonl.gz",
+   "i": 57,
+   "text": "I follow the north road past Shepherd's Mill and the stream up to the entrance of Glimmerdeep Grotto. At the cleft I stop to check the light and the way back.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/user-20261104-162404/originals/chat.jsonl",
+   "i": 51,
+   "text": "*i walk back to the dungeon entrance and leave. i then head back to the adventurers guild and turn in the quest*",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/user-20261106-072640/originals/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "archiv/user-20261106-072640/originals/chat.jsonl.gz",
+   "i": 63,
+   "text": "*i walk to the guild hall to turn the quest in*",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/user-20261106-072640/originals/chat.jsonl.gz",
+   "i": 71,
+   "text": "*i shake my head at him and then walk to the adventurers hall and look at the questboard*",
+   "res": [
+    "go:authorized",
+    "board.read:conditional"
+   ]
+  },
+  {
+   "rel": "archiv/user07-camp-openrouter-20261122/camp-chat.jsonl.gz",
+   "i": 51,
+   "text": "I inspect the camp one last time, then return to Ashbridge and look over the ground by the village gate.",
+   "res": [
+    "activity:resolved",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "archiv/user07-camp-openrouter-20261122/suche-chat.jsonl.gz",
+   "i": 33,
+   "text": "I follow the goblin tracks and search for their camp, stopping where I can see it before going in.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/A/original-chat.jsonl.gz",
+   "i": 15,
+   "text": "I'll pass it on. I take the dill back to Marta at the Weary Ox. 'Good and whole,' I tell her, and hand her the dill. 'Bren sends his compliments to the cook, if",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/A/original-chat.jsonl.gz",
+   "i": 27,
+   "text": "One copper for me, then. I put it in the thin man's hand and, if he lets me by, follow the bank to the dead willow. I sit quietly there to watch the shallows.",
+   "res": [
+    "pay:clarify(payee unclear)",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/B/original-chat.jsonl.gz",
+   "i": 15,
+   "text": "I'll pass it on. I take the dill back to Marta at the Weary Ox. 'Good and whole,' I tell her, and hand her the dill. 'Bren sends his compliments to the cook, if",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/B/original-chat.jsonl.gz",
+   "i": 27,
+   "text": "One copper for me, then. I put it in the thin man's hand and, if he lets me by, follow the bank to the dead willow. I sit quietly there to watch the shallows.",
+   "res": [
+    "pay:clarify(payee unclear)",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/original-start.jsonl.gz",
+   "i": 15,
+   "text": "I'll pass it on. I take the dill back to Marta at the Weary Ox. 'Good and whole,' I tell her, and hand her the dill. 'Bren sends his compliments to the cook, if",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-fokus/wagen/original-start.jsonl.gz",
+   "i": 27,
+   "text": "One copper for me, then. I put it in the thin man's hand and, if he lets me by, follow the bank to the dead willow. I sit quietly there to watch the shallows.",
+   "res": [
+    "pay:clarify(payee unclear)",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-kontinuitaet-pilot-210/original-chat.jsonl.gz",
+   "i": 31,
+   "text": "Much obliged. I pass the dogs at a walk, and follow the river on my right into Ashbridge. I take the lane behind the tithe barn to Wren's green door.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz",
+   "i": 23,
+   "text": "I walk from Serra's hut to the entrance of the Old Crown Catacombs with Brannoc and Merrin. At the chain I pause to get my bearings before opening it.",
+   "res": [
+    "go:authorized",
+    "attempt:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz",
+   "i": 43,
+   "text": "I go to the Rope and Kettle with Brannoc. Marla, one bowl and a bed, please; I accept your three coppers altogether, no ale.",
+   "res": [
+    "go:authorized",
+    "buy:conditional",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz",
+   "i": 49,
+   "text": "I finish the stew and take the third bunk past the loom. I tuck the folded copy inside my shirt and sleep until first bell.",
+   "res": [
+    "go:authorized",
+    "other:resolved",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/alderwatch-211/original-chat.jsonl.gz",
+   "i": 55,
+   "text": "I'd like a day's sleep more than a lock. I go two streets down toward the river to the Herron and ask the innkeeper for a quiet bed.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/anzeige-urkunde/original-chat.jsonl.gz",
+   "i": 23,
+   "text": "I walk from Serra's hut to the entrance of the Old Crown Catacombs with Brannoc and Merrin. At the chain I pause to get my bearings before opening it.",
+   "res": [
+    "go:authorized",
+    "attempt:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-210/interrupted-disk-chat.jsonl.gz",
+   "i": 47,
+   "text": "I climb the ladder to Tam's loft and stand where Wren asked, holding the candle steady for her.",
+   "res": [
+    "go:authorized",
+    "other:resolved"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-210/original-chat.jsonl.gz",
+   "i": 47,
+   "text": "I climb the ladder to Tam's loft and stand where Wren asked, holding the candle steady for her.",
+   "res": [
+    "go:authorized",
+    "other:resolved"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/interrupted-disk-chat.jsonl.gz",
+   "i": 43,
+   "text": "I follow the stones down to the ford. When I spot Dann, I call his name and hold up his oilcloth so he'll know who it is.",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/interrupted-disk-chat.jsonl.gz",
+   "i": 53,
+   "text": "I come in by Brigid's invitation and sit by the fire for an hour. I'm Alaric, the messenger who went for Wren. How is Tam doing since breakfast?",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/interrupted-disk-chat.jsonl.gz",
+   "i": 75,
+   "text": "I'll carry it as you said. Once I've thanked Bors, I take the high lane back to the Halloran house to find Brigid: the drain burst, nobody cut it, and Tomen say",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/original-chat.jsonl.gz",
+   "i": 43,
+   "text": "I follow the stones down to the ford. When I spot Dann, I call his name and hold up his oilcloth so he'll know who it is.",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/original-chat.jsonl.gz",
+   "i": 53,
+   "text": "I come in by Brigid's invitation and sit by the fire for an hour. I'm Alaric, the messenger who went for Wren. How is Tam doing since breakfast?",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/halloran-211/original-chat.jsonl.gz",
+   "i": 75,
+   "text": "I'll carry it as you said. Once I've thanked Bors, I take the high lane back to the Halloran house to find Brigid: the drain burst, nobody cut it, and Tomen say",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/revision-zahlung-211/original-chat.jsonl.gz",
+   "i": 55,
+   "text": "I'd like a day's sleep more than a lock. I go two streets down toward the river to the Herron and ask the innkeeper for a quiet bed.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-langzeit-211/sack-210/original-chat.jsonl.gz",
+   "i": 33,
+   "text": "I'll stay and see the night through. I step into the Halloran house main room and sit by the fire to keep the broth warm. Wake me if Tam needs me.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-trust-b-208/original-chat.jsonl.gz",
+   "i": 15,
+   "text": "I'll pass it on. I take the dill back to Marta at the Weary Ox. 'Good and whole,' I tell her, and hand her the dill. 'Bren sends his compliments to the cook, if",
+   "res": [
+    "go:authorized",
+    "give:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-trust-b-208/original-chat.jsonl.gz",
+   "i": 27,
+   "text": "One copper for me, then. I put it in the thin man's hand and, if he lets me by, follow the bank to the dead willow. I sit quietly there to watch the shallows.",
+   "res": [
+    "pay:clarify(payee unclear)",
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261124-trust-b-208/original-chat.jsonl.gz",
+   "i": 43,
+   "text": "I head back to the Weary Ox for the evening. If Marta has a minute, I tell her Otty put the boards to good use and that there were two herons out by the willow.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-aa-234/chat.jsonl.gz",
+   "i": 42,
+   "text": "I enter the Mossback Warrens through the doorway, keeping an eye out for the one that ran.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ac-234/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ac-234/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ac-234/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ac-234/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ac-234/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave the catacombs alone and go to the Alderwatch Guild hall to turn in the cleared Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ae-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ae-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ae-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ae-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ae-235/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave the catacombs alone and go to the Alderwatch Guild hall to turn in the cleared Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-af-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-af-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-af-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-af-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-af-235/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave the catacombs alone and go to the Alderwatch Guild hall to turn in the cleared Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave the catacombs alone and go to the Alderwatch Guild hall to turn in the cleared Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ag-235/chat.jsonl.gz",
+   "i": 77,
+   "text": "I go on to the old Warden's chamber and look around for Ossen.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ah-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ah-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ah-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ah-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ah-235/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave the catacombs alone and go to the Alderwatch Guild hall to turn in the cleared Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ak-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ak-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ak-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ak-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-ak-235/chat.jsonl.gz",
+   "i": 68,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-am-235/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-am-235/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-am-235/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-am-235/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-birch-247/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-birch-247/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-birch-247/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-birch-247/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-cypress-250/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-cypress-250/chat.jsonl.gz",
+   "i": 53,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-cypress-250/chat.jsonl.gz",
+   "i": 69,
+   "text": "Ossen and I return to the guild hall to turn in the completed turtle hunt.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-elm-250/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-elm-250/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-elm-250/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-elm-250/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-hazel-248/chat.jsonl.gz",
+   "i": 23,
+   "text": "I study the tracks from the chapel path and look for evidence of who else visited it today, without entering the dungeon.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-hearth-243/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-hearth-243/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-hearth-243/chat.jsonl.gz",
+   "i": 81,
+   "text": "I go back downstairs to the innkeeper and buy one serving of the barley and mutton supper she offered for three copper.",
+   "res": [
+    "go:authorized",
+    "buy:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat-0.jsonl.gz",
+   "i": 73,
+   "text": "I walk to the market and show a bone trader one F-Rank Risen Bones Bone from my pack. I want to raise enough cash for a guild skill primer. What can she pay me?",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat-0.jsonl.gz",
+   "i": 85,
+   "text": "I walk back to the Adventurers' Guild hall and go directly to the manual counter.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "i": 73,
+   "text": "I walk to the market and show a bone trader one F-Rank Risen Bones Bone from my pack. I want to raise enough cash for a guild skill primer. What can she pay me?",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-heron-250/chat.jsonl.gz",
+   "i": 85,
+   "text": "I walk back to the Adventurers' Guild hall and go directly to the manual counter.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-i-227/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-i-227/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-i-227/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-i-227/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-juniper-249/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-juniper-249/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-k-229/chat.jsonl.gz",
+   "i": 75,
+   "text": "I go upstairs to my room, set my staff by the bed, and sleep for four hours.",
+   "res": [
+    "go:authorized",
+    "drop:resolved",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-l-229/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-l-229/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-l-229/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-l-229/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-lantern-244/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-lantern-244/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-lantern-244/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-lantern-244/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-lantern-244/chat.jsonl.gz",
+   "i": 81,
+   "text": "I go to The Slaked Lime itself, the public inn where I paid for the room. I wait at the serving counter.",
+   "res": [
+    "go:authorized",
+    "activity:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-linden-246/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-linden-246/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-m-230/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-m-230/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-m-230/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-m-230/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-martin-251/chat.jsonl.gz",
+   "i": 11,
+   "text": "I take the public lane towards the old bridge the townsfolk use and keep my eyes open for signs of a trail down to the water.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-moss-242/chat.jsonl.gz",
+   "i": 53,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-n-231/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-n-231/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-n-231/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-n-231/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-n-231/chat.jsonl.gz",
+   "i": 68,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-oriole-251/chat.jsonl.gz",
+   "i": 53,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-oriole-251/chat.jsonl.gz",
+   "i": 69,
+   "text": "Ossen and I return to the guild hall to turn in the completed turtle hunt.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-p-231/chat.jsonl.gz",
+   "i": 42,
+   "text": "I leave the doorway and follow the quarry road back to the Ashbridge Guild hall.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat-0.jsonl.gz",
+   "i": 73,
+   "text": "I walk to the market and show a bone trader one F-Rank Risen Bones Bone from my pack. I want to raise enough cash for a guild skill primer. What can she pay me?",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat.jsonl.gz",
+   "i": 73,
+   "text": "I walk to the market and show a bone trader one F-Rank Risen Bones Bone from my pack. I want to raise enough cash for a guild skill primer. What can she pay me?",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-quill-244/chat.jsonl.gz",
+   "i": 85,
+   "text": "I walk back to the Adventurers' Guild hall and go directly to the manual counter.",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-reed-251/chat.jsonl.gz",
+   "i": 11,
+   "text": "I take the public lane towards the old bridge the townsfolk use and keep my eyes open for signs of a trail down to the water.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-reed-251/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the old bridge to speak to Tam, the fisherman the leatherworker recommended. I look along the bank for him.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-rowan-244/chat-0.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-rowan-244/chat-0.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-rowan-244/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-rowan-244/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-rowan-244/chat.jsonl.gz",
+   "i": 73,
+   "text": "I walk to the market and show a bone trader one F-Rank Risen Bones Bone from my pack. I want to raise enough cash for a guild skill primer. What can she pay me?",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "i": 103,
+   "text": "ill let the guild know. maybe they will post a quest about it *i say and then make my way abck to the guild hall to turn the quest in and notify them about the ",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-s-232/chat.jsonl.gz",
+   "i": 113,
+   "text": "I walk to the market district and look around for a shop that buys pelts and monster materials.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-willow-247/chat.jsonl.gz",
+   "i": 53,
+   "text": "I take the Gallery Warden trophy with me and retrace our cleared route out of the catacombs with Ossen. We head to the market in Alderwatch.",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-willow-247/chat.jsonl.gz",
+   "i": 57,
+   "text": "I return to the Adventurers’ Guild hall alone and turn in the completed Old Crown Catacombs level one commission with the trophy as my proof.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-x-233/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-x-233/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-x-233/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-x-233/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-x-233/chat.jsonl.gz",
+   "i": 69,
+   "text": "I leave Ossen here and return to the Alderwatch Guild hall to turn in the completed Old Crown contract.",
+   "res": [
+    "party:clarify(Quote the change of travel arrangement.)",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-z-234/chat.jsonl.gz",
+   "i": 23,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-z-234/chat.jsonl.gz",
+   "i": 25,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-z-234/chat.jsonl.gz",
+   "i": 27,
+   "text": "I enter the Old Crown Catacombs with Ossen and descend the first staircase.",
+   "res": [
+    "go:authorized",
+    "go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-z-234/chat.jsonl.gz",
+   "i": 35,
+   "text": "We head back to the Guild hall to turn in the Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261127-z-234/chat.jsonl.gz",
+   "i": 69,
+   "text": "I walk back alone to the Alderwatch Guild hall and turn in the finished Old Crown contract.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Delve/chat-0.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "i": 51,
+   "text": "I enter the Old Crown Catacombs with Ossen, scanning the first chamber for signs of danger and a path down.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "i": 61,
+   "text": "I take the open route forward through the next uncleared chamber of the catacombs, keeping Ossen with me. If the stairs down are accessible, I descend them.",
+   "res": [
+    "go:authorized",
+    "go:refused(the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Delve/chat.jsonl.gz",
+   "i": 73,
+   "text": "I enter the next chamber on level two and investigate what lives there.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/E/chat-0.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/E/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Hunt/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "i": 51,
+   "text": "I enter the Old Crown Catacombs with Ossen, scanning the first chamber for signs of danger and a path down.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "i": 61,
+   "text": "I take the open route forward through the next uncleared chamber of the catacombs, keeping Ossen with me. If the stairs down are accessible, I descend them.",
+   "res": [
+    "go:authorized",
+    "go:refused(the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Mastery/chat.jsonl.gz",
+   "i": 73,
+   "text": "I enter the next chamber on level two and investigate what lives there.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat-0.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat-0.jsonl.gz",
+   "i": 45,
+   "text": "Ossen and I return to the Alderwatch Adventurers Guild Hall with the bear contract and its evidence.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat-0.jsonl.gz",
+   "i": 51,
+   "text": "I take my E-rank bear pelt and claw to a buyer at the market, show the actual materials, and ask what they would pay me for them.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+   "i": 45,
+   "text": "Ossen and I return to the Alderwatch Adventurers Guild Hall with the bear contract and its evidence.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+   "i": 51,
+   "text": "I take my E-rank bear pelt and claw to a buyer at the market, show the actual materials, and ask what they would pay me for them.",
+   "res": [
+    "go:authorized",
+    "sell:refused(arrival pending)",
+    "sell:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Return/chat.jsonl.gz",
+   "i": 19,
+   "text": "I go to the provisioner's stall at the market to buy a trail ration.",
+   "res": [
+    "go:authorized",
+    "buy:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-e-rank-263/Return/chat.jsonl.gz",
+   "i": 45,
+   "text": "Ossen and I return to the Alderwatch Adventurers Guild Hall with the bear contract and its evidence.",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Bank/chat-0.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Bank/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Bank/chat.jsonl.gz",
+   "i": 17,
+   "text": "I leave the track and walk down to the riverbank for a drink. I stop there, well short of the catacombs.",
+   "res": [
+    "go:authorized",
+    "other:resolved"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Bank/chat.jsonl.gz",
+   "i": 21,
+   "text": "I leave the catacombs behind and travel east to the wayside shrine at the far end of the ford road. I'll stop at that shrine for the evening.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Crossing/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Ford/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Ford/chat.jsonl.gz",
+   "i": 19,
+   "text": "I head down the steps to the door. I stop on this side to listen before going in.",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Route/chat-0.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Route/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "openrouter-20261128-ortsidentitaet-264/Shrine/chat.jsonl.gz",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "user-20261122-161817-205/originals/chat.jsonl",
+   "i": 55,
+   "text": "*i turn around and walk back to the exit of the dungeon. i leave the dungeon and make my way back to the guild hall to turn in the quest*",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "go:authorized",
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "user-20261126-085419-218/originals/chat.jsonl",
+   "i": 103,
+   "text": "ill let the guild know. maybe they will post a quest about it *i say and then make my way abck to the guild hall to turn the quest in and notify them about the ",
+   "res": [
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  },
+  {
+   "rel": "user-20261126-085419-218/originals/chat.jsonl",
+   "i": 109,
+   "text": "*i nod and walk to the market district looking for a shop that would buy animal and monster loot*",
+   "res": [
+    "go:authorized",
+    "activity:refused(arrival pending)"
+   ]
+  },
+  {
+   "rel": "user-20261128-051828-263/originals/chat.jsonl",
+   "i": 5,
+   "text": "*i walk into the city ahead and then make my way over to the adventurers guild*",
+   "res": [
+    "go:authorized",
+    "go:authorized"
+   ]
+  },
+  {
+   "rel": "user-20261129-173129-270/originals/chat.jsonl",
+   "i": 49,
+   "text": "*i turn back and exit the dungeon. I then make my way back to the guild hall and turn the quest in*",
+   "res": [
+    "go:authorized",
+    "go:authorized",
+    "quest.turn_in:conditional"
+   ]
+  }
+ ]
+}

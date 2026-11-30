@@ -1,0 +1,22 @@
+=== build 270
+### step 3 = quest.turn_in (archived plan): roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:quest.turn_in:conditional
+   res pass: 1:go:authorized 2:go:authorized 3:quest.turn_in:conditional
+### step 3 = drop: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:drop:resolved
+   res pass: 1:go:authorized 2:go:authorized 3:drop:resolved
+### step 3 = intent.set: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:intent.set:resolved
+   res pass: 1:go:authorized 2:go:authorized 3:intent.set:resolved
+### step 3 = go: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:go:authorized
+   res pass: 1:go:authorized 2:go:authorized 3:go:authorized
+### step 3 = guild.promote: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:guild.promote:refused(not at a Guild hall)
+   res pass: 1:go:authorized 2:go:authorized 3:guild.promote:refused(not at a Guild hall)
+### step 3 = equip: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:equip:refused(arrival pending)
+   res pass: 1:go:authorized 2:go:authorized 3:equip:refused(arrival pending)
+### step 3 = buy: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:buy:conditional
+   res pass: 1:go:authorized 2:go:authorized 3:buy:conditional

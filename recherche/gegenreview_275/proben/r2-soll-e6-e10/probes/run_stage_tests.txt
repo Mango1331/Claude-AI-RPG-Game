@@ -1,0 +1,15 @@
+# Subtest: E9: an older building with told rooms is a general graph of what he knows; a way he has not found is not drawn
+ok 40 - E9: an older building with told rooms is a general graph of what he knows; a way he has not found is not drawn
+  ---
+  duration_ms: 13.99693
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3590.99522

@@ -1,0 +1,3 @@
+A=p270 B=p275
+{"player_turns":1299,"replies":1130,"kinds":{"command":155,"planned":1092,"typed:quest.accept/hud_roleplay":11,"typed:attack/hud_roleplay":23,"typed:attack/hud_free":14,"typed:move/hud_roleplay":1,"typed:use/hud_roleplay":1,"typed:phase/hud_roleplay":2},"plan_requests":1172,"extract_requests":1144,"prompt_bytes_compared":208169495,"turns_with_unscripted_call":60,"turns_that_threw":0,"fresh_player_record_equals_stored_A":248,"replyA_equals_stored_A":278,"turns_differing_between_builds":0}
+sections differing: {}

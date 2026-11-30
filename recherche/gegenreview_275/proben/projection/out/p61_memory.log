@@ -1,0 +1,12 @@
+== node --expose-gc p61_memory.mjs
+retained heap (MB) while growing the chat: with the projection / control without / difference; state size (KB JSON)
+   100 messages: 4.0 / 2.5 / 1.5   state 107 KB
+   200 messages: 7.1 / 4.8 / 2.3   state 179 KB
+   400 messages: 13.5 / 9.8 / 3.6   state 316 KB
+   600 messages: 18.9 / 14.7 / 4.2   state 451 KB
+   843 messages: 26.6 / 20.8 / 5.8   state 634 KB
+after 843 messages: checkpoints [841,843] (states kept: head + 2), turn models kept 12, folds 1611 (from message 0: 1, continued: 842), reads 2529
+500 swipes of the last answer at constant length: retained heap 80.8 -> 80.8 MB (difference 0.02 MB); checkpoints [841,843], turn models 12
+300 record changes in the middle: retained heap 80.8 -> 79.5 MB; checkpoints [841,843], turn models 12
+after a switch to a 50-message chat (old arrays emptied): retained heap 35.4 MB; checkpoints [49,50], turn models 0
+exit 0

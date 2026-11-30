@@ -1,0 +1,17 @@
+import { mod, fixture, content as loadContent } from './lib.mjs';
+const { foldChat } = await mod('src/host.js');
+const content = await loadContent();
+const U20 = fixture('tests/v4/fixtures/user20_270.json.gz').chat;
+const s = foldChat(U20).state;
+console.log(Object.keys(s));
+console.log('scene', JSON.stringify(s.scene).slice(0, 1500));
+const ids = Object.keys(s.entities);
+console.log('entities', ids.length, ids.slice(0, 40));
+for (const id of ids.slice(0, 6)) console.log(id, JSON.stringify(s.entities[id]).slice(0, 1200));
+console.log('facts sample', JSON.stringify((s.facts || []).slice ? s.facts.slice(0, 5) : Object.values(s.facts).slice(0, 5)).slice(0, 1500));
+console.log('features', JSON.stringify(s.features).slice(0, 1500));
+console.log('dungeons keys', Object.keys(s.dungeons || {}));
+for (const [k, v] of Object.entries(s.dungeons || {})) console.log(k, JSON.stringify(v).slice(0, 3000));
+console.log('party', JSON.stringify(s.party).slice(0, 800));
+console.log('relations', JSON.stringify(s.relations || null).slice(0, 800));
+console.log('decisions', JSON.stringify(s.decisions || null).slice(0, 800));

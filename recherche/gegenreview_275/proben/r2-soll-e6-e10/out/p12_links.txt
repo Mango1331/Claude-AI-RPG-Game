@@ -1,0 +1,11 @@
+s01_stadt@17 buttons ["Abgeben","Zum Ziel: Mossback Warrens","Aufgeben…"]
+   travel option of loc.mossback_warrens {"key":"go:loc.mossback_warrens:enter","label":"Eintreten: Mossback Warrens","disabled":null}
+s01_stadt@53 buttons ["Abgeben","Zur Halle: Adventurers&#39; Guild hall, Ashbridge","Zum Ziel: Mossback Warrens","Aufgeben…"]
+   travel option of loc.ashbridge.guild_hall {"key":"go:loc.ashbridge.guild_hall:","label":"Hinaus und weiter: Adventurers' Guild hall, Ashbridge","disabled":null}
+   travel option of loc.mossback_warrens {"key":"go:loc.mossback_warrens:","label":"Zum Ausgang: Mossback Warrens","disabled":null}
+s01_stadt@67 buttons ["Abgeben (180 cp)","Zum Ziel: Mossback Warrens","Aufgeben…"]
+   travel option of loc.mossback_warrens {"key":"go:loc.mossback_warrens:gate","label":"Zum Tor: Mossback Warrens","disabled":null}
+
+comparison texts [["F-Rank Crude Goblin Scout Knife","F · common · ATK equipped 0, +2 → 2 · MATK equipped 10, -10 → 0"],["F-Rank Crude Goblin Scout Knife","F · common · ATK equipped 0, +2 → 2 · MATK equipped 10, -10 → 0"]]
+rendered as a disclosure "Vergleich" true
+p12_links exit=0

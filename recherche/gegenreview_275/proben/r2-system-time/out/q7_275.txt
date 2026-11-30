@@ -1,0 +1,38 @@
+ENGINE engine
+--- sequence with the rests as #rest (system):
+   # 25 U "I walk back to the Guild hall.              " +   0 [] -> d0 09:30
+   # 26 R "Alaric walked back through the market and re" +  20 [20 travel] -> d0 09:50
+   # 27 U "#use obj.t23.trail_ration                   " +   0 [] -> d0 09:50
+   # 28 U "Benutzen: healing potion                    " +   0 [] -> d0 09:50
+   # 29 R "Alaric drinks and waits ten minutes for the " +  10 [10 narration] -> d0 10:00
+   # 30 U "#rest 60                                    " +  60 [60 rest] -> d0 11:00
+   # 31 U "Lernen: Stärke (1 Stunde)                   " +  60 [60 train] -> d0 12:00
+   # 32 R "For an hour Alaric drills with a borrowed pr" +   0 [] -> d0 12:00
+   # 33 U "#go loc.old_crown_catacombs                 " +   0 [] -> d0 12:00
+   # 34 R "Alaric left the town by the west road and re" +  60 [60 travel] -> d0 13:00
+   # 35 U "#rest until dawn                            " +  76 [76 rest] -> d0 14:16
+   # 36 R "Alaric beds down by the wall. A pale light w" +   0 [] -> d0 14:16
+   # 37 U "#drop obj.test.healing_potion 1             " +   0 [] -> d0 14:16
+   # 38 U "#take obj.test.healing_potion_t19_1         " +   0 [] -> d0 14:16
+   # 39 U "#rest until morning                         " +1064 [1064 rest] -> d1 08:00
+   cut of the night rest: {"after_min":76,"of_min":1020,"at_end":false,"cause":"strange"}
+   => ok true; d0 09:30 + 1350 min = d1 08:00
+--- the same with the rests as planned free text:
+   # 25 U "I walk back to the Guild hall.              " +   0 [] -> d0 09:30
+   # 26 R "Alaric walked back through the market and re" +  20 [20 travel] -> d0 09:50
+   # 27 U "#use obj.t23.trail_ration                   " +   0 [] -> d0 09:50
+   # 28 U "Benutzen: healing potion                    " +   0 [] -> d0 09:50
+   # 29 R "Alaric drinks and waits ten minutes for the " +  10 [10 narration] -> d0 10:00
+   # 30 U "I rest for an hour.                         " +  60 [60 rest] -> d0 11:00
+   # 31 R "Alaric rests for an hour on a bench in the h" +   0 [] -> d0 11:00
+   # 32 U "Lernen: Stärke (1 Stunde)                   " +  60 [60 train] -> d0 12:00
+   # 33 R "For an hour Alaric drills with a borrowed pr" +   0 [] -> d0 12:00
+   # 34 U "#go loc.old_crown_catacombs                 " +   0 [] -> d0 12:00
+   # 35 R "Alaric left the town by the west road and re" +  60 [60 travel] -> d0 13:00
+   # 36 U "I rest until dawn.                          " +  76 [76 rest] -> d0 14:16
+   # 37 R "Alaric beds down by the wall. A pale light w" +   0 [] -> d0 14:16
+   # 38 U "#drop obj.test.healing_potion 1             " +   0 [] -> d0 14:16
+   # 39 U "#take obj.test.healing_potion_t19_1         " +   0 [] -> d0 14:16
+   # 40 U "I rest until morning.                       " +1064 [1064 rest] -> d1 08:00
+   => ok true; d0 09:30 + 1350 min = d1 08:00
+reload of the system sequence: clock equal

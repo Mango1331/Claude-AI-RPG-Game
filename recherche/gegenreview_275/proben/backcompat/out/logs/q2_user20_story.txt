@@ -1,0 +1,26 @@
+p275: start at old_crown_catacombs.l1_s2 · 15:15 day 1 · coin 60 · level 5 xp 410 · quest active · feat.1 disabled/known · fold errors 0
+— typed path
+  Wege & Ziele: Wege von hier: Zum Ausgang: Old Crown Catacombs | part 1 of level 1 | part 3 of level 1  ·  Hinaus und weiter: Hinaus und weiter: Adventurers' Guild hall, Alderwatch | Hinaus und weiter: Alderwatch
+  > Reise: Hinaus und weiter: Adventurers' Guild hall, Alderwatch  →  context · go:authorized · no LLM call · pulse dungeon_leg
+  < reply: applied · coin events - · rejected -
+  at alderwatch.guild_hall · 16:25 day 1 · coin 60 · level 5 xp 410 · quest active · feat.1 disabled/known · fold errors 0
+  Aufträge: Clear Old Crown Catacombs Level 1 · bereit true · Abgeben {"ok":true}
+  > Abgeben: Clear Old Crown Catacombs Level 1  →  context · quest.turn_in:resolved · no LLM call · pulse OPEN
+  < reply: applied · coin events - · rejected -
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0
+  > Abgeben: Clear Old Crown Catacombs Level 1  →  not_executed “Dieser Auftrag ist nicht (mehr) aktiv.” ·  · no LLM call
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0
+— free text, one message
+  > I leave the catacombs, walk back to the guild hall and turn the quest   →  context · go:authorized, quest.turn_in:conditional · LLM plan · conditionals turn_in · pulse dungeon_leg
+  < reply: applied · coin events 90 · rejected -
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0
+  > I leave the catacombs, walk back to the guild hall and turn the quest   →  context · go:refused:already here, quest.turn_in:refused:already_completed · LLM plan · pulse repeat
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0
+
+p270: start at old_crown_catacombs.l1_s2 · 15:15 day 1 · coin 60 · level 5 xp 410 · quest active · feat.1 disabled/known · fold errors 0
+— free text, one message
+  > I leave the catacombs, walk back to the guild hall and turn the quest   →  context · go:authorized, quest.turn_in:conditional · LLM plan · conditionals turn_in · pulse dungeon_leg
+  < reply: applied · coin events 90 · rejected -
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0
+  > I leave the catacombs, walk back to the guild hall and turn the quest   →  context · go:refused:already here, quest.turn_in:refused:already_completed · LLM plan · pulse repeat
+  at alderwatch.guild_hall · 16:25 day 1 · coin 150 · level 6 xp 360 · quest completed · feat.1 disabled/known · fold errors 0

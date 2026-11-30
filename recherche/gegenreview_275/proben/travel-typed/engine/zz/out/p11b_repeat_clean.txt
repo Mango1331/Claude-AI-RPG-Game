@@ -1,0 +1,13 @@
+T1 typed text="Reise: Crownheart" 
+   pulse {"exposure":"travel","rolled":true,"reason":null,"frame":"travel","p":10,"roll":70.13,"open":false,"misses":0}
+   after the reply without arrival: at loc.alderwatch.guild_hall | pulse state {"v":1,"misses":3,"recent":[{"turn":3,"frame":"inside","kind":"life"}],"pause":null,"counts":{"outdoor":1,"settlement":2,"dungeon":0}} | option again: go:loc.crownheart: "Crownheart"
+T2 typed, the same choice again text="Reise: Crownheart"
+   pulse {"exposure":"travel","rolled":false,"reason":"repeat","p":null,"roll":null,"open":null} 
+T2 typed, own roleplay text     text="Alaric shoulders his pack and goes on."
+   pulse {"exposure":"travel","rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+T2 free text (planner)          text="I press on toward Crownheart."
+   pulse {"exposure":"travel","rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+T2 free text, same words as T1? text="Reise: Crownheart"
+   pulse {"exposure":"travel","rolled":false,"reason":"repeat","p":null,"roll":null,"open":null} 
+T3 typed, the same choice a third time
+   pulse {"exposure":"travel","rolled":false,"reason":"repeat","p":null,"roll":null,"open":null} | pulse state after T2: {"v":1,"misses":3,"recent":[{"turn":3,"frame":"inside","kind":"life"}],"pause":null,"counts":{"outdoor":1,"settlement":2,"dungeon":0}}

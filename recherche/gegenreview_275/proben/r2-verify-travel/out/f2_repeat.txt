@@ -1,0 +1,22 @@
+=== build 270
+A: s02_gildenbrett, Crownheart, reply without arrival in between
+  T1 free text                                   text="I set out for Crownheart."              pulse={"rolled":true,"reason":null,"frame":"travel","p":10,"roll":70.13,"open":false,"misses":0} 
+  T2 free text, the same words                   text="I set out for Crownheart."              pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+  T2 free text, other words                      text="Now I really leave for Crownheart."     pulse={"rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+=== build 275
+A: s02_gildenbrett, Crownheart, reply without arrival in between
+  T1 free text                                   text="I set out for Crownheart."              pulse={"rolled":true,"reason":null,"frame":"travel","p":10,"roll":70.13,"open":false,"misses":0} 
+  T2 free text, the same words                   text="I set out for Crownheart."              pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+  T2 free text, other words                      text="Now I really leave for Crownheart."     pulse={"rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+  T1 typed card                                  text="Reise: Crownheart"                      pulse={"rolled":true,"reason":null,"frame":"travel","p":10,"roll":70.13,"open":false,"misses":0} 
+    card offered again: "Crownheart" group=far
+  T2 typed, same card, empty text field          text="Reise: Crownheart"                      pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+  T2 typed, same card, own roleplay text         text="Alaric shoulders his pack and goes."    pulse={"rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+  T2 #go (after a typed T1)                      text="#go loc.crownheart"                     pulse={"rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+  T2 #go after #go                               text="#go loc.crownheart"                     pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+B: s05_pulse_halt, on the road after an interrupted leg (previous input was free text)
+    card: "Weiter nach Alderwatch" -> loc.alderwatch
+  T13 typed "Weiter nach" (after free text)      text="Reise: Weiter nach Alderwatch"          pulse={"rolled":false,"reason":"held","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+    card again: "Weiter nach Alderwatch"
+  T14 typed, the same card again                 text="Reise: Weiter nach Alderwatch"          pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+  T14 free text, own words                       text="At first light I walk on to Alderwatch." pulse={"rolled":false,"reason":"held","frame":null,"p":null,"roll":null,"open":null,"misses":null} 

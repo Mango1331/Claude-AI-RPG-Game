@@ -1,0 +1,20 @@
+{
+ "engine": "p275",
+ "messages": 111,
+ "fullFoldMs": 13.97,
+ "structuredCloneStateMs": 1.04,
+ "jsonCloneStateMs": 1.43,
+ "stateKB": 126,
+ "appended": 40,
+ "projectionPerMessage": {
+  "medianMs": 2.23,
+  "maxMs": 10.53,
+  "foldCallsPerMessage": 1,
+  "messagesFoldedPerMessage": 1,
+  "fullFolds": 0
+ },
+ "plainFullFoldPerMessage": {
+  "medianMs": 3.95
+ },
+ "ratioProjectionToFullFold": 0.56
+}

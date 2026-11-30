@@ -1,0 +1,888 @@
+=== #1 §5.3 (eine Tabelle, eine Sendestrecke mit Revisionsbindung) [verbindlich / vollstaendig]
+-- requirement: All typed selections run through one table (type → fields, check, lowering, binding fields, host-guided) and one composer send path with base_revision; the turn path checks every selection again (masterplan §5.3; catalog §5; architecture rule).
+-- evidence: src/action_input.js:93-207 (SELECTION_TYPES: go, board.read, quest.turn_in, quest.abandon, give, development.accept/decline, study, train), :245-253 (one check), :415-425 (hudCommands), :426-483 (binding); src/action_composer.js:239 (draft with base_revision), :487-496 (refusal on sending: lock, draft, stale stamp, validity); src/v4/runtime.js:907-915 (checked again; a stale stamp refuses). Test tests/ui/e6_quests.test.js:77-83 (stale choice: no turn, no call). read.
+-- deviation: 
+-- note: The system commands of the panes (#take, #drop, #use, #unequip, #equip, #assign, #pay) are plain text without base_revision; each is resolved against the folded state when sent and refused by its handler if it no longer fits (sensible: nothing to bind). #take/#drop/#use are not typed selections at all (F2 made them system actions).
+
+=== #3 F2 erlaubt: Ausrüsten [verbindlich / vollstaendig]
+-- requirement: Equipping runs as a system action without narration, planner, extraction (masterplan §3a F2; canon §9).
+-- evidence: src/v4/native_actions.js:17 (ADMIN), :48-53, :93-98; src/action_composer.js:273; src/ui/view/hub.js:176. Test tests/ui/e7_inventory.test.js:116-120 (no model call: helper :38-44). run: probes/p8_equip.mjs (out/p8_equip.txt: events turn.begun, cmd.interpreted, object.consumed, item.changed, item.equipped, cmd.resolved, outcome.recorded; turn card "Ausgerüstet (weapon): …").
+-- deviation: 
+-- note: Existing command of .270; the button sends it without the handler preview (row "Kanon §9: Vorprüfung").
+
+=== #4 F2 erlaubt: Ausrüstung ablegen [verbindlich / vollstaendig]
+-- requirement: Taking gear off runs as a system action (F2; catalog §3.2: #unequip into the table of native_actions.js).
+-- evidence: src/v4/native_actions.js:54-62; src/action_composer.js:279-280; src/ui/view/hub.js:165-166; src/commands.js:35 (help). Test tests/ui/e7_inventory.test.js:101-121. run: probes/p1_system_actions.mjs (out/p1.txt: item.equipped, item.changed; no call; reload equal).
+-- deviation: 
+-- note: 
+
+=== #6 F2 erlaubt: Gegenstände fallen lassen [verbindlich / vollstaendig]
+-- requirement: Dropping items runs as a system action (F2).
+-- evidence: src/v4/native_actions.js:72-76; src/ui/view/hub.js:168-169, :177; src/action_composer.js:282. Test tests/ui/e7_inventory.test.js:101-107. run: probes/p1_system_actions.mjs, probes/p14_quest_piece.mjs (out/p14_quest_piece.txt).
+-- deviation: 
+-- note: 
+
+=== #7 F2 erlaubt: Heilmittel und Nahrung außerhalb des Kampfes [verbindlich / vollstaendig]
+-- requirement: Ordinary healing items and food outside a fight run as a system action (F2).
+-- evidence: src/v4/native_actions.js:42-43 (not in a fight), :77-82 (only a restorative or food); src/ui/model/panes.js:106, :112; src/ui/view/hub.js:174; src/action_composer.js:277. Test tests/ui/e7_inventory.test.js:76-99. run: probes/p1_system_actions.mjs (HP 30→60; capped 70→80 "20 beyond his maximum of 80 is lost"; one unit).
+-- deviation: 
+-- note: An amount typed after the id is ignored: one unit (probes/p3_e7_counter.mjs: "#use <ration> 3" eats 1).
+
+=== #8 F2 erlaubt: Attributpunkte [verbindlich / vollstaendig]
+-- requirement: Stat points stay a command without narration (F2).
+-- evidence: src/commands.js:475-497 (#assign: whole or not at all); src/action_composer.js:285-288; src/ui/view/hub.js:209-212, :367-379. Test tests/ui/e8_growth.test.js:197-211. run: probes/p15_assign_pay.mjs (out/p15_assign_pay.txt: events stat.assigned ×2 only, no call, turn 39→39, minute unchanged, reload equal; 99 points → NOT APPLIED, no event).
+-- deviation: 
+-- note: 
+
+=== #9 F2 ausgeschlossen: Übergaben mit NPC-Beteiligung [verbindlich / vollstaendig]
+-- requirement: Hand-overs involving NPCs are NOT system actions (F2).
+-- evidence: src/action_input.js:155-171 (give: typed turn); src/v4/native_actions.js:37 (no #give); src/v4/runtime.js:942-945. Test tests/ui/e7_inventory.test.js:155-177 (r.action "context": narration follows). run: probes/p9_f2_excluded.mjs part 4 (#give → nativeAction null).
+-- deviation: 
+-- note: 
+
+=== #10 F2 ausgeschlossen: Handel [verbindlich / vollstaendig]
+-- requirement: Trade is NOT a system action (F2).
+-- evidence: src/v4/native_actions.js:37 (no trade command); src/action_input.js:255-263, src/v4/runtime.js:910-913 (trade.ask/trade.accept unchanged; git diff 5ae062b9 d853050e touches only the partner order, src/trade_input.js:16-28). run: probes/p9_f2_excluded.mjs part 4 (#buy → null).
+-- deviation: 
+-- note: 
+
+=== #11 F2 ausgeschlossen: Skill Stones [verbindlich / vollstaendig]
+-- requirement: Skill Stones are NOT system actions (F2).
+-- evidence: src/v4/native_actions.js:81; src/ui/model/panes.js:109-112 (useAs "turn"). run: probes/p9_f2_excluded.mjs part 1 (#use <stone> refused, no events), probes/p10_stone.mjs (out/p10_stone.txt: s07_kampf@44 typed use → action "context", calls ["forge"], booked pulse.rolled, growth.opened, skill.defined, skill.learned, growth.closed, object.consumed).
+-- deviation: 
+-- note: No test of tests/ui pins "#use <stone> is refused" (e7_inventory.test.js:125-130 pins it for a tool).
+
+=== #12 F2 ausgeschlossen: Return Stones [verbindlich / vollstaendig]
+-- requirement: Return Stones are NOT system actions (F2).
+-- evidence: src/v4/native_actions.js:81 (#use only a restorative or food); src/ui/model/panes.js:109 (a Return Stone is offered as a turn). run: probes/p9_f2_excluded.mjs part 2 (refused, no events).
+-- deviation: 
+-- note: The probe's stone is a synthetic object that returnStone() does not recognise; the run shows the rule of line 81, which does not depend on it. No archived state has a usable Return Stone.
+
+=== #13 F2 ausgeschlossen: Lernen [verbindlich / vollstaendig]
+-- requirement: Learning is NOT a system action (F2; catalog §3.7: the native path does not call withGrowth).
+-- evidence: src/action_input.js:189-197 (study: typed turn); src/v4/runtime.js:571, :594 (withGrowth on the planned/typed path only), :620; src/v4/native_actions.js:37. Test tests/ui/e8_growth.test.js:134-148. run: probes/p11_learning.mjs part 1 (out/p11_learning.txt: typed study books time.advanced, growth.opened, growth.session, growth.progress, equal to the planned study, no call).
+-- deviation: 
+-- note: 
+
+=== #14 F2 ausgeschlossen: Training [verbindlich / vollstaendig]
+-- requirement: Training is NOT a system action (F2).
+-- evidence: src/action_input.js:198-206 (train: typed turn); src/v4/native_actions.js:37. Test tests/ui/e8_growth.test.js:84-97. run: probes/p9_f2_excluded.mjs part 4 (#train → null).
+-- deviation: 
+-- note: 
+
+=== #15 F2 ausgeschlossen: Hindernisse [verbindlich / vollstaendig]
+-- requirement: Obstacles are NOT system actions (F2); the attempt needs interpretation.
+-- evidence: src/ui/view/hub.js:151-155 (drafts "Versuchen…", "Untersuchen…" only); src/ui_actions.js:6-17 (a draft click writes into the input, sends nothing); no type and no native command for attempt (src/action_input.js:93-207, src/v4/native_actions.js:37). Test tests/ui/e8_growth.test.js:245-258. run: probes/p9_f2_excluded.mjs part 4 (#attempt → null).
+-- deviation: 
+-- note: 
+
+=== #17 F2: Rast behält PULSE- und Zeitregeln [verbindlich / vollstaendig]
+-- requirement: Rest keeps its PULSE and time rules (F2).
+-- evidence: src/v4/native_actions.js:17 (rest is not in ADMIN), :83-94 (skipPulse only for ADMIN). Test tests/ui/e6_quests.test.js:145-172. run: probes/p13_rest_interrupt.mjs (out/p13.txt: 12 archived states, in 2 PULSE opens a window on "#rest until morning" (trace, strange): narrated turn, same time, recovery and roll as the planned until).
+-- deviation: 
+-- note: 
+
+=== #18 F2: Freitext bleibt für sämtliche Handlungen [verbindlich / vollstaendig]
+-- requirement: Free text stays possible for every action (F2; guiding rule 5).
+-- evidence: src/action_composer.js:487-496 (a send is refused only for a lock, a stale draft or a command next to a draft); the planned free-text path is the comparison side of every equality test (tests/ui/e6_quests.test.js:40-45, e7_inventory.test.js:45-48, e8_growth.test.js:46-49). run: the six stage test files 40/40 (out/run_stage_tests.txt).
+-- deviation: 
+-- note: 
+
+=== #20 Kanon §9: derselbe Handler, keine Zeit, kein PULSE-Wurf [verbindlich / vollstaendig]
+-- requirement: The system actions run "über denselben Handler wie der geplante Befehl; es vergeht keine Zeit und es gibt keinen PULSE-Wurf" (canon §9).
+-- evidence: src/v4/native_actions.js:93-94 (playerTurnV4 with skipPulse for ADMIN); tests/ui/e7_inventory.test.js:62-121 (handler events equal to the planned command; no pulse.rolled, no time.advanced). run: probes/p1_system_actions.mjs (clock, PULSE state and dice counter unchanged; only "turn" changes).
+-- deviation: 
+-- note: Each system action is booked as a turn (turn.begun, turn+1): its consequences are the row "GPR5 (Zugzähler)".
+
+=== #21 Kanon §9: TAKE-Änderung im Kanon nachgezogen [verbindlich / vollstaendig]
+-- requirement: F2 changes canon §9 (TAKE stayed in the planner path since .161); the canon is updated when the decided change is implemented (masterplan §3a "Kanon"; E7 point 12).
+-- evidence: 02_DESIGN_KANON.md:199 ("[VERBINDLICH ab .273 · Nutzerentscheidung F2 …]", narrowed for .275). read.
+-- deviation: 
+-- note: 
+
+=== #22 F5: Standard "Text ist nur Rollenspiel" [verbindlich / vollstaendig]
+-- requirement: New typed narrated actions default to hud_roleplay without a planner call (§3a F5).
+-- evidence: src/action_composer.js:239 (mode "hud_roleplay", pane:true), :151 (travel); src/v4/runtime.js:942-945. Tests tests/ui/e6_quests.test.js:57-59, e7_inventory.test.js:162-166, e8_growth.test.js:39-45. run: probes/p4_e8_gaps.mjs, probes/p11_learning.mjs, probes/q3_turnin_share.mjs (typed calls []).
+-- deviation: 
+-- note: 
+
+=== #23 F5: gemischter Modus bleibt wählbar [verbindlich / vollstaendig]
+-- requirement: The mixed mode (hud_free) stays selectable (F5).
+-- evidence: src/action_composer.js:43 (mode select of the send row), :459; src/action_input.js:426-483 (binding); src/v4/runtime.js:484-497 (host-guided types put back); src/v4/planner.js:395 (the general binding line). Tests tests/ui/e6_quests.test.js:134-143, e7_inventory.test.js:173-176, e8_growth.test.js:107-178. run: probes/p16_binding.mjs (out/p16_binding.txt).
+-- deviation: 
+-- note: Reached by typing text first (an immediate kind then waits as a draft). A second quest.turn_in of ANOTHER contract in his words is refused with "Die ausgewählte Aktion steht nochmals im Plan" (action_input.js:461 compares the type only; p16): safe, but the message is wrong for that case (R4). study/train are selection kinds the planner contract does not know (it has activity {kind}); the mixed-mode binding of them is tested only with a scripted planner that answers activity (e8_growth.test.js:107-148), not with a model.
+
+=== #24 F5: Kampf- und Handelseinstellungen unverändert [verbindlich / vollstaendig]
+-- requirement: Combat and trade preferences stay unchanged (F5).
+-- evidence: src/action_composer.js:455, :531 (settings().actionTextMode || "hud_free", as .270), :211 (trade, as .270), :459 (a pane or travel draft does not overwrite the stored preference). read.
+-- deviation: 
+-- note: 
+
+=== #25 F5 (Vorlage Punkt 3): Entwürfe englisch, Beschriftung deutsch [vorschlag / vollstaendig]
+-- requirement: Prepared free-text drafts ("Ansprechen", obstacle drafts) are English and editable; UI labels stay German (decision template F5, recommendation 3).
+-- evidence: src/ui/model/people.js:51-60 ("I speak to …", "I ask … to teach me." with "(Target: label, id.)"); src/ui/view/hub.js:153-155 ("I try to get past the …", "I examine the …"). Tests tests/ui/e10_people.test.js:88-91, e8_growth.test.js:193-194. read.
+-- deviation: 
+-- note: The label of a typed turn ("Abgeben: …", "Lernen: … (1 Stunde)") becomes the German player message in hud_roleplay, as the board's "Annehmen: …" did on .270.
+
+=== #26 F8: schematisch, keine erfundene Geometrie [verbindlich / vollstaendig]
+-- requirement: Dungeon map schematic: a chain per level; no invented geometry (§3a F8; §6.8 Form).
+-- evidence: src/ui/view/dungeon_map_svg.js:10-29 (one row per level; column = part number, other rooms by distance over known ways), :68-73; src/ui/model/dungeon_map.js:16-45. Tests tests/ui/e9_map.test.js:64-80, :82-101. run: probes/p6_map.mjs (out/p6.txt).
+-- deviation: 
+-- note: Established R3 host_views HV-10: at the default desktop width the current part and the next step are cut off and every label reads "part N of leve…" (browser; not re-run by me).
+
+=== #27 F8: ausschließlich bekannte Abschnitte, Räume und Verbindungen [verbindlich / vollstaendig]
+-- requirement: Only known sections, rooms and ways (F8).
+-- evidence: src/ui/model/dungeon_map.js:20 (roomKnown), :34-39 (exitsFrom without hidden ways; edges only between known rooms). Tests tests/ui/e9_map.test.js:22-37, :39-62, :82-101. run: probes/mutation_e9.sh (out/mutation_e9.txt).
+-- deviation: 
+-- note: 
+
+=== #28 F8: keine verborgenen Gefahren [verbindlich / vollstaendig]
+-- requirement: No hidden dangers on the map (F8; §6.8 Schutz).
+-- evidence: src/ui/model/dungeon_map.js:28 (features not hidden), :38 (a bar only when its feature is not hidden), :13 (only creatures he left). Test tests/ui/e9_map.test.js:39-62. run: probes/mutation_e9.sh (mutation D, a hidden bar drawn: the secrecy test turns red); probes/q1_u20_feat.mjs (out/q1.txt: the note "active" in part 3 at U20@53 is feat.2, found "seen").
+-- deviation: 
+-- note: 
+
+=== #30 F8 (Empfehlung): Stummel "unerkundet" nur am eigenen Standort [verbindlich / vollstaendig]
+-- requirement: An "unexplored" stub only at his place where the section rule knows a next step; never the total length of a level (template F8 a; §6.8).
+-- evidence: src/ui/model/dungeon_map.js:42-43 (travel options with to.new where he stands); src/ui/view/dungeon_map_svg.js:62-67. Test tests/ui/e9_map.test.js:64-71. run: probes/p6_map.mjs ("Weiter (unerkundet)" at s06@27, "Hinab (unerkundet)" at s01@61, none elsewhere).
+-- deviation: 
+-- note: 
+
+=== #31 F8 (Empfehlung): Klick auf erreichbaren Knoten = Reiseentwurf aus E1 [verbindlich / vollstaendig]
+-- requirement: A click on a reachable node creates the travel draft of E1; the map has no travel way of its own (template F8; §6.8).
+-- evidence: src/ui/view/hub.js:295-298 (Enter/Space), :327 (click); src/action_composer.js:270 (travelKey → proposeTravel of the option with that key); src/ui/model/dungeon_map.js:23, :30. Test tests/ui/e9_map.test.js:72, :75.
+-- deviation: 
+-- note: Only nodes that are a travel option are buttons (U20@53: part 4 is not; established R3 find_travel-typed F1: known rooms beyond the adjacent exits are no target). The click path itself only in the host smoke growth274 (reported 51/51, not run by me).
+
+=== #33 F9: NPC-Autonomie bleibt vollständig [verbindlich / vollstaendig]
+-- requirement: Invitation and tactic are requests decided by party_decision and checked by the engine; no click creates consent, knowledge or a change of relationship (F9; §6.9).
+-- evidence: src/action_composer.js:304 (card: "#party invite <id>"); src/ui_party.js:70-77, :81-91; src/v4/party_actions.js:102-118, :145-187; src/v4/runtime.js:917-921. Tests tests/ui/e10_people.test.js:65-86, :93-108. run: probes/p7_people.mjs (one party_decision call per invitation; relations unchanged by a decline; a second invitation in the same situation makes no call; "#party wait" makes no call).
+-- deviation: 
+-- note: R3 established: "Einladen" on hostile people's cards, the decision input does not say he is hostile (find_trade-consent F4); "null declined the invitation." for unnamed people (F3); "Angreifen…" on people the fight control cannot take (find_secrecy-cards F4).
+
+=== #34 F9 (Empfehlung): Partymitglieder mit tatsächlichen Werten [verbindlich / vollstaendig]
+-- requirement: For party members the actual values apply as in the existing party panel (template F9).
+-- evidence: src/ui_party.js:63-66 (partyView per member, .270 code); src/ui/model/status.js:24-28 (marks: HP only when here); src/party.js:440-470 (absent: "last seen …"). read.
+-- deviation: 
+-- note: 
+
+=== #36 GPR5 #take (Aufheben): Ressourcen und Inventar [verbindlich / vollstaendig]
+-- requirement: For the new system action #take the aspect "Ressourcen und Inventar" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. object.moved to him, the same handler events as the planned take (e7:69); the pane takes the whole stack, a part only by typing "#take <id> <n>"; more than lies there is refused without a turn (probes/p3_e7_counter.mjs: "There are 1 of rusted old sword here.", 0 events).
+-- deviation: 
+-- note: 
+
+=== #37 GPR5 #take (Aufheben): Zeit und PULSE [verbindlich / vollstaendig]
+-- requirement: For the new system action #take the aspect "Zeit und PULSE" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. No time.advanced, no pulse.rolled in the action; clock, PULSE state and dice counter unchanged (run: probes/p1_system_actions.mjs, out/p1.txt).
+-- deviation: 
+-- note: Direct effect only. The action is booked as a turn (turn.begun, turn+1); what that does to the next turn is the row "GPR5 (Zugzähler)".
+
+=== #38 GPR5 #take (Aufheben): Auftrags- und Lernfortschritt [verbindlich / vollstaendig]
+-- requirement: For the new system action #take the aspect "Auftrags- und Lernfortschritt" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. Quests and learning goals unchanged; a contract piece he dropped keeps its tie when taken back (probes/p14_quest_piece.mjs: holder pc, quests equal to the start).
+-- deviation: 
+-- note: 
+
+=== #40 GPR5 #take (Aufheben): nachgelagerte Welt- und Wachstumsverarbeitung [verbindlich / vollstaendig]
+-- requirement: For the new system action #take the aspect "nachgelagerte Welt- und Wachstumsverarbeitung" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. A system panel, no narration, nothing pending for the world reading (pendingExtraction -1); the record holds turn.begun, cmd.interpreted, the handler events, cmd.resolved, outcome.recorded (run: probes/p1_system_actions.mjs). withGrowth runs only on the planned/typed path (src/v4/runtime.js:571, :594, :620); its parts read growth.session, skill.evolved, checks and pending evidence (src/v4/feats.js:65-83, src/v4/passive_growth.js deedEvidence), none of which a system action books: an offer that is due appears at the next narrated turn instead.
+-- deviation: 
+-- note: The world does not answer a system action by design (F2: no narration, no extraction).
+
+=== #41 GPR5 #take (Aufheben): Speichern, Reload und Revision [verbindlich / vollstaendig]
+-- requirement: For the new system action #take the aspect "Speichern, Reload und Revision" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. Serialised and parsed again the chat folds to the same state; deleting the system message restores the state before; the revision stamp (actionPrefix) changes, so an older draft is refused (run: probes/p1_system_actions.mjs: "reload equal true", "delete restores true", "revision stamp changed true"). Host: ops273 75/75 (swipe, reload, delete) as reported, not run by me.
+-- deviation: 
+-- note: 
+
+=== #42 GPR5 #drop (Fallen lassen): Ressourcen und Inventar [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "Ressourcen und Inventar" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. object.moved to the place, the same handler events as the planned drop; worn gear is refused until taken off (native_actions.js:74); more than he carries is refused without a turn (probes/p3_e7_counter.mjs: "He carries 1 of trail ration."). The pane drops the whole stack (no amount field).
+-- deviation: 
+-- note: 
+
+=== #43 GPR5 #drop (Fallen lassen): Zeit und PULSE [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "Zeit und PULSE" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. No time.advanced, no pulse.rolled in the action; clock, PULSE state and dice counter unchanged (run: probes/p1_system_actions.mjs, out/p1.txt).
+-- deviation: 
+-- note: Direct effect only. The action is booked as a turn (turn.begun, turn+1); what that does to the next turn is the row "GPR5 (Zugzähler)".
+
+=== #44 GPR5 #drop (Fallen lassen): Auftrags- und Lernfortschritt [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "Auftrags- und Lernfortschritt" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. A contract piece is asked again in the pane (src/ui/view/hub.js:168, :177; tests e7:250-253); dropping it changes no quest and it can be taken back at once (probes/p14_quest_piece.mjs: "quests changed by the drop false").
+-- deviation: 
+-- note: 
+
+=== #45 GPR5 #drop (Fallen lassen): NPC-Autonomie [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "NPC-Autonomie" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. Nobody receives anything; what he laid down stays his (laid_by_pc, taken back at once even with a trader here: tests e7:263-275); other entities, relations, facts and memories unchanged (probes/p1_system_actions.mjs).
+-- deviation: 
+-- note: 
+
+=== #46 GPR5 #drop (Fallen lassen): nachgelagerte Welt- und Wachstumsverarbeitung [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "nachgelagerte Welt- und Wachstumsverarbeitung" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. A system panel, no narration, nothing pending for the world reading (pendingExtraction -1); the record holds turn.begun, cmd.interpreted, the handler events, cmd.resolved, outcome.recorded (run: probes/p1_system_actions.mjs). withGrowth runs only on the planned/typed path (src/v4/runtime.js:571, :594, :620); its parts read growth.session, skill.evolved, checks and pending evidence (src/v4/feats.js:65-83, src/v4/passive_growth.js deedEvidence), none of which a system action books: an offer that is due appears at the next narrated turn instead.
+-- deviation: 
+-- note: The world does not answer a system action by design (F2: no narration, no extraction).
+
+=== #47 GPR5 #drop (Fallen lassen): Speichern, Reload und Revision [verbindlich / vollstaendig]
+-- requirement: For the new system action #drop the aspect "Speichern, Reload und Revision" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:72-76; src/v4/commands.js:1195-1211. Test tests/ui/e7_inventory.test.js:101-107. Serialised and parsed again the chat folds to the same state; deleting the system message restores the state before; the revision stamp (actionPrefix) changes, so an older draft is refused (run: probes/p1_system_actions.mjs: "reload equal true", "delete restores true", "revision stamp changed true"). Host: ops273 75/75 (swipe, reload, delete) as reported, not run by me.
+-- deviation: 
+-- note: 
+
+=== #48 GPR5 #use (Benutzen (Heilmittel, Nahrung)): Ressourcen und Inventar [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "Ressourcen und Inventar" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. resource.changed capped at the maximum and one unit consumed, the same handler events as the planned use (e7:76-99); without effect it is refused before sending ("Es hätte jetzt keine Wirkung."). An amount typed after the id is ignored: one unit (probes/p3_e7_counter.mjs).
+-- deviation: 
+-- note: 
+
+=== #49 GPR5 #use (Benutzen (Heilmittel, Nahrung)): Zeit und PULSE [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "Zeit und PULSE" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. No time.advanced, no pulse.rolled in the action; clock, PULSE state and dice counter unchanged (run: probes/p1_system_actions.mjs, out/p1.txt).
+-- deviation: 
+-- note: Direct effect only. The action is booked as a turn (turn.begun, turn+1); what that does to the next turn is the row "GPR5 (Zugzähler)".
+
+=== #50 GPR5 #use (Benutzen (Heilmittel, Nahrung)): Auftrags- und Lernfortschritt [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "Auftrags- und Lernfortschritt" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. Quests and learning goals unchanged; a stone, a manual or a tool is refused (native_actions.js:81; probes/p9_f2_excluded.mjs), so nothing that learns runs here.
+-- deviation: 
+-- note: 
+
+=== #51 GPR5 #use (Benutzen (Heilmittel, Nahrung)): NPC-Autonomie [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "NPC-Autonomie" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. Only his own carried item, no person involved; other entities, relations, facts and memories unchanged (probes/p1_system_actions.mjs).
+-- deviation: 
+-- note: 
+
+=== #52 GPR5 #use (Benutzen (Heilmittel, Nahrung)): nachgelagerte Welt- und Wachstumsverarbeitung [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "nachgelagerte Welt- und Wachstumsverarbeitung" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. A system panel, no narration, nothing pending for the world reading (pendingExtraction -1); the record holds turn.begun, cmd.interpreted, the handler events, cmd.resolved, outcome.recorded (run: probes/p1_system_actions.mjs). withGrowth runs only on the planned/typed path (src/v4/runtime.js:571, :594, :620); its parts read growth.session, skill.evolved, checks and pending evidence (src/v4/feats.js:65-83, src/v4/passive_growth.js deedEvidence), none of which a system action books: an offer that is due appears at the next narrated turn instead.
+-- deviation: 
+-- note: The world does not answer a system action by design (F2: no narration, no extraction).
+
+=== #53 GPR5 #use (Benutzen (Heilmittel, Nahrung)): Speichern, Reload und Revision [verbindlich / vollstaendig]
+-- requirement: For the new system action #use the aspect "Speichern, Reload und Revision" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:77-82; src/v4/commands.js:1239-1335 (use handler; cap line :1318). Test tests/ui/e7_inventory.test.js:76-99. Serialised and parsed again the chat folds to the same state; deleting the system message restores the state before; the revision stamp (actionPrefix) changes, so an older draft is refused (run: probes/p1_system_actions.mjs: "reload equal true", "delete restores true", "revision stamp changed true"). Host: ops273 75/75 (swipe, reload, delete) as reported, not run by me.
+-- deviation: 
+-- note: 
+
+=== #54 GPR5 #unequip (Ablegen): Ressourcen und Inventar [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "Ressourcen und Inventar" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. item.equipped and item.changed, the same handler events as the planned unequip; the piece is back in the pack and the pane offers "Ausrüsten" again (e7:116-120).
+-- deviation: 
+-- note: 
+
+=== #55 GPR5 #unequip (Ablegen): Zeit und PULSE [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "Zeit und PULSE" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. No time.advanced, no pulse.rolled in the action; clock, PULSE state and dice counter unchanged (run: probes/p1_system_actions.mjs, out/p1.txt).
+-- deviation: 
+-- note: Direct effect only. The action is booked as a turn (turn.begun, turn+1); what that does to the next turn is the row "GPR5 (Zugzähler)".
+
+=== #56 GPR5 #unequip (Ablegen): Auftrags- und Lernfortschritt [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "Auftrags- und Lernfortschritt" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. Quests and learning goals unchanged (probes/p1_system_actions.mjs).
+-- deviation: 
+-- note: 
+
+=== #57 GPR5 #unequip (Ablegen): NPC-Autonomie [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "NPC-Autonomie" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. No person involved; other entities, relations, facts and memories unchanged (probes/p1_system_actions.mjs).
+-- deviation: 
+-- note: 
+
+=== #58 GPR5 #unequip (Ablegen): nachgelagerte Welt- und Wachstumsverarbeitung [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "nachgelagerte Welt- und Wachstumsverarbeitung" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. A system panel, no narration, nothing pending for the world reading (pendingExtraction -1); the record holds turn.begun, cmd.interpreted, the handler events, cmd.resolved, outcome.recorded (run: probes/p1_system_actions.mjs). withGrowth runs only on the planned/typed path (src/v4/runtime.js:571, :594, :620); its parts read growth.session, skill.evolved, checks and pending evidence (src/v4/feats.js:65-83, src/v4/passive_growth.js deedEvidence), none of which a system action books: an offer that is due appears at the next narrated turn instead.
+-- deviation: 
+-- note: The world does not answer a system action by design (F2: no narration, no extraction).
+
+=== #59 GPR5 #unequip (Ablegen): Speichern, Reload und Revision [verbindlich / vollstaendig]
+-- requirement: For the new system action #unequip the aspect "Speichern, Reload und Revision" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:54-62; src/v4/commands.js:1841-1861. Test tests/ui/e7_inventory.test.js:108-121. Serialised and parsed again the chat folds to the same state; deleting the system message restores the state before; the revision stamp (actionPrefix) changes, so an older draft is refused (run: probes/p1_system_actions.mjs: "reload equal true", "delete restores true", "revision stamp changed true"). Host: ops273 75/75 (swipe, reload, delete) as reported, not run by me.
+-- deviation: 
+-- note: 
+
+=== #60 GPR5 #rest until dawn|morning (neue Form des Systembefehls) [verbindlich / vollstaendig]
+-- requirement: The new rest forms keep resources, time and PULSE; an interruption stays understandable (GPR5; catalog §3.3; §5.7 M10).
+-- evidence: src/v4/native_actions.js:83-94 (until → the planner command's until; rest not in ADMIN); src/action_composer.js:80, :182-188. Test tests/ui/e6_quests.test.js:145-172 (06:00 and 08:00; the same minutes, roll and recovery as the planned until). run: probes/p13_rest_interrupt.mjs (out/p13.txt).
+-- deviation: 
+-- note: No archived state produced a rest that PULSE actually cut short (2 windows of kinds trace and strange, not cut); that case is covered by the older PULSE tests, not re-run here.
+
+=== #62 GPR5 #assign über "Verteilen…" [verbindlich / vollstaendig]
+-- requirement: The system action behind "Verteilen…": atomic, no side effect, understandable (GPR5; catalog §3.6).
+-- evidence: src/commands.js:475-497; src/action_composer.js:285-288; src/ui/view/hub.js:367-379 (the chosen points stay when the send is refused). Test tests/ui/e8_growth.test.js:197-211. run: probes/p15_assign_pay.mjs (events stat.assigned only; turn and clock unchanged; reload equal; over-asking books nothing).
+-- deviation: 
+-- note: 
+
+=== #63 GPR5 #pay über "Bezahlen…" [verbindlich / vollstaendig]
+-- requirement: The system action behind the payment button: the card's own rules, money only after the second step (GPR5; catalog §3.4).
+-- evidence: src/ui/model/panes.js:52-58; src/ui/view/hub.js:45-53, :306-311; src/action_composer.js:292; src/commands.js:498-508; src/v4/native_pay.js:28. Test tests/ui/e8_growth.test.js:220-243. run: probes/p15_assign_pay.mjs (events decision.closed, coin.changed, transaction.completed; no call; turn unchanged; coin 28→23).
+-- deviation: 
+-- note: R4 established: with too little coin the button is closed without a visible reason (find_trade-consent F5).
+
+=== #64 GPR5 #party pay über "Anspruch bezahlen" [verbindlich / vollstaendig]
+-- requirement: Paying a party claim: money out only after the second step, exactly the existing command (GPR5; §6.9).
+-- evidence: src/ui_party.js:52-60; src/v4/party_actions.js:62-66, :81-87. Tests tests/ui/e10_party_pane.test.js:62-84, :86-96 (40/40 run). read.
+-- deviation: 
+-- note: Known and documented (GESAMTABNAHME §9): only in the Node click path on a stand-in DOM; no archived state has an open claim.
+
+=== #67 GPR5: Erfolg unmittelbar verständlich [verbindlich / vollstaendig]
+-- requirement: A successful system action is immediately understandable in the UI (GPR5).
+-- evidence: src/v4/native_actions.js:95-98 (system panel from the handler's lines); src/ui/model/turn_changes.js:137-139 and the turn card of E4. run: probes/p1_system_actions.mjs ("TAKES — rusted old sword along.", "USES — healing potion: HP 30 → 60 (+30); 1 left."), probes/p8_equip.mjs (turn card "Ausgerüstet (weapon): …").
+-- deviation: 
+-- note: The panel is the engine's English line, the turn card German. R3 established: the echo of each click is a 31 px headline with the raw command ("unequip weapon"; host_views HV-08); one look for "acts at once", "draft" and "asks again" (HV-13).
+
+=== #68 GPR5: Ablehnung unmittelbar verständlich [verbindlich / vollstaendig]
+-- requirement: A refused system action is immediately understandable in the UI (GPR5).
+-- evidence: src/ui/model/system_actions.js:6-29, :35-42; src/action_composer.js:249-253 (German reason in the status line, nothing sent); src/ui/model/turn_changes.js:137-139 (refused system action on the turn card: "Nicht benutzt: Es hätte jetzt keine Wirkung."). Tests tests/ui/e7_inventory.test.js:97-98, :123-153. run: probes/p9_f2_excluded.mjs ("Es liegt in einem verschlossenen Behälter.").
+-- deviation: 
+-- note: For the four preview buttons at once and without a turn; "Ausrüsten" and a hand-typed command are refused only after sending (rows "GPR5 #equip" and "Kanon §9: Vorprüfung").
+
+=== #69 GPR5: teilweise Ausführung unmittelbar verständlich [verbindlich / vollstaendig]
+-- requirement: A partly executed system action is immediately understandable in the UI (GPR5).
+-- evidence: src/v4/commands.js:1318 (the capped restorative names what is lost). run: probes/p1_system_actions.mjs ("HP 70 → 80 (+10; 20 beyond his maximum of 80 is lost); 1 left.").
+-- deviation: 
+-- note: After the fact only: "Benutzen" does not warn beforehand that part of a potion will be lost (the preview refuses only a use without any effect).
+
+=== #70 Katalog §1: kein neuer Buchungsweg [verbindlich / vollstaendig]
+-- requirement: New selection types lower to existing commands of the planner contract; new system actions only extend the table of native_actions.js by commands whose handler already books at once; no handler, no rule, no prompt is created (catalog §1).
+-- evidence: git diff 19b4e8f5 d853050e (.272 → .275, run): src/v4/commands.js gains only previewCommand (:1874-1888, a handler on a structuredClone) and the export AFTER_TRAVEL_TYPES (:207, the same list as before); content/ changes only the narrator contract's revision line; content/commands.json and src/v4/planner.js unchanged; src/v4/native_actions.js:37 (table: equip, unequip, take, drop, use, rest).
+-- deviation: 
+-- note: takeBlocked (native_actions.js:27-33) is a gate of the native path only, not a rule of the handler. src/v4/party_actions.js gains three dead-PC refusals (:27, :48, :80; review fixes).
+
+=== #71 Katalog §2: Reihenfolgeregel und Kampfsperre [verbindlich / vollstaendig]
+-- requirement: Every typed surface respects the order rule (after a GO of the same message activity, attempt, take, use, buy, offer.accept, sell, pay, equip, unequip wait for the arrival) and the lock of story commands in a fight (catalog §2).
+-- evidence: src/action_input.js:230-233 (storyBlocked: a fight or one about to begin); src/v4/native_actions.js:42-43; src/commands.js:509-512 (the admin commands in a fight or at creation: "Nothing was changed."); src/v4/commands.js:207, :2160-2161 (the handler rule, unchanged). Tests tests/ui/e6_quests.test.js:75-76, e7_inventory.test.js:139-145, e8_growth.test.js:78-81.
+-- deviation: 
+-- note: A system action is always the whole message (native_actions.js:37), so it never follows a GO of the same message.
+
+=== #72 Katalog §5: eine Tabelle, Gleichheitsprobe je Typ [verbindlich / vollstaendig]
+-- requirement: All new selection types run through the same table, check and revision binding as go; for each the equality probe holds: typed selection and planned free text with the same command give the same events (catalog §5; masterplan §9).
+-- evidence: src/action_input.js:93-207, :245-253, :415-483; src/v4/runtime.js:907-915. Tests tests/ui/e6_quests.test.js:50-65, :93-105, :116-132; e7_inventory.test.js:155-200; e8_growth.test.js:53-69, :84-97. run: probes/p4_e8_gaps.mjs part 1 (out/p4.txt: a Passive offer with all four slots held, typed development.accept with replace = planned passive.accept, typed decline = planned decline), probes/p11_learning.mjs part 1 (typed study = planned study).
+-- deviation: 
+-- note: The suite has no equality probe for a Passive offer and none typed-against-planned for study (study is compared typed against mixed, e8_growth.test.js:134-148); my runs close both. The first board look of a day (with the generator) is not in the suite either (probes/p5_e6.mjs part b).
+
+=== #73 Katalog §3.1 Brett lesen [vorschlag / vollstaendig]
+-- requirement: Planned: A · typed turn · sofort · new selection type board.read {rank}; the generator call of the first look of a day stays, no planner.
+-- evidence: src/action_input.js:111-120; src/ui/model/panes.js:61; src/ui/view/hub.js:98; src/action_composer.js:274 (immediate); src/v4/runtime.js:574-575 (boardFor, generateBoard). Test tests/ui/e6_quests.test.js:116-132 (board already read today). run: probes/p5_e6.mjs part b (out/p5_e6.txt: s01_stadt@7, the generator answers rubbish: calls ["board","board"], no plan call; "The board could not be confirmed. You can read it again now."; events offer.created, board.failed only).
+-- deviation: 
+-- note: The pane always sends rank null (his own board); another rank's board only by free text.
+
+=== #74 Katalog §3.1 Auftrag annehmen [vorschlag / vollstaendig]
+-- requirement: Planned: existing quest.accept, unchanged.
+-- evidence: src/action_composer.js:522-533 (board card click, as on .270 apart from the stamp source); src/action_input.js:287-293. read.
+-- deviation: 
+-- note: Uses the stored text mode (default hud_free) as before, not the hud_roleplay default of the new types (F5: unchanged).
+
+=== #75 Katalog §3.1 Auftrag abgeben [vorschlag / vollstaendig]
+-- requirement: Planned: A in a hall when contractReady · typed turn · sofort · new selection type quest.turn_in; outside a hall closed with its reason and "Zur Halle" (travel draft of E1).
+-- evidence: src/action_input.js:121-137; src/ui/model/panes.js:33-44; src/ui/view/hub.js:102-104; src/action_composer.js:275. Tests tests/ui/e6_quests.test.js:50-91. run: probes/p12_links.mjs (out/p12_links.txt: on the road and ready "Zur Halle: Adventurers' Guild hall, Ashbridge" = option "Hinaus und weiter: …"), probes/p5_e6.mjs part c, probes/q3_turnin_share.mjs (out/q3.txt).
+-- deviation: 
+-- note: With a credited companion the button reads "Abgeben (330 cp)" while the desk pays him 165 cp (q3, see E6 point 4). R4 established: "Zur Halle" and the combined way out choose the hall by different rules (find_quest-pay-travel F8). R3 established: the turn card is silent on a refused turn-in (find_quest-pay-travel F3).
+
+=== #76 Katalog §3.1 Auftrag aufgeben [verbindlich / vollstaendig]
+-- requirement: Planned: B · typed turn · Bestätigung · new selection type quest.abandon.
+-- evidence: src/action_input.js:138-151; src/ui/view/hub.js:106-109, :345-347; src/action_composer.js:276. Test tests/ui/e6_quests.test.js:93-114.
+-- deviation: 
+-- note: The second step says what happens to the slip (desk or road). Established R2 host_views HV-01: a double click on "Aufgeben…" confirms it (7 of 8 in the browser; not re-run by me).
+
+=== #77 Katalog §3.1 Zum Auftragsziel [vorschlag / vollstaendig]
+-- requirement: Planned: A · a reference to the travel draft, no action of its own.
+-- evidence: src/ui/view/hub.js:105, :340; src/action_composer.js:267-268 (travelById → proposeTravel). run: probes/p12_links.mjs ("Zum Ziel: Mossback Warrens" = the option of that place: "Eintreten…" at 17, "Zum Ausgang…" at 53, "Zum Tor…" at 67).
+-- deviation: 
+-- note: No Node test renders the button (questsHtml is tested without travelTo).
+
+=== #78 Katalog §3.1 Abgabebereitschaft anzeigen [vorschlag / vollstaendig]
+-- requirement: Planned: display in the Aufträge pane (contractReady, readyText, defeatTally).
+-- evidence: src/ui/model/panes.js:33, :37-38; src/ui/view/hub.js:77 (attention mark of the tab), :112-115 (badge "bereit", readyText). Tests tests/ui/e6_quests.test.js:67-74. run: probes/p5_e6.mjs part c.
+-- deviation: 
+-- note: readyText and the goal are the engine's English lines ("READY FOR TURN-IN: he cleared the level").
+
+=== #79 Katalog §3.1 Fristen [vorschlag / vollstaendig]
+-- requirement: Planned: invent no deadline display; only "Brett von heute" is shown.
+-- evidence: src/ui/model/panes.js:27-47 and src/ui/view/hub.js:97-118 show no deadline. read.
+-- deviation: 
+-- note: The words "Brett von heute" appear nowhere in the pane; the board itself is the message card of src/hud.js (unchanged since .270).
+
+=== #81 Katalog §3.2 Ausrüsten [verbindlich / vollstaendig]
+-- requirement: Planned: A · system action · sofort · the surface sends #equip <ID>.
+-- evidence: src/ui/model/panes.js:104-105, :111; src/ui/view/hub.js:176; src/action_composer.js:273. Test tests/ui/e7_inventory.test.js:116-120.
+-- deviation: 
+-- note: Without the handler preview (row "Kanon §9: Vorprüfung").
+
+=== #82 Katalog §3.2 Ablegen (Ausrüstung) [verbindlich / vollstaendig]
+-- requirement: Planned: A · system action · sofort · #unequip added to the table of native_actions.js.
+-- evidence: src/v4/native_actions.js:54-62; src/ui/view/hub.js:165-166; src/action_composer.js:279-280; src/commands.js:35. Test tests/ui/e7_inventory.test.js:108-121.
+-- deviation: 
+-- note: 
+
+=== #83 Katalog §3.2 Vergleichen [vorschlag / vollstaendig]
+-- requirement: Planned: the existing comparison text on the item card; no new calculation.
+-- evidence: src/ui/model/panes.js:113 (equipmentComparison); src/ui/view/hub.js:183 (disclosure "Vergleich"). run: probes/p12_links.mjs ("F · common · ATK equipped 0, +2 → 2 · MATK equipped 10, -10 → 0"; disclosure rendered).
+-- deviation: 
+-- note: No Node test.
+
+=== #87 Katalog §3.2 Geben [verbindlich / vollstaendig]
+-- requirement: Planned: B · typed turn · Bestätigung (ownership passes at once) · new selection type give, recipient only from those present; the missing consent check of the NPC is existing behaviour and unchanged.
+-- evidence: src/action_input.js:155-171; src/ui/model/panes.js:96-97, :112; src/ui/view/hub.js:59-63, :170-172, :355-364; src/action_composer.js:283; src/v4/commands.js:1212-1238 (handler unchanged). Tests tests/ui/e7_inventory.test.js:155-200, :277-281.
+-- deviation: 
+-- note: The amount field sends 1 as 1 (without a quantity the handler moves the whole stack); recipients exclude the dead and the hostile. HV-01: "Geben…" not passed by a double click (0 of 4).
+
+=== #89 Katalog §3.3 Rast 30/60/120 min, eigene Dauer [vorschlag / vollstaendig]
+-- requirement: Planned: existing, unchanged (#rest).
+-- evidence: src/action_composer.js:80 (30, 60, 120 minutes, own duration), :154-188. read.
+-- deviation: 
+-- note: 
+
+=== #90 Katalog §3.3 Rast bis zum Morgen / bis Tagesanbruch [verbindlich / vollstaendig]
+-- requirement: Planned: A · system action · sofort · "#rest until dawn" and "#rest until morning" mapped to the planner command's until in the native parser; both as entries of the duration choice ("bis Tagesanbruch 06:00", "bis zum Morgen 08:00"); no new time rule.
+-- evidence: src/v4/native_actions.js:83-92; src/action_composer.js:80 ("Bis Tagesanbruch (06:00)", "Bis zum Morgen (08:00)"), :157-158, :182-188; src/commands.js:37. Test tests/ui/e6_quests.test.js:145-172. run: probes/p13_rest_interrupt.mjs.
+-- deviation: 
+-- note: 
+
+=== #91 Katalog §3.3 Schlafen statt Rasten [vorschlag / vollstaendig]
+-- requirement: Planned: no surface of its own; who explicitly sleeps writes free text.
+-- evidence: src/action_composer.js:80 (no sleep entry); src/v4/native_actions.js:89-91 (kind "rest" only). read.
+-- deviation: 
+-- note: 
+
+=== #92 Katalog §3.3 Warnung "unsicherer Ort" [verbindlich / vollstaendig]
+-- requirement: Planned: a qualitative line in the rest pane (pauseSafety), never a chance.
+-- evidence: src/ui/model/rest.js:6-16; src/action_composer.js:80 (#avereth-rest-place), :172-174. Test tests/ui/e6_quests.test.js:174-178 (no digit, no per cent).
+-- deviation: 
+-- note: 
+
+=== #93 Katalog §3.4 Sortiment und Gebot erfragen [vorschlag / vollstaendig]
+-- requirement: Planned: existing selection type trade.ask, never a consent.
+-- evidence: src/action_input.js:255-263; src/ui_trade.js (unchanged apart from the partner order, :122). read.
+-- deviation: 
+-- note: 
+
+=== #94 Katalog §3.4 Kaufen, Verkaufen, Paketgebot bestätigen [vorschlag / vollstaendig]
+-- requirement: Planned: existing trade.accept → offer.accept, only in "Auswahl + Rollenspiel".
+-- evidence: src/v4/runtime.js:910-913; src/action_composer.js:199-215. read.
+-- deviation: 
+-- note: 
+
+=== #95 Katalog §3.4 Preisgrenze, Mindestpreis, eigenes Gebot [vorschlag / vollstaendig]
+-- requirement: Planned: C, stays a free-text draft; a typed number without his words has no effect.
+-- evidence: No typed price field in src/ui or src/action_input.js:93-207; the trade panel's draft path src/action_composer.js:191-198 unchanged. read.
+-- deviation: 
+-- note: 
+
+=== #98 Katalog §3.4 Vorauswahl des Handelspartners [vorschlag / vollstaendig]
+-- requirement: Planned: first persons with an open offer or a trader's role, party members last; traderHere provided for reading.
+-- evidence: src/trade_input.js:16-28; src/ui_trade.js:122; src/v4/planner.js:193 (exported). Test tests/ui/e2_design.test.js:42. read.
+-- deviation: 
+-- note: Built with E2 (.272); listed because catalog §5 assigns it to E6. R4 established: the trade panel's use of the order is tested nowhere (find_trade-consent F6).
+
+=== #99 Katalog §3.5 Bekanntes Hindernis (öffnen, überwinden, entschärfen, untersuchen) [vorschlag / vollstaendig]
+-- requirement: Planned: C in E8: a draft with an unambiguous designation of the feature; approach and stat stay with the planner; "Untersuchen" typed only on proven need.
+-- evidence: src/ui/model/panes.js:78; src/ui/view/hub.js:151-155 ("Versuchen…" → "I try to get past the <name>." for an active obstacle, "Untersuchen…" → "I examine the <name>."); src/ui_actions.js:6-17. Test tests/ui/e8_growth.test.js:245-258.
+-- deviation: 
+-- note: The draft names the feature by its name only; unlike the HUD's ground list (src/hud.js:223-226 adds the id for duplicates) nothing tells two features of the same name apart (no archived case; not verified as a defect).
+
+=== #101 Katalog §3.5 Durch einen versperrten Weg gehen [vorschlag / vollstaendig]
+-- requirement: Planned: the travel option closed with its known reason (E1).
+-- evidence: src/v4/travel_options.js:158 ("versperrt: <name>"); src/action_composer.js:103-105 ("Gesperrt: …"); on the map src/ui/model/dungeon_map.js:38. Test tests/ui/ui1_travel.test.js:327. read.
+-- deviation: 
+-- note: Part of E1; only read here.
+
+=== #102 Katalog §3.5 Bekannte Features anzeigen [vorschlag / vollstaendig]
+-- requirement: Planned: a line in the environment part of the Anwesende pane (only features that are not hidden).
+-- evidence: src/ui/model/panes.js:78; src/ui/view/hub.js:154-156 ("Bekannt hier" with name and status). Test tests/ui/e8_growth.test.js:245-258 (a hidden feature of the place is not named).
+-- deviation: 
+-- note: The status is the engine's English word ("active", "disabled"); featureText is not used.
+
+=== #103 Katalog §3.6 Attributpunkte verteilen [verbindlich / vollstaendig]
+-- requirement: Planned: A · system action · Bestätigung (irreversible) · an allocation surface in the Charakter pane that composes exactly one #assign.
+-- evidence: src/ui/model/growth.js:24, :39; src/ui/view/hub.js:209-212, :367-379; src/action_composer.js:285-288. Tests tests/ui/e8_growth.test.js:197-211; e3_hub.test.js:63-73. run: probes/p15_assign_pay.mjs.
+-- deviation: 
+-- note: 
+
+=== #105 Katalog §3.6 Skill oder Evolution annehmen, ablehnen [verbindlich / vollstaendig]
+-- requirement: Planned: B · typed turn · Bestätigung (development.accept/decline).
+-- evidence: src/action_input.js:174-185; src/ui/view/hub.js:203-207; src/action_composer.js:289-290. Tests tests/ui/e8_growth.test.js:53-69, :71-82, :150-172, :212-214.
+-- deviation: 
+-- note: 
+
+=== #106 Katalog §3.6 Klassenwahl: Option wählen [verbindlich / vollstaendig]
+-- requirement: Planned: B · typed turn · Bestätigung, as selection cards (E class choice at level 15).
+-- evidence: src/ui/model/growth.js:30-31; src/ui/view/hub.js:199-201; src/action_composer.js:289. Tests tests/ui/e8_growth.test.js:57, :66-68, :215.
+-- deviation: 
+-- note: HV-01 (established): "Wählen…" was not passed by a double click (0 of 4).
+
+=== #110 Katalog §3.7 Manual studieren [verbindlich / vollstaendig]
+-- requirement: Planned: B · a duration choice as for the rest · new selection type study with material id and minutes · typed turn; never a system action.
+-- evidence: src/action_input.js:189-197, :217-228; src/ui/model/growth.js:17, :33-34; src/ui/view/hub.js:215-217, :389-394; src/action_composer.js:291 (a draft). Test tests/ui/e8_growth.test.js:134-148. run: probes/p11_learning.mjs part 1 (equal to the planned study, no call), part 3 (an E-rank manual for an F-rank hero is refused on the click: "it is an E-Rank item; …").
+-- deviation: 
+-- note: Durations 1, 2, 4 hours, until evening. The pane lists a manual he may not use by rank with an open "Studieren"; the reason comes on the click.
+
+=== #112 Katalog §3.7 Bekannten Skill üben, Attribut trainieren [verbindlich / vollstaendig]
+-- requirement: Planned: B · as the manual (typed turn with a duration).
+-- evidence: src/action_input.js:198-206; src/ui/model/growth.js:35, :39; src/ui/view/hub.js:221-222. Test tests/ui/e8_growth.test.js:84-97.
+-- deviation: 
+-- note: Every known Skill and every stat is listed; a training the engine would refuse is refused on the click with the engine's reason.
+
+=== #113 Katalog §3.8 Party [verbindlich / vollstaendig]
+-- requirement: Existing #party invite/tactic/wait/follow/remove/disband/accept/pay; invitation and tactic call party_decision; the rest is administration (details UI-6).
+-- evidence: src/v4/party_actions.js:46-71, :73-188; src/ui_party.js:39-92; src/v4/runtime.js:917-921. Tests tests/ui/e10_people.test.js:65-108, e10_party_pane.test.js:51-96. run: probes/p7_people.mjs (out/p7.txt).
+-- deviation: 
+-- note: Since .275 no party command for a dead hero. R2 established: a double click on a tab can hit a party control in the opening pane (companion removed; host_views HV-02).
+
+=== #115 Katalog §4: bewusst nicht typisiert (Typ D) [verbindlich / vollstaendig]
+-- requirement: Not typed: free social actions (the entry is a draft, the content stays language), price negotiation with own numbers, a search with a free object, any result that depends on an NPC decision, player rolls by button.
+-- evidence: src/action_input.js:93-207 (no social, negotiation, search or roll type); src/ui/model/people.js:51-54 ("Ansprechen" is a draft); src/action_composer.js:258-261 (the draft is written into the input, never sent). Test tests/ui/e10_people.test.js:88-91. read.
+-- deviation: 
+-- note: The one exception is the established take beside a present person (find_trade-consent F1), whose result would depend on that person.
+
+=== #116 §6.6 UI-3 Zuschnitt E6 [verbindlich / vollstaendig]
+-- requirement: E6: Brett lesen, Abgabe, Aufgabe, "Zum Ziel", Rast bis Tagesanbruch oder Morgen, Reihenfolge der Handelspartner.
+-- evidence: src/action_input.js:111-151; src/ui/view/hub.js:97-118; src/action_composer.js:80, :274-276; src/v4/native_actions.js:83-92; src/trade_input.js:16-28. Tests tests/ui/e6_quests.test.js (7 tests), e2_design.test.js:42.
+-- deviation: 
+-- note: The partner order was built with E2 (.272).
+
+=== #117 §6.6 UI-3 Zuschnitt E7 [verbindlich / vollstaendig]
+-- requirement: E7: Ausrüsten und Ablegen, Vergleichstext, erweitertes Benutzen, Aufnehmen, Fallenlassen, Geben.
+-- evidence: src/v4/native_actions.js:48-82; src/ui/model/panes.js:64-118; src/ui/view/hub.js:142-186; src/action_composer.js:273-283; src/action_input.js:155-171. Tests tests/ui/e7_inventory.test.js (11 tests).
+-- deviation: 
+-- note: All present; the boundary of "Aufnehmen" is the F2 row (established R2 find_trade-consent F1).
+
+=== #118 §6.6 UI-3 Zuschnitt E8 [verbindlich / vollstaendig]
+-- requirement: E8: Attributpunkte, Entwicklungsangebote und Klassenwahl, Skill Stone, Manual und Lehrer, bekannte Hindernisse als Entwurf, Zahlungskarte.
+-- evidence: src/ui/model/growth.js; src/ui/view/hub.js:37-53, :151-155, :188-225, :366-394; src/action_input.js:172-228; src/action_composer.js:278, :284-296. Tests tests/ui/e8_growth.test.js (10 tests).
+-- deviation: 
+-- note: Per item see the catalog rows (Skill Stone without its confirmation, "Später" a narrated turn).
+
+=== #120 §6.7 UI-4 (Hintergründe) [vorschlag / vollstaendig]
+-- requirement: Package UI-4 (automatic backgrounds) — named in this task, but it is stage E5 (masterplan §8.2), outside stages E6–E10.
+-- evidence: Reviewed in part soll-e0-e5 (R/results/sollist_soll-e0-e5.json: D6, F7 and E5.1–E5.12 all "vollstaendig"); not re-examined here.
+-- deviation: 
+-- note: Listed only so that the package list of the task is complete; the status is taken from that part, not checked by me. R3 established there: a hand-chosen .jpeg background is never shown (find_secrecy-places F2; §6.7 names jpg, png, webp).
+
+=== #121 §6.8 Quelle wie #map; Test hält Karte und Text deckungsgleich [verbindlich / vollstaendig]
+-- requirement: The source is that of #map (roomKnown, exitsFrom without hidden ways, visited, levels, location); mapText stays; a test keeps map and text congruent.
+-- evidence: src/ui/model/dungeon_map.js:8, :20-39; src/commands.js:471 (#map → dungeonMap). Test tests/ui/e9_map.test.js:22-37 (four archived states: the same rooms and ways). run: 4/4 in out/run_stage_tests.txt.
+-- deviation: 
+-- note: 
+
+=== #122 §6.8 Form: schematische Kette je Ebene; ältere Gebäude als allgemeiner Graph [verbindlich / vollstaendig]
+-- requirement: A schematic chain per level; older buildings with told rooms as a general graph.
+-- evidence: src/ui/view/dungeon_map_svg.js:10-29; src/ui/model/dungeon_map.js:20. Test tests/ui/e9_map.test.js:82-101 (Old mill: cellar, loft; the hidden vault not drawn).
+-- deviation: 
+-- note: HV-10 (R3, established): cut labels and an unseen current part at the default width.
+
+=== #123 §6.8 Hervorgehoben: Tor, Standort, Rückweg, Abstieg, Siegel, Sperre [verbindlich / vollstaendig]
+-- requirement: Highlighted: the gate, his place, the known way back to the exit, the way down, a known seal, a known bar on a way.
+-- evidence: src/ui/view/dungeon_map_svg.js:49-50 (way back gold, bar "⛔"), :54-58 (gate "⛩", here, seen), :61-67 (stub "↓ ?" / "→ ?", sealed "🔒"), :71 (head "bekannter Rückweg n Abschnitte"); style.css:333-349; src/ui/model/dungeon_map.js:41, :47-65 (wayBack only through rooms he stood in). Tests tests/ui/e9_map.test.js:64-77. run: probes/p6_map.mjs, probes/p6b_left.mjs (sealed stub at s07_kampf@63, s10_charakter@63; no archived state has a known bar).
+-- deviation: 
+-- note: A known way down that he has walked is the line between two level rows, not marked otherwise; the seal shows only where he stands (it is a travel option there). Neither seal nor bar is pinned by a test (mutation A green).
+
+=== #124 §6.8 Unerkundet: Stummel nur am eigenen Standort, nie die Länge der Ebene [verbindlich / vollstaendig]
+-- requirement: An unexplored stub only at his own place where sectionStep knows a next step; never the total length of a level.
+-- evidence: src/ui/model/dungeon_map.js:42-43 (travelOptions → sectionStep). Test tests/ui/e9_map.test.js:69-71. run: probes/p6_map.mjs.
+-- deviation: 
+-- note: 
+
+=== #126 §6.8 Verbindung mit Wege & Ziele [verbindlich / vollstaendig]
+-- requirement: A click on a reachable node creates the travel draft of the same option; the map has no travel way of its own.
+-- evidence: src/ui/view/hub.js:295-298, :327; src/action_composer.js:270. Test tests/ui/e9_map.test.js:72, :75.
+-- deviation: 
+-- note: See row "F8 (Empfehlung): Klick …".
+
+=== #127 §6.8 Schutz: nichts Verborgenes gelesen; Test ändert verborgene Daten; Sperre nur bei nicht verborgenem Feature [verbindlich / vollstaendig]
+-- requirement: The map model reads no hidden features or ways, no encounters not met, no slots, no track length; a test changes exactly these hidden data and demands an unchanged map; a bar shows only when its feature is not hidden (blockerOf does not check that).
+-- evidence: src/ui/model/dungeon_map.js:8-10 (imports), :13, :28, :38 (bar && !bar.hidden). Test tests/ui/e9_map.test.js:39-62 (hidden traps in every known room, a hidden way to an unseen room, a hidden bar, the Dungeon's track, floors and slots). run: probes/mutation_e9.sh (mutation D, hidden bar drawn: red).
+-- deviation: 
+-- note: 
+
+=== #128 §6.8 Keine zweite Architektur [verbindlich / vollstaendig]
+-- requirement: Nothing is stored; no model makes a map.
+-- evidence: src/ui/model/dungeon_map.js (pure function of the state, no write); src/ui/view/hub.js:426 (drawn on each pane draw); grep for a stored map state in src and index.js: none. read.
+-- deviation: 
+-- note: 
+
+=== #130 §6.9 Gesprächseinstieg "Ansprechen" [verbindlich / vollstaendig]
+-- requirement: No typed talk command; "Ansprechen" writes an English, editable draft with the one person named ("(Target: label, id.)").
+-- evidence: src/ui/model/people.js:51-54; src/action_composer.js:257-261, :294 (written into the input, never sent). Test tests/ui/e10_people.test.js:88-91.
+-- deviation: 
+-- note: 
+
+=== #131 §6.9 Von der Karte aus: Handel, Geben, Angreifen, Einladen [verbindlich / vollstaendig]
+-- requirement: Trade opens the trade pane with this person; Give opens the inventory with this recipient; Attack opens "Kampf beginnen" with the target marked and does not attack; Invite raises the request.
+-- evidence: src/ui/view/hub.js:128-133, :329-335; src/action_composer.js:297-304 (tradeWith, attackTarget: mark only, invite: "#party invite <id>"); src/ui/model/people.js:39-45. Test tests/ui/e10_people.test.js:65-86. read; host people275 48/48 as reported.
+-- deviation: 
+-- note: R3 established: "Angreifen…" on people the fight control cannot take (find_secrecy-cards F4); "Einladen" on hostile people's cards (find_trade-consent F4).
+
+=== #132 §6.9 Party als Pane: Mitglieder, Vereinbarungen, Ansprüche mit Auszahlen (Bestätigung), Gegenangebot annehmen [verbindlich / vollstaendig]
+-- requirement: The existing panel as a pane: members with actual values, absent with the last known state; agreements, pay and open claims with "Auszahlen" (#party pay, confirmation); accepting a counter-offer (#party accept).
+-- evidence: src/ui_party.js:21-96 (partyView, claim pay asked again :52-60, actions from partyControls incl. accept); src/v4/party_actions.js:46-71; src/party.js:440-475 (last seen; claims). Tests tests/ui/e10_party_pane.test.js:51-96.
+-- deviation: 
+-- note: The claim button says "Anspruch bezahlen", not "Auszahlen". Lines of partyView are the engine's English (.270); R3 established: the pane shows a raw id for an unnamed person (find_trade-consent F3).
+
+=== #133 §6.9 NPC-Autonomie bleibt vollständig [verbindlich / vollstaendig]
+-- requirement: Invitation and tactic are requests (party_decision, engine-checked); wait, follow, remove and disband are organisation; no click creates consent, knowledge or a change of relationship.
+-- evidence: See row "F9: NPC-Autonomie bleibt vollständig". run: probes/p7_people.mjs.
+-- deviation: 
+-- note: 
+
+=== #134 §6.9 Gemeinsame Reise und Questteilnahme [verbindlich / vollstaendig]
+-- requirement: Show who follows and who waits, and which contract work is credited (party_work); no new rule.
+-- evidence: src/ui_party.js:24-25 (summary "Party · n · wartend k"), :67-69 ("Angerechnet: <contracts>"); src/action_composer.js:118-119 (travel pane "Folgt dir … · Wartet …"); src/ui/view/hub.js:31 (status bar marks "wartet"/"folgt"). Test tests/ui/e10_party_pane.test.js:51-60.
+-- deviation: 
+-- note: 
+
+=== #135 §6.9 Kein neues Beziehungssystem [verbindlich / vollstaendig]
+-- requirement: No new relationship system.
+-- evidence: No new state field or event type (git diff 19b4e8f5 d853050e src/state.js src/v4/world.js: empty; src/ui/model/people.js reads agreementsWith and memoriesOf only). run (diff).
+-- deviation: 
+-- note: 
+
+=== #136 §5.6 E6–E8 ohne neuen Prompttext; gleiche Felder wie die Planner-Befehle [verbindlich / vollstaendig]
+-- requirement: E6 to E8 add no prompt text: the new selection types have the fields of their planner commands and use the existing general binding line (§5.6).
+-- evidence: git diff 19b4e8f5 d853050e (run): src/v4/planner.js and content/commands.json unchanged; the narrator contract only its revision line; src/v4/planner.js:395 (general binding line, older). Fields: board.read {rank}, quest.turn_in {quest}, quest.abandon {quest}, give {object, qty, to}, development.accept {offer, replace}, development.decline {offer} = content/commands.json args; study/train lower to activity {kind, learn, material|teacher, minutes|until}.
+-- deviation: 
+-- note: study and train are selection kinds the planner contract does not have (it knows activity with a kind): in the mixed mode the planner has to bind them as activity without a sentence telling it so; tested only with a scripted planner (e8_growth.test.js:107-148). Observe in play (R3; needs a model to verify).
+
+=== #137 §5.6 E9 und E10 ändern keinen Handler und keinen Prompt [verbindlich / vollstaendig]
+-- requirement: E9 and E10 change no handler and no prompt; their replay fingerprints stay unchanged (acceptance criterion).
+-- evidence: git diff 5705630a d853050e (run): src/v4/commands.js only the export AFTER_TRAVEL_TYPES (the same list, moved), src/v4/runtime.js one refusal text, src/v4/party_actions.js three dead-PC refusals (review fixes, :27, :48, :80); src/v4/planner.js and content/commands.json unchanged, the narrator contract only its revision line. Replays unchanged per BRIEFING (2235/0 not accepted, 298/0 changed; not re-run by me).
+-- deviation: 
+-- note: The dead-PC refusals change what "#party …" answers for a dead hero (before: the request ran); consistent with every other system action of a dead hero.
+
+=== #138 §5.6 Kein Modellaufruf durch Öffnen, Lesen, Wählen oder Abbrechen [verbindlich / vollstaendig]
+-- requirement: No surface makes a model call by opening, reading, choosing or cancelling; all smokes count provider calls.
+-- evidence: The pane models are pure functions (src/ui/model/*.js); hub.js draws only; second steps are local state (hub.js:299-305); tests/ui/e10_party_pane.test.js:59 ("opening and reading send nothing"). Host ops273, growth274, people275 count calls (reported, not run).
+-- deviation: 
+-- note: Established R2 outside this part: the arrow keys of the tab row also trigger SillyTavern's swipe (host_views HV-03).
+
+=== #139 §5.7 M8: Verwaltung als Systemaktion [verbindlich / vollstaendig]
+-- requirement: Administration as a system action: no narration, no PULSE draw in this turn; typed taking touches canon §9 (needs F2) (§5.7 M8; E7, E8).
+-- evidence: src/v4/native_actions.js:17, :93-94; 02_DESIGN_KANON.md:199. Tests tests/ui/e7_inventory.test.js:62-121. run: probes/p1_system_actions.mjs.
+-- deviation: 
+-- note: The turn counter of a system action: row "GPR5 (Zugzähler)".
+
+=== #140 §5.7 M9: Geben ohne Annahmeprüfung, per Knopf mit Bestätigung [verbindlich / vollstaendig]
+-- requirement: "Geben" books at once for a present recipient without the NPC's consent check: existing; the UI does not change it but asks again (§5.7 M9).
+-- evidence: src/v4/commands.js:1212-1238 (unchanged: git diff 5ae062b9 d853050e touches no line of the give handler); src/ui/view/hub.js:170-172, :355-364 (second step with recipient and amount). Tests tests/ui/e7_inventory.test.js:155-200.
+-- deviation: 
+-- note: 
+
+=== #141 §5.7 M10: Rast bis Tagesanbruch/Morgen nutzt 06:00 und 08:00 [verbindlich / vollstaendig]
+-- requirement: The rest until dawn/morning uses the existing engine times 06:00 and 08:00; no new rule (§5.7 M10).
+-- evidence: src/v4/native_actions.js:86-89 (until → the activity handler's engineMinutes/untilMinutes, src/v4/commands.js:192-216); content/rules.json time.until. Test tests/ui/e6_quests.test.js:145-172 (clock 480 and 360).
+-- deviation: 
+-- note: 
+
+=== #142 §5.7 "–": UI-5 und UI-6 reine Anzeige und Bedienung, keine Mechanik [verbindlich / vollstaendig]
+-- requirement: UI-5 (map) and UI-6 (people, party) are display and operation only, no mechanics (§5.7, last row).
+-- evidence: src/ui/model/dungeon_map.js, people.js, src/ui_party.js: read and send existing commands only (#party invite/pay/…, travel drafts); git diff 5705630a d853050e src/v4/party_actions.js: dead-PC refusals only. read; diff run.
+-- deviation: 
+-- note: See row "§5.6 E9 und E10 …" for the dead-PC refusals.
+
+=== #143 E6.1 Ziel und Umfang [verbindlich / vollstaendig]
+-- requirement: Brett lesen, Abgabe, Aufgabe, "Zum Ziel", Rast bis Tagesanbruch oder Morgen nach Aktionskatalog §3.1 und §3.3 (E6 point 1).
+-- evidence: src/action_input.js:111-151; src/ui/model/panes.js:27-47, :61; src/ui/view/hub.js:97-118; src/action_composer.js:80, :274-276; src/v4/native_actions.js:83-92. Tests tests/ui/e6_quests.test.js (7 tests).
+-- deviation: 
+-- note: Catalog §3.1 also proposes a registration/promotion draft (C); not built and not in this scope line (catalog row).
+
+=== #145 E6.3 Genutzte Enginefunktionen [vorschlag / vollstaendig]
+-- requirement: board.read, quest.turn_in, quest.abandon (commands.js); contractReady, readyText, defeatTally; previewQuestAcceptance as the pattern of a preview on a copy; untilMinutes; pauseSafety.
+-- evidence: Handlers through the lowering: src/v4/commands.js:1743 (board.read), :1674 (quest.turn_in), :1715 (quest.abandon); contractReady src/action_input.js:128, src/ui/model/panes.js:33; readyText panes.js:38; previewCommand src/v4/commands.js:1874-1888 (built after previewQuestAcceptance :1868-1872); untilMinutes through the activity handler (src/v4/commands.js:192-216; native_actions.js:89); pauseSafety src/ui/model/rest.js:4, :15. read (grep).
+-- deviation: 
+-- note: defeatTally is not called by the UI; readyText carries the engine's count.
+
+=== #147 E6.5 Abhängigkeiten [vorschlag / vollstaendig]
+-- requirement: E3 (hub); E4 recommended (turn card).
+-- evidence: Commit order: c0867b00 (E2–E5) before 462f6d6c (E6–E7) (git log, run); the turn card tells a turn-in (out/q3.txt: "Auftrag abgeschlossen: …").
+-- deviation: 
+-- note: 
+
+=== #150 E6.8 Regressionstests [verbindlich / vollstaendig]
+-- requirement: Equality probes per type; counter-probes not ready, wrong place, fight, stale choice.
+-- evidence: Tests tests/ui/e6_quests.test.js:50-65, :93-105, :116-132 (equality); :67-91 (not ready at 15, on the road at 53, fight at 21, stale stamp: no turn, no call).
+-- deviation: 
+-- note: The first board look of a day (generator) has no test; my run probes/p5_e6.mjs part b covers it.
+
+=== #151 E6.9 Node-, Replay- und ST-Läufe [verbindlich / vollstaendig]
+-- requirement: Node suite; replays unchanged; ST: contract smoke, board159_smoke, rest with PULSE interruption (pulse164_smoke).
+-- evidence: Node suite 3806/3806 on d853050e and 588de253, historical replay 2235 cases 0 not accepted, modern replay 298 cases 0 changed (BRIEFING; not re-run by me); the six stage test files 40/40 in my private copy (out/run_stage_tests.txt). Host (SillyTavern 1.19.1, implementer's final acceptance, GESAMTABNAHME §4): ops273 75/75 (contracts, board, rest); board159 and pulse164 run inside standard 392/398 and failsoft 399/404 (tools/st_live/isolated.mjs:28) and the board modes board_reference 50/50, board_slot 57/57, user07_board_hud 125/125; the misses are the five outdated npc169/npc172 checks; reported, not run by me (no browser in this part).
+-- deviation: 
+-- note: 
+
+=== #153 E6.11 Auswirkung auf das persönliche Profil [vorschlag / vollstaendig]
+-- requirement: New build; no migration.
+-- evidence: No new event type, no state field (git diff 19b4e8f5 d853050e src/state.js: empty). Established: old campaigns fold identically on .270 and .275 (BRIEFING_R2 §3).
+-- deviation: 
+-- note: 
+
+=== #154 E6.12 Kriterien für den GPT-Diffreview [verbindlich / vollstaendig]
+-- requirement: No new handler; the types have the fields of the planner commands; the generator call unchanged; replays unchanged.
+-- evidence: git diff 19b4e8f5 d853050e src/v4 (run): no handler added or changed (previewCommand only runs one on a copy); board.read {rank}, quest.turn_in {quest}, quest.abandon {quest} = content/commands.json args; src/v4/runtime.js:574-575 (boardFor, generateBoard unchanged); replays per BRIEFING.
+-- deviation: 
+-- note: 
+
+=== #157 E7.3 Genutzte Enginefunktionen [vorschlag / vollstaendig]
+-- requirement: take, drop, give, use, equip, unequip (commands.js); groundAccess, carriedObjects, heldUnits, equipmentComparison, restoreOf, rankRefusal.
+-- evidence: Handlers src/v4/commands.js:1127 (take), :1195 (drop), :1212 (give), :1239 (use), :1792 (equip), :1841 (unequip) through native_actions.js:93-94 and the give lowering; groundAccess src/ui/model/panes.js:76, native_actions.js:28; carriedObjects, heldUnits, equipmentComparison, restoreOf in panes.js:98-113. read (grep).
+-- deviation: 
+-- note: rankRefusal is not called by the UI: the pane offers "Ausrüsten" without the rank (row "Kanon §9: Vorprüfung"); the comparison text names the rank.
+
+=== #159 E7.5 Abhängigkeiten [vorschlag / vollstaendig]
+-- requirement: E6 (table and confirmation row); decision F2.
+-- evidence: F2 decided 29.11.2026 (masterplan §3a); E6 in the same commit 462f6d6c. read.
+-- deviation: 
+-- note: 
+
+=== #163 E7.9 Node-, Replay- und ST-Läufe [verbindlich / vollstaendig]
+-- requirement: Node suite; replays unchanged; ST: inventory smoke with revisions.
+-- evidence: Node suite 3806/3806 on d853050e and 588de253, historical replay 2235 cases 0 not accepted, modern replay 298 cases 0 changed (BRIEFING; not re-run by me); the six stage test files 40/40 in my private copy (out/run_stage_tests.txt). Host (SillyTavern 1.19.1, implementer's final acceptance, GESAMTABNAHME §4): ops273 75/75 (system actions without a call, give as a turn, deleting the give brings the thing back, refusals in German); reported, not run by me (no browser in this part).
+-- deviation: 
+-- note: 
+
+=== #165 E7.11 Auswirkung auf das persönliche Profil [vorschlag / vollstaendig]
+-- requirement: New build; no migration.
+-- evidence: No new event type; the admin commands book the handler events of .270 (tests e7:62-121). Established: old campaigns fold identically (BRIEFING_R2 §3).
+-- deviation: 
+-- note: 
+
+=== #169 E8.3 Genutzte Enginefunktionen [vorschlag / vollstaendig]
+-- requirement: #assign/assignStat; acceptPassive, acceptSkill, acceptClass; stoneActivation; learningActivity, openGoals, teachingCommitment; featuresAt, featureText; #pay.
+-- evidence: src/commands.js:475-497 (#assign → assignStat); src/v4/commands.js:1575-1623 (passive and development handlers → acceptPassive/acceptSkill/acceptClass); stoneActivation src/ui/model/panes.js:109, src/action_input.js:324; the activity handler src/v4/commands.js:944 → learningActivity; openGoals, teachingCommitment src/ui/model/growth.js:36, :38; featuresAt src/ui/model/panes.js:78; #pay src/commands.js:498-508. read (grep).
+-- deviation: 
+-- note: featureText is not used: "Bekannt hier" shows name and the English status word.
+
+=== #170 E8.4 Neue Komponenten [vorschlag / vollstaendig]
+-- requirement: Allocation surface for Stat Points; selection types for offers; study/train; drafts for obstacles.
+-- evidence: src/ui/view/hub.js:209-212, :367-379 (allocation); src/action_input.js:174-206 (development.accept/decline, study, train); src/ui/view/hub.js:151-155 (drafts).
+-- deviation: 
+-- note: One pair development.* serves Passives, Skills and the class choice (catalog row §3.6 Passive).
+
+=== #171 E8.5 Abhängigkeiten [vorschlag / vollstaendig]
+-- requirement: E7.
+-- evidence: git log (run): 5705630a (E8–E9) after 462f6d6c (E6–E7).
+-- deviation: 
+-- note: 
+
+=== #172 E8.6 Risiken und Gegenbeispiele [vorschlag / vollstaendig]
+-- requirement: Accept and decline are final; replacing a Passive with full slots; Forge naming runs afterwards as a call; learning without a duration; a teacher without commitment; learning must not become a system action (native path lacks withGrowth); an obstacle attempt needs interpretation.
+-- evidence: src/ui/view/hub.js:203-207 (asked again; the Passive to give up chosen in the row :204); run: probes/p4_e8_gaps.mjs part 1 (full slots: refused without, booked with the Passive given up; the Forge call names the new Passive); tests tests/ui/e8_growth.test.js:74-75 ("Eine Dauer wählen."); probes/p11_learning.mjs part 2 (teacher without commitment not listed, typed lesson refused); src/action_input.js:186-206 (typed turns; withGrowth runs: src/v4/runtime.js:594); src/ui/view/hub.js:151-155 (draft).
+-- deviation: 
+-- note: 
+
+=== #175 E8.9 Node-, Replay- und ST-Läufe [verbindlich / vollstaendig]
+-- requirement: Node suite; replays unchanged; ST: development smoke.
+-- evidence: Node suite 3806/3806 on d853050e and 588de253, historical replay 2235 cases 0 not accepted, modern replay 298 cases 0 changed (BRIEFING; not re-run by me); the six stage test files 40/40 in my private copy (out/run_stage_tests.txt). Host (SillyTavern 1.19.1, implementer's final acceptance, GESAMTABNAHME §4): growth274 51/51 (assign, accept, payment card, map); reported, not run by me (no browser in this part).
+-- deviation: 
+-- note: 
+
+=== #177 E8.11 Auswirkung auf das persönliche Profil [vorschlag / vollstaendig]
+-- requirement: New build; no migration.
+-- evidence: No new event type or state field (git diff 5705630a^ 5705630a -- src/state.js: empty, run). Established: old campaigns fold identically.
+-- deviation: 
+-- note: 
+
+=== #178 E8.12 Kriterien für den GPT-Diffreview [verbindlich / vollstaendig]
+-- requirement: No price or consent logic in the UI; no new handler; Forge and board calls unchanged.
+-- evidence: src/ui/model/panes.js:52-58 (lists cards by their own fields; #pay decides: src/v4/native_pay.js:28); git diff (run): no new handler; runtime.js Forge/board paths unchanged (probes/p10_stone.mjs: one forge call for a stone; p4: one Forge call names the Passive).
+-- deviation: 
+-- note: 
+
+=== #182 E9.4 Neue Komponenten [vorschlag / vollstaendig]
+-- requirement: Map model; SVG view without a library; tab "Karte".
+-- evidence: src/ui/model/dungeon_map.js:16-45; src/ui/view/dungeon_map_svg.js:33-74 (inline SVG + "Als Liste"); src/ui/view/hub.js:22; src/action_composer.js:265 (tab only in a Dungeon). Test tests/ui/e9_map.test.js:64-80.
+-- deviation: 
+-- note: 
+
+=== #183 E9.5 Abhängigkeiten [vorschlag / vollstaendig]
+-- requirement: E3; E1 (travel option per node).
+-- evidence: src/ui/model/dungeon_map.js:10, :23, :42 (travelOptions, travelById of E1). read.
+-- deviation: 
+-- note: 
+
+=== #184 E9.6 Risiken und Gegenbeispiele [vorschlag / vollstaendig]
+-- requirement: Betrayal of hidden data (traps, ways, encounters, level length); claimed geometry; older saves with told rooms; a hidden bar on a known way.
+-- evidence: Tests tests/ui/e9_map.test.js:39-62 (hidden data changed: same map), :82-101 (older building); src/ui/model/dungeon_map.js:38 (bar only when not hidden). run: probes/mutation_e9.sh (a hidden bar drawn turns the test red).
+-- deviation: 
+-- note: 
+
+=== #185 E9.7 Abnahmekriterien [verbindlich / vollstaendig]
+-- requirement: Map and #map name the same rooms and ways; map unchanged when hidden data change; location, way back, way down, seal right; a click gives the same draft as the travel option.
+-- evidence: Tests tests/ui/e9_map.test.js:22-37, :39-62, :64-80 (location, way back through visited rooms, the way down as the stub "go:new:down", node key = travelById key). src/ui/view/hub.js:327 + src/action_composer.js:270 (the click calls proposeTravel of that option, as "Wege & Ziele" does). run: probes/p6b_left.mjs (the seal as a closed stub at s07_kampf@63, s10_charakter@63).
+-- deviation: 
+-- note: The seal is not pinned by a test; the click path itself only in host growth274 (reported).
+
+=== #186 E9.8 Regressionstests [verbindlich / vollstaendig]
+-- requirement: Model tests at User20 (before and after the trap), a state with two levels and an older building; secrecy test.
+-- evidence: Tests tests/ui/e9_map.test.js:19-20 (U20@35, U20@53, s07_kampf@81 two levels, s01_stadt@61), :82-101 (older building), :39-62 (secrecy). run: 4/4.
+-- deviation: 
+-- note: Mutations A–C (no known bar, no left creatures, no notes) leave the four tests green (out/mutation_e9.txt): positive annotations are not pinned.
+
+=== #187 E9.9 Node-, Replay- und ST-Läufe [verbindlich / vollstaendig]
+-- requirement: Node suite; replays unchanged; ST: map smoke; screenshot run.
+-- evidence: Node suite 3806/3806 on d853050e and 588de253, historical replay 2235 cases 0 not accepted, modern replay 298 cases 0 changed (BRIEFING; not re-run by me); the six stage test files 40/40 in my private copy (out/run_stage_tests.txt). Host (SillyTavern 1.19.1, implementer's final acceptance, GESAMTABNAHME §4): growth274 51/51 includes the map; screenshots growth274_map_1180.jpg and growth274_map_760.jpg (recherche/abnahme_274/shots); reported, not run by me (no browser in this part).
+-- deviation: 
+-- note: 
+
+=== #189 E9.11 Auswirkung auf das persönliche Profil [vorschlag / vollstaendig]
+-- requirement: New build; no migration.
+-- evidence: The map stores nothing (pure model). read.
+-- deviation: 
+-- note: 
+
+=== #190 E9.12 Kriterien für den GPT-Diffreview [verbindlich / vollstaendig]
+-- requirement: Import list of the map model; no stored map state; no model-generated map; replays unchanged.
+-- evidence: src/ui/model/dungeon_map.js:8-10 (readers only; the read boundary test covers src/ui/: tests/ui/projection.test.js:170-185); nothing written; no model call; replays per BRIEFING.
+-- deviation: 
+-- note: The boundary test is a deny list (established in sollist_soll-e0-e5); the imports of dungeon_map.js are all readers.
+
+=== #193 E10.3 Genutzte Enginefunktionen [vorschlag / vollstaendig]
+-- requirement: sceneHandle, playerLabel, statusOf, agreementsWith, memoriesOf, partyControls, tacticOptions, partyView, membersOf, claimsOf, agreementsOf, nativePartyControl.
+-- evidence: src/ui/model/people.js:7-11 (sceneHandle, statusOf, agreementsWith, memoriesOf, partyControls); src/ui_party.js:1-2 (partyControls, tacticOptions, partyView, membersOf; claims and agreements through partyView, src/party.js:472-474); src/v4/runtime.js:917-921 (nativePartyControl for "#party …"). read (grep).
+-- deviation: 
+-- note: playerLabel is not used; sceneHandle gives the label.
+
+=== #194 E10.4 Neue Komponenten [vorschlag / vollstaendig]
+-- requirement: Person card; jumps to trade, inventory, fight start; party pane with claims.
+-- evidence: src/ui/view/hub.js:125-140 (card), :329-335 (jumps); src/ui_party.js:52-60 (claim asked again), :67-69 (credited work). Tests tests/ui/e10_people.test.js:65-86, e10_party_pane.test.js:51-96.
+-- deviation: 
+-- note: 
+
+=== #195 E10.5 Abhängigkeiten [vorschlag / vollstaendig]
+-- requirement: E3, E6, E7.
+-- evidence: git log (run): 7348dc67 after 462f6d6c and 5705630a.
+-- deviation: 
+-- note: 
+
+=== #197 E10.7 Abnahmekriterien [verbindlich / vollstaendig]
+-- requirement: Cards show only the fields of F9; invitation and tactic raise exactly the existing request; administration without a call; no change of knowledge or attitude by the surface.
+-- evidence: src/ui/model/people.js:17 (PERSON_FIELDS); tests tests/ui/e10_people.test.js:21-33 (allowed fields), :35-63 (hidden stores change nothing), :65-79 (invite only where #party offers it); src/action_composer.js:304 (card sends "#party invite <id>"). run: probes/p7_people.mjs (one party_decision call; "#party wait" no call; relations unchanged).
+-- deviation: 
+-- note: The tactic request stays in the party pane (no card button), as on .270.
+
+=== #198 E10.8 Regressionstests [verbindlich / vollstaendig]
+-- requirement: Model test with an allow list of the fields; party equality probes against #party.
+-- evidence: Tests tests/ui/e10_people.test.js:21-33 (PERSON_FIELDS), :65-79 (card invite set = partyControls invite set); tests/ui/e10_party_pane.test.js:62-84 (sends exactly "#party pay <claim> <due>"). run: 8/8.
+-- deviation: 
+-- note: The card's own click path ("#party invite <id>") has no Node test (host people275, reported).
+
+=== #199 E10.9 Node-, Replay- und ST-Läufe [verbindlich / vollstaendig]
+-- requirement: Node suite; replays unchanged; ST: party217_smoke and a new present smoke.
+-- evidence: Node suite 3806/3806 on d853050e and 588de253, historical replay 2235 cases 0 not accepted, modern replay 298 cases 0 changed (BRIEFING; not re-run by me); the six stage test files 40/40 in my private copy (out/run_stage_tests.txt). Host (SillyTavern 1.19.1, implementer's final acceptance, GESAMTABNAHME §4): party217 66/66, people275 48/48; reported, not run by me (no browser in this part).
+-- deviation: 
+-- note: Known and documented: the claim payment only in the Node click path (no archived open claim).
+
+=== #201 E10.11 Auswirkung auf das persönliche Profil [vorschlag / vollstaendig]
+-- requirement: New build; no migration.
+-- evidence: No new event type or state field (rows §6.9 "Kein neues Beziehungssystem"). read.
+-- deviation: 
+-- note: 
+
+=== #202 E10.12 Kriterien für den GPT-Diffreview [verbindlich / vollstaendig]
+-- requirement: NPC autonomy untouched; no new command, no new relationship datum; helper calls unchanged.
+-- evidence: git diff 5705630a d853050e src/v4/party_actions.js (run): only three dead-PC refusals; the party_decision prompt (party_actions.js:108-109, :163-164) unchanged; no new #party act (src/v4/runtime.js:917).
+-- deviation: 
+-- note: 
+

@@ -1,0 +1,6 @@
+{"chats":115,"supported":115,"skipped":0,"states":8005,"cards":3704}
+no model or view threw for any state
+
+real	2m12.531s
+user	2m21.624s
+sys	0m1.639s

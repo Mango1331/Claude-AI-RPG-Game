@@ -1,0 +1,3 @@
+expected.arrived=true → at=loc.alderwatch feat.1:hidden/active@l1_s2 rejected=["expected#1:arrival_evidence:undefined"]
+expected.arrived=false → at=loc.alderwatch feat.1:hidden/active@l1_s2 rejected=[]
+expected.arrived=null → at=loc.alderwatch feat.1:hidden/active@l1_s2 rejected=["expected#1:arrival_evidence:undefined"]

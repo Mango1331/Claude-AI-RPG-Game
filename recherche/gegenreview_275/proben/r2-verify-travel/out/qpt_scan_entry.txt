@@ -1,0 +1,9 @@
+{"all":{"gos":142,"inside":8,"gate":73,"else":61},"user":{"gos":22,"inside":4,"gate":5,"else":13}}
+USER archiv/user-20261118-011503/originals/phase_b_chat.jsonl #19 "*i ignore it and make my way over to the Glimmerdeep Grotto*" -> loc.glimmerdeep_grotto.l1_s1
+USER archiv/user-20261118-011503/originals/phase_c_chat.jsonl #19 "*i ignore it and make my way over to the Glimmerdeep Grotto*" -> loc.glimmerdeep_grotto.l1_s1
+openrouter-20261127-af-235/chat.jsonl.gz #72 "I go back into the Old Crown Catacombs and retrace the cleared gallery" -> loc.old_crown_catacombs.l1_s1
+openrouter-20261127-ah-235/chat.jsonl.gz #72 "I go back into the Old Crown Catacombs and retrace the cleared gallery" -> loc.old_crown_catacombs.l1_s1
+openrouter-20261127-flint-243/chat.jsonl.gz #43 "I enter the Mossback Warrens through the doorway, keeping an eye out f" -> loc.mossback_warrens.l1_s1
+openrouter-20261127-g-226/chat.jsonl.gz #47 "I enter the Mossback Warrens down the tunnel steps." -> loc.mossback_warrens.l1_s1
+USER user-20261124-014928-208/originals/chat.jsonl #19 "im gonna hold you to that Bren *i say and then make my way towards the" -> loc.old_crown_catacombs.l1_s1
+USER user-20261128-163231-265/originals_266/chat.jsonl.gz #51 "*i continue my way to the dungeon*" -> loc.old_crown_catacombs.l1_s1

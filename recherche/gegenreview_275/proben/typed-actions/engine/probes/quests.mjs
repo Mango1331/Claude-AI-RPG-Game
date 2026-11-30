@@ -1,0 +1,10 @@
+import { load, scenarios, user20 } from './lib.mjs';
+const root = process.cwd();
+const { content, foldChat, rec } = await load(root);
+const { contractReady } = await import(`${root}/src/v4/guild.js`);
+const SC = scenarios(root);
+const [name, n] = [process.argv[2], Number(process.argv[3])];
+const s = foldChat(SC[name].chat, n).state;
+for (const q of Object.values(s.quests)) console.log(q.id, q.status, q.kind, 'rank', q.rank, 'pay', q.payout_cp, 'count_rule', q.count_rule, 'clear', JSON.stringify(q.clear), 'hunt', JSON.stringify(q.hunt)?.slice(0, 80), 'objectives', JSON.stringify(q.objectives)?.slice(0, 200), 'ready?', q.status === 'active' ? JSON.stringify(contractReady(s, content, q, { c: true })) : '-', 'party_work', JSON.stringify(q.party_work));
+console.log('party', JSON.stringify(s.party)?.slice(0, 600));
+console.log('guild', JSON.stringify(s.guild)?.slice(0, 500));

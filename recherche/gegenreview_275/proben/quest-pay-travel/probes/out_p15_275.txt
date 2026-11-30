@@ -1,0 +1,170 @@
+
+== E1 s01 town → "I enter the Mossback Warrens" (one GO to the Dungeon)
+{
+ "from": "loc.ashbridge.ashbridge_market_district",
+ "go": {
+  "to": "loc.mossback_warrens.l1_s1",
+  "section": null,
+  "way_in": false,
+  "enter": {
+   "dungeon": "loc.mossback_warrens",
+   "root": "loc.mossback_warrens",
+   "gate": false
+  }
+ },
+ "res": [
+  "1:go:authorized"
+ ],
+ "at": "loc.ashbridge.ashbridge_market_district",
+ "intents": [],
+ "reply": [],
+ "rejected": [
+  "arrive:schema",
+  "expected:arrival_evidence"
+ ],
+ "panel": [],
+ "card": [
+  "Reise unterbrochen: goblin scout chamber nicht erreicht"
+ ]
+}
+
+== E2 s02 hall → "I enter the Old Crown Catacombs" (first contact)
+{
+ "from": "loc.alderwatch.guild_hall",
+ "go": {
+  "to": "loc.old_crown_catacombs",
+  "section": "loc.old_crown_catacombs.l1_s1",
+  "way_in": false,
+  "enter": {
+   "dungeon": "loc.old_crown_catacombs",
+   "root": "loc.old_crown_catacombs",
+   "gate": false
+  }
+ },
+ "res": [
+  "1:go:authorized"
+ ],
+ "at": "loc.old_crown_catacombs.l1_s1",
+ "intents": [],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s1\",\"location\":\"realm.valedorn_cro",
+  "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}"
+ ],
+ "rejected": [],
+ "panel": [
+  "VISIBLE THREATS — 2 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape.",
+  "ACTIVE SCENE — Risen Bones A · HP 54/54 · MEDIUM",
+  "ACTIVE SCENE — Risen Bones B · HP 30/30 · MEDIUM",
+  "ENTERED — Old Crown Catacombs, Level 1 · Rank F"
+ ],
+ "card": [
+  "Ort: part 1 of level 1",
+  "Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in part 1 of level 1)",
+  "+1 h · Day 1, 10:50"
+ ]
+}
+
+== E3 s10 at the gate → typed "Eintreten"
+{
+ "from": "loc.old_crown_catacombs",
+ "go": {
+  "to": "loc.old_crown_catacombs.l1_s1",
+  "section": null,
+  "way_in": false,
+  "enter": {
+   "dungeon": "loc.old_crown_catacombs",
+   "root": "loc.old_crown_catacombs",
+   "gate": false
+  }
+ },
+ "res": [
+  "1:go:authorized"
+ ],
+ "at": "loc.old_crown_catacombs.l1_s1",
+ "intents": [],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s1\",\"location\":\"realm.valedorn_cro",
+  "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":413,\"why\":\"travel\",\"fraction"
+ ],
+ "rejected": [],
+ "panel": [
+  "MP 407 + 6 = 413/472 · travel",
+  "ENTERED — Old Crown Catacombs, Level 1 · Rank F"
+ ],
+ "card": [
+  "Ort: part 1 of level 1",
+  "+15 min · Day 1, 13:35",
+  "MP +6 (413/472)"
+ ]
+}
+
+== E4 s10 at the gate → free text "I enter the Old Crown Catacombs"
+{
+ "from": "loc.old_crown_catacombs",
+ "go": {
+  "to": "loc.old_crown_catacombs.l1_s1",
+  "section": null,
+  "way_in": false,
+  "enter": {
+   "dungeon": "loc.old_crown_catacombs",
+   "root": "loc.old_crown_catacombs",
+   "gate": false
+  }
+ },
+ "res": [
+  "1:go:authorized"
+ ],
+ "at": "loc.old_crown_catacombs.l1_s1",
+ "intents": [],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s1\",\"location\":\"realm.valedorn_cro",
+  "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":413,\"why\":\"travel\",\"fraction"
+ ],
+ "rejected": [],
+ "panel": [
+  "MP 407 + 6 = 413/472 · travel",
+  "ENTERED — Old Crown Catacombs, Level 1 · Rank F"
+ ],
+ "card": [
+  "Ort: part 1 of level 1",
+  "+15 min · Day 1, 13:35",
+  "MP +6 (413/472)"
+ ]
+}
+
+== E5 s02 hall → typed "Zum Tor: Old Crown Catacombs"
+{
+ "from": "loc.alderwatch.guild_hall",
+ "go": {
+  "to": "loc.old_crown_catacombs",
+  "section": null,
+  "way_in": true,
+  "enter": {
+   "dungeon": "loc.old_crown_catacombs",
+   "root": "loc.old_crown_catacombs",
+   "gate": true
+  }
+ },
+ "res": [
+  "1:go:authorized"
+ ],
+ "at": "loc.old_crown_catacombs",
+ "intents": [],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"p",
+  "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}"
+ ],
+ "rejected": [],
+ "panel": [
+  "SYSTEM — DUNGEON GATE · Old Crown Catacombs",
+  "Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 23h",
+  "Known levels: level 1: Rank F · level 2: Rank E",
+  "Access: anyone · Fee: none"
+ ],
+ "card": [
+  "Ort: Old Crown Catacombs",
+  "+1 h · Day 1, 10:50"
+ ]
+}

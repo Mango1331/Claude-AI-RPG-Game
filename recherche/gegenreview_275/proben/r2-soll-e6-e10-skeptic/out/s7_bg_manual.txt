@@ -1,0 +1,6 @@
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.jpg","shown":"my_hall.jpg","why":"manual"}
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.png","shown":"my_hall.png","why":"manual"}
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.webp","shown":"my_hall.webp","why":"manual"}
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.jpeg","shown":"avereth_guild_hall.jpg","why":"guild hall"}
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.gif","shown":"avereth_guild_hall.jpg","why":"guild hall"}
+{"at":"loc.alderwatch.guild_hall","hand_choice":"my_hall.avif","shown":"avereth_guild_hall.jpg","why":"guild hall"}

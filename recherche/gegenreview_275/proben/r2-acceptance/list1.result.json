@@ -1,0 +1,274 @@
+[
+ {
+  "name": "A2/A5 action_input.js@8deac0ba -> e8_growth",
+  "verdict": "RED",
+  "tests": 10,
+  "pass": 7,
+  "fail": 3,
+  "failed": [
+   "E8 mixed mode (review of .275): the bound training runs as the host checked it; a teacher, a rank, tags or aspects the planner adds do not",
+   "E8 mixed mode (second review of .275): a bound study runs as the host checked it; a teacher the planner adds decides nothing",
+   "E8 mixed mode (review of .275): the chosen training restated, or the same answer to the same offer a second time, is refused, nothing booked; another goal stays an extra action"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "K3 action_input.js@1b9b376e -> e8_growth",
+  "verdict": "RED",
+  "tests": 10,
+  "pass": 9,
+  "fail": 1,
+  "failed": [
+   "E8 mixed mode (review of .275): the chosen training restated, or the same answer to the same offer a second time, is refused, nothing booked; another goal stays an extra action"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "A2 only: study/train not host-guided -> e8_growth",
+  "verdict": "RED",
+  "tests": 10,
+  "pass": 8,
+  "fail": 2,
+  "failed": [
+   "E8 mixed mode (review of .275): the bound training runs as the host checked it; a teacher, a rank, tags or aspects the planner adds do not",
+   "E8 mixed mode (second review of .275): a bound study runs as the host checked it; a teacher the planner adds decides nothing"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "A6 hub.js@8deac0ba -> e8_growth",
+  "verdict": "RED",
+  "tests": 10,
+  "pass": 9,
+  "fail": 1,
+  "failed": [
+   "E8 (review of .275): a teacher here is asked in his own words; no typed lesson without what to learn (catalog §3.7)"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "A3 pane: panes.js@8deac0ba -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 9,
+  "fail": 2,
+  "failed": [
+   "E7 F2 (review of .275): \\#take only of a free thing nobody may keep: not by a trader (Deylmere's counter), not with foes at hand (the wolves at the weirs)",
+   "E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader here or not"
+  ],
+  "importError": false,
+  "errs": [
+   "a trader is here (Deylmere)"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "A3 handler: #take without trader/foe guard (pane unchanged) -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 10,
+  "fail": 1,
+  "failed": [
+   "E7 F2 (review of .275): \\#take only of a free thing nobody may keep: not by a trader (Deylmere's counter), not with foes at hand (the wolves at the weirs)"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "K2 laid_by_pc exception removed -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 10,
+  "fail": 1,
+  "failed": [
+   "E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader here or not"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "A4 system_actions.js@8deac0ba -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 10,
+  "fail": 1,
+  "failed": [
+   "E7 (review of .275): a dead PC: no system action (a potion books nothing: the campaign has ended); typed turns stay refused"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "A4 native dead guard removed -> e7_inventory",
+  "verdict": "RED",
+  "tests": 11,
+  "pass": 10,
+  "fail": 1,
+  "failed": [
+   "E7 (review of .275): a dead PC: no system action (a potion books nothing: the campaign has ended); typed turns stay refused"
+  ],
+  "importError": false,
+  "errs": [
+   "#use obj.test.healing_potion"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "K4 party_actions.js@8deac0ba -> e10_people e7_inventory",
+  "verdict": "RED",
+  "tests": 16,
+  "pass": 14,
+  "fail": 2,
+  "failed": [
+   "E10 (second review of .275): a dead PC: no invitation on a card, no party control or tactic, \\#party refused before any model call",
+   "E7 (review of .275): a dead PC: no system action (a potion books nothing: the campaign has ended); typed turns stay refused"
+  ],
+  "importError": false,
+  "errs": [
+   "no invitation"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "K4 party_actions.js@1b9b376e (tactic) -> e10_people e7_inventory",
+  "verdict": "RED",
+  "tests": 16,
+  "pass": 15,
+  "fail": 1,
+  "failed": [
+   "E10 (second review of .275): a dead PC: no invitation on a card, no party control or tactic, \\#party refused before any model call"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "K4 people.js@1b9b376e -> e10_people",
+  "verdict": "GREEN (survived)",
+  "tests": 5,
+  "pass": 5,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ },
+ {
+  "name": "H1 people.js@8deac0ba -> e10_people",
+  "verdict": "RED",
+  "tests": 5,
+  "pass": 4,
+  "fail": 1,
+  "failed": [
+   "E10: the jumps are the existing actions: trade with a trade partner, invite where \\#party offers it, no attack on a companion, nothing in a running fight (F3)"
+  ],
+  "importError": false,
+  "errs": [
+   "fight: nothing in a fight"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "H6/K11 hub.js@8deac0ba -> e3_hub",
+  "verdict": "RED",
+  "tests": 5,
+  "pass": 2,
+  "fail": 3,
+  "failed": [
+   "E3/F3: the tabs: open when calm; travel, contracts, trade and rest closed in a fight and when an attack is about to begin",
+   "E8/F3: the final answers of the Charakter pane (accept, decline, later) wait for a calm moment",
+   "E3 (second review of .275): travel blocked for another reason is closed with that reason, not an empty pane"
+  ],
+  "importError": false,
+  "errs": [
+   "Ablehnen…: closed outside a calm moment"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "G1/G2/G4/K1 turn_changes.js@8deac0ba -> ui1_travel e4_turncard",
+  "verdict": "RED",
+  "tests": 25,
+  "pass": 21,
+  "fail": 4,
+  "failed": [
+   "E4 (review of .275): the details of a stealth check show its score, never \"undefined\"",
+   "E4 (review of .275): a rejection in the details shows its rule, never its own words (they can name a hidden feature, way or trap room)",
+   "E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the turn card",
+   "E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap's roll failed, passed or there is no trap"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "K1 panel: playerFacingLines masking removed -> ui1_travel e4_turncard",
+  "verdict": "RED",
+  "tests": 25,
+  "pass": 24,
+  "fail": 1,
+  "failed": [
+   "E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap's roll failed, passed or there is no trap"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "K1 card: equality branch removed (first fix: only \"Halt in\" where he stands)",
+  "verdict": "RED",
+  "tests": 25,
+  "pass": 23,
+  "fail": 2,
+  "failed": [
+   "E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the turn card",
+   "E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap's roll failed, passed or there is no trap"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "P1/P2 projection.js@8deac0ba -> projection (head test)",
+  "verdict": "RED",
+  "tests": 9,
+  "pass": 7,
+  "fail": 2,
+  "failed": [
+   "E2 projection (GPR4, review of .275): deleting the last messages (MESSAGE_DELETED with the new length) folds the shorter chat, not the cached head",
+   "E2 projection (review of .275): it keeps the head and the state before the last player turn, and the turn models asked for, no more"
+  ],
+  "importError": false,
+  "errs": [
+   "user20: after deleting 1",
+   "checkpoints 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,7"
+  ],
+  "exit": 1
+ },
+ {
+  "name": "K12 pruning keeps the last two checkpoints -> projection (head test)",
+  "verdict": "RED",
+  "tests": 9,
+  "pass": 8,
+  "fail": 1,
+  "failed": [
+   "E2 projection (review of .275): it keeps the head and the state before the last player turn, and the turn models asked for, no more"
+  ],
+  "importError": false,
+  "errs": [
+   "checkpoints 110,111, last player message 109"
+  ],
+  "exit": 1
+ }
+]

@@ -1,0 +1,17 @@
+--- ../world.js.orig	2026-11-30 08:45:35.242969071 +0000
++++ src/v4/world.js	2026-11-30 09:05:23.434764836 +0000
+@@ -3352,11 +3352,9 @@
+         // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js).
+         // D9 (UI-1, GPR1): a trap he avoided on the way springs once a confirmed arrival lies on or beyond its room on
+         // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone
+-        const passedOn = (k) => {
+-            if (!k.passed || !Array.isArray(k.path) || !Number.isInteger(k.index)) return false;
+-            const a = k.path.indexOf(from), b = k.path.indexOf(id);
+-            return a >= 0 && b >= 0 && a < k.index && b >= k.index;
+-        };
++        // EXPERIMENT (review, private copy): passage = the known way from where he stood to this arrival holds the trap room
++        const walked = (dungeonOf(s, from) || dungeonOf(s, id)) ? (wayBetween(s, from, id).path || []) : [];
++        const passedOn = (k) => k.success === true && walked.indexOf(k.at) > 0;
+         for (const k of conditionals.filter((x) => !x.done && x.kind === 'spring' && (x.at === id || passedOn(x)))) {
+             k.done = true;
+             grant('conditional');

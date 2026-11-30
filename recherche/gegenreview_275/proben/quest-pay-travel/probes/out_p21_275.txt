@@ -1,0 +1,114 @@
+
+== arrives with both
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(held) exp=scene",
+  "booked": []
+ },
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "completed",
+ "coinBefore": {
+  "pc": 30,
+  "npc.sera": 0,
+  "npc.npcwiry_adventurer": 0
+ },
+ "coinAfter": {
+  "pc": 52,
+  "npc.sera": 21,
+  "npc.npcwiry_adventurer": 22
+ },
+ "claims": [
+  "npc.npcwiry_adventurer:22/22",
+  "npc.sera:21/21"
+ ],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Al",
+  "proof.checked:{\"quest\":\"quest.cull_the_millpond_gnashers\",\"ok\":true,\"reason\":null,\"mode\":\"engine_count\"}",
+  "coin.changed:{\"id\":\"pc\",\"value\":95,\"delta\":65,\"why\":\"Guild payout: Cull the Millpond Gnashers\"}",
+  "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":65,\"for\":\"Cull the Millpond Gnashers\",\"quest\":\"quest.cull",
+  "xp.changed:{\"id\":\"pc\",\"xp\":104,\"amount\":100,\"reason\":\"Quest XP: Cull the Millpond Gnashers\",\"quest\":\"quest.cul",
+  "xp.changed:{\"id\":\"npc.npcwiry_adventurer\",\"xp\":203,\"amount\":100,\"reason\":\"Quest XP: Cull the Millpond Gnashers",
+  "xp.changed:{\"id\":\"npc.sera\",\"xp\":203,\"amount\":100,\"reason\":\"Quest XP: Cull the Millpond Gnashers\",\"quest\":\"que",
+  "coin.changed:{\"id\":\"pc\",\"value\":73,\"delta\":-22,\"why\":\"Shared quest reward quest.cull_the_millpond_gnashers\"}",
+  "coin.changed:{\"id\":\"npc.npcwiry_adventurer\",\"value\":22,\"delta\":22,\"why\":\"Shared quest reward quest.cull_the_mi",
+  "transaction.completed:{\"from\":\"pc\",\"to\":\"npc.npcwiry_adventurer\",\"cp\":22,\"for\":\"Shared quest reward quest.cull",
+  "coin.changed:{\"id\":\"pc\",\"value\":52,\"delta\":-21,\"why\":\"Shared quest reward quest.cull_the_millpond_gnashers\"}",
+  "coin.changed:{\"id\":\"npc.sera\",\"value\":21,\"delta\":21,\"why\":\"Shared quest reward quest.cull_the_millpond_gnasher",
+  "transaction.completed:{\"from\":\"pc\",\"to\":\"npc.sera\",\"cp\":21,\"for\":\"Shared quest reward quest.cull_the_millpond_",
+  "quest.status:{\"id\":\"quest.cull_the_millpond_gnashers\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.gu",
+  "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+  "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\",\"npc.npcwiry_adventurer\",\"npc.sera\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":62,\"why\":\"travel\",\"fraction\":3000}"
+ ],
+ "panel": [
+  "COIN +6 Silver 5 Copper → 9 Silver 5 Copper · Guild payout: Cull the Millpond Gnashers",
+  "+100 XP → XP 104/200 · Quest XP: Cull the Millpond Gnashers",
+  "COIN -2 Silver 2 Copper → 7 Silver 3 Copper · Shared quest reward quest.cull_the_millpond_gnashers",
+  "COIN -2 Silver 1 Copper → 5 Silver 2 Copper · Shared quest reward quest.cull_the_millpond_gnashers",
+  "QUEST COMPLETED — Cull the Millpond Gnashers (Novice)",
+  "ITEM - Guild contract slip: Cull the Millpond Gnashers → filed at the Guild desk",
+  "MP 61 + 1 = 62/72 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+15 min · Day 1, 12:32",
+  "MP +1 (62/72)",
+  "XP +100",
+  "Münzen +2 Silver 2 Copper",
+  "− Guild contract slip: Cull the Millpond Gnashers",
+  "Auftrag abgeschlossen: Cull the Millpond Gnashers"
+ ]
+}
+
+== no arrival
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(held) exp=scene",
+  "booked": []
+ },
+ "at": "loc.alderwatch.alderwatch_east_gate",
+ "quest": "active",
+ "coinBefore": {
+  "pc": 30,
+  "npc.sera": 0,
+  "npc.npcwiry_adventurer": 0
+ },
+ "coinAfter": {
+  "pc": 30,
+  "npc.sera": 0,
+  "npc.npcwiry_adventurer": 0
+ },
+ "claims": [],
+ "reply": [
+  "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+ ],
+ "panel": [
+  "VISIBLE THREATS — 3 visible; contract kill totals are not this encounter's group size. A step back is not a completed escape."
+ ],
+ "card": [
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ]
+}

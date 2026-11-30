@@ -1,0 +1,12 @@
+{
+  calmStates: 1567,
+  offers: 1725,
+  offersNotInTargetList: 558,
+  statesWithSuchAnOffer: 459,
+  statesWhereNoFightControlAtAll: 348,
+  ofThoseEngineWouldRefuseTheDraft: 558,
+  reasons: {
+    'Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden': 558
+  },
+  kinds: { npc: 558 }
+}

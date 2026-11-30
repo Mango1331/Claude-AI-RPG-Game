@@ -1,0 +1,403 @@
+{
+ "freeze": false,
+ "cstep": 5,
+ "chats": [
+  {
+   "name": "sc:s01_stadt",
+   "messages": 111,
+   "prefixes": 112,
+   "started": 111,
+   "creation": 3,
+   "fights": 16,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 4.3,
+   "pure_ms_p95": 15.9,
+   "pure_ms_max": 57.9,
+   "html_bytes_p50": 79482,
+   "html_bytes_max": 149220,
+   "html_max_at": 98,
+   "composer_mounts": 33,
+   "composer_refresh_ms_p50": 3.9,
+   "composer_refresh_ms_max": 18.3,
+   "turns": 52,
+   "cards": 41,
+   "card_ms_max": 1.5
+  },
+  {
+   "name": "sc:s02_gildenbrett",
+   "messages": 15,
+   "prefixes": 16,
+   "started": 15,
+   "creation": 3,
+   "fights": 0,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 2.1,
+   "pure_ms_p95": 6.3,
+   "pure_ms_max": 6.3,
+   "html_bytes_p50": 12535,
+   "html_bytes_max": 19458,
+   "html_max_at": 13,
+   "composer_mounts": 13,
+   "composer_refresh_ms_p50": 3.2,
+   "composer_refresh_ms_max": 6.8,
+   "turns": 7,
+   "cards": 6,
+   "card_ms_max": 0.1
+  },
+  {
+   "name": "sc:s05_pulse_halt",
+   "messages": 25,
+   "prefixes": 26,
+   "started": 25,
+   "creation": 3,
+   "fights": 0,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 1.8,
+   "pure_ms_p95": 2.6,
+   "pure_ms_max": 4.8,
+   "html_bytes_p50": 16883,
+   "html_bytes_max": 29206,
+   "html_max_at": 25,
+   "composer_mounts": 15,
+   "composer_refresh_ms_p50": 3.1,
+   "composer_refresh_ms_max": 5.2,
+   "turns": 12,
+   "cards": 9,
+   "card_ms_max": 0.1
+  },
+  {
+   "name": "sc:s06_dungeon",
+   "messages": 27,
+   "prefixes": 28,
+   "started": 27,
+   "creation": 3,
+   "fights": 0,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 1.8,
+   "pure_ms_p95": 4.8,
+   "pure_ms_max": 5.1,
+   "html_bytes_p50": 24205,
+   "html_bytes_max": 26760,
+   "html_max_at": 14,
+   "composer_mounts": 16,
+   "composer_refresh_ms_p50": 3,
+   "composer_refresh_ms_max": 7.3,
+   "turns": 13,
+   "cards": 9,
+   "card_ms_max": 0.3
+  },
+  {
+   "name": "sc:s07_kampf",
+   "messages": 81,
+   "prefixes": 82,
+   "started": 81,
+   "creation": 3,
+   "fights": 6,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 4.1,
+   "pure_ms_p95": 8,
+   "pure_ms_max": 11.4,
+   "html_bytes_p50": 70241,
+   "html_bytes_max": 192480,
+   "html_max_at": 75,
+   "composer_mounts": 27,
+   "composer_refresh_ms_p50": 3.6,
+   "composer_refresh_ms_max": 8,
+   "turns": 39,
+   "cards": 31,
+   "card_ms_max": 0.3
+  },
+  {
+   "name": "sc:s08_handel",
+   "messages": 55,
+   "prefixes": 56,
+   "started": 55,
+   "creation": 3,
+   "fights": 2,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 3,
+   "pure_ms_p95": 5.9,
+   "pure_ms_max": 7.1,
+   "html_bytes_p50": 42232,
+   "html_bytes_max": 96379,
+   "html_max_at": 42,
+   "composer_mounts": 21,
+   "composer_refresh_ms_p50": 3.7,
+   "composer_refresh_ms_max": 5.4,
+   "turns": 27,
+   "cards": 19,
+   "card_ms_max": 0.3
+  },
+  {
+   "name": "sc:s09_party",
+   "messages": 41,
+   "prefixes": 42,
+   "started": 41,
+   "creation": 3,
+   "fights": 0,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 1.9,
+   "pure_ms_p95": 3.6,
+   "pure_ms_max": 5.7,
+   "html_bytes_p50": 28932,
+   "html_bytes_max": 53578,
+   "html_max_at": 37,
+   "composer_mounts": 19,
+   "composer_refresh_ms_p50": 2.7,
+   "composer_refresh_ms_max": 6.1,
+   "turns": 18,
+   "cards": 13,
+   "card_ms_max": 0.3
+  },
+  {
+   "name": "sc:s10_charakter",
+   "messages": 89,
+   "prefixes": 90,
+   "started": 89,
+   "creation": 3,
+   "fights": 6,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 3.8,
+   "pure_ms_p95": 8.6,
+   "pure_ms_max": 9.3,
+   "html_bytes_p50": 71061,
+   "html_bytes_max": 301385,
+   "html_max_at": 89,
+   "composer_mounts": 28,
+   "composer_refresh_ms_p50": 3.1,
+   "composer_refresh_ms_max": 5,
+   "turns": 43,
+   "cards": 34,
+   "card_ms_max": 0.6
+  },
+  {
+   "name": "user20",
+   "messages": 53,
+   "prefixes": 54,
+   "started": 53,
+   "creation": 3,
+   "fights": 8,
+   "dead": 0,
+   "foldFailurePrefixes": 0,
+   "pure_ms_p50": 2.5,
+   "pure_ms_p95": 4.7,
+   "pure_ms_max": 4.9,
+   "html_bytes_p50": 27672,
+   "html_bytes_max": 82256,
+   "html_max_at": 51,
+   "composer_mounts": 21,
+   "composer_refresh_ms_p50": 2.4,
+   "composer_refresh_ms_max": 4.5,
+   "turns": 26,
+   "cards": 20,
+   "card_ms_max": 0.3
+  }
+ ],
+ "errors": {},
+ "producers": {
+  "statusModel": {
+   "n": 506,
+   "ms_p50": 0.1,
+   "ms_p95": 0.1,
+   "ms_max": 1.8,
+   "max_bytes": 0
+  },
+  "statusHtml": {
+   "n": 506,
+   "ms_p50": 0,
+   "ms_p95": 0,
+   "ms_max": 0.2,
+   "max_bytes": 2031
+  },
+  "tabStates": {
+   "n": 506,
+   "ms_p50": 0.5,
+   "ms_p95": 2,
+   "ms_max": 43.4,
+   "max_bytes": 0
+  },
+  "tabStates+generating": {
+   "n": 506,
+   "ms_p50": 0.3,
+   "ms_p95": 1,
+   "ms_max": 10.1,
+   "max_bytes": 0
+  },
+  "travelOptions": {
+   "n": 506,
+   "ms_p50": 0.2,
+   "ms_p95": 0.5,
+   "ms_max": 6.3,
+   "max_bytes": 0
+  },
+  "paymentsModel": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0,
+   "ms_max": 0,
+   "max_bytes": 0
+  },
+  "questsModel": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.2,
+   "ms_max": 1.9,
+   "max_bytes": 0
+  },
+  "questsHtml": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 4.1,
+   "max_bytes": 2326
+  },
+  "presentModel": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.2,
+   "ms_max": 3.3,
+   "max_bytes": 0
+  },
+  "peopleModel": {
+   "n": 497,
+   "ms_p50": 0.1,
+   "ms_p95": 0.2,
+   "ms_max": 5.3,
+   "max_bytes": 0
+  },
+  "presentHtml": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 0.3,
+   "max_bytes": 6769
+  },
+  "presentHtml(plain)": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0,
+   "ms_max": 0.2,
+   "max_bytes": 2383
+  },
+  "inventoryModel": {
+   "n": 497,
+   "ms_p50": 0.3,
+   "ms_p95": 0.8,
+   "ms_max": 4.8,
+   "max_bytes": 0
+  },
+  "inventoryHtml": {
+   "n": 497,
+   "ms_p50": 0.1,
+   "ms_p95": 0.2,
+   "ms_max": 1.5,
+   "max_bytes": 7353
+  },
+  "inventoryHtml+drop": {
+   "n": 2552,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 6.7,
+   "max_bytes": 7553
+  },
+  "inventoryHtml+give": {
+   "n": 2552,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 10.2,
+   "max_bytes": 7845
+  },
+  "sheetModel": {
+   "n": 497,
+   "ms_p50": 0.1,
+   "ms_p95": 0.2,
+   "ms_max": 2.9,
+   "max_bytes": 0
+  },
+  "growthModel": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 1.9,
+   "max_bytes": 0
+  },
+  "sheetHtml": {
+   "n": 497,
+   "ms_p50": 0.1,
+   "ms_p95": 0.1,
+   "ms_max": 5.9,
+   "max_bytes": 7260
+  },
+  "sheetHtml+assign": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 3.3,
+   "max_bytes": 7370
+  },
+  "dungeonMapModel": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 1.2,
+   "ms_max": 5.2,
+   "max_bytes": 0
+  },
+  "dungeonMapHtml": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 2.1,
+   "max_bytes": 3510
+  },
+  "backgroundCandidates": {
+   "n": 497,
+   "ms_p50": 0.1,
+   "ms_p95": 0.2,
+   "ms_max": 2,
+   "max_bytes": 0
+  },
+  "restPlaceLine": {
+   "n": 497,
+   "ms_p50": 0,
+   "ms_p95": 0,
+   "ms_max": 0.6,
+   "max_bytes": 67
+  },
+  "questsHtml+confirm": {
+   "n": 372,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 0.2,
+   "max_bytes": 2788
+  },
+  "sheetHtml+accept": {
+   "n": 142,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 1.7,
+   "max_bytes": 7509
+  },
+  "sheetHtml+decline": {
+   "n": 142,
+   "ms_p50": 0.1,
+   "ms_p95": 0.1,
+   "ms_max": 0.2,
+   "max_bytes": 7541
+  },
+  "sheetHtml+acceptOption": {
+   "n": 280,
+   "ms_p50": 0,
+   "ms_p95": 0.1,
+   "ms_max": 0.2,
+   "max_bytes": 7474
+  }
+ }
+}

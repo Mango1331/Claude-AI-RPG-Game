@@ -1,0 +1,36 @@
+chat files 192 loaded 192 messages 11191
+    34 events in   34 chats  fact.secret.given_full_name 
+         e.g. testrun_10b/openrouter-20261127-aa-234/chat.jsonl.gz#8 pc Alaric Red
+              testrun_10b/openrouter-20261127-ai-235/chat.jsonl.gz#16 pc Alaric Red
+     1 events in    1 chats  feature.hidden.hazard.active.enter 
+         e.g. testrun_10b/user-20261129-173129-270/originals/chat.jsonl#30 swept ring with chipped stone bowl
+     3 events in    3 chats  link.with_feature 
+         e.g. testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz#304 link.13 feat.4 hidden=false
+              testrun_10b/archiv/user-20261105-050449/originals/chat.jsonl#48 link.9 feat.1 hidden=false
+   242 events in   75 chats  place.created.by_dungeon.interior 
+         e.g. testrun_10b/archiv/user-20261118-011503/originals/phase_b_chat.jsonl#20 loc.glimmerdeep_grotto.l1_s1
+              testrun_10b/archiv/user-20261118-011503/originals/phase_b_chat.jsonl#22 loc.glimmerdeep_grotto.l1_s2
+   620 events in  151 chats  place.created.by_guild.site 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#11 realm.caelreth.the_eel_weirs_of_the_reed_flats
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#11 realm.caelreth.the_lower_weir_millpond
+    20 events in   19 chats  place.created.by_reply.district 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz#18 loc.alderwatch.copperlane
+              testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz#342 loc.alderwatch.chandlers_row
+   160 events in   71 chats  place.created.by_reply.interior 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#36 loc.lower_weir.inside_the_mill
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#56 loc.flattened_patch_in_the_reeds.hollow_under_the_alder_roots
+    12 events in    8 chats  place.created.by_reply.settlement 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#14 loc.lower_weir
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#150 loc.brackenholme
+   424 events in  133 chats  place.created.by_reply.site 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#50 loc.lower_weir.lower_weir_guild_hall
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#82 loc.lower_weir.cobbs_forge
+   149 events in   64 chats  place.created.by_reply.wilderness 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#56 loc.flattened_patch_in_the_reeds
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#118 loc.reed_beds_along_the_bank
+   620 events in  151 chats  place.reported.by_guild 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#11 realm.caelreth.the_eel_weirs_of_the_reed_flats
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#11 realm.caelreth.the_lower_weir_millpond
+   341 events in  102 chats  place.reported.by_reply 
+         e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#14 loc.lower_weir
+              testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#82 loc.lower_weir.cobbs_forge

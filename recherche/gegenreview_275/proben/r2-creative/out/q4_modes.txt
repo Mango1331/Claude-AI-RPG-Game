@@ -1,0 +1,9 @@
+
+== hud_roleplay: model calls before the story []
+   engine lines: ["1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the w"]
+   narrator block: ["- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns."]
+
+== hud_free: model calls before the story ["plan"]
+   planner gets: ["PLAYER MESSAGE:","I scratch a small mark into the door frame of the stall before I leave.","HOST HUD SELECTION (typed player input, not story): {\"id\":\"sel-q4\",\"kind\":\"go\",\"move\":\"go\",\"to\":\"loc.alderwatch.guild_hall\",\"label\":\"Adventurers' Guild hall, Al"]
+   engine lines: ["1. DOES — \"I scratch a small mark into the door frame of the stall\": his own action; tell it as it happens. It","2. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the w"]
+   narrator block: ["- INPUT MODE: HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.","1. DOES — \"I scratch a small mark into the door frame of the stall\": his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it."]

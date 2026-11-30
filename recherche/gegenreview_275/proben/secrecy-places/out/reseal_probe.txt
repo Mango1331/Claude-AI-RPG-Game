@@ -1,0 +1,4 @@
+real state: at loc.old_crown_catacombs.l2_s3 | level 1 cleared: {"turn":31,"minute":740,"credit":"pc"} | l2_s1 visited: true
+Wege & Ziele: part 3 of level 1 [offen] | the way down → part 1 of level 2 [offen] | Zum Ausgang: Old Crown Catacombs [offen] | Hinab [GESPERRT: versiegelt, bis der Wächter dieser Ebene fällt]
+engine: sealRefusal for the known way down to loc.old_crown_catacombs.l2_s1 => null | sectionStep("down") => {"refuse":"the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls"}
+Karte stubs: [{"key":"go:new:down","label":"Hinab","down":true,"disabled":"versiegelt, bis der Wächter dieser Ebene fällt"}] | node below travel: {"key":"go:loc.old_crown_catacombs.l2_s1:","disabled":null}

@@ -1,0 +1,2 @@
+planned: after the turn {"E:pc":4,"E:npc.npcstallholder":1} | reply applied rejected=["object.move:pc_inventory"] events=[] | after the reply {"E:pc":4,"E:npc.npcstallholder":1}
+typed: after the turn {"E:pc":4,"E:npc.npcstallholder":1} | reply applied rejected=["object.move:pc_inventory"] events=[] | after the reply {"E:pc":4,"E:npc.npcstallholder":1}

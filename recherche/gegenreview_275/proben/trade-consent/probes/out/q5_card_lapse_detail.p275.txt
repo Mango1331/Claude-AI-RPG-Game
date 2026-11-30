@@ -1,0 +1,5 @@
+status bar before: Zahlung offen: 5 Copper an Merchant Bezahlen…
+systemPreview(#use ration): {"ok":true,"line":"EATS — 1 portion of trail ration; none left. No other meal is eaten or used up."}
+#use -> panels | panel: [SYSTEM // USE] ⏎ 1. EATS — 1 portion of trail ration; none left. No other meal is eaten or used up.
+events: turn.begun, cmd.interpreted, object.consumed, cmd.resolved, decision.closed{"id":"dec.pay.t12.1","status":"expired"}, outcome.recorded
+status bar after: "" | coin 28 | minute unchanged: true

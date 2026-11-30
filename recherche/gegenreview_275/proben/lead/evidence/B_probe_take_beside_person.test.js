@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { loadProductContent } from '../helpers.js';
+import { prepareGenerationAsync } from '../../src/v4/runtime.js';
+import { rec, foldChat } from '../../src/host.js';
+import { presentModel } from '../../src/ui/model/panes.js';
+import { peopleModel } from '../../src/ui/model/people.js';
+const content = await loadProductContent();
+const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
+test('lead: #take of a thing beside a present neutral person (s01_stadt after message 98)', async () => {
+    const chat = structuredClone(SC.s01_stadt.chat.slice(0, 99));
+    const s = foldChat(chat).state;
+    console.log('place', s.scene.at, '| present', JSON.stringify(peopleModel(s, content).map((p) => [p.label, p.role, p.hostile ? 'hostile' : 'not hostile', p.party || '-'])), '| encounter', !!s.encounter);
+    const ground = presentModel(s, content).ground;
+    console.log('ground', JSON.stringify(ground));
+    const g = ground.find((x) => x.take);
+    assert.ok(g, 'a take button is offered');
+    const o = s.objects[g.id];
+    console.log('object', JSON.stringify({ id: o.id, name: o.name, holder: o.holder, source: o.source, marks: o.marks }));
+    const before = { minute: s.clock.minute, turn: s.turn };
+    chat.push({ mes: `#take ${g.id}`, is_user: true, is_system: false, extra: {} });
+    const calls = [];
+    const r = await prepareGenerationAsync(chat, content, { type: 'normal', llm: async ({ purpose }) => { calls.push(purpose); throw new Error('no model call expected'); } });
+    const s2 = foldChat(chat).state;
+    console.log('result', r.action, '| panel', JSON.stringify((r.panels || []).join(' ').slice(0, 160)), '| holder now', JSON.stringify(s2.objects[g.id].holder), '| minutes', before.minute, '->', s2.clock.minute, '| model calls', calls.length, '| events', JSON.stringify(rec(chat.at(-1)).events.map((e) => e.t)));
+});

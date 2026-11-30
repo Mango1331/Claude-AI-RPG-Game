@@ -1,0 +1,1 @@
+{"states":760,"withGround":36,"groundMismatchWithHud":0,"withFeat":28,"featMismatchWithPlannerList":0,"statesWithHiddenFeatureHere":1,"hiddenFeatureShown":0}

@@ -1,0 +1,15 @@
+
+== JOURNEY lines of the planner prompt
+[
+ "- When the CATALOG shows JOURNEY READY, clear present-tense agreement to depart/continue NOW ('we continue', 'I nod and we continue', 'wait, then we continue', 'let's go') is journey.continue, even with a preceding WAIT. Without JOURNEY READY, those words are dialogue only. A current explicit 'I walk back the way I came from' is GO, not a recalled past journey.",
+ "- GOALS in the CATALOG are Alaric's own goals. intent.set only when he firmly decides on a goal to pursue later or over the coming days (a destination he will head for, a person he will find); curiosity, a question, a maybe or a wish is no goal, and setting off now is go (the engine remembers that destination itself). intent.drop when he gives a goal up or says it is done. When JOURNEY READY lists",
+ "- journey.continue: Alaric clearly agrees to depart or continue now with the already-established journey/departure, or the goal, named by JOURNEY READY in the CATALOG (\\\"I continue my journey\\\", \\\"on toward it\\\"). Never use without JOURNEY READY. Naming a destination of his own is go.",
+ "- intent.drop {intent, achieved}: Alaric gives up one of his GOALS, or says it is done (\\\"forget the Dungeon, I'm not going there\\\", \\\"I've found her, that's done\\\"). intent: the goal's id from GOALS; null when unclear which. achieved: true when he says it is done, else false.",
+ "CATALOG: JOURNEY READY: quest.wagon — \\\"Wagon to Fenmoor\\\": the contract's journey is underway; Alaric may continue it when he clearly agrees",
+ "MESSAGE: We wait for the stragglers and then we continue.",
+ "→ {\\\"commands\\\":[{\\\"seq\\\":1,\\\"type\\\":\\\"activity\\\",\\\"kind\\\":\\\"wait\\\",\\\"what\\\":\\\"for the stragglers\\\",\\\"minutes\\\":null,\\\"until\\\":null,\\\"quote\\\":\\\"We wait for the stragglers\\\"},{\\\"seq\\\":2,\\\"type\\\":\\\"journey.continue\\\",\\\"quote\\\":\\\"then we continue\\\"}]}",
+ "- stealth {}: he hides here as a standalone action. For a stealth approach to movement OUTSIDE combat, keep the actual go, journey.continue or local move and add optional manner:{kind:\\\"stealth\\\",scope:\\\"action\\\"|\\\"destination\\\"} to THAT command instead of a competing stealth command. action means this movement is quiet; destination means travel normally and sneak only when the established destina",
+ "GOALS (Alaric's own; never a reason to act for him): intent.1 (active: reach Adventurers' Guild hall, Alderwatch (loc.alderwatch.guild_hall))",
+ "JOURNEY READY: intent.1 — his goal \\\"reach Adventurers' Guild hall, Alderwatch\\\" (to loc.alderwatch.guild_hall); Alaric may continue it when he clearly agrees",
+ "I continue on my way.\"}]"
+]

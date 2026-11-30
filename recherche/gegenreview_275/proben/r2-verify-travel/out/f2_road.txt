@@ -1,0 +1,10 @@
+=== s02_gildenbrett -> loc.crownheart
+    card T1: "Crownheart" group=far
+  T1 typed                             text="Reise: Crownheart"                        pulse={"rolled":true,"reason":null,"frame":"travel","p":10,"roll":70.13,"open":false,"misses":0} 
+    reply: now at loc.a_milestone_on_the_high_road (a milestone on the high road) approaching=undefined intents=[["loc.crownheart","active"]]
+    card T2: "Weiter nach Crownheart" group=underway
+  T2 typed (card offered now)          text="Reise: Weiter nach Crownheart"            pulse={"rolled":true,"reason":null,"frame":"travel","p":11,"roll":87.9,"open":false,"misses":1} 
+    reply: now at loc.a_ford_below_a_willow_stand (a ford below a willow stand) approaching=undefined intents=[["loc.crownheart","active"]]
+    card T3: "Weiter nach Crownheart" group=underway
+  T3 typed, the same card again        text="Reise: Weiter nach Crownheart"            pulse={"rolled":false,"reason":"repeat","frame":null,"p":null,"roll":null,"open":null,"misses":null} 
+  T3 free text, own words              text="I break camp and walk on."                pulse={"rolled":true,"reason":null,"frame":"travel","p":12,"roll":70.08,"open":false,"misses":2} 

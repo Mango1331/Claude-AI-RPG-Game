@@ -1,0 +1,7 @@
+state: at=realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats present=["pc","npc.npcweirworker"] enc=false pending=0
+worker: {"label":"Weir Fisherman Working The Eel-Weirs","descriptors":["fisherman","a figure working among the nets at the t","npc.weirworker"],"side":"neutral"}
+basket: {"marks":[],"for_quests":[],"id":"obj.t94.intact_weir_basket","name":"intact weir basket","kind":"item","stack":false,"qty":1,"unit":null,"use":"tool","holder":{"loc":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"},"source":{"turn":40,"how":"story"}}
+pane ground: [{"id":"obj.t94.intact_weir_basket","name":"intact weir basket","qty":1,"unit":null,"sale":false,"take":true,"why":null}] takeBlocked: null
+pane html has the button: true
+#take -> panels | [SYSTEM // TAKE] ⏎ 1. TAKES — intact weir basket along.
+   basket holder {"loc":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"} -> {"entity":"pc"} | minute 2145 -> 2145 | events turn.begun,cmd.interpreted,object.moved,cmd.resolved,outcome.recorded

@@ -1,0 +1,160 @@
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 5a084c22..88d77288 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -52,8 +52,8 @@ import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookP
+ import { approachedBy, sceneHandle } from './scene_handles.js';
+ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+ import { bookStealth } from '../checks.js';
+-import { groundAccess, attemptEvents, pendingSpring, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
+-import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, firstStop } from './dungeon.js';
++import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
++import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
+ import { livingOf, establishEvents, gateCheck, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
+ import {
+     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
+@@ -203,6 +203,9 @@ export function untilMinutes(content, s, until) {
+  * names neither a duration nor an end. A duration he names is the duration; an end he names runs to it (over
+  * midnight). Without either, rest and sleep are a question (the activity handler), anything else is the story's as in A.
+  */
++/** The steps that wait for a confirmed arrival when a GO of the same message comes first (the "arrival pending" rule). */
++export const AFTER_TRAVEL_TYPES = Object.freeze(['activity', 'attempt', 'take', 'use', 'buy', 'offer.accept', 'sell', 'pay', 'equip', 'unequip']);
++
+ export function engineMinutes(content, s, c) {
+     const t = content.rules.time;
+     if (Number.isInteger(c.minutes) && c.minutes > 0) return c.minutes;
+@@ -331,6 +334,7 @@ function roadLine(s, content, c, ctx, go) {
+     const roll = parseInt(hash32(`${s.meta?.seed ?? ''}|${s.turn}|${s.clock.minute}|${c.seq}|road`), 16) % 100;
+     ctx.auth.road = !held.length && roll < pct ? 'open' : 'quiet';
+     const toward = go.to ? placeName(s, go.to) : go.journey || go.name;
++    (ctx.roadLines ||= new Map()).set(go, ctx.extra.length);
+     if (held.length) ctx.extra.push(`THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${toward}: the story shows how they take it; nothing new meets him on this leg.`);
+     else if (ctx.auth.road === 'open') ctx.extra.push(`THE ROAD — this leg toward ${toward} may (not must) bring ONE concrete interruption that fits the land he crosses and the hour: people or creatures of this land, an obstacle on the way, a meeting. It stops the travel where it happens, short of where he is going; what he does about it (fight, pay, talk, flee, another way) is his decision, not the story's. Scenery, weather and far-off signs are atmosphere, not interruptions.`);
+     else ctx.extra.push(`THE ROAD — this leg toward ${toward} is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.`);
+@@ -441,7 +445,7 @@ function barred(f, toward) {
+  * part he has not seen yet he reaches by going on from where he is (the story shows it; the world applier keeps the
+  * way he took), unless what he names lies behind an obstacle here. Review of a5035f0: a room he knows of (a map) with
+  * no way to it known is something to look for a way to, not a place to arrive at; a walk through several rooms stops
+- * where a hidden trap waits (firstStop), so the trap is never stepped over.
++ * where a hidden trap catches him (D9, UI-1: the GO handler's trap loop over trapsOnWay; one he avoids stops nothing).
+  * @returns {{refuse?: object, to?: string, route?: object, explore?: string, stop?: string}}
+  */
+ /**
+@@ -517,8 +521,9 @@ function dungeonGo(s, c) {
+     if (w.danger) return { refuse: { status: 'clarify', reason: 'danger on the way', line: `CLARIFY — the way he knows to ${placeName(s, to)} leads back through ${placeName(s, w.danger.at)}, where he left ${w.danger.who.map((e) => who(s, e.id)).join(', ')}: does he go there?` } };
+     if (w.none && isRoom(s, to) && !linksAt(s, to).length) return { explore: to };
+     if (w.none) return { refuse: { status: 'refused', reason: 'no known way', line: `NO KNOWN WAY — he knows no open way from ${placeName(s, here)} to ${placeName(s, to)}: he stays where he is; another way has to be found first.` } };
+-    const stop = firstStop(s, w.path, w.ways);
+-    return { to, route: w, ...(stop ? { stop: stop.at } : {}) };
++    // D9 (UI-1): the hidden traps of this way are rolled by the GO handler in their order (trapsOnWay); a trap he
++    // avoids no longer stops the walk, only one that catches him
++    return { to, route: w };
+ }
+ 
+ /**
+@@ -865,16 +870,39 @@ const HANDLERS = {
+         // Patch 7: and one across the way he takes there (the tripwire on that doorway); review of a5035f0: a walk
+         // through several rooms that stops at a hidden trap on the way: the trap is the one at the stop, and the walk
+         // ends there (world.js viaStop)
+-        const stopAt = nav.stop || null;
+-        const legWays = stopAt ? nav.route.ways.slice(0, nav.route.path.indexOf(stopAt)) : nav.route?.ways || [];
+-        if (stopAt) go.stop = stopAt;
++        // D9 (UI-1, GPR1): every hidden trap of the way he takes, in the order he meets it (dungeon.js trapsOnWay), rolls now
++        // with this turn's dice; one he avoids does not stop him (the walk goes on to the next or to the end), the first
++        // that catches him is where the walk stops (go.stop), and the traps behind it are not rolled in this turn. A trap
++        // an earlier GO of this message rolled is not rolled again. Each is booked only once the reply confirms he got
++        // into its room (world.js): the authorization of a destination is no passage
++        let stopAt = null, passedTraps = 0;
+         if (envx?.c && known && envx.dice) {
+-            const pending = pendingSpring(s, content, envx.dice, { place: stopAt || c.to, seq: c.seq, ways: legWays.map((l) => l.feature).filter(Boolean) });
+-            if (pending) { ctx.conditionals.push(pending.conditional); ctx.extra.push(pending.line); }
++            const walk = nav.route?.path ? { path: nav.route.path, ways: nav.route.ways || [] } : { path: [s.scene.at, c.to], ways: [] };
++            const rolled = (ctx.trapsRolled ||= new Set());
++            for (const t of trapsOnWay(s, walk.path, walk.ways)) {
++                if (rolled.has(t.feature)) continue;
++                const passing = t.index < walk.path.length - 1;
++                const trap = wayTrap(s, content, envx.dice, { feature: t.feature, at: t.at, seq: c.seq, passing, room: placeName(s, t.at), path: walk.path, index: t.index });
++                if (!trap) continue;
++                rolled.add(t.feature);
++                ctx.conditionals.push(trap.conditional);
++                ctx.extra.push(trap.line);
++                if (trap.success) { if (passing) passedTraps++; continue; }
++                // GPR2: a trap that catches him is a fixed stop of this message; its later steps are not done
++                ctx.halt = { seq: c.seq, at: t.at };
++                if (passing) stopAt = t.at;
++                break;
++            }
++        }
++        if (stopAt) {
++            go.stop = stopAt;
++            // R3a: no line of this step drives on to the destination (THE ROAD of an older campaign included)
++            const road = ctx.roadLines?.get(go);
++            if (road != null && ctx.extra[road]?.startsWith('THE ROAD')) ctx.extra.splice(road, 1);
+         }
+         // Patch 7: back through rooms he knows, every way open: told in passing, no new decision on the way
+         if (stopAt) ctx.extra.push(`THE WAY — toward ${name}${nav.route.path.indexOf(stopAt) > 1 ? ` through ${nav.route.path.slice(1, nav.route.path.indexOf(stopAt)).map((id) => placeName(s, id)).join(', ')}` : ''}: the walk stops in ${placeName(s, stopAt)}, where what is said below happens; he is in ${placeName(s, stopAt)} after it, and goes on only by his next decision.`);
+-        else if (nav.route?.path?.length > 2) ctx.extra.push(`THE WAY — through ${nav.route.path.slice(1, -1).map((id) => placeName(s, id)).join(', ')}: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.`);
++        else if (nav.route?.path?.length > 2) ctx.extra.push(`THE WAY — through ${nav.route.path.slice(1, -1).map((id) => placeName(s, id)).join(', ')}: rooms he knows, every way on it open; tell the walk briefly, ${passedTraps ? 'only the hidden danger told here springs on it, and the walk goes on' : 'nothing new on the way unless the story has its own reason'}.`);
+         // Patch 2: a destination beyond his settlement, or a place he knows by report, is his goal until he reaches it
+         // (src/v4/intents.js); a quest's journey is that quest's own
+         if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+@@ -884,6 +912,8 @@ const HANDLERS = {
+         if (there.length) ctx.extra.push(`KNOWN AT ${name} (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): ${there.map((p) => `${p.label} (${p.id})`).join(' · ')}`);
+         // Patch 8 (pacing): a way he chose is carried to its end, never stopped for what changes nothing
+         if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.` };
++        // R3a (UI-1): once the stop of this step is fixed, no line of it has him reach the destination in this reply
++        if (stopAt) return { status: 'authorized', line: `GOES — toward ${name}: the walk ends in ${placeName(s, stopAt)} (THE WAY below); ${name} is not reached in this reply. Leave the next movement to Alaric.` };
+         const knownDungeonWay = envx?.c && inside && trueDungeonOf(s, c.to);
+         const pace = knownDungeonWay ? ' Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.' :
+             envx?.c ? ' Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.' : '';
+@@ -1841,6 +1871,22 @@ export function previewQuestAcceptance(state, content, quest) {
+     return HANDLERS['quest.accept'](s,content,{seq:1,type:'quest.accept',quest},ctx,e=>applyEvent(s,e),{c:true});
+ }
+ 
++/**
++ * UI masterplan §5.3 (E6): the handler of one command on a private copy, as previewQuestAcceptance does: its result and
++ * the events it would book, for a preview in the UI. Nothing of the state, the dice or the record changes.
++ */
++export function previewCommand(state, content, command) {
++    const s = structuredClone(state), ctx = newTurnContext(content), events = [];
++    // the context commandSequence gives a planner-path handler (no PULSE window, no dice: a preview rolls nothing)
++    ctx.auth.c = true;
++    ctx.engineLines = [];
++    const c = { seq: 1, ...command };
++    ctx.env = { msg: s.turn, commands: [c], text: '' };
++    ctx.pulse = null;
++    const r = HANDLERS[command.type](s, content, c, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
++    return { ...r, events };
++}
++
+ /** The command types the engine resolves (the vocabulary's commands must all be here: tests/unit/v4_turn.test.js). */
+ export const COMMAND_TYPES = Object.keys(HANDLERS);
+ 
+@@ -2112,13 +2158,16 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+         const invitation = envx.invitations && c.type === 'party' && (c.act === 'invite' ||
+             c.act === 'offer' && !c.agreement && (!s.party?.members[c.who] || s.party.members[c.who].mode === 'left'));
+         const afterTravel = envx.c && rulesetOf(s) >= 2 && ctx.auth.gos.length > 0
+-            && (invitation || ['activity', 'attempt', 'take', 'use', 'buy', 'offer.accept', 'sell', 'pay', 'equip', 'unequip'].includes(c.type));
++            && (invitation || AFTER_TRAVEL_TYPES.includes(c.type));
+         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
+         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
+         const cutShort = ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt;
+-        if (!cutShort && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
++        // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
++        // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause
++        const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
++        if (!cutShort && !halted && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
+         let destinationBuy = null;
+-        if (!cutShort && afterTravel && !unmet && c.type === 'buy') {
++        if (!cutShort && !halted && afterTravel && !unmet && c.type === 'buy') {
+             const go = ctx.auth.gos.at(-1);
+             // Existing destination or its explicit new name, never a portable unlimited permission.
+             if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || c.any_price)) {
+@@ -2130,6 +2179,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+             }
+         }
+         const r = cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
++            : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
+             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
+             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
+             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }

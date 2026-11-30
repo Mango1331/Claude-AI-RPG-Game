@@ -1,0 +1,10 @@
+s01_stadt@17 {"action":"context","asked":1125,"booked":[1125],"pulse":{"kind":"trace","exposure":"pause","cut":null},"panels":0}
+  outcome lines ["1. RESTS until morning — resolved by the engine: 1125 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: nothing to recover (HP, MP and STA are full);"]
+  planned books the same time/resources true
+  turn card (player record only) ["+18 h 45 min · Day 2, 08:00"]
+s01_stadt@33 {"action":"context","asked":975,"booked":[975],"pulse":{"kind":"strange","exposure":"pause","cut":null},"panels":0}
+  outcome lines ["1. RESTS until morning — resolved by the engine: 975 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: HP 81→90/90, MP 68→128/128; tell what came bac"]
+  planned books the same time/resources true
+  turn card (player record only) ["+16 h 15 min · Day 2, 08:00","HP +9 (90/90)","MP +60 (128/128)"]
+states tried / interrupted found [12,2]
+exit=0

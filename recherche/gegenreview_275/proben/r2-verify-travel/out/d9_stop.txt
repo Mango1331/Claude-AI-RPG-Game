@@ -1,0 +1,43 @@
+=== build 275
+F2 one arrive: hall                                           stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +15 min time=["15(travel)"] moved=["l1_s2"]
+      rejected=["time#1:past_stop:undefined","time#2:past_stop:undefined","expected#1:arrival_evidence:undefined"]
+F2 arrive part 3 (short), then hall                           stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +15 min time=["15(travel)"] moved=["l1_s3","l1_s2"]
+      rejected=["time#2:past_stop:undefined","expected#1:arrival_evidence:undefined"]
+F2 arrive part 2 (the stop), then hall                        stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +80 min time=["10(travel)","70(travel)"] moved=["l1_s2","guild_hall"]
+      rejected=[]
+F2 arrive town (cut), then hall                               stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +60 min time=["60(travel)"] moved=["l1_s2","guild_hall"]
+      rejected=["time#1:past_stop:undefined"]
+F2 arrive part 3, 2, 1, gate, hall                            stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +60 min time=["60(travel)"] moved=["l1_s3","l1_s2","l1_s1","old_crown_catacombs","guild_hall"]
+      rejected=[]
+F3 time 20 + time 60 + arrive hall (minutes BEFORE the arrive) stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +15 min time=["15(travel)"] moved=["l1_s2"]
+      rejected=["time#1:past_stop:undefined","time#2:past_stop:undefined","expected#1:arrival_evidence:undefined"]
+F3 arrive hall, THEN time 60 (minutes AFTER the arrive)       stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +60 min time=["60(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+F3 arrive hall only, no time                                  stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +15 min time=["15(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+narrator lines at the stop:
+   1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+   HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does no
+   THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+=== build 270
+F2 one arrive: hall                                           stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +80 min time=["20(travel)","60(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+F2 arrive part 3 (short), then hall                           stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +60 min time=["60(travel)"] moved=["l1_s3","l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+F2 arrive part 2 (the stop), then hall                        stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +80 min time=["10(travel)","70(travel)"] moved=["l1_s2","guild_hall"]
+      rejected=[]
+F2 arrive town (cut), then hall                               stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +80 min time=["80(travel)"] moved=["l1_s2","guild_hall"]
+      rejected=[]
+F2 arrive part 3, 2, 1, gate, hall                            stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=alderwatch.guild_hall    hp 52->44 +60 min time=["60(travel)"] moved=["l1_s3","l1_s2","l1_s1","old_crown_catacombs","guild_hall"]
+      rejected=[]
+F3 time 20 + time 60 + arrive hall (minutes BEFORE the arrive) stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +80 min time=["20(travel)","60(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+F3 arrive hall, THEN time 60 (minutes AFTER the arrive)       stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +60 min time=["60(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+F3 arrive hall only, no time                                  stop=l1_s2 spring=["feat.1@l1_s2:FAIL"] -> at=old_crown_catacombs.l1_s2 hp 52->44 +15 min time=["15(travel)"] moved=["l1_s2"]
+      rejected=["expected#1:arrival_evidence:undefined"]
+narrator lines at the stop:
+   1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is
+   HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does no
+   THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel

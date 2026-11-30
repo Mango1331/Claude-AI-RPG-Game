@@ -1,0 +1,9 @@
+U20@31 here loc.old_crown_catacombs.l1_s2
+  all features [["feat.1","swept ring with chipped stone bowl","l1_s2","hazard","active","hidden=true",null,null]]
+  featuresAt l1_s3 (not hidden) []
+U20@35 here loc.old_crown_catacombs.l1_s3
+  all features [["feat.1","swept ring with chipped stone bowl","l1_s2","hazard","active","hidden=true",null,null]]
+  featuresAt l1_s3 (not hidden) []
+U20@53 here loc.old_crown_catacombs.l1_s2
+  all features [["feat.1","swept ring with chipped stone bowl","l1_s2","hazard","disabled","hidden=false",null,{"turn":22,"minute":915,"how":"sprung"}],["feat.2","swept ring with chipped stone bowl","l1_s3","hazard","active","hidden=false",null,{"turn":22,"minute":835,"how":"seen"}]]
+  featuresAt l1_s3 (not hidden) [["feat.2","loc.old_crown_catacombs.l1_s3","active"]]

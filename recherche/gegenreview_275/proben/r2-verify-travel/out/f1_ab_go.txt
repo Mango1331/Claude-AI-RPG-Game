@@ -1,0 +1,18 @@
+engine=p270 at=loc.mossback_warrens (Mossback Warrens) history.at(-1)=loc.mossback_warrens.l1_s4
+input: #go loc.mossback_warrens.l1_s4
+  action=context notice= action_error= events=5 llm calls=none
+  resolutions: [{"type":"go","status":"authorized"}]
+  gos: [{"to":"loc.mossback_warrens.l1_s4","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false}}]
+  actions: 1. GOES — to chief's chamber (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+engine=p270 at=loc.old_crown_catacombs (Old Crown Catacombs) history.at(-1)=loc.old_crown_catacombs.l2_s3
+input: #go loc.old_crown_catacombs.l2_s3
+  action=context notice= action_error= events=5 llm calls=none
+  resolutions: [{"type":"go","status":"authorized"}]
+  gos: [{"to":"loc.old_crown_catacombs.l2_s3","mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":false}}]
+  actions: 1. GOES — to part 3 of level 2 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+engine=p275 at=loc.mossback_warrens (Mossback Warrens) history.at(-1)=loc.mossback_warrens.l1_s4
+input: #go loc.mossback_warrens.l1_s4
+  action=not_executed notice=Dieses Ziel ist von hier aus nicht verfügbar. action_error=Dieses Ziel ist von hier aus nicht verfügbar. events=0 llm calls=none
+engine=p275 at=loc.old_crown_catacombs (Old Crown Catacombs) history.at(-1)=loc.old_crown_catacombs.l2_s3
+input: #go loc.old_crown_catacombs.l2_s3
+  action=not_executed notice=Dieses Ziel ist von hier aus nicht verfügbar. action_error=Dieses Ziel ist von hier aus nicht verfügbar. events=0 llm calls=none

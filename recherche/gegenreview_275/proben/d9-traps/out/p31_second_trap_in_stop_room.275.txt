@@ -1,0 +1,5 @@
+turn 1 rolled: ["feat.1:FAIL"]
+after turn 1: l1_s2 feat.1:found/disabled@l1_s2 feat.9:hidden/active@l1_s2
+turn 2 (leaves part 2 for part 1) rolled: []
+after turn 2: l1_s1 feat.1:found/disabled@l1_s2 feat.9:hidden/active@l1_s2
+turn 3 (comes back into part 2) rolled: ["feat.9:FAIL"]

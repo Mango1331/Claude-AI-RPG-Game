@@ -1,0 +1,112 @@
+[
+ [
+  "ask",
+  []
+ ],
+ [
+  "reply",
+  "applied",
+  [
+   [
+    "offer.closed",
+    "offer.t60.3",
+    "expired"
+   ],
+   [
+    "offer.created",
+    "offer.t62.4",
+    360
+   ]
+  ]
+ ],
+ [
+  "accept",
+  "I sell 3 × F-Rank Risen Bones Bone, 1 × F-Rank Risen Bones Grave Dust, 3 × F-Rank Restless Skeleton Bone, 1 × F-Rank Restless Skeleton Grave Dust, 1 × F-Rank Armoured Skeleton Bone to buyer of hides and monster parts, broad woman with sawdust in her grey hair for 360 cp in total.",
+  [
+   {
+    "t": "object.moved",
+    "d": {
+     "id": "obj.loot.risen_bones.bone.f",
+     "to": {
+      "entity": "npc.npchide_buyer"
+     }
+    }
+   },
+   {
+    "t": "object.moved",
+    "d": {
+     "id": "obj.loot.risen_bones.dust.f",
+     "to": {
+      "entity": "npc.npchide_buyer"
+     }
+    }
+   },
+   {
+    "t": "object.moved",
+    "d": {
+     "id": "obj.loot.restless_skeleton.bone.f",
+     "to": {
+      "entity": "npc.npchide_buyer"
+     }
+    }
+   },
+   {
+    "t": "object.moved",
+    "d": {
+     "id": "obj.loot.restless_skeleton.dust.f",
+     "to": {
+      "entity": "npc.npchide_buyer"
+     }
+    }
+   },
+   {
+    "t": "object.moved",
+    "d": {
+     "id": "obj.loot.armoured_skeleton.bone.f",
+     "to": {
+      "entity": "npc.npchide_buyer"
+     }
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 480,
+     "delta": 360,
+     "why": "sold F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "npc.npchide_buyer",
+     "cp": 360,
+     "for": "F-Rank Risen Bones Bone ×3, F-Rank Risen Bones Grave Dust ×1, F-Rank Restless Skeleton Bone ×3, F-Rank Restless Skeleton Grave Dust ×1, F-Rank Armoured Skeleton Bone ×1",
+     "at": "loc.alderwatch.alderwatch_market_district",
+     "offer": "offer.t62.4"
+    }
+   },
+   {
+    "t": "offer.closed",
+    "d": {
+     "id": "offer.t62.4",
+     "status": "accepted"
+    }
+   }
+  ]
+ ],
+ [
+  "end",
+  {
+   "coin": 480,
+   "old": "expired",
+   "counter": "accepted",
+   "held": [
+    "obj.guild_plate",
+    "obj.reward.enct22.monold_crown_catacombs_c1_l1_e3.1"
+   ]
+  }
+ ]
+]

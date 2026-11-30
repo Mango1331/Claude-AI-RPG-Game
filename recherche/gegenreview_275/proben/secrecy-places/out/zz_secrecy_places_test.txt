@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: secrecy (covers the holes of the product tests): a hidden bar on the way next to him, hidden ways between known rooms and to the gate, creatures never seen, a disproved place
+ok 1 - secrecy (covers the holes of the product tests): a hidden bar on the way next to him, hidden ways between known rooms and to the gate, creatures never seen, a disproved place
+  ---
+  duration_ms: 1224.228674
+  type: 'test'
+  ...
+# Subtest: secrecy: hidden traps (room, next part, destination), their state and place; the Dungeon's encounters, seals and companies ahead
+ok 2 - secrecy: hidden traps (room, next part, destination), their state and place; the Dungeon's encounters, seals and companies ahead
+  ---
+  duration_ms: 915.307913
+  type: 'test'
+  ...
+# Subtest: secrecy (RED on d853050e, finding F1): a place whose Dungeon classification is hidden from him is offered like any other place
+not ok 3 - secrecy (RED on d853050e, finding F1): a place whose Dungeon classification is hidden from him is offered like any other place
+  ---
+  duration_ms: 31.325546
+  type: 'test'
+  location: '/tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/secrecy-places/engine/tests/ui/zz_secrecy_places.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    s01@110 town: hidden classification of a known site
+    + actual - expected
+    
+    + [
+    +   'travel.groups.1.options.6.tags.1: "__undef__"  =>  Dungeon',
+    +   'travel.groups.1.options.6.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt',
+    +   'travel.groups.1.options.6.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate',
+    +   'travel.groups.1.options.6.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge',
+    +   'travel.groups.1.options.6.gate: "__undef__"  =>  true'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'travel.groups.1.options.6.tags.1: "__undef__"  =>  Dungeon'
+    1: 'travel.groups.1.options.6.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt'
+    2: 'travel.groups.1.options.6.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate'
+    3: 'travel.groups.1.options.6.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge'
+    4: 'travel.groups.1.options.6.gate: "__undef__"  =>  true'
+  operator: 'deepStrictEqual'
+  stack: |-
+    same (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/secrecy-places/engine/tests/ui/zz_secrecy_places.test.js:16:12)
+    TestContext.<anonymous> (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/secrecy-places/engine/tests/ui/zz_secrecy_places.test.js:40:44)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2521.442555

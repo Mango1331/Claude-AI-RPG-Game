@@ -1,0 +1,7 @@
+calm states with the section drawn: 118; no pair attackable at all: 30; some pairs refused: 5
+  s07_kampf#22 at loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market: targets=Merchant | reasons=No active hostile relationship with that target.
+  s07_kampf#24 at loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market: targets=Merchant | reasons=No active hostile relationship with that target.
+  s07_kampf#30 at loc.alderwatch.guild_hall: targets=Merchant B | reasons=No active hostile relationship with that target.
+  s07_kampf#32 at loc.alderwatch.guild_hall: targets=Merchant B | reasons=No active hostile relationship with that target.
+  s07_kampf#34 at loc.alderwatch.deylmeres_readings_requisites: targets=Deylmere | reasons=No active hostile relationship with that target.
+  s07_kampf#36 at loc.alderwatch.deylmeres_readings_requisites: targets=Deylmere, Mistress Corr | reasons=No active hostile relationship with that target.

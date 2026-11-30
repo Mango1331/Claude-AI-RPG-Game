@@ -1,0 +1,6 @@
+pristine : pairs run: 422; identical: 416; with a visible difference: 6 {"T1":5,"T9":1}
+mutant A exits from the full state: pairs run: 422; identical: 392; with a visible difference: 30 {"F7":12,"F7b":12,"T1":5,"T9":1}
+mutant B hidden ways offered: pairs run: 422; identical: 396; with a visible difference: 26 {"L3":10,"L4":10,"T1":5,"T9":1}
+mutant D map draws hidden ways: pairs run: 422; identical: 394; with a visible difference: 28 {"L3":10,"L4":12,"T1":5,"T9":1}
+mutant H map counts never-seen creatures: pairs run: 422; identical: 388; with a visible difference: 34 {"E1":14,"E2":14,"T1":5,"T9":1}
+mutant I disproved place offered: pairs run: 422; identical: 408; with a visible difference: 14 {"T1":5,"R1":8,"T9":1}

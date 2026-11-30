@@ -1,0 +1,17 @@
+real state s07@43: at=deylmeres_readings_requisites present=["pc","npc.ossen","npc.deylmere","npc.mistress_corr"] offers=["offer.t34.5:repriced","offer.t36.6:repriced","offer.t38.7:open","offer.t42.8:open"] stone={"loc":"loc.alderwatch.deylmeres_readings_requisites"} coin=878
+real state s07@45: at=deylmeres_readings_requisites present=["pc","npc.ossen","npc.deylmere","npc.mistress_corr"] offers=["offer.t34.5:repriced","offer.t36.6:repriced","offer.t38.7:open","offer.t42.8:accepted"] stone={"loc":"loc.alderwatch.deylmeres_readings_requisites"} coin=658
+real state s07@47: at=deylmeres_readings_requisites present=["pc","npc.ossen","npc.deylmere","npc.mistress_corr"] offers=["offer.t34.5:repriced","offer.t36.6:repriced","offer.t38.7:open","offer.t42.8:accepted"] stone={"loc":"loc.alderwatch.deylmeres_readings_requisites"} coin=658
+keeper: {"name":"Deylmere","descriptors":["merchant","small, grey, precise man","spectacles on a chain","copying a page in an even hand","npc.deylmere"]} occupation facts: ["merchant","arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions"]
+traderHere(keeper) now: true (open offer: true )
+ground while his manual offer is open: [{"name":"E-rank Frost Ward skill stone, grey with a pale blue thread","take":false,"why":"trader","sale":false}]
+trade draft: I buy 1 × Mana Sense — manual, Deylmere's transcription from Deylmere, arcanist bookseller: mana arts manuals and rare skill stones, sells his own transcriptions, small for 130 cp in total.
+  bought: transaction.completed {"offer":"offer.t38.7","lines":["l1"],"cp":130,"seller":"npc.deylmere"} | offer.closed {"id":"offer.t38.7","status":"accepted"}
+after the purchase: at=deylmeres_readings_requisites present=["pc","npc.ossen","npc.deylmere","npc.mistress_corr"] offers=["offer.t34.5:repriced","offer.t36.6:repriced","offer.t38.7:accepted","offer.t42.8:accepted"] stone={"loc":"loc.alderwatch.deylmeres_readings_requisites"} coin=528
+traderHere(keeper) after: true
+ground now: [{"name":"E-rank Frost Ward skill stone, grey with a pale blue thread","take":false,"why":"trader","sale":false}]
+takeBlocked(stone): trader
+pane offers "Aufheben" for the stone: false
+#take -> panels | [SYSTEM // TAKE] ⏎ A trader is here: what lies in a shop or by a seller is bought or asked for in the story. Nothing was taken.
+   stone holder {"loc":"loc.alderwatch.deylmeres_readings_requisites"} -> {"loc":"loc.alderwatch.deylmeres_readings_requisites"} | coin 528 -> 528 | minute 605 -> 605 | events 
+free text take -> context | resolutions [["take","resolved",null]] | stone holder {"entity":"pc"} | events turn.begun,cmd.interpreted,object.moved,cmd.resolved,pulse.rolled,outcome.recorded
+   narrator line: "1. TAKES — E-rank Frost Ward skill stone, grey with a pale blue thread (1 stone) along."

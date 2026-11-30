@@ -1,0 +1,24 @@
+
+== nothing between the reply and the next message
+  place loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market (start loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market) | reply rejections ["no_go:arrive"]
+  planner hint: ["PREVIOUS ARRIVAL (engine): loc.crownheart was not reached. Use HERE as the starting place for the current PLAYER MESSAGE."]
+  planner RECENT text: "He walks on and on until the spires of Crownheart rise before him; he passes its gate."
+  narrator lines about the refused arrival: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here carry forward."]
+
+== #use obj.t23.trail_ration between the reply and the next message
+  place loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market (start loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market) | reply rejections ["no_go:arrive"]
+  planner hint: []
+  planner RECENT text: "He walks on and on until the spires of Crownheart rise before him; he passes its gate."
+  narrator lines about the refused arrival: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here carry forward."]
+
+== #unequip weapon between the reply and the next message
+  place loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market (start loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market) | reply rejections ["no_go:arrive"]
+  planner hint: []
+  planner RECENT text: "He walks on and on until the spires of Crownheart rise before him; he passes its gate."
+  narrator lines about the refused arrival: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here carry forward."]
+
+== #status between the reply and the next message
+  place loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market (start loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market) | reply rejections ["no_go:arrive"]
+  planner hint: []
+  planner RECENT text: "He walks on and on until the spires of Crownheart rise before him; he passes its gate."
+  narrator lines about the refused arrival: ["WHERE — provisioner's stall on the north row of the market (Alderwatch). The last reply's Crownheart was not reached. Only established observations from here carry forward."]

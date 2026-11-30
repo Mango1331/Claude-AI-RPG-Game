@@ -1,0 +1,3 @@
+contracts 142 verbs [["DEFEAT",142]]
+quest.ready events 58 by the commands of the turn [["-",58]]
+ready in a turn with a take 0 []

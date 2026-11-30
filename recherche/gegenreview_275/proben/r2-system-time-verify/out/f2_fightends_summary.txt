@@ -1,0 +1,1 @@
+fight ends with dead present: 255 (in a Dungeon 135, outside 120); leading run of admin-like player messages after the end: {"0":204,"1":47,"2":4,"3":0}

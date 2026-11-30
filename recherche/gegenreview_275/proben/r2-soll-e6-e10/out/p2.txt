@@ -1,0 +1,16 @@
+
+(c) payment cards open before the system action [["dec.pay.t12.1",5]]
+  after #use obj.t23.trail_ration: event types ["turn.begun","cmd.interpreted","object.consumed","cmd.resolved","decision.closed","outcome.recorded"]
+  cards open after 0
+  decision state []
+  #pay afterwards ["[SYSTEM // PAY]\nNOT PAID — there is no open payment card dec.pay.t12.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands.","coin unchanged"]
+  after #unequip weapon: cards open 0
+
+(b) rest,rest: pulse events 1st/2nd [["pulse.rolled"],[]]
+    pulse of 1st {"rolled":true,"open":false}
+    pulse of 2nd {"rolled":false,"reason":"repeat"}
+    item used in between obj.guild_plate
+    mid panel [SYSTEM // DROP]
+1. DROPS — Guild plate; it stays here, not his gear until he takes it again.
+  rest,#drop,rest: pulse events of the 2nd rest ["pulse.rolled"]
+    pulse of 2nd rest {"rolled":true,"open":false}

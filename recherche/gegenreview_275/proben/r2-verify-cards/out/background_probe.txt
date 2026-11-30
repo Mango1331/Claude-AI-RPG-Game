@@ -1,0 +1,15 @@
+1 hall, automatic              : avereth_guild_hall(guild hall) > avereth_street(kind) > avereth_city(size) > avereth_default(default)
+2 manual "my_hall.png" (the file exists) -> shown: my_hall.png (manual)
+2 manual "my_hall.jpeg" (the file exists) -> shown: avereth_guild_hall.jpg (guild hall)   <== his own choice is NOT shown
+2 manual "my_hall.gif" (the file exists) -> shown: avereth_guild_hall.jpg (guild hall)   <== his own choice is NOT shown
+2 manual "my_hall.avif" (the file exists) -> shown: avereth_guild_hall.jpg (guild hall)   <== his own choice is NOT shown
+2 manual "My Hall.JPG" (the file exists) -> shown: My Hall.JPG (manual)
+2 manual "my.hall.v2.webp" (the file exists) -> shown: my.hall.v2.webp (manual)
+3 unknown place id in the scene: avereth_default(default)
+3 manual key of an unknown id   : avereth_guild_hall(guild hall) > avereth_street(kind) > avereth_city(size) > avereth_default(default)
+3 manual value not a string     : 42(manual) > avereth_guild_hall(guild hall) > avereth_street(kind) > avereth_city(size) > avereth_default(default) | avereth_guild_hall(guild hall) > avereth_street(kind) > avereth_city(size) > avereth_default(default)
+3 null state                    : avereth_default(default)
+4 the same hall at 23:00        : avereth_guild_hall_night(guild hall) > avereth_guild_hall(guild hall) > avereth_street_night(kind) > avereth_street(kind) > avereth_city_night(size) > avereth_city(size) > avereth_default_night(default) > avereth_default(default)
+5 out in the land, plain        : avereth_wilderness(travel) > avereth_default(default)
+5 same place, a true Dungeon he does not know of: avereth_realm_duskreach_the_eel_weirs_on_the_duskreach_reed_flats_gate(dungeon) > avereth_dungeon_gate(dungeon) > avereth_default(default)
+6 the Copper Kettle             : avereth_street_evening(kind) > avereth_street(kind) > avereth_city_evening(size) > avereth_city(size) > avereth_default_evening(default) > avereth_default(default) | people whose place it is: innkeeper [innkeeper:public; innkeeper]

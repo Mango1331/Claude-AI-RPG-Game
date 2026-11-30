@@ -1,0 +1,22 @@
+a  hall (authorized destination)         at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=["expected#1:arrival_evidence:undefined"] → ok
+   springs [{"seq":1,"feature":"feat.1","at":"l1_s2","success":true,"passed":false,"roll":10}] 
+   lines [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way ",
+  'HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS; he avoids it, unhar',
+  "THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on ",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c"
+]
+b1 part 3 (before the trap room)         at=loc.old_crown_catacombs.l1_s3      feat.1=hidden/active checks=[] rejected=[] → ok
+b2 part 2 (the trap room)                at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+b3 part 1 (after the trap room)          at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+b4 gate / dungeon root (after)           at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+c1 town instead of its hall              at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+c2 the realm road                        at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+c3 a new stop on the road                at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+c4 another place of the town (verge)     at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d1 part 3, then hall                     at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=["expected#1:arrival_evidence:undefined"] → ok
+d2 gate, then town                       at=loc.alderwatch                     feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d3 town, then hall                       at=loc.alderwatch.guild_hall          feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d4 realm road, then hall                 at=loc.alderwatch.guild_hall          feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+d5 part 3, then town                     at=loc.old_crown_catacombs.l1_s2      feat.1=found/disabled checks=["feat.1:10:true"] rejected=[] → ok
+e  no arrival                            at=loc.old_crown_catacombs.l1_s4      feat.1=hidden/active checks=[] rejected=[] → ok

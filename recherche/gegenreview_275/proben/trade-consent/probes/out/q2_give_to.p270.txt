@@ -1,0 +1,20 @@
+
+=== market s07@25: at=loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market present=["pc","npc.ossen","npc.npcstallholder"] enc=false pending=0
+ [planned] to=npc.ossen: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.ossen"},"qty":1,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+ [planned] to=npc.npcstallholder: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcstallholder"},"qty":1,"split":"obj.test.healing_potion_t12_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+ [planned] to=pc: abort / NOT EXECUTED — planner failed: the engine could not safely understand this input :: no transfer :: []
+ [planned] to=npc.garrick: abort / NOT EXECUTED — planner failed: the engine could not safely understand this input :: no transfer :: []
+ [planned] to=npc.nobody: abort / NOT EXECUTED — planner failed: the engine could not safely understand this input :: no transfer :: []
+ [planned] to=guild: abort / NOT EXECUTED — planner failed: the engine could not safely understand this input :: no transfer :: []
+
+=== ambush s09@37: at=loc.alderwatch.alderwatch_east_gate present=["pc","npc.npcwiry_adventurer","npc.sera","npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"] enc=false pending=0
+ [planned] to=npc.npcambush_leader: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcambush_leader"},"qty":1,"split":"obj.test.healing_potion_t15_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+ [planned] to=npc.sera: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.sera"},"qty":1,"split":"obj.test.healing_potion_t15_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+
+=== dock bear s08@39: at=realm.valedorn_crown.the_coldwell_boathouses_and_reed_bank_on_the_coldwell_water_north_of_alderwatch present=["pc","npc.ossen","npc.npcfisher_woman","mon.creaturedock_bear"] enc=false pending=0
+ [planned] to=mon.creaturedock_bear: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"mon.creaturedock_bear"},"qty":1,"split":"obj.test.healing_potion_t19_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+ [planned] to=npc.npcfisher_woman: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.npcfisher_woman"},"qty":1,"split":"obj.test.healing_potion_t19_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+
+=== catacomb s07@53: at=loc.old_crown_catacombs.l1_s1 present=["pc","npc.ossen","mon.old_crown_catacombs_c1_l1_e1_1","mon.old_crown_catacombs_c1_l1_e1_2"] enc=false pending=0
+ [planned] to=mon.old_crown_catacombs_c1_l1_e1_1: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"mon.old_crown_catacombs_c1_l1_e1_1"},"qty":1,"split":"obj.test.healing_potion_t26_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]
+ [planned] to=npc.ossen: context :: object.moved {"id":"obj.test.healing_potion","to":{"entity":"npc.ossen"},"qty":1,"split":"obj.test.healing_potion_t26_1","delivery_origin":"obj.test.healing_potion","delivery_capacity":3} :: [["give","resolved",null]]

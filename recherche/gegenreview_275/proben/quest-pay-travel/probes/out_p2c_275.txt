@@ -1,0 +1,154 @@
+ENGINE /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/quest-pay-travel/probes/../../../p275/avereth-engine
+
+== C1 pay debt after GO, closed, arrives STALL
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:pay:refused(arrival pending)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. NOT DONE — \"pay the stallholder the 30 copper I owe him\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"location\":\"loc.alderwatch\",\"place\":\"provisione",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"pay the stallholder the 30 copper I owe him\" → pay: arrival pending",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": {
+  "items": [
+   "Ort: provisioner's stall on the north row of the market",
+   "+1 h · Day 1, 14:20",
+   "MP +23 (430/472)",
+   "Zahlung nicht erfolgt: „pay the stallholder the 30 copper I owe him“ – die Ankunft steht noch aus"
+  ],
+  "details": [],
+  "world": null
+ },
+ "extra": {
+  "place": "provisioner's stall on the north row of the market",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== C2 pay debt after GO, closed, no arrival
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:pay:refused(arrival pending)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. NOT DONE — \"pay the stallholder the 30 copper I owe him\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"pay the stallholder the 30 copper I owe him\" → pay: arrival pending"
+ ],
+ "card": {
+  "items": [
+   "Reise unterbrochen: provisioner's stall on the north row of the market nicht erreicht",
+   "Zahlung nicht erfolgt: „pay the stallholder the 30 copper I owe him“ – die Ankunft steht noch aus"
+  ],
+  "details": [],
+  "world": null
+ },
+ "extra": {
+  "place": "Old Crown Catacombs",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}

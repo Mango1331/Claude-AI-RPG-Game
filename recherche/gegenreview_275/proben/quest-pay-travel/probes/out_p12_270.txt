@@ -1,0 +1,289 @@
+
+== P1 arrives, 4 copper named (within the limit)
+{
+ "player": [
+  "1:go:authorized",
+  "2:buy:conditional[arrive_and_price]"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "after": {
+  "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+  "coin": 654,
+  "rations": [
+   "trail ration×1",
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"location\":\"loc.alderwatch\",\"place\":\"provisione",
+   "transaction.completed:{\"offer\":\"offer.t90.9\",\"lines\":[\"l1\"],\"cp\":4,\"seller\":\"npc.npcstallholder\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":654,\"delta\":-4,\"why\":\"trail ration\"}",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"accepted\"}",
+   "cmd.completed:{\"seq\":2,\"ok\":true}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": [
+   "BOUGHT — trail ration for 4 cp from the merchant (booked after the reply, within the price he had agreed to)"
+  ]
+ },
+ "panel": [
+  "COIN -4 Copper → 6 Gold 5 Silver 4 Copper · trail ration",
+  "ITEM + trail ration (1 portion)",
+  "MP 407 + 23 = 430/472 · travel",
+  "BOUGHT — trail ration for 4 cp from the merchant (booked after the reply, within the price he had agreed to)"
+ ],
+ "res": {
+  "changed": true,
+  "applied": true
+ },
+ "afterSwipe": {
+  "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+  "coin": 654,
+  "rations": [
+   "trail ration×1",
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ }
+}
+
+== P2 arrives, 9 copper named (above the limit)
+{
+ "player": [
+  "1:go:authorized",
+  "2:buy:conditional[arrive_and_price]"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "after": {
+  "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites",
+   "offer.t90.9:npc.npcstallholder@loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "purchases": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"location\":\"loc.alderwatch\",\"place\":\"provisione",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"too_expensive\"}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: 9 cp is above his limit of 5 cp"
+  ]
+ },
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel",
+  "NOT BOUGHT — trail ration: 9 cp is above his limit of 5 cp",
+  "Warenangebot (1)SHOP — merchant: trail ration · 1 for 9 cp · ordinary item; no combat stats"
+ ],
+ "res": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== P3 stops in the town; a hawker there names 4 copper
+{
+ "player": [
+  "1:go:authorized",
+  "2:buy:conditional[arrive_and_price]"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "after": {
+  "at": "loc.alderwatch",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites",
+   "offer.t90.9:npc.hawker@loc.alderwatch"
+  ],
+  "purchases": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provisioners_st",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel",
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.",
+  "Warenangebot (1)SHOP — merchant: trail ration · 1 for 4 cp · ordinary item; no combat stats"
+ ],
+ "res": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== P4 OPEN window: a pedlar on the road names 4 copper (road stop)
+{
+ "player": [
+  "1:go:authorized",
+  "2:buy:conditional[arrive_and_price]"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "after": {
+  "at": "realm.valedorn_crown",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites",
+   "offer.t90.9:npc.pedlar@realm.valedorn_crown"
+  ],
+  "purchases": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to provisioner's stall on the north row of the market\"}",
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provisioners_st",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.",
+  "Warenangebot (1)SHOP — merchant: trail ration · 1 for 4 cp · ordinary item; no combat stats"
+ ],
+ "res": {
+  "changed": true,
+  "applied": true
+ }
+}
+
+== P5 no arrival; the warden at the gate names 4 copper
+{
+ "player": [
+  "1:go:authorized",
+  "2:buy:conditional[arrive_and_price]"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites"
+  ],
+  "purchases": []
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "rations": [
+   "trail ration×1"
+  ],
+  "decisions": [],
+  "openOffers": [
+   "offer.t38.7:npc.deylmere@loc.alderwatch.deylmeres_readings_requisites",
+   "offer.t90.9:npc.npcchapel_warden@loc.old_crown_catacombs"
+  ],
+  "purchases": []
+ },
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provisioners_st",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase.",
+  "Warenangebot (1)SHOP — merchant: trail ration · 1 for 4 cp · ordinary item; no combat stats"
+ ],
+ "res": {
+  "changed": true,
+  "applied": true
+ }
+}

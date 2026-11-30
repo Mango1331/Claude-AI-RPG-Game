@@ -1,0 +1,10 @@
+engine: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/skeptic-soll-e1/engine
+hall only                          at=loc.alderwatch.guild_hall    trap booked=true  plan rule books=true  same  (roll 10, success true, passed true; rejected: -)
+trap room part 2 only              at=cata.l1_s2                   trap booked=true  plan rule books=true  same  (roll 10, success true, passed true; rejected: -)
+part 1 only                        at=cata.l1_s1                   trap booked=true  plan rule books=true  same  (roll 10, success true, passed true; rejected: -)
+gate only                          at=cata                         trap booked=true  plan rule books=true  same  (roll 10, success true, passed true; rejected: -)
+town Alderwatch only               at=loc.alderwatch               trap booked=false plan rule books=true  DIFFERENT  (roll 10, success true, passed true; rejected: -)
+town, then hall                    at=loc.alderwatch.guild_hall    trap booked=false plan rule books=true  DIFFERENT  (roll 10, success true, passed true; rejected: -)
+part 3, town, hall                 at=loc.alderwatch.guild_hall    trap booked=false plan rule books=true  DIFFERENT  (roll 10, success true, passed true; rejected: -)
+road of the realm only             at=realm.valedorn_crown         trap booked=false plan rule books=true  DIFFERENT  (roll 10, success true, passed true; rejected: -)
+part 3 only (before the trap)      at=cata.l1_s3                   trap booked=false plan rule books=false same  (roll 10, success true, passed true; rejected: -)

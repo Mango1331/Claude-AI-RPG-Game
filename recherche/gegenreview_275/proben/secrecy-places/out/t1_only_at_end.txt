@@ -1,0 +1,1 @@
+{"statesInsideALivingDungeon":96,"atTheEndOfTheLevel":24,"withDifferenceAtTheEnd":24,"atTheFrontierBeforeTheEnd":70,"frontierIdentical":70,"withDifferenceElsewhere":0}

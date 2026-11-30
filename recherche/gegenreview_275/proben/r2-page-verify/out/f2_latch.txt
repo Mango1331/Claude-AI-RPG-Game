@@ -1,0 +1,29 @@
+=== p275
+build: 4.3.0-c.6.6.275
+0 before anything: {"restDisabled":false,"restReason":"","sendDisabled":false,"status":"Bereit","input":"","useNowShown":"obj.t23.trail_ration","travelAnswer":"Bereit","chip":"Reise: Adventurers' Guild hall, Alderwatch"}
+1 a narrated turn: chat length: [25,27]
+2 /cut: slash commands run / chat length: [["/cut 25-26"],25]
+2 events of /cut: ["generation_started","message_deleted","message_deleted"]
+2 after /cut (nothing runs): {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Gespeichert","input":"","useNowShown":"obj.t23.trail_ration","useNow":"clicked","afterUse":"Erzählung läuft.","inputAfterUse":"","len":25,"travelAnswer":"Erzählung läuft.","chip":null}
+3 after a chat switch: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Bereit","input":""}
+3b back in market: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Bereit","input":"","useNowShown":"obj.t23.trail_ration","useNow":"clicked","afterUse":"Erzählung läuft.","inputAfterUse":"","len":25,"travelAnswer":"Erzählung läuft.","chip":null}
+4 after the next typed narrated turn: {"restDisabled":false,"restReason":"","sendDisabled":false,"status":"Gespeichert","input":"","useNowShown":"obj.t23.trail_ration","travelAnswer":"Gespeichert","chip":"Reise: Adventurers' Guild hall, Alderwatch"}
+5 offline: click Rast beginnen: clicked
+5 offline: SillyTavern returned without a connection: 1
+6 connected again, the command still in the input: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Gespeichert","input":"#rest 30","useNowShown":"obj.t23.trail_ration","travelAnswer":"Erzählung läuft.","chip":null}
+dom errors: []
+emitter errors: []
+=== p270
+build: 4.3.0-c.6.6.270
+0 before anything: {"restDisabled":false,"restReason":"","sendDisabled":false,"status":"Bereit","input":""}
+1 a narrated turn: chat length: [25,27]
+2 /cut: slash commands run / chat length: [["/cut 25-26"],25]
+2 events of /cut: ["generation_started","message_deleted","message_deleted"]
+2 after /cut (nothing runs): {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Gespeichert","input":""}
+3 after a chat switch: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Bereit","input":""}
+3b back in market: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Bereit","input":""}
+4 after the next typed narrated turn: {"restDisabled":false,"restReason":"","sendDisabled":false,"status":"Gespeichert","input":""}
+5 offline: SillyTavern returned without a connection: 1
+6 connected again, the command still in the input: {"restDisabled":true,"restReason":"Erzählung läuft.","sendDisabled":true,"status":"Gespeichert","input":"#rest 30"}
+dom errors: []
+emitter errors: []

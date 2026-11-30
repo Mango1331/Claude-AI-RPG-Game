@@ -1,0 +1,1 @@
+{"alone / attackable":72,"with companion / NOT attackable":30,"with companion / attackable":16}

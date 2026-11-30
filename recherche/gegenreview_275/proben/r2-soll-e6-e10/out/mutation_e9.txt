@@ -1,0 +1,17 @@
+baseline
+ℹ pass 4
+ℹ fail 0
+A known bar never drawn
+ℹ pass 4
+ℹ fail 0
+B left creatures not counted
+ℹ pass 4
+ℹ fail 0
+C notes dropped
+ℹ pass 4
+ℹ fail 0
+D hidden bar shown
+✖ E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon's own data change nothing (4.903998ms)
+ℹ pass 3
+ℹ fail 1
+✖ failing tests:

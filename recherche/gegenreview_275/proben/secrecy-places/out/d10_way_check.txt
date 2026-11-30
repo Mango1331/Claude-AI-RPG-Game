@@ -1,0 +1,14 @@
+
+== no hidden danger (the trap feat.1 removed)
+   before sending: Zum Ausgang: Old Crown Catacombs [offen] | Hinaus und weiter: Adventurers' Guild hall, Alderwatch [offen] | Hinaus und weiter: Alderwatch [offen]
+   after sending "#go loc.alderwatch.guild_hall" (the GO handler): gos [{"to":"loc.alderwatch.guild_hall","stop":null,"mode":"travel"}]; springs []; refusals [["go","authorized",""]]
+
+== the archived state: hidden trap feat.1 in part 2
+   before sending: Zum Ausgang: Old Crown Catacombs [offen] | Hinaus und weiter: Adventurers' Guild hall, Alderwatch [offen] | Hinaus und weiter: Alderwatch [offen]
+   after sending "#go loc.alderwatch.guild_hall" (the GO handler): gos [{"to":"loc.alderwatch.guild_hall","stop":null,"mode":"travel"}]; springs [["feat.1",true,true]]; refusals [["go","authorized",""]]
+
+== plus a hidden bar on the way part 2 -> part 1
+   before sending: Zum Ausgang: Old Crown Catacombs [offen] | Hinaus und weiter: Adventurers' Guild hall, Alderwatch [offen] | Hinaus und weiter: Alderwatch [offen]
+   after sending "#go loc.alderwatch.guild_hall" (the GO handler): gos []; springs []; refusals [["go","refused","blocked"]]
+
+the cards of the way out before sending, variants 2 and 3 identical: true | (variant 1 differs only by the known, spent trap: no card text involved: true )

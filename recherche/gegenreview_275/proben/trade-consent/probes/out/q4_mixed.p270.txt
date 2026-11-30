@@ -1,0 +1,16 @@
+--- trade.ask (bid request for the pouch) in mixed mode, s08@23 (an open offer of the stallholder: trail ration 2 cp)
+[trade] a exact binding: context calls=plan coin 30->30 error=null events=[decision.opened {"decision":{"id":"dec.t11.1","kind":"sale","what":"Small Pouch","object":"item.small_pouch","seller":"n] res=[[1,"sell","pending","no_price"]]
+[trade] b + extra buy of the ration: not_executed calls=plan coin 30->30 error="Zusätzlichen Handel als eigene freie Eingabe klären." events=[] res=[]
+[trade] c + extra offer.accept: not_executed calls=plan coin 30->30 error="Zusätzlichen Handel als eigene freie Eingabe klären." events=[] res=[]
+[trade] d + extra pay: not_executed calls=plan coin 30->30 error="Zusätzlichen Handel als eigene freie Eingabe klären." events=[] res=[]
+[trade] e + extra give: not_executed calls=plan coin 30->30 error="Zusätzlichen Handel als eigene freie Eingabe klären." events=[] res=[]
+[trade] f bound sell with another quantity: not_executed calls=plan coin 30->30 error="Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert" events=[] res=[]
+[trade] g bound sell to the companion: not_executed calls=plan coin 30->30 error="Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert" events=[] res=[]
+[trade] h bound sell with a lowest price added: not_executed calls=plan coin 30->30 error="Unbekannte Felder in der Auswahlbindung" events=[] res=[]
+[trade] i + extra go: context calls=plan coin 30->30 error=null events=[decision.opened {"decision":{"id":"dec.t11.1","kind":"sale","what":"Small Pouch","object":"item.small_pouch","seller":"n] res=[[1,"sell","pending","no_price"],[2,"go","authorized",null]]
+[trade] j binding says conflict: not_executed calls=plan coin 30->30 error="HUD und Freitext sind noch nicht eindeutig verbunden" events=[] res=[]
+[trade] k no binding at all: not_executed calls=plan coin 30->30 error="HUD und Freitext sind noch nicht eindeutig verbunden" events=[] res=[]
+[trade] l planner drops the selection, keeps a go: not_executed calls=plan coin 30->30 error="Auswahlbindung fehlt oder ist doppelt" events=[] res=[]
+--- trade.ask against an open bid (user08: 352 cp for the lot), mixed mode: the planner words it as a sale
+[trade] m exact binding, quote "I sell all of them": context calls=plan coin 120->120 error=null events=[decision.opened {"decision":{"id":"dec.t28.1","kind":"sale","what":"F-Rank Risen Bones Bone","object":"obj.loot.risen_bo | decision.opened {"decision":{"id":"dec.t28.2","kind":"sale","what":"F-Rank Risen Bones Grave Dust","object":"obj.loot.ri | decision.opened {"decision":{"id":"dec.t28.3","kind":"sale","what":"F-Rank Restless Skeleton Bone","object":"obj.loot.re | decision.opened {"decision":{"id":"dec.t28.4","kind":"sale","what":"F-Rank Restless Skeleton Grave Dust","object":"obj.l | decision.opened {"decision":{"id":"dec.t28.5","kind":"sale","what":"F-Rank Armoured Skeleton Bone","object":"obj.loot.ar] res=[[1,"sell","pending","no_price"],[2,"sell","pending","no_price"],[3,"sell","pending","no_price"],[4,"sell","pending","no_price"],[5,"sell","pending","no_price"]]
+[trade] n + extra offer.accept of the bid: not_executed calls=plan coin 120->120 error="Zusätzlichen Handel als eigene freie Eingabe klären." events=[] res=[]

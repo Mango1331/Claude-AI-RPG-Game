@@ -1,0 +1,270 @@
+
+== first roll passed: after the walk the reply ended in part 3
+{
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "hp": 52,
+ "coin": 60,
+ "quest": "active",
+ "feat1": [
+  true,
+  "active"
+ ],
+ "intents": [
+  "reach Adventurers' Guild hall, Alderwatch:active"
+ ],
+ "failures": 0,
+ "firstTurn": [
+  "1:spring:feat.1:pass[arrive]"
+ ]
+}
+
+== first roll passed / journey.continue + turn-in
+{
+ "resolutions": [
+  "1:journey.continue:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "conditionals": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "no(dungeon_leg) exp=travel",
+ "line1": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s3",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "hp": 52,
+  "coin": 150,
+  "quest": "completed",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "proof.checked",
+  "coin.changed",
+  "transaction.completed",
+  "xp.changed",
+  "quest.status",
+  "cmd.completed",
+  "time.advanced",
+  "resource.changed"
+ ],
+ "rejected": [],
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 61 + 8 = 69/164 · travel"
+ ]
+}
+
+== first roll passed / GO + turn-in
+{
+ "resolutions": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "conditionals": [
+  "1:spring:feat.1:FAIL[arrive]",
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "no(dungeon_leg) exp=travel",
+ "line1": "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrive",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s3",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "hp": 44,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "check.recorded",
+  "resource.changed",
+  "time.advanced",
+  "resource.changed",
+  "cmd.expired"
+ ],
+ "rejected": [
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 61 + 2 = 63/164 · travel"
+ ]
+}
+
+== first roll failed: after the walk the reply ended in part 3
+{
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "hp": 52,
+ "coin": 60,
+ "quest": "active",
+ "feat1": [
+  true,
+  "active"
+ ],
+ "intents": [
+  "reach Adventurers' Guild hall, Alderwatch:active"
+ ],
+ "failures": 0,
+ "firstTurn": [
+  "1:spring:feat.1:FAIL[arrive]"
+ ]
+}
+
+== first roll failed / journey.continue + turn-in
+{
+ "resolutions": [
+  "1:journey.continue:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "conditionals": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "no(dungeon_leg) exp=travel",
+ "line1": "1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal \"reach Adventurers' Guild hall, Alderwatch\" (the story decides how far he gets",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s3",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.alderwatch.guild_hall",
+  "hp": 52,
+  "coin": 150,
+  "quest": "completed",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "proof.checked",
+  "coin.changed",
+  "transaction.completed",
+  "xp.changed",
+  "quest.status",
+  "cmd.completed",
+  "time.advanced",
+  "resource.changed"
+ ],
+ "rejected": [],
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 61 + 8 = 69/164 · travel"
+ ]
+}
+
+== first roll failed / GO + turn-in
+{
+ "resolutions": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "conditionals": [
+  "1:spring:feat.1:FAIL[arrive]",
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "no(dungeon_leg) exp=travel",
+ "line1": "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrive",
+ "before": {
+  "at": "loc.old_crown_catacombs.l1_s3",
+  "hp": 52,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   true,
+   "active"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs.l1_s2",
+  "hp": 44,
+  "coin": 60,
+  "quest": "active",
+  "feat1": [
+   false,
+   "disabled"
+  ],
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "failures": 0
+ },
+ "reply": [
+  "scene.moved",
+  "check.recorded",
+  "resource.changed",
+  "time.advanced",
+  "resource.changed",
+  "cmd.expired"
+ ],
+ "rejected": [
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1)",
+  "MP 61 + 2 = 63/164 · travel"
+ ]
+}

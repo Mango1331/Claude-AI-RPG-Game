@@ -1,0 +1,282 @@
+
+## town hall, contract out of town (s01@83): at loc.ashbridge.guild_hall d1 08:15, situation town, options 10 (open 10)
+- [here] public roadside verge outside Ashbridge (go:loc.ashbridge.verge:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.verge"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.verge","mode":"local"} | PULSE rolled p=12 roll=49.23 open=false (scene/inside) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] The Copper Kettle (go:loc.ashbridge.the_copper_kettle:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.the_copper_kettle"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.the_copper_kettle","mode":"local"} | PULSE rolled p=12 roll=49.23 open=false (scene/inside) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] Ashbridge (go:loc.ashbridge:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge","mode":"local"} | PULSE rolled p=12 roll=49.23 open=false (scene/inside) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the eel-weirs on the Duskreach reed flats (go:realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Zum Tor: Mossback Warrens (go:loc.mossback_warrens:gate; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens","gateFirst":true} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.mossback_warrens","mode":"dungeon","way_in":true} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:abort calls[plan,plan_repair] ev=DIFF gos=DIFF pulse=DIFF cap=DIFF   <<<<< DIFF
+      typed: pulse rolled p=12 roll=49.23 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      go: pulse rolled p=12 roll=49.23 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      mixed: pulse rolled p=12 roll=49.23 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      free: pulse none | gos undefined | res []
+- [far] Blackgate (go:loc.blackgate:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the old quarry track east of Ashbridge (go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the millpond pens at Ashbridge (go:realm.duskreach.the_millpond_pens_at_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_millpond_pens_at_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_millpond_pens_at_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the Bonefield common west of Ashbridge (go:realm.duskreach.the_bonefield_common_west_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_bonefield_common_west_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_bonefield_common_west_of_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Blackgate (go:loc.blackgate.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate.guild_hall","mode":"travel"} | PULSE rolled p=12 roll=49.23 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## town street (s01 end): at loc.ashbridge.ashbridge_market_district d1 14:30, situation town, options 15 (open 15)
+- [here] Adventurers' Guild hall, Ashbridge (go:loc.ashbridge.guild_hall:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.guild_hall"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.guild_hall","mode":"local"} | PULSE rolled p=15 roll=71.54 open=false (scene/street) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] public roadside verge outside Ashbridge (go:loc.ashbridge.verge:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.verge"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.verge","mode":"local"} | PULSE rolled p=15 roll=71.54 open=false (scene/street) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] The Copper Kettle (go:loc.ashbridge.the_copper_kettle:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.the_copper_kettle"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.the_copper_kettle","mode":"local"} | PULSE rolled p=15 roll=71.54 open=false (scene/street) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] Hargun & Sons — Hides, Fangs, Parts Bought Fair (go:loc.ashbridge.ashbridge_market_district.hargun_sons_hides_fangs_parts_bought_fair:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.ashbridge_market_district.hargun_sons_hides_fangs_parts_bought_fair"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge.ashbridge_market_district.hargun_sons_hides_fangs_parts_bought_fair","mode":"local"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [here] Ashbridge (go:loc.ashbridge:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.ashbridge","mode":"local"} | PULSE rolled p=15 roll=71.54 open=false (scene/street) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Zum Tor: Mossback Warrens (go:loc.mossback_warrens:gate; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens","gateFirst":true} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.mossback_warrens","mode":"dungeon","way_in":true} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:abort calls[plan,plan_repair] ev=DIFF gos=DIFF pulse=DIFF cap=DIFF   <<<<< DIFF
+      typed: pulse rolled p=12 roll=71.54 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      go: pulse rolled p=12 roll=71.54 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      mixed: pulse rolled p=12 roll=71.54 open=false (travel/travel) | gos [{"seq":1,"to":"loc.mossback_warrens","name":"Mossback Warrens","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"scope":"loc.mossback_warrens"}] | res [["go","authorized",null]]
+      free: pulse none | gos undefined | res []
+- [far] the east road by the fish cart (go:loc.the_east_road_by_the_fish_cart:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.the_east_road_by_the_fish_cart"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.the_east_road_by_the_fish_cart","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the widened causeway by the side path (go:loc.the_widened_causeway_by_the_side_path:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.the_widened_causeway_by_the_side_path"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.the_widened_causeway_by_the_side_path","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the eel-weirs on the Duskreach reed flats (go:realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Blackgate (go:loc.blackgate:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the stake-house (go:loc.the_stake_house:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.the_stake_house"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.the_stake_house","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the old quarry track east of Ashbridge (go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the millpond pens at Ashbridge (go:realm.duskreach.the_millpond_pens_at_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_millpond_pens_at_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_millpond_pens_at_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the Bonefield common west of Ashbridge (go:realm.duskreach.the_bonefield_common_west_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_bonefield_common_west_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_bonefield_common_west_of_ashbridge","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Blackgate (go:loc.blackgate.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate.guild_hall","mode":"travel"} | PULSE rolled p=12 roll=71.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## dungeon gate outside (s01@17): at loc.mossback_warrens d0 13:15, situation gate, options 10 (open 10)
+- [exits] Eintreten: Mossback Warrens (go:loc.mossback_warrens:enter; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens"} | minutes(player turn) 0 | timeCap 720 | go {"to":null,"mode":"dungeon","section":"part 1 of level 1"} | PULSE no draw: dungeon_ahead (scene) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Ashbridge (go:loc.ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Blackgate (go:loc.blackgate:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the old quarry track east of Ashbridge (go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_old_quarry_track_east_of_ashbridge","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the eel-weirs on the Duskreach reed flats (go:realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the millpond pens at Ashbridge (go:realm.duskreach.the_millpond_pens_at_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_millpond_pens_at_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_millpond_pens_at_ashbridge","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the Bonefield common west of Ashbridge (go:realm.duskreach.the_bonefield_common_west_of_ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.duskreach.the_bonefield_common_west_of_ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.duskreach.the_bonefield_common_west_of_ashbridge","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Ashbridge (go:loc.ashbridge.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Blackgate (go:loc.blackgate.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.blackgate.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.blackgate.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] public roadside verge outside Ashbridge (go:loc.ashbridge.verge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.verge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge.verge","mode":"travel"} | PULSE rolled p=11 roll=15.36 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## dungeon l1_s3, way on (s01@45): at loc.mossback_warrens.l1_s3 d0 16:20, situation inside, options 4 (open 4)
+- [exits] goblin living hollow (go:loc.mossback_warrens.l1_s2:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens.l1_s2"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.mossback_warrens.l1_s2","mode":"dungeon"} | PULSE rolled p=17.25 roll=35.9 open=false (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Zum Ausgang: Mossback Warrens (go:loc.mossback_warrens:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.mossback_warrens","mode":"dungeon"} | PULSE rolled p=17.25 roll=35.9 open=false (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Weiter (unerkundet): part 4 of level 1 (go:new:on; scope action)
+    cmd {"seq":1,"type":"go","to":{"new":"on"}} | minutes(player turn) 0 | timeCap 720 | go {"to":null,"mode":"dungeon","section":"part 4 of level 1"} | PULSE no draw: dungeon_ahead (scene) | road -
+    typed:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [out] Hinaus und weiter: Ashbridge (go:loc.ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge","mode":"travel"} | PULSE no draw: dungeon_leg (travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## dungeon l1_s4, way out (s01@63): at loc.mossback_warrens.l1_s4 d0 16:55, situation inside, options 5 (open 5)
+- [exits] goblin storeroom (go:loc.mossback_warrens.l1_s3:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens.l1_s3"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.mossback_warrens.l1_s3","mode":"dungeon"} | PULSE rolled p=15 roll=2.03 open=true strange (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Zum Ausgang: Mossback Warrens (go:loc.mossback_warrens:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.mossback_warrens"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.mossback_warrens","mode":"dungeon"} | PULSE rolled p=15 roll=2.03 open=true strange (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Hinab (unerkundet): part 1 of level 2 (go:new:down; scope action)
+    cmd {"seq":1,"type":"go","to":{"new":"down"}} | minutes(player turn) 0 | timeCap 720 | go {"to":null,"mode":"dungeon","section":"part 1 of level 2"} | PULSE no draw: dungeon_ahead (scene) | road -
+    typed:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [out] Hinaus und weiter: Adventurers' Guild hall, Ashbridge (go:loc.ashbridge.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge.guild_hall","mode":"travel"} | PULSE no draw: dungeon_leg (travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [out] Hinaus und weiter: Ashbridge (go:loc.ashbridge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.ashbridge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.ashbridge","mode":"travel"} | PULSE no draw: dungeon_leg (travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## dungeon l1_s4, way out + trap (U20@49): at loc.old_crown_catacombs.l1_s4 d0 13:40, situation inside, options 5 (open 5)
+- [exits] part 3 of level 1 (go:loc.old_crown_catacombs.l1_s3:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.old_crown_catacombs.l1_s3"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.old_crown_catacombs.l1_s3","mode":"dungeon"} | PULSE rolled p=17.25 roll=4.96 open=true strange (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Zum Ausgang: Old Crown Catacombs (go:loc.old_crown_catacombs:; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.old_crown_catacombs"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.old_crown_catacombs","mode":"dungeon"} | PULSE rolled p=17.25 roll=4.96 open=true strange (scene/dungeon) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [exits] Hinab (unerkundet): part 1 of level 2 (go:new:down; scope action)
+    cmd {"seq":1,"type":"go","to":{"new":"down"}} | minutes(player turn) 0 | timeCap 720 | go {"to":null,"mode":"dungeon","section":"part 1 of level 2"} | PULSE no draw: dungeon_ahead (scene) | road -
+    typed:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [out] Hinaus und weiter: Adventurers' Guild hall, Alderwatch (go:loc.alderwatch.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.guild_hall","mode":"travel"} | PULSE no draw: dungeon_leg (travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [out] Hinaus und weiter: Alderwatch (go:loc.alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch","mode":"travel"} | PULSE no draw: dungeon_leg (travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## road stop, journey open (s05@19): at loc.roadside_west_of_alderwatch d0 10:15, situation out, options 10 (open 10)
+- [underway] Weiter nach Old Crown Catacombs (go:loc.old_crown_catacombs:gate; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.old_crown_catacombs","gateFirst":true} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.old_crown_catacombs","mode":"dungeon","way_in":true} | PULSE rolled p=16 roll=65.54 open=false (scene/wild) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:abort calls[plan,plan_repair] ev=DIFF gos=DIFF pulse=DIFF cap=DIFF   <<<<< DIFF
+      typed: pulse rolled p=16 roll=65.54 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      go: pulse rolled p=16 roll=65.54 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      mixed: pulse rolled p=16 roll=65.54 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      free: pulse none | gos undefined | res []
+- [far] Alderwatch (go:loc.alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Crownheart (go:loc.crownheart:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] reed shallows of the Alderwatch millpond (go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] terraced orchard rows east of Alderwatch (go:realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Barrowfield burial mounds north of the river ford (go:realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Quarry Ridge above the Slate Hollow quarry (go:realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Alderwatch (go:loc.alderwatch.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Crownheart (go:loc.crownheart.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] public roadside verge outside Alderwatch (go:loc.alderwatch.verge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.verge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.verge","mode":"travel"} | PULSE rolled p=11 roll=65.54 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## road stop 2 (s05@23): at loc.wayside_shrine_at_the_stream_crossing d0 14:40, situation out, options 11 (open 11)
+- [underway] Weiter nach Old Crown Catacombs (go:loc.old_crown_catacombs:gate; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.old_crown_catacombs","gateFirst":true} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.old_crown_catacombs","mode":"dungeon","way_in":true} | PULSE rolled p=17 roll=36.92 open=false (scene/wild) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:abort calls[plan,plan_repair] ev=DIFF gos=DIFF pulse=DIFF cap=DIFF   <<<<< DIFF
+      typed: pulse rolled p=17 roll=36.92 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      go: pulse rolled p=17 roll=36.92 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      mixed: pulse rolled p=17 roll=36.92 open=false (scene/wild) | gos [{"seq":1,"to":"loc.old_crown_catacombs","name":"Old Crown Catacombs","hall":false,"newName":null,"way_in":true,"mode":"dungeon","enter":{"dungeon":"loc.old_crown_catacombs","root":"loc.old_crown_catacombs","gate":true},"scope":"loc.old_crown_catacombs"}] | res [["go","authorized",null]]
+      free: pulse none | gos undefined | res []
+- [far] Alderwatch (go:loc.alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Crownheart (go:loc.crownheart:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] reed shallows of the Alderwatch millpond (go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] terraced orchard rows east of Alderwatch (go:realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.terraced_orchard_rows_east_of_alderwatch","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Barrowfield burial mounds north of the river ford (go:realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.barrowfield_burial_mounds_north_of_the_river_ford","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Quarry Ridge above the Slate Hollow quarry (go:realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.quarry_ridge_above_the_slate_hollow_quarry","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] roadside west of Alderwatch (go:loc.roadside_west_of_alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.roadside_west_of_alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.roadside_west_of_alderwatch","mode":"travel"} | PULSE rolled p=17 roll=36.92 open=false (scene/wild) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Alderwatch (go:loc.alderwatch.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.guild_hall","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Crownheart (go:loc.crownheart.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart.guild_hall","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] public roadside verge outside Alderwatch (go:loc.alderwatch.verge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.verge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.verge","mode":"travel"} | PULSE rolled p=12 roll=36.92 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+## catacombs gate with party (s10 end): at loc.old_crown_catacombs d0 13:20, situation gate, options 12 (open 12)
+- [exits] Eintreten: Old Crown Catacombs (go:loc.old_crown_catacombs:enter; scope action)
+    cmd {"seq":1,"type":"go","to":"loc.old_crown_catacombs"} | minutes(player turn) 0 | timeCap 120 | go {"to":"loc.old_crown_catacombs.l1_s1","mode":"dungeon"} | PULSE no draw: dungeon_ahead (scene) | road -
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Alderwatch (go:loc.alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Crownheart (go:loc.crownheart:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the millpond sluice and shallows below Alderwatch's mill (go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the terraced orchards east of Alderwatch (go:realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the gorge thickets along the drovers' road west of Alderwatch (go:realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] the barrow burial field north of the ruined chapel (go:realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel:; scope destination)
+    cmd {"seq":1,"type":"go","to":"realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Alderwatch (go:loc.alderwatch.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Adventurers' Guild hall, Crownheart (go:loc.crownheart.guild_hall:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.crownheart.guild_hall"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.crownheart.guild_hall","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] public roadside verge outside Alderwatch (go:loc.alderwatch.verge:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.verge"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.verge","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] provisioner's stall on the north row of the market (go:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+- [far] Deylmere's Readings & Requisites (go:loc.alderwatch.deylmeres_readings_requisites:; scope destination)
+    cmd {"seq":1,"type":"go","to":"loc.alderwatch.deylmeres_readings_requisites"} | minutes(player turn) 0 | timeCap 10080 | go {"to":"loc.alderwatch.deylmeres_readings_requisites","mode":"travel"} | PULSE rolled p=11 roll=61.56 open=false (travel/travel) | road quiet
+    typed:context calls[] ev== gos== pulse== cap== | go:context calls[] ev== gos== pulse== cap== | mixed:context calls[plan] ev== gos== pulse== cap== | free:context calls[plan] ev== gos== pulse== cap==
+
+82 options compared, 4 with a difference between the paths

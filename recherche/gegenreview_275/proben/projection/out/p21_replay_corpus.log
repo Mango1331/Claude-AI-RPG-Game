@@ -1,0 +1,7 @@
+== node p21_replay_corpus.mjs
+cases 298, read points 1050, mismatches 0, model calls 282, thrown steps 0
+purposes {"plan":126,"extract":128,"extract_repair":10,"party_decision":6,"plan_repair":10,"board":1,"forge":1}
+step results {"context":118,"extract:applied":128,"panels":44,"not_executed":8}
+in-place record changes the stamp did not see: 0
+OK
+exit 0

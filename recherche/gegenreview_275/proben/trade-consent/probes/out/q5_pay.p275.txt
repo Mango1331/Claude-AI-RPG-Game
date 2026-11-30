@@ -1,0 +1,31 @@
+1. card opened: [ 'dec.pay.t12.1:needs_confirmation:5cp→npc.npcstallholder@t12' ] coin 28 turn 12
+   status bar: [{"id":"dec.pay.t12.1","amount":5,"amountText":"5 Copper","payee":"Merchant","what":null,"enough":true,"afterText":"2 Silver 3 Copper"}] 
+   html: <div class="av-payments" role="group" aria-label="Offene Zahlungen"><div class="av-payment"><span>Zahlung offen: <b>5 Copper</b> an Merchant</span> <button type="button" class="av-btn av-btn-small" data-av-pay="dec.pay.t12.1">Bezahlen…</button></div></div> 
+   confirm: <div class="av-payments" role="group" aria-label="Offene Zahlungen"><div class="av-payment"><span>Zahlung offen: <b>5 Copper</b> an Merchant</span> <span class="av-confirm"><span>Wirklich zahlen? Geldbeutel danach 2 Silver 3 Copper.</span> <button type="button" class="av-btn av-btn-danger" data-av-pay-yes="dec.pay.t12.1">Ja, zahlen</button> <button type="button" class="av-btn av-btn-small" data-av-pay-no="dec.pay.t12.1">Abbrechen</button></span></div></div>
+   #pay -> panels | [SYSTEM // PAY] ⏎ PAID — 5 cp to the merchant (card dec.pay.t12.1). Wallet 28 cp → 23 cp.
+   events: decision.closed {"id":"dec.pay.t12.1","status":"accepted","expect":{"route":"free","seller":"npc.npcstallholder","amount_cp":5,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","what":"a payment","source":{"message | coin.changed {"id":"pc","value":23,"delta":-5,"why":"paid the merchant"} | transaction.completed {"to":"npc.npcstallholder","cp":5,"for":null,"decision":"dec.pay.t12.1","native":true}
+   coin 28 -> 23 cards [] bar []
+   regenerate -> abort events unchanged: true coin 23
+   swipe -> abort events unchanged: true coin 23
+   second #pay -> panels | [SYSTEM // PAY] ⏎ NOT PAID — there is no open payment card dec.pay.t12.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands. | events 0 coin 23
+2. "#pay dec.pay.t12.1 1" -> panels calls= | [SYSTEM // PAY] ⏎ NOT PAID — #pay must be sent as a message of its own with exactly one payment card id: #pay <id>. Nothing changed hands. | coin 28->28
+2. "#pay dec.pay.t12.1x" -> panels calls= | [SYSTEM // PAY] ⏎ NOT PAID — there is no open payment card dec.pay.t12.1x (it was paid, replaced, or lapsed with his next action or a change of place) | coin 28->28
+2. "#pay dec.pay.t99.1" -> panels calls= | [SYSTEM // PAY] ⏎ NOT PAID — there is no open payment card dec.pay.t99.1 (it was paid, replaced, or lapsed with his next action or a change of place). | coin 28->28
+2. "#pay" -> panels calls= | [SYSTEM // PAY] ⏎ NOT PAID — #pay must be sent as a message of its own with exactly one payment card id: #pay <id>. Nothing changed hands. | coin 28->28
+2. "#pay dec.pay.t12.1 and thanks" -> panels calls= | [SYSTEM // PAY] ⏎ NOT PAID — #pay must be sent as a message of its own with exactly one payment card id: #pay <id>. Nothing changed hands. | coin 28->28
+2. "I say thanks. #pay dec.pay.t12.1" -> context calls=plan |  | coin 28->28
+2. "#PAY dec.pay.t12.1" -> panels calls= | [SYSTEM // PAY] ⏎ PAID — 5 cp to the merchant (card dec.pay.t12.1). Wallet 28 cp → 23 cp. | coin 28->23
+3a. after another acting message: cards [] bar []
+    #pay -> panels | [SYSTEM // PAY] ⏎ NOT PAID — there is no open payment card dec.pay.t12.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands. | coin 28
+3b. after #status: cards [ 'dec.pay.t12.1:needs_confirmation:5cp→npc.npcstallholder@t12' ] bar ["dec.pay.t12.1"]
+    #pay -> panels | [SYSTEM // PAY] ⏎ PAID — 5 cp to the merchant (card dec.pay.t12.1). Wallet 28 cp → 23 cp. | coin 23
+4. card with too little coin: [ 'dec.pay.t12.1:needs_confirmation:50cp→npc.npcstallholder@t12' ] coin 12
+   status bar model: [{"id":"dec.pay.t12.1","amount":50,"amountText":"5 Silver","payee":"Merchant","what":null,"enough":false,"afterText":"0 Copper"}]
+   html: <div class="av-payments" role="group" aria-label="Offene Zahlungen"><div class="av-payment"><span>Zahlung offen: <b>5 Silver</b> an Merchant</span> <button type="button" class="av-btn av-btn-small" data-av-pay="dec.pay.t12.1" disabled="Nicht genug Münzen" aria-disabled="true">Bezahlen…</button></div></div>
+   confirm html (if reached): <div class="av-payments" role="group" aria-label="Offene Zahlungen"><div class="av-payment"><span>Zahlung offen: <b>5 Silver</b> an Merchant</span> <span class="av-confirm"><span>Nicht genug Münzen.</span>  <button type="button" class="av-btn av-btn-small" data-av-pay-no="dec.pay.t12.1">Abbrechen</button></span></div></div>
+   #pay -> panels | [SYSTEM // PAY] ⏎ NOT PAID — 50 cp (5 Silver) needed, he has 12 cp. Nothing changed hands. | coin 12 events 0
+5. payee left: extraction applied present ["pc","npc.ossen"] cards [ 'dec.pay.t12.1:needs_confirmation:5cp→npc.npcstallholder@t12' ] bar [{"id":"dec.pay.t12.1","amount":5,"amountText":"5 Copper","payee":"Merchant","what":null,"enough":true,"afterText":"2 Silver 3 Copper"}]
+   #pay -> panels | [SYSTEM // PAY] ⏎ NOT PAID — the merchant is not here any more. Nothing changed hands. | coin 28
+6. pay + go in one message: resolutions [["pay","pending","payment_unconfirmed"],["go","authorized",null]] cards [ 'dec.pay.t12.1:needs_confirmation:5cp→npc.npcstallholder@t12' ]
+   after arrival: extraction applied at loc.alderwatch.guild_hall cards [] bar []
+   #pay -> panels | [SYSTEM // PAY] ⏎ NOT PAID — there is no open payment card dec.pay.t12.1 (it was paid, replaced, or lapsed with his next action or a change of place). Nothing changed hands. | coin 28

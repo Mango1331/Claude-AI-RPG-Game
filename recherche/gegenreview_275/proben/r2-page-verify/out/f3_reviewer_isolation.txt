@@ -1,0 +1,22 @@
+=== p275 status_throws
+mutation: status_throws
+1 control turn: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":1}
+PASS  1 without a failing model a typed message is planned, narrated and read
+2 turn while the model throws: {"sent":1,"narrated":0,"aborted":1,"booked":4,"minute":570,"replyRecord":null,"status":"Gespeichert","toasts":["Avereth Engine: injected: status model failed"],"listenerErrors":[],"extractCalls":1}
+3 the next message: {"sent":1,"narrated":0,"aborted":1,"booked":4,"minute":570,"replyRecord":null,"status":"Gespeichert","toasts":["Avereth Engine: injected: status model failed"],"listenerErrors":[],"extractCalls":1}
+4 after the model works again: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":2}
+PASS  RED: a throwing display model stops ordinary messages (aborted, no narration)
+   the player message was sent: true
+   events booked on the aborted player message: 4
+   toasts: ["Avereth Engine: injected: status model failed"]
+=== p275 rest_throws
+mutation: rest_throws
+1 control turn: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":1}
+PASS  1 without a failing model a typed message is planned, narrated and read
+2 turn while the model throws: {"sent":1,"narrated":0,"aborted":1,"booked":0,"minute":570,"replyRecord":null,"status":"Aktion wird aufgelöst","toasts":["Avereth Engine: injected: rest line failed"],"listenerErrors":["generation_started: injected: rest line failed","generation_ended: injected: rest line failed"],"extractCalls":1}
+3 the next message: {"sent":1,"narrated":0,"aborted":1,"booked":0,"minute":570,"replyRecord":null,"status":"Aktion wird aufgelöst","toasts":["Avereth Engine: injected: rest line failed"],"listenerErrors":["generation_started: injected: rest line failed","generation_ended: injected: rest line failed"],"extractCalls":1}
+4 after the model works again: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":2}
+PASS  RED: a throwing display model stops ordinary messages (aborted, no narration)
+   the player message was sent: true
+   events booked on the aborted player message: 0
+   toasts: ["Avereth Engine: injected: rest line failed"]

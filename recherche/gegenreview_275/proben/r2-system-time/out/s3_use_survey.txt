@@ -1,0 +1,4 @@
+decision points 3283; with a "Benutzen" (system) offer 709; with spoiled food among it 101 (in 2 chats); with a restorative 1
+names: bowl of stew with brown bread 179 | wedge of cheese 149 | trail ration 129 | bread and smoked eel from the crock 105 | stew 83 | bread and cheese 67 | F-Rank Eel-weir Snake Skin 56 | F-Rank Eel-weir Snake Fang 56 | bowl of porridge with honey 20 | porridge and bread 11 | trail ration (dried sausage, hard bread, cheese, dried plums) 11 | trail ration (hard biscuit, salt meat, dried fruit, honey twist) 11 | healer's poultice out of Asterhall, one pot covers both bites 1 | quarter loaf 1 | a bowl of supper — barley and mutton, bread and broth 1
+spoiled: stew 63 | bowl of stew with brown bread 38
+loot/reward parts offered as food: F-Rank Eel-weir Snake Skin 56 | F-Rank Eel-weir Snake Fang 56

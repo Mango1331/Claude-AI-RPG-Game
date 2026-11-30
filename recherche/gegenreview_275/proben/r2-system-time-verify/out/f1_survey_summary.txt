@@ -1,0 +1,1 @@
+files 106; decision points 3283; with hostile creatures at hand (no fight) 419 in 78 chats; all foes fleeing 6; some foe aware and not fleeing 177 in 51 chats; all foes unaware 237; fight began in next player turn/reply 262 (of these with an aware non-fleeing foe 96); next message a rest 1; next message other admin 1

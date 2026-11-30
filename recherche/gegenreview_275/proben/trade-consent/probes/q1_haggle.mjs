@@ -1,0 +1,26 @@
+// Q1: haggle (trade.ask on an open bid) -> the buyer's new bid in the reply -> accept it: the whole chain on one build.
+import fs from 'node:fs'; import { gunzipSync } from 'node:zlib';
+import { load, ROOTS } from './lib.mjs';
+import { makeTurns } from './turn.mjs';
+const rootName = process.argv[2] || 'p275';
+const E = await load(rootName); const T = makeTurns(E);
+const { processReplyAny, runExtraction } = E.runtime;
+const f = JSON.parse(gunzipSync(fs.readFileSync(`${ROOTS.p275}/tests/v4/fixtures/user08_205_trade.json.gz`)));
+const party = 'npc.npchide_buyer', offer = 'offer.t60.3';
+const chat = structuredClone(f.chat), out = [];
+const d1 = E.ti.tradeDraft(T.state(chat), E.content, { kind: 'trade.ask', party, offer });
+await T.typed(chat, d1.selection, { text: 'Can you offer better terms?', label: d1.label });
+out.push(['ask', T.events(chat).filter((e) => T.MONEY.includes(e.t))]);
+const said = 'I offer thirty-six silver for the whole lot.';
+chat.push({ is_user: false, mes: 'The hide buyer looks up. “' + said + '”', extra: {} });
+processReplyAny(chat, chat.length - 1, E.content, {});
+const bid = { ...f.bidReport.deltas[0], seq: 1, said, price_cp: 360, pricing: { basis: 'total', quote: 'thirty-six silver', currency_quote: null } };
+await runExtraction(chat, chat.length - 1, E.content, async () => JSON.stringify({ scene: 'here', expected: {}, deltas: [bid] }));
+const s = T.state(chat), counter = E.ti.localOffers(s, party).find((o) => o.bid && o.price_cp === 360);
+out.push(['reply', E.rec(chat.at(-1)).extraction.status, (E.rec(chat.at(-1)).events || []).filter((e) => /offer|decision/.test(e.t)).map((e) => [e.t, e.d.id || e.d.offer?.id, e.d.status || e.d.offer?.price_cp])]);
+const d2 = E.ti.tradeDraft(s, E.content, { kind: 'trade.accept', party, offer: counter.id, rows: counter.lines.map((l) => ({ id: l.id, units: l.qty })) });
+await T.typed(chat, d2.selection, { text: 'I accept her new bid.', label: d2.label });
+out.push(['accept', d2.label, T.events(chat).filter((e) => T.MONEY.includes(e.t))]);
+const e = T.state(chat);
+out.push(['end', { coin: e.entities.pc.sheet.coin_cp, old: e.offers[offer].status, counter: e.offers[counter.id].status, held: Object.values(e.objects).filter((o) => o.holder?.entity === 'pc').map((o) => o.id).sort() }]);
+console.log(JSON.stringify(out, null, 1));

@@ -1,0 +1,14 @@
+{
+ "calmStatesUnique": 2063,
+ "statesWithHostileInvite": 22,
+ "hostileInviteCards": 49,
+ "unnamedInviteCards": 938,
+ "inviteCards": 1801,
+ "ex": [
+  "fx:s05_pulse_halt#24 Toll-Taking Robber On The Road, Bandit B, Bandit C, Bandit A",
+  "fx:s09_party#36 Bandit A, Bandit B, Bandit C",
+  "fx:s09_party#38 Bandit A, Bandit B, Bandit C",
+  "fx:s09_party#40 Bandit A, Bandit B, Bandit C"
+ ]
+}
+EXIT 0

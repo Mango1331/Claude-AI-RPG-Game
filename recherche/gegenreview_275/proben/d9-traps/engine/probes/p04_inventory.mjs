@@ -1,0 +1,10 @@
+import { foldChat, upTo } from './lib.mjs';
+const s = foldChat(upTo(48)).state;
+console.log('objects held', Object.values(s.objects).filter((o) => o.holder?.entity === 'pc').map((o) => [o.id, o.name, o.qty, o.kind]));
+console.log('objects here', Object.values(s.objects).filter((o) => o.holder?.loc === s.scene.at).map((o) => [o.id, o.name, o.in || o.in_name]));
+console.log('inventory', JSON.stringify(s.entities.pc.sheet.inventory), 'equipment', JSON.stringify(s.entities.pc.sheet.equipment), 'coin', s.entities.pc.sheet.coin_cp);
+console.log('npcs', Object.values(s.entities).filter((e) => e.kind === 'npc').map((e) => [e.id, e.name, e.at]));
+console.log('quests', Object.values(s.quests).map((q) => [q.id, q.status, q.kind]));
+console.log('intents', JSON.stringify(s.intents));
+console.log('offers', Object.values(s.offers || {}).map((o) => [o.id, o.status, o.seller]));
+console.log('rng', s.rng, 'meta', JSON.stringify(s.meta), 'approaching', s.scene.approaching, 'history', s.scene.history);

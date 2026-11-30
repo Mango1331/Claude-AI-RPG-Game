@@ -1,0 +1,15 @@
+
+s07_kampf@33 PC level/rank [20,"E"]
+  equippable in the pane ["fine E-rank arcane staff, dark ashwood with caged focus crystal","preview of the handler:",{"ok":true,"line":"EQUIPS — fine E-rank arcane staff, dark ashwood with caged focus crystal (weapon; MATK 20). E · fine · MATK equipped 10, +10 → 20"}]
+  #equip sent: panel [SYSTEM // EQUIP]
+1. EQUIPS — fine E-rank arcane staff, dark ashwood with caged focus crystal (weapon; MATK 20). E · fine · MATK equipped 10, +10 → 20
+  events / turn [["turn.begun","cmd.interpreted","object.consumed","item.changed","item.equipped","cmd.resolved","outcome.recorded"],15,16]
+  turn card ["+ Starter Arcane Staff","− fine E-rank arcane staff, dark ashwood with caged focus crystal","Ausgerüstet (weapon): fine E-rank arcane staff, dark ashwood with caged focus crystal"]
+
+s10_charakter@33 PC level/rank [20,"E"]
+  equippable in the pane ["fine E-rank arcane staff, dark ashwood with caged focus crystal","preview of the handler:",{"ok":true,"line":"EQUIPS — fine E-rank arcane staff, dark ashwood with caged focus crystal (weapon; MATK 20). E · fine · MATK equipped 10, +10 → 20"}]
+  #equip sent: panel [SYSTEM // EQUIP]
+1. EQUIPS — fine E-rank arcane staff, dark ashwood with caged focus crystal (weapon; MATK 20). E · fine · MATK equipped 10, +10 → 20
+  events / turn [["turn.begun","cmd.interpreted","object.consumed","item.changed","item.equipped","cmd.resolved","outcome.recorded"],15,16]
+  turn card ["+ Starter Arcane Staff","− fine E-rank arcane staff, dark ashwood with caged focus crystal","Ausgerüstet (weapon): fine E-rank arcane staff, dark ashwood with caged focus crystal"]
+p8_equip exit=0

@@ -1,0 +1,9 @@
+engine: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/skeptic-soll-e1/engine
+A archived order (time, arrive s3, time, time, arrive hall)
+   stop=loc.old_crown_catacombs.l1_s2 at=S2 (stop) minutes booked=[15(travel)] total=15 rejected=[past_stop:20, past_stop:60, arrival_evidence]
+B minutes after the hall arrive (time, arrive s3, arrive hall, time, time)
+   stop=loc.old_crown_catacombs.l1_s2 at=S2 (stop) minutes booked=[15(travel), 20(travel), 60(travel)] total=95 rejected=[arrival_evidence]
+C one arrive, minutes after it (arrive hall, time 95)
+   stop=loc.old_crown_catacombs.l1_s2 at=S2 (stop) minutes booked=[95(travel)] total=95 rejected=[arrival_evidence, arrival_evidence]
+D one arrive, minutes before it (time 95, arrive hall)
+   stop=loc.old_crown_catacombs.l1_s2 at=S2 (stop) minutes booked=[15(travel)] total=15 rejected=[past_stop:95, arrival_evidence, arrival_evidence]

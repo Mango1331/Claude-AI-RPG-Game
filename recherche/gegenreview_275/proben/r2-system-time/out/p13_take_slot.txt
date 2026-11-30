@@ -1,0 +1,3 @@
+U20@25: loc.old_crown_catacombs.l1_s1; foes at hand 0; free wandering minion slot gallery; pulse misses 4
+   system #take: panels, PULSE no PULSE context | planned take: context, PULSE rolled p=15 roll=13.04 open=true trace
+   planned take with the window forced open as danger: rolled p=15 roll=13.04 open=true danger; reservation {"turn":13,"cycle":1,"floor":1,"slot":"gallery","ref":"old_crown_catacombs_c1_l1_e2","wander":true}; line: PULSE (the engine's; level 1) — DANGER: a skeletal gravekeeper of this level comes to him here, where he is (the engine's encounter for this reply; exactly thes

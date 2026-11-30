@@ -1,0 +1,15 @@
+engine: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/skeptic-soll-e1/engine
+
+[typed combined way out + "Leise ankommen", trap catches him] stop fixed: true (go.stop=loc.old_crown_catacombs.l1_s2) | resolutions: go:authorized
+   lines that drive on to the destination beside the stop: 1
+     > SNEAKING TRAVEL — movement and its approach are one action. Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stay
+
+[typed combined way out, no stealth, trap catches him] stop fixed: true (go.stop=loc.old_crown_catacombs.l1_s2) | resolutions: go:authorized
+   lines that drive on to the destination beside the stop: 0
+
+[planned: turn-in (seq 1) before the GO (seq 2), trap catches him] stop fixed: true (go.stop=loc.old_crown_catacombs.l1_s2) | resolutions: quest.turn_in:refused(not at a Guild hall), go:authorized
+   lines that drive on to the destination beside the stop: 0
+
+[planned free text with manner stealth/destination, trap catches him] stop fixed: true (go.stop=loc.old_crown_catacombs.l1_s2) | resolutions: go:authorized
+   lines that drive on to the destination beside the stop: 1
+     > SNEAKING TRAVEL — movement and its approach are one action. Travel normally until the actual established destination is reached; no hiding or Detection roll at the source or an earlier interruption. Detection is PENDING: the engine checks against actual occupants after confirmed arrival and Dungeon population. A blocked way stay

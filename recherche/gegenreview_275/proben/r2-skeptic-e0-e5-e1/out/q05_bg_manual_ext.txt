@@ -1,0 +1,6 @@
+hand choice my_town.jpg    -> shown: "my_town.jpg"
+hand choice my_town.png    -> shown: "my_town.png"
+hand choice my_town.webp   -> shown: "my_town.webp"
+hand choice my_town.jpeg   -> shown: "avereth_guild_hall.jpg"
+hand choice my_town.gif    -> shown: "avereth_guild_hall.jpg"
+hand choice my_town.avif   -> shown: "avereth_guild_hall.jpg"

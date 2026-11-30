@@ -1,0 +1,16 @@
+  638 open bid  e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@91 | testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@93 | testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@95
+  574 development offer open  e.g. fixture:s07_kampf@29 | fixture:s07_kampf@31 | fixture:s07_kampf@33
+  307 party claim open  e.g. testrun_10b/openrouter-20261127-ac-234/chat.jsonl.gz@35 | testrun_10b/openrouter-20261127-ac-234/chat.jsonl.gz@37 | testrun_10b/openrouter-20261127-ac-234/chat.jsonl.gz@39
+  273 combat  e.g. fixture:user20@21 | fixture:user20@23 | fixture:user20@35
+  216 journey: scene.approaching  e.g. fixture:s05_pulse_halt@17 | fixture:s05_pulse_halt@19 | fixture:s05_pulse_halt@23
+  198 pulse pause open  e.g. fixture:user20@29 | fixture:user20@31 | fixture:user20@33
+   87 companion waits  e.g. testrun_10b/openrouter-20261127-birch-247/chat.jsonl.gz@19 | testrun_10b/openrouter-20261127-birch-247/chat.jsonl.gz@21 | testrun_10b/openrouter-20261127-birch-247/chat.jsonl.gz@23
+   25 head is a player message (no reply yet)  e.g. testrun_10b/openrouter-20261124-langzeit-211/halloran-211/interrupted-disk-chat.jsonl.gz@80 | testrun_10b/openrouter-20261124-langzeit-211/pilot-relace/interrupted-disk-chat.jsonl.gz@20 | testrun_10b/openrouter-20261127-aa-234/chat.jsonl.gz@42
+   16 hidden active trap exists  e.g. fixture:user20@31 | fixture:user20@33 | fixture:user20@35
+   15 last reply extraction failed  e.g. testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz@73 | testrun_10b/archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz@173 | testrun_10b/archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz@175
+   14 creation  e.g. testrun_10b/openrouter-20261127-aa-234/chat.jsonl.gz@3 | testrun_10b/openrouter-20261127-flint-243/chat.jsonl.gz@3 | testrun_10b/openrouter-20261127-j-228/chat.jsonl.gz@3
+    9 payment card open  e.g. testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz@153 | testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz@183 | testrun_10b/openrouter-20261127-birch-247/chat.jsonl.gz@71
+    6 dead pc  e.g. testrun_10b/archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz@51 | testrun_10b/archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz@75 | testrun_10b/openrouter-20261127-moss-242/chat.jsonl.gz@77
+    2 last reply extraction pending  e.g. testrun_10b/user-20261123-075443-207/originals/chat.jsonl@31 | testrun_10b/user-20261126-010332-215/originals/chat.jsonl@27
+    1 negotiation:offered  e.g. testrun_10b/openrouter-20261127-al-235/chat.jsonl.gz@21
+    1 last reply extraction incomplete  e.g. testrun_10b/openrouter-20261127-b-222/chat.jsonl.gz@19

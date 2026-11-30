@@ -1,0 +1,38 @@
+states 96 (every 6th prefix of 9 chats) x 2 payload positions; turns 237, hostile cards 364; distinct hostile texts 2798
+producer                    renders      bytes  hostile texts shown  findings   errors only when hostile
+dungeonMapHtml                  174     389492                   19         0                          0
+inventoryHtml+drop              958    6178356                   35         0                          0
+inventoryHtml+give              958    6530814                   48         0                          0
+inventoryHtml                   174     795857                   35         0                          0
+presentHtml(plain)              174     284459                   45         0                          0
+presentHtml                     174     543602                   75         0                          0
+questsHtml+confirm              134     381590                   14         0                          0
+questsHtml                      174     306416                   14         0                          0
+restPlaceLine                   174       8532                    0         0                          0
+sheetHtml+accept                 52     451062                   24         0                          0
+sheetHtml+acceptOption          104     954760                   24         0                          0
+sheetHtml+assign                174    1052544                   47         0                          0
+sheetHtml+decline                52     462610                   24         0                          0
+sheetHtml                       174    1050330                   47         0                          0
+statusHtml                      192     533143                   33         0                          0
+turnCardHtml                    364     292044                   96         0                          0
+hostile texts that reached at least one view: 176 of 2798
+  dungeonMapHtml: e.g. "Mossback Warrens", "slick moss", "goblin scout chamber", "crude palisade of sharpened stakes", "goblin living hollow", "goblin storeroom"
+  inventoryHtml+drop: e.g. "starter_arcane_staff_r2", "Guild plate", "Guild contract slip: Clear Mossback Wa", "F-Rank Crude Goblin Scout Knife", "F-Rank Crude Goblin Warrior Knife", "F-Rank Crude Goblin Warrior Spear"
+  inventoryHtml+give: e.g. "starter_arcane_staff_r2", "clerk", "Guild plate", "Guild contract slip: Clear Mossback Wa", "F-Rank Crude Goblin Scout Knife", "F-Rank Crude Goblin Warrior Knife"
+  inventoryHtml: e.g. "starter_arcane_staff_r2", "Guild plate", "Guild contract slip: Clear Mossback Wa", "F-Rank Crude Goblin Scout Knife", "F-Rank Crude Goblin Warrior Knife", "F-Rank Crude Goblin Warrior Spear"
+  presentHtml(plain): e.g. "clerk", "slick moss", "goblin scout", "crude palisade of sharpened stakes", "goblin warrior", "carved wooden token"
+  presentHtml: e.g. "clerk", "Alaric", "first saw {pc} at Adventurers' Guild h", "slick moss", "goblin scout", "crude palisade of sharpened stakes"
+  questsHtml+confirm: e.g. "Clear Mossback Warrens Level 1", "Mossback Warrens", "Adventurers' Guild hall", "Ashbridge", "Thin the Reedflat Wolves at the Eel-We", "the eel-weirs on the Duskreach reed fl"
+  questsHtml: e.g. "Clear Mossback Warrens Level 1", "Mossback Warrens", "Adventurers' Guild hall", "Ashbridge", "Thin the Reedflat Wolves at the Eel-We", "the eel-weirs on the Duskreach reed fl"
+  sheetHtml+accept: e.g. "Spellweaver's Insight", "Mage Warden", "Novice", "starter_arcane_staff_r2", "Guild plate", "Guild contract slip: Clear the Old Cro"
+  sheetHtml+acceptOption: e.g. "Spellweaver's Insight", "Mage Warden", "Novice", "starter_arcane_staff_r2", "Guild plate", "Guild contract slip: Clear the Old Cro"
+  sheetHtml+assign: e.g. "starter_arcane_staff_r2", "Novice", "Guild plate", "Guild contract slip: Clear Mossback Wa", "Clear Mossback Warrens Level 1", "180 cp"
+  sheetHtml+decline: e.g. "Spellweaver's Insight", "Mage Warden", "Novice", "starter_arcane_staff_r2", "Guild plate", "Guild contract slip: Clear the Old Cro"
+  sheetHtml: e.g. "starter_arcane_staff_r2", "Novice", "Guild plate", "Guild contract slip: Clear Mossback Wa", "Clear Mossback Warrens Level 1", "180 cp"
+  statusHtml: e.g. "Alaric", "public roadside verge outside Ashbridg", "Ashbridge", "Novice", "Adventurers' Guild hall", "Mossback Warrens"
+  turnCardHtml: e.g. "starter_arcane_staff_r2", "Adventurers' Guild hall", "Ashbridge", "Guild plate", "Guild contract slip: Clear Mossback Wa", "Clear Mossback Warrens Level 1"
+
+real	0m4.425s
+user	0m5.873s
+sys	0m0.248s

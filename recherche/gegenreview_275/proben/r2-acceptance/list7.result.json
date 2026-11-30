@@ -1,0 +1,24 @@
+[
+ {
+  "name": "M15b (v4 HUD tests): a second journey.continue no longer a duplicate",
+  "verdict": "GREEN (survived)",
+  "tests": 61,
+  "pass": 61,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ },
+ {
+  "name": "M16b (v4 HUD tests): host-guided rewrite drops the planner step needs",
+  "verdict": "GREEN (survived)",
+  "tests": 61,
+  "pass": 61,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ }
+]

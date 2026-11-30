@@ -1,0 +1,1213 @@
+{
+ "files": 6,
+ "states": 1109,
+ "takeable": [
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 42,
+   "obj": "obj.t42.buttered_heel_of_bread",
+   "name": "buttered heel of bread",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": "the sill",
+   "quests": [],
+   "place": "inside the mill",
+   "placeKind": "interior",
+   "npcs": [
+    {
+     "id": "npc.hessa",
+     "name": "Hessa",
+     "occ": "miller",
+     "role": null,
+     "desc": [
+      "miller",
+      "the miller's wife, flour-dusted, keeps t",
+      "npc.hessa"
+     ],
+     "party": false,
+     "trader": false
+    },
+    {
+     "id": "npc.npcmillers_man",
+     "name": null,
+     "occ": "miller",
+     "role": null,
+     "desc": [
+      "miller",
+      "hessa's man",
+      "kept watch at the window with a fire iro"
+     ],
+     "party": false,
+     "trader": false
+    }
+   ]
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 242,
+   "obj": "obj.t242.wooden_bottle_of_well_water",
+   "name": "wooden bottle of well water",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "Hedri's stead",
+   "placeKind": "site",
+   "npcs": [
+    {
+     "id": "npc.npcstead_man",
+     "name": null,
+     "occ": "farmer",
+     "role": null,
+     "desc": [
+      "farmer",
+      "a lean grey-bearded, wind-burnt man with",
+      "npc.stead_man"
+     ],
+     "party": false,
+     "trader": false
+    }
+   ]
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "at": 10,
+   "obj": "obj.t10.clerks_note_with_rough_map",
+   "name": "clerk's note with rough map",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "Adventurers' Guild hall, Alderwatch",
+   "placeKind": "site",
+   "npcs": [
+    {
+     "id": "npc.npcguild_clerk",
+     "name": null,
+     "occ": "clerk",
+     "role": null,
+     "desc": [
+      "clerk",
+      "ink-stained fingers",
+      "spectacles pushed up on her forehead"
+     ],
+     "party": false,
+     "trader": false
+    }
+   ]
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz",
+   "at": 160,
+   "obj": "obj.t122.secondhand_boiled_hide_jerkin",
+   "name": "secondhand boiled-hide jerkin",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "Adventurers' Guild hall, Glassmere",
+   "placeKind": "site",
+   "npcs": [
+    {
+     "id": "npc.npcproven_map_arguer",
+     "name": null,
+     "occ": "adventurer",
+     "role": null,
+     "desc": [
+      "adventurer",
+      "proven-rank adventurer hunched over a ma",
+      "paused to listen, arms crossed, looking "
+     ],
+     "party": false,
+     "trader": false
+    }
+   ]
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 684,
+   "obj": "obj.t684.landing_hook",
+   "name": "landing hook",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "tar-sheds",
+   "placeKind": "site",
+   "npcs": [
+    {
+     "id": "npc.cobb",
+     "name": "Cobb Tarrel",
+     "occ": "npc.cobb",
+     "role": null,
+     "desc": [
+      "trapper",
+      "a man who keeps trap lines in the flats",
+      "mallet in one fist, knife loose in the o"
+     ],
+     "party": false,
+     "trader": false
+    }
+   ]
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 774,
+   "obj": "obj.t774.damp_stiff_leather_satchel",
+   "name": "damp-stiff leather satchel",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": "the wrapped bundle under river-stained cloth",
+   "quests": [],
+   "place": "inside the sluice house doorway",
+   "placeKind": "interior",
+   "npcs": []
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 774,
+   "obj": "obj.t774.rusted_hand_axe_head_with_rotted_haft",
+   "name": "rusted hand-axe head with rotted haft",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": "the damp-stiff leather satchel",
+   "quests": [],
+   "place": "inside the sluice house doorway",
+   "placeKind": "interior",
+   "npcs": []
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 774,
+   "obj": "obj.t774.stoppered_clay_jug_still_sealed",
+   "name": "stoppered clay jug, still sealed",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": "the damp-stiff leather satchel",
+   "quests": [],
+   "place": "inside the sluice house doorway",
+   "placeKind": "interior",
+   "npcs": []
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 774,
+   "obj": "obj.t774.folded_oilcloth_square_around_something_flat_and_hard",
+   "name": "folded oilcloth square around something flat and hard",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": "the damp-stiff leather satchel",
+   "quests": [],
+   "place": "inside the sluice house doorway",
+   "placeKind": "interior",
+   "npcs": []
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 774,
+   "obj": "obj.t774.coil_of_tarred_netting",
+   "name": "coil of tarred netting",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "inside the sluice house doorway",
+   "placeKind": "interior",
+   "npcs": []
+  },
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 826,
+   "obj": "obj.t822.wrapped_bundle_in_the_web_corner",
+   "name": "wrapped bundle in the web corner",
+   "qty": 1,
+   "laid": false,
+   "had": false,
+   "how": "story",
+   "in": null,
+   "quests": [],
+   "place": "webbed-over hollow under the walkway's far end",
+   "placeKind": "interior",
+   "npcs": []
+  }
+ ],
+ "sellers": {
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcglassmere_guild_clerk": {
+   "id": "npc.npcglassmere_guild_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "young woman behind the long counter copy",
+    "npc.glassmere_guild_clerk"
+   ],
+   "byRole": false,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcguildclerk": {
+   "id": "npc.npcguildclerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "gray-haired woman with spectacles pushed",
+    "npc.guildclerk"
+   ],
+   "byRole": false,
+   "place": "Lower Weir Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.maren": {
+   "id": "npc.maren",
+   "name": "Maren",
+   "occ": "smith",
+   "role": null,
+   "desc": [
+    "smith",
+    "broad woman with forearms like ham hocks",
+    "runs the forge behind the toll house, ke"
+   ],
+   "byRole": true,
+   "place": "Maren's forge",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.harl_osset": {
+   "id": "npc.harl_osset",
+   "name": "Harl Osset",
+   "occ": "smith",
+   "role": null,
+   "desc": [
+    "smith",
+    "broad man gone grey at the temples, slee",
+    "npc.harl_osset"
+   ],
+   "byRole": true,
+   "place": "Harl Osset's smithy",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcfarrier_smith": {
+   "id": "npc.npcfarrier_smith",
+   "name": null,
+   "occ": "farrier — shoes, wagon iron, hinges, billhooks; mends mail but cannot make armour",
+   "role": null,
+   "desc": [
+    "farrier",
+    "broad woman with singed grey hair braide",
+    "shoes horses, mends mail, no weaponsmith"
+   ],
+   "byRole": false,
+   "place": "the smithy",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.danner": {
+   "id": "npc.danner",
+   "name": "Danner",
+   "occ": "npc.danner",
+   "role": null,
+   "desc": [
+    "innkeeper",
+    "broad, grey-stubbled man with a towel ov",
+    "npc.danner"
+   ],
+   "byRole": true,
+   "place": "the Millstone",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.tam_wicke": {
+   "id": "npc.tam_wicke",
+   "name": "Tam Wicke",
+   "occ": "furrier",
+   "role": null,
+   "desc": [
+    "furrier",
+    "furrier on mill row in brackenholme, sec",
+    "npc.tam_wicke"
+   ],
+   "byRole": true,
+   "place": "furrier off the market square in Brackenholme",
+   "byPlace": true,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.hessa": {
+   "id": "npc.hessa",
+   "name": "Hessa",
+   "occ": "miller",
+   "role": null,
+   "desc": [
+    "miller",
+    "the miller's wife, flour-dusted, keeps t",
+    "npc.hessa"
+   ],
+   "byRole": false,
+   "place": "Hessa's forge",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.harl_vessick": {
+   "id": "npc.harl_vessick",
+   "name": "Harl Vessick",
+   "occ": "npc.harl_vessick",
+   "role": null,
+   "desc": [
+    "smith",
+    "stocky, grey at the temples, built like ",
+    "leather apron, sweat on his forearms"
+   ],
+   "byRole": true,
+   "place": "Harl Vessick's forge",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.marta_tull": {
+   "id": "npc.marta_tull",
+   "name": "Marta Tull",
+   "occ": "apothecary",
+   "role": null,
+   "desc": [
+    "apothecary",
+    "small woman past middle age",
+    "gray hair pinned back"
+   ],
+   "byRole": true,
+   "place": "Marta Tull's apothecary",
+   "byPlace": true,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.berrick": {
+   "id": "npc.berrick",
+   "name": "Berrick",
+   "occ": "tanner and fur buyer",
+   "role": null,
+   "desc": [
+    "tanner",
+    "broad man with forearms dyed brown to th",
+    "keeps a ledger"
+   ],
+   "byRole": true,
+   "place": "Berrick's tannery",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npctoman_rest_keeper": {
+   "id": "npc.npctoman_rest_keeper",
+   "name": null,
+   "occ": "innkeeper",
+   "role": null,
+   "desc": [
+    "innkeeper",
+    "big man in a leather apron stirring a po",
+    "took alaric's measure in one glance"
+   ],
+   "byRole": true,
+   "place": "Toman's drover's rest",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz|npc.oda_hesk": {
+   "id": "npc.oda_hesk",
+   "name": "Oda Hesk",
+   "occ": "keeps the fish counted for the miller, the miller's husband's brother",
+   "role": null,
+   "desc": [
+    "miller",
+    "broad woman in a grain-rough apron",
+    "shoveling meal into sacks in the mill"
+   ],
+   "byRole": false,
+   "place": "the mill yard at the Lower Weir",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.sera_venn": {
+   "id": "npc.sera_venn",
+   "name": "Sera Venn",
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "woman with sawdust in her cropped hair, ",
+    "npc.seravenn"
+   ],
+   "byRole": true,
+   "place": "Sera Venn's staff shop",
+   "byPlace": true,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.npcguild_clerk": {
+   "id": "npc.npcguild_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "ink-stained fingers",
+    "spectacles pushed up on her forehead"
+   ],
+   "byRole": false,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.npcfetters_shopkeeper": {
+   "id": "npc.npcfetters_shopkeeper",
+   "name": null,
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "old and thin as a wattle fence",
+    "spectacles low on his nose"
+   ],
+   "byRole": true,
+   "place": "Fetter's Arcane Goods",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.tessa_marrow": {
+   "id": "npc.tessa_marrow",
+   "name": "Tessa Marrow",
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "broad-shouldered woman with forearms lik",
+    "leatherworker at the leather stall"
+   ],
+   "byRole": true,
+   "place": "the Leather Stall",
+   "byPlace": true,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.harl": {
+   "id": "npc.harl",
+   "name": "Harl",
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "thin man with sawdust in his grey hair",
+    "works at a bench with a file, apron"
+   ],
+   "byRole": true,
+   "place": "Sign of the Bent Rod",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.mother_greeve": {
+   "id": "npc.mother_greeve",
+   "name": "Mother Greeve",
+   "occ": "villager",
+   "role": null,
+   "desc": [
+    "villager",
+    "an ancient woman wrapped in a shawl by a",
+    "abed with her chest this three days, cou"
+   ],
+   "byRole": false,
+   "place": "Mother Greeve's on Tallow Lane",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.npcguild_keykeeper": {
+   "id": "npc.npcguild_keykeeper",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "heavyset man with a trimmed grey beard s",
+    "said 'desk's open. what can we do for yo"
+   ],
+   "byRole": false,
+   "place": "Guild hall with the crossed-swords board",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.npcstaff_shopkeeper": {
+   "id": "npc.npcstaff_shopkeeper",
+   "name": null,
+   "occ": "mage",
+   "role": null,
+   "desc": [
+    "mage",
+    "lean woman with ink-stained fingers and ",
+    "staffmaker, works a half-carved shaft at"
+   ],
+   "byRole": false,
+   "place": "staff shop on Chandler's Row",
+   "byPlace": true,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz|npc.marta": {
+   "id": "npc.marta",
+   "name": "Marta",
+   "occ": "robe maker",
+   "role": null,
+   "desc": [
+    "robe maker",
+    "squat woman at a steam press",
+    "wipes her hands on her apron"
+   ],
+   "byRole": false,
+   "place": "Marta's robe-maker shop",
+   "byPlace": true,
+   "bid": false
+  },
+  "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz|npc.hessa": {
+   "id": "npc.hessa",
+   "name": "Hessa",
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "broad-shouldered woman at the provisioni",
+    "takes pelts and fangs for sale, will hag"
+   ],
+   "byRole": true,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz|npc.npcglassmere_guild_clerk": {
+   "id": "npc.npcglassmere_guild_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "clerk behind the guild hall counter, sor",
+    "npc.glassmere_guild_clerk"
+   ],
+   "byRole": false,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcblacksmith": {
+   "id": "npc.npcblacksmith",
+   "name": null,
+   "occ": "blacksmith",
+   "role": null,
+   "desc": [
+    "blacksmith",
+    "broad woman in a scorched leather apron",
+    "works the bellows, comes to the counter"
+   ],
+   "byRole": false,
+   "place": "Smithy",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcsmith_boy": {
+   "id": "npc.npcsmith_boy",
+   "name": null,
+   "occ": "blacksmith",
+   "role": null,
+   "desc": [
+    "blacksmith",
+    "boy hammering something flat on the anvi",
+    "npc.smith_boy"
+   ],
+   "byRole": false,
+   "place": "Smithy",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npccounting_clerk": {
+   "id": "npc.npccounting_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "gray-haired man behind a desk with a led",
+    "runs a counting office for reeds, tides "
+   ],
+   "byRole": false,
+   "place": "Guild plank office",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcmarshollow_clerk": {
+   "id": "npc.npcmarshollow_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "thin man with ink-stained fingers",
+    "air of someone counting the hours until "
+   ],
+   "byRole": false,
+   "place": "Guild hall of Marshollow",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.hessa": {
+   "id": "npc.hessa",
+   "name": "Hessa",
+   "occ": "smith",
+   "role": null,
+   "desc": [
+    "smith",
+    "broad woman with singed gray hair",
+    "leather apron gone shiny at the front"
+   ],
+   "byRole": true,
+   "place": "Hessa's smithy, Millgate",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcgulls_rest_innkeeper": {
+   "id": "npc.npcgulls_rest_innkeeper",
+   "name": "Marla",
+   "occ": "innkeeper",
+   "role": null,
+   "desc": [
+    "innkeeper",
+    "broad woman, flour to the elbows, wiping",
+    "npc.gulls_rest_innkeeper"
+   ],
+   "byRole": true,
+   "place": "The Gull's Rest",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcmillbrook_counter_clerk": {
+   "id": "npc.npcmillbrook_counter_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "broad woman with grey-shot braids",
+    "works the counter and ledger at the mill"
+   ],
+   "byRole": false,
+   "place": "Millbrook Guild branch hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.harl": {
+   "id": "npc.harl",
+   "name": "Harl",
+   "occ": "blacksmith",
+   "role": null,
+   "desc": [
+    "blacksmith",
+    "smith at the broken anvil on tannery row",
+    "buys monster parts — chitin, glands, hid"
+   ],
+   "byRole": true,
+   "place": "The Broken Anvil",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcguild_clerk": {
+   "id": "npc.npcguild_clerk",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "clerk with spectacles behind the long co",
+    "npc.guild_clerk"
+   ],
+   "byRole": false,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.marta": {
+   "id": "npc.marta",
+   "name": "Marta",
+   "occ": "villager",
+   "role": null,
+   "desc": [
+    "villager",
+    "woman pushing a barrow of split fish up ",
+    "stopped to look at the serpent hide"
+   ],
+   "byRole": false,
+   "place": "weir bank by the pot frames",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.harn": {
+   "id": "npc.harn",
+   "name": "Harn",
+   "occ": "smith",
+   "role": null,
+   "desc": [
+    "smith",
+    "broad, soot-dark man with forearms like ",
+    "shoeing a carter's mare in the open-fron"
+   ],
+   "byRole": true,
+   "place": "Harn's forge",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.hennet": {
+   "id": "npc.hennet",
+   "name": "Hennet",
+   "occ": "smith",
+   "role": null,
+   "desc": [
+    "smith",
+    "perhaps fifty, grey-stubbled, squint of ",
+    "missing half-finger on his left hand"
+   ],
+   "byRole": true,
+   "place": "Hennet's smithy",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcweirstone_innkeeper": {
+   "id": "npc.npcweirstone_innkeeper",
+   "name": "Marta",
+   "occ": "innkeeper",
+   "role": null,
+   "desc": [
+    "innkeeper",
+    "woman with forearms like a smith's, ladl",
+    "looked alaric over at the door and decid"
+   ],
+   "byRole": true,
+   "place": "the Weirstone",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.cobb": {
+   "id": "npc.cobb",
+   "name": "Cobb",
+   "occ": "trapper who keeps trap lines up the channels and into the alder ground past the third sluice",
+   "role": null,
+   "desc": [
+    "trapper",
+    "a man who keeps trap lines in the flats",
+    "mallet in one fist, knife loose in the o"
+   ],
+   "byRole": false,
+   "place": "upper trap lines",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.ostrel": {
+   "id": "npc.ostrel",
+   "name": "Ostrel",
+   "occ": "npc.ostrel",
+   "role": null,
+   "desc": [
+    "merchant",
+    "thin, grey, precise blade broker at a co",
+    "was examining a rapier through a jeweler"
+   ],
+   "byRole": true,
+   "place": "Cracked mermaid fountain square, Guild quarter",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npcguild_counter_woman": {
+   "id": "npc.npcguild_counter_woman",
+   "name": null,
+   "occ": "npc.npccounting_clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "thickset woman of fifty-odd with grey ha",
+    "ink-stained thumb keeping her place in a"
+   ],
+   "byRole": false,
+   "place": "Guild plank office",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz|npc.npccounterman_marshollow": {
+   "id": "npc.npccounterman_marshollow",
+   "name": null,
+   "occ": "clerk",
+   "role": null,
+   "desc": [
+    "clerk",
+    "the counter man of the marshollow guild ",
+    "npc.counterman_marshollow"
+   ],
+   "byRole": false,
+   "place": "Guild hall of Marshollow",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz|npc.npcstaffmaker": {
+   "id": "npc.npcstaffmaker",
+   "name": null,
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "woman with sawdust in her grey braid",
+    "maker of focuses, works at a bench wrapp"
+   ],
+   "byRole": true,
+   "place": "Staffmaker's shop",
+   "byPlace": true,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz|npc.npcguild_counter_woman": {
+   "id": "npc.npcguild_counter_woman",
+   "name": null,
+   "occ": "Guild counter clerk",
+   "role": null,
+   "desc": [
+    "adventurer",
+    "broad-shouldered woman behind the guild ",
+    "wipes her hands on her apron"
+   ],
+   "byRole": false,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": false
+  },
+  "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz|npc.garrel": {
+   "id": "npc.garrel",
+   "name": "Garrel",
+   "occ": "broker",
+   "role": null,
+   "desc": [
+    "broker",
+    "thin man with ink-stained cuffs",
+    "sorts dried skins into paper wraps at a "
+   ],
+   "byRole": true,
+   "place": "Adventurers' Guild hall",
+   "byPlace": false,
+   "bid": true
+  },
+  "archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz|npc.ferren": {
+   "id": "npc.ferren",
+   "name": "Ferren",
+   "occ": "merchant",
+   "role": null,
+   "desc": [
+    "merchant",
+    "squat man with scarred forearms",
+    "smith working at an anvil"
+   ],
+   "byRole": true,
+   "place": "Ferren's",
+   "byPlace": false,
+   "bid": false
+  }
+ },
+ "occupations": {
+  "clerk": {
+   "n": 2513,
+   "trader": false
+  },
+  "npc.npcglassmere_guild_clerk": {
+   "n": 586,
+   "trader": false
+  },
+  "villager": {
+   "n": 1895,
+   "trader": false
+  },
+  "miller": {
+   "n": 853,
+   "trader": false
+  },
+  "farmer": {
+   "n": 361,
+   "trader": false
+  },
+  "fisherman": {
+   "n": 1152,
+   "trader": false
+  },
+  "smith": {
+   "n": 1713,
+   "trader": true
+  },
+  "carter": {
+   "n": 776,
+   "trader": false
+  },
+  "shepherd": {
+   "n": 612,
+   "trader": false
+  },
+  "drover": {
+   "n": 1174,
+   "trader": false
+  },
+  "farrier - shoes, wagon iron, hinges, billhooks; mends mail but cannot make armour": {
+   "n": 282,
+   "trader": false
+  },
+  "npc.danner": {
+   "n": 277,
+   "trader": false
+  },
+  "furrier": {
+   "n": 275,
+   "trader": true
+  },
+  "npc.npcstead_man": {
+   "n": 231,
+   "trader": false
+  },
+  "npc.npcshepherd_droveway": {
+   "n": 204,
+   "trader": false
+  },
+  "npc.marsil": {
+   "n": 95,
+   "trader": false
+  },
+  "innkeeper": {
+   "n": 1232,
+   "trader": true
+  },
+  "npc.harl_vessick": {
+   "n": 182,
+   "trader": false
+  },
+  "npc.npcmiller_woman": {
+   "n": 172,
+   "trader": false
+  },
+  "apothecary": {
+   "n": 114,
+   "trader": true
+  },
+  "tanner and fur buyer": {
+   "n": 112,
+   "trader": true
+  },
+  "guild clerk": {
+   "n": 108,
+   "trader": false
+  },
+  "npc.oda_hesk": {
+   "n": 5,
+   "trader": false
+  },
+  "keeps the fish counted for the miller, the miller's husband's brother": {
+   "n": 101,
+   "trader": false
+  },
+  "camp boy": {
+   "n": 91,
+   "trader": false
+  },
+  "npc.corb": {
+   "n": 90,
+   "trader": false
+  },
+  "ground-holder of the fold above the droveway, east reach": {
+   "n": 71,
+   "trader": false
+  },
+  "npc.harl_osset": {
+   "n": 39,
+   "trader": false
+  },
+  "charcoal burner": {
+   "n": 31,
+   "trader": false
+  },
+  "merchant": {
+   "n": 846,
+   "trader": true
+  },
+  "npc.marla_cotter": {
+   "n": 165,
+   "trader": false
+  },
+  "npc.npcinnkeeper_woman": {
+   "n": 142,
+   "trader": false
+  },
+  "healer": {
+   "n": 140,
+   "trader": false
+  },
+  "npc.npcfisher": {
+   "n": 1,
+   "trader": false
+  },
+  "has treated strider hook wounds before - two striders got into his weir pens last autumn": {
+   "n": 105,
+   "trader": false
+  },
+  "npc.npcguild_clerk": {
+   "n": 88,
+   "trader": false
+  },
+  "npc.npcinn_woman": {
+   "n": 27,
+   "trader": false
+  },
+  "shopkeeper": {
+   "n": 18,
+   "trader": true
+  },
+  "mage": {
+   "n": 6,
+   "trader": false
+  },
+  "robe maker": {
+   "n": 4,
+   "trader": false
+  },
+  "adventurer": {
+   "n": 870,
+   "trader": false
+  },
+  "tanner": {
+   "n": 5,
+   "trader": true
+  },
+  "npc.tobbin_marsh": {
+   "n": 413,
+   "trader": false
+  },
+  "blacksmith": {
+   "n": 1096,
+   "trader": false
+  },
+  "guard": {
+   "n": 488,
+   "trader": false
+  },
+  "npc.npcinnkeeper_alderwatch": {
+   "n": 387,
+   "trader": false
+  },
+  "npc.npcweirfisherman1": {
+   "n": 595,
+   "trader": false
+  },
+  "npc.dredge": {
+   "n": 348,
+   "trader": false
+  },
+  "boatman": {
+   "n": 348,
+   "trader": false
+  },
+  "cooper": {
+   "n": 329,
+   "trader": false
+  },
+  "roadside man": {
+   "n": 590,
+   "trader": false
+  },
+  "blacksmith who does fittings and repair, not armour trade": {
+   "n": 280,
+   "trader": false
+  },
+  "harn is a farrier mostly, shoes and hinges, honest": {
+   "n": 211,
+   "trader": false
+  },
+  "clerk who runs a counting office handling reeds, tides and trap licenses": {
+   "n": 185,
+   "trader": false
+  },
+  "trapper": {
+   "n": 13,
+   "trader": false
+  },
+  "trapper who keeps trap lines up the channels and into the alder ground past the third sluice": {
+   "n": 54,
+   "trader": false
+  },
+  "npc.ostrel": {
+   "n": 142,
+   "trader": false
+  },
+  "npc.cobb": {
+   "n": 112,
+   "trader": false
+  },
+  "warden": {
+   "n": 98,
+   "trader": false
+  },
+  "camp man": {
+   "n": 97,
+   "trader": false
+  },
+  "npc.npccounting_clerk": {
+   "n": 75,
+   "trader": false
+  },
+  "npc.hesta_croll": {
+   "n": 20,
+   "trader": false
+  },
+  "npc.npcgatekeeper_old": {
+   "n": 7,
+   "trader": false
+  },
+  "npc.master_odo": {
+   "n": 6,
+   "trader": false
+  },
+  "guild counter clerk": {
+   "n": 35,
+   "trader": false
+  },
+  "press house worker at the old cider orchard": {
+   "n": 30,
+   "trader": false
+  },
+  "broker": {
+   "n": 2,
+   "trader": true
+  },
+  "broker of beast parts, not weapons or armour": {
+   "n": 14,
+   "trader": true
+  }
+ },
+ "questPlain": [],
+ "groundStats": {
+  "offered": 11,
+  "tradersBlocked": 1,
+  "foesBlocked": 1,
+  "sale": 0
+ },
+ "errors": []
+}

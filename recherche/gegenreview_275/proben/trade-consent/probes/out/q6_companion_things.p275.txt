@@ -1,0 +1,20 @@
+companion things: [
+  'obj.npc.ossen.weapon "Starter Arcane Staff"',
+  'obj.npc.ossen.armor "Starter Light Robes"'
+]
+listed in the inventory pane: false
+listed on the ground: false
+in the sale stock: false
+typed give of his staff to the merchant: not_executed / Er trägt das nicht bei sich. |  | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+typed give of his staff back to him: not_executed / Er trägt das nicht bei sich. |  | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+typed use of his staff: not_executed / Der Gegenstand wird nicht getragen |  | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#take: panels | [SYSTEM // TAKE] ⏎ Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the  | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#drop: panels | [SYSTEM // DROP] ⏎ Use #drop <inventory id> [quantity] for something in his pack (take worn gear off first with #unequip). | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#use: panels | [SYSTEM // USE] ⏎ Use #use <inventory id> for a healing item or food he carries. | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#equip by id: panels | [SYSTEM // EQUIP] ⏎ Use #equip <exact item name or inventory ID>. The item must be unique and in your bag. | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#equip by its name: panels | [SYSTEM // EQUIP] ⏎ Use #equip <exact item name or inventory ID>. The item must be unique and in your bag. | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+#unequip his slot item: panels | [SYSTEM // UNEQUIP] ⏎ Use #unequip <slot or worn item>, e.g. #unequip weapon. Only what he wears now. | holder {"entity":"npc.ossen"} | pc weapon "starter_arcane_staff_r2"
+trade draft [{"id":"obj.npc.ossen.weapon","units":1}] with npc.npcstallholder -> refused: Dieser Bestand ist nicht verfügbar.
+   as a stored selection -> refused: Dieser Bestand ist nicht verfügbar.
+trade draft [{"id":"obj.npc.ossen.weapon","units":1}] with npc.ossen -> refused: Dieser Bestand ist nicht verfügbar.
+   as a stored selection -> refused: Dieser Bestand ist nicht verfügbar.

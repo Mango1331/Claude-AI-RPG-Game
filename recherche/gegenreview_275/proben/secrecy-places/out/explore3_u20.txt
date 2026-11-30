@@ -1,0 +1,16 @@
+   0 loc.alderwatch.verge town k=-/- enc=false blocked=Charaktererstellung läuft. stubs=[] hiddenFeat=[] opts=0
+   3 loc.alderwatch.verge town k=-/- enc=false blocked=- stubs=[] hiddenFeat=[] opts=5
+   6 loc.alderwatch.guild_hall town k=-/- enc=false blocked=- stubs=[] hiddenFeat=[] opts=5
+  11 loc.alderwatch.guild_hall town k=-/- enc=false blocked=- stubs=[] hiddenFeat=[] opts=9
+  16 loc.old_crown_catacombs gate k=0/- enc=false blocked=- stubs=[] hiddenFeat=[] opts=10
+  18 loc.old_crown_catacombs.l1_s1 inside k=1/4 enc=false blocked=- stubs=[Weiter (unerkundet): part 2 of level 1] hiddenFeat=[] opts=3
+  19 loc.old_crown_catacombs.l1_s1 inside k=1/4 enc=true blocked=Nicht während eines Kampfes. stubs=[] hiddenFeat=[] opts=0
+  23 loc.old_crown_catacombs.l1_s1 inside k=1/4 enc=false blocked=- stubs=[Weiter (unerkundet): part 2 of level 1] hiddenFeat=[] opts=3
+  30 loc.old_crown_catacombs.l1_s2 inside k=2/4 enc=false blocked=- stubs=[Weiter (unerkundet): part 3 of level 1] hiddenFeat=[feat.1@l1_s2:active] opts=4
+  32 loc.old_crown_catacombs.l1_s3 inside k=3/4 enc=false blocked=- stubs=[Weiter (unerkundet): part 4 of level 1] hiddenFeat=[feat.1@l1_s2:active] opts=4
+  33 loc.old_crown_catacombs.l1_s3 inside k=3/4 enc=true blocked=Nicht während eines Kampfes. stubs=[] hiddenFeat=[feat.1@l1_s2:active] opts=0
+  35 loc.old_crown_catacombs.l1_s3 inside k=3/4 enc=false blocked=- stubs=[Weiter (unerkundet): part 4 of level 1] hiddenFeat=[feat.1@l1_s2:active] opts=4
+  40 loc.old_crown_catacombs.l1_s4 inside k=4/4 enc=false blocked=- stubs=[Hinab (X)] hiddenFeat=[feat.1@l1_s2:active] opts=4
+  41 loc.old_crown_catacombs.l1_s4 inside k=4/4 enc=true blocked=Nicht während eines Kampfes. stubs=[] hiddenFeat=[feat.1@l1_s2:active] opts=0
+  43 loc.old_crown_catacombs.l1_s4 inside k=4/4 enc=false blocked=- stubs=[Hinab (unerkundet): part 1 of level 2] hiddenFeat=[feat.1@l1_s2:active] opts=5
+  50 loc.old_crown_catacombs.l1_s2 inside k=2/4 enc=false blocked=- stubs=[] hiddenFeat=[] opts=5

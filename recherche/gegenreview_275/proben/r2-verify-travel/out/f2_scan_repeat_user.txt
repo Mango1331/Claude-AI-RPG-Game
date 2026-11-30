@@ -1,0 +1,33 @@
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #39/#42 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #42/#44 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #44/#46 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #46/#48 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #48/#50 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+archiv/user-20261118-011503/originals/phase_c_chat.jsonl #50/#52 sameText=true to=null hud=true pulse=null
+   A: "Flame Lance → Glimmer Queen"
+   B: "Flame Lance → Glimmer Queen"
+user-20261122-161817-205/originals/chat.jsonl #15/#17 sameText=false to=loc.old_crown_catacombs hud=false pulse={"rolled":true,"reason":null}
+   A: "*i shake my head and then make my way over towards teh Catacombs*"
+   B: "*i ignore the ditch and keep on the path to the catacombs entrance*"
+user-20261126-085419-218/originals/chat.jsonl #115/#117 sameText=true to=null hud=false pulse=null
+   A: "#item superior F-Rank sceptre"
+   B: "#item superior F-Rank sceptre"
+user-20261128-051828-263/originals/chat.jsonl #15/#17 sameText=false to=loc.old_crown_catacombs hud=false pulse={"rolled":true,"reason":null}
+   A: "*i make my way over to the Catacombs*"
+   B: "*i ignore it and continue onward to the catacombs*"
+user-20261128-163231-265/originals/chat.jsonl.gz #29/#30 sameText=true to=null hud=false pulse=null
+   A: "*I study the four gnasher lizards from where I stand, especially the larger scarred one and say* let me and Se"
+   B: "*I study the four gnasher lizards from where I stand, especially the larger scarred one and say* let me and Se"
+user-20261129-173129-270/originals/chat.jsonl #33/#35 sameText=true to=null hud=true pulse=null
+   A: "Basic Attack → Skeletal Gravekeeper A"
+   B: "Basic Attack → Skeletal Gravekeeper A"

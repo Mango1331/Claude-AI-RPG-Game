@@ -1,0 +1,20 @@
+{
+ "chats": 170,
+ "goInsideToOutside": 70,
+ "endedInside": 1,
+ "endedInsideWithGoalOpen": 1,
+ "next": {
+  "no travel": 1
+ },
+ "statesInsideWithGoalOutside": 1,
+ "playerTurnsInside": 414
+}
+[
+ {
+  "file": "user-20261129-173129-270/originals/chat.jsonl",
+  "i": 51,
+  "goalOpen": true,
+  "text": "*i turn in the contract slip from the dungeon and then go look at the questboard again*",
+  "next": "no travel"
+ }
+]

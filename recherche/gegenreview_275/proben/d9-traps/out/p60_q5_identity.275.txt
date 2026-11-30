@@ -1,0 +1,36 @@
+
+## a  by id, in its room: story destroys feat.5 (collapsed arch in part 4)
+   at=l1_s4  features: feat.1[swept ring with chipped st@l1_s2 hidden/active] feat.5[collapsed arch@l1_s4 seen/destroyed]
+   rejected: []
+
+## b  by id, a feature of a WAY of his room (door on link.4, its at = part 3)
+   at=l1_s4  features: feat.1[swept ring with chipped st@l1_s2 hidden/active] feat.8[iron door@l1_s3 seen/destroyed]
+   rejected: []
+
+## c  by name, a feature of a WAY of his room
+   at=l1_s4  features: feat.1[swept ring with chipped st@l1_s2 hidden/active] feat.8[iron door@l1_s3 seen/destroyed]
+   rejected: []
+
+## d  by id, a feature of another room (part 3) reported from part 4
+   at=l1_s4  features: feat.1[swept ring with chipped st@l1_s2 hidden/active] feat.5[collapsed arch@l1_s3 seen/active]
+   rejected: ["feature#1:elsewhere:feat.5 is a feature of part 3 of level 1, not of part 4 of level 1; not copied"]
+
+## e  new same-named feature in part 4, no trap conditional this turn
+   at=l1_s4  features: feat.1[swept ring with chipped st@l1_s2 hidden/active] feat.2[swept ring with chipped st@l1_s4 seen/active]
+   rejected: []
+
+## f  passed trap in part 2; a new same-named feature told in part 1 (room of no trap, but a trap of this turn has the name)
+   at=l1_s1  features: feat.1[swept ring with chipped st@l1_s2 seen/disabled]
+   rejected: ["feature#2:elsewhere:feat.1 is a feature of part 2 of level 1, not of part 1 of level 1; not copied"]
+
+## g  passed trap in part 2; a new feature of another name in part 1
+   at=l1_s1  features: feat.1[swept ring with chipped st@l1_s2 seen/disabled] feat.2[cracked stair tread@l1_s1 seen/active]
+   rejected: []
+
+## h  arrives in the trap room; report names the trap by id
+   at=l1_s2  features: feat.1[swept ring with chipped st@l1_s2 seen/disabled]
+   rejected: []
+
+## i  the trap named by id BEFORE the arrive in its room (delta order)
+   at=l1_s2  features: feat.1[swept ring with chipped st@l1_s2 seen/disabled]
+   rejected: ["feature#1:elsewhere:feat.1 is a feature of part 2 of level 1, not of part 4 of level 1; not copied"]

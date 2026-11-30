@@ -1,0 +1,35 @@
+{
+  cards: 2962,
+  named: 990,
+  nameUnseen: 0,
+  roles: 1728,
+  roleUnseenAsPhrase: 501,
+  roleNoWordInStory: 198
+}
+names never told (distinct): 0
+roles with no word in the story (distinct): 78
+  {"name":"fx:user20_270","i":6,"id":"npc.counter_woman","label":"Clerk","role":"clerk"}
+  {"name":"fx:s01_stadt","i":6,"id":"npc.npcguild_clerk_ashbridge","label":"Clerk","role":"clerk"}
+  {"name":"fx:s01_stadt","i":72,"id":"npc.npccopper_kettle_innkeeper","label":"Innkeeper","role":"innkeeper"}
+  {"name":"fx:s01_stadt","i":92,"id":"npc.npcweirworker","label":"Fisherman","role":"fisherman"}
+  {"name":"fx:s02_gildenbrett","i":6,"id":"npc.npcguild_counter_woman","label":"Clerk","role":"clerk"}
+  {"name":"fx:s05_pulse_halt","i":24,"id":"npc.roadman_thin_spear","label":"Bandit B","role":"bandit"}
+  {"name":"fx:s05_pulse_halt","i":24,"id":"npc.roadwoman_bow","label":"Bandit C","role":"bandit"}
+  {"name":"fx:s05_pulse_halt","i":24,"id":"npc.roadboy_sling","label":"Bandit A","role":"bandit"}
+  {"name":"fx:s06_dungeon","i":18,"id":"npc.npcmeg_shopkeeper","label":"Merchant","role":"merchant"}
+  {"name":"fx:s07_kampf","i":6,"id":"npc.npcguild_clerk_a","label":"Clerk","role":"clerk"}
+  {"name":"fx:s07_kampf","i":22,"id":"npc.npcstallholder","label":"Merchant","role":"merchant"}
+  {"name":"fx:s07_kampf","i":30,"id":"npc.npcoutfitter","label":"Merchant B","role":"merchant"}
+  {"name":"fx:s08_handel","i":6,"id":"npc.npcguild_clerk_a","label":"Clerk","role":"clerk"}
+  {"name":"fx:s08_handel","i":22,"id":"npc.npcstallholder","label":"Merchant","role":"merchant"}
+  {"name":"fx:s09_party","i":6,"id":"npc.npcguild_counter_woman","label":"Clerk","role":"clerk"}
+  {"name":"fx:s09_party","i":36,"id":"npc.npcambush_leader","label":"Bandit A","role":"bandit"}
+  {"name":"fx:s09_party","i":36,"id":"npc.npcambush_second","label":"Bandit B","role":"bandit"}
+  {"name":"fx:s09_party","i":36,"id":"npc.npcambush_third","label":"Bandit C","role":"bandit"}
+  {"name":"fx:s10_charakter","i":6,"id":"npc.npcguild_clerk_a","label":"Clerk","role":"clerk"}
+  {"name":"fx:s10_charakter","i":22,"id":"npc.npcstallholder","label":"Merchant","role":"merchant"}
+  {"name":"fx:s10_charakter","i":30,"id":"npc.npcoutfitter","label":"Merchant B","role":"merchant"}
+  {"name":"user-20261129-173129-270/originals/chat.jsonl","i":6,"id":"npc.counter_woman","label":"Clerk","role":"clerk"}
+  {"name":"user-20261128-163231-265/originals_266/chat.jsonl.gz","i":6,"id":"npc.npcguild_counter_woman","label":"Clerk","role":"clerk"}
+  {"name":"user-20261126-233937-220/originals/chat.jsonl","i":18,"id":"npc.dammar","label":"Dammar","role":"forager"}
+  {"name":"user-20261126-085419-218/originals/chat.jsonl","i":6,"id":"npc.npcguild_clerk_ashbridge","label":"Clerk","role":"clerk"}

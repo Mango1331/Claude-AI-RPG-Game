@@ -1,0 +1,35 @@
+1. s08@23 opened: partner shown="Ossen, adventurer, lean man in a patched leather jerkin" value=npc.ossen options=["npc.ossen","npc.npcstallholder"] source=inventory sources=["inventory","catalog"]
+   output: Mengen zum Anbieten auswählen. | confirm: Gebot erfragen disabled= true
+   inputs: [ 'item.small_pouch max=1 value=0' ]
+   (the player has to pick the stallholder by hand)
+   after picking: partner shown="merchant, stallholder at the provisioner's stall on the north row" value=npc.npcstallholder options=["npc.ossen","npc.npcstallholder"] source=offer.t22.3 sources=["offer.t22.3","inventory","catalog"]
+   typed 1 -> output: I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total. | confirm: Kaufen · 2 cp
+   submitted party: npc.npcstallholder label: I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total. total: 2
+   BOUND == SHOWN: true
+   qty "2" (valueAsNumber=2) -> confirm.disabled=true output="Die ausgewählte Ware ist in dieser Menge nicht verfügbar." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Die ausgewählte Ware ist in dieser Menge nicht verfügbar."
+   qty "-1" (valueAsNumber=-1) -> confirm.disabled=true output="Ungültige Position oder Menge." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Ungültige Position oder Menge."
+   qty "1.5" (valueAsNumber=1.5) -> confirm.disabled=true output="Ungültige Position oder Menge." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Ungültige Position oder Menge."
+   qty "0" (valueAsNumber=0) -> confirm.disabled=true output="Zuerst Ware und Menge auswählen." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Zuerst Ware und Menge auswählen."
+   qty "00" (valueAsNumber=0) -> confirm.disabled=true output="Ungültige Position oder Menge." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Ungültige Position oder Menge."
+   qty "1e2" (valueAsNumber=100) -> confirm.disabled=true output="Die ausgewählte Ware ist in dieser Menge nicht verfügbar." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Die ausgewählte Ware ist in dieser Menge nicht verfügbar."
+   qty " 1" (valueAsNumber=1) -> confirm.disabled=false output="I buy 1 × trail ration from merchant, stallholder at the provisioner's stall on the north row for 2 cp in total." clicked=true submitted=1 notice=null
+   qty "abc" (valueAsNumber=NaN) -> confirm.disabled=true output="Ungültige Position oder Menge." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Ungültige Position oder Menge."
+   qty "" (valueAsNumber=NaN) -> confirm.disabled=true output="Zuerst Ware und Menge auswählen." clicked=false submitted=0 notice=null
+      forced click: submitted=0 notice="Zuerst Ware und Menge auswählen."
+   companion chosen: partner shown="Ossen, adventurer, lean man in a patched leather jerkin" value=npc.ossen options=["npc.ossen","npc.npcstallholder"] source=inventory sources=["inventory","catalog"] | output: Mengen zum Anbieten auswählen. | confirm: Gebot erfragen disabled= true
+   tampered partner without redraw: partner shown="Ossen, adventurer, lean man in a patched leather jerkin" value=npc.ossen options=["npc.ossen","npc.npcstallholder"] source=offer.t22.3 sources=["offer.t22.3","inventory","catalog"]
+     -> submitted 0 notice "Dieses Angebot ist hier nicht mehr offen."
+
+2. s07@31 opened: partner shown="clerk, broad woman with iron-grey braids" value=npc.npcguild_clerk_a options=["npc.npcguild_clerk_a","npc.garrick","npc.npcoutfitter"] source=offer.manuals.localderwatchguild_hall sources=["offer.manuals.localderwatchguild_hall","inventory","catalog"]
+   outfitter chosen: partner shown="merchant, man with burn-scarred forearms" value=npc.npcoutfitter options=["npc.npcguild_clerk_a","npc.garrick","npc.npcoutfitter"] source=offer.t30.4 sources=["offer.t30.4","inventory","catalog"] inputs [ 'l1 max=1' ]
+   submitted: I buy 1 × fine E-rank arcane staff, dark ashwood with caged focus crystal from merchant, man with burn-scarred forearms for 350 cp in total.
+   after a redraw (new revision): partner shown="merchant, man with burn-scarred forearms" value=npc.npcoutfitter options=["npc.npcguild_clerk_a","npc.garrick","npc.npcoutfitter"] source=offer.t30.4 sources=["offer.t30.4","inventory","catalog"]
+
+3. s09@37 opened: partner shown="Dann Weaver, adventurer working the mill road job with Sera, wiry man lounging on a bench by the contract board" value=npc.npcwiry_adventurer options=["npc.npcwiry_adventurer","npc.sera","npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"] source=inventory sources=["inventory","catalog"] | title: Handel | confirm: Gebot erfragen

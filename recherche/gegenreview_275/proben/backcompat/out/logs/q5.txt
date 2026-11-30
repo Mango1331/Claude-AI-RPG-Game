@@ -1,0 +1,24 @@
+new default keys in .275: {"turnCards":true,"sceneBackground":true,"backgroundMap":{}}
+keys removed or changed: []
+.270 profile on .275 → turnCards true | sceneBackground true | backgroundMap {} | his own values kept: true
+   every .270 key unchanged: true | added keys: turnCards,sceneBackground,backgroundMap
+   the default map is the shared DEFAULTS object (never written in place by index.js editBackgroundMap): true
+profile without settingsRev → .270 {"planner":true,"legacyPlanner":false,"settingsRev":2}  .275 {"planner":true,"legacyPlanner":false,"settingsRev":2,"turnCards":true,"sceneBackground":true}
+.275 profile on .270 → kept as stored (ignored there): {"turnCards":false,"sceneBackground":false,"backgroundMap":{"loc.alderwatch.guild_hall":"my_hall.jpg"}} | every other key equal: true
+…and on .275 again: his choices are still there: true
+.270 index.js mentions turnCards/sceneBackground/backgroundMap: false
+candidates at the hall by day: avereth_guild_hall, avereth_street, avereth_city, avereth_default
+setting absent (profile of .270), empty folder             → file null · layer on false · why - · folder requests 1
+setting absent (profile of .270), pictures in the folder   → file "avereth_guild_hall.jpg" · layer on true · why guild hall · folder requests 1
+sceneBackground: false                                     → file null · layer on false · why - · folder requests 0
+sceneBackground: true, chat background locked in ST        → file null · layer on false · why - · folder requests 0
+his own picture for this place (backgroundMap)             → file "my_hall.webp" · layer on true · why manual · folder requests 1
+his own picture, file no longer in the folder              → file "avereth_guild_hall.jpg" · layer on true · why guild hall · folder requests 1
+no campaign in the chat (state null, as index.js passes it) → file null · layer on false · why - · folder requests 0
+at night, with a night variant                             → file "avereth_guild_hall_night.jpg" · layer on true · why guild hall · folder requests 1
+folder endpoint asked: /api/backgrounds/all | images loaded: ["backgrounds/avereth_guild_hall.jpg","backgrounds/my_hall.webp","backgrounds/avereth_guild_hall.jpg","backgrounds/avereth_guild_hall_night.jpg"]
+placeKey of a fixed place: loc.alderwatch.guild_hall | of a generated place: SEED:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market
+user20         cards 8 (again 8, elements 8, same html true) · chat unchanged true · message keys unchanged true · projection folds 25, mismatches 0
+s01_stadt      cards 9 (again 9, elements 9, same html true) · chat unchanged true · message keys unchanged true · projection folds 25, mismatches 0
+s07_kampf      cards 12 (again 12, elements 12, same html true) · chat unchanged true · message keys unchanged true · projection folds 25, mismatches 0
+s09_party      cards 7 (again 7, elements 7, same html true) · chat unchanged true · message keys unchanged true · projection folds 25, mismatches 0

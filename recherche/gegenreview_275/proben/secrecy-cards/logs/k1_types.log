@@ -1,0 +1,108 @@
+
+### third step quest.turn_in: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:quest.turn_in:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:quest.turn_in:conditional
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step drop: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:drop:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:drop:resolved
+  CARD  fail==pass: false  pass==none: true
+    fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+    pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","− antler-handled knife"]
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: false; panes differing: inventory, sheet, tabs
+
+### third step quest.abandon: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:quest.abandon:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:quest.abandon:conditional
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step board.read: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:board.read:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:board.read:conditional
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### give: THROW Cannot read properties of undefined (reading 'conditionals')
+
+### third step equip: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:equip:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:equip:refused(arrival pending)
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step unequip: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:unequip:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:unequip:refused(arrival pending)
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step buy: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:buy:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:buy:conditional
+  CARD  fail==pass: false  pass==none: true
+    fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Kauf nicht erfolgt: „buy a meal for at most 2 silver“ – die Ankunft steht noch aus"]
+    pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+  DETAILS fail==pass: true 
+  PANEL fail==pass: false
+    fail: ["ACTION NOT POSSIBLE — \"buy a meal for at most 2 silver\" → buy: arrival pending","MP 59 + 2 = 61/164 · travel"]
+    pass: ["MP 59 + 2 = 61/164 · travel","NOT BOUGHT — a meal: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."]
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step sell: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:sell:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:sell:refused(arrival pending)
+  CARD  fail==pass: true  pass==none: true
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: true; panes differing: none
+
+### pay: THROW Cannot read properties of undefined (reading 'conditionals')
+
+### third step intent.set: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:intent.set:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:intent.set:resolved
+  CARD  fail==pass: false  pass==none: true
+    fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+    pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+  DETAILS fail==pass: true 
+  PANEL fail==pass: true
+  HUD under the reply fail==pass: false; panes differing: none
+
+### third step guild.promote: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:guild.promote:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:guild.promote:refused(not at a Guild hall)
+  CARD  fail==pass: false  pass==none: true
+    fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+    pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+  DETAILS fail==pass: true 
+  PANEL fail==pass: false
+    fail: ["MP 59 + 2 = 61/164 · travel"]
+    pass: ["ACTION NOT POSSIBLE — \"ask for the promotion\" → guild.promote: not at a Guild hall","MP 59 + 2 = 61/164 · travel"]
+  HUD under the reply fail==pass: true; panes differing: none
+
+### third step quest.accept: springs fail/pass/none = [[false],[true],[]], trap hidden after fail: true
+  resolutions fail: 1:go:authorized | 2:go:authorized | 3:quest.accept:refused(walk stopped)
+  resolutions pass: 1:go:authorized | 2:go:authorized | 3:quest.accept:clarify(which contract?)
+  CARD  fail==pass: false  pass==none: true
+    fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Auftrag nicht angenommen (Bedingung nicht eingetreten)"]
+    pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+  DETAILS fail==pass: true 
+  PANEL fail==pass: false
+    fail: ["MP 59 + 2 = 61/164 · travel"]
+    pass: ["ACTION NEEDS CLARIFICATION — \"take another contract\" → quest.accept: which contract?","QUESTION — which one does he take: Cull the Millpond Snapping Turtles or Thin the Orchard Boar Sounder or Slay the Weirside Pike or Cull the Barrow Field Ghouls? (only this step waits; the rest of the message was taken)","MP 59 + 2 = 61/164 · travel"]
+  HUD under the reply fail==pass: true; panes differing: none

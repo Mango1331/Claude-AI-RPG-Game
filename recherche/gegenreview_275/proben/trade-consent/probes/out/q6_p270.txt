@@ -1,0 +1,49 @@
+A. s09@14 present ["pc","npc.npcguild_counter_woman","npc.npcwiry_adventurer","npc.sera"] party [] invites offered: [
+  'npc.npcguild_counter_woman "Einladen · null"',
+  'npc.npcwiry_adventurer "Einladen · Dann Weaver"',
+  'npc.sera "Einladen · Sera"'
+]
+   [no answer (model fails)] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   [empty answer] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   [decision accept] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ Sera joined the party. | party ["npc.sera:follow"] | events party.agreement {"id":"party.npc.sera.4f541ee1","who":"npc.sera","phase":"accepted","stand | party.member {"who":"npc.sera","mode":"follow","at":"loc.alderwatch.guild_hall","request": | object.created {"object":{"id":"obj.npc.sera.weapon","kind":"item","name":"Bow","qty":1,"h | object.created {"object":{"id":"obj.npc.sera.armor","kind":"item","name":"Starter Light Ar | coin same: false
+   [decision decline] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ Sera declined the invitation. | party [] | events party.agreement {"id":"party.npc.sera.4f541ee1","who":"npc.sera","phase":"declined","stand | coin same: true
+   [accept for another person] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   [accept with a wrong invitation id] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   [accept with extra fields] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   [counter without a quest] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The proposed condition could not be booked. | party [] | events (none) | coin same: true
+   [yes in plain words] -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ The partner’s decision could not be recorded. The invitation can be tried again. | party [] | events (none) | coin same: true
+   decision request (system): "Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and cp (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any
+   decision request (user): {"invitation":"party.npc.sera.4f541ee1","who":"npc.sera","name":"Sera","traits":["adventurer","woman with a bow","does the thinking, quick to complain","npc.sera"],"occupation":["adventurer"],"place":"Adventurers' Guild hall","terms":"Travel and fight together; equal shares of shared quest work. Personal gear stays personal.","source":"#party invite npc.sera","quests":[]}
+   invited again after a decline: calls ["party_decision"] | [SYSTEM // PARTY] ⏎ Sera has already declined this invitation. | party []
+   ref "npc.garrick" -> panels calls=[] | [SYSTEM // PARTY] ⏎ Select one identified companion or current offer. | party []
+   ref "pc" -> panels calls=[] | [SYSTEM // PARTY] ⏎ Select one identified companion or current offer. | party []
+   ref "Sera" -> panels calls=["party_decision"] | [SYSTEM // PARTY] ⏎ Sera joined the party. | party ["npc.sera:follow"]
+   ref "npc.sera,npc.npcwiry_adventurer" -> panels calls=["party_decision","party_decision"] | [SYSTEM // PARTY] ⏎ Sera joined the party. ⏎ Dann Weaver joined the party. | party ["npc.sera:follow","npc.npcwiry_adventurer:follow"]
+
+B. s09@37 invites offered: [
+  'npc.npcambush_leader',
+  'npc.npcambush_second',
+  'npc.npcambush_third'
+]
+   invite the bandit leader -> panels calls ["party_decision"] | [SYSTEM // PARTY] ⏎ null declined the invitation. | party ["npc.npcwiry_adventurer:follow","npc.sera:follow"]
+
+C. s08@47 claim {"id":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen","who":"npc.ossen","source":"quest.rid_the_coldwell_boathouses_of_the_dock_bear","agreement":null,"amount":165,"paid":165,"previous":1,"revision":2} coin pc 1393 ossen 165 pay offered: []
+   due variant: fold errors [] claim {"id":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen","who":"npc.ossen","source":"quest.rid_the_coldwell_boathouses_of_the_dock_bear","agreement":null,"amount":165,"paid":0,"previous":2,"revision":3} coin pc 1558 ossen 0
+   pay offered: [
+  'quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen 165 | Anspruch bezahlen · Ossen · 165 cp · Rid the Coldwell Boathouses of the Dock Bear'
+]
+   "#party pay <claim> 165" -> panels | [SYSTEM // PARTY] ⏎ Ossen received 165 cp. Outstanding: 0 cp. | events coin.changed {"id":"pc","value":1393,"delta":-165,"why":"Shared quest reward quest.rid_the_coldwell_boathouses | coin.changed {"id":"npc.ossen","value":165,"delta":165,"why":"Shared quest reward quest.rid_the_coldwell_boath | transaction.completed {"from":"pc","to":"npc.ossen","cp":165,"for":"Shared quest reward quest.rid_the_coldwell | party.claim {"id":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen","who":"npc.ossen","source":"q | pc 1558->1393 ossen 0->165 sum 1558->1558 claim paid 165/165
+   "#party pay <claim> 166" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay <claim> 100" -> panels | [SYSTEM // PARTY] ⏎ Ossen received 100 cp. Outstanding: 65 cp. | events coin.changed {"id":"pc","value":1458,"delta":-100,"why":"Shared quest reward quest.rid_the_coldwell_boathouses | coin.changed {"id":"npc.ossen","value":100,"delta":100,"why":"Shared quest reward quest.rid_the_coldwell_boath | transaction.completed {"from":"pc","to":"npc.ossen","cp":100,"for":"Shared quest reward quest.rid_the_coldwell | party.claim {"id":"quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen","who":"npc.ossen","source":"q | pc 1558->1458 ossen 0->100 sum 1558->1558 claim paid 100/165
+   "#party pay <claim> 0" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay <claim> -5" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay <claim> 1.5" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay <claim>" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay quest.none/npc.ossen 10" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   "#party pay <claim> 165 extra" -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | events (none) | pc 1558->1558 ossen 0->0 sum 1558->1558 claim paid 0/165
+   regenerate of the pay message -> abort unchanged true
+   second pay -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | pc 1393 ossen 165
+   poor (100 cp): pay offered 0 | partyView claim line: [
+  'quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen · 0/165 cp paid · #party pay quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen <cp>'
+]
+   poor pays 165 -> panels | [SYSTEM // PARTY] ⏎ Select an outstanding claim and an affordable amount in copper for its present recipient. | coin 100

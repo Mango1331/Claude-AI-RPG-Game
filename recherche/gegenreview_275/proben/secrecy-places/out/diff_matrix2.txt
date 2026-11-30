@@ -1,0 +1,530 @@
+same  U20@48 part4 (inside)  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+same  U20@48 part4 (inside)  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_below_the_alderwatch_weir)
+same  U20@48 part4 (inside)  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+same  U20@48 part4 (inside)  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+same  U20@48 part4 (inside)  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  U20@48 part4 (inside)  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.1: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":true,"why":null}
+        presentHtml: …y Warden</span><span class="av-badge av-badge-dim">tot</span></header></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>bronze lettered strip <button type="button" class="av-btn av-btn-small" data-av-take="obj.t48.bronze_lettered_strip">Aufheben</button></li></ul>…  =>  …y Warden</span><span class="av-badge av-badge-dim">tot</span></header></article></div><div class="av-h">Am Boden <small>2</small></div><ul class="av-list"><li>bronze lettered strip <button type="button" class="av-btn av-btn-small" data-av-take="obj.t48.bronze_lettered_strip">Aufheben</button></li><li>SECRETLOOT gem <button type="button" c…
+        tabs.present.count: 2  =>  3
+same  U20@48 part4 (inside)  ×  O3 things lying in other rooms and places  (25)
+same  U20@30 part2  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+same  U20@30 part2  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_below_the_alderwatch_weir)
+same  U20@30 part2  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+same  U20@30 part2  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+same  U20@30 part2  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  U20@30 part2  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.2: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":true,"why":null}
+        presentHtml: …turen <small>0</small></div><div class="av-empty">Außer Alaric ist niemand hier.</div><div class="av-h">Am Boden <small>2</small></div><ul class="av-list"><li>dead lantern <button type="button" class="av-btn av-btn-small" data-av-take="obj.t30.dead_lantern">Aufheben</button></li><li>rotted leather satchel <button type="button" class="av-b…  =>  …turen <small>0</small></div><div class="av-empty">Außer Alaric ist niemand hier.</div><div class="av-h">Am Boden <small>3</small></div><ul class="av-list"><li>dead lantern <button type="button" class="av-btn av-btn-small" data-av-take="obj.t30.dead_lantern">Aufheben</button></li><li>rotted leather satchel <button type="button" class="av…
+        tabs.present.count: 2  =>  3
+same  U20@30 part2  ×  O3 things lying in other rooms and places  (23)
+same  s07@68 l2 part1  ×  R4 a secret occupation (alchemist) of every person whose place is here  (1 people)
+same  s07@68 l2 part1  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+same  s07@68 l2 part1  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill)
+same  s07@68 l2 part1  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+same  s07@68 l2 part1  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+same  s07@68 l2 part1  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s07@68 l2 part1  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"foes"}
+        presentHtml: …-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">SHORT · Wahrnehmung: aware</div></article></div>…  =>  …-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">SHORT · Wahrnehmung: aware</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small></li></ul>…
+        tabs.present.count: 2  =>  3
+same  s07@68 l2 part1  ×  O3 things lying in other rooms and places  (28)
+same  s10@88 Catacombs gate  ×  R4 a secret occupation (alchemist) of every person whose place is here  (1 people)
+same  s10@88 Catacombs gate  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+DIFF  s10@88 Catacombs gate  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill)
+        travel.groups.1.options.2.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.2.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.2.key: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        travel.groups.1.options.2.label: the millpond sluice and shallows below Alderwatch's mill  =>  Zum Tor: the millpond sluice and shallows below Alderwatch's mill
+        travel.groups.1.options.2.gate: "__undef__"  =>  true
+        travel.options.3.tags.1: "__undef__"  =>  Dungeon
+        travel.options.3.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.3.key: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        travel.options.3.label: the millpond sluice and shallows below Alderwatch's mill  =>  Zum Tor: the millpond sluice and shallows below Alderwatch's mill
+        travel.options.3.gate: "__undef__"  =>  true
+        travelPane.html: … class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:" aria-pressed="false"><span class="av-option-title">the millpond sluice and shallows below Alderwatch&#39;s mill</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-ta…  =>  … class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the millpond sluice and shallows below Alderwatch&#39;s mill</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class…
+        stealth.3.0: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        go.6.1: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+same  s10@88 Catacombs gate  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s10@88 Catacombs gate  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.11: "__undef__"  =>  {"tags":[],"sub":"","rank":12,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travel.options.12: "__undef__"  =>  {"tags":[],"sub":"","rank":12,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travelPane.count: 12  =>  13
+        travelPane.html: …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (5)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.alderwatch.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Alderwatch</…  =>  …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (6)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.alderwatch.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Alderw…
+        stealth.12: "__undef__"  =>  ["go:realm.valedorn_crown.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.12: "__undef__"  =>  ["realm.valedorn_crown.secret_grove","go:realm.valedorn_crown.secret_grove:"]
+        tabs.travel.count: 12  =>  13
+same  s10@88 Catacombs gate  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s10@88 Catacombs gate  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"trader"}
+        presentHtml: …title">Guard</span></header><div class="av-card-meta">guard · Wahrnehmung: aware</div></article></div><div class="av-h">Bekannt hier <small>1</small></div><ul class="av-list"><li>rotten third stair step <small class="av-dim">active</small> <button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="I examine the ro…  =>  …title">Guard</span></header><div class="av-card-meta">guard · Wahrnehmung: aware</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small></li></ul><div class="av-h">Bekannt hier <small>1</small></d…
+        tabs.present.count: 1  =>  2
+same  s10@88 Catacombs gate  ×  O3 things lying in other rooms and places  (30)
+DIFF  s01@110 town Ashbridge market district  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.0.stem: avereth_market  =>  avereth_smith
+DIFF  s01@110 town Ashbridge market district  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.duskreach.the_old_quarry_track_east_of_ashbridge)
+        travel.groups.1.options.6.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.6.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.6.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.groups.1.options.6.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.groups.1.options.6.gate: "__undef__"  =>  true
+        travel.options.11.tags.1: "__undef__"  =>  Dungeon
+        travel.options.11.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.11.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.options.11.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.options.11.gate: "__undef__"  =>  true
+        travelPane.html: …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:" aria-pressed="false"><span class="av-option-title">the old quarry track east of Ashbridge</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-tag av-tag-gehört">gehör…  =>  …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the old quarry track east of Ashbridge</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class="av-tags"><span class…
+        stealth.11.0: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        go.6.1: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+same  s01@110 town Ashbridge market district  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s01@110 town Ashbridge market district  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.duskreach.secret_grove)
+        travel.groups.1.options.10: "__undef__"  =>  {"tags":[],"sub":"","rank":15,"key":"go:realm.duskreach.secret_grove:","kind":"go","to":"realm.duskreach.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travel.options.15: "__undef__"  =>  {"tags":[],"sub":"","rank":15,"key":"go:realm.duskreach.secret_grove:","kind":"go","to":"realm.duskreach.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travelPane.count: 15  =>  16
+        travelPane.html: …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (4)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:" aria-pressed="false"><span class="av-option-title">the old quar…  =>  …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (5)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:" aria-pressed="false"><span class="av-option-title">the ol…
+        stealth.15: "__undef__"  =>  ["go:realm.duskreach.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.15: "__undef__"  =>  ["realm.duskreach.secret_grove","go:realm.duskreach.secret_grove:"]
+        tabs.travel.count: 15  =>  16
+DIFF  s01@110 town Ashbridge market district  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.ashbridge.secret_cellar_bar)
+        travel.groups.0.options.4.tags.0: besucht  =>  "__undef__"
+        travel.groups.0.options.4.sub: Siedlung  =>  
+        travel.groups.0.options.4.key: go:loc.ashbridge:  =>  go:loc.ashbridge.secret_cellar_bar:
+        travel.groups.0.options.4.to: loc.ashbridge  =>  loc.ashbridge.secret_cellar_bar
+        travel.groups.0.options.4.label: Ashbridge  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.5: "__undef__"  =>  {"tags":["besucht"],"sub":"Siedlung","rank":5,"key":"go:loc.ashbridge:","kind":"go","to":"loc.ashbridge","label":"Ashbridge","group":"here","scope":"action"}
+        travel.groups.1.options.0.rank: 5  =>  6
+        travel.groups.1.options.1.rank: 6  =>  7
+        travel.groups.1.options.2.rank: 7  =>  8
+        travel.groups.1.options.3.rank: 8  =>  9
+        travel.groups.1.options.4.rank: 9  =>  10
+        travel.groups.1.options.5.rank: 10  =>  11
+        travel.groups.1.options.6.rank: 11  =>  12
+        travel.groups.1.options.7.rank: 12  =>  13
+        … 16 more
+same  s01@110 town Ashbridge market district  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s01@110 town Ashbridge market district  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":true,"why":null}
+        presentHtml: <div class="av-h">Personen und Kreaturen <small>0</small></div><div class="av-empty">Außer Alaric ist niemand hier.</div>  =>  <div class="av-h">Personen und Kreaturen <small>0</small></div><div class="av-empty">Außer Alaric ist niemand hier.</div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <button type="button" class="av-btn av-btn-small" data-av-take="obj.secret_gem">Aufheben</button></li></ul>
+        tabs.present.count: 0  =>  1
+same  s01@110 town Ashbridge market district  ×  O3 things lying in other rooms and places  (31)
+DIFF  s01@74 the Copper Kettle  ×  R4 a secret occupation (alchemist) of every person whose place is here  (1 people)
+        background.0.stem: avereth_street_evening  =>  avereth_apothecary_evening
+        background.0.why: kind  =>  trade
+        background.1.stem: avereth_street  =>  avereth_apothecary
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city_evening  =>  avereth_street_evening
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_city  =>  avereth_street
+        background.3.why: size  =>  kind
+        background.4.stem: avereth_default_evening  =>  avereth_city_evening
+        background.4.why: default  =>  size
+        background.5.stem: avereth_default  =>  avereth_city
+        background.5.why: default  =>  size
+        background.6: "__undef__"  =>  {"stem":"avereth_default_evening","why":"default"}
+        background.7: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s01@74 the Copper Kettle  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.0.stem: avereth_street_evening  =>  avereth_smith_evening
+        background.0.why: kind  =>  trade
+        background.1.stem: avereth_street  =>  avereth_smith
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city_evening  =>  avereth_street_evening
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_city  =>  avereth_street
+        background.3.why: size  =>  kind
+        background.4.stem: avereth_default_evening  =>  avereth_city_evening
+        background.4.why: default  =>  size
+        background.5.stem: avereth_default  =>  avereth_city
+        background.5.why: default  =>  size
+        background.6: "__undef__"  =>  {"stem":"avereth_default_evening","why":"default"}
+        background.7: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s01@74 the Copper Kettle  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.duskreach.the_old_quarry_track_east_of_ashbridge)
+        travel.groups.1.options.2.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.2.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.2.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.groups.1.options.2.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.groups.1.options.2.gate: "__undef__"  =>  true
+        travel.options.5.tags.1: "__undef__"  =>  Dungeon
+        travel.options.5.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.5.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.options.5.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.options.5.gate: "__undef__"  =>  true
+        travelPane.html: …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:" aria-pressed="false"><span class="av-option-title">the old quarry track east of Ashbridge</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-tag av-tag-gehört">gehör…  =>  …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the old quarry track east of Ashbridge</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class="av-tags"><span class…
+        stealth.5.0: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        go.6.1: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+same  s01@74 the Copper Kettle  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s01@74 the Copper Kettle  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.duskreach.secret_grove)
+        travel.groups.1.options.7: "__undef__"  =>  {"tags":[],"sub":"","rank":10,"key":"go:realm.duskreach.secret_grove:","kind":"go","to":"realm.duskreach.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travel.options.10: "__undef__"  =>  {"tags":[],"sub":"","rank":10,"key":"go:realm.duskreach.secret_grove:","kind":"go","to":"realm.duskreach.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travelPane.count: 10  =>  11
+        travelPane.html: …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (1)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.blackgate.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Blackgate</sp…  =>  …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (2)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.blackgate.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Blackga…
+        stealth.10: "__undef__"  =>  ["go:realm.duskreach.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.10: "__undef__"  =>  ["realm.duskreach.secret_grove","go:realm.duskreach.secret_grove:"]
+        tabs.travel.count: 10  =>  11
+DIFF  s01@74 the Copper Kettle  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.ashbridge.secret_cellar_bar)
+        travel.groups.0.options.2.tags.0: besucht  =>  "__undef__"
+        travel.groups.0.options.2.sub: Siedlung  =>  
+        travel.groups.0.options.2.key: go:loc.ashbridge:  =>  go:loc.ashbridge.secret_cellar_bar:
+        travel.groups.0.options.2.to: loc.ashbridge  =>  loc.ashbridge.secret_cellar_bar
+        travel.groups.0.options.2.label: Ashbridge  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.3: "__undef__"  =>  {"tags":["besucht"],"sub":"Siedlung","rank":3,"key":"go:loc.ashbridge:","kind":"go","to":"loc.ashbridge","label":"Ashbridge","group":"here","scope":"action"}
+        travel.groups.1.options.0.rank: 3  =>  4
+        travel.groups.1.options.1.rank: 4  =>  5
+        travel.groups.1.options.2.rank: 5  =>  6
+        travel.groups.1.options.3.rank: 6  =>  7
+        travel.groups.1.options.4.rank: 7  =>  8
+        travel.groups.1.options.5.rank: 8  =>  9
+        travel.groups.1.options.6.rank: 9  =>  10
+        travel.options.2.tags.0: besucht  =>  "__undef__"
+        … 16 more
+same  s01@74 the Copper Kettle  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s01@74 the Copper Kettle  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"trader"}
+        presentHtml: <div class="av-h">Personen und Kreaturen <small>1</small></div><div class="av-cards av-cards-people"><article class="av-card"><header><span class="av-card-title">Innkeeper</span></header><div class="av-card-meta">innkeeper · SHORT</div></article></div>  =>  …r><span class="av-card-title">Innkeeper</span></header><div class="av-card-meta">innkeeper · SHORT</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small></li></ul>…
+        tabs.present.count: 1  =>  2
+same  s01@74 the Copper Kettle  ×  O3 things lying in other rooms and places  (26)
+same  s01@90 out (eel weirs)  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+DIFF  s01@90 out (eel weirs)  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.duskreach.the_old_quarry_track_east_of_ashbridge)
+        travel.groups.1.options.3.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.3.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.3.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.groups.1.options.3.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.groups.1.options.3.gate: "__undef__"  =>  true
+        travel.options.4.tags.1: "__undef__"  =>  Dungeon
+        travel.options.4.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.4.key: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        travel.options.4.label: the old quarry track east of Ashbridge  =>  Zum Tor: the old quarry track east of Ashbridge
+        travel.options.4.gate: "__undef__"  =>  true
+        travelPane.html: …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:" aria-pressed="false"><span class="av-option-title">the old quarry track east of Ashbridge</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-tag av-tag-gehört">gehör…  =>  …><button type="button" class="av-option" data-avereth-travel="go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the old quarry track east of Ashbridge</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class="av-tags"><span class…
+        stealth.4.0: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+        go.6.1: go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:  =>  go:realm.duskreach.the_old_quarry_track_east_of_ashbridge:gate
+DIFF  s01@90 out (eel weirs)  ×  R6b the place he stands at (out in the land) is a true Dungeon he does not know of  (realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats)
+        travel.situation.kind: out  =>  gate
+        travel.situation.complex: null  =>  realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats
+        travel.situation.root: null  =>  realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats
+        travel.situation.town: null  =>  "__undef__"
+        travel.groups.0.key: here  =>  exits
+        travel.groups.0.label: Hier  =>  Wege von hier
+        travel.groups.0.options.0.tags.0: gehört  =>  Dungeon
+        travel.groups.0.options.0.sub: nur durch Bericht bekannt  =>  Zugang prüft die Engine
+        travel.groups.0.options.0.rank: 0  =>  -1
+        travel.groups.0.options.0.key: go:loc.the_stake_house:  =>  go:realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats:enter
+        travel.groups.0.options.0.to: loc.the_stake_house  =>  realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats
+        travel.groups.0.options.0.label: the stake-house  =>  Eintreten: the eel-weirs on the Duskreach reed flats
+        travel.groups.0.options.0.group: here  =>  exits
+        travel.groups.0.options.0.scope: destination  =>  action
+        … 16 more
+same  s01@90 out (eel weirs)  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s01@90 out (eel weirs)  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.duskreach.secret_grove)
+        travel.groups.1.options.8.tags.0: besucht  =>  "__undef__"
+        travel.groups.1.options.8.tags.1: Gilde  =>  "__undef__"
+        travel.groups.1.options.8.key: go:loc.ashbridge.guild_hall:  =>  go:realm.duskreach.secret_grove:
+        travel.groups.1.options.8.to: loc.ashbridge.guild_hall  =>  realm.duskreach.secret_grove
+        travel.groups.1.options.8.label: Adventurers' Guild hall, Ashbridge  =>  SECRETPLACE grove
+        travel.groups.1.options.8.more: true  =>  "__undef__"
+        travel.groups.1.options.9.tags.0: Gilde  =>  besucht
+        travel.groups.1.options.9.tags.1: "__undef__"  =>  Gilde
+        travel.groups.1.options.9.key: go:loc.blackgate.guild_hall:  =>  go:loc.ashbridge.guild_hall:
+        travel.groups.1.options.9.to: loc.blackgate.guild_hall  =>  loc.ashbridge.guild_hall
+        travel.groups.1.options.9.label: Adventurers' Guild hall, Blackgate  =>  Adventurers' Guild hall, Ashbridge
+        travel.groups.1.options.10.tags.0: besucht  =>  Gilde
+        travel.groups.1.options.10.key: go:loc.ashbridge.verge:  =>  go:loc.blackgate.guild_hall:
+        travel.groups.1.options.10.to: loc.ashbridge.verge  =>  loc.blackgate.guild_hall
+        … 16 more
+same  s01@90 out (eel weirs)  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s01@90 out (eel weirs)  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"foes"}
+        presentHtml: …/span><span class="av-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">SHORT</div></article></div>…  =>  …/span><span class="av-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">SHORT</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small></li></ul>…
+        tabs.present.count: 4  =>  5
+same  s01@90 out (eel weirs)  ×  O3 things lying in other rooms and places  (29)
+same  s05@24 on the way  ×  R4 a secret occupation (alchemist) of every person whose place is here  (4 people)
+same  s05@24 on the way  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+DIFF  s05@24 on the way  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond)
+        travel.groups.1.options.2.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.2.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.2.key: go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:  =>  go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:gate
+        travel.groups.1.options.2.label: reed shallows of the Alderwatch millpond  =>  Zum Tor: reed shallows of the Alderwatch millpond
+        travel.groups.1.options.2.gate: "__undef__"  =>  true
+        travel.options.3.tags.1: "__undef__"  =>  Dungeon
+        travel.options.3.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.3.key: go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:  =>  go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:gate
+        travel.options.3.label: reed shallows of the Alderwatch millpond  =>  Zum Tor: reed shallows of the Alderwatch millpond
+        travel.options.3.gate: "__undef__"  =>  true
+        travelPane.html: …n type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:" aria-pressed="false"><span class="av-option-title">reed shallows of the Alderwatch millpond</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-tag av-tag-gehört">geh…  =>  …n type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: reed shallows of the Alderwatch millpond</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class="av-tags"><span cla…
+        stealth.3.0: go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:  =>  go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:gate
+        go.6.1: go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:  =>  go:realm.valedorn_crown.reed_shallows_of_the_alderwatch_millpond:gate
+DIFF  s05@24 on the way  ×  R6b the place he stands at (out in the land) is a true Dungeon he does not know of  (loc.roadside_west_of_alderwatch)
+        travel.situation.kind: out  =>  gate
+        travel.situation.complex: null  =>  loc.roadside_west_of_alderwatch
+        travel.situation.root: null  =>  loc.roadside_west_of_alderwatch
+        travel.situation.town: null  =>  "__undef__"
+        travel.groups.0.key: underway  =>  exits
+        travel.groups.0.label: Unterwegs  =>  Wege von hier
+        travel.groups.0.options.0.tags.0: besucht  =>  Dungeon
+        travel.groups.0.options.0.tags.1: Ziel  =>  "__undef__"
+        travel.groups.0.options.0.sub: Ziel: reach Alderwatch  =>  Zugang prüft die Engine
+        travel.groups.0.options.0.rank: 0  =>  -1
+        travel.groups.0.options.0.key: go:loc.alderwatch:  =>  go:loc.roadside_west_of_alderwatch:enter
+        travel.groups.0.options.0.to: loc.alderwatch  =>  loc.roadside_west_of_alderwatch
+        travel.groups.0.options.0.label: Weiter nach Alderwatch  =>  Eintreten: roadside west of Alderwatch
+        travel.groups.0.options.0.group: underway  =>  exits
+        … 16 more
+same  s05@24 on the way  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s05@24 on the way  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.7.tags.0: besucht  =>  "__undef__"
+        travel.groups.1.options.7.tags.1: Gilde  =>  "__undef__"
+        travel.groups.1.options.7.key: go:loc.alderwatch.guild_hall:  =>  go:realm.valedorn_crown.secret_grove:
+        travel.groups.1.options.7.to: loc.alderwatch.guild_hall  =>  realm.valedorn_crown.secret_grove
+        travel.groups.1.options.7.label: Adventurers' Guild hall, Alderwatch  =>  SECRETPLACE grove
+        travel.groups.1.options.7.more: true  =>  "__undef__"
+        travel.groups.1.options.8.tags.0: Gilde  =>  besucht
+        travel.groups.1.options.8.tags.1: "__undef__"  =>  Gilde
+        travel.groups.1.options.8.key: go:loc.crownheart.guild_hall:  =>  go:loc.alderwatch.guild_hall:
+        travel.groups.1.options.8.to: loc.crownheart.guild_hall  =>  loc.alderwatch.guild_hall
+        travel.groups.1.options.8.label: Adventurers' Guild hall, Crownheart  =>  Adventurers' Guild hall, Alderwatch
+        travel.groups.1.options.9.tags.0: besucht  =>  Gilde
+        travel.groups.1.options.9.key: go:loc.alderwatch.verge:  =>  go:loc.crownheart.guild_hall:
+        travel.groups.1.options.9.to: loc.alderwatch.verge  =>  loc.crownheart.guild_hall
+        … 16 more
+same  s05@24 on the way  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s05@24 on the way  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"foes"}
+        presentHtml: …ich</span></header><div class="av-card-meta">bandit · SHORT · Wahrnehmung: aware</div></article></div><div class="av-h">Bekannt hier <small>1</small></div><ul class="av-list"><li>overturned cart with a wheel off, aged weeks <small class="av-dim">active</small> <button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-dr…  =>  …ich</span></header><div class="av-card-meta">bandit · SHORT · Wahrnehmung: aware</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small></li></ul><div class="av-h">Bekannt hier <small>1</small></div><ul class="av…
+        tabs.present.count: 4  =>  5
+same  s05@24 on the way  ×  O3 things lying in other rooms and places  (23)
+DIFF  s02 guild hall  ×  R4 a secret occupation (alchemist) of every person whose place is here  (3 people)
+        background.1.stem: avereth_street  =>  avereth_apothecary
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city  =>  avereth_street
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_default  =>  avereth_city
+        background.3.why: default  =>  size
+        background.4: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s02 guild hall  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.1.stem: avereth_street  =>  avereth_smith
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city  =>  avereth_street
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_default  =>  avereth_city
+        background.3.why: default  =>  size
+        background.4: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s02 guild hall  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch)
+        travel.groups.1.options.3.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.3.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.3.key: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        travel.groups.1.options.3.label: Crowan's Mill millpond and sluice, two miles east of Alderwatch  =>  Zum Tor: Crowan's Mill millpond and sluice, two miles east of Alderwatch
+        travel.groups.1.options.3.gate: "__undef__"  =>  true
+        travel.options.5.tags.1: "__undef__"  =>  Dungeon
+        travel.options.5.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.5.key: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        travel.options.5.label: Crowan's Mill millpond and sluice, two miles east of Alderwatch  =>  Zum Tor: Crowan's Mill millpond and sluice, two miles east of Alderwatch
+        travel.options.5.gate: "__undef__"  =>  true
+        travelPane.html: …="av-option" data-avereth-travel="go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:" aria-pressed="false"><span class="av-option-title">Crowan&#39;s Mill millpond and sluice, two miles east of Alderwatch</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class…  =>  …="av-option" data-avereth-travel="go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: Crowan&#39;s Mill millpond and sluice, two miles east of Alderwatch</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><spa…
+        stealth.5.0: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        go.6.1: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+same  s02 guild hall  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s02 guild hall  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.7: "__undef__"  =>  {"tags":[],"sub":"","rank":9,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travel.options.9: "__undef__"  =>  {"tags":[],"sub":"","rank":9,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travelPane.count: 9  =>  10
+        travelPane.html: …<div class="av-group" data-group="here"><div class="av-h">Hier</div><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.alderwatch.verge:" aria-pressed="false"><span class="av-optio…  =>  …<input type="search" class="av-search" aria-label="Ziel suchen" placeholder="Ziel suchen" value=""><div class="av-group" data-group="here"><div class="av-h">Hier</div><div class="av-options"><button type="button" class="a…
+        stealth.9: "__undef__"  =>  ["go:realm.valedorn_crown.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.9: "__undef__"  =>  ["realm.valedorn_crown.secret_grove","go:realm.valedorn_crown.secret_grove:"]
+        tabs.travel.count: 9  =>  10
+DIFF  s02 guild hall  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.alderwatch.secret_cellar_bar)
+        travel.groups.0.options.1.tags.0: besucht  =>  "__undef__"
+        travel.groups.0.options.1.sub: Siedlung  =>  
+        travel.groups.0.options.1.key: go:loc.alderwatch:  =>  go:loc.alderwatch.secret_cellar_bar:
+        travel.groups.0.options.1.to: loc.alderwatch  =>  loc.alderwatch.secret_cellar_bar
+        travel.groups.0.options.1.label: Alderwatch  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.2: "__undef__"  =>  {"tags":["besucht"],"sub":"Siedlung","rank":2,"key":"go:loc.alderwatch:","kind":"go","to":"loc.alderwatch","label":"Alderwatch","group":"here","scope":"action"}
+        travel.groups.1.options.0.rank: 2  =>  3
+        travel.groups.1.options.1.rank: 3  =>  4
+        travel.groups.1.options.2.rank: 4  =>  5
+        travel.groups.1.options.3.rank: 5  =>  6
+        travel.groups.1.options.4.rank: 6  =>  7
+        travel.groups.1.options.5.rank: 7  =>  8
+        travel.groups.1.options.6.rank: 8  =>  9
+        travel.options.1.tags.0: besucht  =>  "__undef__"
+        … 16 more
+same  s02 guild hall  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s02 guild hall  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"trader"}
+        presentHtml: …eader><span class="av-card-title">Sera</span></header><div class="av-card-meta">adventurer · SHORT</div></article></div>…  =>  …eader><span class="av-card-title">Sera</span></header><div class="av-card-meta">adventurer · SHORT</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small></li></ul>…
+        tabs.present.count: 3  =>  4
+same  s02 guild hall  ×  O3 things lying in other rooms and places  (21)
+DIFF  s08 market stall  ×  R4 a secret occupation (alchemist) of every person whose place is here  (2 people)
+        background.0.stem: avereth_market  =>  avereth_apothecary
+DIFF  s08 market stall  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.0.stem: avereth_market  =>  avereth_smith
+DIFF  s08 market stall  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill)
+        travel.groups.1.options.4.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.4.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.4.key: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        travel.groups.1.options.4.label: the millpond sluice and shallows below Alderwatch's mill  =>  Zum Tor: the millpond sluice and shallows below Alderwatch's mill
+        travel.groups.1.options.4.gate: "__undef__"  =>  true
+        travel.options.11.tags.1: "__undef__"  =>  Dungeon
+        travel.options.11.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.11.key: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        travel.options.11.label: the millpond sluice and shallows below Alderwatch's mill  =>  Zum Tor: the millpond sluice and shallows below Alderwatch's mill
+        travel.options.11.gate: "__undef__"  =>  true
+        travelPane.html: … class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:" aria-pressed="false"><span class="av-option-title">the millpond sluice and shallows below Alderwatch&#39;s mill</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-ta…  =>  … class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the millpond sluice and shallows below Alderwatch&#39;s mill</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class…
+        stealth.11.0: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+        go.6.1: go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:  =>  go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill:gate
+same  s08 market stall  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s08 market stall  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.12: "__undef__"  =>  {"tags":[],"sub":"","rank":19,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true,"party":["Ossen"]}
+        travel.options.19: "__undef__"  =>  {"tags":[],"sub":"","rank":19,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true,"party":["Ossen"]}
+        travelPane.count: 19  =>  20
+        travelPane.html: …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (6)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch:" aria-pressed="false"><span class="av…  =>  …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (7)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch:" aria-pressed="false"><span cla…
+        stealth.19: "__undef__"  =>  ["go:realm.valedorn_crown.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.19: "__undef__"  =>  ["realm.valedorn_crown.secret_grove","go:realm.valedorn_crown.secret_grove:"]
+        tabs.travel.count: 19  =>  20
+DIFF  s08 market stall  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.alderwatch.secret_cellar_bar)
+        travel.groups.0.options.6.sub: Siedlung  =>  
+        travel.groups.0.options.6.key: go:loc.alderwatch:  =>  go:loc.alderwatch.secret_cellar_bar:
+        travel.groups.0.options.6.to: loc.alderwatch  =>  loc.alderwatch.secret_cellar_bar
+        travel.groups.0.options.6.label: Alderwatch  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.7: "__undef__"  =>  {"tags":[],"sub":"Siedlung","rank":7,"key":"go:loc.alderwatch:","kind":"go","to":"loc.alderwatch","label":"Alderwatch","group":"here","scope":"action","party":["Ossen"]}
+        travel.groups.1.options.0.rank: 7  =>  8
+        travel.groups.1.options.1.rank: 8  =>  9
+        travel.groups.1.options.2.rank: 9  =>  10
+        travel.groups.1.options.3.rank: 10  =>  11
+        travel.groups.1.options.4.rank: 11  =>  12
+        travel.groups.1.options.5.rank: 12  =>  13
+        travel.groups.1.options.6.rank: 13  =>  14
+        travel.groups.1.options.7.rank: 14  =>  15
+        travel.groups.1.options.8.rank: 15  =>  16
+        … 16 more
+same  s08 market stall  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s08 market stall  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"trader"}
+        presentHtml: …r><span class="av-card-title">Merchant</span></header><div class="av-card-meta">merchant · ENGAGED</div></article></div>…  =>  …r><span class="av-card-title">Merchant</span></header><div class="av-card-meta">merchant · ENGAGED</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small></li></ul>…
+        tabs.present.count: 2  =>  3
+same  s08 market stall  ×  O3 things lying in other rooms and places  (31)
+DIFF  s09 east gate with party  ×  R4 a secret occupation (alchemist) of every person whose place is here  (5 people)
+        background.0.stem: avereth_street  =>  avereth_apothecary
+        background.0.why: kind  =>  trade
+        background.1.stem: avereth_city  =>  avereth_street
+        background.1.why: size  =>  kind
+        background.2.stem: avereth_default  =>  avereth_city
+        background.2.why: default  =>  size
+        background.3: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s09 east gate with party  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.0.stem: avereth_street  =>  avereth_smith
+        background.0.why: kind  =>  trade
+        background.1.stem: avereth_city  =>  avereth_street
+        background.1.why: size  =>  kind
+        background.2.stem: avereth_default  =>  avereth_city
+        background.2.why: default  =>  size
+        background.3: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  s09 east gate with party  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch)
+        travel.groups.1.options.0.tags.2: "__undef__"  =>  Dungeon
+        travel.groups.1.options.0.sub:   =>  Dungeon
+        travel.groups.1.options.0.key: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        travel.groups.1.options.0.label: Crowan's Mill millpond and sluice, two miles east of Alderwatch  =>  Zum Tor: Crowan's Mill millpond and sluice, two miles east of Alderwatch
+        travel.groups.1.options.0.gate: "__undef__"  =>  true
+        travel.options.3.tags.2: "__undef__"  =>  Dungeon
+        travel.options.3.sub:   =>  Dungeon
+        travel.options.3.key: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        travel.options.3.label: Crowan's Mill millpond and sluice, two miles east of Alderwatch  =>  Zum Tor: Crowan's Mill millpond and sluice, two miles east of Alderwatch
+        travel.options.3.gate: "__undef__"  =>  true
+        travelPane.html: …="av-option" data-avereth-travel="go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:" aria-pressed="false"><span class="av-option-title">Crowan&#39;s Mill millpond and sluice, two miles east of Alderwatch</span><span class="av-tags"><span class="av-tag av-tag-besucht">besucht</span><span class="av-tag a…  =>  …="av-option" data-avereth-travel="go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: Crowan&#39;s Mill millpond and sluice, two miles east of Alderwatch</span><span class="av-option-sub">Dungeon</span><span class="av-tags"><span clas…
+        stealth.3.0: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+        go.7.1: go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:  =>  go:realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch:gate
+same  s09 east gate with party  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  s09 east gate with party  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.7: "__undef__"  =>  {"tags":[],"sub":"","rank":10,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true,"party":["Dann Weaver","Sera"]}
+        travel.options.10: "__undef__"  =>  {"tags":[],"sub":"","rank":10,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true,"party":["Dann Weaver","Sera"]}
+        travelPane.count: 10  =>  11
+        travelPane.html: …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (1)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.crownheart.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Crownheart</…  =>  …class="av-tag av-tag-gehört">gehört</span></span></button></div><details class="av-more" data-more="far"><summary>Mehr (2)</summary><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.crownheart.guild_hall:" aria-pressed="false"><span class="av-option-title">Adventurers&#39; Guild hall, Crownh…
+        stealth.10: "__undef__"  =>  ["go:realm.valedorn_crown.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.10: "__undef__"  =>  ["realm.valedorn_crown.secret_grove","go:realm.valedorn_crown.secret_grove:"]
+        tabs.travel.count: 10  =>  11
+DIFF  s09 east gate with party  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.alderwatch.secret_cellar_bar)
+        travel.groups.0.options.2.tags.0: besucht  =>  "__undef__"
+        travel.groups.0.options.2.sub: Siedlung  =>  
+        travel.groups.0.options.2.key: go:loc.alderwatch:  =>  go:loc.alderwatch.secret_cellar_bar:
+        travel.groups.0.options.2.to: loc.alderwatch  =>  loc.alderwatch.secret_cellar_bar
+        travel.groups.0.options.2.label: Alderwatch  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.3: "__undef__"  =>  {"tags":["besucht"],"sub":"Siedlung","rank":3,"key":"go:loc.alderwatch:","kind":"go","to":"loc.alderwatch","label":"Alderwatch","group":"here","scope":"action","party":["Dann Weaver","Sera"]}
+        travel.groups.1.options.0.rank: 3  =>  4
+        travel.groups.1.options.1.rank: 4  =>  5
+        travel.groups.1.options.2.rank: 5  =>  6
+        travel.groups.1.options.3.rank: 6  =>  7
+        travel.groups.1.options.4.rank: 7  =>  8
+        travel.groups.1.options.5.rank: 8  =>  9
+        travel.groups.1.options.6.rank: 9  =>  10
+        travel.options.2.tags.0: besucht  =>  "__undef__"
+        … 16 more
+same  s09 east gate with party  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  s09 east gate with party  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"foes"}
+        presentHtml: …an class="av-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">bandit · SHORT</div></article></div>…  =>  …an class="av-badge av-badge-bad">feindlich</span></header><div class="av-card-meta">bandit · SHORT</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small></li></ul>…
+        tabs.present.count: 5  =>  6
+same  s09 east gate with party  ×  O3 things lying in other rooms and places  (22)
+DIFF  U20@11 guild hall before the Dungeon  ×  R4 a secret occupation (alchemist) of every person whose place is here  (1 people)
+        background.1.stem: avereth_street  =>  avereth_apothecary
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city  =>  avereth_street
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_default  =>  avereth_city
+        background.3.why: default  =>  size
+        background.4: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  U20@11 guild hall before the Dungeon  ×  R5 a person he never met whose place is here (a blacksmith)  (npc at here, not present)
+        background.1.stem: avereth_street  =>  avereth_smith
+        background.1.why: kind  =>  trade
+        background.2.stem: avereth_city  =>  avereth_street
+        background.2.why: size  =>  kind
+        background.3.stem: avereth_default  =>  avereth_city
+        background.3.why: default  =>  size
+        background.4: "__undef__"  =>  {"stem":"avereth_default","why":"default"}
+DIFF  U20@11 guild hall before the Dungeon  ×  R6 a known site of this realm is a true Dungeon he does not know of (classification hidden)  (realm.valedorn_crown.the_millpond_below_the_alderwatch_weir)
+        travel.groups.1.options.2.tags.1: "__undef__"  =>  Dungeon
+        travel.groups.1.options.2.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.groups.1.options.2.key: go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:  =>  go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:gate
+        travel.groups.1.options.2.label: the millpond below the Alderwatch weir  =>  Zum Tor: the millpond below the Alderwatch weir
+        travel.groups.1.options.2.gate: "__undef__"  =>  true
+        travel.options.4.tags.1: "__undef__"  =>  Dungeon
+        travel.options.4.sub: nur durch Bericht bekannt  =>  Dungeon · nur durch Bericht bekannt
+        travel.options.4.key: go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:  =>  go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:gate
+        travel.options.4.label: the millpond below the Alderwatch weir  =>  Zum Tor: the millpond below the Alderwatch weir
+        travel.options.4.gate: "__undef__"  =>  true
+        travelPane.html: …ton type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:" aria-pressed="false"><span class="av-option-title">the millpond below the Alderwatch weir</span><span class="av-option-sub">nur durch Bericht bekannt</span><span class="av-tags"><span class="av-tag av-tag-gehört">gehör…  =>  …ton type="button" class="av-option" data-avereth-travel="go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:gate" aria-pressed="false"><span class="av-option-title">Zum Tor: the millpond below the Alderwatch weir</span><span class="av-option-sub">Dungeon · nur durch Bericht bekannt</span><span class="av-tags"><span class…
+        stealth.4.0: go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:  =>  go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:gate
+        go.5.1: go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:  =>  go:realm.valedorn_crown.the_millpond_below_the_alderwatch_weir:gate
+same  U20@11 guild hall before the Dungeon  ×  R7 hidden fields on every known Dungeon (a hidden third level, a hidden holder)  (3)
+DIFF  U20@11 guild hall before the Dungeon  ×  R9 a place of this realm nobody mentioned (exists in the place store, by content)  (realm.valedorn_crown.secret_grove)
+        travel.groups.1.options.7: "__undef__"  =>  {"tags":[],"sub":"","rank":9,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travel.options.9: "__undef__"  =>  {"tags":[],"sub":"","rank":9,"key":"go:realm.valedorn_crown.secret_grove:","kind":"go","to":"realm.valedorn_crown.secret_grove","label":"SECRETPLACE grove","group":"far","scope":"destination","more":true}
+        travelPane.count: 9  =>  10
+        travelPane.html: …<div class="av-group" data-group="here"><div class="av-h">Hier</div><div class="av-options"><button type="button" class="av-option" data-avereth-travel="go:loc.alderwatch.verge:" aria-pressed="false"><span class="av-optio…  =>  …<input type="search" class="av-search" aria-label="Ziel suchen" placeholder="Ziel suchen" value=""><div class="av-group" data-group="here"><div class="av-h">Hier</div><div class="av-options"><button type="button" class="a…
+        stealth.9: "__undef__"  =>  ["go:realm.valedorn_crown.secret_grove:",{"label":"Leise ankommen","scope":"destination"}]
+        go.9: "__undef__"  =>  ["realm.valedorn_crown.secret_grove","go:realm.valedorn_crown.secret_grove:"]
+        tabs.travel.count: 9  =>  10
+DIFF  U20@11 guild hall before the Dungeon  ×  R9b a place of this town nobody mentioned (exists in the place store, by reply)  (loc.alderwatch.secret_cellar_bar)
+        travel.groups.0.options.1.sub: Siedlung  =>  
+        travel.groups.0.options.1.key: go:loc.alderwatch:  =>  go:loc.alderwatch.secret_cellar_bar:
+        travel.groups.0.options.1.to: loc.alderwatch  =>  loc.alderwatch.secret_cellar_bar
+        travel.groups.0.options.1.label: Alderwatch  =>  SECRETPLACE cellar bar
+        travel.groups.0.options.2: "__undef__"  =>  {"tags":[],"sub":"Siedlung","rank":2,"key":"go:loc.alderwatch:","kind":"go","to":"loc.alderwatch","label":"Alderwatch","group":"here","scope":"action"}
+        travel.groups.1.options.0.rank: 2  =>  3
+        travel.groups.1.options.1.rank: 3  =>  4
+        travel.groups.1.options.2.rank: 4  =>  5
+        travel.groups.1.options.3.rank: 5  =>  6
+        travel.groups.1.options.4.rank: 6  =>  7
+        travel.groups.1.options.5.rank: 7  =>  8
+        travel.groups.1.options.6.rank: 8  =>  9
+        travel.options.1.sub: Siedlung  =>  
+        travel.options.1.key: go:loc.alderwatch:  =>  go:loc.alderwatch.secret_cellar_bar:
+        … 16 more
+same  U20@11 guild hall before the Dungeon  ×  O1 things here inside a container he has not found (hidden feature) and in a locked one  (object in hidden cache)
+DIFF  U20@11 guild hall before the Dungeon  ×  O2 a thing lying here inside a hidden trap feature already spent (still hidden)  (object in hidden opened cache)
+        present.ground.0: "__undef__"  =>  {"id":"obj.secret_gem","name":"SECRETLOOT gem","qty":1,"unit":null,"sale":false,"take":false,"why":"trader"}
+        presentHtml: <div class="av-h">Personen und Kreaturen <small>1</small></div><div class="av-cards av-cards-people"><article class="av-card"><header><span class="av-card-title">Clerk</span></header><div class="av-card-meta">clerk · SHORT · Wahrnehmung: aware</div></article></div>  =>  …="av-card-title">Clerk</span></header><div class="av-card-meta">clerk · SHORT · Wahrnehmung: aware</div></article></div><div class="av-h">Am Boden <small>1</small></div><ul class="av-list"><li>SECRETLOOT gem <small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small></li></ul>…
+        tabs.present.count: 1  =>  2
+same  U20@11 guild hall before the Dungeon  ×  O3 things lying in other rooms and places  (21)
+
+--- F6 cross traps (base: a known, passed door on every known way; then a hidden trap across each)
+same  U20@48 part4 (inside) × F6 (4 cross traps)
+same  U20@30 part2 × F6 (2 cross traps)
+same  s07@68 l2 part1 × F6 (5 cross traps)

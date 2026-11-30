@@ -1,0 +1,60 @@
+{
+ "stats": {
+  "train": {
+   "n": 832,
+   "previewOk": 832,
+   "previewRefused": 0,
+   "okTurnOk": 832,
+   "okTurnRefused": 0,
+   "refusedPlannedOk": 0,
+   "equal": 832,
+   "unequal": 0,
+   "plannerCalled": 0
+  },
+  "board.read": {
+   "n": 81,
+   "previewOk": 81,
+   "previewRefused": 0,
+   "okTurnOk": 81,
+   "okTurnRefused": 0,
+   "refusedPlannedOk": 0,
+   "equal": 81,
+   "unequal": 0,
+   "plannerCalled": 0
+  },
+  "quest.abandon": {
+   "n": 178,
+   "previewOk": 159,
+   "previewRefused": 19,
+   "okTurnOk": 159,
+   "okTurnRefused": 0,
+   "refusedPlannedOk": 0,
+   "equal": 159,
+   "unequal": 0,
+   "plannerCalled": 0
+  },
+  "development.accept": {
+   "n": 137,
+   "previewOk": 125,
+   "previewRefused": 12,
+   "okTurnOk": 125,
+   "okTurnRefused": 0,
+   "refusedPlannedOk": 0,
+   "equal": 125,
+   "unequal": 0,
+   "plannerCalled": 0
+  },
+  "development.decline": {
+   "n": 69,
+   "previewOk": 63,
+   "previewRefused": 6,
+   "okTurnOk": 63,
+   "okTurnRefused": 0,
+   "refusedPlannedOk": 0,
+   "equal": 63,
+   "unequal": 0,
+   "plannerCalled": 0
+  }
+ },
+ "odd": []
+}

@@ -1,0 +1,30 @@
+{
+ "files": 199,
+ "chats": 195,
+ "playerTurns": 5591,
+ "travelTurns": 1714,
+ "sameTo": 83,
+ "sameToRolled": 13,
+ "sameToRepeat": 64,
+ "sameText": 140,
+ "sameTextRepeat": 109,
+ "sameTextTravel": 91,
+ "userChats": {
+  "chats": 23,
+  "turns": 539,
+  "sameTo": 2,
+  "sameText": 9
+ }
+}
+same text: archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz "#assign WIL 5 INT 5" to=null pulse=null
+same text: archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz "#assign STR 3 VIT 2" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: archiv/user-20261118-011503/originals/phase_c_chat.jsonl "Flame Lance → Glimmer Queen" to=null pulse=null
+same text: openrouter-20261127-ac-234/chat.jsonl.gz "I enter the Old Crown Catacombs with Ossen and descend the f" to=part 1 of level 1 pulse={"rolled":false,"reason":"repeat"}
+same text: openrouter-20261127-ac-234/chat.jsonl.gz "I enter the Old Crown Catacombs with Ossen and descend the f" to=part 1 of level 1 pulse={"rolled":false,"reason":"repeat"}
+same text: openrouter-20261127-ac-234/chat.jsonl.gz "I hand the completed Old Crown contract to the clerk and col" to=null pulse={"rolled":false,"reason":"repeat"}
+same text: openrouter-20261127-ac-234/chat.jsonl.gz "We walk deeper along this level, through the passage into th" to=part 2 of level 1 pulse={"rolled":false,"reason":"repeat"}

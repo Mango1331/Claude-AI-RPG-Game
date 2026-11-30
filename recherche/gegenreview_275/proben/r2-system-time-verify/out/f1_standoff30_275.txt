@@ -1,0 +1,11 @@
+ENGINE .275; after message 30: Lower Weir; mode story; enc false; pending 0; foes mon.creaturemarshcat[SHORT,aware]; HP 95; turn 15; clock 2760
+archive next player message: "I close the ten paces to ENGAGED range and swing my sword at the marsh cat as it gathers to pounce."
+inventory pane: calm=true; worn clothing[Ablegen], weapon[Ablegen], armor[Ablegen]; instant use: -; equippable: -; drop offered on 3 items
+ground: -; rest pane line: "Auf der Straße: Leute kommen vorbei; eine Rast kann gestört werden."
+#rest 480                          -> panels | calls 0 | turn.begun true | +480 min | PULSE no draw (held: mon.creaturemarshcat) | HP 95->95 | foes after mon.creaturemarshcat[SHORT,aware] | fight false
+      [SYSTEM // REST] | 1. RESTS for 480 minutes — resolved by the engine: 480 minutes pass; it is now Day 3, 06:00 (early morning). Recovery booked: nothing to recover (HP, M
+#rest until dawn                   -> panels | calls 0 | turn.begun true | +480 min | PULSE no draw (held: mon.creaturemarshcat) | HP 95->95 | foes after mon.creaturemarshcat[SHORT,aware] | fight false
+      [SYSTEM // REST] | 1. RESTS until dawn — resolved by the engine: 480 minutes pass; it is now Day 3, 06:00 (early morning). Recovery booked: nothing to recover (HP, MP and
+#unequip clothing                  -> panels | calls 0 | turn.begun true | +0 min | PULSE no PULSE ctx | HP 95->95 | foes after mon.creaturemarshcat[SHORT,aware] | fight false
+      [SYSTEM // UNEQUIP] | 1. UNEQUIPS — Simple Traveler's Clothes.
+free text rest 480 -> context | calls plan | +480 min | PULSE no draw (held: mon.creaturemarshcat) | HP 95->95 | narrator gets: STILL HERE (PULSE) — Marsh Cat B: the threat is still present; no new foe is brought into this scene while it is.

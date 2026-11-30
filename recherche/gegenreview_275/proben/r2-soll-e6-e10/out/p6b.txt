@@ -1,0 +1,4 @@
+s07_kampf@63 closed stub [{"key":"go:new:down","label":"Hinab","down":true,"disabled":"versiegelt, bis der Wächter dieser Ebene fällt"}]
+s10_charakter@63 closed stub [{"key":"go:new:down","label":"Hinab","down":true,"disabled":"versiegelt, bis der Wächter dieser Ebene fällt"}]
+totals danger/sealed/blocked/unvisited states found [0,2,0,0]
+exit=0

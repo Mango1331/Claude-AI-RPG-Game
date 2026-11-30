@@ -1,0 +1,55 @@
+chats 190 (fold failed 0); states 880; offered destinations 8255
+
+Evidence class of each offered destination (first matching: visited > reported > contract > goal > known-room > named-in-story > contains-visited):
+      8 exits | contract 
+      4 exits | known-room 
+    199 exits | visited 
+    723 far | NONE:by=content:settlement:same-realm 
+          e.g. Crownheart [loc.crownheart] · Asterhall [loc.asterhall] · Blackgate [loc.blackgate]
+    258 far | NONE:by=content:site:dungeon:same-realm 
+          e.g. Glimmerdeep Grotto [loc.glimmerdeep_grotto] · Mossback Warrens [loc.mossback_warrens] · Old Crown Catacombs [loc.old_crown_catacombs]
+    277 far | contract 
+      3 far | goal 
+    166 far | named-in-story 
+   2400 far | reported 
+    645 far | visited 
+    521 far(Mehr) | NONE:by=engine:site:hall:same-realm 
+          e.g. Adventurers' Guild hall [loc.crownheart.guild_hall] · Adventurers' Guild hall [loc.asterhall.guild_hall] · Adventurers' Guild hall [loc.blackgate.guild_hall] · Adventurers' Guild hall [loc.ashbridge.guild_hall] · Adventurers' Guild hall [loc.alderwatch.guild_hall]
+      6 far(Mehr) | NONE:by=reply:interior:same-realm 
+          e.g. hollow under the alder roots [loc.flattened_patch_in_the_reeds.hollow_under_the_alder_roots] · burnt ruin with tunnel breach [loc.east_fold_below_the_moss_grown_hill.burnt_ruin_with_tunnel_breach]
+      7 far(Mehr) | NONE:by=reply:site:same-realm 
+          e.g. Ruined chapel above Old Crown Catacombs [loc.ruined_chapel_above_old_crown_catacombs] · Widow Marek's house [loc.ashbridge.widow_mareks_house]
+      1 far(Mehr) | contract 
+    350 far(Mehr) | named-in-story 
+    776 far(Mehr) | visited 
+      1 here | NONE:by=content:settlement:same-realm 
+          e.g. Blackgate [loc.blackgate]
+     96 here | NONE:by=engine:site:hall:same-realm 
+          e.g. Adventurers' Guild hall [loc.glassmere.guild_hall] · Adventurers' Guild hall [loc.ashbridge.guild_hall] · Adventurers' Guild hall [loc.alderwatch.guild_hall]
+      3 here | NONE:by=reply:interior:same-realm 
+          e.g. burnt ruin with tunnel breach [loc.east_fold_below_the_moss_grown_hill.burnt_ruin_with_tunnel_breach]
+      1 here | contract 
+    419 here | named-in-story 
+    155 here | reported 
+    987 here | visited 
+     83 out | named-in-story 
+     52 out | visited 
+     76 underway | contract 
+      1 underway | goal 
+     32 underway | reported 
+      5 underway | visited 
+
+Offered by the UI but not in the planner's own place list of the same state (catalogPlaces), by class:
+   7293 beyond .270 #go (knownRoutes)
+     28 beyond planner list: exits | visited
+    178 beyond planner list: far | reported
+    212 beyond planner list: far | visited
+    212 beyond planner list: far(Mehr) | NONE:by=engine:site:hall:same-realm
+      6 beyond planner list: far(Mehr) | NONE:by=reply:interior:same-realm
+      3 beyond planner list: far(Mehr) | NONE:by=reply:site:same-realm
+      1 beyond planner list: far(Mehr) | contract
+    315 beyond planner list: far(Mehr) | named-in-story
+    550 beyond planner list: far(Mehr) | visited
+      1 beyond planner list: here | named-in-story
+      1 beyond planner list: here | reported
+     14 beyond planner list: here | visited

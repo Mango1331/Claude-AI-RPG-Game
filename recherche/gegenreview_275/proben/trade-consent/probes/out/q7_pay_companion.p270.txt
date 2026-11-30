@@ -1,0 +1,3 @@
+before: pc 28 cp, Ossen 0 cp; pane line: 0 cp
+[SYSTEM // PAY] ⏎ PAID — 5 cp to Ossen (card dec.pay.t12.1). Wallet 28 cp → 23 cp.
+after:  pc 23 cp, Ossen 0 cp; pane line: 0 cp

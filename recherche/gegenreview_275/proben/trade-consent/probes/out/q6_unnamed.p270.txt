@@ -1,0 +1,23 @@
+person: {"name":null,"descriptors":["clerk","broad woman with spectacles pushed down ","works the long counter hashing out figur","npc.guild_counter_woman"]}
+invite labels: [ 'Einladen · null', 'Einladen · Dann Weaver', 'Einladen · Sera' ]
+decision request names the person as: null
+system line: [SYSTEM // PARTY] ⏎ null joined the party.
+partyView: [
+  'npc.npcguild_counter_woman · follow · L1 untrained · Rank F',
+  'HP 85/85 · MP 60/60 · STA 100/100'
+]
+controls: [
+  'Hier warten · null',
+  'Einladen · Dann Weaver',
+  'Einladen · Sera',
+  'Entfernen · null',
+  'Party auflösen'
+]
+pane summaries: [
+  'Party · 1',
+  'npc.npcguild_counter_woman · follow · L1 untrained · Rank F',
+  'Taktik anfragen'
+]
+#party wait <id> -> [SYSTEM // PARTY] ⏎ null waits here.
+#party follow <id> -> [SYSTEM // PARTY] ⏎ null travels with you.
+#party remove <id> -> [SYSTEM // PARTY] ⏎ null left the party.

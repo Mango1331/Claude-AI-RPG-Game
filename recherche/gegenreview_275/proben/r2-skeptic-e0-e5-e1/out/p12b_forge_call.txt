@@ -1,0 +1,3 @@
+typed    calls=[forge, forge_repair] go=[["loc.old_crown_catacombs","dungeon",true]] events=7 dungeon established before: false
+#go      calls=[forge, forge_repair] go=[["loc.old_crown_catacombs","dungeon",true]] events=7 dungeon established before: false
+planned  calls=[plan, forge, forge_repair] go=[["loc.old_crown_catacombs","dungeon",true]] events=7 dungeon established before: false

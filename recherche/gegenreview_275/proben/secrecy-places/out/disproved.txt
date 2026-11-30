@@ -1,0 +1,1 @@
+disproved places checked: 24; offered, reachable by #go, or with a "Zum Ziel" button: 0

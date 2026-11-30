@@ -1,0 +1,88 @@
+{"tag":"A M49 again on .275","conditionals":[{"kind":"spring","at":"loc.old_crown_catacombs.l1_s2","success":true,"passed":true,"path":6,"index":2},{"kind":"turn_in"}],"stops":[null,null],"pulse":"dungeon_leg"}
+{"tag":"A M50 again on .275","status":"applied","rejected":["elsewhere"],"events":["scene.moved","scene.moved","check.recorded","feature.set","coin.changed","quest.status"]}
+{"tag":"A after M50","at":"loc.alderwatch.guild_hall","minute":915,"coin":150,"hp":52,"level":6,"free":5}
+{"tag":"A #assign","mes":"#assign INT 3 WIL 2","action":"panels","notice":null,"calls":[],"res":[],"panel":"[SYSTEM // ASSIGN] INT +3 -> 19 WIL +2 -> 11 Free Stat Points left: 0 (current HP/MP/STA are not refilled)","events":["stat.assigned","stat.assigned"]}
+{"tag":"A typed board.read","mes":"Gildenbrett lesen","action":"context","notice":null,"calls":[],"res":["board.read:resolved"],"panel":null,"events":["board.shown"]}
+{"tag":"A board (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.guild_hall"}
+{"tag":"A typed quest.accept (old kind)","mes":"Annehmen: Cull the Millpond Snapping Turtles","action":"context","notice":null,"calls":[],"res":["quest.accept:resolved"],"panel":null,"events":["quest.status","board.refreshed","object.created","fact.asserted","pulse.rolled"]}
+{"tag":"A accept (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.guild_hall"}
+{"tag":"A typed quest.abandon (new kind)","mes":"Aufgeben: Cull the Millpond Snapping Turtles","action":"context","notice":null,"calls":[],"res":["quest.abandon:resolved"],"panel":null,"events":["quest.status","object.consumed","pulse.rolled"]}
+{"tag":"A abandon (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.guild_hall"}
+{"tag":"A #drop","mes":"#drop obj.t48.antler_handled_knife","action":"panels","notice":null,"calls":[],"res":["drop:resolved"],"panel":"[SYSTEM // DROP] 1. DROPS — antler-handled knife; it stays here, not his gear until he takes it again.","events":["object.moved"]}
+{"tag":"A laid object","id":"obj.t48.antler_handled_knife","laid_by_pc":true,"traders_here":0}
+{"tag":"A #take (his own laid piece, a clerk here)","mes":"#take obj.t48.antler_handled_knife","action":"panels","notice":null,"calls":[],"res":["take:resolved"],"panel":"[SYSTEM // TAKE] 1. TAKES — antler-handled knife along.","events":["object.moved"]}
+{"tag":"A #unequip","mes":"#unequip weapon","action":"panels","notice":null,"calls":[],"res":["unequip:resolved"],"panel":"[SYSTEM // UNEQUIP] 1. UNEQUIPS — Starter Arcane Staff.","events":["item.equipped","item.changed"]}
+{"tag":"A #equip","mes":"#equip item.starter_arcane_staff_r2","action":"panels","notice":null,"calls":[],"res":["equip:resolved"],"panel":"[SYSTEM // EQUIP] 1. EQUIPS — Starter Arcane Staff (weapon; MATK 10). F · MATK equipped 0, +10 → 10","events":["item.changed","item.equipped"]}
+{"tag":"A typed train (new kind)","mes":"Lernen: Wille (1 Stunde)","action":"context","notice":null,"calls":[],"res":["activity:resolved"],"panel":null,"events":["time.advanced","growth.opened","growth.session","growth.progress","dungeon.booked"]}
+{"tag":"A train (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.guild_hall"}
+{"tag":"A #rest until morning","mes":"#rest until morning","action":"panels","notice":null,"calls":[],"res":["activity:resolved"],"panel":"[SYSTEM // REST] 1. RESTS until morning — resolved by the engine: 945 minutes pass; it is now Day 2, 08:00 (early morning). Recovery booked: HP 52→105","events":["pulse.rolled","time.advanced","resource.changed","resource.changed","dungeon.party","dungeon.booked"]}
+{"tag":"A after the rest","at":"loc.alderwatch.guild_hall","minute":1920,"coin":150,"hp":105,"level":6,"free":0}
+{"tag":"A typed go with stealth (new kind)","mes":"Reise: Alderwatch · leise","action":"context","notice":null,"calls":[],"res":["go:authorized"],"panel":null,"events":["pulse.rolled"]}
+{"tag":"A go (reply)","status":"applied","error":null,"events":["scene.moved","time.advanced","dungeon.booked","scene.concealed","check.recorded","memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch"}
+{"tag":"A mixed mode: travel choice + free text (hud_free)","mes":"I head back, humming.","action":"context","notice":null,"calls":["plan"],"res":["go:authorized"],"panel":null,"events":["pulse.rolled"]}
+{"tag":"A go back (reply)","status":"applied","error":null,"events":["scene.moved","time.advanced","dungeon.party","dungeon.booked","memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.guild_hall"}
+{"tag":"A end","at":"loc.alderwatch.guild_hall","minute":1950,"coin":150,"hp":105,"level":6,"free":0}
+{"tag":"B offers","offers":["class:dec.class.e"],"options":["class.e.arcane","class.e.defense"]}
+{"tag":"B #use","mes":"#use obj.t23.trail_ration","action":"panels","notice":null,"calls":[],"res":["use:resolved"],"panel":"[SYSTEM // USE] 1. EATS — 1 portion of trail ration; none left. No other meal is eaten or used up.","events":["object.consumed"]}
+{"tag":"B typed give (new kind)","mes":"Geben: E-Rank Bear Claw","action":"context","notice":null,"calls":[],"res":["give:resolved"],"panel":null,"events":["object.moved","pulse.rolled"]}
+{"tag":"B give (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"}
+{"tag":"B typed development.decline (new kind)","mes":"Später: Klassenwahl","action":"context","notice":null,"calls":[],"res":["development.decline:resolved"],"panel":null,"events":["pulse.rolled"]}
+{"tag":"B decline (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"}
+{"tag":"B class offer after the decline","still":true}
+{"tag":"B typed development.accept (new kind)","mes":"Annehmen: Arcane Ascendant","action":"context","notice":null,"calls":[],"res":["development.accept:resolved"],"panel":null,"events":["class.evolved","decision.closed","pulse.rolled"]}
+{"tag":"B accept (reply)","status":"applied","error":null,"events":["memory.recorded","pulse.outcome","extract.applied"],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"}
+{"tag":"B end","at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","minute":780,"coin":1393,"hp":209,"level":21,"free":5}
+{"tag":"C M49 again on .275, the roll fails","conditionals":[{"kind":"spring","at":"loc.old_crown_catacombs.l1_s2","success":false,"path":6,"index":2}],"stops":[null,"loc.old_crown_catacombs.l1_s2"],"res":["go:authorized","go:authorized","quest.turn_in:refused:walk stopped"],"pulse":"dungeon_leg"}
+{"tag":"C M50 again on .275","status":"applied","rejected":["elsewhere","past_stop","past_stop","arrival_evidence"],"panel":"`UNDERSTOOD — \"i turn back and exit the dungeon\" → go (allowed)` `UNDERSTOOD — \"I then make my way back to the guild hall\" → go (allowed)` `UNDERSTOOD — \"turn the quest in\" → quest.turn_in (refused: walk stopped)` `MP 59 + 2 = 61/164 · travel` `HP 52 + -8 = 44/100 · swept ring with chipped stone bow"}
+{"tag":"C end","at":"loc.old_crown_catacombs.l1_s2","minute":835,"coin":60,"hp":44,"level":5,"free":0}
+builds in A: 4.3.0-c.6.6.270,4.3.0-c.6.6.275 | B: 4.3.0-c.6.6.215,4.3.0-c.6.6.263,4.3.0-c.6.6.275 | C: 4.3.0-c.6.6.270,4.3.0-c.6.6.275
+p270 A: n=75 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"d5aadc1da8d186d8"}} | reread {"index":74,"status":"applied","state":"4f67c376d6fd6c9f","errors":0,"at":"loc.alderwatch.guild_hall","same_as_stored":true}
+p270 B: n=63 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"03c2076f0184bd05"}} | reread {"index":62,"status":"applied","state":"6332c3ee64f4804d","errors":0,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","same_as_stored":true}
+p270 C: n=51 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"8ee284583b1daab6"}} | reread {"index":50,"status":"applied","state":"bcd7aa39dd9328f6","errors":0,"at":"loc.old_crown_catacombs.l1_s2","same_as_stored":false}
+p275 A: n=75 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"d5aadc1da8d186d8"}} | reread {"index":74,"status":"applied","state":"4f67c376d6fd6c9f","errors":0,"at":"loc.alderwatch.guild_hall","same_as_stored":true}
+p275 B: n=63 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"03c2076f0184bd05"}} | reread {"index":62,"status":"applied","state":"6332c3ee64f4804d","errors":0,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","same_as_stored":true}
+p275 C: n=51 fold errors 0 failures 0 input errors 0 invariants 0 support null | regenerate {"ok":{"action":"context","notice":null,"context":"8ee284583b1daab6"}} | reread {"index":50,"status":"applied","state":"026a8e7bde773879","errors":0,"at":"loc.old_crown_catacombs.l1_s2","same_as_stored":true}
+event types in the .275 records: 40 | never seen in the archive: []
+message.extra keys of .275 messages not seen in the archive: []
+field paths in .275 records never seen in the archive: 23
+    action_input.selection.label
+    action_input.selection.learn
+    action_input.selection.minutes
+    action_input.selection.move
+    action_input.selection.qty
+    action_input.selection.stealth
+    action_input.selection.to
+    growth.opened.goal.target.passive
+    growth.opened.goal.target.stat
+    outcome.recorded.outcome.conditionals[].index
+    outcome.recorded.outcome.conditionals[].passed
+    outcome.recorded.outcome.conditionals[].path[]
+    record.action_input.selection.label
+    record.action_input.selection.learn
+    record.action_input.selection.minutes
+    record.action_input.selection.move
+    record.action_input.selection.qty
+    record.action_input.selection.stealth
+    record.action_input.selection.to
+    record.extraction.llm[].*[]
+    record.ir.acts[].label
+    record.ir.acts[].move
+    record.ir.acts[].stealth
+delta.rejected rule: new values in the .275 records: ["elsewhere","past_stop"]
+cmd.resolved reason: new values in the .275 records: ["walk stopped"]
+pulse reason: new values in the .275 records: []
+selection kind: new values in the .275 records: ["board.read","quest.abandon","train","go","give","development.decline","development.accept"]
+cmd.interpreted source: new values in the .275 records: []
+native command type: new values in the .275 records: ["drop","take","unequip","use"]
+p270 #use obj.t48.antler_handled_knife    → panels: [SYSTEM] Unknown command #use. Use #help. · events 0
+p270 #drop obj.t48.antler_handled_knife   → panels: [SYSTEM] Unknown command #drop. Use #help. · events 0
+p270 #take obj.x                          → panels: [SYSTEM] Unknown command #take. Use #help. · events 0
+p270 #unequip weapon                      → panels: [SYSTEM] Unknown command #unequip. Use #help. · events 0
+p270 #rest until dawn                     → panels: [SYSTEM // REST] Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day). · events 0
+p270 #go loc.alderwatch.guild_hall        → not_executed: Dieses Ziel ist von hier aus nicht verfügbar. · events 0
+p275 #use obj.t48.antler_handled_knife    → panels: [SYSTEM // USE] #use is for healing items and food. antler-handled knife is used in a turn of its own (the inventory's "Benutzen" or free text). · events 0
+p275 #drop obj.t48.antler_handled_knife   → panels: [SYSTEM // DROP] 1. DROPS — antler-handled knife; it stays here, not his gear until he takes it again. · events 5
+p275 #take obj.x                          → panels: [SYSTEM // TAKE] Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for · events 0
+p275 #unequip weapon                      → panels: [SYSTEM // UNEQUIP] 1. UNEQUIPS — Starter Arcane Staff. · events 6
+p275 #rest until dawn                     → panels: [SYSTEM // REST] 1. RESTS until dawn — resolved by the engine: 885 minutes pass; it is now Day 2, 06:00 (early morning). Recovery booked: HP 52→100/10 · events 9
+p275 #go loc.alderwatch.guild_hall        → context:  · events 4

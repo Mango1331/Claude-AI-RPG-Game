@@ -1,0 +1,27 @@
+{
+ "files": 602,
+ "duplicateFiles": 2,
+ "replies": 4658,
+ "refusedArrivalReplies": 163,
+ "chatsWithSuch": 91,
+ "nextFreeDirect": 130,
+ "nextHashLines": 22,
+ "hashLinesThenFreeText": 21,
+ "cmdCounts": {
+  "#class": 1,
+  "#party": 27,
+  "#go": 1
+ }
+}
+archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz @348: #class -> "I choose Spellwoven Focus as my class."
+openrouter-20261127-birch-247/chat-0.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-birch-247/chat.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-elm-250/chat-0.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-elm-250/chat.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-hearth-243/chat.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-heron-250/chat-0.jsonl.gz @62: #party #party -> "I return to the Adventurers' Guild hall with Ossen"
+openrouter-20261127-heron-250/chat.jsonl.gz @62: #party #party -> "I return to the Adventurers' Guild hall with Ossen"
+openrouter-20261127-juniper-249/chat-0.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-juniper-249/chat.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-lantern-244/chat-0.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"
+openrouter-20261127-lantern-244/chat.jsonl.gz @64: #party -> "I ask a merchant here to look at the goblin bone I"

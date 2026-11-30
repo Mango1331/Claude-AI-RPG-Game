@@ -1,0 +1,20 @@
+mutation: (none)
+[Avereth] world completion {"id":26,"committed_at_ms":1077.852521,"persisted_at_ms":1146.496296,"extraction_validation_wait_ms":116,"save_readback_ms":69,"total_ms":185,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+1 control turn: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":1}
+PASS  1 without a failing model a typed message is planned, narrated and read
+[Avereth] world completion {"id":28,"committed_at_ms":1693.18317,"persisted_at_ms":1748.863572,"extraction_validation_wait_ms":81,"save_readback_ms":56,"total_ms":137,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+2 turn while the model throws: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":2}
+[Avereth] world completion {"id":30,"committed_at_ms":2314.124719,"persisted_at_ms":2367.804915,"extraction_validation_wait_ms":86,"save_readback_ms":54,"total_ms":140,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+3 the next message: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":3}
+[Avereth] world completion {"id":32,"committed_at_ms":2948.787503,"persisted_at_ms":3005.726179,"extraction_validation_wait_ms":80,"save_readback_ms":57,"total_ms":137,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+4 after the model works again: {"sent":1,"narrated":1,"aborted":0,"booked":4,"minute":570,"replyRecord":"applied","status":"Gespeichert","toasts":[],"listenerErrors":[],"extractCalls":4}
+PASS  control: no abort
+dom errors: []
+emitter errors: []
+interceptor errors: []
+
+all checks passed
+
+real	0m3.356s
+user	0m1.963s
+sys	0m0.193s

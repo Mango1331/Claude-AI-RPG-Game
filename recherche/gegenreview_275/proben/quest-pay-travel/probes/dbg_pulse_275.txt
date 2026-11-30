@@ -1,0 +1,117 @@
+
+== pulse state before
+{
+ "v": 1,
+ "misses": 1,
+ "recent": [
+  {
+   "turn": 13,
+   "frame": "dungeon",
+   "kind": "trace"
+  }
+ ],
+ "pause": null,
+ "counts": {
+  "outdoor": 1,
+  "settlement": 3,
+  "dungeon": 1
+ }
+}
+
+== #go
+{
+ "action": "context",
+ "pulse": {
+  "v": 2,
+  "governs": false,
+  "rolled": false,
+  "exposure": "travel",
+  "eligible": false,
+  "reason": "dungeon_leg"
+ },
+ "gos": [
+  {
+   "seq": 1,
+   "to": "loc.alderwatch.guild_hall",
+   "name": "Adventurers' Guild hall, Alderwatch",
+   "hall": true,
+   "newName": null,
+   "mode": "travel",
+   "enter": null,
+   "scope": null
+  }
+ ],
+ "ev": [
+  "turn.begun",
+  "cmd.interpreted",
+  "intent.set",
+  "cmd.resolved",
+  "outcome.recorded"
+ ]
+}
+
+== pulse state at hall
+{
+ "v": 1,
+ "misses": 1,
+ "recent": [
+  {
+   "turn": 13,
+   "frame": "dungeon",
+   "kind": "trace"
+  }
+ ],
+ "pause": null,
+ "counts": {
+  "outdoor": 1,
+  "settlement": 3,
+  "dungeon": 1
+ }
+}
+
+== reply events
+[
+ "scene.moved",
+ "intent.set",
+ "time.advanced",
+ "resource.changed",
+ "dungeon.booked",
+ "memory.recorded",
+ "extract.applied"
+]
+
+== turn-in pulse
+{
+ "v": 2,
+ "governs": true,
+ "rolled": true,
+ "exposure": "scene",
+ "eligible": true,
+ "frame": "inside",
+ "phase": "day",
+ "p": 6,
+ "roll": 66.63,
+ "misses": 3,
+ "open": false,
+ "kind": null
+}
+
+== turn-in pulse.rolled
+[
+ {
+  "v": 2,
+  "turn": 23,
+  "at": "loc.alderwatch.guild_hall",
+  "exposure": "scene",
+  "frame": "inside",
+  "phase": "day",
+  "base": 3,
+  "region": "settlement",
+  "misses_before": 3,
+  "p": 6,
+  "roll": 66.63,
+  "open": false,
+  "kind": null,
+  "leg": null
+ }
+]

@@ -1,0 +1,3 @@
+system  turn: context, +240 min | reply booked +0 min [] | rejected ["time_authority:No chosen activity or established event accounts for this elapsed time."] | clock d0 09:30 -> d0 13:30 = +240
+planned turn: context, +240 min | reply booked +0 min [] | rejected ["time_authority:No chosen activity or established event accounts for this elapsed time."] | clock d0 09:30 -> d0 13:30 = +240
+equal: true

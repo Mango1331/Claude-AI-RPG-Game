@@ -1,0 +1,45 @@
+{
+ "chats": 170,
+ "v4": 170,
+ "playerTurns": 2997,
+ "withGo": 1622,
+ "goPlusLater": 312,
+ "twoReady": 23,
+ "twoReadyChats": [
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz"
+ ],
+ "continueStates": 0,
+ "continueMismatch": 0,
+ "continueClarify": 0
+}
+later steps behind an authorized GO:
+   85 quest.turn_in:conditional[arrive_guild_hall]
+   72 activity:refused(arrival pending)
+   69 go:authorized
+   39 go:refused(there is no way down here: the way down to level 2 of Old Crown Catacombs is at the end of level 1 (part 4); he goes on to reach it)
+   27 sell:refused(arrival pending)
+   21 buy:refused(arrival pending)
+   12 board.read:conditional[arrive_guild_hall]
+    9 give:conditional[hand_over]
+    9 quest.turn_in:refused(not at a Guild hall)
+    4 other:resolved
+    3 buy:conditional[arrive_and_price]
+    2 board.read:refused(no Guild board here)
+    2 attempt:refused(arrival pending)
+    2 go:refused(the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls)
+    1 intent.set:resolved
+    1 take:refused(arrival pending)
+    1 equip:refused(arrival pending)
+    1 quest.turn_in:resolved
+    1 go:clarify(danger on the way)
+    1 guild.register:pending(fee)
+    1 board.read:resolved(generator_failed)
+    1 buy:conditional[priced_within]
+    1 drop:resolved
+    1 activity:authorized
+continue mismatch (first 12): []
+continue clarify (first 8): []
+
+real	0m16.258s
+user	0m13.850s
+sys	0m0.657s

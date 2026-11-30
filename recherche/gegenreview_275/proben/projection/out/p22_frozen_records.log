@@ -1,0 +1,13 @@
+== node p22_frozen_records.mjs
+fold with frozen records user20         failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s01_stadt      failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s02_gildenbrett failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s05_pulse_halt failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s06_dungeon    failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s07_kampf      failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s08_handel     failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s09_party      failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records s10_charakter  failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+fold with frozen records warrior843     failures 0 (plain 0) same state true; grown through the projection: steps with failures 0
+turn path on frozen prefix records: cases 298, threw 0, fold failures 0, results differing from the unfrozen run (measured times zeroed) 0
+exit 0

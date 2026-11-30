@@ -1,0 +1,44 @@
+{
+ "chats": 35,
+ "states": 3447,
+ "cards": 1617,
+ "cardsShown": 1224,
+ "secretsSeen": {
+  "secret_fact_pc": 7206,
+  "unmet_slot_species": 13261,
+  "unmet_slot_name": 2946,
+  "floor_manifest": 4428,
+  "company_name_unmet": 4464,
+  "company_leader_unmet": 4464,
+  "hidden_feature_id": 40,
+  "hidden_feature_name": 40,
+  "inner_fact_attitude": 1147,
+  "inner_fact_plans": 681,
+  "inner_fact_manner": 1260,
+  "inner_fact_voice": 351,
+  "inner_fact_interest": 868,
+  "claim": 1057,
+  "inner_fact_agenda": 21,
+  "attitude_reason": 3591,
+  "inner_fact_intention": 553,
+  "inner_fact_plan": 314
+ },
+ "people": 5859
+}
+HITS by cat/surface {
+  'secret_fact_pc @ sheet': 2568,
+  'inner_fact_interest @ peopleModel': 10,
+  'inner_fact_interest @ present': 10,
+  'inner_fact_interest @ presentModel': 10,
+  'inner_fact_interest @ inventory': 10,
+  'inner_fact_interest @ partyControls': 10
+}
+DIFFS by group/surface {
+  'npc_numbers @ quests': 560,
+  'npc_numbers @ tabs': 202,
+  'relations @ tactics': 347,
+  'npc_numbers @ turncard': 22,
+  'npc_numbers @ partyView': 28
+}
+extra person fields 0 numeric on person cards 2 throws 0 []
+EXIT 0

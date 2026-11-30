@@ -1,0 +1,2 @@
+before: weapon null | sheet items {"small_pouch":1,"obj.guild_plate":1,"obj.slip.clear_old_crown_catacombs_level_1":1,"obj.loot.restless_skeleton.bone.f":5,"obj.loot.restless_skeleton.dust.f":2,"starter_arcane_staff_r2":1,"obj.t20.rusted_old_sword":1}
+after deleting the equip turn in the middle: failures 0 | weapon null | sheet items {"small_pouch":1,"obj.guild_plate":1,"obj.slip.clear_old_crown_catacombs_level_1":1,"obj.loot.restless_skeleton.bone.f":5,"obj.loot.restless_skeleton.dust.f":2,"obj.t20.rusted_old_sword":1}

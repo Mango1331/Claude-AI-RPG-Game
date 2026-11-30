@@ -1,0 +1,128 @@
+special states 62; shared inputs 317; identical on both builds 301; differing 16; threw 0
+inputs: {"#rest 30":62,"free: nothing mechanical":62,"free: rest":62,"swipe (stored record reused)":62,"free: development.accept":9,"#go <id>":36,"typed negotiation_answer (old kind)":1,"free: negotiation answer":1,"typed negotiation_answer: decline":1,"#party pay":13,"#pay <card>":8}
+DIFF {"state":"fixture:user20@35","tags":["combat"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+DIFF {"state":"fixture:s01_stadt@39","tags":["combat"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+DIFF {"state":"fixture:s07_kampf@79","tags":["combat"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+DIFF {"state":"fixture:s08_handel@41","tags":["combat"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@693","tags":["development offer open"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/archiv/batch-20261103-171839Z/originals/002-guild-mage.chat.jsonl.gz@51","tags":["dead pc"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 19:00 (evening). Recovery booked: HP 0→4/95, MP 54→64/140…","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":22,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"
+DIFF {"state":"testrun_10b/archiv/batch-20261103-171839Z/originals/003-guild-rogue.chat.jsonl.gz@75","tags":["dead pc"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 16:25 (afternoon). Recovery booked: HP 0→5/100, STA 65→77…","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":32,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\
+DIFF {"state":"testrun_10b/openrouter-20261127-moss-242/chat.jsonl.gz@77","tags":["dead pc"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 16:35 (afternoon). Recovery booked: HP 0→4/95, MP 6→12/92…","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":32,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"commands\":[{\"seq\":1,\"q
+DIFF {"state":"testrun_10b/user-20261123-042623-207/originals/chat.jsonl@27","tags":["dead pc"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 15:40 (afternoon). Recovery booked: HP 0→4/80, MP 58→63/7…","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"commands\":[{\"seq\":1,
+DIFF {"state":"testrun_10b/user-20261123-075443-207/originals/chat.jsonl@31","tags":["dead pc","last reply extraction pending"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 11:37 (morning). Recovery booked: HP 0→4/80, MP 58→63/72;…","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":15,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\"
+DIFF {"state":"testrun_10b/user-20261124-014928-208/originals/chat.jsonl@27","tags":["dead pc"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM // REST]\\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 12:10 (midday). Recovery booked: HP 0→4/80, MP 44→49/72; …","b":"\"[SYSTEM // REST]\\nAlaric is dead (0 HP). The campaign has ended; nothing further is resolved.\""},{"path":"/events/0","a":"{\"t\":\"turn.begun\",\"d\":{\"turn\":14,\"input_hash\":\"e1dea94b\",\"input\":\"#rest 30\"}}","b":"undefined"},{"path":"/events/1","a":"{\"t\":\"cmd.interpreted\",\"d\":{\"version\":\"interp-4.6\",\"source\":\"native\",\"failed\":false,\"commands\":[{\"seq\":1,
+DIFF {"state":"testrun_10b/openrouter-20261127-aa-234/chat.jsonl.gz@3","tags":["creation"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish creating the character first. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/openrouter-20261127-flint-243/chat.jsonl.gz@3","tags":["creation"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish creating the character first. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/openrouter-20261127-j-228/chat.jsonl.gz@3","tags":["creation"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish creating the character first. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/openrouter-20261127-kestrel-250/chat.jsonl.gz@5","tags":["creation"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish creating the character first. Nothing was changed.\""}]}
+DIFF {"state":"testrun_10b/openrouter-20261127-ac-234/chat.jsonl.gz@51","tags":["party claim open"],"input":"#rest 30","paths":[{"path":"/panels","a":"\"[SYSTEM]\\nUnknown command #rest. Use #help.\"","b":"\"[SYSTEM // REST]\\nFinish the current encounter before using this command. Nothing was changed.\""}]}
+  4 combat | #rest 30 → panels
+  2 combat | free: development.accept → context
+  4 combat | free: nothing mechanical → context
+  4 combat | free: rest → context
+  4 combat | swipe (stored record reused) → context
+  4 companion waits | #go <id> → context go:authorized
+  4 companion waits | #rest 30 → panels activity:resolved
+  4 companion waits | free: nothing mechanical → context
+  4 companion waits | free: rest → context activity:resolved
+  2 companion waits | swipe (stored record reused) → abort
+  2 companion waits | swipe (stored record reused) → context
+  4 creation | #rest 30 → panels
+  4 creation | free: nothing mechanical → panels
+  4 creation | free: rest → panels
+  4 creation | swipe (stored record reused) → abort
+  3 dead pc | #go <id> → not_executed “Dieses Ziel ist von hier aus nicht verfügbar.”
+  6 dead pc | #rest 30 → panels
+  6 dead pc | free: nothing mechanical → context
+  6 dead pc | free: rest → context
+  6 dead pc | swipe (stored record reused) → context
+  2 development offer open | #go <id> → context go:authorized
+  3 development offer open | #rest 30 → panels activity:resolved
+  1 development offer open | #rest 30 → panels
+  3 development offer open | free: development.accept → context development.accept:resolved
+  1 development offer open | free: development.accept → context
+  4 development offer open | free: nothing mechanical → context
+  3 development offer open | free: rest → context activity:resolved
+  1 development offer open | free: rest → context
+  4 development offer open | swipe (stored record reused) → context
+  1 head is a player message (no reply yet) | #go <id> → context go:authorized
+  1 head is a player message (no reply yet) | #party pay → panels
+  1 head is a player message (no reply yet) | #rest 30 → context activity:resolved
+  3 head is a player message (no reply yet) | #rest 30 → panels activity:resolved
+  4 head is a player message (no reply yet) | free: nothing mechanical → context
+  4 head is a player message (no reply yet) | free: rest → context activity:resolved
+  1 head is a player message (no reply yet) | swipe (stored record reused) → abort “NOT EXECUTED — planner failed (the planner received no answer): the en”
+  3 head is a player message (no reply yet) | swipe (stored record reused) → context
+  2 hidden active trap exists | #go <id> → context go:authorized
+  2 hidden active trap exists | #rest 30 → panels activity:resolved
+  2 hidden active trap exists | free: nothing mechanical → context
+  2 hidden active trap exists | free: rest → context activity:resolved
+  2 hidden active trap exists | swipe (stored record reused) → context
+  4 journey: scene.approaching | #rest 30 → panels activity:resolved
+  4 journey: scene.approaching | free: nothing mechanical → context
+  4 journey: scene.approaching | free: rest → context activity:resolved
+  4 journey: scene.approaching | swipe (stored record reused) → context
+  5 last reply extraction failed | #go <id> → context go:authorized
+  1 last reply extraction failed | #party pay → panels
+  1 last reply extraction failed | #rest 30 → context activity:resolved
+  1 last reply extraction failed | #rest 30 → not_executed “Die Verhandlung zuerst beantworten oder abbrechen.”
+  6 last reply extraction failed | #rest 30 → panels activity:resolved
+  1 last reply extraction failed | free: development.accept → context development.accept:resolved
+  1 last reply extraction failed | free: negotiation answer → not_executed “Keine offene Gegenforderung.”
+  7 last reply extraction failed | free: nothing mechanical → context
+  1 last reply extraction failed | free: nothing mechanical → not_executed “Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbr”
+  7 last reply extraction failed | free: rest → context activity:resolved
+  1 last reply extraction failed | free: rest → not_executed “Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbr”
+  8 last reply extraction failed | swipe (stored record reused) → context
+  1 last reply extraction failed | typed negotiation_answer (old kind) → not_executed “Kein passendes offenes Angebot.”
+  1 last reply extraction failed | typed negotiation_answer: decline → context
+  1 last reply extraction incomplete | #go <id> → context go:authorized
+  1 last reply extraction incomplete | #rest 30 → panels activity:resolved
+  1 last reply extraction incomplete | free: nothing mechanical → context
+  1 last reply extraction incomplete | free: rest → context activity:resolved
+  1 last reply extraction incomplete | swipe (stored record reused) → context
+  1 last reply extraction pending | #go <id> → context go:authorized
+  1 last reply extraction pending | #rest 30 → panels activity:resolved
+  1 last reply extraction pending | #rest 30 → panels
+  2 last reply extraction pending | free: nothing mechanical → context
+  1 last reply extraction pending | free: rest → context activity:resolved
+  1 last reply extraction pending | free: rest → context
+  2 last reply extraction pending | swipe (stored record reused) → context
+  1 negotiation:offered | #rest 30 → not_executed “Die Verhandlung zuerst beantworten oder abbrechen.”
+  1 negotiation:offered | free: negotiation answer → not_executed “Keine offene Gegenforderung.”
+  1 negotiation:offered | free: nothing mechanical → not_executed “Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbr”
+  1 negotiation:offered | free: rest → not_executed “Antwort steht aus. Den Erzählzug wiederholen oder die Verhandlung abbr”
+  1 negotiation:offered | swipe (stored record reused) → context
+  1 negotiation:offered | typed negotiation_answer (old kind) → not_executed “Kein passendes offenes Angebot.”
+  1 negotiation:offered | typed negotiation_answer: decline → context
+  3 open bid | #go <id> → context go:authorized
+  4 open bid | #rest 30 → panels activity:resolved
+  1 open bid | free: development.accept → context development.accept:resolved
+  4 open bid | free: nothing mechanical → context
+  4 open bid | free: rest → context activity:resolved
+  1 open bid | swipe (stored record reused) → abort
+  3 open bid | swipe (stored record reused) → context
+  3 party claim open | #go <id> → context go:authorized
+  4 party claim open | #party pay → panels
+  2 party claim open | #rest 30 → context activity:resolved
+  1 party claim open | #rest 30 → panels activity:resolved
+  1 party claim open | #rest 30 → panels
+  4 party claim open | free: nothing mechanical → context
+  3 party claim open | free: rest → context activity:resolved
+  1 party claim open | free: rest → context
+  4 party claim open | swipe (stored record reused) → context
+  8 payment card open | #go <id> → context go:authorized
+  7 payment card open | #party pay → panels
+  8 payment card open | #pay <card> → panels
+  7 payment card open | #rest 30 → context activity:resolved
+  1 payment card open | #rest 30 → panels activity:resolved
+  1 payment card open | free: development.accept → context development.accept:resolved
+  8 payment card open | free: nothing mechanical → context
+  8 payment card open | free: rest → context activity:resolved
+  7 payment card open | swipe (stored record reused) → abort
+  1 payment card open | swipe (stored record reused) → context
+  3 pulse pause open | #go <id> → context go:authorized
+  4 pulse pause open | #rest 30 → panels activity:resolved
+  4 pulse pause open | free: nothing mechanical → context
+  4 pulse pause open | free: rest → context activity:resolved
+  4 pulse pause open | swipe (stored record reused) → context

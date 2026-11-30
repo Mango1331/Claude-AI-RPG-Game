@@ -1,0 +1,30 @@
+
+s08_handel@55: place provisioner's stall on the north row of the market; relevant=[] threats=[]
+  targets of "Kampf beginnen": (none: the control is not drawn)
+  card Ossen                        band=SHORT    Angreifen…=false  in target list=false
+  card Merchant                     band=ENGAGED  Angreifen…=true  in target list=false
+  draft "Basic Attack → Merchant" valid for the engine: false (Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden)
+
+s07_kampf@25: place provisioner's stall on the north row of the market; relevant=["npc.npcstallholder"] threats=[]
+  targets of "Kampf beginnen": Merchant·ENGAGED
+  card Ossen                        band=null     Angreifen…=false  in target list=false
+  card Merchant                     band=ENGAGED  Angreifen…=true  in target list=true
+
+s01_stadt@67: place Adventurers' Guild hall, Ashbridge; relevant=[] threats=[]
+  targets of "Kampf beginnen": (none: the control is not drawn)
+  card Clerk                        band=null     Angreifen…=true  in target list=false
+  draft "Basic Attack → Clerk" valid for the engine: false (Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden)
+
+s02_gildenbrett@15: place Adventurers' Guild hall, Alderwatch; relevant=["npc.npcguild_counter_woman","npc.npcwiry_adventurer","npc.sera"] threats=[]
+  targets of "Kampf beginnen": Clerk·SHORT, Dann Weaver·SHORT, Sera·SHORT
+  card Clerk                        band=SHORT    Angreifen…=true  in target list=true
+  card Dann Weaver                  band=SHORT    Angreifen…=true  in target list=true
+  card Sera                         band=SHORT    Angreifen…=true  in target list=true
+
+s09_party@41: place Alderwatch east gate; relevant=["npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"] threats=["npc.npcambush_leader","npc.npcambush_second","npc.npcambush_third"]
+  targets of "Kampf beginnen": Bandit A·ENGAGED, Bandit B·SHORT, Bandit C·SHORT
+  card Dann Weaver                  band=SHORT    Angreifen…=false  in target list=false
+  card Sera                         band=SHORT    Angreifen…=false  in target list=false
+  card Bandit A                     band=ENGAGED  Angreifen…=true  in target list=true
+  card Bandit B                     band=SHORT    Angreifen…=true  in target list=true
+  card Bandit C                     band=SHORT    Angreifen…=true  in target list=true

@@ -1,0 +1,26 @@
+== node p11_revisions.mjs
+user20         with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+user20         NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+s01_stadt      with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+s01_stadt      NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+s02_gildenbrett with invalidate mismatches 0  folds 34 (full 11, resumed 23)
+s02_gildenbrett NO invalidate   mismatches 0  folds 32 (full 11, resumed 21)
+s05_pulse_halt with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+s05_pulse_halt NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+s06_dungeon    with invalidate mismatches 0  folds 34 (full 11, resumed 23)
+s06_dungeon    NO invalidate   mismatches 0  folds 32 (full 11, resumed 21)
+s07_kampf      with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+s07_kampf      NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+s08_handel     with invalidate mismatches 0  folds 43 (full 24, resumed 19)
+s08_handel     NO invalidate   mismatches 0  folds 40 (full 22, resumed 18)
+s09_party      with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+s09_party      NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+s10_charakter  with invalidate mismatches 0  folds 34 (full 12, resumed 22)
+s10_charakter  NO invalidate   mismatches 0  folds 33 (full 12, resumed 21)
+warrior843     with invalidate mismatches 0  folds 47 (full 28, resumed 19)
+warrior843     NO invalidate   mismatches 0  folds 44 (full 26, resumed 18)
+revzahlung211  with invalidate mismatches 0  folds 34 (full 13, resumed 21)
+revzahlung211  NO invalidate   mismatches 0  folds 33 (full 13, resumed 20)
+1254 comparisons, 0 mismatches
+OK
+exit 0

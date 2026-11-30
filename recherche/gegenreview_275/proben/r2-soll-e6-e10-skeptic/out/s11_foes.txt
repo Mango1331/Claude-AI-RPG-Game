@@ -1,0 +1,6 @@
+foes [{"id":"npc.npcambush_leader","band":"ENGAGED","aware":"?","side":"npc"},{"id":"npc.npcambush_second","band":"SHORT","aware":"?","side":"npc"},{"id":"npc.npcambush_third","band":"SHORT","aware":"?","side":"npc"}]
+carried ["obj.guild_plate","obj.slip.cull_the_millpond_gnashers","obj.loot.gnasher_lizard.scale.f","obj.loot.gnasher_lizard.tooth.f"]
+#use obj.probe.ration {"action":"panels","calls":[],"panel":"[SYSTEM // USE]\n1. EATS — 1 portion of trail ration; 1 portion left, still his. No other meal is eaten or used up.","booked":["object.consumed"],"encounter_after":false}
+#drop obj.guild_plate {"action":"panels","calls":[],"panel":"[SYSTEM // DROP]\n1. DROPS — Guild plate; it stays here, not his gear until he takes it again.","booked":["object.moved"],"encounter_after":false}
+#unequip weapon {"action":"panels","calls":[],"panel":"[SYSTEM // UNEQUIP]\n1. UNEQUIPS — Starter Arcane Staff.","booked":["item.equipped","item.changed"],"encounter_after":false}
+#take obj.probe.ration {"action":"panels","calls":[],"panel":"[SYSTEM // TAKE]\nNot with foes at hand: picking it up is a turn of the story. Nothing was taken.","booked":[],"encounter_after":false}

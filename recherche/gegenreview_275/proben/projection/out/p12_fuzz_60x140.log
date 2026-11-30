@@ -1,0 +1,5 @@
+== node p12_fuzz.mjs 60 140
+seeds 60, reads 5708, turn-card checks 1177, mismatches 0
+writes applied {"append":401,"swapNeighbours":414,"editText":404,"appendBare":405,"deleteMid":408,"failingEvent":347,"failingHealed":189,"textLast":389,"flagUnplayed":423,"swipeLast":231,"deleteEnd":386,"recordDeleted":356,"inputReplaced":281,"eventsListReplaced":427,"recordReplaced":398,"flagInactive":381,"insertMid":381,"recordArrives":124,"editTextBack":249,"reloadInPlace":418,"flagSystem":388}
+OK
+exit 0

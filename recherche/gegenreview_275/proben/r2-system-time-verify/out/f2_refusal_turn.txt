@@ -1,0 +1,2 @@
+#equip obj.guild_plate -> panels; turn 12 -> 13; events turn.begun,cmd.interpreted,cmd.resolved,outcome.recorded; resolution {"seq":1,"type":"equip","status":"refused","reason":"no gear values","quote":"#equip obj.guild_plate"}
+[SYSTEM // EQUIP] | 1. CANNOT EQUIP — the engine knows no gear values for Guild plate.

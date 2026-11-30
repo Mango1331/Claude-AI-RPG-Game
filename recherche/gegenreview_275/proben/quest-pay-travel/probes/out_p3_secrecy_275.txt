@@ -1,0 +1,20 @@
+quest.turn_in: same (pass = no trap: true)
+board.read: same (pass = no trap: true)
+quest.accept: same (pass = no trap: true)
+quest.abandon: same (pass = no trap: true)
+give: same (pass = no trap: true)
+drop: DIFFERS (pass = no trap: true)
+     CARD   fail: ["Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"]  pass: ["− antler-handled knife"]
+     STATE  knife: fail "{\"entity\":\"pc\"}" pass "{\"loc\":\"loc.old_crown_catacombs.l1_s4\"}"
+buy(max): DIFFERS (pass = no trap: true)
+     PANEL  fail: ["ACTION NOT POSSIBLE — \"buy a mug of ale for at most 5 copper\" → buy: arrival pending"]  pass: ["NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a pres"]
+     CARD   fail: ["Kauf nicht erfolgt: „buy a mug of ale for at most 5 copper“ – die Ankunft steht noch aus"]  pass: []
+buy(no max): same (pass = no trap: true)
+sell: same (pass = no trap: true)
+pay: same (pass = no trap: true)
+activity(rest): same (pass = no trap: true)
+intent.set: DIFFERS (pass = no trap: true)
+     CARD   fail: ["Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"]  pass: []
+     STATE  intents: fail ["reach Adventurers' Guild hall, Alderwatch:active"] pass ["reach Adventurers' Guild hall, Alderwatch:paused","reach Crownheart:active"]
+go(2nd): DIFFERS (pass = no trap: true)
+     STATE  intents: fail ["reach Adventurers' Guild hall, Alderwatch:active"] pass ["reach Adventurers' Guild hall, Alderwatch:paused","reach public roadside verge outside Alderwatch:active"]

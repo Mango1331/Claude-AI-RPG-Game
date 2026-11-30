@@ -1,0 +1,1 @@
+{"states":348,"states_with_hidden_ways":0,"hidden_way_drawn":0,"examples":[]}

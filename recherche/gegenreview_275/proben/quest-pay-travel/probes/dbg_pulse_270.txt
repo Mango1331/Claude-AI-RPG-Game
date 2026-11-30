@@ -1,0 +1,91 @@
+
+== pulse state before
+{
+ "v": 1,
+ "misses": 1,
+ "recent": [
+  {
+   "turn": 13,
+   "frame": "dungeon",
+   "kind": "trace"
+  }
+ ],
+ "pause": null,
+ "counts": {
+  "outdoor": 1,
+  "settlement": 3,
+  "dungeon": 1
+ }
+}
+
+== #go
+{
+ "action": "not_executed",
+ "notice": "Dieses Ziel ist von hier aus nicht verfügbar.",
+ "ev": []
+}
+
+== pulse state at hall
+{
+ "v": 1,
+ "misses": 1,
+ "recent": [
+  {
+   "turn": 13,
+   "frame": "dungeon",
+   "kind": "trace"
+  }
+ ],
+ "pause": null,
+ "counts": {
+  "outdoor": 1,
+  "settlement": 3,
+  "dungeon": 1
+ }
+}
+
+== reply events
+[
+ "scene.moved",
+ "time.advanced",
+ "dungeon.booked",
+ "memory.recorded",
+ "pulse.outcome{\"v\":2,\"turn\":21,\"rolled\":true,\"open\":false,\"kind\":null,\"narrated\":null,\"heuristic\":true,\"persisted\":{\"threads\":0,\"npc_reentries\":0,\"persons\":0,\"creatures\":0,\"features\":0,\"objects\":0,\"places\":0,\"fight\":false,\"slots\":0,\"rejected_pulse\":0}}",
+ "extract.applied"
+]
+
+== turn-in pulse
+{
+ "v": 2,
+ "governs": true,
+ "rolled": true,
+ "exposure": "scene",
+ "eligible": true,
+ "frame": "inside",
+ "phase": "day",
+ "p": 6,
+ "roll": 4.96,
+ "misses": 3,
+ "open": true,
+ "kind": "meeting"
+}
+
+== turn-in pulse.rolled
+[
+ {
+  "v": 2,
+  "turn": 22,
+  "at": "loc.alderwatch.guild_hall",
+  "exposure": "scene",
+  "frame": "inside",
+  "phase": "day",
+  "base": 3,
+  "region": "settlement",
+  "misses_before": 3,
+  "p": 6,
+  "roll": 4.96,
+  "open": true,
+  "kind": "meeting",
+  "leg": null
+ }
+]

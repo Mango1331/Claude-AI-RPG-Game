@@ -1,0 +1,136 @@
+######## .275 travel-first
+travel card: Eintreten: Mossback Warrensfreier ZugangDungeon
+  chip after travel pick: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: "I examine the slick moss."
+  chip: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+send row visible: true
+mode select value: hud_roleplay / shown option: Text ist nur Rollenspiel
+press: #avereth-action-send
+new messages: 2
+user message: "I examine the slick moss."
+bound input: {"kind":"go","mode":"hud_roleplay","label":"Reise: Eintreten: Mossback Warrens"}
+display_text tail: "s=\"avereth-action-sent\">Reise: Eintreten: Mossback Warrens · Auswahl + Rollenspiel</small>"
+model calls: ["extract","extract_repair"]
+events on the player message: ["turn.begun","cmd.interpreted","dungeon.ahead","cmd.resolved","outcome.recorded"]
+resolutions: ["go:authorized"]
+feat.1 history: ["established"]
+pc at: loc.mossback_warrens
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns."]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 draft-first
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: "I examine the slick moss."
+  chip: null
+  status: Bereit
+travel card: Eintreten: Mossback Warrensfreier ZugangDungeon
+  chip after travel pick: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+  textarea after travel pick: "I examine the slick moss."
+send row visible: true
+mode select value: hud_roleplay / shown option: Text ist nur Rollenspiel
+press: #avereth-action-send
+new messages: 2
+user message: "I examine the slick moss."
+bound input: {"kind":"go","mode":"hud_roleplay","label":"Reise: Eintreten: Mossback Warrens"}
+display_text tail: "s=\"avereth-action-sent\">Reise: Eintreten: Mossback Warrens · Auswahl + Rollenspiel</small>"
+model calls: ["extract","extract_repair"]
+events on the player message: ["turn.begun","cmd.interpreted","dungeon.ahead","cmd.resolved","outcome.recorded"]
+resolutions: ["go:authorized"]
+feat.1 history: ["established"]
+pc at: loc.mossback_warrens
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns."]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 draft-only
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: "I examine the slick moss."
+  chip: null
+  status: Bereit
+send row visible: false
+mode select value: hud_free / shown option: Auch Handlungen im Text berücksichtigen
+press: #send_but
+new messages: 2
+user message: "I examine the slick moss."
+bound input: null
+display_text tail: ""
+model calls: ["plan","extract"]
+events on the player message: ["turn.begun","cmd.interpreted","feature.set","cmd.resolved","pulse.rolled","outcome.recorded"]
+resolutions: ["attempt:resolved"]
+feat.1 history: ["established","examined"]
+pc at: loc.mossback_warrens
+planner saw: ["PLAYER MESSAGE:","I examine the slick moss."]
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","1. EXAMINES — slick moss (feat.1) up close, no roll: tell what can be seen of it plainly (how it could hurt him, easy to deal with). Looking does not change it."]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 travel-first-free
+travel card: Eintreten: Mossback Warrensfreier ZugangDungeon
+  chip after travel pick: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: "I examine the slick moss."
+  chip: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+send row visible: true
+mode select value: hud_free / shown option: Auch Handlungen im Text berücksichtigen
+press: #avereth-action-send
+new messages: 2
+user message: "I examine the slick moss."
+bound input: {"kind":"go","mode":"hud_free","label":"Reise: Eintreten: Mossback Warrens"}
+display_text tail: "tion-sent\">Reise: Eintreten: Mossback Warrens · Auswahl und Text gemeinsam geplant</small>"
+model calls: ["plan","extract","extract_repair"]
+events on the player message: ["turn.begun","cmd.interpreted","feature.set","dungeon.ahead","cmd.resolved","cmd.resolved","outcome.recorded"]
+resolutions: ["attempt:resolved","go:authorized"]
+feat.1 history: ["established","examined"]
+pc at: loc.mossback_warrens
+planner saw: ["PLAYER MESSAGE:","I examine the slick moss.","HOST HUD SELECTION (typed player input, not story): {\"id\":\"e0d1690a-fa4c-450d-8b59-a9471afa2391\",\"kind\":\"go\",\"move\":\"go\""]
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","- INPUT MODE: HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.","1. EXAMINES — slick moss (feat.1) up close, no roll: tell what can be seen of it plainly (how it could hurt him, easy to deal with). Looking does not change it."]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED draft_guard travel-first
+travel card: Eintreten: Mossback Warrensfreier ZugangDungeon
+  chip after travel pick: Reise: Eintreten: Mossback Warrens
+  status: Bereit
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: ""
+  chip: Reise: Eintreten: Mossback Warrens
+  status: Vorhandene Eingabe oder Auswahl zuerst abschließen.
+send row visible: true
+mode select value: hud_roleplay / shown option: Text ist nur Rollenspiel
+press: #avereth-action-send
+new messages: 2
+user message: "Reise: Eintreten: Mossback Warrens"
+bound input: {"kind":"go","mode":"hud_roleplay","label":"Reise: Eintreten: Mossback Warrens"}
+display_text tail: "treten: Mossback Warrens\n\n<small class=\"avereth-action-sent\">Auswahl + Rollenspiel</small>"
+model calls: ["extract","extract_repair"]
+events on the player message: ["turn.begun","cmd.interpreted","dungeon.ahead","cmd.resolved","outcome.recorded"]
+resolutions: ["go:authorized"]
+feat.1 history: ["established"]
+pc at: loc.mossback_warrens
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns."]
+errors: {"dom":0,"emitter":[],"toasts":[]}
+######## .275 MUTATED draft_guard draft-only
+feature drafts in the pane: [["Untersuchen…","I examine the slick moss."]]
+  click: clicked
+  textarea: "I examine the slick moss."
+  chip: null
+  status: Bereit
+send row visible: false
+mode select value: hud_free / shown option: Auch Handlungen im Text berücksichtigen
+press: #send_but
+new messages: 2
+user message: "I examine the slick moss."
+bound input: null
+display_text tail: ""
+model calls: ["plan","extract"]
+events on the player message: ["turn.begun","cmd.interpreted","feature.set","cmd.resolved","pulse.rolled","outcome.recorded"]
+resolutions: ["attempt:resolved"]
+feat.1 history: ["established","examined"]
+pc at: loc.mossback_warrens
+planner saw: ["PLAYER MESSAGE:","I examine the slick moss."]
+narrator prompt lines: ["FEATURES HERE (the engine's: their state binds; what he got past or made harmless stays so; only an engine check decides an attempt on them, and only the engine books harm): feat.1 (slick moss, hazard","1. EXAMINES — slick moss (feat.1) up close, no roll: tell what can be seen of it plainly (how it could hurt him, easy to deal with). Looking does not change it."]
+errors: {"dom":0,"emitter":[],"toasts":[]}

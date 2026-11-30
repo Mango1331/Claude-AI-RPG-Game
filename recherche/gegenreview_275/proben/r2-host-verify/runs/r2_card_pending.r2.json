@@ -1,0 +1,846 @@
+{
+ "started": "2026-11-30T10:49:22.955Z",
+ "parts": [
+  "card",
+  "pending"
+ ],
+ "results": {
+  "card": {
+   "reps": [
+    {
+     "rep": 1,
+     "to": "loc.ashbridge.verge",
+     "narratedGo": {
+      "text": "#go loc.ashbridge.verge",
+      "end": {
+       "fromBottom": 51,
+       "cardVisible": 15,
+       "cardH": 64,
+       "lastMesBottomBelowChat": 51,
+       "world": "applied",
+       "gen": false,
+       "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 64,
+       "cardH": 64
+      },
+      "trace": [
+       {
+        "t": 14,
+        "fromBottom": 0,
+        "cardVisible": 66,
+        "cardH": 66,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: Adventurers' Guild hall, Ashbridge ◷ +2 h · Day 1, 19:15Detai"
+       },
+       {
+        "t": 579,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": -1,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 1090,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": "pending",
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 1567,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1885,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1973,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 2039,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       }
+      ]
+     },
+     "systemAction": {
+      "text": "#unequip weapon",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 23,
+        "fromBottom": 0,
+        "cardVisible": 64,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       },
+       {
+        "t": 560,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 692,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       },
+       {
+        "t": 949,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       }
+      ]
+     },
+     "rest": {
+      "text": "#rest 30",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 8,
+        "fromBottom": 0,
+        "cardVisible": 43,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       },
+       {
+        "t": 481,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 754,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+       }
+      ]
+     }
+    },
+    {
+     "rep": 2,
+     "to": "loc.ashbridge.verge",
+     "narratedGo": {
+      "text": "#go loc.ashbridge.verge",
+      "end": {
+       "fromBottom": 51,
+       "cardVisible": 15,
+       "cardH": 64,
+       "lastMesBottomBelowChat": 51,
+       "world": "applied",
+       "gen": false,
+       "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 64,
+       "cardH": 64
+      },
+      "trace": [
+       {
+        "t": 6,
+        "fromBottom": 0,
+        "cardVisible": 66,
+        "cardH": 66,
+        "lastMesBottomBelowChat": 0,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Ort: Adventurers' Guild hall, Ashbridge ◷ +2 h · Day 1, 19:15Detai"
+       },
+       {
+        "t": 59,
+        "fromBottom": 0,
+        "cardVisible": 66,
+        "cardH": 66,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: Adventurers' Guild hall, Ashbridge ◷ +2 h · Day 1, 19:15Detai"
+       },
+       {
+        "t": 500,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": -1,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 993,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": "pending",
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 1441,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1871,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1962,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 2173,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       }
+      ]
+     },
+     "systemAction": {
+      "text": "#unequip weapon",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 17,
+        "fromBottom": 0,
+        "cardVisible": 64,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       },
+       {
+        "t": 488,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 809,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       }
+      ]
+     },
+     "rest": {
+      "text": "#rest 30",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 15,
+        "fromBottom": 0,
+        "cardVisible": 43,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       },
+       {
+        "t": 577,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 813,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+       },
+       {
+        "t": 972,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+       }
+      ]
+     }
+    },
+    {
+     "rep": 3,
+     "to": "loc.ashbridge.verge",
+     "narratedGo": {
+      "text": "#go loc.ashbridge.verge",
+      "end": {
+       "fromBottom": 51,
+       "cardVisible": 15,
+       "cardH": 64,
+       "lastMesBottomBelowChat": 51,
+       "world": "applied",
+       "gen": false,
+       "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 64,
+       "cardH": 64
+      },
+      "trace": [
+       {
+        "t": 11,
+        "fromBottom": 0,
+        "cardVisible": 66,
+        "cardH": 66,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: Adventurers' Guild hall, Ashbridge ◷ +2 h · Day 1, 19:15Detai"
+       },
+       {
+        "t": 470,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": -1,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 871,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": "pending",
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 1296,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1591,
+        "fromBottom": 71,
+        "cardVisible": 0,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 71,
+        "world": "pending",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1690,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht "
+       },
+       {
+        "t": 1866,
+        "fromBottom": 51,
+        "cardVisible": 15,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 51,
+        "world": "applied",
+        "gen": false,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       }
+      ]
+     },
+     "systemAction": {
+      "text": "#unequip weapon",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 15,
+        "fromBottom": 0,
+        "cardVisible": 64,
+        "cardH": 64,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⌖ Ort: public roadside verge outside Ashbridge ◷ +15 min · Day 1, 19"
+       },
+       {
+        "t": 518,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 686,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       },
+       {
+        "t": 804,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       }
+      ]
+     },
+     "rest": {
+      "text": "#rest 30",
+      "end": {
+       "fromBottom": 50,
+       "cardVisible": 0,
+       "cardH": 43,
+       "lastMesBottomBelowChat": 50,
+       "world": null,
+       "gen": false,
+       "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+      },
+      "afterScrollingToBottom": {
+       "cardVisible": 43,
+       "cardH": 43
+      },
+      "trace": [
+       {
+        "t": 10,
+        "fromBottom": 0,
+        "cardVisible": 43,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?⚱ + Starter Arcane Staff ⚱ Abgelegt (weapon): Starter Arcane Staff"
+       },
+       {
+        "t": 449,
+        "fromBottom": 0,
+        "cardVisible": null,
+        "cardH": null,
+        "lastMesBottomBelowChat": 0,
+        "world": null,
+        "gen": true,
+        "card": null
+       },
+       {
+        "t": 620,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": true,
+        "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+       },
+       {
+        "t": 728,
+        "fromBottom": 50,
+        "cardVisible": 0,
+        "cardH": 43,
+        "lastMesBottomBelowChat": 50,
+        "world": null,
+        "gen": false,
+        "card": "Was hat sich geändert?◷ +30 min · Day 1, 20:00 ♥ HP +5 (86/100) ♥ MP +13 (37/176)"
+       }
+      ]
+     }
+    }
+   ],
+   "turnInPaneOpen": {
+    "fromBottom": 74,
+    "cardVisible": 12,
+    "cardH": 85,
+    "lastMesBottomBelowChat": 74,
+    "world": "applied",
+    "gen": false,
+    "card": "Was hat sich geändert?✦ XP +900 ✦ Stufe 7 erreicht · 10 freie Attributpunkte ◎ Münzen +1 G"
+   },
+   "turnInPaneClosedAfter": {
+    "fromBottom": 1,
+    "cardVisible": 85,
+    "cardH": 85,
+    "lastMesBottomBelowChat": 1,
+    "world": "applied",
+    "gen": false,
+    "card": "Was hat sich geändert?✦ XP +900 ✦ Stufe 7 erreicht · 10 freie Attributpunkte ◎ Münzen +1 G"
+   }
+  },
+  "pending": {
+   "cases": [
+    {
+     "rep": 1,
+     "how": "travel draft of Wege & Ziele",
+     "to": "loc.ashbridge.verge",
+     "during": {
+      "world": "pending",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+       "! Weltabgleich läuft"
+      ]
+     },
+     "trace": [
+      {
+       "t": 5,
+       "world": "pending",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      },
+      {
+       "t": 4260,
+       "world": "applied",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      }
+     ],
+     "after": {
+      "world": "applied",
+      "gen": false,
+      "chips": [
+       "⌖ Ort: public roadside verge outside Ashbridge",
+       "◷ +15 min · Day 1, 19:30",
+       "♥ MP +2 (24/176)"
+      ]
+     }
+    },
+    {
+     "rep": 2,
+     "how": "travel draft of Wege & Ziele",
+     "to": "loc.ashbridge.verge",
+     "during": {
+      "world": "pending",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+       "! Weltabgleich läuft"
+      ]
+     },
+     "trace": [
+      {
+       "t": 3,
+       "world": "pending",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      },
+      {
+       "t": 4357,
+       "world": "applied",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      }
+     ],
+     "after": {
+      "world": "applied",
+      "gen": false,
+      "chips": [
+       "⌖ Ort: public roadside verge outside Ashbridge",
+       "◷ +15 min · Day 1, 19:30",
+       "♥ MP +2 (24/176)"
+      ]
+     }
+    },
+    {
+     "rep": 3,
+     "how": "travel draft of Wege & Ziele",
+     "to": "loc.ashbridge.verge",
+     "during": {
+      "world": "pending",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+       "! Weltabgleich läuft"
+      ]
+     },
+     "trace": [
+      {
+       "t": 3,
+       "world": "pending",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      },
+      {
+       "t": 4415,
+       "world": "applied",
+       "gen": false,
+       "chips": [
+        "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+        "! Weltabgleich läuft"
+       ]
+      }
+     ],
+     "after": {
+      "world": "applied",
+      "gen": false,
+      "chips": [
+       "⌖ Ort: public roadside verge outside Ashbridge",
+       "◷ +15 min · Day 1, 19:30",
+       "♥ MP +2 (24/176)"
+      ]
+     }
+    }
+   ],
+   "streamedGo": {
+    "to": "loc.ashbridge.verge",
+    "streamWas": false,
+    "trace": [
+     {
+      "t": 9,
+      "world": "user-last",
+      "gen": true,
+      "chips": [
+       "⌖ Ort: Adventurers' Guild hall, Ashbridge",
+       "◷ +2 h · Day 1, 19:15"
+      ]
+     },
+     {
+      "t": 470,
+      "world": "user-last",
+      "gen": true,
+      "chips": null
+     },
+     {
+      "t": 856,
+      "world": "incomplete",
+      "gen": true,
+      "chips": null
+     },
+     {
+      "t": 942,
+      "world": "incomplete",
+      "gen": true,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht"
+      ]
+     },
+     {
+      "t": 4369,
+      "world": "pending",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht"
+      ]
+     },
+     {
+      "t": 4451,
+      "world": "pending",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+       "! Weltabgleich läuft"
+      ]
+     },
+     {
+      "t": 8716,
+      "world": "applied",
+      "gen": false,
+      "chips": [
+       "⌖ Reise unterbrochen: public roadside verge outside Ashbridge nicht erreicht",
+       "! Weltabgleich läuft"
+      ]
+     }
+    ],
+    "after": {
+     "world": "applied",
+     "gen": false,
+     "chips": [
+      "⌖ Ort: public roadside verge outside Ashbridge",
+      "◷ +15 min · Day 1, 19:30",
+      "♥ MP +2 (24/176)"
+     ]
+    }
+   }
+  }
+ },
+ "notes": []
+}

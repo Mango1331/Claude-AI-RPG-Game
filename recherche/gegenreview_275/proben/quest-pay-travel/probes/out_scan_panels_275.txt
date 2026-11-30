@@ -1,0 +1,64 @@
+
+s01_stadt msg 26 (reply): arrival-pending lines 0, duplicated lines 1
+   DUP  `  F-Rank Crude Goblin Scout Knife`
+   raw UNDERSTOOD: 
+
+s01_stadt msg 110 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "looking for a shop that would buy animal and monster loot" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "i nod and walk to the market district" → go (allowed)`
+                   `UNDERSTOOD — "looking for a shop that would buy animal and monster loot" → activity (refused: arrival pending)`
+
+s05_pulse_halt msg 22 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "I'll stop at that shrine for the evening" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I leave the catacombs behind and travel east to the wayside shrine at " → go (allowed)`
+                   `UNDERSTOOD — "I'll stop at that shrine for the evening" → activity (refused: arrival pending)`
+
+s07_kampf msg 20 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "to buy a trail ration" → buy: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I go to the provisioner's stall at the market" → go (allowed)`
+                   `UNDERSTOOD — "to buy a trail ration" → buy (refused: arrival pending)`
+
+s07_kampf msg 52 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "scanning the first chamber for signs of danger and a path down" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I enter the Old Crown Catacombs with Ossen" → go (allowed)`
+                   `UNDERSTOOD — "scanning the first chamber for signs of danger and a path down" → activity (refused: arrival pending)`
+
+s07_kampf msg 74 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "investigate what lives there" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I enter the next chamber on level two" → go (allowed)`
+                   `UNDERSTOOD — "investigate what lives there" → activity (refused: arrival pending)`
+
+s08_handel msg 20 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "to buy a trail ration" → buy: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I go to the provisioner's stall at the market" → go (allowed)`
+                   `UNDERSTOOD — "to buy a trail ration" → buy (refused: arrival pending)`
+
+s08_handel msg 52 (reply): arrival-pending lines 2, duplicated lines 1
+   AP   `ACTION NOT POSSIBLE — "show the actual materials, and ask what they would pay me for them" → sell: arrival pending`
+   AP   `ACTION NOT POSSIBLE — "show the actual materials, and ask what they would pay me for them" → sell: arrival pending`
+   DUP  `ACTION NOT POSSIBLE — "show the actual materials, and ask what they would pay me for them" → sell: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I take my E-rank bear pelt and claw to a buyer at the market" → go (allowed)`
+                   `UNDERSTOOD — "show the actual materials, and ask what they would pay me for them" → sell (refused: arrival pending)`
+                   `UNDERSTOOD — "show the actual materials, and ask what they would pay me for them" → sell (refused: arrival pending)`
+
+s09_party msg 16 (reply): arrival-pending lines 0, duplicated lines 2
+   DUP  `ACTION NEEDS CLARIFICATION — "if you want to team up we can" → party: No active membership.`
+   DUP  `QUESTION — No active membership. (only this step waits; the rest of the message was taken)`
+   raw UNDERSTOOD: `UNDERSTOOD — "Ill take the Cull the Millpond Gnashers." → quest.accept (booked)`
+                   `UNDERSTOOD — "if you want to team up we can" → party (unclear: No active membership.)`
+                   `UNDERSTOOD — "if you want to team up we can" → party (unclear: No active membership.)`
+
+s10_charakter msg 20 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "to buy a trail ration" → buy: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I go to the provisioner's stall at the market" → go (allowed)`
+                   `UNDERSTOOD — "to buy a trail ration" → buy (refused: arrival pending)`
+
+s10_charakter msg 52 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "scanning the first chamber for signs of danger and a path down" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I enter the Old Crown Catacombs with Ossen" → go (allowed)`
+                   `UNDERSTOOD — "scanning the first chamber for signs of danger and a path down" → activity (refused: arrival pending)`
+
+s10_charakter msg 74 (reply): arrival-pending lines 1, duplicated lines 0
+   AP   `ACTION NOT POSSIBLE — "investigate what lives there" → activity: arrival pending`
+   raw UNDERSTOOD: `UNDERSTOOD — "I enter the next chamber on level two" → go (allowed)`
+                   `UNDERSTOOD — "investigate what lives there" → activity (refused: arrival pending)`

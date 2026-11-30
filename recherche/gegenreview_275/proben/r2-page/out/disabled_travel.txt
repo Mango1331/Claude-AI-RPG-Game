@@ -1,0 +1,4 @@
+states 1340; states whose travel pane shows at least one closed card: 49
+    95 führt durch millrace bank outside the sluice house, wo er Dock Spider I, Dock Spider J, Dock Spider E, Dock Spider F, Dock Spider G zurückließ
+     3 versiegelt, bis der Wächter dieser Ebene fällt
+     2 versperrt: fallen faced stone slab

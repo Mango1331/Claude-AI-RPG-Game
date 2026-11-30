@@ -1,0 +1,6 @@
+{"chats":58,"stored_player_records_reused":1464,"identical_on_both_builds":1464,"differing":0,"narrator_blocks":1187,"narrator_block_bytes":10487124,"actions":{"abort":277,"context":1187},"record_left_untouched_on_B":1459}
+touched: fixture:s09_party#21 NOT EXECUTED — planner failed (the planner received no answer): the engine could not safel
+touched: testrun_10b/user-20261128-163231-265/originals/chat.jsonl.gz#21 NOT EXECUTED — planner failed (the planner received no answer): the engine could not safel
+touched: testrun_10b/user-20261128-163231-265/originals_266/chat.jsonl.gz#21 NOT EXECUTED — planner failed (the planner received no answer): the engine could not safel
+touched: testrun_10b/openrouter-20261127-ak-235/chat.jsonl.gz#76 NOT EXECUTED — planner failed (the planner received no answer): the engine could not safel
+touched: testrun_10b/openrouter-20261127-c-223/chat.jsonl.gz#15 NOT EXECUTED — planner failed (the planner received no answer): the engine could not safel

@@ -1,0 +1,57 @@
+
+== state
+{
+ "n": 16,
+ "at": "loc.old_crown_catacombs",
+ "coin": 30
+}
+
+== player
+{
+ "action_error": null,
+ "resolutions": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "gos": [
+  "1->loc.alderwatch.guild_hall hall"
+ ],
+ "conditionals": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "rolled open=true kind=danger exp=travel",
+ "booked": [],
+ "line2": "2. TURNS IN, when he reaches the Guild hall — \"Clear Old Crown Catacombs Level 1\": the desk will refuse it: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared. If the reply does not reach the hall, nothing is turned in."
+}
+
+== after
+{
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 30,
+ "quest": "active",
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":false,\"reason\":\"Old Crown Catacombs, level 1: not cleared yet; t",
+   "cmd.completed:{\"seq\":2,\"ok\":false,\"reason\":\"Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "TURN-IN REFUSED — Clear Old Crown Catacombs Level 1: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared"
+  ]
+ },
+ "panel": [
+  "TURN-IN REFUSED — Clear Old Crown Catacombs Level 1: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared"
+ ],
+ "card": {
+  "items": [
+   "Ort: Adventurers' Guild hall, Alderwatch",
+   "+1 h · Day 1, 11:20"
+  ],
+  "details": [],
+  "world": null
+ },
+ "corrections": []
+}

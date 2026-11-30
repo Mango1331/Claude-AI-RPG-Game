@@ -1,0 +1,22 @@
+// Q3/Q6: the hub's pure pieces: the amount rule of the give row, the row itself, the person cards' buttons.
+import { load, scenarios, root } from './lib.mjs';
+import { makeTurns, inject } from './turn.mjs';
+const E = await load('p275'); const T = makeTurns(E); const SC = scenarios();
+const hub = await import(`${root('p275')}/src/ui/view/hub.js`);
+const panes = await import(`${root('p275')}/src/ui/model/panes.js`);
+const people = await import(`${root('p275')}/src/ui/model/people.js`);
+const items = await import(`${root('p275')}/src/v4/items.js`);
+console.log('giveAmount(raw, max=5):');
+for (const raw of [null, undefined, '1', '5', '6', '0', '-1', '1.5', '', ' ', '2.0', '1e0', ' 3 ', '0x2', 'abc', '５', 1, 2.5, NaN]) console.log('  ', JSON.stringify(raw), '->', JSON.stringify(hub.giveAmount(raw, '5')));
+console.log('giveAmount("3", max undefined):', JSON.stringify(hub.giveAmount('3', undefined)), '| ("3", "999" tampered max):', JSON.stringify(hub.giveAmount('3', '999')));
+const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), s0 = T.state(chat);
+inject(chat, [{ t: 'object.created', d: { object: { id: 'obj.test.healing_potion', name: 'healing <b>potion</b> "x"', kind: 'item', stack: true, qty: 5, unit: null, ...items.itemTraits(E.content, { name: 'healing potion' }, s0.clock.minute), holder: { entity: 'pc' }, marks: [], for_quests: [], source: { turn: s0.turn, how: 'bought' } } } }]);
+const s = T.state(chat), m = panes.inventoryModel(s, E.content);
+const row = hub.inventoryHtml(m, { pending: { kind: 'give', id: 'obj.test.healing_potion' }, to: 'npc.npcstallholder', qty: null });
+const li = row.split('<li>').find((x) => x.includes('data-av-give-yes="obj.test.healing_potion"'));
+console.log('\ngive row (stack of 5, name with markup):\n ', li.slice(0, 900));
+const single = hub.inventoryHtml(m, { pending: { kind: 'give', id: 'obj.t23.trail_ration' }, to: null, qty: null }).split('<li>').find((x) => x.includes('data-av-give-yes="obj.t23.trail_ration"'));
+console.log('\ngive row (single unit): has a quantity field:', /data-av-give-qty/.test(single), '| first option is selected by default (no "selected"):', !/selected/.test(single));
+const amb = structuredClone(SC.s09_party.chat.slice(0, 37));
+const cards = hub.personCardsHtml(people.peopleModel(T.state(amb), E.content));
+for (const c of cards.split('<article').slice(1)) console.log('\ncard:', c.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160), '| buttons:', [...c.matchAll(/data-av-(talk|trade-with|give-to|invite|attack)=/g)].map((x) => x[1]).join(','));

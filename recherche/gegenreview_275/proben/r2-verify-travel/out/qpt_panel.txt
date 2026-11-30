@@ -1,0 +1,2 @@
+System panel of the reply: ["ENTERED — Old Crown Catacombs, Level 1 · Rank F"]
+card: ["Ort: first burial gallery","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in first burial gallery)","+1 h · Day 1, 10:50"]

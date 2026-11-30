@@ -1,0 +1,44 @@
+killed    stamp without the message text  (pass 5, fail 2)
+            by: the revision stamp follows every change (asked for before and after it) | turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    stamp without the record identity  (pass 5, fail 2)
+            by: the revision stamp follows every change (asked for before and after it) | every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+killed    stamp without record, list and last-event identity (lengths and hashes only)  (pass 5, fail 2)
+            by: the revision stamp follows every change (asked for before and after it) | every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+killed    stamp without avereth_unplayed  (pass 6, fail 1)
+            by: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+SURVIVED  stamp without avereth_inactive  (pass 7, fail 0)
+killed    stamp without is_system  (pass 6, fail 1)
+            by: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+killed    stamp without swipe_id  (pass 6, fail 1)
+            by: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+killed    stamp without text_hash/input_hash/action_input_hash  (pass 6, fail 1)
+            by: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+killed    only the last message is compared (the plan's cheap head probe)  (pass 4, fail 3)
+            by: the revision stamp follows every change (asked for before and after it) | every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes | turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    a failing prefix is continued  (pass 5, fail 2)
+            by: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes | turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+SURVIVED  a failing head becomes a checkpoint  (pass 7, fail 0)
+killed    checkpoints behind the first change stay usable  (pass 3, fail 4)
+            by: the revision stamp follows every change (asked for before and after it) | a chat that got shorter is folded again without any invalidate() | every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes | turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    a shorter chat is not noticed without invalidate()  (pass 6, fail 1)
+            by: a chat that got shorter is folded again without any invalidate()
+SURVIVED  invalidate() does nothing  (pass 7, fail 0)
+SURVIVED  the mark of invalidate() is ignored by the next read  (pass 7, fail 0)
+killed    the revision stamp is never recomputed after the first one  (pass 4, fail 3)
+            by: the revision stamp follows every change (asked for before and after it) | a chat that got shorter is folded again without any invalidate() | every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+SURVIVED  the revision stamp is not reset by invalidate()  (pass 7, fail 0)
+killed    turn models are kept whatever changed  (pass 6, fail 1)
+            by: turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    turn models are kept when messages before the turn changed (only its own two messages compared)  (pass 6, fail 1)
+            by: turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    a turn model is built on a failing prefix  (pass 6, fail 1)
+            by: turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    the chain of turn folds goes on after a failure  (pass 6, fail 1)
+            by: turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behin
+killed    the head state is not copied (shares arrays with the records)  (pass 6, fail 1)
+            by: the head state shares no object with the records of the chat
+killed    verify mode records nothing  (pass 6, fail 1)
+            by: verify mode records a difference when the continued fold is wrong
+killed    before() ignores the checkpoints' validity (always from the last one)  (pass 6, fail 1)
+            by: before(): the state before a message is the plain fold of its prefix, whatever the cache h
+19 killed, 5 survived, 0 not applied

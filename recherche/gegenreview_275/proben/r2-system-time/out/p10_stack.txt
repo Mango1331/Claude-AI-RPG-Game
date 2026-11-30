@@ -1,0 +1,10 @@
+start: obj.test.healing_potion:3@pc | pane units 3
+#drop obj.test.healing_potion 2              -> [SYSTEM // DROP] ⏎ 1. DROPS — healing potion (2); it stays here, not his gear until he takes it again.
+   obj.test.healing_potion:1@pc obj.test.healing_potion_t12_1:2@loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market(laid) | pane units 1 | HP 20
+   ground: obj.test.healing_potion_t12_1 take button true ()
+#take obj.test.healing_potion_t12_1 1        -> [SYSTEM // TAKE] ⏎ 1. TAKES — healing potion (1) along.
+   obj.test.healing_potion:1@pc obj.test.healing_potion_t12_1:1@loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market(laid) obj.test.healing_potion_t12_1_13:1@pc | pane units 1+1 | HP 20
+#use obj.test.healing_potion                 -> [SYSTEM // USE] ⏎ 1. USES — healing potion: HP 20 → 50 (+30); it is used up. The engine booked it; no other ef
+   obj.test.healing_potion:1@{"consumed":"pc"} obj.test.healing_potion_t12_1:1@loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market(laid) obj.test.healing_potion_t12_1_13:1@pc | pane units 1 | HP 50
+#use obj.test.healing_potion 2               -> [SYSTEM // USE] ⏎ Use #use <inventory id> for a healing item or food he carries.
+   obj.test.healing_potion:1@{"consumed":"pc"} obj.test.healing_potion_t12_1:1@loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market(laid) obj.test.healing_potion_t12_1_13:1@pc | pane units 1 | HP 50

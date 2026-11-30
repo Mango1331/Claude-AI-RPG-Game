@@ -1,0 +1,16 @@
+booked by the engine: [{"t":"place.updated","d":{"id":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","set":{"rooms":true}}},{"t":"place.updated","d":{"id":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","set":{"dungeon":{"real":true,"theme":"barrow wights under the old mounds","rank":{"min":"D","max":"C"},"levels":{},"control":null,"hidden":["theme","rank"],"heard":[],"guild":[]}}}}]
+rejected: []
+state: dungeon = {"real":true,"theme":"barrow wights under the old mounds","rank":{"min":"D","max":"C"},"levels":{},"control":null,"hidden":["theme","rank"],"heard":[],"guild":[]} | rooms = true
+what Alaric knows of it by the engine's own text (dungeonText): null | all: "a Dungeon: barrow wights under the old mounds; Rank D–C"
+
+-- without the hidden classification
+   planner list (catalogPlaces): {"id":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","name":"the old barrow fields north of the river — known only by report (told); not seen yet"}
+   .270 "#go" set (knownRoutes): ["loc.alderwatch.verge"]
+   .275 Wege & Ziele card: {"label":"the old barrow fields north of the river","sub":"nur durch Bericht bekannt","tags":["gehört"],"key":"go:realm.valedorn_crown.the_old_barrow_fields_north_of_the_river:","group":"far"} 
+   #go command: [{"seq":1,"type":"go","to":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","quote":"the old barrow fields north of the river"}]
+
+-- with it
+   planner list (catalogPlaces): {"id":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","name":"the old barrow fields north of the river — known only by report (told); not seen yet"}
+   .270 "#go" set (knownRoutes): ["loc.alderwatch.verge"]
+   .275 Wege & Ziele card: {"label":"Zum Tor: the old barrow fields north of the river","sub":"Dungeon · nur durch Bericht bekannt","tags":["gehört","Dungeon"],"key":"go:realm.valedorn_crown.the_old_barrow_fields_north_of_the_river:gate","gate":true,"group":"far"} 
+   #go command: [{"seq":1,"type":"go","to":"realm.valedorn_crown.the_old_barrow_fields_north_of_the_river","quote":"Zum Tor: the old barrow fields north of the river","gateFirst":true}]

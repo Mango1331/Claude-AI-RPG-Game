@@ -1,0 +1,7 @@
+at 46 / at 48 ["realm.valedorn_crown.the_coldwell_boathouses_and_reed_bank_on_the_coldwell_water_north_of_alderwatch","loc.alderwatch.guild_hall",true]
+record 46 (player) event types delta.rejected,place.created,entity.updated,scene.moved,scene.entered,delta.rejected,delta.rejected,delta.rejected,delta.rejected,scene.moved,scene.entered,intent.set,proof.checked,coin.changed,transaction.completed,xp.changed,level.up,xp.changed,level.up,stat.assigned,stat.assigned,stat.assigned,party.claim,coin.changed,coin.changed,transaction.completed,party.claim,quest.status,fact.asserted,knowledge.gained,cmd.completed,scene.entered,scene.entered,delta.rejected,time.advanced,resource.changed,resource.changed,knowledge.gained,object.marked,memory.recorded,pulse.outcome,extract.applied
+record 47 (reply) coin events []
+check {"label":"Rid the Coldwell Boathouses of the Dock Bear","pay":330,"net":165}
+pane button Abgeben (330 cp)
+pane card meta of that contract {"reward":330,"turnIn":{"ok":true}}
+p5c_turnin_party exit=0

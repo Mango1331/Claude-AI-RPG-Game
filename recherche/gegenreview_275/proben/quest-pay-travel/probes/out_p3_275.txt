@@ -1,0 +1,831 @@
+
+## quest.turn_in | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/150 quest=completed turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; proof.checked ; coin.changed ; transaction.completed ; xp.changed ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1 ¦ +450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1 ¦ LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2 ¦ QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ XP +450 ¦ Stufe 6 erreicht · 5 freie Attributpunkte ¦ Münzen +9 Silver ¦ − Guild contract slip: Clear Old Crown Catacombs Level 1 ¦ Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1
+
+## quest.turn_in | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+
+## quest.turn_in | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+
+## quest.turn_in | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/150 quest=completed turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; proof.checked ; coin.changed ; transaction.completed ; xp.changed ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1 ¦ +450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1 ¦ LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2 ¦ QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ XP +450 ¦ Stufe 6 erreicht · 5 freie Attributpunkte ¦ Münzen +9 Silver ¦ − Guild contract slip: Clear Old Crown Catacombs Level 1 ¦ Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1 ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## quest.turn_in | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+
+## quest.turn_in | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:turn_in[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+
+## quest.turn_in | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.turn_in:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig
+
+## quest.turn_in | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.turn_in:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+
+## quest.turn_in | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.turn_in:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht abgegeben: „turn the contract in“ – der Weg endete vorzeitig
+
+## board.read | trap=none | reply=hall
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164)
+
+## board.read | trap=none | reply=s3
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Brett nicht gelesen (Bedingung nicht eingetreten)
+
+## board.read | trap=none | reply=s2
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Brett nicht gelesen (Bedingung nicht eingetreten)
+
+## board.read | trap=pass | reply=hall
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## board.read | trap=pass | reply=s3
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Brett nicht gelesen (Bedingung nicht eingetreten)
+
+## board.read | trap=pass | reply=s2
+   res: 1:go:authorized | 2:board.read:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:board[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Brett nicht gelesen (Bedingung nicht eingetreten)
+
+## board.read | trap=fail | reply=hall
+   res: 1:go:authorized | 2:board.read:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Brett nicht gelesen: „read the board“ – der Weg endete vorzeitig
+
+## board.read | trap=fail | reply=s3
+   res: 1:go:authorized | 2:board.read:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Brett nicht gelesen (Bedingung nicht eingetreten)
+
+## board.read | trap=fail | reply=s2
+   res: 1:go:authorized | 2:board.read:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Brett nicht gelesen: „read the board“ – der Weg endete vorzeitig
+
+## quest.accept | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=active knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST ACCEPTED — Cull the Millpond Snapping Turtles (Novice) ¦ ITEM + Guild contract slip: Cull the Millpond Snapping Turtles ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ + Guild contract slip: Cull the Millpond Snapping Turtles ¦ Auftrag angenommen: Cull the Millpond Snapping Turtles
+
+## quest.accept | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht angenommen (Bedingung nicht eingetreten)
+
+## quest.accept | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht angenommen (Bedingung nicht eingetreten)
+
+## quest.accept | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=active knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; quest.status ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST ACCEPTED — Cull the Millpond Snapping Turtles (Novice) ¦ ITEM + Guild contract slip: Cull the Millpond Snapping Turtles ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ + Guild contract slip: Cull the Millpond Snapping Turtles ¦ Auftrag angenommen: Cull the Millpond Snapping Turtles ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## quest.accept | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht angenommen (Bedingung nicht eingetreten)
+
+## quest.accept | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.accept:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:accept[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Auftrag nicht angenommen (Bedingung nicht eingetreten)
+
+## quest.accept | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.accept:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht angenommen: „take the turtle contract“ – der Weg endete vorzeitig
+
+## quest.accept | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.accept:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht angenommen (Bedingung nicht eingetreten)
+
+## quest.accept | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.accept:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht angenommen: „take the turtle contract“ – der Weg endete vorzeitig
+
+## quest.abandon | trap=none | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=abandoned turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; quest.status ; object.consumed ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST GIVEN UP — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → handed in at the desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ − Guild contract slip: Clear Old Crown Catacombs Level 1 ¦ Auftrag aufgegeben: Clear Old Crown Catacombs Level 1
+
+## quest.abandon | trap=none | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht aufgegeben (Bedingung nicht eingetreten)
+
+## quest.abandon | trap=none | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht aufgegeben (Bedingung nicht eingetreten)
+
+## quest.abandon | trap=pass | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=ALD.guild_hall coin=60/60/60 quest=abandoned turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; quest.status ; object.consumed ; cmd.completed:{"seq":2,"ok":true,"reason":null} ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: QUEST GIVEN UP — Clear Old Crown Catacombs Level 1 (Novice) ¦ ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → handed in at the desk ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ − Guild contract slip: Clear Old Crown Catacombs Level 1 ¦ Auftrag aufgegeben: Clear Old Crown Catacombs Level 1 ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## quest.abandon | trap=pass | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht aufgegeben (Bedingung nicht eingetreten)
+
+## quest.abandon | trap=pass | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:conditional[arrive_guild_hall]   cond: 1:spring:feat.1:pass[arrive] ; 2:abandon[arrive_guild_hall]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Auftrag nicht aufgegeben (Bedingung nicht eingetreten)
+
+## quest.abandon | trap=fail | reply=hall
+   res: 1:go:authorized | 2:quest.abandon:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht aufgegeben: „give the contract up“ – der Weg endete vorzeitig
+
+## quest.abandon | trap=fail | reply=s3
+   res: 1:go:authorized | 2:quest.abandon:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Auftrag nicht aufgegeben (Bedingung nicht eingetreten)
+
+## quest.abandon | trap=fail | reply=s2
+   res: 1:go:authorized | 2:quest.abandon:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Auftrag nicht aufgegeben: „give the contract up“ – der Weg endete vorzeitig
+
+## give | trap=none | reply=hall
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=none | reply=s3
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=none | reply=s2
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=pass | reply=hall
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=pass | reply=s3
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=pass | reply=s2
+   res: 1:go:authorized | 2:give:conditional[hand_over]   cond: 1:spring:feat.1:pass[arrive] ; 2:give[hand_over]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; cmd.expired:{"seq":2,"reason":"the condition did not | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=fail | reply=hall
+   res: 1:go:authorized | 2:give:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Übergabe nicht erfolgt: „give the knife to the clerk“ – der Weg endete vorzeitig
+
+## give | trap=fail | reply=s3
+   res: 1:go:authorized | 2:give:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Übergabe nicht erfolgt (Bedingung nicht eingetreten)
+
+## give | trap=fail | reply=s2
+   res: 1:go:authorized | 2:give:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Übergabe nicht erfolgt: „give the knife to the clerk“ – der Weg endete vorzeitig
+
+## drop | trap=none | reply=hall
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ − antler-handled knife
+
+## drop | trap=none | reply=s3
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ − antler-handled knife
+
+## drop | trap=none | reply=s2
+   res: 1:go:authorized | 2:drop:resolved   cond: 
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ − antler-handled knife
+
+## drop | trap=pass | reply=hall
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ − antler-handled knife ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## drop | trap=pass | reply=s3
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ − antler-handled knife
+
+## drop | trap=pass | reply=s2
+   res: 1:go:authorized | 2:drop:resolved   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: object.moved:{"id":"obj.t48.antler_handled_knife","to":{"loc":"loc.old_crown_catacombs.l1_s4"},"delivery_origin":"obj.t48.a
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"loc":"loc.old_crown_catacombs.l1_s4"}->{"loc":"loc.old_crown_catacombs.l1_s4"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ − antler-handled knife ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## drop | trap=fail | reply=hall
+   res: 1:go:authorized | 2:drop:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „drop the knife“ – der Weg endete vorzeitig
+
+## drop | trap=fail | reply=s3
+   res: 1:go:authorized | 2:drop:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)
+
+## drop | trap=fail | reply=s2
+   res: 1:go:authorized | 2:drop:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „drop the knife“ – der Weg endete vorzeitig
+
+## buy(max) | trap=none | reply=hall
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 8 = 67/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164)
+
+## buy(max) | trap=none | reply=s3
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## buy(max) | trap=none | reply=s2
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## buy(max) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 8 = 67/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## buy(max) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## buy(max) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:buy:conditional[arrive_and_price]   cond: 1:spring:feat.1:pass[arrive]
+   PLAYER-TURN BOOKED: decision.opened:{"decision":{"id":"dec.t22.2","kind":"purchase","what":"a mug of ale","seller":null,"at":"loc.alderwatch.guild
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed ; decision.closed | rejected:  | system: NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purc
+   PANEL: MP 59 + 2 = 61/164 · travel ¦ NOT BOUGHT — a mug of ale: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer wit
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## buy(max) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale for at most 5 copper" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale for at most 5 copper“ – der Weg endete vorzeitig
+
+## buy(max) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale for at most 5 copper" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Kauf nicht erfolgt: „buy a mug of ale for at most 5 copper“ – die Ankunft steht noch aus
+
+## buy(max) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale for at most 5 copper" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale for at most 5 copper“ – der Weg endete vorzeitig
+
+## buy(no max) | trap=none | reply=hall
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=none | reply=s3
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=none | reply=s2
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:buy:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale“ – der Weg endete vorzeitig
+
+## buy(no max) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Kauf nicht erfolgt: „buy a mug of ale“ – die Ankunft steht noch aus
+
+## buy(no max) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:buy:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "buy a mug of ale" → buy: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Kauf nicht erfolgt: „buy a mug of ale“ – der Weg endete vorzeitig
+
+## sell | trap=none | reply=hall
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=none | reply=s3
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=none | reply=s2
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=pass | reply=hall
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=pass | reply=s3
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=pass | reply=s2
+   res: 1:go:authorized | 2:sell:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=fail | reply=hall
+   res: 1:go:authorized | 2:sell:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Verkauf nicht erfolgt: „sell the knife“ – der Weg endete vorzeitig
+
+## sell | trap=fail | reply=s3
+   res: 1:go:authorized | 2:sell:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Verkauf nicht erfolgt: „sell the knife“ – die Ankunft steht noch aus
+
+## sell | trap=fail | reply=s2
+   res: 1:go:authorized | 2:sell:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "sell the knife" → sell: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Verkauf nicht erfolgt: „sell the knife“ – der Weg endete vorzeitig
+
+## pay | trap=none | reply=hall
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=none | reply=s3
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=none | reply=s2
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=pass | reply=hall
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=pass | reply=s3
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=pass | reply=s2
+   res: 1:go:authorized | 2:pay:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=fail | reply=hall
+   res: 1:go:authorized | 2:pay:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – der Weg endete vorzeitig
+
+## pay | trap=fail | reply=s3
+   res: 1:go:authorized | 2:pay:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – die Ankunft steht noch aus
+
+## pay | trap=fail | reply=s2
+   res: 1:go:authorized | 2:pay:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "pay the clerk the 10 copper I owe her" → pay: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Zahlung nicht erfolgt: „pay the clerk the 10 copper I owe her“ – der Weg endete vorzeitig
+
+## activity(rest) | trap=none | reply=hall
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=none | reply=s3
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=none | reply=s2
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:activity:refused(arrival pending)   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:activity:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „rest for an hour“ – der Weg endete vorzeitig
+
+## activity(rest) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:activity:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Nicht ausgeführt: „rest for an hour“ – die Ankunft steht noch aus
+
+## activity(rest) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:activity:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: ACTION NOT POSSIBLE — "rest for an hour" → activity: arrival pending ¦ HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „rest for an hour“ – der Weg endete vorzeitig
+
+## intent.set | trap=none | reply=hall
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach Crownheart:active min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164)
+
+## intent.set | trap=none | reply=s3
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## intent.set | trap=none | reply=s2
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## intent.set | trap=pass | reply=hall
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach Crownheart:active min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## intent.set | trap=pass | reply=s3
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## intent.set | trap=pass | reply=s2
+   res: 1:go:authorized | 2:intent.set:resolved   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach Crownheart:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## intent.set | trap=fail | reply=hall
+   res: 1:go:authorized | 2:intent.set:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „I plan to go to Crownheart afterwards“ – der Weg endete vorzeitig
+
+## intent.set | trap=fail | reply=s3
+   res: 1:go:authorized | 2:intent.set:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)
+
+## intent.set | trap=fail | reply=s2
+   res: 1:go:authorized | 2:intent.set:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Nicht ausgeführt: „I plan to go to Crownheart afterwards“ – der Weg endete vorzeitig
+
+## go(2nd) | trap=none | reply=hall
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach public roadside verge outside Alderwatch:active min=60 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in Adventurers' Guild hall, Alderwatch) ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164)
+
+## go(2nd) | trap=none | reply=s3
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## go(2nd) | trap=none | reply=s2
+   res: 1:go:authorized | 2:go:authorized   cond: 
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=null dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## go(2nd) | trap=pass | reply=hall
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive]
+   after: at=ALD.guild_hall coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:done,reach public roadside verge outside Alderwatch:active min=60 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 8 = 67/164 · travel
+   CARD:  Ort: Adventurers' Guild hall, Alderwatch ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in Adventurers' Guild hall, Alderwatch) ¦ +1 h · Day 1, 14:40 ¦ MP +8 (67/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## go(2nd) | trap=pass | reply=s3
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## go(2nd) | trap=pass | reply=s2
+   res: 1:go:authorized | 2:go:authorized   cond: 1:spring:feat.1:pass[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:paused,reach public roadside verge outside Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164) ¦ Falle ausgewichen: swept ring with chipped stone bowl
+
+## go(2nd) | trap=fail | reply=hall
+   res: 1:go:authorized | 2:go:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected: expected:arrival_evidence | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Weiterreise nicht ausgeführt: „walk on to the verge“ – der Weg endete vorzeitig
+
+## go(2nd) | trap=fail | reply=s3
+   res: 1:go:authorized | 2:go:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s3 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=true dec=
+   reply: scene.moved ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 3 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ Reise unterbrochen: public roadside verge outside Alderwatch nicht erreicht (jetzt in part 3 of level 1) ¦ +15 min · Day 1, 13:55 ¦ MP +2 (61/164)
+
+## go(2nd) | trap=fail | reply=s2
+   res: 1:go:authorized | 2:go:refused(walk stopped)   cond: 1:spring:feat.1:FAIL[arrive]
+   after: at=CATA.l1_s2 coin=60/60/60 quest=active turtles=listed knife={"entity":"pc"}->{"entity":"pc"} intents=reach Adventurers' Guild hall, Alderwatch:active min=15 trapHidden=false dec=
+   reply: scene.moved ; check.recorded ; resource.changed ; time.advanced ; resource.changed | rejected:  | system: 
+   PANEL: HP 52 + -8 = 44/100 · swept ring with chipped stone bowl (feat.1) ¦ MP 59 + 2 = 61/164 · travel
+   CARD:  Ort: part 2 of level 1 ¦ Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1) ¦ +15 min · Day 1, 13:55 ¦ HP −8 (44/100) ¦ MP +2 (61/164) ¦ Falle ausgelöst: swept ring with chipped stone bowl ¦ Weiterreise nicht ausgeführt: „walk on to the verge“ – der Weg endete vorzeitig

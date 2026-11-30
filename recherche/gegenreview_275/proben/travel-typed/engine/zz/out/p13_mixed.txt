@@ -1,0 +1,65 @@
+=== inside (U20 M48), choice: Hinaus und weiter: Adventurers' Guild hall, Alderwatch
+A  bound GO to another destination (town instead of the hall)
+    -> NOT EXECUTED: Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert | events=0 | calls=plan
+B  bound GO with host fields set by the planner (gateFirst, within, manner)
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"}]
+       resolutions=[[1,"go","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+D  stealth chosen (destination); planner writes manner scope action
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch","manner":{"kind":"stealth","scope":"destination"}}]
+       resolutions=[[1,"go","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall","manner":{"kind":"stealth","scope":"destination"}}] | calls=plan
+E1 travel dropped: no command, decision use, seqs []
+    -> NOT EXECUTED: Auswahlbindung fehlt oder ist doppelt | events=0 | calls=plan
+E2 decision conflict
+    -> NOT EXECUTED: HUD und Freitext sind noch nicht eindeutig verbunden | events=0 | calls=plan
+E3 conflict + another GO instead (replacement)
+    -> NOT EXECUTED: HUD und Freitext sind noch nicht eindeutig verbunden | events=0 | calls=plan
+E4 no hud_binding at all
+    -> NOT EXECUTED: HUD und Freitext sind noch nicht eindeutig verbunden | events=0 | calls=plan
+F  binding points at another command type
+    -> NOT EXECUTED: Unbekannte Felder in der Auswahlbindung | events=0 | calls=plan
+G1 second GO to the same destination (same id)
+    -> NOT EXECUTED: Die ausgewählte Aktion steht nochmals im Plan | events=0 | calls=plan
+G2 second GO to the same destination by its name ({new})
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"},{"seq":2,"type":"go","to":{"new":"Adventurers' Guild hall"},"quote":"I go to the Guild hall","within":null}]
+       resolutions=[[1,"go","authorized",""],[2,"go","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"},{"seq":2,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+G3 a GO to another place first (User20 seq 1: a further leg)
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.old_crown_catacombs.l1_s3","quote":"I go to part 3","within":null},{"seq":2,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"}]
+       resolutions=[[1,"go","authorized",""],[2,"go","authorized",""]] gos=[{"seq":1,"to":"loc.old_crown_catacombs.l1_s3","enter_gate":false},{"seq":2,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+G4 a GO to another place AFTER the chosen one
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"},{"seq":2,"type":"go","to":"loc.alderwatch.verge","quote":"walk on to the verge","within":null}]
+       resolutions=[[1,"go","authorized",""],[2,"go","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"},{"seq":2,"to":"loc.alderwatch.verge"}] | calls=plan
+H  an extra journey.continue beside the chosen GO
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"},{"seq":2,"type":"journey.continue","quote":"I continue my journey"}]
+       resolutions=[[1,"go","authorized",""],[2,"journey.continue","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"},{"seq":2,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+I  stealth chosen + a further leg
+    -> NOT EXECUTED: Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden. | events=0 | calls=plan
+K  a condition (needs) on the chosen travel, the earlier step not met
+    -> EXECUTED commands=[{"seq":1,"type":"take","object":{"new":"the key"},"quote":"I find the key","qty":null},{"seq":2,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch","needs":1}]
+       resolutions=[[1,"take","authorized",""],[2,"go","authorized",""]] gos=[{"seq":2,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+L  extra turn-in after the chosen travel
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"},{"seq":2,"type":"quest.turn_in","quest":"quest.clear_old_crown_catacombs_level_1","quote":"turn the contract in","needs":1}]
+       resolutions=[[1,"go","authorized",""],[2,"quest.turn_in","conditional",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+M  two commands bound
+    -> NOT EXECUTED: Auswahlbindung fehlt oder ist doppelt | events=0 | calls=plan
+N  a fight command beside the travel (attack on someone not present)
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"}]
+       resolutions=[[1,"go","authorized",""]] gos=[{"seq":1,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+O  a separate stealth command beside the travel (he wrote "I hide")
+    -> EXECUTED commands=[{"seq":2,"type":"go","to":"loc.alderwatch.guild_hall","quote":"I leave the dungeon and go on to Adventurers' Guild hall, Alderwatch"}]
+       resolutions=[[2,"go","authorized",""]] gos=[{"seq":2,"to":"loc.alderwatch.guild_hall"}] | calls=plan
+=== inside, choice: Hinab (unerkundet): part 1 of level 2
+P1 section step bound as {new:"down"}
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":{"new":"down"},"quote":"I go down"}]
+       resolutions=[[1,"go","authorized",""]] gos=[{"seq":1,"to":"part 1 of level 2","enter_gate":false}] | calls=plan
+P2 section step bound in the planner's own words ({new:"the stair down"})
+    -> NOT EXECUTED: Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert | events=0 | calls=plan
+=== town (s02), choice: Zum Tor: Old Crown Catacombs
+Q1 gate choice, plain binding
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.old_crown_catacombs","quote":"I go to the gate of Old Crown Catacombs","gateFirst":true}]
+       resolutions=[[1,"go","authorized",""]] gos=[{"seq":1,"to":"loc.old_crown_catacombs","way_in":true,"enter_gate":true}] | calls=plan
+Q2 gate choice + planner adds "enter" as a second GO by name (the player wrote it)
+    -> EXECUTED commands=[{"seq":1,"type":"go","to":"loc.old_crown_catacombs","quote":"I go to the gate of Old Crown Catacombs","gateFirst":true},{"seq":2,"type":"go","to":{"new":"the Old Crown Catacombs"},"quote":"I enter the Old Crown Catacombs","within":null}]
+       resolutions=[[1,"go","authorized",""],[2,"go","authorized",""]] gos=[{"seq":1,"to":"loc.old_crown_catacombs","way_in":true,"enter_gate":true},{"seq":2,"to":"loc.old_crown_catacombs","enter_gate":false}] | calls=plan
+Q3 gate choice + planner adds an unquoted entry GO (not the player's words)
+    -> NOT EXECUTED: planner failed: the answer must be one JSON object {"commands":[...]}, never a bare array; {"commands":[]} only when he takes no mechanical action in this message | events=0 | calls=plan,plan_repair,UNEXPECTED:plan_repair
+=== road (s05), continue option present: false | underway: [ 'Weiter nach Alderwatch' ]

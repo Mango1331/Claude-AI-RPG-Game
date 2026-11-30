@@ -1,0 +1,3 @@
+single (roleplay)        : gos=1 pulse={"rolled":false,"reason":"dungeon_leg"} timeCap=10080 | arrival: at=loc.alderwatch.guild_hall minutes=60 time events=60 moved=1 rejected=[] expired=0 intents=["done"]
+G2 + GO by name          : gos=2 pulse={"rolled":false,"reason":"dungeon_leg"} timeCap=10080 | arrival: at=loc.alderwatch.guild_hall minutes=60 time events=60 moved=1 rejected=["arrival_evidence"] expired=0 intents=["done"]
+H  + journey.continue    : gos=2 pulse={"rolled":false,"reason":"dungeon_leg"} timeCap=10080 | arrival: at=loc.alderwatch.guild_hall minutes=60 time events=60 moved=1 rejected=["arrival_evidence"] expired=0 intents=["done"]

@@ -1,0 +1,6 @@
+mutation: people_throws
+travel card: go:loc.alderwatch.guild_hall:
+after the travel card click: {"chipShown":null,"sendRowShown":false,"status":"Bereit","clickError":null,"domErrors":["injected: people model failed"]}
+the next typed message: {"sent":1,"narrated":0,"aborted":1,"input":{"kind":"go","mode":"hud_roleplay","label":"Reise: Adventurers' Guild hall, Alderwatch"},"events":[],"place":["loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"],"toasts":[]}
+
+all checks passed

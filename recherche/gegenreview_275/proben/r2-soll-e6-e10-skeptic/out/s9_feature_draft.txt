@@ -1,0 +1,4 @@
+at loc.mossback_warrens features [{"id":"feat.1","name":"slick moss","kind":"hazard","status":"active"}]
+travel option go:loc.mossback_warrens:enter Eintreten: Mossback Warrens "loc.mossback_warrens" true
+typed+draft hud_roleplay: {"calls":[],"resolved":["go:authorized"],"action_error":null,"feature_events":[]}
+free text: {"calls":["plan"],"resolved":["attempt:resolved"],"feature_events":["feature.set"]}

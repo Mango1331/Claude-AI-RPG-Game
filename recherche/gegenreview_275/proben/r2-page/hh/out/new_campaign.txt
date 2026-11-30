@@ -1,0 +1,46 @@
+=== p275 control
+build: 4.3.0-c.6.6.275
+mode: control
+2 first message in a fresh chat with the Avereth greeting: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":true,"composerHidden":false,"status":"Gespeichert","toasts":[]}
+3 second try: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":true,"composerHidden":false,"status":"Gespeichert","toasts":[]}
+PASS  control: on a fresh page the first message starts the campaign (record on the greeting; the creation step answers with its System panel, so the generation is ended by the engine)  [```
+[SYSTEM // CHARACTER CREATION — STEP 1/2]
+Not a valid Base Class choice: no ]
+emitter errors: []
+interceptor errors: []
+
+all checks passed
+=== p275 after-turn
+build: 4.3.0-c.6.6.275
+mode: after-turn
+1 one turn in the Avereth chat "market": {"user":1,"narrated":1,"aborted":0,"campaignRecordOnGreeting":true,"composerHidden":false,"status":"Gespeichert","toasts":[]}
+2 first message in a fresh chat with the Avereth greeting: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}
+3 second try: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}
+PASS  RED if aborted: after a turn in another campaign the new campaign does not start (generation aborted, no campaign record, no toast)  [{"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}]
+emitter errors: []
+interceptor errors: []
+
+all checks passed
+=== p270 control
+build: 4.3.0-c.6.6.270
+mode: control
+2 first message in a fresh chat with the Avereth greeting: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":true,"composerHidden":true,"status":"Gespeichert","toasts":[]}
+3 second try: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":true,"composerHidden":true,"status":"Gespeichert","toasts":[]}
+PASS  control: on a fresh page the first message starts the campaign (record on the greeting; the creation step answers with its System panel, so the generation is ended by the engine)  [```
+[SYSTEM // CHARACTER CREATION — STEP 1/2]
+Not a valid Base Class choice: no ]
+emitter errors: []
+interceptor errors: []
+
+all checks passed
+=== p270 after-turn
+build: 4.3.0-c.6.6.270
+mode: after-turn
+1 one turn in the Avereth chat "market": {"user":1,"narrated":1,"aborted":0,"campaignRecordOnGreeting":true,"composerHidden":false,"status":"Gespeichert","toasts":[]}
+2 first message in a fresh chat with the Avereth greeting: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}
+3 second try: {"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}
+PASS  RED if aborted: after a turn in another campaign the new campaign does not start (generation aborted, no campaign record, no toast)  [{"user":1,"narrated":0,"aborted":1,"campaignRecordOnGreeting":false,"composerHidden":true,"status":"Ursprungschat hat gewechselt","toasts":[]}]
+emitter errors: []
+interceptor errors: []
+
+all checks passed

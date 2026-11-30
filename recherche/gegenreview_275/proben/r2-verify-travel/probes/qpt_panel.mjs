@@ -1,0 +1,10 @@
+import { content, chatOf, foldChat, rec, runPlanned, reply, turnChanges } from './lib.mjs';
+const panel = (msg) => { const dt = String(msg.extra?.display_text || ''); const head = msg.mes ? dt.split(msg.mes.slice(0, 20))[0] : dt; return head.replace(/<\/div>/g, '\n').replace(/<br>/g, '\n').replace(/<[^>]+>/g, '').split('\n').map((l) => l.trim()).filter(Boolean); };
+const CATA = 'loc.old_crown_catacombs';
+const c = chatOf('s02_gildenbrett');
+await runPlanned(c, 'I enter the Old Crown Catacombs.', [{ seq: 1, type: 'go', to: CATA, quote: 'I enter the Old Crown Catacombs' }]);
+const u = c.length - 1;
+const at = { new: { name: 'first burial gallery', kind: 'interior', parent: CATA } };
+await reply(c, 'Alaric walks out to the ruined chapel, goes down the stair past the wardens and into the first burial gallery.', { scene: 'here', expected: { 1: { arrived: true, at, with: null } }, deltas: [{ seq: 1, type: 'arrive', at, with: null, forced_by: null }], memory: null });
+console.log('System panel of the reply:', JSON.stringify(panel(c[u + 1]).filter((l) => /ENTERED|GATE|SYSTEM/.test(l))));
+console.log('card:', JSON.stringify(turnChanges(foldChat(c, u).state, foldChat(c).state, rec(c[u]), rec(c[u + 1]), content).items.map((i) => i.text)));

@@ -1,0 +1,3 @@
+parse5 check: 96 states (every 6th prefix of 9 chats) x 2 payload positions; 174 composer mounts; 182 hostile turn cards
+HTML strings 9924, 31031991 bytes, elements 257338; injected elements/attributes: 0; hostile markers intact: 175; escaped twice: 0
+positive control (unescaped): span title | img src onerror | xss-el data-pwn | script | img src onerror | xss-el data-pwn | script

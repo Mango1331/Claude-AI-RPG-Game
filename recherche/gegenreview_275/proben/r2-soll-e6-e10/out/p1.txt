@@ -1,0 +1,84 @@
+
+== #take (free sword, U20@25) 
+  action/calls ["panels",[]]
+  panel [SYSTEM // TAKE]
+1. TAKES — rusted old sword along.
+  event types ["turn.begun","cmd.interpreted","object.moved","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [12,13]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]
+
+== #drop (ration, market@25) 
+  action/calls ["panels",[]]
+  panel [SYSTEM // DROP]
+1. DROPS — trail ration; it stays here, not his gear until he takes it again.
+  event types ["turn.begun","cmd.interpreted","object.moved","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [11,12]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]
+
+== #use food (ration) 
+  action/calls ["panels",[]]
+  panel [SYSTEM // USE]
+1. EATS — 1 portion of trail ration; none left. No other meal is eaten or used up.
+  event types ["turn.begun","cmd.interpreted","object.consumed","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [11,12]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]
+
+== #use potion (HP 30) 
+  action/calls ["panels",[]]
+  panel [SYSTEM // USE]
+1. USES — healing potion: HP 30 → 60 (+30); 1 left. The engine booked it; no other effect.
+  event types ["turn.begun","cmd.interpreted","resource.changed","object.consumed","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [11,12]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]
+
+== #use potion (HP 70, capped) 
+  action/calls ["panels",[]]
+  panel [SYSTEM // USE]
+1. USES — healing potion: HP 70 → 80 (+10; 20 beyond his maximum of 80 is lost); 1 left. The engine booked it; no other effect.
+  event types ["turn.begun","cmd.interpreted","resource.changed","object.consumed","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [11,12]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]
+
+== #unequip weapon 
+  action/calls ["panels",[]]
+  panel [SYSTEM // UNEQUIP]
+1. UNEQUIPS — Starter Arcane Staff.
+  event types ["turn.begun","cmd.interpreted","item.equipped","item.changed","cmd.resolved","outcome.recorded"]
+  changed aspects (of minute,turn,rngN,pulse,quests,growth,others,relations,facts,memories,threads,present,awareness,decisions) ["turn"]
+  turn before/after [11,12]
+  record keys ["v","input_hash","route","ir","events","command","perf","build"]
+  pendingExtraction -1
+  reload equal true
+  revision stamp changed true
+  delete restores true
+  fold errors/failures [0,0]

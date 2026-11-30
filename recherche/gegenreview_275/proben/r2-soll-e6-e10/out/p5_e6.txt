@@ -1,0 +1,18 @@
+
+(a) contract ["Clear the Old Crown Catacombs, Level 1","reward(model)",90,"turnIn",{"ok":false,"reason":"Abgeben nur in einer Gildenhalle."},"check.ok",false,"preview","Abgeben nur in einer Gildenhalle."]
+  button text >Abgeben nur in einer Gildenhalle.<
+
+(a) contract ["Rid the Coldwell Boathouses of the Dock Bear","reward(model)",330,"turnIn",{"ok":false,"reason":"Abgeben nur in einer Gildenhalle."},"check.ok",false,"preview","Abgeben nur in einer Gildenhalle."]
+  button text >Abgeben nur in einer Gildenhalle.<
+  here is a hall false
+
+(b) typed board.read on a day without a board (generator answers rubbish) {"id":"s01_stadt","n":7,"calls":["board","board"],"action":"panels","notice":"","panels":"[SYSTEM // QUESTBOARD]\nThe board could not be confirmed. You can read it again now.","types":["turn.begun","cmd.interpreted","offer.created","board.failed","cmd.resolved","outcome.recorded"],"board":{"branch":"loc.ashbridge","rank":"Novice","ms":0,"failed":"report is not valid JSON","manualRetry":true,"listings":0,"llm":[{"purpose":"board","ms":0},{"purpose":"board","ms":0}]}}
+
+(c) s01_stadt@15 (hall, not ready) [{"t":"Clear Mossback Warrens Level","ready":false,"turnIn":{"ok":false,"reason":"Noch nicht abgabebereit."},"hall":null,"target":"Mossback Warrens","readyText":"NOT READY FOR TURN-IN: Mossback Warrens, level 1: not cleared yet; the"}]
+
+(c) s01_stadt@17 (road, not ready) [{"t":"Clear Mossback Warrens Level","ready":false,"turnIn":{"ok":false,"reason":"Abgeben nur in einer Gildenhalle."},"hall":null,"target":"Mossback Warrens","readyText":"NOT READY FOR TURN-IN: Mossback Warrens, level 1: not cleared yet; the"}]
+
+(c) s01_stadt@53 (road, ready?) [{"t":"Clear Mossback Warrens Level","ready":true,"turnIn":{"ok":false,"reason":"Abgeben nur in einer Gildenhalle."},"hall":"Adventurers' Guild hall, Ashbridge","target":"Mossback Warrens","readyText":"READY FOR TURN-IN: he cleared the level"}]
+
+(c) s01_stadt@67 (hall, ready) [{"t":"Clear Mossback Warrens Level","ready":true,"turnIn":{"ok":true},"hall":null,"target":"Mossback Warrens","readyText":"READY FOR TURN-IN: he cleared the level"}]
+p5_e6 exit=0

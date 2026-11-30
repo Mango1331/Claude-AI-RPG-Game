@@ -1,0 +1,273 @@
+  MISMATCH [m0 after processReply]  REVISION 
+  MISMATCH [m1 player message appended]  REVISION 
+  MISMATCH [m1 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m3 player message appended]  REVISION 
+  MISMATCH [m3 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m5 player message appended]  REVISION 
+  MISMATCH [m5 inside plan call]  REVISION 
+  MISMATCH [m5 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m6 answer row appended]  REVISION 
+  MISMATCH [m6 streaming 1]  REVISION 
+  MISMATCH [m6 streaming 2]  REVISION 
+  MISMATCH [m6 after processReply]  REVISION 
+  MISMATCH [m6 inside extract call]  REVISION 
+  MISMATCH [m6 after extraction]  REVISION 
+  MISMATCH [m7 player message appended]  REVISION 
+  MISMATCH [m7 inside plan call]  REVISION 
+  MISMATCH [m7 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m8 answer row appended]  REVISION 
+  MISMATCH [m8 streaming 1]  REVISION 
+  MISMATCH [m8 streaming 2]  REVISION 
+  MISMATCH [m8 after processReply]  REVISION 
+  MISMATCH [m8 inside extract call]  REVISION 
+  MISMATCH [m8 after extraction]  REVISION 
+  MISMATCH [m9 player message appended]  REVISION 
+  MISMATCH [m9 inside plan call]  REVISION 
+  MISMATCH [m9 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m10 answer row appended]  REVISION 
+  MISMATCH [m10 streaming 1]  REVISION 
+  MISMATCH [m10 streaming 2]  REVISION 
+  MISMATCH [m10 after processReply]  REVISION 
+  MISMATCH [m10 inside extract call]  REVISION 
+  MISMATCH [m10 after extraction]  REVISION 
+  MISMATCH [m11 player message appended]  REVISION 
+  MISMATCH [m11 inside plan call]  REVISION 
+  MISMATCH [m11 inside board call]  REVISION 
+  MISMATCH [m11 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m12 answer row appended]  REVISION 
+  MISMATCH [m12 streaming 1]  REVISION 
+  MISMATCH [m12 streaming 2]  REVISION 
+  MISMATCH [m12 after processReply]  REVISION 
+  MISMATCH [m12 inside extract call]  REVISION 
+  MISMATCH [m12 after extraction]  REVISION 
+  MISMATCH [m13 player message appended]  REVISION 
+  MISMATCH [m13 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m14 answer row appended]  REVISION 
+  MISMATCH [m14 streaming 1]  REVISION 
+  MISMATCH [m14 streaming 2]  REVISION 
+  MISMATCH [m14 after processReply]  REVISION 
+  MISMATCH [m14 inside extract call]  REVISION 
+  MISMATCH [m14 after extraction]  REVISION 
+  MISMATCH [m15 player message appended]  REVISION 
+  MISMATCH [m15 inside plan call]  REVISION 
+  MISMATCH [m15 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m16 answer row appended]  REVISION 
+  MISMATCH [m16 streaming 1]  REVISION 
+  MISMATCH [m16 streaming 2]  REVISION 
+  MISMATCH [m16 after processReply]  REVISION 
+  MISMATCH [m16 inside extract call]  REVISION 
+  MISMATCH [m16 after extraction]  REVISION 
+  MISMATCH [m17 player message appended]  REVISION 
+  MISMATCH [m17 inside plan call]  REVISION 
+  MISMATCH [m17 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m18 answer row appended]  REVISION 
+  MISMATCH [m18 streaming 1]  REVISION 
+  MISMATCH [m18 streaming 2]  REVISION 
+  MISMATCH [m18 after processReply]  REVISION 
+  MISMATCH [m18 inside extract call]  REVISION 
+  MISMATCH [m18 after extraction]  REVISION 
+  MISMATCH [m19 player message appended]  REVISION 
+  MISMATCH [m19 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m20 answer row appended]  REVISION 
+  MISMATCH [m20 streaming 1]  REVISION 
+  MISMATCH [m20 streaming 2]  REVISION 
+  MISMATCH [m20 after processReply]  REVISION 
+  MISMATCH [m20 inside extract call]  REVISION 
+  MISMATCH [m20 inside extract_repair call]  REVISION 
+  MISMATCH [m20 after extraction]  REVISION 
+  MISMATCH [m21 player message appended]  REVISION 
+  MISMATCH [m21 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m22 answer row appended]  REVISION 
+  MISMATCH [m22 streaming 1]  REVISION 
+  MISMATCH [m22 streaming 2]  REVISION 
+  MISMATCH [m22 after processReply]  REVISION 
+  MISMATCH [m22 inside extract call]  REVISION 
+  MISMATCH [m22 inside extract_repair call]  REVISION 
+  MISMATCH [m22 after extraction]  REVISION 
+  MISMATCH [m23 player message appended]  REVISION 
+  MISMATCH [m23 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m24 answer row appended]  REVISION 
+  MISMATCH [m24 streaming 1]  REVISION 
+  MISMATCH [m24 streaming 2]  REVISION 
+  MISMATCH [m24 after processReply]  REVISION 
+  MISMATCH [m24 inside extract call]  REVISION 
+  MISMATCH [m24 inside extract_repair call]  REVISION 
+  MISMATCH [m24 after extraction]  REVISION 
+  MISMATCH [m25 player message appended]  REVISION 
+  MISMATCH [m25 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m27 player message appended]  REVISION 
+  MISMATCH [m27 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m28 answer row appended]  REVISION 
+  MISMATCH [m28 streaming 1]  REVISION 
+  MISMATCH [m28 streaming 2]  REVISION 
+  MISMATCH [m28 after processReply]  REVISION 
+  MISMATCH [m28 inside extract call]  REVISION 
+  MISMATCH [m28 after extraction]  REVISION 
+  MISMATCH [m29 player message appended]  REVISION 
+  MISMATCH [m29 inside plan call]  REVISION 
+  MISMATCH [m29 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m30 answer row appended]  REVISION 
+  MISMATCH [m30 streaming 1]  REVISION 
+  MISMATCH [m30 streaming 2]  REVISION 
+  MISMATCH [m30 after processReply]  REVISION 
+  MISMATCH [m30 inside extract call]  REVISION 
+  MISMATCH [m30 after extraction]  REVISION 
+  MISMATCH [m31 player message appended]  REVISION 
+  MISMATCH [m31 inside plan call]  REVISION 
+  MISMATCH [m31 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m32 answer row appended]  REVISION 
+  MISMATCH [m32 streaming 1]  REVISION 
+  MISMATCH [m32 streaming 2]  REVISION 
+  MISMATCH [m32 after processReply]  REVISION 
+  MISMATCH [m32 inside extract call]  REVISION 
+  MISMATCH [m32 after extraction]  REVISION 
+  MISMATCH [m33 player message appended]  REVISION 
+  MISMATCH [m33 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m34 answer row appended]  REVISION 
+  MISMATCH [m34 streaming 1]  REVISION 
+  MISMATCH [m34 streaming 2]  REVISION 
+  MISMATCH [m34 after processReply]  REVISION 
+  MISMATCH [m34 inside extract call]  REVISION 
+  MISMATCH [m34 inside extract_repair call]  REVISION 
+  MISMATCH [m34 after extraction]  REVISION 
+  MISMATCH [m35 player message appended]  REVISION 
+  MISMATCH [m35 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m36 answer row appended]  REVISION 
+  MISMATCH [m36 streaming 1]  REVISION 
+  MISMATCH [m36 streaming 2]  REVISION 
+  MISMATCH [m36 after processReply]  REVISION 
+  MISMATCH [m36 inside extract call]  REVISION 
+  MISMATCH [m36 inside extract_repair call]  REVISION 
+  MISMATCH [m36 after extraction]  REVISION 
+  MISMATCH [m37 player message appended]  REVISION 
+  MISMATCH [m37 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m39 player message appended]  REVISION 
+  MISMATCH [m39 inside plan call]  REVISION 
+  MISMATCH [m39 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m40 answer row appended]  REVISION 
+  MISMATCH [m40 streaming 1]  REVISION 
+  MISMATCH [m40 streaming 2]  REVISION 
+  MISMATCH [m40 after processReply]  REVISION 
+  MISMATCH [m40 inside extract call]  REVISION 
+  MISMATCH [m40 after extraction]  REVISION 
+  MISMATCH [m41 player message appended]  REVISION 
+  MISMATCH [m41 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m42 answer row appended]  REVISION 
+  MISMATCH [m42 streaming 1]  REVISION 
+  MISMATCH [m42 streaming 2]  REVISION 
+  MISMATCH [m42 after processReply]  REVISION 
+  MISMATCH [m42 inside extract call]  REVISION 
+  MISMATCH [m42 inside extract_repair call]  REVISION 
+  MISMATCH [m42 after extraction]  REVISION 
+  MISMATCH [m43 player message appended]  REVISION 
+  MISMATCH [m43 after prepareGeneration (not_executed)]  REVISION 
+  MISMATCH [m44 answer row appended]  REVISION 
+  MISMATCH [m44 streaming 1]  REVISION 
+  MISMATCH [m44 streaming 2]  REVISION 
+  MISMATCH [m44 after processReply]  REVISION 
+  MISMATCH [m44 inside extract call]  REVISION 
+  MISMATCH [m44 inside extract_repair call]  REVISION 
+  MISMATCH [m44 after extraction]  REVISION 
+  MISMATCH [m45 player message appended]  REVISION 
+  MISMATCH [m45 after prepareGeneration (panels)]  REVISION 
+  MISMATCH [m47 player message appended]  REVISION 
+  MISMATCH [m47 inside plan call]  REVISION 
+  MISMATCH [m47 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m48 answer row appended]  REVISION 
+  MISMATCH [m48 streaming 1]  REVISION 
+  MISMATCH [m48 streaming 2]  REVISION 
+  MISMATCH [m48 after processReply]  REVISION 
+  MISMATCH [m48 inside extract call]  REVISION 
+  MISMATCH [m48 after extraction]  REVISION 
+  MISMATCH [m49 player message appended]  REVISION 
+  MISMATCH [m49 inside plan call]  REVISION 
+  MISMATCH [m49 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m50 answer row appended]  REVISION 
+  MISMATCH [m50 streaming 1]  REVISION 
+  MISMATCH [m50 streaming 2]  REVISION 
+  MISMATCH [m50 after processReply]  REVISION 
+  MISMATCH [m50 inside extract call]  REVISION 
+  MISMATCH [m50 after extraction]  REVISION 
+  MISMATCH [m51 player message appended]  REVISION 
+  MISMATCH [m51 inside plan call]  REVISION 
+  MISMATCH [m51 after prepareGeneration (context)]  REVISION 
+  MISMATCH [m52 answer row appended]  REVISION 
+  MISMATCH [m52 streaming 1]  REVISION 
+  MISMATCH [m52 streaming 2]  REVISION 
+  MISMATCH [m52 after processReply]  REVISION 
+  MISMATCH [m52 inside extract call]  REVISION 
+  MISMATCH [m52 after extraction]  REVISION 
+0 A recorded events
+1 U panels
+2 S (archived panel row; the live one was posted by the step before)
+3 U panels
+4 S (archived panel row; the live one was posted by the step before)
+5 U context
+6 A extraction applied
+7 U context
+8 A extraction applied
+9 U context
+10 A extraction applied
+11 U context
+12 A extraction applied
+13 U not_executed typed:quest.accept
+14 A extraction applied
+15 U context
+16 A extraction applied
+17 U context
+18 A extraction applied
+19 U not_executed typed:phase
+20 A extraction applied
+21 U not_executed typed:attack
+22 A extraction applied
+23 U not_executed typed:attack
+24 A extraction applied
+25 U panels
+26 S (archived panel row; the live one was posted by the step before)
+27 U panels
+28 A extraction applied
+29 U context
+30 A extraction applied
+31 U context
+32 A extraction applied
+33 U not_executed typed:attack
+34 A extraction applied
+35 U not_executed typed:attack
+36 A extraction applied
+37 U panels
+38 S (archived panel row; the live one was posted by the step before)
+39 U context
+40 A extraction applied
+41 U not_executed typed:attack
+42 A extraction applied
+43 U not_executed typed:phase
+44 A extraction applied
+45 U panels
+46 S (archived panel row; the live one was posted by the step before)
+47 U context
+48 A extraction applied
+49 U context
+50 A extraction applied
+51 U context
+52 A extraction applied
+notes: 
+  m13 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m13 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m19 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m19 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m21 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m21 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m23 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m23 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m33 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m33 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m35 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m35 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m41 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m41 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+  m43 NOT EXECUTED: Die Welt hat sich seit der Auswahl geändert
+  m43 typed selection refused: Die Welt hat sich seit der Auswahl geändert
+live chat 62 messages (archive 53); fold failures 0; place loc.old_crown_catacombs.l1_s3; turn 15
+projection reads 200, mismatches 199; model calls 41; audit points 200
+in-place record changes the stamp did not see: 0
+projection stats {"reads":426,"folds":159,"full":2,"resumed":157,"mismatches":[],"invalidations":0,"checkpoints":[60,62],"memo":0}

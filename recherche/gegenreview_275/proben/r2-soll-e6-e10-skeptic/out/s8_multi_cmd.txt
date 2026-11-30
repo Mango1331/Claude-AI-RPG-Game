@@ -1,0 +1,4 @@
+mode story encounter false pending 0
+{"text":"#use obj.t23.trail_ration #drop obj.t23.trail_ration","action":"panels","panel":"[SYSTEM // USE]\nFinish the current encounter before using this command. Nothing was changed. | [SYSTEM // DROP]\nFinish the current encounter before using this command. Nothing was changed.","events":0,"calls":[]}
+{"text":"#unequip weapon\n#rest 60","action":"panels","panel":"[SYSTEM // UNEQUIP]\nFinish the current encounter before using this command. Nothing was changed. | [SYSTEM // REST]\nFinish the current encounter before using this command. Nothing was changed.","events":0,"calls":[]}
+{"text":"#use obj.t23.trail_ration","action":"panels","panel":"[SYSTEM // USE]\n1. EATS — 1 portion of trail ration; none left. No other meal is eaten or used up.","events":5,"calls":[]}

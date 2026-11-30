@@ -1,0 +1,143 @@
+check.recorded kinds {
+  'arrival stealth success': 3,
+  'search success': 18,
+  'feature:react success': 2,
+  'search failure': 15,
+  'arrival stealth automatic': 1,
+  'arrival stealth failure': 1,
+  'feature:pass failure': 2,
+  'feature:pass success': 2
+}
+pulse.rolled events in paired turns: 470 | turn cards that tell a PULSE roll: 0 of 1617
+
+# arrival stealth success
+ {
+ "name": "fx:user20_270",
+ "u": 31,
+ "r": 32,
+ "record": "{\"label\":\"Stealth (AGI 5) vs Detection of old_crown_catacombs_c1_l1_e2 (PER 5)\",\"actor_score\":5,\"opposition\":5,\"chance\":50,\"roll\":9,\"success\":true,\"note\":null,\"by\":\"engine\",\"what\":\"arrival stealth\",\"at\":\"loc.old_crown_catacombs.l1_s3\",\"turn\":15,\"seq\":1}",
+ "chip": [
+  "Probe gelungen: arrival stealth"
+ ],
+ "details": [
+  "arrival stealth: 5 gegen 5 · 50 % · d100 9"
+ ],
+ "panel": [
+  "CHECK — Stealth (AGI 5) vs Detection of old_crown_catacombs_c1_l1_e2 (PER 5): 50% · d100 9 → SUCCESS"
+ ]
+}
+
+# search success
+ {
+ "name": "fx:user20_270",
+ "u": 47,
+ "r": 48,
+ "record": "{\"what\":\"loot or treasure in the chamber\",\"stat\":\"PER\",\"actor\":8,\"opposition\":6,\"chance\":57.14,\"roll\":54,\"success\":true,\"claimed\":true,\"by\":\"engine\",\"seq\":1,\"search\":true,\"at\":\"loc.old_crown_catacombs.l1_s4\",\"focus\":[\"loot\",\"treasure\",\"chamber\"],\"found\":null,\"",
+ "chip": [
+  "Probe gelungen: loot or treasure in the chamber"
+ ],
+ "details": [
+  "loot or treasure in the chamber: PER 8 gegen 6 · 57.14 % · d100 54"
+ ],
+ "panel": [
+  "SEARCH — loot or treasure in the chamber (PER 8 vs 6): 57.14% · d100 54 → SUCCESS"
+ ]
+}
+
+# feature:react success
+ {
+ "name": "fx:user20_270",
+ "u": 49,
+ "r": 50,
+ "record": "{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success\":true,\"claimed\":true,\"by\":\"engine\",\"seq\":2,\"feature\":\"feat.1\",\"aim\":\"react\",\"difficulty\":\"moderate\"}",
+ "chip": [
+  "Falle ausgewichen: swept ring with chipped stone bowl"
+ ],
+ "details": [
+  "swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10"
+ ],
+ "panel": []
+}
+
+# search failure
+ {
+ "name": "fx:s01_stadt",
+ "u": 61,
+ "r": 62,
+ "record": "{\"what\":\"loot in the chief's chamber\",\"stat\":\"PER\",\"actor\":7,\"opposition\":6,\"chance\":53.85,\"roll\":92,\"success\":false,\"claimed\":false,\"by\":\"engine\",\"seq\":1,\"search\":true,\"at\":\"loc.mossback_warrens.l1_s4\",\"focus\":[\"loot\",\"chief\",\"chamber\"],\"found\":null,\"sig\":\"li",
+ "chip": [
+  "Probe misslungen: loot in the chief's chamber"
+ ],
+ "details": [
+  "loot in the chief's chamber: PER 7 gegen 6 · 53.85 % · d100 92"
+ ],
+ "panel": [
+  "SEARCH — loot in the chief's chamber (PER 7 vs 6): 53.85% · d100 92 → FAILURE"
+ ]
+}
+
+# arrival stealth automatic
+ {
+ "name": "user-20261123-075443-207/originals/chat.jsonl",
+ "u": 21,
+ "r": 22,
+ "record": "{\"label\":\"Stealth\",\"automatic\":true,\"success\":true,\"note\":\"nobody present to notice (automatic, no roll)\",\"by\":\"engine\",\"what\":\"arrival stealth\",\"at\":\"loc.the_old_wasp_nest_in_the_wall\",\"turn\":11,\"seq\":1}",
+ "chip": [
+  "Probe gelungen: arrival stealth"
+ ],
+ "details": [],
+ "panel": [
+  "CHECK — Stealth: automatic success (nobody present to notice)"
+ ]
+}
+
+# arrival stealth failure
+ {
+ "name": "user-20261123-075443-207/originals/chat.jsonl",
+ "u": 25,
+ "r": 26,
+ "record": "{\"label\":\"Stealth (AGI 5) vs Detection of a single wasp big as a man's thumb, asle (PER 5)\",\"actor_score\":5,\"opposition\":5,\"chance\":50,\"roll\":63,\"success\":false,\"note\":null,\"by\":\"engine\",\"what\":\"arrival stealth\",\"at\":\"loc.the_wasp_nest_crevice\",\"turn\":13,\"seq\"",
+ "chip": [
+  "Probe misslungen: arrival stealth"
+ ],
+ "details": [
+  "arrival stealth: 5 gegen 5 · 50 % · d100 63"
+ ],
+ "panel": [
+  "CHECK — Stealth (AGI 5) vs Detection of a single wasp big as a man's thumb, asle (PER 5): 50% · d100 63 → FAILURE"
+ ]
+}
+
+# feature:pass failure
+ {
+ "name": "openrouter-20261124-langzeit-211/halloran-211/original-chat.jsonl.gz",
+ "u": 47,
+ "r": 48,
+ "record": "{\"what\":\"Past swollen ford\",\"stat\":\"STR\",\"actor\":5,\"opposition\":6,\"chance\":45.45,\"roll\":61,\"success\":false,\"claimed\":false,\"by\":\"engine\",\"seq\":1,\"feature\":\"feat.1\",\"aim\":\"pass\",\"difficulty\":\"moderate\"}",
+ "chip": [
+  "Probe misslungen: Past swollen ford"
+ ],
+ "details": [
+  "Past swollen ford: STR 5 gegen 6 · 45.45 % · d100 61"
+ ],
+ "panel": [
+  "CHECK — Past swollen ford: 45.45% · d100 61 → FAILURE"
+ ]
+}
+
+# feature:pass success
+ {
+ "name": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+ "u": 249,
+ "r": 250,
+ "record": "{\"what\":\"Past old maintenance hatch\",\"stat\":\"STR\",\"actor\":33,\"opposition\":6,\"chance\":84.62,\"roll\":66,\"success\":true,\"claimed\":true,\"by\":\"engine\",\"seq\":1,\"feature\":\"feat.3\",\"aim\":\"pass\",\"difficulty\":\"moderate\"}",
+ "chip": [
+  "Probe gelungen: Past old maintenance hatch"
+ ],
+ "details": [
+  "Past old maintenance hatch: STR 33 gegen 6 · 84.62 % · d100 66"
+ ],
+ "panel": [
+  "CHECK — Past old maintenance hatch: 84.62% · d100 66 → SUCCESS"
+ ]
+}

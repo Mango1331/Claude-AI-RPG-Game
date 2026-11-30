@@ -1,0 +1,33 @@
+SURVIVES A travel: the ways from here read from the full state (a hidden bar shows on an exit card)
+          tests 104, fail 0
+SURVIVES B travel: hidden ways from here are offered too
+          tests 104, fail 0
+CAUGHT  C travel: the way to the gate checked on the full state (a hidden bar closes "Zum Ausgang" and "Hinaus und weiter")
+          tests 104, fail 2: E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon's own data change nothin | UI-1 case 38 (GPR3): a hidden trap or bar on the way changes nothing of what is offered, its order, its text o
+SURVIVES D map: hidden ways between known rooms are drawn
+          tests 104, fail 0
+CAUGHT  E map: a hidden bar on a known way is drawn
+          tests 104, fail 1: E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon's own data change nothin
+CAUGHT  F map: hidden features of a room are its notes
+          tests 104, fail 1: E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon's own data change nothin
+CAUGHT  G map: every room of the Dungeon is a node (not only the known ones)
+          tests 104, fail 2: E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon's own data change nothin | E9: an older building with told rooms is a general graph of what he knows; a way he has not found is not drawn
+SURVIVES H map: every living creature placed in a room counts as a known danger (never seen ones too)
+          tests 104, fail 0
+SURVIVES I travel: a place whose report proved false is offered again
+          tests 104, fail 0
+CAUGHT  J pane "Bekannt hier": hidden features of the place are listed
+          tests 104, fail 1: E8: a known feature here offers drafts of his own words; nothing hidden is listed
+SURVIVES K travel: a room he does not know is offered from inside (roomKnown dropped)
+          tests 104, fail 0
+SURVIVES L map: the unexplored stubs of every option, also far ones (no change expected: control)
+          tests 104, fail 0
+SURVIVES N map: every node of a level carries the number of encounters still waiting on that level (never met)
+          product UI tests: 104 run, 0 failed
+          differential matrix of this review: pairs run: 422; identical: 402; with a visible difference: 20
+SURVIVES O map: the head line tells how many parts the level has in all (from the Dungeon's track data)
+          product UI tests: 104 run, 0 failed
+          differential matrix of this review: pairs run: 422; identical: 403; with a visible difference: 19
+SURVIVES P travel: the way out is closed when an unmet encounter waits on a deeper level (hidden data decides a lock)
+          product UI tests: 104 run, 0 failed
+          differential matrix of this review: pairs run: 422; identical: 393; with a visible difference: 29

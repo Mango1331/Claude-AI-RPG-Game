@@ -1,0 +1,4 @@
+[st-isolated] smoke views: node tools/st_live/run_c.mjs (1 switches) → /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T10-52-44-872Z/views
+[st-isolated] views: OK 2/2 – /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T10-52-44-872Z/views/run.log
+[st-isolated] report: /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/st_sandbox/out/2026-11-30T10-52-44-872Z/report.json (and report.md)
+[st-isolated] ST SMOKE ISOLATED: OK (views 2/2)

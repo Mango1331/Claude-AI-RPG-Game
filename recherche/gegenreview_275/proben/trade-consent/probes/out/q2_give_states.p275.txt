@@ -1,0 +1,9 @@
+as archived: Ossen ok -> {"seq":1,"type":"give","object":"obj.t23.trail_ration","to":"npc.ossen"} | recipients ["npc.ossen","npc.npcstallholder"]
+the companion dead: REFUSED Diese Person ist nicht hier. | card {"talk":false,"trade":false,"give":false,"attack":false,"invite":false} | recipients ["npc.npcstallholder"]
+the companion waits elsewhere: REFUSED Diese Person ist nicht hier. | recipients ["npc.npcstallholder"]
+the companion waits here: ok -> {"seq":1,"type":"give","object":"obj.t23.trail_ration","to":"npc.ossen"} | recipients ["npc.ossen","npc.npcstallholder"]
+the merchant unaware of him: ok -> {"seq":1,"type":"give","object":"obj.t23.trail_ration","to":"npc.npcstallholder"} | card {"talk":true,"trade":true,"give":true,"attack":true,"invite":true}
+the merchant gone: REFUSED Diese Person ist nicht hier. | recipients ["npc.ossen"]
+an attack about to begin: REFUSED Nicht während eines Kampfes. | recipients [] | card {"talk":true,"trade":false,"give":false,"attack":false,"invite":false}
+Alaric dead: REFUSED Der Charakter kann jetzt keine HUD-Aktion ausführen
+an unknown field in the selection: REFUSED Unbekannte Aktionsfelder | no id: REFUSED Auswahl-ID fehlt

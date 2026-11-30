@@ -1,0 +1,61 @@
+
+== U20@35 {"dungeon":"Old Crown Catacombs","known":"a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled","here":"loc.old_crown_catacombs.l1_s3"}
+  nodes [["Old Crown Catacombs","L0","snull","v",[],"danger 0","-"],["part 1 of level 1","L1","s1","v",[],"danger 0","-"],["part 2 of level 1","L1","s2","v",[],"danger 0","-"],["part 3 of level 1","L1","s3","v",[],"danger 0","-"]]
+  edges [["old_crown_catacombs","l1_s1",null,"",""],["l1_s1","l1_s2",null,"",""],["l1_s2","l1_s3",null,"",""]]
+  back ["l1_s3","l1_s2","l1_s1","old_crown_catacombs"]
+  stubs []
+  lines (accessible twin) ["Eingang: Old Crown Catacombs","Ebene 1: part 1 of level 1 · part 2 of level 1 · part 3 of level 1 (hier)"]
+  HUD rows of the living dungeon [["Levels","level 1 (F): 1 of ? threats dealt with; 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — met, alive"],["Dungeon cycle","cycle 1 (renews in 2d 20h) · inside: 1/6"]]
+  objects lying in known rooms [["rusted old sword","l1_s1","not on map"],["dead lantern","l1_s2","not on map"],["rotted leather satchel","l1_s2","not on map"]]
+  html carries dungeonText / level state [false,false]
+  #map Old Crown Catacombs (a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled) — you are in part 3 of level 1 // Way in: // - Old Crown Catacombs: part 1 of level 1 // Level 1: // - part 1 of level 1: out to Old Crown Catacombs · part 2 of level 1 // - part 2 of level 1: part 1 of level 1 · part 3 of level 1 // - part 3 of level 1: part 2 of level
+  travel options with to.new []
+
+== U20@53 {"dungeon":"Old Crown Catacombs","known":"a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled","here":"loc.old_crown_catacombs.l1_s2"}
+  nodes [["Old Crown Catacombs","L0","snull","v",[],"danger 0","go"],["part 1 of level 1","L1","s1","v",[],"danger 0","go"],["part 2 of level 1","L1","s2","v",["swept ring with chipped stone bowl:disabled"],"danger 0","-"],["part 3 of level 1","L1","s3","v",["swept ring with chipped stone bowl:active"],"danger 0","go"],["part 4 of level 1","L1","s4","v",[],"danger 0","-"]]
+  edges [["old_crown_catacombs","l1_s1",null,"",""],["l1_s1","l1_s2",null,"",""],["l1_s2","l1_s3",null,"",""],["l1_s3","l1_s4",null,"",""]]
+  back ["l1_s2","l1_s1","old_crown_catacombs"]
+  stubs []
+  lines (accessible twin) ["Eingang: Old Crown Catacombs","Ebene 1: part 1 of level 1 · part 2 of level 1 (hier) · part 3 of level 1 · part 4 of level 1"]
+  HUD rows of the living dungeon [["Levels","level 1 (F): CLEARED this cycle (by him); 3 restless skeleton — all 3 defeated (3 dead); 1 skeletal gravekeeper — defeated (1 dead); The Gallery Warden — defeated (1 dead)"],["Dungeon cycle","cycle 1 (renews in 2d 18h) · inside: 1/6"]]
+  objects lying in known rooms [["rusted old sword","l1_s1","not on map"],["dead lantern","l1_s2","not on map"],["rotted leather satchel","l1_s2","not on map"],["bronze lettered strip","l1_s4","not on map"]]
+  html carries dungeonText / level state [false,false]
+  #map Old Crown Catacombs (a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled) — you are in part 2 of level 1 // Way in: // - Old Crown Catacombs: part 1 of level 1 // Level 1: // - part 1 of level 1: out to Old Crown Catacombs · part 2 of level 1 // - part 2 of level 1: part 1 of level 1 · part 3 of level 1 // - part 3 of level 1: part 2 of level
+  travel options with to.new []
+
+== s07@81 two levels {"dungeon":"Old Crown Catacombs","known":"a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled","here":"loc.old_crown_catacombs.l2_s3"}
+  nodes [["Old Crown Catacombs","L0","snull","v",["rotten third stair step:active"],"danger 0","-"],["part 1 of level 1","L1","s1","v",[],"danger 0","-"],["part 2 of level 1","L1","s2","v",[],"danger 0","-"],["part 3 of level 1","L1","s3","v",[],"danger 0","-"],["part 4 of level 1","L1","s4","v",["rubble-choked second stair:active"],"danger 0","-"],["part 1 of level 2","L2","s1","v",[],"danger 0","-"],["part 2 of level 2","L2","s2","v",[],"danger 0","-"],["part 3 of level 2","L2","s3","v",[],"danger 0","-"]]
+  edges [["old_crown_catacombs","l1_s1",null,"",""],["l1_s1","l1_s2",null,"",""],["l1_s2","l1_s3",null,"",""],["l1_s3","l1_s4",null,"",""],["l1_s4","l2_s1","down","",""],["l2_s1","l2_s2",null,"",""],["l2_s2","l2_s3",null,"",""]]
+  back ["l2_s3","l2_s2","l2_s1","l1_s4","l1_s3","l1_s2","l1_s1","old_crown_catacombs"]
+  stubs []
+  lines (accessible twin) ["Eingang: Old Crown Catacombs","Ebene 1: part 1 of level 1 · part 2 of level 1 · part 3 of level 1 · part 4 of level 1","Ebene 2: part 1 of level 2 · part 2 of level 2 · part 3 of level 2 (hier)"]
+  HUD rows of the living dungeon [["Levels","level 1 (F): CLEARED this cycle (by him); 2 risen bones — all 2 defeated (2 dead); 2 restless skeleton — all 2 defeated (2 dead); The Gallery Warden — defeated (1 dead) · level 2 (E): 1 of ? threats dealt with; 1 ghast — defeated (1 dead); The Ossuary Lord — met, alive; its boss still stands"],["Dungeon cycle","cycle 1 (renews in 2d 21h) · inside: 5/6"]]
+  objects lying in known rooms [["warden's ledger","l1_s3","not on map"]]
+  html carries dungeonText / level state [false,false]
+  #map Old Crown Catacombs (a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled) — you are in part 3 of level 2 // Way in: // - Old Crown Catacombs: part 1 of level 1 // Level 1: // - part 1 of level 1: out to Old Crown Catacombs · part 2 of level 1 // - part 2 of level 1: part 1 of level 1 · part 3 of level 1 // - part 3 of level 1: part 2 of level
+  travel options with to.new []
+
+== s01@61 Mossback {"dungeon":"Mossback Warrens","known":"a Dungeon: goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down; Rank F–E; level 1: F, level 2: E; the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown","here":"loc.mossback_warrens.l1_s4"}
+  nodes [["Mossback Warrens","L0","snull","v",["slick moss:active"],"danger 0","go"],["goblin scout chamber","L1","s1","v",["crude palisade of sharpened stakes:active"],"danger 0","-"],["goblin living hollow","L1","s2","v",[],"danger 0","-"],["goblin storeroom","L1","s3","v",[],"danger 0","go"],["chief's chamber","L1","s4","v",[],"danger 0","-"]]
+  edges [["mossback_warrens","l1_s1",null,"",""],["l1_s1","l1_s2",null,"",""],["l1_s2","l1_s3",null,"",""],["l1_s3","l1_s4",null,"",""]]
+  back ["l1_s4","l1_s3","l1_s2","l1_s1","mossback_warrens"]
+  stubs [{"key":"go:new:down","label":"Hinab (unerkundet): part 1 of level 2","down":true,"disabled":null}]
+  lines (accessible twin) ["Eingang: Mossback Warrens","Ebene 1: goblin scout chamber · goblin living hollow · goblin storeroom · chief's chamber (hier)"]
+  HUD rows of the living dungeon [["Levels","level 1 (F): CLEARED this cycle (by him); 3 goblin scout — all 3 defeated (3 dead); 3 goblin warrior — all 3 defeated (3 dead); The Palisade Chief — defeated (1 dead)"],["Dungeon cycle","cycle 1 (renews in 2d 16h) · inside: 1/8"]]
+  objects lying in known rooms [["carved wooden token","l1_s2","not on map"],["smoked grey meat strips","l1_s3","not on map"]]
+  html carries dungeonText / level state [false,false]
+  #map Mossback Warrens (a Dungeon: goblin warrens: tunnels dug into a mossy hill, crude palisades, goblin scouts and warriors, a shaman deeper down; Rank F–E; level 1: F, level 2: E; the Adventurers' Guild of Ashbridge keeps its entry ledger under a charter of the Duskreach crown) — you are in chief's chamber // Way in: // - Mossback Warrens: goblin scout chamber // Level 1: // - goblin scout chamber: out to Mossback Warrens · goblin living hollow // - goblin living hollow: goblin scout chamber · gobl
+  travel options with to.new [["go:new:down","Hinab (unerkundet): part 1 of level 2",""]]
+
+== s06@27 {"dungeon":"Old Crown Catacombs","known":"a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled","here":"loc.old_crown_catacombs.l1_s1"}
+  nodes [["Old Crown Catacombs","L0","snull","v",[],"danger 0","go"],["part 1 of level 1","L1","s1","v",[],"danger 0","-"]]
+  edges [["old_crown_catacombs","l1_s1",null,"",""]]
+  back ["l1_s1","old_crown_catacombs"]
+  stubs [{"key":"go:new:on","label":"Weiter (unerkundet): part 2 of level 1","down":false,"disabled":null}]
+  lines (accessible twin) ["Eingang: Old Crown Catacombs","Ebene 1: part 1 of level 1 (hier)"]
+  HUD rows of the living dungeon [["Levels","level 1 (F): 0 of ? threats dealt with; 2 risen bones — 2 of 2 alive"],["Dungeon cycle","cycle 1 (renews in 2d 21h) · inside: 1/6"]]
+  objects lying in known rooms []
+  html carries dungeonText / level state [false,false]
+  #map Old Crown Catacombs (a Dungeon: undead catacombs: burial galleries, restless skeletons, ghouls deeper down; Rank F–E; level 1: F, level 2: E; the temple wardens of Alderwatch, who ask the Guild to keep the upper galleries culled) — you are in part 1 of level 1 // Way in: // - Old Crown Catacombs: part 1 of level 1 // Level 1: // - part 1 of level 1: out to Old Crown Catacombs
+  travel options with to.new [["go:new:on","Weiter (unerkundet): part 2 of level 1",""]]
+exit=0

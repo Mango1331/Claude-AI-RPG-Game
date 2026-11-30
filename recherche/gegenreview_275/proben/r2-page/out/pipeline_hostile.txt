@@ -1,0 +1,26 @@
+reply 6 (person.new, place new, fact): fold failures 0; rejected: none
+  BOOKED entities.npc.vex_the_knife_oharab_onmouseoveralert6.name = "Vex \"the Knife\" O'Hara<b onmouseover=alert(6)>"
+  BOOKED entities.npc.img_srcx_onerroralert1.name = "<img src=x onerror=alert(1)>"
+  BOOKED entities.npc.img_srcx_onerroralert1.descriptors.0 = "clerk<img src=x onerror=alert(4)>"
+  BOOKED entities.npc.img_srcx_onerroralert1.descriptors.1 = "vex \"the knife\" o'hara<b onmouseover=ale"
+  BOOKED entities.npc.img_srcx_onerroralert1.descriptors.2 = "<img src=x onerror=alert(3)>"
+  BOOKED entities.npc.img_srcx_onerroralert1.traits = "Vex \"the Knife\" O'Hara<b onmouseover=alert(2)>, <img src=x onerror=alert(3)>"
+  BOOKED places.loc.alderwatch.alderwatch_gateimg_srcx_onerroralert5.name = "Alderwatch gate\"><img src=x onerror=alert(5)>"
+  BOOKED facts.f.npc_img_srcx_onerroraler.occupation.be6e5a00.t3.o = "clerk<img src=x onerror=alert(4)>"
+  BOOKED facts.f.t3.m6.d5_3.1.o = "asks <img src=x onerror=alert(7)> whether he has business"
+  views of this state: 37 HTML strings, 26144 bytes; injected markup: 0; exceptions: 0; hostile text present (escaped) in: details#avereth-travel.avereth-shop>div.av-travel-body | details#avereth-present.avereth-shop>div.av-pane-body
+reply 20 (object.new): fold failures 0; rejected: position: world_rule: positions of combatants are engine-owned during ACTIVE combat || position: world_rule: positions of combatants are engine-owned during ACTIVE combat || position: world_rule: positions of combatants are engine-owned during ACTIVE combat
+  BOOKED objects.obj.t20.rusted_old_sword_img_srcx_onerroralert8.name = "rusted old sword <img src=x onerror=alert(8)>"
+  BOOKED objects.obj.t20.rusted_old_sword_img_srcx_onerroralert8.in_name = "floor<img src=x onerror=alert(9)>"
+  views of this state: 42 HTML strings, 27805 bytes; injected markup: 0; exceptions: 0; hostile text present (escaped) in: details#avereth-present.avereth-shop>div.av-pane-body
+reply 30 (object.new x2, feature, thread): fold failures 0; rejected: none
+  BOOKED objects.obj.t30.dead_lantern_img_srcx_onerroralert10.name = "dead lantern <img src=x onerror=alert(10)>"
+  BOOKED objects.obj.t30.vex_the_knife_oharab_onmouseoveralert11.name = "Vex \"the Knife\" O'Hara<b onmouseover=alert(11)>"
+  BOOKED objects.obj.t30.vex_the_knife_oharab_onmouseoveralert11.unit = "<img src=x onerror=alert(12)>"
+  BOOKED features.feat.1.name = "swept ring <img src=x onerror=alert(13)>"
+  BOOKED threads.thread.t13.1.text = "footprints <img src=x onerror=alert(14)> lead down"
+  views of this state: 47 HTML strings, 56535 bytes; injected markup: 0; exceptions: 0; hostile text present (escaped) in: details#avereth-present.avereth-shop>div.av-pane-body | details#avereth-map.avereth-shop>div.av-pane-body
+
+real	0m0.400s
+user	0m0.474s
+sys	0m0.066s

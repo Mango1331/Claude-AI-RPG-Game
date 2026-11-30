@@ -1,0 +1,7 @@
+after turn A: at l1_s3 | feat.1 hidden active | intents [ "reach Adventurers' Guild hall, Alderwatch:active" ]
+catalog journey_ready: "intent.1 — his goal \"reach Adventurers' Guild hall, Alderwatch\" (to loc.alderwatch.guild_hall); Alaric may continue it when he clearly agrees"
+turn B: journey.continue:authorized | gos [{"to":"loc.alderwatch.guild_hall","mode":"travel","stop":null,"intent":"intent.1"}] | springs [] | rng 19 | pulse dungeon_leg
+   · 1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal "reach Adventurers' Guild hall, Alderwatch" (the story decides how far he gets and whether he arrives; it does not move him further than this message does). He set off saying "I leave the dungeon and make my way back to the guild hall": that is still his way.
+   · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.
+after turn B reply: {"at":"loc.alderwatch.guild_hall","minute":905,"hp":52,"features":"feat.1:hidden/active@l1_s2","moved":["loc.alderwatch.guild_hall"],"checks":[],"time":["70(travel)"],"rejected":[],"expired":[],"completed":[],"coin":[],"quest":"active"}
+   → he is at loc.alderwatch.guild_hall ; the trap of part 2 on the way he walked: STILL HIDDEN / active

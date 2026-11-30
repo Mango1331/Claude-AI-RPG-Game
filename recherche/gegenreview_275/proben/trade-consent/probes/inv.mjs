@@ -1,0 +1,15 @@
+import { load, scenarios, root } from './lib.mjs';
+import { makeTurns } from './turn.mjs';
+const rootName = process.argv[2] || 'p275';
+const E = await load(rootName); const T = makeTurns(E); const SC = scenarios();
+const panes = await import(`${root(rootName)}/src/ui/model/panes.js`);
+const [name, idx] = [process.argv[3] || 's07_kampf', Number(process.argv[4] || 49)];
+const s = E.foldChat(SC[name].chat, idx).state;
+console.log('equipment', JSON.stringify(s.entities.pc.sheet.equipment));
+console.log('inventory', JSON.stringify(s.entities.pc.sheet.inventory));
+for (const o of Object.values(s.objects)) if (o.holder?.entity === 'pc' || o.holder?.consumed || !o.holder?.entity) console.log(' obj', o.id, '|', o.name, '| qty', o.qty, '| holder', JSON.stringify(o.holder), o.for_quests?.length ? '| quest' : '');
+const m = panes.inventoryModel(s, E.content, { usable: [] });
+console.log('worn', JSON.stringify(m.worn));
+for (const g of m.groups) for (const i of g.items) console.log(`  [${g.label}] ${i.id} "${i.name}" units=${i.units} use=${i.use} quest=${i.quest} equippable=${i.equippable} useAs=${i.useAs} drop=${i.drop} give=${i.give}`);
+console.log('people', JSON.stringify(m.people));
+console.log('saleStock', E.ti.saleStock(s, E.content).map(o => o.id));

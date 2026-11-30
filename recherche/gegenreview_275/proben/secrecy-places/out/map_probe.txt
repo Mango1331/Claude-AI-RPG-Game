@@ -1,0 +1,24 @@
+
+U20@30 (he stands in part 2; its trap feat.1 is hidden, active)
+  features in state: feat.1@l1_s2 hidden=true active
+  map: Old Crown Catacombs L0 go | part 1 of level 1 L1 go | part 2 of level 1* L1
+  stubs: Weiter (unerkundet): part 3 of level 1; svg 466x140; "swept ring" in the markup: false
+
+U20@48 (trap still hidden, behind him)
+  features in state: feat.1@l1_s2 hidden=true active
+  map: Old Crown Catacombs L0 go | part 1 of level 1 L1 | part 2 of level 1 L1 | part 3 of level 1 L1 go | part 4 of level 1* L1
+  stubs: Hinab (unerkundet): part 1 of level 2; svg 702x140; "swept ring" in the markup: false
+
+U20@52 (feat.1 sprung and avoided at message 50: found, disabled)
+  features in state: feat.1@l1_s2 hidden=false disabled, feat.2@l1_s3 hidden=false active
+  map: Old Crown Catacombs L0 go | part 1 of level 1 L1 go | part 2 of level 1* L1 notes[swept ring with chipped stone bowl:hazard:disabled] | part 3 of level 1 L1 notes[swept ring with chipped stone bowl:hazard:active] go | part 4 of level 1 L1
+  stubs: —; svg 596x140; "swept ring" in the markup: true
+
+A room known only by report: node {"id":"loc.old_crown_catacombs.the_bier_chamber","name":"the Bier Chamber","gate":false,"here":false,"visited":false,"level":null,"section":null,"notes":[],"danger":0,"travel":null}
+  its title in the drawing: the Bier Chamber (gesehen, nicht betreten)
+  list: Ebene unbekannt: the Bier Chamber (gesehen) / Eingang: Old Crown Catacombs / Ebene 1: part 1 of level 1 · part 2 of level 1 · part 3 of level 1 · part 4 of level 1 (hier)
+  #map (the same source): Level unknown: / - the Bier Chamber (seen, not entered)
+  offered as a destination: null
+
+A creature he left in part 2 (known): map Old Crown Catacombs L0 | part 1 of level 1 L1 | part 2 of level 1 L1 danger1 | part 3 of level 1 L1 go | part 4 of level 1* L1
+  Wege & Ziele: part 3 of level 1 | Zum Ausgang: Old Crown Catacombs [GESPERRT: führt durch part 2 of level 1, wo er Ghoul A zurückließ] | Hinab (unerkundet): part 1 of level 2 | Hinaus und weiter: Adventurers' Guild hall, Alderwatch [GESPERRT: führt durch part 2 of level 1, wo er Ghoul A zurückließ] | Hinaus und weiter: Alderwatch [GESPERRT: führt durch part 2 of level 1, wo er Ghoul A zurückließ]

@@ -1,0 +1,56 @@
+{
+  pairs: 1617,
+  refusedArrival: 58,
+  told: 5,
+  notTold: 53,
+  notToldNoCard: 18,
+  byRule: { arrival_evidence: 5, no_go: 49, passage: 7 },
+  byRuleNotTold: { no_go: 49, passage: 5, arrival_evidence: 2 },
+  withGoKnown: 5,
+  withGoNew: 5,
+  withoutGo: 48
+}
+quest.turn_in refused  turns  18 card tells it 2 | reasons {"not at a Guild hall":12,"already_completed":5,"needs step 2":1}
+go refused             turns  17 card tells it 0 | reasons {"the way down to level 2 of Old Crown Catacombs is sealed until the guardian of level 1 falls":4,"invalid local habitat scope":11,"needs step 1":2}
+equip refused          turns   5 card tells it 0 | reasons {"he does not hold it":4,"needs step 1":1}
+quest.accept refused   turns   2 card tells it 0 | reasons {"not a Guild member":1,"needs step 1":1}
+take refused           turns   4 card tells it 0 | reasons {"he holds it already":2,"someone holds it":2}
+sell refused           turns  29 card tells it 0 | reasons {"the bid is below his price limit":2,"he does not hold it":3,"nobody to sell to":23,"not binding":1}
+give refused           turns   1 card tells it 0 | reasons {"he does not hold it":1}
+buy refused            turns   1 card tells it 0 | reasons {"another offer location":1}
+pay refused            turns   2 card tells it 0 | reasons {"nobody to pay":2}
+use refused            turns   1 card tells it 0 | reasons {"he does not hold it":1}
+[
+ {
+  "name": "fx:user20_270",
+  "u": 51,
+  "r": 52,
+  "type": "quest.turn_in",
+  "reason": "not at a Guild hall",
+  "card": []
+ },
+ {
+  "name": "fx:s08_handel",
+  "u": 47,
+  "r": 48,
+  "type": "quest.turn_in",
+  "reason": "already_completed",
+  "card": []
+ },
+ {
+  "name": "user-20261129-173129-270/originals/chat.jsonl",
+  "u": 51,
+  "r": 52,
+  "type": "quest.turn_in",
+  "reason": "not at a Guild hall",
+  "card": []
+ },
+ {
+  "name": "openrouter-20261128-e-rank-263/Pelt/chat.jsonl.gz",
+  "u": 47,
+  "r": 48,
+  "type": "quest.turn_in",
+  "reason": "already_completed",
+  "card": []
+ }
+]

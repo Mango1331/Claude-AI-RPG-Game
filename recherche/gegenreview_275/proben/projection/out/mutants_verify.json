@@ -1,0 +1,9 @@
+[
+ {
+  "name": "verify mode records nothing",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ }
+]

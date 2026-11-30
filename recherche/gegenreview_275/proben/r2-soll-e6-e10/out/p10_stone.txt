@@ -1,0 +1,12 @@
+s07_kampf@44 {"object":"E-rank Frost Ward skill stone, ice-aspected barrier","stone":true,"back":false,"useAs":"turn"}
+  pane button <button type="button" class="av-btn av-btn-small" data-av-use-turn="obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier" title="als Spielzug mit Erzählung">Benutzen…</button>
+  typed use: action / calls ["context",["forge"]]
+  booked ["pulse.rolled","growth.opened","skill.defined","skill.learned","growth.closed","object.consumed"]
+  line 1. ACTIVATES — E-rank Frost Ward skill stone, ice-aspected barrier (it holds Ice ward): he wakes the stone and takes in what it holds. The engine books what he learns from it below (NEW SKILL), and th
+s07_kampf@45 {"object":"E-rank Frost Ward skill stone, ice-aspected barrier","stone":true,"back":false,"useAs":"turn"}
+  pane button <button type="button" class="av-btn av-btn-small" data-av-use-turn="obj.t43.e_rank_frost_ward_skill_stone_ice_aspected_barrier" title="als Spielzug mit Erzählung">Benutzen…</button>
+  typed use: action / calls ["context",["forge"]]
+  booked ["pulse.rolled","growth.opened","skill.defined","skill.learned","growth.closed","object.consumed"]
+  line 1. ACTIVATES — E-rank Frost Ward skill stone, ice-aspected barrier (it holds Ice ward): he wakes the stone and takes in what it holds. The engine books what he learns from it below (NEW SKILL), and th
+states with a usable stone found 2
+p10_stone exit=0

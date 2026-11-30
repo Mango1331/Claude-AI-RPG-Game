@@ -1,0 +1,35 @@
+A | messages 75 | prefix states equal (76): true | full state deep-equal: true | errors/failures/input errors equal: true (A: 0/0/0) | invariants A 0 B 0 | hud equal: true | actions equal: true
+   selections stored: ["quest.accept","phase","attack","attack","attack","attack","attack","phase","board.read","quest.accept","quest.abandon","train","go","go"]
+   A validates them: [[13,"quest.accept","ok"],[19,"phase","ok"],[21,"attack","ok"],[23,"attack","ok"],[33,"attack","ok"],[35,"attack","ok"],[41,"attack","ok"],[43,"phase","ok"],[53,"board.read","refused: Unbekannte Aktionsfelder"],[55,"quest.accept","ok"],[57,"quest.abandon","refused: Unbekannte Aktionsfelder"],[67,"train","refused: Unbekannte Aktionsfelder"],[71,"go","refused: Unbekannte Aktionsfelder"],[73,"go","refused: Unbekannte Aktionsfelder"]]
+   B validates them: [[13,"quest.accept","ok"],[19,"phase","ok"],[21,"attack","ok"],[23,"attack","ok"],[33,"attack","ok"],[35,"attack","ok"],[41,"attack","ok"],[43,"phase","ok"],[53,"board.read","ok"],[55,"quest.accept","ok"],[57,"quest.abandon","ok"],[67,"train","ok"],[71,"go","ok"],[73,"go","ok"]]
+   regenerate A: {"ok":{"action":"context","notice":null,"context":"d5aadc1da8d186d8"}}  B: {"ok":{"action":"context","notice":null,"context":"d5aadc1da8d186d8"}}
+   reread last reply A: {"index":74,"status":"applied","state":"4f67c376d6fd6c9f","errors":0,"at":"loc.alderwatch.guild_hall","same_as_stored":true}
+   reread last reply B: {"index":74,"status":"applied","state":"4f67c376d6fd6c9f","errors":0,"at":"loc.alderwatch.guild_hall","same_as_stored":true}
+   reread events equal: true 
+   new #rest 30 A: {"ok":{"action":"panels","notice":null,"events":7,"errors":0,"state":"f536e9797e0736c6"}}  B: {"ok":{"action":"panels","notice":null,"events":7,"errors":0,"state":"f536e9797e0736c6"}}  equal: true
+   new free text A: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"60ea30074e2207e9"}}  B: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"60ea30074e2207e9"}}  equal: true
+   new #help A: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  B: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  equal: true
+B | messages 63 | prefix states equal (64): true | full state deep-equal: true | errors/failures/input errors equal: true (A: 0/0/0) | invariants A 0 B 0 | hud equal: true | actions equal: true
+   selections stored: ["quest.accept","give","development.decline","development.accept"]
+   A validates them: [[13,"quest.accept","ok"],[57,"give","refused: Unbekannte Aktionsfelder"],[59,"development.decline","refused: Unbekannte Aktionsfelder"],[61,"development.accept","refused: Unbekannte Aktionsfelder"]]
+   B validates them: [[13,"quest.accept","ok"],[57,"give","ok"],[59,"development.decline","ok"],[61,"development.accept","ok"]]
+   regenerate A: {"ok":{"action":"context","notice":null,"context":"03c2076f0184bd05"}}  B: {"ok":{"action":"context","notice":null,"context":"03c2076f0184bd05"}}
+   reread last reply A: {"index":62,"status":"applied","state":"6332c3ee64f4804d","errors":0,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","same_as_stored":true}
+   reread last reply B: {"index":62,"status":"applied","state":"6332c3ee64f4804d","errors":0,"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","same_as_stored":true}
+   reread events equal: true 
+   new #rest 30 A: {"ok":{"action":"panels","notice":null,"events":9,"errors":0,"state":"e2606cf49d68f718"}}  B: {"ok":{"action":"panels","notice":null,"events":9,"errors":0,"state":"e2606cf49d68f718"}}  equal: true
+   new free text A: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"19cda2564f13c7ff"}}  B: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"19cda2564f13c7ff"}}  equal: true
+   new #help A: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  B: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  equal: true
+C | messages 51 | prefix states equal (52): true | full state deep-equal: true | errors/failures/input errors equal: true (A: 0/0/0) | invariants A 0 B 0 | hud equal: true | actions equal: true
+   selections stored: ["quest.accept","phase","attack","attack","attack","attack","attack","phase"]
+   A validates them: [[13,"quest.accept","ok"],[19,"phase","ok"],[21,"attack","ok"],[23,"attack","ok"],[33,"attack","ok"],[35,"attack","ok"],[41,"attack","ok"],[43,"phase","ok"]]
+   B validates them: [[13,"quest.accept","ok"],[19,"phase","ok"],[21,"attack","ok"],[23,"attack","ok"],[33,"attack","ok"],[35,"attack","ok"],[41,"attack","ok"],[43,"phase","ok"]]
+   regenerate A: {"ok":{"action":"context","notice":null,"context":"8ee284583b1daab6"}}  B: {"ok":{"action":"context","notice":null,"context":"8ee284583b1daab6"}}
+   reread last reply A: {"index":50,"status":"applied","state":"bcd7aa39dd9328f6","errors":0,"at":"loc.old_crown_catacombs.l1_s2","same_as_stored":false}
+   reread last reply B: {"index":50,"status":"applied","state":"026a8e7bde773879","errors":0,"at":"loc.old_crown_catacombs.l1_s2","same_as_stored":true}
+   reread events equal: false 
+      A ["time.advanced","resource.changed","scene.moved","feature.set","time.advanced","resource.changed","time.advanced","resource.changed","scene.moved","check.recorded","resource.changed","feature.set","delta.rejected:arrival_evidence","dungeon.booked","memory.recorded","extract.applied"]
+      B ["time.advanced","resource.changed","scene.moved","delta.rejected:elsewhere","delta.rejected:past_stop","delta.rejected:past_stop","scene.moved","check.recorded","resource.changed","feature.set","delta.rejected:arrival_evidence","dungeon.booked","memory.recorded","extract.applied"]
+   new #rest 30 A: {"ok":{"action":"panels","notice":null,"events":9,"errors":0,"state":"9dd55c79f70bdcc8"}}  B: {"ok":{"action":"panels","notice":null,"events":9,"errors":0,"state":"9dd55c79f70bdcc8"}}  equal: true
+   new free text A: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"588c92344363de00"}}  B: {"ok":{"action":"context","notice":null,"events":4,"errors":0,"state":"588c92344363de00"}}  equal: true
+   new #help A: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  B: {"ok":{"action":"panels","notice":null,"events":0,"errors":0,"state":null}}  equal: true

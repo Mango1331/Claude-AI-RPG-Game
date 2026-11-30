@@ -1,0 +1,27 @@
+diff --git a/avereth-engine/src/v4/planner.js b/avereth-engine/src/v4/planner.js
+index 2293c1f9..443ab0c9 100644
+--- a/avereth-engine/src/v4/planner.js
++++ b/avereth-engine/src/v4/planner.js
+@@ -189,8 +189,8 @@ const TRANSFER_GESTURE = /\b(?:hand(?:s|ed|ing)?|pass(?:es|ed|ing)?) (?:[\w'-]+
+ const HANDS = /\b(?:hand(?:s|ed|ing)?|pass(?:es|ed|ing)?|hold(?:s|ing)? (?:\w+ )?out|held (?:\w+ )?out)\b/;
+ const TRADER = /\b(?:shop\w*|store\w*|merchant|trader|dealer|buyer|vendor|monger|broker|chandler|furrier|tanner|smith|apothecar\w*|alchemist|herbalist|pawn\w*|fence|outfitter|stall\w*|exchange|peddler|pedlar|haberdasher|leatherworker|clothier|jeweller|jeweler|innkeeper|keeper)\b/;
+ 
+-/** Is this person someone who trades (their role or occupation), or is the place a shop? */
+-function traderHere(state, id) {
++/** Is this person someone who trades (their role or occupation), or is the place a shop? (read only; also the trade panel's order) */
++export function traderHere(state, id) {
+     if (!state) return false;
+     const e = state.entities?.[id];
+     const role = [e?.role, e?.occupation, e?.name, ...(e?.descriptors || []), ...Object.values(state.facts || {}).filter((f) => f.s === id && f.p === 'occupation').map((f) => f.o)].filter(Boolean).join(' ');
+@@ -396,6 +396,11 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
+     if (ctx.actionInput?.selection.kind === 'trade.ask') {
+         messages.at(-1).content += '\nThis is only a request for terms, never consent to a sale, purchase or payment. Bind these selected steps in order (seq may change): ' + JSON.stringify(hudCommands(ctx.actionInput.selection));
+     }
++    // UI-1: the one binding sentence of a travel choice (as the trade line above); everything else stays as it is
++    if (ctx.actionInput?.selection.kind === 'go') {
++        const { seq, ...step } = hudCommands(ctx.actionInput.selection)[0];
++        messages.at(-1).content += `\nBind this travel step as ${JSON.stringify(step)}; how he goes (gate, entry, stealth) is the host's.`;
++    }
+     if (previous !== null && errors) messages.push({ role: 'assistant', content: String(previous) }, { role: 'user', content: planRepairMessage(errors) });
+     return { system, user, messages };
+ }

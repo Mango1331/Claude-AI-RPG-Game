@@ -1,0 +1,46 @@
+p270 selections 302 | hash matches record 302 | input errors 0 | with stored label markup 302
+{
+ "quest.accept/hud_roleplay → ok": 109,
+ "attack/hud_roleplay → ok": 129,
+ "attack/hud_free → ok": 8,
+ "move/hud_roleplay → ok": 1,
+ "use/hud_roleplay → ok": 1,
+ "attack/hud_free → ok (stored record booked nothing)": 6,
+ "phase/hud_roleplay → ok": 28,
+ "trade.accept/hud_roleplay → ok": 17,
+ "quest.accept/hud_free → ok": 3
+}
+p275 selections 302 | hash matches record 302 | input errors 0 | with stored label markup 302
+{
+ "quest.accept/hud_roleplay → ok": 109,
+ "attack/hud_roleplay → ok": 129,
+ "attack/hud_free → ok": 8,
+ "move/hud_roleplay → ok": 1,
+ "use/hud_roleplay → ok": 1,
+ "attack/hud_free → ok (stored record booked nothing)": 6,
+ "phase/hud_roleplay → ok": 28,
+ "trade.accept/hud_roleplay → ok": 17,
+ "quest.accept/hud_free → ok": 3
+}
+Q7 dumps byte-identical on both builds
+user20: 53 messages, cards due for 12 turns (the last 12); with content: 8
+
+[47→48] build 4.3.0-c.6.6.270 :: *i look around the chamber and search for any loot or treasure*
+   time   dim   +20 min · Day 1, 13:40
+   coin   good  Münzen +3 Silver
+   items  good  + antler-handled knife
+   check  good  Probe gelungen: loot or treasure in the chamber
+   detail: loot or treasure in the chamber: PER 8 gegen 6 · 57.14 % · d100 54
+
+[49→50] build 4.3.0-c.6.6.270 :: *i turn back and exit the dungeon. I then make my way back to the guild hall and turn the 
+   where  gold  Ort: part 2 of level 1
+   where  warn  Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)
+   time   dim   +1 h 35 min · Day 1, 15:15
+   res    good  MP +13 (72/164)
+   check  good  Falle ausgewichen: swept ring with chipped stone bowl
+   note   warn  Auftrag nicht abgegeben (Bedingung nicht eingetreten)
+   detail: swept ring with chipped stone bowl: AGI 9 gegen 6 · 60 % · d100 10
+   detail: expected abgelehnt (arrival_evidence)
+
+[51→52] build 4.3.0-c.6.6.270 :: *i turn in the contract slip from the dungeon and then go look at the questboard again*
+   (nothing to show: no card)

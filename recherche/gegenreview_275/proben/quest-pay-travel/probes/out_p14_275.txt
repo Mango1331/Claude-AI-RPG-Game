@@ -1,0 +1,84 @@
+
+== 1. archived travel turns that arrived: the card while the world reading runs
+{
+ "turns": 29,
+ "withFalseInterrupted": 29,
+ "examples": [
+  {
+   "chat": "U20",
+   "user": 5,
+   "input": "*i walk into the city ahead and make my way over to the adventurer guild*",
+   "pending": "pending",
+   "card": [
+    "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+    "Weltabgleich läuft"
+   ],
+   "html": " Was hat sich geändert? ⌖ Reise unterbrochen: Adventurers&#39; Guild hall, Alderwatch nicht erreicht ! Weltabgleich läuft "
+  },
+  {
+   "chat": "U20",
+   "user": 15,
+   "input": "*i travel to the Catacombs*+",
+   "pending": "pending",
+   "card": [
+    "Reise unterbrochen: Old Crown Catacombs nicht erreicht",
+    "Weltabgleich läuft"
+   ],
+   "html": " Was hat sich geändert? ⌖ Reise unterbrochen: Old Crown Catacombs nicht erreicht ! Weltabgleich läuft "
+  },
+  {
+   "chat": "s01_stadt",
+   "user": 5,
+   "input": "*i walk into the city ahead and make my way over to the adventurer guild",
+   "pending": "pending",
+   "card": [
+    "Reise unterbrochen: Adventurers' Guild hall, Ashbridge nicht erreicht",
+    "Weltabgleich läuft"
+   ],
+   "html": " Was hat sich geändert? ⌖ Reise unterbrochen: Adventurers&#39; Guild hall, Ashbridge nicht erreicht ! Weltabgleich läuft "
+  },
+  {
+   "chat": "s01_stadt",
+   "user": 15,
+   "input": "*i start traveling towards the Mossback Warrens*",
+   "pending": "pending",
+   "card": [
+    "Reise unterbrochen: Mossback Warrens nicht erreicht",
+    "Weltabgleich läuft"
+   ],
+   "html": " Was hat sich geändert? ⌖ Reise unterbrochen: Mossback Warrens nicht erreicht ! Weltabgleich läuft "
+  },
+  {
+   "chat": "s01_stadt",
+   "user": 63,
+   "input": "*i turn around and leave the dungeon through the exit*",
+   "pending": "pending",
+   "card": [
+    "Reise unterbrochen: Mossback Warrens nicht erreicht",
+    "Weltabgleich läuft"
+   ],
+   "html": " Was hat sich geändert? ⌖ Reise unterbrochen: Mossback Warrens nicht erreicht ! Weltabgleich läuft "
+  }
+ ]
+}
+
+== 2. hidden roll passed: card and panel while the reading runs
+{
+ "status": "pending",
+ "card": [
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+  "Weltabgleich läuft"
+ ],
+ "panel": []
+}
+
+== 2. hidden roll FAILED: card and panel while the reading runs
+{
+ "status": "pending",
+ "card": [
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)",
+  "Weltabgleich läuft"
+ ],
+ "panel": []
+}

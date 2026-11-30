@@ -1,0 +1,199 @@
+[
+ {
+  "name": "stamp without the message text",
+  "pass": 16,
+  "fail": 1,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see"
+  ]
+ },
+ {
+  "name": "stamp without the record identity",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "stamp without record, list and last-event identity (lengths and hashes only)",
+  "pass": 15,
+  "fail": 2,
+  "killed": true,
+  "failed": [
+   "E4 cache: the models of the last turns come from one pass; a second read folds nothing; a ",
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see"
+  ]
+ },
+ {
+  "name": "stamp without avereth_unplayed",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "stamp without avereth_inactive",
+  "pass": 16,
+  "fail": 1,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see"
+  ]
+ },
+ {
+  "name": "stamp without is_system",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "stamp without swipe_id",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "stamp without text_hash/input_hash/action_input_hash",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "only the last message is compared (the plan's cheap head probe)",
+  "pass": 13,
+  "fail": 4,
+  "killed": true,
+  "failed": [
+   "E4 cache: the models of the last turns come from one pass; a second read folds nothing; a ",
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see",
+   "E2 projection (GPR4): a prefix with a failing record is never continued; later messages fo",
+   "E2 projection (GPR4): a changed booked input stops the fold there; the first read never co"
+  ]
+ },
+ {
+  "name": "a failing prefix is continued",
+  "pass": 14,
+  "fail": 3,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see",
+   "E2 projection (GPR4): a prefix with a failing record is never continued; later messages fo",
+   "E2 projection (GPR4): a changed booked input stops the fold there; the first read never co"
+  ]
+ },
+ {
+  "name": "a failing head becomes a checkpoint",
+  "pass": 15,
+  "fail": 2,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4): a prefix with a failing record is never continued; later messages fo",
+   "E2 projection (GPR4): a changed booked input stops the fold there; the first read never co"
+  ]
+ },
+ {
+  "name": "checkpoints behind the first change stay usable",
+  "pass": 15,
+  "fail": 2,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4): a change of a record or revision in the middle of a long chat is see",
+   "E2 projection (GPR4): a prefix with a failing record is never continued; later messages fo"
+  ]
+ },
+ {
+  "name": "a shorter chat is not noticed without invalidate()",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "invalidate() does nothing",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "the mark of invalidate() is ignored by the next read",
+  "pass": 16,
+  "fail": 1,
+  "killed": true,
+  "failed": [
+   "E2 projection (GPR4, review of .275): deleting the last messages (MESSAGE_DELETED with the"
+  ]
+ },
+ {
+  "name": "the revision stamp is never recomputed after the first one",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "the revision stamp is not reset by invalidate()",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "turn models are kept whatever changed",
+  "pass": 16,
+  "fail": 1,
+  "killed": true,
+  "failed": [
+   "E4 cache: the models of the last turns come from one pass; a second read folds nothing; a "
+  ]
+ },
+ {
+  "name": "turn models are kept when messages before the turn changed (only its own two messages compared)",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "a turn model is built on a failing prefix",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "the chain of turn folds goes on after a failure",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "the head state is not copied (shares arrays with the records)",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ },
+ {
+  "name": "verify mode records nothing",
+  "pass": 0,
+  "fail": 2,
+  "killed": true,
+  "failed": [
+   "tests/ui/e4_turncard.test.js",
+   "tests/ui/projection.test.js"
+  ]
+ },
+ {
+  "name": "before() ignores the checkpoints' validity (always from the last one)",
+  "pass": 17,
+  "fail": 0,
+  "killed": false,
+  "failed": []
+ }
+]

@@ -1,0 +1,53 @@
+{ statesN: 132, runs: 4533, sec: 474 }
+    10 gate/enter: #go == typed 
+    10 gate/enter: planned == typed 
+    97 gate/far: #go == typed 
+    97 gate/far: planned == typed 
+    47 inside/exits: #go == typed 
+    47 inside/exits: planned == typed 
+    24 inside/new: planned == typed 
+    33 inside/out: #go == typed 
+    33 inside/out: planned == typed 
+   290 out/far: #go == typed 
+   290 out/far: planned == typed 
+    20 out/gate: #go == typed 
+    20 out/gate: planned != typed at /N/d/commands/N/gateFirst 
+      e.g. SC:s05_pulse_halt@24 go:loc.old_crown_catacombs:gate
+      /1/d/commands/0/gateFirst: undefined  !=  true
+    20 out/gate: planned != typed at /N/d/outcome/auth/go/enter/gate 
+      e.g. SC:s05_pulse_halt@24 go:loc.old_crown_catacombs:gate
+      /3/d/outcome/auth/go/enter/gate: false  !=  true
+    20 out/gate: planned != typed at /N/d/outcome/auth/go/way_in 
+      e.g. SC:s05_pulse_halt@24 go:loc.old_crown_catacombs:gate
+      /3/d/outcome/auth/go/way_in: undefined  !=  true
+    20 out/gate: planned != typed at /N/d/outcome/auth/gos/N/enter/gate 
+      e.g. SC:s05_pulse_halt@24 go:loc.old_crown_catacombs:gate
+      /3/d/outcome/auth/gos/0/enter/gate: false  !=  true
+    20 out/gate: planned != typed at /N/d/outcome/auth/gos/N/way_in 
+      e.g. SC:s05_pulse_halt@24 go:loc.old_crown_catacombs:gate
+      /3/d/outcome/auth/gos/0/way_in: undefined  !=  true
+     7 out/here: #go == typed 
+     7 out/here: planned == typed 
+     4 out/underway: #go == typed 
+     4 out/underway: planned == typed 
+   683 town/far: #go == typed 
+   683 town/far: planned == typed 
+    72 town/gate: #go == typed 
+    72 town/gate: planned != typed at /N/d/commands/N/gateFirst 
+      e.g. SC:s01_stadt@110 go:loc.mossback_warrens:gate
+      /1/d/commands/0/gateFirst: undefined  !=  true
+    72 town/gate: planned != typed at /N/d/outcome/auth/go/enter/gate 
+      e.g. SC:s01_stadt@110 go:loc.mossback_warrens:gate
+      /4/d/outcome/auth/go/enter/gate: false  !=  true
+    72 town/gate: planned != typed at /N/d/outcome/auth/go/way_in 
+      e.g. SC:s01_stadt@110 go:loc.mossback_warrens:gate
+      /4/d/outcome/auth/go/way_in: undefined  !=  true
+    72 town/gate: planned != typed at /N/d/outcome/auth/gos/N/enter/gate 
+      e.g. SC:s01_stadt@110 go:loc.mossback_warrens:gate
+      /4/d/outcome/auth/gos/0/enter/gate: false  !=  true
+    72 town/gate: planned != typed at /N/d/outcome/auth/gos/N/way_in 
+      e.g. SC:s01_stadt@110 go:loc.mossback_warrens:gate
+      /4/d/outcome/auth/gos/0/way_in: undefined  !=  true
+   232 town/here: #go == typed 
+   232 town/here: planned == typed 
+done

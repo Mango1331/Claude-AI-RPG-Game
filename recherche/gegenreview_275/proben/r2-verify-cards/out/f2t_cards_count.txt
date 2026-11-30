@@ -1,0 +1,16 @@
+{
+ "chats": 192,
+ "chatsWithCard": 3,
+ "cards": 6,
+ "closedBy": {
+  "expired": 6
+ },
+ "ex": [
+  "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz#391 {\"id\":\"dec.t180.2\",\"kind\":\"payment\",\"state\":\"needs_amount\",\"what\":\"the cheese\",\"seller\":\"npc.marda\",\"at\":\"loc.lower_weir.lower_weir_guild_hall\",\"turn\":180}",
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz#149 {\"id\":\"dec.t64.1\",\"kind\":\"payment\",\"state\":\"needs_amount\",\"what\":\"crossing the channel\",\"seller\":\"npc.dredge\",\"at\":\"loc.flooded_bridge_over_the_wide_channel\",\"t",
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz#151 {\"id\":\"dec.pay.t65.1\",\"kind\":\"payment\",\"state\":\"needs_confirmation\",\"route\":\"free\",\"seller\":\"npc.dredge\",\"at\":\"loc.flooded_bridge_over_the_wide_channel\",\"amount",
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz#181 {\"id\":\"dec.pay.t77.3\",\"kind\":\"payment\",\"state\":\"needs_confirmation\",\"route\":\"free\",\"seller\":\"npc.hessa\",\"at\":\"loc.marshollow.hessas_smithy_millgate\",\"amount_cp\"",
+  "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz#745 {\"id\":\"dec.t330.2\",\"kind\":\"payment\",\"state\":\"needs_amount\",\"what\":\"the porridge\",\"seller\":\"npc.npcmarta_weirstone\",\"at\":\"loc.marshollow.weirstones\",\"turn\":330}",
+  "openrouter-20261127-birch-247/chat-0.jsonl.gz#63 {\"id\":\"dec.pay.t27.1\",\"kind\":\"payment\",\"state\":\"needs_confirmation\",\"route\":\"free\",\"seller\":\"npc.ossen\",\"at\":\"loc.alderwatch.market_square\",\"amount_cp\":25,\"what"
+ ]
+}

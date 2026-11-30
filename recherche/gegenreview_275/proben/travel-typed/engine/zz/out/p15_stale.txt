@@ -1,0 +1,40 @@
+system action #status -> panels | prefix changed: true | events of it: 0
+  prefix after its panel message changed: true
+(b) choice stamped before a system action (#status), sent after it
+    -> action=not_executed notice="Die Welt hat sich seit der Auswahl geändert" events=0 gos=- calls=none
+(b2) choice stamped before "#rest 30" (context, time now 850 vs 820), sent after it
+    -> action=not_executed notice="Die Welt hat sich seit der Auswahl geändert" events=0 gos=- calls=none
+(c1) the same player message prepared twice: first context second context | record unchanged: true
+(c2) the same choice sent a second time (a second message, old stamp)
+    -> action=not_executed notice="Die Welt hat sich seit der Auswahl geändert" events=0 gos=- calls=none
+(c3) the same choice a second time with a fresh stamp, before any reply
+    -> action=context notice="" events=4 gos=1 calls=none
+(h) from town: Dungeon by id WITHOUT the gate flag (try to skip "Zum Tor")
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(i) from town: enter flag (not at the gate)
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(i2) from town: a room of the Dungeon
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(g) unknown field in the selection (within)
+    -> action=not_executed notice="Unbekannte Aktionsfelder" events=0 gos=- calls=none
+(g2) unknown field (quote)
+    -> action=not_executed notice="Unbekannte Aktionsfelder" events=0 gos=- calls=none
+(g3) stealth not boolean
+    -> action=not_executed notice="Ungültige Reiseauswahl" events=0 gos=- calls=none
+(g4) to: a realm node
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(g5) to: {new: "anywhere"}
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(g6) to: {scene: "the well"}
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(j) unknown mode
+    -> action=not_executed notice="Unbekannter Eingabemodus" events=0 gos=- calls=none
+(k) continue with no stored journey
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(d) in a fight: a travel choice
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(d2) in a fight: with stealth
+    -> action=not_executed notice="Dieses Ziel ist von hier aus nicht (mehr) wählbar." events=0 gos=- calls=none
+(e) message text edited after binding (text != stored input text)
+    -> action=not_executed notice="Text und gespeicherte HUD-Eingabe unterscheiden sich; Eingaberevision ausdrücklich korrigieren" events=0 gos=- calls=none
+(f) booked, then the stored selection edited to another destination -> abort "Diese HUD-Aktion wurde bereits gebucht. Eine Text- oder Auswahledition würfelt sie nicht erneut." | events still true

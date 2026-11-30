@@ -1,0 +1,26 @@
+[
+ {
+  "name": "G3 attitude badge in role -> e10 test of 588de253",
+  "verdict": "RED",
+  "tests": 5,
+  "pass": 4,
+  "fail": 1,
+  "failed": [
+   "E10 (F9) secrecy: hidden facts, his attitude, an NPC's values and possessions and anchors change nothing of the cards"
+  ],
+  "importError": false,
+  "errs": [],
+  "exit": 1
+ },
+ {
+  "name": "G3 attitude badge in role -> e10 test of 8deac0ba (claimed green before)",
+  "verdict": "GREEN (survived)",
+  "tests": 4,
+  "pass": 4,
+  "fail": 0,
+  "failed": [],
+  "importError": false,
+  "errs": [],
+  "exit": 0
+ }
+]

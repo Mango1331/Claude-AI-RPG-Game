@@ -1,0 +1,7 @@
+first reply     : at=guild_hall minute=880 trap=disabled hp=52 checks=1
+regenerate      : action=context calls=[] player record unchanged=true same roll=true
+  after it      : at=guild_hall minute=880 trap=disabled hp=52 checks=1
+swipe           : prepare action=context calls=[] same roll=true
+  after it      : at=guild_hall minute=880 trap=disabled hp=52 checks=1
+edit            : onEditedV4={"changed":true,"changedRows":[],"refused":"Booked HUD input changed; restore its original text and selection before continuing"} prepare action=abort notice="Diese HUD-Aktion wurde bereits gebucht. Eine Text- oder Auswahledition würfelt sie nicht erneut." calls=[]
+  after it      : at=l1_s4 trap=active unplayed=true active events of the edited message=5

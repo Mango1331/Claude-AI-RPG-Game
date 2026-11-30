@@ -1,0 +1,21 @@
+
+#26 at loc.alderwatch.guild_hall: "#party wait" -> action=panels mode=wait at=loc.alderwatch.guild_hall notice="" calls=[]
+  panel party: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.guild_hall"}]}
+  choice: "Zum Tor: Old Crown Catacombs" option.party=null
+  typed: calls=[forge,forge_repair] go.with=null followers=null party events in the player turn: 0
+  after the confirmed arrival: at=loc.old_crown_catacombs member mode=wait waits at=loc.alderwatch.guild_hall present here=false entity.at=loc.alderwatch.guild_hall
+  panel party now: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.guild_hall"}]}
+
+#34 at loc.alderwatch.deylmeres_readings_requisites: "#party wait" -> action=panels mode=wait at=loc.alderwatch.deylmeres_readings_requisites notice="" calls=[]
+  panel party: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.deylmeres_readings_requisites"}]}
+  choice: "Zum Tor: Old Crown Catacombs" option.party=null
+  typed: calls=[] go.with=null followers=null party events in the player turn: 0
+  after the confirmed arrival: at=loc.old_crown_catacombs member mode=wait waits at=loc.alderwatch.deylmeres_readings_requisites present here=false entity.at=loc.alderwatch.deylmeres_readings_requisites
+  panel party now: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.deylmeres_readings_requisites"}]}
+
+#48 at loc.alderwatch.guild_hall: "#party wait" -> action=panels mode=wait at=loc.alderwatch.guild_hall notice="" calls=[]
+  panel party: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.guild_hall"}]}
+  choice: "Zum Tor: Old Crown Catacombs" option.party=null
+  typed: calls=[] go.with=null followers=null party events in the player turn: 0
+  after the confirmed arrival: at=loc.old_crown_catacombs member mode=wait waits at=loc.alderwatch.guild_hall present here=false entity.at=loc.alderwatch.guild_hall
+  panel party now: {"follow":[],"wait":[{"id":"npc.ossen","label":"Ossen","at":"loc.alderwatch.guild_hall"}]}

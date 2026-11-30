@@ -1,0 +1,42 @@
+== node p63_refresh_cost.mjs
+
+== User20 (53)
+  state: places/entities/objects/quests/facts    31/8/12/5/23
+  availableActions                               0.14 ms
+  travelOptions                                  0.27 ms
+  statusModel                                    0.05 ms
+  tabStates (quests+present+inventory models)    0.44 ms
+  tradePartners                                  0 ms
+  restPlaceLine                                  0 ms
+  inventory pane                                 0.36 ms
+  quests pane                                    0.26 ms
+  present pane (people cards)                    0.02 ms
+  sheet pane                                     0.11 ms
+  party lines                                    0 ms
+  backgroundCandidates                           0.01 ms
+  renderDebug: validateState                     0.03 ms
+  renderDebug: count events of the chat          0.05 ms
+  renderDebug: perfSummary                       0.01 ms
+  hasCampaign(chat)                              0 ms
+  projection.current (nothing changed)           0.02 ms
+
+== guild-warrior (843)
+  state: places/entities/objects/quests/facts    104/99/83/30/398
+  availableActions                               0.38 ms
+  travelOptions                                  1.58 ms
+  statusModel                                    0.05 ms
+  tabStates (quests+present+inventory models)    2.38 ms
+  tradePartners                                  0 ms
+  restPlaceLine                                  0 ms
+  inventory pane                                 1.8 ms
+  quests pane                                    0 ms
+  present pane (people cards)                    1.48 ms
+  sheet pane                                     0.51 ms
+  party lines                                    0 ms
+  backgroundCandidates                           0.56 ms
+  renderDebug: validateState                     0.49 ms
+  renderDebug: count events of the chat          1.1 ms
+  renderDebug: perfSummary                       0 ms
+  hasCampaign(chat)                              0 ms
+  projection.current (nothing changed)           0.14 ms
+exit 0

@@ -1,0 +1,21 @@
+A people: ["npc.ossen","npc.npcstallholder"]
+PASS  A "Ansprechen…" writes his words with the person named and sends nothing; focus in the input  [I speak to Ossen. (Target: Ossen, npc.ossen.)]
+A second click on the same person: I speak to Ossen. (Target: Ossen, npc.ossen.) (Target: Ossen, npc.ossen.)
+A then another person: I speak to Ossen. (Target: Ossen, npc.ossen.) (Target: Ossen, npc.ossen.) (Target: Merchant, npc.npcstallholder.)
+PASS  A (observation) a second "Ansprechen…" appends a second target instead of replacing the first  [3 targets in the input]
+PASS  A own text is kept and the person appended  [I ask about the road north. (Target: Ossen, npc.ossen.)]
+PASS  B with a draft chosen: refused, nothing written
+PASS  C "Handel" opens the trade pane with that person, nothing sent  [npc.ossen]
+PASS  C "Geben…" of a card opens the inventory; the give row starts with that person
+PASS  D "Angreifen…" marks the target only: no draft, no hint, nothing sent  [Ziel markiert: Merchant. Fähigkeit wählen; angegriffen wird erst mit „Aktion senden“.]
+D after the mark: Benutzen: clicked
+PASS  D a mark holds back no other action  [#use obj.t23.trail_ration]
+PASS  E own text: "Ja, verteilen" is refused, the points stay chosen, the text stays  [Eingabetext zuerst senden oder leeren.]
+PASS  E empty input: one atomic #assign, no model call  [#assign STR 1]
+F draft buttons: [["Versuchen…","I try to get past the crude palisade of sharpened stakes."],["Untersuchen…","I examine the crude palisade of sharpened stakes."]]
+PASS  F a feature draft is appended once as its own line; own text kept; nothing sent  ["I keep my staff ready.\nI try to get past the crude palisade of sharpened stakes."]
+dom errors: []
+emitter errors: []
+toasts: []
+
+all checks passed

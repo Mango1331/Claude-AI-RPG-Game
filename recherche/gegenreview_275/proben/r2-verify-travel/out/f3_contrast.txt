@@ -1,0 +1,8 @@
+=== build 275
+(a) typed "Hinaus und weiter: Mossback Warrens" from inside: way_in:false enter.gate:false -> at=loc.mossback_warrens.l1_s1 (first passage of the warrens) rejected=[]
+(b) typed "Zum Tor: Mossback Warrens" from the hall: way_in:true enter.gate:true -> at=loc.mossback_warrens (Mossback Warrens) rejected=["passage: he set out for the gate of Mossback Warrens; going in is his next step"]
+(c) free text from the hall, no gate word: way_in:false enter.gate:false -> at=loc.mossback_warrens.l1_s1 (first passage of the warrens) rejected=[]
+(d) free text from inside: way_in:false enter.gate:false -> at=loc.mossback_warrens.l1_s1 (first passage of the warrens) rejected=[]
+=== build 270
+(c) free text from the hall, no gate word: way_in:false enter.gate:false -> at=loc.mossback_warrens.l1_s1 (first passage of the warrens) rejected=[]
+(d) free text from inside: way_in:false enter.gate:false -> at=loc.mossback_warrens.l1_s1 (first passage of the warrens) rejected=[]

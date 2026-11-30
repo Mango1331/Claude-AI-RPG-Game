@@ -1,0 +1,36 @@
+=== build 275
+### step 3 = quest.turn_in (archived plan): roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:quest.turn_in:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:quest.turn_in:conditional
+### step 3 = drop: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":false,"details":true,"panel":true,"state":false}
+   res fail: 1:go:authorized 2:go:authorized 3:drop:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:drop:resolved
+   card fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+   card pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","− antler-handled knife"]
+   state fail: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"entity":"pc"},"intents":["reach Adventurers' Guild hall, Alderwatch:active"],"coin":null,"quest":"active"}
+   state pass: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"loc":"loc.old_crown_catacombs.l1_s4"},"intents":["reach Adventurers' Guild hall, Alderwatch:active"],"coin":null,"quest":"active"}
+### step 3 = intent.set: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":false,"details":true,"panel":true,"state":false}
+   res fail: 1:go:authorized 2:go:authorized 3:intent.set:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:intent.set:resolved
+   card fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+   card pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+   state fail: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"entity":"pc"},"intents":["reach Adventurers' Guild hall, Alderwatch:active"],"coin":null,"quest":"active"}
+   state pass: {"at":"loc.old_crown_catacombs.l1_s3","trap":"hidden/active","knifeHolder":{"entity":"pc"},"intents":["reach Adventurers' Guild hall, Alderwatch:active","find the chartmaker:active"],"coin":null,"quest":"active"}
+### go: THROW Cannot read properties of undefined (reading 'conditionals')
+### step 3 = guild.promote: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":false,"details":true,"panel":false,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:guild.promote:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:guild.promote:refused(not at a Guild hall)
+   card fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Schritt 3 nicht ausgeführt (Bedingung nicht eingetreten)"]
+   card pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+   panel fail: ["MP 59 + 2 = 61/164 · travel"]
+   panel pass: ["ACTION NOT POSSIBLE — \"ask for the promotion\" → guild.promote: not at a Guild hall","MP 59 + 2 = 61/164 · travel"]
+### step 3 = equip: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":true,"details":true,"panel":true,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:equip:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:equip:refused(arrival pending)
+### step 3 = buy: roll fail/pass=false/true; trap after fail: hidden/active; equal {"card":false,"details":true,"panel":false,"state":true}
+   res fail: 1:go:authorized 2:go:authorized 3:buy:refused(walk stopped)
+   res pass: 1:go:authorized 2:go:authorized 3:buy:conditional
+   card fail: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)","Kauf nicht erfolgt: „buy a meal for at most 2 silver“ – die Ankunft steht noch aus"]
+   card pass: ["Ort: part 3 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)","+15 min · Day 1, 13:55","MP +2 (61/164)"]
+   panel fail: ["ACTION NOT POSSIBLE — \"buy a meal for at most 2 silver\" → buy: arrival pending","MP 59 + 2 = 61/164 · travel"]
+   panel pass: ["MP 59 + 2 = 61/164 · travel","NOT BOUGHT — a meal: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."]

@@ -1,0 +1,2 @@
+{"chats":157,"folded_to_end":157,"broke":0,"states":348,"withHiddenLink":0,"withHiddenFeat":6,"shape":{"links_type":"object","sample":"null"}}
+[]

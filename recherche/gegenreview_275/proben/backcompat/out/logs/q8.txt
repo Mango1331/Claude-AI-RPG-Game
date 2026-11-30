@@ -1,0 +1,5 @@
+p270 4.3.0-c.6.6.270 | chats 173 | supported 157 | refused 16 {"it plays no pinned planner path":5,"it plays Ruleset 1":11}
+   start builds of the supported chats: 153 154 155 157 159 202 204 205 207 208 213 215 218 220 263 265 268 270
+p275 4.3.0-c.6.6.275 | chats 173 | supported 157 | refused 16 {"it plays no pinned planner path":5,"it plays Ruleset 1":11}
+   start builds of the supported chats: 153 154 155 157 159 202 204 205 207 208 213 215 218 220 263 265 268 270
+out/q8_p270.json out/q8_p275.json differ: char 26, line 1

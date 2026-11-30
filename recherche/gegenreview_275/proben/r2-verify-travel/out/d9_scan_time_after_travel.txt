@@ -1,0 +1,1 @@
+{"travelReplies":1693,"withArrive":1654,"twoOrMoreArrives":89,"travelTimeAfterLastArrive":30,"ofWhichOneArrive":29}

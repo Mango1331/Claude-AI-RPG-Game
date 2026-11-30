@@ -1,0 +1,20 @@
+== node p10_grow.mjs
+user20           53 msgs  steps 53  mismatches 0  revision checks 53  folds 53 (full 1, resumed 52)  checkpoints [51,53]  716 ms
+s01_stadt       111 msgs  steps 111  mismatches 0  revision checks 111  folds 111 (full 1, resumed 110)  checkpoints [109,111]  3243 ms
+s02_gildenbrett   15 msgs  steps 15  mismatches 0  revision checks 15  folds 15 (full 1, resumed 14)  checkpoints [13,15]  48 ms
+s05_pulse_halt   25 msgs  steps 25  mismatches 0  revision checks 25  folds 25 (full 1, resumed 24)  checkpoints [23,25]  158 ms
+s06_dungeon      27 msgs  steps 27  mismatches 0  revision checks 27  folds 27 (full 1, resumed 26)  checkpoints [25,27]  185 ms
+s07_kampf        81 msgs  steps 81  mismatches 0  revision checks 81  folds 81 (full 1, resumed 80)  checkpoints [79,81]  1685 ms
+s08_handel       55 msgs  steps 55  mismatches 0  revision checks 55  folds 55 (full 1, resumed 54)  checkpoints [53,55]  807 ms
+s09_party        41 msgs  steps 41  mismatches 0  revision checks 41  folds 41 (full 1, resumed 40)  checkpoints [39,41]  565 ms
+s10_charakter    89 msgs  steps 89  mismatches 0  revision checks 89  folds 89 (full 1, resumed 88)  checkpoints [87,89]  2670 ms
+warrior843      843 msgs  steps 843  mismatches 0  revision checks 45  folds 843 (full 1, resumed 842)  checkpoints [841,843]  33239 ms
+warrior713      713 msgs  steps 713  mismatches 0  revision checks 40  folds 713 (full 1, resumed 712)  checkpoints [711,713]  21842 ms
+mage353         353 msgs  steps 353  mismatches 0  revision checks 25  folds 353 (full 1, resumed 352)  checkpoints [351,353]  5804 ms
+rogue177        177 msgs  steps 177  mismatches 0  revision checks 177  folds 177 (full 1, resumed 176)  checkpoints [175,177]  4251 ms
+revision211      31 msgs  steps 31  mismatches 0  revision checks 31  folds 31 (full 1, resumed 30)  checkpoints [29,31]  160 ms
+revzahlung211    65 msgs  steps 65  mismatches 0  revision checks 65  folds 65 (full 1, resumed 64)  checkpoints [63,65]  890 ms
+user218         127 msgs  steps 127  mismatches 0  revision checks 127  folds 127 (full 1, resumed 126)  checkpoints [125,127]  2882 ms
+user268          23 msgs  steps 23  mismatches 0  revision checks 23  folds 23 (full 1, resumed 22)  checkpoints [21,23]  88 ms
+OK: projection == full fold at every step
+exit 0

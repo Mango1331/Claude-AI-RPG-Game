@@ -1,0 +1,53 @@
+set=sample {"chats":38,"states":3587,"enabled":3549,"creation":118,"combat":213,"dead":2,"no_campaign":38,"unsupported":0,"fold_failures":0} projection: folds 6899 verify mismatches 0
+projection.current: guarded 3587 (throw 0) · raw 0 (throw 0)
+projection.revision: guarded 3587 (throw 0) · raw 0 (throw 0)
+statusModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+questsModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+presentModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+inventoryModel: guarded 3549 (throw 0) · raw 3587 (throw 38)
+sheetModel: guarded 3549 (throw 0) · raw 3587 (throw 38)
+paymentsModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+boardHere: guarded 0 (throw 0) · raw 3587 (throw 0)
+growthModel: guarded 3549 (throw 0) · raw 3587 (throw 38)
+dungeonMapModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+peopleModel: guarded 3549 (throw 0) · raw 3587 (throw 0)
+restPlaceLine: guarded 3549 (throw 0) · raw 3587 (throw 0)
+travelOptions: guarded 3549 (throw 0) · raw 3587 (throw 0)
+backgroundCandidates: guarded 3587 (throw 0) · raw 3587 (throw 0)
+tabStates: guarded 3549 (throw 0) · raw 3587 (throw 0)
+placeKey: guarded 3549 (throw 0) · raw 0 (throw 0)
+projection.turns: guarded 3549 (throw 0) · raw 0 (throw 0)
+availableActions: guarded 3549 (throw 0) · raw 0 (throw 0)
+partyControls: guarded 3549 (throw 0) · raw 0 (throw 0)
+tradePartners: guarded 3549 (throw 0) · raw 0 (throw 0)
+statusHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+tradePartners#: guarded 3549 (throw 0) · raw 0 (throw 0)
+questsHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+presentHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+inventoryHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+inventoryHtml(drop): guarded 3549 (throw 0) · raw 0 (throw 0)
+systemPreview(drop): guarded 30580 (throw 0) · raw 0 (throw 0)
+systemPreview(unequip): guarded 11177 (throw 0) · raw 0 (throw 0)
+sheetHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+dungeonMapHtml: guarded 3549 (throw 0) · raw 0 (throw 0)
+turnCardHtml: guarded 36876 (throw 0) · raw 0 (throw 0)
+travelCommands: guarded 76065 (throw 0) · raw 0 (throw 0)
+validate(go option): guarded 75960 (throw 0) · raw 0 (throw 0)
+systemPreview(take): guarded 120 (throw 0) · raw 0 (throw 0)
+systemPreview(equip): guarded 4227 (throw 0) · raw 0 (throw 0)
+systemPreview(use): guarded 1369 (throw 0) · raw 0 (throw 0)
+mapLines: guarded 609 (throw 0) · raw 0 (throw 0)
+exceptions: 
+{"kind":"raw","name":"inventoryModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}
+{"kind":"raw","name":"inventoryModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"testrun_10b/archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}
+{"kind":"raw","name":"inventoryModel","where":"testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.inventoryModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/panes.js:92:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mj"}
+{"kind":"raw","name":"sheetModel","where":"testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at characterRows (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/hud.js:92:17) |     at Module.sheetModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/pane"}
+{"kind":"raw","name":"growthModel","where":"testrun_10b/archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz@0","error":"TypeError: Cannot read properties of undefined (reading 'sheet') |     at Module.growthModel (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/ui/model/growth.js:22:30) |     at file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/backcompat/probes/q6_models.mjs:"}
+
+real	6m27.354s
+user	5m28.856s
+sys	0m10.506s

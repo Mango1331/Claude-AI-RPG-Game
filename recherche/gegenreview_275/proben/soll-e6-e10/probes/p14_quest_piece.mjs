@@ -1,0 +1,22 @@
+// Probe 14 (GPR5 "Auftragsfortschritt"): a contract's piece dropped and taken back as system actions; the planned drop.
+import { content, SC, foldChat, rec, system, planned, booked, types, out } from './lib.mjs';
+import { inventoryModel, questsModel, presentModel } from '../engine/src/ui/model/panes.js';
+import { contractReady } from '../engine/src/v4/guild.js';
+const MARKET = SC.s07_kampf.chat;
+const base = structuredClone(MARKET.slice(0, 25)), s0 = foldChat(base).state;
+const slip = inventoryModel(s0, content).groups.flatMap((g) => g.items).find((i) => i.quest);
+out('contract piece', [slip.id, slip.name, s0.objects[slip.id]?.for_quests]);
+const q0 = JSON.stringify(s0.quests);
+const a = structuredClone(base), b = structuredClone(base);
+await system(a, `#drop ${slip.id}`);
+await planned(b, { type: 'drop', object: slip.id }, 'I leave the contract slip here.');
+const H = new Set(['object.moved', 'object.consumed', 'object.created', 'item.changed', 'quest.status', 'quest.updated', 'quest.progress']);
+const hv = (c) => (rec(c.at(-1))?.events || []).filter((e) => H.has(e.t)).map((e) => ({ ...e, d: { ...e.d, quote: undefined } }));
+out('system drop events', types(a));
+out('equal handler booking system vs planned', JSON.stringify(hv(a)) === JSON.stringify(hv(b)));
+const s1 = foldChat(a).state;
+out('quests changed by the drop', JSON.stringify(s1.quests) !== q0);
+out('ground offers it back (Aufheben)', presentModel(s1, content).ground.filter((g) => g.id === slip.id).map((g) => [g.take, g.why]));
+await system(a, `#take ${slip.id}`);
+const s2 = foldChat(a).state;
+out('taken back: holder / quests equal to the start', [s2.objects[slip.id]?.holder, JSON.stringify(s2.quests) === q0]);

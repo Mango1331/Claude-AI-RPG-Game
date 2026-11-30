@@ -1,0 +1,1044 @@
+{
+ "started": "2026-11-30T10:35:05.580Z",
+ "parts": [
+  "dbltab"
+ ],
+ "results": {
+  "dbltab": {
+   "static": [
+    {
+     "scn": "town",
+     "tab": "travel",
+     "spot": [
+      365,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": "button",
+      "text": "Zum Tor: Mossback Warrens goblin warrens: tunnels ",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "quests",
+     "spot": [
+      471,
+      778
+     ],
+     "tabMovedPx": 45,
+     "under": {
+      "control": null,
+      "element": "details#avereth-quests",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "present",
+     "spot": [
+      567,
+      778
+     ],
+     "tabMovedPx": 65,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "inventory",
+     "spot": [
+      666,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "li",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "party",
+     "spot": [
+      745,
+      778
+     ],
+     "tabMovedPx": 40,
+     "under": {
+      "control": null,
+      "element": "div#avereth-tabs",
+      "inPane": false
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "rest",
+     "spot": [
+      817,
+      778
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "details#avereth-rest",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "town",
+     "tab": "sheet",
+     "spot": [
+      349,
+      807
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "dt",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "spot": [
+      362,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": "button",
+      "text": "the eel-weirs on the Duskreach reed flats nur durc",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "quests",
+     "spot": [
+      472,
+      778
+     ],
+     "tabMovedPx": 223,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "present",
+     "spot": [
+      578,
+      778
+     ],
+     "tabMovedPx": 189,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "inventory",
+     "spot": [
+      680,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "li",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "party",
+     "spot": [
+      759,
+      778
+     ],
+     "tabMovedPx": 121,
+     "under": {
+      "control": null,
+      "element": "fieldset",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "trade",
+     "spot": [
+      835,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "details#avereth-trade",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "rest",
+     "spot": [
+      341,
+      807
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "div#avereth-rest-place",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "hall",
+     "tab": "sheet",
+     "spot": [
+      426,
+      807
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "dd",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "travel",
+     "spot": [
+      362,
+      683
+     ],
+     "tabMovedPx": 226,
+     "under": {
+      "control": "button",
+      "text": "Hinaus und weiter: Old Crown chapel yard durch Old",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "quests",
+     "spot": [
+      468,
+      683
+     ],
+     "tabMovedPx": 251,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "present",
+     "spot": [
+      570,
+      683
+     ],
+     "tabMovedPx": 112,
+     "under": {
+      "control": null,
+      "element": "article",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "inventory",
+     "spot": [
+      672,
+      683
+     ],
+     "tabMovedPx": 212,
+     "under": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "party",
+     "spot": [
+      751,
+      683
+     ],
+     "tabMovedPx": 40,
+     "under": {
+      "control": null,
+      "element": "div#avereth-tabs",
+      "inPane": false
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "rest",
+     "spot": [
+      823,
+      683
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "details#avereth-rest",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "map",
+     "spot": [
+      334,
+      712
+     ],
+     "tabMovedPx": 210,
+     "under": {
+      "control": null,
+      "element": "details",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "dungeon",
+     "tab": "sheet",
+     "spot": [
+      413,
+      712
+     ],
+     "tabMovedPx": 365,
+     "under": {
+      "control": null,
+      "element": "dd",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "travel",
+     "spot": [
+      365,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": "button",
+      "text": "Zum Tor: Old Crown Catacombs undead catacombs: bur",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "quests",
+     "spot": [
+      474,
+      778
+     ],
+     "tabMovedPx": 251,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "present",
+     "spot": [
+      576,
+      778
+     ],
+     "tabMovedPx": 262,
+     "under": {
+      "control": null,
+      "element": "article",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "inventory",
+     "spot": [
+      678,
+      778
+     ],
+     "tabMovedPx": 331,
+     "under": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "party",
+     "spot": [
+      760,
+      778
+     ],
+     "tabMovedPx": 173,
+     "under": {
+      "control": null,
+      "element": "fieldset",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "trade",
+     "spot": [
+      345,
+      807
+     ],
+     "tabMovedPx": 288,
+     "under": {
+      "control": "button",
+      "text": "Gebot erfragen",
+      "data": "",
+      "disabled": true,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "rest",
+     "spot": [
+      425,
+      807
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "div#avereth-rest-place",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "trade",
+     "tab": "sheet",
+     "spot": [
+      515,
+      807
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "span",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "travel",
+     "spot": [
+      365,
+      683
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": "button",
+      "text": "Zum Tor: Old Crown Catacombs undead catacombs: bur",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "quests",
+     "spot": [
+      478,
+      683
+     ],
+     "tabMovedPx": 334,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "present",
+     "spot": [
+      584,
+      683
+     ],
+     "tabMovedPx": 309,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "inventory",
+     "spot": [
+      686,
+      683
+     ],
+     "tabMovedPx": 263,
+     "under": {
+      "control": null,
+      "element": "li",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "spot": [
+      768,
+      683
+     ],
+     "tabMovedPx": 301,
+     "under": {
+      "control": "button",
+      "text": "Entfernen · Dann Weaver",
+      "data": "",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "trade",
+     "spot": [
+      345,
+      712
+     ],
+     "tabMovedPx": 257,
+     "under": {
+      "control": "button",
+      "text": "Gebot erfragen",
+      "data": "",
+      "disabled": true,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "rest",
+     "spot": [
+      425,
+      712
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "div#avereth-rest-place",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "party",
+     "tab": "sheet",
+     "spot": [
+      515,
+      712
+     ],
+     "tabMovedPx": 365,
+     "under": {
+      "control": null,
+      "element": "dd",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "travel",
+     "spot": [
+      365,
+      760
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": "button",
+      "text": "the terraced orchards east of Alderwatch nur durch",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "quests",
+     "spot": [
+      478,
+      760
+     ],
+     "tabMovedPx": 302,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "present",
+     "spot": [
+      584,
+      760
+     ],
+     "tabMovedPx": 238,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "inventory",
+     "spot": [
+      689,
+      760
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "li",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "party",
+     "spot": [
+      771,
+      760
+     ],
+     "tabMovedPx": 146,
+     "under": {
+      "control": null,
+      "element": "fieldset",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "trade",
+     "spot": [
+      345,
+      789
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "label",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "rest",
+     "spot": [
+      425,
+      789
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "div#avereth-rest-place",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "map",
+     "spot": [
+      496,
+      789
+     ],
+     "tabMovedPx": 274,
+     "under": {
+      "control": null,
+      "element": "details",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "charakter",
+     "tab": "sheet",
+     "spot": [
+      578,
+      789
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "dd",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "travel",
+     "spot": [
+      362,
+      778
+     ],
+     "tabMovedPx": 241,
+     "under": {
+      "control": "button",
+      "text": "Hinaus und weiter: Adventurers' Guild hall, Alderw",
+      "data": "data-avereth-travel",
+      "disabled": false,
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "quests",
+     "spot": [
+      472,
+      778
+     ],
+     "tabMovedPx": 288,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "present",
+     "spot": [
+      578,
+      778
+     ],
+     "tabMovedPx": 146,
+     "under": {
+      "control": null,
+      "element": "div",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "inventory",
+     "spot": [
+      680,
+      778
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "li",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "party",
+     "spot": [
+      759,
+      778
+     ],
+     "tabMovedPx": 40,
+     "under": {
+      "control": null,
+      "element": "div#avereth-tabs",
+      "inPane": false
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "rest",
+     "spot": [
+      831,
+      778
+     ],
+     "tabMovedPx": 102,
+     "under": {
+      "control": null,
+      "element": "details#avereth-rest",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "map",
+     "spot": [
+      334,
+      807
+     ],
+     "tabMovedPx": 210,
+     "under": {
+      "control": null,
+      "element": "details",
+      "inPane": true
+     }
+    },
+    {
+     "scn": "u20",
+     "tab": "sheet",
+     "spot": [
+      413,
+      807
+     ],
+     "tabMovedPx": 364,
+     "under": {
+      "control": null,
+      "element": "dd",
+      "inPane": true
+     }
+    }
+   ],
+   "dynamic": [
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": null,
+     "pane": "party",
+     "status": "Bereit"
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party remove npc.npcwiry_adventurer",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "follow"
+      }
+     ],
+     "at": null,
+     "chip": null,
+     "pane": null,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "dbl",
+     "rep": 3,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party remove npc.npcwiry_adventurer",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "follow"
+      }
+     ],
+     "at": null,
+     "chip": null,
+     "pane": null,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party remove npc.npcwiry_adventurer",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "follow"
+      }
+     ],
+     "at": null,
+     "chip": null,
+     "pane": null,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party remove npc.npcwiry_adventurer",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "follow"
+      }
+     ],
+     "at": null,
+     "chip": null,
+     "pane": null,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "party",
+     "tab": "party",
+     "gesture": "g130",
+     "rep": 3,
+     "sent": true,
+     "sentMessages": 2,
+     "lastUser": "#party remove npc.npcwiry_adventurer",
+     "calls": [],
+     "party": [
+      {
+       "npc.npcwiry_adventurer": "follow",
+       "npc.sera": "follow"
+      },
+      {
+       "npc.npcwiry_adventurer": "left",
+       "npc.sera": "follow"
+      }
+     ],
+     "at": null,
+     "chip": null,
+     "pane": null,
+     "status": "Gespeichert"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "dbl",
+     "rep": 1,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "dbl",
+     "rep": 2,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "dbl",
+     "rep": 3,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "g130",
+     "rep": 1,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "g130",
+     "rep": 2,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    },
+    {
+     "scn": "hall",
+     "tab": "travel",
+     "gesture": "g130",
+     "rep": 3,
+     "sent": false,
+     "sentMessages": 0,
+     "lastUser": null,
+     "calls": [],
+     "party": null,
+     "at": null,
+     "chip": "Reise: the eel-weirs on the Duskreach reed flats",
+     "pane": "travel",
+     "status": "Bereit"
+    }
+   ]
+  }
+ },
+ "notes": []
+}

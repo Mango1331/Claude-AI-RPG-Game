@@ -1,0 +1,64 @@
+=== p275 group
+build: 4.3.0-c.6.6.275
+[Avereth] interceptor failed Error: Action HUD requires an identified single-character chat
+    at chatOrigin (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/v4/action_persistence.js:4:52)
+    at origin (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/action_composer.js:23:50)
+    at key (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/action_composer.js:24:29)
+    at Object.guard (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/src/action_composer.js:580:27)
+    at globalThis.averethInterceptor (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p275/avereth-engine/index.js:398:54)
+    at Generate (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/r2-page-verify/harness/st.mjs:191:32)
+group chat, fresh page, first message: {"user":1,"narrated":0,"aborted":1,"toasts":[["error","Avereth Engine: Action HUD requires an identified single-character chat"]]}
+PASS  RED if aborted: a group chat message gets no reply (generation aborted by the Avereth interceptor)  [{"user":1,"narrated":0,"aborted":1,"toasts":[["error","Avereth Engine: Action HUD requires an identified single-character chat"]]}]
+dom errors (input listeners): ["Action HUD requires an identified single-character chat","Action HUD requires an identified single-character chat"]
+emitter errors: [["generation_ended","Action HUD requires an identified single-character chat"]]
+
+all checks passed
+=== p275 legacy plain
+build: 4.3.0-c.6.6.275
+1 ordinary chat, fresh page: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":true,"status":"Bereit"}
+1 toasts: [["warning","Avereth Engine: this chat was played without the engine. Start a new chat to use it.",null]]
+PASS  1 fresh page: the ordinary chat gets its reply (the engine only says once that it does not play here)
+2 one turn in the Avereth chat: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}
+PASS  2 the Avereth chat plays a turn
+3 ordinary chat after one Avereth turn: {"user":1,"narrated":0,"aborted":1,"lastIsUser":true,"statusHidden":true,"status":"Ursprungschat hat gewechselt"}
+3 new toasts: []
+PASS  3 RED: the ordinary chat gets NO reply any more (the generation is aborted), no toast, the reason stands in the hidden status line  [Ursprungschat hat gewechselt]
+PASS  3 it stays so for every further message of this page session  [Ursprungschat hat gewechselt]
+4 regenerate in the ordinary chat: {"narrated":0,"aborted":1,"len":[9,9]}
+PASS  5 the Avereth chat itself keeps working  [{"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}]
+dom errors: []
+emitter errors: []
+
+all checks passed
+=== p270 group
+build: 4.3.0-c.6.6.270
+[Avereth] interceptor failed Error: Action HUD requires an identified single-character chat
+    at chatOrigin (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine/src/v4/action_persistence.js:4:52)
+    at origin (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine/src/action_composer.js:13:50)
+    at key (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine/src/action_composer.js:14:29)
+    at Object.guard (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine/src/action_composer.js:409:27)
+    at globalThis.averethInterceptor (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine/index.js:375:54)
+    at Generate (file:///tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/agents/r2-page-verify/harness/st.mjs:191:32)
+group chat, fresh page, first message: {"user":1,"narrated":0,"aborted":1,"toasts":[["error","Avereth Engine: Action HUD requires an identified single-character chat"]]}
+PASS  RED if aborted: a group chat message gets no reply (generation aborted by the Avereth interceptor)  [{"user":1,"narrated":0,"aborted":1,"toasts":[["error","Avereth Engine: Action HUD requires an identified single-character chat"]]}]
+dom errors (input listeners): ["Action HUD requires an identified single-character chat","Action HUD requires an identified single-character chat"]
+emitter errors: [["generation_ended","Action HUD requires an identified single-character chat"]]
+
+all checks passed
+=== p270 legacy plain
+build: 4.3.0-c.6.6.270
+1 ordinary chat, fresh page: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":true,"status":"Bereit"}
+1 toasts: [["warning","Avereth Engine: this chat was played without the engine. Start a new chat to use it.",null]]
+PASS  1 fresh page: the ordinary chat gets its reply (the engine only says once that it does not play here)
+2 one turn in the Avereth chat: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}
+PASS  2 the Avereth chat plays a turn
+3 ordinary chat after one Avereth turn: {"user":1,"narrated":0,"aborted":1,"lastIsUser":true,"statusHidden":true,"status":"Ursprungschat hat gewechselt"}
+3 new toasts: []
+PASS  3 RED: the ordinary chat gets NO reply any more (the generation is aborted), no toast, the reason stands in the hidden status line  [Ursprungschat hat gewechselt]
+PASS  3 it stays so for every further message of this page session  [Ursprungschat hat gewechselt]
+4 regenerate in the ordinary chat: {"narrated":0,"aborted":1,"len":[9,9]}
+PASS  5 the Avereth chat itself keeps working  [{"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}]
+dom errors: []
+emitter errors: []
+
+all checks passed

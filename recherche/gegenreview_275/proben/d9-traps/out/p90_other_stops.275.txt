@@ -1,0 +1,24 @@
+
+## 1 blocked way beyond the trap room (fallen portcullis between part 2 and part 1)
+   go:refused(blocked) | springs [] | stop  | dice drawn 0 | pulse invalid
+   · 1. BLOCKED — the way to Adventurers' Guild hall, Alderwatch is barred by fallen portcullis (feat.8): going there does not get him past it. He may come up to it and see it, but he does not get past or over it and makes no attempt on it: he stays on this side, where he is; dealing with it (an attempt)
+
+(using creature mon.old_crown_catacombs_c1_l1_e1_1 dead )
+
+## 2 creatures left behind in part 1 (beyond the trap room)
+   no outcome: {"action":"panels","panels":["[SYSTEM // CLARIFY]\nthe way he knows to Adventurers' Guild hall, Alderwatch leads back through part 1 of level 1, where he left the yellow-white bones spaced among the nich: does he go there?\nNothing was booked; name it and send the message again."],"index":49,"dirty"
+
+## 3 on into the next part (engine section, encounter ahead)
+   no outcome: {"action":"panels","panels":["[SYSTEM // CLARIFY]\nthis is the end of level 1 of Old Crown Catacombs: nothing further on this level; the way down to level 2 is here. Does he go down, or back?\nNothing was booked; name it and send the message again."],"index":49,"dirty":true}
+
+## 4 down (seal of the level)
+   go:authorized | springs [] | stop - | dice drawn 0 | pulse dungeon_ahead
+   · 1. GOES — on into level 2 of Old Crown Catacombs, down the way at the end of level 1 (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). Stop in this section. Leave the next movement and any answer to Alaric.
+   · DUNGEON AHEAD (the engine's) — going on into a part of level 2 he has not seen: there he meets 2 ghouls. That is where this walk ends; bring exactly these, and the quiet way there is told in passing (a sound, a shadow or old tracks without consequence are no stop).
+
+(message 15 "*i travel to the Catacombs*+" )
+
+## 5 from town to the Dungeon (gate first), the archived plan
+   go:authorized | springs [] | stop - | dice drawn 0 | pulse undefined
+   · 1. GOES — to Old Crown Catacombs (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.
+   · THE ROAD — this leg toward Old Crown Catacombs is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.

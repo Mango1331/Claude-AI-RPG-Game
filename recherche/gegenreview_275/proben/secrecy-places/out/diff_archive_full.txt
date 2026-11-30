@@ -1,0 +1,81 @@
+files 192; states 760 {"out":185,"town":395,"gate":39,"blocked":45,"inside":96}; pairs 8059; identical 7895; different 164; 65 s
+
+### T9 every other Dungeon of the world: full, sealed, cleared, other fee: 109 states with a visible difference
+  - archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz@142 (town, at loc.glassmere.gorrans_smithy_on_coopers_row) (1)
+       quests.0.readyText: NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Glimmerdeep Grotto, level 1: not cleared yet  =>  Clear Glimmerdeep Grotto, level 1: cleared by others
+       questsHtml: …av-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 60 cp</div><p>Clear Glimmerdeep Grotto, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-acti…  =>  …av-badge-good">aktiv</span></header><div class="av-card-met…
+  - archiv/batch-20261103-103117Z/originals/003-guild-rogue.chat.jsonl.gz@177 (town, at loc.glassmere.pump_yard_behind_the_tanners_row) (1)
+       quests.0.readyText: NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Glimmerdeep Grotto, level 1: not cleared yet  =>  Clear Glimmerdeep Grotto, level 1: cleared by others
+       questsHtml: …av-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 60 cp</div><p>Clear Glimmerdeep Grotto, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-acti…  =>  …av-badge-good">aktiv</span></header><div class="av-card-met…
+  - archiv/user-20261118-011503/originals/phase_b_chat.jsonl@19 (out, at loc.the_pulsing_hollow) (1)
+       quests.0.readyText: NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Glimmerdeep Grotto, level 1: not cleared yet  =>  Clear Glimmerdeep Grotto, level 1: cleared by others
+       questsHtml: …av-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 90 cp</div><p>Clear Glimmerdeep Grotto, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Glimmerdeep Grotto, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-acti…  =>  …av-badge-good">aktiv</span></header><div class="av-card-met…
+
+### T1 the track of every level much longer (more parts ahead): 24 states with a visible difference
+  - archiv/user-20261105-050449/originals/chat.jsonl@45 (inside, at loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber) (l1: 11)
+       travel.groups.0.options.5: "__undef__"  =>  {"tags":["Dungeon"],"sub":"die Abschnittsregel des Dungeons entscheidet","rank":5,"key":"go:new:on","kind":"go","to":{"new":"on"},"label":"Weiter (unerkundet): part 5 of level 1","group":"exits","scope":"action"}
+       travel.groups.1.options.0.rank: 5  =>  6
+       travel.groups.1.options.1.rank: 6  =>  7
+       travel.options.5.tags.0: besucht  =>  Dungeon
+       travel.options.5.tags.1: Gilde  =>  "__undef__"
+       travel.options.5.sub: durch Glimmerdeep Grotto hinaus  =>  die Abschnittsregel des Dungeons entscheidet
+  - archiv/user-20261106-072640/originals/chat.jsonl.gz@56 (inside, at loc.old_crown_catacombs.vaulted_hall_of_the_warden) (l1: 11 l2: 6)
+       travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+       travel.groups.0.options.2.to.new: down  =>  on
+       travel.groups.0.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+       travel.options.2.key: go:new:down  =>  go:new:on
+       travel.options.2.to.new: down  =>  on
+       travel.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+  - openrouter-20261127-ab-234/chat.jsonl.gz@56 (inside, at loc.mossback_warrens.l1_s4) (l1: 11 l2: 6)
+       travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+       travel.groups.0.options.2.to.new: down  =>  on
+       travel.groups.0.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+       travel.options.2.key: go:new:down  =>  go:new:on
+       travel.options.2.to.new: down  =>  on
+       travel.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+
+### T3 one more encounter waiting on every level (run only): 2 states with a visible difference
+  - archiv/user-20261105-050449/originals/chat.jsonl@45 (inside, at loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber) (added)
+       travel.groups.0.options.5: "__undef__"  =>  {"tags":["Dungeon"],"sub":"die Abschnittsregel des Dungeons entscheidet","rank":5,"key":"go:new:on","kind":"go","to":{"new":"on"},"label":"Weiter (unerkundet): part 5 of level 1","group":"exits","scope":"action"}
+       travel.groups.1.options.0.rank: 5  =>  6
+       travel.groups.1.options.1.rank: 6  =>  7
+       travel.options.5.tags.0: besucht  =>  Dungeon
+       travel.options.5.tags.1: Gilde  =>  "__undef__"
+       travel.options.5.sub: durch Glimmerdeep Grotto hinaus  =>  die Abschnittsregel des Dungeons entscheidet
+  - archiv/user-20261106-072640/originals/chat.jsonl.gz@56 (inside, at loc.old_crown_catacombs.vaulted_hall_of_the_warden) (added)
+       travel.groups.0.options.2.key: go:new:down  =>  go:new:on
+       travel.groups.0.options.2.to.new: down  =>  on
+       travel.groups.0.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+       travel.options.2.key: go:new:down  =>  go:new:on
+       travel.options.2.to.new: down  =>  on
+       travel.options.2.label: Hinab (unerkundet): part 1 of level 2  =>  Weiter (unerkundet): part 5 of level 1
+
+### T6 one more level below the last one: 1 states with a visible difference
+  - archiv/user-20261105-050449/originals/chat.jsonl@45 (inside, at loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber) (level 2)
+       travel.groups.0.options.5: "__undef__"  =>  {"tags":["Dungeon"],"sub":"die Abschnittsregel des Dungeons entscheidet","rank":5,"key":"go:new:down","kind":"go","to":{"new":"down"},"label":"Hinab (unerkundet): part 1 of level 2","group":"exits","scope":"action"}
+       travel.groups.1.options.0.rank: 5  =>  6
+       travel.groups.1.options.1.rank: 6  =>  7
+       travel.options.5.tags.0: besucht  =>  Dungeon
+       travel.options.5.tags.1: Gilde  =>  "__undef__"
+       travel.options.5.sub: durch Glimmerdeep Grotto hinaus  =>  die Abschnittsregel des Dungeons entscheidet
+
+### T5 every level he never stood on cleared by others: 28 states with a visible difference
+  - openrouter-20261124-langzeit-211/alderwatch-210/original-chat.jsonl.gz@27 (gate, at loc.old_crown_catacombs) (2 levels)
+       quests.0.readyText: NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Old Crown Catacombs, level 1: not cleared yet  =>  Clear Old Crown Catacombs, level 1: cleared by others
+       questsHtml: …-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 180 cp</div><p>Clear Old Crown Catacombs, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-act…  =>  …-badge-good">aktiv</span></header><div class="av-card-meta"…
+  - openrouter-20261124-langzeit-211/revision-zahlung-211/original-chat.jsonl.gz@23 (gate, at loc.old_crown_catacombs) (2 levels)
+       quests.0.readyText: NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Old Crown Catacombs, level 1: not cleared yet  =>  Clear Old Crown Catacombs, level 1: cleared by others
+       questsHtml: …v-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 90 cp</div><p>Clear Old Crown Catacombs, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-act…  =>  …v-badge-good">aktiv</span></header><div class="av-card-meta…
+  - openrouter-20261127-ac-234/chat.jsonl.gz@25 (gate, at loc.old_crown_catacombs) (2 levels)
+       quests.0.readyText: NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared  =>  NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: cleared by others; the Guild pays for the level cleared
+       quests.0.goal: Clear Old Crown Catacombs, level 1: not cleared yet  =>  Clear Old Crown Catacombs, level 1: cleared by others
+       questsHtml: …v-badge-good">aktiv</span></header><div class="av-card-meta">Novice · 90 cp</div><p>Clear Old Crown Catacombs, level 1: not cleared yet</p><p class="av-dim">NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared</p><p class="av-why">Abgeben nur in einer Gildenhalle.</p><div class="av-act…  =>  …v-badge-good">aktiv</span></header><div class="av-card-meta…
+
+real	1m4.766s
+user	1m0.978s
+sys	0m0.777s

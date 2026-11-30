@@ -1,0 +1,5 @@
+== node p64_folds_per_turn.mjs
+story turns 21: projection fold calls per turn median 11, max 11; messages folded per turn median 13, max 13; folds from message 0 per turn median 0, max 0; revision stamps per turn (Party pane open) median 5, max 5
+system actions 5: projection fold calls median 4, max 4; messages folded median 5, max 5; folds from message 0 median 0, max 0; revision stamps median 2, max 2
+whole run: 53 messages; projection folds from message 0 in all: 1; stats {"reads":580,"folds":252,"full":1,"resumed":115}
+exit 0

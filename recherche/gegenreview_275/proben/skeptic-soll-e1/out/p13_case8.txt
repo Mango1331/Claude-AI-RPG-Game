@@ -1,0 +1,7 @@
+start s05_pulse_halt#16: at=loc.roadside_west_of_alderwatch (roadside west of Alderwatch) approaching=loc.old_crown_catacombs approaching_at=loc.roadside_west_of_alderwatch intents=[]
+  Unterwegs: ["Weiter nach Old Crown Catacombs"]
+detour GO: [{"seq":1,"type":"go","status":"authorized","quote":"I step off the road to the old shrine by the wayside"}] 
+after the detour: at=loc.roadside_west_of_alderwatch.old_wayside_shrine (old wayside shrine, parent loc.roadside_west_of_alderwatch) approaching=loc.old_crown_catacombs approaching_at=loc.roadside_west_of_alderwatch
+  Unterwegs: ["Zurück zum Weg: roadside west of Alderwatch","Weiter nach Old Crown Catacombs"]
+after "Zurück zum Weg": at=loc.roadside_west_of_alderwatch approaching=- approaching_at=-
+  Unterwegs: [] | the journey goal elsewhere in the panel: ["far:Zum Tor: Old Crown Catacombs"]

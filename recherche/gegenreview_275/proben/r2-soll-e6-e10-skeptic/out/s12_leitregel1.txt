@@ -1,0 +1,3 @@
+objects [null,null,"E-Rank Primer of the Bolt"]
+(1) pane offers Ausrüsten: {"equippable":true,"compare":"D · common · ATK equipped 0, +15 → 15 · MATK equipped 10, -10 → 0 · it is a D-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not wear or wield it"} | handler preview: {"ok":false,"reason":"Sein Rang reicht dafür nicht."}
+(2) pane lists Studieren: true | selection check: "Nicht möglich: it is an E-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not activate it"

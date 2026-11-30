@@ -1,0 +1,41 @@
+
+## M01 rolled set: the same trap is rolled again by a later GO of the message
+   KILLED  tests=152 pass=150 fail=2
+   red: E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap's roll failed, passed or there is no trap
+   red: UI-1 GPR1: a trap an earlier GO of the message rolled is not rolled again by a later one
+
+## M02 ctx.halt (GPR2) never set: later steps are done after a trap stop
+   KILLED  tests=152 pass=150 fail=2
+   red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes beyond the stop, harm on the confirmed arrival there
+   red: E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the turn card
+
+## M03 passedOn booking removed: a passed trap is booked only at an arrival in its own room
+   KILLED  tests=152 pass=149 fail=3
+   red: UI-1 case 45 (Z): the trap roll belongs to the player turn: a second reading of the same reply books the same events once; reload folds the same
+   red: UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; arrival, turn-in and 90 cp
+   red: UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop there, the first booked on the passage
+
+## M03b passedOn always true: a passed trap is booked by any arrival (authorization = passage)
+   KILLED  tests=152 pass=150 fail=2
+   red: UI-1 case 32 (GPR1): a reply that ends before the trap room books nothing of the trap; the next way rolls again
+   red: E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hidden trap's roll failed, passed or there is no trap
+
+## M04 go.stop never set
+   KILLED  tests=152 pass=147 fail=5
+   red: UI-1 case 42: after a trap caught him, the stop room offers its ways, "Zum Ausgang" and the way out and on; the sprung trap stops nothing again
+   red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes beyond the stop, harm on the confirmed arrival there
+   red: E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the turn card
+   red: UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop there, the first booked on the passage
+   red: patch 7 review A3: the way back through a corridor with a hidden plate stops at the plate: it springs once on his arrival there, he is in the corridor; a spent plate no l
+
+## M05 takeBlocked: trader guard removed
+   KILLED  tests=104 pass=102 fail=2
+   red: E7 F2 (review of .275): \#take only of a free thing nobody may keep: not by a trader (Deylmere's counter), not with foes at hand (the wolves at the weirs)
+   red: E7 F2 (second review of .275): what he laid down himself he takes back at once, a trader here or not
+
+## M06 takeBlocked: foes guard removed
+   KILLED  tests=104 pass=103 fail=1
+   red: E7 F2 (review of .275): \#take only of a free thing nobody may keep: not by a trader (Deylmere's counter), not with foes at hand (the wolves at the weirs)
+
+## M07 native refusal in combat removed
+   SURVIVED  tests=104 pass=104 fail=0

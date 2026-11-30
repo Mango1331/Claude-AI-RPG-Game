@@ -1,0 +1,2 @@
+situation inside | options: ["go:part 2 of level 1","go:part 4 of level 1","go:Zum Ausgang: Old Crown Catacombs","go:Hinaus und weiter: Adventurers' Guild hall, Alderwatch","go:Hinaus und weiter: Alderwatch"]
+typed "Hinaus und weiter: Adventurers' Guild hall, Alderwatch": go:authorized springs ["feat.1@l1_s2:FAIL"] stop l1_s2

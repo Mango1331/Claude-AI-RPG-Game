@@ -1,0 +1,2 @@
+{"states":94,"objects_at_his_place":131,"inside_a_feature":38,"inside_hidden_feature":0,"hidden_flag":0,"listed_although_hidden":0}
+[]

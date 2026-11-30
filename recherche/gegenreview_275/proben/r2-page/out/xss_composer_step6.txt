@@ -1,0 +1,35 @@
+states 87 x 2 payload positions = 174 mounts of the real composer; panes opened 1310; second steps opened 910
+innerHTML target                                                          writes      bytes  hostile texts  findings
+button#avereth-tab-inventory.av-tab                                          174      22794              0         0
+button#avereth-tab-map.av-tab                                                174      22272              0         0
+button#avereth-tab-party.av-tab                                              174      22272              0         0
+button#avereth-tab-present.av-tab                                            174      22968              0         0
+button#avereth-tab-quests.av-tab                                             174      22794              0         0
+button#avereth-tab-rest.av-tab                                               174      22446              0         0
+button#avereth-tab-sheet.av-tab                                              174      22968              0         0
+button#avereth-tab-trade.av-tab                                              174      22446              0         0
+button#avereth-tab-travel.av-tab                                             174      24186              0         0
+details#avereth-inventory.avereth-shop                                       174      10266              0         0
+details#avereth-inventory.avereth-shop>div.av-pane-body                      754    4985489             48         0
+details#avereth-map.avereth-shop                                             174       9744              0         0
+details#avereth-map.avereth-shop>div.av-pane-body                             62     384452             19         0
+details#avereth-present.avereth-shop                                         174      10440              0         0
+details#avereth-present.avereth-shop>div.av-pane-body                        174     543602             75         0
+details#avereth-quests.avereth-shop                                          174      10266              0         0
+details#avereth-quests.avereth-shop>div.av-pane-body                         270     558870             14         0
+details#avereth-rest.avereth-shop                                            174     107184              0         0
+details#avereth-sheet.avereth-shop                                           174      10440              0         0
+details#avereth-sheet.avereth-shop>div.av-pane-body                          566    4167260             47         0
+details#avereth-travel.avereth-shop                                          174      17748              0         0
+details#avereth-travel.avereth-shop>div.av-travel-body                       348    2149294             70         0
+div#avereth-action-composer.avereth-action-composer                          174      33930              0         0
+on-composer.avereth-action-composer>div#avereth-statusbar.av-statusbar       348    1066286             33         0
+section.avereth-action-controls                                              174     248646              0         0
+section.avereth-action-controls>div#avereth-action-choices                   348     116834              3         0
+section.avereth-action-controls>div#avereth-action-targets                   348      40812             13         0
+hostile texts set as text through DOM APIs (textContent, append, Option): 79, e.g. "clerk", "broad-shouldered woman with in", "F-Rank Crude Goblin Scout Knif", "F-Rank Crude Goblin Warrior Kn", "F-Rank Crude Goblin Warrior Sp", "superior F-Rank sceptre", "innkeeper", "woman in an apron working the "
+exceptions: 0
+
+real	0m8.872s
+user	0m10.248s
+sys	0m0.355s

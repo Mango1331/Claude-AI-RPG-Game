@@ -1,0 +1,40 @@
+
+== inside the Dungeon (U20@48)
+{
+ "failures": 0,
+ "at": "loc.old_crown_catacombs.l1_s4",
+ "source": "loc.crownheart.guild_hall",
+ "ready": true,
+ "paneHall": "loc.crownheart.guild_hall",
+ "paneHasZurHalle": false,
+ "paneText": "Clear Old Crown Catacombs Level 1 bereit Novice · 90 cp Clear Old Crown Catacombs, level 1: cleared by him READY FOR TURN-IN: he cleared the level Abgeben nur in einer Gildenhalle. Abgeben Zum Ziel: Old Crown Catacombs Aufgeben… Abgeben und Aufgeben sind Spiel",
+ "travelHalls": [
+  "out: Hinaus und weiter: Adventurers' Guild hall, Alderwatch"
+ ]
+}
+
+== at the gate (U20@16)
+{
+ "failures": 0,
+ "at": "loc.old_crown_catacombs",
+ "source": "loc.crownheart.guild_hall",
+ "ready": false,
+ "paneHall": null,
+ "paneHasZurHalle": false,
+ "paneText": "Clear Old Crown Catacombs Level 1 aktiv Novice · 90 cp Clear Old Crown Catacombs, level 1: not cleared yet NOT READY FOR TURN-IN: Old Crown Catacombs, level 1: not cleared yet; the Guild pays for the level cleared Abgeben nur in einer Gildenhalle. Abgeben Zum ",
+ "travelHalls": [
+  "far: Adventurers' Guild hall, Alderwatch",
+  "far: Adventurers' Guild hall, Crownheart"
+ ]
+}
+
+== at the gate, ready (model only)
+{
+ "paneHall": "loc.crownheart.guild_hall",
+ "paneHasZurHalle": true,
+ "button": "Zur Halle: Adventurers&#39; Guild hall, Crownheart ",
+ "travelHalls": [
+  "far: Adventurers' Guild hall, Alderwatch",
+  "far: Adventurers' Guild hall, Crownheart"
+ ]
+}

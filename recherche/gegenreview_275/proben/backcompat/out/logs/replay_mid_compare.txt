@@ -1,0 +1,6 @@
+A=p270 B=p275
+{"player_turns":1988,"replies":1519,"kinds":{"command":443,"planned":1343,"typed:quest.accept/hud_roleplay":72,"typed:attack/hud_roleplay":80,"typed:phase/hud_roleplay":19,"v4":19,"typed:trade.accept/hud_roleplay":12},"plan_requests":1493,"extract_requests":1608,"prompt_bytes_compared":289650846,"turns_with_unscripted_call":218,"turns_that_threw":0,"fresh_player_record_equals_stored_A":654,"replyA_equals_stored_A":679,"turns_differing_between_builds":1}
+sections differing: {"player.result":1,"player.record":1}
+
+DIFF testrun_10b/user-20261126-085419-218/originals/chat.jsonl#113  [command] "#help" stored_build=4.3.0-c.6.6.218
+   sections: player.result, player.record

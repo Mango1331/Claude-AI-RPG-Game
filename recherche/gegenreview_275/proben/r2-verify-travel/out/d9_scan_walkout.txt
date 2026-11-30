@@ -1,0 +1,2 @@
+{"walkoutsFromRoom":51,"replyEndedStillInside":1,"journeyContinueAuthorizedAll":48,"journeyContinueFromInsideRoom":0}
+user-20261129-173129-270/originals/chat.jsonl #49 l1_s4 -> GO loc.alderwatch.guild_hall ended at l1_s2; next #51: "*i turn in the contract slip from the dungeon and then go look at the " cmds=quest.turn_in,board.read

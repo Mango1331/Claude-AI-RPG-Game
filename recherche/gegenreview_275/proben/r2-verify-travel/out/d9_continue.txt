@@ -1,0 +1,28 @@
+=== build 275
+after turn A: at l1_s3, feat.1 hidden/active, goals ["reach Adventurers' Guild hall, Alderwatch:active"], quest active
+   planner catalog JOURNEY READY: "intent.1 — his goal \"reach Adventurers' Guild hall, Alderwatch\" (to loc.alderwatch.guild_hall); Alaric may continue it when he clearly agrees"
+turn B read as journey.continue: 1:journey.continue:authorized 2:quest.turn_in:conditional | springs [] | stop -
+     · 1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal "reach Adventurers' Guild hall, Alderwatch" (the story decides how far he gets and whether he arrives; it does not move him furt
+     · 2. TURNS IN, when he reaches the Guild hall — "Clear Old Crown Catacombs Level 1": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READ
+     · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c
+   reply tells the walk to the hall: at=guild_hall hp 52->52 feat.1:hidden/active@l1_s2 coin=[90] quest=completed rejected=[]
+turn B read as go: 1:go:authorized 2:quest.turn_in:refused(walk stopped) | springs ["feat.1@l1_s2:FAIL"] | stop l1_s2
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to A
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 78) → FAILURE; it catches 
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   reply tells the walk to the hall: at=l1_s2 hp 52->44 feat.1:found/disabled@l1_s2 coin=[] quest=active rejected=["time#1:past_stop:undefined","expected#1:arrival_evidence:undefined"]
+=== build 270
+after turn A: at l1_s3, feat.1 hidden/active, goals ["reach Adventurers' Guild hall, Alderwatch:active"], quest active
+   planner catalog JOURNEY READY: "intent.1 — his goal \"reach Adventurers' Guild hall, Alderwatch\" (to loc.alderwatch.guild_hall); Alaric may continue it when he clearly agrees"
+turn B read as journey.continue: 1:journey.continue:authorized 2:quest.turn_in:conditional | springs [] | stop -
+     · 1. CONTINUES — toward Adventurers' Guild hall, Alderwatch, his own goal "reach Adventurers' Guild hall, Alderwatch" (the story decides how far he gets and whether he arrives; it does not move him furt
+     · 2. TURNS IN, when he reaches the Guild hall — "Clear Old Crown Catacombs Level 1": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READ
+     · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c
+   reply tells the walk to the hall: at=guild_hall hp 52->52 feat.1:hidden/active@l1_s2 coin=[90] quest=completed rejected=[]
+turn B read as go: 1:go:authorized 2:quest.turn_in:conditional | springs ["feat.1@l1_s2:FAIL"] | stop l1_s2
+     · 1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way 
+     · 2. TURNS IN, when he reaches the Guild hall — "Clear Old Crown Catacombs Level 1": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READ
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 78) → FAILURE; it catches 
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+     · THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; c
+   reply tells the walk to the hall: at=l1_s2 hp 52->44 feat.1:found/disabled@l1_s2 coin=[] quest=active rejected=["expected#1:arrival_evidence:undefined"]

@@ -1,0 +1,339 @@
+
+== a. hud_roleplay with "…and turn the contract in" in the text
+{
+ "action": "context",
+ "calls": [],
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is",
+  "HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the stor",
+  "THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, gray-streaked hair (npc.counter_woman)",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel"
+ ]
+}
+
+== a. narrator context (engine block)
+[
+ "Carried: Small Pouch, Guild plate, Guild contract slip: Clear Old Crown Catacombs Level 1, F-Rank Restless Skeleton Bone ×5, F-Rank Restless Skeleton Grave Dust ×2, F-Rank Skeletal Gravekeeper Bone, F-Rank Gallery Warden Trophy, F-Rank Armoured Skeleton Bone, antler-handled knife | Coin 6 Silver",
+ "ARRIVING AT Adventurers' Guild hall, Alderwatch — people known there (names Alaric knows: none); NOT YET SHOWN: present only if the story shows them there",
+ "  knows: Alaric guild rank Novice [witnessed]; Alaric accepted contract Clear Old Crown Catacombs Level 1 [witnessed]",
+ "OFFICIAL GUILD OFFERS — ENGINE AUTHORITY: Only [listed] contracts are selectable. Active, completed and expired offers are unavailable. Any [listed] contract stays available when an NPC takes the paper copy. With no listings invite a board reading; invent none. Private NPC jobs and rumours remain po",
+ "FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward o",
+ "ESTABLISHED FACTS (binding; they change only with an in-world cause):",
+ "CURRENT DUNGEON ACTORS — none established here yet. Use only the current engine encounter, if supplied, for new foes; no extra combat creatures or unbooked reinforcements. Scenery, dialogue and ordinary world reactions remain free.",
+ "ROOMS — he is in Old Crown Catacombs › part 4 of level 1 (level 1). WAYS FROM HERE (the engine's; he moves only by these, or on into a part nobody has shown yet; a blocked one stays blocked until the engine says he got past what blocks it): part 3 of level 1 · down to level 2 (go {\"new\": \"down\"})",
+ "LEVEL 1 (the engine's, cycle 1): level 1 (F): CLEARED this cycle (by him); 3 restless skeleton (foes): all 3 defeated (3 dead); 1 skeletal gravekeeper (foes): defeated (1 dead); The Gallery Warden (guardian): defeated (1 dead). Only the engine adds foes, guardian and boss: a foe is here only when th",
+ "ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; objectives, witnesses and verification allow credible story alternatives except physical ",
+ "- Clear Old Crown Catacombs Level 1 | desired outcome: Level 1 of Old Crown Catacombs is clear. | remembered work: DEFEAT skeletons haunting level 1 of the Old Crown Catacombs at Old Crown Catacombs, level 1 | READY FOR TURN-IN: he cleared the level | proof: the contract slip, its Guild seal showing",
+ "QUEST PLAY: only when the current scene/action is actually pursuing a nontrivial active Quest, let that Quest develop at least one causal, meaningful complication or active situation before ordinary resolution. Do not inject Quest complications into unrelated scenes merely because a Quest is active.",
+ "- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns.",
+ "PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):",
+ "HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 6: 60% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get that far; if he does not r",
+ "THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.",
+ "HIS THINGS change only by PLAYER ACTIONS: on the road or in camp he hunts, eats, buys, uses up or leaves nothing he did not choose here.",
+ "OUTPUT: write only the story. No <avereth> block, no fact report, no tags, no tracker, sheet or status block: the engine reads the reply afterwards. Threats, demands and raised weapons leave negotiation open. Real NPC attacks and ambushes remain possible: stop at their immediate commitment, without "
+]
+
+== a. after the reply (the story tells a turn-in)
+{
+ "at": "loc.alderwatch.guild_hall",
+ "coin": 60,
+ "quest": "active",
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "check.recorded:{\"what\":\"Hidden swept ring with chipped stone bowl\",\"stat\":\"AGI\",\"actor\":9,\"opposition\":6,\"chance\":60,\"roll\":10,\"success",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 8 = 67/164 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:40",
+  "MP +8 (67/164)",
+  "Falle ausgewichen: swept ring with chipped stone bowl"
+ ],
+ "corrections": []
+}
+
+== b. hall: mixed vs free
+{
+ "calls": [
+  "plan"
+ ],
+ "same": {
+  "playerEvents": true,
+  "replyEvents": true,
+  "state": true
+ },
+ "mixed": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "free": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "state": [
+  "loc.alderwatch.guild_hall",
+  150,
+  "completed"
+ ],
+ "panelSame": true,
+ "cardM": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:40",
+  "MP +8 (67/164)",
+  "XP +450",
+  "Stufe 6 erreicht · 5 freie Attributpunkte",
+  "Münzen +9 Silver",
+  "− Guild contract slip: Clear Old Crown Catacombs Level 1",
+  "Auftrag abgeschlossen: Clear Old Crown Catacombs Level 1",
+  "Falle ausgewichen: swept ring with chipped stone bowl"
+ ],
+ "cardSame": true
+}
+
+== b. gate only: mixed vs free
+{
+ "calls": [
+  "plan"
+ ],
+ "same": {
+  "playerEvents": true,
+  "replyEvents": true,
+  "state": true
+ },
+ "mixed": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "free": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "state": [
+  "loc.old_crown_catacombs",
+  60,
+  "active"
+ ],
+ "panelSame": true,
+ "cardM": [
+  "Ort: Old Crown Catacombs",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Old Crown Catacombs)",
+  "+15 min · Day 1, 13:55",
+  "MP +2 (61/164)",
+  "Falle ausgewichen: swept ring with chipped stone bowl",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ],
+ "cardSame": true
+}
+
+== b. none: mixed vs free
+{
+ "calls": [
+  "plan"
+ ],
+ "same": {
+  "playerEvents": true,
+  "replyEvents": true,
+  "state": true
+ },
+ "mixed": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "free": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "state": [
+  "loc.old_crown_catacombs.l1_s4",
+  60,
+  "active"
+ ],
+ "panelSame": true,
+ "cardM": [
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ],
+ "cardSame": true
+}
+
+== b. FAIL→s2: mixed vs free
+{
+ "calls": [
+  "plan"
+ ],
+ "same": {
+  "playerEvents": true,
+  "replyEvents": true,
+  "state": true
+ },
+ "mixed": [
+  "1:go:authorized",
+  "2:quest.turn_in:refused(walk stopped)"
+ ],
+ "free": [
+  "1:go:authorized",
+  "2:quest.turn_in:refused(walk stopped)"
+ ],
+ "state": [
+  "loc.old_crown_catacombs.l1_s2",
+  60,
+  "active"
+ ],
+ "panelSame": true,
+ "cardM": [
+  "Ort: part 2 of level 1",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)",
+  "+15 min · Day 1, 13:55",
+  "HP −8 (44/100)",
+  "MP +2 (61/164)",
+  "Falle ausgelöst: swept ring with chipped stone bowl",
+  "Auftrag nicht abgegeben: „turn the contract in there“ – der Weg endete vorzeitig"
+ ],
+ "cardSame": true
+}
+
+== b. FAIL, s3 only: mixed vs free
+{
+ "calls": [
+  "plan"
+ ],
+ "same": {
+  "playerEvents": true,
+  "replyEvents": true,
+  "state": true
+ },
+ "mixed": [
+  "1:go:authorized",
+  "2:quest.turn_in:refused(walk stopped)"
+ ],
+ "free": [
+  "1:go:authorized",
+  "2:quest.turn_in:refused(walk stopped)"
+ ],
+ "state": [
+  "loc.old_crown_catacombs.l1_s3",
+  60,
+  "active"
+ ],
+ "panelSame": true,
+ "cardM": [
+  "Ort: part 3 of level 1",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in part 3 of level 1)",
+  "+15 min · Day 1, 13:55",
+  "MP +2 (61/164)",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ],
+ "cardSame": true
+}
+
+== c. turn-in placed BEFORE the bound GO
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:quest.turn_in:refused(not at a Guild hall)",
+   "2:go:authorized"
+  ],
+  "gos": [
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:spring:feat.1:pass[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "userPanel": []
+}
+
+== c. no binding at all
+{
+ "action": "not_executed",
+ "notice": "HUD und Freitext sind noch nicht eindeutig verbunden",
+ "player": {
+  "action_error": "HUD und Freitext sind noch nicht eindeutig verbunden",
+  "resolutions": [],
+  "gos": [],
+  "conditionals": [],
+  "pulse": null,
+  "booked": []
+ },
+ "userPanel": []
+}
+
+== c. bound GO to another place
+{
+ "action": "not_executed",
+ "notice": "Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert",
+ "player": {
+  "action_error": "Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert",
+  "resolutions": [],
+  "gos": [],
+  "conditionals": [],
+  "pulse": null,
+  "booked": []
+ },
+ "userPanel": []
+}
+
+== c. conflict
+{
+ "action": "not_executed",
+ "notice": "HUD und Freitext sind noch nicht eindeutig verbunden",
+ "player": {
+  "action_error": "HUD und Freitext sind noch nicht eindeutig verbunden",
+  "resolutions": [],
+  "gos": [],
+  "conditionals": [],
+  "pulse": null,
+  "booked": []
+ },
+ "userPanel": []
+}
+
+== c. only the bound GO (the turn-in dropped by the planner)
+{
+ "action": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "1:spring:feat.1:pass[arrive]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "userPanel": []
+}

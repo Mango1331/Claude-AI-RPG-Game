@@ -1,0 +1,336 @@
+=== #0 D3 [verbindlich / teilweise]
+-- requirement: Immediate action or draft by the kind of action; three send kinds: sofort (sent when the input is empty), Entwurf (chip, deliberate send), Bestätigung (a second step in the same row, ONLY for loss of property or money or a final character decision); no blanket confirmations (masterplan §3 D3, §5.3).
+-- evidence: src/action_composer.js:231-243 (proposeTyped: draft, sent at once only with an empty input), :218-225 (sendSystem), :273-296 (send kind per pane action); second steps: src/ui/view/hub.js:106-109 (abandon), :168-172 (contract piece drop, give), :197-207 (accept/decline/class option), :202 (class "Später"), :212 (assign), :45-53 (pay); src/ui_party.js:52-60 (claim). Tests tests/ui/e6_quests.test.js:106-113, e7_inventory.test.js:248-253, e8_growth.test.js:208-216, e10_party_pane.test.js:62-84. run: probes/q4_later.mjs (out/q4.txt), probes/p4_e8_gaps.mjs part 2 (out/p4.txt).
+-- deviation: Three send kinds exist and no blanket confirmation was added. Not met: (1) "Später" of the E class choice asks "Die Klassenwahl verschieben? Sie bleibt in #class verfügbar." (hub.js:202) although postponing is neither a loss nor final, and the turn it then sends is a narrated turn that books only pulse.rolled (q4: 39 distinct archived states with an open class choice; in 2 a PULSE window opened, "danger" in s08_handel@35, "trouble" in s07_kampf@35). (2) In the host a double click passes the second step drawn under the pointer: "Aufgeben…" 7 of 8, "Später" 4 of 4, contract-piece drop 1 of 4 (established R2, host_views HV-01; browser result of one reviewer, not re-run by me).
+-- note: The Skill Stone is a draft instead of the catalog's confirmation (D3 allows a draft; see catalog row §3.7 Skill Stone). The flags confirm:true of the type table (src/action_input.js:140, :157, :176, :182) and the component confirmRow (src/ui/view/components.js:51-53) are read or called by no code (grep): the second step lives only in the pane click handlers. HV-13 (R3, established): nothing but "…" and a tooltip tells which button sends at once.
+
+=== #2 §5.3 (propose(): eine Funktion für alle Panels) [vorschlag / sinnvolle_abweichung]
+-- requirement: Each pane hands the composer an action description {label, sub, tags, disabled?, send, confirm?}; propose() checks locks, running narration, existing draft or text, validity, revision stamp and, where needed, the confirmation, so no pane builds its own (masterplan §5.3).
+-- evidence: src/action_composer.js:142-153 (proposeTravel), :218-225 (sendSystem), :231-243 (proposeTyped), :249-253 (systemAction = handler preview + sendSystem), :487-496 (refusal()). read.
+-- deviation: Four helpers instead of one propose(); each checks the lock, running narration, an existing draft or text, the "Kampf beginnen" hint; refusal() checks stamp and validity again on sending. The confirmation is not part of the composer path: it is drawn and remembered by the hub pane alone (hub.js:299-305, :345-347). A typed selection reaching the composer from another surface would be sent without its second step; there is no such surface today.
+-- note: 
+
+=== #5 F2 erlaubt: freie Bodenobjekte aufnehmen [verbindlich / fehlerhaft]
+-- requirement: Taking FREE ground objects runs as a system action (F2); recommendation: objects with a keeper, shut containers and wares stay free text; canon §9 since .275: nobody holds it, no shut container, no ware, no trader or seller present unless he laid it down himself, no foe at hand.
+-- evidence: src/v4/native_actions.js:27-33 (takeBlocked), :63-71; src/ui/model/panes.js:74-77; src/ui/view/hub.js:147-150; src/action_composer.js:281; 02_DESIGN_KANON.md:199. Tests tests/ui/e7_inventory.test.js:62-74, :123-138, :222-238, :263-275. run: probes/q5_take_beside.mjs (out/q5.txt): s01_stadt@99, the weir fisherman (npc, neutral) present: pane row {take:true}, "#take obj.t94.intact_weir_basket" → "TAKES — intact weir basket along.", holder pc. probes/p9_f2_excluded.mjs part 3 (shut chest refused).
+-- deviation: Free objects are taken at once and the trader, seller and foe rules hold. But a thing that lies where a present non-trader person stands is taken at once as well (fisherman's basket, a clerk's measuring stone, hosts' food): established R2 find_trade-consent F1, re-run by me for the basket. takeBlocked knows only traders (word list) and foes; the engine's groundAccess marks no keeper for these things.
+-- note: The letter of canon §9 (.275) lists exactly the implemented conditions; F2's "frei" and its exclusion of NPC involvement are not held in these cases.
+
+=== #16 F2 ausgeschlossen: andere Handlungen mit relevanter Weltreaktion [verbindlich / teilweise]
+-- requirement: Other actions with a relevant world reaction are not system actions (F2).
+-- evidence: src/v4/native_actions.js:27-33 (keeper by groundAccess, shut container, trader or seller, foes), :81 (tool, stone, manual, attack item). Tests tests/ui/e7_inventory.test.js:123-138, :222-238. run: probes/p9_f2_excluded.mjs, probes/q5_take_beside.mjs.
+-- deviation: Held for traders, foes, keepers the engine knows, shut containers and every item use beyond food and restoratives. Not held: taking a thing beside a present non-trader person (established R2 find_trade-consent F1; re-run q5).
+-- note: 
+
+=== #19 Kanon §9: Systemaktion vorab auf einer Kopie geprüft (GPR5) [verbindlich / teilweise]
+-- requirement: "Jede Systemaktion wird vorab auf einer Kopie geprüft und zeigt Erfolg oder Ablehnung (GPR5)" (02_DESIGN_KANON.md:199, binding since .273).
+-- evidence: src/action_composer.js:249-253 (systemAction: handler on a copy first), :277-282 (use, unequip, take, drop through it), :273 (equip: sendSystem without preview), :285-288 (assign: own check of the free points), :292 (pay: only that the card exists); src/ui/model/system_actions.js:35-42. Test tests/ui/e7_inventory.test.js:97-98, :142. run: probes/p8b_equip_rank.mjs and probes/q2_equip_refused.mjs (out/q2.txt).
+-- deviation: True for Benutzen, Ablegen, Aufheben, Fallen lassen. Not for "Ausrüsten": on a state copy with the hero at Rank F the pane offers "Ausrüsten" for the E-rank staff while the preview answers "Sein Rang reicht dafür nicht."; the sent #equip books turn.begun, cmd.interpreted, cmd.resolved, outcome.recorded and answers "CANNOT EQUIP — … is an E-Rank item …" (q2). Not for a command typed by hand either.
+-- note: The reason is readable beforehand in the item's "Vergleich" text and afterwards in panel and turn card. The rank case is a state copy (level lowered), not an archived state.
+
+=== #29 F8: spielerbekannte Anmerkungen [verbindlich / teilweise]
+-- requirement: Notes from player knowledge; option a) of the template: visited; living creatures left behind; found features; items left lying; the level state as in the HUD ("N von ? Bedrohungen", cleared); a known seal (F8, recommended "mit allen genannten Anmerkungen").
+-- evidence: src/ui/model/dungeon_map.js:25 (visited), :28 (features), :13, :29 (creatures left), :42-43 (unexplored step with its closed reason), :68-73 (list); src/ui/view/dungeon_map_svg.js:55-59 (title text, "!" and "☠"), :62-67. run: probes/p6_map.mjs (out/p6.txt), probes/p6b_left.mjs (out/p6b.txt), probes/mutation_e9.sh (out/mutation_e9.txt).
+-- deviation: Carried: visited or seen; found features ("!", names only in the SVG <title>); creatures he left ("☠"; no archived state has one); a sealed way down as a closed stub "versiegelt, bis der Wächter dieser Ebene fällt", only where he stands (s07_kampf@63, s10_charakter@63). Missing: items lying in known rooms (U20@53: four, none on the map) and the level state the HUD shows ("level 1 (F): CLEARED this cycle", "1 of ? threats dealt with": src/v4/living.js hudRows is not read). "Als Liste" names rooms only.
+-- note: No test pins a positive annotation: with the known bar, the left-creature count or the notes removed, tests/ui/e9_map.test.js stays 4/4 green (mutations A-C, patterns checked to apply). The model computes the Dungeon's known description (dungeonText, field "known"); the view does not show it.
+
+=== #32 F9: NPC-Karten nur mit Spielerwissen wie HUD und #npc [verbindlich / teilweise]
+-- requirement: Cards show only player knowledge: label, activity as in the HUD, awareness, party status, open agreements and debts, last shared memories; nothing of values, inventory, attitude, secret facts or anchors (F9; §6.9).
+-- evidence: src/ui/model/people.js:17 (PERSON_FIELDS), :19-48; src/ui/view/hub.js:125-140. Tests tests/ui/e10_people.test.js:21-33, :35-63 (attitude ±90, held objects, anchor facts, secret facts, memories, threads change nothing). run: probes/p7_people.mjs (out/p7.txt: agreements and moments of every card are in #npc; the HUD row shows the same role and distance).
+-- deviation: No hidden datum reaches a card. But in a fight the distance on a foe's card is the band from before the fight, not the fight's (established R2 find_secrecy-cards F2), so there the card is not "wie HUD".
+-- note: Accepted and documented: an occupation he has not learned shows as in the .270 HUD (secrecy-cards F6, INTENDED). "feindlich" comes from sideOf (src/v4/scene_handles.js), not from the attitude value.
+
+=== #35 F10 / E11 [verbindlich / zurueckgestellt]
+-- requirement: Character creation cards later and optional; E11 is not part of the order (F10; §8.2 E11; catalog §3.9).
+-- evidence: No creation card (grep startClasses|starterPool|kitOf in src/ui, src/action_composer.js, index.js: none); src/ui/view/hub.js:87 (every tab closed "Charaktererstellung läuft."); src/action_input.js:251 (typed selections refused at creation). read.
+-- deviation: Not built, as decided (F10); reason documented in masterplan §3a and M5.
+-- note: 
+
+=== #39 GPR5 #take (Aufheben): NPC-Autonomie [verbindlich / fehlerhaft]
+-- requirement: For the new system action #take the aspect "NPC-Autonomie" is checked and correct without model processing (masterplan §3a GPR5).
+-- evidence: src/v4/native_actions.js:63-71 (parser), :27-33 (takeBlocked); src/v4/commands.js:1127-1194 (take handler). Test tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. Refused for a thing a person holds, in a shut container, a ware, with a trader or seller present (unless he laid it down), with foes at hand (native_actions.js:27-33; tests e7:123-138, :222-238, :263-275; probes/p9_f2_excluded.mjs part 3). run: probes/q5_take_beside.mjs (out/q5.txt: s01_stadt@99, the weir fisherman present, pane {take:true}, "TAKES — intact weir basket along.", holder pc).
+-- deviation: A thing lying where a present non-trader person stands is taken at once by one click: established R2 find_trade-consent F1 (also a clerk's measuring stone, hosts' food), re-run by me for the basket.
+-- note: The person cannot react and the narrator is not told; free text books the same hand-over as a narrated turn.
+
+=== #61 GPR5 #equip über "Ausrüsten" [verbindlich / teilweise]
+-- requirement: The system action behind "Ausrüsten": refusal understandable at once, before a turn is spent (GPR5; canon §9).
+-- evidence: src/action_composer.js:273 (sendSystem, no preview); src/ui/model/panes.js:111 (equippable without the rank); src/ui/model/system_actions.js:23 (the German reason exists). run: probes/p8b_equip_rank.mjs, probes/q2_equip_refused.mjs (out/q2.txt), probes/p8_equip.mjs (success).
+-- deviation: No preview before sending: a refusal by rank or slot appears only after the system message (English panel "CANNOT EQUIP — …", German turn card) and the refused command is still booked as a turn (turn.begun).
+-- note: Existing command; the other aspects are those of .270 (same handler; p2d/p2e show the same turn side effects on .270).
+
+=== #65 GPR5 (Zugzähler): gleiche Handlerbuchung ist nicht automatisch ein gleicher Spielzug [verbindlich / teilweise]
+-- requirement: "Gleiche unmittelbare Handlerbuchung ist nicht automatisch ein gleicher Spielzug": per new system action time, PULSE and downstream processing are to be checked (GPR5).
+-- evidence: src/v4/turn.js:76 (every native action books turn.begun with turn+1); src/v4/commands.js:2218-2221 (payment cards of an older turn are closed; its comment says "another # command runs no story turn and keeps it open"); src/v4/pulse.js:68 (roll key seed|turn|tag), :129 (repeat), :438 (pause_block). run: probes/p1_system_actions.mjs (turn 12→13 for #take etc.), probes/p2_turn_side_effects.mjs (out/p2.txt), probes/p2d_equip_270.mjs and p2e_card_equip.mjs on R/p270 and R/p275 (out/p2de.txt), probes/p15_assign_pay.mjs (#assign, #pay, #status do not advance the turn), probes/q6_roll_shift.mjs (out/q6.txt: "#rest 60" against "#drop x", "#take x", "#rest 60" on 19 archived states: the PULSE draw differs in 19 of 19, the window opens in one and not the other in 5 of 19).
+-- deviation: The four new system actions book no time and no roll, but each is a turn. Verified consequences: (1) an open payment card lapses (#use: decision.closed dec.pay.t12.1 expired; "#pay" afterwards "NOT PAID"; established R3 find_trade-consent F2); (2) the PULSE "repeat" exclusion of two equal consecutive inputs no longer applies ("#rest 30, #rest 30": second not rolled; "#rest 30, #drop …, #rest 30": rolled); (3) the key of the next PULSE draw shifts with the turn number, so dropping and taking back any item (two clicks, no time) draws the next rest anew: 5 of 19 rest outcomes flipped (q6). None of this is new in kind (#equip on .270 does the same: p2d/p2e identical on both builds), but the reach grew from one command to four one-click buttons; no test pins it and neither M3 nor the canon mentions that administration counts as a turn.
+-- note: Not a regression in kind (.270 allowed the same turn step with #equip). Expected in play: occasional (a potion or pick-up between a payment card and "Bezahlen…"); the free re-draw matters only to a player who looks for it (delete a turn whose PULSE result he dislikes, click twice, send again). Whether administration should count as a turn is a decision the plan did not ask for; R3.
+
+=== #66 GPR5: nur Handlungen mit vollständig korrekter Wirkung ohne Modell [verbindlich / teilweise]
+-- requirement: Only actions whose complete effect is correct without model processing become fast system actions (GPR5).
+-- evidence: src/v4/native_actions.js:17, :27-33, :42-46, :81 (the set and its limits). Tests tests/ui/e7_inventory.test.js:123-153, :202-238. run: probes/p9_f2_excluded.mjs, probes/q5_take_beside.mjs.
+-- deviation: Held for every use beyond food and restoratives, for traders, foes, shut containers and keepers the engine knows. Not held for a thing beside a present non-trader person (established R2 find_trade-consent F1): its complete effect would need the person's reaction.
+-- note: 
+
+=== #80 Katalog §3.1 Registrieren, Beförderung [vorschlag / nicht_umgesetzt]
+-- requirement: Planned: C at first (free-text draft); B through the offer acceptance once §3.4 "Engine-Angebot annehmen" stands.
+-- evidence: No draft button and no typed path for guild.register or guild.promote (grep "regist|promot" in src/ui, src/action_composer.js, src/ui_trade.js: only the turn card's word list, src/ui/model/turn_changes.js:24). read.
+-- deviation: Neither the draft nor the typed acceptance exists; registering and promotion work by free text as on .270.
+-- note: Not in the scope line of stage sheet E6 or §6.6; no report says why the draft was left out.
+
+=== #84 Katalog §3.2 Benutzen [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: existing selection type use; A: extend the menu to the checked set; kind of turn by F2.
+-- evidence: src/ui/model/panes.js:106-112 (useAs "system" for a restorative or food, "turn" for a tool, a Return Stone, a Skill Stone that can teach); src/ui/view/hub.js:174-175; src/action_composer.js:277-278; src/action_input.js:379-388 (the composer's old menu, unchanged). Test tests/ui/e7_inventory.test.js:240-261. run: probes/p3_e7_counter.mjs, probes/p10_stone.mjs.
+-- deviation: The old menu ("Gegenstände" in the composer) is unchanged; the wider set lives in the inventory pane and is split by F2 into "Benutzen" (system action) and "Benutzen…" (typed turn, draft). Not offered: gear as a use, a manual (studied in the Charakter pane), a consumable without a restorative profile (in the catalogue only the arrow). Sensible: one place per item and the split F2 asks for.
+-- note: "Benutzen…" is also offered for a Guild plate and a contract slip (use "tool"): a narrated turn that books nothing.
+
+=== #85 Katalog §3.2 Aufnehmen (Boden) [verbindlich / teilweise]
+-- requirement: Planned: A for free ground objects · new selection type take · Entwurf · kind of turn by F2; with a keeper or a shut container C (the "Take…" draft stays).
+-- evidence: src/v4/native_actions.js:27-33, :63-71; src/ui/model/panes.js:74-77; src/ui/view/hub.js:147-150; src/action_composer.js:281; src/hud.js:219-228 ("Take…", unchanged since .270, lists only groundAccess objects). Tests tests/ui/e7_inventory.test.js:62-74, :222-238, :263-275. run: probes/q5_take_beside.mjs.
+-- deviation: No selection type take: after F2 the free object is the system command #take, sent at once (sensible: a system command cannot be a typed draft; dropping undoes it). The pane says why it holds back ("Ein Händler ist hier: …", "Gegner in der Nähe: …"). Missing: a thing beside a present non-trader person is taken at once (established R2 find_trade-consent F1; q5).
+-- note: The pane takes the whole stack. The plan's "Take… bleibt für Objekte mit Hüter" rests on a wrong premise: the HUD's "Take…" never listed a kept thing.
+
+=== #86 Katalog §3.2 Ablegen (fallen lassen) [verbindlich / sinnvolle_abweichung]
+-- requirement: Planned: B · confirmation only for equipped or contract-bound pieces, else a draft · new selection type drop.
+-- evidence: src/v4/native_actions.js:72-76; src/ui/model/panes.js:101, :112; src/ui/view/hub.js:168-169, :177; src/action_composer.js:282. Tests tests/ui/e7_inventory.test.js:101-107, :250-253.
+-- deviation: No type drop: after F2 it is the system command #drop, sent at once; a contract piece is asked again in the same row; worn gear is taken off first with "Ablegen", so that confirmation case does not arise. Sensible for the same reasons as #take.
+-- note: No amount field: the pane drops the whole stack (a part only by typing "#drop <id> <n>"). HV-01 (established): one of four double clicks on a contract piece's "Fallen lassen" confirmed it.
+
+=== #88 Katalog §3.2 Verkaufen [vorschlag / nicht_umgesetzt]
+-- requirement: Planned: through trade (§3.4); a reference into the trade panel.
+-- evidence: src/ui/view/hub.js:163-186 (the inventory rows have no link to trade); the tab "Handel" exists when a partner is present (src/ui/view/hub.js:81; src/action_composer.js:264), the person card has "Handel" (hub.js:129). read.
+-- deviation: No reference from an item to the trade pane.
+-- note: The purpose holds: there is no selling path outside trade, and the trade pane is one click away.
+
+=== #96 Katalog §3.4 Freie Zahlung (Zahlungskarte) [verbindlich / sinnvolle_abweichung]
+-- requirement: Planned: the card gets a confirmation button in the design system that sends #pay <ID> (B · system action · Bestätigung).
+-- evidence: src/ui/model/panes.js:52-58; src/ui/view/hub.js:37, :45-53, :306-311; src/action_composer.js:292; src/display.js (card markup unchanged since .270). Test tests/ui/e8_growth.test.js:220-243. run: probes/p15_assign_pay.mjs.
+-- deviation: The button is not on the card in the message but in the status bar above the input ("Zahlung offen: … Bezahlen…", then "Wirklich zahlen? Geldbeutel danach …" with "Ja, zahlen"). Sensible: only what stands above the input is current (§6.3), and no saved record markup had to change. It sends exactly #pay <id>.
+-- note: The card lapses with any administration command sent first (row "GPR5 (Zugzähler)"; find_trade-consent F2, R3).
+
+=== #97 Katalog §3.4 Engine-Angebot annehmen [vorschlag / zurueckgestellt]
+-- requirement: Planned: B · typed turn · Bestätigung for gate fee, registration, Guild primers, smith's wares; [offen] whether tradeDraft allows offers without a present trader: if yes through trade.accept, if not it stays free text until a narrow selection type is approved.
+-- evidence: src/trade_input.js:8-14 (partners are present NPCs), :36-38 (localOffers: open, not a gate offer, seller = that partner), :51-55 (tradeDraft refuses another partner); src/v4/guild.js:67 (offer.registration has the seller "guild"). read.
+-- deviation: The catalog's own fallback applies: tradeDraft takes no offer of a seller who is not a present person (gate, Guild), so gate fee and registration stay free text "until a narrow selection type is approved"; wares of a present seller go through the existing trade pane.
+-- note: Stage sheet E8 point 1 names "Engine-Angebote"; M4 does not record that the open point was examined.
+
+=== #100 Katalog §3.5 Suchen [vorschlag / nicht_umgesetzt]
+-- requirement: Planned: C · a draft (what he looks for is language).
+-- evidence: No draft for a search in src/ui/view/hub.js or src/ui/model/panes.js. read.
+-- deviation: Not built; searching is free text as before.
+-- note: Stage sheet E8 point 1 names §3.5.
+
+=== #104 Katalog §3.6 Passive annehmen, ablehnen [verbindlich / sinnvolle_abweichung]
+-- requirement: Planned: B · typed turn · Bestätigung · new selection types (passive.*); with full slots the choice of the Passive to replace.
+-- evidence: src/action_input.js:174-185, :209-216; src/ui/model/growth.js:25-29; src/ui/view/hub.js:203-207, :380-387; src/action_composer.js:289-290; src/v4/commands.js:1606, :1619 (the handler passes a Passive on). run: probes/p4_e8_gaps.mjs part 1 (out/p4.txt: four slots held, a legendary offer: the pane lists the four Passives to give up; typed accept without one is refused "all 4 Passive slots are held"; with one it books passive.defined, passive.lost, passive.gained, growth.decided, decision.closed, pulse.rolled, equal to the planned passive.accept; the decline equals the planned decline).
+-- deviation: One pair of types (development.accept {offer, replace}, development.decline {offer}) serves Passives, Skills and the class choice instead of separate passive.* types. Sensible: these are the fields of the planner command of the same name (content/commands.json lists Passives under development.accept), and the handler dispatches by the offer.
+-- note: No test of tests/ui has a Passive offer; the full-slots case is only in my run. The refusal texts are the engine's English lines behind "Nicht möglich: ".
+
+=== #107 Katalog §3.6 Klassenwahl: Ablehnen verschiebt nur ("Später") [verbindlich / teilweise]
+-- requirement: Planned: declining the class choice only postpones it (catalog §3.6, "B · wie oben").
+-- evidence: src/ui/view/hub.js:202 (second step "Die Klassenwahl verschieben? …"); src/action_composer.js:290 (typed development.decline, immediate); src/v4/commands.js:1615 ("CLASS CHOICE POSTPONED", no event). run: probes/q4_later.mjs + q4b_distinct.mjs (out/q4.txt, out/q4b.txt): in 39 distinct archived states with an open class choice "Später" is a narrated turn (action "context") that books only pulse.rolled, advances the turn, and leaves the offer open; in 2 of them the PULSE window opens ("danger" s08_handel@35, "trouble" s07_kampf@35 = s10_charakter@35).
+-- deviation: The engine only postpones, but the button costs a narrated turn with narration and world reading and a PULSE draw that can start an incident, after a second step D3 does not ask for. Built as the plan said ("wie oben"): the plan made a turn of a non-action.
+-- note: Free text "maybe later" planned as development.decline books the same (equality holds). HV-01 (established): a double click on "Später" sends the turn (4 of 4).
+
+=== #108 Katalog §3.6 Offene Angebote anzeigen [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: a counter at the Charakter tab, cards in the pane.
+-- evidence: src/ui/view/hub.js:84 (attention mark of the tab), :30 (status bar: "n offene Angebote", "n freie Attributpunkte"), :198-208 (cards); src/ui/model/status.js:23. Test tests/ui/e3_hub.test.js:29-39. run: probes/p4_e8_gaps.mjs part 3.
+-- deviation: The tab carries an attention mark, not a number; the number stands in the status bar. Equivalent for the player.
+-- note: 
+
+=== #109 Katalog §3.7 Skill Stone verwenden [verbindlich / teilweise]
+-- requirement: Planned: B · typed turn · Bestätigung ("verbraucht den Stein") through the existing selection type use; the Forge call stays.
+-- evidence: src/ui/model/panes.js:109-112; src/ui/view/hub.js:175 ("Benutzen…", title "als Spielzug mit Erzählung"); src/action_composer.js:278 (proposeTyped without immediate: a draft "Benutzen: <name>"). run: probes/p10_stone.mjs (out/p10_stone.txt: s07_kampf@44: no planner call, one forge call, skill.learned, object.consumed).
+-- deviation: A typed turn with the Forge call, never a system action: as planned. Instead of a confirmation that says the stone is used up there is a draft chip that needs "Aktion senden": a slip is caught, but nothing tells him the stone is spent.
+-- note: F2 is met. No test of tests/ui uses a Skill Stone.
+
+=== #111 Katalog §3.7 Bei einem Lehrer üben [verbindlich / sinnvolle_abweichung]
+-- requirement: Planned: B when a teaching commitment exists (the lesson itself is bought through trade); addressing and negotiating: C.
+-- evidence: src/action_input.js:198-206; src/ui/model/growth.js:36-38; src/ui/view/hub.js:216, :218-220; src/ui/model/people.js:57-60; src/action_composer.js:296. Test tests/ui/e8_growth.test.js:180-195. run: probes/p11_learning.mjs part 2 (a teacher without a commitment is not listed and a typed lesson is refused).
+-- deviation: A teacher with a commitment gets "Um Unterricht bitten…", a draft of his own words, not a typed lesson: what to learn is his to name. A goal begun with a teacher continues typed under "Weiterlernen" (the handler takes the goal's teacher when present, src/v4/growth.js:386-399). Sensible; found in the implementer's own review.
+-- note: In the mixed mode study and train are host-guided (tests/ui/e8_growth.test.js:107-148).
+
+=== #114 Katalog §3.9 Charaktererstellung [verbindlich / zurueckgestellt]
+-- requirement: Selection cards that send the ordinary creation message; low priority, E11.
+-- evidence: Nothing built (row F10 / E11). read.
+-- deviation: Not ordered (F10).
+-- note: 
+
+=== #119 §6.6 UI-3 Leitlinie [verbindlich / teilweise]
+-- requirement: No new mechanics for the UI; every action uses a handler that books today; what needs an NPC decision or an interpretation of the intent stays a draft (§6.6).
+-- evidence: git diff 19b4e8f5 d853050e src/v4 (run: only previewCommand, the AFTER_TRAVEL_TYPES export, three dead-PC refusals in party_actions.js and one refusal text in runtime.js); drafts: src/ui/view/hub.js:151-155 (obstacles), src/ui/model/people.js:51-60 (talk, lesson). run: probes/q5_take_beside.mjs.
+-- deviation: Held except for taking a thing beside a present non-trader person, which would need that person's decision and runs at once (established R2 find_trade-consent F1).
+-- note: 
+
+=== #125 §6.8 Anmerkungen aus Spielerwissen nach F8 [verbindlich / teilweise]
+-- requirement: Notes from player knowledge as F8 lists them.
+-- evidence: See row "F8: spielerbekannte Anmerkungen".
+-- deviation: Items lying in known rooms and the level state of the HUD are missing; feature names only in the SVG tooltip.
+-- note: 
+
+=== #129 §6.9 Anwesende: Karten mit Bezeichnung, Tätigkeit, Wahrnehmung, Partystatus, Absprachen, Erinnerungen [verbindlich / teilweise]
+-- requirement: Cards for people and creatures with the scene label (sceneHandle), activity as in the HUD, awareness, party status, open agreements and debts (agreementsWith), last shared memories; scope by F9.
+-- evidence: src/ui/model/people.js:19-48; src/ui/view/hub.js:125-140. Tests tests/ui/e10_people.test.js:21-63. run: probes/p7_people.mjs.
+-- deviation: Every field is there. In a fight a foe's distance is the pre-fight band (established R2 find_secrecy-cards F2).
+-- note: Beyond F9's list the card shows the distance and the marks dead/hostile, which the HUD and the composer show too.
+
+=== #144 E6.2 Dateien [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: action_input.js (type table); action_composer.js; ui/model/quests.js, panes/quests.js, panes/rest.js; v4/native_actions.js; hud.js (board card, new records only).
+-- evidence: src/action_input.js, src/action_composer.js, src/v4/native_actions.js as planned; the models in src/ui/model/panes.js (questsModel, boardHere) and src/ui/model/rest.js, the view in src/ui/view/hub.js (questsHtml); no src/ui/view/panes/ directory; src/hud.js unchanged since .270 (git diff 5ae062b9 d853050e: empty).
+-- deviation: Panes as functions of one hub module instead of one file per pane; the board card stayed as it was (the board is read by a typed turn, accepting stays on the card).
+-- note: 
+
+=== #146 E6.4 Neue Komponenten [vorschlag / teilweise]
+-- requirement: Three selection types; a preview of the turn-in; the confirmation row.
+-- evidence: src/action_input.js:111-151 (three types); :130-134 (the desk on a private copy: pay and net); src/ui/view/hub.js:106-109 (confirm row). run: probes/q3_turnin_share.mjs (out/q3.txt).
+-- deviation: The preview runs (early refusal) but its amounts are shown nowhere (check.preview.pay/net are read by no code; grep). With a credited companion (s08_handel up to 45, a #go to the hall, a scripted confirmed arrival) the button reads "Abgeben (330 cp)", the preview computes net 165, the desk pays 330 and passes 165 to Ossen at once (coin.changed pc +330, party.claim, coin.changed pc -165, coin.changed npc.ossen +165); only the turn card afterwards tells "+1 Gold 6 Silver 5 Copper".
+-- note: No archived state has a ready contract with a credited companion inside a hall (probes/p5b_turnin_party.mjs: 0), hence the one scripted step. Display only; the booking is right. Severity R4.
+
+=== #148 E6.6 Risiken und Gegenbeispiele [vorschlag / teilweise]
+-- requirement: First board look calls the generator and takes time; the turn-in distributes party shares at once; giving up is final; ready by engine count or by the story (quest.ready); turn-in at another hall than the accepting one is allowed.
+-- evidence: run: probes/p5_e6.mjs part b (typed board.read on a day without a board: calls ["board","board"], no planner; a failing generator books offer.created and board.failed only and says "You can read it again now."); probes/q3_turnin_share.mjs; src/v4/guild.js:508-532 (contractReady: engine counts and q.ready alternatives); src/action_input.js:126 (any hall); src/ui/view/hub.js:106-109 (abandon asked again).
+-- deviation: Handled: generator, finality (second step), both kinds of readiness, any hall. Not handled: the immediate turn-in does not show the companion's share before it is paid (E6.4). The second step of "Aufgeben…" is passed by a double click (established R2 host_views HV-01).
+-- note: 
+
+=== #149 E6.7 Abnahmekriterien [verbindlich / teilweise]
+-- requirement: Typed selection, planned free text and (where present) the system command book the same events; turn-in only in a hall; no payout without arrival; giving up only after confirmation; "bis zum Morgen" books the same minutes as the planner command with until.
+-- evidence: Tests tests/ui/e6_quests.test.js:50-65 (turn-in equal, no planner call), :93-105 (abandon at the desk and on the road equal), :116-132 (board equal), :71 (only in a hall), :85-90 (typed turn-in on the road pays nothing), :106-113 (second step), :145-172 (until morning and dawn = planner until). run: 7/7 (out/run_stage_tests.txt).
+-- deviation: All met in Node. "Aufgeben nur nach Bestätigung" does not hold against a double click in the browser: the confirm button is drawn under the pointer (7 of 8; established R2 host_views HV-01, not re-run by me).
+-- note: No payout without arrival is also established for the conditional turn-in (find_quest-pay-travel F9, INTENDED).
+
+=== #152 E6.10 Zwischencommits [vorschlag / sinnvolle_abweichung]
+-- requirement: C1 types and tests · C2 rest · C3 pane.
+-- evidence: git log 5ae062b9..588de253 (run): E6 and E7 are one commit 462f6d6c ("M3 E6–E7 …").
+-- deviation: One commit per milestone instead of three per stage; the milestone was the unit of testing and of rollback (.273).
+-- note: A single part (e.g. the rest change) cannot be reverted alone from git.
+
+=== #155 E7.1 Ziel und Umfang [verbindlich / teilweise]
+-- requirement: Action catalog §3.2; kind of turn by F2.
+-- evidence: src/v4/native_actions.js:48-82; src/ui/model/panes.js:64-118; src/ui/view/hub.js:142-186; src/action_composer.js:273-283; src/action_input.js:155-171. Tests tests/ui/e7_inventory.test.js (11 tests).
+-- deviation: Ausrüsten, Ablegen, Vergleichen, Benutzen, Aufnehmen, Fallen lassen and Geben exist with the kind of turn F2 decided. Missing: the reference from an item to the trade pane ("Verkaufen"); taking also catches things beside a present non-trader person (established R2 find_trade-consent F1).
+-- note: 
+
+=== #156 E7.2 Dateien [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: action_input.js; v4/native_actions.js; ui/model/inventory.js, panes/inventory.js, ground list in the Anwesende pane; hud.js ("Take…" stays for objects with a keeper).
+-- evidence: src/action_input.js (give), src/v4/native_actions.js, src/ui/model/panes.js (inventoryModel, presentModel), src/ui/model/system_actions.js (new: preview and German reasons), src/ui/view/hub.js (inventoryHtml, presentHtml), src/commands.js (help, fight refusal); src/hud.js unchanged (its "Take…" lists only groundAccess objects, :219-228).
+-- deviation: One models file and one hub view instead of per-pane files. The plan's premise that "Take…" serves objects with a keeper is wrong: it never listed a kept thing, so such things are free text only.
+-- note: 
+
+=== #158 E7.4 Neue Komponenten [vorschlag / sinnvolle_abweichung]
+-- requirement: Selection types take, drop, give; #unequip; the extended Benutzen menu.
+-- evidence: src/action_input.js:155-171 (give); src/v4/native_actions.js:54-76 (#unequip, #take, #drop as system commands); src/ui/model/panes.js:106-112 (Benutzen/Benutzen…).
+-- deviation: take and drop became system commands instead of selection types, as F2 (decided after the catalog) makes them system actions.
+-- note: 
+
+=== #160 E7.6 Risiken und Gegenbeispiele [vorschlag / teilweise]
+-- requirement: "Geben" books without acceptance check; quantities and stack split; equipped and contract-bound pieces; a trader's ware and objects with a keeper; after a GO of the same message taking is blocked; system actions without narration take away mood.
+-- evidence: src/ui/view/hub.js:170-172, :355-364 (give asked again, amount field; giveAmount :59-63); tests tests/ui/e7_inventory.test.js:179-200, :277-281 (one of a stack), :250-253 (contract piece asked again), :222-238 (trader), :263-275 (his own thing); src/v4/native_actions.js:37, :74 (whole message; worn gear refused for #drop). run: probes/q5_take_beside.mjs.
+-- deviation: Handled: confirmation for give, give quantity, worn and contract pieces, trader wares, the order rule (a system action is the whole message), mood (free text stays). Not handled: things beside a present person whose keeper the engine does not record (established R2 find_trade-consent F1). Take and drop in the pane move the whole stack (a part only by typing).
+-- note: 
+
+=== #161 E7.7 Abnahmekriterien [verbindlich / teilweise]
+-- requirement: Equality probes per type; system action without model call; taking only free ground objects; giving only to people present and only after confirmation; in a fight only the existing combat uses.
+-- evidence: Tests tests/ui/e7_inventory.test.js:62-121 (take, use, drop, unequip equal to the planned command, no call), :155-200 (give equal, only to a person here, quantity), :240-261 (pane: give asked again; in a fight the pane only reads), :139-145 (fight). run: 11/11; probes/q5_take_beside.mjs.
+-- deviation: Four of five criteria met. "Aufnehmen nur freier Bodenobjekte" fails for a thing beside a present non-trader person (s01_stadt@99 weir basket, re-run; established R2 find_trade-consent F1).
+-- note: 
+
+=== #162 E7.8 Regressionstests [verbindlich / teilweise]
+-- requirement: Counter-probes: keeper, shut container, trader's ware, quantity above stock, fight.
+-- evidence: Tests tests/ui/e7_inventory.test.js:131-138 (a kept thing: Ossen's weapon exists in that state, probes/p3_e7_counter.mjs line 1), :222-238 (trader), :172 (give above stock), :139-145 (fight). run: probes/p9_f2_excluded.mjs part 3 (shut chest: #take refused, preview "Es liegt in einem verschlossenen Behälter."), probes/p3_e7_counter.mjs ("#drop … 9" → "He carries 1 …", "#take … 9" → "There are 1 …", 0 events).
+-- deviation: Not in the suite: the shut container, a ware on sale through the handler's "for sale" path, and #take/#drop above stock (my runs cover them).
+-- note: 
+
+=== #164 E7.10 Zwischencommits [vorschlag / sinnvolle_abweichung]
+-- requirement: C1 system actions · C2 selection types · C3 pane.
+-- evidence: git log (run): one commit 462f6d6c with E6.
+-- deviation: One commit per milestone.
+-- note: 
+
+=== #166 E7.12 Kriterien für den GPT-Diffreview [verbindlich / teilweise]
+-- requirement: Canon §9 (TAKE) touched only after F2 and then updated in the canon; no NPC consent by a click; no new handler.
+-- evidence: 02_DESIGN_KANON.md:199; src/v4/commands.js:1212-1238 (give handler unchanged), src/ui/view/hub.js:170-172 (give asked again); git diff (run): no new handler. run: probes/q5_take_beside.mjs.
+-- deviation: Canon and handlers as required; give needs the second step. A click on "Aufheben" still takes a thing a present non-trader person may own, without that person's say (established R2 find_trade-consent F1).
+-- note: 
+
+=== #167 E8.1 Ziel und Umfang [verbindlich / teilweise]
+-- requirement: Action catalog §3.4 (payment card, engine offers), §3.5, §3.6, §3.7.
+-- evidence: src/ui/model/panes.js:52-58 and src/ui/view/hub.js:45-53 (payment card); :151-155 (obstacle drafts); src/ui/model/growth.js; src/ui/view/hub.js:188-225; src/action_input.js:172-228. Tests tests/ui/e8_growth.test.js (10 tests).
+-- deviation: Built: payment card, obstacle and feature drafts, development offers, class choice, Stat Points, manuals, teachers, practice. Not built: the search draft (§3.5), a typed acceptance of engine offers without a present seller (§3.4, the catalog's own fallback to free text). Differs from the catalog: the Skill Stone has no confirmation; "Später" is a narrated turn (catalog rows).
+-- note: 
+
+=== #168 E8.2 Dateien [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: action_input.js; ui/view/panes/sheet.js; ui/model/growth.js; display.js (payment card, new records only).
+-- evidence: src/action_input.js, src/ui/model/growth.js as planned; the sheet in src/ui/view/hub.js (sheetHtml); the payment button in the status bar (hub.js:37, :45-53) from src/ui/model/panes.js:52-58; src/display.js unchanged since .270 (git diff: empty).
+-- deviation: The payment confirmation sits above the input instead of in the saved card markup: no record markup changes, and only the current card is offered.
+-- note: 
+
+=== #173 E8.7 Abnahmekriterien [verbindlich / teilweise]
+-- requirement: Equality probes; every final decision only after confirmation; #assign as one atomic command; no surface for anything hidden.
+-- evidence: Tests tests/ui/e8_growth.test.js:53-69 (Skill evolution accepted and declined, E class option = planned), :84-97 (practice, training = planned), :197-218 (assign atomic; pane asks again), :245-258 (no hidden feature listed). run: probes/p4_e8_gaps.mjs (Passive with replace = planned), probes/p11_learning.mjs (study = planned).
+-- deviation: Met: equality (two cases only by my runs), the atomic #assign, nothing hidden. "Every final decision only after confirmation": accept, decline, class option and assign are asked again; the Skill Stone (consumed, a permanent Skill) is a draft without a confirmation.
+-- note: HV-01 (established, host): "Wählen…" and "Verteilen…" were not passed by a double click (0 of 4 each).
+
+=== #174 E8.8 Regressionstests [verbindlich / teilweise]
+-- requirement: Counter-probes: full slots, fight, missing source, rank.
+-- evidence: Tests tests/ui/e8_growth.test.js:78-81 (fight), :73, :76 (offer gone, missing manual). run: probes/p4_e8_gaps.mjs part 1 (full slots), probes/p11_learning.mjs part 3 (rank: "it is an E-Rank item; Alaric's Power Rank is F …"), probes/p8b_equip_rank.mjs.
+-- deviation: Full slots and rank are not in the suite (only in my runs).
+-- note: 
+
+=== #176 E8.10 Zwischencommits [vorschlag / sinnvolle_abweichung]
+-- requirement: C1 Stat Points · C2 offers · C3 learning · C4 environment and payment card.
+-- evidence: git log (run): one commit 5705630a with E9.
+-- deviation: One commit per milestone.
+-- note: 
+
+=== #179 E9.1 Ziel und Umfang [verbindlich / teilweise]
+-- requirement: Map per §6.8 and F8.
+-- evidence: src/ui/model/dungeon_map.js; src/ui/view/dungeon_map_svg.js; src/ui/view/hub.js:22, :426. Tests tests/ui/e9_map.test.js (4 tests).
+-- deviation: Schema, known rooms and ways, secrecy, way back, stub, click as travel option: met. Missing F8 annotations: items lying in known rooms and the level state as in the HUD (row F8).
+-- note: HV-10 (R3, established): at the default width the current part and the next step are cut off.
+
+=== #180 E9.2 Dateien [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: ui/model/dungeon_map.js; ui/view/dungeon_map_svg.js; panes/map.js; style.css.
+-- evidence: src/ui/model/dungeon_map.js, src/ui/view/dungeon_map_svg.js, style.css:330-349 as planned; the pane is a branch of src/ui/view/hub.js (:22 tab, :426 draw) instead of panes/map.js.
+-- deviation: Same reason as E6.2.
+-- note: 
+
+=== #181 E9.3 Genutzte Enginefunktionen [vorschlag / teilweise]
+-- requirement: roomKnown, visited, exitsFrom, roomsOf, dungeonText, sectionStep, featuresAt, hudRows/floorText, positionOf, mapText as comparison.
+-- evidence: src/ui/model/dungeon_map.js:8-10 (roomKnown, visited, exitsFrom, roomsOf, blockerOf, dungeonText, featuresAt, travelOptions → sectionStep); tests/ui/e9_map.test.js:13 (mapText); grep: hudRows, floorText, positionOf not used.
+-- deviation: hudRows/floorText are not read, so the level state of the HUD is not on the map (the missing F8 annotation); the position is scene.at.
+-- note: dungeonText is computed into the model but not shown.
+
+=== #188 E9.10 Zwischencommits [vorschlag / sinnvolle_abweichung]
+-- requirement: C1 model and secrecy test · C2 view · C3 link to the travel draft.
+-- evidence: git log (run): one commit 5705630a with E8.
+-- deviation: One commit per milestone.
+-- note: 
+
+=== #191 E10.1 Ziel und Umfang [verbindlich / teilweise]
+-- requirement: §6.9 and F9.
+-- evidence: src/ui/model/people.js; src/ui/view/hub.js:120-157, :328-335; src/ui_party.js; src/action_composer.js:293-304. Tests tests/ui/e10_people.test.js (5 tests), e10_party_pane.test.js (3 tests).
+-- deviation: All parts exist. In a fight a foe's card shows the pre-fight distance (established R2 find_secrecy-cards F2).
+-- note: R3 established: "Angreifen…" on people the fight control cannot take (secrecy-cards F4), "Einladen" on hostile people (trade-consent F4), "null"/raw ids for unnamed people (trade-consent F3).
+
+=== #192 E10.2 Dateien [vorschlag / sinnvolle_abweichung]
+-- requirement: Planned: ui/model/{present,party}.js; panes/present.js, panes/party.js; ui_party.js.
+-- evidence: src/ui/model/people.js (cards), src/ui/model/panes.js:64-80 (presentModel), src/ui/view/hub.js (personCardsHtml, presentHtml), src/ui_party.js (party pane, .270 panel extended).
+-- deviation: Same reason as E6.2.
+-- note: 
+
+=== #196 E10.6 Risiken und Gegenbeispiele [vorschlag / teilweise]
+-- requirement: Showing data Alaric does not know; a click that looks like consent; inviting an NPC who already declined; a companion absent (last known state).
+-- evidence: Tests tests/ui/e10_people.test.js:35-63 (secrecy), :65-86 (jumps); src/action_composer.js:301-304 (attack only marks; invite is the request); src/v4/party_actions.js:150-151 (a second invitation in the same situation: "has already declined", no call); src/party.js:446-451 (absent: last seen). run: probes/p7_people.mjs (second invitation: calls [], panel "null has already declined this invitation."; the card still offers "Einladen").
+-- deviation: Hidden data, consent and the absent companion are handled. Open: the stale fight band on a foe's card (established R2 secrecy-cards F2); "Einladen" stays on the card of a person who declined (the engine answers without a call) and on hostile people's cards (established R3 trade-consent F4); a double click on a tab can hit a party control (established R2 host_views HV-02).
+-- note: 
+
+=== #200 E10.10 Zwischencommits [vorschlag / sinnvolle_abweichung]
+-- requirement: C1 models · C2 Anwesende · C3 Party.
+-- evidence: git log (run): one commit 7348dc67, then the review fixes 1b9b376e and d853050e.
+-- deviation: One commit for the stage.
+-- note: 
+
+=== #203 E11 (optional) Charaktererstellung über Auswahlkarten [verbindlich / zurueckgestellt]
+-- requirement: Cards for the class and two starter abilities that send the ordinary creation message; only on explicit request (F10).
+-- evidence: Not built (row F10 / E11). read.
+-- deviation: Not ordered (masterplan §3a; F10).
+-- note: 
+

@@ -1,0 +1,321 @@
+== src/ui/view/hub.js: 60 interpolations directly escaped, 146 others
+    src/ui/view/hub.js:30  ${m.freePoints}
+    src/ui/view/hub.js:30  ${m.offers}
+    src/ui/view/hub.js:30  ${m.offers === 1 ? 's' : ''}
+    src/ui/view/hub.js:30  ${m.offers === 1 ? '' : 'e'}
+    src/ui/view/hub.js:31  ${p.here ? '' : ' av-off'}
+    src/ui/view/hub.js:31  ${p.hp !== null ? ` <small>${p.hp}/${p.max}</small>` : ''}
+    src/ui/view/hub.js:31  ${p.hp}
+    src/ui/view/hub.js:31  ${p.max}
+    src/ui/view/hub.js:32  ${m.dead ? ' av-dead' : ''}
+    src/ui/view/hub.js:33  ${m.guild ? ` · Gilde ${esc(m.guild)}` : ''}
+    src/ui/view/hub.js:33  ${m.combat ? ' · <b class="av-fight">Kampf läuft</b>' : ''}
+    src/ui/view/hub.js:34  ${meter('hp', m.hp.v, m.hp.max)}
+    src/ui/view/hub.js:34  ${meter('mp', m.mp.v, m.mp.max)}
+    src/ui/view/hub.js:34  ${meter('sta', m.sta.v, m.sta.max)}
+    src/ui/view/hub.js:34  ${meter('xp', m.xp.v, m.xp.max)}
+    src/ui/view/hub.js:35  ${m.town ? ` · ${esc(m.town)}` : ''}
+    src/ui/view/hub.js:36  ${hints.length || party ? `<div class="av-status-extra">${hints.map((h) => `<span class="av-attn">${esc(h)}</...}
+    src/ui/view/hub.js:36  ${hints.map((h) => `<span class="av-attn">${esc(h)}</span>`).join('')}
+    src/ui/view/hub.js:36  ${party ? `<span class="av-party-marks">${party}</span>` : ''}
+    src/ui/view/hub.js:36  ${party}
+    src/ui/view/hub.js:47  ${list.map((p) => `<div class="av-payment">}
+    src/ui/view/hub.js:48  ${p.what ? ` für ${esc(p.what)}` : ''}
+    src/ui/view/hub.js:50  ${p.afterText}
+    src/ui/view/hub.js:50  ${p.enough ? button('Ja, zahlen', { kind: 'danger', data: { 'av-pay-yes': p.id } }) : ''}
+    src/ui/view/hub.js:50  ${button('Abbrechen', { kind: 'small', data: { 'av-pay-no': p.id } })}
+    src/ui/view/hub.js:62  ${max}
+    src/ui/view/hub.js:98  ${button('Gildenbrett lesen', { kind: 'small', data: { 'av-board': '1' } })}
+    src/ui/view/hub.js:102  ${Number.isInteger(q.reward) ? ` (${q.reward} cp)` : ''}
+    src/ui/view/hub.js:102  ${q.reward}
+    src/ui/view/hub.js:104  ${q.hallName}
+    src/ui/view/hub.js:105  ${q.targetName}
+    src/ui/view/hub.js:108  ${button('Ja, aufgeben', { kind: 'danger', data: { 'av-abandon-yes': q.id } })}
+    src/ui/view/hub.js:108  ${button('Abbrechen', { kind: 'small', data: { 'av-abandon-no': q.id } })}
+    src/ui/view/hub.js:112  ${list.map((q) => card({ title: q.title, cls: q.ready ? 'av-card-ready' : ''}
+    src/ui/view/hub.js:114  ${q.reward}
+    src/ui/view/hub.js:115  ${q.goal ? `<p>${esc(q.goal)}</p>` : ''}
+    src/ui/view/hub.js:115  ${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}
+    src/ui/view/hub.js:115  ${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}
+    src/ui/view/hub.js:134  ${people.map((x) => card({ title: x.label}
+    src/ui/view/hub.js:137  ${x.agreements.length ? `<ul class="av-list av-agreements">${x.agreements.map((t) => `<li>${esc(t.length > 16...}
+    src/ui/view/hub.js:137  ${x.agreements.map((t) => `<li>${esc(t.length > 160 ? `${t.slice(0, 159)}…` : t)}</li>`).join('')}
+    src/ui/view/hub.js:137  ${t.slice(0, 159)}
+    src/ui/view/hub.js:138  ${x.moments.length ? disclosure('Gemeinsam erlebt', `<ul class="av-list">${x.moments.map((m) => `<li><small c...}
+    src/ui/view/hub.js:138  ${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.tex...}
+    src/ui/view/hub.js:138  ${m.text.slice(0, 159)}
+    src/ui/view/hub.js:143  ${m.people.map((x) => card({ title: x.label}
+    src/ui/view/hub.js:145  ${x.awareness}
+    src/ui/view/hub.js:147  ${m.ground.map((o) => `<li>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''}}
+    src/ui/view/hub.js:147  ${o.qty > 1 ? ` ×${o.qty}` : ''}
+    src/ui/view/hub.js:147  ${o.qty}
+    src/ui/view/hub.js:147  ${o.unit ? ` ${esc(o.unit)}` : ''}
+    src/ui/view/hub.js:148  ${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim"...}
+    src/ui/view/hub.js:154  ${m.features.map((f) => `<li>${esc(f.name)} <small class="av-dim">${esc(f.status)}</small>}
+    src/ui/view/hub.js:155  ${f.kind === 'obstacle' && f.status === 'active' ? draft('Versuchen…', `I try to get past the ${f.name}.`) + ...}
+    src/ui/view/hub.js:155  ${f.name}
+    src/ui/view/hub.js:155  ${draft('Untersuchen…', `I examine the ${f.name}.`)}
+    src/ui/view/hub.js:155  ${f.name}
+    src/ui/view/hub.js:165  ${m.worn.map((w) => `<span class="av-chip av-chip-gold">${esc(w.slot)}: ${esc(w.name)}}
+    src/ui/view/hub.js:166  ${w.unequip ? ` ${button('Ablegen', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} ablegen...}
+    src/ui/view/hub.js:166  ${button('Ablegen', { kind: 'small', data: { 'av-unequip': w.slot }, aria: `${w.name} ablegen` })}
+    src/ui/view/hub.js:166  ${w.name}
+    src/ui/view/hub.js:168  ${i.name}
+    src/ui/view/hub.js:169  ${button('Ja, fallen lassen', { kind: 'danger', data: { 'av-drop-yes': i.id } })}
+    src/ui/view/hub.js:169  ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}
+    src/ui/view/hub.js:170  ${m.people.map((p) => `<option value="${esc(p.id)}"${p.id === to ? ' selected' : ''}>${esc(p.label)}</option>...}
+    src/ui/view/hub.js:170  ${p.id === to ? ' selected' : ''}
+    src/ui/view/hub.js:171  ${i.units > 1 ? ` <label>Menge <input type="number" min="1" max="${i.units}" value="${esc(qty ?? 1)}" data-av...}
+    src/ui/view/hub.js:171  ${i.units}
+    src/ui/view/hub.js:172  ${button('Übergeben', { kind: 'danger', data: { 'av-give-yes': i.id } })}
+    src/ui/view/hub.js:172  ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}
+    src/ui/view/hub.js:182  ${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag...}
+    src/ui/view/hub.js:182  ${i.units > 1 ? ` ×${i.units}` : ''}
+    src/ui/view/hub.js:182  ${i.units}
+    src/ui/view/hub.js:182  ${i.quest ? ' <span class="av-tag av-tag-auftrag">Auftrag</span>' : ''}
+    src/ui/view/hub.js:183  ${row(i)}
+    src/ui/view/hub.js:183  ${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}
+    src/ui/view/hub.js:184  ${toLabel}
+    src/ui/view/hub.js:194  ${m.rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.value).replaceAll('\n', '<br>')}</dd>`).join('')}
+    src/ui/view/hub.js:195  ${m.freePoints}
+    src/ui/view/hub.js:197  ${extra}
+    src/ui/view/hub.js:197  ${button(yes, { kind: 'danger', data: { [`av-${kind}-yes`]: id } })}
+    src/ui/view/hub.js:197  ${kind}
+    src/ui/view/hub.js:197  ${button('Abbrechen', { kind: 'small', data: { 'av-growth-no': id } })}
+    src/ui/view/hub.js:201  ${x.name}
+    src/ui/view/hub.js:204  ${o.name}
+    src/ui/view/hub.js:204  ${o.replace ? ' Dafür gibt er dieses Passiv für immer auf:' : ''}
+    src/ui/view/hub.js:204  ${o.replace.map((p) => `<option value="${esc(p.id)}"${p.id === ui.replace ? ' selected' : ''}>${esc(p.name)}<...}
+    src/ui/view/hub.js:204  ${p.id === ui.replace ? ' selected' : ''}
+    src/ui/view/hub.js:206  ${o.name}
+    src/ui/view/hub.js:207  ${o.text ? `<p class="av-dim">${esc(o.text)}</p>` : ''}
+    src/ui/view/hub.js:207  ${o.blocked ? `<p class="av-why">${esc(o.blocked)}</p>` : ''}
+    src/ui/view/hub.js:207  ${accept}
+    src/ui/view/hub.js:207  ${decline}
+    src/ui/view/hub.js:210  ${g.stats.map((x) => `<span class="av-point"><span>${esc(x.label)} <small class="av-dim">${x.value}</small></...}
+    src/ui/view/hub.js:210  ${x.value}
+    src/ui/view/hub.js:211  ${button('−', { kind: 'small', data: { 'av-pt-minus': x.key }, aria: `${x.label} weniger`, disabled: !alloc[x...}
+    src/ui/view/hub.js:211  ${x.label}
+    src/ui/view/hub.js:211  ${alloc[x.key] ? `+${alloc[x.key]}` : '0'}
+    src/ui/view/hub.js:211  ${alloc[x.key]}
+    src/ui/view/hub.js:211  ${button('+', { kind: 'small', data: { 'av-pt-plus': x.key }, aria: `${x.label} mehr`, disabled: left <= 0 ||...}
+    src/ui/view/hub.js:211  ${x.label}
+    src/ui/view/hub.js:212  ${left}
+    src/ui/view/hub.js:212  ${c?.kind === 'assign' ? ask('assign', 'points', `Endgültig verteilen: ${Object.entries(alloc).filter(([, n])...}
+    src/ui/view/hub.js:212  ${Object.entries(alloc).filter(([, n]) => n).map(([k, n]) => `${k} +${n}`).join(', ')}
+    src/ui/view/hub.js:212  ${k}
+    src/ui/view/hub.js:212  ${n}
+    src/ui/view/hub.js:215  ${LEARN_DURATIONS.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.la...}
+    src/ui/view/hub.js:215  ${d.value === dur ? ' selected' : ''}
+    src/ui/view/hub.js:216  ${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}<...}
+    src/ui/view/hub.js:216  ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}
+    src/ui/view/hub.js:216  ${x.id}
+    src/ui/view/hub.js:217  ${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}...}
+    src/ui/view/hub.js:217  ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}
+    src/ui/view/hub.js:217  ${x.id}
+    src/ui/view/hub.js:220  ${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('Um Unterricht bitten…', { 'av-teach': x.id })}</li>`...}
+    src/ui/view/hub.js:220  ${learnBtn('Um Unterricht bitten…', { 'av-teach': x.id })}
+    src/ui/view/hub.js:221  ${L.skills.map((x) => `<li>${esc(x.name)} ${learnBtn('Üben', { 'av-learn': `train|learn|${x.id}` })}</li>`).j...}
+    src/ui/view/hub.js:221  ${learnBtn('Üben', { 'av-learn': `train|learn|${x.id}` })}
+    src/ui/view/hub.js:221  ${x.id}
+    src/ui/view/hub.js:222  ${L.stats.map((x) => learnBtn(x.label, { 'av-learn': `train|learn|${x.key}` })).join(' ')}
+    src/ui/view/hub.js:222  ${x.key}
+    src/ui/view/hub.js:224  ${offers}
+    src/ui/view/hub.js:244  ${t.key}
+    src/ui/view/hub.js:248  ${t.key}
+    src/ui/view/hub.js:250  ${t.icon}
+    src/ui/view/hub.js:256  ${k}
+    src/ui/view/hub.js:257  ${k}
+    src/ui/view/hub.js:316  ${to.dataset.avGiveSelect}
+    src/ui/view/hub.js:317  ${rep.dataset.avReplace}
+    src/ui/view/hub.js:321  ${q.dataset.avGiveQty}
+    src/ui/view/hub.js:325  ${k}
+    src/ui/view/hub.js:346  ${CSS.escape(no.dataset.avAbandonNo)}
+    src/ui/view/hub.js:358  ${CSS.escape(id)}
+    src/ui/view/hub.js:358  ${CSS.escape(id)}
+    src/ui/view/hub.js:365  ${CSS.escape(id)}
+    src/ui/view/hub.js:365  ${CSS.escape(id)}
+    src/ui/view/hub.js:369  ${k}
+    src/ui/view/hub.js:370  ${k}
+    src/ui/view/hub.js:383  ${CSS.escape(id)}
+    src/ui/view/hub.js:397  ${a.name}
+    src/ui/view/hub.js:397  ${CSS.escape(a.value)}
+    src/ui/view/hub.js:417  ${pending.id}
+    src/ui/view/hub.js:417  ${pending.id}
+    src/ui/view/hub.js:424  ${sheetUi.confirm.id}
+    src/ui/view/hub.js:450  ${closed.map((t) => t.label).join(', ')}
+    src/ui/view/hub.js:450  ${closed[0] && last[closed[0].key].disabled}
+== src/ui/view/components.js: 27 interpolations directly escaped, 33 others
+    src/ui/view/components.js:7  ${k}
+    src/ui/view/components.js:7  ${k}
+    src/ui/view/components.js:8  ${k}
+    src/ui/view/components.js:15  ${attrs({ title })}
+    src/ui/view/components.js:18  ${kind ? ` av-btn-${esc(kind)}` : ''}
+    src/ui/view/components.js:18  ${attrs({ ...data(d), disabled, 'aria-disabled': disabled ? 'true' : null, 'aria-pressed': pressed === null ?...}
+    src/ui/view/components.js:24  ${attrs({ ...data(d), disabled: !!disabled, 'aria-disabled': disabled ? 'true' : null, 'aria-pressed': String...}
+    src/ui/view/components.js:25  ${sub ? `<span class="av-option-sub">${esc(sub)}</span>` : ''}
+    src/ui/view/components.js:26  ${tags.length ? `<span class="av-tags">${tags.map(tag).join('')}</span>` : ''}
+    src/ui/view/components.js:26  ${tags.map(tag).join('')}
+    src/ui/view/components.js:26  ${disabled ? why(`Gesperrt: ${disabled}`) : ''}
+    src/ui/view/components.js:26  ${disabled}
+    src/ui/view/components.js:30  ${cls ? ` ${esc(cls)}` : ''}
+    src/ui/view/components.js:30  ${badges.join('')}
+    src/ui/view/components.js:31  ${meta ? `<div class="av-card-meta">${esc(meta)}</div>` : ''}
+    src/ui/view/components.js:31  ${body}
+    src/ui/view/components.js:31  ${actions ? `<div class="av-actions">${actions}</div>` : ''}
+    src/ui/view/components.js:31  ${actions}
+    src/ui/view/components.js:37  ${m}
+    src/ui/view/components.js:37  ${v}
+    src/ui/view/components.js:37  ${label}
+    src/ui/view/components.js:37  ${v}
+    src/ui/view/components.js:37  ${m}
+    src/ui/view/components.js:38  ${pct}
+    src/ui/view/components.js:39  ${v}
+    src/ui/view/components.js:39  ${m}
+    src/ui/view/components.js:42  ${count === null ? '' : ` <small>${esc(count)}</small>`}
+    src/ui/view/components.js:44  ${dim ? ' av-dim' : ''}
+    src/ui/view/components.js:49  ${attrs({ ...data(d), open })}
+    src/ui/view/components.js:49  ${inner}
+    src/ui/view/components.js:52  ${button(confirm, { kind: 'small', data: { ...d, 'av-confirm': 'yes' } })}
+    src/ui/view/components.js:52  ${button(cancel, { kind: 'quiet', data: { ...d, 'av-confirm': 'no' } })}
+    src/ui/view/components.js:55  ${rows.map((r) => `<li>${esc(r)}</li>`).join('')}
+== src/ui/view/turncard.js: 1 interpolations directly escaped, 7 others
+    src/ui/view/turncard.js:14  ${ICON[i.group] || ''}
+    src/ui/view/turncard.js:14  ${i.text}
+    src/ui/view/turncard.js:15  ${model.details.length}
+    src/ui/view/turncard.js:15  ${model.details.map((d) => `<li>${esc(d)}</li>`).join('')}
+    src/ui/view/turncard.js:16  ${chips}
+    src/ui/view/turncard.js:16  ${more}
+    src/ui/view/turncard.js:41  ${r}
+== src/ui/view/dungeon_map_svg.js: 12 interpolations directly escaped, 69 others
+    src/ui/view/dungeon_map_svg.js:24  ${row}
+    src/ui/view/dungeon_map_svg.js:24  ${col}
+    src/ui/view/dungeon_map_svg.js:30  ${t.slice(0, n - 1)}
+    src/ui/view/dungeon_map_svg.js:36  ${m.back[i]}
+    src/ui/view/dungeon_map_svg.js:36  ${id}
+    src/ui/view/dungeon_map_svg.js:37  ${e.from}
+    src/ui/view/dungeon_map_svg.js:37  ${e.to}
+    src/ui/view/dungeon_map_svg.js:37  ${e.to}
+    src/ui/view/dungeon_map_svg.js:37  ${e.from}
+    src/ui/view/dungeon_map_svg.js:44  ${18 + i * H}
+    src/ui/view/dungeon_map_svg.js:44  ${lv}
+    src/ui/view/dungeon_map_svg.js:49  ${onBack(e) ? ' av-map-back' : ''}
+    src/ui/view/dungeon_map_svg.js:49  ${e.blocked ? ' av-map-blocked' : ''}
+    src/ui/view/dungeon_map_svg.js:49  ${p.x}
+    src/ui/view/dungeon_map_svg.js:49  ${p.y}
+    src/ui/view/dungeon_map_svg.js:49  ${q.x}
+    src/ui/view/dungeon_map_svg.js:49  ${q.y}
+    src/ui/view/dungeon_map_svg.js:49  ${e.oneWay ? ' marker-end="url(#av-map-arrow)"' : ''}
+    src/ui/view/dungeon_map_svg.js:49  ${e.blocked}
+    src/ui/view/dungeon_map_svg.js:50  ${(p.x + q.x) / 2}
+    src/ui/view/dungeon_map_svg.js:50  ${(p.y + q.y) / 2 - 4}
+    src/ui/view/dungeon_map_svg.js:55  ${n.name}
+    src/ui/view/dungeon_map_svg.js:55  ${n.here ? ' (hier)' : ''}
+    src/ui/view/dungeon_map_svg.js:55  ${n.visited ? '' : ' (gesehen, nicht betreten)'}
+    src/ui/view/dungeon_map_svg.js:55  ${n.notes.length ? ` · ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}` : ''}
+    src/ui/view/dungeon_map_svg.js:55  ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}
+    src/ui/view/dungeon_map_svg.js:55  ${f.name}
+    src/ui/view/dungeon_map_svg.js:55  ${f.status}
+    src/ui/view/dungeon_map_svg.js:55  ${n.danger ? ` · ${n.danger} bekannte Gefahr${n.danger > 1 ? 'en' : ''}` : ''}
+    src/ui/view/dungeon_map_svg.js:55  ${n.danger}
+    src/ui/view/dungeon_map_svg.js:55  ${n.danger > 1 ? 'en' : ''}
+    src/ui/view/dungeon_map_svg.js:56  ${n.name}
+    src/ui/view/dungeon_map_svg.js:57  ${cls}
+    src/ui/view/dungeon_map_svg.js:57  ${go}
+    src/ui/view/dungeon_map_svg.js:57  ${p.x}
+    src/ui/view/dungeon_map_svg.js:57  ${p.y}
+    src/ui/view/dungeon_map_svg.js:57  ${BOX_W}
+    src/ui/view/dungeon_map_svg.js:57  ${BOX_H}
+    src/ui/view/dungeon_map_svg.js:58  ${p.x + BOX_W / 2}
+    src/ui/view/dungeon_map_svg.js:58  ${p.y + BOX_H / 2 + 4}
+    src/ui/view/dungeon_map_svg.js:58  ${n.name}
+    src/ui/view/dungeon_map_svg.js:59  ${n.notes.length ? `<text class="av-map-note" x="${p.x + BOX_W - 4}" y="${p.y + 11}" text-anchor="end">!</tex...}
+    src/ui/view/dungeon_map_svg.js:59  ${p.x + BOX_W - 4}
+    src/ui/view/dungeon_map_svg.js:59  ${p.y + 11}
+    src/ui/view/dungeon_map_svg.js:59  ${n.danger ? `<text class="av-map-danger" x="${p.x + 5}" y="${p.y + 11}">☠</text>` : ''}
+    src/ui/view/dungeon_map_svg.js:59  ${p.x + 5}
+    src/ui/view/dungeon_map_svg.js:59  ${p.y + 11}
+    src/ui/view/dungeon_map_svg.js:65  ${st.disabled ? ' av-map-sealed' : ''}
+    src/ui/view/dungeon_map_svg.js:65  ${go}
+    src/ui/view/dungeon_map_svg.js:65  ${st.label}
+    src/ui/view/dungeon_map_svg.js:65  ${st.disabled}
+    src/ui/view/dungeon_map_svg.js:65  ${p.x + BOX_W / 2}
+    src/ui/view/dungeon_map_svg.js:65  ${p.y}
+    src/ui/view/dungeon_map_svg.js:65  ${x}
+    src/ui/view/dungeon_map_svg.js:65  ${y + 8}
+    src/ui/view/dungeon_map_svg.js:66  ${x + 4}
+    src/ui/view/dungeon_map_svg.js:66  ${y + 12}
+    src/ui/view/dungeon_map_svg.js:66  ${st.disabled ? '🔒' : st.down ? '↓ ?' : '→ ?'}
+    src/ui/view/dungeon_map_svg.js:68  ${m.name}
+    src/ui/view/dungeon_map_svg.js:68  ${maxX}
+    src/ui/view/dungeon_map_svg.js:68  ${maxY}
+    src/ui/view/dungeon_map_svg.js:68  ${maxX}
+    src/ui/view/dungeon_map_svg.js:68  ${maxY}
+    src/ui/view/dungeon_map_svg.js:69  ${parts.join('')}
+    src/ui/view/dungeon_map_svg.js:71  ${m.back.length ? ` <span class="av-dim">· bekannter Rückweg ${m.back.length - 1} Abschnitt${m.back.length ==...}
+    src/ui/view/dungeon_map_svg.js:71  ${m.back.length - 1}
+    src/ui/view/dungeon_map_svg.js:71  ${m.back.length === 2 ? '' : 'e'}
+    src/ui/view/dungeon_map_svg.js:72  ${svg}
+    src/ui/view/dungeon_map_svg.js:73  ${lines.map((l) => `<li>${esc(l)}</li>`).join('')}
+== src/ui/view/background_layer.js: 0 interpolations directly escaped, 2 others
+    src/ui/view/background_layer.js:59  ${encodeURIComponent(pick.file)}
+    src/ui/view/background_layer.js:64  ${url}
+== src/action_composer.js: 14 interpolations directly escaped, 58 others
+    src/action_composer.js:103  ${pressed}
+    src/action_composer.js:103  ${o.disabled?' disabled aria-disabled="true"':''}
+    src/action_composer.js:104  ${o.sub?`<span class="av-option-sub">${escape(o.sub)}</span>`:''}
+    src/action_composer.js:105  ${tags?`<span class="av-tags">${tags}</span>`:''}
+    src/action_composer.js:105  ${tags}
+    src/action_composer.js:105  ${o.disabled?`<span class="av-why">Gesperrt: ${escape(o.disabled)}</span>`:''}
+    src/action_composer.js:117  ${o.label}
+    src/action_composer.js:117  ${o.sub}
+    src/action_composer.js:118  ${t.party.follow.map(f=>escape(f.label)).join(', ')}
+    src/action_composer.js:119  ${t.party.wait.map(w=>escape(w.label)+(w.at && s.places[w.at]?` (${escape(s.places[w.at].name)})`:'')).join('...}
+    src/action_composer.js:120  ${party}
+    src/action_composer.js:129  ${g.key}
+    src/action_composer.js:129  ${shown.map(travelCard).join('')}
+    src/action_composer.js:130  ${g.key}
+    src/action_composer.js:130  ${travelOpen.has(g.key)?' open':''}
+    src/action_composer.js:130  ${more.length}
+    src/action_composer.js:130  ${more.map(travelCard).join('')}
+    src/action_composer.js:139  ${CSS.escape(focused)}
+    src/action_composer.js:146  ${o.disabled}
+    src/action_composer.js:151  ${o.label}
+    src/action_composer.js:275  ${questTitle(id)}
+    src/action_composer.js:276  ${questTitle(id)}
+    src/action_composer.js:278  ${itemName(id)}
+    src/action_composer.js:283  ${itemName(id)}
+    src/action_composer.js:283  ${qty?` ×${qty}`:''}
+    src/action_composer.js:283  ${qty}
+    src/action_composer.js:283  ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}
+    src/action_composer.js:287  ${free}
+    src/action_composer.js:288  ${k}
+    src/action_composer.js:288  ${n}
+    src/action_composer.js:289  ${offerName(offer)}
+    src/action_composer.js:290  ${offerName(offer)}
+    src/action_composer.js:291  ${what}
+    src/action_composer.js:291  ${duration?` (${duration})`:''}
+    src/action_composer.js:291  ${duration}
+    src/action_composer.js:302  ${sceneHandle(state(),content(),id)}
+    src/action_composer.js:328  ${choice.action===a.key}
+    src/action_composer.js:334  ${projected.tactical || choice.openFight?' open':''}
+    src/action_composer.js:334  ${actions.map(button).join('')}
+    src/action_composer.js:335  ${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}
+    src/action_composer.js:335  ${actions.map(button).join('')}
+    src/action_composer.js:335  ${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button...}
+    src/action_composer.js:335  ${items.map(button).join('')}
+    src/action_composer.js:381  ${b.band}
+    src/action_composer.js:381  ${choice.band===b.band}
+    src/action_composer.js:381  ${b.band}
+    src/action_composer.js:381  ${b.at && b.at!==b.band?' → '+b.at:''}
+    src/action_composer.js:381  ${b.targets.map(id=>escape(actionLabel(s,content(),id))).join(', ')}
+    src/action_composer.js:383  ${choice.target===t.id}
+    src/action_composer.js:396  ${b.dataset.averethSelectSkill}
+    src/action_composer.js:439  ${main.band}
+    src/action_composer.js:439  ${actionLabel(state(),content(),main.target)}
+    src/action_composer.js:439  ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}
+    src/action_composer.js:465  ${selection.label}
+    src/action_composer.js:465  ${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}
+    src/action_composer.js:465  ${d.stealth.label.toLowerCase()}
+    src/action_composer.js:531  ${state().quests[selection.quest].title}
+    src/action_composer.js:542  ${skill.dataset.averethSelectSkill}

@@ -1,0 +1,6 @@
+rank F
+pane equippable true
+events of the sent #equip ["turn.begun","cmd.interpreted","cmd.resolved","outcome.recorded"]
+panel [SYSTEM // EQUIP]
+1. CANNOT EQUIP — fine E-rank arcane staff, dark ashwood with caged focus crystal is an E-Rank item; Alaric's Power Rank is F: he may carry, keep or sell it, but not wear or wield it. It stays in his pack.
+turn before 15

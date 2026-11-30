@@ -1,0 +1,87 @@
+
+## 2a two in one room: first passes, second catches
+   way order: feat.1@l1_s2/enter, feat.9@l1_s2/enter
+   rolled:    ["feat.1@l1_s2:pass(passed):d10","feat.9@l1_s2:FAIL:d78"]  stop=l1_s2 halt-refused=[] rng_to=20 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if th
+     · HIDDEN DANGER, IF HE GETS IN — loose flagstone (feat.9), which he has not found, springs as he enters: his reaction AGI 9 vs hard 1000000000: 0% (d100 78) → FAILURE; it catches him (HP -14). Only if the story has him get in; if he does not reach it in this rep
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->38 features=[feat.1:found/disabled@l1_s2 feat.9:found/disabled@l1_s2] checks=["feat.1:10:true","feat.9:78:false"]
+
+## 2a two in one room: first catches (second not rolled)
+   way order: feat.1@l1_s2/enter, feat.9@l1_s2/enter
+   rolled:    ["feat.1@l1_s2:FAIL:d10"]  stop=l1_s2 halt-refused=[] rng_to=19 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does no
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->44 features=[feat.1:found/disabled@l1_s2 feat.9:hidden/active@l1_s2] checks=["feat.1:10:false"]
+
+## 2a two in one room: both pass
+   way order: feat.1@l1_s2/enter, feat.9@l1_s2/enter
+   rolled:    ["feat.1@l1_s2:pass(passed):d10","feat.9@l1_s2:pass(passed):d78"]  stop=- halt-refused=[] rng_to=20 (state before: 18)
+     · 1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if th
+     · HIDDEN DANGER, IF HE GETS IN — loose flagstone (feat.9) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs hard 0.0001: 100% (d100 78) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get tha
+     · THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.
+   after reply: at=alderwatch.guild_hall hp=52->52 features=[feat.1:found/disabled@l1_s2 feat.9:found/disabled@l1_s2] checks=["feat.1:10:true","feat.9:78:true"]
+
+## 2b cross trap on the way into part 2 + enter trap in part 2: both pass
+   way order: feat.9@l1_s2/cross, feat.1@l1_s2/enter
+   rolled:    ["feat.9@l1_s2:pass(passed):d10","feat.1@l1_s2:pass(passed):d78"]  stop=- halt-refused=[] rng_to=20 (state before: 18)
+     · 1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is
+     · HIDDEN DANGER, IF HE GETS IN — tripwire on the iron door (feat.9) in part 2 of level 1, which he has not found, springs as he goes through: his reaction AGI 9 vs hard 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 78) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if th
+     · THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1, Old Crown Catacombs: rooms he knows, every way on it open; tell the walk briefly, only the hidden danger told here springs on it, and the walk goes on.
+   after reply: at=alderwatch.guild_hall hp=52->52 features=[feat.1:found/disabled@l1_s2 feat.8:found/passed@l1_s3 feat.9:found/disabled@l1_s3] checks=["feat.9:10:true","feat.1:78:true"]
+
+## 2b cross trap passes, enter trap catches
+   way order: feat.9@l1_s2/cross, feat.1@l1_s2/enter
+   rolled:    ["feat.9@l1_s2:pass(passed):d10","feat.1@l1_s2:FAIL:d78"]  stop=l1_s2 halt-refused=[] rng_to=20 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — tripwire on the iron door (feat.9) in part 2 of level 1, which he has not found, springs as he goes through: his reaction AGI 9 vs hard 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 78) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does no
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->44 features=[feat.1:found/disabled@l1_s2 feat.8:found/passed@l1_s3 feat.9:found/disabled@l1_s3] checks=["feat.9:10:true","feat.1:78:false"]
+
+## 2b cross trap catches (enter trap of the same room not rolled)
+   way order: feat.9@l1_s2/cross, feat.1@l1_s2/enter
+   rolled:    ["feat.9@l1_s2:FAIL:d10"]  stop=l1_s2 halt-refused=[] rng_to=19 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — tripwire on the iron door (feat.9), which he has not found, springs as he goes through: his reaction AGI 9 vs hard 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -14). Only if the story has him get in; if he does not reac
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1: the walk stops in part 2 of level 1, where what is said below happens; he is in part 2 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->38 features=[feat.1:hidden/active@l1_s2 feat.8:found/passed@l1_s3 feat.9:found/disabled@l1_s3] checks=["feat.9:10:false"]
+
+## 2c consecutive rooms 3,2,1: pass, pass, catch
+   way order: feat.9@l1_s3/enter, feat.1@l1_s2/enter, feat.7@l1_s1/enter
+   rolled:    ["feat.9@l1_s3:pass(passed):d10","feat.1@l1_s2:pass(passed):d78","feat.7@l1_s1:FAIL:d94"]  stop=l1_s1 halt-refused=[] rng_to=21 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 1 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — trap feat.9 (feat.9) in part 3 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs easy 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if the story has him get that fa
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1) in part 2 of level 1, which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 78) → SUCCESS; he avoids it, unharmed; the walk goes on. Only if th
+     · HIDDEN DANGER, IF HE GETS IN — trap feat.7 (feat.7), which he has not found, springs as he enters: his reaction AGI 9 vs hard 1000000000: 0% (d100 94) → FAILURE; it catches him (HP -14). Only if the story has him get in; if he does not reach it in this reply, 
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch through part 3 of level 1, part 2 of level 1: the walk stops in part 1 of level 1, where what is said below happens; he is in part 1 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s1 hp=52->38 features=[feat.1:found/disabled@l1_s2 feat.9:found/disabled@l1_s3 feat.7:found/disabled@l1_s1] checks=["feat.9:10:true","feat.1:78:true","feat.7:94:false"]
+
+## 2c consecutive rooms 3,2,1: catch in part 3 (others not rolled)
+   way order: feat.9@l1_s3/enter, feat.1@l1_s2/enter, feat.7@l1_s1/enter
+   rolled:    ["feat.9@l1_s3:FAIL:d10"]  stop=l1_s3 halt-refused=[] rng_to=19 (state before: 18)
+     · 1. GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 3 of level 1 (THE WAY below); Adventurers' Guild hall, Alderwatch is not reached in this reply. Leave the next movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — trap feat.9 (feat.9), which he has not found, springs as he enters: his reaction AGI 9 vs easy 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -4). Only if the story has him get in; if he does not reach it in this reply, n
+     · THE WAY — toward Adventurers' Guild hall, Alderwatch: the walk stops in part 3 of level 1, where what is said below happens; he is in part 3 of level 1 after it, and goes on only by his next decision.
+   after reply: at=old_crown_catacombs.l1_s3 hp=52->48 features=[feat.1:hidden/active@l1_s2 feat.9:found/disabled@l1_s3 feat.7:hidden/active@l1_s1] checks=["feat.9:10:false"]
+
+## 2f trap in the destination room: pass
+   way order: feat.1@l1_s2/enter
+   rolled:    ["feat.1@l1_s2:pass:d10"]  stop=- halt-refused=[] rng_to=19 (state before: 18)
+     · 1. GOES — to part 2 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 0.0001: 100% (d100 10) → SUCCESS; he avoids it, unharmed. Only if the story has him get in; if he does not 
+     · THE WAY — through part 3 of level 1: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->52 features=[feat.1:found/disabled@l1_s2] checks=["feat.1:10:true"]
+
+## 2f trap in the destination room: catch, then a later GO
+   way order: feat.1@l1_s2/enter
+   rolled:    ["feat.1@l1_s2:FAIL:d10"]  stop=- halt-refused=[2] rng_to=19 (state before: 18)
+     · 1. GOES — to part 2 of level 1 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+     · 2. NOT DONE — "then to part 1": the walk of step 1 stops in part 2 of level 1, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.
+     · HIDDEN DANGER, IF HE GETS IN — swept ring with chipped stone bowl (feat.1), which he has not found, springs as he enters: his reaction AGI 9 vs moderate 1000000000: 0% (d100 10) → FAILURE; it catches him (HP -8). Only if the story has him get in; if he does no
+     · THE WAY — through part 3 of level 1: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.
+   after reply: at=old_crown_catacombs.l1_s2 hp=52->44 features=[feat.1:found/disabled@l1_s2] checks=["feat.1:10:false"]

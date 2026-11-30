@@ -1,0 +1,13 @@
+
+## G3 badge mutation against the e10 test of 8deac0ba (claimed green)
+   RED  tests=4 pass=3 fail=1
+   red: E10 (F9): a card has only the allowed fields; the label is the scene's; agreements and shared moments as \#npc has them
+
+## K13 agreements-with-anyone mutation against the e10 test of d853050e (claimed green before 588de253)
+   RED  tests=5 pass=4 fail=1
+   red: E10 (F9) secrecy: hidden facts, his attitude, an NPC's values and possessions and anchors change nothing of the cards
+
+## K12 last-two pruning against the projection test of d853050e (claimed green before 588de253)
+   RED  tests=9 pass=8 fail=1
+   red: E2 projection (review of .275): it keeps the head and the state before the last player turn, and the turn models asked for, no more
+   err: checkpoints 110,111, last player message 109

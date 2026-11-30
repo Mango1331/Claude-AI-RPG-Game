@@ -1,0 +1,10 @@
+{
+ "chats": 170,
+ "continueAuthorized": 53,
+ "continueRefused": 13,
+ "insideToOutside": 0,
+ "insideAny": 0,
+ "goInsideToOutside": 70,
+ "hiddenTrapsStates": 0
+}
+[]

@@ -1,0 +1,11 @@
+// Mixed mode: words of the player about HOW he goes (alone, sneaking) on the chosen step, compared with plain free text.
+import { content, chatOf, foldChat, rec, runTyped, runPlanned, selectionOf, outcome, last } from './lib.mjs';
+import { travelOptions } from '../src/v4/travel_options.js';
+const base = chatOf('s08_handel');
+const HALL = 'loc.alderwatch.guild_hall';
+const o = travelOptions(foldChat(base).state, content).options.find((x) => x.to === HALL);
+const show = (name, c) => { const out = outcome(c); const g = out?.auth.gos[0]; console.log(`${name}: ${out ? `solo=${g.solo} followers=${JSON.stringify(g.followers)} sneak=${g.sneak} manner=${JSON.stringify(g.manner)} sneakLine=${(out.extra || []).some((x) => x.startsWith('SNEAKING'))} notes=${JSON.stringify(last(c).plan?.notes || [])}` : 'NOT EXECUTED ' + last(c)?.action_error}`); };
+{ const c = structuredClone(base); await runPlanned(c, 'I go alone to the Guild hall.', [{ seq: 1, type: 'go', to: HALL, quote: 'I go alone to the Guild hall' }]); show('free text  "I go alone to the Guild hall."            ', c); }
+{ const c = structuredClone(base); await runTyped(c, { ...selectionOf(o), id: 'sel' }, { text: 'I go alone to the Guild hall.', mode: 'hud_free', answers: [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'go', to: HALL, quote: 'I go alone to the Guild hall' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }) }] }); show('mixed mode, same words, the hall chosen           ', c); }
+{ const c = structuredClone(base); await runPlanned(c, 'I sneak to the Guild hall.', [{ seq: 1, type: 'go', to: HALL, quote: 'I sneak to the Guild hall', manner: { kind: 'stealth', scope: 'action' } }]); show('free text  "I sneak to the Guild hall." (manner)    ', c); }
+{ const c = structuredClone(base); await runTyped(c, { ...selectionOf(o), id: 'sel' }, { text: 'I sneak to the Guild hall.', mode: 'hud_free', answers: [{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'go', to: HALL, quote: 'I sneak to the Guild hall', manner: { kind: 'stealth', scope: 'action' } }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }) }] }); show('mixed mode, same words, the hall chosen, switch off', c); }

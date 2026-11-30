@@ -1,6 +1,6 @@
 # Avereth Engine – aktueller Projektstand
 
-**30.11.2026 · UI-Masterplan E0–E10 umgesetzt: Endstand 4.3.0-c.6.6.275 vollständig technisch abgenommen (Node-Suite, beide Replays, alle 32 Host-Modi und Revisions-Smoke auf SillyTavern 1.19.1, adversarialer Review mit Korrekturen); .271–.274 sind gezielt abgenommene Rücksetzpunkte · persönliche Spielfreigabe steht aus, freigegebene Spielversion bleibt .270 · unabhängiger GPT-Gesamtreview ist der nächste Schritt · E11 nicht beauftragt.**
+**30.11.2026 · UI-Masterplan E0–E10 umgesetzt: Endstand 4.3.0-c.6.6.275 vollständig technisch abgenommen (Node-Suite, beide Replays, alle 32 Host-Modi und Revisions-Smoke auf SillyTavern 1.19.1, adversarialer Review mit Korrekturen); .271–.274 sind gezielt abgenommene Rücksetzpunkte · persönliche Spielfreigabe steht aus, freigegebene Spielversion bleibt .270 · unabhängiger Gegenreview des Masterplan-Verfassers liegt vor: kein R1, acht R2-Befunde, NO-GO für den Spieltest mit .275 bis zu deren Behebung, danach GO mit Beobachtungsvorbehalten · der unabhängige GPT-Gesamtreview läuft getrennt davon · E11 nicht beauftragt.**
 
 **Übergabestand:**
 - Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` auf [588de253](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/588de2532e54d43280f88366f7afe8065c9933c4): Endstand .275 = Produktcommit [d853050e](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d853050e2a9e570df936bcdc0dec2921d8ea023a) (E10 in [7348dc67](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/7348dc67db63aceb20c7c5b154bbe92b1c9544b9), danach die Korrekturen aus dem adversarialen Review).
@@ -10,6 +10,10 @@
   - Installation im eigenen Profil, Hintergrunddateien, Fortsetzung einer .270-Kampagne, Rückweg zu .270;
   - bekannte offene Punkte.
 - **[Paket für den GPT-Gesamtreview](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md):** Reihenfolge, Diffs je Meilenstein, Prüffragen und Belege.
+- **[Unabhängiger Gegenreview des Masterplan-Verfassers](recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md)** (30.11.2026; [Soll-Ist-Matrix](recherche/gegenreview_275/SOLL_IST_MATRIX.md), [Belege](recherche/gegenreview_275/README.md)):
+  - Kern belastbar: alte Kampagnen falten identisch, Freitext-Prompts bytegleich, Projektion gleich dem vollen Fold, keine Geheimnislecks der neuen Flächen, Abnahmezahlen reproduziert.
+  - Kein R1. Acht R2-Befunde B1–B8: D9-Buchung bei Ankünften abseits der Pfadknoten; „Aufheben“ neben anwesenden Personen; Zugkarte schweigt zu Ablehnungen und liegt nach dem Zug unter dem sichtbaren Bereich; Pfeiltasten der Tab-Zeile lösen SillyTaverns Swipe aus; Doppelklick bestätigt Rückfragen und trifft beim Tab-Öffnen das Panel; „Bis zum Abend“ bucht ab 18 Uhr bis zum nächsten Abend.
+  - Empfehlung: NO-GO für den persönlichen Spieltest mit .275, bis ein kleiner Korrekturstand B1–B8 behebt; danach GO mit Beobachtungsvorbehalten. Dazu 14 R3- und 22 R4-Punkte.
 - Meilensteinberichte mit Diffs und Screenshots:
   - [E0](recherche/abnahme_271/E0_ST_1191.md): SillyTavern 1.19.1 als Testbasis.
   - [M1 .271](recherche/abnahme_271/M1_ABNAHME_271.md): Wege & Ziele, R1, R3 mit D9.
@@ -53,7 +57,7 @@ main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HE
 
 ## Nächste Schritte
 
-1. Unabhängiger GPT-Gesamtreview des Endstands .275 nach dem [Reviewpaket](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md) (Forschungsvorrat A der [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md)). Befunde gehen gesammelt an den Nutzer.
+1. Unabhängiger GPT-Gesamtreview des Endstands .275 nach dem [Reviewpaket](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md) (Forschungsvorrat A der [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md)). Befunde gehen gesammelt an den Nutzer. Der [Gegenreview des Masterplan-Verfassers](recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) liegt bereits vor; sein Vorschlag für einen Korrekturstand .276 steht in dessen §8.1. Die gemeinsame Patchentscheidung trifft der Nutzer nach beiden Reviews.
 2. Danach entscheidet der Nutzer über die Installation von .275 im eigenen Profil und den persönlichen Spieltest. Anleitung: [Gesamtabnahme §5–§8](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md#5-installation-vom-nutzer-im-eigenen-profil-auszuführen). Bis dahin bleibt .270 die Spielversion.
 3. Im Spieltest beobachten:
    - F1 (kombinierter Rückweg ohne PULSE-Fenster);

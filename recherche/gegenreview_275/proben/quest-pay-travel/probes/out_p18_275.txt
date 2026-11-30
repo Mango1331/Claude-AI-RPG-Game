@@ -1,0 +1,73 @@
+
+== after the attack on the road
+{
+ "res": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "extraction": {
+  "changed": true,
+  "applied": true
+ },
+ "at": "realm.valedorn_crown",
+ "place": "On the way to Adventurers' Guild hall, Alderwatch",
+ "mode": "combat",
+ "encounter": true,
+ "pending_combat": 0,
+ "coin": 658,
+ "quest": "active",
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to Adventurers' Guild hall, Alderwatch\"}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"hp\",\"value\":214}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTIVE SCENE — Roadman · hostile, visibly armed with cudgel · SHORT",
+  "COMBAT START — Roadman attacks Alaric",
+  "Initiative: Alaric 22 · Roadman 7 → Turn order: Alaric › Roadman",
+  "— First Strike (no Ambush) —",
+  "Roadman (moves SHORT → ENGAGED): Weapon Strike (FIRST STRIKE) → Alaric",
+  "10 damage → Alaric HP 224 - 10 = 214",
+  "Alaric's attacks vs Roadman: Basic Attack 80–97 · Ascendant Flame Lance 173–212 damage"
+ ],
+ "card": [
+  "Ort: Valedorn Crown",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Valedorn Crown)",
+  "HP −10 (214/285)",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ],
+ "travel": {
+  "blocked": "Nicht während eines Kampfes.",
+  "options": 0
+ },
+ "questsPane": [
+  {
+   "ready": true,
+   "turnIn": {
+    "ok": false,
+    "reason": "Abgeben nur in einer Gildenhalle."
+   },
+   "hall": "loc.alderwatch.guild_hall"
+  }
+ ],
+ "typedContinue": {
+  "ok": false,
+  "reason": "Dieses Ziel ist von hier aus nicht (mehr) wählbar."
+ },
+ "typedTurnIn": {
+  "ok": false,
+  "reason": "Nicht während eines Kampfes."
+ }
+}
+
+== #go while the attack is pending
+{
+ "action": "panels",
+ "notice": null
+}

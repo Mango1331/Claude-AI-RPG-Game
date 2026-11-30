@@ -1,0 +1,4 @@
+(nothing) between: rest 1 (context) ["pulse.rolled(p 6, roll 2.62, open true)"] | rest 2 (panels) ["pulse.pause{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"turn\":13}"] | clock 660
+#use obj.t23.trail_ration between: rest 1 (context) ["pulse.rolled(p 6, roll 2.62, open true)"] | rest 2 (panels) ["pulse.rolled(p 3, roll 95.08, open false)"] | clock 660
+#unequip weapon between: rest 1 (context) ["pulse.rolled(p 6, roll 2.62, open true)"] | rest 2 (panels) ["pulse.rolled(p 3, roll 95.08, open false)"] | clock 660
+#status between: rest 1 (context) ["pulse.rolled(p 6, roll 2.62, open true)"] | rest 2 (panels) ["pulse.pause{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"turn\":13}"] | clock 660

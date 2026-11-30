@@ -1,0 +1,24 @@
+Bekannt hier drafts at s01_stadt@65: [{"text":"I examine the slick moss.","label":"Untersuchen…"}]
+  field "" -> "I examine the slick moss."
+  field "Ich sehe mir den Eingang genau an, bevor ich hineingehe." -> "Ich sehe mir den Eingang genau an, bevor ich hineingehe.\nI examine the slick moss."
+  field "#status" -> "#status\nI examine the slick moss."
+  talkDraft with German text: "Ich frage sie nach dem Weg zur Mühle. (Target: Mara, npc.mara.)"
+  teachDraft with unrelated German text: "Ich setze mich ans Feuer. (Target: Mara, npc.mara.)"
+
+== hud_roleplay: action context; model calls: []
+  resolutions: ["go:authorized"]
+  engine lines: ["1. GOES — to goblin scout chamber (the story decides whether and where he arrives). Follow the established way to the ch"]
+  narrator block lines: ["- INPUT MODE: HUD + ROLEPLAY. The booked HUD action is his complete mechanical choice; accompanying PLAYER MESSAGE is speech/roleplay, never a second action or an order granting allies extra turns."]
+  feature history: [{"turn":8,"minute":795,"what":"established"}]
+
+== hud_free: action context; model calls: ["plan"]
+  planner prompt (excerpts):
+   | FEATURES (obstacles and dangers here): feat.1 (slick moss, hazard, dangerous, easy)
+   | PLAYER MESSAGE:
+   | I examine the slick moss.
+   | HOST HUD SELECTION (typed player input, not story): {"id":"sel-1","kind":"go","move":"go","to":"loc.mossback_warrens","enter":true,"label":"Eintreten: Mossback Warrens"}
+   | Bind this travel step as {"type":"go","to":"loc.mossback_warrens"}; how he goes (gate, entry, stealth) is the host's.
+  resolutions: ["attempt:resolved","go:authorized"]
+  engine lines: ["1. EXAMINES — slick moss (feat.1) up close, no roll: tell what can be seen of it plainly (how it could hurt him, easy to","2. GOES — to goblin scout chamber (the story decides whether and where he arrives). Follow the established way to the ch"]
+  narrator block lines: ["- INPUT MODE: HUD + FREE ACTIONS. Use only the engine-resolved combined plan; honor every not-taken action.","1. EXAMINES — slick moss (feat.1) up close, no roll: tell what can be seen of it plainly (how it could hurt him, easy to deal with). Looking does not change it."]
+  feature history: [{"turn":8,"minute":795,"what":"established"},{"turn":27,"minute":1035,"what":"examined"}]

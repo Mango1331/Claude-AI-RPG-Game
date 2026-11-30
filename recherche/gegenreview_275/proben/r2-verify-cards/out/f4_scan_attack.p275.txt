@@ -1,0 +1,30 @@
+{
+ "calmStatesUnique": 2063,
+ "statesWithAnyAttackOffer": 1494,
+ "offers": 2446,
+ "offersNotInTargetList": 902,
+ "statesWithSuchAnOffer": 729,
+ "ofThemNoFightControlAtAll": 501,
+ "ofThemControlWithOtherTargets": 228,
+ "engineRefusesDraft": {
+  "Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden": 902
+ },
+ "kinds": {
+  "npc": 902
+ },
+ "labels": {
+  "clerk": 180,
+  "adventurer": 69,
+  "farmer": 51,
+  "farmhand": 47,
+  "villager": 37,
+  "innkeeper": 26,
+  "blacksmith": 26,
+  "hunter": 25,
+  "smith": 23,
+  "npc.npcglassmere_guild_clerk": 22,
+  "trapper who keeps trap lines up the channels and into the alder ground past the third sluice": 22,
+  "npc.cobb": 21
+ }
+}
+EXIT 0

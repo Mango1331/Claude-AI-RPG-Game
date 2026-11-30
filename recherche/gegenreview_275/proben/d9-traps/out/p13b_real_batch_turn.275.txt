@@ -1,0 +1,6 @@
+player: "I walk the road downhill from the catacombs entrance back into town and go to the Guild hall to turn in the catacombs contract."
+at loc.old_crown_catacombs.upper_stair_from_the_dais_chamber | dungeon loc.old_crown_catacombs living: true
+archived plan: [["go",{"new":"downhill into town"}],["go","loc.alderwatch.guild_hall"],["quest.turn_in","quest.clear_the_old_crown_catacombs_level_1"]] | archived arrivals: ["loc.alderwatch","loc.alderwatch.guild_hall"]
+way out: ["upper_stair_from_the_dais_chamber","chamber_of_the_black_dais","wide_straight_passage_beyond_the_first_gallery","first_gallery_of_the_old_crown_catacombs","old_crown_catacombs","guild_hall"]
+on .275: go:authorized go:authorized quest.turn_in:conditional | springs [{"seq":2,"at":"chamber_of_the_black_dais","passed":true,"pathEnd":"guild_hall"}]
+after the archived reply: moved ["loc.alderwatch","loc.alderwatch.guild_hall"] | at loc.alderwatch.guild_hall | trap STILL HIDDEN / active | checks 0

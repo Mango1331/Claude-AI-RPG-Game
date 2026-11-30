@@ -1,0 +1,3 @@
+A=p270 B=p275
+{"player_turns":240,"replies":204,"kinds":{"command":35,"planned":205},"plan_requests":228,"extract_requests":212,"prompt_bytes_compared":40958327,"turns_with_unscripted_call":18,"turns_that_threw":0,"fresh_player_record_equals_stored_A":84,"replyA_equals_stored_A":0,"turns_differing_between_builds":0}
+sections differing: {}

@@ -1,0 +1,10 @@
+{
+ "files": 199,
+ "chats": 195,
+ "turnsInside": 760,
+ "goOther": 0,
+ "goOtherGateFirst": 0,
+ "endInside": 0,
+ "endGate": 0,
+ "endElse": 0
+}

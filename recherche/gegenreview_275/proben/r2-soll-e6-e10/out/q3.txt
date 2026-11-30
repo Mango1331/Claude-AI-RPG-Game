@@ -1,0 +1,13 @@
+at realm.valedorn_crown.the_coldwell_boathouses_and_reed_bank_on_the_coldwell_water_north_of_alderwatch
+party_work {"mon.creaturedock_bear":["pc","npc.ossen"]}
+travel option to the hall {"key":"go:loc.alderwatch.guild_hall:","label":"Weiter nach Adventurers' Guild hall, Alderwatch"}
+#go action context
+now at loc.alderwatch.guild_hall
+present ["pc","npc.ossen"]
+pane {"ready":true,"turnIn":{"ok":true},"reward":330}
+button Abgeben (330 cp)
+check {"label":"Rid the Coldwell Boathouses of the Dock Bear","pay":330,"net":165}
+typed turn-in calls []
+PC coin delta 165
+coin/claim events [["coin.changed","pc",330],["party.claim","quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen",165],["coin.changed","pc",-165],["coin.changed","npc.ossen",165],["party.claim","quest.rid_the_coldwell_boathouses_of_the_dock_bear/npc.ossen",165]]
+turn card (player record) ["XP +2250","Stufe 21 erreicht · 5 freie Attributpunkte","Münzen +1 Gold 6 Silver 5 Copper","− Guild contract slip: Rid the Coldwell Boathouses of the Dock Bear","Auftrag abgeschlossen: Rid the Coldwell Boathouses of the Dock Bear"]

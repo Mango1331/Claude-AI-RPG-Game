@@ -1,0 +1,4 @@
+free text  "I go alone to the Guild hall."            : solo=true followers=["npc.ossen"] sneak=undefined manner=undefined sneakLine=false notes=[]
+mixed mode, same words, the hall chosen           : solo=false followers=["npc.ossen"] sneak=undefined manner=undefined sneakLine=false notes=[]
+free text  "I sneak to the Guild hall." (manner)    : solo=false followers=["npc.ossen"] sneak=undefined manner={"kind":"stealth","scope":"action"} sneakLine=true notes=[]
+mixed mode, same words, the hall chosen, switch off: solo=false followers=["npc.ossen"] sneak=undefined manner=undefined sneakLine=false notes=[]

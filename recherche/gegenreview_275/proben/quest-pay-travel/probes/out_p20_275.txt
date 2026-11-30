@@ -1,0 +1,291 @@
+
+== M1 [go S3, go HALL, turn-in] arrives S3 then HALL
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs.l1_s3",
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.alderwatch.guild_hall",
+ "coin": [
+  60,
+  150
+ ],
+ "quest": "completed",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s3\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 3 of level 1",
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":3,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== M2 [go S3, go HALL, turn-in] arrives S3 only
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs.l1_s3",
+   "2->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "3:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.old_crown_catacombs.l1_s3",
+ "coin": [
+  60,
+  60
+ ],
+ "quest": "active",
+ "minutes": 15,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs.l1_s3\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs › part 3 of level 1",
+   "time.advanced:{\"minutes\":15,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":61,\"why\":\"travel\",\"fraction\":3000}",
+   "cmd.expired:{\"seq\":3,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 2 = 61/164 · travel"
+ ]
+}
+
+== M3 [go CATA, go TOWN, go HALL, turn-in] arrives all
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:go:authorized",
+   "4:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs",
+   "2->loc.alderwatch",
+   "3->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "4:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.alderwatch.guild_hall",
+ "coin": [
+  60,
+  150
+ ],
+ "quest": "completed",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs\",\"reset_present\":true,\"tr",
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":4,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== M4 [go CATA, go TOWN, go HALL, turn-in] arrives CATA, TOWN
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:go:authorized",
+   "3:go:authorized",
+   "4:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.old_crown_catacombs",
+   "2->loc.alderwatch",
+   "3->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "4:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.alderwatch",
+ "coin": [
+  60,
+  60
+ ],
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.old_crown_catacombs\",\"location\":\"realm.valedorn_crown\",\"place\":\"Old Crown Catacombs\",\"reset_present\":true,\"tr",
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}",
+   "cmd.expired:{\"seq\":4,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== M5 [go HALL, turn-in, go VERGE] arrives HALL then VERGE
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]",
+   "3:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall",
+   "3->loc.alderwatch.verge"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.alderwatch.verge",
+ "coin": [
+  60,
+  150
+ ],
+ "quest": "completed",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":150,\"delta\":90,\"why\":\"Guild payout: Clear Old Crown Catacombs Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_catacombs_lev",
+   "xp.changed:{\"id\":\"pc\",\"xp\":860,\"amount\":450,\"reason\":\"Quest XP: Clear Old Crown Catacombs Level 1\",\"quest\":\"quest.clear_old_crown_c",
+   "quest.status:{\"id\":\"quest.clear_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"step\"",
+   "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+   "scene.moved:{\"at\":\"loc.alderwatch.verge\",\"location\":\"loc.alderwatch\",\"place\":\"public roadside verge outside Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 1 Gold 5 Silver · Guild payout: Clear Old Crown Catacombs Level 1",
+  "+450 XP → XP 360/600 · Quest XP: Clear Old Crown Catacombs Level 1",
+  "LEVEL UP → Level 6 (+5 free Stat Points) · spend them with #assign &lt;STAT&gt; &lt;n&gt;, e.g. #assign INT 3 WIL 2",
+  "QUEST COMPLETED — Clear Old Crown Catacombs Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear Old Crown Catacombs Level 1 → filed at the Guild desk",
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}
+
+== M6 [go HALL, turn-in, go VERGE] reply reports only the verge
+{
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]",
+   "3:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall",
+   "3->loc.alderwatch.verge"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "no(dungeon_leg) exp=travel",
+  "booked": []
+ },
+ "at": "loc.alderwatch.verge",
+ "coin": [
+  60,
+  60
+ ],
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.verge\",\"location\":\"loc.alderwatch\",\"place\":\"public roadside verge outside Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":67,\"why\":\"travel\",\"fraction\":3900}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 59 + 8 = 67/164 · travel"
+ ]
+}

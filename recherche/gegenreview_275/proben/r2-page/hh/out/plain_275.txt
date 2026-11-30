@@ -1,0 +1,18 @@
+build: 4.3.0-c.6.6.275
+1 ordinary chat, fresh page: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":true,"status":"Bereit"}
+1 toasts: [["warning","Avereth Engine: this chat was played without the engine. Start a new chat to use it.",null]]
+PASS  1 fresh page: the ordinary chat gets its reply (the engine only says once that it does not play here)
+[Avereth] world completion {"id":26,"committed_at_ms":2192.264492,"persisted_at_ms":2297.81626,"extraction_validation_wait_ms":138,"save_readback_ms":106,"total_ms":244,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+2 one turn in the Avereth chat: {"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}
+PASS  2 the Avereth chat plays a turn
+3 ordinary chat after one Avereth turn: {"user":1,"narrated":0,"aborted":1,"lastIsUser":true,"statusHidden":true,"status":"Ursprungschat hat gewechselt"}
+3 new toasts: []
+PASS  3 RED: the ordinary chat gets NO reply any more (the generation is aborted), no toast, the reason stands in the hidden status line  [Ursprungschat hat gewechselt]
+PASS  3 it stays so for every further message of this page session  [Ursprungschat hat gewechselt]
+4 regenerate in the ordinary chat: {"narrated":0,"aborted":1,"len":[9,9]}
+[Avereth] world completion {"id":28,"committed_at_ms":4994.935971,"persisted_at_ms":5064.73249,"extraction_validation_wait_ms":95,"save_readback_ms":70,"total_ms":165,"record_changed":true,"persisted":true,"extraction_status":"applied"}
+PASS  5 the Avereth chat itself keeps working  [{"user":1,"narrated":1,"aborted":0,"lastIsUser":false,"statusHidden":false,"status":"Gespeichert"}]
+dom errors: []
+emitter errors: []
+
+all checks passed

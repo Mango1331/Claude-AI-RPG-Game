@@ -1,0 +1,64 @@
+{
+ "uniqueTurns": 2086,
+ "slotTurns": 48,
+ "slotTurnsWithDouble": 20,
+ "equipWithMinus": 14,
+ "equipWithoutMinus": 58,
+ "unequipWithPlus": 1,
+ "unequipWithoutPlus": 3,
+ "swapOldWithPlus": 18,
+ "examples": [
+  {
+   "name": "fx:s07_kampf",
+   "u": 47,
+   "input": "I equip the fine E-rank arcane staff I bought, then return to the guild with Ossen to plan",
+   "items": [
+    "+ Starter Arcane Staff",
+    "− fine E-rank arcane staff, dark ashwood with caged focus crystal",
+    "Ausgerüstet (weapon): fine E-rank arcane staff, dark ashwood with caged focus crystal"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 113,
+   "input": "\"I'll wear it now,\" I say, and put on the fine mail shirt over my clothes, replacing my st",
+   "items": [
+    "+ Starter Heavy Armor",
+    "− fine F-Rank mail shirt",
+    "Ausgerüstet (armor): fine F-Rank mail shirt"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 175,
+   "input": "I put on the superior hauberk and belt the fine longsword, keeping the starter blade as a ",
+   "items": [
+    "+ Starter Longsword",
+    "+ fine F-Rank mail shirt",
+    "− fine F-Rank longsword",
+    "− superior F-Rank hauberk",
+    "Ausgerüstet (weapon): fine F-Rank longsword",
+    "Ausgerüstet (armor): superior F-Rank hauberk"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 395,
+   "input": "I take the key, go up to the corner room, undress my boots and sword belt, and sleep until",
+   "items": [
+    "+ fine F-Rank longsword",
+    "Abgelegt (weapon): fine F-Rank longsword"
+   ]
+  },
+  {
+   "name": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "u": 401,
+   "input": "\"One silver and eight is fair, Harl — sold.\" I hand him the mail shirt, then ask him to eq",
+   "items": [
+    "− fine F-Rank mail shirt",
+    "− superior F-Rank sword",
+    "Ausgerüstet (weapon): superior F-Rank sword"
+   ]
+  }
+ ]
+}

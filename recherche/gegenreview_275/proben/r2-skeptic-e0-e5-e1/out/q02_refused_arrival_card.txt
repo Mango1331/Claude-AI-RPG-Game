@@ -1,0 +1,5 @@
+u20 49->50 rules=[expected/arrival_evidence] card=["Ort: part 2 of level 1","Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (Halt in part 2 of level 1)","+1 h 35 min · Day 1, 15:15","MP +13 (72/164)","Falle ausgewichen: swept ring with chipped stone bowl","Auftrag nicht abgegeben (Bedingung nicht eingetreten)"] TOLD
+s01_stadt 73->74 rules=[arrive/no_go] card=["+2 h · Day 1, 21:30","Münzen −4 Copper"] SILENT
+s07_kampf 31->32 rules=[arrive/no_go] card=["Münzen −3 Gold 5 Silver","+ fine E-rank arcane staff, dark ashwood with caged focus crystal"] SILENT
+s10_charakter 31->32 rules=[arrive/no_go] card=["Münzen −3 Gold 5 Silver","+ fine E-rank arcane staff, dark ashwood with caged focus crystal"] SILENT
+turns with a refused arrival: 4; told on the card: 1

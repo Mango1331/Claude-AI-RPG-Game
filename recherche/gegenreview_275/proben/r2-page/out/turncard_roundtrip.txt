@@ -1,0 +1,8 @@
+turn cards 182; with a "Details" disclosure 81; serialization differs from the written HTML: 33 { 'apostrophe (&#39;)': 33 }
+example {
+  label: 's01_stadt',
+  r: 6,
+  html: '<div class="av-turncard-head">Was hat sich geändert?</div><div class="av-turncard-chips"><span class="av-chip av-chip-gold">⌖ Ort: Adventurers&#39; Guild hall, ',
+  ser: `<div class="av-turncard-head">Was hat sich geändert?</div><div class="av-turncard-chips"><span class="av-chip av-chip-gold">⌖ Ort: Adventurers' Guild hall, Ashb`
+}
+opened details serialize as: <details class="av-more av-turncard-details" open=""><summa -> differs from the written HTML: true

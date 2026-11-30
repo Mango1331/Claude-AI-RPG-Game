@@ -1,0 +1,6 @@
+
+## M15b (v4 HUD tests): a second journey.continue no longer a duplicate
+   GREEN (survived)  tests=61 pass=61 fail=0
+
+## M16b (v4 HUD tests): host-guided rewrite drops the planner step needs
+   GREEN (survived)  tests=61 pass=61 fail=0

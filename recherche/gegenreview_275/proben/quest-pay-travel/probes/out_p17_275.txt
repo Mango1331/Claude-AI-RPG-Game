@@ -1,0 +1,108 @@
+
+== pay, then go; arrives
+{
+ "res": [
+  "1:pay:clarify(payee unclear)",
+  "2:go:authorized"
+ ],
+ "lines": [
+  "1. NOT PAID — his words hand this coin to someone else or another amount than the guard; nothing changed hands and no payment card was made.",
+  "2. GOES — to Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "after": {
+  "at": "loc.alderwatch",
+  "coin": 658,
+  "cards": []
+ },
+ "panel": [
+  "ACTION NEEDS CLARIFICATION — \"I pay the warden five copper for his trouble\" → pay: payee unclear",
+  "QUESTION — which one? (only this step waits; the rest of the message was taken)",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: Alderwatch",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)"
+ ]
+}
+
+== pay, then go; no arrival
+{
+ "res": [
+  "1:pay:clarify(payee unclear)",
+  "2:go:authorized"
+ ],
+ "lines": [
+  "1. NOT PAID — his words hand this coin to someone else or another amount than the guard; nothing changed hands and no payment card was made.",
+  "2. GOES — to Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "after": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "panel": [
+  "ACTION NEEDS CLARIFICATION — \"I pay the warden five copper for his trouble\" → pay: payee unclear",
+  "QUESTION — which one? (only this step waits; the rest of the message was taken)"
+ ],
+ "card": [
+  "Reise unterbrochen: Alderwatch nicht erreicht"
+ ]
+}
+
+== go, then pay; arrives
+{
+ "res": [
+  "1:go:authorized",
+  "2:pay:refused(arrival pending)"
+ ],
+ "lines": [
+  "1. GOES — to Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of",
+  "2. NOT DONE — \"I pay the warden five copper for his trouble\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, paymen"
+ ],
+ "before": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "mid": {
+  "at": "loc.old_crown_catacombs",
+  "coin": 658,
+  "cards": []
+ },
+ "after": {
+  "at": "loc.alderwatch",
+  "coin": 658,
+  "cards": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"I pay the warden five copper for his trouble\" → pay: arrival pending",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: Alderwatch",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)",
+  "Zahlung nicht erfolgt: „I pay the warden five copper for his trouble“ – die Ankunft steht noch aus"
+ ]
+}

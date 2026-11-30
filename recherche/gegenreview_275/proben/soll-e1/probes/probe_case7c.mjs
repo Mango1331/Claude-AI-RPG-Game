@@ -1,0 +1,18 @@
+import { content, SC, foldChat, rec, typed, outcomeOf, scripted, prepareGenerationAsync } from './lib.mjs';
+import { travelOptions } from '../engine/src/v4/travel_options.js';
+import { continueOptions } from '../engine/src/v4/intents.js';
+const chat = structuredClone(SC.s09_party.chat);
+const s = foldChat(chat).state;
+const q = Object.values(s.quests).find((x) => x.status === 'active' && !x.ready && !x.journey);
+const last = chat.findLastIndex((m) => !m.is_user && rec(m)?.events);
+rec(chat[last]).events.push({ t: 'quest.journey', d: { id: q.id, at: s.scene.at } });
+const s1 = foldChat(chat).state, o = travelOptions(s1, content).options.find((x) => x.kind === 'continue');
+console.log('engine continueOptions:', JSON.stringify(continueOptions(s1, { c: true }).map((x) => `${x.kind}:${x.label}`)));
+console.log('underway options:', travelOptions(s1, content).options.filter((x) => x.group === 'underway').map((x) => `${x.label} [${x.kind}]`).join(' | '));
+const a = structuredClone(chat); const r = await typed(a, { id: 'sel', kind: 'go', move: 'continue', label: o.label });
+const record = rec(a.at(-1));
+console.log('typed result:', JSON.stringify(r).slice(0, 300));
+console.log('record keys:', Object.keys(record || {}).join(','), '| action_error:', record?.action_error, '| events:', (record?.events || []).map((e) => e.t).join(','));
+const res = (record?.events || []).filter((e) => e.t === 'cmd.resolved').map((e) => e.d);
+console.log('cmd.resolved:', JSON.stringify(res));
+console.log('panel:', JSON.stringify(record?.panel || '').slice(0, 600));

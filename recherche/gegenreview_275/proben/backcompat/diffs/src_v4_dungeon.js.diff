@@ -1,0 +1,31 @@
+diff --git a/avereth-engine/src/v4/dungeon.js b/avereth-engine/src/v4/dungeon.js
+index be4275d3..870fd298 100644
+--- a/avereth-engine/src/v4/dungeon.js
++++ b/avereth-engine/src/v4/dungeon.js
+@@ -316,6 +316,26 @@ export function firstStop(s, path, ways) {
+     return null;
+ }
+ 
++/**
++ * D9 (UI-1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §4.4, GPR1): every hidden, active trap on a way in
++ * the order he meets it: for each step into path[i] first a trap across the way he takes into it (trigger cross, on
++ * that way's feature), then the traps of the room itself (trigger enter), several of one room in the order they were
++ * established. The destination is a step like any other. Only the engine reads this (never a player-facing surface).
++ * @returns {{at: string, index: number, feature: string, trigger: 'cross'|'enter'}[]}
++ */
++export function trapsOnWay(s, path, ways = []) {
++    const out = [];
++    const order = (f) => Number(String(f.id).split('.')[1]);
++    const hidden = Object.values(s.features || {}).filter((f) => f.hidden && f.kind === 'hazard' && f.status === 'active')
++        .sort((a, b) => (order(a) - order(b)) || String(a.id).localeCompare(String(b.id)));
++    for (let i = 1; i < path.length; i++) {
++        const into = ways[i - 1];
++        for (const f of hidden) if (f.trigger === 'cross' && !!f.on && !!into?.feature && f.on === into.feature) out.push({ at: path[i], index: i, feature: f.id, trigger: 'cross' });
++        for (const f of hidden) if (f.trigger === 'enter' && f.at === path[i]) out.push({ at: path[i], index: i, feature: f.id, trigger: 'enter' });
++    }
++    return out;
++}
++
+ /**
+  * The room of a dungeon a new mention means: the same name (and level, where both are known) among its rooms, the one
+  * next to where he is first. Two rooms of that name and nothing to tell them apart: ambiguous, never a pick.

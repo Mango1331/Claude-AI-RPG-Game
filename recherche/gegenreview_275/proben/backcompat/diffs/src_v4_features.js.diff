@@ -1,0 +1,57 @@
+diff --git a/avereth-engine/src/v4/features.js b/avereth-engine/src/v4/features.js
+index 11dbd3a4..bcf26673 100644
+--- a/avereth-engine/src/v4/features.js
++++ b/avereth-engine/src/v4/features.js
+@@ -145,25 +145,40 @@ export function springHidden(s, content, dice, emit, { place, triggers, seq, on
+ 
+ /**
+  * Review of 32c7d2c: a hidden hazard that springs on entering a place (trigger enter) springs only if he does enter it.
+- * His GO toward the place rolls his reaction now (the dice of this turn, so a swipe draws the same) and holds it as a
+- * condition of the arrival (conditional spring); the world applier books it, the check, the harm and the trap's
+- * change, only where the reply's arrival there is confirmed (src/v4/world.js). The narrator is told both outcomes in
+- * advance: if he gets in, exactly this happens; if not, nothing springs.
++ * His GO toward the place rolls his reaction now and holds it as a condition of the arrival (conditional spring); the
++ * world applier books it, the check, the harm and the trap's change, only where the reply's arrival there is confirmed
++ * (src/v4/world.js). The narrator is told both outcomes in advance: if he gets in, exactly this happens; if not,
++ * nothing springs. Since D9 (UI-1) every trap of the way is rolled in its order (wayTrap below; .270 had pendingSpring
++ * for the one trap at the end of the walk).
+  */
+-export function pendingSpring(s, content, dice, { place, seq, ways = [] }) {
+-    // Patch 7: and a hidden hazard across the way he takes there (the tripwire on that doorway: on, trigger cross)
+-    const f = featuresAt(s, place, { hidden: true }).find((x) => x.hidden && x.kind === 'hazard' && x.status === 'active' && x.trigger === 'enter' && x.at === place)
+-        || Object.values(s.features || {}).find((x) => x.hidden && x.kind === 'hazard' && x.status === 'active' && x.trigger === 'cross' && !!x.on && ways.includes(x.on));
+-    if (!f) return null;
++/**
++ * D9 (UI-1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §4.4, GPR1): the engine's roll for one hidden trap
++ * of his way (src/v4/dungeon.js trapsOnWay), made by his GO before the story with the dice of this turn (a swipe draws
++ * the same). Held as a condition: booked by the world applier only once the reply confirms that he got into its room
++ * (src/v4/world.js). A trap he avoids on the way (passing: a room before the end of the walk) does not stop him: the
++ * walk goes on; one that catches him is where the walk stops (the GO's stop). `room` is the name of the trap's room.
++ * @returns {{conditional: object, line: string, success: boolean}|null}
++ */
++export function wayTrap(s, content, dice, { feature, at, seq, passing = false, room = null, path = null, index = null }) {
++    const f = s.features?.[feature];
++    if (!f || !f.hidden || f.kind !== 'hazard' || f.status !== 'active') return null;
+     const r = roll(s, content, dice, { label: `Hidden ${f.name}`, stat: f.stat || 'AGI', difficulty: f.difficulty || 'moderate', feature: f.id, aim: 'react', seq });
+     const amount = r.success ? 0 : harmOf(content, f);
++    const how = f.trigger === 'cross' ? 'goes through' : 'enters';
++    const outcome = r.success ? '; he avoids it, unharmed' : `; it catches him${amount ? ` (${f.harm === 'sta' ? 'STA' : 'HP'} -${amount})` : ''}`;
++    const line = passing && r.success
++        ? `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id})${room ? ` in ${room}` : ''}, which he has not found, springs as he ${how}: his reaction ${r.text || r.auto}${outcome}; the walk goes on. Only if the story has him get that far; if he does not reach ${room || 'it'} in this reply, nothing springs. Tell exactly this; no other harm.`
++        : `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id}), which he has not found, springs as he ${how}: his reaction ${r.text || r.auto}${outcome}. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.`;
+     return {
+-        conditional: { seq, kind: 'spring', condition: 'arrive', at: place, feature: f.id, success: r.success, record: r.record || null, auto: r.auto || null },
+-        line: `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id}), which he has not found, springs as he ${f.trigger === 'cross' ? 'goes through' : 'enters'}: his reaction ${r.text || r.auto}${r.success ? '; he avoids it, unharmed' : `; it catches him${amount ? ` (${f.harm === 'sta' ? 'STA' : 'HP'} -${amount})` : ''}`}. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.`,
++        success: r.success,
++        // path/index: the authorized way and the trap's place on it, so a confirmed arrival beyond it books it (passed)
++        conditional: { seq, kind: 'spring', condition: 'arrive', at, feature: f.id, success: r.success, record: r.record || null, auto: r.auto || null,
++            ...(passing && r.success ? { passed: true } : {}), ...(Array.isArray(path) ? { path: [...path], index } : {}) },
++        line,
+     };
+ }
+ 
+-/** The conditional spring of his GO, booked now that he has arrived there (src/v4/world.js arrive). */
++/** The conditional spring of his GO, booked now that he has arrived there or beyond it (src/v4/world.js arrive). */
+ export function applySpring(s, content, emit, k) {
+     const f = s.features?.[k.feature];
+     if (!f || !f.hidden || f.status !== 'active') return false;

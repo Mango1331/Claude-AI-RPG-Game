@@ -1,0 +1,19 @@
+
+## M14 give: the quantity dropped when lowering (whole stack goes)
+   RED  tests=11 pass=10 fail=1
+   red: E7: one of a stack (engine side): the typed give with quantity 1 hands over exactly one unit, as the planned give of one does
+
+## M15b reconcileHudPlan: a second journey.continue no longer a duplicate
+   GREEN (survived)  tests=30 pass=30 fail=0
+
+## M16b host-guided rewrite drops the planner step needs
+   GREEN (survived)  tests=40 pass=40 fail=0
+
+## M17 base_revision check removed (a stale selection runs)
+   RED  tests=37 pass=35 fail=2
+   red: E6 counter-probes of the turn-in: not ready, not at a hall (with the way to one), a fight, a stale choice
+   red: UI-1 case 25: a stale choice is refused without a turn or a call
+
+## M20 OUT_SHOWN as a mechanical filter (destinations beyond four are no options)
+   RED  tests=30 pass=29 fail=1
+   red: UI-1 cases 22, 39 (D10, GPR3): inside the Dungeon only its ways and the combined way out; never a room as a far destination; four shown, the rest under "Mehr"

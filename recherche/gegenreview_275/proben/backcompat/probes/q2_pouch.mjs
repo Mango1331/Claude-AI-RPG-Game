@@ -1,0 +1,22 @@
+// Detail of a drop→take round trip on an old state (.275): what exactly differs afterwards?
+import { ROOTS, mod, productContent, fixtures, canonical, diffPaths } from './lib.mjs';
+const root = ROOTS.p275;
+const host = await mod(root, 'src/host.js'), runtime = await mod(root, 'src/v4/runtime.js'), trade = await mod(root, 'src/v4/trade.js');
+const content = await productContent(root);
+const [fxName, endArg, what] = process.argv.slice(2);
+const chat = structuredClone(fixtures()[fxName].chat.slice(0, Number(endArg)));
+const s0 = host.foldChat(chat).state;
+const send = async (mes) => { const msg = { mes, is_user: true, is_system: false, extra: {} }; chat.push(msg); const r = await runtime.prepareGenerationAsync(chat, content, { type: 'normal', settings: { planner: true }, llm: async () => { throw new Error('no llm'); } }); if (r.action === 'panels') { msg.is_system = true; chat.push({ name: 'Avereth System', is_user: false, is_system: true, mes: r.panels.join('\n'), extra: { type: 'comment', avereth_panel: true } }); } console.log(mes, '→', r.action, JSON.stringify(r.panels || r.notice).slice(0, 300)); console.log('   events:', JSON.stringify(host.rec(msg).events.map((e) => e.t === 'outcome.recorded' ? 'outcome.recorded' : e)).slice(0, 1500)); return host.foldChat(chat).state; };
+const obj = trade.carriedObjects(s0, content).find((o) => o.name === what);
+console.log('object before:', JSON.stringify(s0.objects[obj.id] || obj));
+const s1 = await send(`#drop ${obj.id}`);
+const laid = Object.values(s1.objects).filter((o) => o.laid_by_pc && o.holder?.loc === s1.scene.at);
+console.log('laid:', JSON.stringify(laid));
+const s2 = await send(`#take ${laid.at(-1).id}`);
+console.log('object after:', JSON.stringify(s2.objects[laid.at(-1).id]));
+const view = (s) => trade.carriedObjects(s, content).map((o) => ({ id: o.id, name: o.name, template: o.template, units: trade.heldUnits(s, o.id), holder: o.holder }));
+console.log('carried before:', JSON.stringify(view(s0)));
+console.log('carried after :', JSON.stringify(view(s2)));
+const strip = (s) => { const c = structuredClone(s); delete c.last; delete c.inputs; delete c.turn; delete c.seq; delete c.rng; return c; };
+console.log('state differences (without last/inputs/turn/seq/rng):');
+for (const d of diffPaths(strip(s0), strip(s2), '', [], 30)) console.log('  ', d.path, d.a, '=>', d.b);

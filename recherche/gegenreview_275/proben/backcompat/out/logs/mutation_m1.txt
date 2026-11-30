@@ -1,0 +1,15 @@
+== product as it is: counter-probe
+ok 1 - backcompat: reply 50 read again for the STORED .270 record of message 49 (old-shape spring, old stop)
+# tests 1
+# pass 1
+# fail 0
+== mutation M1: counter-probe
+not ok 1 - backcompat: reply 50 read again for the STORED .270 record of message 49 (old-shape spring, old stop)
+# tests 1
+# pass 0
+# fail 1
+== mutation M1: every file of tests/ui (but the counter-probe), the v4 files that touch springs, three replay files
+# tests 231
+# pass 231
+# fail 0
+== private copy restored (identical to p275)

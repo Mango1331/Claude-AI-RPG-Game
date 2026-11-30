@@ -1,0 +1,14 @@
+{
+  cards: 2962,
+  calmCards: 2683,
+  labelNotInHud: 0,
+  roleNotInHud: 0,
+  awarenessNotInHud: 0,
+  bandNotInHud: 0,
+  agreements: 413,
+  agreementsNotInNpc: 0,
+  moments: 3019,
+  momentsNotInNpc: 0,
+  npcAmbiguous: 10
+}
+[]

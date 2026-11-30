@@ -1,0 +1,87 @@
+{
+ "chat": "guild-warrior-843",
+ "messages": 843,
+ "fullFold": {
+  "medianMs": 73.9,
+  "minMs": 63.96,
+  "maxMs": 77.56,
+  "failures": 0,
+  "errors": 0,
+  "stateKB": 634
+ },
+ "actionPrefixMs": 97.75,
+ "firstReadMs": 216.74,
+ "firstRead": {
+  "calls": 2,
+  "fullCalls": 1,
+  "folded": 841
+ },
+ "cachedRead": {
+  "medianMs": 0.22,
+  "minMs": 0.17,
+  "maxMs": 13.33,
+  "calls": 0,
+  "fullCalls": 0,
+  "folded": 0
+ },
+ "revisionFirstMs": 80.06,
+ "revisionCachedMs": 0.12,
+ "hubRefresh": {
+  "medianMs": 8.17,
+  "minMs": 5.18,
+  "maxMs": 21.35
+ },
+ "turnCardsFirst": {
+  "ms": 370.37,
+  "pairs": 12,
+  "calls": 24,
+  "fullCalls": 1,
+  "folded": 839
+ },
+ "turnCardsCached": {
+  "ms": 1.75,
+  "calls": 0,
+  "fullCalls": 0,
+  "folded": 0
+ },
+ "afterPlayerMessage": {
+  "ms": 24.9,
+  "calls": 1,
+  "fullCalls": 0,
+  "folded": 1
+ },
+ "afterAnswer": {
+  "ms": 69.36,
+  "calls": 3,
+  "fullCalls": 0,
+  "folded": 3
+ },
+ "sameAsFullAfterTurn": true,
+ "swipeLast": {
+  "ms": 57.3,
+  "calls": 1,
+  "fullCalls": 0,
+  "folded": 2
+ },
+ "sameAsFullAfterSwipe": true,
+ "editMiddle": {
+  "at": 422,
+  "ms": 145.71,
+  "calls": 2,
+  "fullCalls": 2,
+  "folded": 1684
+ },
+ "sameAsFullAfterEdit": true,
+ "held": {
+  "checkpoints": [],
+  "memo": 12,
+  "headStateKB": 631
+ },
+ "heldEstimateKB": 631,
+ "stats": {
+  "reads": 462,
+  "folds": 32,
+  "full": 3,
+  "resumed": 3
+ }
+}

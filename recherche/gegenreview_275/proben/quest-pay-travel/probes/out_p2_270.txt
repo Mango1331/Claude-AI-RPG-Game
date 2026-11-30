@@ -1,0 +1,953 @@
+ENGINE /tmp/claude-0/-home-user-Claude-AI-RPG-Game/03cc9e30-4747-5268-b433-1a213f9614d1/scratchpad/r275/p270/avereth-engine
+
+== A1 turn-in, closed window, arrives HALL
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until "
+ ],
+ "coin": [
+  658,
+  658,
+  748
+ ],
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "completed",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":748,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_cata",
+   "xp.changed:{\"id\":\"pc\",\"xp\":840,\"amount\":450,\"reason\":\"Quest XP: Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_ol",
+   "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"s",
+   "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 7 Gold 4 Silver 8 Copper · Guild payout: Clear the Old Crown Catacombs, Level 1",
+  "+450 XP → XP 840/2200 · Quest XP: Clear the Old Crown Catacombs, Level 1",
+  "QUEST COMPLETED — Clear the Old Crown Catacombs, Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear the Old Crown Catacombs, Level 1 → filed at the Guild desk",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": null,
+ "extra": {
+  "place": "Adventurers' Guild hall, Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A2 turn-in, closed window, stops in the town
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until "
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.alderwatch",
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": null,
+ "extra": {
+  "place": "Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A3 turn-in, closed window, no arrival
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until "
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": null,
+ "extra": {
+  "place": "Old Crown Catacombs",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A4 turn-in, OPEN window (danger), no arrival reported: road stop
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=true kind=danger exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — PULSE (the engine's; day): on this leg toward Adventurers' Guild hall, Alderwatch ONE concrete thing happens: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its st"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "realm.valedorn_crown",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to Adventurers' Guild hall, Alderwatch\"}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": null,
+ "extra": {
+  "place": "On the way to Adventurers' Guild hall, Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A5 turn-in, OPEN window (danger), reply tells arrival at HALL anyway
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=true kind=danger exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — PULSE (the engine's; day): on this leg toward Adventurers' Guild hall, Alderwatch ONE concrete thing happens: DANGER: ONE group of this land's people or creatures turns on him or bars his way with hostile intent; its st"
+ ],
+ "coin": [
+  658,
+  658,
+  748
+ ],
+ "at": "loc.alderwatch.guild_hall",
+ "quest": "completed",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "proof.checked:{\"quest\":\"quest.clear_the_old_crown_catacombs_level_1\",\"ok\":true,\"reason\":null,\"mode\":\"dungeon_clear\"}",
+   "coin.changed:{\"id\":\"pc\",\"value\":748,\"delta\":90,\"why\":\"Guild payout: Clear the Old Crown Catacombs, Level 1\"}",
+   "transaction.completed:{\"to\":\"pc\",\"from\":\"guild\",\"cp\":90,\"for\":\"Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_old_crown_cata",
+   "xp.changed:{\"id\":\"pc\",\"xp\":840,\"amount\":450,\"reason\":\"Quest XP: Clear the Old Crown Catacombs, Level 1\",\"quest\":\"quest.clear_the_ol",
+   "quest.status:{\"id\":\"quest.clear_the_old_crown_catacombs_level_1\",\"from\":\"active\",\"to\":\"completed\",\"at\":\"loc.alderwatch.guild_hall\",\"s",
+   "cmd.completed:{\"seq\":2,\"ok\":true,\"reason\":null}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "COIN +9 Silver → 7 Gold 4 Silver 8 Copper · Guild payout: Clear the Old Crown Catacombs, Level 1",
+  "+450 XP → XP 840/2200 · Quest XP: Clear the Old Crown Catacombs, Level 1",
+  "QUEST COMPLETED — Clear the Old Crown Catacombs, Level 1 (Novice)",
+  "ITEM - Guild contract slip: Clear the Old Crown Catacombs, Level 1 → filed at the Guild desk",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": null,
+ "extra": {
+  "place": "Adventurers' Guild hall, Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A6 turn-in, OPEN window (obstacle), no arrival
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=true kind=obstacle exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — PULSE (the engine's; day): on this leg toward Adventurers' Guild hall, Alderwatch ONE concrete thing happens: an OBSTACLE: the way or the weather turns against him (a washed-out ford, a fallen tree, a storm); no foe. It"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "realm.valedorn_crown",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to Adventurers' Guild hall, Alderwatch\"}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": null,
+ "extra": {
+  "place": "On the way to Adventurers' Guild hall, Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== A7 turn-in, closed, arrives at the hall of ANOTHER town (Crownheart)
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:quest.turn_in:conditional[arrive_guild_hall]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [
+   "2:turn_in[arrive_guild_hall]"
+  ],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to Adventurers' Guild hall, Alderwatch (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or ",
+  "2. TURNS IN, when he reaches the Guild hall — \"Clear the Old Crown Catacombs, Level 1\": the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays 90 cp (9 Silver). The slip's READY seal is the proof: no t",
+  "KNOWN AT Adventurers' Guild hall, Alderwatch (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, broad woma",
+  "THE ROAD — this leg toward Adventurers' Guild hall, Alderwatch is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until "
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [
+   "arrive:passage"
+  ],
+  "system": []
+ },
+ "panel": [
+  "NOT ARRIVED — Alaric remains at Old Crown Catacombs; Adventurers' Guild hall, Crownheart was not reached."
+ ],
+ "card": null,
+ "extra": {
+  "place": "Old Crown Catacombs",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== B1 buy<=5, closed, arrives STALL, no offer told
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:buy:conditional[arrive_and_price]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provi"
+  ]
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. BUYS AT DESTINATION — trail ration, only after confirmed arrival and an unambiguous seller/offer within 5 cp. Otherwise only show the offer.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"location\":\"loc.alderwatch\",\"place\":\"provisione",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel",
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+ ],
+ "card": null,
+ "extra": {
+  "place": "provisioner's stall on the north row of the market",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== B3 buy<=5, closed, no arrival
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:buy:conditional[arrive_and_price]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provi"
+  ]
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. BUYS AT DESTINATION — trail ration, only after confirmed arrival and an unambiguous seller/offer within 5 cp. Otherwise only show the offer.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+ ],
+ "card": null,
+ "extra": {
+  "place": "Old Crown Catacombs",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== B4 buy<=5, closed, stops in the town
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:buy:conditional[arrive_and_price]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provi"
+  ]
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. BUYS AT DESTINATION — trail ration, only after confirmed arrival and an unambiguous seller/offer within 5 cp. Otherwise only show the offer.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.alderwatch",
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset_present\":true,\"track_history\":true}",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel",
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+ ],
+ "card": null,
+ "extra": {
+  "place": "Alderwatch",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== B5 buy<=5, OPEN window, road stop
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:buy:conditional[arrive_and_price]"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=true kind=meeting exp=travel",
+  "booked": [
+   "decision.opened:{\"decision\":{\"id\":\"dec.t43.2\",\"kind\":\"purchase\",\"what\":\"trail ration\",\"seller\":null,\"at\":\"loc.alderwatch.provi"
+  ]
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. BUYS AT DESTINATION — trail ration, only after confirmed arrival and an unambiguous seller/offer within 5 cp. Otherwise only show the offer.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — PULSE (the engine's; day): on this leg toward provisioner's stall on the north row of the market ONE concrete thing happens: a MEETING: people or creatures of this place who do not attack him (travellers, locals, an ani"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "realm.valedorn_crown",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to provisioner's stall on the north row of the market\"}",
+   "decision.closed:{\"id\":\"dec.t43.2\",\"status\":\"expired\"}"
+  ],
+  "rejected": [],
+  "system": [
+   "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+  ]
+ },
+ "panel": [
+  "NOT BOUGHT — trail ration: the seller named no binding total for it in this reply (one total with its coin word, such as \"four copper\"). No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."
+ ],
+ "card": null,
+ "extra": {
+  "place": "On the way to provisioner's stall on the north row of the market",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== C1 pay debt after GO, closed, arrives STALL
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:pay:refused(arrival pending)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. NOT DONE — \"pay the stallholder the 30 copper I owe him\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market",
+ "quest": "active",
+ "minutes": 60,
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market\",\"location\":\"loc.alderwatch\",\"place\":\"provisione",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"pay the stallholder the 30 copper I owe him\" → pay: arrival pending",
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": null,
+ "extra": {
+  "place": "provisioner's stall on the north row of the market",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}
+
+== C2 pay debt after GO, closed, no arrival
+{
+ "prepare": "context",
+ "notice": null,
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized",
+   "2:pay:refused(arrival pending)"
+  ],
+  "gos": [
+   "1->loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ },
+ "lines": [
+  "1. GOES — to provisioner's stall on the north row of the market (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a soun",
+  "2. NOT DONE — \"pay the stallholder the 30 copper I owe him\": the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.",
+  "KNOWN AT provisioner's stall on the north row of the market (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): me",
+  "THE ROAD — this leg toward provisioner's stall on the north row of the market is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel"
+ ],
+ "coin": [
+  658,
+  658,
+  658
+ ],
+ "at": "loc.old_crown_catacombs",
+ "quest": "active",
+ "minutes": 0,
+ "reply": {
+  "extraction": "applied",
+  "booked": [],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "ACTION NOT POSSIBLE — \"pay the stallholder the 30 copper I owe him\" → pay: arrival pending"
+ ],
+ "card": null,
+ "extra": {
+  "place": "Old Crown Catacombs",
+  "decisions": [],
+  "failures": 0,
+  "res": {
+   "changed": true,
+   "applied": true
+  },
+  "offers": [
+   [
+    "offer.t38.7",
+    "npc.deylmere",
+    "loc.alderwatch.deylmeres_readings_requisites"
+   ]
+  ],
+  "trail": [
+   [
+    "obj.t23.trail_ration",
+    1,
+    "{\"entity\":\"pc\"}"
+   ]
+  ]
+ }
+}

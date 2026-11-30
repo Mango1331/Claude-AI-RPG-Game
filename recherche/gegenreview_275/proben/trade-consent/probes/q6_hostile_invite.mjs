@@ -1,0 +1,13 @@
+import { load, scenarios, root } from './lib.mjs';
+import { makeTurns } from './turn.mjs';
+const rootName = process.argv[2] || 'p275';
+const E = await load(rootName); const T = makeTurns(E); const SC = scenarios();
+const handles = await import(`${root(rootName)}/src/v4/scene_handles.js`);
+const chat = structuredClone(SC.s09_party.chat.slice(0, 37)), WHO = 'npc.npcambush_leader';
+let s = T.state(chat);
+console.log('before: side', handles.sideOf(s, WHO), 'threats', JSON.stringify(s.scene.threats || []), 'relevant', JSON.stringify(s.scene.relevant || []));
+let seen;
+const r = await T.system(chat, `#party invite ${WHO}`, async (req) => { seen = JSON.parse(req.messages.find((x) => x.role === 'user').content); return JSON.stringify({ invitation: seen.invitation, who: seen.who, decision: 'accept' }); });
+s = T.state(chat);
+console.log('decision input:', JSON.stringify(seen).slice(0, 420));
+console.log('->', r.action, (T.record(chat)?.command?.panels || []).join(' ').replace(/\n/g, ' ⏎ '), '| member', JSON.stringify(s.party.members[WHO]?.mode), '| side now', handles.sideOf(s, WHO), '| events', T.events(chat).map((e) => e.t).join(','));

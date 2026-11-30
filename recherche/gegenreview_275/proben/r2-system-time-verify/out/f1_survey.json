@@ -1,0 +1,306 @@
+{
+ "files": 106,
+ "points": 3283,
+ "foes": 419,
+ "chats": 78,
+ "allFlee": 6,
+ "anyAwareNotFlee": 177,
+ "unawareOnly": 237,
+ "fightNext": 262,
+ "fightNextAwareNotFlee": 96,
+ "nextRest": [
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 522,
+   "foes": "mon.marsh_snake_pool[SHORT,aware]",
+   "said": "I brace behind the shield and wait for the snake to come into reach, then swing my longsword at its head the moment it's",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  }
+ ],
+ "nextAdmin": [
+  {
+   "file": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 206,
+   "foes": "mon.spiderbeam1[ENGAGED,aware] mon.monspidergate1[SHORT,?] mon.monspidergate2[SHORT,?]",
+   "said": "I sidestep out from under the dropping spider and swing Cleave at the nearest one, trying to catch the drop-attacker as ",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  }
+ ],
+ "examplesReal": [
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 30,
+   "foes": "mon.creaturemarshcat[SHORT,aware]",
+   "said": "I close the ten paces to ENGAGED range and swing my sword at the marsh cat as it gathers to pounce.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 60,
+   "foes": "mon.crmarshcat[MEDIUM,aware]",
+   "said": "I tighten my grip and advance on the beast at the water's edge, keeping my stance ready, and strike at it with my longsw",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 62,
+   "foes": "mon.crmarshcat[MEDIUM,aware,hold]",
+   "said": "I charge the beast at the den mouth, closing the distance to engage it, and swing my longsword at it as soon as I reach ",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 64,
+   "foes": "mon.crmarshcat[MEDIUM,aware,hold]",
+   "said": "I move to ENGAGED range with Marsh Cat D, closing the distance deliberately, and attack it with my longsword once in ran",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 66,
+   "foes": "mon.crmarshcat[SHORT,aware,hold]",
+   "said": "I declare movement: I advance across the soft mud toward Marsh Cat D until I am at ENGAGED range, then attack it with my",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 68,
+   "foes": "mon.crmarshcat[ENGAGED,aware,hold]",
+   "said": "I swing my longsword down at the beast at my boots, aiming for its neck as it turns toward my knee.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 118,
+   "foes": "mon.creaturemarshcat2[ENGAGED,aware]",
+   "said": "I brace as it springs and swing my longsword in a Cleave at the marsh cat as it leaps the channel.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 184,
+   "foes": "mon.wolvesnightpack_1[MEDIUM,aware] mon.wolvesnightpack_2[MEDIUM,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "I hold my ground at the edge of the firelight and swing Cleave at the rag-eared wolf as soon as she comes within reach, ",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 186,
+   "foes": "mon.wolvesnightpack_1[MEDIUM,aware] mon.wolvesnightpack_2[MEDIUM,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "Droveway Wolf A.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 188,
+   "foes": "mon.wolvesnightpack_1[SHORT,aware] mon.wolvesnightpack_2[SHORT,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "I strike as soon as Wolf A crosses into reach — a full Cleave swing at her, angled so the arc catches Wolf B if he close",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 190,
+   "foes": "mon.wolvesnightpack_1[SHORT,aware] mon.wolvesnightpack_2[SHORT,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "I step forward and drive a Basic Attack straight at the rag-eared wolf, closing the distance myself since she won't cros",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 192,
+   "foes": "mon.wolvesnightpack_1[SHORT,aware] mon.wolvesnightpack_2[SHORT,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "Droveway Wolf A.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 194,
+   "foes": "mon.wolvesnightpack_1[ENGAGED,aware] mon.wolvesnightpack_2[SHORT,aware] mon.monwolvesnightpack_3[LONG,?] mon.monwolvesnightpack_4[LONG,?]",
+   "said": "While her ears are turned toward the fifth voice, I lunge and drive a Basic Attack straight into Droveway Wolf A.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 218,
+   "foes": "mon.monyoungwolves_1[SHORT,aware] mon.monyoungwolves_2[LONG,aware]",
+   "said": "I step into the bold wolf's path and strike Droveway Wolf E with a Basic Attack as it tries to slide past my flank along",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 264,
+   "foes": "mon.wolfold_dog_2[SHORT,aware]",
+   "said": "I draw my longsword and fight the big wolf at the den mouth, keeping my back to the quarry wall so the two behind it can",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 266,
+   "foes": "mon.wolfold_dog_2[MEDIUM,aware]",
+   "said": "I move in to close the distance with the big wolf and attack it with my longsword.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 268,
+   "foes": "mon.wolfold_dog_2[SHORT,aware]",
+   "said": "I advance deliberately, following the wolf along the rock face and closing to sword's reach, then strike at it with my l",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 298,
+   "foes": "mon.wolfcrippled_young[SHORT,aware]",
+   "said": "I draw my longsword and attack the crippled wolf in the hollow, finishing it quickly and cleanly.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 300,
+   "foes": "mon.wolfcrippled_young[ENGAGED,aware]",
+   "said": "I step down into the hollow and thrust my longsword down at the crippled wolf.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 352,
+   "foes": "mon.crdroveway_wolf_5[MEDIUM,aware]",
+   "said": "I draw my longsword and engage the wolf, watching its lame leg for an opening.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 354,
+   "foes": "mon.crdroveway_wolf_5[SHORT,aware]",
+   "said": "I hold my guard and circle to its right, forcing it to turn the lame leg, then strike at its left flank.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 372,
+   "foes": "mon.npcmarsh_cat[MEDIUM,aware]",
+   "said": "I rise slowly from the gallery and draw my longsword, keeping my footing on the dry boards as I meet the marsh cat's sta",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 414,
+   "foes": "mon.wolfdusk1_1[MEDIUM,aware] mon.wolfdusk1_2[MEDIUM,aware]",
+   "said": "I rush the notched-eared wolf with Rushing Iron Advance and strike at it as I close the distance.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 454,
+   "foes": "mon.monwolffifth[SHORT,aware]",
+   "said": "I use Rushing Iron Advance to close the twenty feet and engage the crippled wolf, then finish it with my sword.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 590,
+   "foes": "mon.wolf_lead[LONG,aware] mon.wolf_second[LONG,aware]",
+   "said": "I charge the wounded wolf with Rushing Iron Advance and strike it with my sword once I'm in reach, shield braced.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 592,
+   "foes": "mon.wolf_lead[SHORT,aware] mon.wolf_second[LONG,aware]",
+   "said": "I strike the near wolf, Droveway Wolf X, with a full Cleave, shield braced.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 594,
+   "foes": "mon.wolf_lead[LONG,aware] mon.wolf_second[MEDIUM,aware]",
+   "said": "I advance on the wounded wolf Y to close to Medium and engage it, then strike it with my sword once engaged.",
+   "min": 0,
+   "pulse": null,
+   "fight": false
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 596,
+   "foes": "mon.wolf_lead[MEDIUM,aware] mon.wolf_second[LONG,aware]",
+   "said": "I charge the lead wolf, Droveway Wolf X, with Rushing Iron Advance, aiming to end engaged with it and strike.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 598,
+   "foes": "mon.wolf_second[MEDIUM,aware]",
+   "said": "I charge the wounded Droveway Wolf Y with Rushing Iron Advance, aiming to end engaged with it and strike it down.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  },
+  {
+   "file": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "at": 660,
+   "foes": "mon.frostpine_boars_wallow_1[SHORT,?] mon.frostpine_boars_wallow_2[SHORT,?,flee] mon.frostpine_boars_wallow_3[SHORT,?,flee] mon.frostpine_boars_wallow_4[SHORT,?] mon.frostpine_boars_wallow_5[SHORT,?] mon.big_frostpine_boar[SHORT,aware]",
+   "said": "I charge the big boar with Rushing Iron Advance to close the distance and engage it.",
+   "min": 0,
+   "pulse": null,
+   "fight": true
+  }
+ ],
+ "awareChats": 51
+}

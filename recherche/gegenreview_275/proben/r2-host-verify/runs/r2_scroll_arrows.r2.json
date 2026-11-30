@@ -1,0 +1,870 @@
+{
+ "started": "2026-11-30T10:43:34.482Z",
+ "parts": [
+  "dblscroll",
+  "arrows"
+ ],
+ "results": {
+  "dblscroll": {
+   "cases": [
+    {
+     "name": "Später (Klassenwahl)",
+     "block": "start",
+     "paneScrollTop": 251,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      347,
+      472
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Später (Klassenwahl)",
+     "block": "center",
+     "paneScrollTop": 85,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      347,
+      638
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Später (Klassenwahl)",
+     "block": "end",
+     "paneScrollTop": 0,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      347,
+      723
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Wählen… (Klasse)",
+     "block": "start",
+     "paneScrollTop": 141,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      354,
+      471
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Wählen… (Klasse)",
+     "block": "center",
+     "paneScrollTop": 0,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      354,
+      612
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Wählen… (Klasse)",
+     "block": "end",
+     "paneScrollTop": 0,
+     "paneScrollH": 806,
+     "paneClientH": 355,
+     "at": [
+      354,
+      612
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Halle)",
+     "block": "start",
+     "paneScrollTop": 0,
+     "paneScrollH": 213,
+     "paneClientH": 213,
+     "at": [
+      535,
+      755
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Halle)",
+     "block": "center",
+     "paneScrollTop": 0,
+     "paneScrollH": 213,
+     "paneClientH": 213,
+     "at": [
+      535,
+      755
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Halle)",
+     "block": "end",
+     "paneScrollTop": 0,
+     "paneScrollH": 213,
+     "paneClientH": 213,
+     "at": [
+      535,
+      755
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Geben…",
+     "block": "start",
+     "paneScrollTop": 0,
+     "paneScrollH": 322,
+     "paneClientH": 322,
+     "at": [
+      532,
+      599
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Geben…",
+     "block": "center",
+     "paneScrollTop": 0,
+     "paneScrollH": 322,
+     "paneClientH": 322,
+     "at": [
+      532,
+      599
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Geben…",
+     "block": "end",
+     "paneScrollTop": 0,
+     "paneScrollH": 322,
+     "paneClientH": 322,
+     "at": [
+      532,
+      599
+     ],
+     "sent": false,
+     "lastUser": null,
+     "calls": [],
+     "quests": null,
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Markt)",
+     "block": "start",
+     "paneScrollTop": 0,
+     "paneScrollH": 242,
+     "paneClientH": 242,
+     "at": [
+      360,
+      755
+     ],
+     "sent": true,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Markt)",
+     "block": "center",
+     "paneScrollTop": 0,
+     "paneScrollH": 242,
+     "paneClientH": 242,
+     "at": [
+      360,
+      755
+     ],
+     "sent": true,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "confirmRowsAfter": 1
+    },
+    {
+     "name": "Aufgeben… (Markt)",
+     "block": "end",
+     "paneScrollTop": 0,
+     "paneScrollH": 242,
+     "paneClientH": 242,
+     "at": [
+      360,
+      755
+     ],
+     "sent": true,
+     "lastUser": "Aufgeben: Clear the Old Crown Catacombs, Level 1",
+     "calls": [
+      "narrator",
+      "extract"
+     ],
+     "quests": [
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "active",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      },
+      {
+       "quest.clear_the_old_crown_catacombs_level_1": "abandoned",
+       "quest.rid_the_coldwell_boathouses_of_the_dock_bear": "completed"
+      }
+     ],
+     "confirmRowsAfter": 1
+    }
+   ]
+  },
+  "arrows": {
+   "cases": [
+    {
+     "label": "town: Shift+Tab to the tab row, ArrowRight",
+     "key": "ArrowRight",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-quests",
+     "generationStarted": true,
+     "calls": [
+      {
+       "purpose": "narrator",
+       "msAfterKey": 1182,
+       "lastUser": "for a shop that would buy animal and monster loot*"
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1844,
+       "lastUser": "also reported; fact or memory alone is not enough."
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 2241,
+       "lastUser": "Keep what was valid; invent no field and no event."
+      }
+     ],
+     "swipes": [
+      "1/0",
+      "2/1"
+     ],
+     "lastMes": [
+      "The market district sat a short walk from the Guil",
+      "The world waits. Lamplight shifts over worn stone,"
+     ],
+     "at": [
+      "loc.ashbridge.ashbridge_market_district",
+      "loc.ashbridge.guild_hall"
+     ],
+     "minute": [
+      2310,
+      2295
+     ],
+     "events": [
+      965,
+      954
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "town: ArrowLeft on the tab row",
+     "key": "ArrowLeft",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-sheet",
+     "generationStarted": false,
+     "calls": [],
+     "swipes": [
+      "2/1",
+      "2/0"
+     ],
+     "lastMes": [
+      "The world waits. Lamplight shifts over worn stone,",
+      "The market district sat a short walk from the Guil"
+     ],
+     "at": [
+      "loc.ashbridge.guild_hall",
+      "loc.ashbridge.ashbridge_market_district"
+     ],
+     "minute": [
+      2295,
+      2310
+     ],
+     "events": [
+      954,
+      965
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "hall: Shift+Tab to the tab row, ArrowRight",
+     "key": "ArrowRight",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-quests",
+     "generationStarted": true,
+     "calls": [
+      {
+       "purpose": "narrator",
+       "msAfterKey": 721,
+       "lastUser": "*i start traveling back to the adventurer hall*"
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1047,
+       "lastUser": "also reported; fact or memory alone is not enough."
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1498,
+       "lastUser": "Keep what was valid; invent no field and no event."
+      }
+     ],
+     "swipes": [
+      "1/0",
+      "2/1"
+     ],
+     "lastMes": [
+      "The quarry track took him down off the hillside, a",
+      "The world waits. Lamplight shifts over worn stone,"
+     ],
+     "at": [
+      "loc.ashbridge.guild_hall",
+      "loc.mossback_warrens"
+     ],
+     "minute": [
+      1155,
+      1035
+     ],
+     "events": [
+      464,
+      457
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "hall: ArrowLeft on the tab row",
+     "key": "ArrowLeft",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-sheet",
+     "generationStarted": false,
+     "calls": [],
+     "swipes": [
+      "2/1",
+      "2/0"
+     ],
+     "lastMes": [
+      "The world waits. Lamplight shifts over worn stone,",
+      "The quarry track took him down off the hillside, a"
+     ],
+     "at": [
+      "loc.mossback_warrens",
+      "loc.ashbridge.guild_hall"
+     ],
+     "minute": [
+      1035,
+      1155
+     ],
+     "events": [
+      457,
+      464
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "fight: Shift+Tab to the tab row, ArrowRight",
+     "key": "ArrowRight",
+     "focusBefore": "button#avereth-tab-present",
+     "focusAfter": "button#avereth-tab-inventory",
+     "generationStarted": true,
+     "calls": [
+      {
+       "purpose": "narrator",
+       "msAfterKey": 1034,
+       "lastUser": "_catacombs_c1_l2_e2 and move into range if needed."
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1624,
+       "lastUser": "also reported; fact or memory alone is not enough."
+      }
+     ],
+     "swipes": [
+      "1/0",
+      "2/1"
+     ],
+     "lastMes": [
+      "The lance crossed the short space and burst agains",
+      "The world waits. Lamplight shifts over worn stone,"
+     ],
+     "at": [
+      "loc.old_crown_catacombs.l2_s3",
+      "loc.old_crown_catacombs.l2_s3"
+     ],
+     "minute": [
+      785,
+      785
+     ],
+     "events": [
+      829,
+      829
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "fight: ArrowLeft on the tab row",
+     "key": "ArrowLeft",
+     "focusBefore": "button#avereth-tab-present",
+     "focusAfter": "button#avereth-tab-sheet",
+     "generationStarted": false,
+     "calls": [],
+     "swipes": [
+      "2/1",
+      "2/0"
+     ],
+     "lastMes": [
+      "The world waits. Lamplight shifts over worn stone,",
+      "The lance crossed the short space and burst agains"
+     ],
+     "at": [
+      "loc.old_crown_catacombs.l2_s3",
+      "loc.old_crown_catacombs.l2_s3"
+     ],
+     "minute": [
+      785,
+      785
+     ],
+     "events": [
+      829,
+      829
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "town: Shift+Tab to the tab row, ArrowRight",
+     "key": "ArrowRight",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-quests",
+     "generationStarted": true,
+     "calls": [
+      {
+       "purpose": "narrator",
+       "msAfterKey": 986,
+       "lastUser": "for a shop that would buy animal and monster loot*"
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1528,
+       "lastUser": "also reported; fact or memory alone is not enough."
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1949,
+       "lastUser": "Keep what was valid; invent no field and no event."
+      }
+     ],
+     "swipes": [
+      "1/0",
+      "2/1"
+     ],
+     "lastMes": [
+      "The market district sat a short walk from the Guil",
+      "The world waits. Lamplight shifts over worn stone,"
+     ],
+     "at": [
+      "loc.ashbridge.ashbridge_market_district",
+      "loc.ashbridge.guild_hall"
+     ],
+     "minute": [
+      2310,
+      2295
+     ],
+     "events": [
+      965,
+      954
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "town: ArrowLeft on the tab row",
+     "key": "ArrowLeft",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-sheet",
+     "generationStarted": false,
+     "calls": [],
+     "swipes": [
+      "2/1",
+      "2/0"
+     ],
+     "lastMes": [
+      "The world waits. Lamplight shifts over worn stone,",
+      "The market district sat a short walk from the Guil"
+     ],
+     "at": [
+      "loc.ashbridge.guild_hall",
+      "loc.ashbridge.ashbridge_market_district"
+     ],
+     "minute": [
+      2295,
+      2310
+     ],
+     "events": [
+      954,
+      965
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "hall: Shift+Tab to the tab row, ArrowRight",
+     "key": "ArrowRight",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-quests",
+     "generationStarted": true,
+     "calls": [
+      {
+       "purpose": "narrator",
+       "msAfterKey": 841,
+       "lastUser": "*i start traveling back to the adventurer hall*"
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1205,
+       "lastUser": "also reported; fact or memory alone is not enough."
+      },
+      {
+       "purpose": "extract",
+       "msAfterKey": 1583,
+       "lastUser": "Keep what was valid; invent no field and no event."
+      }
+     ],
+     "swipes": [
+      "1/0",
+      "2/1"
+     ],
+     "lastMes": [
+      "The quarry track took him down off the hillside, a",
+      "The world waits. Lamplight shifts over worn stone,"
+     ],
+     "at": [
+      "loc.ashbridge.guild_hall",
+      "loc.mossback_warrens"
+     ],
+     "minute": [
+      1155,
+      1035
+     ],
+     "events": [
+      464,
+      457
+     ],
+     "foldErrors": 0
+    },
+    {
+     "label": "hall: ArrowLeft on the tab row",
+     "key": "ArrowLeft",
+     "focusBefore": "button#avereth-tab-travel",
+     "focusAfter": "button#avereth-tab-sheet",
+     "generationStarted": false,
+     "calls": [],
+     "swipes": [
+      "2/1",
+      "2/0"
+     ],
+     "lastMes": [
+      "The world waits. Lamplight shifts over worn stone,",
+      "The quarry track took him down off the hillside, a"
+     ],
+     "at": [
+      "loc.mossback_warrens",
+      "loc.ashbridge.guild_hall"
+     ],
+     "minute": [
+      1035,
+      1155
+     ],
+     "events": [
+      457,
+      464
+     ],
+     "foldErrors": 0
+    }
+   ],
+   "mouseThenArrow": {
+    "label": "town: click \"Inventar\", then ArrowRight",
+    "key": "ArrowRight",
+    "focusBefore": "button#avereth-tab-inventory",
+    "focusAfter": "button#avereth-tab-party",
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 987,
+      "lastUser": "for a shop that would buy animal and monster loot*"
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1508,
+      "lastUser": "also reported; fact or memory alone is not enough."
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1941,
+      "lastUser": "Keep what was valid; invent no field and no event."
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "lastMes": [
+     "The market district sat a short walk from the Guil",
+     "The world waits. Lamplight shifts over worn stone,"
+    ],
+    "at": [
+     "loc.ashbridge.ashbridge_market_district",
+     "loc.ashbridge.guild_hall"
+    ],
+    "minute": [
+     2310,
+     2295
+    ],
+    "events": [
+     965,
+     954
+    ],
+    "foldErrors": 0
+   },
+   "restSelect": {
+    "label": "town: focused rest select, ArrowRight",
+    "key": "ArrowRight",
+    "focusBefore": "select",
+    "focusAfter": "select",
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 1059,
+      "lastUser": "for a shop that would buy animal and monster loot*"
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 2066,
+      "lastUser": "also reported; fact or memory alone is not enough."
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 3389,
+      "lastUser": "Keep what was valid; invent no field and no event."
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "lastMes": [
+     "The market district sat a short walk from the Guil",
+     "The world waits. Lamplight shifts over worn stone,"
+    ],
+    "at": [
+     "loc.ashbridge.ashbridge_market_district",
+     "loc.ashbridge.guild_hall"
+    ],
+    "minute": [
+     2310,
+     2295
+    ],
+    "events": [
+     965,
+     954
+    ],
+    "foldErrors": 0,
+    "value": [
+     "30",
+     "60"
+    ]
+   },
+   "modeSelect": {
+    "label": "hall: travel draft, focused mode select of the send row, ArrowRight",
+    "key": "ArrowRight",
+    "focusBefore": "select#avereth-action-mode",
+    "focusAfter": "select#avereth-action-mode",
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 886,
+      "lastUser": "*i start traveling back to the adventurer hall*"
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1347,
+      "lastUser": "also reported; fact or memory alone is not enough."
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1875,
+      "lastUser": "Keep what was valid; invent no field and no event."
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "lastMes": [
+     "The quarry track took him down off the hillside, a",
+     "The world waits. Lamplight shifts over worn stone,"
+    ],
+    "at": [
+     "loc.ashbridge.guild_hall",
+     "loc.mossback_warrens"
+    ],
+    "minute": [
+     1155,
+     1035
+    ],
+    "events": [
+     464,
+     457
+    ],
+    "foldErrors": 0,
+    "value": [
+     "hud_roleplay",
+     "hud_roleplay"
+    ],
+    "chipAfter": "Reise: public roadside verge outside Ashbridge"
+   },
+   "baselineInput": {
+    "label": "town: focus in the empty input, ArrowRight",
+    "key": "ArrowRight",
+    "focusBefore": "textarea#send_textarea",
+    "focusAfter": "textarea#send_textarea",
+    "generationStarted": true,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 1587,
+      "lastUser": "for a shop that would buy animal and monster loot*"
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 2158,
+      "lastUser": "also reported; fact or memory alone is not enough."
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 2557,
+      "lastUser": "Keep what was valid; invent no field and no event."
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "lastMes": [
+     "The market district sat a short walk from the Guil",
+     "The world waits. Lamplight shifts over worn stone,"
+    ],
+    "at": [
+     "loc.ashbridge.ashbridge_market_district",
+     "loc.ashbridge.guild_hall"
+    ],
+    "minute": [
+     2310,
+     2295
+    ],
+    "events": [
+     965,
+     954
+    ],
+    "foldErrors": 0
+   },
+   "hub272Replay": {
+    "arrowKeys": true,
+    "openReadCloseNoCall_asTheSmokeChecks": true,
+    "sameCheckAfter3s": false,
+    "calls": [
+     {
+      "purpose": "narrator",
+      "msAfterKey": 1115,
+      "lastUser": " hide buyer and ask for a firm copper bid for that one pelt."
+     },
+     {
+      "purpose": "extract",
+      "msAfterKey": 1687,
+      "lastUser": "emory are also reported; fact or memory alone is not enough."
+     }
+    ],
+    "swipes": [
+     "1/0",
+     "2/1"
+    ],
+    "lastUserOfScenario": "I hold out my bear pelt to the hide buyer and ask for a firm copper bid for that one pelt."
+   }
+  }
+ },
+ "notes": []
+}

@@ -1,0 +1,17 @@
+
+[typed "Hinaus und weiter" from inside] go: [{"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false}}] resolutions: [["go","authorized",""]]
+[typed "Hinaus und weiter" from inside] target lines: ["GO 1: loc.mossback_warrens. Its access (the palisaded mouth of the warrens in the hillside) is loc.mossback_warrens. Only a crossing reaches an interior section.","Only if he actually crosses the gate:","DUNGEON AHEAD (the engine's) — inside level 1: 2 goblin lookouts. If the journey reaches this section, bring exactly this encounter and end the walk there."]
+[typed "Hinaus und weiter" from inside] reported loc.mossback_warrens.l1_s1; now at: loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected: []
+[typed "Hinaus und weiter" from inside] coin delta: 0 | inside the other Dungeon: true
+
+[#go from inside] go: [{"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":false}}] resolutions: [["go","authorized",""]]
+[#go from inside] target lines: ["GO 1: loc.mossback_warrens. Its access (the palisaded mouth of the warrens in the hillside) is loc.mossback_warrens. Only a crossing reaches an interior section.","Only if he actually crosses the gate:","DUNGEON AHEAD (the engine's) — inside level 1: 2 goblin lookouts. If the journey reaches this section, bring exactly this encounter and end the walk there."]
+[#go from inside] reported loc.mossback_warrens.l1_s1; now at: loc.mossback_warrens.l1_s1 (part 1 of level 1); rejected: []
+[#go from inside] coin delta: 0 | inside the other Dungeon: true
+
+contrast start: loc.alderwatch.guild_hall
+
+[typed "Zum Tor: Mossback Warrens" from the town] go: [{"to":"loc.mossback_warrens","mode":"dungeon","enter":{"dungeon":"loc.mossback_warrens","root":"loc.mossback_warrens","gate":true},"way_in":true}] resolutions: [["go","authorized",""]]
+[typed "Zum Tor: Mossback Warrens" from the town] target lines: ["GO 1: loc.mossback_warrens. Its access (the palisaded mouth of the warrens in the hillside) is loc.mossback_warrens. Only a crossing reaches an interior section."]
+[typed "Zum Tor: Mossback Warrens" from the town] reported loc.mossback_warrens.l1_s1; now at: loc.alderwatch.guild_hall (Adventurers' Guild hall); rejected: [["schema","$.deltas[0] (arrive): .at: matches none of anyOf"]]
+[typed "Zum Tor: Mossback Warrens" from the town] coin delta: 0 | inside the other Dungeon: false

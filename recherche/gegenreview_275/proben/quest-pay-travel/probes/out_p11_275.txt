@@ -1,0 +1,227 @@
+
+== 0. start
+{
+ "at": "loc.old_crown_catacombs",
+ "place": "Old Crown Catacombs",
+ "approaching": null,
+ "coin": 658,
+ "quest": "active",
+ "minute": 800,
+ "intents": [],
+ "present": [
+  "npc.npcchapel_warden"
+ ],
+ "pane": [
+  {
+   "ready": true,
+   "turnIn": {
+    "ok": false,
+    "reason": "Abgeben nur in einer Gildenhalle."
+   },
+   "hall": "loc.alderwatch.guild_hall"
+  }
+ ]
+}
+
+== 1. player turn
+{
+ "action_error": null,
+ "resolutions": [
+  "1:go:authorized",
+  "2:quest.turn_in:conditional[arrive_guild_hall]"
+ ],
+ "gos": [
+  "1->loc.alderwatch.guild_hall hall"
+ ],
+ "conditionals": [
+  "2:turn_in[arrive_guild_hall]"
+ ],
+ "pulse": "rolled open=true kind=meeting exp=travel",
+ "booked": []
+}
+
+== 1. after the reply (road stop)
+{
+ "at": "realm.valedorn_crown",
+ "place": "On the way to Adventurers' Guild hall, Alderwatch",
+ "approaching": null,
+ "coin": 658,
+ "quest": "active",
+ "minute": 800,
+ "intents": [
+  "reach Adventurers' Guild hall, Alderwatch:active"
+ ],
+ "present": [],
+ "pane": [
+  {
+   "ready": true,
+   "turnIn": {
+    "ok": false,
+    "reason": "Abgeben nur in einer Gildenhalle."
+   },
+   "hall": "loc.alderwatch.guild_hall"
+  }
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"realm.valedorn_crown\",\"location\":\"realm.valedorn_crown\",\"place\":\"Valedorn Crown\",\"reset_present\":true,\"track_hist",
+   "scene.moved:{\"place\":\"On the way to Adventurers' Guild hall, Alderwatch\"}",
+   "cmd.expired:{\"seq\":2,\"reason\":\"the condition did not happen in this reply\"}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [],
+ "card": [
+  "Ort: Valedorn Crown",
+  "Reise unterbrochen: Adventurers' Guild hall, Alderwatch nicht erreicht (jetzt in Valedorn Crown)",
+  "Auftrag nicht abgegeben (Bedingung nicht eingetreten)"
+ ]
+}
+
+== 1. travel pane at the stop
+{
+ "blocked": null,
+ "situation": "out",
+ "options": [
+  "underway:go:loc.alderwatch.guild_hall \"Weiter nach Adventurers' Guild hall, Alderwatch\"",
+  "here:go:loc.alderwatch \"Alderwatch\"",
+  "here:go:loc.crownheart \"Crownheart\"",
+  "here:go:loc.old_crown_catacombs \"Zum Tor: Old Crown Catacombs\"",
+  "here:go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill \"the millpond sluice and shallows below Alderwatch's mill\"",
+  "here:go:realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch \"the terraced orchards east of Alderwatch\"",
+  "here:go:realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch \"the gorge thickets along the drovers' road west of Alderwatch\"",
+  "here:go:realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel \"the barrow burial field north of the ruined chapel\""
+ ]
+}
+
+== 2. #rest 30 at the stop
+{
+ "action": "panels",
+ "panels": [
+  "[SYSTEM // REST]\n1. RESTS for 30 minutes — resolved by the engine: 30 minutes pass; it is now Day 1, 13:50 (midday). Recovery booked: HP 224→238/285, MP 407→442"
+ ],
+ "state": {
+  "at": "realm.valedorn_crown",
+  "place": "On the way to Adventurers' Guild hall, Alderwatch",
+  "approaching": null,
+  "coin": 658,
+  "quest": "active",
+  "minute": 830,
+  "intents": [
+   "reach Adventurers' Guild hall, Alderwatch:active"
+  ],
+  "present": [],
+  "pane": [
+   {
+    "ready": true,
+    "turnIn": {
+     "ok": false,
+     "reason": "Abgeben nur in einer Gildenhalle."
+    },
+    "hall": "loc.alderwatch.guild_hall"
+   }
+  ]
+ }
+}
+
+== 2. travel pane after the rest
+{
+ "blocked": null,
+ "situation": "out",
+ "options": [
+  "underway:go:loc.alderwatch.guild_hall \"Weiter nach Adventurers' Guild hall, Alderwatch\"",
+  "here:go:loc.alderwatch \"Alderwatch\"",
+  "here:go:loc.crownheart \"Crownheart\"",
+  "here:go:loc.old_crown_catacombs \"Zum Tor: Old Crown Catacombs\"",
+  "here:go:realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill \"the millpond sluice and shallows below Alderwatch's mill\"",
+  "here:go:realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch \"the terraced orchards east of Alderwatch\"",
+  "here:go:realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch \"the gorge thickets along the drovers' road west of Alderwatch\"",
+  "here:go:realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel \"the barrow burial field north of the ruined chapel\""
+ ]
+}
+
+== 3. #status
+{
+ "action": "panels"
+}
+
+== 4. the option chosen
+{
+ "key": "go:loc.alderwatch.guild_hall:",
+ "kind": "go",
+ "to": "loc.alderwatch.guild_hall",
+ "label": "Weiter nach Adventurers' Guild hall, Alderwatch",
+ "group": "underway"
+}
+
+== 4. typed continue
+{
+ "action": "context",
+ "notice": null,
+ "calls": [],
+ "player": {
+  "action_error": null,
+  "resolutions": [
+   "1:go:authorized"
+  ],
+  "gos": [
+   "1->loc.alderwatch.guild_hall hall"
+  ],
+  "conditionals": [],
+  "pulse": "rolled open=false kind=null exp=travel",
+  "booked": []
+ }
+}
+
+== 4. after the continuation
+{
+ "at": "loc.alderwatch.guild_hall",
+ "place": "Adventurers' Guild hall, Alderwatch",
+ "approaching": null,
+ "coin": 658,
+ "quest": "active",
+ "minute": 890,
+ "intents": [],
+ "present": [],
+ "pane": [
+  {
+   "ready": true,
+   "turnIn": {
+    "ok": true
+   },
+   "hall": null
+  }
+ ],
+ "reply": {
+  "extraction": "applied",
+  "booked": [
+   "scene.moved:{\"at\":\"loc.alderwatch.guild_hall\",\"location\":\"loc.alderwatch\",\"place\":\"Adventurers' Guild hall, Alderwatch\",\"reset_prese",
+   "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+   "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":465,\"why\":\"travel\",\"fraction\":5400}"
+  ],
+  "rejected": [],
+  "system": []
+ },
+ "panel": [
+  "MP 442 + 23 = 465/472 · travel"
+ ],
+ "card": [
+  "Ort: Adventurers' Guild hall, Alderwatch",
+  "+1 h · Day 1, 14:50",
+  "MP +23 (465/472)"
+ ]
+}
+
+== 4. travel pane now
+{
+ "blocked": null,
+ "situation": "town",
+ "options": [
+  "here:go:loc.alderwatch.verge \"public roadside verge outside Alderwatch\"",
+  "here:go:loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market \"provisioner's stall on the north row of the market\"",
+  "here:go:loc.alderwatch.deylmeres_readings_requisites \"Deylmere's Readings & Requisites\"",
+  "here:go:loc.alderwatch \"Alderwatch\""
+ ]
+}

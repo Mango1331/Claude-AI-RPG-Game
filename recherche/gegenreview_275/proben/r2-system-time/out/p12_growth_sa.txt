@@ -1,0 +1,6 @@
+state before message 27: turn 12 | open decisions [] | level 20
+A planned turn directly      → context | calls ["plan","forge","forge_repair"] | growth events ["decision.opened:class:class.e.arcane/class.e.defense"]
+B #unequip weapon            → panels | calls [] | growth events [] | open decisions []
+  then the same planned turn → context | calls ["plan","forge","forge_repair"] | growth events ["decision.opened:class:class.e.arcane/class.e.defense"]
+same class options offered: true [["class.e.arcane","class.e.defense"]]
+C #rest 60                   → panels | growth events []

@@ -1,0 +1,16 @@
+import { load, scenarios, root } from './lib.mjs';
+import { makeTurns } from './turn.mjs';
+const rootName = process.argv[2] || 'p275';
+const E = await load(rootName); const T = makeTurns(E); const SC = scenarios();
+const { processReplyAny, runExtraction } = E.runtime;
+const party = await import(`${root(rootName)}/src/party.js`);
+const c = structuredClone(SC.s07_kampf.chat.slice(0, 25)), m = 'I leave five copper on the counter for Ossen.';
+await T.planned(c, [{ seq: 1, type: 'pay', to: 'npc.ossen', amount_cp: 5, for: null, money: { quote: 'five copper', currency_quote: null }, recipient_quote: 'Ossen', quote: m }], m);
+c.push({ mes: 'Ossen looks at the coins.', is_user: false, is_system: false, extra: {} });
+const i = c.length - 1; if (processReplyAny(c, i, E.content, {})?.extract) await runExtraction(c, i, E.content, T.scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) }]));
+const purse = (s) => `pc ${s.entities.pc.sheet.coin_cp} cp, Ossen ${s.entities['npc.ossen'].sheet?.coin_cp} cp; pane line: ${party.partyView(s, E.content, false, 'npc.ossen').find((l) => /^\d+ cp/.test(l))}`;
+console.log('before:', purse(T.state(c)));
+const id = T.state(c).decisions.find((d) => d.kind === 'payment').id;
+await T.system(c, `#pay ${id}`);
+console.log((T.record(c).command.panels || []).join(' ').replace(/\n/g, ' ⏎ '));
+console.log('after: ', purse(T.state(c)));

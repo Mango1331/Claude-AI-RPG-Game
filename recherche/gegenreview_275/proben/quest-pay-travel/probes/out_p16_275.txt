@@ -1,0 +1,99 @@
+
+== I1 free text "I walk to Alderwatch": arrival at the verge of the town (a known part of it)
+{
+ "go": "loc.alderwatch",
+ "at": "loc.alderwatch.verge",
+ "place": "public roadside verge outside Alderwatch",
+ "engineGoal": [
+  "reach Alderwatch:done"
+ ],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.alderwatch.verge\",\"location\":\"loc.alderwatch\",\"place\":\"public roads",
+  "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+ ],
+ "rejected": [
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: public roadside verge outside Alderwatch",
+  "Reise unterbrochen: Alderwatch nicht erreicht (jetzt in public roadside verge outside Alderwatch)",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)"
+ ]
+}
+
+== I2 typed "Alderwatch" (pane): arrival at the market stall (a known part of it)
+{
+ "go": "loc.alderwatch",
+ "at": "loc.old_crown_catacombs",
+ "place": "Old Crown Catacombs",
+ "engineGoal": [
+  "reach Alderwatch:active"
+ ],
+ "reply": [],
+ "rejected": [
+  "arrive:passage",
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "NOT ARRIVED — Alaric remains at Old Crown Catacombs; provisioner's stall on the north row of the market was not reached."
+ ],
+ "card": [
+  "Reise unterbrochen: Alderwatch nicht erreicht"
+ ]
+}
+
+== I3 #go loc.alderwatch: arrival at a new place of the town (the east gate)
+{
+ "go": "loc.alderwatch",
+ "at": "loc.alderwatch.alderwatch_east_gate",
+ "place": "Alderwatch east gate",
+ "engineGoal": [
+  "reach Alderwatch:done"
+ ],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.alderwatch.alderwatch_east_gate\",\"location\":\"loc.alderwatch\",\"place",
+  "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+ ],
+ "rejected": [
+  "expected:arrival_evidence"
+ ],
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: Alderwatch east gate",
+  "Reise unterbrochen: Alderwatch nicht erreicht (jetzt in Alderwatch east gate)",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)"
+ ]
+}
+
+== I4 typed "Alderwatch": arrival at the town itself
+{
+ "go": "loc.alderwatch",
+ "at": "loc.alderwatch",
+ "place": "Alderwatch",
+ "engineGoal": [
+  "reach Alderwatch:done"
+ ],
+ "reply": [
+  "scene.moved:{\"at\":\"loc.alderwatch\",\"location\":\"loc.alderwatch\",\"place\":\"Alderwatch\",\"reset",
+  "time.advanced:{\"minutes\":60,\"why\":\"travel\",\"travellers\":[\"pc\"]}",
+  "resource.changed:{\"id\":\"pc\",\"resource\":\"mp\",\"value\":430,\"why\":\"travel\",\"fraction\":5400}"
+ ],
+ "rejected": [],
+ "panel": [
+  "MP 407 + 23 = 430/472 · travel"
+ ],
+ "card": [
+  "Ort: Alderwatch",
+  "+1 h · Day 1, 14:20",
+  "MP +23 (430/472)"
+ ]
+}

@@ -1,0 +1,8 @@
+== node p71_selection_after_change.mjs
+nothing changed                                      game state unchanged: true  | composer would send: true  | bind accepts: true  | turn path: context, events booked 10, quest active
+system action (#status) before sending               game state unchanged: true  | composer would send: false | bind accepts: false | turn path: not_executed (Die Welt hat sich seit der Auswahl geändert), events booked 0, quest listed
+text of an earlier answer edited                     game state unchanged: false | composer would send: false | bind accepts: false | turn path: not_executed (Die Welt hat sich seit der Auswahl geändert), events booked 0, quest undefined
+last answer swiped to another text                   game state unchanged: false | composer would send: false | bind accepts: false | turn path: not_executed (Die Welt hat sich seit der Auswahl geändert), events booked 0, quest listed
+an old message hidden (/hide), game state unchanged  game state unchanged: true  | composer would send: false | bind accepts: false | turn path: not_executed (Die Welt hat sich seit der Auswahl geändert), events booked 0, quest listed
+a record field that is no event replaced (telemetry) game state unchanged: true  | composer would send: false | bind accepts: false | turn path: not_executed (Die Welt hat sich seit der Auswahl geändert), events booked 0, quest listed
+exit 0

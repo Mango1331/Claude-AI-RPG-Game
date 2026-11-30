@@ -1,0 +1,58 @@
+BEFORE EDIT  flags 24A 25U 26A
+  sword holder {"entity":"pc"} weapon "starter_arcane_staff_r2"
+  cards [
+  '3->4: MP +12 (72/72) | Ausgerüstet (weapon): Starter Arcane Staff | Ausgerüstet (armor): Starter Light Robes | Neue Fähigkeit: Flame Lance | Neue Fähigkeit: Arcane Wave',
+  "5->6: Ort: Adventurers' Guild hall, Alderwatch | +15 min · Day 1, 09:15",
+  '7->8: (no card)',
+  '9->10: Münzen −2 Silver | + Guild plate',
+  '11->12: +5 min · Day 1, 09:20',
+  '13->14: + Guild contract slip: Clear Old Crown Catacombs Level 1 | Auftrag angenommen: Clear Old Crown Catacombs Level 1',
+  '15->16: Ort: Old Crown Catacombs | +1 h · Day 1, 10:20',
+  '17->18: Ort: part 1 of level 1 | +15 min · Day 1, 10:35',
+  '19->20: HP −32 (48/80) | MP −14 (58/72)',
+  '21->22: HP −14 (34/80) | MP −14 (44/72)',
+  '23->24: XP +540 | Stufe 3 erreicht · 10 freie Attributpunkte | + F-Rank Restless Skeleton Bone ×5 | + F-Rank Restless Skeleton Grave Dust ×2',
+  '25->26: + rusted old sword'
+]
+AFTER EDIT   flags 24A 25U(unplayed) 26A(inactive) edit result {"changed":true,"rows":[26]}
+  sword holder {"loc":"loc.old_crown_catacombs.l1_s1"} | ground [ 'rusted old sword[Aufheben]' ] | inventory [
+  'F-Rank Restless Skeleton Bone',
+  'F-Rank Restless Skeleton Grave Dust',
+  'Small Pouch',
+  'Guild plate',
+  'Guild contract slip: Clear Old Crown Catacombs Level 1'
+]
+  cards [
+  '1->2: Neue Fähigkeit: Basic Attack',
+  '3->4: MP +12 (72/72) | Ausgerüstet (weapon): Starter Arcane Staff | Ausgerüstet (armor): Starter Light Robes | Neue Fähigkeit: Flame Lance | Neue Fähigkeit: Arcane Wave',
+  "5->6: Ort: Adventurers' Guild hall, Alderwatch | +15 min · Day 1, 09:15",
+  '7->8: (no card)',
+  '9->10: Münzen −2 Silver | + Guild plate',
+  '11->12: +5 min · Day 1, 09:20',
+  '13->14: + Guild contract slip: Clear Old Crown Catacombs Level 1 | Auftrag angenommen: Clear Old Crown Catacombs Level 1',
+  '15->16: Ort: Old Crown Catacombs | +1 h · Day 1, 10:20',
+  '17->18: Ort: part 1 of level 1 | +15 min · Day 1, 10:35',
+  '19->20: HP −32 (48/80) | MP −14 (58/72)',
+  '21->22: HP −14 (34/80) | MP −14 (44/72)',
+  '23->24: XP +540 | Stufe 3 erreicht · 10 freie Attributpunkte | + F-Rank Restless Skeleton Bone ×5 | + F-Rank Restless Skeleton Grave Dust ×2'
+]
+REGENERATE  action context calls [ 'plan' ] last player 25
+AFTER REPLAY flags 24A 25U 26A reply parent 25/0/92c4b622
+  P1 record events turn.begun,cmd.interpreted,pulse.rolled,outcome.recorded
+  reply events time.advanced,dungeon.booked,memory.recorded,pulse.outcome,extract.applied extraction applied
+  clock 645 sword holder {"loc":"loc.old_crown_catacombs.l1_s1"}
+  turnPairs [[3,4],[5,6],[7,8],[9,10],[11,12],[13,14],[15,16],[17,18],[19,20],[21,22],[23,24],[25,26]]
+  cards [
+  '3->4: MP +12 (72/72) | Ausgerüstet (weapon): Starter Arcane Staff | Ausgerüstet (armor): Starter Light Robes | Neue Fähigkeit: Flame Lance | Neue Fähigkeit: Arcane Wave',
+  "5->6: Ort: Adventurers' Guild hall, Alderwatch | +15 min · Day 1, 09:15",
+  '7->8: (no card)',
+  '9->10: Münzen −2 Silver | + Guild plate',
+  '11->12: +5 min · Day 1, 09:20',
+  '13->14: + Guild contract slip: Clear Old Crown Catacombs Level 1 | Auftrag angenommen: Clear Old Crown Catacombs Level 1',
+  '15->16: Ort: Old Crown Catacombs | +1 h · Day 1, 10:20',
+  '17->18: Ort: part 1 of level 1 | +15 min · Day 1, 10:35',
+  '19->20: HP −32 (48/80) | MP −14 (58/72)',
+  '21->22: HP −14 (34/80) | MP −14 (44/72)',
+  '23->24: XP +540 | Stufe 3 erreicht · 10 freie Attributpunkte | + F-Rank Restless Skeleton Bone ×5 | + F-Rank Restless Skeleton Grave Dust ×2',
+  '25->26: +10 min · Day 1, 10:45'
+]

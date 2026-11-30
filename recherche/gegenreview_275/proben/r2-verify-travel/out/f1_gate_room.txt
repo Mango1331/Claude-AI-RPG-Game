@@ -1,0 +1,48 @@
+== engine=p270 at=loc.mossback_warrens (Mossback Warrens) history(last3)=["loc.mossback_warrens.l1_s2","loc.mossback_warrens.l1_s3","loc.mossback_warrens.l1_s4"]
+  .270 knownRoutes = ["loc.mossback_warrens.l1_s4"]
+  free text "I go back down to the chief's chamber." (planner scripted: go loc.mossback_warrens.l1_s4): action=context notice= calls=plan
+   resolutions: [{"type":"go","status":"authorized"}]
+   gos: [{"to":"loc.mossback_warrens.l1_s4","mode":"dungeon"}]
+   actions: 1. GOES — to chief's chamber (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+== engine=p270 at=loc.old_crown_catacombs (Old Crown Catacombs) history(last3)=["loc.old_crown_catacombs.l2_s1","loc.old_crown_catacombs.l2_s2","loc.old_crown_catacombs.l2_s3"]
+  .270 knownRoutes = ["loc.old_crown_catacombs.l2_s3"]
+  free text "I head back down to where I was." (planner scripted: go loc.old_crown_catacombs.l2_s3): action=context notice= calls=plan
+   resolutions: [{"type":"go","status":"authorized"}]
+   gos: [{"to":"loc.old_crown_catacombs.l2_s3","mode":"dungeon"}]
+   actions: 1. GOES — to part 3 of level 2 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+== engine=p275 at=loc.mossback_warrens (Mossback Warrens) history(last3)=["loc.mossback_warrens.l1_s2","loc.mossback_warrens.l1_s3","loc.mossback_warrens.l1_s4"]
+  situation=gate options=10
+   [exits] Eintreten: Mossback Warrens -> "loc.mossback_warrens" enter
+   [far] Ashbridge -> "loc.ashbridge"
+   [far] Blackgate -> "loc.blackgate"
+   [far] the old quarry track east of Ashbridge -> "realm.duskreach.the_old_quarry_track_east_of_ashbridge"
+   [far] the eel-weirs on the Duskreach reed flats -> "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats"
+   [far] the millpond pens at Ashbridge -> "realm.duskreach.the_millpond_pens_at_ashbridge"
+   [far] the Bonefield common west of Ashbridge -> "realm.duskreach.the_bonefield_common_west_of_ashbridge"
+   [far] Adventurers' Guild hall, Ashbridge -> "loc.ashbridge.guild_hall" (Mehr)
+   [far] Adventurers' Guild hall, Blackgate -> "loc.blackgate.guild_hall" (Mehr)
+   [far] public roadside verge outside Ashbridge -> "loc.ashbridge.verge" (Mehr)
+  travelById(loc.mossback_warrens.l1_s4) = null
+  free text "I go back down to the chief's chamber." (planner scripted: go loc.mossback_warrens.l1_s4): action=context notice= calls=plan
+   resolutions: [{"type":"go","status":"authorized"}]
+   gos: [{"to":"loc.mossback_warrens.l1_s4","mode":"dungeon"}]
+   actions: 1. GOES — to chief's chamber (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.
+== engine=p275 at=loc.old_crown_catacombs (Old Crown Catacombs) history(last3)=["loc.old_crown_catacombs.l2_s1","loc.old_crown_catacombs.l2_s2","loc.old_crown_catacombs.l2_s3"]
+  situation=gate options=12
+   [exits] Eintreten: Old Crown Catacombs -> "loc.old_crown_catacombs" enter
+   [far] Alderwatch -> "loc.alderwatch"
+   [far] Crownheart -> "loc.crownheart"
+   [far] the millpond sluice and shallows below Alderwatch's mill -> "realm.valedorn_crown.the_millpond_sluice_and_shallows_below_alderwatchs_mill"
+   [far] the terraced orchards east of Alderwatch -> "realm.valedorn_crown.the_terraced_orchards_east_of_alderwatch"
+   [far] the gorge thickets along the drovers' road west of Alderwatch -> "realm.valedorn_crown.the_gorge_thickets_along_the_drovers_road_west_of_alderwatch"
+   [far] the barrow burial field north of the ruined chapel -> "realm.valedorn_crown.the_barrow_burial_field_north_of_the_ruined_chapel"
+   [far] Adventurers' Guild hall, Alderwatch -> "loc.alderwatch.guild_hall" (Mehr)
+   [far] Adventurers' Guild hall, Crownheart -> "loc.crownheart.guild_hall" (Mehr)
+   [far] public roadside verge outside Alderwatch -> "loc.alderwatch.verge" (Mehr)
+   [far] provisioner's stall on the north row of the market -> "loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market" (Mehr)
+   [far] Deylmere's Readings & Requisites -> "loc.alderwatch.deylmeres_readings_requisites" (Mehr)
+  travelById(loc.old_crown_catacombs.l2_s3) = null
+  free text "I head back down to where I was." (planner scripted: go loc.old_crown_catacombs.l2_s3): action=context notice= calls=plan
+   resolutions: [{"type":"go","status":"authorized"}]
+   gos: [{"to":"loc.old_crown_catacombs.l2_s3","mode":"dungeon"}]
+   actions: 1. GOES — to part 3 of level 2 (the story decides whether and where he arrives). Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.

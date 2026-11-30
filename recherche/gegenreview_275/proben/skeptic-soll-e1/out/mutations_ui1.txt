@@ -1,0 +1,51 @@
+M7-host-rewrite-off [Masterplan §5.7 M7 / UI-R1: host puts its checked command back] -> pass 29 fail 1
+     red: UI-1 case 17 (host rewrite): in the mixed mode the bound planner GO is replaced by the host's checked command,
+stealth-one-leg-off [Fachplan §3.4 Grenzen: host checks one leg per stealth movement] -> pass 29 fail 1
+     red: UI-1 cases 17, 20, 44 (UI-R1): the mixed mode binds a travel step by type and destination; the host puts its o
+dup-go-off [UI-R1 duplicate GO refused] -> pass 29 fail 1
+     red: UI-1 cases 17, 20, 44 (UI-R1): the mixed mode binds a travel step by type and destination; the host puts its o
+bound-to-ignored [UI-R1 binding by type and to] -> pass 26 fail 4
+     red: UI-1 case 14 (negative): the hall not reached: the turn-in conditional expires, the contract stays ready and u
+     red: UI-1 cases 18, 19: the mixed mode keeps a condition (needs) and refuses a contradiction without booking
+     red: UI-1 cases 17, 20, 44 (UI-R1): the mixed mode binds a travel step by type and destination; the host puts its o
+     red: UI-1 case 17 (host rewrite): in the mixed mode the bound planner GO is replaced by the host's checked command,
+choice-ignores-disabled [Fachplan §3.1 (3): a locked option cannot be chosen] -> pass 30 fail 0   << NOT NOTICED by ui1_travel.test.js, ui1_scenarios.test.js
+byid-ignores-disabled [#go refuses a locked option] -> pass 30 fail 0   << NOT NOTICED by ui1_travel.test.js, ui1_scenarios.test.js
+halt-off [GPR2: later steps refused after a fixed stop] -> pass 28 fail 2
+     red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes b
+     red: E4 secrecy (review of .275): a trap that would stop him in a room the reply never reached stays hidden on the 
+rolled-once-off [GPR1: the same trap not rolled twice across GO legs] -> pass 28 fail 2
+     red: E4 secrecy (second review of .275): short of the trap room, card and System panel are the same whether the hid
+     red: UI-1 GPR1: a trap an earlier GO of the message rolled is not rolled again by a later one
+past-stop-off [R3b past_stop] -> pass 29 fail 1
+     red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes b
+road-line-at-stop [R3a: THE ROAD dropped for a step with a stop (pulse.js:392)] -> pass 29 fail 1
+     red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes b
+r3c-rule3-off [R3c rule 3: a name at a trap room of this turn is not copied] -> pass 30 fail 0   << NOT NOTICED by ui1_travel.test.js, ui1_scenarios.test.js
+r3c-rule1-off [R3c rule 1: an id of a feature elsewhere is not copied] -> pass 27 fail 3
+     red: UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; ar
+     red: UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes b
+     red: UI-1 case 36 (R3c): a feature named by its id at another place is not copied; a same-named new trap in a room 
+out-limit-mechanical [GPR3: four is a display limit, not a mechanical one] -> pass 29 fail 1
+     red: UI-1 cases 22, 39 (D10, GPR3): inside the Dungeon only its ways and the combined way out; never a room as a fa
+out-gate-reason-off [Fachplan §3.2 Bedingung: way out closed with its reason for a known bar] -> pass 30 fail 0   << NOT NOTICED by ui1_travel.test.js, ui1_scenarios.test.js
+stealth-scope-const [D11: scope by the kind of step] -> pass 28 fail 2
+     red: UI-1 case 16, 40 (D11): one stealth switch; scope action for a step within the Dungeon, destination for the wa
+     red: UI-1 case 17 (host rewrite): in the mixed mode the bound planner GO is replaced by the host's checked command,
+inside-underway-leak [Fachplan §3.1 (1): no "Weiter nach" before the situation (inside)] -> pass 30 fail 0   << NOT NOTICED by ui1_travel.test.js, ui1_scenarios.test.js
+passedOn-off [booking of a passed trap beyond its room] -> pass 27 fail 3
+     red: UI-1 case 45 (Z): the trap roll belongs to the player turn: a second reading of the same reply books the same 
+     red: UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; ar
+     red: UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop t
+go-hash-uses-planner [#go path] -> pass 19 fail 11
+     red: UI-1 case 1: a place of the same settlement; three ways, one GO; arrival books the town minimum on confirmatio
+     red: UI-1 cases 2, 5: overland to another settlement; the same leg and the same PULSE draw in all three ways, windo
+     red: UI-1 case 9: a Dungeon from outside: the step ends at its gate in all three ways (no entry, no fee)
+     red: UI-1 case 10: at the gate, "Eintreten" is the existing gate check; \#go <gate> means the same step
+     red: UI-1 case 6, 7: a halted journey: "Weiter nach" is the same GO as \#go and as the planned continuation
+     red: UI-1 case 12: the whole known way out in one step when no hidden trap waits: "Zum Ausgang" through every known
+     red: UI-1 cases 15, 41: the party that follows travels with him; the click changes no party mode and asks no one
+     red: UI-1 case 42: after a trap caught him, the stop room offers its ways, "Zum Ausgang" and the way out and on; th
+     red: UI-1 case 32 (GPR1): a reply that ends before the trap room books nothing of the trap; the next way rolls agai
+     red: UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop t
+     red: UI-1 cases 1, 24, 30 (equality): the typed choice in "Text ist nur Rollenspiel" plays the same GO as \#go, wit

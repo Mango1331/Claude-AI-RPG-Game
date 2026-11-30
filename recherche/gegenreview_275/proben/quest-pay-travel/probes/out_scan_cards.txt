@@ -1,0 +1,66 @@
+{
+ "chats": 170,
+ "turns": 4148,
+ "cards": 3194,
+ "withGo": 902,
+ "interrupted": 151,
+ "classes": {
+  "did not move": 14,
+  "elsewhere": 95,
+  "INSIDE the destination (arrived in a part of it)": 15,
+  "at a place the destination lies in (short of it)": 16,
+  "another place of the destination's town": 10,
+  "at the engine's stop": 1
+ },
+ "dupItems": 14,
+ "dupExamples": [
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 94,
+   "dup": "Verkauf nicht erfolgt: „to sell the claws and fangs“ – die Ankunft steht noch aus"
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 168,
+   "dup": "Verkauf nicht erfolgt: „offer him my marsh cat pelt, claw and fang for sale — what w“ – die Ankunft steht noch aus"
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 628,
+   "dup": "− F-Rank Droveway Wolf Pelt"
+  },
+  {
+   "rel": "archiv/batch-20261103-103117Z/originals/002-guild-mage.chat.jsonl.gz",
+   "i": 176,
+   "dup": "Übergabe nicht erfolgt (Bedingung nicht eingetreten)"
+  },
+  {
+   "rel": "archiv/batch-20261103-171839Z/originals/001-guild-warrior.chat.jsonl.gz",
+   "i": 588,
+   "dup": "− F-Rank Marsh Serpent Skin"
+  },
+  {
+   "rel": "archiv/user-20261121-171341-204/ORIGINAL_CHAT_PHASE2.jsonl",
+   "i": 58,
+   "dup": "+ F-Rank Goblin Spearman Spear"
+  }
+ ],
+ "pendingAnkunftAfterArrival": 93,
+ "ankunftLines": 110,
+ "intentReachedButInterrupted": 4
+}
+[["4.3.0-c.6.6.153","site→wilderness",true,"I climb back up to the droveway and search the flattened fight-ground ","Reise unterbrochen: the Caelreth droveway nicht erreicht (jetzt in the fight-ground on the droveway)"],
+["4.3.0-c.6.6.153","site→site",true,"I tell Harl my gear already matches his best rack, thank him, and set ","Reise unterbrochen: the Caelreth droveway nicht erreicht (jetzt in Toman's drover's rest)"],
+["4.3.0-c.6.6.153","site→interior",false,"I take the sealed slip and head to the Old Crown Catacombs, planning t","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in Upper Galleries)"],
+["4.3.0-c.6.6.154","site→interior",false,"I climb the upper stair from the dais chamber and head back out of the","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in upper stair from the dais chamber)"],
+["4.3.0-c.6.6.154","settlement→site",true,"I take my leave of Odo and head back into the settlement to find a bed","Reise unterbrochen: Eel-Weirs settlement nicht erreicht (jetzt in Sleeping Ewe)"],
+["4.3.0-c.6.6.154","site→wilderness",true,"I step out of the sluice house and search the millrace banks and nearb","Reise unterbrochen: the old sluice house at the Marshollow millrace nicht erreicht (jetzt in millrace bank outside the sluice house)"],
+["4.3.0-c.6.6.154","site→interior",false,"I thank Ferren and head for the Old Crown Catacombs to clear level 1.","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in Old Crown Catacombs entrance passage)"],
+["4.3.0-c.6.6.202","site→interior",false,"*i ignore it and make my way over to the Glimmerdeep Grotto*","Reise unterbrochen: Glimmerdeep Grotto nicht erreicht (jetzt in grotto mouth)"],
+["4.3.0-c.6.6.202","site→interior",false,"*i ignore it and make my way over to the Glimmerdeep Grotto*","Reise unterbrochen: Glimmerdeep Grotto nicht erreicht (jetzt in grotto mouth)"],
+["4.3.0-c.6.6.235","site→interior",false,"I go back into the Old Crown Catacombs and retrace the cleared gallery","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in part 1 of level 1 of Old Crown Catacombs)"],
+["4.3.0-c.6.6.235","site→interior",false,"I go back into the Old Crown Catacombs and retrace the cleared gallery","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in part 1 of level 1 of Old Crown Catacombs)"],
+["4.3.0-c.6.6.243","site→interior",false,"I enter the Mossback Warrens through the doorway, keeping an eye out f","Reise unterbrochen: Mossback Warrens nicht erreicht (jetzt in Mossback Warrens, level 1 — the hollow of three ways)"],
+["4.3.0-c.6.6.226","site→interior",false,"I enter the Mossback Warrens down the tunnel steps.","Reise unterbrochen: Mossback Warrens nicht erreicht (jetzt in landing at the foot of the spiral stair, where the tunnel forks)"],
+["4.3.0-c.6.6.208","site→interior",false,"im gonna hold you to that Bren *i say and then make my way towards the","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in the upper galleries)"],
+["4.3.0-c.6.6.266","site→interior",false,"*i continue my way to the dungeon*","Reise unterbrochen: Old Crown Catacombs nicht erreicht (jetzt in part 1 of level 1)"]]

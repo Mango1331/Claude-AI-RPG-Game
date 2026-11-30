@@ -1,0 +1,7 @@
+engine r2-system-time/engine270
+#use obj.t392.wedge_of_cheese            -> panels | calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | panel: [SYSTEM] ⏎ Unknown command #use. Use #help.
+#unequip clothing                        -> panels | calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | panel: [SYSTEM] ⏎ Unknown command #unequip. Use #help.
+#drop obj.t392.wedge_of_cheese           -> panels | calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | panel: [SYSTEM] ⏎ Unknown command #drop. Use #help.
+#equip obj.t173.fine_f_rank_longsword    -> panels | calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | panel: [SYSTEM // EQUIP] ⏎ 1. EQUIPS — fine F-Rank longsword (weapon; ATK 14). F · fine · ATK equipped 18, -4 → 14
+#rest 480                                -> panels | calls 0 | +480 min -> d9 18:55 | PULSE no draw (held) | HP 270 | panel: [SYSTEM // REST] ⏎ 1. RESTS for 480 minutes — resolved by the engine: 480 minutes pass; it is now Day 10, 18:55 (evening). Recovery booked: HP 236→270
+#rest until dawn                         -> panels | calls 0 | +0 min -> d9 10:55 | PULSE no PULSE context | HP 236 | panel: [SYSTEM // REST] ⏎ Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day).

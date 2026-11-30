@@ -1,0 +1,15 @@
+attackMarksOnly
+attackNoFight
+attackOffered
+attackTargetMarked
+cardsShown
+giveJumpNoCall
+giveNote
+giveRecipientChosen
+inviteIsRequest
+inviteOffered
+presentOpenNoCall
+talkDraft
+talkNoCall
+tradeJumpNoCall
+tradeWithPerson

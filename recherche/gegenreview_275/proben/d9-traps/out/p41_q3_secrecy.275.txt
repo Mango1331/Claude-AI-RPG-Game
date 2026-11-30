@@ -1,0 +1,46 @@
+(only the GO)      springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+quest.turn_in      springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+go verge           springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   hud: FAIL≠PASS  fail-only=["Goals: reach Adventurers' Guild hall, Alderwatch"] pass-only=["Goals: reach public roadside verge outside Alderwatch · (paused) reach Adventurers' Guild hall, Alderwatch"]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+   #journal: FAIL≠PASS  fail-only=["  [active] reach Adventurers' Guild hall, Alderwatch → Adventurers' Guild hall (since Day 1, 13:40)"] pass-only=["  [active] reach public roadside verge outside Alderwatch → public roadside verge outside Alderwatch (since Day 1, 13:40)","  [paused] reach Adventurers' Guild hall, Alderwatch → Adventurers' Guild hall (since Day 1, 13:40)"]
+   travel: FAIL≠PASS  fail-only=[] pass-only=["go:loc.alderwatch.verge:|Hinaus und weiter: public roadside verge outside Alderwatch||besucht,Ziel"]
+buy max_cp         springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   card.items: FAIL≠PASS  fail-only=["warn|Kauf nicht erfolgt: „buy a healing potion for at most 50 copper“ – die Ankunft steht noch aus"] pass-only=[]
+   panel(shown): FAIL≠PASS  fail-only=["ACTION NOT POSSIBLE — \"buy a healing potion for at most 50 copper\" → buy: arrival pending"] pass-only=["NOT BOUGHT — a healing potion: no single valid canonical offer at the reached shop. No purchase was booked; establish a present seller and valid offer within the accepted price/funds, then repeat the purchase."]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+give               springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+pay                springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+drop               springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   card.items: FAIL≠PASS  fail-only=["warn|Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"] pass-only=["dim|− antler-handled knife"]
+   hud: FAIL≠PASS  fail-only=["Carried: Small Pouch · Guild plate · Guild contract slip: Clear Old Crown Catacombs Level 1 · F-Rank Restless Skeleton Bone ×5 · F-Rank Restless Skeleton Grave Dust ×2 · F-Rank Skeletal Gravekeeper Bone · F-Rank Gallery Warden Trophy · F-Rank Armoured Skeleton Bone · +1 more (#bag)"] pass-only=["Carried: Small Pouch · Guild plate · Guild contract slip: Clear Old Crown Catacombs Level 1 · F-Rank Restless Skeleton Bone ×5 · F-Rank Restless Skeleton Grave Dust ×2 · F-Rank Skeletal Gravekeeper Bone · F-Rank Gallery Warden Trophy · F-Rank Armoured Skeleton Bone"]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+   #bag: FAIL≠PASS  fail-only=["antler-handled knife [F] ×1"] pass-only=[]
+equip              springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+activity rest      springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+board.read         springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+quest.accept       springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+quest.abandon      springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+intent.set         springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   card.items: FAIL≠PASS  fail-only=["warn|Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"] pass-only=[]
+   hud: FAIL≠PASS  fail-only=["Goals: reach Adventurers' Guild hall, Alderwatch"] pass-only=["Goals: reach Adventurers' Guild hall, Alderwatch · find a smith"]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+   #journal: FAIL≠PASS  fail-only=[] pass-only=["  [active] find a smith (since Day 1, 13:40)"]
+party invite       springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+journey.continue   springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   card.items: FAIL≠PASS  fail-only=["warn|Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"] pass-only=[]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]
+guild.promote      springs fail/pass/none=[[false],[true],[]] trapHidden(fail)=true → DIFFERENCES
+   card.items: FAIL≠PASS  fail-only=["warn|Schritt 2 nicht ausgeführt (Bedingung nicht eingetreten)"] pass-only=[]
+   panel(shown): FAIL≠PASS  fail-only=[] pass-only=["ACTION NOT POSSIBLE — \"ask for promotion\" → guild.promote: not at a Guild hall"]
+   #audit.draws: PASS≠NONE  pass-only=["RNG: seed 1234055574 | draws 19 | Engine 4.3.0-c.6.6.275"] none-only=["RNG: seed 1234055574 | draws 18 | Engine 4.3.0-c.6.6.275"]

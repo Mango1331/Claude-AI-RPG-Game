@@ -1,0 +1,54 @@
+== node --test p81_counter.test.mjs
+TAP version 13
+# Subtest: the revision stamp follows every change (asked for before and after it)
+ok 1 - the revision stamp follows every change (asked for before and after it)
+  ---
+  duration_ms: 148.059166
+  type: 'test'
+  ...
+# Subtest: a chat that got shorter is folded again without any invalidate()
+ok 2 - a chat that got shorter is folded again without any invalidate()
+  ---
+  duration_ms: 202.236265
+  type: 'test'
+  ...
+# Subtest: every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+ok 3 - every element of the stamp is needed: hide, swipe number, unplayed, record object, hashes
+  ---
+  duration_ms: 719.396442
+  type: 'test'
+  ...
+# Subtest: turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behind a failure
+ok 4 - turn models: a change BEFORE the shown turns, a failing prefix (no model), the turns behind a failure
+  ---
+  duration_ms: 838.091116
+  type: 'test'
+  ...
+# Subtest: the head state shares no object with the records of the chat
+ok 5 - the head state shares no object with the records of the chat
+  ---
+  duration_ms: 117.720414
+  type: 'test'
+  ...
+# Subtest: verify mode records a difference when the continued fold is wrong
+ok 6 - verify mode records a difference when the continued fold is wrong
+  ---
+  duration_ms: 74.197374
+  type: 'test'
+  ...
+# Subtest: before(): the state before a message is the plain fold of its prefix, whatever the cache holds
+ok 7 - before(): the state before a message is the plain fold of its prefix, whatever the cache holds
+  ---
+  duration_ms: 127.615513
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2549.934043
+exit 0

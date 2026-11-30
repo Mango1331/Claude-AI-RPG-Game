@@ -1,0 +1,3 @@
+distinct states 39
+states at 35 [["s07_kampf@35","s10_charakter@35"],["s08_handel@35"]]
+campaign seeds {"s01_stadt":3042268705,"s02_gildenbrett":1242180955,"s05_pulse_halt":717544094,"s06_dungeon":717544094,"s07_kampf":3509323178,"s08_handel":3509323178,"s09_party":1242180955,"s10_charakter":3509323178}

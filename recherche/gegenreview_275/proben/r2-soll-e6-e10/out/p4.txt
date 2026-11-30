@@ -1,0 +1,24 @@
+
+(1) offer ["dec.passive.engine_test_crown_relic","legendary","Crown of Embers"]
+  pane model offer {"kind":"passive","replace":["Iron Hide","Deep Wells","Keen Edge","Quiet Mind"],"blocked":null}
+  confirm row names the Passive given up [true,true]
+  typed accept without replace {"ok":false,"reason":"Nicht möglich: all 4 Passive slots are held (4/4): he names the Passive he gives up for good for Crown of Embers (Iron Hide, Deep Wells, Keen Edge, Quiet Mind). Nothing changes: his Passives, their slots and his values stay as they are"}
+  typed accept with replace: ok [true,"NEW PASSIVE — Crown of Embers (Legendary), booked by the engine: always, INT +4, Max MP +50, magical damage taken -15%; Iron Hide is given up for good"]
+  typed accept naming a Passive he does not hold Nicht möglich: he holds no Passive "dyn.passive_none" (Iron Hide, Deep Wells, Keen Edge, Quiet Mind). Nothing changes: his Passives, their slots and his values 
+  typed calls / planned calls [[],["plan"]]
+  typed event types ["passive.defined","passive.lost","passive.gained","growth.decided","decision.closed","pulse.rolled"]
+  equal booking typed vs planned true
+  passives after ["dyn.passive_deep_wells","dyn.passive_keen_edge","dyn.passive_quiet_mind","dyn.passive_legendary_gift"]
+  decline: typed event types ["growth.decided","decision.closed","pulse.rolled"]
+  decline equal typed vs planned true
+
+(2) class decision ["dec.class.e",null,["class.e.arcane","class.e.defense"]]
+  action context
+  booked events of "Später" ["pulse.rolled"]
+  outcome line 1. CLASS CHOICE POSTPONED — the same options stay available in #class; nothing about him changes.
+  the class offer after it [["dec.class.e",null]]
+  state equal apart from turn/last false
+
+(3) after accepting the evolution: decisions [["class","dec.class.e",null]]
+  status offers / tab attn / free [1,true,10]
+p4 exit=0

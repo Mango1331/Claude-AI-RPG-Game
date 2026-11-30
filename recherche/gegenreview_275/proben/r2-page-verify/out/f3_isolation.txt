@@ -1,0 +1,33 @@
+=== p275 none
+build / mutation: ["4.3.0-c.6.6.275","(none)"]
+1 control: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+2 while the model throws: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+3 next message: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+4 model healthy again: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+5 travel card clicked while throwing: {"card":"go:loc.alderwatch.guild_hall:","chip":"Reise: Adventurers' Guild hall, Alderwatch","sendRowShown":true,"domErrors":[]}
+6 next typed message (still throwing): {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","cmd.resolved","pulse.rolled","outcome.recorded"],"input":"go","minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+7 next typed message (healthy): {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+interceptor errors: []
+=== p275 inventory_throws
+build / mutation: ["4.3.0-c.6.6.275","inventory_throws"]
+1 control: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+2 while the model throws: {"narrated":0,"aborted":1,"grew":1,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":["Avereth Engine: injected: inventory model failed"],"status":"Gespeichert"}
+3 next message: {"narrated":0,"aborted":1,"grew":1,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":["Avereth Engine: injected: inventory model failed"],"status":"Gespeichert"}
+4 model healthy again: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+5 travel card clicked while throwing: {"card":"go:loc.alderwatch.guild_hall:","chip":null,"sendRowShown":false,"domErrors":["injected: inventory model failed"]}
+6 next typed message (still throwing): {"narrated":0,"aborted":1,"grew":1,"bookedOnPlayer":[],"input":"go","minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"injected: inventory model failed"}
+7 next typed message (healthy): {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+interceptor errors: []
+=== p275 turncard_throws
+build / mutation: ["4.3.0-c.6.6.275","turncard_throws"]
+1 control: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+[Avereth] turn cards Error: injected: turn card model failed
+2 while the model throws: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+[Avereth] turn cards Error: injected: turn card model failed
+3 next message: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+4 model healthy again: {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+5 travel card clicked while throwing: {"card":"go:loc.alderwatch.guild_hall:","chip":"Reise: Adventurers' Guild hall, Alderwatch","sendRowShown":true,"domErrors":[]}
+[Avereth] turn cards Error: injected: turn card model failed
+6 next typed message (still throwing): {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","cmd.resolved","pulse.rolled","outcome.recorded"],"input":"go","minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+7 next typed message (healthy): {"narrated":1,"aborted":0,"grew":2,"bookedOnPlayer":["turn.begun","cmd.interpreted","pulse.rolled","outcome.recorded"],"input":null,"minute":[570,570],"at":"loc.alderwatch.provisioners_stall_on_the_north_row_of_the_market","toasts":[],"status":"Gespeichert"}
+interceptor errors: []

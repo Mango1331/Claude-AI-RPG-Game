@@ -1,0 +1,13 @@
+pending [{"by":"mon.old_crown_catacombs_c1_l1_e1_1","reason":"probe: it lunges"}] encounter false
+pane: calm false; worn unequip false,false,false; items useAs Small Pouch:null/false/false, Guild plate:null/false/false, Guild contract slip: Clear the Old Crown Catacombs, Level 1:null/false/false
+pending: #unequip weapon                      -> panels | events 0 | [SYSTEM // UNEQUIP] ⏎ Finish the current encounter before using this command.
+pending: #equip item.starter_arcane_staff_r2  -> panels | events 0 | [SYSTEM // EQUIP] ⏎ Finish the current encounter before using this command.
+pending: #rest 30                             -> panels | events 0 | [SYSTEM // REST] ⏎ Finish the current encounter before using this command.
+pending: #rest until dawn                     -> panels | events 0 | [SYSTEM // REST] ⏎ Finish the current encounter before using this command.
+pending: #take obj.nothing                    -> panels | events 0 | [SYSTEM // TAKE] ⏎ Finish the current encounter before using this command.
+pending: #use obj.t23.trail_ration            -> panels | events 0 | [SYSTEM // USE] ⏎ Finish the current encounter before using this command.
+
+dead: status dead, hp 0
+dead: #use obj.t23.trail_ration      -> panels | events 0 | [SYSTEM // USE] ⏎ Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.
+dead: #rest 60                       -> panels | events 0 | [SYSTEM // REST] ⏎ Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.
+dead: #unequip weapon                -> panels | events 0 | [SYSTEM // UNEQUIP] ⏎ Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.

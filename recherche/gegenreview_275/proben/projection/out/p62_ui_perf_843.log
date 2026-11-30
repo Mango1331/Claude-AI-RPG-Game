@@ -1,0 +1,38 @@
+== node p62_ui_perf_843.mjs
+guild-rogue (.153): 177 messages · full fold 5.1 ms
+  firstRead             9.1 ms · 2 fold calls · 175 messages folded
+  cachedRead            0.1 ms · 0 fold calls · 0 messages folded
+  turnCardsFirst       39.3 ms · 24 fold calls · 175 messages folded
+  turnCardsCached       0.3 ms · 0 fold calls · 0 messages folded
+  oneTurn                10 ms · 3 fold calls · 4 messages folded
+  swipeLast             3.2 ms · 1 fold calls · 2 messages folded
+  editMiddle            8.5 ms · 2 fold calls · 177 messages folded (edit at 88)
+  same as a full fold after a turn: true · after the edit: true
+guild-mage (.153): 353 messages · full fold 19.6 ms
+  firstRead            32.1 ms · 2 fold calls · 351 messages folded
+  cachedRead            0.1 ms · 0 fold calls · 0 messages folded
+  turnCardsFirst       83.4 ms · 24 fold calls · 349 messages folded
+  turnCardsCached       0.5 ms · 0 fold calls · 0 messages folded
+  oneTurn              12.3 ms · 3 fold calls · 4 messages folded
+  swipeLast             6.2 ms · 1 fold calls · 2 messages folded
+  editMiddle           26.4 ms · 2 fold calls · 353 messages folded (edit at 176)
+  same as a full fold after a turn: true · after the edit: true
+guild-warrior (.153): 713 messages · full fold 36 ms
+  firstRead            63.1 ms · 2 fold calls · 711 messages folded
+  cachedRead            0.3 ms · 0 fold calls · 0 messages folded
+  turnCardsFirst      195.7 ms · 24 fold calls · 709 messages folded
+  turnCardsCached       1.6 ms · 0 fold calls · 0 messages folded
+  oneTurn                31 ms · 3 fold calls · 4 messages folded
+  swipeLast            16.2 ms · 1 fold calls · 2 messages folded
+  editMiddle           44.8 ms · 2 fold calls · 713 messages folded (edit at 356)
+  same as a full fold after a turn: true · after the edit: true
+guild-warrior (.154): 843 messages · full fold 29.7 ms
+  firstRead              55 ms · 2 fold calls · 841 messages folded
+  cachedRead            0.3 ms · 0 fold calls · 0 messages folded
+  turnCardsFirst      226.6 ms · 24 fold calls · 839 messages folded
+  turnCardsCached       2.2 ms · 0 fold calls · 0 messages folded
+  oneTurn              42.9 ms · 3 fold calls · 4 messages folded
+  swipeLast            14.7 ms · 1 fold calls · 2 messages folded
+  editMiddle             73 ms · 2 fold calls · 1684 messages folded (edit at 422)
+  same as a full fold after a turn: true · after the edit: true
+exit 0

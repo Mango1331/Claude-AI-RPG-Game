@@ -1,0 +1,36 @@
+giveAmount(raw, max=5):
+   null -> {"ok":true,"qty":null}
+   undefined -> {"ok":true,"qty":null}
+   "1" -> {"ok":true,"qty":1}
+   "5" -> {"ok":true,"qty":5}
+   "6" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "0" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "-1" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "1.5" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   " " -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "2.0" -> {"ok":true,"qty":2}
+   "1e0" -> {"ok":true,"qty":1}
+   " 3 " -> {"ok":true,"qty":3}
+   "0x2" -> {"ok":true,"qty":2}
+   "abc" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   "５" -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   1 -> {"ok":true,"qty":1}
+   2.5 -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+   null -> {"ok":false,"reason":"Menge zwischen 1 und 5 wählen."}
+giveAmount("3", max undefined): {"ok":false,"reason":"Menge zwischen 1 und undefined wählen."} | ("3", "999" tampered max): {"ok":true,"qty":3}
+
+give row (stack of 5, name with markup):
+  healing &lt;b&gt;potion&lt;/b&gt; &quot;x&quot; ×5 <span class="av-confirm" role="group" aria-label="Übergabe bestätigen"><label>an <select data-av-give-select="obj.test.healing_potion"><option value="npc.ossen">Ossen</option><option value="npc.npcstallholder" selected>Merchant</option></select></label> <label>Menge <input type="number" min="1" max="5" value="1" data-av-give-qty="obj.test.healing_potion"></label> <span>Geht sofort in ihren Besitz über.</span> <button type="button" class="av-btn av-btn-danger" data-av-give-yes="obj.test.healing_potion">Übergeben</button> <button type="button" class="av-btn av-btn-small" data-av-cancel="obj.test.healing_potion">Abbrechen</button></span></li></ul><div class="av-h">Nahrung <small>1</small></div><ul class="av-list">
+
+give row (single unit): has a quantity field: false | first option is selected by default (no "selected"): true
+
+card: class="av-card"> Dann Weaver folgt adventurer working the mill road job with Sera · SHORT Gemeinsam erlebt Day 1, 09:50 first saw Alaric at Adventurers&#39; Gui | buttons: talk,trade-with,give-to
+
+card: class="av-card"> Sera folgt adventurer · SHORT Gemeinsam erlebt Day 1, 09:50 first saw Alaric at Adventurers&#39; Guild hall, Alderwatch Day 1, 11:10 Fight at C | buttons: talk,trade-with,give-to
+
+card: class="av-card"> Bandit A feindlich bandit · ENGAGED Gemeinsam erlebt Day 1, 12:10 first saw Alaric at Alderwatch east gate Ansprechen… Handel Einladen Angreife | buttons: talk,trade-with,invite,attack
+
+card: class="av-card"> Bandit B feindlich bandit · SHORT Gemeinsam erlebt Day 1, 12:10 first saw Alaric at Alderwatch east gate Ansprechen… Handel Einladen Angreifen… | buttons: talk,trade-with,invite,attack
+
+card: class="av-card"> Bandit C feindlich bandit · SHORT Gemeinsam erlebt Day 1, 12:10 first saw Alaric at Alderwatch east gate Ansprechen… Handel Einladen Angreifen… | buttons: talk,trade-with,invite,attack

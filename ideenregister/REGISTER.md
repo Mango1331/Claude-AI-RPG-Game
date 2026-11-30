@@ -3320,3 +3320,111 @@
 - **Inhalt/Grund:** D7-C: Direkte belegte Berichte und plausibel verbreitete öffentliche Ereignisse der eigenen Siedlung können Folgeaufträge begründen; Öffentlichkeit, Informationsweg, verstrichene Zeit und Zuständigkeit beachten. Kandidat mit Herkunft, keine automatische Kenntnisbuchung der Thekenperson, keine geheimen Details. Gemeinsamer B/C-Hinweisplatz begrenzt nur zusätzliche Anregung, niemals natürliche NPC-Reaktion. Unveränderten Anlass nicht nach Ablauf der letzten acht Schlüssel wieder anbieten. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
 - **Siehe:** [WELT-05](#welt-05), [WELT-06](#welt-06), [NPC-06](#npc-06), [QUEST-10](#quest-10), [ENT-65](#ent-65), [ENT-68](#ent-68), [ENT-82](#ent-82), [ENT-92](#ent-92)
 - **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-136"></a>
+
+### ENT-136 · Soziale Begegnung und belegte Persönlichkeitsentwicklung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F1-C: Tatsächliche soziale Trennung oder belegte neue Entwicklung bei langfristiger Zusammenarbeit. 120 Spielminuten, Rast/Nacht und sechs Stunden sind anfängliche technische Orientierungen, keine universellen Spielregeln und kein alleiniger Ankerbeleg. Keine künstliche Trennung; D3/D13 und Gewohnheitsbeleg bleiben. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-03](#npc-03), [NPC-04](#npc-04), [NPC-13](#npc-13), [ENT-89](#ent-89)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-137"></a>
+
+### ENT-137 · Situationsabhängiges soziales Kontextbudget
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F2-B: Sozialanteil nach Relevanz, Situation und Gesamtprompt; 180 Tokens/13 % als Mess- und Planungsorientierung, nicht als feste Spielregel. Mechanisch notwendiger Kontext hat Vorrang, persönliche Gespräche können mehr relevante Geschichte erhalten. Keine zusätzlichen Modellaufrufe; tatsächliche Gesamtprompts messen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-04](#npc-04), [NPC-13](#npc-13), [TECH-05](#tech-05), [ENT-93](#ent-93), [ENT-96](#ent-96)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-138"></a>
+
+### ENT-138 · Gemeinsame Kampferlebnisse und belegte kritische Zustände
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F3-B: Tatsächliche Teilnahme und Kampfseite statt XP-Anspruch für gemeinsame Geschichte; mitkämpfende Gefallene und Geflohene bleiben erfasst, bloße Zeugen sind keine Mitstreiter. Kritische Zwischenzustände und Rettungen nur aus tatsächlich gebuchten Belegen. Kein neuer Downed-Zustand, keine Wiederbelebung. XP-Regeln bleiben unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-14](#npc-14), [PARTY-01](#party-01), [ENT-90](#ent-90), [ENT-96](#ent-96), [ENT-12](#ent-12)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-139"></a>
+
+### ENT-139 · Absichten im bestehenden Thread-Katalog
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F4-A: Ausgesprochene Absichten zunächst im vorhandenen THREADS-Katalog. Eigene Kurzliste nur bei später belegtem Bedarf durch Modellverarbeitung oder Messung; keine zweite Datenbank, keine automatische Anwesenheit oder Bewegung. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-16](#npc-16), [ENT-91](#ent-91)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-140"></a>
+
+### ENT-140 · Abwesende Begleiter bei Relevanz kompakt erinnern
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F5-C: Anwesende Begleiter mit nötigem mechanischem Kontext; wartende oder abwesende bei Relevanz kompakt mit letztem bekanntem Standort und NOT PRESENT, keine vollständige Karte pro Zug, keine automatische Teilnahme oder fremdes Wissen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-13](#npc-13), [NPC-14](#npc-14), [PARTY-06](#party-06), [ENT-90](#ent-90), [ENT-97](#ent-97)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-141"></a>
+
+### ENT-141 · Gezielte Erinnerungskorrektur erst bei natürlichem Bedarf
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F6-B: Vorhandene Revisionen zunächst nutzen; C-4 erst nach belegtem Bedarf aus längeren natürlichen Kampagnen und gesonderter Nutzerentscheidung über falsche Buchung gegenüber Uneinigkeit. Keine freie Unterdrückung wahrer negativer Erinnerungen, gültiger Absprachen, Schulden, fremder Gedanken oder mechanischer Folgen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-08](#npc-08), [ENT-94](#ent-94)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-142"></a>
+
+### ENT-142 · Gemeinsame B/C-Hinweissperre nach Belegversion
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** C-F7-B: Eine gemeinsame aus vorhandenen Events abgeleitete Projektion; unveränderter Anlass bleibt auch nach mehr als acht anderen Hinweisen gesperrt. Nur relevante neue Belegversion ermöglicht erneute Engine-Anregung. Keine zweite Datenbank oder Einschränkung gewöhnlicher NPC-Autonomie. Entspricht bereits bestätigtem GPT-B-04. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-06](#npc-06), [NPC-16](#npc-16), [WELT-06](#welt-06), [ENT-92](#ent-92), [ENT-135](#ent-135)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-143"></a>
+
+### ENT-143 · Dauerfeindschaft und tatsächliche Gewaltfreigabe getrennt prüfen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** GPT-C-02: Qualitative soziale Haltung verändert keine Kampfmechanik. Dauerfeindschaft, Drohung, unmittelbare Angriffsabsicht und begonnener Kampf unterscheiden; keine automatische Gewaltfreigabe durch bloße Drohung oder mechanische Schwellenwertänderung. Vorgeschlagene ±40-Werte und alle Verbraucher von opensViolence, sideOf und Envelope erst am Produktpfad gezielt absichern; bestehende legitime Gewalt- und Bündnisfälle erhalten. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-15](#npc-15), [ENT-88](#ent-88)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-144"></a>
+
+### ENT-144 · Dauerhafte Rolle inhaltlich von Tätigkeit und Erfahrung trennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** GPT-C-03: Beruf/mehrteilige dauerhafte Rolle schützen, situative Tätigkeit und vergangene Erfahrung getrennt speichern. Keine starre Vier-Wörter-Grenze als alleinige Entscheidungsgrundlage. Belegter Berufswechsel bleibt möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-13](#npc-13), [NPC-03](#npc-03), [ENT-89](#ent-89)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-145"></a>
+
+### ENT-145 · Haltungsnotizen als datierte Perspektiven mit Geschichte
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** GPT-C-04: Ambivalenz erhalten, Notizen chronologisch und nach belegter aktueller Bedeutung darstellen. Explizit überwundene oder durch spätere Ereignisse veränderte Haltung als Historie, nicht als zwingend aktuelle Sicht. Keine automatische Abwertung allein durch Zeitablauf. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-15](#npc-15), [NPC-12](#npc-12), [ENT-88](#ent-88), [ENT-95](#ent-95), [ENT-96](#ent-96)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-146"></a>
+
+### ENT-146 · Erneute Einladung nur bei einladungsrelevanter Veränderung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** GPT-C-05: Neue Entscheidung nur bei tatsächlich relevanter Änderung der Bedingungen, des gemeinsamen Ziels, einem belegten Meinungswechsel oder wesentlich veränderter persönlicher Situation. Beliebige neue Kämpfe, Notizen oder Zähleränderungen entsperren identische abgelehnte Einladungen nicht. Keine automatische Zustimmung oder zusätzlicher Modellaufruf. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [PARTY-06](#party-06), [ENT-98](#ent-98)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+
+<a name="ent-147"></a>
+
+### ENT-147 · Bekannte persönliche Informationen für den Spieler zugänglich halten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
+- **Inhalt/Grund:** GPT-C-06: Verborgene Deutungen, Gedanken, Notizen und geheime Absichten bleiben geschützt. Tatsächlich wahrgenommene Eigenschaften, ausgesprochene Wünsche, Treffpunkte und persönliche Momente dürfen als belegtes Spielerwissen angezeigt werden, später auch in NPC-Verzeichnis oder Journal. Keine Einsicht in fremde Gedanken oder Beziehungspunkte. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Siehe:** [NPC-13](#npc-13), [NPC-14](#npc-14), [NPC-16](#npc-16), [NPC-08](#npc-08), [UI-I2](#ui-i2), [UI-I3](#ui-i3), [ENT-95](#ent-95)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)

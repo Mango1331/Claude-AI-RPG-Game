@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 155 Einträge (28 umgesetzt, 46 teilweise, 80 nicht umgesetzt, 1 ungeklärt) · 135 Entscheidungen.
+**Stand 2026-11-30:** 155 Einträge (28 umgesetzt, 46 teilweise, 80 nicht umgesetzt, 1 ungeklärt) · 147 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -363,6 +363,18 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-133](ideenregister/REGISTER.md#ent-133) | Offene Stadtorte über gespeichertes Merkmal klassifizieren | festgelegt | Nutzer (Fachplan B, 30.11.2026) | gilt |
 | [ENT-134](ideenregister/REGISTER.md#ent-134) | Mechanische PULSE-Grundlage vor Ereignisausbau separat abnehmen | festgelegt | Nutzer (Fachplan B, 30.11.2026) | gilt |
 | [ENT-135](ideenregister/REGISTER.md#ent-135) | Gildenwissen mit nachvollziehbarer öffentlicher oder direkter Quelle | festgelegt | Nutzer (Fachplan B, 30.11.2026) | gilt |
+| [ENT-136](ideenregister/REGISTER.md#ent-136) | Soziale Begegnung und belegte Persönlichkeitsentwicklung | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-137](ideenregister/REGISTER.md#ent-137) | Situationsabhängiges soziales Kontextbudget | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-138](ideenregister/REGISTER.md#ent-138) | Gemeinsame Kampferlebnisse und belegte kritische Zustände | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-139](ideenregister/REGISTER.md#ent-139) | Absichten im bestehenden Thread-Katalog | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-140](ideenregister/REGISTER.md#ent-140) | Abwesende Begleiter bei Relevanz kompakt erinnern | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-141](ideenregister/REGISTER.md#ent-141) | Gezielte Erinnerungskorrektur erst bei natürlichem Bedarf | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-142](ideenregister/REGISTER.md#ent-142) | Gemeinsame B/C-Hinweissperre nach Belegversion | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-143](ideenregister/REGISTER.md#ent-143) | Dauerfeindschaft und tatsächliche Gewaltfreigabe getrennt prüfen | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-144](ideenregister/REGISTER.md#ent-144) | Dauerhafte Rolle inhaltlich von Tätigkeit und Erfahrung trennen | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-145](ideenregister/REGISTER.md#ent-145) | Haltungsnotizen als datierte Perspektiven mit Geschichte | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-146](ideenregister/REGISTER.md#ent-146) | Erneute Einladung nur bei einladungsrelevanter Veränderung | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
+| [ENT-147](ideenregister/REGISTER.md#ent-147) | Bekannte persönliche Informationen für den Spieler zugänglich halten | festgelegt | Nutzer (Fachplan C, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

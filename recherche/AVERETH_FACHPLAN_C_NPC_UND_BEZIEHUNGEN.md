@@ -1,6 +1,6 @@
 # Avereth – Fachplan C: NPC-Persönlichkeit, Beziehungen und Begleiter
 
-**30.11.2026 · Claude (Opus 5.5) · technischer Fach- und Implementierungsplan, keine Produktimplementierung, kein Auftrag.** Grundlage sind die bestätigten Nutzerentscheidungen C1–C12 mit den GPT-Präzisierungen. Der Plan ist eine Vorlage für spätere, gesondert beauftragte Etappen. Er ändert weder Kanon noch Register und greift nicht in .277 ein.
+**30.11.2026 · Claude (Opus 5.5) · technischer Fach- und Implementierungsplan, keine Produktimplementierung, kein Auftrag.** Grundlage sind die bestätigten Nutzerentscheidungen C1–C12 mit den GPT-Präzisierungen. Der Plan ist eine Vorlage für spätere, gesondert beauftragte Etappen. C-F1–C-F7 und GPT-C-01–06 wurden am 30.11.2026 vom Nutzer bestätigt und im Register dokumentiert (§13). Der Plan ändert keinen Produktkanon und greift nicht in .277 ein.
 
 [Forschung C](AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidungen C1–C12](AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Belege und Prototyp](AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN/README.md) · [NPC-E2/E3-Fachplan](../patch_plans_10b/NPC_E2_E3_FACHPLAN.md) · [Forschung B](AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [B-Entscheidungen](AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md) · [Fachplan B](AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Fachplan D](AVERETH_FACHPLAN_D_ABENTEUER_UND_QUESTARCHITEKTUR.md) · [Kanon](../02_DESIGN_KANON.md) · [Register](../ideenregister/REGISTER.md)
 
@@ -9,7 +9,7 @@
 | Referenz | Stand |
 |---|---|
 | Stabile Forschungsbasis | .276 `d2a4ba58` |
-| Laufende Korrekturetappe | .277 auf `experiment/211-openrouter-helper-single-runner`, technisch abgenommen (Produkt `cd5a9536`; hier gelesen am Branch-Kopf `27bd6846` mit identischem Produkt); GPT-Diffreview und User22 stehen aus ([Abnahme](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)). Relevant für C: K1.2 Namenswissen (`pcNamesKnown`, `pcNameSource`, Teilname `f.pc.surname`, `memoryText` mit bekanntem Etikett), K4 R2-07 `momentsWith` (geteilte Erinnerungen und selbst bezeugte Vertragsabgaben auf Personenkarte und `#npc`), R2-03 `companionsHere`. Nur gelesen. |
+| Laufende Korrekturetappe | .277 auf `experiment/211-openrouter-helper-single-runner`, technisch abgenommen (Produkt `cd5a9536`; hier gelesen am Branch-Kopf `27bd6846` mit identischem Produkt); GPT-Diffreview: GO mit Beobachtungsvorbehalten; persönliche Freigabe und tatsächlicher User22-Stand nicht in diesem Plan verifiziert ([Abnahme](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)). Relevant für C: K1.2 Namenswissen (`pcNamesKnown`, `pcNameSource`, Teilname `f.pc.surname`, `memoryText` mit bekanntem Etikett), K4 R2-07 `momentsWith` (geteilte Erinnerungen und selbst bezeugte Vertragsabgaben auf Personenkarte und `#npc`), R2-03 `companionsHere`. Nur gelesen. |
 | `main` | Beginn bei `e777f81e`; vor Veröffentlichung abgeglichen mit Fachplan B, Fachplan D und der .277-Abnahme (`53710546`) |
 | Register | NPC-04, NPC-06, NPC-08, NPC-12, NPC-13–NPC-16, PARTY-06 beschlossen, NPC-05 und NPC-10 zurückgestellt (ENT-87–ENT-98); WELT-05/06/12/22 beschlossen (Forschung B); PARTY-05/PROG-10 über E-N2-A an spätere C-/E-Erfahrung gebunden (ENT-108) |
 
@@ -125,11 +125,11 @@ Drei Varianten wurden je Baustein verglichen:
 
 | `kind` | Wirkung | Zulässig nur, wenn `evidence` … |
 |---|---|---|
-| `hostile` | Wert auf höchstens −40 | eine erzählte, nicht verneinte Drohung, einen Angriff, Verrat oder eine erklärte Feindschaft der Figur selbst zeigt (`narratedEvent`, `identifiesPerson`) |
-| `ally` | Wert auf mindestens +40 | eine erklärte Zusage zeigt, an Alarics Seite zu kämpfen oder ihn zu verteidigen (außerhalb der Party) |
+| `hostile` | Vorschlag: Wert auf höchstens −40, erst nach Schutzprüfung der Gewaltfreigabe | eine tatsächlich belegte mechanisch relevante Feindschaft der Figur selbst zeigt; bloße Drohung oder angekündigte Rache genügt nicht für unmittelbare Gewaltfreigabe (`narratedEvent`, `identifiesPerson`) |
+| `ally` | Vorschlag: Wert auf mindestens +40, nach Schutzprüfung der Kampfseite | eine erklärte Zusage zeigt, an Alarics Seite zu kämpfen oder ihn zu verteidigen (außerhalb der Party) |
 | `stand_down` | Wert auf 0, wenn bisher ≤ −20 oder ≥ 20 | ein erzähltes Ende der Feindschaft oder des Beistands |
 
-Fehlt `kind` oder ist der Beleg nicht tragfähig, wird die Meldung mit Regel `attitude_social` abgelehnt; der Ablehnungstext verweist auf die Haltungsnotiz. Die bisherige numerische `delta` entfällt im Extractorvertrag. Bestehende Werte bleiben (neue Kampagnen sind ohnehin Pflicht, keine Migration). Ein `hostile`-Delta im Kampf bleibt unverändert der Weg in einen Kampf; die Kampfhaltung beschreibt nur die Dauerfeindschaft über die Szene hinaus.
+Fehlt `kind` oder ist der Beleg nicht tragfähig, wird die Meldung mit Regel `attitude_social` abgelehnt; der Ablehnungstext verweist auf die Haltungsnotiz. Die bisherige numerische `delta` entfällt im Extractorvertrag. Bestehende Werte bleiben (neue Kampagnen sind ohnehin Pflicht, keine Migration). Der unmittelbare Angriffspfad (`hostile`-Delta und `attack_commitment`) bleibt gesondert geprüft. Dauerfeindschaft, Drohung, unmittelbare Angriffsabsicht und begonnener Kampf sind nicht gleichzusetzen. GPT-C-02: Vor der Umsetzung müssen `opensViolence`, `sideOf` und Envelope so abgeglichen werden, dass eine neue Haltungsbuchung keine zusätzliche ungewollte Gewaltfreigabe erzeugt; ±40 sind Vorschlagswerte, nicht bestätigte neue Kampfzahlen.
 
 **Kartentext (P, C1).** `attitudeLabel` entfällt. Die Zeile „toward Alaric“ nennt Namenswissen (.277-Text unverändert), Awareness und – nur bei mechanischer Bedeutung – die Kampfhaltung:
 
@@ -140,7 +140,7 @@ Fehlt `kind` oder ist der Beleg nicht tragfähig, wird die Meldung mit Regel `at
 
 Partymitglieder erhalten keine Kampfhaltungszeile (ihre Seite ergibt sich aus der Mitgliedschaft).
 
-**Schutzfälle.** Sympathie, Flirt, Dank, Respekt, Kränkung oder Groll ohne Gewalt-/Bündnisbeleg bewegen die Kampfhaltung nie (M-01–M-04 in §11). `sideOf` und `opensViolence` bleiben Code-unverändert; nur ihre Eingabe wird sauberer.
+**Schutzfälle.** Sympathie, Flirt, Dank, Respekt, Kränkung oder Groll ohne Gewalt-/Bündnisbeleg bewegen die Kampfhaltung nie (M-01–M-04 in §11). `sideOf` und `opensViolence` sollen mechanisch gültige Fälle erhalten. Ob reine Eingabekorrektur genügt oder eine kleine Abgrenzung der Verbraucher nötig ist, ist vor C-1 mit Rot/Grün zu belegen (GPT-C-02).
 
 ### 4.2 Gemeinsame Geschichte als perspektivgebundene Projektion (C4, C10)
 
@@ -152,7 +152,7 @@ Partymitglieder erhalten keine Kampfhaltungszeile (ihre Seite ergibt sich aus de
 |---|---|---|
 | Erste Begegnung | `meeting`-Erinnerung (Wichtigkeit 4) | – |
 | Partyzeit | `party.member`; `reduceParty` überschreibt den Datensatz | **F:** Fold ergänzt `members[id].spans[] = {from:{turn,minute,at}, to?}` beim Wechsel in und aus `left` (abgeleitet, kein Event) |
-| Kämpfe | `fightMemory`: Text, `who` = Alaric + **alle** Mitkämpfer und Gegner | **F:** Kampferinnerung erhält `fight: {allies:[ids mit Seite ally und Anteil in xp_shares], foes:[ids], bosses:[ids besiegt mit fixed.type boss/guardian], fates:{id: survived/downed/died/fled}, pc_dead}`; berechnet in `fightMemory` aus `enc.combatants[*].side`, `summary.xp_shares`, `summary.defeated`, Status |
+| Kämpfe | `fightMemory`: Text, `who` = Alaric + **alle** Mitkämpfer und Gegner | **F:** Kampferinnerung erhält `fight: {allies:[ids mit belegter tatsächlicher Teilnahme auf der Verbündetenseite, unabhängig von xp_shares], foes:[ids], bosses:[ids besiegt mit fixed.type boss/guardian], fates:{id: survived/died/fled/surrendered; kritische Zwischenzustände nur bei Beleg}, pc_dead}`; berechnet in `fightMemory` aus `enc.combatants[*].side`, `summary.xp_shares`, `summary.defeated`, Status |
 | Aufträge | `quests[q].party_work`, `standard_workers`; Abgaben über .277-Wissen `f.pc.completed.<q>` (witnessed) | – |
 | Eigene Zahlung | `party.claims[q/id].paid` | – |
 | Eigene Wunden | gebuchte Fakten über die Person (`injury`, `wound`, `status`) | – |
@@ -176,7 +176,7 @@ sharedHistory(state, id, { viewer = id }) => {
 }
 ```
 
-**Perspektivregeln (GPT-Präzisierung).** Kampfseite nur aus `side === 'ally'` *und* Anteil in `xp_shares`; Gegner sind nie Mitstreiter. „Alle überlebten“ nur, wenn jedes `fates[ally]` `survived` ist, sonst „X fell“. Boss nur aus `fixed.type`, nie aus Namen. Zahlung nur die eigene; die Zahlung anderer nur, wenn die Person die Abrechnung selbst bezeugt hat. Texte über Alaric mit `memoryText(state, m, viewer)` (.277: bekanntes Namensetikett). Keine geheimen Fakten, keine Erinnerungen, an denen die Person weder beteiligt noch Zeugin war.
+**Perspektivregeln (GPT-Präzisierung).** Tatsächliche Teilnahme und Kampfseite aus den Encounter-Events bestimmen Mitstreiter, unabhängig von `xp_shares` (GPT-C-01). Gefallene, Geflohene und nicht XP-berechtigte Mitkämpfer bleiben Teil der Geschichte; bloße Zeugen sind keine Mitstreiter, Gegner nie Verbündete. „Alle überlebten“ nur bei belegtem Überleben aller; Flucht, Kapitulation, Tod und unklarer Ausgang nicht gleichsetzen. Kritische Zwischenzustände und Rettungen nur aus tatsächlichen Buchungen, kein neuer Downed-Zustand (C-F3-B). Boss nur aus `fixed.type`, nie aus Namen. Zahlung nur die eigene; die Zahlung anderer nur, wenn die Person die Abrechnung selbst bezeugt hat. Texte über Alaric mit `memoryText(state, m, viewer)` (.277: bekanntes Namensetikett). Keine geheimen Fakten, keine Erinnerungen, an denen die Person weder beteiligt noch Zeugin war.
 
 **Verdichtung (C10).** Gewöhnliche Kämpfe, Reisestrecken und Abgaben werden gezählt und zusammengefasst; einzeln bleiben Wendepunkte, Kämpfe mit Boss oder gefallenem Verbündeten und Erinnerungen mit Haltungsnotiz. Nichts wird gelöscht; ein zielbezogener Abruf (`relevant`, Fokuswörter) kann einen einzelnen Kampfbericht zurückholen.
 
@@ -248,7 +248,7 @@ Die Erinnerung selbst durchläuft weiter alle bestehenden Firewalls (`stripOwned
   regard: respects his nerve since Glimmerdeep (D1); earlier: doubted the new mage was worth a share (D1)
 ```
 
-**Ambivalenz, Konflikt, Versöhnung.** Gegensätzliche Facetten bestehen nebeneinander. Eine Versöhnung ist eine neue Notiz, deren Ursache den Konflikt nennt; die alte bleibt Historie. Zeit allein verändert keine Notiz.
+**Ambivalenz, Konflikt, Versöhnung.** Gegensätzliche Facetten bestehen nebeneinander. Eine Versöhnung ist eine neue Notiz, deren Ursache den Konflikt nennt; die alte bleibt Historie. GPT-C-04: Aktuelle Bedeutung und zeitliche Perspektive unterscheiden; ausdrücklich überwundene Haltungen nicht als gegenwärtig ausspielen. Zeit allein verändert keine Notiz.
 
 **Zuneigung und Romantik (C9).** `warmth` und `attraction` sind gewöhnliche Facetten mit denselben Regeln: nur aus eigenem Verhalten der Figur, nie aus Flirt allein, nie aus Alarics Gefühlen. Keine Stufen, keine Pflichtszene. Ablehnung und Abkühlung sind ebenso Notizen.
 
@@ -265,16 +265,16 @@ obligation). Politeness, a passing mood or what Alaric thinks of them is no rega
 
 ### 4.4 Persönlichkeitsanker organisch (C3)
 
-**Soziale Begegnungsspanne (F, Fold-Index).** `scene.since` beginnt heute bei jedem Wiedereintritt, auch nach einem bloßen Raum- oder Ortswechsel mit Begleitern. Neu: `social.since[id]` beginnt nur, wenn die Person **nach echter Trennung** wieder bei Alaric ist:
+**Soziale Begegnungsspanne (F, Fold-Index).** `scene.since` beginnt heute bei jedem Wiedereintritt, auch nach einem bloßen Raum- oder Ortswechsel mit Begleitern. Neu: `social.since[id]` beginnt bei **tatsächlicher sozialer Trennung und Wiederbegegnung**; bei längerfristiger Zusammenarbeit kann auch eine belegte neue Entwicklung eine neue relevante soziale Spanne begründen (C-F1-C):
 
-- getrennt heißt: die Person war mindestens 120 Spielminuten nicht in Alarics Szene, **oder** Alaric hat inzwischen geschlafen beziehungsweise gerastet, ohne dass sie dabei war;
+- 120 Spielminuten Abwesenheit oder eine zwischenzeitliche Rast/Nacht ohne diese Person sind anfängliche technische Orientierungen, keine hinreichenden Persönlichkeitsbelege oder universellen Schwellen;
 - gemeinsames Reisen (`arrive.with`, Party `follow`), Raumwechsel im Dungeon und kurze Abwesenheit setzen nichts neu.
 
 `sharedBefore` und der Katalogvermerk „LATER ENCOUNTER“ lesen `social.since` statt `scene.since`.
 
-**Gewohnheitsbeleg für Begleiter.** Wer lange ununterbrochen mitreist, hat nie eine „spätere Begegnung“. Zusätzlich gilt deshalb als späterer Beleg: eine gemeinsame erzählte Erinnerung, die mindestens sechs Spielstunden zurückliegt und von der aktuellen Szene durch eine Rast oder Nacht getrennt ist. Damit bleibt D3 (nicht aus der ersten Reaktion) gewahrt, und D13 (höchstens eine Änderung je Merkmal und Spanne) gilt unverändert.
+**Gewohnheitsbeleg für Begleiter.** Wer lange ununterbrochen mitreist, hat nie eine „spätere Begegnung“. Ein späterer Gewohnheitsbeleg kann aus einer tatsächlichen neuen gemeinsamen Erfahrung entstehen; sechs Stunden und Rast/Nacht sind anfängliche Orientierungen, keine künstliche Warte- oder Trennpflicht. Damit bleibt D3 (nicht aus der ersten Reaktion) gewahrt, und D13 (höchstens eine Änderung je Merkmal und Spanne) gilt unverändert.
 
-**Rollenschutz.** `occupation` nimmt nur eine Rollenbezeichnung auf (bis vier Wörter, keine Vergangenheits- oder Satzform). Längere oder situative Werte werden als Fakt mit Prädikat `experience` oder `doing` gespeichert, nicht abgelehnt. Ein echter Berufswechsel bleibt möglich, wenn die Erzählung ihn zeigt („now works the ferry“).
+**Rollenschutz.** `occupation` beschreibt dauerhafte Rollen, auch mehrteilige oder längere Berufsangaben. Inhaltlich situative Tätigkeit oder vergangene Erfahrung wird als `doing` bzw. `experience` gespeichert, nicht als Berufswechsel. Keine starre Vier-Wörter-Grenze als alleinige Entscheidung (GPT-C-03). Ein echter Berufswechsel bleibt möglich, wenn die Erzählung ihn zeigt („now works the ferry“).
 
 **Wendepunkte statt Persönlichkeitswechsel.** Eine einschneidende Erfahrung wird als Erinnerung ≥ 8 gebucht (bei Bedarf mit Haltungsnotiz) und auf der Karte einzeln geführt. Ein Anker ändert sich nur über den bestehenden D13-Weg.
 
@@ -359,7 +359,7 @@ Keine Wortliste ist allein Wahrheit: Dankbarkeit kommt aus der Haltungsnotiz, di
 
 **Reihenfolge und Wahl (aus Fachplan B §2.4 übernommen).** Fenster mit Halt: kein Hinweis. Sonstiges offenes Fenster: B-Kandidat, sonst ein C-Kandidat einer anwesenden Figur, der das Ereignis formen darf. Kein Fenster: nur ein C-Kandidat. Mit Fenster wählt der vorhandene Wurfwert, ohne Fenster eine deterministische Rangfolge. Für diese Rangfolge legt C fest: `agreement` → `intent` → `person` → `regard` → `warned` → `agenda`, dann jüngster Beleg, dann ID. Läuft ein Gespräch (Erkennung nach Fachplan B §4.5), liefert `cHints` nur Kandidaten des aktuellen Gesprächspartners.
 
-**Sperre.** Ein Schlüssel aus `s.hint_recent` wird nicht erneut angeboten; ein neuer Moment oder eine neue Entwicklung ergibt einen neuen Schlüssel. Raumwechsel und `scene.since` erzeugen keinen. Swipe und Regenerate erhalten den Hinweis mit dem Outcome; eine Revision entfernt ihn mit dem Zug. Zur Länge von `s.hint_recent` siehe §13 Nr. 7.
+**Sperre.** C-F7-B und GPT-B-04: Die gemeinsame abgeleitete B/C-Projektion hält die zuletzt angebotene Belegversion je relevanter Anlassidentität vor; das Herausfallen aus den letzten acht Schlüsseln erlaubt keine Wiederholung. Nur eine relevante neue Entwicklung erzeugt eine neue Version. Raumwechsel, `scene.since` und bloßer Zeitablauf nicht. Swipe und Regenerate erhalten den Hinweis mit dem Outcome; Revision entfernt ihn mit dem Zug. Keine zweite Sperre. Nur zusätzliche Engine-Anregungen werden begrenzt, nicht gewöhnliche NPC-Reaktionen.
 
 **Formulierung** (Zeile im P0-Block `resolved` hinter der PULSE-Zeile, Fachplan B §2.4):
 ```
@@ -387,7 +387,7 @@ Brenna [npc.brenna] · warrior · Hand-axe · follow · combat ready · LONG, aw
 HERE NOW — Glimmer Queen [mon.glimmerdeep_grotto_c1_l1_e3] MEDIUM, aware
 ```
 
-Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr Soziales). Soziale Kurzangaben je Zeile ≤ 80 Zeichen: Anker, eigene Notiz (eine), Anliegen, Wendepunkt, Kurzgeschichte – in dieser Reihenfolge, nur Individuelles; eine Gruppenerinnerung, in der die Person nur mitgenannt ist, zählt nicht. Das Beispiel oben ist nach diesen Regeln aus den echten Zug-17-Daten gebildet; die Prototypausgabe im Belegordner zeigt noch die ungefilterte Gruppenvorstellung. Gemessen (Prototyp, Zug 15/17): Kopf + Roster heute 138/120 Tokens, Block 161/143 (+23). Der Block ist Pflichtteil, weil er die bisherigen Pflichtzeilen ersetzt.
+Abwesende oder wartende Begleiter werden bei Relevanz mit letztem bekannten Standort und NOT PRESENT kompakt erinnert (C-F5-C); kein Kampfbeitritt, kein fremdes Wissen und keine volle Karte allein wegen Mitgliedschaft. Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr Soziales). Soziale Kurzangaben je Zeile ≤ 80 Zeichen: Anker, eigene Notiz (eine), Anliegen, Wendepunkt, Kurzgeschichte – in dieser Reihenfolge, nur Individuelles; eine Gruppenerinnerung, in der die Person nur mitgenannt ist, zählt nicht. Das Beispiel oben ist nach diesen Regeln aus den echten Zug-17-Daten gebildet; die Prototypausgabe im Belegordner zeigt noch die ungefilterte Gruppenvorstellung. Gemessen (Prototyp, Zug 15/17): Kopf + Roster heute 138/120 Tokens, Block 161/143 (+23). Der Block ist Pflichtteil, weil er die bisherigen Pflichtzeilen ersetzt.
 
 **Unterschiedliche Haltungen in derselben Party** ergeben sich automatisch: Jede Zeile trägt die Notizen ihrer Figur.
 
@@ -403,7 +403,7 @@ Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr 
 
 ≈ +60 Tokens je Einladung, kein weiterer Aufruf. Systemsatz ergänzt: „Past experience with him may weigh either way; it never forces an answer.“ Bedingungen, Gegenangebot, Vergütung, XP, Besitz und Autonomie bleiben unverändert.
 
-**Wiederholte Einladung.** Der vorhandene Situationsschlüssel (`party.agreement.situation`) erhält einen Geschichtsstand (Anzahl Kämpfe, Absprachen, Notizen, letzter persönlicher Moment). Eine abgelehnte Einladung darf erst nach einer tatsächlich neuen Entwicklung erneut zur Entscheidung gehen; identische Wiederholung bleibt gesperrt („already declined“).
+**Wiederholte Einladung.** Der vorhandene Situationsschlüssel (`party.agreement.situation`) berücksichtigt die für diese Einladung relevante belegte Änderung (GPT-C-05): z. B. neue Bedingungen, neues gemeinsames Ziel, belegter Meinungswechsel oder wesentlich veränderte persönliche Situation. Ein beliebiger weiterer Kampf, eine neue Notiz oder ein Zählerwechsel allein entsperrt die identische abgelehnte Einladung nicht.
 
 **Austritt und Wiederaufnahme.** Gründe aus Notizen und Anliegen dürfen erzählt werden; mechanisch bleibt Austritt beim bestehenden ausdrücklichen Weg. Kein Schwellenwert erzeugt einen Austritt ([Party-Fachplan §3](../patch_plans_10b/FACHPLAN_PARTY_SYSTEM.md#3-profil-abrede-und-gemeinsame-reise): Austritt nur über eigene eindeutige Erklärung mit Beleg; bloße Antipathie ist kein Austritt). Ehemalige Begleiter kehren über U4, Absichten (`habit`/`concrete`) und Ankunftskarten mit Geschichte zurück.
 
@@ -411,7 +411,7 @@ Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr 
 
 ### 4.10 Gezielte Korrektur belegbar falscher Erinnerungen (C8, später)
 
-**N (C-4).** Neues Ereignis `memory.disputed {memory, by: "player", reason, turn}` über einen nativen Befehl `#npc dispute <Eintrag>` aus der `#npc`-Liste. Wirkung: Die Erinnerung bleibt im Log und in der Historie, erscheint aber nicht mehr auf Narratorkarten, in `momentsWith` und in `sharedHistory`; `#npc` zeigt sie als „disputed“. Zurücknehmbar (`memory.undisputed`).
+**N (C-4, zurückgestellt; C-F6-B).** Erst bei belegtem natürlichem Bedarf und gesonderter Entscheidung; bis dahin vorhandene Revisionen. Technischer Vorschlag: neues Ereignis `memory.disputed {memory, by: "player", reason, turn}` über einen nativen Befehl `#npc dispute <Eintrag>` aus der `#npc`-Liste. Wirkung: Die Erinnerung bleibt im Log und in der Historie, erscheint aber nicht mehr auf Narratorkarten, in `momentsWith` und in `sharedHistory`; `#npc` zeigt sie als „disputed“. Zurücknehmbar (`memory.undisputed`).
 
 **Grenzen (C8).** Nur für Einträge, die der Spieler sieht und die nachweislich falsch gebucht sind (z. B. falsche Person, nie erzählter Vorgang). Nicht für Haltungsnotizen, gültige Absprachen, Schulden, Wissen anderer Figuren oder unangenehme, tatsächlich erzählte Geschichte. Ein Einspruch ändert keine mechanische Verpflichtung. Vor Umsetzung die Abgrenzung „falsche Buchung vs. Uneinigkeit“ als eigene Nutzerentscheidung vorlegen.
 
@@ -424,7 +424,7 @@ Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr 
 1. **Ersetzen vor Hinzufügen.** Begleiterblock ersetzt Kopfeintrag und Roster; Geschichte ersetzt Kampfbericht und Monster-Wissenszeilen auf der Karte; die leere Haltungszeile entfällt.
 2. **Zielgerichtet.** Geschichte, Notizen und Absichten erscheinen nur für Personen, die anwesend, angesprochen, als Ankunft erwartet oder Kandidat eines Anlasses sind. Nichts davon geht pauschal in jeden Prompt.
 3. **Gedeckelte Längen.** Kompaktkarte ≤ 5 Zeilen à ≤ 210 Zeichen; Begleiterzeile ≤ 80 Zeichen Sozialanteil; Anlass ≤ 45 Tokens; Extractorhinweis ≤ 60 Tokens.
-4. **Eigener Sozialanteil statt neuer Pflichtabschnitt** für alles, was nicht ersetzt: KNOWN PEOPLE mit Geschichte und Absichten laufen in einem Abschnitt mit eigenem Anteil nach dem Muster `private_recall` (`min(180, 13 % des Budgets, Restbudget)`). Ist das Budget erschöpft (Dungeon), entfällt er; gemeldet in den Diagnosen.
+4. **Eigener Sozialanteil statt neuer Pflichtabschnitt** für alles, was nicht ersetzt: KNOWN PEOPLE mit Geschichte und Absichten laufen in einem Abschnitt mit eigenem Anteil nach dem Muster `private_recall` (anfängliche Orientierung: 180 Tokens / 13 %). Situationsabhängige Gewichtung nach Relevanz und Gesamtprompt statt starrer Quote (C-F2-B). Mechanisch notwendiger Kontext bleibt vorrangig; bei persönlichem Gespräch darf mehr relevante Geschichte erscheinen. Ausgelassene Abschnitte diagnostizieren.
 5. **Messen statt schätzen.** Abnahme T-01–T-04 misst den vollständigen Prompt und die entfallenen Abschnitte mit dem PULSE-Messweg.
 
 ### 5.2 Gemessene Wirkung der Kartenhygiene (Prototyp, .277-Code, echte User21-Zustände)
@@ -445,7 +445,7 @@ Personen mit Kompaktkarte erhalten nur die Pflichtangaben (die Karte trägt ihr 
 | C-2 | +30–45 nur mit Anlass; +≈25 je Absicht auf Ankunftskarte | +≈40 (`plan`) | – | 0 |
 | C-3 | +≈10–20 (Anliegen) | +≈10 | +≈60 je Einladung | 0 |
 
-Bezug: User21 Narrator im Mittel ≈ 11 600, Extractor ≈ 15 500 Input-Tokens je Zug. Alle Stufen zusammen bleiben unter 1 % je Rolle.
+Bezug: User21 Narrator im Mittel ≈ 11 600, Extractor ≈ 15 500 Input-Tokens je Zug. Die Größenordnung unter 1 % je Rolle ist eine Schätzung, kein nachgewiesener Grenzwert; den Gesamtprompt der jeweiligen Stufe messen.
 
 ---
 
@@ -456,16 +456,16 @@ Bezug: User21 Narrator im Mittel ≈ 11 600, Extractor ≈ 15 500 Input-Tokens j
 | Identität, Namenswissen (.277) | eigene Kenntnis der Person | ja | ja | nur Eigenes | Katalog | ja |
 | Kampfhaltung (mechanisch) | nein (nur „hostile“ als Kampfstatus, wie heute) | nur wenn mechanisch bedeutsam | – | nein | nein | nein |
 | Haltungsnotizen | **nein** | ja, nur die des Holders | ja | nein (nur, was sie bezeugt gehört haben, als Wissen) | Hinweiszeile | ja |
-| Anker | nein | ja | ja | nein | „LATER ENCOUNTER“ | ja |
+| Anker | nur tatsächlich wahrgenommene Eigenschaft als belegtes Erlebnis, keine interne Deutung | ja | ja | nein | „LATER ENCOUNTER“ | ja |
 | Gemeinsame Geschichte | ja, aus Alarics Sicht, nur Miterlebtes | ja, aus Sicht der Person | ja | nein | nein | ja (Kurzform) |
 | Persönliche Momente | letzte 3–5 (.277 `momentsWith`) | jüngster individuell + Wendepunkte | ja | nur bezeugte | nein | Kurzform |
 | Absprachen | offene mit Alaric | offen/erledigt | ja | nur Parteien | `THREADS` | ja |
-| Absichten (`plan`) | nur wenn Alaric sie gehört hat (gleiche Sichtbarkeit wie Threads mit `who ⊇ pc` oder Anwesenheit) | ja, bei Ankunft/Anlass | ja | nur, wer sie gehört hat | `THREADS` | – |
-| Eigenes Anliegen (`agenda`) | nein (nur über Erzählung) | ja | ja | nein | Hinweiszeile | ja |
+| Absichten (`plan`) | nur tatsächlich gehört oder aus belegter Quelle erfahren; Anwesenheit allein genügt nicht | ja, bei Ankunft/Anlass | ja | nur, wer sie gehört hat | `THREADS` | – |
+| Eigenes Anliegen (`agenda`) | tatsächlich ausgesprochenes oder belegbar wahrgenommenes Anliegen darf sichtbar sein, keine geheime Absicht | ja | ja | nein | Hinweiszeile | ja |
 | Geheimnisse | nein | „keeps secret“ | ja | nein | nein | nein |
 | Anlass (C6) | nein | eine optionale Zeile | – | – | nein | – |
 
-Grundsatz: Der Spieler sieht nur, was Alaric weiß und miterlebt hat; Deutungen und Absichten einer Figur erfährt er nur aus der Erzählung. Der Narrator erhält je Figur nur ihre eigene Sicht.
+Grundsatz: Der Spieler sieht nur, was Alaric weiß und miterlebt hat; Verborgene Deutungen bleiben intern. Ausgesprochene Wünsche, Treffpunkte, wahrgenommene Eigenschaften und persönliche Erlebnisse dürfen als belegtes Spielerwissen erscheinen, später auch in Journal/NPC-Verzeichnis (GPT-C-06). Der Narrator erhält je Figur nur ihre eigene Sicht.
 
 ---
 
@@ -603,14 +603,14 @@ Jede Stufe ist ein eigener Build mit Rot/Grün auf dem Ausgangsstand, voller Nod
 
 | Schritt | Datei / Funktion | Änderung |
 |---|---|---|
-| 1.1 | `content/deltas.json` `attitude`; `src/v4/world.js` Fall `attitude`; `src/delta.js` | Pflichtfelder `kind` und `evidence`; Ablehnung `attitude_social`; Umrechnung auf −40 / +40 / 0 |
+| 1.1 | `content/deltas.json` `attitude`; `src/v4/world.js` Fall `attitude`; `src/delta.js` | Pflichtfelder `kind` und `evidence`; Ablehnung `attitude_social`; vorgeschlagene Umrechnung erst nach GPT-C-02-Schutzprüfung aller Gewaltverbraucher |
 | 1.2 | `content/deltas.json` `memory`; `src/v4/world.js` Fall `memory`; `src/delta.js` `report.memory` | optionales `regard`; Regeln §4.3; Speicherung im `memory.recorded` |
 | 1.3 | `src/knowledge.js` neu `regardOf` | Projektion, Ambivalenz, „earlier“ |
 | 1.4 | `src/v4/catalog.js` Extractorkatalog | Zeile „PEOPLE WITH HISTORY“ (nur bei Bedarf) |
 | 1.5 | `src/state.js` (Fold) neu `social.since`; `src/knowledge.js` `sharedBefore`; `src/v4/world.js` `anchorRefusal` | soziale Spanne; Gewohnheitsbeleg für Begleiter |
 | 1.6 | Narratorvertrag v4 (NPC CONTINUITY) | ein Satz: „regard lines are that person's own view, not a score; play them, never announce them“ |
 
-**Voraussetzung:** C-0 und ein natürlicher persönlicher Test mit C-0.
+**Voraussetzung:** technisch abgenommenes C-0. Natürliche Bewährung sinnvoll; persönlicher Testzeitpunkt im Integrationsplan festlegen, nicht automatisch ein eigener Test je Teilstufe.
 
 ### 9.3 C-2 – Absichten, Treffpunkte und C-Hinweise (mit B2, Fachplan B Paket 2)
 
@@ -642,7 +642,7 @@ Gezielte Korrektur (§4.10, eigene Nutzerentscheidung zur Abgrenzung), `#npc pin
 ### 9.6 Reihenfolge im Überblick
 
 ```
-.277 GPT-Diffreview + Freigabe ─► User22 ─► C-0 ─► natürlicher Test ─► C-1 ─► natürlicher Test ─► C-2 mit B2 ─► C-3 ─► (C-4 bei Bedarf)
+.277 GPT-Diffreview + Freigabe ─► User22 ─► C-0 ─► C-1 ─► C-2 mit B2 ─► C-3 ─► (C-4 bei Bedarf)
                                              └─► B1 (Fachplan B Paket 1, unabhängig von C)
 ```
 
@@ -651,7 +651,7 @@ Gezielte Korrektur (§4.10, eigene Nutzerentscheidung zur Abgrenzung), `#npc pin
 ## 10. Schutzfälle
 
 1. Gegner aus `fightMemory.who` werden nie als Mitstreiter gezählt.
-2. Ein gefallener Verbündeter verhindert „all lived“.
+2. Ein gefallener Verbündeter verhindert „all lived“ und bleibt auch ohne XP-Anteil in der gemeinsamen Geschichte; Flucht und Tod getrennt.
 3. Boss nur aus Kampfprofil, nie aus Namen.
 4. Zahlungswissen nur eigenes oder selbst bezeugtes.
 5. Abwesende erhalten kein Abgabe-, Zahlungs- oder Geheimwissen.
@@ -660,13 +660,13 @@ Gezielte Korrektur (§4.10, eigene Nutzerentscheidung zur Abgrenzung), `#npc pin
 8. Spielerbehauptungen („she likes me“) erzeugen keine Notiz.
 9. Stimmung ist keine Notiz und kein Anker.
 10. Raumwechsel ist keine neue soziale Begegnung (kein Anker, kein neuer Anlass).
-11. Ein Anlass wird mit gleichem Schlüssel nicht wiederholt; ein ignorierter Anlass ist keine Handlung.
+11. Ein Anlass wird ohne relevante neue Belegversion auch nach acht anderen Hinweisen nicht wiederholt; ein ignorierter Anlass ist keine Handlung. Natürliche NPC-Reaktionen bleiben frei.
 12. Absicht ist keine Anwesenheit, keine Bewegung, kein Auftrag; Ablauf erzeugt keine Weltfolge.
 13. Thread-Update überschreibt Ort, Zeit und Bedingungen nur bei Widerruf mit Beleg.
 14. Erneute Einladung nur nach tatsächlich neuer Entwicklung; keine erzwungene Zustimmung oder Ablehnung.
 15. Kein sozialer Abschnitt verdrängt Pflichtangaben; im Dungeon entfällt der Sozialanteil zuerst.
 16. Korrektur ändert keine mechanische Verpflichtung und keine Haltungsnotiz (C-4).
-17. Geheimnisse, Notizen, Anker, Agenda und Kampfhaltung erscheinen nie im Spieler-HUD.
+17. Geheimnisse, interne Deutungen, Haltungsnotizen und Kampfhaltungszahlen erscheinen nicht im Spieler-HUD. Belegte wahrgenommene Eigenschaften, ausgesprochene Anliegen und Treffpunkte dürfen als Spielerwissen sichtbar sein.
 
 ---
 
@@ -694,7 +694,7 @@ Rot auf dem Ausgangsstand (abgenommenes .277), Grün auf dem Kandidaten. Echte P
 | G-08 | C-0 | `#npc` | Kurzgeschichte aus Alarics Sicht, keine Notiz, kein Anker |
 | G-09 | C-0 | ehemalige Begleiterin nach Auflösung | „travelled in his party“ mit Spanne |
 | M-01 | C-1 | „Thanks, friend“ ohne Bündnis | keine Kampfhaltung; ggf. Notiz `gratitude` |
-| M-02 | C-1 | offene Morddrohung | `attitude {kind: hostile}` → ≤ −20; `opensViolence` wie bisher |
+| M-02 | C-1 | Drohung/Racheankündigung ohne unmittelbaren Angriff, daneben tatsächlicher mechanisch gültiger Gewaltfall | bloße Drohung erzeugt keine neue Gewaltfreigabe; legitimer Gewaltfall unverändert möglich (GPT-C-02) |
 | M-03 | C-1 | zehn warme Notizen außerhalb der Party | `sideOf` bleibt `neutral` |
 | M-04 | C-1 | Streit ohne Drohung | keine Kampfhaltung |
 | M-05 | C-1 | alter Pfad: `attitude` mit numerischem `delta`, ohne `kind` | abgelehnt (`attitude_social`); Wert, `sideOf`, `opensViolence` unverändert |
@@ -706,9 +706,9 @@ Rot auf dem Ausgangsstand (abgenommenes .277), Grün auf dem Kandidaten. Echte P
 | H-06 | C-1 | Flirt ohne Reaktion der Figur | keine `attraction` |
 | H-07 | C-1 | Revision der Antwort mit Notiz | Notiz verschwindet |
 | A-01 | C-1 | Begleiter wechselt nur den Raum | keine neue soziale Spanne, kein Anker |
-| A-02 | C-1 | Begleiter nach Nacht und ≥ 6 h zeigt gleiche Gewohnheit | Anker zulässig (D3/D13 gewahrt) |
+| A-02 | C-1 | Begleiter zeigt in späterer belegter Entwicklung dieselbe Gewohnheit | Anker zulässig (D3/D13 gewahrt); Zeitablauf allein kein Beleg |
 | A-03 | C-1 | Erstbegegnung | kein Anker |
-| A-04 | C-1 | Person 3 h abwesend, kehrt zurück | neue soziale Spanne |
+| A-04 | C-1 | Person nach tatsächlicher sozialer Trennung wieder da; Gegenfall bloßer Raumwechsel/Timer | echte Wiederbegegnung zählt, kein automatischer Persönlichkeitsbeleg |
 | A-05 | C-1 | zweite Änderung desselben Ankers in derselben Spanne | abgelehnt (D13) |
 | P-01 | C-2 | „we'll be at the Two Stools by evening“ | `plan` mit Ort und Fenster; keine Anwesenheit |
 | P-02 | C-2 | „we might come by sometime“ ohne Ort | kein `plan` |
@@ -725,20 +725,20 @@ Rot auf dem Ausgangsstand (abgenommenes .277), Grün auf dem Kandidaten. Echte P
 | I-07 | C-2 | Raumwechsel mit Begleiter nach gezeigtem `person`-Hinweis | kein neuer Schlüssel, kein erneuter Anlass |
 | B-01 | C-3 | Einladung nach unfairer früherer Teilung | Prompt enthält Geschichte; beide Antworten möglich |
 | B-02 | C-3 | identische erneute Einladung | gesperrt |
-| B-03 | C-3 | erneute Einladung nach neuem gemeinsamen Erlebnis | zur Entscheidung zugelassen |
+| B-03 | C-3 | erneute Einladung nach relevant geänderten Bedingungen, Gegenfall unbedeutender weiterer Kampf | relevante Änderung zulässig; unveränderte Einladung weiter gesperrt |
 | B-04 | C-3 | Anliegen „wants a healer for the bite“ | `agenda`; kein Auftrag, keine Belohnung |
 | S-01 | C-1 | Dank-Notiz bei offener Schuld (`party.claim` offen) | Schuld bleibt offen; keine Notiz ändert Forderung, Absprache oder Thread |
-| S-02 | alle | `#npc`, Personenkarte, HUD | keine Notiz, kein Anker, keine Agenda, keine Kampfhaltungszahl, kein Anlass sichtbar |
+| S-02 | alle | `#npc`, Personenkarte, HUD | keine verborgene Notiz, interne Deutung, geheime Agenda, Kampfhaltungszahl oder Anlass sichtbar; belegte ausgesprochene Wünsche und Treffpunkte dürfen erscheinen |
 | S-03 | C-1 | zwei Figuren mit Notizen anwesend | jede Karte trägt nur die Notizen ihres Holders |
 | R-01 | alle | neue Kampagne, Speichern, Neuladen, Swipe, Regenerate | identische Projektionen |
-| T-01 | alle | Narratorprompt gemessen | C-0 netto ≤ +40 je Zug; C-1/C-2 Zusatz nur bei Anlass; keine neue Pflicht ohne Ersatz |
+| T-01 | alle | vollständiger Narratorprompt in Kampf und persönlichem Gespräch gemessen | C-0 +40 als Orientierung, situationsabhängiger Sozialanteil, begründete Relevanz; keine Verdrängung mechanischer Pflichtangaben |
 | T-02 | alle | Extractorprompt gemessen | ≤ +80 Tokens |
 | T-03 | alle | Modellaufrufe | 0 zusätzliche |
 | T-04 | alle | Diagnose | entfallene Abschnitte und gelieferte NPC-Felder je Zug gespeichert |
 | X-01 | C-2 | C-Quellen im Hinweisplatz aus Fachplan B | nur `cHints` neu; `hintSlot`, `auth.hint`, `s.hint_recent` aus B; keine zweite Personenrangfolge, keine zweite Sperre |
 | X-02 | C-2 | B-Personenkandidat mit `concrete`-Absicht für Ort und Fenster | bevorzugt, aber NOT YET SHOWN; keine Anwesenheit |
 | X-03 | C-0 | B-Personenzeile nach C-0 | nutzt `sharedHistory` (echte Seite) statt `sharedMoments`; Gegner nie als Mitstreiter |
-| N-01 | nach C-0, C-1 | natürlicher persönlicher Test | Feedback zu Begleitern, Wiedersehen, Unterscheidbarkeit; gezählte Notizen, Anker und Anlässe |
+| N-01 | nach C-0/C-1, Zeitpunkt im Integrationsplan | natürlicher persönlicher Test | Feedback zu Begleitern, Wiedersehen, Unterscheidbarkeit; gezählte Notizen, Anker und Anlässe |
 
 ---
 
@@ -761,21 +761,61 @@ Modellaufrufe: keine zusätzlichen. Speicher: keine neue Bank; zusätzliche Feld
 
 ---
 
-## 13. Offene technische Detailfragen (für den späteren Auftrag, keine neuen Nutzerentscheidungen)
+## 13. Bestätigte Detailentscheidungen und GPT-Präzisierungen
 
-1. Schwelle der sozialen Trennung (120 Spielminuten oder Rast) am natürlichen Test prüfen.
-2. Genaue Grenzen für den Sozialanteil (180 Tokens / 13 %) mit dem Budget aus Fachplan B §2.6 abstimmen.
-3. Ob `fight.fates` „downed“ aus dem Kampflog sicher ableitbar ist oder nur „survived/died/fled“.
-4. Ob `plan`-Threads im Katalog `THREADS` mitlaufen oder eine eigene Kurzliste brauchen (Extractorprompt).
-5. Ob der Begleiterblock auch Begleiter in `wait` an anderem Ort kurz nennt (heute nur Anwesende).
-6. C-4: Abgrenzung „falsche Buchung“ gegenüber „inhaltlicher Uneinigkeit“ als eigene Nutzerentscheidung.
-7. Abstimmung mit B2: `s.hint_recent` hält nach Fachplan B die letzten 8 Schlüssel. Fällt ein C-Schlüssel aus dieser Liste, könnte derselbe Hinweis ohne neue Entwicklung wiederkehren (C6). Vorschlag: `cHints` bietet eine Person nur an, wenn ihr Beleg jünger ist als ihr zuletzt gezeigter Hinweis; dafür führt dieselbe Projektion je `id` den letzten gezeigten Zug mit. Keine neue Bank.
+**Nutzerentscheidung 30.11.2026:** C-F1-C, C-F2-B, C-F3-B, C-F4-A, C-F5-C, C-F6-B und C-F7-B sowie GPT-C-01–06 bestätigt. C1–C12 gelten weiter. Keine Produktimplementierung beauftragt. Variantenbuchstaben beziehen sich auf den GPT-Gegenreview.
+
+### C-F1-C – Soziale Begegnung und belegte Persönlichkeitsentwicklung
+
+Tatsächliche soziale Trennung oder belegte neue Entwicklung bei langfristiger Zusammenarbeit. 120 Spielminuten, Rast/Nacht und sechs Stunden sind anfängliche technische Orientierungen, keine universellen Spielregeln und kein alleiniger Ankerbeleg. Keine künstliche Trennung; D3/D13 und Gewohnheitsbeleg bleiben. [ENT-136](../ideenregister/REGISTER.md#ent-136).
+
+### C-F2-B – Situationsabhängiges soziales Kontextbudget
+
+Sozialanteil nach Relevanz, Situation und Gesamtprompt; 180 Tokens/13 % als Mess- und Planungsorientierung, nicht als feste Spielregel. Mechanisch notwendiger Kontext hat Vorrang, persönliche Gespräche können mehr relevante Geschichte erhalten. Keine zusätzlichen Modellaufrufe; tatsächliche Gesamtprompts messen. [ENT-137](../ideenregister/REGISTER.md#ent-137).
+
+### C-F3-B – Gemeinsame Kampferlebnisse und belegte kritische Zustände
+
+Tatsächliche Teilnahme und Kampfseite statt XP-Anspruch für gemeinsame Geschichte; mitkämpfende Gefallene und Geflohene bleiben erfasst, bloße Zeugen sind keine Mitstreiter. Kritische Zwischenzustände und Rettungen nur aus tatsächlich gebuchten Belegen. Kein neuer Downed-Zustand, keine Wiederbelebung. XP-Regeln bleiben unverändert. [ENT-138](../ideenregister/REGISTER.md#ent-138).
+
+### C-F4-A – Absichten im bestehenden Thread-Katalog
+
+Ausgesprochene Absichten zunächst im vorhandenen THREADS-Katalog. Eigene Kurzliste nur bei später belegtem Bedarf durch Modellverarbeitung oder Messung; keine zweite Datenbank, keine automatische Anwesenheit oder Bewegung. [ENT-139](../ideenregister/REGISTER.md#ent-139).
+
+### C-F5-C – Abwesende Begleiter bei Relevanz kompakt erinnern
+
+Anwesende Begleiter mit nötigem mechanischem Kontext; wartende oder abwesende bei Relevanz kompakt mit letztem bekanntem Standort und NOT PRESENT, keine vollständige Karte pro Zug, keine automatische Teilnahme oder fremdes Wissen. [ENT-140](../ideenregister/REGISTER.md#ent-140).
+
+### C-F6-B – Gezielte Erinnerungskorrektur erst bei natürlichem Bedarf
+
+Vorhandene Revisionen zunächst nutzen; C-4 erst nach belegtem Bedarf aus längeren natürlichen Kampagnen und gesonderter Nutzerentscheidung über falsche Buchung gegenüber Uneinigkeit. Keine freie Unterdrückung wahrer negativer Erinnerungen, gültiger Absprachen, Schulden, fremder Gedanken oder mechanischer Folgen. [ENT-141](../ideenregister/REGISTER.md#ent-141).
+
+### C-F7-B – Gemeinsame B/C-Hinweissperre nach Belegversion
+
+Eine gemeinsame aus vorhandenen Events abgeleitete Projektion; unveränderter Anlass bleibt auch nach mehr als acht anderen Hinweisen gesperrt. Nur relevante neue Belegversion ermöglicht erneute Engine-Anregung. Keine zweite Datenbank oder Einschränkung gewöhnlicher NPC-Autonomie. Entspricht bereits bestätigtem GPT-B-04. [ENT-142](../ideenregister/REGISTER.md#ent-142).
+
+### GPT-Präzisierungen
+
+- **GPT-C-01:** Gemeinsame Kampfgeschichte aus tatsächlicher Teilnahme und Seite, nicht XP-Berechtigung; Gefallene/Geflohene erhalten, reine Zeugen unterscheiden. Siehe C-F3-B.
+
+- **GPT-C-02:** Qualitative soziale Haltung verändert keine Kampfmechanik. Dauerfeindschaft, Drohung, unmittelbare Angriffsabsicht und begonnener Kampf unterscheiden; keine automatische Gewaltfreigabe durch bloße Drohung oder mechanische Schwellenwertänderung. Vorgeschlagene ±40-Werte und alle Verbraucher von opensViolence, sideOf und Envelope erst am Produktpfad gezielt absichern; bestehende legitime Gewalt- und Bündnisfälle erhalten. [ENT-143](../ideenregister/REGISTER.md#ent-143).
+
+- **GPT-C-03:** Beruf/mehrteilige dauerhafte Rolle schützen, situative Tätigkeit und vergangene Erfahrung getrennt speichern. Keine starre Vier-Wörter-Grenze als alleinige Entscheidungsgrundlage. Belegter Berufswechsel bleibt möglich. [ENT-144](../ideenregister/REGISTER.md#ent-144).
+
+- **GPT-C-04:** Ambivalenz erhalten, Notizen chronologisch und nach belegter aktueller Bedeutung darstellen. Explizit überwundene oder durch spätere Ereignisse veränderte Haltung als Historie, nicht als zwingend aktuelle Sicht. Keine automatische Abwertung allein durch Zeitablauf. [ENT-145](../ideenregister/REGISTER.md#ent-145).
+
+- **GPT-C-05:** Neue Entscheidung nur bei tatsächlich relevanter Änderung der Bedingungen, des gemeinsamen Ziels, einem belegten Meinungswechsel oder wesentlich veränderter persönlicher Situation. Beliebige neue Kämpfe, Notizen oder Zähleränderungen entsperren identische abgelehnte Einladungen nicht. Keine automatische Zustimmung oder zusätzlicher Modellaufruf. [ENT-146](../ideenregister/REGISTER.md#ent-146).
+
+- **GPT-C-06:** Verborgene Deutungen, Gedanken, Notizen und geheime Absichten bleiben geschützt. Tatsächlich wahrgenommene Eigenschaften, ausgesprochene Wünsche, Treffpunkte und persönliche Momente dürfen als belegtes Spielerwissen angezeigt werden, später auch in NPC-Verzeichnis oder Journal. Keine Einsicht in fremde Gedanken oder Beziehungspunkte. [ENT-147](../ideenregister/REGISTER.md#ent-147).
+
+**Zusätzliche Abnahmefälle:** Gefallener/geflohener Mitstreiter ohne XP; bloßer Zeuge; belegte kritische Rettung ohne neue Kampfmechanik; Drohung versus gültiger Angriff; längere Berufsbezeichnung; überwundene Haltung als Historie; persönlich relevanter Kontext ohne Verdrängung von Kampfpflichtdaten; wartender Begleiter mit letztem Standort; unveränderter Anlass nach mehr als acht anderen Hinweisen; tatsächlich relevanter versus beliebiger neuer Einladungsbeleg; wahrgenommene persönliche Information versus geheime Deutung.
+
+Konkrete Schwellen, Längen und technische Ausgestaltung im späteren Auftrag messen. Absichten zunächst im bestehenden THREADS-Katalog (C-F4-A); C-4 erst nach Bedarfsbeleg und gesonderter Entscheidung. Übergreifende Buildfolge bleibt Integrationsplanung.
 
 ---
 
 ## 14. Registerbezug
 
-Keine Registeränderung durch diesen Plan. Er konkretisiert: NPC-13 (C-0), NPC-14 (C-0), NPC-15 (C-1), NPC-16 (C-2), PARTY-06 (C-3), NPC-04 (Salienz, C-0/C-1), NPC-06 (C-2), NPC-08 (C-4), NPC-10 (bleibt zurückgestellt), NPC-12 (C-1), WELT-06/WELT-12/WELT-22/WELT-05 (Schnittstelle §8), ENT-87–ENT-98 (C1–C12), ENT-108 (Begleiterzahlen bei E). Bei einer späteren Umsetzung werden Status und Belege dort gepflegt.
+Die bestätigten Detailentscheidungen und GPT-Präzisierungen sind über §13 im Register verankert; Umsetzungsstatus bleibt unverändert. Der Plan konkretisiert: NPC-13 (C-0), NPC-14 (C-0), NPC-15 (C-1), NPC-16 (C-2), PARTY-06 (C-3), NPC-04 (Salienz, C-0/C-1), NPC-06 (C-2), NPC-08 (C-4), NPC-10 (bleibt zurückgestellt), NPC-12 (C-1), WELT-06/WELT-12/WELT-22/WELT-05 (Schnittstelle §8), ENT-87–ENT-98 (C1–C12), ENT-108 (Begleiterzahlen bei E). Bei einer späteren Umsetzung werden Status und Belege dort gepflegt.
 
 ---
 

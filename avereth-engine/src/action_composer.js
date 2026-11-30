@@ -3,7 +3,8 @@ import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_opt
 import { tradePartners } from './trade_input.js';
 import { installHub } from './ui/view/hub.js';
 import { restPlaceLine } from './ui/model/rest.js';
-import { systemPreview } from './ui/model/system_actions.js';
+import { systemPreview, FOES } from './ui/model/system_actions.js';
+import { adminBlocked } from './v4/native_actions.js';
 import { talkDraft, teachDraft } from './ui/model/people.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { dungeonOf } from './v4/dungeon.js';
@@ -274,7 +275,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             travelKey:key=>{const o=travelOptions(state(),content()).options.find(x=>x.key===key);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
-            equip:id=>sendSystem('#equip '+id),
+            // .276 (review C4): the same foe check as #equip itself, before anything is sent
+            equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}sendSystem('#equip '+id);},
             board:()=>proposeTyped({kind:'board.read'},'Gildenbrett lesen',{immediate:true}),
             turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Abgeben: ${questTitle(id)}`,{immediate:true}),
             abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Aufgeben: ${questTitle(id)}`,{immediate:true}),

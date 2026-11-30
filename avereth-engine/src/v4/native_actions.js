@@ -19,17 +19,37 @@ const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); ret
 const ofQty = (qty) => (qty ? { qty } : {});
 
 /**
+ * .276 (review C4): a foe at hand (a hostile creature or a threat in the scene, an attack about to begin) answers what he
+ * does there, so no administration goes by the silent system path then (equip, unequip, take, drop, a restorative or
+ * food): the story or the fight's controls do it. Shared by the panes, the check before sending and #command itself.
+ * #rest keeps its own time and PULSE rules. Returns 'foes' or null.
+ */
+export function adminBlocked(state) {
+    return tacticalHere(state, { friendly: false }).length ? 'foes' : null;
+}
+
+/** .276 (review B2): the living people here who are not with him (a companion of his party is with him). */
+function othersHere(state) {
+    const members = state.party?.members || {};
+    return (state.scene?.present || []).filter((id) => id !== 'pc' && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead'
+        && !(members[id] && members[id].mode !== 'left'));
+}
+
+/**
  * F2 (review of .275): what #take moves at once is a free object nobody may keep: on the ground here, no holder, open
- * access, no trader or seller here who could own it (a ware on a counter whose offer names no object is still his) and
- * no foe at hand (the world could not answer a system action). Returns null when it may be taken at once, else why the
- * story takes it instead (free text or a narrated turn): 'kept' | 'trader' | 'foes'.
+ * access and no foe at hand (the world could not answer a system action). .276 (review B2, GPR5): beside a person here
+ * who is not with him, a thing he did not lay down himself may be theirs or in their keeping, so the story takes it (the
+ * person can answer); a ware on a counter is a trader's. What he laid down himself (laid_by_pc) is his to take back.
+ * Returns null when it may be taken at once, else why the story takes it instead (free text or a narrated turn):
+ * 'kept' | 'foes' | 'trader' | 'person'.
  */
 export function takeBlocked(state, o) {
     if (!o || o.holder?.entity || !groundAccess(state, o).ok) return 'kept';
-    if (tacticalHere(state, { friendly: false }).length) return 'foes';
-    // what he laid down himself (laid_by_pc) is his to take back, a trader here or not
-    if (!o.laid_by_pc && (state.scene?.present || []).some((id) => id !== 'pc' && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && traderHere(state, id))) return 'trader';
-    return null;
+    if (adminBlocked(state)) return 'foes';
+    if (o.laid_by_pc) return null;
+    const others = othersHere(state);
+    if (!others.length) return null;
+    return others.some((id) => traderHere(state, id)) ? 'trader' : 'person';
 }
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
@@ -44,6 +64,9 @@ export function nativeAction(state, content, text, msg) {
     // a dead PC: the campaign has ended, as on the V3 route of a dead PC (engine.js); nothing is resolved here either
     if (state.entities.pc?.status === 'dead')
         return panel('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
+    // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
+    if (ADMIN.has(name) && adminBlocked(state))
+        return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
     let action;
     if (name === 'equip') {
         const held = carriedObjects(state, content);
@@ -66,6 +89,7 @@ export function nativeAction(state, content, text, msg) {
         const blocked = takeBlocked(state, o);
         if (blocked === 'kept') return panel('Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story.');
         if (blocked === 'trader') return panel(`A trader is here: what lies in a shop or by a seller is bought or asked for in the story. Nothing was taken.`);
+        if (blocked === 'person') return panel('Someone is here: what lies by a person may be theirs or in their keeping; take it or ask for it in the story. Nothing was taken.');
         if (blocked === 'foes') return panel('Not with foes at hand: picking it up is a turn of the story. Nothing was taken.');
         if (a.qty !== null && (a.qty < 1 || a.qty > (o.qty ?? 1))) return panel(`There are ${o.qty ?? 1} of ${o.name} here.`);
         action = {type:'take',object:o.id,...ofQty(a.qty)};

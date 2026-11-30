@@ -220,6 +220,10 @@ function learnCheck(state, content, s, { kind, material, teacher }) {
     if (why) return refusal(why);
     const timed = (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440 ? 1 : 0) + (LEARN_UNTIL.includes(s.until) ? 1 : 0);
     if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Eine Dauer wählen.');
+    // .276 (review B8): an end of the day already past would run to the same hour tomorrow (a day in one turn): the
+    // typed learning takes an end only while it lies ahead today ("Bis zum Abend" before 18:00), checked again on sending
+    const end = s.until != null ? content.rules.time.until[s.until] : null;
+    if (Number.isInteger(end) && end <= state.clock.minute % 1440) return refusal(s.until === 'evening' ? 'Bis zum Abend geht nur vor 18:00 Uhr; eine Dauer wählen.' : 'Diese Endzeit ist heute vorbei; eine Dauer wählen.');
     if (s.learn != null && typeof s.learn !== 'string') return refusal('Ungültige Auswahl');
     const command = { type: 'activity', kind, what: null, minutes: s.minutes ?? null, until: s.until ?? null, learn: s.learn ?? null, learn_rank: null, teacher, tags: null, aspects: null, material };
     const r = previewCommand(state, content, command);

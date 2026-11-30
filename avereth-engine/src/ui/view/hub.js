@@ -6,7 +6,7 @@
 import { esc, meter, badge, button, heading, note, empty, disclosure, card } from './components.js';
 import { statusModel } from '../model/status.js';
 import { questsModel, presentModel, inventoryModel, sheetModel, boardHere, paymentsModel } from '../model/panes.js';
-import { growthModel, LEARN_DURATIONS, durationFields } from '../model/growth.js';
+import { growthModel, durationFields } from '../model/growth.js';
 import { dungeonMapModel } from '../model/dungeon_map.js';
 import { peopleModel } from '../model/people.js';
 import { dungeonMapHtml } from './dungeon_map_svg.js';
@@ -147,6 +147,8 @@ export function presentHtml(m, people = null) {
     const ground = m.ground.length ? heading('Am Boden', m.ground.length) + `<ul class="av-list">${m.ground.map((o) => `<li>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''} `
         + `${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim">Ware: über den Handel kaufen</small>'
             : o.why === 'trader' ? '<small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small>'
+            // .276 (review B2): beside someone who is not with him it may be theirs: the story takes it (the person answers)
+            : o.why === 'person' ? '<small class="av-dim">Jemand ist hier: im eigenen Text nehmen oder erfragen</small>'
             : o.why === 'foes' ? '<small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small>' : ''}</li>`).join('')}</ul>` : '';
     // E8 (action catalog §3.5): a known obstacle or feature as a draft of his own words (how he tries it is his: the
     // planner reads it); nothing is booked by the button
@@ -181,7 +183,10 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
     };
     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Auftrag</span>' : ''}`
         + ` ${row(i)}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
-    return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '') + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
+    return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '')
+        // .276 (review C4): with a foe at hand the silent system path is closed, with its reason
+        + (m.foes ? note('Gegner in der Nähe: Ausrüsten, Ablegen und Fallenlassen jetzt nur im eigenen Text; Heilen und Essen als Spielzug („Benutzen…“).') : '')
+        + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
         + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '');
 }
 
@@ -210,9 +215,10 @@ export function sheetHtml(m, g = null, ui = {}) {
     const points = g.free ? heading('Attributpunkte', g.free) + `<div class="av-points">${g.stats.map((x) => `<span class="av-point"><span>${esc(x.label)} <small class="av-dim">${x.value}</small></span> `
         + `${button('−', { kind: 'small', data: { 'av-pt-minus': x.key }, aria: `${x.label} weniger`, disabled: !alloc[x.key] })}<b class="av-pt-n">${alloc[x.key] ? `+${alloc[x.key]}` : '0'}</b>${button('+', { kind: 'small', data: { 'av-pt-plus': x.key }, aria: `${x.label} mehr`, disabled: left <= 0 || !g.calm })}</span>`).join('')}</div>`
         + `<div class="av-row"><span class="av-dim">${left} verbleibend</span> ${c?.kind === 'assign' ? ask('assign', 'points', `Endgültig verteilen: ${Object.entries(alloc).filter(([, n]) => n).map(([k, n]) => `${k} +${n}`).join(', ')}?`, 'Ja, verteilen') : button('Verteilen…', { kind: 'small', data: { 'av-assign': 'points' }, disabled: spent ? false : 'Erst Punkte wählen' })}</div>` : '';
-    const L = g.learning, dur = ui.duration || LEARN_DURATIONS[0].value;
+    // .276 (review B8): the durations of now ("Bis zum Abend" only before 18:00, with its end and length)
+    const L = g.learning, D = g.durations, dur = D.some((d) => d.value === ui.duration) ? ui.duration : D[0].value;
     const learnBtn = (label, data) => button(label, { kind: 'small', data, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
-    const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${LEARN_DURATIONS.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
+    const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${D.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
         + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
         + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
         // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
@@ -391,8 +397,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (learn) {
             e.preventDefault();
             const [kind, field, value] = learn.dataset.avLearn.split('|');
-            const d = host.querySelector('[data-av-learn-duration]')?.value || sheetUi.duration || LEARN_DURATIONS[0].value;
-            actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), LEARN_DURATIONS.find((x) => x.value === d)?.label || '');
+            // the duration as the pane shows it now (label with end and length); checked again when it is sent
+            const sel = host.querySelector('[data-av-learn-duration]'), d = sel?.value || '60';
+            actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), sel?.selectedOptions?.[0]?.textContent || '');
         }
     });
     // the control he is on, found again after a redraw by its first data-av-* attribute (review of .275: focus was lost)

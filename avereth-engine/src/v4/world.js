@@ -3351,8 +3351,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js).
         // D9 (UI-1, GPR1): a trap he avoided on the way springs once a confirmed arrival lies on or beyond its room on
-        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone
+        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone.
+        // .276 (review B1, Fachplan E1 §4.4): or once the known way he walked from where he stood to this confirmed arrival
+        // holds its room behind the start, whatever node of a leg the arrival is: the town before the hall, a place of the
+        // town or the road, one arrival for several legs, a place inside the destination. Only a roll he passed (one that
+        // caught him is a stop, booked where he stands), once (done), and never without a confirmed arrival
+        const walked = (dungeonOf(s, from) || dungeonOf(s, id)) ? (wayBetween(s, from, id).path || []) : [];
         const passedOn = (k) => {
+            if (k.success !== true) return false;
+            if (walked.indexOf(k.at) > 0) return true;
             if (!k.passed || !Array.isArray(k.path) || !Number.isInteger(k.index)) return false;
             const a = k.path.indexOf(from), b = k.path.indexOf(id);
             return a >= 0 && b >= 0 && a < k.index && b >= k.index;

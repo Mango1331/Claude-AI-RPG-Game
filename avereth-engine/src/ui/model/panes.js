@@ -14,7 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
-import { takeBlocked } from '../../v4/native_actions.js';
+import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
 import { formatCoin } from '../../economy.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
 const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
@@ -91,7 +91,10 @@ const CATEGORY = [['equipment', 'Ausrüstung'], ['consumable', 'Verbrauchsgüter
 export function inventoryModel(s, content, { usable = [] } = {}) {
     const sh = s.entities.pc.sheet;
     const calm = !s.encounter && !s.pending_combat?.length;
-    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm }));
+    // .276 (review C4): with a foe at hand nothing goes by the silent system path; a restorative or food is a turn of the
+    // story ("Benutzen…"), equipping, taking off and dropping are his own words (src/v4/native_actions.js adminBlocked)
+    const foes = calm && !!adminBlocked(s);
+    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm && !foes }));
     const can = new Set(usable);
     const people = calm ? (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
         .map((id) => ({ id, label: sceneHandle(s, content, id) })) : [];
@@ -107,14 +110,14 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
         // a turn of its own: a tool, a Return Stone, a Skill Stone that can teach (the existing check decides); gear is
         // worn (Ausrüsten) and loot parts are traded, both stay open to free text
         const kind = use === 'tool' || (returnStone(s, content, o) && !returnStone(s, content, o).refuse) || (stoneActivation(s, content, o) && !stoneActivation(s, content, o).refuse);
-        const turn = calm && !plain && !!kind && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && use === 'equipment' && !!p,
-            useAs: calm ? (plain ? 'system' : turn ? 'turn' : null) : null, drop: calm, give: calm && people.length > 0,
+        const turn = calm && (!plain || foes) && (!!kind || plain) && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
+        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p,
+            useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
     }).filter((x) => x.units > 0);
     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
         .filter((g) => g.items.length);
-    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm };
+    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm, foes };
 }
 
 const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };

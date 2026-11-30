@@ -15,6 +15,17 @@ import { statusOf } from '../../knowledge.js';
 
 const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
 export const LEARN_DURATIONS = [{ value: '60', label: '1 Stunde' }, { value: '120', label: '2 Stunden' }, { value: '240', label: '4 Stunden' }, { value: 'until:evening', label: 'Bis zum Abend' }];
+const span = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
+const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+/**
+ * .276 (review B8): the durations offered now. "Bis zum Abend" only while 18:00 of this day lies ahead, named with its end
+ * and its length (from 18:00 on it would run to the next evening: a day in one turn); the fixed ones always.
+ */
+export function learnDurations(s, content) {
+    const fixed = LEARN_DURATIONS.filter((d) => !d.value.startsWith('until:'));
+    const evening = content.rules.time.until.evening, now = (s?.clock?.minute ?? 0) % 1440;
+    return now < evening ? [...fixed, { value: 'until:evening', label: `Bis zum Abend – ${hhmm(evening)}, ${span(evening - now)}` }] : fixed;
+}
 /** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
 export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
 
@@ -36,5 +47,5 @@ export function growthModel(s, content) {
     const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
         .map((id) => ({ id, label: sceneHandle(s, content, id) }));
     const goals = openGoals(s).map((g) => ({ id: g.id, label: g.target?.name || g.target?.fn || g.id }));
-    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals } };
+    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
 }

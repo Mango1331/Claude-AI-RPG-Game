@@ -1,0 +1,1802 @@
+diff --git a/avereth-engine/content/deltas.json b/avereth-engine/content/deltas.json
+index d7c20f8b..388ba0f6 100644
+--- a/avereth-engine/content/deltas.json
++++ b/avereth-engine/content/deltas.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "delta-1.16",
++  "version": "delta-1.17",
+   "note": "Runtime V4 world-delta vocabulary (docs/RUNTIME_V4_PLAN.md §5). One source for the extractor prompt, its schema and the validator (src/v4/extract.js); the domain/authority firewall (src/v4/firewall.js) decides what of a schema-valid answer the engine commits. D2 = A (P0/S2): the narrator writes prose only, the extractor reads each reply afterwards. delta-0.2 against the P0 draft delta-0.1-draft: expected of a pending buy/pay also asks taken_anyway (P0/S2 v12_08: the reply had Alaric take the room unasked, the free overreach delta was missed, the expected fields were 25/25); position, aware, intent and thread as in 3.x; creature.new and person.new carry the distance band a fight needs; check without the numbers the prose does not show. delta-0.3 (product 4.0): expected of a sell asks sold and price_cp (the world applier books a sale by them; before, a sell fell back to {done} and could never be booked); no delta type changed. delta-0.4 (live run 28.09.2026): the extractor also reads the PLAYER MESSAGE; what it has Alaric say or do himself (\"*i sign the card*\") is never overreach, a payment, purchase, acceptance, registration or journey that PLAYER ACTIONS did not book still is; a name Alaric gives is learned by those who hear it; no delta type changed. delta-0.5 (live run 28.09.2026 afternoon): name learning requires diegetic transmission; deltas caused only by an overreaching Alaric action are omitted; no delta type changed. delta-0.6 (live run 28.09.2026 15:17): an engine-resolved SEARCH CHECK is never re-reported as a check; tracks/signs of an unseen unknown creature are evidence, not creature.new; Guild quest.detail may add operational fiction but never payout/proof/completion/rank mechanics; no delta type changed. delta-0.7: explicit null names stay anonymous; booked objects are not recreated; extractor gets Core Range Band semantics. delta-0.8: visible fantasy creatures carry a separate mechanical F1 body-plan anchor so creative species names never fail entity creation; a revealed creature is immediately profile-locked for target/HP display. Quest gather yields: concrete gathered amounts for an active Guild GATHER objective become canonical quest resource objects, so later proof checks use real inventory rather than a progress-only fact. delta-0.9 soft-world simplification: ordinary NPC/world causality is stored rather than pre-authorized; NPC->PC hand-overs are allowed; Guild proof is guidance, while quest.ready records that the desired story outcome has been achieved before deterministic turn-in/payout/XP. delta-0.10 boundary cleanup: remove obsolete generic check deltas, allow explicit externally-forced relocation, keep soft persistence tolerant while Combat/progression remain strict. delta-0.11: preserve first-read Board availability and treat ambient herds as grouped background rather than Combat entities. delta-0.12 (integration of 30.09.2026): companions and names keep one identity across scene changes — arrive.with (and with in an expected go answer) lists who arrives together with Alaric, everyone else stays behind; person.named gives a person known without a name the name the story now says, instead of a second person.new. A group is always reported as creature.new with its count: whether a large passive group of skittish animals is background (one fact) or individual combatants is the engine's decision (src/v4/world.js), not the extractor's. Coin is a number, never an object: loose coin in object.new is refused, coin Alaric gains (a gift, loot, a found purse's contents) is coin.gift; the Guild's payout and coin the engine already booked are never coin.gift. An unpriced buy stays an open decision until the player agrees: the expected buy/pay answer counts consent the reply invents for Alaric (\"at his nod\") and service, consumption or payment before his own agreement as taken_anyway (live 30.09.2026: water poured, paid and drunk before a price was agreed). The overreach rule keeps the two clauses of delta-0.4 that the soft-overreach rewrite of delta-0.9 had dropped (live 28.09.2026): the PLAYER MESSAGE's own words and gestures are never overreach, and a commitment PLAYER ACTIONS did not book stays overreach even when the player wrote it. delta-0.13 (review of 4.1.0): an offer line is a lot, qty units for price_cp together (a price per piece is qty 1); coin.gift names in from the person who hands it over, or where Alaric takes it from (the engine books coin nobody hands him only after his own TAKE, and never twice); quest.offer is work someone asks Alaric to do for them: someone offering to guide, accompany or help him is a fact or an intent, not a quest. delta-0.14 (live run 30.09.2026 14:56): quest.ready carries alternative: when fewer targets of a DEFEAT objective were defeated than it names (the engine counts the kills), how the story reached the outcome otherwise, else null; trophies are no count. Only the listed delta types exist: a new place comes into being through the place ref of an arrive (or of person.new at), never a delta of its own (the run's extractor twice sent type \"place\"). The natural steps of an action PLAYER ACTIONS booked (registering: signing, the measuring stone, back to the counter) are part of it, never overreach. delta-0.15 (live run 30.09.2026 22:41): creature.new carries stronger: true when the reply clearly establishes the individual as bigger or stronger than ordinary ones of its kind; the engine then gives it the individual variation of Content #7 (its numbers, and by them its Defeat XP); a name alone, anger or drama is no such evidence, and Elite/Boss are never inferred. A Guild contract's quest.detail keeps the story; its status, payout, XP and rank are the engine's (the run stored \"Contract registered and active; payout 60 cp\" while the contract was still on the board). delta-0.94 (Patch 7, dungeon foundations): passage, a way between two rooms of a place explored room by room (a door, a stair, a secret passage) with what stands in it; object.new in, the container feature a thing lies in (a locked chest). delta-0.95 (review of Patch 7): dungeon, a true Dungeon as the world establishes it or someone tells of it (theme, Rank range, a level's Rank, who controls access; how: seen, guild, hidden, rumor). Not every cave or ruin is a Dungeon; its Rank is the world's, never fitted to Alaric. delta-1.1 (Patch 9C-2b): object.new and an offer line carry teaches, what a Skill Stone or a manual teaches as the reply establishes it ({source, fn, tags, aspects}, null for what it does not say); the engine fixes the source's profile from it once (src/v4/items.js skillSource). An ordinary stone, a return stone or a storybook teaches nothing. delta-1.13 (Build .142, finance consolidation): bid and every offer line carry phase (firm: the other side offers this price now and only Alaric's acceptance is missing; conditional: something must still happen first – condition says what; unclear), condition and pricing (which words carry the price: basis total, unit or, for a bid, positions per line, or unknown). coin.gift carries phase (transferred now, promised, unclear), relation (independent, trade_settlement, recount, unclear) and money (the exact words of the handed-over coin). A missing field is unclear/unknown, never firm or transferred. delta-1.14 (Build .144, finance simplification S2): pricing is ONE total in the reply's words ({basis total, quote}) or unknown; a price per piece for several pieces, part prices (positions) or an open count are no binding price: the engine asks for the total, it never multiplies or adds up prices from prose. A unit price of exactly one piece is its total. delta-1.15 (Build .186, Monster A2): creature.new carries armed, the weapon a humanoid creature holds ready as the reply shows it (for a group only when shown for every one, else null), unarmed when shown bare-handed; the engine fixes it with the creature's profile, its attack and its loot read it.",
+   "rules": [
+     "Report only what THIS reply establishes, in the order it happens (seq 1, 2, 3 …). Invent nothing.",
+@@ -189,9 +189,13 @@
+         "with": {
+           "array": "string",
+           "nullable": true
++        },
++        "open": {
++          "type": "boolean",
++          "nullable": true
+         }
+       },
+-      "summary": "An actual PC arrival. Ordinary chosen scene continuation may reach its stop without GO. Optional evidence quotes the PC at the reached stop; after quotes an explicitly required condition fulfilled before it. with: the ids of the people who travel and arrive together with him (null when he arrives without anyone)"
++      "summary": "An actual PC arrival. Ordinary chosen scene continuation may reach its stop without GO. Optional evidence quotes the PC at the reached stop; after quotes an explicitly required condition fulfilled before it. with: the ids of the people who travel and arrive together with him (null when he arrives without anyone); open: only when at is a new site in a settlement: true when the reply shows it as open ground under the sky (a square, a market, a gate, a bridge, a quay, a yard), false when it is a building or room, else null"
+     },
+     {
+       "type": "person.new",
+@@ -241,9 +245,13 @@
+         "distinct_from": {
+           "type": "string",
+           "nullable": true
++        },
++        "unseen": {
++          "type": "boolean",
++          "nullable": true
+         }
+       },
+-      "summary": "individual_rank:E only for a person whose own established combat training and experience support E, including former adventurers; a profession, goods for sale or Alaric’s rank never suffice. ONE individual person the reply introduces (a group such as \"two clerks\" or \"the guards\" is scene colour, never a person.new; when one member of it acts or speaks, that one is a person.new with their own description); name only a proper name, else null; present: here with Alaric now; relevant:true for a person important to the current scene (hostage, client, opponent); threat:true ONLY for an actually established opponent or imminent threat, NEVER for a captive or neutral NPC; role: a plain word for what they are (bandit, guard, mage, merchant) when established; armed: the weapon they hold ready, else null; at: where they are if not here; distinct_from: existing person id only when this is explicitly a DIFFERENT person whose fuller name could otherwise extend that identity, or a different person in the same role at this place (a second clerk at the counter), else null"
++      "summary": "individual_rank:E only for a person whose own established combat training and experience support E, including former adventurers; a profession, goods for sale or Alaric’s rank never suffice. ONE individual person the reply introduces (a group such as \"two clerks\" or \"the guards\" is scene colour, never a person.new; when one member of it acts or speaks, that one is a person.new with their own description); name only a proper name, else null; present: here with Alaric now; relevant:true for a person important to the current scene (hostage, client, opponent); threat:true ONLY for an actually established opponent or imminent threat, NEVER for a captive or neutral NPC; role: a plain word for what they are (bandit, guard, mage, merchant) when established; armed: the weapon they hold ready, else null; at: where they are if not here; distinct_from: existing person id only when this is explicitly a DIFFERENT person whose fuller name could otherwise extend that identity, or a different person in the same role at this place (a second clerk at the counter), else null; unseen: true only when this reply shows them stealing up on Alaric's camp or resting place unnoticed (creeping in the dark, from hiding), else null"
+     },
+     {
+       "type": "person.named",
+@@ -338,9 +346,13 @@
+         "armed": {
+           "type": "string",
+           "nullable": true
++        },
++        "unseen": {
++          "type": "boolean",
++          "nullable": true
+         }
+       },
+-      "summary": "individual_rank:E only for a separately established exceptional independent outdoor adult, count 1; give its ordinary population companions their own entry. creatures the reply itself establishes as actual creatures; population: the id of the established population (PLACE ANCESTRY population:) this creature belongs to at the place it is met or seen or one above it, else \"independent\" (never a guess from its name; inside a true Dungeon always \"independent\"); life_stage: \"adult\" or \"young\" (young only for juveniles the reply shows: young, cubs, pups, yearlings, piglets ...); species is the in-world/display species name, anchor is the nearest F1 mechanical body-plan; never tracks/spoor/hair/sounds alone; count > 1 makes separate creatures; a pack or band the reply shows acting together is ONE creature.new with its count (its leader among them), a separate one only for a creature the reply sets apart as another kind or acting on its own; band is current distance (of a group: the nearest of them); bands: only for a group (count > 1) whose members the reply shows at different distances, one band per individual in the order of desc (\"SHORT\", \"MEDIUM\"), else null: one group may stand spread out over the bands (two ghouls at one digging, one on the spoil-heap, one down in the trench), and creatures of a kind that the reply does not show together are no group for it; cluster: one short word (\"vein\") only when the reply shows them packed close together, within a stride or two of each other, else null (a group may stand spread out); stronger: true only when the reply clearly establishes this individual as bigger or stronger than ordinary ones of its kind (never a name alone), else null; threat: false only for a creature the reply shows as no foe (a pack or riding animal, livestock, a pet, harmless grazing game), else null; a group in PRESENT ('group ...') is named by that name as ref: more false = the group named again, more true = newcomers who join it; under a ref of their own, more true = another group or a lone newcomer, false = those of this kind in PRESENT again; null when none of this kind is in PRESENT armed: humanoid creatures only (goblin, goblin_shaman, ogre): the weapon they hold ready as this reply shows it (\"short spear\"), \"unarmed\" when it shows them bare-handed, else null; for a group (count > 1) only when the reply shows that weapon for EVERY one of them, else null (never a weapon for some, never a share-out); a weapon only lying near them, Alaric's weapon or one picked up later is no armed. Their weapon is part of them, never an object.new held by the creature"
++      "summary": "individual_rank:E only for a separately established exceptional independent outdoor adult, count 1; give its ordinary population companions their own entry. creatures the reply itself establishes as actual creatures; population: the id of the established population (PLACE ANCESTRY population:) this creature belongs to at the place it is met or seen or one above it, else \"independent\" (never a guess from its name; inside a true Dungeon always \"independent\"); life_stage: \"adult\" or \"young\" (young only for juveniles the reply shows: young, cubs, pups, yearlings, piglets ...); species is the in-world/display species name, anchor is the nearest F1 mechanical body-plan; never tracks/spoor/hair/sounds alone; count > 1 makes separate creatures; a pack or band the reply shows acting together is ONE creature.new with its count (its leader among them), a separate one only for a creature the reply sets apart as another kind or acting on its own; band is current distance (of a group: the nearest of them); bands: only for a group (count > 1) whose members the reply shows at different distances, one band per individual in the order of desc (\"SHORT\", \"MEDIUM\"), else null: one group may stand spread out over the bands (two ghouls at one digging, one on the spoil-heap, one down in the trench), and creatures of a kind that the reply does not show together are no group for it; cluster: one short word (\"vein\") only when the reply shows them packed close together, within a stride or two of each other, else null (a group may stand spread out); stronger: true only when the reply clearly establishes this individual as bigger or stronger than ordinary ones of its kind (never a name alone), else null; threat: false only for a creature the reply shows as no foe (a pack or riding animal, livestock, a pet, harmless grazing game), else null; a group in PRESENT ('group ...') is named by that name as ref: more false = the group named again, more true = newcomers who join it; under a ref of their own, more true = another group or a lone newcomer, false = those of this kind in PRESENT again; null when none of this kind is in PRESENT armed: humanoid creatures only (goblin, goblin_shaman, ogre): the weapon they hold ready as this reply shows it (\"short spear\"), \"unarmed\" when it shows them bare-handed, else null; for a group (count > 1) only when the reply shows that weapon for EVERY one of them, else null (never a weapon for some, never a share-out); a weapon only lying near them, Alaric's weapon or one picked up later is no armed. Their weapon is part of them, never an object.new held by the creature; unseen: true only when this reply shows them stealing up on Alaric's camp or resting place unnoticed (creeping in the dark, from hiding), else null"
+     },
+     {
+       "type": "enter",
+@@ -377,7 +389,7 @@
+           "type": "string"
+         }
+       },
+-      "summary": "a lasting world fact (not about what Alaric holds, pays or has decided; never about a Guild contract: its circumstances are quest.detail, its status is the engine's). voice/manner/interest of a person: only a lasting trait this reply SHOWS in their own words or conduct, which you would expect again next week; o is a short phrase of at most 80 characters (\"slow, careful speech\", not a sentence of what happened); kept only for someone who met Alaric before this encounter (CATALOG LATER ENCOUNTER, or a known person returning in this reply), never at a first meeting; never this moment's mood, never Alaric's view of them, never invented backstory; a new value only when the reply shows a different lasting trait"
++      "summary": "a lasting world fact (not about what Alaric holds, pays or has decided; never about a Guild contract: its circumstances are quest.detail, its status is the engine's). voice/manner/interest of a person: only a lasting trait this reply SHOWS in their own words or conduct, which you would expect again next week; o is a short phrase of at most 80 characters (\"slow, careful speech\", not a sentence of what happened); kept only for someone who met Alaric before this encounter (CATALOG LATER ENCOUNTER, or a known person returning in this reply), never at a first meeting; never this moment's mood, never Alaric's view of them, never invented backstory; a new value only when the reply shows a different lasting trait. occupation: a lasting role or work (\"ferryman\"); what they are doing now or have been through is none (the engine keeps it apart); a change of work the reply shows is one"
+     },
+     {
+       "type": "learn",
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 7a35602a..9ae490f2 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.277
++Contract revision: 4.3.0-c.6.6.278
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/content/rules.json b/avereth-engine/content/rules.json
+index e608d611..b5a92d30 100644
+--- a/avereth-engine/content/rules.json
++++ b/avereth-engine/content/rules.json
+@@ -462,6 +462,12 @@
+     "default_size": "village",
+     "sizes": ["village", "town", "city"],
+     "outdoor_kinds": ["settlement", "district"],
++    "_open": ".278 B1 (Fachplan B 1C, U7, D5-A, D1-A): settlement.js townExposure reads a place of a settlement by its kind, its tags (guild_hall, open), a lodging granted there and the story's own mark open: true|false before these words, the last resort; a building word wins over an open word (the weapon shop on the market square is a shop), also at the end of a compound name (building_endings: millhouse, gatehouse, storeroom); nothing that marks it means no safe lodging. busy_words/deserted_words: how many bystanders an open place has (crowdCount), never a crowd at a deserted place",
++    "open_words": ["square", "market", "marketplace", "gate", "bridge", "quay", "dock", "harbour", "harbor", "wharf", "ferry", "verge", "green", "yard", "crossroads", "street", "lane", "row", "stall", "plaza", "courtyard", "common", "landing", "outskirts", "edge of town", "roadside"],
++    "building_words": ["shop", "store", "smithy", "forge", "workshop", "inn", "tavern", "alehouse", "house", "hall", "chapel", "temple", "shrine", "warehouse", "office", "guildhall", "stable", "barn", "mill", "bakery", "brewery", "tannery", "infirmary", "hospice", "library", "jail", "gaol", "barracks", "tower", "keep", "manor", "lodge", "cottage", "room", "cellar", "kitchen", "counting-house", "taproom", "parlour", "parlor"],
++    "building_endings": ["house", "hall", "shop", "room", "smithy", "works"],
++    "busy_words": ["square", "market", "marketplace", "gate", "bridge", "quay", "dock", "harbour", "harbor", "wharf", "ferry", "crossroads", "street", "lane", "row", "stall", "plaza", "landing"],
++    "deserted_words": ["abandoned", "deserted", "derelict", "disused", "empty", "ruined", "burnt", "burned", "forsaken"],
+     "crowd": {
+       "city": { "day": "crowded: residents and stallholders, customers haggling, carts and porters, a draught animal or a herd driven through, craftsmen at open fronts, now and then folk of other peoples", "evening": "thinning: the last customers and stallholders packing up, lamplighters, people heading home or to the taverns", "night": "near empty: a watch patrol, a late drinker, shuttered fronts" },
+       "town": { "day": "busy: townsfolk at their errands, a few stalls and carts, craftsmen at work", "evening": "quiet: people heading home, a tavern's noise", "night": "empty but for a watchman" },
+@@ -620,7 +626,11 @@
+     "pause": {
+       "interrupt_min": 30, "edge_min": 15,
+       "roofed_words": ["house", "home", "homestead", "farmstead", "cottage", "cabin", "hut", "shack", "lodge", "inn", "tavern", "alehouse", "hall", "mill", "chapel", "temple", "barn", "stable", "loft", "room", "chamber", "kitchen", "hearth", "cellar", "tower", "keep", "manor", "croft"],
+-      "roofed_suffixes": ["house", "mill"]
++      "roofed_suffixes": ["house", "mill"],
++      "shelter_words": ["overhang", "lee", "hollow", "cave mouth", "cave-mouth", "cave", "cavern", "grotto", "thicket", "lean-to", "leanto", "shelter", "windbreak", "alcove", "rock shelter", "under the rocks", "bluff"],
++      "shelter_gear": ["tent", "tarp", "tarpaulin", "oilcloth", "oilskin", "canvas"],
++      "shelter_note": ".278 B1 (Fachplan B 1D, U6, D3-B): out in the land a camp is sheltered (pulse.js shelterOf) when this very place, or a visible feature of it, is a natural or built shelter by shelter_words, or when a tent or tarp his company holds is put up or slept under in his own words for this rest (holding one is no use of it; putting it up is part of the rest). The weather an obstacle window brings there passes outside and does not cut the rest short; the ground (rising water, smoke, a slipping slope), danger and strange cut it short as in the open. No other kind is barred instead (that would raise the share of danger)",
++      "watch": { "opposition": "moderate", "unseen_ambush": true, "note": ".278 B1 (1D, U6, D2-A, GPT-B-03): a danger that cuts a watched pause short meets the best watcher's Detection Score (PER, Core #8) against this Difficulty Score (checks.difficulty_scores), one roll of the turn's dice before the story. Seen: none of that group comes on the camp unseen (no Ambush from it); missed or unwatched: the reply may have it come unseen (creature.new/person.new unseen: true; only in such a window). The watch sets no distance, gives no opening action and never changes the chance or the kinds of the window" }
+     },
+     "pause_note": "package C (plan §6 C): out in the land an open danger, obstacle or strange window, in a settlement's street an open trouble window cuts a booked rest, sleep or wait short; from interrupt_min booked minutes on after a deterministic minute m in [edge_min, M - edge_min] (only m and its recovery are booked), below that at its end (booked in full); either way the later steps of the message are not done. A safe lodging is never cut short: a room of a settlement, a lodging granted here, or out in the land a place under a roof (kind interior, or its name names a building by roofed_words/roofed_suffixes, whole words); only the safety reads this, the frame stays package A's. The inside of a Dungeon has no window (package B)",
+     "recent": 4,
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 99fc8026..460c7db7 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.277",
++  "version": "4.3.0-c.6.6.278",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index fff994fa..8926f486 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.277",
++  "version": "4.3.0-c.6.6.278",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+@@ -22,7 +22,7 @@
+     "live:st:check": "node tools/st_live/live/run_live.mjs --check",
+     "live:st:selftest": "node tools/st_live/live/selftest.mjs",
+     "sim:combat": "node tools/sim/combat.mjs",
+-    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r277.json",
++    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r278.json",
+     "replay:modern": "node tools/replay/modern.mjs",
+     "live:st:openrouter": "node tools/st_live/live/run_live.mjs --openrouter"
+   },
+diff --git a/avereth-engine/src/commands.js b/avereth-engine/src/commands.js
+index df2f386e..9432477a 100644
+--- a/avereth-engine/src/commands.js
++++ b/avereth-engine/src/commands.js
+@@ -16,7 +16,7 @@ import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats
+ import { passiveLines, passiveOffers } from './v4/passive_growth.js';
+ import { promotionPp, effectFactor, affinityFor } from './skills.js';
+ import { assignStat } from './progression.js';
+-import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf } from './knowledge.js';
++import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf, sharedHistory, historyText } from './knowledge.js';
+ import { applyEvent } from './state.js';
+ import { skillSummary } from './context.js';
+ import { clone, itemLabel, joinList, normText, formatClock, roundHalfUp, ENGINE_VERSION } from './util.js';
+@@ -370,9 +370,12 @@ function npc(state, content, arg) {
+     const agreed = Object.values(state.threads || {}).filter((x) => x.status === 'open' && ['promise', 'debt'].includes(x.kind)
+         && (x.who || []).includes('pc') && (x.who || []).includes(e.id)).map((x) => `- ${x.text}`);
+     const st = statusOf(state, e.id);
++    // .278 C-0 (Fachplan C §4.2, §6, GPT-C-06): what they lived through together, as Alaric lived it (no one's thoughts,
++    // no hidden reading of the person: their own wounds, notes or anchors are not shown)
++    const together = e.kind === 'npc' && state.meta?.runtime === 'v4' ? historyText(state, e.id, sharedHistory(state, e.id, { viewer: 'pc' }), { form: 'player', name: (id) => playerLabel(state, id) }) : '';
+     // only as much of a name as the story has said (delta.js known_name)
+     return [`[SYSTEM // NPC] ${label}`, `Known as: ${[...new Set([label, ...clues])].join(', ')}${st === 'dead' ? ' | DEAD' : ''}${state.scene.present.includes(e.id) ? ' | present' : ''}`,
+-        rows.length ? `Alaric knows:\n${rows.join('\n')}` : 'Alaric knows nothing beyond what he has seen.', agreed.length ? `Open between you:\n${agreed.join('\n')}` : '', mems.length ? `Shared moments:\n${mems.join('\n')}` : ''].filter(Boolean).join('\n');
++        rows.length ? `Alaric knows:\n${rows.join('\n')}` : 'Alaric knows nothing beyond what he has seen.', together ? `Lived through together: ${together}` : '', agreed.length ? `Open between you:\n${agreed.join('\n')}` : '', mems.length ? `Shared moments:\n${mems.join('\n')}` : ''].filter(Boolean).join('\n');
+ }
+ 
+ function log(state, content, arg) {
+diff --git a/avereth-engine/src/context.js b/avereth-engine/src/context.js
+index 2aed19d2..d5219a2c 100644
+--- a/avereth-engine/src/context.js
++++ b/avereth-engine/src/context.js
+@@ -18,6 +18,7 @@ import { className, classText, classOffer } from './v4/class_growth.js';
+ import {
+     knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
+     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
++    sharedHistory, historyText, salience, personalMoment, normPredicate,
+ } from './knowledge.js';
+ import { rank, pack, Bm25 } from './retrieval.js';
+ import { threadCurrent } from './threads.js';
+@@ -45,7 +46,8 @@ const RECORD_PREDICATES = new Set(['occupation', 'appearance', 'voice', 'manner'
+ const SPEECH_PREDICATES = new Set(['says', 'said', 'remark', 'remarked', 'claims', 'claimed', 'reports', 'reported', 'mentions', 'mentioned', 'tells', 'told', 'rumor', 'rumour']);
+ const MAX_EPISODES = 3; // the player's own words from before the history window: the most relevant three
+ 
+-function attitudeLabel(v) {
++/** The V3 card's attitude words (V3 campaigns keep their card as it was). */
++function legacyAttitude(v) {
+     if (v === undefined || v === null) return 'no established attitude';
+     if (v <= -60) return `hostile (${v})`;
+     if (v <= -20) return `wary/unfriendly (${v})`;
+@@ -54,6 +56,22 @@ function attitudeLabel(v) {
+     return `trusting (+${v})`;
+ }
+ 
++/**
++ * .278 C-0 (Fachplan C §4.1, C1-B): the attitude value is the engine's stance for fights (scene_handles.js sideOf: on his
++ * side from +20; policy.js opensViolence: may open violence from -20). Only such a stance is shown, plainly marked as
++ * the engine's; below that, or none, nothing is shown (no "no established attitude"); never for one of his party (the
++ * party decides their side). The value and its rules are unchanged.
++ */
++function engineStance(state, id) {
++    const member = state.party?.members?.[id];
++    if (member && member.mode !== 'left') return '';
++    const rel = state.relations?.[`rel.${id}.attitude.pc`];
++    const v = rel?.value;
++    if (v === undefined || v === null || (v > -20 && v < 20)) return '';
++    const why = rel.history?.at(-1)?.why;
++    return `ENGINE STANCE: ${v <= -20 ? `hostile (${v}; may open violence)` : `on his side (+${v}; counted with him in a fight)`}${why ? ` (last change: ${why})` : ''}`;
++}
++
+ // in a fight the narrator names every combatant by the player's target label ("Cellar Rat B": the player writes
+ // "Quick Slash on Cellar Rat B"); the combat block and the card add who that is ("Trapper A (the trapper)"), with a
+ // name the story has not said yet marked as such
+@@ -231,7 +249,9 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
+         // .277 (User21 R2-02): someone who knows only his surname knows him as that, and not as "Alaric"
+         const idText = ident.partial === 'surname' ? `knows him only as "${ident.label}", NOT his given name`
+             : ident.level === 'name' ? (ident.label === state.entities.pc.name ? 'knows him by name' : 'knows him by name (' + ident.label + ')') : ident.level === 'seen' ? 'has seen him, does NOT know his name' : 'has never seen him';
+-        lines.push(`  toward Alaric: ${attitudeLabel(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; ${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}`);
++        // .278 C-0: what this person knows of his name comes first, so no cap of the line cuts it; the engine's stance follows
++        const stance = v4 ? engineStance(state, id) : '';
++        lines.push(`  toward Alaric: ${v4 ? '' : `${legacyAttitude(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; `}${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}${stance ? `; ${stance}` : ''}`);
+         if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content)).join('; ')}`);
+         // NPC E2-B (R8, D4): what Alaric and this person agreed between them, open or settled
+         const between = v4 ? agreementsWith(state, id) : { open: [], settled: null, resolved: [] };
+@@ -240,23 +260,35 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
+         // the mark stands in the date, where no cap of the line can cut it
+         const since = (m) => (settledSince(state, id, m, between.resolved) ? '; settled since' : '');
+         const moments = sharedMoments(state, id);
+-        const lastMoment = moments.at(-1);
+-        if (lastMoment) lines.push(`  last meaningful: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
++        // .278 C-0 (Fachplan C §4.2, C4-B, C10-B): what they lived through together, from this person's side, in place of the
++        // last fight report; the latest personal moment of the two of them; a fight report only when asked for (focus words)
++        const history = v4 ? sharedHistory(state, id) : null;
++        const shared = history ? historyText(state, id, history, { form: 'card' }) : '';
++        if (shared) lines.push(`  shared with Alaric: ${shared}`);
++        const ownMoment = history?.lastPersonal || null;
++        const lastMoment = v4 ? ownMoment || (shared ? null : moments.filter((m) => m.kind !== 'combat').at(-1) || null) : moments.at(-1);
++        if (lastMoment) lines.push(`  ${v4 && lastMoment === ownMoment ? 'last personal' : 'last meaningful'}: [${day(lastMoment.minute)}${since(lastMoment)}] ${memoryText(state, lastMoment, id)}`);
+         const subjects = absent ? ['pc'] : ['pc', ...state.scene.present, state.scene.location];
+         const personal = knowledgeOf(state, id);
+         // A later observation by this person supersedes a false earlier guess about the same single-valued property.
+         // Keep both records as history; a fact this person never learned cannot correct a belief on their card.
+         const witnessed = v4 ? personal.filter(r => r.is_fact && !r.outdated && r.visibility !== 'secret'
+             && r.stance === 'knows' && r.source === 'witnessed' && FUNCTIONAL.has(r.p)) : [];
+-        const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret'
+-            && (subjects.includes(r.s) || subjects.includes(r.o) || (!absent && tokenize(propText(state, r, content)).some((w) => focusWords.has(w)))));
++        // .278 C-0 (C10-B): the death of a creature of a fight is the fight's, not a person's knowledge worth a card line,
++        // unless this turn's words are about it
++        const asked = (r) => !absent && tokenize(propText(state, r, content)).some((w) => focusWords.has(w));
++        const creatureFate = (r) => v4 && state.entities[r.s]?.kind === 'creature' && normPredicate(r.p) === 'status';
++        const rows = personal.filter((r) => !IDENTITY_FACTS.has(r.about) && r.visibility !== 'secret' && (!creatureFate(r) || asked(r))
++            && (subjects.includes(r.s) || subjects.includes(r.o) || asked(r)));
+         const known = rows.filter((r) => r.stance === 'knows').slice(absent ? -3 : -5).map((r) => `${propText(state, r, content)}${r.outdated ? ' (OUTDATED: the world changed since)' : ''} [${r.source}]`);
+         const believed = rows.filter(r => r.stance !== 'knows' && !(r.true === false &&
+             witnessed.some(f => f.s === r.s && f.p === r.p && f.turn > r.turn))).slice(-3).map((r) => `${propText(state, r, content)} [${r.stance}${r.true === false ? ' — actually FALSE' : ''}]`);
+         if (known.length) lines.push(`  knows: ${known.join('; ')}`);
+         if (believed.length) lines.push(`  believes/suspects: ${believed.join('; ')}`);
+         // other meaningful moments that matter to this turn's words (never routine ones: "Kest nodded" is not canon)
+-        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
++        // .278 C-0: a fight report of theirs comes back only for a word of the fight, never for a name alone (the person's, his)
++        const names = new Set(tokenize(`${e.name || ''} ${e.known_name || ''} ${state.entities.pc?.name || ''}`));
++        const also = memoriesOf(state, id).filter((m) => isMeaningful(m) && m !== lastMoment && (!v4 || m.kind !== 'combat' || !shared || tokenize(m.text).some((w) => focusWords.has(w) && w.length > 3 && !names.has(w))) && tokenize(m.text).some((w) => focusWords.has(w))).slice(-2);
+         if (also.length && !absent) lines.push(`  also remembers: ${also.map((m) => `[${day(m.minute)}${since(m)}] ${memoryText(state, m, id)}`).join(' | ')}`);
+         if (cues.agenda) lines.push(`  agenda: ${cues.agenda}`);
+         const secrets = knowledgeOf(state, id).filter((r) => r.is_fact && !r.outdated && r.visibility === 'secret' && r.s !== 'pc');
+@@ -267,6 +299,43 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
+     return lines.join('\n');
+ }
+ 
++const PARTY_WORDS = /\b(?:party|companions?|comrades?|friends|the others|my (?:group|team|crew|people))\b/i;
++/** .278 C-0: the companion block (see buildContext): its text and what of each person it carries (diagnosis). */
++function companionLines(state, content, memberIds, focusNpcIds, scan) {
++    const fields = {};
++    const lines = memberIds.map((id) => {
++        const e = state.entities[id], m = state.party.members[id];
++        const name = e.known_name ?? e.name;
++        const head = `${sceneHandle(state, content, id)} [${id}]${!focusNpcIds.includes(id) ? (name ? ` (known name: ${name})` : ' (not introduced)') : ''}`;
++        const parts = [head, e.sheet.class, e.sheet.equipment?.weapon?.name || 'unarmed', m.mode, m.combat ? 'combat ready' : 'traveller'];
++        if (!state.encounter) parts.push(`${state.scene.positions[id]?.band || 'distance unknown'}, ${state.scene.awareness[id] || 'awareness unknown'}`);
++        fields[id] = ['mechanics'];
++        // the person's own: an anchor, a turning point, the short history; one with a card of their own carries it there
++        if (!state.encounter && !focusNpcIds.includes(id)) {
++            const anchor = ['voice', 'manner', 'interest'].map((p) => truth(state, id, p)[0]?.o).find(Boolean);
++            const h = sharedHistory(state, id);
++            const turning = h.turningPoints.at(-1);
++            const own = [anchor ? `${anchor}` : '', turning ? memoryText(state, turning, id) : '', historyText(state, id, h, { form: 'short' })].filter(Boolean).join('; ');
++            if (own) { parts.push(own.length > 80 ? `${own.slice(0, 79)}…` : own); fields[id].push(...[anchor && 'anchor', turning && 'turning_point', 'history'].filter(Boolean)); }
++        }
++        return parts.join(' · ');
++    });
++    const words = normText(scan);
++    const away = Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
++        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || mentioned(state.entities[m.who].known_name ?? state.entities[m.who].name ?? '', words)))
++        .map((m) => {
++            const where = m.lastSeen?.at || m.at;
++            fields[m.who] = ['away'];
++            return `AWAY — ${playerSafeName(state, m.who)} [${m.who}] · ${m.mode === 'wait' ? 'waits' : 'away'}${where && state.places?.[where] ? ` at ${placeName(state, where)}` : ''}${m.lastSeen?.minute != null ? ` (last seen ${day(m.lastSeen.minute)})` : ''} · NOT PRESENT: no part in this scene and no knowledge of it`;
++        });
++    if (!lines.length && !away.length) return null;
++    return { text: `${lines.length ? `COMPANIONS HERE (his party; their own records):\n${lines.join('\n')}` : 'COMPANIONS (his party):'}${away.length ? `\n${away.join('\n')}` : ''}`, fields };
++}
++/** .278 C-0: the social rows of a compact card (diagnosis). */
++const socialRows = (text) => [['ENGINE STANCE', 'stance'], ['shared with Alaric:', 'history'], ['last personal:', 'last_personal'], ['last meaningful:', 'last_meaningful'], ['between you:', 'agreement'], ['knows:', 'knows'], ['also remembers:', 'also_remembers']]
++    .filter(([k]) => String(text).includes(k)).map(([, v]) => v);
++const playerSafeName = (state, id) => state.entities[id]?.known_name ?? state.entities[id]?.name ?? entityLabel(state, id);
++
+ /** Known people named in the player's message or the last reply who are not in the scene (continuity, at most 3). */
+ function namedAbsent(state, scan) {
+     return Object.values(state.entities)
+@@ -570,7 +639,7 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
+         const place = t.at && (isLocationId(state, content, t.at) || state.places?.[t.at]) ? t.at : null;
+         // NPC E2-B: an agreement is about its parties (retrieval by person)
+         const parties = (t.who || []).filter((x) => x !== 'pc');
+-        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'}): ${t.report.text}` : ''}` });
++        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later ${t.report.kind === 'update' ? 'wording (the matter as first asked stands)' : `report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'})`}: ${t.report.text}` : ''}` });
+         else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
+     }
+     return mergeIdentical(items);
+@@ -785,10 +854,13 @@ export function buildContext(state, content, opts = {}) {
+     const groupResolution=!!state.encounter?.line || !!opts.outcome?.ended?.xp_shares;
+     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
+     if (!npcFight && !privateQuestsOf(state)) add('help', 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money. Already recorded handovers: ' + ((state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.cp} cp (${x.gift.why})`).join('; ') || 'none'), 0);
+-    const companions = (state.scene.present || []).filter(id => {
++    const memberIds = (state.scene.present || []).filter(id => {
+         const member = state.party?.members[id];
+         return member && member.mode !== 'left' && state.entities[id]?.sheet;
+-    }).map(id => {
++    });
++    // .278 C-0 (Fachplan C §4.9): a V4 campaign shows its companions in one block of their own (below); the header line
++    // stays a V3 campaign's
++    const companions = v4 ? [] : memberIds.map(id => {
+         const person = state.entities[id], weapon = person.sheet.equipment?.weapon?.name;
+         return [person.name || id, person.sheet.class, weapon, state.party.members[id].mode, state.party.members[id].combat ? 'combat ready' : 'traveller'].filter(Boolean).join(' · ');
+     });
+@@ -827,13 +899,20 @@ export function buildContext(state, content, opts = {}) {
+     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
+     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
+     if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
++    // .278 C-0 (Fachplan C §4.9, C-F5-C, C11/C12): one line per companion here with what the engine needs of them (class,
++    // weapon, mode, readiness, distance, awareness) and, for one without a card of their own, a short line of their own
++    // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
++    // the header's companions and their roster entries. A companion who waits elsewhere is named only when his words or
++    // the last reply speak of them or of his party: where he last saw them, NOT PRESENT
++    const companionBlock = v4 ? companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`) : null;
++    if (companionBlock) add('companions', companionBlock.text, 0);
+     if (v4 && others.length && !state.encounter) {
+-        const roster=others.map(id => {
++        const roster=others.filter(id => !memberIds.includes(id)).map(id => {
+             const e=state.entities[id], position=state.scene.positions[id]?.band || 'distance unknown';
+             const name = e.kind==='npc' ? (e.known_name ?? e.name) : null;
+             return `${sceneHandle(state,content,id)} [${id}] ${e.kind==='npc' && !focusNpcIds.includes(id) ? (name ? '(known name: '+name+') ' : '(not introduced) ') : ''}${position}, ${state.scene.awareness[id] || 'awareness unknown'}`;
+         });
+-        add('roster','HERE NOW — '+roster.join(' · '),0);
++        if (roster.length) add('roster','HERE NOW — '+roster.join(' · '),0);
+     }
+     const details = others.map(id => {
+         const card = npcCard(state, content, id, focusWords);
+@@ -844,9 +923,10 @@ export function buildContext(state, content, opts = {}) {
+     }).filter(Boolean);
+     if (details.length) add('present', [presentHead, ...details].join('\n'), 1);
+     else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
++    // .278 C-0: KNOWN PEOPLE is packed below with its own social share (C-F2-B)
+     const continuity = v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
+-    if (continuity.length) add('npc_continuity', `KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:\n${continuity.map(x => x.text).join('\n')}`, 1);
+-    const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText));
++    // a companion away from him has his short line in the companion block, not a full card here
++    const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(v4 && state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
+     if (absent.length) add('named', `NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):\n${absent.map((id) => npcCard(state, content, id, focusWords, { absent: true })).join('\n')}`, 2);
+     add('combat', combatBlock(state, content, opts), 0);
+     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
+@@ -1047,11 +1127,34 @@ export function buildContext(state, content, opts = {}) {
+         const allowance = Math.min(215, Math.floor(budget * 0.16), budget - used);
+         add('private_recall', privateRecall(state, opts.outcome, allowance), 0.5);
+     }
++    // .278 C-0 (Fachplan C §5.1, C-F2-B, ENT-137, T-01): the people he knows who are not here (KNOWN PEOPLE) take a social
++    // share of their own, by the situation, never a new must-have section: none in a fight; the orientation of 180 tokens
++    // or 13 % of the budget; half again in a personal conversation (someone he speaks to by name or acts with); never more
++    // than the room the engine's must-haves, his own recall and the scene's own sections of priority 1 (ACTIVE SCENE, the
++    // party, the settlement, quests, goals) leave: it displaces none of them, only retrieved text (named, relevant, lore)
++    // as before. What did not fit is named in the diagnosis
++    const social = { allowance: 0, used: 0, entries: [], dropped: [] };
++    if (continuity.length) {
++        const conversation = scored.some((x) => x.score >= 400);
++        const base = Math.min(180, Math.floor(budget * 0.13));
++        const recall = sections.find((x) => x.name === 'private_recall')?.tokens || 0;
++        const scene = sections.filter((x) => x.priority === 1).reduce((n, x) => n + x.tokens, 0);
++        social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall - scene));
++        const head = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
++        let t = estimateTokens(head);
++        const kept = [];
++        for (const x of continuity) {
++            const n = estimateTokens(x.text) + 1;
++            if (t + n <= social.allowance) { kept.push(x); t += n; social.entries.push(x.id); } else social.dropped.push(x.id);
++        }
++        // priority 1 as until .277, added after the scene's own sections of priority 1: packed after them
++        if (kept.length) { add('npc_continuity', `${head}\n${kept.map((x) => x.text).join('\n')}`, 1); social.used = t; }
++    }
+     const kept = new Set(sections.filter((s) => s.priority === 0));
+     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
+         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
+     }
+-    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
++    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
+     const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
+     const text = final.map((s) => s.text).join('\n\n');
+     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,
+@@ -1060,6 +1163,9 @@ export function buildContext(state, content, opts = {}) {
+         diagnostics: { v: 1, budget, rulesBudget: rulesCap, tokens: estimateTokens(text), budgetedTokens: used,
+             overflow: Math.max(0, used - budget), separateTokens: final.filter(x => x.own).reduce((n,x) => n+x.tokens,0), focusNpcIds,
+             ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}),
++            // .278 C-0 (Fachplan C §9.1 0.10): what of each person the narrator got (their card's social rows, the
++            // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
++            ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
+             delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe) } };
+ }
+ 
+@@ -1122,8 +1228,11 @@ function interlocutorScores(state, input, lastReply, outcome) {
+             const named=mentioned(e.name || '', normText(input));
+             const recent=mentioned(e.name || '', normText(lastReply));
+             const hits=moments.slice(-3).reduce((n,m)=>n+tokenize(m.text).filter(w=>words.has(w)).length,0);
+-            return {id,score:(named?1000:0)+(actionIds.has(id)?400:0)+(recent?50:0)+Math.min(30,hits), minute:last?.minute ?? -1};
+-        }).filter(x=>x.score>0 || x.minute>=0 || state.scene.present.filter(id=>state.entities[id]?.kind === 'npc').length===1).sort((a,b)=>b.score-a.score || b.minute-a.minute || a.id.localeCompare(b.id));
++            // .278 C-0 (Fachplan C §4.5, C7-A): a tie is settled by how much the person matters (salience) and their latest
++            // personal moment with him, not by the last fight report; only then by id
++            const own=moments.filter(m=>personalMoment(m,id)).at(-1);
++            return {id,score:(named?1000:0)+(actionIds.has(id)?400:0)+(recent?50:0)+Math.min(30,hits), minute:last?.minute ?? -1, salience:salience(state,id), personal:own?.minute ?? -1};
++        }).filter(x=>x.score>0 || x.minute>=0 || state.scene.present.filter(id=>state.entities[id]?.kind === 'npc').length===1).sort((a,b)=>b.score-a.score || b.salience-a.salience || b.personal-a.personal || b.minute-a.minute || a.id.localeCompare(b.id));
+ }
+ /**
+  * NPC E2-B (R6): the people known at the place the turn's last GO goes to, when that GO is authorized and no GO of the
+@@ -1134,7 +1243,8 @@ export function arrivalPeople(state, outcome, input = '') {
+     if (outcome?.kind !== 'v4' || !outcome.known_at) return null;
+     const last = (outcome.resolutions || []).filter((r) => r.type === 'go').at(-1);
+     const gos = outcome.auth?.gos || [];
+-    if (!last || last.status !== 'authorized' || gos.some((g) => g.stop)) return null;
++    // .278 B1 (K-4): no arrival card where a halt on the road stops him short (a passing event keeps it)
++    if (!last || last.status !== 'authorized' || gos.some((g) => g.stop || g.halt) || outcome.auth?.pulse?.halt) return null;
+     const step = gos.find((g) => g.seq === last.seq);
+     const offered = outcome.known_at[String(last.seq)] || [];
+     if (!step?.name || !offered.length) return null;
+@@ -1142,7 +1252,8 @@ export function arrivalPeople(state, outcome, input = '') {
+     const rank = (id) => {
+         const e = state.entities[id];
+         const met = memoriesOf(state, id).filter((m) => (m.who || []).includes('pc') || (m.witnesses || []).includes('pc'));
+-        return [mentioned(e.name || '', words) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
++        // .278 C-0 (C7-A): after a name of his message and an open agreement, how much the person matters (salience)
++        return [mentioned(e.name || '', words) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, salience(state, id), sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
+     };
+     const ids = offered.filter((id) => state.entities[id]?.kind === 'npc' && statusOf(state, id) !== 'dead' && !state.scene.present.includes(id))
+         .map((id) => ({ id, r: rank(id) }))
+@@ -1182,7 +1293,10 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false } = {
+     const agreed = toward && state.entities[id]?.kind === 'npc' ? agreementText(agreementsWith(state, id)) : null;
+     const room = toward ? 170 - toward.length - '; between you: '.length : 0;
+     if (agreed && room >= 40) toward = `${toward}; between you: ${cap(agreed, room)}`;
+-    return [head, ...[toward, ...['last meaningful:', 'knows:', 'also remembers:'].map(find).filter(Boolean).slice(0, 2)].filter(Boolean).map((r) => cap(r, 170))].join('\n');
++    // .278 C-0 (Fachplan C §4.5, §5.1): at most five lines: the head, toward Alaric, then three of what they lived through
++    // together (its own longer cap), the latest personal moment, what the person knows, what else this turn's words recall
++    const recall = ['shared with Alaric:', 'last personal:', 'last meaningful:', 'knows:', 'also remembers:'].map(find).filter(Boolean).slice(0, 3);
++    return [head, ...[toward, ...recall].filter(Boolean).map((r) => cap(r, r.trimStart().startsWith('shared with Alaric:') ? 214 : 170))].join('\n');
+ }
+ 
+ /**
+diff --git a/avereth-engine/src/engine.js b/avereth-engine/src/engine.js
+index a195ed53..81ad23e5 100644
+--- a/avereth-engine/src/engine.js
++++ b/avereth-engine/src/engine.js
+@@ -1002,6 +1002,23 @@ function combatBoard(enc) {
+     };
+ }
+ 
++/**
++ * .278 C-0 (Fachplan C §4.2, C-F3-B, GPT-C-01): who fought on which side, as the encounter booked it: allies are those
++ * who actually fought on his side (his party's participants and anyone on the ally side), never a foe, never someone who
++ * only watched; their fate (died, fled, surrendered, terms, survived) whatever their XP share; a boss or guardian only by
++ * its profile; a near-death only as the engine's HP booked it at the end (no downed state of its own). For the shared
++ * history (knowledge.js sharedHistory); no rule reads it.
++ */
++function fightRecord(s, enc, summary) {
++    const all = Object.values(enc.combatants).filter((c) => c.id !== 'pc');
++    const allies = all.filter((c) => c.side === 'ally' || enc.participation?.[c.id]).map((c) => c.id);
++    const foes = all.filter((c) => c.side === 'hostile' && !allies.includes(c.id)).map((c) => c.id);
++    const fateOf = (c) => (s.entities[c.id]?.status === 'dead' ? 'died' : c.current.peace ? 'terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
++    const bosses = foes.filter((id) => ['boss', 'guardian'].includes(enc.combatants[id].fixed?.type) && (summary.defeated || []).includes(id));
++    const near = allies.filter((id) => { const c = enc.combatants[id]; return s.entities[id]?.status !== 'dead' && c.fixed?.max_hp > 0 && c.current.hp > 0 && c.current.hp / c.fixed.max_hp <= 0.15; });
++    return { allies, foes, bosses, fates: Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])])), ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead };
++}
++
+ function fightMemory(s, content, enc, summary) {
+     const foes = Object.values(enc.combatants).filter((c) => c.id !== 'pc');
+     const fate = (c) => (s.entities[c.id].status === 'dead' ? 'killed' : c.current.peace ? 'accepted terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
+@@ -1014,7 +1031,7 @@ function fightMemory(s, content, enc, summary) {
+     return {
+         id: `m.${enc.id}`, turn: s.turn, minute: s.clock.minute, text, who: ['pc', ...foes.map((c) => c.id)], witnesses,
+         seen: seenBy(s, witnesses), location: s.scene.location, place: s.scene.place,
+-        importance: 7, kind: 'combat',
++        importance: 7, kind: 'combat', fight: fightRecord(s, enc, summary),
+     };
+ }
+ 
+diff --git a/avereth-engine/src/knowledge.js b/avereth-engine/src/knowledge.js
+index 06037b5f..d4e305d1 100644
+--- a/avereth-engine/src/knowledge.js
++++ b/avereth-engine/src/knowledge.js
+@@ -7,7 +7,7 @@
+ //  * memories:  episodic records with participants and witnesses; a character only "remembers" what it witnessed
+ //               (Generative Agents: per-agent memory stream, perception-scoped).
+ // NPCs never read world truth directly: the context builder only shows them their own knowledge rows.
+-import { normText, hash32 } from './util.js';
++import { normText, hash32, formatClock } from './util.js';
+ import { sceneHandle } from './v4/scene_handles.js';
+ 
+ // Predicates are normalised so that "state"/"condition" and "status" are the same slot. FUNCTIONAL predicates hold
+@@ -294,6 +294,119 @@ export function momentsWith(state, id) {
+     return [...mems, ...turnIns].sort((a, b) => a.minute - b.minute || a.turn - b.turn);
+ }
+ 
++// ------------------------------------------------------------------------------------------------ .278 C-0 history
++const both = (m, a, b) => { const all = [...(m.who || []), ...(m.witnesses || [])]; return all.includes(a) && all.includes(b); };
++// the day of a moment of the history ("D3"): a span of days reads by its days; the hour adds nothing to it
++const dayOf = (minute) => formatClock(minute ?? 0).split(' (')[0].split(',')[0].replace('Day ', 'D');
++const firstPart = (place) => String(place || '').split(' › ')[0].split(',')[0].trim();
++/** A narrated moment of this person and Alaric of their own (the person acts in it, not only one of a crowd named). */
++export function personalMoment(m, id) {
++    const who = m.who || [];
++    return (m.kind || 'narrated') === 'narrated' && isMeaningful(m) && who.includes(id) && both(m, id, 'pc') && who.filter((x) => x !== 'pc').length <= 2;
++}
++/** The person's party spans as the fold keeps them (party.js reduceParty), or the one span of an older record. */
++const spansOf = (member) => (member ? (member.spans?.length ? member.spans : member.mode !== 'left' ? [{ from: null }] : []) : []);
++
++/**
++ * .278 C-0 (Fachplan C §4.2; C4-B, C10-B, C-F3-B, GPT-C-01): what Alaric and this person lived through together, as
++ * the engine booked it, from one side: viewer = the person (the narrator's card: their own experience), 'pc' (Alaric's:
++ * #npc and the person card). A projection only (no store): the first meeting; the time in his party (the fold's spans);
++ * the fights in which both actually fought on his side (memory.fight: side and participation, not the XP shares; the
++ * fallen and the fled stay in it, a foe is never an ally, a mere witness never a comrade), a boss only from its profile,
++ * who of their side fell or fled, a near-death only as the engine booked its HP; the contracts the person worked on or
++ * saw him turn in, the person's own share; their own booked wounds; turning points (a moment of importance 8 and up)
++ * one by one; the latest personal moment; the open agreements between them. Nothing the person did not live through.
++ */
++export function sharedHistory(state, id, { viewer = id } = {}) {
++    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
++    const meeting = mems.find((m) => m.kind === 'meeting' && (m.who || []).includes(id));
++    const member = state.party?.members?.[id];
++    const fights = mems.filter((m) => m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id));
++    const fell = new Set(), fled = new Set();
++    for (const m of fights) for (const [who, fate] of Object.entries(m.fight.fates || {})) {
++        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who)) continue;
++        if (fate === 'died') fell.add(who);
++        else if (fate === 'fled') fled.add(who);
++    }
++    const ownFates = fights.map((m) => m.fight.fates?.[id]).filter(Boolean);
++    const contracts = [];
++    for (const q of Object.values(state.quests || {})) {
++        if (q.kind !== 'guild_contract') continue;
++        const worked = Object.values(q.party_work || {}).flat().includes(id) || (q.standard_workers || []).includes(id);
++        const saw = state.knowledge?.[id]?.[`f.pc.completed.${q.id}`]?.source === 'witnessed';
++        if (!worked && !saw) continue;
++        // the share is the person's own (a payment to someone else only when that person saw the settlement: not here)
++        const paid = Object.values(state.party?.claims || {}).filter((c) => c.who === id && (c.source === q.id || c.quest === q.id)).reduce((n, c) => n + (c.paid || 0), 0);
++        contracts.push({ quest: q.id, title: q.title, worked, sawTurnIn: saw, ownShare: paid || null });
++    }
++    const wounds = currentFacts(state, (f) => f.s === id && ['injury', 'wound'].includes(f.p) && f.visibility !== 'secret').map((f) => String(f.o));
++    const turningPoints = mems.filter((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat');
++    const personal = mems.filter((m) => personalMoment(m, id));
++    const agreements = Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id));
++    return {
++        viewer,
++        met: meeting ? { minute: meeting.minute, place: firstPart(meeting.place) } : null,
++        party: member ? { now: member.mode !== 'left' ? member.mode : null, spans: spansOf(member) } : null,
++        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).length),
++            lastMinute: fights.at(-1).minute, fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
++        contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null, agreements,
++    };
++}
++
++/**
++ * The history as one line: 'card' (the narrator's card, ≤ 200 characters: the person's side), 'short' (≤ 80: the
++ * companion block, the arrival card, KNOWN PEOPLE), 'player' (Alaric's side for #npc and the person card, ≤ 400). Names: the
++ * names the viewer knows (memoryText for Alaric; the others' names as the record has them for the narrator, as Alaric
++ * knows them for the player).
++ */
++export function historyText(state, id, h = sharedHistory(state, id), { form = 'card', name = null } = {}) {
++    const label = name || ((x) => state.entities[x]?.known_name || state.entities[x]?.name || entityLabel(state, x));
++    const parts = [];
++    const short = form === 'short';
++    // the first meeting: on the narrator's card only when no time in his party says more (it began there mostly)
++    if (h.met && !short && (form === 'player' || !h.party)) parts.push(`met ${dayOf(h.met.minute)}${h.met.place ? ` at ${h.met.place}` : ''}`);
++    if (h.party) {
++        const first = h.party.spans[0]?.from, last = h.party.spans.at(-1);
++        const since = first?.minute != null ? ` since ${dayOf(first.minute)}` : '';
++        if (h.party.now) parts.push(short ? null : `in his party${since}${h.party.spans.length > 1 ? ` (${h.party.spans.length} times)` : ''}`);
++        else parts.push(`travelled in his party${first?.minute != null ? ` ${dayOf(first.minute)}${last?.to?.minute != null && dayOf(last.to.minute) !== dayOf(first.minute) ? `–${dayOf(last.to.minute)}` : ''}` : ''}`);
++    }
++    if (h.fights) {
++        const f = h.fights;
++        let t = `${f.count} fight${f.count > 1 ? 's' : ''} at his side`;
++        if (!short && f.places.length) t += ` (${f.places.slice(0, 2).join(', ')})`;
++        if (f.boss) t += ', the boss among them';
++        if (f.fell.length) t += `; ${f.fell.map(label).join(', ')} fell`;
++        if (!short && f.fled.length) t += `; ${f.fled.map(label).join(', ')} fled`;
++        if (!short && f.nearDeath) t += '; came near death once';
++        parts.push(t);
++    }
++    const contracts = short ? h.contracts.slice(-1) : h.contracts.slice(-2);
++    for (const c of contracts) parts.push(`${c.title}: ${c.worked ? 'worked' : 'saw his turn-in'}${c.worked && c.sawTurnIn && !short ? ', saw his turn-in' : ''}${!short && c.ownShare ? `, own share ${c.ownShare} cp` : ''}`);
++    // a person's wounds are on the narrator's card (their own); the player sees what Alaric knows of them elsewhere
++    if (!short && form !== 'player' && h.wounds.length) parts.push(`own wounds: ${h.wounds.slice(-2).join('; ')}`);
++    const line = parts.filter(Boolean).join('; ');
++    // the player's view (#npc, the person card) has no prompt to fit: it is cut only where a page would run over
++    const max = short ? 80 : form === 'player' ? 400 : 200;
++    return line.length > max ? `${line.slice(0, max - 1)}…` : line;
++}
++
++/**
++ * .278 C-0 (Fachplan C §4.5, C7-A): how much this person matters for picking context, a level and nothing else (no
++ * score, nothing shown, never a reason for a hint): 4 a companion now, 3 important (once in his party, a turning point,
++ * an open agreement), 2 known (his name for them, an anchor, a personal moment), 1 met, 0 background.
++ */
++export function salience(state, id) {
++    const member = state.party?.members?.[id];
++    if (member && member.mode !== 'left' && statusOf(state, id) !== 'dead') return 4;
++    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
++    if (member || mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat')
++        || Object.values(state.threads || {}).some((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id))) return 3;
++    const e = state.entities[id];
++    if ((e?.known_name ?? e?.name) || ['voice', 'manner', 'interest'].some((p) => truth(state, id, p).length) || mems.some((m) => personalMoment(m, id))) return 2;
++    return mems.length ? 1 : 0;
++}
++
+ /**
+  * Memory text as a given viewer remembers it. Memory texts refer to the PC as "{pc}"; a viewer who never learned
+  * Alaric's name or never saw him remembers "the stranger" / "someone unseen" instead (no knowledge leaks).
+@@ -430,8 +543,12 @@ export function npcContinuity(state, scan = '') {
+             const last = history.at(-1);
+             const facts = currentFacts(state, f => f.s === e.id && f.visibility !== 'secret'
+                 && ['status', 'bindings', 'plans', 'residence'].includes(f.p)).slice(-4);
+-            const moment = history.filter(isMeaningful).at(-1);
+-            return { id: e.id, score: full ? 3 : short ? 2 : local ? 1 : 0,
+-                text: `${label} [${e.id}] — NOT PRESENT; last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}. ${facts.map(f => `${f.p}: ${f.o}`).join('; ')}${moment ? `; remembers: ${memoryText(state, moment, e.id)}` : ''}` };
+-        }).filter(x => x.score).sort((a, b) => b.score - a.score).slice(0, 3);
++            // .278 C-0 (Fachplan C §4.2, C10-B): their own short history with him and their latest personal moment, in place
++            // of the last report of a fight (the history counts the fights)
++            const h = sharedHistory(state, e.id);
++            const together = historyText(state, e.id, h, { form: 'short' });
++            const moment = h.lastPersonal || history.filter((m) => isMeaningful(m) && (m.kind !== 'combat' || !together)).at(-1);
++            return { id: e.id, score: full ? 3 : short ? 2 : local ? 1 : 0, salience: salience(state, e.id),
++                text: `${label} [${e.id}] — NOT PRESENT; last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}. ${facts.map(f => `${f.p}: ${f.o}`).join('; ')}${together ? `; shared with Alaric: ${together}` : ''}${moment ? `; remembers: ${memoryText(state, moment, e.id)}` : ''}` };
++        }).filter(x => x.score).sort((a, b) => b.score - a.score || b.salience - a.salience).slice(0, 3);
+ }
+diff --git a/avereth-engine/src/party.js b/avereth-engine/src/party.js
+index 73daa514..380a8c44 100644
+--- a/avereth-engine/src/party.js
++++ b/avereth-engine/src/party.js
+@@ -414,7 +414,17 @@ export function reduceParty(s,t,d) {
+     const store = t==='party.member' ? p.members : t==='party.agreement' ? p.agreements : p.claims;
+     const key = t==='party.member' ? d.who : d.id;
+     if (!key || (store[key]?.revision || 0)!==d.previous) throw Error('Party decision no longer matches its source revision.');
+-    store[key] = {...structuredClone(d),revision:d.previous+1};
++    if (t !== 'party.member') { store[key] = {...structuredClone(d),revision:d.previous+1}; return; }
++    // .278 C-0 (Fachplan C §4.2): the spans of his party a person was in, derived here from the member's own events (no
++    // event of its own): one opens when the person comes into the party, it closes when they leave it
++    const before = store[key];
++    const spans = (before?.spans || []).map((x) => ({ ...x }));
++    const was = !!before && before.mode !== 'left', is = !!d.mode && d.mode !== 'left';
++    const now = { turn: s.turn ?? 0, minute: s.clock?.minute ?? 0, at: s.scene?.at ?? null };
++    if (!was && is) spans.push({ from: now });
++    else if (was && !is && spans.length && !spans.at(-1).to) spans.at(-1).to = now;
++    const { spans: _ignored, ...rest } = structuredClone(d);
++    store[key] = {...rest,revision:d.previous+1,...(spans.length ? { spans } : {})};
+ }
+ 
+ export function partySummary(s) {
+diff --git a/avereth-engine/src/threads.js b/avereth-engine/src/threads.js
+index a3579660..1a4413b8 100644
+--- a/avereth-engine/src/threads.js
++++ b/avereth-engine/src/threads.js
+@@ -114,6 +114,9 @@ export function threadById(state, id) {
+ }
+ 
+ const AGREEMENTS = new Set(['promise', 'debt']);
++// .278 C-0: the kinds whose words an update keeps (an intention of C-2 will join them), and the words of a real change
++const KEEPS = new Set(['request']);
++const CHANGE = /\b(?:instead|rather than|no longer|not (?:tonight|today|tomorrow|there|then|at|by)|changed?|moved|move[sd]? (?:it|the meeting)|now (?:at|on|by|in|tomorrow|tonight)|postponed?|put off|cancel(?:s|led|ed)?|call(?:s|ed)? (?:it )?off|withdr[ae]w\w*)\b/i;
+ /**
+  * Does the text name this person? Their name or known name does; their role word (first descriptor) only when it is
+  * theirs alone: no other living person of the record has it, and the text names no other person by name (.178, GPT
+@@ -195,9 +198,16 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
+     const id = cur?.id || newThreadId(state);
+     // a resolution keeps the matter's words and adds how it ended; an update may say it better, an agreement's never
+     // (D1: its words are what was agreed; a later report's wording is not taken over)
+-    const report = reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report;
++    // .278 C-0 (Fachplan C §4.6, C5-B, ENT-139): a request keeps what was asked, as an agreement keeps what was agreed: its
++    // words (the place, the time and the conditions in them) and its place to recall; a later wording without a change
++    // the story shows is kept beside it as the latest update. Only a change the update itself says (instead, no longer,
++    // moved, now at, called off …) replaces the words and, when it names one, the place
++    const kept = !!cur && KEEPS.has(cur.kind) && status === 'open' && !reported && normText(String(th.text)) !== normText(cur.text);
++    const changed = kept && CHANGE.test(String(th.text));
++    const update = kept && !changed ? { text: String(th.text), by: th.reporter || null, at, source: src, kind: 'update' } : null;
++    const report = update || (reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report);
+     if (cur?.status==='resolved' && reported) return {events:[]};
+-    const text = (status === 'resolved' || agreement || reported) && cur ? cur.text : String(th.text);
++    const text = (status === 'resolved' || agreement || reported || (kept && !changed)) && cur ? cur.text : String(th.text);
+     // NPC E2-B (R7): the parties of an agreement stay with it: an update adds parties, never drops one; a resolution
+     // keeps them; a thread without parties gets them by its id or its exact words only (matchThread)
+     const parties = !(reported && cur) && Array.isArray(th.who) && th.who.length ? th.who : null;
+@@ -205,7 +215,7 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
+     const thread = {
+         id, text, kind: cur?.kind || th.kind || 'mystery', status, since: cur?.since || at, updated: at, source: cur?.source || src,
+         at: cur?.at ?? place ?? null,
+-        ...(cur?.recall_at || th.recall_at ? { recall_at: cur?.recall_at || th.recall_at } : {}),
++        ...(cur?.recall_at || th.recall_at ? { recall_at: changed && th.recall_at ? th.recall_at : cur?.recall_at || th.recall_at } : {}),
+         ...(cur?.player_words || th.player_words ? { player_words: cur?.player_words || th.player_words } : {}),
+         ...(status === 'resolved' ? { resolution: String(th.resolution || th.text) } : {}),
+         ...(who ? { who } : {}),
+diff --git a/avereth-engine/src/ui/model/people.js b/avereth-engine/src/ui/model/people.js
+index 5a758111..ccd21c25 100644
+--- a/avereth-engine/src/ui/model/people.js
++++ b/avereth-engine/src/ui/model/people.js
+@@ -5,7 +5,7 @@
+ // ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
+ // (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
+ import { sceneHandle, sideOf, attackTargetHere } from '../../v4/scene_handles.js';
+-import { statusOf, truth, momentsWith } from '../../knowledge.js';
++import { statusOf, truth, momentsWith, sharedHistory, historyText, playerLabel } from '../../knowledge.js';
+ import { agreementsWith } from '../../context.js';
+ import { tradePartners } from '../../trade_input.js';
+ import { partyControls } from '../../v4/party_actions.js';
+@@ -14,7 +14,7 @@ import { formatClock } from '../../util.js';
+ 
+ /** The awareness the HUD shows (one of the three the engine records, else unknown). */
+ const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
+-export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'moments', 'actions'];
++export const PERSON_FIELDS = ['id', 'label', 'kind', 'role', 'band', 'awareness', 'dead', 'hostile', 'party', 'agreements', 'history', 'moments', 'actions'];
+ 
+ export function peopleModel(s, content) {
+     const calm = !s.encounter && !s.pending_combat?.length;
+@@ -29,13 +29,15 @@ export function peopleModel(s, content) {
+         const between = e.kind === 'npc' ? agreementsWith(s, id) : { open: [] };
+         // .277 (User21 R2-07): the last three moments they shared, their memories and the turn-ins this person saw
+         const moments = momentsWith(s, id).slice(-3).map((m) => ({ when: formatClock(m.minute).split(' (')[0], text: m.text }));
++        // .278 C-0 (Fachplan C §4.2, §6): what they lived through together, as Alaric lived it (#npc says the same)
++        const history = e.kind === 'npc' ? historyText(s, id, sharedHistory(s, id, { viewer: 'pc' }), { form: 'player', name: (x) => playerLabel(s, x) }) || null : null;
+         const npc = e.kind === 'npc' && !dead;
+         return {
+             id, label: sceneHandle(s, content, id), kind: e.kind,
+             role: e.kind === 'npc' ? truth(s, id, 'occupation')[0]?.o || null : null,
+             band: dead ? null : s.scene.positions?.[id]?.band || null, awareness: dead ? null : awarenessOf(s, id), dead, hostile,
+             party: member && member.mode !== 'left' ? member.mode : null,
+-            agreements: between.open.map((t) => t.text), moments,
++            agreements: between.open.map((t) => t.text), history, moments,
+             actions: {
+                 talk: npc, trade: calm && npc && partners.has(id), give: calm && npc && !hostile && carries,
+                 // not offered against his own companions (free text stays open for anything); in a running fight the fight's
+diff --git a/avereth-engine/src/ui/model/rest.js b/avereth-engine/src/ui/model/rest.js
+index aca72942..32eb9027 100644
+--- a/avereth-engine/src/ui/model/rest.js
++++ b/avereth-engine/src/ui/model/rest.js
+@@ -2,15 +2,26 @@
+ // (src/v4/pulse.js pauseSafety): only the kind of place, never a chance and nothing hidden. The rest itself keeps its
+ // PULSE and time rules (F2); this line only explains why a rest here may be interrupted.
+ import { pauseSafety } from '../../v4/pulse.js';
++import { townExposure } from '../../v4/settlement.js';
+ 
+ const LINES = {
+     dungeon: 'Im Dungeon: Eine Rast kann jederzeit unterbrochen werden.',
+     safe: 'Unter einem Dach: Hier rastet es sich ruhig.',
+     street: 'Auf der Straße: Leute kommen vorbei; eine Rast kann gestört werden.',
++    // .278 B1 (1C, 1D): an open place of a town, a place of a town nothing marks as a building, a sheltered camp
++    open: 'Auf einem offenen Platz: Leute kommen vorbei; eine Rast kann gestört werden.',
++    unknown: 'Kein gesicherter Innenraum: Eine Rast kann gestört werden.',
++    sheltered: 'Geschützter Lagerplatz: Wetter stört die Rast nicht; andere Gefahren bleiben möglich.',
+     exposed: 'Unter freiem Himmel: Eine Rast kann gestört werden.',
+ };
+ /** The qualitative line of this place for a rest ('' without a place). */
+ export function restPlaceLine(s, content) {
+     if (!s?.scene?.at || !s.places?.[s.scene.at]) return '';
+-    return LINES[pauseSafety(s, content)] || '';
++    const safety = pauseSafety(s, content);
++    if (safety === 'street') {
++        const town = townExposure(s, content);
++        if (town === 'open') return LINES.open;
++        if (town === null) return LINES.unknown;
++    }
++    return LINES[safety] || '';
+ }
+diff --git a/avereth-engine/src/ui/view/hub.js b/avereth-engine/src/ui/view/hub.js
+index 33f80c2c..396666c9 100644
+--- a/avereth-engine/src/ui/view/hub.js
++++ b/avereth-engine/src/ui/view/hub.js
+@@ -139,7 +139,8 @@ export function personCardsHtml(people) {
+         badges: [x.dead ? badge('tot', 'dim') : x.hostile ? badge('feindlich', 'bad') : '', x.party ? badge(x.party === 'wait' ? 'wartet' : 'folgt', 'good') : ''].filter(Boolean),
+         meta: [x.role, x.band, x.awareness && x.awareness !== 'unknown' ? AWARE[x.awareness] || x.awareness : null].filter(Boolean).join(' · '),
+         body: `${x.agreements.length ? `<ul class="av-list av-agreements">${x.agreements.map((t) => `<li>${esc(t.length > 160 ? `${t.slice(0, 159)}…` : t)}</li>`).join('')}</ul>` : ''}`
+-            + `${x.moments.length ? disclosure('Gemeinsam erlebt', `<ul class="av-list">${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.text.slice(0, 159)}…` : m.text)}</li>`).join('')}</ul>`) : ''}`,
++            // .278 C-0: the shared history (as Alaric lived it) above the latest moments
++            + `${x.history || x.moments.length ? disclosure('Gemeinsam erlebt', `${x.history ? `<p class="av-dim av-history">${esc(x.history)}</p>` : ''}${x.moments.length ? `<ul class="av-list">${x.moments.map((m) => `<li><small class="av-dim">${esc(m.when)}</small> ${esc(m.text.length > 160 ? `${m.text.slice(0, 159)}…` : m.text)}</li>`).join('')}</ul>` : ''}`) : ''}`,
+         actions: act(x) })).join('')}</div>`;
+ }
+ 
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index e5c14112..63e496d5 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.277';
++export const ENGINE_VERSION = '4.3.0-c.6.6.278';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.277';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.278';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index e5ec265e..80714ad9 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -50,7 +50,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
+ import { classOffer, classSelection, acceptClass } from './class_growth.js';
+ import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerAvailability, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText } from './trade.js';
+ import { approachedBy, sceneHandle } from './scene_handles.js';
+-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
++import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+ import { bookStealth } from '../checks.js';
+ import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
+ import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
+@@ -344,10 +344,13 @@ function roadLine(s, content, c, ctx, go) {
+  * PULSE package A (src/v4/pulse.js): in a ruleset-2 planner campaign an authorized leg is an exposure of the turn's one
+  * window (decided after all handlers, never per leg); older campaigns keep Patch 5's own roll (roadLine).
+  */
+-function roadLeg(s, content, c, ctx, go) {
+-    if (ctx.pulse) pulseLeg(ctx, c, go, s);
+-    else roadLine(s, content, c, ctx, go);
++function roadLeg(s, content, c, ctx, go, emit = null) {
++    // .278 B1 (1A): the leg's window is decided now, before the later steps of the message (a halt refuses them)
++    if (ctx.pulse) return emit ? pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env?.commands || []) : (pulseLeg(ctx, c, go, s), null);
++    roadLine(s, content, c, ctx, go);
++    return null;
+ }
++const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
+ 
+ // ------------------------------------------------------------------------------------------------ handlers
+ // Each handler: (s, content, c, ctx, emit, env) -> {status, reason?, line?, extra?, cap?, condition?}
+@@ -638,8 +641,8 @@ const HANDLERS = {
+             setIntentEvents(s, { goal: goal.label, place: goal.place }).events.forEach(emit);
+             const first = s.intents[goal.id]?.quote;
+             const way = first && first !== c.quote ? ` He set off saying "${String(first).slice(0, 120)}": that is still his way.` : '';
+-            roadLeg(s, content, c, ctx, go);
+-            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (the story decides how far he gets and whether he arrives; it does not move him further than this message does).${way}` };
++            const leg = roadLeg(s, content, c, ctx, go, emit);
++            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (${leg?.halt ? 'he does not get far' : 'the story decides how far he gets and whether he arrives; it does not move him further than this message does'}).${way}${leg?.halt ? HALTED(name) : ''}` };
+         }
+         const ready = journeyReady(s, { c: !!envx?.c });
+         if (!ready) {
+@@ -663,7 +666,8 @@ const HANDLERS = {
+         travelManner(c, go, ctx);
+         ctx.auth.roam = true;
+         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, content.rules.time.travel_cap_min);
+-        roadLeg(s, content, c, ctx, go);
++        const leg = roadLeg(s, content, c, ctx, go, emit);
++        if (leg?.halt) return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}.${HALTED('its destination')}` };
+         return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}; carry routine travel forward in THIS reply until they reach the destination or a concrete event creates a real decision/stop. Scenery, harmless conversation and uneventful road are not reasons to stop and ask the player to say "continue" again.` };
+     },
+     go(s, content, c, ctx, emit, envx) {
+@@ -827,11 +831,32 @@ const HANDLERS = {
+             go.within = c.within;
+             ctx.extra.push(`LOCAL HUNT EXPLORATION — ${name} is a new part of ${placeName(s, c.within)} (${c.within}), not a new independent population. Its new site/den uses that parent. This authorizes no arrival by itself.`);
+         }
++        // he sets off while a quest's journey is ready with its people here: an arrival out of the settlement starts it
++        const ready = journeyReady(s, { c: !!envx?.c });
++        const startsJourney = !!(ready?.contact && s.quests[ready.id]?.status === 'active' && !s.quests[ready.id].journey);
++        // Patch 5: a leg beyond his settlement (a known place elsewhere, a place known by report, a quest's journey): the
++        // charge of a journey under way goes with him; a step to a place nearby (up the scree above the ford) is his alone.
++        // PULSE (plan §5.2): setting out from a settlement to a place outside it (a Dungeon's gate, a habitat) is a leg too,
++        // so the way there is never told as the town's scene; no companion rule of a journey with it. .278 B1 (1B): a step
++        // from outside into a Dungeon's part is the leg to that Dungeon (its gate lies out in the land), also when he has
++        // been inside before (until .277 only a part he had not seen yet made a leg of the way there)
++        const dungeonAway = known && trueDungeonOf(s, c.to) && trueDungeonOf(s, c.to) !== trueDungeonOf(s, s.scene.at) ? trueDungeonOf(s, c.to) : null;
++        const legTo = dungeonAway || c.to;
++        const roadKind = (ctx.auth.journey || startsJourney || (known && (goSetsGoal(s, c.to) || (!sameSettlement(s, c.to, s.scene.at) && s.places[c.to]?.kind !== 'realm' && !!settlementOf(s, c.to))))) ? 'road'
++            : ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, legTo, s.scene.at)
++                && !(trueDungeonOf(s, legTo) && trueDungeonOf(s, legTo) !== legTo) ? 'leg' : null;
++        if (startsJourney && ready.companion) go.with = [ready.companion];
++        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx));
++        // .278 B1 (1A/1B, Fachplan B V-a): the window of a leg is decided before anything that depends on the way: on the
++        // way out from a town before the Dungeon is entered, its gate checked, its fee asked and its encounter reserved
++        // (and before the traps of its way); a leg out of a Dungeon only after the traps of the way out (below)
++        const outOfDungeon = !!trueDungeonOf(s, s.scene.at) && trueDungeonOf(s, s.scene.at) !== s.scene.at;
++        const claim = ctx.pulse && roadKind && !outOfDungeon ? pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands) : null;
+         // Patch 8 (src/v4/living.js): a true Dungeon is established at its first contact; passing its gate is checked
+         // (who may enter, its fee only with his consent, how many are inside); and going on into a part he has not seen,
+-        // the engine places what that part holds before the story tells it
+-        const lived = envx?.c ? livingGo(s, content, c, ctx, emit, { known, nav, envx, section }) : null;
+-        if (lived?.refuse) return lived.refuse;
++        // the engine places what that part holds before the story tells it. .278 B1: never past a halt on the road
++        const lived = envx?.c && !claim?.halt ? livingGo(s, content, c, ctx, emit, { known, nav, envx, section }) : null;
++        if (lived?.refuse) { if (claim) pulseReleaseLeg(ctx, go); return lived.refuse; }
+         // .190 (A2): the step as decided once: its kind, the Dungeon it goes into, the scope of a new place of it; a
+         // step whose words name a Dungeon's way in ends at its gate
+         if (envx?.c && rulesetOf(s) >= 2) {
+@@ -856,23 +881,17 @@ const HANDLERS = {
+         travelManner(c, go, ctx);
+         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
+         ctx.expectedKeys[String(c.seq)] = 'go';
+-        // he sets off while a quest's journey is ready with its people here: an arrival out of the settlement starts it
+-        const ready = journeyReady(s, { c: !!envx?.c });
+-        if (ready?.contact && s.quests[ready.id]?.status === 'active' && !s.quests[ready.id].journey) {
++        if (startsJourney) {
+             ctx.auth.journey = ready.id;
+-            if (ready.companion) go.with = [ready.companion];
+             ctx.extra.push(`JOURNEY PACING — this GO starts the established journey of "${ready.label}". Carry routine travel forward in this same reply until destination or a concrete complication/open decision actually interrupts it; do not stop merely for scenery, harmless conversation or to make Alaric say "continue" again.`);
+         }
+-        // Patch 5: a leg beyond his settlement (a known place elsewhere, a place known by report, a quest's journey): the
+-        // charge of a journey under way goes with him; a step to a place nearby (up the scree above the ford) is his alone
+-        if (ctx.auth.journey || (known && (goSetsGoal(s, c.to) || (!sameSettlement(s, c.to, s.scene.at) && s.places[c.to]?.kind !== 'realm' && !!settlementOf(s, c.to))))) {
+-            if (!ctx.auth.journey) Object.assign(go, companionOf(s, envx));
+-            roadLeg(s, content, c, ctx, go);
+-        } else if (ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, c.to, s.scene.at)
+-            && !(trueDungeonOf(s, c.to) && trueDungeonOf(s, c.to) !== c.to)) {
+-            // PULSE (plan §5.2): setting out from a settlement to a place outside it (a Dungeon's gate, a habitat) is a
+-            // leg too, so the way there is never told as the town's scene; no companion rule of a journey with it
+-            pulseLeg(ctx, c, go, s);
++        // older campaigns (no PULSE): Patch 5's own roll of the road, here as before
++        if (roadKind === 'road' && !ctx.pulse) roadLine(s, content, c, ctx, go);
++        // .278 B1 (1A, GPT-B-02): a halt on the road ends this step short of its target; nothing of the way past it is
++        // booked (no gate, fee, reservation or trap), and every later step of the message is refused ('road halted')
++        if (claim?.halt) {
++            if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
++            return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+         }
+         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
+         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
+@@ -911,6 +930,16 @@ const HANDLERS = {
+             const road = ctx.roadLines?.get(go);
+             if (road != null && ctx.extra[road]?.startsWith('THE ROAD')) ctx.extra.splice(road, 1);
+         }
++        // .278 B1 (1B, U2, AE-4): the leg out of a Dungeon: first the way out and its traps (D9), then the road outside.
++        // A trap that catches him ends the walk inside (no window: 'halt'); else the road's window is decided now, before
++        // every later step; a halt stops him out on the land beyond the gate, never inside
++        if (ctx.pulse && roadKind && outOfDungeon) {
++            const out = ctx.halt ? (pulseLeg(ctx, c, go, s), null) : pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands);
++            if (out?.halt) {
++                if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
++                return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
++            }
++        }
+         // Patch 7: back through rooms he knows, every way open: told in passing, no new decision on the way
+         if (stopAt) ctx.extra.push(`THE WAY — toward ${name}${nav.route.path.indexOf(stopAt) > 1 ? ` through ${nav.route.path.slice(1, nav.route.path.indexOf(stopAt)).map((id) => placeName(s, id)).join(', ')}` : ''}: the walk stops in ${placeName(s, stopAt)}, where what is said below happens; he is in ${placeName(s, stopAt)} after it, and goes on only by his next decision.`);
+         else if (nav.route?.path?.length > 2) ctx.extra.push(`THE WAY — through ${nav.route.path.slice(1, -1).map((id) => placeName(s, id)).join(', ')}: rooms he knows, every way on it open; tell the walk briefly, ${passedTraps ? 'only the hidden danger told here springs on it, and the walk goes on' : 'nothing new on the way unless the story has its own reason'}.`);
+@@ -1044,7 +1073,7 @@ const HANDLERS = {
+         // PULSE package C (src/v4/pulse.js pulseClaimPause, plan §6 C): a pause the engine books is decided before its
+         // time and recovery: an open window that cuts it short books only the minutes he rested (and their recovery)
+         const pause = envx?.c && PAUSE_KINDS.has(c.kind) ? engineMinutes(content, s, c) : null;
+-        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands) : null;
++        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands, envx?.dice || null) : null;
+         const cap = cut && !cut.at_end ? Math.ceil(cut.after_min * t.minutes_factor)
+             : c.until ? untilMinutes(content, s, c.until) : c.minutes ? Math.ceil(c.minutes * t.minutes_factor) : t.default_cap_min;
+         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
+@@ -2175,7 +2204,10 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type));
+         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
+         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
+-        const cutShort = ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt;
++        // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way
++        const cutShort = (ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt)
++            || (ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt);
++        const roadHalted = cutShort && ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt;
+         // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
+         // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause
+         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
+@@ -2192,7 +2224,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+                 destinationBuy = { status: 'conditional', condition: 'arrive_and_price', line: `BUYS AT DESTINATION — ${c.what}, only after confirmed arrival and an unambiguous seller/offer within ${c.any_price ? 'his agreed price' : `${c.max_cp} cp`}. Otherwise only show the offer.` };
+             }
+         }
+-        const r = cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
++        const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
++            : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
+             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
+             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
+             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
+diff --git a/avereth-engine/src/v4/domain.js b/avereth-engine/src/v4/domain.js
+index d0b4b35d..a26e17b7 100644
+--- a/avereth-engine/src/v4/domain.js
++++ b/avereth-engine/src/v4/domain.js
+@@ -120,7 +120,7 @@ export function applyDomainEvent(state, e) {
+                     st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
+                     st.counts[region] = d.open ? 0 : st.counts[region] + 1;
+                 }
+-                if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind }].slice(-4);
++                if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
+                 st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
+             } else st.pause = { at: d.at, turn: d.turn };
+             break;
+@@ -667,7 +667,8 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
+                 guild: [...(x.theme ? ['theme'] : []), ...(x.rank ? ['rank'] : []), ...Object.keys(x.levels || {}).map((n) => `level:${n}`), ...(x.control ? ['control'] : [])] } });
+     }
+     const at = `${loc.id}.verge`;
+-    places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: [], by: 'content' });
++    // .278 B1 (1C, D5-A): the verge outside the town is open ground, marked as such (older campaigns: by its name)
++    places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: ['open'], by: 'content' });
+     if (organic) {
+         const known = new Set([loc.id, `${loc.id}.guild_hall`, loc.realm, at].filter(Boolean));
+         for (const p of places) if (!known.has(p.id)) p.known = 'unknown';
+diff --git a/avereth-engine/src/v4/extract.js b/avereth-engine/src/v4/extract.js
+index 314d87a4..2affbb94 100644
+--- a/avereth-engine/src/v4/extract.js
++++ b/avereth-engine/src/v4/extract.js
+@@ -36,7 +36,7 @@ export function worldVocab(vocab, state) {
+     };
+ }
+ 
+-export const EXTRACTOR_VERSION = 'extract-5.27';
++export const EXTRACTOR_VERSION = 'extract-5.28';
+ export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
+ const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
+ 
+diff --git a/avereth-engine/src/v4/movement.js b/avereth-engine/src/v4/movement.js
+index fe557dbb..48e6aa6b 100644
+--- a/avereth-engine/src/v4/movement.js
++++ b/avereth-engine/src/v4/movement.js
+@@ -72,7 +72,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
+         if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} cp.`);
+         else if (!narrator && journeySection(state,go)) {
+             lines.push(`If the reply ends just inside, report ${firstSection(state,root)} for the first section.`);
+-        } else if (narrator && !go.enter.gate && !outcome.auth.pulse?.open) {
++        } else if (narrator && !go.enter.gate && !(outcome.auth.pulse?.halt ?? outcome.auth.pulse?.open)) {
+             const preview = aheadEvents(state,content,{into:true,root,floor:1,section:1});
+             if (preview) lines.push('Only if he actually crosses the gate:', ...preview.lines);
+         }
+diff --git a/avereth-engine/src/v4/party_actions.js b/avereth-engine/src/v4/party_actions.js
+index c20bee0b..fdb55eec 100644
+--- a/avereth-engine/src/v4/party_actions.js
++++ b/avereth-engine/src/v4/party_actions.js
+@@ -15,7 +15,7 @@ const available = (s,id) => s.scene.present.includes(id) && s.entities[id]?.kind
+ 
+ const tacticLabels = {
+     target:'Ziel bevorzugen', protect:'Person schützen', independent:'Ohne Ziel- oder Schutzpriorität',
+-    front:'Vorne (normale Position)', rear:'Hinten beginnen', watch:'Wache (kein belegter Wachbonus, kann Erholung kosten)', rest:'Wache beenden',
++    front:'Vorne (normale Position)', rear:'Hinten beginnen', watch:'Wache (bemerkt Anschleichende eher, kostet die Erholung der Rast)', rest:'Wache beenden',
+ };
+ 
+ function activeCombatant(enc,id) {
+diff --git a/avereth-engine/src/v4/pulse.js b/avereth-engine/src/v4/pulse.js
+index 4f370a8c..5d60e999 100644
+--- a/avereth-engine/src/v4/pulse.js
++++ b/avereth-engine/src/v4/pulse.js
+@@ -21,13 +21,23 @@
+ // (wander: true) together with the draw; the slot is met only by a valid creature (dungeon.slot). A DUNGEON AHEAD turn
+ // draws nothing, and a turn never holds a second reservation. The Dungeon's own firewall (dungeon_foe, its slots)
+ // stays the only rule for its foes (governs: false). No model call, no die of the fight's dice stream.
++//
++// .278 B1 (Fachplan B package 1, U1/U2, ENT-57/58/134, GPT-B-01/02): an open window is no stop in itself. On a leg of a
++// journey only a real DANGER or an OBSTACLE that actually blocks the way (its cue, chosen with the window's own roll) is
++// a HALT; every other open travel window is a PASSING event: it happens on the way and the journey goes on. The leg
++// decides its window when the handler authorizes it (pulseClaimLeg), before the steps that depend on it: on the way out
++// of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
++// way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
+ import { hash32, normText, formatClock } from '../util.js';
+ import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
+ import { rulesetOf } from '../content.js';
+-import { dayPart, outdoorsInTown } from './settlement.js';
++import { dayPart, townExposure } from './settlement.js';
+ import { trueDungeonOf } from './dungeon.js';
+ import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
+ import { sceneHandle } from './scene_handles.js';
++import { featuresAt } from './features.js';
++import { following } from '../party.js';
++import { detectionScore, resolveCheck } from '../checks.js';
+ 
+ export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
+ const PHASES = ['day', 'evening', 'night'];
+@@ -41,12 +51,16 @@ const PAUSE_BARRED = {
+     dungeon: new Set(),
+     safe: new Set(['danger', 'obstacle', 'trouble']),
+     street: new Set(['danger', 'obstacle']),
++    // .278 B1 (1D, U6, D3-B): a camp under real shelter draws the same kinds as one in the open (barring the obstacle
++    // would raise the share of danger); the weather it keeps off happens without cutting the rest short
++    sheltered: new Set(),
+     exposed: new Set(),
+ };
+ const INTERRUPTS = {
+     dungeon: new Set(['danger']), // package B: only the level's own encounter, bound to its slot, cuts a Dungeon rest short
+     safe: new Set(),
+     street: new Set(['trouble']),
++    sheltered: new Set(['danger', 'obstacle', 'strange']),
+     exposed: new Set(['danger', 'obstacle', 'strange']),
+ };
+ // the engine's cause of a cut-short pause (binding; the story shapes only its details)
+@@ -62,6 +76,12 @@ export const CAUSE_SHORT = {
+     strange: 'an unexplained light or sound close by',
+     trouble: 'someone at his things or a quarrel right beside him',
+ };
++// .278 B1 (1D): which of the two causes an open obstacle window of a pause is, chosen with the window's own roll (no
++// second die): weather is what a real shelter keeps off; the ground (rising water, smoke, a slipping slope) is not
++const PAUSE_OBSTACLE = [
++    { cue: 'weather', text: 'the weather turns against him: a storm, driving rain or biting cold (no foe)', short: 'the weather turned against him' },
++    { cue: 'ground', text: 'the ground turns against him: rising water, smoke or a slipping slope (no foe)', short: 'the ground turned against him' },
++];
+ 
+ const phaseAt = (minute) => dayPart({ clock: { minute } });
+ const seedOf = (s) => s.meta?.seed ?? s.rng?.seed ?? 0;
+@@ -78,26 +98,82 @@ export function heldThreats(s, go = null) {
+         && (s.entities[id].kind === 'creature' ? s.entities[id].threat !== false : (s.scene.threats || []).includes(id)));
+ }
+ 
+-/** The frame of a scene or pause where he stands: dungeon (package B), street, inside (a settlement) or wild. */
++/**
++ * The frame of a scene or pause where he stands: dungeon (package B), street, inside (a settlement) or wild.
++ * .278 B1 (1C, U7, D5-A): in a settlement an open place (a market square, a gate, the verge outside the walls) is the
++ * street's frame like the street itself (settlement.js townExposure); a place nothing marks as open keeps the inside
++ * frame of its chance and kinds.
++ */
+ export function sceneFrame(s, content, at = s.scene.at) {
+     if (insideDungeon(s, at) && livingOf(s, trueDungeonOf(s, at))) return 'dungeon';
+-    if (settlementOf(s, at)) return outdoorsInTown(s, content, at) ? 'street' : 'inside';
++    if (settlementOf(s, at)) return ['street', 'open'].includes(townExposure(s, content, at)) ? 'street' : 'inside';
+     return 'wild';
+ }
+ 
+ /**
+- * The safety of a pause where he stands (plan §6 C): safe (a lodging: any room of a settlement, a lodging he was
+- * granted here, or a place under a roof out in the land), street (a settlement's street), exposed (out in the open).
+- * Only the pause's safety reads the roof; the frame, chance and kinds stay package A's (sceneFrame).
++ * The safety of a pause where he stands (plan §6 C): safe (a lodging: a room or building of a settlement the record
++ * marks as such, a lodging he was granted here, or a place under a roof out in the land), street (a settlement's street
++ * or open place, and since .278 a place of a settlement nothing marks as a building: an unknown kind of place is no safe
++ * lodging, 1C), sheltered (.278 1D: out in the land under a real shelter, shelterOf), exposed (out in the open).
++ * Only the pause's safety reads the roof and the shelter; the frame, chance and kinds stay package A's (sceneFrame).
+  */
+-export function pauseSafety(s, content, at = s.scene.at) {
++export function pauseSafety(s, content, at = s.scene.at, command = null) {
+     const frame = sceneFrame(s, content, at);
+     if (frame === 'dungeon') return 'dungeon';
+-    if (frame === 'inside') return 'safe';
++    if (frame === 'inside') return townExposure(s, content, at) === 'inside' ? 'safe' : 'street';
+     if (frame === 'street') return 'street';
+-    return roofed(s, content, at) ? 'safe' : 'exposed';
++    if (roofed(s, content, at)) return 'safe';
++    return shelterOf(s, content, at, command) ? 'sheltered' : 'exposed';
++}
++
++const wordsRe = (words) => (words?.length ? new RegExp(`\\b(?:${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})s?\\b`) : null);
++const NOT_USED = /\b(?:without|no|not|never|instead of|rather than|leave|leaves|left|forgo|skip)\b/;
++const PUTS_UP = /\b(?:pitch\w*|set(?:s|ting)? up|put(?:s|ting)? up|rig(?:s|ged|ging)?|string(?:s|ing)?|strung|stretch\w*|rais\w*|unroll\w*|spread\w*|under|beneath|inside|in (?:my|his|the|our) )\b/;
++
++/**
++ * .278 B1 (1D, U6, D3-B): the real shelter of a camp here, or null. A natural or built one of this very place (its name,
++ * or a visible feature of it, says overhang, lee, hollow, cave mouth, thicket, lean-to ... : rules.pulse.pause
++ * .shelter_words), or a tent or tarp of his company that his own words for this rest have him put up or lie under
++ * (holding one is no use of it; putting it up is part of the same rest, no step of its own). A roof keeps its own rule
++ * (roofed: safe). Never a guess from his words alone: the gear must be held by him or a companion here.
++ */
++export function shelterOf(s, content, at = s.scene.at, command = null) {
++    const R = content.rules.pulse.pause || {};
++    const p = s.places[at];
++    const natural = wordsRe(R.shelter_words);
++    if (natural && p && ['wilderness', 'site', 'region'].includes(p.kind) && natural.test(normText(p.name))) return { how: 'place', what: p.name };
++    const feature = natural && featuresAt(s, at).find((f) => f.status !== 'gone' && natural.test(normText(f.name || '')));
++    if (feature) return { how: 'feature', what: feature.name, feature: feature.id };
++    const gear = wordsRe(R.shelter_gear);
++    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
++    if (!gear || !said || !gear.test(said) || !PUTS_UP.test(said)) return null;
++    // "without my tent", "I leave the tarp packed": his words name it and do not use it
++    const clause = said.split(/[,.;]| and | but /).find((x) => gear.test(x)) || said;
++    if (NOT_USED.test(clause)) return null;
++    const company = new Set(['pc', ...following(s).map((m) => m.who)]);
++    const held = Object.values(s.objects || {}).find((o) => company.has(o.holder?.entity) && gear.test(normText(o.name || '')) && !(o.qty <= 0));
++    return held ? { how: 'gear', what: held.name, object: held.id } : null;
+ }
+ 
++const WATCHING = /\b(?:keep(?:s|ing)?|kept|stand(?:s|ing)?|stood|tak(?:e|es|ing)|took|hold(?:s|ing)?|held)\s+(?:the\s+|a\s+|first\s+|second\s+|last\s+|night\s+)*(?:watch|guard|lookout)\b|\b(?:on|at)\s+(?:watch|guard|lookout)\b|\bwatch(?:es|ing)?\s+over\b|\bkeep(?:s|ing)?\s+(?:an?\s+)?eye\s+(?:out|on)\b|\bsentry\b/;
++
++/**
++ * .278 B1 (1D, U6, D2-A, GPT-B-03): who keeps watch during this pause, decided with its window: Alaric himself only when
++ * he chose to stay awake and watch (a wait whose own words say so: waiting alone is no watch), and every companion with
++ * him (follow, alive, here) whose tactic is watch. They give up the recovery of the pause (the activity handler books
++ * none for them). Each with the Detection Score of the perception the engine has (Core #8: PER).
++ */
++export function watchersOf(s, content, command) {
++    const out = [];
++    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
++    if (command?.kind === 'wait' && WATCHING.test(said) && !/\b(?:not|never|no one|nobody|without)\b[^.]{0,24}\b(?:watch|guard|lookout)\b/.test(said)) out.push('pc');
++    for (const m of following(s)) if (m.watch && s.entities[m.who]?.status !== 'dead') out.push(m.who);
++    return out.map((id) => ({ id, per: detectionScore(s, content, id) }));
++}
++
++/** Does Alaric himself keep watch with this pause (watchersOf), so the pause books no recovery for him? */
++export const pcWatches = (s, content, command) => watchersOf(s, content, command).some((w) => w.id === 'pc');
++
+ /** Out in the land, is this place a roof over him (a house, a mill, a hall; a room; a lodging he was granted here)? */
+ function roofed(s, content, at) {
+     const p = s.places[at];
+@@ -148,17 +224,26 @@ export function pulsePause(ctx, c, minutes, s) {
+  * after_min minutes and their recovery only; at_end: under rules.pulse.pause.interrupt_min the pause is booked in full
+  * and the event meets him as it ends), else null. Either way a cut stops the later steps of the message.
+  */
+-export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered) {
++export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null) {
+     const P = ctx.pulse;
+     if (!P || !PAUSES.has(c.kind) || !(minutes > 0)) return null;
+     pulsePause(ctx, c, minutes, s);
+     // a leg authorized earlier in the message is the first exposure (pulseFinish decides it); a second pause keeps the
+     // first one's decision
+     if (P.claim || P.legs.length) return null;
+-    const exposure = { type: 'pause', seq: c.seq ?? 0, pause: P.pauses.at(-1) };
++    const exposure = { type: 'pause', seq: c.seq ?? 0, pause: P.pauses.at(-1), command: c };
+     P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
+     const d = P.claim.d;
+-    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind)) { emitDecision(s, emit, P.claim); return null; }
++    // .278 B1 (1D): who keeps watch with this pause, decided now with its window (diagnosis even when nothing comes)
++    const watchers = d ? watchersOf(s, content, c) : [];
++    if (d && watchers.length) d.watch = watchers.map((w) => w.id);
++    // .278 B1 (1D, D3-B): an obstacle of a pause is weather or the ground (the window's own roll); a real shelter keeps the
++    // weather off: it happens, and the rest goes on as booked (no cut, no other kind instead)
++    if (d?.open && d.kind === 'obstacle' && exposure.type === 'pause' && d.safety !== 'dungeon') {
++        d.cue = (d.forced_cue && PAUSE_OBSTACLE.find((o) => o.cue === d.forced_cue)?.cue) || PAUSE_OBSTACLE[Math.round(d.roll * 100) % PAUSE_OBSTACLE.length].cue;
++        if (d.safety === 'sheltered' && d.cue === 'weather') d.sheltered = shelterOf(s, content, s.scene.at, c)?.what || true;
++    }
++    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind) || d.sheltered) { if (d) d.halt = false; emitDecision(s, emit, P.claim); return null; }
+     const R = content.rules.pulse.pause || {};
+     const least = R.interrupt_min ?? 30;
+     const edge = Math.min(R.edge_min ?? 15, Math.floor(least / 2));
+@@ -167,14 +252,67 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered) {
+     const after = atEnd ? minutes : edge + draw(s, 'pulse.at', minutes - 2 * edge + 1);
+     // later: how many later steps of the message this cut stops (resolveCommands refuses them, 'rest interrupted')
+     const later = (ordered || []).filter((x) => (x.seq ?? 0) > exposure.seq).length;
+-    const cut = { seq: exposure.seq, kind: c.kind, after_min: after, of_min: minutes, at_end: atEnd, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}) };
++    const cut = { seq: exposure.seq, kind: c.kind, after_min: after, of_min: minutes, at_end: atEnd, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}),
++        ...(d.cue ? { cue: d.cue } : {}) };
++    // .278 B1 (1D, GPT-B-03): a danger that comes upon a watched camp meets the watch's perception (the engine's existing
++    // check, Core #8: the best watcher's Detection Score against a stealthy approach, rules.pulse.pause.watch); one roll of
++    // this turn's dice, decided before the story. Seen in time, no one of that group comes on them unseen (world.js: no
++    // Ambush from it) and the camp is awake to meet them; missed, the group may still come unseen. It moves nobody, sets no
++    // distance (where they are is the story's, as the ground has it) and gives no one an opening action.
++    if (d.kind === 'danger' && watchers.length && dice) {
++        const best = watchers.reduce((a, b) => (b.per > a.per ? b : a));
++        const W = R.watch || {};
++        const opposition = content.rules.checks?.difficulty_scores?.[W.opposition || 'moderate'] ?? 6;
++        const who = best.id === 'pc' ? 'Alaric' : s.entities[best.id]?.name || s.entities[best.id]?.descriptors?.[0] || best.id;
++        const check = resolveCheck(dice, { label: `Watch: ${who} (PER ${best.per}) vs a stealthy approach`, actor: best.per, opposition });
++        cut.watch = { who: watchers.map((w) => w.id), by: best.id, chance: check.chance, roll: check.roll, seen: check.success };
++        emit({ t: 'check.recorded', d: { ...check, by: 'engine', watch: true, seq: exposure.seq } });
++    } else if (watchers.length) cut.watch = { who: watchers.map((w) => w.id), by: null, seen: null };
+     d.interrupt = cut;
++    d.halt = true;
+     P.interruptedAt = exposure.seq;
+     // the decision and its cut go into the record before the pause's time and recovery
+     emitDecision(s, emit, P.claim);
+     return cut;
+ }
+ 
++/**
++ * .278 B1 (1A/1B, Fachplan B §3.1–3.2, V-a): a handler authorized a leg of a journey; when it is the first exposure of
++ * the message its window is decided now, before the steps that depend on the way (the gate, its fee, the Dungeon's
++ * reservation and traps going in; nothing after a Dungeon's traps going out). Returns {halt, d}: halt when the window
++ * holds a real danger or an obstacle that blocks the way (the handler then books nothing further of this leg and every
++ * later step of the message is refused, 'road halted'), else the journey goes on (a passing event or a quiet leg).
++ * A halt is emitted at once; any other decision waits for pulseFinish, which can still find a later exclusion (an open
++ * price) and then draws nothing. A leg refused after its claim gives the claim back (pulseReleaseLeg).
++ */
++export function pulseClaimLeg(s, content, ctx, emit, c, go, ordered) {
++    const P = ctx.pulse;
++    if (!P) return null;
++    pulseLeg(ctx, c, go, s);
++    // the first exposure of the message decides; a pause or a leg before this one already claimed the window
++    if (P.claim || P.legs.length > 1 || P.pauses.length) return null;
++    const exposure = { type: 'travel', seq: c.seq ?? 0, leg: P.legs.at(-1) };
++    P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
++    P.legClaim = true;
++    // the leg out of a Dungeon is out in the land: PULSE's own rule for newcomers there (the Dungeon's stays inside)
++    if (P.claim.d) P.governs = true;
++    const d = P.claim.d;
++    if (d?.halt) {
++        P.haltedAt = exposure.seq;
++        go.halt = 'road';
++        emitDecision(s, emit, P.claim);
++    }
++    return { halt: !!d?.halt, d };
++}
++
++/** .278 B1: the leg whose claim this was is refused after all (no journey): its window is the scene's again. */
++export function pulseReleaseLeg(ctx, go) {
++    const P = ctx.pulse;
++    if (!P) return;
++    P.legs = P.legs.filter((leg) => leg.go !== go);
++    if (P.legClaim && P.claim?.exposure?.leg?.go === go && !P.claim.emitted) { P.claim = null; P.legClaim = false; }
++}
++
+ /**
+  * §5.8: a contact he actively sought, registered only by a handler that authorized the GO or resolved the search with
+  * success: {population: place id} or {contract: quest id}. Raw planner intent registers nothing.
+@@ -366,11 +504,26 @@ const CUES = {
+         'A loss of visibility or footing that offers a clear way to continue safely at a cost',
+     ],
+ };
++// .278 B1 (1A, GPT-B-02): which obstacle cue of a leg blocks the way (a new decision of his is needed: a detour, another
++// way, turning back) and which only makes the going hard (he goes on, at a cost); in the order of CUES.obstacle
++const OBSTACLE_HALTS = [
++    { key: 'crossing', halt: true },
++    { key: 'disruption', halt: true },
++    { key: 'footing', halt: false },
++];
++/** The obstacle cue of an open travel window: the same pick as its narrator cue (eventCue), no second die. */
++export const travelObstacle = (d) => (d.forced_cue && OBSTACLE_HALTS.find((o) => o.key === d.forced_cue)) || OBSTACLE_HALTS[Math.round(d.roll * 100) % OBSTACLE_HALTS.length];
+ export const eventCue = d => {
+     if (!d?.open) return '';
+     if (d.kind === 'danger') return 'Show visible numbers, weapons, bearing and signs of danger early enough for a choice between dealing, avoiding or fighting. Convey an evident advantage through what he sees; keep exact levels and HP hidden.';
++    // .278 B1 (1D): an obstacle of a pause is its own cause (weather or the ground), not a cue of the road
++    if (d.kind === 'obstacle' && d.exposure === 'pause') return '';
+     const cues = CUES[d.kind];
+-    return cues ? `Consider ${cues[Math.round(d.roll * 100) % cues.length].toLowerCase()}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.` : '';
++    if (!cues) return '';
++    const cue = cues[Math.round(d.roll * 100) % cues.length].toLowerCase();
++    // a passing event of a leg is noticed on the way and passed by; only a halt asks for a decision there
++    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident. It is passed on the way: tell it in passing, then carry the journey on; what he makes of it later is his choice.`;
++    return `Consider ${cue}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.`;
+ };
+ const FRAME_TEXT = { wild: 'out in the land', street: 'in the street', inside: 'indoors' };
+ // package B: the kinds inside a Dungeon (danger is its wandering minion, a meeting one of the companies inside)
+@@ -385,6 +538,18 @@ function toward(s, go) {
+     return go?.to ? placeName(s, go.to) : go?.journey || go?.name || 'where he is going';
+ }
+ 
++const watcherName = (s, id) => (id === 'pc' ? 'Alaric' : s.entities[id]?.name || s.entities[id]?.descriptors?.[0] || id);
++/** .278 B1 (1D): the watch's part of an interrupted pause, as the engine decided it (cut.watch), for the narrator. */
++function watchLine(s, x) {
++    const w = x.watch;
++    if (!w?.who?.length) return '';
++    const names = w.who.map((id) => watcherName(s, id)).join(' and ');
++    const keeps = `${names} ${w.who.length > 1 ? 'were' : 'was'} keeping watch (no rest of ${w.who.length > 1 ? 'theirs' : 'it'} for that time)`;
++    if (w.seen === true) return ` ${keeps}: ${watcherName(s, w.by)} sees them coming in time (the engine's watch check): none of them comes on the camp unseen, and everyone is awake and ready as they close; how far off they are when seen is as the ground and the dark allow, nothing more.`;
++    if (w.seen === false) return ` ${keeps}: ${watcherName(s, w.by)} does not see them before they are close (the engine's watch check); they may still come on the camp unseen.`;
++    return ` ${keeps}.`;
++}
++
+ /** The one narrator line of this turn's window (ctx.extra): none for a quiet scene. */
+ function lineFor(s, content, d, exposure, held, later) {
+     if (exposure.type === 'travel') {
+@@ -394,20 +559,26 @@ function lineFor(s, content, d, exposure, held, later) {
+         // the held and quiet lines are Patch 5's own (ROAD AHEAD is this frame); only the open one is PULSE's
+         if (held.length) return `THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${to}: the story shows how they take it; nothing new meets him on this leg.`;
+         if (!d?.open) return `THE ROAD — this leg toward ${to} is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.`;
+-        return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} ONE concrete thing happens: ${KIND_TEXT[d.kind]}. It is a real stop short of ${to} (the one exception to carrying the way forward); what he does about it is his decision. If nothing of this kind can fit what he does, nothing happens.`;
++        // .278 B1 (1A, U1): a passing event happens on the way and the journey goes on; only a halt stops it
++        if (d.passing) return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} he notices ONE thing in passing: ${d.kind === 'obstacle' ? 'hard going on the way (poor footing, mud, fog or a steep stretch), no foe: it costs him effort or time, he gets through' : KIND_TEXT[d.kind]}. It does not stop the journey: carry it on to ${to} in this reply. Tell where on the way it happens. He does not trade, follow, enter or turn aside for it unless he chose that himself; what he makes of it later is his decision.`;
++        const blocked = d.kind === 'obstacle' ? 'an OBSTACLE that blocks the way on (a washed-out ford, a fallen tree across the track, a broken bridge, a closed road); no foe; the way is blocked' : KIND_TEXT[d.kind];
++        return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} ONE concrete thing happens: ${blocked}. It is a real stop short of ${to} (the one exception to carrying the way forward): he does not reach ${to} in this reply, and nothing of his later steps happens; what he does about it is his decision.`;
+     }
+     if (held.length) return `STILL HERE (PULSE) — ${held.map((id) => sceneHandle(s, content, id)).join(', ')}: the threat is still present; no new foe is brought into this scene while it is.`;
+     if (!d?.open) return null;
+     const dungeon = d.frame === 'dungeon';
+     const where = dungeon ? `level ${d.floor}` : `${d.phase}, ${FRAME_TEXT[d.frame] || d.frame}`;
+-    const cause = (x) => (x.who ? wanderCause(x.who, x.many) : CAUSE_TEXT[x.cause]);
++    const cause = (x) => (x.who ? wanderCause(x.who, x.many) : x.cue ? PAUSE_OBSTACLE.find((o) => o.cue === x.cue)?.text || CAUSE_TEXT[x.cause] : CAUSE_TEXT[x.cause]);
+     if (exposure.type === 'pause' && d.interrupt) {
+         const x = d.interrupt;
+         const resting = x.kind !== 'wait';
+         const wait = x.later ? ' his later steps of this message wait (NOT DONE), and' : '';
+-        if (x.at_end) return `REST INTERRUPTED (the engine's; ${where}) — at the end of his ${x.of_min} min ${x.kind} (booked in full${resting ? ', with its recovery' : ''}), at ${formatClock(x.minute)}: ${cause(x)}. Tell this cause as what meets him as his ${x.kind} ends;${wait} what he does now is his decision.`;
+-        return `REST INTERRUPTED (the engine's; ${where}) — at ${formatClock(x.minute)}, after ${x.after_min} of the ${x.of_min} min he chose for his ${x.kind} (booked: ${x.after_min} min${resting ? ', recovery for those minutes only' : ''}): ${cause(x)}. Tell this cause as what ends his ${x.kind}; he gets no more of it,${wait} what he does now is his decision.`;
++        const watch = watchLine(s, x);
++        if (x.at_end) return `REST INTERRUPTED (the engine's; ${where}) — at the end of his ${x.of_min} min ${x.kind} (booked in full${resting ? ', with its recovery' : ''}), at ${formatClock(x.minute)}: ${cause(x)}.${watch} Tell this cause as what meets him as his ${x.kind} ends;${wait} what he does now is his decision.`;
++        return `REST INTERRUPTED (the engine's; ${where}) — at ${formatClock(x.minute)}, after ${x.after_min} of the ${x.of_min} min he chose for his ${x.kind} (booked: ${x.after_min} min${resting ? ', recovery for those minutes only' : ''}): ${cause(x)}.${watch} Tell this cause as what ends his ${x.kind}; he gets no more of it,${wait} what he does now is his decision.`;
+     }
++    // .278 B1 (1D, D3-B): the weather his shelter keeps off happens and passes; the rest goes on as booked
++    if (exposure.type === 'pause' && d.sheltered) return `PULSE (the engine's; ${where}) — during his ${exposure.pause.kind} the weather turns: a storm, driving rain or biting cold. His shelter (${typeof d.sheltered === 'string' ? d.sheltered : 'where he camps'}) keeps it off: he stays dry, the weather passes outside, and the ${exposure.pause.kind} goes on as booked (it is not cut short).`;
+     const what = dungeon && DUNGEON_TEXT[d.kind] ? `${DUNGEON_TEXT[d.kind](d)}. No foe: the level's foes come only as the engine adds them` : KIND_TEXT[d.kind];
+     if (exposure.type === 'pause') {
+         const at = later ? ` (at the end of step ${exposure.pause.seq}, before his next steps)` : '';
+@@ -419,16 +590,21 @@ function lineFor(s, content, d, exposure, held, later) {
+     return `PULSE (the engine's; ${where}) — ONE concrete thing happens around him that he notices: ${KIND_TEXT[d.kind]}. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens.`;
+ }
+ 
++/** An open price or payment decision of this message: no window (plan §5.3). */
++const hardStop = (s, ctx) => ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
++    || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn);
++
+ /** The dynamic exclusions after the handlers (the resolutions of this message). */
+ function dynamicReason(s, ctx, ordered, exposure, early = false) {
+     const P = ctx.pulse;
+-    if (P.dungeonAhead) return 'dungeon_ahead';
+-    // a leg from inside a Dungeon (going up and out) keeps package A's rule: no window on it
+-    if (P.dungeon && exposure.type === 'travel') return 'dungeon_leg';
++    // .278 B1 (1B, U2): a leg that claimed the window before the Dungeon's reservation keeps it (the reservation is the
++    // Dungeon's encounter, the leg's window the land's); any other turn with DUNGEON AHEAD draws nothing (U3)
++    if (P.dungeonAhead && !(P.legClaim && exposure.type === 'travel')) return 'dungeon_ahead';
++    // .278 B1 (1B): the leg out of a Dungeon has its window on the land outside, decided after the traps of its way
++    // (until .277: 'dungeon_leg', no window on it)
+     // GPR2 (UI-1): the walk of this leg stops at a hidden trap before it reaches the road: no window for a leg not taken
+     if (exposure.type === 'travel' && exposure.leg.go?.stop) return 'halt';
+-    if (ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
+-        || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn)) return 'hard_stop';
++    if (hardStop(s, ctx)) return 'hard_stop';
+     const types = ordered.map((c) => c.type);
+     if (types.includes('board.read') && types.every((t) => t === 'board.read' || t === 'go') && exposure.type !== 'travel') return 'board';
+     // a pause claimed in its handler is booked: the message is not invalid (its own resolution follows)
+@@ -446,7 +622,7 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
+ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
+     const P = ctx.pulse;
+     const R = content.rules.pulse;
+-    if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content);
++    if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
+     let reason = P.reason || dynamicReason(s, ctx, ordered, exposure, early);
+     const held = !reason ? heldThreats(s, exposure.leg?.go) : [];
+     if (!reason && held.length) reason = 'held';
+@@ -470,13 +646,23 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
+         const available = (k) => !dz || (k === 'danger' ? !!dz.slot : k === 'meeting' ? dz.companies.length > 0 : true);
+         const kind = open ? (forced?.kind && !barred?.has(forced.kind) && available(forced.kind) ? forced.kind : kindOf(s, content, frame, phase, exposure, st.recent || [], dz)) : null;
+         d = { v: PULSE_VERSION, turn: s.turn, at: s.scene.at, exposure: exposure.type, frame, phase, base: Math.round(base * 100) / 100, region, misses_before: count, p, roll, open: open && !!kind, kind, leg: exposure.leg?.seq ?? null,
+-            ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}) };
++            ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}),
++            // tests and scripted host smokes only (rules.pulse.force.cue): the obstacle's cue instead of the roll's
++            ...(forced?.cue ? { forced_cue: forced.cue } : {}) };
+         // package B: an open danger in a Dungeon is its free minion slot, bound for this reply with the draw
+         if (d.open && d.kind === 'danger' && dz?.slot) {
+             d.wander = { dungeon: dz.root, cycle: dz.cycle, floor: dz.floor, slot: dz.slot.id, ref: dz.slot.ref, who: encounterRoster(s,dz.slot) || slotSay(dz.slot), many: (dz.slot.entities?.length ? dz.slot.entities.filter(id=>s.entities[id]?.status!=='dead' && !s.entities[id]?.fled && !s.entities[id]?.surrendered_to).length : dz.slot.count) > 1 };
+             P.reservedAhead = dz.root;
+         }
+         if (d.open && d.kind === 'meeting' && dz) d.company = dz.companies[0].name;
++        // .278 B1 (1A, U1, GPT-B-02): on a leg only a danger or an obstacle that blocks the way halts the journey; the
++        // obstacle's cue is the one the narrator gets (eventCue: the same roll), so the stop and the story agree
++        if (exposure.type === 'travel') {
++            const cue = d.open && d.kind === 'obstacle' ? travelObstacle(d) : null;
++            d.halt = !!d.open && (d.kind === 'danger' || !!cue?.halt);
++            d.passing = !!d.open && !d.halt;
++            if (cue) d.cue = cue.key;
++        }
+     }
+     // early: the event goes out once a pause's cut is known (pulseClaimPause adds d.interrupt)
+     const out = { exposure, reason, held, d, emitted: false };
+@@ -502,6 +688,17 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
+     // a pause decided in its handler (package C) is this message's decision; else the first exposure in the order of
+     // his message: a leg the engine authorized or a pause it booked; else the scene
+     let out = P.claim;
++    // .278 B1: a leg's window decided in its handler (no halt) still meets the exclusions of the whole message (an open
++    // price of a later step, every step refused): then nothing was drawn, as before .278
++    if (out && P.legClaim && !out.emitted) {
++        // only what a later step can add: an open price, or nothing of the message done (a trap in the Dungeon after the
++        // road does not take back the road's window)
++        const late = hardStop(s, ctx) ? 'hard_stop'
++            : ordered.length && !ctx.resolutions.some((r) => !['refused', 'clarify'].includes(r.status)) ? 'invalid' : null;
++        if (late) out = { exposure: out.exposure, reason: late, held: [], d: null, emitted: false };
++        if (late && P.dungeon) P.governs = false;
++        emitDecision(s, emit, out);
++    }
+     if (!out) {
+         const firsts = [...P.legs.map((leg) => ({ type: 'travel', seq: leg.seq, leg })), ...P.pauses.map((pause) => ({ type: 'pause', seq: pause.seq, pause }))]
+             .sort((a, b) => a.seq - b.seq);
+@@ -512,7 +709,10 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
+     const auth = { v: PULSE_VERSION, governs: P.governs, rolled: false, exposure: exposure.type, ...(P.sought.length ? { sought: P.sought } : {}), ...(hunts.length ? { hunts } : {}) };
+     if (d) {
+         Object.assign(auth, { rolled: true, eligible: true, frame: d.frame, phase: d.phase, p: d.p, roll: d.roll, misses: d.misses_before, open: d.open, kind: d.kind,
+-            ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}) });
++            ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),
++            // .278 B1 (1E): halt or passing event, the cue that decided it, a shelter that kept the weather off, the watch
++            ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}), ...(typeof d.passing === 'boolean' ? { passing: d.passing } : {}),
++            ...(d.cue ? { cue: d.cue } : {}), ...(d.sheltered ? { sheltered: d.sheltered } : {}), ...(d.watch ? { watch: d.watch } : {}) });
+     } else {
+         Object.assign(auth, { eligible: false, reason });
+         if (reason === 'held') auth.held = held;
+@@ -533,7 +733,7 @@ export function restCutFacts(events) {
+     return (events || []).filter((e) => e?.t === 'pulse.rolled' && e.d?.interrupt).map((e) => {
+         const x = e.d.interrupt;
+         const stopped = x.later ? ' His later steps of that message were not done.' : '';
+-        const short = x.who ? `${x.who} of this level came upon him` : CAUSE_SHORT[x.cause];
++        const short = x.who ? `${x.who} of this level came upon him` : (x.cue && PAUSE_OBSTACLE.find((o) => o.cue === x.cue)?.short) || CAUSE_SHORT[x.cause];
+         return x.at_end
+             ? `REST ENDED BY AN EVENT (the engine's, last turn): his ${x.of_min} min ${x.kind} ran in full; at ${formatClock(x.minute)}, as it ended, ${short}.${stopped}`
+             : `REST CUT SHORT (the engine's, last turn): at ${formatClock(x.minute)}, after ${x.after_min} of ${x.of_min} min of his ${x.kind}, ${short}; time${x.kind === 'wait' ? '' : ' and recovery'} as booked (${x.after_min} min).${stopped}`;
+diff --git a/avereth-engine/src/v4/settlement.js b/avereth-engine/src/v4/settlement.js
+index e22de9b4..a4210483 100644
+--- a/avereth-engine/src/v4/settlement.js
++++ b/avereth-engine/src/v4/settlement.js
+@@ -30,16 +30,57 @@ export function dayPart(state) {
+ const atLeast = (content, size, min) => cfg(content).sizes.indexOf(size) >= cfg(content).sizes.indexOf(min);
+ const wordsRe = (spec) => new RegExp(`\\b(?:${spec})\\b`, 'i');
+ 
+-/** Is Alaric out in the open streets of a settlement (not inside a building)? */
+-export function outdoorsInTown(state, content, at = state.scene?.at) {
++const ownWords = (words) => (words?.length ? new RegExp(`\\b(?:${words.join('|')})s?\\b`, 'i') : null);
++// a building word at the end of a compound name is a building too (millhouse, gatehouse, boathouse, storeroom, workshop)
++const ownEndings = (words) => (words?.length ? new RegExp(`[a-z](?:${words.join('|')})s?\\b`, 'i') : null);
++
++/**
++ * .278 B1 (1C, Fachplan B §3.3 K-b, U7, D5-A, D1-A): what a place of a settlement is, by the record's own marks in a
++ * fixed order: 'street' (the settlement itself, a district), 'inside' (a room; the Guild hall; a lodging granted here; a
++ * place the story made as a building, open: false; a building's name), 'open' (a place marked open: the start verge, a
++ * place the story made as open ground, open: true; else, last, an open place's name: square, market, gate, bridge, quay,
++ * verge … – a building's word wins: "the weapon shop on the market square" is a shop). null: nothing marks it (no
++ * automatic safe lodging, pulse.js pauseSafety), or not in a settlement.
++ */
++export function townExposure(state, content, at = state.scene?.at) {
+     const c = cfg(content);
+-    return !!(c && settlementSize(state, content, at) && c.outdoor_kinds.includes(state.places[at]?.kind));
++    const p = state.places?.[at];
++    if (!c || !p || !settlementSize(state, content, at)) return null;
++    if (c.outdoor_kinds.includes(p.kind)) return 'street';
++    if (p.kind === 'interior') return 'inside';
++    const tags = p.tags || [];
++    if (tags.includes('guild_hall')) return 'inside';
++    if (tags.includes('open')) return 'open';
++    if ((state.services || []).some((x) => x.service === 'lodging' && x.at === at && (state.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440)) return 'inside';
++    if (p.open === true) return 'open';
++    if (p.open === false) return 'inside';
++    const name = normText(p.name || '');
++    if (ownWords(c.building_words)?.test(name) || ownEndings(c.building_endings)?.test(name)) return 'inside';
++    if (ownWords(c.open_words)?.test(name)) return 'open';
++    return null;
++}
++
++/** Is Alaric out in the open streets or open places of a settlement (not inside a building)? */
++export function outdoorsInTown(state, content, at = state.scene?.at) {
++    return ['street', 'open'].includes(townExposure(state, content, at));
+ }
+ 
+-/** The people the crowd here would put into a fight now (0 inside, at night, in an empty village street). */
++/**
++ * The people the crowd here would put into a fight now (0 inside, at night, in an empty village street). .278 B1 (1C,
++ * D1-A): an open place counts its crowd only as far as it is plausibly busy: a public place where people gather (market,
++ * square, gate, bridge, quay; rules.settlements.busy_words) as the street; a quieter open place (a verge, a green, a yard)
++ * half of it; a deserted one (abandoned, empty …) nobody. No crowd is made up where the place has none.
++ */
+ export function crowdCount(state, content) {
+-    if (!outdoorsInTown(state, content)) return 0;
+-    return cfg(content).bystanders[settlementSize(state, content)]?.[dayPart(state)] ?? 0;
++    const at = state.scene?.at;
++    const exposure = townExposure(state, content, at);
++    if (!['street', 'open'].includes(exposure)) return 0;
++    const c = cfg(content);
++    const full = c.bystanders[settlementSize(state, content)]?.[dayPart(state)] ?? 0;
++    const name = normText(state.places[at]?.name || '');
++    if (ownWords(c.deserted_words)?.test(name) || (state.places[at]?.tags || []).includes('deserted')) return 0;
++    if (exposure === 'street') return full;
++    return ownWords(c.busy_words)?.test(name) || (state.places[at]?.tags || []).includes('busy') ? full : Math.floor(full / 2);
+ }
+ 
+ /**
+@@ -148,7 +189,14 @@ export function settlementLife(state, content) {
+     const out = outdoorsInTown(state, content);
+     const lines = [`SETTLEMENT LIFE — ${placeName(state, town)} is a ${size}; ${formatClock(state.clock.minute).replace(/^Day \d+, /, '')}.`];
+     if (out) {
+-        lines.push(`The street here is ${c.crowd[size][part]}. The crowd is ambient: show it in passing (faces, voices, traffic, smells); it is no list of people, and nobody in it is stored or needs a name until they matter (Alaric speaks to them, they act, trade or are in danger).`);
++        // .278 B1 (1C, D1-A): an open place is as busy as it plausibly is, never a crowd made up where it has none
++        const open = townExposure(state, content) === 'open';
++        const busy = crowdCount(state, content), full = c.bystanders[size]?.[part] ?? 0;
++        // a quieter open place (a verge, a green: half the street's people) is told as quieter, not as the streets' crowd
++        const how = !open ? `The street here is ${c.crowd[size][part]}`
++            : busy && busy >= full ? `This open place is about as busy as the streets: ${c.crowd[size][part]}`
++                : busy ? `This open place is quieter than the streets: people pass now and then, fewer than in the streets` : `This open place is quiet now: whoever is about is as the place has them; no crowd unless the story shows one`;
++        lines.push(`${how}. The crowd is ambient: show it in passing (faces, voices, traffic, smells); it is no list of people, and nobody in it is stored or needs a name until they matter (Alaric speaks to them, they act, trade or are in danger).`);
+         const trades = c.trades.filter((tr) => atLeast(content, size, tr.min));
+         lines.push(`Everyday trades a ${size} has (no search needed to find them by day; Alaric chooses where he goes): ${trades.map((tr) => tr.name.split(' (')[0]).join(', ')}.`);
+     } else lines.push('Inside: the town goes on outside; people come and go as the place would have them.');
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index be6ee2d1..48bcd296 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -172,6 +172,21 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
+     };
+ }
+ 
++// .278 C-0 (Fachplan C §4.4, GPT-C-03): what an occupation fact of a person says: a change of work the story shows, a
++// past experience, a doing of the moment, or a role. Read by its phrasing, never by its length alone
++const ROLE_CHANGE = /\b(?:now (?:works?|serves?|runs?|keeps?|is (?:a|an|the))|has become|became|took up|turned to|new (?:job|post|work|trade)|was made|appointed)\b/i;
++const EXPERIENCE = /\b(?:has|have|had)\s+(?:been|done|seen|fought|survived|lost|hunted|worked|served|faced|met|killed|escaped|travelled|traveled)\b|\b(?:before|once|formerly|used to|in (?:his|her|their) youth|years ago)\b|^(?:ex-|former\b|retired\b|veteran of\b)/i;
++// a doing: what the person is at now (an -ing at the start that goes on to its object, "carrying crates to the wharf";
++// "a travelling merchant" is a role) or a time of the moment
++const DOING = /^(?:currently |now |just )?\w+ing\s+(?:\w+\s+)?(?:the|a|an|his|her|their|to|at|on|in|for|with|across|over|through|from|into|by)\b|\b(?:today|tonight|right now|at the moment|this (?:morning|evening|week)|for now|for the day|on (?:this|tonight's) (?:job|watch|shift))\b/i;
++export function roleReading(text) {
++    const t = String(text || '').trim();
++    if (!t || ROLE_CHANGE.test(t)) return 'occupation';
++    if (EXPERIENCE.test(t)) return 'experience';
++    if (DOING.test(t)) return 'doing';
++    return 'occupation';
++}
++
+ // ------------------------------------------------------------------------------------------------ places
+ /** Resolve a place ref; {new: {name, kind, parent}} creates it (the same name under the same parent is the same place). */
+ function resolvePlace(s, ref, emit, depth = 0, { c = false, reported = false } = {}) {
+@@ -500,6 +515,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     // PULSE package A: this turn's window as the engine decided it (auth.pulse), and the one hostile group it allows
+     const pulse = auth.pulse || null;
+     const pulseHostile = new Set();
++    // .278 B1 (1D, U6, GPT-B-03): the group of the danger that cut his pause short may come on the camp unseen only where
++    // no watch saw it in time (pulse.interrupt.watch.seen, decided before the story): then it is concealed from him and
++    // its attack is an Ambush (combat.js, Core #24); seen in time it stays in plain sight. The reply's unseen counts
++    // nowhere else (no new hiding foes on a road, in a street or in a scene) and only once (one group)
++    let unseenGroup = null; // diagnosis: {ids, ambush}
++    const comesUnseen = (d, ids) => {
++        if (d?.unseen !== true || !ids.length || unseenGroup || !cPath) return;
++        const x = pulse?.interrupt;
++        if (!(pulse?.open && pulse.kind === 'danger' && x?.cause === 'danger') || content.rules.pulse?.pause?.watch?.unseen_ambush === false) return;
++        const seen = x.watch?.seen === true;
++        unseenGroup = { ids: [...ids], ambush: !seen };
++        if (!seen) emit({ t: 'scene.concealed', d: { ids: [...new Set([...(s.scene.concealed || []), ...ids])] } });
++    };
+     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
+     const cap = s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
+     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
+@@ -831,6 +859,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 for (const id of here) materialise(s, content, dice, emit, id);
+                 refs.set(normText(d.ref), here[0]);
+                 if (here.length > 1) groups.set(normText(d.ref), here);
++                comesUnseen(d, here);
+             }
+             return here;
+         }
+@@ -964,6 +993,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         if (joins) joinedByNew.add(normText(d.ref));
+         const created = r.events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id).filter((id) => !before.has(id));
+         if (d.present !== false) for (const id of created) bornHere.add(id);
++        if (d.present !== false) comesUnseen(d, created);
+         const known = r.accepted.map((a) => /^known (\S+) \(not duplicated\)$/.exec(a)?.[1]).filter(Boolean);
+         const ids = [...again, ...created, ...known];
+         // Package C: the validated membership and life stage, fixed with the individual and independent of its level
+@@ -1145,9 +1175,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const firstLeg = (auth.gos || []).length ? stepsOf(s, auth.gos)[0] : null;
+     const inside = dungeonOf(s, startAt);
+     const outsideLeg = firstLeg && !['local', 'within'].includes(firstLeg.mode) && !(inside && inside === firstLeg.enter?.dungeon);
+-    const stopRoad = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length
+-        && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway ? realmOf(s, startAt) : null;
+-    let roadStop = !!stopRoad && stopRoad !== startAt && s.places[stopRoad]?.kind === 'realm' && !auth.gos.some((g) => g.to === stopRoad);
++    // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a blocking
++    // obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an arrival
++    // beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way, booked
++    // before the first step the reply tells there, and the arrival at the target stays his to make in the same reply. A
++    // record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival is reported.
++    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, startAt) : null;
++    const usableRoad = !!roadWindow && roadWindow !== startAt && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
++    const haltNew = !!roadWindow && pulse.halt === true;
++    const stopRoad = roadWindow && (haltNew || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway)) ? roadWindow : null;
++    let roadStop = !!stopRoad && usableRoad;
++    let passPoint = usableRoad && pulse.passing === true ? roadWindow : null;
++    let passBooked = null; // the point on the way the passing event of this reply happened at
++    let stopBooked = null; // the place the halt stopped him at
++    const presentAtStart = new Set(s.scene.present);
+     const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
+     // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
+     // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
+@@ -1156,35 +1197,70 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     // a place in a town, a Dungeon or a room, the target itself, an unknown id) keeps .181's stop on the realm road. The
+     // reply's later steps told at that reference are at that stop.
+     const stopPlaceFor = (ref, destination) => {
+-        if (!cPath || ref == null || ref === 'here') return stopRoad;
++        if (!cPath || ref == null || ref === 'here') return roadWindow;
+         const dest = destination.to || null;
+-        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === stopRoad;
++        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
+         let id = null;
+         if (typeof ref === 'string') {
+             id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
+         } else if (ref?.new && typeof ref.new === 'object' && ['site', 'wilderness'].includes(ref.new.kind)
+-            && (ref.new.parent == null ? stopRoad : placeIdentity(s, ref.new.parent, content)) === stopRoad) {
+-            const n = { ...ref.new, parent: stopRoad };
++            && (ref.new.parent == null ? roadWindow : placeIdentity(s, ref.new.parent, content)) === roadWindow) {
++            const n = { ...ref.new, parent: roadWindow };
+             const known = placeIdentity(s, { new: n }, content);
+             if (known) id = open(known) ? known : null;
+             else { const p = place({ new: n }); id = !p.error && open(p.id) ? p.id : null; }
+         }
+-        if (!id) return stopRoad;
++        if (!id) return roadWindow;
+         stopAlias = { key: JSON.stringify(ref), id };
+         return id;
+     };
++    // who travels with him to a point on the way: the GO's journey charge and the story's "with" (.181), and since .278
++    // the companions of his step who follow him (go.followers, unless he goes alone)
++    const roadParty = (destination) => {
++        const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
++        const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
++        const followers = destination.followers && !destination.solo ? following(s).filter((m) => destination.followers.includes(m.who)).map((m) => m.who) : [];
++        return [...new Set([...party, ...followers])];
++    };
+     const bookRoadStop = (ref = null) => {
+         roadStop = false;
+         if (s.encounter || s.scene.at !== startAt) return;
+         const previousStep = step;
+         step = { kind: 'engine' };
+         const destination = auth.gos.at(-1);
+-        const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
+-        const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
++        const party = roadParty(destination);
+         perceiveAll(s, emit, seeing());
+         const stopAt = stopPlaceFor(ref, destination);
+         arrive(stopAt, party);
+         transit = stopAt;
++        stopBooked = stopAt;
++        emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
++        step = previousStep;
++    };
++    // .278 B1 (1A, GPT-B-01): what the reply tells of the passing event is on the way only by evidence: a step told at
++    // a place that is not the start, a newcomer of this reply (the window's own), a known person who was not with him at
++    // the start. A farewell to someone still at the start, or a step with no place of its own, stays where it was told;
++    // its position in the reply alone moves nothing
++    const passingEvidence = (d) => {
++        if (!localSceneDelta(d) || atStart(d)) return false;
++        const at = sceneOf(d);
++        if (at != null && at !== 'here') return true;
++        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
++        if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
++        return false;
++    };
++    const bookPassingPoint = (ref = null) => {
++        passPoint = null;
++        if (s.encounter || s.scene.at !== startAt) return;
++        const previousStep = step;
++        step = { kind: 'engine' };
++        const destination = auth.gos.at(-1);
++        const party = roadParty(destination);
++        perceiveAll(s, emit, seeing());
++        const at = stopPlaceFor(ref, destination);
++        arrive(at, party);
++        transit = at;
++        passBooked = at;
+         emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
+         step = previousStep;
+     };
+@@ -1214,6 +1290,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
+         // sighting told with another place names none)
+         if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
++        else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
+             const next = implicitArrivals[0];
+             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
+@@ -1343,6 +1420,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             }
+             case 'arrive': {
+                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
++                // .278 B1 (1A, GPT-B-02): past a halt on the road he gets nowhere in this reply; the first place the reply
++                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself
++                if (haltNew && usableRoad && !String(d.forced_by || '').trim()) {
++                    if (roadStop) {
++                        bookRoadStop(d.at);
++                        if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
++                    }
++                    const dest = auth.gos.at(-1);
++                    reject(d, 'road_halt', `the engine's halt on the road (PULSE) stopped him short of ${dest?.name || 'his target'}: no arrival beyond it in this reply`);
++                    const fix = `Alaric did not reach ${dest?.name || 'his target'} in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (${placeName(s, s.scene.at)}); what he does next is his decision.`;
++                    if (!corrections.includes(fix)) corrections.push(fix);
++                    travel.push({ seq: d.seq ?? 0, ok: false, away: true });
++                    break;
++                }
+                 const ref = explicitTravel ? d.at : reportedTarget(s, auth, expected, d.at, null, sceneOf(d)) || onward(d.at);
+                 const away = leavesHere(ref);
+                 // .190 (A2): a place this report would make is made only once the arrival is allowed (no orphans)
+@@ -1422,6 +1513,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     travel.push({seq:d.seq,ok:true});
+                     break;
+                 }
++                // .278 B1 (1C, D5-A): a new site of a settlement this arrival made keeps the reply's open mark (arrive.open)
++                if (typeof d.open === 'boolean' && s.places[at.id]?.kind === 'site' && s.places[at.id].open === undefined && settlementOf(s, at.id)
++                    && events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) emit({ t: 'place.updated', d: { id: at.id, set: { open: d.open } } });
+                 const party = companions(d.with, d);
+                 perceiveAll(s, emit, seeing());
+                 arriveThrough(at.id, party, !forcedHere);
+@@ -1740,7 +1834,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 const scoped = (combatant || fighters) && FIGHT_MOMENT.test(normPredicate(d.p)) && !LASTING_MARK.test(String(d.o ?? ''));
+                 // Patch 3: a wound of Alaric's lives while he is hurt; at full health it is healed (a scar is no wound)
+                 const hurt = !scoped && pcWound(d) ? { hurt: deriveCharacter(s.entities.pc.sheet, content).maxHp } : null;
+-                v3({ facts: [{ s: subject, p: anchorP || d.p, o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
++                // .278 C-0 (Fachplan C §4.4, C3-A, GPT-C-03): a person's occupation is their lasting role; what they are doing
++                // now or have been through is kept as that (doing, experience), never as a change of their work. A change of
++                // work the story shows ("now works the ferry") replaces it as before; no rule of length decides it
++                const role = explicitTravel && s.entities[subject]?.kind === 'npc' && named === 'occupation' && typeof object === 'string' ? roleReading(object) : null;
++                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
+                 break;
+             }
+             case 'learn': {
+@@ -2131,6 +2229,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+ 
+     // .181 (P2-2): the engine's road stop of a reply whose every local step was at the place he set out from
+     if (roadStop) bookRoadStop();
++    // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
++    // place he left (never at his target: no arrival is made up)
++    if (passPoint && s.scene.at === startAt && !travel.some((t) => t.ok)) bookPassingPoint();
+ 
+     // Resolve delayed acquisition before checking this reply's delivery claims.
+     while (implicitArrivals.length) applyExpected();
+@@ -2426,8 +2527,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             rejected_pulse: rejected.filter((r) => ['pulse', 'pulse_take'].includes(r.rule) || (r.rule === 'road' && pulse.exposure === 'travel')).length,
+         };
+         const any = persisted.persons + persisted.creatures + persisted.features + persisted.objects + persisted.places + persisted.threads + persisted.npc_reentries > 0 || persisted.fight;
++        // .278 B1 (1E): the halt or passing event of a leg and where it was booked, the arrival after a passing event, the
++        // shelter that kept the weather off and the watch with its check and what came of an unseen group (diagnosis only)
++        const b1 = {
++            ...(typeof pulse.halt === 'boolean' ? { halt: pulse.halt } : {}),
++            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked } : {}),
++            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: passBooked, arrived_after_passing: !!passBooked && !!arrived && arrived !== passBooked && s.scene.at === arrived } : {}),
++            ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
++            ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }
++                : pulse.watch ? { watch: { who: pulse.watch } } : {}),
++            ...(!pulse.interrupt?.watch && unseenGroup ? { unseen: unseenGroup } : {}),
++        };
+         emit({ t: 'pulse.outcome', d: { v: 2, turn: s.turn, rolled: !!pulse.rolled, open: !!pulse.open, kind: pulse.kind ?? null,
+-            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted } });
++            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted, ...b1 } });
+         // package C (plan §6 C 5, §12.4 c): a pause the engine cut short for someone (danger, trouble) whom the reply did
+         // not bring in: the next reply makes that cause plain, from the engine's event; no new attacker, no fight for it
+         const x = pulse.interrupt;

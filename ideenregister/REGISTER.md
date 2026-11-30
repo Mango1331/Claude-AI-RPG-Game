@@ -43,32 +43,32 @@
 
 ### WELT-02 · ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U1-B/U2-B; .181/F1-a bleiben Produktstand bis Umsetzung) · **Forschung:** B
-- **Besitzstand:** Reiserahmen des einen PULSE-Fensters; Reisehalt .181
-- **Offener Rest:** U1: harmlose offene Reisefenster ohne Zwangshalt. U2: gewöhnliches Überlandfenster hin und zurück auch bei kombinierten Dungeonreisen; nur tatsächlicher Halt stoppt.
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U1-B/U2-B; umgesetzt in .278 (B1)) · **Forschung:** B
+- **Besitzstand:** Reiserahmen des einen PULSE-Fensters; Reisehalt .181; .278 B1 (U1/U2, ENT-57/58): Halt nur bei Gefahr oder einem den Weg versperrenden Hindernis, sonst Unterwegs-Ereignis mit Weiterreise in derselben Antwort und Durchgangspunkt; spätere Schritte nach einem Halt abgelehnt (road halted); Überlandfenster auch auf dem Weg zu einem Dungeon und zurück, vor Tor, Reservierung und Fallen
 - **Bedingung:** Beschlossene Zielregel, Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Ein Fenster je geeignetem Zug; D9, tatsächliche Ankunft, Gate und Slotidentität erhalten; kein vorzeitiger Encounterverbrauch, keine spätere Buchung nach Halt.
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/pulse.js settle/travelObstacle/pulseClaimLeg` · `src/v4/commands.js go, resolveCommands (road halted)` · `src/v4/world.js stopRoad/passPoint/bookPassingPoint`
 - **Quellenhinweise aus Bericht D:** W6, K12
 - **Aliase:** `REG:WELT-02`
 - **Historische Kennungen:** `33.W6`, `K20.K12`, `S141.4.2.hash`
 - **Siehe:** [ENT-14](#ent-14), [ENT-57](#ent-57), [ENT-58](#ent-58)
-- **Belege:** [Bericht D §3 (WELT-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Bericht D §3 (WELT-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="welt-03"></a>
 
 ### WELT-03 · Gefahr bei Rast und Warten außerhalb sicherer Unterkunft
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (Paket C bleibt Besitzstand; U7-B korrigiert Ortsklassifikation) · **Forschung:** B
-- **Besitzstand:** Paket C .164, Dungeon .167
-- **Offener Rest:** U7: offene Stadtorte richtig klassifizieren; kein sicherer Innenraum am öffentlichen Stadtrand, Tor oder Markt.
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (Paket C bleibt Besitzstand; U7-B umgesetzt in .278 (B1)) · **Forschung:** B
+- **Besitzstand:** Paket C .164, Dungeon .167; .278 B1 (U7, ENT-63/129/133): offene Stadtorte über gespeicherte Merkmale (Art, Tags, Quartier, arrive.open, zuletzt Name; Gebäudewort auch am Ende eines Namens) mit Straßenrahmen, keine sichere Unterkunft; Zuschauer nur an plausibel belebten Plätzen
 - **Bedingung:** Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Echte Innenräume bleiben geschützt, Siedlungsgrenze beachten; keine pauschale Wortliste, Nebenwirkungen gemeinsamer Ortsklassifikation prüfen.
 - **Spielerwunsch:** User02/04/08 (Rastgefahr)
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/settlement.js townExposure/crowdCount/settlementLife` · `src/v4/pulse.js pauseSafety/sceneFrame` · `content/rules.json settlements open_words/building_words/building_endings`
 - **Quellenhinweise aus Bericht D:** W7, 6a, U02/U04/U08
 - **Aliase:** `REG:WELT-03`
 - **Historische Kennungen:** `33.W7`, `S141.6a.rast`
 - **Siehe:** [WELT-11](#welt-11), [ENT-63](#ent-63), [WELT-13](#welt-13)
-- **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="welt-04"></a>
 
@@ -178,15 +178,16 @@
 
 ### WELT-11 · Vorsicht beim Rasten: Wache und geschütztes Lager
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U6-B: Gefahrenfolgen ändern, nicht Häufigkeit) · **Forschung:** B
-- **Offener Rest:** Mechanisch wirksame frühere Wahrnehmung/Vorbereitung durch tatsächliche Wache, keine Garantie; plausibler Wetterschutz des gewählten Lagers.
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung B, 30.11.2026) (U6-B umgesetzt in .278 (B1): Gefahrenfolgen, nicht Häufigkeit) · **Forschung:** B
+- **Besitzstand:** .278 B1 (U6, ENT-62/130/131): Wache (Begleitertaktik oder Alaric ausdrücklich) mit Wahrnehmungsprobe gegen eine Gefahr der Rast, Hinterhalt nur ungesehen (unseen); Wachende ohne Erholung; Wetterschutz bei tatsächlichem Lager (Überhang, Höhle, Dach, aufgeschlagenes eigenes Zelt) lässt Wetterhindernisse draußen
 - **Beobachtung:** watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens.
 - **Bedingung:** Umsetzung gesondert zu beauftragen.
 - **Leitplanke:** Keine Senkung der PULSE-Chance, kein zweiter PULSE-Wurf, keine pauschale Sicherheit vor Monstern, kein Dauerstealth oder komplexes Lagersystem.
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/v4/pulse.js shelterOf/watchersOf/pulseClaimPause` · `src/v4/world.js comesUnseen` · `content/rules.json pulse.pause.watch/shelter_words`
 - **Quellenhinweise aus Bericht D:** AIR Z. 64
 - **Aliase:** `REG:WELT-11`
 - **Siehe:** [WELT-03](#welt-03), [ENT-39](#ent-39), [ENT-62](#ent-62)
-- **Belege:** [Recherche 28.10. §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Bericht D §3 (WELT-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Recherche 28.10. §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Bericht D §3 (WELT-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="welt-12"></a>
 
@@ -416,16 +417,18 @@
 
 ### NPC-04 · Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4)
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C2-B/C4-B/C7-A/C10-B: Salienz und qualitative Beziehungen statt Punktesystem; kein Implementierungsauftrag) · **Forschung:** C
-- **Offener Rest:** Automatische Salienz, tatsächliche gemeinsame Geschichte und belegte qualitative Haltungsnotizen über NPC-13/14/15. Pin bleibt zurückgestellt (NPC-05).
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C2-B/C4-B/C7-A/C10-B: Salienz und qualitative Beziehungen statt Punktesystem; kein Implementierungsauftrag) · **Forschung:** C
+- **Besitzstand:** .278 C-0 (C7-A): automatische Salienz (4 Begleiter, 3 wichtig, 2 bekannt, 1 getroffen, 0 Hintergrund) für Auswahl und Gleichstand; gemeinsame Geschichte über NPC-14
+- **Offener Rest:** Belegte qualitative Haltungsnotizen über NPC-15 (C-1). Pin bleibt zurückgestellt (NPC-05).
 - **Beobachtung:** User21: trotz warmer gemeinsamer Erlebnisse kein Einstellungsevent; kein .277-Auftrag, Forschung C. Forschung C: Ursache User21 = Extraktionsdesign + Kampfhebel-Repräsentation + Auswahl, keine defekte Speicherung.
 - **Bedingung:** C0/C1 auf abgenommenem Produktstand nach .277/User22; tatsächliche Erzählqualität noch zu prüfen.
 - **Leitplanke:** kein Beziehungs- oder Punktesystem (ENT-09); keine Beziehungspunkte, keine zweite Dossierbank Salienz verändert nur Informationsauswahl, nicht Weltanwesenheit oder Haltung. Kein automatisches Beziehungsscoring.
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/knowledge.js salience`
 - **Quellenhinweise aus Bericht D:** W2-Rest, E4 (NPC), „NPC-Favoriten“, Entwurf 27.10., NKA §5.9
 - **Aliase:** `INV:H-C03`, `REG:NPC-04`, `HIS:IK-C01`
 - **Historische Kennungen:** `S141.3b.zweistufig`, `S0511.E4`, `04.mem.favoriten`, `141.NPC.07`, `RNPCK.7`
 - **Siehe:** [NPC-05](#npc-05), [NPC-12](#npc-12), [ENT-09](#ent-09), [NPC-13](#npc-13), [NPC-15](#npc-15), [ENT-88](#ent-88), [ENT-90](#ent-90), [ENT-93](#ent-93), [ENT-96](#ent-96), [NPC-14](#npc-14)
-- **Belege:** [NPC-Analyse §6/§7](../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [141-Archiv §3b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Codebeleg C07](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (NPC-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-C01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Forschung C (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C2](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2) · [Nutzerentscheidung und GPT-Präzisierung C4](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10)
+- **Belege:** [NPC-Analyse §6/§7](../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [141-Archiv §3b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Codebeleg C07](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (NPC-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-C01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Forschung C (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C2](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c2) · [Nutzerentscheidung und GPT-Präzisierung C4](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="npc-05"></a>
 
@@ -532,28 +535,28 @@
 
 ### NPC-13 · Kartenhygiene: persönliche Momente, Begleiterzeilen, Rollen- und Treffpunktschutz
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C1-B/C3-A/C7-A/C10-B; C5-Treffpunktschutz; kein Implementierungsauftrag) · **Forschung:** C
-- **Offener Rest:** Leere soziale Haltung weglassen; Identität, Awareness und mechanische Feindseligkeit eindeutig erhalten. Letzter relevanter persönlicher Moment vor technischem Routinekampfbericht, bedeutende Kampfmomente nicht verlieren; Monster-Todeszeilen nur bei tatsächlichem Bezug. Jede anwesende Begleitperson mit kompakter Karte oder Kurzzeile; Salienz statt Alphabet bei Gleichstand. Rollen-/Berufsschutz ohne starre Wortliste; nichtdestruktive Thread-Updates für weiterhin gültige Ort-/Zeit-/Bedingungsangaben.
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C1-B/C3-A/C7-A/C10-B; C5-Treffpunktschutz; kein Implementierungsauftrag) · **Forschung:** C
+- **Besitzstand:** .278 C-0 (C1-B, C3-A, C5-B, C7-A, C10-B): keine leere Haltung, Engine-Haltung ab ±20 nach dem Namenswissen; last personal vor Kampfbericht, Kreaturtod nur bei Fokuswort; Begleiterblock je anwesendem Mitglied; Gleichstand nach Salienz und persönlichem Moment; Rollenschutz (experience/doing, Berufswechsel ersetzt); Request-Erhalt (Update als report)
 - **Beobachtung:** User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“).
 - **Bedingung:** C Stufe 0 nach .277-Abnahme und User22; gemeinsamer späterer Fachplan mit NPC-14. Keine feste Buildnummer oder Zahl zusätzlicher Usertests beschlossen.
 - **Leitplanke:** D2/D3/D13, Wissensgrenzen, tatsächliche Namensetiketten und sichtbarer Spielerbesitzstand wahren. Keine neuen Modellaufrufe, keine zweite Datenbank, keine pauschale Budgeterhöhung; +79/+94 Tokens im Prototyp sind Schätzung, tatsächliche Gesamtpromptkosten und verdrängte Felder messen. Mechanisch notwendige Abschnitte nicht verdrängen.
 - **Spielerwunsch:** User01, User18, User21 (Kontinuität, Begleiter)
-- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/context.js L196–262 npcCard, L810/L822 focusNpcIds, L1111–1124 interlocutorScores` · `src/engine.js L1001–1016 fightMemory (Wichtigkeit 7)` · `src/knowledge.js L48 FUNCTIONAL occupation`
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/context.js L196–262 npcCard, L810/L822 focusNpcIds, L1111–1124 interlocutorScores` · `src/engine.js L1001–1016 fightMemory (Wichtigkeit 7)` · `src/knowledge.js L48 FUNCTIONAL occupation` · `src/context.js npcCard/compactNpcCard/companionLines/interlocutorScores` · `src/v4/world.js roleReading` · `src/threads.js threadEvents (KEEPS, CHANGE)`
 - **Siehe:** [NPC-04](#npc-04), [NPC-11](#npc-11), [NPC-14](#npc-14), [PARTY-06](#party-06), [ENT-87](#ent-87), [ENT-89](#ent-89), [ENT-91](#ent-91), [ENT-93](#ent-93), [ENT-96](#ent-96), [NPC-03](#npc-03), [NPC-16](#npc-16)
-- **Belege:** [Forschung C §2.3 (Experiment 01)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#23-was-den-narrator-erreicht-cd) · [Forschung C §15 Fachplan Stufe 0](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#151-stufe-0--kartenhygiene-und-gemeinsame-geschichte) · [Experiment 06 Thread-Texte](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp06_threadtext.json) · [GPT .266 R9–R16](../testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C1](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1) · [Nutzerentscheidung und GPT-Präzisierung C3](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3) · [Nutzerentscheidung und GPT-Präzisierung C5](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md)
+- **Belege:** [Forschung C §2.3 (Experiment 01)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#23-was-den-narrator-erreicht-cd) · [Forschung C §15 Fachplan Stufe 0](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#151-stufe-0--kartenhygiene-und-gemeinsame-geschichte) · [Experiment 06 Thread-Texte](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/ausgaben/exp06_threadtext.json) · [GPT .266 R9–R16](../testrun_10b/user-20261128-163231-265/REVIEW_06_266_FINAL.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C1](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c1) · [Nutzerentscheidung und GPT-Präzisierung C3](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c3) · [Nutzerentscheidung und GPT-Präzisierung C5](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c5) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="npc-14"></a>
 
 ### NPC-14 · Gemeinsame Geschichte als deterministische Kartenzeile
 
-- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag) · **Forschung:** C
-- **Besitzstand:** .277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.
-- **Offener Rest:** Kompakte perspektivgebundene Geschichte aus bestehenden Events, Erinnerungen, Fakten und tatsächlichen Absprachen/Teilnahmen; auch in #npc und Personenkarten nur dem Spieler bekannte Erlebnisse. Persönlicher Moment und bedeutsame Wendepunkte, Routinekämpfe/Reisen zusammenfassen. Clerk: bezeugte Abgaben; R2-07 in .277 bleibt separater Minimalfix.
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag) · **Forschung:** C
+- **Besitzstand:** .277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.; .278 C-0 (C4-B, C10-B, ENT-138/147): sharedHistory/historyText – perspektivgebundene Geschichte aus Kennenlernen, Partyspannen, Kampfdatensatz (Seiten, Gefallene, Boss nach Profil), Verträgen mit eigenem Anteil; Narratorkarte, Begleiterblock, KNOWN PEOPLE, #npc und Personenkarte (Alarics Sicht)
 - **Beobachtung:** Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags.
 - **Bedingung:** C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.
 - **Leitplanke:** Teilnahme/Kampfseite explizit prüfen, Gegner nicht zu Mitstreitern machen, Boss/Überleben/Verletzung mechanisch belegen statt Namensregex; Zahlungen nur nach tatsächlicher Wahrnehmung, keine geheimen oder fremden Informationen. Identität/Namenswissen/seen und Revision schützen. Keine Gefühlsbehauptung, neue Bank oder Modellzusammenfassung.
+- **Codebelege (.276 `cd5a9536`, `avereth-engine/`):** `src/knowledge.js sharedHistory/historyText/salience` · `src/engine.js fightRecord` · `src/party.js reduceParty spans` · `src/commands.js npc` · `src/ui/model/people.js history`
 - **Siehe:** [NPC-10](#npc-10), [NPC-13](#npc-13), [UI-I3](#ui-i3), [WELT-12](#welt-12), [ENT-90](#ent-90), [ENT-93](#ent-93), [ENT-96](#ent-96), [ENT-98](#ent-98), [NPC-02](#npc-02), [PARTY-01](#party-01)
-- **Belege:** [Forschung C §7.4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#74-gemeinsame-geschichte-als-deterministische-kartenzeile-prototyp-exp-03) · [Entscheidung C4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c4) · [Experiment 03](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/skripte/exp03_gemeinsame_geschichte.mjs) · [User21-Fortsetzung, GPT R2-07](../testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C4](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Claude-Gegenreview User21-Fortsetzung (R2-05–08)](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) · [Abnahme und Installation .277](../recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md)
+- **Belege:** [Forschung C §7.4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#74-gemeinsame-geschichte-als-deterministische-kartenzeile-prototyp-exp-03) · [Entscheidung C4](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c4) · [Experiment 03](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/skripte/exp03_gemeinsame_geschichte.mjs) · [User21-Fortsetzung, GPT R2-07](../testrun_10b/user-20261130-143042-276/fortsetzung_2/REVIEW_2.md) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C4](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c4) · [Nutzerentscheidung und GPT-Präzisierung C7](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c7) · [Nutzerentscheidung und GPT-Präzisierung C10](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Claude-Gegenreview User21-Fortsetzung (R2-05–08)](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) · [Abnahme und Installation .277](../recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="npc-15"></a>
 
@@ -2742,18 +2745,18 @@
 ### ENT-57 · Reisefenster: Halt nur bei Gefahr und tatsächlichem Hindernis
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
-- **Inhalt/Grund:** U1-B: Gefahr und ein tatsächlich den Weg blockierendes Hindernis halten an; harmlose Begegnungen, Funde und Seltsames werden unterwegs bemerkt. Gewählte Reise läuft ohne zusätzliche Pflichtnachricht bis zum zulässigen Ziel weiter. Kein automatischer Handel, Betreten, Folgen oder Umweg. Die Engine unterscheidet offenes Fenster und angeordneten Halt (auch world.js/roadStop), keine bloße Promptänderung. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Inhalt/Grund:** U1-B: Gefahr und ein tatsächlich den Weg blockierendes Hindernis halten an; harmlose Begegnungen, Funde und Seltsames werden unterwegs bemerkt. Gewählte Reise läuft ohne zusätzliche Pflichtnachricht bis zum zulässigen Ziel weiter. Kein automatischer Handel, Betreten, Folgen oder Umweg. Die Engine unterscheidet offenes Fenster und angeordneten Halt (auch world.js/roadStop), keine bloße Promptänderung. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-02](#welt-02), [WELT-01](#welt-01)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U1](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u1) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-58"></a>
 
 ### ENT-58 · PULSE auf dem Überlandweg zum Dungeon und zurück
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
-- **Inhalt/Grund:** U2-B: Der gewöhnliche Überlandteil würfelt in beiden Richtungen. Zusammen mit U1: nur ein tatsächlicher Halt unterbricht, harmlose Fenster verhindern den gewählten zulässigen Dungeoneintritt nicht. Chronologische Reihenfolge von Weg, D9-Fallen, Ankunft und Dungeonreservierung erhalten; bei Halt keine spätere Etappe, Abgabe oder Zahlung buchen und keine Dungeonreferenz vorzeitig verbrauchen. Kein zweiter PULSE-Wurf, keine neue Eintrittsentscheidung und keine zusätzlichen Pflichtnachrichten. Ersetzt F1-a für einen künftigen Build, nicht den Besitzstand .276. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Inhalt/Grund:** U2-B: Der gewöhnliche Überlandteil würfelt in beiden Richtungen. Zusammen mit U1: nur ein tatsächlicher Halt unterbricht, harmlose Fenster verhindern den gewählten zulässigen Dungeoneintritt nicht. Chronologische Reihenfolge von Weg, D9-Fallen, Ankunft und Dungeonreservierung erhalten; bei Halt keine spätere Etappe, Abgabe oder Zahlung buchen und keine Dungeonreferenz vorzeitig verbrauchen. Kein zweiter PULSE-Wurf, keine neue Eintrittsentscheidung und keine zusätzlichen Pflichtnachrichten. Ersetzt F1-a für einen künftigen Build, nicht den Besitzstand .276. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-02](#welt-02), [WELT-15](#welt-15), [QUEST-11](#quest-11), [ENT-14](#ent-14)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U2](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u2) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-59"></a>
 
@@ -2787,18 +2790,18 @@
 ### ENT-62 · Wache und geschütztes Lager beeinflussen Gefahrenfolgen
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
-- **Inhalt/Grund:** U6-B: Wache erhält einen mechanisch wirksamen Vorteil für rechtzeitige Wahrnehmung und Vorbereitung, nicht für die PULSE-Chance. Keine Garantie, jeden Gegner zu entdecken oder alle sofort kampfbereit zu machen; vorhandene Kampf-/Wahrnehmungsmechanik, tatsächlicher Wachposten und geopferte Regeneration müssen zusammenpassen. Geschütztes Lager schützt plausibel vor Wetter, nicht automatisch vor Monstern. Kein Dauerschleichen, zweiter PULSE-Wurf oder komplexes Lagersystem. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Inhalt/Grund:** U6-B: Wache erhält einen mechanisch wirksamen Vorteil für rechtzeitige Wahrnehmung und Vorbereitung, nicht für die PULSE-Chance. Keine Garantie, jeden Gegner zu entdecken oder alle sofort kampfbereit zu machen; vorhandene Kampf-/Wahrnehmungsmechanik, tatsächlicher Wachposten und geopferte Regeneration müssen zusammenpassen. Geschütztes Lager schützt plausibel vor Wetter, nicht automatisch vor Monstern. Kein Dauerschleichen, zweiter PULSE-Wurf oder komplexes Lagersystem. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-11](#welt-11), [WELT-03](#welt-03), [ENT-39](#ent-39)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U6](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u6) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-63"></a>
 
 ### ENT-63 · Offene Stadtorte korrekt klassifizieren
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
-- **Inhalt/Grund:** U7-B: Tatsächlich offene Marktplätze, Stadttore, Brücken, Häfen und Stadtrand innerhalb der Siedlung werden als Außenbereiche behandelt; keine pauschale sichere Unterkunft. Außerhalb der Siedlung gelten passende Wildnis-/Reiseregeln; echte Innenräume behalten Schutz. Vorhandene Ortsarten und belegte Merkmale vor neuer Wortliste/Ortsdatenbank; shared outdoorsInTown-Verbraucher (u. a. Zuschauer im Kampf) und Nebenwirkungen gezielt prüfen. Beschlossene Zielregel, noch nicht implementiert oder beauftragt.
+- **Inhalt/Grund:** U7-B: Tatsächlich offene Marktplätze, Stadttore, Brücken, Häfen und Stadtrand innerhalb der Siedlung werden als Außenbereiche behandelt; keine pauschale sichere Unterkunft. Außerhalb der Siedlung gelten passende Wildnis-/Reiseregeln; echte Innenräume behalten Schutz. Vorhandene Ortsarten und belegte Merkmale vor neuer Wortliste/Ortsdatenbank; shared outdoorsInTown-Verbraucher (u. a. Zuschauer im Kampf) und Nebenwirkungen gezielt prüfen. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-03](#welt-03), [WELT-01](#welt-01), [WELT-13](#welt-13)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U7](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u7) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-64"></a>
 
@@ -3389,27 +3392,27 @@
 ### ENT-129 · Zuschauer an tatsächlich belebten offenen Stadtorten
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
-- **Inhalt/Grund:** D1-A: Offene Stadtplätze wie Straßen behandeln, Zuschauer aber nur bei plausibel tatsächlicher Belebung; kein automatischer Menschenandrang am verlassenen Platz. Gezielter Kampf unverändert, Flächenwirkung nach bestehender Mechanik. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** D1-A: Offene Stadtplätze wie Straßen behandeln, Zuschauer aber nur bei plausibel tatsächlicher Belebung; kein automatischer Menschenandrang am verlassenen Platz. Gezielter Kampf unverändert, Flächenwirkung nach bestehender Mechanik. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-03](#welt-03), [ENT-63](#ent-63)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-130"></a>
 
 ### ENT-130 · Alaric kann ausdrücklich selbst Wache halten
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
-- **Inhalt/Grund:** D2-A: Bewusst gewähltes Wachbleiben und Beobachten, nicht jedes Warten, ermöglicht die vorhandene Wahrnehmungsprüfung. Wachende verzichten auf Erholung. Erfolg kann Hinterhalt verhindern und Vorbereitung verbessern, ohne garantierte Mindestdistanz oder First Strike; räumlich belegte Lage bleibt maßgeblich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** D2-A: Bewusst gewähltes Wachbleiben und Beobachten, nicht jedes Warten, ermöglicht die vorhandene Wahrnehmungsprüfung. Wachende verzichten auf Erholung. Erfolg kann Hinterhalt verhindern und Vorbereitung verbessern, ohne garantierte Mindestdistanz oder First Strike; räumlich belegte Lage bleibt maßgeblich. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-11](#welt-11), [ENT-62](#ent-62)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-131"></a>
 
 ### ENT-131 · Tatsächlich genutzter Wetterschutz bei Rast
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
-- **Inhalt/Grund:** D3-B: Natürlicher oder baulicher Schutz und tatsächlich verwendetes Zelt/Plane können Wetterfolgen mindern. Besitz oder bloßer Ortsname allein ist kein sicherer Nutzungsbeleg. Aufbau kann Teil derselben Rast sein, kein Pflichtzug. Nur Wetter, nicht jedes Hindernis, wird dadurch nicht unterbrechend; Gefahr bleibt möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** D3-B: Natürlicher oder baulicher Schutz und tatsächlich verwendetes Zelt/Plane können Wetterfolgen mindern. Besitz oder bloßer Ortsname allein ist kein sicherer Nutzungsbeleg. Aufbau kann Teil derselben Rast sein, kein Pflichtzug. Nur Wetter, nicht jedes Hindernis, wird dadurch nicht unterbrechend; Gefahr bleibt möglich. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-03](#welt-03), [WELT-11](#welt-11), [ENT-62](#ent-62)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-132"></a>
 
@@ -3425,18 +3428,18 @@
 ### ENT-133 · Offene Stadtorte über gespeichertes Merkmal klassifizieren
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
-- **Inhalt/Grund:** D5-A: Kleines strukturiertes Merkmal für belegte offene/innere Orte; vorhandene Ortsarten, Tags und explizite Merkmale vor Namensheuristik. Fehlende Angabe ist nicht automatisch ein sicherer Innenraum; gesicherte Innenräume behalten Schutz. Verbraucher gezielt prüfen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** D5-A: Kleines strukturiertes Merkmal für belegte offene/innere Orte; vorhandene Ortsarten, Tags und explizite Merkmale vor Namensheuristik. Fehlende Angabe ist nicht automatisch ein sicherer Innenraum; gesicherte Innenräume behalten Schutz. Verbraucher gezielt prüfen. Umgesetzt in .278 (Fachplan B Paket 1; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [WELT-03](#welt-03), [ENT-63](#ent-63)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-134"></a>
 
 ### ENT-134 · Mechanische PULSE-Grundlage vor Ereignisausbau separat abnehmen
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan B)
-- **Inhalt/Grund:** D6-A: Paket 1 getrennt von Paket 2 implementieren und technisch abnehmen; Paket 2 mit C koordinieren. Keine Pflicht zu persönlichem Spieltest nach jedem Teilpaket; Buildreihenfolge übergreifend später festlegen. Durchgangsort nur bei belegter Unterwegs-Situation, Abschied am Start bleibt dort; belegte Weiterreise ohne künstlichen Pflichtzug, keine erfundene Ankunft. Halt nur bei echter Gefahr oder tatsächlicher Blockade mit neuer Spielerentscheidung, vor späteren Buchungen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** D6-A: Paket 1 getrennt von Paket 2 implementieren und technisch abnehmen; Paket 2 mit C koordinieren. Keine Pflicht zu persönlichem Spieltest nach jedem Teilpaket; Buildreihenfolge übergreifend später festlegen. Durchgangsort nur bei belegter Unterwegs-Situation, Abschied am Start bleibt dort; belegte Weiterreise ohne künstlichen Pflichtzug, keine erfundene Ankunft. Halt nur bei echter Gefahr oder tatsächlicher Blockade mit neuer Spielerentscheidung, vor späteren Buchungen. Befolgt in .278: Paket 1 ohne Ereignisausbau umgesetzt und getrennt technisch abgenommen (GPT-Diffreview ausstehend); Paket 2 folgt gesondert mit C-2.
 - **Siehe:** [WELT-02](#welt-02), [WELT-06](#welt-06), [WELT-15](#welt-15), [ENT-57](#ent-57), [ENT-58](#ent-58), [ENT-68](#ent-68)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md#12-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-135"></a>
 
@@ -3461,18 +3464,18 @@
 ### ENT-137 · Situationsabhängiges soziales Kontextbudget
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
-- **Inhalt/Grund:** C-F2-B: Sozialanteil nach Relevanz, Situation und Gesamtprompt; 180 Tokens/13 % als Mess- und Planungsorientierung, nicht als feste Spielregel. Mechanisch notwendiger Kontext hat Vorrang, persönliche Gespräche können mehr relevante Geschichte erhalten. Keine zusätzlichen Modellaufrufe; tatsächliche Gesamtprompts messen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** C-F2-B: Sozialanteil nach Relevanz, Situation und Gesamtprompt; 180 Tokens/13 % als Mess- und Planungsorientierung, nicht als feste Spielregel. Mechanisch notwendiger Kontext hat Vorrang, persönliche Gespräche können mehr relevante Geschichte erhalten. Keine zusätzlichen Modellaufrufe; tatsächliche Gesamtprompts messen. Umgesetzt in .278 (C-0): Sozialanteil von KNOWN PEOPLE nach Situation (kein Anteil im Kampf, 180 Tokens/13 %, im Gespräch ×1,5), hinter Pflichtangaben, eigener Erinnerung und Szenenabschnitten; Diagnose je Zug; gemessen an 1070 Zügen (technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [NPC-04](#npc-04), [NPC-13](#npc-13), [TECH-05](#tech-05), [ENT-93](#ent-93), [ENT-96](#ent-96)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-138"></a>
 
 ### ENT-138 · Gemeinsame Kampferlebnisse und belegte kritische Zustände
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
-- **Inhalt/Grund:** C-F3-B: Tatsächliche Teilnahme und Kampfseite statt XP-Anspruch für gemeinsame Geschichte; mitkämpfende Gefallene und Geflohene bleiben erfasst, bloße Zeugen sind keine Mitstreiter. Kritische Zwischenzustände und Rettungen nur aus tatsächlich gebuchten Belegen. Kein neuer Downed-Zustand, keine Wiederbelebung. XP-Regeln bleiben unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** C-F3-B: Tatsächliche Teilnahme und Kampfseite statt XP-Anspruch für gemeinsame Geschichte; mitkämpfende Gefallene und Geflohene bleiben erfasst, bloße Zeugen sind keine Mitstreiter. Kritische Zwischenzustände und Rettungen nur aus tatsächlich gebuchten Belegen. Kein neuer Downed-Zustand, keine Wiederbelebung. XP-Regeln bleiben unverändert. Umgesetzt in .278 (C-0): Kampfdatensatz mit Seiten, Schicksalen, Boss nach Profil und Beinahe-Tod aus der Buchung; XP-Regeln unverändert (technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [NPC-14](#npc-14), [PARTY-01](#party-01), [ENT-90](#ent-90), [ENT-96](#ent-96), [ENT-12](#ent-12)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-139"></a>
 
@@ -3488,9 +3491,9 @@
 ### ENT-140 · Abwesende Begleiter bei Relevanz kompakt erinnern
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
-- **Inhalt/Grund:** C-F5-C: Anwesende Begleiter mit nötigem mechanischem Kontext; wartende oder abwesende bei Relevanz kompakt mit letztem bekanntem Standort und NOT PRESENT, keine vollständige Karte pro Zug, keine automatische Teilnahme oder fremdes Wissen. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** C-F5-C: Anwesende Begleiter mit nötigem mechanischem Kontext; wartende oder abwesende bei Relevanz kompakt mit letztem bekanntem Standort und NOT PRESENT, keine vollständige Karte pro Zug, keine automatische Teilnahme oder fremdes Wissen. Umgesetzt in .278 (C-0): Begleiterblock und AWAY-Zeile mit letztem bekanntem Ort und NOT PRESENT nur bei Erwähnung (technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [NPC-13](#npc-13), [NPC-14](#npc-14), [PARTY-06](#party-06), [ENT-90](#ent-90), [ENT-97](#ent-97)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-141"></a>
 
@@ -3524,9 +3527,9 @@
 ### ENT-144 · Dauerhafte Rolle inhaltlich von Tätigkeit und Erfahrung trennen
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
-- **Inhalt/Grund:** GPT-C-03: Beruf/mehrteilige dauerhafte Rolle schützen, situative Tätigkeit und vergangene Erfahrung getrennt speichern. Keine starre Vier-Wörter-Grenze als alleinige Entscheidungsgrundlage. Belegter Berufswechsel bleibt möglich. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** GPT-C-03: Beruf/mehrteilige dauerhafte Rolle schützen, situative Tätigkeit und vergangene Erfahrung getrennt speichern. Keine starre Vier-Wörter-Grenze als alleinige Entscheidungsgrundlage. Belegter Berufswechsel bleibt möglich. Umgesetzt in .278 (Fachplan C Stufe C-0; technisch abgenommen, GPT-Diffreview ausstehend).
 - **Siehe:** [NPC-13](#npc-13), [NPC-03](#npc-03), [ENT-89](#ent-89)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-145"></a>
 
@@ -3551,9 +3554,9 @@
 ### ENT-147 · Bekannte persönliche Informationen für den Spieler zugänglich halten
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Fachplan C, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Fachplan C)
-- **Inhalt/Grund:** GPT-C-06: Verborgene Deutungen, Gedanken, Notizen und geheime Absichten bleiben geschützt. Tatsächlich wahrgenommene Eigenschaften, ausgesprochene Wünsche, Treffpunkte und persönliche Momente dürfen als belegtes Spielerwissen angezeigt werden, später auch in NPC-Verzeichnis oder Journal. Keine Einsicht in fremde Gedanken oder Beziehungspunkte. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
+- **Inhalt/Grund:** GPT-C-06: Verborgene Deutungen, Gedanken, Notizen und geheime Absichten bleiben geschützt. Tatsächlich wahrgenommene Eigenschaften, ausgesprochene Wünsche, Treffpunkte und persönliche Momente dürfen als belegtes Spielerwissen angezeigt werden, später auch in NPC-Verzeichnis oder Journal. Keine Einsicht in fremde Gedanken oder Beziehungspunkte. Für C-0 umgesetzt in .278: #npc und Personenkarte zeigen die gemeinsame Geschichte aus Alarics Sicht, ohne Wunden, Anker oder Gedanken der Person; gilt weiter für spätere Stufen (Notizen, Absichten). Technisch abgenommen, GPT-Diffreview ausstehend.
 - **Siehe:** [NPC-13](#npc-13), [NPC-14](#npc-14), [NPC-16](#npc-16), [NPC-08](#npc-08), [UI-I2](#ui-i2), [UI-I3](#ui-i3), [ENT-95](#ent-95)
-- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen)
+- **Belege:** [Bestätigte Detailentscheidung und GPT-Präzisierungen](../recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md#13-bestätigte-detailentscheidungen-und-gpt-präzisierungen) · [Abnahme .278](../recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)
 
 <a name="ent-148"></a>
 

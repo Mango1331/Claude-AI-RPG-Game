@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 138 Einträge (24 umgesetzt, 44 teilweise, 68 nicht umgesetzt, 2 ungeklärt) · 68 Entscheidungen.
+**Stand 2026-11-30:** 140 Einträge (19 umgesetzt, 50 teilweise, 69 nicht umgesetzt, 2 ungeklärt) · 72 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -34,11 +34,13 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [WELT-20](ideenregister/REGISTER.md#welt-20) | PULSE-Vielfalt innerhalb der Arten und weiches Motivgedächtnis | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Mehr Spielarten und ortsgebundene Motive je bestehender Art; die letzten zwei tatsächlichen Vorfälle bei passenden offenen Fenstern als kurze abgeleitete Erinnerung. Diagnosefelder zur Auswertung.; Lebendigere Ereignisse; Umsetzung gesondert zu beauftragen. |
 | [WELT-21](ideenregister/REGISTER.md#welt-21) | Markttage, Feste und Händlerzüge als begrenzter Siedlungskalender | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Wenige konsistent abgeleitete besondere lokale Tage aus Seed, Siedlung und Spieltag.; Später mit Forschung G/Stadtgrundgerüst; nicht erster PULSE-Patch. |
 | [WELT-22](ideenregister/REGISTER.md#welt-22) | Abgeleitete Entwicklungsstände offener Angelegenheiten | nicht umgesetzt | beschlossen · Nutzer (Forschung B, 30.11.2026) | Nach Gerüchten schrittweise situationsgebundene Entwicklungsanlässe aus vorhandenem Thread und verstrichener Spielzeit ableiten.; Nach WELT-05 und natürlichem Bedarfsbeleg. |
+| [WELT-23](ideenregister/REGISTER.md#welt-23) | Organische Ortskenntnis getrennt vom Weltbestand (Startwissen) | nicht umgesetzt | beschlossen · Nutzer (User21/.277, 30.11.2026) | E1-B: Startort, Startstadt, genanntes Reich, öffentlich auffindbare örtliche Gilde; andere Städte/Dungeons/Orte erst durch glaubwürdige Information oder Entdeckung bekannt. Gemeinsame, revisionssichere Wissensgrundlage für UI, #go und Freitext.; Gezielte Umsetzung und Abnahme nach gesondertem Start des Claude-Auftrags. |
 
 ### NPC – NPC-Gedächtnis und Beziehungen
 
 | ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
 |---|---|---|---|---|
+| [NPC-02](ideenregister/REGISTER.md#npc-02) | Stabile NPC-Identität, Wiederbegegnung und Rollenwissen | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Namenswissen (Teilname/voller Name) und legitimer Erwerb in Engine/Extractor; tatsächliches Namensetikett in NPC-Erinnerungen und anderen Verbrauchern, keine Namenslecks oder automatische Partykenntnis. |
 | [NPC-04](ideenregister/REGISTER.md#npc-04) | Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4) | nicht umgesetzt | zurückgestellt · Roadmap | automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen; natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C |
 | [NPC-05](ideenregister/REGISTER.md#npc-05) | Spieler markiert wichtige NPCs (`#npc pin`) | nicht umgesetzt | zur Entscheidung · Nutzer | – |
 | [NPC-06](ideenregister/REGISTER.md#npc-06) | NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5) | nicht umgesetzt | zurückgestellt · Roadmap | begrenzte Absichten mit kleinen Folgen während Abwesenheit; nach E4 und PULSE-Evidenz |
@@ -52,8 +54,8 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 
 | ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
 |---|---|---|---|---|
+| [PARTY-01](ideenregister/REGISTER.md#party-01) | Dauerhafte Party, gemeinsamer Kampf, Teilung | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest. Sachbeute ohne abweichende Geldabrede bleibt gewöhnlicher Anteil; bestehende Ansprüche, Austritt, Abwesenheit, Tod und Zahlungen schützen. |
 | [PARTY-02](ideenregister/REGISTER.md#party-02) | Party-Onboarding: wann und wie einladen | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
-| [PARTY-03](ideenregister/REGISTER.md#party-03) | Mehrfacheinladung in einem Zug | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
 | [PARTY-04](ideenregister/REGISTER.md#party-04) | P7: Party-Rückübersetzung im X-Vertrag vereinfachen | nicht umgesetzt | zurückgestellt · Nutzer | – |
 | [PARTY-05](ideenregister/REGISTER.md#party-05) | Begleiter: Abfangen, Warten, Obergrenze, eigenes Wachstum, Nachlass, E-Söldner | teilweise | vorgeschlagen · Fachplan/Reviewer | Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug; natürliches Spiel; Forschung C |
 
@@ -74,6 +76,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [KAMPF-13](ideenregister/REGISTER.md#kampf-13) | Fluchtmalus −10 → −5 je weiterem Verfolger; Gruppen-Burst | nicht umgesetzt | vorgeschlagen · Fachplan (Kampfwerte .71/.72) | – |
 | [KAMPF-14](ideenregister/REGISTER.md#kampf-14) | Echte ortsgebundene Deckung als PC-Nebenaktion | nicht umgesetzt | vorgeschlagen · Fachplan .208 | – |
 | [KAMPF-15](ideenregister/REGISTER.md#kampf-15) | Aktionsökonomie-Erweiterungen: Flucht plus defensive Nebenaktion, spätere Minor-Skills, schnellerer Nahkampf | nicht umgesetzt | zurückgestellt · Fachplan (Main/Minor) | – |
+| [KAMPF-16](ideenregister/REGISTER.md#kampf-16) | Schleichprobe ohne eigene kooperierende Begleiter als Beobachter | nicht umgesetzt | beschlossen · Nutzer (User21/.277, 30.11.2026) | R2-03: eigene anwesende lebende Party nicht in gegnerische Beobachterauswahl einbeziehen; ihre Awareness nicht ändern. Nur Begleiter: kein unnötiger Widerstandswurf. scene.concealed-Verbraucher und NPC-Darstellung prüfen.; Gezielte Umsetzung und Abnahme nach gesondertem Start des Claude-Auftrags. |
 
 ### MON – Monster und Beute
 
@@ -108,6 +111,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [QUEST-06](ideenregister/REGISTER.md#quest-06) | Board bei Ankunft erzeugen; Gerüchte als Auftragsinspiration | nicht umgesetzt | vorgeschlagen · Katalog 04 | Board früher erzeugen |
 | [QUEST-09](ideenregister/REGISTER.md#quest-09) | Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege | teilweise | vorgeschlagen · Roadmap | Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND; E-Erfahrung; Forschung D |
 | [QUEST-10](ideenregister/REGISTER.md#quest-10) | Board mit Weltbezug: kausale Folgeaufträge, regionale Identität | nicht umgesetzt | vorgeschlagen · Katalog (141er) | kausale Folgeaufträge, regionale Identität |
+| [QUEST-11](ideenregister/REGISTER.md#quest-11) | Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege) | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Gemeinsame Eintrittsgruppe in Karte, Torblick, Gebührenangebot, Reiseoptionen, Eintritt und bestätigter Ankunft; Belegung nicht doppelt zählen. |
 
 ### HANDEL – Handel und Zahlungen
 
@@ -137,7 +141,10 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 
 | ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
 |---|---|---|---|---|
+| [UI-01](ideenregister/REGISTER.md#ui-01) | Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Ortstypen, kompakte Dungeonziele, Charakterreiter ohne Doppelungen, Skills aufklappbar, alte Charakter-/Party-HUDs standardmäßig ausblenden; einzigartige Weltinformationen und gespeicherte historische Daten erhalten. Kampfabschluss nur PC-Fortschritt; Begleiterentwicklung bleibt gebucht und im Partybereich nachvollziehbar. Verteilfläche entfernen, #assign und Punktestand erhalten. |
 | [UI-03](ideenregister/REGISTER.md#ui-03) | Ereignis- und Systemkarten (Zugkarte, Quest bereit, Clear, Level-up, Tod) | teilweise | beschlossen · Nutzer | eigene Todeskarte CHARACTER DEAD; eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel) |
+| [UI-06](ideenregister/REGISTER.md#ui-06) | Schematische Dungeonkarte | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Knotenbeschriftung und Linienführung im vorhandenen schematischen Konzept korrigieren, keine Geometrie oder Spoiler. |
+| [UI-07](ideenregister/REGISTER.md#ui-07) | Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen | teilweise | beschlossen · Nutzer (User21/.277, 30.11.2026) | Entwürfe von Bestätigungen unterscheiden, Party-Checkboxen nebeneinander/Umbruch, Reiter beim Start erzählter Züge schließen, Verwaltung/Entwurf/Bestätigung/Fehler offen lassen. Bestehenden Klick-/Tastatur-/Generierungsschutz erhalten. |
 | [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt |
 | [UI-09](ideenregister/REGISTER.md#ui-09) | Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld | nicht umgesetzt | vorgeschlagen · Reviewer (Analyse .200) | Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt; nur bei wieder belegter Reparaturlast |
 | [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | zurückgestellt · Nutzer | Auswahlkarten senden die gewöhnliche Erstellungsnachricht; optional, unbeauftragt |
@@ -196,14 +203,14 @@ Unpriorisierte Erweiterungsideen, kein Implementierungsauftrag; Text unveränder
 Vollständig umgesetzte historische Ideen (Einzelheiten im Register):
 
 - **WELT:** [WELT-01](ideenregister/REGISTER.md#welt-01) PULSE: ein deterministisches Ereignisfenster je geeignetem Zug · [WELT-09](ideenregister/REGISTER.md#welt-09) Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch)
-- **NPC:** [NPC-02](ideenregister/REGISTER.md#npc-02) Stabile NPC-Identität, Wiederbegegnung und Rollenwissen · [NPC-03](ideenregister/REGISTER.md#npc-03) Absprachen und Persönlichkeitsanker (E2-B/E3)
-- **PARTY:** [PARTY-01](ideenregister/REGISTER.md#party-01) Dauerhafte Party, gemeinsamer Kampf, Teilung
+- **NPC:** [NPC-03](ideenregister/REGISTER.md#npc-03) Absprachen und Persönlichkeitsanker (E2-B/E3)
+- **PARTY:** [PARTY-03](ideenregister/REGISTER.md#party-03) Mehrfacheinladung in einem Zug
 - **KAMPF:** [KAMPF-01](ideenregister/REGISTER.md#kampf-01) Haupt- und Nebenaktion je Zug inkl. Charge-Extraband und NPC-Taktik
 - **MON:** [MON-02](ideenregister/REGISTER.md#mon-02) Besondere Belohnung Elite/Guardian/Boss (Bossloot V1) · [MON-03](ideenregister/REGISTER.md#mon-03) Lootqualität, automatische Beute, Sammelverkauf, Wertbereiche
 - **PROG:** [PROG-03](ideenregister/REGISTER.md#prog-03) Rang-/Qualitätskalibrierung der Ausrüstung (F/E) · [PROG-04](ideenregister/REGISTER.md#prog-04) Organische Skills, Klassen, Passive und Evolution
-- **QUEST:** [QUEST-07](ideenregister/REGISTER.md#quest-07) Dungeon-Cull-Credit mit Ortsbezug · [QUEST-08](ideenregister/REGISTER.md#quest-08) Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard) · [QUEST-11](ideenregister/REGISTER.md#quest-11) Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege)
+- **QUEST:** [QUEST-07](ideenregister/REGISTER.md#quest-07) Dungeon-Cull-Credit mit Ortsbezug · [QUEST-08](ideenregister/REGISTER.md#quest-08) Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard)
 - **PLAN:** [PLAN-04](ideenregister/REGISTER.md#plan-04) Agency-Regel in der tatsächlich verwendeten Character Description
-- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort
+- **UI:** [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort
 - **TECH:** [TECH-04](ideenregister/REGISTER.md#tech-04) Explorative Architekturvergleiche (Gen4, Resolver, Craft, dynamischer GM) · [TECH-07](ideenregister/REGISTER.md#tech-07) Provider-Caching A/B · [TECH-14](ideenregister/REGISTER.md#tech-14) Architektur- und Gerüstgrundsätze (bindender Zustand, Endzustände, Fakten vs. Behauptungen, Spielerwissen)
 - **PROZ:** [PROZ-02](ideenregister/REGISTER.md#proz-02) QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
 
@@ -283,6 +290,10 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-66](ideenregister/REGISTER.md#ent-66) | Echte Fraktions- und NPC-Uhren zurückgestellt | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
 | [ENT-67](ideenregister/REGISTER.md#ent-67) | Forschung B in das zentrale Register übernehmen | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
 | [ENT-68](ideenregister/REGISTER.md#ent-68) | Weltverankerung passend und freiwillig | festgelegt | Nutzer (Forschung B, 30.11.2026) | gilt |
+| [ENT-69](ideenregister/REGISTER.md#ent-69) | Organische Ortsentdeckung statt allgemeinem Regionswissen | festgelegt | Nutzer (User21/.277, 30.11.2026) | gilt |
+| [ENT-70](ideenregister/REGISTER.md#ent-70) | Gewöhnlicher Geldanteil trotz reiner Sachbeutevereinbarung | festgelegt | Nutzer (User21/.277, 30.11.2026) | gilt |
+| [ENT-71](ideenregister/REGISTER.md#ent-71) | Aktionsreiter beim Start erzählter Züge schließen | festgelegt | Nutzer (User21/.277, 30.11.2026) | gilt |
+| [ENT-72](ideenregister/REGISTER.md#ent-72) | Redundante alte HUDs ausblenden, Weltwissen erhalten | festgelegt | Nutzer (User21/.277, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

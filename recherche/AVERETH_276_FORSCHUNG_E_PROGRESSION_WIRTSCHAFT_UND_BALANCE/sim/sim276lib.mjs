@@ -188,10 +188,25 @@ export async function lib(root) {
     const rnd = () => { roll = Math.imul(roll ^ (roll >>> 15), 2246822507) >>> 0; roll = Math.imul(roll ^ (roll >>> 13), 3266489909) >>> 0; return ((roll ^ (roll >>> 16)) >>> 0) / 4294967296; };
     const chance = () => Math.min(pulse.cap_abs, pulse.cap_mult * dBase, dBase * (1 + pulse.step * streak)) / 100;
     const pct = c.rules.recovery.per_hour_pct;
+    // pol.grow: the PC (and companions) level up between fights from the XP actually won (product thresholds
+    // 100 × level, no refill: refill_on_level_up false); the new level's free points follow the same style weights
+    let cur = { ...base }, xpBank = 0;
     const doFight = (slot) => {
-      const r = fightOnce(base, slot.groups, seed * 131 + fights * 7 + 1, carry, pol, seed);
+      const r = fightOnce(cur, slot.groups, seed * 131 + fights * 7 + 1, carry, pol, seed);
       fights++; totalRounds += r.rounds; potions += r.potions; xpPc += r.xpPc;
       carry = { ...r.carry, max: r.max };
+      if (pol.grow && r.win) {
+        xpBank += r.xpPc; let lv = cur.level;
+        while (lv < 29 && xpBank >= lv * c.rules.progression.xp_to_next_per_level) { xpBank -= lv * c.rules.progression.xp_to_next_per_level; lv++; }
+        if (lv !== cur.level) {
+          const gain = lv - cur.level;
+          cur = { ...cur, level: lv, allies: (cur.allies || []).map((a) => ({ ...a, level: a.level + gain })) };
+          // max values of the new level (current values stay: no refill)
+          const probe = fightOnce(cur, [{ anchor: 'rat', levels: [1] }], 1, null, {}, seed);
+          carry.max = probe.max;
+          for (const [id, a] of Object.entries(carry.allies || {})) if (a.max && probe.carry.allies[id]?.max) a.max = probe.carry.allies[id].max;
+        }
+      }
       return r;
     };
     const restNeeded = () => {
@@ -235,7 +250,7 @@ export async function lib(root) {
       if (!r.win) return { cleared: false, pcDead: r.pcDead, fights, rounds: totalRounds, rests, restH, interrupts, potions, xpPc, failedAt: next.id, alliesAlive: r.allyAlive };
     }
     const allyDead = Object.values(carry?.allies || {}).filter((a) => a.dead).length;
-    return { cleared: true, pcDead: false, fights, rounds: totalRounds, rests, restH, interrupts, potions, xpPc, allyDead,
+    return { cleared: true, endLevel: cur.level, pcDead: false, fights, rounds: totalRounds, rests, restH, interrupts, potions, xpPc, allyDead,
       endHpPct: carry.pc.hp / carry.max.hp, endResPct: carry.pc[base.cls === 'mage' ? 'mp' : 'sta'] / carry.max[base.cls === 'mage' ? 'mp' : 'sta'] };
   }
 
@@ -245,7 +260,7 @@ export async function lib(root) {
     const avg = (f, rr = rows) => rr.length ? rr.reduce((a, r) => a + f(r), 0) / rr.length : null;
     const ok = rows.filter((r) => r.cleared);
     return { n, clear: Math.round(100 * ok.length / n), death: Math.round(100 * rows.filter((r) => r.pcDead).length / n),
-      rounds: avg((r) => r.rounds, ok), rests: avg((r) => r.rests, ok), restH: avg((r) => r.restH, ok), interrupts: avg((r) => r.interrupts),
+      rounds: avg((r) => r.rounds, ok), endLevel: avg((r) => r.endLevel || base.level, ok), rests: avg((r) => r.rests, ok), restH: avg((r) => r.restH, ok), interrupts: avg((r) => r.interrupts),
       potions: avg((r) => r.potions, ok), xpPc: avg((r) => r.xpPc, ok), allyDead: avg((r) => r.allyDead || 0, ok), endHp: avg((r) => r.endHpPct, ok),
       failedAt: Object.entries(rows.filter((r) => !r.cleared).reduce((m, r) => (m[r.failedAt] = (m[r.failedAt] || 0) + 1, m), {})).map(([k, v]) => `${k}:${v}`).join(' ') };
   }

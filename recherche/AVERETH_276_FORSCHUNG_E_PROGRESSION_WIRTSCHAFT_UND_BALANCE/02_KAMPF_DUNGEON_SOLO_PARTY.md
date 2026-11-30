@@ -36,6 +36,24 @@ Kennzeichen: **IST** Code/Content · **NAT** natürlicher Spielbeleg · **SIM** 
 
 Die Simulation trifft den natürlichen Verlauf in Größenordnung und Struktur. Ursache des schnellen Bosstods (IST): Fünf Akteure verursachen in einer Runde 47 + 19 + 23 + 19 + 36 = 144 Schaden; der Boss hat 120 HP und genau einen Zug pro Runde. Er greift den letzten Angreifer bzw. den nächsten Gegner an (`lineTarget`), nicht gezielt den Schwächsten.
 
+### 2b. Validierung an den fünf natürlichen Solo-Räumungen (Experiment V)
+
+Natürlich (Beleg 06): Fünf Mage-Läufe (User08, 12, 15, 18, 20) räumten eine F1-Etage **solo ab L1/L2**, mit **1–2 Rasten** (120–300 Spielminuten), tiefster HP-Stand 15–64 von ~80, keine Tränke, Ende auf **L5** vor der Abgabe. Entscheidend: Sie stiegen **innerhalb der Etage** auf (L1 → L3 nach dem ersten Kampf, Doppelaufstiege in 12 von 33 Fällen).
+
+Die Grundmatrix (A) hält das Level je Expedition fest. Mit Aufstieg zwischen den Kämpfen (`grow`: tatsächlich gewonnene XP, Produktschwellen, keine Auffüllung) ergibt sich für einen **L1-Rookie-Mage solo mit Rast** ([Rohdaten](daten/grow_results.json)):
+
+| Etage | festes Level | mit Aufstieg | Rasten / Std. (mit Aufstieg) | Endlevel | natürlich |
+|---|---|---|---|---|---|
+| Glimmerdeep F1 | 63 % | **100 %** | 1,4 / 7,2 | 6,0 | (nur Gruppe User21) |
+| Old Crown F1 | 63 % | **88 %** | 1,6 / 8,8 | 5,0 | 3/3 geräumt (User08, 18, 20) |
+| Mossback F1 | 13 % | **40 %** | 2,0 / 12,2 | 5,0 | 2/2 geräumt (User12, 15) |
+
+Ohne Rast scheitert der Rookie in allen Varianten (0 %), auch natürlich wurde vor der Wächterbegegnung meist gerastet. Warrior/Rogue-Rookies (nicht natürlich belegt): Glimmerdeep 47/20 %, Old Crown 57/15 %, Mossback 13/2 %.
+
+**Bewertung:** Die Simulation reproduziert das natürliche Muster (Rastzahl, Endlevel) und ist eher **pessimistisch** (Mossback 40 % gegen 2/2 natürliche Räumungen: natürliche Spieler eröffnen mit First Strike, wählen Distanz und investieren fast alle Punkte in INT). Für die Modellvergleiche zählt die Richtung; absolute Quoten sind untere Schätzungen. Unter M1 räumt der L1-Mage Glimmerdeep weiter zu 100 % (2,6 Rasten, Endlevel 7,2), Old Crown 88 %, Mossback 35 %.
+
+**Konsequenz für das Nutzerziel:** Schon ein **L1-Neuling** schafft eine F1-Etage solo – genau mit Rast als zentraler Ressource. Ein „starker, angemessen entwickelter F-Rank“ liegt deutlich darüber; für ihn sind die heutigen F1-Etagen **zu leicht**. Das Ziel betrifft daher weniger die F1-Etagen als **fehlende Etagen für die obere F-Hälfte** (§3, Befund 3).
+
 ## 3. Solo auf dem heutigen Content (Experiment A)
 
 Räumquote der ganzen F1-Etage in %, **ohne Rast / mit Rast (+2 Tränke)**, in Klammern mittlere Zahl der Rasten / Raststunden bei Rastpolitik:

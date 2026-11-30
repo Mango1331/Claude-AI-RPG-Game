@@ -28,7 +28,7 @@ import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
 import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT } from './knowledge.js';
+import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { parseCoin } from './economy.js';
@@ -1084,14 +1084,17 @@ export function selfIntro(s, emit, canonical = s.entities.pc?.full_name) {
     const short = s.facts[PC_NAME_FACT]?.o;
     discloseName(s, emit, PC_NAME_FACT, short);
     if (canonical && canonical !== short) discloseName(s, emit, PC_FULL_NAME_FACT, canonical);
+    // .277 (User21 R2-02): "call me Red" gives his surname alone; never "I'm red" (a word, not a naming)
+    const surname = pcNameParts(s).surname;
+    if (surname) discloseName(s, emit, PC_SURNAME_FACT, surname, { naming: true });
 }
 
-function discloseName(s, emit, factId, nameFact) {
+function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
     const input = String(s.last.input || '').replace(/’/g, "'");
     const escape = name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (!nameFact || s.scene.concealed.includes('pc')) return;
     // A name fact grants its entire value. A shortened introduction cannot disclose an unspoken surname.
-    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|i am|i'?m|call me|they call me)\\s+" + escape(nameFact) + "(?![\\p{L}\\p{N}'-])", 'iu');
+    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameFact) + "(?![\\p{L}\\p{N}'-])", 'iu');
     if (!intro.test(input)) return;
     const listeners = perceivers(s).filter(id => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware');
     const names = new Map();
@@ -1134,9 +1137,9 @@ function discloseName(s, emit, factId, nameFact) {
             .some(label => new RegExp('\\b' + escape(label) + '\\b', 'i').test(input)));
     const toAll = !vocatives.size && (GROUP_RE.test(input) || listeners.length === 1);
     for (const id of addressed.length ? addressed : toAll ? listeners : []) {
-        if (knows(s, id, factId)) continue;
+        if (knows(s, id, factId) || (factId === PC_SURNAME_FACT && pcNamesKnown(s, id).surname)) continue;
         if (!s.facts[factId]) {
-            for (const event of setFactEvents(s, { id: factId, s: 'pc', p: 'given_full_name', o: nameFact, visibility: 'secret', source: { kind: 'self_introduction' } })) emit(event);
+            for (const event of setFactEvents(s, { id: factId, s: 'pc', p: factId === PC_SURNAME_FACT ? 'surname' : 'given_full_name', o: nameFact, visibility: 'secret', source: { kind: 'self_introduction' } })) emit(event);
         }
         emit({ t: 'knowledge.gained', d: { who: id, about: factId, stance: 'knows', source: 'told:pc', turn: s.turn, minute: s.clock.minute } });
     }

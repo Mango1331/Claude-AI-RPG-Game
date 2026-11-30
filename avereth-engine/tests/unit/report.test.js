@@ -286,6 +286,8 @@ test('"Alaric", "Alaric Red" and "alaric_red" are Alaric in facts and learn; who
     for (const ref of ['Alaric', 'Alaric Red', 'alaric_red']) {
         const g = ready();
         g.reply({ new: [{ ref: 'clerk', kind: 'npc', desc: ['guild clerk'], band: 'ENGAGED' }] });
+        // .277 (User21 R2-02): the name has a source in this turn, his own words (it is written on the form)
+        g.input('*I write "Alaric Red" on the registration form*');
         const r = g.reply({ facts: [{ s: ref, p: 'guild_rank', o: 'Novice' }], learn: [{ who: 'clerk', s: ref, p: 'registered_name', o: 'Alaric Red', how: 'witnessed' }] });
         assert.deepEqual(r.rejected, [], ref);
         assert.equal(truth(g.state, 'pc', 'guild_rank')[0]?.o, 'Novice', ref);
@@ -294,6 +296,11 @@ test('"Alaric", "Alaric Red" and "alaric_red" are Alaric in facts and learn; who
         assert.deepEqual(Object.values(g.state.facts).filter((f) => f.s !== 'pc' && /alaric/i.test(f.s)), [], `${ref}: no stranger subject`);
         assert.equal(g.state.entities.pc.name, 'Alaric', ref);
     }
+    // .277: without a source in this turn (neither his words nor someone here who knows it) the name is not learned
+    const quiet = ready();
+    quiet.reply({ new: [{ ref: 'clerk', kind: 'npc', desc: ['guild clerk'], band: 'ENGAGED' }] });
+    quiet.reply({ learn: [{ who: 'clerk', s: 'Alaric', p: 'registered_name', o: 'Alaric Red', how: 'witnessed' }] });
+    assert.ok(!knows(quiet.state, 'npc.clerk', PC_NAME_FACT));
     // a name he may not go by is no knowledge of his name: an alias stays the fact it is
     const g = ready();
     g.reply({ new: [{ ref: 'clerk', kind: 'npc', desc: ['guild clerk'], band: 'ENGAGED' }] });
@@ -313,6 +320,7 @@ test('Alaric\'s name fact stays the player\'s: his full name keeps it, another n
     // set "pc name pc" (the object resolved to Alaric)
     const g = ready();
     g.reply({ new: [{ ref: 'clerk', kind: 'npc', desc: ['guild clerk'], band: 'ENGAGED' }] });
+    g.input('*I write "Alaric Red" on the registration form*'); // .277: the source of the name in this turn
     g.reply({ learn: [{ who: 'clerk', s: 'alaric_red', p: 'registered_name', o: 'Alaric Red', how: 'witnessed' }] });
     for (const f of [{ s: 'Alaric', p: 'full_name', o: 'Alaric Red' }, { s: 'alaric_red', p: 'name', o: 'Alaric Red' }, { s: 'pc', p: 'called', o: 'Alaric' }]) {
         const r = g.reply({ facts: [f] });

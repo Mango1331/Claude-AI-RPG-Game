@@ -57,6 +57,9 @@ const TERMINAL_STATUS = /^(?:dead|destroyed|ruined|razed|burned|burnt|burned dow
 export const PC_FULL_NAME_FACT = 'f.pc.given_full_name';
 export const PC_NAME_FACT = 'f.pc.name';
 export const PC_LOOK_FACT = 'f.pc.appearance';
+// .277 (User21 R2-02): his surname alone ("Red, was it?") is a name of his of its own; a person who knows only it knows
+// neither "Alaric" nor "Alaric Red". Created (secret) when someone first learns it.
+export const PC_SURNAME_FACT = 'f.pc.surname';
 
 export function normPredicate(p) {
     const k = normText(p).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
@@ -152,11 +155,102 @@ export function knows(state, who, about) {
     return !!(state.knowledge[who] && state.knowledge[who][about]);
 }
 
-/** How a character can identify Alaric: by name, by sight (name unknown), or not at all. */
+/** .277: Alaric's names: his given name, his surname (his full name minus the given name), his full name ('' if none). */
+export function pcNameParts(state) {
+    const given = state.entities.pc?.name || '';
+    const full = state.entities.pc?.full_name || state.facts[PC_FULL_NAME_FACT]?.o || given;
+    const surname = given && normText(full).startsWith(`${normText(given)} `) ? full.slice(given.length).trim() : '';
+    return { given, surname, full: surname ? full : '' };
+}
+
+/**
+ * .277: which of Alaric's names a value is: 'full' (also "Red, Alaric" as a ledger writes it), 'given', 'surname', or
+ * null for anything that is not one of his names.
+ */
+export function pcNamePart(state, value) {
+    const { given, surname, full } = pcNameParts(state);
+    // "Alaric, no family name" is "Alaric" (as the extractor's name comparison has always read it)
+    const v = normText(String(value || '')).replace(/[^\p{L}\p{N}' -]+/gu, ' ')
+        .replace(/\b(?:with )?(?:no|without) (?:family name|family|surname|last name)\b/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!v) return null;
+    const words = (t) => normText(t).split(' ').filter(Boolean).sort().join(' ');
+    if (full && (v === normText(full) || words(v) === words(full))) return 'full';
+    if (given && v === normText(given)) return 'given';
+    if (surname && v === normText(surname)) return 'surname';
+    // a campaign that never recorded his full name: "Alaric" with a family name added is still his given name
+    if (!full && given && v.startsWith(`${normText(given)} `)) return 'given';
+    return null;
+}
+
+/** .277: the names of Alaric this person knows (the full name holds both parts; both parts make the full name). */
+export function pcNamesKnown(state, who) {
+    if (who === 'pc') return { given: true, surname: true, full: true };
+    const full = knows(state, who, PC_FULL_NAME_FACT);
+    const given = full || knows(state, who, PC_NAME_FACT);
+    const surname = full || knows(state, who, PC_SURNAME_FACT);
+    return { given, surname, full: full || (given && surname && !!pcNameParts(state).surname) };
+}
+
+const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
+const NAME_PREDICATE_OF = { full: 'given_full_name', given: 'name', surname: 'surname' };
+const escapeRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const spoken = (text, name) => !!name && new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'iu').test(String(text || ''));
+
+const sig = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter((w) => w.length > 3);
+/** .277: does a teller's name ("guild plate/quest slip") name a thing Alaric actually holds? */
+function holdsThing(state, from) {
+    const words = new Set(sig(from));
+    const held = [...Object.values(state.objects || {}).filter((o) => o.holder?.entity === 'pc').map((o) => o.name),
+        ...Object.keys(state.entities.pc?.sheet?.inventory || {}).map((id) => id.replace(/_/g, ' '))];
+    return held.some((name) => { const w = sig(name); return w.length > 0 && w.some((x) => words.has(x)); });
+}
+
+/**
+ * .277 (User21 R2-02): where a person can have this name of Alaric's from in this turn, or null. Alaric's own words this
+ * turn (the player's message holds the name); someone else here who knows it and says it (from), or whom they overhear
+ * or whose word they repeat in their own speech. A name the story merely puts into someone's mouth, with nobody here
+ * who could have given it, is no source: no self-confirming leak, and presence or joining his party is none either.
+ */
+export function pcNameSource(state, who, part, { from = null, input = '', present = [] } = {}) {
+    const parts = pcNameParts(state);
+    if (!parts[part]) return null;
+    const said = part === 'full' ? spoken(input, parts.full) || (spoken(input, parts.given) && spoken(input, parts.surname)) : spoken(input, parts[part]);
+    if (from === 'pc') return said ? 'told:pc' : null;
+    const knowers = [...new Set(present)].filter((id) => id !== who && id !== 'pc' && state.entities[id]?.kind === 'npc'
+        && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part]);
+    // told by a person: that person, here and knowing it
+    if (from && state.entities[from]?.kind === 'npc') return knowers.includes(from) ? `told:${from}` : null;
+    // read on a thing of his that he holds (his Guild plate, a contract slip): only a thing he actually has (a legacy V3
+    // campaign keeps no such things and takes the reply's word for it, as before)
+    if (from && !state.entities[from] && (holdsThing(state, from) || state.meta?.runtime !== 'v4')) return 'witnessed';
+    return said ? 'told:pc' : knowers.length ? 'witnessed' : null;
+}
+
+/** .277: the events by which a person comes to know this name of Alaric's (its fact first, the first time anyone does). */
+export function pcNameEvents(state, who, part, source, at, pending = []) {
+    const out = [];
+    // the full name holds his given name: whoever learns "Alaric Red" also knows "Alaric" (the record every reader checks)
+    for (const p of part === 'full' ? ['full', 'given'] : [part]) {
+        const id = NAME_FACT_OF[p], o = pcNameParts(state)[p];
+        if (!id || !o) continue;
+        if (!state.facts[id] && !pending.some((e) => e.t === 'fact.asserted' && e.d.fact.id === id)) {
+            out.push(...setFactEvents(state, { id, s: 'pc', p: NAME_PREDICATE_OF[p], o, visibility: 'secret', source: { kind: 'name_learned' } }));
+        }
+        if (!knows(state, who, id) && !pending.some((e) => e.t === 'knowledge.gained' && e.d.who === who && e.d.about === id)) {
+            out.push({ t: 'knowledge.gained', d: { who, about: id, stance: 'knows', source, ...at } });
+        }
+    }
+    return out;
+}
+
+/** How a character can identify Alaric: by name (partial: only his surname), by sight (name unknown), or not at all. */
 export function pcIdentityFor(state, who) {
     if (who === 'pc') return { level: 'self', label: state.entities.pc.name };
+    const known = pcNamesKnown(state, who), parts = pcNameParts(state);
     if (knows(state, who, PC_FULL_NAME_FACT)) return { level: 'name', label: state.facts[PC_FULL_NAME_FACT].o };
-    if (knows(state, who, PC_NAME_FACT)) return { level: 'name', label: state.entities.pc.name };
+    if (known.full) return { level: 'name', label: parts.full };
+    if (known.given) return { level: 'name', label: state.entities.pc.name };
+    if (known.surname) return { level: 'name', label: parts.surname, partial: 'surname' };
     if (knows(state, who, PC_LOOK_FACT)) return { level: 'seen', label: 'the stranger' };
     return { level: 'unknown', label: 'someone unseen' };
 }
@@ -178,7 +272,9 @@ export function memoryText(state, m, viewer = null) {
     if (viewer && viewer !== 'pc') {
         // only a viewer who SAW Alaric in this moment can attribute it to him (by name if it knows the name)
         const saw = m.seen ? m.seen.includes(viewer) : true;
-        label = !saw ? 'someone unseen' : pcIdentityFor(state, viewer).level === 'name' ? name : 'the stranger';
+        // .277 (User21): the name this viewer actually knows him by: his given name, else only his surname
+        const known = pcNamesKnown(state, viewer);
+        label = !saw ? 'someone unseen' : known.given ? name : known.surname ? pcNameParts(state).surname : 'the stranger';
     }
     return m.text.split('{pc}').join(label);
 }

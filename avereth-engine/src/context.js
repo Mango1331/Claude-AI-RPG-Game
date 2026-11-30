@@ -17,7 +17,7 @@ import { skillOffers } from './v4/skill_growth.js';
 import { className, classText, classOffer } from './v4/class_growth.js';
 import {
     knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf,
-    isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, npcContinuity, FUNCTIONAL,
+    isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
 } from './knowledge.js';
 import { rank, pack, Bm25 } from './retrieval.js';
 import { threadCurrent } from './threads.js';
@@ -39,7 +39,7 @@ import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 export const DEFAULT_BUDGET = 1400;
 export const DEFAULT_RULES_BUDGET = 800;
 export const DEFAULT_RECENT_TURNS = 4; // turns still visible in the chat history are not retrieved again
-const IDENTITY_FACTS = new Set([PC_NAME_FACT, PC_LOOK_FACT, PC_FULL_NAME_FACT]);
+const IDENTITY_FACTS = new Set([PC_NAME_FACT, PC_LOOK_FACT, PC_FULL_NAME_FACT, PC_SURNAME_FACT]);
 const RECORD_PREDICATES = new Set(['occupation', 'appearance', 'voice', 'manner', 'interest', 'agenda']);
 // NPC E2-A (R5): a person's own account (docs/NPC_E2A_INTEGRITY.md)
 const SPEECH_PREDICATES = new Set(['says', 'said', 'remark', 'remarked', 'claims', 'claimed', 'reports', 'reported', 'mentions', 'mentioned', 'tells', 'told', 'rumor', 'rumour']);
@@ -227,7 +227,9 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         const ties = !v4 ? [] : currentFacts(state, (f) => f.s === id && f.visibility !== 'secret'
             && /\b(?:relationship|related|family|kin|parent|child|daughter|son|sibling|spouse|partner|friend|ally|serves|works_for|employer|member_of|affiliation)\b/i.test(String(f.p || '').replace(/_/g, ' '))).slice(-3);
         const ident = pcIdentityFor(state, id);
-        const idText = ident.level === 'name' ? (ident.label === state.entities.pc.name ? 'knows him by name' : 'knows him by name (' + ident.label + ')') : ident.level === 'seen' ? 'has seen him, does NOT know his name' : 'has never seen him';
+        // .277 (User21 R2-02): someone who knows only his surname knows him as that, and not as "Alaric"
+        const idText = ident.partial === 'surname' ? `knows him only as "${ident.label}", NOT his given name`
+            : ident.level === 'name' ? (ident.label === state.entities.pc.name ? 'knows him by name' : 'knows him by name (' + ident.label + ')') : ident.level === 'seen' ? 'has seen him, does NOT know his name' : 'has never seen him';
         lines.push(`  toward Alaric: ${attitudeLabel(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; ${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}`);
         if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content)).join('; ')}`);
         // NPC E2-B (R8, D4): what Alaric and this person agreed between them, open or settled

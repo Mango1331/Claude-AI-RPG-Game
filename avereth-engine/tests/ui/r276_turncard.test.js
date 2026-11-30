@@ -70,7 +70,7 @@ test('B3: over every archived turn a refused game step or a refused arrival is n
 test('C1: while the reply streams or its world reading runs, the card concludes nothing from the arrival still missing', async () => {
     const chat = structuredClone(U20.slice(0, 51));
     delete chat[49].extra.avereth;
-    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(FX.answers['49'])) });
+    await closedRoad(content, () => prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(FX.answers['49'])) }));
     const stored = chat[50].extra.avereth;
     // (a) the reply row without a record (streaming), (b) the host's stream placeholder, (c) processed, reading pending
     delete chat[50].extra.avereth;
@@ -92,11 +92,20 @@ test('C1: while the reply streams or its world reading runs, the card concludes 
 });
 
 /** User20 M49 again with a plan of its own and M50 with a world report of its own (the lead probes of the review). */
+// .278 B1 (1B, U2): the leg out of the catacombs (User20 M49) has its own road window since .278; its archived draw
+// (4.96 at 11 %) opens it as a danger, a halt that stops the later steps. These cases are about the way out and its
+// traps, so the road's window is kept closed for that turn (rules.pulse.force, tests only); the window itself:
+// tests/v4/b278_travel.test.js
+async function closedRoad(content, fn) {
+    const was = content.rules.pulse.force;
+    content.rules.pulse.force = { open: false };
+    try { return await fn(); } finally { content.rules.pulse.force = was; }
+}
 async function replay(commands, report) {
     const chat = structuredClone(U20.slice(0, 51));
     delete chat[49].extra.avereth;
     chat[49].mes = commands.map((c) => c.quote).join(', ');
-    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands }) }]) });
+    await closedRoad(content, () => prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands }) }]) }));
     delete chat[50].extra.avereth;
     assert.ok(processReplyAny(chat, 50, content, {}).extract);
     await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify(report) }]));

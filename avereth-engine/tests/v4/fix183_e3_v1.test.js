@@ -46,7 +46,7 @@ test('.183 E3-V-1 contract: the fact description names the 80-character limit an
     assert.match(fact.summary, /never this moment's mood, never Alaric's view of them/, 'the earlier rules stay');
     const system = extractorSystem(content.deltaVocab);
     assert.match(system, /at most 80 characters/);
-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands)');
+    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen)');
 });
 
 // ------------------------------------------------------------------------------------------------ the mark

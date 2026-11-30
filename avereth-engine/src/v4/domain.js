@@ -120,7 +120,7 @@ export function applyDomainEvent(state, e) {
                     st.counts = { outdoor: 0, settlement: 0, dungeon: 0, ...(st.counts || {}) };
                     st.counts[region] = d.open ? 0 : st.counts[region] + 1;
                 }
-                if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind }].slice(-4);
+                if (d.open) st.recent = [...st.recent, { turn: d.turn, frame: d.frame, kind: d.kind, ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}) }].slice(-4);
                 st.pause = d.exposure === 'pause' ? { at: d.at, turn: d.turn } : null;
             } else st.pause = { at: d.at, turn: d.turn };
             break;
@@ -667,7 +667,8 @@ export function seedPlaces(content, loc, startName, { organic = false } = {}) {
                 guild: [...(x.theme ? ['theme'] : []), ...(x.rank ? ['rank'] : []), ...Object.keys(x.levels || {}).map((n) => `level:${n}`), ...(x.control ? ['control'] : [])] } });
     }
     const at = `${loc.id}.verge`;
-    places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: [], by: 'content' });
+    // .278 B1 (1C, D5-A): the verge outside the town is open ground, marked as such (older campaigns: by its name)
+    places.push({ id: at, name: startName, kind: 'site', parent: loc.id, realm: loc.realm || null, tags: ['open'], by: 'content' });
     if (organic) {
         const known = new Set([loc.id, `${loc.id}.guild_hall`, loc.realm, at].filter(Boolean));
         for (const p of places) if (!known.has(p.id)) p.known = 'unknown';

@@ -72,7 +72,7 @@ export function travelTargetLines(state, content, outcome, narrator = false) {
         if (terms) lines.push(terms.refuse || `Entry requires the keeper's fee of ${terms.fee} cp.`);
         else if (!narrator && journeySection(state,go)) {
             lines.push(`If the reply ends just inside, report ${firstSection(state,root)} for the first section.`);
-        } else if (narrator && !go.enter.gate && !outcome.auth.pulse?.open) {
+        } else if (narrator && !go.enter.gate && !(outcome.auth.pulse?.halt ?? outcome.auth.pulse?.open)) {
             const preview = aheadEvents(state,content,{into:true,root,floor:1,section:1});
             if (preview) lines.push('Only if he actually crosses the gate:', ...preview.lines);
         }

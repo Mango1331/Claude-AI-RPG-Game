@@ -15,7 +15,7 @@ const available = (s,id) => s.scene.present.includes(id) && s.entities[id]?.kind
 
 const tacticLabels = {
     target:'Ziel bevorzugen', protect:'Person schützen', independent:'Ohne Ziel- oder Schutzpriorität',
-    front:'Vorne (normale Position)', rear:'Hinten beginnen', watch:'Wache (kein belegter Wachbonus, kann Erholung kosten)', rest:'Wache beenden',
+    front:'Vorne (normale Position)', rear:'Hinten beginnen', watch:'Wache (bemerkt Anschleichende eher, kostet die Erholung der Rast)', rest:'Wache beenden',
 };
 
 function activeCombatant(enc,id) {

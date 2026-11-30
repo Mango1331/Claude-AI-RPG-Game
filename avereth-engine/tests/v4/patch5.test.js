@@ -557,7 +557,9 @@ test('patch 5 (23, 24, 25): a parcel goes the whole way in his pack: no leg, int
         assert.equal(contractReady(s, content, s.quests['quest.parcel'], { c: true }).mode, 'not_delivered', 'the story\'s claim makes no delivery');
         assert.match(r.record.corrections.join('\n'), /NOT READY for turn-in yet: he still carries sealed parcel/);
         assert.equal(s.objects['obj.parcel'].holder.entity, 'pc');
-        // Blackgate: arriving is not handing over
+        // Blackgate: arriving is not handing over. .278 B1 (1A, U1): an open danger window is a halt that no arrival passes;
+        // the last leg's window here is a meeting on the road (a passing event), so he arrives as the story tells it
+        content.rules.pulse.force = { open: true, kind: 'meeting' };
         await say(g, '*I continue my journey*', CONTINUE);
         await g.reply('Blackgate at last; the customs house by the gate.', { expected: { 1: { arrived: true, at: 'loc.blackgate', with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 240 }, { seq: 2, type: 'person.new', ref: 'customs clerk', name: null, role: 'customs clerk', desc: ['ink-stained'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }] });
         s = g.state();

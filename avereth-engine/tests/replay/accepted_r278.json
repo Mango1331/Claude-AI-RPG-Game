@@ -1,0 +1,215 @@
+{
+ "inherits": "accepted_r277.json",
+ "engine": "4.3.0-c.6.6.278",
+ "purpose": ".278 B1 (Fachplan B package 1: U1, U2, U6, U7; ENT-57/58/62/63/129-135; GPT-B-01-05): records of the quick runs that differ from their .277 output, each classified by the exact kind of its difference and checked with that difference removed: protocol (the window's new diagnosis fields halt/passing on a closed or non-travel window; the new nullable delta fields arrive.open and unseen echoed as null in a rejected item), semantic (a town place that is open ground has the street's frame; an open travel window that is a passing event tells the road in passing; a halt is decided when the GO is authorized and the GO line says the stop). No record of a confirmed arrival, a fight, money, a quest or a fold changes.",
+ "cases": {
+  "b16-rogue-sale#13": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:fccf759da20adc5774828089c2f499fedbe50ea05324c36fe6ae370e702b49cb",
+   "previous": "sha256:d806feab63546d87978b9367d8ed3d22a294cb08cc543acfed54e36a5637c248"
+  },
+  "b16-rogue-sale#21": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b5c54b798529185e45011b2ce7a2771daec02a269f89e18129dc70d52a200fd3",
+   "previous": "sha256:16f73b35ad236502850af4e9c5162da347bca5a048d8420f93d1258063c56012"
+  },
+  "b16-rogue-sale#29": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.glassmere.weir_crossing_landing is an open place of the town (its name is an open place's, no building's), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 94.15 stays closed; nothing else changed",
+   "fingerprint": "sha256:07da171de46f76f8f37420d3dcb7692d97e9602d40ca814193aee96b7f280a3b",
+   "previous": "sha256:0cf51a9e1b73abd3651ded5350bbca7ec210b39479e4fe24eadb2ccd8c1fc2d9"
+  },
+  "b16-rogue-sale#57": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:49b0cc5eb59efa08b7b462f85165e3e5fac78d5732877d6671dbe83b4731d722",
+   "previous": "sha256:2821cc4be0674212f64d7707846a69b69e2e99348a1187d5ee8364029fe2f7b2"
+  },
+  "b16-rogue-sale#67": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:c9efd26c574ab9c072f872cf23d079f46b5b7b0c6e0e05158b9d9c0139ee457e",
+   "previous": "sha256:11a84857cf50abae4539be976b03089c299ec939b127122b5500e2a3b18b20e2"
+  },
+  "b16-rogue-sale#79": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:b3dfd467303a7986df281bae649ec519ee5a145c9b73436a154b67a95f763a53",
+   "previous": "sha256:1d77ad7904ef1eaa9a2ec5f3e574d00a27d6ef4f0ee9ac03485272505a906401"
+  },
+  "b18-mage#5": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.ashbridge.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 30.13 stays closed; nothing else changed",
+   "fingerprint": "sha256:518a811a3f68217d8a466799f75fdba09d9a44d6098b28b27fbc1a7a8a71f02c",
+   "previous": "sha256:fbe7d92ff56086915400d1923d1cd3b655f4d31ce4376478a591793b31709840"
+  },
+  "b18-mage#11": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:dbe3e3822698993713836b7ee130bc24e77d9a2ffd112b411d5c278c70a10572",
+   "previous": "sha256:5a0b16a8c996b36250fc6c4234d50f3570c2be10c82b718c2e0467238b8780ac"
+  },
+  "b18-mage#15": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:fafc65af7bb66b200b2c2eca72a5b221bea77c2626a3a2164800778a3af95d47",
+   "previous": "sha256:33ee30b6ec21de57c26f01c62e2108907bf67dde5582f640a5cbc376b286e90e"
+  },
+  "b18-mage#19": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:1c050f9107f28010489e3fdd58058c693dd986b8c9c3c4e5249ed7a3a1c9b29d",
+   "previous": "sha256:8a7b65a6890e7b863a4d0bc27fc522cfef06733a6710b4290d5d0ca33afb1426"
+  },
+  "b18-mage#27": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:49f34c4bb3f9c4e400cdb1c3a537bcdbc2796d887e6700b78fb30253c2cc5ee6",
+   "previous": "sha256:101a933b18fbd3c5ae1dcc0525ee10cff675494732fd67d009288a9da2318b34"
+  },
+  "b19-mage#5": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.ashbridge.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 78.78 stays closed; nothing else changed",
+   "fingerprint": "sha256:de9d188bfe24f03983c7285bf540580d8cfdf652a713ef9907ace8711c014865",
+   "previous": "sha256:f40016e4b1abe32dcc6aca9d0b4ca98ccdaca3600d98d4f86991d8f6ceb8559a"
+  },
+  "b19-mage#25": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:dbf6266cc4fc35a07c9f9231a1b0196b835370632ae74b3882e8434a16ddad45",
+   "previous": "sha256:0bcd90290783c3e114d6e95325ba1e91c3cf33dbd9d0dbc79fdd250133d89e04"
+  },
+  "b19-mage#29": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:73a0fee46cca9d32b0a1f4415f9f1e2405573fcfb47e5fe9492261d0966195b3",
+   "previous": "sha256:608011b20037bf4ef20dff6bb93b89ec92621e1061924f562c535e6cffa1c8e4"
+  },
+  "b19-mage#35": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:154045b1be9c529a0adc2b35471e4eb7cf47dd09ff846e3c1e961ae9bd5fc7f1",
+   "previous": "sha256:89e1cafe4489a95f1effbf2d0904ee0cc6e6fae6593e5c498a5e3cbdac69921f"
+  },
+  "b19-mage#43": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:5560009359e8e0665a3b24b9253c2431f7d56d636a4b8e5d1b286f078920998b",
+   "previous": "sha256:7657c1362569c159392c1e1db80be4898dd64caa90e943427c5ba2e7d1e482b5"
+  },
+  "b19-mage#46": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:727d92812849318bd111ae06ef0a30c1cc92262fe2c22c8a6e3ef3696270891f",
+   "previous": "sha256:65a445c244837dbd2eb0324c642f61944050cae0ec49b3623807e0ce6c939fb5"
+  },
+  "b19-mage#51": {
+   "category": "semantic",
+   "reason": ".278 B1 1A/1B (U1, GPT-B-02): the open obstacle (cue disruption, a blocking one) window of the leg is a halt, decided when the GO is authorized: pulse.rolled now precedes the step's own events (turn.begun,cmd.interpreted,intent.set,cmd.resolved,pulse.rolled,outcome.recorded -> turn.begun,cmd.interpreted,pulse.rolled,intent.set,cmd.resolved,outcome.recorded); a halt books nothing of the way past it (no contact sought at a habitat he does not reach: auth.pulse without sought/hunts); the GO line now says the stop as the ROAD line does (until .277 the GO line drove on beside it), the ROAD line names the obstacle as blocking the way; the step carries go.halt; the stop itself is as before (.181: every open travel window was a stop)",
+   "fingerprint": "sha256:07399112f817c9fe6229d3054db6454d759112511d738c2bc637c72080eb40ff",
+   "previous": "sha256:72274e0f496f3bc725660ff4ed1ec86620aba735767f37ace1afbf4167f22ffb"
+  },
+  "b19-mage#52": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:d7f3d3b78312bf0848080a97e9a8cc9f0a44d6f724e220f1902e6cd634db2145",
+   "previous": "sha256:4900ceb646f03c0eab7a20544ae486955d0d162f31345367a12079fd5e26b15a"
+  },
+  "b19-mage#68": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:ee737aeeea0f516b051d8c4e17df281665c8afb257948910907708769fd5ccf7"
+  },
+  "b19-mage#81": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:085a30d14556af1c3f3f3fd370519f7aae6ca9ae2425227855ddb2fb8ff7a052",
+   "previous": "sha256:7931c97e36cabb8dfae666a03afc450b72fdde3f66a130e7bd938526c403ea56"
+  },
+  "b19-mage#83": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:aba732c4c9584838202faaa066e44a8d5eb70cddba7574ff3c7399b6c4f345d5",
+   "previous": "sha256:0b90d48d580a1a7e8b30fe8cdfeb8cbdc719b0f9eda2416959f14919b0a363f9"
+  },
+  "b19-mage#97": {
+   "category": "semantic",
+   "reason": ".278 B1 1A/1B (U1, GPT-B-02): the open danger window of the leg is a halt, decided when the GO is authorized: pulse.rolled now precedes the step's own events (turn.begun,cmd.interpreted,intent.set,cmd.resolved,pulse.rolled,outcome.recorded -> turn.begun,cmd.interpreted,pulse.rolled,intent.set,cmd.resolved,outcome.recorded); a halt books nothing of the way past it (no contact sought at a habitat he does not reach: auth.pulse without sought/hunts); the GO line now says the stop as the ROAD line does (until .277 the GO line drove on beside it); the step carries go.halt; the stop itself is as before (.181: every open travel window was a stop)",
+   "fingerprint": "sha256:2fb69bfafd70c1a7536d46bf92cd2ca24aa2d22159c0d7b78ced4c1580a2bd00",
+   "previous": "sha256:a39cb5a41380c502ae302f37a943d9690226b622bc60d55f7d362f8ca77762ba"
+  },
+  "b19-mage#110": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:d53821009457d5712f3b5c6e67f374ff9fbd8898699a9fc93016139283606e7c",
+   "previous": "sha256:9d2be31ee6ca02544e59529d7436cfd6e27961fcd54c0dca4bfa1f5a8c64e025"
+  },
+  "b19-mage#113": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:4f034811843179cdf5c61d32c6695b45448090156c77dfe58d9f781e63a78ba3",
+   "previous": "sha256:e340acd2f992feedc255552a3768d22e69127c05d52853a660ecec2d283d8327"
+  },
+  "b19-mage#114": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:fa410d8e54d73caf5046d9d3fa5ec53ceb670c274e989c9a58f62aa42e07c152",
+   "previous": "sha256:861800a97f7fa6878cb5e4c1d4a6cd188154bebf9ef01235dab2cc2b71975053"
+  },
+  "b19-mage#127": {
+   "category": "semantic",
+   "reason": ".278 B1 1A (U1, ENT-57): the open strange window on the leg is a passing event, no stop: the narrator's THE ROAD line says it happens in passing and the journey goes on in this reply (until .277: \"a real stop short of\"); draw, chance and kind unchanged",
+   "fingerprint": "sha256:07eec185e4d472472bb69b007e06ccdac59828dcc47f869b518d6e39637c177e",
+   "previous": "sha256:4f9385dd4c43dcc69295be88679a2d8ab45cb9b3e8d7657956bc6b2112eebb36"
+  },
+  "b19-mage#131": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:a91c37170fb27de981247e00910e5bcbff64d5e953cbec99b06ebb330d7e3577",
+   "previous": "sha256:2ac34b9af81c181aea41d84981aa70ac4bf7a0c45d67c551aa7db92de811f55c"
+  },
+  "b19-mage#177": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:287b9ee764499fe4b0942dbf06db84d38a858a04990c50c2e536ddb7b58302eb",
+   "previous": "sha256:666b85a99a051accdaf6a33dca173bc288a77fa2678961b61fdb617170808812"
+  },
+  "b19-rogue#5": {
+   "category": "semantic",
+   "reason": ".278 B1 1C (U7, D5-A): loc.ashbridge.verge is an open place of the town (the verge outside the walls), the street's frame: the chance of the scene window rises 3 -> 5 % (environment street instead of inside), roll 56.89 stays closed; nothing else changed",
+   "fingerprint": "sha256:3e8cdefcf505ff7bf5e08eaf1cad1f0242f93a2dc5f4981aa704ac6f4c66d178",
+   "previous": "sha256:bca385d1f14b2021dd35781cf49ec8e446316b0a44101e0c79ade26214ec6688"
+  },
+  "b19-rogue#6": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:45f7768cdb74f26d3d81d7523116acd14445097fff4db05aebe90b32b66354f3",
+   "previous": "sha256:9b33bd5bc3bc4f222746a825a7ec8744b68b216c6d705bbbcef80f6536a6c229"
+  },
+  "b19-rogue#17": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:203ae3d0f892b0ffcaa9192f4c5f25e1cc8e8350016d143f49847f96d086c57f",
+   "previous": "sha256:53b65c66b808e281e5233445f9582ce19073c9877a4ddc1d66bab4f3fefceee3"
+  },
+  "b19-rogue#31": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:963f9ac92bc6e943ba53cbb7be4adcdbf72a1072b3280f7803bffba4f60eb06c",
+   "previous": "sha256:b57065dee9007b72e0a446ccb8ee876323dd3151eea398edfdd5057c7e8c40e0"
+  },
+  "b19-rogue#50": {
+   "category": "protocol",
+   "reason": "delta-1.17 (.278 B1): the delta echoed in a rejected item carries the new nullable field (arrive.open or creature.new/person.new unseen) as null; the record is otherwise identical (checked with the field removed)",
+   "fingerprint": "sha256:9474e7236a34be6cb460a3930578ed325aea4050f0f77a2b4e5bd0668eb5e2a9"
+  },
+  "b19-rogue#55": {
+   "category": "protocol",
+   "reason": ".278 B1 1E: the window's new diagnosis fields (halt/passing false on a closed or non-travel window) in pulse.rolled and auth.pulse; nothing else of the record changed",
+   "fingerprint": "sha256:645f57934480e0a1846772ba86172fd4dd91dba1b8d625e41ccb979bd0ddb90b",
+   "previous": "sha256:a2ed7fe5f01f6b84bc6db9db98c29333257d00fe08562dd7961c6523ba141e37"
+  }
+ }
+}

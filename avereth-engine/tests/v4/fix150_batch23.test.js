@@ -172,7 +172,11 @@ test('150 original return continues the same slot population through combat, flo
     assert.ok(living(g, ROOT).run.floors[1].cleared);
     assert.ok(!g.state().dungeons[INN]);
     const q = 'quest.clear_mossback_warrens_level_1';
-    await walk(g, 'loc.ashbridge.guild_hall', { prose: 'Alaric reaches the Guild hall.' });
+    // .278 B1 (1B, U2): the leg out of the Warrens has its own road window since .278 (this seed opens it as a halt);
+    // this case is about the slot population and the one payout, so the road's window is kept closed (tests only)
+    const was = c.rules.pulse.force;
+    c.rules.pulse.force = { open: false };
+    try { await walk(g, 'loc.ashbridge.guild_hall', { prose: 'Alaric reaches the Guild hall.' }); } finally { c.rules.pulse.force = was; }
     const before = g.state().entities.pc.sheet.coin_cp;
     await say(g, 'I turn in the Mossback Warrens contract.', { type: 'quest.turn_in', quest: q });
     assert.equal(g.state().quests[q].status, 'completed');

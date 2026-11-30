@@ -500,6 +500,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // PULSE package A: this turn's window as the engine decided it (auth.pulse), and the one hostile group it allows
     const pulse = auth.pulse || null;
     const pulseHostile = new Set();
+    // .278 B1 (1D, U6, GPT-B-03): the group of the danger that cut his pause short may come on the camp unseen only where
+    // no watch saw it in time (pulse.interrupt.watch.seen, decided before the story): then it is concealed from him and
+    // its attack is an Ambush (combat.js, Core #24); seen in time it stays in plain sight. The reply's unseen counts
+    // nowhere else (no new hiding foes on a road, in a street or in a scene) and only once (one group)
+    let unseenGroup = null; // diagnosis: {ids, ambush}
+    const comesUnseen = (d, ids) => {
+        if (d?.unseen !== true || !ids.length || unseenGroup || !cPath) return;
+        const x = pulse?.interrupt;
+        if (!(pulse?.open && pulse.kind === 'danger' && x?.cause === 'danger') || content.rules.pulse?.pause?.watch?.unseen_ambush === false) return;
+        const seen = x.watch?.seen === true;
+        unseenGroup = { ids: [...ids], ambush: !seen };
+        if (!seen) emit({ t: 'scene.concealed', d: { ids: [...new Set([...(s.scene.concealed || []), ...ids])] } });
+    };
     const namedHere = new Set(); // Patch 4: the creatures an entry of this answer named (new, returning or named again)
     const cap = s.encounter ? content.rules.time.combat_cap_min : auth.timeCap ?? content.rules.time.default_cap_min;
     // Prototype C (auth.c): the minutes the engine already booked for this turn's activities count as used; the
@@ -831,6 +844,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 for (const id of here) materialise(s, content, dice, emit, id);
                 refs.set(normText(d.ref), here[0]);
                 if (here.length > 1) groups.set(normText(d.ref), here);
+                comesUnseen(d, here);
             }
             return here;
         }
@@ -964,6 +978,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (joins) joinedByNew.add(normText(d.ref));
         const created = r.events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id).filter((id) => !before.has(id));
         if (d.present !== false) for (const id of created) bornHere.add(id);
+        if (d.present !== false) comesUnseen(d, created);
         const known = r.accepted.map((a) => /^known (\S+) \(not duplicated\)$/.exec(a)?.[1]).filter(Boolean);
         const ids = [...again, ...created, ...known];
         // Package C: the validated membership and life stage, fixed with the individual and independent of its level
@@ -1145,9 +1160,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const firstLeg = (auth.gos || []).length ? stepsOf(s, auth.gos)[0] : null;
     const inside = dungeonOf(s, startAt);
     const outsideLeg = firstLeg && !['local', 'within'].includes(firstLeg.mode) && !(inside && inside === firstLeg.enter?.dungeon);
-    const stopRoad = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length
-        && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway ? realmOf(s, startAt) : null;
-    let roadStop = !!stopRoad && stopRoad !== startAt && s.places[stopRoad]?.kind === 'realm' && !auth.gos.some((g) => g.to === stopRoad);
+    // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a blocking
+    // obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an arrival
+    // beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way, booked
+    // before the first step the reply tells there, and the arrival at the target stays his to make in the same reply. A
+    // record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival is reported.
+    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, startAt) : null;
+    const usableRoad = !!roadWindow && roadWindow !== startAt && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
+    const haltNew = !!roadWindow && pulse.halt === true;
+    const stopRoad = roadWindow && (haltNew || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway)) ? roadWindow : null;
+    let roadStop = !!stopRoad && usableRoad;
+    let passPoint = usableRoad && pulse.passing === true ? roadWindow : null;
+    let passBooked = null; // the point on the way the passing event of this reply happened at
+    let stopBooked = null; // the place the halt stopped him at
+    const presentAtStart = new Set(s.scene.present);
     const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
     // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
     // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
@@ -1156,22 +1182,30 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // a place in a town, a Dungeon or a room, the target itself, an unknown id) keeps .181's stop on the realm road. The
     // reply's later steps told at that reference are at that stop.
     const stopPlaceFor = (ref, destination) => {
-        if (!cPath || ref == null || ref === 'here') return stopRoad;
+        if (!cPath || ref == null || ref === 'here') return roadWindow;
         const dest = destination.to || null;
-        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === stopRoad;
+        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
         let id = null;
         if (typeof ref === 'string') {
             id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
         } else if (ref?.new && typeof ref.new === 'object' && ['site', 'wilderness'].includes(ref.new.kind)
-            && (ref.new.parent == null ? stopRoad : placeIdentity(s, ref.new.parent, content)) === stopRoad) {
-            const n = { ...ref.new, parent: stopRoad };
+            && (ref.new.parent == null ? roadWindow : placeIdentity(s, ref.new.parent, content)) === roadWindow) {
+            const n = { ...ref.new, parent: roadWindow };
             const known = placeIdentity(s, { new: n }, content);
             if (known) id = open(known) ? known : null;
             else { const p = place({ new: n }); id = !p.error && open(p.id) ? p.id : null; }
         }
-        if (!id) return stopRoad;
+        if (!id) return roadWindow;
         stopAlias = { key: JSON.stringify(ref), id };
         return id;
+    };
+    // who travels with him to a point on the way: the GO's journey charge and the story's "with" (.181), and since .278
+    // the companions of his step who follow him (go.followers, unless he goes alone)
+    const roadParty = (destination) => {
+        const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
+        const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
+        const followers = destination.followers && !destination.solo ? following(s).filter((m) => destination.followers.includes(m.who)).map((m) => m.who) : [];
+        return [...new Set([...party, ...followers])];
     };
     const bookRoadStop = (ref = null) => {
         roadStop = false;
@@ -1179,12 +1213,39 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const previousStep = step;
         step = { kind: 'engine' };
         const destination = auth.gos.at(-1);
-        const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
-        const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
+        const party = roadParty(destination);
         perceiveAll(s, emit, seeing());
         const stopAt = stopPlaceFor(ref, destination);
         arrive(stopAt, party);
         transit = stopAt;
+        stopBooked = stopAt;
+        emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
+        step = previousStep;
+    };
+    // .278 B1 (1A, GPT-B-01): what the reply tells of the passing event is on the way only by evidence: a step told at
+    // a place that is not the start, a newcomer of this reply (the window's own), a known person who was not with him at
+    // the start. A farewell to someone still at the start, or a step with no place of its own, stays where it was told;
+    // its position in the reply alone moves nothing
+    const passingEvidence = (d) => {
+        if (!localSceneDelta(d) || atStart(d)) return false;
+        const at = sceneOf(d);
+        if (at != null && at !== 'here') return true;
+        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
+        if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
+        return false;
+    };
+    const bookPassingPoint = (ref = null) => {
+        passPoint = null;
+        if (s.encounter || s.scene.at !== startAt) return;
+        const previousStep = step;
+        step = { kind: 'engine' };
+        const destination = auth.gos.at(-1);
+        const party = roadParty(destination);
+        perceiveAll(s, emit, seeing());
+        const at = stopPlaceFor(ref, destination);
+        arrive(at, party);
+        transit = at;
+        passBooked = at;
         emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
         step = previousStep;
     };
@@ -1214,6 +1275,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
         if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+        else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
@@ -1343,6 +1405,20 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             }
             case 'arrive': {
                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
+                // .278 B1 (1A, GPT-B-02): past a halt on the road he gets nowhere in this reply; the first place the reply
+                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself
+                if (haltNew && usableRoad && !String(d.forced_by || '').trim()) {
+                    if (roadStop) {
+                        bookRoadStop(d.at);
+                        if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+                    }
+                    const dest = auth.gos.at(-1);
+                    reject(d, 'road_halt', `the engine's halt on the road (PULSE) stopped him short of ${dest?.name || 'his target'}: no arrival beyond it in this reply`);
+                    const fix = `Alaric did not reach ${dest?.name || 'his target'} in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (${placeName(s, s.scene.at)}); what he does next is his decision.`;
+                    if (!corrections.includes(fix)) corrections.push(fix);
+                    travel.push({ seq: d.seq ?? 0, ok: false, away: true });
+                    break;
+                }
                 const ref = explicitTravel ? d.at : reportedTarget(s, auth, expected, d.at, null, sceneOf(d)) || onward(d.at);
                 const away = leavesHere(ref);
                 // .190 (A2): a place this report would make is made only once the arrival is allowed (no orphans)
@@ -1422,6 +1498,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     travel.push({seq:d.seq,ok:true});
                     break;
                 }
+                // .278 B1 (1C, D5-A): a new site of a settlement this arrival made keeps the reply's open mark (arrive.open)
+                if (typeof d.open === 'boolean' && s.places[at.id]?.kind === 'site' && s.places[at.id].open === undefined && settlementOf(s, at.id)
+                    && events.slice(mark).some((e) => e.t === 'place.created' && e.d.place.id === at.id)) emit({ t: 'place.updated', d: { id: at.id, set: { open: d.open } } });
                 const party = companions(d.with, d);
                 perceiveAll(s, emit, seeing());
                 arriveThrough(at.id, party, !forcedHere);
@@ -2131,6 +2210,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
 
     // .181 (P2-2): the engine's road stop of a reply whose every local step was at the place he set out from
     if (roadStop) bookRoadStop();
+    // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
+    // place he left (never at his target: no arrival is made up)
+    if (passPoint && s.scene.at === startAt && !travel.some((t) => t.ok)) bookPassingPoint();
 
     // Resolve delayed acquisition before checking this reply's delivery claims.
     while (implicitArrivals.length) applyExpected();
@@ -2426,8 +2508,19 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             rejected_pulse: rejected.filter((r) => ['pulse', 'pulse_take'].includes(r.rule) || (r.rule === 'road' && pulse.exposure === 'travel')).length,
         };
         const any = persisted.persons + persisted.creatures + persisted.features + persisted.objects + persisted.places + persisted.threads + persisted.npc_reentries > 0 || persisted.fight;
+        // .278 B1 (1E): the halt or passing event of a leg and where it was booked, the arrival after a passing event, the
+        // shelter that kept the weather off and the watch with its check and what came of an unseen group (diagnosis only)
+        const b1 = {
+            ...(typeof pulse.halt === 'boolean' ? { halt: pulse.halt } : {}),
+            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked } : {}),
+            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: passBooked, arrived_after_passing: !!passBooked && !!arrived && arrived !== passBooked && s.scene.at === arrived } : {}),
+            ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
+            ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }
+                : pulse.watch ? { watch: { who: pulse.watch } } : {}),
+            ...(!pulse.interrupt?.watch && unseenGroup ? { unseen: unseenGroup } : {}),
+        };
         emit({ t: 'pulse.outcome', d: { v: 2, turn: s.turn, rolled: !!pulse.rolled, open: !!pulse.open, kind: pulse.kind ?? null,
-            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted } });
+            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted, ...b1 } });
         // package C (plan §6 C 5, §12.4 c): a pause the engine cut short for someone (danger, trouble) whom the reply did
         // not bring in: the next reply makes that cause plain, from the engine's event; no new attacker, no fight for it
         const x = pulse.interrupt;

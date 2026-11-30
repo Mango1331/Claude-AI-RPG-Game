@@ -14,9 +14,11 @@ const road = minutes => ({ type:'time', during:'travel', minutes });
 const arrive = (at, group = []) => ({ type:'arrive', at, with:group, forced_by:null });
 const event = evidence => ({ type:'time', during:'event', minutes:120, evidence });
 
-async function journey({ mode, open = false, two = false, rest = false } = {}) {
+// .278 B1 (1A, U1, GPT-B-02): an open window that delays him and lets him arrive is a passable obstacle (cue footing: he
+// gets through at a cost of time); a danger or a blocking obstacle is a halt that no arrival passes (cue crossing)
+async function journey({ mode, open = false, two = false, rest = false, cue = 'footing' } = {}) {
     const rules = structuredClone(content);
-    rules.rules.pulse.force = { open, kind:'danger', when:'Stone Bridge' };
+    rules.rules.pulse.force = { open, kind:'obstacle', cue, when:'Stone Bridge' };
     const g = await campaign(rules);
     const start = g.state().scene.at;
     const sheet = structuredClone(g.state().entities.pc.sheet);
@@ -120,7 +122,7 @@ test('runtime: arrival cannot authorize another unexplained stay', async () => {
 });
 
 test('runtime: PULSE stops the journey after the travelled portion', async () => {
-    const g = await journey({open:true,mode:'follow'});
+    const g = await journey({open:true,mode:'follow',cue:'crossing'});
     const evidence = 'They walked along the road for half an hour';
     const {clock,state} = await finish(g,[{...road(30),evidence},event(delay)],{
         reached:false,prose:evidence+'. '+delay,

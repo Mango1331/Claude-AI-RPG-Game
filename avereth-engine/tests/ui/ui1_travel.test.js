@@ -38,10 +38,18 @@ function scripted(queue, calls = []) {
         return next.content;
     };
 }
-/** Play the player message at index i of the fixture again (its stored record removed) with these answers. */
+/**
+ * Play the player message at index i of the fixture again (its stored record removed) with these answers. .278 B1 (1B,
+ * U2): the leg out of the catacombs to the hall (M49) has its own road window since .278; its archived draw (4.96 at
+ * 11 %) opens it as a danger, a halt. These cases are about the traps of the way out (D9, GPR1/GPR2), so the road's
+ * window is kept closed for M49 (rules.pulse.force, tests only); the window itself: tests/v4/b278_travel.test.js.
+ */
 async function playerAgain(chat, i, answers, { calls = [] } = {}) {
     delete chat[i].extra.avereth;
-    return prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(answers), calls) });
+    const was = content.rules.pulse.force;
+    if (i === 49) content.rules.pulse.force = { open: false };
+    try { return await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(answers), calls) }); }
+    finally { content.rules.pulse.force = was; }
 }
 /** Process the reply at index i again with these extractor answers. */
 async function replyAgain(chat, i, answers) {
@@ -70,7 +78,8 @@ test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no lon
     assert.equal(springs.length, 1);
     assert.deepEqual([springs[0].feature, springs[0].at, springs[0].success, springs[0].passed, springs[0].record.roll], ['feat.1', S2, true, true, 10]);
     assert.ok(o.auth.gos.every((g) => !g.stop), 'no stop');
-    assert.equal(o.auth.pulse.reason, 'dungeon_leg', 'F1: the combined way out keeps its rule');
+    // .278 B1 (1B): the road out has its own window now, after the traps of the way (closed here, see playerAgain)
+    assert.deepEqual([o.auth.pulse.exposure, o.auth.pulse.rolled, o.auth.pulse.open, o.auth.pulse.halt], ['travel', true, false, false]);
     // R3a: no line that stops next to lines that drive on
     assert.doesNotMatch(text(o), /walk stops/);
     assert.match(text(o), /he avoids it, unharmed; the walk goes on/);
@@ -108,7 +117,8 @@ test('UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and t
         // GPR2: the later step is not done (as after a cut-short pause), nothing waits as a conditional of the hall
         assert.equal(o.resolutions.find((r) => r.type === 'quest.turn_in').reason, 'walk stopped');
         assert.ok(!o.conditionals.some((k) => k.kind === 'turn_in'));
-        assert.equal(o.auth.pulse.reason, 'dungeon_leg');
+        // .278 B1 (1B, AE-4): the trap that caught him ends the walk inside: no window for a road not reached
+        assert.equal(o.auth.pulse.reason, 'halt');
         await replyAgain(chat, 50, FX.answers['50']);
         const s = foldChat(chat).state;
         assert.equal(s.scene.at, S2, 'the arrival told at the hall is the stop');

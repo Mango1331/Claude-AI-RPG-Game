@@ -21,13 +21,23 @@
 // (wander: true) together with the draw; the slot is met only by a valid creature (dungeon.slot). A DUNGEON AHEAD turn
 // draws nothing, and a turn never holds a second reservation. The Dungeon's own firewall (dungeon_foe, its slots)
 // stays the only rule for its foes (governs: false). No model call, no die of the fight's dice stream.
+//
+// .278 B1 (Fachplan B package 1, U1/U2, ENT-57/58/134, GPT-B-01/02): an open window is no stop in itself. On a leg of a
+// journey only a real DANGER or an OBSTACLE that actually blocks the way (its cue, chosen with the window's own roll) is
+// a HALT; every other open travel window is a PASSING event: it happens on the way and the journey goes on. The leg
+// decides its window when the handler authorizes it (pulseClaimLeg), before the steps that depend on it: on the way out
+// of a town before the gate, its fee and the Dungeon's reservation; on the way out of a Dungeon after the traps of its
+// way. A halt stops every later step of the message ('road halted'); nothing is booked and taken back.
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
 import { rulesetOf } from '../content.js';
-import { dayPart, outdoorsInTown } from './settlement.js';
+import { dayPart, townExposure } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
+import { featuresAt } from './features.js';
+import { following } from '../party.js';
+import { detectionScore, resolveCheck } from '../checks.js';
 
 export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
 const PHASES = ['day', 'evening', 'night'];
@@ -41,12 +51,16 @@ const PAUSE_BARRED = {
     dungeon: new Set(),
     safe: new Set(['danger', 'obstacle', 'trouble']),
     street: new Set(['danger', 'obstacle']),
+    // .278 B1 (1D, U6, D3-B): a camp under real shelter draws the same kinds as one in the open (barring the obstacle
+    // would raise the share of danger); the weather it keeps off happens without cutting the rest short
+    sheltered: new Set(),
     exposed: new Set(),
 };
 const INTERRUPTS = {
     dungeon: new Set(['danger']), // package B: only the level's own encounter, bound to its slot, cuts a Dungeon rest short
     safe: new Set(),
     street: new Set(['trouble']),
+    sheltered: new Set(['danger', 'obstacle', 'strange']),
     exposed: new Set(['danger', 'obstacle', 'strange']),
 };
 // the engine's cause of a cut-short pause (binding; the story shapes only its details)
@@ -62,6 +76,12 @@ export const CAUSE_SHORT = {
     strange: 'an unexplained light or sound close by',
     trouble: 'someone at his things or a quarrel right beside him',
 };
+// .278 B1 (1D): which of the two causes an open obstacle window of a pause is, chosen with the window's own roll (no
+// second die): weather is what a real shelter keeps off; the ground (rising water, smoke, a slipping slope) is not
+const PAUSE_OBSTACLE = [
+    { cue: 'weather', text: 'the weather turns against him: a storm, driving rain or biting cold (no foe)', short: 'the weather turned against him' },
+    { cue: 'ground', text: 'the ground turns against him: rising water, smoke or a slipping slope (no foe)', short: 'the ground turned against him' },
+];
 
 const phaseAt = (minute) => dayPart({ clock: { minute } });
 const seedOf = (s) => s.meta?.seed ?? s.rng?.seed ?? 0;
@@ -78,25 +98,81 @@ export function heldThreats(s, go = null) {
         && (s.entities[id].kind === 'creature' ? s.entities[id].threat !== false : (s.scene.threats || []).includes(id)));
 }
 
-/** The frame of a scene or pause where he stands: dungeon (package B), street, inside (a settlement) or wild. */
+/**
+ * The frame of a scene or pause where he stands: dungeon (package B), street, inside (a settlement) or wild.
+ * .278 B1 (1C, U7, D5-A): in a settlement an open place (a market square, a gate, the verge outside the walls) is the
+ * street's frame like the street itself (settlement.js townExposure); a place nothing marks as open keeps the inside
+ * frame of its chance and kinds.
+ */
 export function sceneFrame(s, content, at = s.scene.at) {
     if (insideDungeon(s, at) && livingOf(s, trueDungeonOf(s, at))) return 'dungeon';
-    if (settlementOf(s, at)) return outdoorsInTown(s, content, at) ? 'street' : 'inside';
+    if (settlementOf(s, at)) return ['street', 'open'].includes(townExposure(s, content, at)) ? 'street' : 'inside';
     return 'wild';
 }
 
 /**
- * The safety of a pause where he stands (plan §6 C): safe (a lodging: any room of a settlement, a lodging he was
- * granted here, or a place under a roof out in the land), street (a settlement's street), exposed (out in the open).
- * Only the pause's safety reads the roof; the frame, chance and kinds stay package A's (sceneFrame).
+ * The safety of a pause where he stands (plan §6 C): safe (a lodging: a room or building of a settlement the record
+ * marks as such, a lodging he was granted here, or a place under a roof out in the land), street (a settlement's street
+ * or open place, and since .278 a place of a settlement nothing marks as a building: an unknown kind of place is no safe
+ * lodging, 1C), sheltered (.278 1D: out in the land under a real shelter, shelterOf), exposed (out in the open).
+ * Only the pause's safety reads the roof and the shelter; the frame, chance and kinds stay package A's (sceneFrame).
  */
-export function pauseSafety(s, content, at = s.scene.at) {
+export function pauseSafety(s, content, at = s.scene.at, command = null) {
     const frame = sceneFrame(s, content, at);
     if (frame === 'dungeon') return 'dungeon';
-    if (frame === 'inside') return 'safe';
+    if (frame === 'inside') return townExposure(s, content, at) === 'inside' ? 'safe' : 'street';
     if (frame === 'street') return 'street';
-    return roofed(s, content, at) ? 'safe' : 'exposed';
+    if (roofed(s, content, at)) return 'safe';
+    return shelterOf(s, content, at, command) ? 'sheltered' : 'exposed';
 }
+
+const wordsRe = (words) => (words?.length ? new RegExp(`\\b(?:${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})s?\\b`) : null);
+const NOT_USED = /\b(?:without|no|not|never|instead of|rather than|leave|leaves|left|forgo|skip)\b/;
+const PUTS_UP = /\b(?:pitch\w*|set(?:s|ting)? up|put(?:s|ting)? up|rig(?:s|ged|ging)?|string(?:s|ing)?|strung|stretch\w*|rais\w*|unroll\w*|spread\w*|under|beneath|inside|in (?:my|his|the|our) )\b/;
+
+/**
+ * .278 B1 (1D, U6, D3-B): the real shelter of a camp here, or null. A natural or built one of this very place (its name,
+ * or a visible feature of it, says overhang, lee, hollow, cave mouth, thicket, lean-to ... : rules.pulse.pause
+ * .shelter_words), or a tent or tarp of his company that his own words for this rest have him put up or lie under
+ * (holding one is no use of it; putting it up is part of the same rest, no step of its own). A roof keeps its own rule
+ * (roofed: safe). Never a guess from his words alone: the gear must be held by him or a companion here.
+ */
+export function shelterOf(s, content, at = s.scene.at, command = null) {
+    const R = content.rules.pulse.pause || {};
+    const p = s.places[at];
+    const natural = wordsRe(R.shelter_words);
+    if (natural && p && ['wilderness', 'site', 'region'].includes(p.kind) && natural.test(normText(p.name))) return { how: 'place', what: p.name };
+    const feature = natural && featuresAt(s, at).find((f) => f.status !== 'gone' && natural.test(normText(f.name || '')));
+    if (feature) return { how: 'feature', what: feature.name, feature: feature.id };
+    const gear = wordsRe(R.shelter_gear);
+    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
+    if (!gear || !said || !gear.test(said) || !PUTS_UP.test(said)) return null;
+    // "without my tent", "I leave the tarp packed": his words name it and do not use it
+    const clause = said.split(/[,.;]| and | but /).find((x) => gear.test(x)) || said;
+    if (NOT_USED.test(clause)) return null;
+    const company = new Set(['pc', ...following(s).map((m) => m.who)]);
+    const held = Object.values(s.objects || {}).find((o) => company.has(o.holder?.entity) && gear.test(normText(o.name || '')) && !(o.qty <= 0));
+    return held ? { how: 'gear', what: held.name, object: held.id } : null;
+}
+
+const WATCHING = /\b(?:keep(?:s|ing)?|kept|stand(?:s|ing)?|stood|tak(?:e|es|ing)|took|hold(?:s|ing)?|held)\s+(?:the\s+|a\s+|first\s+|second\s+|last\s+|night\s+)*(?:watch|guard|lookout)\b|\b(?:on|at)\s+(?:watch|guard|lookout)\b|\bwatch(?:es|ing)?\s+over\b|\bkeep(?:s|ing)?\s+(?:an?\s+)?eye\s+(?:out|on)\b|\bsentry\b/;
+
+/**
+ * .278 B1 (1D, U6, D2-A, GPT-B-03): who keeps watch during this pause, decided with its window: Alaric himself only when
+ * he chose to stay awake and watch (a wait whose own words say so: waiting alone is no watch), and every companion with
+ * him (follow, alive, here) whose tactic is watch. They give up the recovery of the pause (the activity handler books
+ * none for them). Each with the Detection Score of the perception the engine has (Core #8: PER).
+ */
+export function watchersOf(s, content, command) {
+    const out = [];
+    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
+    if (command?.kind === 'wait' && WATCHING.test(said) && !/\b(?:not|never|no one|nobody|without)\b[^.]{0,24}\b(?:watch|guard|lookout)\b/.test(said)) out.push('pc');
+    for (const m of following(s)) if (m.watch && s.entities[m.who]?.status !== 'dead') out.push(m.who);
+    return out.map((id) => ({ id, per: detectionScore(s, content, id) }));
+}
+
+/** Does Alaric himself keep watch with this pause (watchersOf), so the pause books no recovery for him? */
+export const pcWatches = (s, content, command) => watchersOf(s, content, command).some((w) => w.id === 'pc');
 
 /** Out in the land, is this place a roof over him (a house, a mill, a hall; a room; a lodging he was granted here)? */
 function roofed(s, content, at) {
@@ -148,17 +224,26 @@ export function pulsePause(ctx, c, minutes, s) {
  * after_min minutes and their recovery only; at_end: under rules.pulse.pause.interrupt_min the pause is booked in full
  * and the event meets him as it ends), else null. Either way a cut stops the later steps of the message.
  */
-export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered) {
+export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice = null) {
     const P = ctx.pulse;
     if (!P || !PAUSES.has(c.kind) || !(minutes > 0)) return null;
     pulsePause(ctx, c, minutes, s);
     // a leg authorized earlier in the message is the first exposure (pulseFinish decides it); a second pause keeps the
     // first one's decision
     if (P.claim || P.legs.length) return null;
-    const exposure = { type: 'pause', seq: c.seq ?? 0, pause: P.pauses.at(-1) };
+    const exposure = { type: 'pause', seq: c.seq ?? 0, pause: P.pauses.at(-1), command: c };
     P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
     const d = P.claim.d;
-    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind)) { emitDecision(s, emit, P.claim); return null; }
+    // .278 B1 (1D): who keeps watch with this pause, decided now with its window (diagnosis even when nothing comes)
+    const watchers = d ? watchersOf(s, content, c) : [];
+    if (d && watchers.length) d.watch = watchers.map((w) => w.id);
+    // .278 B1 (1D, D3-B): an obstacle of a pause is weather or the ground (the window's own roll); a real shelter keeps the
+    // weather off: it happens, and the rest goes on as booked (no cut, no other kind instead)
+    if (d?.open && d.kind === 'obstacle' && exposure.type === 'pause' && d.safety !== 'dungeon') {
+        d.cue = (d.forced_cue && PAUSE_OBSTACLE.find((o) => o.cue === d.forced_cue)?.cue) || PAUSE_OBSTACLE[Math.round(d.roll * 100) % PAUSE_OBSTACLE.length].cue;
+        if (d.safety === 'sheltered' && d.cue === 'weather') d.sheltered = shelterOf(s, content, s.scene.at, c)?.what || true;
+    }
+    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind) || d.sheltered) { if (d) d.halt = false; emitDecision(s, emit, P.claim); return null; }
     const R = content.rules.pulse.pause || {};
     const least = R.interrupt_min ?? 30;
     const edge = Math.min(R.edge_min ?? 15, Math.floor(least / 2));
@@ -167,12 +252,65 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered) {
     const after = atEnd ? minutes : edge + draw(s, 'pulse.at', minutes - 2 * edge + 1);
     // later: how many later steps of the message this cut stops (resolveCommands refuses them, 'rest interrupted')
     const later = (ordered || []).filter((x) => (x.seq ?? 0) > exposure.seq).length;
-    const cut = { seq: exposure.seq, kind: c.kind, after_min: after, of_min: minutes, at_end: atEnd, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}) };
+    const cut = { seq: exposure.seq, kind: c.kind, after_min: after, of_min: minutes, at_end: atEnd, cause: d.kind, minute: s.clock.minute + after, later, ...(d.wander ? { who: d.wander.who, many: d.wander.many } : {}),
+        ...(d.cue ? { cue: d.cue } : {}) };
+    // .278 B1 (1D, GPT-B-03): a danger that comes upon a watched camp meets the watch's perception (the engine's existing
+    // check, Core #8: the best watcher's Detection Score against a stealthy approach, rules.pulse.pause.watch); one roll of
+    // this turn's dice, decided before the story. Seen in time, no one of that group comes on them unseen (world.js: no
+    // Ambush from it) and the camp is awake to meet them; missed, the group may still come unseen. It moves nobody, sets no
+    // distance (where they are is the story's, as the ground has it) and gives no one an opening action.
+    if (d.kind === 'danger' && watchers.length && dice) {
+        const best = watchers.reduce((a, b) => (b.per > a.per ? b : a));
+        const W = R.watch || {};
+        const opposition = content.rules.checks?.difficulty_scores?.[W.opposition || 'moderate'] ?? 6;
+        const who = best.id === 'pc' ? 'Alaric' : s.entities[best.id]?.name || s.entities[best.id]?.descriptors?.[0] || best.id;
+        const check = resolveCheck(dice, { label: `Watch: ${who} (PER ${best.per}) vs a stealthy approach`, actor: best.per, opposition });
+        cut.watch = { who: watchers.map((w) => w.id), by: best.id, chance: check.chance, roll: check.roll, seen: check.success };
+        emit({ t: 'check.recorded', d: { ...check, by: 'engine', watch: true, seq: exposure.seq } });
+    } else if (watchers.length) cut.watch = { who: watchers.map((w) => w.id), by: null, seen: null };
     d.interrupt = cut;
+    d.halt = true;
     P.interruptedAt = exposure.seq;
     // the decision and its cut go into the record before the pause's time and recovery
     emitDecision(s, emit, P.claim);
     return cut;
+}
+
+/**
+ * .278 B1 (1A/1B, Fachplan B §3.1–3.2, V-a): a handler authorized a leg of a journey; when it is the first exposure of
+ * the message its window is decided now, before the steps that depend on the way (the gate, its fee, the Dungeon's
+ * reservation and traps going in; nothing after a Dungeon's traps going out). Returns {halt, d}: halt when the window
+ * holds a real danger or an obstacle that blocks the way (the handler then books nothing further of this leg and every
+ * later step of the message is refused, 'road halted'), else the journey goes on (a passing event or a quiet leg).
+ * A halt is emitted at once; any other decision waits for pulseFinish, which can still find a later exclusion (an open
+ * price) and then draws nothing. A leg refused after its claim gives the claim back (pulseReleaseLeg).
+ */
+export function pulseClaimLeg(s, content, ctx, emit, c, go, ordered) {
+    const P = ctx.pulse;
+    if (!P) return null;
+    pulseLeg(ctx, c, go, s);
+    // the first exposure of the message decides; a pause or a leg before this one already claimed the window
+    if (P.claim || P.legs.length > 1 || P.pauses.length) return null;
+    const exposure = { type: 'travel', seq: c.seq ?? 0, leg: P.legs.at(-1) };
+    P.claim = settle(s, content, ctx, emit, ordered, exposure, true);
+    P.legClaim = true;
+    // the leg out of a Dungeon is out in the land: PULSE's own rule for newcomers there (the Dungeon's stays inside)
+    if (P.claim.d) P.governs = true;
+    const d = P.claim.d;
+    if (d?.halt) {
+        P.haltedAt = exposure.seq;
+        go.halt = 'road';
+        emitDecision(s, emit, P.claim);
+    }
+    return { halt: !!d?.halt, d };
+}
+
+/** .278 B1: the leg whose claim this was is refused after all (no journey): its window is the scene's again. */
+export function pulseReleaseLeg(ctx, go) {
+    const P = ctx.pulse;
+    if (!P) return;
+    P.legs = P.legs.filter((leg) => leg.go !== go);
+    if (P.legClaim && P.claim?.exposure?.leg?.go === go && !P.claim.emitted) { P.claim = null; P.legClaim = false; }
 }
 
 /**
@@ -366,11 +504,26 @@ const CUES = {
         'A loss of visibility or footing that offers a clear way to continue safely at a cost',
     ],
 };
+// .278 B1 (1A, GPT-B-02): which obstacle cue of a leg blocks the way (a new decision of his is needed: a detour, another
+// way, turning back) and which only makes the going hard (he goes on, at a cost); in the order of CUES.obstacle
+const OBSTACLE_HALTS = [
+    { key: 'crossing', halt: true },
+    { key: 'disruption', halt: true },
+    { key: 'footing', halt: false },
+];
+/** The obstacle cue of an open travel window: the same pick as its narrator cue (eventCue), no second die. */
+export const travelObstacle = (d) => (d.forced_cue && OBSTACLE_HALTS.find((o) => o.key === d.forced_cue)) || OBSTACLE_HALTS[Math.round(d.roll * 100) % OBSTACLE_HALTS.length];
 export const eventCue = d => {
     if (!d?.open) return '';
     if (d.kind === 'danger') return 'Show visible numbers, weapons, bearing and signs of danger early enough for a choice between dealing, avoiding or fighting. Convey an evident advantage through what he sees; keep exact levels and HP hidden.';
+    // .278 B1 (1D): an obstacle of a pause is its own cause (weather or the ground), not a cue of the road
+    if (d.kind === 'obstacle' && d.exposure === 'pause') return '';
     const cues = CUES[d.kind];
-    return cues ? `Consider ${cues[Math.round(d.roll * 100) % cues.length].toLowerCase()}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.` : '';
+    if (!cues) return '';
+    const cue = cues[Math.round(d.roll * 100) % cues.length].toLowerCase();
+    // a passing event of a leg is noticed on the way and passed by; only a halt asks for a decision there
+    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident. It is passed on the way: tell it in passing, then carry the journey on; what he makes of it later is his choice.`;
+    return `Consider ${cue}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.`;
 };
 const FRAME_TEXT = { wild: 'out in the land', street: 'in the street', inside: 'indoors' };
 // package B: the kinds inside a Dungeon (danger is its wandering minion, a meeting one of the companies inside)
@@ -385,6 +538,18 @@ function toward(s, go) {
     return go?.to ? placeName(s, go.to) : go?.journey || go?.name || 'where he is going';
 }
 
+const watcherName = (s, id) => (id === 'pc' ? 'Alaric' : s.entities[id]?.name || s.entities[id]?.descriptors?.[0] || id);
+/** .278 B1 (1D): the watch's part of an interrupted pause, as the engine decided it (cut.watch), for the narrator. */
+function watchLine(s, x) {
+    const w = x.watch;
+    if (!w?.who?.length) return '';
+    const names = w.who.map((id) => watcherName(s, id)).join(' and ');
+    const keeps = `${names} ${w.who.length > 1 ? 'were' : 'was'} keeping watch (no rest of ${w.who.length > 1 ? 'theirs' : 'it'} for that time)`;
+    if (w.seen === true) return ` ${keeps}: ${watcherName(s, w.by)} sees them coming in time (the engine's watch check): none of them comes on the camp unseen, and everyone is awake and ready as they close; how far off they are when seen is as the ground and the dark allow, nothing more.`;
+    if (w.seen === false) return ` ${keeps}: ${watcherName(s, w.by)} does not see them before they are close (the engine's watch check); they may still come on the camp unseen.`;
+    return ` ${keeps}.`;
+}
+
 /** The one narrator line of this turn's window (ctx.extra): none for a quiet scene. */
 function lineFor(s, content, d, exposure, held, later) {
     if (exposure.type === 'travel') {
@@ -394,20 +559,26 @@ function lineFor(s, content, d, exposure, held, later) {
         // the held and quiet lines are Patch 5's own (ROAD AHEAD is this frame); only the open one is PULSE's
         if (held.length) return `THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${to}: the story shows how they take it; nothing new meets him on this leg.`;
         if (!d?.open) return `THE ROAD — this leg toward ${to} is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.`;
-        return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} ONE concrete thing happens: ${KIND_TEXT[d.kind]}. It is a real stop short of ${to} (the one exception to carrying the way forward); what he does about it is his decision. If nothing of this kind can fit what he does, nothing happens.`;
+        // .278 B1 (1A, U1): a passing event happens on the way and the journey goes on; only a halt stops it
+        if (d.passing) return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} he notices ONE thing in passing: ${d.kind === 'obstacle' ? 'hard going on the way (poor footing, mud, fog or a steep stretch), no foe: it costs him effort or time, he gets through' : KIND_TEXT[d.kind]}. It does not stop the journey: carry it on to ${to} in this reply. Tell where on the way it happens. He does not trade, follow, enter or turn aside for it unless he chose that himself; what he makes of it later is his decision.`;
+        const blocked = d.kind === 'obstacle' ? 'an OBSTACLE that blocks the way on (a washed-out ford, a fallen tree across the track, a broken bridge, a closed road); no foe; the way is blocked' : KIND_TEXT[d.kind];
+        return `THE ROAD — PULSE (the engine's; ${d.phase}): on this leg toward ${to} ONE concrete thing happens: ${blocked}. It is a real stop short of ${to} (the one exception to carrying the way forward): he does not reach ${to} in this reply, and nothing of his later steps happens; what he does about it is his decision.`;
     }
     if (held.length) return `STILL HERE (PULSE) — ${held.map((id) => sceneHandle(s, content, id)).join(', ')}: the threat is still present; no new foe is brought into this scene while it is.`;
     if (!d?.open) return null;
     const dungeon = d.frame === 'dungeon';
     const where = dungeon ? `level ${d.floor}` : `${d.phase}, ${FRAME_TEXT[d.frame] || d.frame}`;
-    const cause = (x) => (x.who ? wanderCause(x.who, x.many) : CAUSE_TEXT[x.cause]);
+    const cause = (x) => (x.who ? wanderCause(x.who, x.many) : x.cue ? PAUSE_OBSTACLE.find((o) => o.cue === x.cue)?.text || CAUSE_TEXT[x.cause] : CAUSE_TEXT[x.cause]);
     if (exposure.type === 'pause' && d.interrupt) {
         const x = d.interrupt;
         const resting = x.kind !== 'wait';
         const wait = x.later ? ' his later steps of this message wait (NOT DONE), and' : '';
-        if (x.at_end) return `REST INTERRUPTED (the engine's; ${where}) — at the end of his ${x.of_min} min ${x.kind} (booked in full${resting ? ', with its recovery' : ''}), at ${formatClock(x.minute)}: ${cause(x)}. Tell this cause as what meets him as his ${x.kind} ends;${wait} what he does now is his decision.`;
-        return `REST INTERRUPTED (the engine's; ${where}) — at ${formatClock(x.minute)}, after ${x.after_min} of the ${x.of_min} min he chose for his ${x.kind} (booked: ${x.after_min} min${resting ? ', recovery for those minutes only' : ''}): ${cause(x)}. Tell this cause as what ends his ${x.kind}; he gets no more of it,${wait} what he does now is his decision.`;
+        const watch = watchLine(s, x);
+        if (x.at_end) return `REST INTERRUPTED (the engine's; ${where}) — at the end of his ${x.of_min} min ${x.kind} (booked in full${resting ? ', with its recovery' : ''}), at ${formatClock(x.minute)}: ${cause(x)}.${watch} Tell this cause as what meets him as his ${x.kind} ends;${wait} what he does now is his decision.`;
+        return `REST INTERRUPTED (the engine's; ${where}) — at ${formatClock(x.minute)}, after ${x.after_min} of the ${x.of_min} min he chose for his ${x.kind} (booked: ${x.after_min} min${resting ? ', recovery for those minutes only' : ''}): ${cause(x)}.${watch} Tell this cause as what ends his ${x.kind}; he gets no more of it,${wait} what he does now is his decision.`;
     }
+    // .278 B1 (1D, D3-B): the weather his shelter keeps off happens and passes; the rest goes on as booked
+    if (exposure.type === 'pause' && d.sheltered) return `PULSE (the engine's; ${where}) — during his ${exposure.pause.kind} the weather turns: a storm, driving rain or biting cold. His shelter (${typeof d.sheltered === 'string' ? d.sheltered : 'where he camps'}) keeps it off: he stays dry, the weather passes outside, and the ${exposure.pause.kind} goes on as booked (it is not cut short).`;
     const what = dungeon && DUNGEON_TEXT[d.kind] ? `${DUNGEON_TEXT[d.kind](d)}. No foe: the level's foes come only as the engine adds them` : KIND_TEXT[d.kind];
     if (exposure.type === 'pause') {
         const at = later ? ` (at the end of step ${exposure.pause.seq}, before his next steps)` : '';
@@ -419,16 +590,21 @@ function lineFor(s, content, d, exposure, held, later) {
     return `PULSE (the engine's; ${where}) — ONE concrete thing happens around him that he notices: ${KIND_TEXT[d.kind]}. It takes nothing of his, moves him nowhere and binds him to nothing; what he does about it is his decision. If nothing of this kind can fit the scene, nothing happens.`;
 }
 
+/** An open price or payment decision of this message: no window (plan §5.3). */
+const hardStop = (s, ctx) => ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
+    || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn);
+
 /** The dynamic exclusions after the handlers (the resolutions of this message). */
 function dynamicReason(s, ctx, ordered, exposure, early = false) {
     const P = ctx.pulse;
-    if (P.dungeonAhead) return 'dungeon_ahead';
-    // a leg from inside a Dungeon (going up and out) keeps package A's rule: no window on it
-    if (P.dungeon && exposure.type === 'travel') return 'dungeon_leg';
+    // .278 B1 (1B, U2): a leg that claimed the window before the Dungeon's reservation keeps it (the reservation is the
+    // Dungeon's encounter, the leg's window the land's); any other turn with DUNGEON AHEAD draws nothing (U3)
+    if (P.dungeonAhead && !(P.legClaim && exposure.type === 'travel')) return 'dungeon_ahead';
+    // .278 B1 (1B): the leg out of a Dungeon has its window on the land outside, decided after the traps of its way
+    // (until .277: 'dungeon_leg', no window on it)
     // GPR2 (UI-1): the walk of this leg stops at a hidden trap before it reaches the road: no window for a leg not taken
     if (exposure.type === 'travel' && exposure.leg.go?.stop) return 'halt';
-    if (ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
-        || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn)) return 'hard_stop';
+    if (hardStop(s, ctx)) return 'hard_stop';
     const types = ordered.map((c) => c.type);
     if (types.includes('board.read') && types.every((t) => t === 'board.read' || t === 'go') && exposure.type !== 'travel') return 'board';
     // a pause claimed in its handler is booked: the message is not invalid (its own resolution follows)
@@ -446,7 +622,7 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
 function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     const P = ctx.pulse;
     const R = content.rules.pulse;
-    if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content);
+    if (exposure.type === 'pause') exposure.safety = pauseSafety(s, content, s.scene.at, exposure.command || null);
     let reason = P.reason || dynamicReason(s, ctx, ordered, exposure, early);
     const held = !reason ? heldThreats(s, exposure.leg?.go) : [];
     if (!reason && held.length) reason = 'held';
@@ -470,13 +646,23 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
         const available = (k) => !dz || (k === 'danger' ? !!dz.slot : k === 'meeting' ? dz.companies.length > 0 : true);
         const kind = open ? (forced?.kind && !barred?.has(forced.kind) && available(forced.kind) ? forced.kind : kindOf(s, content, frame, phase, exposure, st.recent || [], dz)) : null;
         d = { v: PULSE_VERSION, turn: s.turn, at: s.scene.at, exposure: exposure.type, frame, phase, base: Math.round(base * 100) / 100, region, misses_before: count, p, roll, open: open && !!kind, kind, leg: exposure.leg?.seq ?? null,
-            ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}) };
+            ...(exposure.type === 'pause' ? { safety: exposure.safety } : {}), ...(dz ? { floor: dz.floor } : {}), ...(forced ? { forced: true } : {}),
+            // tests and scripted host smokes only (rules.pulse.force.cue): the obstacle's cue instead of the roll's
+            ...(forced?.cue ? { forced_cue: forced.cue } : {}) };
         // package B: an open danger in a Dungeon is its free minion slot, bound for this reply with the draw
         if (d.open && d.kind === 'danger' && dz?.slot) {
             d.wander = { dungeon: dz.root, cycle: dz.cycle, floor: dz.floor, slot: dz.slot.id, ref: dz.slot.ref, who: encounterRoster(s,dz.slot) || slotSay(dz.slot), many: (dz.slot.entities?.length ? dz.slot.entities.filter(id=>s.entities[id]?.status!=='dead' && !s.entities[id]?.fled && !s.entities[id]?.surrendered_to).length : dz.slot.count) > 1 };
             P.reservedAhead = dz.root;
         }
         if (d.open && d.kind === 'meeting' && dz) d.company = dz.companies[0].name;
+        // .278 B1 (1A, U1, GPT-B-02): on a leg only a danger or an obstacle that blocks the way halts the journey; the
+        // obstacle's cue is the one the narrator gets (eventCue: the same roll), so the stop and the story agree
+        if (exposure.type === 'travel') {
+            const cue = d.open && d.kind === 'obstacle' ? travelObstacle(d) : null;
+            d.halt = !!d.open && (d.kind === 'danger' || !!cue?.halt);
+            d.passing = !!d.open && !d.halt;
+            if (cue) d.cue = cue.key;
+        }
     }
     // early: the event goes out once a pause's cut is known (pulseClaimPause adds d.interrupt)
     const out = { exposure, reason, held, d, emitted: false };
@@ -502,6 +688,17 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     // a pause decided in its handler (package C) is this message's decision; else the first exposure in the order of
     // his message: a leg the engine authorized or a pause it booked; else the scene
     let out = P.claim;
+    // .278 B1: a leg's window decided in its handler (no halt) still meets the exclusions of the whole message (an open
+    // price of a later step, every step refused): then nothing was drawn, as before .278
+    if (out && P.legClaim && !out.emitted) {
+        // only what a later step can add: an open price, or nothing of the message done (a trap in the Dungeon after the
+        // road does not take back the road's window)
+        const late = hardStop(s, ctx) ? 'hard_stop'
+            : ordered.length && !ctx.resolutions.some((r) => !['refused', 'clarify'].includes(r.status)) ? 'invalid' : null;
+        if (late) out = { exposure: out.exposure, reason: late, held: [], d: null, emitted: false };
+        if (late && P.dungeon) P.governs = false;
+        emitDecision(s, emit, out);
+    }
     if (!out) {
         const firsts = [...P.legs.map((leg) => ({ type: 'travel', seq: leg.seq, leg })), ...P.pauses.map((pause) => ({ type: 'pause', seq: pause.seq, pause }))]
             .sort((a, b) => a.seq - b.seq);
@@ -512,7 +709,10 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     const auth = { v: PULSE_VERSION, governs: P.governs, rolled: false, exposure: exposure.type, ...(P.sought.length ? { sought: P.sought } : {}), ...(hunts.length ? { hunts } : {}) };
     if (d) {
         Object.assign(auth, { rolled: true, eligible: true, frame: d.frame, phase: d.phase, p: d.p, roll: d.roll, misses: d.misses_before, open: d.open, kind: d.kind,
-            ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}) });
+            ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),
+            // .278 B1 (1E): halt or passing event, the cue that decided it, a shelter that kept the weather off, the watch
+            ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}), ...(typeof d.passing === 'boolean' ? { passing: d.passing } : {}),
+            ...(d.cue ? { cue: d.cue } : {}), ...(d.sheltered ? { sheltered: d.sheltered } : {}), ...(d.watch ? { watch: d.watch } : {}) });
     } else {
         Object.assign(auth, { eligible: false, reason });
         if (reason === 'held') auth.held = held;
@@ -533,7 +733,7 @@ export function restCutFacts(events) {
     return (events || []).filter((e) => e?.t === 'pulse.rolled' && e.d?.interrupt).map((e) => {
         const x = e.d.interrupt;
         const stopped = x.later ? ' His later steps of that message were not done.' : '';
-        const short = x.who ? `${x.who} of this level came upon him` : CAUSE_SHORT[x.cause];
+        const short = x.who ? `${x.who} of this level came upon him` : (x.cue && PAUSE_OBSTACLE.find((o) => o.cue === x.cue)?.short) || CAUSE_SHORT[x.cause];
         return x.at_end
             ? `REST ENDED BY AN EVENT (the engine's, last turn): his ${x.of_min} min ${x.kind} ran in full; at ${formatClock(x.minute)}, as it ended, ${short}.${stopped}`
             : `REST CUT SHORT (the engine's, last turn): at ${formatClock(x.minute)}, after ${x.after_min} of ${x.of_min} min of his ${x.kind}, ${short}; time${x.kind === 'wait' ? '' : ' and recovery'} as booked (${x.after_min} min).${stopped}`;

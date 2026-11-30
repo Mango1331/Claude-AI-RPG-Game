@@ -50,7 +50,7 @@ import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './ski
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerAvailability, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
-import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
@@ -344,10 +344,13 @@ function roadLine(s, content, c, ctx, go) {
  * PULSE package A (src/v4/pulse.js): in a ruleset-2 planner campaign an authorized leg is an exposure of the turn's one
  * window (decided after all handlers, never per leg); older campaigns keep Patch 5's own roll (roadLine).
  */
-function roadLeg(s, content, c, ctx, go) {
-    if (ctx.pulse) pulseLeg(ctx, c, go, s);
-    else roadLine(s, content, c, ctx, go);
+function roadLeg(s, content, c, ctx, go, emit = null) {
+    // .278 B1 (1A): the leg's window is decided now, before the later steps of the message (a halt refuses them)
+    if (ctx.pulse) return emit ? pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env?.commands || []) : (pulseLeg(ctx, c, go, s), null);
+    roadLine(s, content, c, ctx, go);
+    return null;
 }
+const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
 
 // ------------------------------------------------------------------------------------------------ handlers
 // Each handler: (s, content, c, ctx, emit, env) -> {status, reason?, line?, extra?, cap?, condition?}
@@ -638,8 +641,8 @@ const HANDLERS = {
             setIntentEvents(s, { goal: goal.label, place: goal.place }).events.forEach(emit);
             const first = s.intents[goal.id]?.quote;
             const way = first && first !== c.quote ? ` He set off saying "${String(first).slice(0, 120)}": that is still his way.` : '';
-            roadLeg(s, content, c, ctx, go);
-            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (the story decides how far he gets and whether he arrives; it does not move him further than this message does).${way}` };
+            const leg = roadLeg(s, content, c, ctx, go, emit);
+            return { status: 'authorized', line: `CONTINUES — ${goal.place ? `toward ${name}` : `on his way to find ${name}`}, his own goal "${goal.label}" (${leg?.halt ? 'he does not get far' : 'the story decides how far he gets and whether he arrives; it does not move him further than this message does'}).${way}${leg?.halt ? HALTED(name) : ''}` };
         }
         const ready = journeyReady(s, { c: !!envx?.c });
         if (!ready) {
@@ -663,7 +666,8 @@ const HANDLERS = {
         travelManner(c, go, ctx);
         ctx.auth.roam = true;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, content.rules.time.travel_cap_min);
-        roadLeg(s, content, c, ctx, go);
+        const leg = roadLeg(s, content, c, ctx, go, emit);
+        if (leg?.halt) return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}.${HALTED('its destination')}` };
         return { status: 'authorized', line: `DEPARTS/CONTINUES — the already-established journey of "${ready.label}"${ready.companion ? ` with ${entityLabel(s, ready.companion)}` : ''}; carry routine travel forward in THIS reply until they reach the destination or a concrete event creates a real decision/stop. Scenery, harmless conversation and uneventful road are not reasons to stop and ask the player to say "continue" again.` };
     },
     go(s, content, c, ctx, emit, envx) {
@@ -827,11 +831,32 @@ const HANDLERS = {
             go.within = c.within;
             ctx.extra.push(`LOCAL HUNT EXPLORATION — ${name} is a new part of ${placeName(s, c.within)} (${c.within}), not a new independent population. Its new site/den uses that parent. This authorizes no arrival by itself.`);
         }
+        // he sets off while a quest's journey is ready with its people here: an arrival out of the settlement starts it
+        const ready = journeyReady(s, { c: !!envx?.c });
+        const startsJourney = !!(ready?.contact && s.quests[ready.id]?.status === 'active' && !s.quests[ready.id].journey);
+        // Patch 5: a leg beyond his settlement (a known place elsewhere, a place known by report, a quest's journey): the
+        // charge of a journey under way goes with him; a step to a place nearby (up the scree above the ford) is his alone.
+        // PULSE (plan §5.2): setting out from a settlement to a place outside it (a Dungeon's gate, a habitat) is a leg too,
+        // so the way there is never told as the town's scene; no companion rule of a journey with it. .278 B1 (1B): a step
+        // from outside into a Dungeon's part is the leg to that Dungeon (its gate lies out in the land), also when he has
+        // been inside before (until .277 only a part he had not seen yet made a leg of the way there)
+        const dungeonAway = known && trueDungeonOf(s, c.to) && trueDungeonOf(s, c.to) !== trueDungeonOf(s, s.scene.at) ? trueDungeonOf(s, c.to) : null;
+        const legTo = dungeonAway || c.to;
+        const roadKind = (ctx.auth.journey || startsJourney || (known && (goSetsGoal(s, c.to) || (!sameSettlement(s, c.to, s.scene.at) && s.places[c.to]?.kind !== 'realm' && !!settlementOf(s, c.to))))) ? 'road'
+            : ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, legTo, s.scene.at)
+                && !(trueDungeonOf(s, legTo) && trueDungeonOf(s, legTo) !== legTo) ? 'leg' : null;
+        if (startsJourney && ready.companion) go.with = [ready.companion];
+        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx));
+        // .278 B1 (1A/1B, Fachplan B V-a): the window of a leg is decided before anything that depends on the way: on the
+        // way out from a town before the Dungeon is entered, its gate checked, its fee asked and its encounter reserved
+        // (and before the traps of its way); a leg out of a Dungeon only after the traps of the way out (below)
+        const outOfDungeon = !!trueDungeonOf(s, s.scene.at) && trueDungeonOf(s, s.scene.at) !== s.scene.at;
+        const claim = ctx.pulse && roadKind && !outOfDungeon ? pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands) : null;
         // Patch 8 (src/v4/living.js): a true Dungeon is established at its first contact; passing its gate is checked
         // (who may enter, its fee only with his consent, how many are inside); and going on into a part he has not seen,
-        // the engine places what that part holds before the story tells it
-        const lived = envx?.c ? livingGo(s, content, c, ctx, emit, { known, nav, envx, section }) : null;
-        if (lived?.refuse) return lived.refuse;
+        // the engine places what that part holds before the story tells it. .278 B1: never past a halt on the road
+        const lived = envx?.c && !claim?.halt ? livingGo(s, content, c, ctx, emit, { known, nav, envx, section }) : null;
+        if (lived?.refuse) { if (claim) pulseReleaseLeg(ctx, go); return lived.refuse; }
         // .190 (A2): the step as decided once: its kind, the Dungeon it goes into, the scope of a new place of it; a
         // step whose words name a Dungeon's way in ends at its gate
         if (envx?.c && rulesetOf(s) >= 2) {
@@ -856,23 +881,17 @@ const HANDLERS = {
         travelManner(c, go, ctx);
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
         ctx.expectedKeys[String(c.seq)] = 'go';
-        // he sets off while a quest's journey is ready with its people here: an arrival out of the settlement starts it
-        const ready = journeyReady(s, { c: !!envx?.c });
-        if (ready?.contact && s.quests[ready.id]?.status === 'active' && !s.quests[ready.id].journey) {
+        if (startsJourney) {
             ctx.auth.journey = ready.id;
-            if (ready.companion) go.with = [ready.companion];
             ctx.extra.push(`JOURNEY PACING — this GO starts the established journey of "${ready.label}". Carry routine travel forward in this same reply until destination or a concrete complication/open decision actually interrupts it; do not stop merely for scenery, harmless conversation or to make Alaric say "continue" again.`);
         }
-        // Patch 5: a leg beyond his settlement (a known place elsewhere, a place known by report, a quest's journey): the
-        // charge of a journey under way goes with him; a step to a place nearby (up the scree above the ford) is his alone
-        if (ctx.auth.journey || (known && (goSetsGoal(s, c.to) || (!sameSettlement(s, c.to, s.scene.at) && s.places[c.to]?.kind !== 'realm' && !!settlementOf(s, c.to))))) {
-            if (!ctx.auth.journey) Object.assign(go, companionOf(s, envx));
-            roadLeg(s, content, c, ctx, go);
-        } else if (ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, c.to, s.scene.at)
-            && !(trueDungeonOf(s, c.to) && trueDungeonOf(s, c.to) !== c.to)) {
-            // PULSE (plan §5.2): setting out from a settlement to a place outside it (a Dungeon's gate, a habitat) is a
-            // leg too, so the way there is never told as the town's scene; no companion rule of a journey with it
-            pulseLeg(ctx, c, go, s);
+        // older campaigns (no PULSE): Patch 5's own roll of the road, here as before
+        if (roadKind === 'road' && !ctx.pulse) roadLine(s, content, c, ctx, go);
+        // .278 B1 (1A, GPT-B-02): a halt on the road ends this step short of its target; nothing of the way past it is
+        // booked (no gate, fee, reservation or trap), and every later step of the message is refused ('road halted')
+        if (claim?.halt) {
+            if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+            return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
         }
         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
         if (ctx.pulse) for (const x of goSought(s, go, c)) pulseSought(ctx, x);
@@ -910,6 +929,16 @@ const HANDLERS = {
             // R3a: no line of this step drives on to the destination (THE ROAD of an older campaign included)
             const road = ctx.roadLines?.get(go);
             if (road != null && ctx.extra[road]?.startsWith('THE ROAD')) ctx.extra.splice(road, 1);
+        }
+        // .278 B1 (1B, U2, AE-4): the leg out of a Dungeon: first the way out and its traps (D9), then the road outside.
+        // A trap that catches him ends the walk inside (no window: 'halt'); else the road's window is decided now, before
+        // every later step; a halt stops him out on the land beyond the gate, never inside
+        if (ctx.pulse && roadKind && outOfDungeon) {
+            const out = ctx.halt ? (pulseLeg(ctx, c, go, s), null) : pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands);
+            if (out?.halt) {
+                if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+                return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+            }
         }
         // Patch 7: back through rooms he knows, every way open: told in passing, no new decision on the way
         if (stopAt) ctx.extra.push(`THE WAY — toward ${name}${nav.route.path.indexOf(stopAt) > 1 ? ` through ${nav.route.path.slice(1, nav.route.path.indexOf(stopAt)).map((id) => placeName(s, id)).join(', ')}` : ''}: the walk stops in ${placeName(s, stopAt)}, where what is said below happens; he is in ${placeName(s, stopAt)} after it, and goes on only by his next decision.`);
@@ -1044,7 +1073,7 @@ const HANDLERS = {
         // PULSE package C (src/v4/pulse.js pulseClaimPause, plan §6 C): a pause the engine books is decided before its
         // time and recovery: an open window that cuts it short books only the minutes he rested (and their recovery)
         const pause = envx?.c && PAUSE_KINDS.has(c.kind) ? engineMinutes(content, s, c) : null;
-        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands) : null;
+        const cut = pause && ctx.pulse ? pulseClaimPause(s, content, ctx, emit, c, pause, ctx.env.commands, envx?.dice || null) : null;
         const cap = cut && !cut.at_end ? Math.ceil(cut.after_min * t.minutes_factor)
             : c.until ? untilMinutes(content, s, c.until) : c.minutes ? Math.ceil(c.minutes * t.minutes_factor) : t.default_cap_min;
         ctx.auth.timeCap = Math.max(ctx.auth.timeCap, cap);
@@ -2175,7 +2204,10 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
             && (invitation || AFTER_TRAVEL_TYPES.includes(c.type));
         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
-        const cutShort = ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt;
+        // .278 B1 (1A, GPT-B-02): what halted him on the road came before every later step of the message, the same way
+        const cutShort = (ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt)
+            || (ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt);
+        const roadHalted = cutShort && ctx.pulse?.haltedAt != null && (c.seq ?? 0) > ctx.pulse.haltedAt;
         // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
         // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause
         const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
@@ -2192,7 +2224,8 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
                 destinationBuy = { status: 'conditional', condition: 'arrive_and_price', line: `BUYS AT DESTINATION — ${c.what}, only after confirmed arrival and an unambiguous seller/offer within ${c.any_price ? 'his agreed price' : `${c.max_cp} cp`}. Otherwise only show the offer.` };
             }
         }
-        const r = cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
+        const r = roadHalted ? { status: 'refused', reason: 'road halted', line: `NOT DONE — ${quoted}: what stopped him on the road in step ${ctx.pulse.haltedAt} came first (THE ROAD); he decides again. Nothing of it was booked; do not tell it as done.` }
+            : cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
             : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }

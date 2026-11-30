@@ -161,7 +161,13 @@ test('UI-1 case 14 (negative): the hall not reached: the turn-in conditional exp
     const text = 'I head out and turn the contract in at the hall.';
     chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_free', selection: sel, text, label: 'Reise: x' } } });
     const plan = { commands: [{ seq: 1, type: 'go', to: sel.to }, { seq: 2, type: 'quest.turn_in', quest, quote: 'turn the contract in at the hall' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } };
-    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify(plan) }]) });
+    // .278 B1 (1B, U2): the leg out (User20 M49's draw, 4.96 at 11 %) opens its own road window as a danger, a halt; this
+    // case is about the trap of the way out and the expiring turn-in, so that window is kept closed (tests only); a halt
+    // on the road refuses the turn-in the same way ('road halted': tests/v4/b278_travel.test.js)
+    const was = content.rules.pulse.force;
+    content.rules.pulse.force = { open: false };
+    try { await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify(plan) }]) }); }
+    finally { content.rules.pulse.force = was; }
     const o = outcome(chat);
     assert.ok(o, last(chat).action_error);
     const turnIn = o.conditionals.find((k) => k.kind === 'turn_in');

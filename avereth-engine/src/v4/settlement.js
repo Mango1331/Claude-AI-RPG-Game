@@ -30,16 +30,55 @@ export function dayPart(state) {
 const atLeast = (content, size, min) => cfg(content).sizes.indexOf(size) >= cfg(content).sizes.indexOf(min);
 const wordsRe = (spec) => new RegExp(`\\b(?:${spec})\\b`, 'i');
 
-/** Is Alaric out in the open streets of a settlement (not inside a building)? */
-export function outdoorsInTown(state, content, at = state.scene?.at) {
+const ownWords = (words) => (words?.length ? new RegExp(`\\b(?:${words.join('|')})s?\\b`, 'i') : null);
+
+/**
+ * .278 B1 (1C, Fachplan B §3.3 K-b, U7, D5-A, D1-A): what a place of a settlement is, by the record's own marks in a
+ * fixed order: 'street' (the settlement itself, a district), 'inside' (a room; the Guild hall; a lodging granted here; a
+ * place the story made as a building, open: false; a building's name), 'open' (a place marked open: the start verge, a
+ * place the story made as open ground, open: true; else, last, an open place's name: square, market, gate, bridge, quay,
+ * verge … – a building's word wins: "the weapon shop on the market square" is a shop). null: nothing marks it (no
+ * automatic safe lodging, pulse.js pauseSafety), or not in a settlement.
+ */
+export function townExposure(state, content, at = state.scene?.at) {
     const c = cfg(content);
-    return !!(c && settlementSize(state, content, at) && c.outdoor_kinds.includes(state.places[at]?.kind));
+    const p = state.places?.[at];
+    if (!c || !p || !settlementSize(state, content, at)) return null;
+    if (c.outdoor_kinds.includes(p.kind)) return 'street';
+    if (p.kind === 'interior') return 'inside';
+    const tags = p.tags || [];
+    if (tags.includes('guild_hall')) return 'inside';
+    if (tags.includes('open')) return 'open';
+    if ((state.services || []).some((x) => x.service === 'lodging' && x.at === at && (state.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440)) return 'inside';
+    if (p.open === true) return 'open';
+    if (p.open === false) return 'inside';
+    const name = normText(p.name || '');
+    if (ownWords(c.building_words)?.test(name)) return 'inside';
+    if (ownWords(c.open_words)?.test(name)) return 'open';
+    return null;
 }
 
-/** The people the crowd here would put into a fight now (0 inside, at night, in an empty village street). */
+/** Is Alaric out in the open streets or open places of a settlement (not inside a building)? */
+export function outdoorsInTown(state, content, at = state.scene?.at) {
+    return ['street', 'open'].includes(townExposure(state, content, at));
+}
+
+/**
+ * The people the crowd here would put into a fight now (0 inside, at night, in an empty village street). .278 B1 (1C,
+ * D1-A): an open place counts its crowd only as far as it is plausibly busy: a public place where people gather (market,
+ * square, gate, bridge, quay; rules.settlements.busy_words) as the street; a quieter open place (a verge, a green, a yard)
+ * half of it; a deserted one (abandoned, empty …) nobody. No crowd is made up where the place has none.
+ */
 export function crowdCount(state, content) {
-    if (!outdoorsInTown(state, content)) return 0;
-    return cfg(content).bystanders[settlementSize(state, content)]?.[dayPart(state)] ?? 0;
+    const at = state.scene?.at;
+    const exposure = townExposure(state, content, at);
+    if (!['street', 'open'].includes(exposure)) return 0;
+    const c = cfg(content);
+    const full = c.bystanders[settlementSize(state, content)]?.[dayPart(state)] ?? 0;
+    const name = normText(state.places[at]?.name || '');
+    if (ownWords(c.deserted_words)?.test(name) || (state.places[at]?.tags || []).includes('deserted')) return 0;
+    if (exposure === 'street') return full;
+    return ownWords(c.busy_words)?.test(name) || (state.places[at]?.tags || []).includes('busy') ? full : Math.floor(full / 2);
 }
 
 /**
@@ -148,7 +187,12 @@ export function settlementLife(state, content) {
     const out = outdoorsInTown(state, content);
     const lines = [`SETTLEMENT LIFE — ${placeName(state, town)} is a ${size}; ${formatClock(state.clock.minute).replace(/^Day \d+, /, '')}.`];
     if (out) {
-        lines.push(`The street here is ${c.crowd[size][part]}. The crowd is ambient: show it in passing (faces, voices, traffic, smells); it is no list of people, and nobody in it is stored or needs a name until they matter (Alaric speaks to them, they act, trade or are in danger).`);
+        // .278 B1 (1C, D1-A): an open place is as busy as it plausibly is, never a crowd made up where it has none
+        const open = townExposure(state, content) === 'open';
+        const busy = crowdCount(state, content);
+        const how = !open ? `The street here is ${c.crowd[size][part]}`
+            : busy ? `This open place is about as busy as the streets: ${c.crowd[size][part]}` : `This open place is quiet now: whoever is about is as the place has them; no crowd unless the story shows one`;
+        lines.push(`${how}. The crowd is ambient: show it in passing (faces, voices, traffic, smells); it is no list of people, and nobody in it is stored or needs a name until they matter (Alaric speaks to them, they act, trade or are in danger).`);
         const trades = c.trades.filter((tr) => atLeast(content, size, tr.min));
         lines.push(`Everyday trades a ${size} has (no search needed to find them by day; Alaric chooses where he goes): ${trades.map((tr) => tr.name.split(' (')[0]).join(', ')}.`);
     } else lines.push('Inside: the town goes on outside; people come and go as the place would have them.');

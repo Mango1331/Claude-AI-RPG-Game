@@ -240,10 +240,20 @@ test('PULSE C4 (§14.2): wait 5 + GO and rest 20 + take: danger at the pause\'s 
 
 test('PULSE C4: GO before a rest keeps "arrival pending" (no pause claim); an unbooked rest (no duration) claims nothing', async () => {
     const s = await wild();
-    await withForce(DANGER, () => {
+    // .278 B1 (1A): the leg claims the window first; a danger on it halts the journey and the rest is refused as a later
+    // step of a halt ('road halted'); a passing event leaves the rest waiting for the arrival as before
+    await withForce({ open: true, kind: 'meeting' }, () => {
         const t = turn(s, [GO(TOWN, 'I go to Alderwatch'), ACT('rest', 60, 'and rest there')]);
         assert.deepEqual(statuses(t).slice(1), ['refused:arrival pending']);
         assert.equal(t.pulse.exposure, 'travel');
+        assert.equal(t.pulse.passing, true);
+        assert.equal(t.pulse.interrupt, undefined);
+    });
+    await withForce(DANGER, () => {
+        const t = turn(s, [GO(TOWN, 'I go to Alderwatch'), ACT('rest', 60, 'and rest there')]);
+        assert.deepEqual(statuses(t).slice(1), ['refused:road halted']);
+        assert.equal(t.pulse.exposure, 'travel');
+        assert.equal(t.pulse.halt, true);
         assert.equal(t.pulse.interrupt, undefined);
         const ask = turn(s, [{ type: 'activity', kind: 'rest', what: null, minutes: null, until: null, quote: 'I rest a while' }]);
         assert.equal(ask.res[0].status, 'clarify');

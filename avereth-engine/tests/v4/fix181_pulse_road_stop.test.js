@@ -195,7 +195,8 @@ test('.181 P2-2 companions: whoever the extractor says travels with him comes al
         { type: 'person.new', ref: 'ilse', name: 'Ilse', role: 'clerk', desc: ['clerk at the long counter'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' }],
         'Bren the porter shoulders his frame; Ilse the clerk stays at the long counter.', {});
     const [bren, ilse] = created(intro.events, 'npc');
-    await withForce(OPEN('obstacle', 'allotments'), () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments with Bren.'));
+    // .278 B1 (1A, GPT-B-02): only an obstacle that blocks the way stops him (the fallen elm across the lane): its cue
+    await withForce({ ...OPEN('obstacle', 'allotments'), cue: 'crossing' }, () => playerTurn(s, [GO_ALLOT], 'I head out to the Millbrook allotments with Bren.'));
     const r = reply(s, [{ type: 'time', minutes: 30 }], 'A fallen elm blocks the lane; Bren sets down his frame beside him.', { 1: { arrived: false, at: null, with: ['Bren'] } });
     assert.equal(s.scene.at, VC);
     assert.ok(s.scene.present.includes(bren), JSON.stringify(r.rejected));
@@ -269,10 +270,12 @@ test('.181 P2-2 bounds: a reported arrival keeps its own rules – an arrive mov
 // what the reply puts expressly at the place he set out from happened before he left; the stop follows it
 const F22 = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
 // .269: the fixture's road window was its own draw under the former chance (50.75%); the additive chance keeps that
-// roll closed, so the open STRANGE window this story-order case needs is forced (rules.pulse.force, tests only)
-const run22 = () => {
+// roll closed, so the open STRANGE window this story-order case needs is forced (rules.pulse.force, tests only).
+// .278 B1 (1A, U1): a strange thing on the road is a passing event now, no stop; the stop this case is about is forced as
+// a blocking obstacle (the passing event of the same fixture: tests/v4/b278_travel.test.js)
+const run22 = (force = { open: true, kind: 'obstacle', cue: 'crossing' }) => {
     const was = content.rules.pulse.force;
-    content.rules.pulse.force = { open: true, kind: 'strange' };
+    content.rules.pulse.force = force;
     try {
         return playerTurnV4(applyWorld(structuredClone(F22.purchase.state), content, structuredClone(F22.purchase.answers[0]), { msg: F22.purchase.i, prose: F22.purchase.prose }).state,
             content, 'I go there.', { c: true, msg: 500, commands: [{ seq: 1, type: 'go', to: 'loc.glassmere', quote: 'I go there.' }] }).state;
@@ -281,7 +284,7 @@ const run22 = () => {
 
 test('.181 P2-2 story order: a gift the reply puts expressly at the hall he leaves is booked there; the engine stop follows it', () => {
     const s = run22(), at = s.scene.at;
-    assert.deepEqual([s.last.outcome.auth.pulse.exposure, s.last.outcome.auth.pulse.open, s.last.outcome.auth.pulse.kind], ['travel', true, 'strange'], 'the fixture\'s own draw');
+    assert.deepEqual([s.last.outcome.auth.pulse.exposure, s.last.outcome.auth.pulse.open, s.last.outcome.auth.pulse.kind, s.last.outcome.auth.pulse.halt], ['travel', true, 'obstacle', true], 'the forced blocking obstacle');
     const gift = [
         { seq: 1, type: 'object.new', name: 'Fresh travel apple', kind: 'item', qty: 1, holder: 'npc.npclodging_clerk', scene: at },
         { seq: 2, type: 'object.move', object: { new: 'Fresh travel apple' }, to: 'pc', qty: 1, scene: at },

@@ -20,13 +20,22 @@ function scripted(queue) { return async ({ purpose }) => { const next = queue.sh
 const evs = (chat, i, t) => (rec(chat[i])?.events || []).filter((e) => e.t === t);
 const outcomeOf = (chat, i) => rec(chat[i]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
 
+// .278 B1 (1B, U2): the leg out of the catacombs (User20 M49) has its own road window since .278; its archived draw
+// (4.96 at 11 %) opens it as a danger, a halt that stops the later steps. These cases are about the way out and its
+// traps, so the road's window is kept closed for that turn (rules.pulse.force, tests only); the window itself:
+// tests/v4/b278_travel.test.js
+async function closedRoad(content, fn) {
+    const was = content.rules.pulse.force;
+    content.rules.pulse.force = { open: false };
+    try { return await fn(); } finally { content.rules.pulse.force = was; }
+}
 /** User20 M49 (the walk out of the catacombs to the hall, the trap feat.1 in part 2 avoided: d100 10 at 60 %) and M50 with an edited world report. */
 async function walkOut(edit, { commands = null } = {}) {
     const chat = upTo(50);
     delete chat[49].extra.avereth;
     if (commands) chat[49].mes = commands.map((c) => c.quote).join(', ');
     const answers = commands ? [{ purpose: 'plan', content: JSON.stringify({ commands }) }] : structuredClone(FX.answers['49']);
-    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(answers) });
+    await closedRoad(content, () => prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(answers) }));
     const ans = structuredClone(FX.answers['50']);
     const before = foldChat(chat.slice(0, 49)).state;
     ans[0].content = JSON.stringify(edit(JSON.parse(ans[0].content), before));

@@ -1134,7 +1134,8 @@ export function arrivalPeople(state, outcome, input = '') {
     if (outcome?.kind !== 'v4' || !outcome.known_at) return null;
     const last = (outcome.resolutions || []).filter((r) => r.type === 'go').at(-1);
     const gos = outcome.auth?.gos || [];
-    if (!last || last.status !== 'authorized' || gos.some((g) => g.stop)) return null;
+    // .278 B1 (K-4): no arrival card where a halt on the road stops him short (a passing event keeps it)
+    if (!last || last.status !== 'authorized' || gos.some((g) => g.stop || g.halt) || outcome.auth?.pulse?.halt) return null;
     const step = gos.find((g) => g.seq === last.seq);
     const offered = outcome.known_at[String(last.seq)] || [];
     if (!step?.name || !offered.length) return null;

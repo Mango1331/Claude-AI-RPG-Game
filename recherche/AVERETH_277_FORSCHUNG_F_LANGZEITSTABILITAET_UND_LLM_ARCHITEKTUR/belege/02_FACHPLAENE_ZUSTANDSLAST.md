@@ -23,4 +23,4 @@
 
 **Unbegrenzte Posten:** Erinnerungen (fight/regard), `plan`-Threads, v2-Verträge, Questanker, Tatenbuch, Hinweisversion je Identität. **Begrenzte Posten:** `pulse.recent` (4), `hint_recent` (8), G-Weltanker (durch Inhalt), Vorrat (≤ 3 je Reich).
 
-Ergebnis des Modells für `mixed`, 1.000 Nachrichten: +63 KB Zustand (+12 %), +73 KB Eventlog (+4 %), Fold ≈ +3 ms ([Bericht §2.3](../../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#23-hypothetische-zusatzlast-der-fachpläne-be-und-g)).
+Ergebnis des Modells für `mixed`: bei 1.000 Nachrichten +63 KB Zustand (+12 %), +73 KB Eventlog (+4 %), Fold ≈ +2 ms; bei 5.000 Nachrichten +205 KB Zustand (+8 %), +233 KB Eventlog (+2 %), Fold ≈ +8 ms ([Bericht §2.3](../../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#23-hypothetische-zusatzlast-der-fachpläne-be-und-g)).

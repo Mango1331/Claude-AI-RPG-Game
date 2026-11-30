@@ -1,0 +1,131 @@
+{
+ "chat": "chat_5000.jsonl",
+ "messages": 5001,
+ "drivers": {
+  "turns": 2485,
+  "npcs": 406,
+  "encounters": 59,
+  "board_reads": 56,
+  "completed": 4,
+  "talk_turns": 1093,
+  "trade_turns": 147,
+  "realms": 1,
+  "places": 154
+ },
+ "measured": {
+  "state_bytes": 2543189,
+  "events": 34064,
+  "event_bytes": 9948902,
+  "fold_ms": 213.4
+ },
+ "hypothetical": {
+  "rows": [
+   {
+    "plan": "C",
+    "what": "fight-Erinnerung je Kampf (memory.recorded.fight)",
+    "n": 59,
+    "state_bytes": 15340,
+    "event_bytes": 15340,
+    "cap": "keine"
+   },
+   {
+    "plan": "C",
+    "what": "Haltungsnotiz regard (≤1 je Holder und Antwort, „real selten“: Annahme 5 % der Gesprächszüge)",
+    "n": 55,
+    "state_bytes": 17490,
+    "event_bytes": 17490,
+    "cap": "keine"
+   },
+   {
+    "plan": "C",
+    "what": "Absicht thread kind plan („wenige“: Annahme 1 je 20 Gesprächszüge)",
+    "n": 55,
+    "state_bytes": 19690,
+    "event_bytes": 19690,
+    "cap": "keine (Ablauf bleibt Historie)"
+   },
+   {
+    "plan": "C",
+    "what": "social.since / spans (abgeleitet, je NPC)",
+    "n": 406,
+    "state_bytes": 24360,
+    "event_bytes": 24360,
+    "cap": "abgeleitet"
+   },
+   {
+    "plan": "B",
+    "what": "Hinweisversion je angebotener Identität (Form offen)",
+    "n": 560,
+    "state_bytes": 44800,
+    "event_bytes": 44800,
+    "cap": "nicht spezifiziert"
+   },
+   {
+    "plan": "B",
+    "what": "s.hint_recent (8 Schlüssel) + pulse.recent (4)",
+    "n": 1,
+    "state_bytes": 480,
+    "event_bytes": 480,
+    "cap": "8 / 4"
+   },
+   {
+    "plan": "D",
+    "what": "Vertrag v2 statt heutigem Auftrag (Mehrbytes je Angebot, Annahme +40 %)",
+    "n": 56,
+    "state_bytes": 21280,
+    "event_bytes": 21280,
+    "cap": "keine Bereinigung"
+   },
+   {
+    "plan": "D",
+    "what": "Questanker je Vertrag (2 × anchor.established/bound)",
+    "n": 56,
+    "state_bytes": 44800,
+    "event_bytes": 68880,
+    "cap": "keine"
+   },
+   {
+    "plan": "D/E/G",
+    "what": "Tatenbuch career.deeds (Annahme: je abgeschlossenem Auftrag + je 10 Kämpfe)",
+    "n": 10,
+    "state_bytes": 3900,
+    "event_bytes": 5100,
+    "cap": "einmal je Schlüssel"
+   },
+   {
+    "plan": "G",
+    "what": "Weltanker bei erstem Kontakt (2–4 Stätten, 2–3 Individuen, 1 Meister, 0–1 Händler je Startreich: 8)",
+    "n": 8,
+    "state_bytes": 9728,
+    "event_bytes": 10928,
+    "cap": "nur berührte Anker"
+   },
+   {
+    "plan": "G",
+    "what": "Anfertigungen s.commissions (Annahme: 1 je 25 Handelszüge)",
+    "n": 6,
+    "state_bytes": 2142,
+    "event_bytes": 3342,
+    "cap": "keine"
+   },
+   {
+    "plan": "E/G",
+    "what": "Unikat-/Herkunftsmerkmal an Gegenständen (Annahme: 1 je 20 Kämpfe)",
+    "n": 3,
+    "state_bytes": 1134,
+    "event_bytes": 1134,
+    "cap": "Inhalt begrenzt"
+   }
+  ],
+  "state_bytes": 205144,
+  "event_bytes": 232824,
+  "extra_events": 1275,
+  "extra_fold_ms_est": 7.99
+ },
+ "prompt_tokens_per_turn": {
+  "narrator": "0 bis ca. +200 (B-Hinweis 35–50, C-Karte +20–40 je Karte mit Notiz, C-Absicht +25, D +30–80 je aktivem v2-Vertrag, G-Anlasszeile 30–55)",
+  "extractor": "0 bis ca. +160 (C +60 bei Personen mit Geschichte, D ANCHORS HERE +20–60, G +20–40)",
+  "planner": "±0 (optionale Befehle commission.collect, goal.set, quest.turn_in.partial)",
+  "board": "+500–800 einmalig je Brettgenerierung (D1a)"
+ }
+}

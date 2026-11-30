@@ -291,5 +291,55 @@
    "REPLY": 60,
    "QUEST OUTCOME CHECK": 319
   }
+ },
+ {
+  "chat": "mixed_101/chat_5000.jsonl",
+  "messages": 5001,
+  "known_places": 154,
+  "objects_held": 33,
+  "npcs": 406,
+  "quests": 56,
+  "planner_user_chars": 19950,
+  "extractor_user_chars": 30084,
+  "planner": {
+   "CATALOG": 8,
+   "FREE HELP": 125,
+   "GEAR MARKET": 1818,
+   "HERE": 116,
+   "PRESENT": 407,
+   "ALARIC": 37,
+   "PLACES": 10217,
+   "QUESTS": 866,
+   "OBJECTS": 3363,
+   "PARTY": 675,
+   "CURRENT HABITAT": 333,
+   "KNOWN SKILLS": 501,
+   "RECENT ROUTE": 863,
+   "RECENT": 576,
+   "PLAYER MESSAGE": 46
+  },
+  "extractor": {
+   "CATALOG": 8,
+   "FREE HELP": 241,
+   "GEAR MARKET": 1818,
+   "HERE": 116,
+   "PRESENT": 407,
+   "ALARIC": 37,
+   "PLACES": 10328,
+   "QUESTS": 866,
+   "OBJECTS": 3363,
+   "PARTY": 675,
+   "LATER ENCOUNTER": 366,
+   "PLACE ANCESTRY": 8926,
+   "THREADS": 611,
+   "KNOWN PERSON CONTINUITY": 686,
+   "RECENT COIN HANDOVERS": 401,
+   "PLAYER MESSAGE": 95,
+   "PLAYER ACTIONS": 120,
+   "NOTHING TO BOOK": 222,
+   "PULSE": 420,
+   "REPLY": 60,
+   "QUEST OUTCOME CHECK": 319
+  }
  }
 ]

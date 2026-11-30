@@ -1,0 +1,32 @@
+{
+ "messages": 1000,
+ "turns": 503,
+ "wall_s": 140.2,
+ "metrics": {
+  "rejected": {
+   "offer:offer": 1
+  },
+  "scenes": {
+   "guild": 25,
+   "meet": 95,
+   "party": 3,
+   "trade": 15,
+   "talk": 195,
+   "remember": 66,
+   "travel": 21,
+   "local": 29,
+   "report": 18,
+   "rest": 15,
+   "fight": 9,
+   "hunt": 9,
+   "buy": 1
+  },
+  "outcomes": {
+   "panels": 5,
+   "context": 491,
+   "not_executed": 7
+  },
+  "blocked": 0,
+  "deaths": 0
+ }
+}

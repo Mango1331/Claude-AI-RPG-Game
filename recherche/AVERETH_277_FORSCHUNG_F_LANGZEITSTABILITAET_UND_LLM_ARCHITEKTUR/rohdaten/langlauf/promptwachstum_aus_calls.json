@@ -101,6 +101,12 @@
    "extractor_user_median": 14859,
    "n_plan": 60,
    "n_extract": 59
+  },
+  "2500": {
+   "planner_user_median": 12109,
+   "extractor_user_median": 17532,
+   "n_plan": 53,
+   "n_extract": 52
   }
  },
  "mixed_101": {
@@ -133,6 +139,12 @@
    "extractor_user_median": 26671,
    "n_plan": 100,
    "n_extract": 100
+  },
+  "5000": {
+   "planner_user_median": 19965,
+   "extractor_user_median": 30668,
+   "n_plan": 101,
+   "n_extract": 101
   }
  },
  "npc_103": {
@@ -243,6 +255,12 @@
    "extractor_user_median": 18081,
    "n_plan": 61,
    "n_extract": 60
+  },
+  "2500": {
+   "planner_user_median": 7369,
+   "extractor_user_median": 11301,
+   "n_plan": 52,
+   "n_extract": 49
   }
  }
 }

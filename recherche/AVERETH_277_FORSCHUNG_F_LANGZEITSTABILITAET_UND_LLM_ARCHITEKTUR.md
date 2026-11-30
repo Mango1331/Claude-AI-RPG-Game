@@ -5,8 +5,6 @@ Keine Kanon-, Register- oder Produktänderung, keine kostenpflichtigen Providerr
 
 [Belege, Werkzeuge und Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/README.md) · [Roadmap F](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Register TECH/PLAN](../ideenregister/REGISTER.md)
 
-> **Bearbeitungsstand dieses Commits: Zwischenstand.** Abschnitte 1, 3, 4, 5, 7 und 8 sind abgeschlossen. Die Langläufe bis 2.500 Nachrichten sind gemessen; der Lauf bis 5.000 Nachrichten (`mixed`) läuft noch, seine Werte und die endgültige Tabelle in §2.2 folgen im nächsten Commit. Die Kurzfassung gibt den Stand der bereits abgeschlossenen Messungen wieder.
-
 ---
 
 ## 0. Kurzfassung
@@ -15,8 +13,12 @@ Keine Kanon-, Register- oder Produktänderung, keine kostenpflichtigen Providerr
 
 1. **Die Spielzeit pro Zug wird heute fast vollständig von den Modellen bestimmt, nicht von der Engine.** Im natürlichen User22-Lauf (.277, GLM-5.3-Flash, `stream:false`, Featherless-Route) braucht der Extractor im Median 29,7 s. Seine Dauer folgt der **Ausgabelänge** (≈ 6 s fest + ≈ 53 ms je Ausgabetoken, Theil-Sen-Schätzung über 24 Aufrufe), kaum der Eingabelänge. Die Engine selbst braucht bei 63 Nachrichten 2–22 ms je Zug.
 2. **Rund 81–84 % aller Eingabetokens sind byteidentische Präfixe, und kein einziges wird gecacht.** In User21 (.276) und User22 (.277) sind die Prompts von Planner, Narrator und Extractor zu 76–92 % ein über alle Aufrufe derselben Rolle gleicher Anfang. Gemeldet wurden 0 gecachte Tokens bei 1,66 Mio. Eingabetokens. Das ist der größte **theoretische** Kostenhebel. Er hängt am Provider bzw. Tarif, nicht am Code.
-3. **In langen Kampagnen wird nicht der Fold zum Engpass, sondern die vollständige Chat-Persistenz.** Jede verifizierte Speicherung (`src/v4/action_persistence.js`) klont den ganzen Chat zweimal, bildet etwa fünf kanonische Gesamtsignaturen und überträgt den ganzen Chat dreimal (Vorab-Lesen, Schreiben, Rücklesen). Gemessen (nur CPU, ohne Netz) kostet das 0,16 s bei 63 Nachrichten, 0,5 s bei 300, 0,9 s bei 500 und 2,5 s bei 1.000 Nachrichten. Ein Chat wächst um rund 15–18 KB je Nachricht. Davon sind nur rund 21 % Ereignisse; rund 38 % sind die Swipe-Kopie, die SillyTavern selbst anlegt, und rund 25 % abgeleitete Anzeigen (Display, HUD).
-4. **Lange Kampagnen kosten Kontinuität, bevor sie Zeit kosten.** Die Planner- und Extractor-Kataloge wachsen ohne Obergrenze mit bekannten Orten, gehaltenen Gegenständen und Verträgen, bei 2.500 Nachrichten um ≈ 3.700 Tokens je Extractor-Aufruf. Der budgetierte Erzählerblock bleibt im Rahmen, verwirft aber ab ≈ 1.000 Nachrichten in 60–80 % der Züge den Begleiterblock und die Personenkontinuität, auch bei natürlicher Szenengröße. Ursache sind höher eingestufte, mitwachsende Abschnitte: Questanweisungen, Populationen, Figurenkarten (§2.4).
+3. **In langen Kampagnen wird nicht der Fold zum Engpass, sondern die vollständige Chat-Persistenz.** Jede verifizierte Speicherung (`src/v4/action_persistence.js`) klont den ganzen Chat zweimal, bildet etwa fünf kanonische Gesamtsignaturen und überträgt den ganzen Chat dreimal (Vorab-Lesen, Schreiben, Rücklesen). Gemessen (nur CPU, ohne Netz) kostet eine Speicherung 0,16 s bei 63 Nachrichten, 0,8–1,1 s bei 500, 1,7–3,1 s bei 1.000, 5,5–6,3 s bei 2.500 und 10,5 s bei 5.000 Nachrichten. Mit mindestens drei Speicherungen je Zug ergibt das eine Hostzeit je erzähltem Zug von 2,5–3,5 s bei 500 Nachrichten, 5,5–10 s bei 1.000, 18–23 s bei 2.500 und ≈ 35 s bei 5.000 (§2.2). Ein Chat wächst um rund 13–18 KB je Nachricht. Davon sind nur rund 21 % Ereignisse; rund 38 % sind die Swipe-Kopie, die SillyTavern selbst anlegt, und rund 25 % abgeleitete Anzeigen (Display, HUD).
+4. **Lange Kampagnen kosten Kontinuität, bevor sie Zeit kosten.** Die Planner- und Extractor-Kataloge wachsen ohne Obergrenze mit bekannten Orten, gehaltenen Gegenständen und Verträgen, bei 2.500 Nachrichten um ≈ 3.700 und bei 5.000 um ≈ 4.650 Tokens je Extractor-Aufruf. Der budgetierte Erzählerblock bleibt im Rahmen. Ab ≈ 1.000 Nachrichten verwirft er aber auch bei natürlicher Szenengröße in den Profilen `party`, `quest`, `erinnerung` und `mixed` in 67–80 % der Züge den Begleiterblock, die Personenkontinuität in 20–70 %. Ursache sind höher eingestufte, mitwachsende Abschnitte, vor allem die festen Questanweisungen aktiver Verträge, dazu Populationen und Figurenkarten (§2.4). Im begegnungsreichen Profil `npc` sind es nur 3–27 %.
+
+**Tragfähigkeit langer Kampagnen** (Langläufe in 9 Profilen bis 5.000 Nachrichten, §2.2, §8.2):
+- **Konsistenz:** Die Engine bleibt konsistent. Die Invariantenprüfungen bis 2.500 Nachrichten fanden keine Verletzung (die Prüfung des 5.000er-Laufs läuft noch), und das Neuladen war in allen 41 Momentaufnahmen bytegleich. Ein Swipe kostet auch bei 5.000 Nachrichten nur 240 ms, eine Edit-Neufaltung 77 ms.
+- **Grenze:** Begrenzend ist die Hostzeit der Ganzchat-Speicherung. Auf der persönlichen Route wird sie ab ≈ 2.500 Nachrichten erheblich (≈ 30 % der Modellzeit), bei 5.000 Nachrichten sind es ≈ 35 s je Zug und damit mehr als die Hälfte der Modellzeit. Auf einer schnellen Route mit Streaming verdoppelt sie die Wartezeit schon ab ≈ 1.000 Nachrichten.
 
 **Was davon belastbar und was theoretisch ist** steht je Hebel in [§9.2](#92-belastbare-und-theoretische-einsparpotenziale). Der Kern: Nachgewiesen sind die Verteilungen (Prompt-Anatomie, Extractor-Ausgabe, Speicherzusammensetzung) und die Offline-Kosten der Engine-Pfade. Theoretisch sind alle Aussagen über Modellqualität bei veränderten Prompts oder Schemata. Diese brauchen einen bezahlten, kontrollierten A/B-Vergleich, den dieser Auftrag nicht enthält.
 
@@ -30,7 +32,7 @@ Keine Kanon-, Register- oder Produktänderung, keine kostenpflichtigen Providerr
 
 | Referenz | Stand bei Auftragsbeginn |
 |---|---|
-| `main` | `ca01c709` (User22-Originale archiviert). Während der Arbeit hinzugekommen: `40cab0a1` (.278 technisch abgenommen), `46401291` (Claude-Gegenreview User22), `40ec3e1f` (Forschung J) und `f93cac1c` (Forschung I). Alle wurden vor jedem Push eingearbeitet, nichts davon verändert. |
+| `main` | `ca01c709` (User22-Originale archiviert). Während der Arbeit hinzugekommen: `40cab0a1` (.278 technisch abgenommen), `46401291` (Claude-Gegenreview User22), `40ec3e1f` (Forschung J), `f93cac1c` (Forschung I) sowie `dcd71096` und `633d48e3` (bestätigte Entscheidungen zu I und J im Register). Alle wurden vor jedem Push eingearbeitet, nichts davon verändert. |
 | Entwicklungsbranch | `experiment/211-openrouter-helper-single-runner` @ `d3887115` (.278). Für diese Forschung nicht verwendet. |
 | **Produktbasis dieser Forschung** | **.277 `cd5a9536`**, als lokaler, losgelöster Worktree ausgecheckt (`git worktree add --detach`). Kein Remote-Branch. |
 | SillyTavern | 1.19.1, Release `82b64a45c` (laut User22-Export). Quelltext derselben Version zum Lesen nachgeladen (öffentliches Repository, Tag 1.19.1). |
@@ -88,10 +90,10 @@ Erzählprosa besteht aus echten Absätzen der archivierten Läufe User17–22. A
 
 | Prüfgröße | Synthetisch | Natürlich |
 |---|---|---|
-| Planner-Prompt | 55.552 Zeichen, Nutzerteil 7.835 (300 Nachrichten) | User22: 53.850 |
-| Extractor-Prompt | 64.361 Zeichen, Nutzerteil 10.299 | User22: 64.588 |
-| Chatgröße | 15,1 KB/Nachricht | User22: 18,2 KB |
-| Abgelehnte Deltas | 0–3 je 150 Züge | User22: 32 in 27 Zügen |
+| Planner-Prompt | 55.419 Zeichen, Nutzerteil 7.702 (`mixed`, 300 Nachrichten, Median der letzten 30 Aufrufe) | User22: 53.850 |
+| Extractor-Prompt | 65.244 Zeichen, Nutzerteil 11.182 | User22: 64.588 |
+| Chatgröße | 15,2 KB/Nachricht | User22: 18,2 KB |
+| Abgelehnte Deltas | 0–10 je Lauf mit 500–1.259 Zügen (unter 1 % der Züge) | User22: 32 in 27 Zügen |
 
 Die Kampagnen sind damit eher konservativ: weniger Ablehnungen, keine Swipes, keine Dungeonläufe.
 
@@ -121,9 +123,80 @@ Die Kampagnen sind damit eher konservativ: weniger Ablehnungen, keine Swipes, ke
 - **Keine UI, keine Swipes, kein SillyTavern.** Diese Kosten werden getrennt modelliert (§2.2, §6).
 - **Generatorfehler in der ersten Version:** Namensvetter ohne `distinct_from` führten zu `npc_identity`-Ablehnungen. Behoben vor den Langläufen.
 
-### 2.2 Ergebnisse bis 1.000 Nachrichten (Zwischenstand)
+### 2.2 Ergebnisse der Langläufe (gemessen, offline)
 
-> Die vollständige Tabelle bis 5.000 Nachrichten mit Messungen auf unbelastetem Rechner folgt im nächsten Commit. Die Werte hier sind Größen, die nicht von der Last abhängen, sowie die bereits ohne Parallellast gemessenen Engine-Kosten.
+**Messbedingungen:**
+- Node 22 auf 4 Kernen. Gemessen ist reine CPU-Zeit, ohne Browser, Netz und ST-Server.
+- Ein Teil der Messungen lief neben einem noch arbeitenden Generator. Die Größenordnungen sind belastbar, Einzelwerte schwanken um etwa ±30 %.
+- Die Werte bei 5.000 Nachrichten stammen aus einer nacheinander ausgeführten Wiederholung. Die erste Messung lief parallel zu drei anderen und lag 10–60 % höher (Rohdaten `rohdaten/langlauf/parallel_5000/`).
+- Grundlage sind 41 Momentaufnahmen aus 9 Profilen (§2.1). Die Spannen unten reichen über die Profile, bei 5.000 Nachrichten gibt es nur `mixed`.
+- Vollausgabe je Momentaufnahme: [`rohdaten/langlauf/tabellen.md`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/langlauf/tabellen.md). Die JSON-Einzelwerte liegen in `rohdaten/langlauf/messung/`, die Zugkosten in `rohdaten/langlauf/zugkosten.jsonl`. Beide Tabellen dieses Abschnitts erzeugt [`kerntabelle.py`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/kerntabelle.py).
+
+**Begriffe in den Tabellen:**
+- **Eine Speicherung:** die CPU-Arbeit einer verifizierten Speicherung.
+- **Engine-Arbeit:** ein erzählter Zug ohne Modell, ohne Speicherung und ohne UI, als Median aus drei Zügen.
+- **Swipe:** Neufaltung nach dem Wechsel der letzten Antwort.
+- **Edit-Neufaltung:** Faltung bis zur bearbeiteten Nachricht.
+- **RSS:** Speicherbedarf des Node-Prozesses mit geparstem Chat und Zustand.
+
+**Kernwerte je Kampagnenlänge:**
+
+| Nachrichten | Profile | Chat | Ereignisse | Zustand | Fold | Engine-Arbeit je Zug | eine Speicherung | Laden | Swipe | Edit-Neufaltung | RSS |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 63 (User22, echt) | – | 1,1 MB | 551 | 67 KB | 8 ms | 0,09 s | 0,16 s | – | – | – | – |
+| 100 | 9 | 1,3–1,5 MB | 519–638 | 56–76 KB | 3–7 ms | 0,05–0,09 s | 0,16–0,27 s | 17–26 ms | 3–4 ms | 1–2 ms | 81–90 MB |
+| 300 | 9 | 4,3–4,7 MB | 1.685–2.029 | 127–194 KB | 8–28 ms | 0,12–0,20 s | 0,47–0,70 s | 55–96 ms | 10–31 ms | 3–10 ms | 134–151 MB |
+| 500 | 9 | 7,2–8,3 MB | 2.846–3.393 | 211–304 KB | 17–48 ms | 0,20–0,31 s | 0,77–1,08 s | 83–159 ms | 16–48 ms | 5–11 ms | 171–180 MB |
+| 1.000 | 9 | 15,0–18,2 MB | 5.709–7.527 | 422–623 KB | 39–118 ms | 0,38–0,74 s | 1,7–3,1 s | 177–325 ms | 42–80 ms | 11–36 ms | 240–272 MB |
+| 2.500 | 4 | 39,5–44,9 MB | 15.838–21.286 | 1,0–1,5 MB | 92–240 ms | 1,2–4,0 s | 5,5–6,3 s | 0,50–0,84 s | 104–220 ms | 37–70 ms | 451–500 MB |
+| 5.000 | 1 | 88,9 MB | 34.064 | 2,5 MB | 262 ms | 3,3 s | 10,5 s | 1,06 s | 240 ms | 77 ms | 871 MB |
+
+**Speichern und Neuladen** ergaben in **allen** Momentaufnahmen einen bytegleichen Zustand.
+
+**Weitere Pfade (gleiche Messung):**
+
+| Pfad | 1.000 Nachrichten | 2.500 Nachrichten | 5.000 (`mixed`) |
+|---|---:|---:|---:|
+| Regenerate (wiederverwendeter Record, Neufaltung) | 29–85 ms | 86–167 ms | 232 ms |
+| UI-Projektion nach einem neuen Zug | 17–27 ms | 53–76 ms | 98 ms |
+| 50 Personensuchen nach Namen | 0,1–0,9 ms | 1,1–3,4 ms | 3,5 ms |
+
+Ortssuchen sind noch billiger. Eigene Indizes für Personen und Orte lohnen sich deshalb nicht.
+
+**Wachstum:**
+- **Linear je Nachricht:**
+
+  | Größe | Zuwachs je Nachricht |
+  |---|---|
+  | Chat | 13–18 KB. Datensätze werden mit wachsendem Zustand etwas größer (HUD, Anzeige, `outcome.recorded`). |
+  | Ereignisse | 6–7, `kampf` 8,5 |
+  | Zustand | 0,4–0,6 KB, vor allem Episoden-Erinnerungen |
+
+- **Linear je Vorgang, damit quadratisch über die Kampagne:**
+  - Fold;
+  - `historyKey`;
+  - `actionPrefix` (90–160 ms bei 1.000 Nachrichten, 270–390 ms bei 2.500, 567 ms bei 5.000);
+  - Speicherung;
+  - Laden.
+- **Kampfreiche Kampagnen** kosten je Zug mehr Engine-Arbeit. Bei 2.500 Nachrichten braucht `kampf` 4,0 s, die übrigen Profile 1,2–1,4 s. Ursache sind die großen Kampfschnappschüsse in `encounter.updated`. Dungeonreiche Kampagnen wachsen 1,5–1,7-mal so schnell in Bytes (Kalibrierung §2.1).
+- **Der Fold allein ist nicht das Problem.** Swipe, Regenerate und Edit bleiben auch bei 5.000 Nachrichten unter 0,25 s (Swipe 240 ms, Regenerate 232 ms, Edit 77 ms).
+
+**Hostzeit je erzähltem Zug (Schätzung):** Engine-Arbeit plus drei verifizierte Speicherungen (Mindestzahl nach Code, §6.2). Die Spannen gelten je Profil.
+
+| Nachrichten | Profile | Engine | 3 Speicherungen | Hostzeit je Zug |
+|---:|---:|---:|---:|---:|
+| 100 | 9 | 0,05–0,09 s | 0,48–0,81 s | **0,54–0,89 s** |
+| 300 | 9 | 0,12–0,20 s | 1,4–2,1 s | **1,6–2,2 s** |
+| 500 | 9 | 0,20–0,31 s | 2,3–3,2 s | **2,5–3,5 s** |
+| 1.000 | 9 | 0,38–0,74 s | 5,1–9,3 s | **5,5–10,0 s** |
+| 2.500 | 4 | 1,2–4,0 s | 16,6–18,8 s | **17,8–22,8 s** |
+| 5.000 | 1 | 3,3 s | 31,6 s | **35,0 s** |
+
+Diese CPU-Zeit fällt im Browser auf dem Hauptthread an, dazu kommen Netz und ST-Server. Der Spielerrechner ist laut UI-Masterplan langsamer als dieser Rechner.
+
+**Bewertung gegen die Wartezeitziele (TECH-09: 20/30/40/< 60 s je Zugart, unverbindlich):**
+- **Persönliche Featherless-Route:** Die Modellzeit beträgt ≈ 60–70 s je Zug (P+N+X, `stream:false`). Die Hostzeit liegt bei 500 Nachrichten bei rund 5 % davon, bei 1.000 bei 8–15 %, bei 2.500 bei 25–35 % und bei 5.000 (`mixed`) bei 50–60 %. Ein erzählter Zug dauert dann zusammen ≈ 95–105 s.
+- **Schnelle Route mit Streaming:** Auf OpenRouter oder Wafer ist der Zug bis zur sicheren Folgeeingabe nach ≈ 8–10 s bedienbar. Schon bei ≈ 1.000 Nachrichten verdoppelt die Hostzeit diese Wartezeit.
 
 **Speicherzusammensetzung (gemessen, `messung.mjs`, `mixed`, 300 Nachrichten, 4,5 MB):**
 
@@ -153,9 +226,9 @@ Im echten User22-Chat (1,15 MB, 63 Nachrichten) ist es ähnlich:
 
 | Kennzahl | Wert |
 |---|---|
-| Gesamt je Zug | 447–779 ms |
+| Gesamt je Zug | 0,38–0,74 s (9 Profile) |
 | Voll-Folds je erzähltem Zug | 6 |
-| Foldzeit je Zug | 190–320 ms |
+| Foldzeit je Zug | 0,14–0,34 s |
 
 CPU-Profil über fünf Züge (3,0 s):
 
@@ -166,36 +239,26 @@ CPU-Profil über fünf Züge (3,0 s):
 | 8 % | Garbage Collector |
 | 8 % | `hash32` (jeder Fold hasht jeden Antworttext neu) |
 
-**Verifizierte Speicherung** (gemessen, `speicherkosten.mjs`, nur CPU, ohne Netz und ohne Browser-Hauptthread):
-
-| Nachrichten | Chat | eine Speicherung |
-|---:|---:|---:|
-| 63 (User22) | 1,1 MB | 0,16 s |
-| 100 | 1,4 MB | 0,19 s |
-| 300 | 4,6 MB | 0,51 s |
-| 500 | 7,8 MB | 0,93 s |
-| 1.000 | 16,7 MB | 2,52 s |
-
-Die Kosten wachsen proportional zur Chatgröße. Weil jede Spielzug-Folge mehrere Speicherungen auslöst (§6.2), wachsen die Gesamtkosten einer Kampagne **quadratisch** mit ihrer Länge.
+Die Speicherkosten wachsen proportional zur Chatgröße (Kernwerte oben). Weil jeder Spielzug mehrere Speicherungen auslöst (§6.2), wachsen die Gesamtkosten einer Kampagne **quadratisch** mit ihrer Länge.
 
 ### 2.3 Hypothetische Zusatzlast der Fachpläne B–E und G
 
 **Kennzeichnung: hypothetische Zustandslast, keine vorhandene Produktmechanik.** [`werkzeuge/hypothese_bg.mjs`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/hypothese_bg.mjs) setzt die Datensätze der Fachpläne als minifizierte JSON-Beispiele an (Größen und Quellzeilen im Skript und in [Beleg 02](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/belege/02_FACHPLAENE_ZUSTANDSLAST.md)). Mengen leitet es aus der gemessenen Kampagne ab: Kämpfe, Gespräche, Brettlesungen, Begegnungen. Die Raten sind Annahmen, weil die Pläne keine nennen.
 
-Ergebnis für `mixed`, 1.000 Nachrichten:
+Ergebnis für `mixed`:
 
-| Größe | Wert |
-|---|---|
-| Zustand | +63 KB (+12 % von 524 KB) |
-| Eventlog | +73 KB (+4 % von 1,9 MB) |
-| Fold | ≈ +3 ms |
+| Nachrichten | Zustand | Eventlog | Fold |
+|---:|---|---|---|
+| 1.000 | +63 KB (+12 % von 524 KB) | +73 KB (+4 % von 1,9 MB) | ≈ +2 ms |
+| 2.500 | +118 KB (+9 % von 1,3 MB) | +136 KB (+3 % von 4,9 MB) | ≈ +4 ms |
+| 5.000 | +205 KB (+8 % von 2,5 MB) | +233 KB (+2 % von 9,9 MB) | ≈ +8 ms |
 
 Die größten Posten:
 - **Hinweisversion je angebotener Identität** (B, Form noch offen): einziger Posten ohne festgelegte Obergrenze; hier zählt jede Person und jeder Ort einmal.
 - **Questanker je Vertrag** (D).
 - **Weltanker bei erstem Kontakt** (G).
 
-**Bewertung:** Für Speicher und Fold sind die Pläne unkritisch, sie verschieben das Bild um rund 10 %. Kritisch kann die **Kontextseite** werden. Zwei Bedingungen müssen gelten:
+**Bewertung:** Für Speicher und Fold sind die Pläne unkritisch. Sie vergrößern den Zustand um 8–12 % und das Eventlog um 2–4 %. Kritisch kann die **Kontextseite** werden. Zwei Bedingungen müssen gelten:
 - Anlasszeilen bleiben gedeckelt. Die Pläne sehen das vor: G 887, C 80, B 167.
 - Anker und Vorhaben erscheinen nicht ungebremst in den Katalogen PLACES, OBJECTS und KNOWN CONTRACTS von Planner und Extractor, deren Größe heute schon mit der Kampagne wächst (§3.3).
 
@@ -209,22 +272,24 @@ Median der Nutzerteile in Zeichen, aus den protokollierten Aufrufen der Langläu
 
 | Profil | P bei 100 | P bei 1.000 | P bei 2.500 | X bei 100 | X bei 1.000 | X bei 2.500 |
 |---|---:|---:|---:|---:|---:|---:|
-| mixed | 8.349 | 12.263 | 17.770 | 10.685 | 18.217 | 26.640 |
+| mixed | 8.349 | 12.263 | 17.802 | 10.685 | 18.217 | 26.671 |
 | npc | 6.841 | 9.835 | 12.181 | 9.030 | 14.235 | 17.688 |
 | party | 7.267 | 14.389 | – | 9.202 | 19.464 | – |
 | handel | 7.411 | 13.421 | – | 9.171 | 18.684 | – |
 | quest | 7.389 | 12.390 | – | 9.426 | 17.057 | – |
 | kampf | 8.792 | 10.811 | 12.109 | 10.461 | 14.859 | 17.532 |
 | reisen | 6.168 | 11.484 | 7.369 | 8.234 | 18.081 | 11.301 |
+| gegenstaende | 8.523 | 12.583 | – | 11.067 | 17.808 | – |
+| erinnerung | 6.848 | 10.798 | – | 9.498 | 15.003 | – |
 
-Bei `mixed` mit 2.500 Nachrichten trägt jeder Extractor-Aufruf rund 16.000 Zeichen (≈ 3.700 Tokens) mehr als zu Beginn; beim Planner sind es ≈ 9.400 Zeichen (≈ 2.350 Tokens).
+Bei `mixed` mit 2.500 Nachrichten trägt jeder Extractor-Aufruf rund 16.000 Zeichen (≈ 3.700 Tokens) mehr als zu Beginn, beim Planner sind es ≈ 9.450 Zeichen (≈ 2.350 Tokens). Bei 5.000 Nachrichten liegen die Nutzerteile bei 19.965 (P) und 30.668 Zeichen (X), also ≈ 20.000 Zeichen (≈ 4.650 Tokens) mehr je Extractor-Aufruf. Das Wachstum flacht ab: Von 2.500 auf 5.000 Nachrichten kommen nur +2.163 (P) und +3.997 Zeichen (X) hinzu.
 
 **Welche Abschnitte wachsen** ([`katalog_wachstum.mjs`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/katalog_wachstum.mjs), ein Zug auf jeder Momentaufnahme, [Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/langlauf/katalog_wachstum.json)):
 
 | Abschnitt | Wachstumstreiber | Beispiel |
 |---|---|---|
-| PLACES (P und X) | ≈ 60 Zeichen je gelistetem Ort. `catalogPlaces` (`catalog.js:108`) deckelt fast alle Teillisten (6 eigene Orte der Siedlung, 4 Städte, 2 Dungeons, 4 berichtete Orte). **Ungedeckelt sind nur Kinder und Geschwister des aktuellen Ortes:** Die Liste wächst mit der Erkundungsdichte eines Knotenortes, nicht mit der Kampagnenlänge an sich | `npc`: 823 → 5.012 Zeichen bei 17 → 84 bekannten Orten; `reisen` (über Dörfer verteilt) bei 2.500 Nachrichten nur 7.369 / 11.301 Zeichen P/X-Nutzerteil |
-| PLACE ANCESTRY (nur X) | wächst wie PLACES | 1.024 → 4.379 Zeichen |
+| PLACES (P und X) | ≈ 60 Zeichen je gelistetem Ort. `catalogPlaces` (`catalog.js:108`) deckelt fast alle Teillisten (6 eigene Orte der Siedlung, 4 Städte, 2 Dungeons, 4 berichtete Orte). **Ungedeckelt sind nur Kinder und Geschwister des aktuellen Ortes:** Die Liste wächst mit der Erkundungsdichte eines Knotenortes, nicht mit der Kampagnenlänge an sich | `npc`: 823 → 5.012 Zeichen bei 17 → 84 bekannten Orten; `mixed` bei 5.000 Nachrichten 10.217 Zeichen bei 154 bekannten Orten; `reisen` (über Dörfer verteilt) bei 2.500 Nachrichten nur 7.369 / 11.301 Zeichen P/X-Nutzerteil |
+| PLACE ANCESTRY (nur X) | wächst wie PLACES | `npc` 1.024 → 4.379 Zeichen; `mixed` bei 5.000 Nachrichten 8.926 |
 | OBJECTS (P und X) | ≈ 107 Zeichen je gehaltenem Gegenstand | `handel`: 31 Gegenstände → 3.324 Zeichen |
 | QUESTS / KNOWN CONTRACTS | mit Zahl der aktiven und gelisteten Verträge | `party` 1.000: 1.749 Zeichen |
 | KNOWN PERSON CONTINUITY | begrenzt (Relevanzauswahl) | 330–762 Zeichen |
@@ -247,20 +312,22 @@ Kontrolle: Derselbe Zustand mit natürlicher Szenengröße, also Alaric, ein Beg
 | erinnerung 1.000 | 30 / **24** | 26 / **19** | 30 / 2 | 10 |
 | npc 2.500 | 24 / 8 | 10 / 4 | 23 / 0 | 4 |
 | mixed 2.500 | 30 / **24** | 25 / **21** | 30 / 7 | 27 |
+| mixed 5.000 | 24 / **21** | 22 / 6 | 30 / 3 | 11 |
 
 Je Zelle von 30 Zügen.
 
 **Befunde:**
 - **`present`:** Das Verwerfen der Anwesendenliste hängt überwiegend an der Szenengröße. Die synthetischen Knotenorte übertreiben es.
-- **Begleiterblock und Personenkontinuität:** Sie werden in langen Kampagnen auch bei natürlicher Szenengröße in 60–80 % der Züge verworfen. Bei 100 Nachrichten nie.
-- **Ursache:** Höher priorisierte Abschnitte wachsen mit der Kampagne:
+- **Begleiterblock und Personenkontinuität:** In langen Kampagnen verwirft der Erzählerblock auch bei natürlicher Szenengröße den Begleiterblock in 67–80 % der Züge (`party`, `quest`, `erinnerung`, `mixed`), die Personenkontinuität in 20–70 %. Bei 100 Nachrichten geschieht das in höchstens 10 % der Züge.
+- **Gegenprobe `npc`:** Das begegnungsreiche Profil verliert beides nur in 3–27 % der Züge. Bei 1.000 Nachrichten stand dort in keinem der 30 Züge ein Questabschnitt im Block. Bei 2.500 stand er in allen 30, und der Begleiterblock fiel in 8 von 30 Zügen weg. Die Verdrängung hängt also an der Summe der vorrangigen Abschnitte, nicht an einem allein.
+- **Ursache:** Höher priorisierte Abschnitte wachsen mit der Kampagne. Angegeben ist der Mittelwert in Tokens je Zug über die letzten 30 Spielerzüge, 0 wenn der Abschnitt fehlt (Rohdaten `tokens_avg_per_turn`):
 
-  | Abschnitt | Wachstum |
-  |---|---|
-  | `quests` | 0–239 → 357–410 Tokens, davon ≈ 250 Tokens feste Anweisungstexte (ACTIVE QUEST MEMORY, QUEST PLAY), sobald ein Vertrag aktiv ist |
-  | `world_populations` | bis 127 |
-  | `pc` | 61 → 98–165 |
-  | `npc_compact` | 29 → 218 |
+  | Abschnitt | 100 Nachrichten | 1.000–5.000 Nachrichten |
+  |---|---:|---|
+  | `quests` | 0–239 | 215–467, sobald ein Vertrag aktiv ist (`npc` 1.000: kein Vertrag, 0). Davon sind nach Code-Lesart ≈ 250 Tokens feste Anweisungstexte (ACTIVE QUEST MEMORY, QUEST PLAY, `context.js:938–946`) |
+  | `world_populations` | 0–65 | 58–129 (`npc` 1.000: 0) |
+  | `pc` | 61–76 | 77–166 |
+  | `npc_compact` | 29–182 | 190–245 |
 
 - **Bezug .277/.278:** Das ist ein Langzeiteffekt, den die .278-Messung über 1.070 kurze natürliche Züge nicht sehen konnte. Die .278-Abnahme zeigt dort, dass `present` schon in kurzen Läufen in 185 von 1.070 Zügen am Budgetrand entfällt. Er betrifft gerade die Begleiterkontinuität, die Fachplan C stärkt; .278 hat den Begleiterblock verändert und muss gesondert gemessen werden.
 
@@ -351,7 +418,7 @@ Quellstellen per Volltextsuche im .277-Code ermittelt ([Beleg 03](AVERETH_277_FO
 
 - **Rollenabhängige Module.** Die Rollen sind bereits getrennt: P, N und X bekommen verschiedene Kataloge. Eine weitere Zerlegung nach Szene wurde in .203 als Modul-Router geprüft und wegen abweichender Welten verworfen ([Suite](AVERETH_203_OPTIMIERUNGSSUITE_2026-11-19.md)). Neu ist: Die statischen Teile sind zu 77–92 % präfixstabil. **Prompt-Caching und Modularisierung sind Gegenspieler.** Jede szenenabhängige Variante des Systemprompts teilt den Cache in mehrere kürzere Präfixe auf. Mit funktionierendem Cache kostet der statische Teil nur noch einen Bruchteil (extern: Lesepreis 0,1–0,5 × Eingabepreis, [OpenRouter](https://openrouter.ai/docs/guides/features/prompt-caching)); die Modularisierung brächte dann wenig und hätte ihr Qualitätsrisiko. **Empfehlung:** statische Teile stabil halten und an den Anfang stellen (heute schon so); nicht modularisieren, solange die Cachefrage offen ist.
 - **Szenenabhängige Informationen.** Der Narrator ist schon budgetiert und relevanzgerankt (`retrieveRelevant`, `context.js:678`). Das ist der richtige Ansatz und wurde in .278 über 1.070 Züge geprüft.
-- **Dynamische Kataloge von Planner und Extractor.** Sie sind **nicht budgetiert**. PLACES (über Kinder und Geschwister des aktuellen Ortes), PLACE ANCESTRY und OBJECTS wachsen mit der Erkundungsdichte eines Knotenortes und dem Inventar; .262 zeigte bei 1.000 Geschwisterorten 209 KB Extractor-Request, die Langläufe zeigen bis ≈ +16.000 Zeichen je Extractor-Aufruf (§2.4). Das ist der einzige gemessene Pfad, auf dem Planner- und Extractor-Prompts mit dem Spielinhalt unbegrenzt wachsen. **Systematische Lösung:** derselbe Mechanismus wie beim Narrator, also Relevanzauswahl mit Budget. Vorrang haben das Ziel des Zuges, die aufgelösten Bezüge des Planners und die Orte auf dem Weg. Dazu eine Rückfrage statt eines Fehlers, wenn ein nicht gelisteter bekannter Ort genannt wird; die Ortsauflösung über `placeIdentity` gibt es schon.
+- **Dynamische Kataloge von Planner und Extractor.** Sie sind **nicht budgetiert**. PLACES (über Kinder und Geschwister des aktuellen Ortes), PLACE ANCESTRY und OBJECTS wachsen mit der Erkundungsdichte eines Knotenortes und dem Inventar; .262 zeigte bei 1.000 Geschwisterorten 209 KB Extractor-Request, die Langläufe zeigen bei 5.000 Nachrichten ≈ +20.000 Zeichen je Extractor-Aufruf (§2.4). Das ist der einzige gemessene Pfad, auf dem Planner- und Extractor-Prompts mit dem Spielinhalt unbegrenzt wachsen. **Systematische Lösung:** derselbe Mechanismus wie beim Narrator, also Relevanzauswahl mit Budget. Vorrang haben das Ziel des Zuges, die aufgelösten Bezüge des Planners und die Orte auf dem Weg. Dazu eine Rückfrage statt eines Fehlers, wenn ein nicht gelisteter bekannter Ort genannt wird; die Ortsauflösung über `placeIdentity` gibt es schon.
 - **Selektiver NPC-Abruf.** Er existiert für X (`npcContinuity`) und N (KNOWN PEOPLE, Karten). Er ist begrenzt und gut.
 - **Questinformationen.** QUESTS und KNOWN CONTRACTS sind situativ. Die Extractor-Anweisung QUEST OUTCOME CHECK steht aber in 100 % der Aufrufe und lässt X auch Verträge bewerten, deren Erfüllung die Engine selbst zählt (§4.3).
 - **Orte und Reiseverlauf.** RECENT ROUTE ist begrenzt. PLACE ANCESTRY wiederholt je Zug die ganze Elternkette jedes gelisteten Ortes. Sie ist für die Populationsbindung nötig, aber nur für Orte mit Population oder im Suchgebiet.
@@ -543,17 +610,18 @@ Inkrementelle Faltung, schlanke Speicherung und Revisionsdienst dürfen keinen d
 
 ### 6.2 Gemessene Kosten
 
-| Pfad | 1.000 Nachrichten | 2.500 Nachrichten | Anmerkung |
-|---|---:|---:|---|
-| Voll-Fold (Produkt) | 22–79 ms | 63–162 ms | linear in den Ereignissen; je erzähltem Zug sechsmal |
-| Fold mit Optimistic Staging (V2) | 17–31 ms | 83–122 ms | bytegleich, aber **nicht robust schneller** (Speichermehraufwand der Hash-Merkliste) |
-| Fold ab Stützpunkt vor dem letzten Zug (V3) | 4–5 ms | 16–24 ms | bytegleich an allen 42–44 geprüften Grenzen von 11 Momentaufnahmen; −75–90 % |
-| Engine-Arbeit eines erzählten Zuges (ohne Modell) | 0,45 s | 1,1–3,4 s | davon Folds 0,18 s bzw. 0,41–1,05 s |
-| Eine verifizierte Speicherung (CPU, ohne Netz) | 1,7–3,1 s | 5,5–6,3 s | wächst mit der Chatgröße |
-| `actionPrefix` (je HUD-Aktion, je Projektionsstand) | 90–158 ms | 272–385 ms | kanonisches JSON des ganzen Chats |
-| `historyKey` (mehrfach je Zug) | 12–24 ms | 45–60 ms | JSON des ganzen Chats |
+| Pfad | 1.000 Nachrichten | 2.500 Nachrichten | 5.000 (`mixed`) | Anmerkung |
+|---|---:|---:|---:|---|
+| Voll-Fold (Produkt) | 22–79 ms | 63–162 ms | 221 ms | linear in den Ereignissen; je erzähltem Zug sechsmal |
+| Fold mit Optimistic Staging (V2) | 17–31 ms | 83–122 ms | 128 ms | bytegleich, aber **nicht robust schneller** (Speichermehraufwand der Hash-Merkliste) |
+| Fold ab Stützpunkt vor dem letzten Zug (V3) | 4–5 ms | 16–24 ms | 26 ms | bytegleich an allen 600 geprüften Grenzen von 14 Momentaufnahmen (0 Abweichungen); −66 bis −94 %. Der Rest ist vor allem die Kopie des Stützpunkts und wächst mit dem Zustand |
+| Engine-Arbeit eines erzählten Zuges (ohne Modell) | 0,38–0,74 s | 1,2–4,0 s | 3,3 s | Median aus drei Zügen je Profil |
+| davon die sechs Voll-Folds | 0,14–0,34 s | 0,40–1,30 s | 1,3 s | 30–55 % der Engine-Arbeit |
+| Eine verifizierte Speicherung (CPU, ohne Netz) | 1,7–3,1 s | 5,5–6,3 s | 10,5 s | wächst mit der Chatgröße |
+| `actionPrefix` (je HUD-Aktion, je Projektionsstand) | 90–158 ms | 272–385 ms | 567 ms | kanonisches JSON des ganzen Chats |
+| `historyKey` (mehrfach je Zug) | 12–24 ms | 45–60 ms | 94 ms | JSON des ganzen Chats |
 
-Werte als Spanne über die Profile ([Vollausgabe](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/langlauf/tabellen.md)).
+Werte als Spanne über die Profile, bei 1.000 Nachrichten 9, bei 2.500 vier, bei 5.000 nur `mixed` ([Vollausgabe](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/langlauf/tabellen.md)). Die Fold-Zeilen stammen aus `fold_varianten.mjs`. Das Werkzeug faltet vor der Zeitmessung rund 40 Grenzen zum Gleichheitsvergleich, misst also warm. Die Spalte „Fold“ in §2.2 ist der Median aus drei bis fünf Faltungen in `messung.mjs`, in einem frischen Prozess ohne Aufwärmen und teils unter Parallellast. Sie liegt deshalb bis ≈ 2-mal höher. Variantenvergleiche gelten nur innerhalb desselben Prozesses.
 
 **Speicherungen je Zug (Code, nicht im ST gemessen):**
 1. nach der Vorbereitung (`index.js:525`, wenn ein Record entstand);
@@ -563,12 +631,16 @@ Werte als Spanne über die Profile ([Vollausgabe](AVERETH_277_FORSCHUNG_F_LANGZE
 
 Mindestens drei verifizierte Speicherungen je erzähltem Zug sind also wahrscheinlich. Wie viele ST selbst zusammenfasst (`saveChatDebounced`), muss im Host gemessen werden (Messplan §9.9).
 
+**Harte Grenzen (Code, ST 1.19.1):**
+- Der ST-Server nimmt JSON-Anfragen bis 500 MB an (`src/server-main.js:110`). Bei 13–27 KB je Nachricht (synthetisch bis Dungeonphase, §2.1) entspricht das ≈ 18.000–38.000 Nachrichten. Lange vorher wird die Speicherzeit zur praktischen Grenze.
+- Im Browser hält die verifizierte Speicherung den Chat, zwei strukturierte Kopien und die serialisierte Anfrage gleichzeitig. Schon der Node-Prozess mit Chat und Zustand braucht bei 5.000 Nachrichten (`mixed`, 89 MB) 871 MB.
+
 ### 6.3 Vergleich der Varianten
 
 | Variante | Nutzen | Wirkung auf Swipe/Regenerate/Revision/Rollback | Save/Reload, Determinismus | Fehlerfälle (Abbruch, Teilbuchung, Wiederholung, Parallelität, Verwaisung) | Bewertung |
 |---|---|---|---|---|---|
 | **Voll-Fold (heute)** | maximal einfach, beweist den Zustand je Schritt | korrekt durch Neufaltung | Reload = Fold, deterministisch (M1 geprüft) | `foldBlock` sperrt bei defektem Record | bis ≈ 1.000 Nachrichten unkritisch |
-| **Inkrementeller Fold** (Fortsetzung ab Stützpunkt) | −75–90 % Foldzeit gemessen (V3, 11 Momentaufnahmen) | Stützpunkt muss bei jeder Änderung davor verworfen werden; die Projektion hat das schon gelöst | gleicher Zustand (V3 bytegleich, M2) | Stempelvergleich muss In-place-Änderungen sicher erkennen (bekannte Grenze der Projektion) | **mittelfristig**, für den autoritativen Pfad mit periodischer Vollprüfung |
+| **Inkrementeller Fold** (Fortsetzung ab Stützpunkt) | −66 bis −94 % Foldzeit gemessen (V3, 14 Momentaufnahmen, 1.000–5.000 Nachrichten) | Stützpunkt muss bei jeder Änderung davor verworfen werden; die Projektion hat das schon gelöst | gleicher Zustand (V3 bytegleich, M2) | Stempelvergleich muss In-place-Änderungen sicher erkennen (bekannte Grenze der Projektion) | **mittelfristig**, für den autoritativen Pfad mit periodischer Vollprüfung |
 | Temporäre Projektionen | UI schon so (E2) | – | – | – | vorhanden |
 | Checkpoints im Speicher | wie oben, ohne Persistenz | wie oben | Reload faltet einmal voll | – | als Teil des inkrementellen Folds |
 | Persistente Snapshots im Chat | Reload ohne Voll-Fold | Snapshot wird bei Revision ungültig; zweite Wahrheit | **Widerspruch zu Kanon §2** („keine zweite Zustandsbank“); bei .261 verworfen | Snapshot und Log können auseinanderlaufen | nicht empfohlen |
@@ -627,7 +699,7 @@ Der Kern ist seit der Validierungsvereinfachung (.252–.260) stabil; das Wachst
 
 | Variante | Inhalt | Nutzen (belegt) | Aufwand | Risiko | Empfehlung |
 |---|---|---|---|---|---|
-| A Status quo + gezielte Korrekturen | Pakete F1–F4 (§9.7) | Engine-Zeit −50–80 % bei 1.000+ Nachrichten (aus §6.2 hochgerechnet) | klein–mittel | gering | **ja** |
+| A Status quo + gezielte Korrekturen | Pakete F1–F6 (§9.7) | Speicherzeit −30–50 % (F2), Engine-Arbeit −20–25 % (F1) und mit F6 weitere 20–50 % (aus §6.2 und §9.2 hochgerechnet); Speicherkosten bleiben proportional zur Chatgröße | klein–mittel | gering | **ja** |
 | B Hostkern „Revisionsdienst“ | Ein inkrementeller, je Nachricht gecachter Fingerabdruck ersetzt `historyKey`, `actionPrefix`, `recordSignature` und `stampOf`; Folds und Speicherung nutzen ihn | O(geänderte Nachrichten) statt O(Chat) je Prüfung | mittel | mittel (Erkennung von In-place-Änderungen, Verify-Modus nötig) | mittelfristig |
 | C Getrennte Zustandsablage | Ereignisse außerhalb des ST-Chats, inkrementell gespeichert | Speicherkosten unabhängig von der Kampagnenlänge | groß | hoch (Integrität zweier Dateien, Swipe-Zuordnung) | nur bei Langkampagnen-Ziel |
 | D `world.js` entlang der Domänen teilen | Reine Domänenfunktionen auslagern (Kanon §10: keine Umbauten als Nebenfolge) | Lesbarkeit; keine Laufzeitwirkung | groß | mittel | nur bei ohnehin anstehender Arbeit dort |
@@ -676,7 +748,7 @@ Der Kern ist seit der Validierungsvereinfachung (.252–.260) stabil; das Wachst
 | User22 (.277, echt, 63 Nachrichten) | 32 | 0 | 1: M55 `npc.dole` folgt, ist aber nicht bei Alaric – deckt sich mit Befund **U22-R7** (GPT-Review, [Claude-Gegenreview](../testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md)) |
 | `party`, 300 Nachrichten (synthetisch) | 151 | 0 | 0 |
 | sechs Profile mit je 1.000 Nachrichten (`erinnerung`, `gegenstaende`, `handel`, `party`, `quest`, `npc`) | je 501–514 Zustände, 967–995 Record-Prüfungen, 25–26 Fortsetzungen | 0 | 0 |
-| `npc`, `reisen`, `kampf` mit je 2.500 Nachrichten (jeder 5. Zug) | 252–253 Zustände, 2.462–2.485 Record-Prüfungen, je 26 Fortsetzungen | 0 | 0 |
+| `npc`, `reisen`, `kampf`, `mixed` mit je 2.500 Nachrichten (jeder 5. Zug) | 252–253 Zustände, 2.462–2.485 Record-Prüfungen, je 26 Fortsetzungen | 0 | 0 |
 
 **Mutationstest** ([`werkzeuge/mutationen.mjs`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/mutationen.mjs), `quest`, 500 Nachrichten, [Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/rohdaten/mutationstest_quest107_500.json)): Von 9 eingespielten Defektklassen wurden alle 8 echten Defekte erkannt.
 
@@ -707,16 +779,14 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 
 ## 9. Ergebnis
 
-*Wird mit den Langlaufdaten vervollständigt; die Struktur und die bereits belegten Punkte stehen fest.*
-
 ### 9.1 Flaschenhälse (Rangfolge nach heutiger Spielwirkung)
 
 1. **Modelllatenz der persönlichen Route.** Ausgabegetrieben, ohne Streaming: X Median 29,7 s, N Median 30 s.
 2. **Kein Prompt-Cache** bei 81–84 % präfixstabiler Eingabe (Kosten, Präfillzeit).
-3. **Verifizierte Speicherung** mit Ganzchat-Kosten: ab ≈ 500 Nachrichten ≈ 1 s je Speicherung, mehrfach je Zug.
-4. **Ganzchat-Fingerabdrücke und Voll-Folds im Zug**, ab ≈ 1.000 Nachrichten ≈ 0,5–0,8 s je Zug.
-5. **Unbudgetierte Planner- und Extractor-Kataloge** (PLACES, ANCESTRY, OBJECTS): bei 2.500 Nachrichten ≈ +3.700 Tokens je X-Aufruf (`mixed`).
-6. **Kontinuitätsverlust im Erzählerblock langer Kampagnen** (Spielqualität, nicht Zeit): Begleiterblock und Personenkontinuität fallen ab ≈ 1.000 Nachrichten in 60–80 % der Züge aus dem Budget, auch bei natürlicher Szenengröße (§2.4).
+3. **Verifizierte Speicherung** mit Ganzchat-Kosten: 0,8–1,1 s je Speicherung bei 500 Nachrichten, 1,7–3,1 s bei 1.000, 5,5–6,3 s bei 2.500 und 10,5 s bei 5.000, mindestens dreimal je Zug (§2.2, §6.2).
+4. **Ganzchat-Fingerabdrücke und Voll-Folds im Zug:** Engine-Arbeit 0,4–0,7 s je Zug bei 1.000 Nachrichten, 1,2–4,0 s bei 2.500 und 3,3 s bei 5.000. Davon entfallen 30–55 % auf die sechs Voll-Folds.
+5. **Unbudgetierte Planner- und Extractor-Kataloge** (PLACES, ANCESTRY, OBJECTS): ≈ +3.700 Tokens je X-Aufruf bei 2.500 Nachrichten, ≈ +4.650 bei 5.000 (`mixed`).
+6. **Kontinuitätsverlust im Erzählerblock langer Kampagnen** (Spielqualität, nicht Zeit): Ab ≈ 1.000 Nachrichten fällt der Begleiterblock in den Profilen `party`, `quest`, `erinnerung` und `mixed` in 67–80 % der Züge aus dem Budget, die Personenkontinuität in 20–70 %, auch bei natürlicher Szenengröße (§2.4).
 
 ### 9.2 Belastbare und theoretische Einsparpotenziale
 
@@ -727,7 +797,7 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 | X ohne Nullfelder | −11,7 % Ausgabezeichen (Korpus), −15,4 % (User22); Weltwirkung 24/24 identisch (Offline-Gegenprobe) | ≈ −1,5–2 s je X-Aufruf (Featherless; ≈ 9 % der Ausgabetokens) | A/B auf semantische Vollständigkeit (Modellverhalten) |
 | X ohne stets verworfene Deltas | −19,6 % der Delta-Ausgabezeichen im Korpus | ≈ −2–3 s je X im Mittel, mehr in betroffenen Zügen | A/B; `party` erst nach Fachentscheidung |
 | Räumungs-`quest.ready` entfallen | 57/58 Kampf-`quest.ready` wirkungslos (Code) | kleine Ausgabeersparnis | gering, ohne Modellrisiko für die Buchung |
-| Inkrementeller Fold | −75–90 % je Fold (1.000–2.500 Nachrichten, bytegleich) | ≈ −0,2 s je Zug bei 1.000, ≈ −0,5–1 s bei 2.500 (6 Folds) | Revisionsdienst, Verify-Modus |
+| Inkrementeller Fold | −66 bis −94 % je Fold (1.000–5.000 Nachrichten, bytegleich an 600 Grenzen) | ≈ −0,1–0,3 s je Zug bei 1.000, ≈ −0,3–1,2 s bei 2.500, ≈ −1,1 s bei 5.000 (6 Folds) | Revisionsdienst, Verify-Modus |
 | Speicherung entschlacken | Anteil abgeleiteter Daten 25–30 %, Swipe-Kopie verdoppelt | Speicherzeit −30–50 % | Darstellungsentscheidung alter Nachrichten |
 | Signaturen inkrementell | `historyKey` 26 % der Engine-Zeit je Zug | −20–25 % Engine-Zeit | Revisionsdienst |
 | Kleineres P/X-Modell | – | ±, unbekannt | bezahltes A/B |
@@ -747,23 +817,29 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 **Kurzfristig (vor der nächsten Kapazitätsrunde, ohne Produktrisiko):**
 - Messplan §9.9 für User22/23. Dazu Provider- und Streaming-Einstellung klären (Nutzerentscheidung), und ob ein Cache-fähiger Tarif in Frage kommt.
 
-**Mittelfristig (Pakete F1–F4, jeweils mit Rot/Grün, Verify und gezieltem A/B):**
-- Persistenz und Fingerabdrücke entschlacken.
-- Extractor um wirkungslose Ausgabe kürzen.
-- Katalogbudget für P/X.
-- Invariantenprüfer in die reguläre Suite.
+**Mittelfristig (Pakete F1–F5, jeweils mit Rot/Grün, Verify und gezieltem A/B):**
+- Persistenz und Fingerabdrücke entschlacken (F1, F2).
+- Extractor um wirkungslose Ausgabe kürzen (F3).
+- Invariantenprüfer in die reguläre Suite (F4).
+- Katalogbudget für P/X und Rangfolge im Erzählerblock (F5).
 
 **Langfristig:**
-- Inkrementeller autoritativer Fold.
-- Optional getrennte Zustandsablage, wenn Kampagnen über ≈ 1.000 Nachrichten Ziel sind.
+- Inkrementeller autoritativer Fold (F6).
+- Getrennte, inkrementell gespeicherte Zustandsablage, wenn Kampagnen über ≈ 1.000 Nachrichten Ziel sind (F-N3).
+
+**Was die Langläufe für die Reihenfolge bedeuten:**
+- Bis ≈ 500 Nachrichten ist die Hostzeit mit 2,5–3,5 s je Zug klein gegen die Modellzeit der persönlichen Route.
+- Bei 1.000 Nachrichten sind es 5,5–10 s. F1 und F2 senken die Speicherzeit theoretisch um 30–50 %, die Hostzeit also auf ≈ 3–7 s.
+- Bei 2.500 Nachrichten sind es 18–23 s, bei 5.000 ≈ 35 s. Jede Ganzchat-Speicherung bleibt proportional zur Chatgröße, auch nach F1/F2. Konstante Hostzeit je Zug bringt erst eine Ablage, die nur den neuen Zug schreibt (§6.3, letzte Zeile).
 
 ### 9.5 Kompatibilität mit den Fachplänen B–E und G
 
 - Alle Pakete sind mit B–E/G vereinbar. Keine Empfehlung verändert Ereignissemantik oder Kanon.
-- Die Pläne erhöhen Zustand und Log um ≈ 10 % (hypothetisch, §2.3).
+- Die Pläne erhöhen den Zustand um ≈ 8–12 % und das Eventlog um ≈ 2–4 % (hypothetisch, §2.3).
 - Zu ergänzen in der Planung von D1a/G-M0: eine Obergrenze oder Relevanzauswahl für Anker in den Planner- und Extractor-Katalogen.
 - Zu ergänzen für B/C: die Form der Hinweisversion je Identität (B 130 / C 362), damit sie nicht unbegrenzt wächst.
 - Paket F4 (Invarianten) bekommt für D/G die Prüfungen „ein Anker je Schlüssel“ und „Tat einmal je Schlüssel“.
+- Forschung I und J: Der Nutzer hat inzwischen festgelegt, dass zusätzliche Lore- und Kontextzeilen ([ENT-226](../ideenregister/REGISTER.md#ent-226)) sowie Fähigkeiten, Gegnerzustände und Domaininformationen ([ENT-252](../ideenregister/REGISTER.md#ent-252)) gegen Forschung F abgenommen werden. Als Prüfmaß eignen sich `kontext_verdraengung.mjs` (Begleiterblock, Personenkontinuität, Quest- und Autoritätsabschnitte im Erzählerblock) und `katalog_wachstum.mjs` (P/X-Kataloge) auf den Langläufen, mit den Schwellen von F5.
 - Fachplan C (Begleiterblock, Personenkarten): Die Langlaufverdrängung (§2.4) betrifft genau seine Inhalte. Die Abnahme von C-1 ff. sollte neben kurzen natürlichen Läufen Langläufe mit `kontext_verdraengung.mjs` enthalten; .278 (C-0) ist darauf noch nicht gemessen.
 
 ### 9.6 Offene Nutzerentscheidungen
@@ -772,7 +848,7 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 |---|---|---|
 | F-N1 | Streaming in der persönlichen Konfiguration einschalten? | an / aus |
 | F-N2 | Providerroute/Tarif mit Prompt-Cache prüfen? | Featherless bleibt / Cache-fähige Route testen (bezahlter Messlauf, gesonderte Freigabe) |
-| F-N3 | Ziel-Kampagnenlänge bis zur Beta? | ≤ 500 / ≤ 1.000 / darüber (bestimmt, ob F1/F2 reichen oder Variante C nötig wird) |
+| F-N3 | Ziel-Kampagnenlänge bis zur Beta? | ≤ 500 / ≤ 1.000 / darüber (bestimmt, ob F1/F2 reichen oder Variante C, die getrennte Zustandsablage aus §7.3, nötig wird) |
 | F-N4 | Darstellung alter Nachrichten bei schlanker Speicherung | volle Karten / schlichte Anzeige ab Alter N |
 | F-N5 | Bezahlter A/B für Extractor-Kürzungen (F3) | ja / nein |
 | F-N6 | Rangfolge im Erzählerblock langer Kampagnen | Begleiter und Anwesende vor Quest-/Populationslisten / heutige Rangfolge / feste Anweisungstexte aus dem Budget nehmen |
@@ -802,6 +878,7 @@ Für die Pflege nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidung
 | TECH-16 | Langlauf und Invariantenprüfer ausgeführt |
 | PLAN-05 | Messwerkzeug geliefert, natürliche T2-Messung offen |
 | TECH-03 | neu abwägbar, Nutzen nur Wartung |
+| ENT-226, ENT-252 (bestehend) | Abnahme gegen Forschung F: Prüfmaß und Schwellen nach §2.4 und F5 |
 
 Neue Einträge F1–F6 als Vorschlag.
 
@@ -831,4 +908,11 @@ Keine neuen bezahlten Serien ohne Freigabe.
 git worktree add --detach /tmp/p277 cd5a9536642524b8cb8e47140aae1e6258445928
 ```
 
-Danach die Skripte aus [`werkzeuge/`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/) mit `--engine /tmp/p277/avereth-engine` aufrufen. Aufrufe und Laufzeiten stehen im [Beleg-README](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/README.md). Die synthetischen Chats (bis 85 MB) werden nicht eingecheckt; sie entstehen deterministisch neu.
+Danach die Skripte aus [`werkzeuge/`](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/werkzeuge/) mit `--engine /tmp/p277/avereth-engine` aufrufen. Aufrufe und Laufzeiten stehen im [Beleg-README](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/README.md). Die synthetischen Chats (bis 89 MB) werden nicht eingecheckt; sie entstehen deterministisch neu.
+
+Reihenfolge für die Langlaufergebnisse (§2.2, §2.4, §6.2, §8.2):
+1. `kampagnen_regie.mjs` je Profil und Seed (Tabelle im Beleg-README) erzeugt die Momentaufnahmen und die Aufrufprotokolle.
+2. `langlauf_auswertung.sh` misst alle Momentaufnahmen.
+3. `zugkosten_reihe.sh` misst die Engine-Arbeit je Zug.
+4. `kerntabelle.py`, `langlauf_tabellen.py` und `promptwachstum.py` erzeugen die Tabellen.
+5. `katalog_wachstum.mjs`, `kontext_verdraengung.mjs` und `invarianten.mjs` liefern die Inhalts- und Konsistenzprüfungen.

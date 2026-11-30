@@ -1,0 +1,44 @@
+{
+ "profile": "erinnerung",
+ "seed": 109,
+ "messages": 1001,
+ "turns": 500,
+ "wall_s": 133.2,
+ "metrics": {
+  "rejected": {},
+  "scenes": {
+   "guild": 19,
+   "remember": 145,
+   "rest": 23,
+   "meet": 52,
+   "party": 3,
+   "talk": 139,
+   "local": 21,
+   "fight": 15,
+   "report": 18,
+   "travel": 30,
+   "hunt": 12,
+   "trade": 18,
+   "buy": 3
+  },
+  "outcomes": {
+   "panels": 5,
+   "context": 495
+  },
+  "blocked": 0,
+  "deaths": 0
+ },
+ "final": {
+  "minute": 12955,
+  "level": 1,
+  "entities": 76,
+  "places": 69,
+  "quests": 12,
+  "objects": 11,
+  "memories": 916,
+  "facts": 121,
+  "threads": 7,
+  "party": 3,
+  "pc_status": "alive"
+ }
+}

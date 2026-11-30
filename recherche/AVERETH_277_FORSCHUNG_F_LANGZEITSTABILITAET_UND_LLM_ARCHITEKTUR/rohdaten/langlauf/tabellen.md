@@ -1,6 +1,10 @@
 # Forschung F – Langlauf-Messtabellen (Vollausgabe)
 
-Erzeugt mit `python3 -I werkzeuge/langlauf_tabellen.py rohdaten/langlauf/messung` aus den JSON-Dateien in [`messung/`](messung/). Bedingungen und Lesart: [Bericht §2.2](../../../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#22-ergebnisse-der-langläufe-gemessen-offline). Zeiten in CPU-Millisekunden auf diesem Rechner (4 Kerne, Node 22), ohne Browser und ohne ST-Server; „Nachr.“ zählt den Chat einschließlich Begrüßung.
+Erzeugt mit `python3 -I werkzeuge/langlauf_tabellen.py rohdaten/langlauf/messung` aus den JSON-Dateien in [`messung/`](messung/). Bedingungen und Lesart: [Bericht §2.2](../../../AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#22-ergebnisse-der-langläufe-gemessen-offline). Die Zusammenfassung je Kampagnenlänge erzeugt `werkzeuge/kerntabelle.py`.
+
+- Zeiten sind CPU-Millisekunden auf diesem Rechner (4 Kerne, Node 22), ohne Browser und ohne ST-Server.
+- „Nachr.“ zählt den Chat einschließlich Begrüßung.
+- Die Werte für `mixed` bei 5.000 Nachrichten stammen aus einer zweiten, nacheinander ausgeführten Messung. Die erste lief parallel zu drei anderen Messungen und ergab höhere Zeiten.
 
 Tabellen: (1) Größe, Speicher und Zeiten je Momentaufnahme, (2) Promptgrößen je Rolle, (3) Fold-Varianten mit Bytevergleich, (4) hypothetische Zusatzlast der Fachpläne B–E/G (§2.3).
 
@@ -23,6 +27,12 @@ Tabellen: (1) Größe, Speicher und Zeiten je Momentaufnahme, (2) Promptgrößen
 | kampf | 500 | 7.8 | 15.6 | 3393 | 265 | 173 | 16.99 | 8.4 | 54.38 | 0.88 | 83 | 18.38 | 6.5 | ja |
 | kampf | 1000 | 16.3 | 16.3 | 7527 | 571 | 272 | 73.93 | 22.6 | 111.73 | 2.07 | 238 | 70.81 | 14.4 | ja |
 | kampf | 2501 | 44.9 | 18.0 | 21286 | 1539 | 500 | 240.04 | 60.07 | 385.08 | 6.28 | 841 | 220.16 | 69.93 | ja |
+| mixed | 101 | 1.4 | 14.2 | 620 | 68 | 83 | 3.24 | 1.29 | 11.28 | 0.20 | 19 | 2.69 | 0.99 | ja |
+| mixed | 300 | 4.6 | 15.2 | 1858 | 158 | 144 | 16.5 | 3.86 | 29.55 | 0.47 | 55 | 11.34 | 3.42 | ja |
+| mixed | 501 | 7.8 | 15.6 | 3159 | 250 | 176 | 21.95 | 8.67 | 67.53 | 0.77 | 95 | 25.77 | 6.76 | ja |
+| mixed | 1000 | 16.7 | 16.7 | 6666 | 524 | 254 | 39.08 | 14.38 | 102.38 | 1.95 | 177 | 42.14 | 17.48 | ja |
+| mixed | 2500 | 43.8 | 17.5 | 16703 | 1263 | 490 | 91.69 | 47.14 | 289.44 | 6.01 | 526 | 103.89 | 36.54 | ja |
+| mixed | 5001 | 88.9 | 17.8 | 34064 | 2543 | 871 | 262.39 | 93.88 | 566.84 | 10.54 | 1058 | 240.31 | 76.89 | ja |
 | npc | 101 | 1.4 | 13.8 | 638 | 76 | 85 | 3.83 | 1.42 | 12.91 | 0.16 | 22 | 4.46 | 1.7 | ja |
 | npc | 301 | 4.6 | 15.2 | 1891 | 194 | 146 | 14.03 | 4.02 | 26 | 0.57 | 61 | 19.56 | 9.89 | ja |
 | npc | 501 | 7.7 | 15.4 | 3062 | 287 | 175 | 35.49 | 6.95 | 66 | 0.82 | 114 | 35.38 | 7.02 | ja |
@@ -61,6 +71,12 @@ Tabellen: (1) Größe, Speicher und Zeiten je Momentaufnahme, (2) Promptgrößen
 | kampf | 500 | 10274 | 13022 | 6515 | 1973 | 9353 |
 | kampf | 1000 | 9474 | 12464 | 7260 | 3084 | 10068 |
 | kampf | 2501 | 12233 | 17797 | 7662 | 3043 | 11648 |
+| mixed | 101 | 7187 | 9892 | 8122 | 1558 | 10249 |
+| mixed | 300 | 7702 | 11182 | 6937 | 4362 | 9882 |
+| mixed | 501 | 8638 | 12478 | 6898 | 4671 | 13030 |
+| mixed | 1000 | 10072 | 13595 | 6693 | 4458 | 10755 |
+| mixed | 2500 | 17623 | 26887 | 8512 | 4786 | 25361 |
+| mixed | 5001 | 19768 | 30095 | 8017 | 3531 | 28847 |
 | npc | 101 | 6576 | 8840 | 6217 | 3819 | 7273 |
 | npc | 301 | 6568 | 9117 | 6912 | 4342 | 7284 |
 | npc | 501 | 7424 | 10638 | 6675 | 3183 | 9107 |
@@ -87,6 +103,9 @@ Tabellen: (1) Größe, Speicher und Zeiten je Momentaufnahme, (2) Promptgrößen
 | handel | 1001 | 78.8 | 23.74 | 4.99 | 44 | 0 |
 | kampf | 1000 | 48.44 | 28.51 | 5.45 | 44 | 0 |
 | kampf | 2501 | 161.77 | 82.74 | 24.33 | 42 | 0 |
+| mixed | 1000 | 29.19 | 23.21 | 4.84 | 43 | 0 |
+| mixed | 2500 | 90.56 | 114.11 | 23.5 | 42 | 0 |
+| mixed | 5001 | 220.91 | 128.38 | 26.15 | 42 | 0 |
 | npc | 1000 | 22.42 | 19.33 | 4.77 | 43 | 0 |
 | npc | 2500 | 63.48 | 86.68 | 21.6 | 42 | 0 |
 | party | 1001 | 40.89 | 24.94 | 5.14 | 43 | 0 |
@@ -101,6 +120,9 @@ Tabellen: (1) Größe, Speicher und Zeiten je Momentaufnahme, (2) Promptgrößen
 | handel | 1001 | 623 | 70 | 2021 | 81 | 4.63 |
 | kampf | 1000 | 571 | 91 | 2499 | 107 | 3.77 |
 | kampf | 2501 | 1539 | 203 | 6931 | 237 | 6.72 |
+| mixed | 1000 | 524 | 63 | 1937 | 73 | 2.28 |
+| mixed | 2500 | 1263 | 118 | 4877 | 136 | 3.61 |
+| mixed | 5001 | 2543 | 205 | 9949 | 233 | 7.99 |
 | npc | 1000 | 558 | 54 | 1673 | 61 | 2.25 |
 | npc | 2500 | 1422 | 109 | 4335 | 119 | 4.23 |
 | party | 1001 | 575 | 63 | 2156 | 72 | 1.99 |

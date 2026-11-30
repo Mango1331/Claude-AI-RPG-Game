@@ -1,0 +1,29 @@
+{
+ "messages": 301,
+ "turns": 150,
+ "wall_s": 12,
+ "metrics": {
+  "rejected": {},
+  "scenes": {
+   "guild": 8,
+   "remember": 48,
+   "rest": 7,
+   "meet": 16,
+   "party": 3,
+   "talk": 33,
+   "local": 7,
+   "fight": 4,
+   "report": 6,
+   "travel": 8,
+   "hunt": 1,
+   "trade": 5,
+   "buy": 2
+  },
+  "outcomes": {
+   "panels": 5,
+   "context": 145
+  },
+  "blocked": 0,
+  "deaths": 0
+ }
+}

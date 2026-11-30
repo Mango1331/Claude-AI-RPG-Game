@@ -1,0 +1,34 @@
+{
+ "messages": 300,
+ "turns": 150,
+ "wall_s": 14.1,
+ "metrics": {
+  "rejected": {
+   "arrive:no_go": 1,
+   "time:time_authority": 1
+  },
+  "scenes": {
+   "guild": 20,
+   "local": 13,
+   "trade": 14,
+   "talk": 12,
+   "remember": 8,
+   "meet": 15,
+   "rest": 8,
+   "travel": 18,
+   "fight": 8,
+   "hunt": 17,
+   "report": 7,
+   "buy": 1,
+   "sell": 2,
+   "party": 1
+  },
+  "outcomes": {
+   "panels": 6,
+   "context": 143,
+   "not_executed": 1
+  },
+  "blocked": 0,
+  "deaths": 0
+ }
+}

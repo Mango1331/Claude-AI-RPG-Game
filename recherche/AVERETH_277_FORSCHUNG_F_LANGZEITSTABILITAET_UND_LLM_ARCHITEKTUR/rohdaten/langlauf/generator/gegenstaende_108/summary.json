@@ -1,0 +1,50 @@
+{
+ "profile": "gegenstaende",
+ "seed": 108,
+ "messages": 1001,
+ "turns": 513,
+ "wall_s": 171.2,
+ "metrics": {
+  "rejected": {
+   "offer:offer": 3,
+   "arrive:no_go": 1,
+   "time:time_authority": 1
+  },
+  "scenes": {
+   "guild": 34,
+   "trade": 86,
+   "travel": 46,
+   "hunt": 65,
+   "local": 36,
+   "meet": 37,
+   "fight": 41,
+   "remember": 15,
+   "rest": 37,
+   "report": 18,
+   "buy": 31,
+   "talk": 43,
+   "party": 3,
+   "sell": 17
+  },
+  "outcomes": {
+   "panels": 7,
+   "context": 480,
+   "not_executed": 26
+  },
+  "blocked": 0,
+  "deaths": 0
+ },
+ "final": {
+  "minute": 16017,
+  "level": 3,
+  "entities": 145,
+  "places": 85,
+  "quests": 12,
+  "objects": 28,
+  "memories": 750,
+  "facts": 151,
+  "threads": 4,
+  "party": 3,
+  "pc_status": "alive"
+ }
+}

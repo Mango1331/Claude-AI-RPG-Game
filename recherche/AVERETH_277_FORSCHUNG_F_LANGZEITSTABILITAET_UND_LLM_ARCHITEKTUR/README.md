@@ -30,7 +30,7 @@ Vorbereitung einmalig: `git worktree add --detach /tmp/p277 cd5a9536642524b8cb8e
 | `mutationen.mjs` | Mutationstest des Invariantenprüfers mit acht Defektklassen | `node mutationen.mjs --engine $ENGINE --chat <chat.jsonl> --tmp <dir>` |
 | `hypothese_bg.mjs` | Hypothetische Zusatzlast B–E/G auf einer gemessenen Kampagne | `node hypothese_bg.mjs --engine $ENGINE --chat <chat.jsonl>` |
 | `katalog_wachstum.mjs` | Ein Zug auf jeder Momentaufnahme; Abschnitte der physischen P/X-Nutzerteile | `node katalog_wachstum.mjs --engine $ENGINE --chats a.jsonl,b.jsonl` |
-| `kontext_verdraengung.mjs` | Geliefert/verworfen/Überlauf im Erzählerblock (Produktdiagnose) für die letzten K Züge, mit Kontrolle natürlicher Szenengröße | `node kontext_verdraengung.mjs --engine $ENGINE --chats a.jsonl,b.jsonl --k 30` |
+| `kontext_verdraengung.mjs` | Geliefert/verworfen/Überlauf und Ø Tokens je Abschnitt im Erzählerblock (Produktdiagnose) für die letzten K Züge, mit Kontrolle natürlicher Szenengröße | `node kontext_verdraengung.mjs --engine $ENGINE --chats a.jsonl,b.jsonl --k 30` |
 | `x_gegenprobe_kompakt.mjs` | Spielt archivierte Extractor-Antworten eines natürlichen Laufs durch Parser und Firewall, einmal wie archiviert und einmal ohne Nullfelder; vergleicht Weltereignisse und Weltzustand | `node x_gegenprobe_kompakt.mjs --engine $ENGINE --chat <natürlicher chat.jsonl>` |
 | `zugkosten_reihe.sh` | Engine-Arbeit eines erzählten Zuges (`zugprofil.mjs`) über mehrere Momentaufnahmen | `zugkosten_reihe.sh $ENGINE <out.jsonl> a.jsonl b.jsonl …` |
 | `dungeon_kalibrierung.mjs` | Bytes und Ereignisse je Nachricht im Dungeon gegenüber außerhalb (natürliche Chats) | `ENGINE=$ENGINE node dungeon_kalibrierung.mjs <chat.jsonl>` |
@@ -38,9 +38,9 @@ Vorbereitung einmalig: `git worktree add --detach /tmp/p277 cd5a9536642524b8cb8e
 | `langlauf_auswertung.sh` | Alle Messskripte über alle Momentaufnahmen der Langläufe | `langlauf_auswertung.sh $ENGINE <runs> <out>` |
 | `langlauf_tabellen.py` | Markdown-Tabellen aus den Messergebnissen | `python3 -I langlauf_tabellen.py <out>` |
 | `kerntabelle.py` | Kernwerte je Kampagnenlänge (Spanne über die Profile), Hostzeit je Zug und Kostentabelle §6.2 | `python3 -I kerntabelle.py <out> <zugkosten.jsonl>` |
-| `promptwachstum.py` | Median der P/X-Nutzerteile um jede Momentaufnahme aus den Aufrufprotokollen der Läufe | `python3 -I promptwachstum.py <runs> <out.json>` |
+| `promptwachstum.py` | Median der P/X-Nutzerteile um jede Momentaufnahme aus den Aufrufprotokollen der Läufe | `python3 -I promptwachstum.py rohdaten/langlauf/generator <out.json>` |
 
-Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen mit `kampagnen_regie.mjs` deterministisch neu (gleiche Engine, gleiches Profil, gleicher Seed, gleiche Länge; die Fülltexte stammen aus den archivierten Läufen im Repository).
+Die synthetischen Chats (bis 89 MB) werden nicht eingecheckt. Sie entstehen mit `kampagnen_regie.mjs` deterministisch neu (gleiche Engine, gleiches Profil, gleicher Seed, gleiche Länge; die Fülltexte stammen aus den archivierten Läufen im Repository).
 
 ## Rohdaten
 
@@ -53,12 +53,14 @@ Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen 
 | `mutationstest_quest107_500.json` | Mutationstest auf `quest`, 500 Nachrichten |
 | `x_gegenprobe_kompakt_user22.json` | 24 User22-Antworten: Weltwirkung mit und ohne Nullfelder (24/24 gleich); das gespeicherte `extraction.raw` ist die normalisierte Antwort, deshalb weichen in 2/24 Fällen nur die Verwurfsprotokolle vom Original ab |
 | `langlauf/promptwachstum_aus_calls.json` | Median der P/X-Nutzerteile je Länge und Profil aus den protokollierten Aufrufen (`promptwachstum.py`) |
+| `langlauf/generator/<profil>_<seed>/` | Protokolle des Generators je Lauf: `calls.jsonl` (Größe jedes Modellaufrufs: Zug, Nachrichten, Rolle, Zeichen gesamt/System/Nutzer), `metrics_<n>.json` je Momentaufnahme (Szenen, Ergebnisse, Ablehnungen, Laufzeit), `summary.json` mit dem Endstand (fehlt bei `kampf`, dort bei 2.500 Nachrichten angehalten) |
 | `langlauf/katalog_wachstum.json` | Abschnitte der P/X-Nutzerteile je Momentaufnahme |
-| `langlauf/kontext_verdraengung.json` | Erzählerblock: geliefert, verworfen, Überlauf, mit Kontrolle kleiner Szene |
+| `langlauf/kontext_verdraengung.json` | Erzählerblock: geliefert, verworfen, Überlauf, mit Kontrolle kleiner Szene, Ø Tokens je geliefertem Abschnitt (`tokens_avg_per_turn`) |
 | `langlauf/invarianten/*.json` | Invariantenprüfung der Langläufe |
 | `langlauf/messung/*.json` | Messungen je Profil und Länge (`messung`, `speicher`, `fold`, `hypothese`) |
 | `langlauf/zugkosten.jsonl` | Engine-Arbeit eines erzählten Zuges je Momentaufnahme (`zugkosten_reihe.sh`, vier Züge je Zeile; erste Zeile User22) |
 | `langlauf/tabellen.md` | Vollausgabe aller Momentaufnahmen (`langlauf_tabellen.py`) |
+| `langlauf/parallel_5000/` | Erste Messung bei 5.000 Nachrichten, parallel zu drei anderen Messungen ausgeführt (10–60 % höhere Zeiten); der Bericht nutzt die nacheinander wiederholte Messung in `messung/` |
 
 ## Langläufe (Parameter)
 
@@ -70,7 +72,9 @@ Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen 
 | `reisen` | 104 | 2.500 | 100, 300, 500, 1.000, 2.500 |
 | `party`, `handel`, `quest`, `gegenstaende`, `erinnerung` | 105–109 | 1.000 | 100, 300, 500, 1.000 |
 
-Aufruf je Profil: `node werkzeuge/kampagnen_regie.mjs --engine $ENGINE --profile <p> --seed <s> --messages <n> --checkpoints <liste> --out <dir> --corpus <repo>`. Die Generierung selbst wächst quadratisch (jede Runde faltet den ganzen Chat mehrfach): 1.000 Nachrichten ≈ 2–3 min, 2.500 ≈ 15–25 min, 5.000 ≈ 70–90 min je Profil auf diesem Rechner.
+Aufruf je Profil: `node werkzeuge/kampagnen_regie.mjs --engine $ENGINE --profile <p> --seed <s> --messages <n> --checkpoints <liste> --out <dir> --corpus <repo>`. Die Generierung selbst wächst quadratisch (jede Runde faltet den ganzen Chat mehrfach). Gemessene Laufzeiten auf diesem Rechner, teils mit parallelen Läufen: 1.000 Nachrichten 2–3 min, 2.500 Nachrichten 14–16 min (`kampf` 33 min), 5.000 Nachrichten (`mixed`) 78 min.
+
+Endstand `mixed` bei 5.001 Nachrichten (`summary.json` des Generators): 2.507 Züge, Stufe 6, 656 Entitäten, 173 Orte, 56 Verträge, 4.016 Erinnerungen, 13 abgelehnte Deltas, keine Blockade, kein Tod.
 
 ## Hinweise
 

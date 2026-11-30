@@ -1,0 +1,139 @@
+{
+ "chat": "chat_500.jsonl",
+ "messages": 500,
+ "file_bytes": 7815548,
+ "read_ms": 27.6,
+ "parse_ms": 41.37,
+ "events": 3393,
+ "composition": {
+  "swipe_info (copy of extra)": 3184938,
+  "extra.display_text": 1315445,
+  "avereth.events": 1137837,
+  "avereth.hud": 1063942,
+  "mes+swipes": 341871,
+  "avereth.narration": 268337,
+  "avereth.plan": 91271,
+  "avereth.extraction": 84644,
+  "avereth.panel": 66592,
+  "avereth.ir": 46757,
+  "avereth.interp": 41050,
+  "avereth.perf": 9652,
+  "avereth.build": 7335,
+  "avereth.command": 4764
+ },
+ "event_bytes_top": {
+  "outcome.recorded": 379535,
+  "encounter.started": 147914,
+  "memory.recorded": 97579,
+  "entity.updated": 68164,
+  "pulse.outcome": 45218,
+  "entity.created": 41017,
+  "pulse.rolled": 37896,
+  "cmd.interpreted": 36442,
+  "extract.applied": 29127,
+  "turn.begun": 26665
+ },
+ "bytes_per_message": 15631,
+ "fold": {
+  "ms": 16.99,
+  "min": 13.29,
+  "failures": 0,
+  "us_per_event": 5.01
+ },
+ "state_bytes": 265436,
+ "memory": {
+  "rss_mb": 173,
+  "heap_used_mb": 45,
+  "note": "Node-Prozess nach Laden des Chats und Fold (enthält den geparsten Chat)"
+ },
+ "state_heap_bytes_approx": 995336,
+ "state_parts": {
+  "memories": 87776,
+  "entities": 77103,
+  "facts": 23104,
+  "knowledge": 22492,
+  "quests": 18739,
+  "places": 11944,
+  "objects": 8376,
+  "intents": 3027,
+  "item_names": 1503,
+  "claims": 1429,
+  "career": 1368,
+  "last": 1255
+ },
+ "counts": {
+  "entities": 103,
+  "npcs": 10,
+  "creatures": 92,
+  "places": 44,
+  "known_places": 25,
+  "quests": 16,
+  "objects": 22,
+  "offers": 1,
+  "memories": 258,
+  "facts": 80,
+  "knowledge_rows": 125,
+  "threads": 0,
+  "minute": 8858,
+  "level": 10
+ },
+ "passes": {
+  "historyKey": 8.4,
+  "actionPrefix": 54.38,
+  "fold_to_u": 14.69
+ },
+ "catalog": {
+  "planner_chars": 0,
+  "planner_ms": 8.7,
+  "extractor_chars": 9353,
+  "extractor_ms": 9.84
+ },
+ "narrator": {
+  "engine_block_chars": 6515,
+  "turnBlock_ms": 53.13,
+  "history_chars": 1973
+ },
+ "prompts_last_turns": {
+  "plan": {
+   "n": 29,
+   "chars_median": 57991,
+   "user_part_median": 10274
+  },
+  "extract": {
+   "n": 29,
+   "chars_median": 67084,
+   "user_part_median": 13022
+  },
+  "board": {
+   "n": 2,
+   "chars_median": 11682,
+   "user_part_median": 1515
+  }
+ },
+ "lookup": {
+  "npc_by_name_50_ms": 0.13,
+  "place_identity_50_ms": 0.01
+ },
+ "load": {
+  "parse_ms": 41.37,
+  "fold_ms": 16.99,
+  "projection_first_read_ms": 22.55,
+  "projection_revision_stamp_ms": 81.63,
+  "hud_ms": 1.88,
+  "total_ms": 82.8
+ },
+ "save": {
+  "stringify_ms": 38.78,
+  "bytes": 7815410,
+  "reload_equal": true
+ },
+ "revision": {
+  "edit_at": 251,
+  "refold_prefix_ms": 6.5
+ },
+ "swipe": {
+  "ms": 18.38
+ },
+ "regenerate_reuse_fold_ms": 19.47,
+ "projection_after_append_ms": 6.47
+}

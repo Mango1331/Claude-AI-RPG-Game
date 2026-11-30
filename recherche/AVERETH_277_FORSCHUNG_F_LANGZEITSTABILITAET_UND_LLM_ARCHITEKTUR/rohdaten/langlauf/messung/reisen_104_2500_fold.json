@@ -1,0 +1,14 @@
+{
+ "chat": "chat_2500.jsonl",
+ "messages": 2500,
+ "staged_messages": 3,
+ "boundaries_checked": 42,
+ "mismatches": 0,
+ "resume_equal": true,
+ "ms": {
+  "V0_product": 103.29,
+  "V1_memo_hash": 114.63,
+  "V2_memo_optimistic": 121.8,
+  "V3_resume_checkpoint": 15.96
+ }
+}

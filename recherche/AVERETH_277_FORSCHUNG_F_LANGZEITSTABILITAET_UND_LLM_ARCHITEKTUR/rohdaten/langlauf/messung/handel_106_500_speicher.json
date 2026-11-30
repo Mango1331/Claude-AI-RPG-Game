@@ -1,0 +1,17 @@
+{
+ "chat": "chat_500.jsonl",
+ "messages": 500,
+ "body_bytes": 7934732,
+ "parts_ms": {
+  "structuredClone": 82,
+  "recordSignature": 96.3,
+  "stringify_body": 37.4,
+  "parse_readback": 19.5,
+  "server_jsonl": 45.6,
+  "file_write": 9.8
+ },
+ "one_save_client_ms": 722,
+ "one_save_server_approx_ms": 205,
+ "one_save_total_approx_ms": 927,
+ "note": "CPU work only on this machine; network transfer of three full-chat bodies and the browser main thread are not included"
+}

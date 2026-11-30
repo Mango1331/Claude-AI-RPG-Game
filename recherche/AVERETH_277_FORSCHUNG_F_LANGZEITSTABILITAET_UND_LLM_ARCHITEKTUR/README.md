@@ -29,6 +29,14 @@ Vorbereitung einmalig: `git worktree add --detach /tmp/p277 cd5a9536642524b8cb8e
 | `invarianten.mjs` | Universelle Invarianten L1–L4, S1–S7 und metamorphe Prüfungen M1–M4 (+ `validateState`, `checkEvents`) | `node invarianten.mjs --engine $ENGINE --chat <chat.jsonl>` |
 | `mutationen.mjs` | Mutationstest des Invariantenprüfers mit acht Defektklassen | `node mutationen.mjs --engine $ENGINE --chat <chat.jsonl> --tmp <dir>` |
 | `hypothese_bg.mjs` | Hypothetische Zusatzlast B–E/G auf einer gemessenen Kampagne | `node hypothese_bg.mjs --engine $ENGINE --chat <chat.jsonl>` |
+| `katalog_wachstum.mjs` | Ein Zug auf jeder Momentaufnahme; Abschnitte der physischen P/X-Nutzerteile | `node katalog_wachstum.mjs --engine $ENGINE --chats a.jsonl,b.jsonl` |
+| `kontext_verdraengung.mjs` | Geliefert/verworfen/Überlauf im Erzählerblock (Produktdiagnose) für die letzten K Züge, mit Kontrolle natürlicher Szenengröße | `node kontext_verdraengung.mjs --engine $ENGINE --chats a.jsonl,b.jsonl --k 30` |
+| `x_gegenprobe_kompakt.mjs` | Spielt archivierte Extractor-Antworten eines natürlichen Laufs durch Parser und Firewall, einmal wie archiviert und einmal ohne Nullfelder; vergleicht Weltereignisse und Weltzustand | `node x_gegenprobe_kompakt.mjs --engine $ENGINE --chat <natürlicher chat.jsonl>` |
+| `zugkosten_reihe.sh` | Engine-Arbeit eines erzählten Zuges (`zugprofil.mjs`) über mehrere Momentaufnahmen | `zugkosten_reihe.sh $ENGINE <out.jsonl> a.jsonl b.jsonl …` |
+| `dungeon_kalibrierung.mjs` | Bytes und Ereignisse je Nachricht im Dungeon gegenüber außerhalb (natürliche Chats) | `ENGINE=$ENGINE node dungeon_kalibrierung.mjs <chat.jsonl>` |
+| `szenengroesse.mjs` | Anwesende je Spielerzug (Kontrolle der Verdrängungsmessung) | `ENGINE=$ENGINE node szenengroesse.mjs <chat.jsonl>` |
+| `langlauf_auswertung.sh` | Alle Messskripte über alle Momentaufnahmen der Langläufe | `langlauf_auswertung.sh $ENGINE <runs> <out>` |
+| `langlauf_tabellen.py` | Markdown-Tabellen aus den Messergebnissen | `python3 -I langlauf_tabellen.py <out>` |
 
 Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen mit `kampagnen_regie.mjs` deterministisch neu (gleiche Engine, gleiches Profil, gleicher Seed, gleiche Länge; die Fülltexte stammen aus den archivierten Läufen im Repository).
 
@@ -41,8 +49,24 @@ Die synthetischen Chats (bis ≈ 85 MB) werden nicht eingecheckt. Sie entstehen 
 | `spezifikationsgroessen_planner_extractor.json` | Zeichen je Befehls- und Deltaspezifikation |
 | `extractor_korpus_zusammenfassung.json` | Zugarten, Deltatypen, Annahme, Null- und Verwurfsanteile der 1.082 Antworten |
 | `mutationstest_quest107_500.json` | Mutationstest auf `quest`, 500 Nachrichten |
+| `x_gegenprobe_kompakt_user22.json` | 24 User22-Antworten: Weltwirkung mit und ohne Nullfelder (24/24 gleich); das gespeicherte `extraction.raw` ist die normalisierte Antwort, deshalb weichen in 2/24 Fällen nur die Verwurfsprotokolle vom Original ab |
+| `langlauf/promptwachstum_aus_calls.json` | Median der P/X-Nutzerteile je Länge und Profil aus den protokollierten Aufrufen |
+| `langlauf/katalog_wachstum.json` | Abschnitte der P/X-Nutzerteile je Momentaufnahme |
+| `langlauf/kontext_verdraengung.json` | Erzählerblock: geliefert, verworfen, Überlauf, mit Kontrolle kleiner Szene |
+| `langlauf/invarianten/*.json` | Invariantenprüfung der Langläufe |
+| `langlauf/messung/*.json` | Messungen je Profil und Länge (`messung`, `speicher`, `fold`, `hypothese`) |
 
-Weitere Rohdaten der Langläufe folgen mit dem Abschluss von Abschnitt 2/6.
+## Langläufe (Parameter)
+
+| Profil | Seed | Nachrichten | Momentaufnahmen |
+|---|---:|---:|---|
+| `mixed` | 101 | 5.000 | 100, 300, 500, 1.000, 2.500, 5.000 |
+| `kampf` | 102 | 2.500 (bei 2.500 angehalten; 5.000 hätte das Zeitfenster überschritten) | 100, 300, 500, 1.000, 2.500 |
+| `npc` | 103 | 2.500 | 100, 300, 500, 1.000, 2.500 |
+| `reisen` | 104 | 2.500 | 100, 300, 500, 1.000, 2.500 |
+| `party`, `handel`, `quest`, `gegenstaende`, `erinnerung` | 105–109 | 1.000 | 100, 300, 500, 1.000 |
+
+Aufruf je Profil: `node werkzeuge/kampagnen_regie.mjs --engine $ENGINE --profile <p> --seed <s> --messages <n> --checkpoints <liste> --out <dir> --corpus <repo>`. Die Generierung selbst wächst quadratisch (jede Runde faltet den ganzen Chat mehrfach): 1.000 Nachrichten ≈ 2–3 min, 2.500 ≈ 15–25 min, 5.000 ≈ 70–90 min je Profil auf diesem Rechner.
 
 ## Hinweise
 

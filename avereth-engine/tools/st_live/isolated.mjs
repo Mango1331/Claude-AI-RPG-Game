@@ -36,6 +36,8 @@ const MODES = {
     hub272: { AVERETH_SMOKE_HUB272: '1' },
     // E5/M2 (.272): the scene background with artificial test images (tools/st_live/bg272_smoke.mjs)
     bg272: { AVERETH_SMOKE_BG272: '1' },
+    // the board, combat and ground cards of .161 alone (also part of standard and failsoft)
+    ui161: { AVERETH_SMOKE_UI161: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

@@ -54,12 +54,32 @@ export async function ui161Smoke({ page, send, idle, calls, driver, onReload, ou
         const dark = theme === 'dark';
         const sheet = await page.addStyleTag({content: `:root { --SmartThemeBodyColor: ${dark?'white':'black'}; --SmartThemeBlurTintColor: ${dark?'black':'white'}; }`});
         try {
+            // D2 (UI masterplan §6.3, build .272): the board's buttons wear the one Bronze/Gold design on an opaque surface
+            // in every SillyTavern theme. Checked: the WCAG contrast of the text against every colour stop of the button,
+            // laid over this theme's message tint (white or black, the worst a translucent stop could show), is at least
+            // 4.5:1 at rest and on hover, and hovering changes the button visibly. (Until .271: the theme's own black and
+            // white with an underline.)
+            const contrast = (el, under) => {
+                const css = getComputedStyle(el);
+                const parse = (t) => { const v = t.match(/[\d.]+/g).map(Number); return { r: v[0], g: v[1], b: v[2], a: v[3] ?? 1 }; };
+                const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+                const L = (c) => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+                const over = (c) => ({ r: c.r * c.a + under * (1 - c.a), g: c.g * c.a + under * (1 - c.a), b: c.b * c.a + under * (1 - c.a) });
+                const stops = [...css.backgroundImage.matchAll(/rgba?\([^)]+\)/g)].map((x) => over(parse(x[0])));
+                if (!stops.length && css.backgroundColor) stops.push(over(parse(css.backgroundColor)));
+                const ink = parse(css.color);
+                const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+                return { min: Math.min(...stops.map((s) => ratio(ink, s))), look: css.backgroundImage + css.borderTopColor };
+            };
+            const under = dark ? 0 : 255;
+            // at rest: the pointer away from it (the run of the other theme left it hovering)
+            await page.mouse.move(0, 0);
+            await page.waitForTimeout(200);
+            const rest = await button.evaluate(contrast, under);
             await button.hover();
-            checks['boardContrast'+theme] = await button.evaluate(el=>{
-                const css=getComputedStyle(el);
-                return css.backgroundColor==='rgb(0, 0, 0)' && css.color==='rgb(255, 255, 255)' &&
-                    css.borderTopColor===css.color && css.textDecorationLine.includes('underline');
-            });
+            await page.waitForTimeout(200);
+            const hover = await button.evaluate(contrast, under);
+            checks['boardContrast'+theme] = rest.min >= 4.5 && hover.min >= 4.5 && hover.look !== rest.look;
             await page.keyboard.press('Tab');
             await button.focus();
             checks['boardFocus'+theme]=await button.evaluate(el=>el.matches(':focus-visible') && getComputedStyle(el).outlineWidth==='2px');

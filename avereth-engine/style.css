@@ -246,9 +246,10 @@
   --av-num: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --av-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   --av-focus: 0 0 0 2px #14110e, 0 0 0 4px var(--av-gold-hi);
-  --av-btn: linear-gradient(180deg, rgba(70,56,40,.6), rgba(40,32,24,.7));
-  --av-btn-hover: linear-gradient(180deg, rgba(96,76,50,.75), rgba(52,41,29,.85));
-  --av-btn-on: linear-gradient(180deg, rgba(120,92,52,.8), rgba(70,54,34,.9));
+  /* opaque (97 %): a light SillyTavern theme or a bright background picture never shows through light ink (§6.3) */
+  --av-btn: linear-gradient(180deg, rgba(70,56,40,.97), rgba(40,32,24,.97));
+  --av-btn-hover: linear-gradient(180deg, rgba(96,76,50,.97), rgba(52,41,29,.97));
+  --av-btn-on: linear-gradient(180deg, rgba(120,92,52,.97), rgba(70,54,34,.97));
 }
 
 /* ---- 2 blocks -------------------------------------------------------------------------------------------- */
@@ -331,7 +332,7 @@
 @media (max-width: 760px) { #avereth-action-composer.av-ui { padding: .3em .35em; } .av-ui .av-options { grid-template-columns: 1fr; } }
 
 /* ---- 4 saved markup in messages (history): HUD, System panel, combat, board, drafts ------------------------------ */
-.mes_text details[class*="avereth-hud"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-bronze); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.6), rgba(21,18,14,.55)); padding: .25em .6em; color: var(--av-ink); }
+.mes_text details[class*="avereth-hud"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-bronze); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.95), rgba(21,18,14,.95)); padding: .25em .6em; color: var(--av-ink); }
 .mes_text details[class*="avereth-hud"] > summary { font-family: var(--av-head); letter-spacing: .03em; color: var(--av-gold-hi); font-variant-numeric: tabular-nums; }
 .mes_text [class*="avereth-hud-body"] { font-family: inherit; font-variant-numeric: tabular-nums; color: var(--av-ink); }
 .mes_text [class*="avereth-hud-body"] b { color: var(--av-gold); font-weight: 600; }
@@ -343,14 +344,14 @@
 #chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .mes_text details[class*="avereth-hud"]:not([class*="combat"]) > summary::before { content: "Stand · "; color: var(--av-ink-faint); font-family: inherit; }
 #chat .mes:has(~ .mes[is_user="false"]:not([is_system="true"])) .mes_text [class*="avereth-party"] { opacity: .7; }
 /* System panel */
-.mes_text [class*="avereth-system-panel"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.85), rgba(21,18,14,.8)); color: var(--av-ink); font-family: inherit; font-variant-numeric: tabular-nums; }
+.mes_text [class*="avereth-system-panel"] { border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.95), rgba(21,18,14,.95)); color: var(--av-ink); font-family: inherit; font-variant-numeric: tabular-nums; }
 .mes_text [class*="avereth-system-heading"] { color: var(--av-gold-hi); font-family: var(--av-head); letter-spacing: .03em; }
 .mes_text [class*="avereth-system-warning"] { color: var(--av-warn); border-left-color: var(--av-warn); }
 .mes_text [class*="avereth-system-state"] { color: var(--av-ink); }
 .mes_text [class*="avereth-system-info"] { color: var(--av-info); }
 .mes_text [class*="avereth-system-combat"] { border-left-color: var(--av-bad); }
 /* combat HUD in the last fight message (F3: the controls stay there) */
-.mes_text details[class*="avereth-combat-hud"] { border: 1px solid rgba(224,122,106,.35); border-left: 3px solid var(--av-bad); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(40,24,20,.75), rgba(21,18,14,.75)); color: var(--av-ink); padding: .25em .6em; }
+.mes_text details[class*="avereth-combat-hud"] { border: 1px solid rgba(224,122,106,.35); border-left: 3px solid var(--av-bad); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(40,24,20,.95), rgba(21,18,14,.95)); color: var(--av-ink); padding: .25em .6em; }
 .mes_text details[class*="avereth-combat-hud"] > summary { font-family: var(--av-head); color: #f3c3b9; }
 .mes_text [class*="avereth-combat-body"] { font-family: inherit; font-variant-numeric: tabular-nums; }
 .mes_text [class*="avereth-combat-table"] { border-color: var(--av-line); }
@@ -367,12 +368,15 @@
 .mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice], .avereth-draft, .custom-avereth-draft):focus-visible { outline: none; box-shadow: var(--av-focus); }
 .mes_text button:is([data-avereth-quest], [data-avereth-select-skill], [data-avereth-select-target], [data-avereth-target-choice]):disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
 /* Guild board cards */
-.mes_text :is(.avereth-board-card, .custom-avereth-board-card) { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(0,0,0,.18)); color: var(--av-ink); }
+.mes_text :is(.avereth-board-card, .custom-avereth-board-card) { border: 1px solid var(--av-line); border-radius: var(--av-radius); background: linear-gradient(180deg, rgba(40,33,26,.96), rgba(24,20,16,.96)); color: var(--av-ink); }
 .mes_text :is(.avereth-board-card, .custom-avereth-board-card) header strong { font-family: var(--av-head); color: var(--av-gold-hi); }
 .mes_text :is(.avereth-board-meta, .custom-avereth-board-meta) { color: var(--av-gold); }
+/* the board's own heading and notes stand on its panel too (never light ink on a light theme's message) */
+.mes_text :is(.avereth-board, .custom-avereth-board) { background: linear-gradient(180deg, rgba(33,27,21,.95), rgba(21,18,14,.95)); border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); padding: .3em .6em; color: var(--av-ink); }
 .mes_text :is(.avereth-board, .custom-avereth-board) h4 { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .05em; }
 .mes_text [class*="avereth-awareness"] { color: var(--av-ink-dim); }
-.mes_text small[class*="avereth-action-sent"], .mes_text small.avereth-action-sent { color: var(--av-ink-faint); }
+/* the note under a sent selection stands on the theme's own message: the theme's colour, dimmed */
+.mes_text small[class*="avereth-action-sent"], .mes_text small.avereth-action-sent { color: inherit; opacity: .72; }
 
 /* ---- E3: the hub (Layout A): status bar, one tab row, one open pane (at most 46 % of the window) ----------------------- */
 .av-statusbar { margin-bottom: .3em; }
@@ -434,7 +438,7 @@
 }
 
 /* ---- E4: the turn card under an answer (display only) -------------------------------------------------------------- */
-#chat .av-turncard { margin: .45em var(--mes-right-spacing, 30px) .1em 0; padding: .35em .5em; border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.82), rgba(21,18,14,.78)); color: var(--av-ink); font-size: .86em; }
+#chat .av-turncard { margin: .45em var(--mes-right-spacing, 30px) .1em 0; padding: .35em .5em; border: 1px solid var(--av-line); border-left: 3px solid var(--av-gold); border-radius: var(--av-radius-s); background: linear-gradient(180deg, rgba(33,27,21,.95), rgba(21,18,14,.95)); color: var(--av-ink); font-size: .86em; }
 #chat .av-turncard-head { font-family: var(--av-head); color: var(--av-gold); font-size: .82em; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .25em; }
 #chat .av-turncard-chips { display: flex; flex-wrap: wrap; gap: .25em .35em; }
 #chat .av-turncard .av-chip { background: rgba(0,0,0,.18); }

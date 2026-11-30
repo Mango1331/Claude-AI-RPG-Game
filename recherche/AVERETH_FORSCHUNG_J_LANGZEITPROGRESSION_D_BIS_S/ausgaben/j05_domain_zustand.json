@@ -1,0 +1,115 @@
+{
+ "meta": {
+  "prototype": "J05",
+  "node": "v22.23.5",
+  "note": "reines Architekturmodell, keine Produktfunktion, keine Werte"
+ },
+ "hooks": {
+  "band_step_cost": {
+   "desc": "ein Bandschritt im Feld kostet die Hauptaktion statt der Nebenaktion",
+   "params": {}
+  },
+  "detection": {
+   "desc": "Verbergen im Feld ist für Beobachter um eine Stufe schwerer (Wahrnehmung des Inhabers)",
+   "params": {
+    "steps": [
+     1,
+     1
+    ]
+   }
+  },
+  "element_state": {
+   "desc": "Wesen im Feld erhalten am Zugbeginn einen Elementzustand (z. B. unterkühlt)",
+   "params": {
+    "state": [
+     "unterkuehlt",
+     "nass",
+     "geerdet"
+    ]
+   }
+  },
+  "aspect_feature": {
+   "desc": "eigene Techniken des Domainaspekts erhalten ein zusätzliches Budgetmerkmal (z. B. Reichweite)",
+   "params": {
+    "feature": [
+     "reach",
+     "cover",
+     "crowd"
+    ]
+   }
+  },
+  "flee_cost": {
+   "desc": "Flucht aus dem Feld verlangt eine Probe (Körper gegen Wille des Inhabers)",
+   "params": {}
+  }
+ },
+ "forbidden": [
+  "time",
+  "ownership",
+  "consent",
+  "quest_state",
+  "xp",
+  "loot",
+  "death",
+  "player_choice",
+  "npc_attitude",
+  "knowledge",
+  "action_count",
+  "immunity_all",
+  "damage_multiplier_unbounded"
+ ],
+ "results": [
+  {
+   "name": "Rangschwelle: ein D-Rang kann keine Domain errichten",
+   "ok": true
+  },
+  {
+   "name": "Ankündigung: ohne Vorbereitung im vorigen Zug keine Domain",
+   "ok": true
+  },
+  {
+   "name": "Geschlossene Liste: verbotene Regelstelle wird abgelehnt",
+   "ok": true
+  },
+  {
+   "name": "Errichten nach Ankündigung bucht genau ein Ereignis",
+   "ok": true
+  },
+  {
+   "name": "Nur eine Domain je Inhaber",
+   "ok": true
+  },
+  {
+   "name": "Handlungsfähigkeit: niedrigere Ränge behalten alle Aktionsarten, nur der Bandschritt wird teurer",
+   "ok": true
+  },
+  {
+   "name": "Unterhalt: Ressource wird je Runde gebucht, bei Mangel kollabiert die Domain",
+   "ok": true
+  },
+  {
+   "name": "Kollaps bei Kampfunfähigkeit des Inhabers",
+   "ok": true
+  },
+  {
+   "name": "Zusammenstoß: im gemeinsamen Band gilt keines der beiden Gesetze",
+   "ok": true
+  },
+  {
+   "name": "Replay/Reload: gleiche Ereignisse ergeben denselben Zustand (JSON-identisch)",
+   "ok": true
+  },
+  {
+   "name": "Swipe/Revision: wird der Zug mit der Errichtung ersetzt, bleibt keine Domain zurück, die Vorbereitung schon",
+   "ok": true
+  },
+  {
+   "name": "Reaktion ohne eigene Aktion ist keine freigegebene Regelstelle",
+   "ok": true
+  },
+  {
+   "name": "Gesetzesparameter außerhalb der Grenzen werden abgelehnt",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,1007 @@
+{
+ "meta": {
+  "prototype": "J02",
+  "product": "cd5a9536 (.277)",
+  "node": "v22.23.5",
+  "variants": {
+   "none": {
+    "label": "keine Unterdrückung (nur qualitatives Gesetz)",
+    "pre": 1,
+    "post": 1
+   },
+   "final20": {
+    "label": "nur −20 % Endschaden",
+    "pre": 1,
+    "post": 0.8
+   },
+   "core19": {
+    "label": "historisch core.19: ×0,65 vor DEF und −20 % Endschaden",
+    "pre": 0.65,
+    "post": 0.8
+   }
+  },
+  "note": "RECH: Fortschreibung heutiger Formeln (Forschung E Beleg 03 §2), Waffe W1 nur Planungsrichtung, keine Domainregel des Produkts; core.19 ist ein historischer Regeltext (Core v1.21 #19), kein Kanon"
+ },
+ "T1": [
+  {
+   "attacker": "F",
+   "target": "F",
+   "raw": 65,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 58.8,
+   "pctHp": 38.9,
+   "strikes": 3
+  },
+  {
+   "attacker": "F",
+   "target": "E",
+   "raw": 65,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 49.8,
+   "pctHp": 15.2,
+   "strikes": 7
+  },
+  {
+   "attacker": "F",
+   "target": "D",
+   "raw": 65,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 40.8,
+   "pctHp": 7.9,
+   "strikes": 13
+  },
+  {
+   "attacker": "F",
+   "target": "C",
+   "raw": 65,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 31.8,
+   "pctHp": 4.5,
+   "strikes": 23
+  },
+  {
+   "attacker": "F",
+   "target": "B",
+   "raw": 65,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 22.8,
+   "pctHp": 2.5,
+   "strikes": 40
+  },
+  {
+   "attacker": "F",
+   "target": "A",
+   "raw": 65,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 13.8,
+   "pctHp": 1.3,
+   "strikes": 79
+  },
+  {
+   "attacker": "F",
+   "target": "S",
+   "raw": 65,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 6.5,
+   "pctHp": 0.5,
+   "strikes": 197
+  },
+  {
+   "attacker": "E",
+   "target": "F",
+   "raw": 122,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 116.4,
+   "pctHp": 77.1,
+   "strikes": 2
+  },
+  {
+   "attacker": "E",
+   "target": "E",
+   "raw": 122,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 107.4,
+   "pctHp": 32.7,
+   "strikes": 4
+  },
+  {
+   "attacker": "E",
+   "target": "D",
+   "raw": 122,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 98.4,
+   "pctHp": 19,
+   "strikes": 6
+  },
+  {
+   "attacker": "E",
+   "target": "C",
+   "raw": 122,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 89.4,
+   "pctHp": 12.7,
+   "strikes": 8
+  },
+  {
+   "attacker": "E",
+   "target": "B",
+   "raw": 122,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 80.4,
+   "pctHp": 9,
+   "strikes": 12
+  },
+  {
+   "attacker": "E",
+   "target": "A",
+   "raw": 122,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 71.4,
+   "pctHp": 6.6,
+   "strikes": 16
+  },
+  {
+   "attacker": "E",
+   "target": "S",
+   "raw": 122,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 62.4,
+   "pctHp": 4.9,
+   "strikes": 21
+  },
+  {
+   "attacker": "D",
+   "target": "F",
+   "raw": 185,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 178.8,
+   "pctHp": 118.4,
+   "strikes": 1
+  },
+  {
+   "attacker": "D",
+   "target": "E",
+   "raw": 185,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 169.8,
+   "pctHp": 51.8,
+   "strikes": 2
+  },
+  {
+   "attacker": "D",
+   "target": "D",
+   "raw": 185,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 160.8,
+   "pctHp": 31.1,
+   "strikes": 4
+  },
+  {
+   "attacker": "D",
+   "target": "C",
+   "raw": 185,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 151.8,
+   "pctHp": 21.5,
+   "strikes": 5
+  },
+  {
+   "attacker": "D",
+   "target": "B",
+   "raw": 185,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 142.8,
+   "pctHp": 16,
+   "strikes": 7
+  },
+  {
+   "attacker": "D",
+   "target": "A",
+   "raw": 185,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 133.8,
+   "pctHp": 12.3,
+   "strikes": 9
+  },
+  {
+   "attacker": "D",
+   "target": "S",
+   "raw": 185,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 124.8,
+   "pctHp": 9.8,
+   "strikes": 11
+  },
+  {
+   "attacker": "C",
+   "target": "F",
+   "raw": 252,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 246,
+   "pctHp": 162.9,
+   "strikes": 1
+  },
+  {
+   "attacker": "C",
+   "target": "E",
+   "raw": 252,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 237,
+   "pctHp": 72.3,
+   "strikes": 2
+  },
+  {
+   "attacker": "C",
+   "target": "D",
+   "raw": 252,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 228,
+   "pctHp": 44.1,
+   "strikes": 3
+  },
+  {
+   "attacker": "C",
+   "target": "C",
+   "raw": 252,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 219,
+   "pctHp": 31,
+   "strikes": 4
+  },
+  {
+   "attacker": "C",
+   "target": "B",
+   "raw": 252,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 210,
+   "pctHp": 23.5,
+   "strikes": 5
+  },
+  {
+   "attacker": "C",
+   "target": "A",
+   "raw": 252,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 201,
+   "pctHp": 18.5,
+   "strikes": 6
+  },
+  {
+   "attacker": "C",
+   "target": "S",
+   "raw": 252,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 192,
+   "pctHp": 15.1,
+   "strikes": 7
+  },
+  {
+   "attacker": "B",
+   "target": "F",
+   "raw": 325,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 319.2,
+   "pctHp": 211.4,
+   "strikes": 1
+  },
+  {
+   "attacker": "B",
+   "target": "E",
+   "raw": 325,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 310.2,
+   "pctHp": 94.6,
+   "strikes": 2
+  },
+  {
+   "attacker": "B",
+   "target": "D",
+   "raw": 325,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 301.2,
+   "pctHp": 58.3,
+   "strikes": 2
+  },
+  {
+   "attacker": "B",
+   "target": "C",
+   "raw": 325,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 292.2,
+   "pctHp": 41.4,
+   "strikes": 3
+  },
+  {
+   "attacker": "B",
+   "target": "B",
+   "raw": 325,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 283.2,
+   "pctHp": 31.6,
+   "strikes": 4
+  },
+  {
+   "attacker": "B",
+   "target": "A",
+   "raw": 325,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 274.2,
+   "pctHp": 25.3,
+   "strikes": 4
+  },
+  {
+   "attacker": "B",
+   "target": "S",
+   "raw": 325,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 265.2,
+   "pctHp": 20.8,
+   "strikes": 5
+  },
+  {
+   "attacker": "A",
+   "target": "F",
+   "raw": 404,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 398.4,
+   "pctHp": 263.8,
+   "strikes": 1
+  },
+  {
+   "attacker": "A",
+   "target": "E",
+   "raw": 404,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 389.4,
+   "pctHp": 118.7,
+   "strikes": 1
+  },
+  {
+   "attacker": "A",
+   "target": "D",
+   "raw": 404,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 380.4,
+   "pctHp": 73.6,
+   "strikes": 2
+  },
+  {
+   "attacker": "A",
+   "target": "C",
+   "raw": 404,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 371.4,
+   "pctHp": 52.6,
+   "strikes": 2
+  },
+  {
+   "attacker": "A",
+   "target": "B",
+   "raw": 404,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 362.4,
+   "pctHp": 40.5,
+   "strikes": 3
+  },
+  {
+   "attacker": "A",
+   "target": "A",
+   "raw": 404,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 353.4,
+   "pctHp": 32.6,
+   "strikes": 4
+  },
+  {
+   "attacker": "A",
+   "target": "S",
+   "raw": 404,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 344.4,
+   "pctHp": 27.1,
+   "strikes": 4
+  },
+  {
+   "attacker": "S",
+   "target": "F",
+   "raw": 494,
+   "targetDef": 6,
+   "targetHp": 151,
+   "dmg": 488.4,
+   "pctHp": 323.4,
+   "strikes": 1
+  },
+  {
+   "attacker": "S",
+   "target": "E",
+   "raw": 494,
+   "targetDef": 15,
+   "targetHp": 328,
+   "dmg": 479.4,
+   "pctHp": 146.2,
+   "strikes": 1
+  },
+  {
+   "attacker": "S",
+   "target": "D",
+   "raw": 494,
+   "targetDef": 24,
+   "targetHp": 517,
+   "dmg": 470.4,
+   "pctHp": 91,
+   "strikes": 2
+  },
+  {
+   "attacker": "S",
+   "target": "C",
+   "raw": 494,
+   "targetDef": 33,
+   "targetHp": 706,
+   "dmg": 461.4,
+   "pctHp": 65.4,
+   "strikes": 2
+  },
+  {
+   "attacker": "S",
+   "target": "B",
+   "raw": 494,
+   "targetDef": 42,
+   "targetHp": 895,
+   "dmg": 452.4,
+   "pctHp": 50.5,
+   "strikes": 2
+  },
+  {
+   "attacker": "S",
+   "target": "A",
+   "raw": 494,
+   "targetDef": 51,
+   "targetHp": 1084,
+   "dmg": 443.4,
+   "pctHp": 40.9,
+   "strikes": 3
+  },
+  {
+   "attacker": "S",
+   "target": "S",
+   "raw": 494,
+   "targetDef": 60,
+   "targetHp": 1273,
+   "dmg": 434.4,
+   "pctHp": 34.1,
+   "strikes": 3
+  }
+ ],
+ "T2": [
+  {
+   "target": "B",
+   "attacker": "F",
+   "sameRankDmg": 283.2,
+   "none": {
+    "dmg": 22.8,
+    "pctOfSame": 8.1,
+    "horde": 13
+   },
+   "final20": {
+    "dmg": 18.2,
+    "pctOfSame": 6.4,
+    "horde": 16
+   },
+   "core19": {
+    "dmg": 3.4,
+    "pctOfSame": 1.2,
+    "horde": 85
+   }
+  },
+  {
+   "target": "B",
+   "attacker": "E",
+   "sameRankDmg": 283.2,
+   "none": {
+    "dmg": 80.4,
+    "pctOfSame": 28.4,
+    "horde": 4
+   },
+   "final20": {
+    "dmg": 64.3,
+    "pctOfSame": 22.7,
+    "horde": 5
+   },
+   "core19": {
+    "dmg": 30,
+    "pctOfSame": 10.6,
+    "horde": 10
+   }
+  },
+  {
+   "target": "B",
+   "attacker": "D",
+   "sameRankDmg": 283.2,
+   "none": {
+    "dmg": 142.8,
+    "pctOfSame": 50.4,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 114.2,
+    "pctOfSame": 40.3,
+    "horde": 3
+   },
+   "core19": {
+    "dmg": 62.5,
+    "pctOfSame": 22.1,
+    "horde": 5
+   }
+  },
+  {
+   "target": "B",
+   "attacker": "C",
+   "sameRankDmg": 283.2,
+   "none": {
+    "dmg": 210,
+    "pctOfSame": 74.2,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 168,
+    "pctOfSame": 59.3,
+    "horde": 2
+   },
+   "core19": {
+    "dmg": 97.4,
+    "pctOfSame": 34.4,
+    "horde": 3
+   }
+  },
+  {
+   "target": "A",
+   "attacker": "F",
+   "sameRankDmg": 353.4,
+   "none": {
+    "dmg": 13.8,
+    "pctOfSame": 3.9,
+    "horde": 26
+   },
+   "final20": {
+    "dmg": 11,
+    "pctOfSame": 3.1,
+    "horde": 33
+   },
+   "core19": {
+    "dmg": 3.4,
+    "pctOfSame": 1,
+    "horde": 105
+   }
+  },
+  {
+   "target": "A",
+   "attacker": "E",
+   "sameRankDmg": 353.4,
+   "none": {
+    "dmg": 71.4,
+    "pctOfSame": 20.2,
+    "horde": 5
+   },
+   "final20": {
+    "dmg": 57.1,
+    "pctOfSame": 16.2,
+    "horde": 7
+   },
+   "core19": {
+    "dmg": 22.8,
+    "pctOfSame": 6.5,
+    "horde": 16
+   }
+  },
+  {
+   "target": "A",
+   "attacker": "D",
+   "sameRankDmg": 353.4,
+   "none": {
+    "dmg": 133.8,
+    "pctOfSame": 37.9,
+    "horde": 3
+   },
+   "final20": {
+    "dmg": 107,
+    "pctOfSame": 30.3,
+    "horde": 4
+   },
+   "core19": {
+    "dmg": 55.3,
+    "pctOfSame": 15.6,
+    "horde": 7
+   }
+  },
+  {
+   "target": "A",
+   "attacker": "C",
+   "sameRankDmg": 353.4,
+   "none": {
+    "dmg": 201,
+    "pctOfSame": 56.9,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 160.8,
+    "pctOfSame": 45.5,
+    "horde": 3
+   },
+   "core19": {
+    "dmg": 90.2,
+    "pctOfSame": 25.5,
+    "horde": 4
+   }
+  },
+  {
+   "target": "A",
+   "attacker": "B",
+   "sameRankDmg": 353.4,
+   "none": {
+    "dmg": 274.2,
+    "pctOfSame": 77.6,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 274.2,
+    "pctOfSame": 77.6,
+    "horde": 2
+   },
+   "core19": {
+    "dmg": 274.2,
+    "pctOfSame": 77.6,
+    "horde": 2
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "F",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 6.5,
+    "pctOfSame": 1.5,
+    "horde": 68
+   },
+   "final20": {
+    "dmg": 5.2,
+    "pctOfSame": 1.2,
+    "horde": 84
+   },
+   "core19": {
+    "dmg": 3.4,
+    "pctOfSame": 0.8,
+    "horde": 129
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "E",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 62.4,
+    "pctOfSame": 14.4,
+    "horde": 7
+   },
+   "final20": {
+    "dmg": 49.9,
+    "pctOfSame": 11.5,
+    "horde": 9
+   },
+   "core19": {
+    "dmg": 15.6,
+    "pctOfSame": 3.6,
+    "horde": 28
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "D",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 124.8,
+    "pctOfSame": 28.7,
+    "horde": 4
+   },
+   "final20": {
+    "dmg": 99.8,
+    "pctOfSame": 23,
+    "horde": 5
+   },
+   "core19": {
+    "dmg": 48.1,
+    "pctOfSame": 11.1,
+    "horde": 10
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "C",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 192,
+    "pctOfSame": 44.2,
+    "horde": 3
+   },
+   "final20": {
+    "dmg": 153.6,
+    "pctOfSame": 35.4,
+    "horde": 3
+   },
+   "core19": {
+    "dmg": 83,
+    "pctOfSame": 19.1,
+    "horde": 6
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "B",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 265.2,
+    "pctOfSame": 61,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 265.2,
+    "pctOfSame": 61,
+    "horde": 2
+   },
+   "core19": {
+    "dmg": 265.2,
+    "pctOfSame": 61,
+    "horde": 2
+   }
+  },
+  {
+   "target": "S",
+   "attacker": "A",
+   "sameRankDmg": 434.4,
+   "none": {
+    "dmg": 344.4,
+    "pctOfSame": 79.3,
+    "horde": 2
+   },
+   "final20": {
+    "dmg": 344.4,
+    "pctOfSame": 79.3,
+    "horde": 2
+   },
+   "core19": {
+    "dmg": 344.4,
+    "pctOfSame": 79.3,
+    "horde": 2
+   }
+  }
+ ],
+ "T3": [
+  {
+   "powerToDefense": 10,
+   "plain": 90,
+   "suppressed": 55,
+   "reductionPct": 38.9,
+   "withFinal20": 51.1
+  },
+  {
+   "powerToDefense": 5,
+   "plain": 80,
+   "suppressed": 45,
+   "reductionPct": 43.8,
+   "withFinal20": 55
+  },
+  {
+   "powerToDefense": 3,
+   "plain": 66.7,
+   "suppressed": 31.7,
+   "reductionPct": 52.5,
+   "withFinal20": 62
+  },
+  {
+   "powerToDefense": 2,
+   "plain": 50,
+   "suppressed": 15,
+   "reductionPct": 70,
+   "withFinal20": 76
+  },
+  {
+   "powerToDefense": 1.6,
+   "plain": 37.5,
+   "suppressed": 6.5,
+   "reductionPct": 82.7,
+   "withFinal20": 86.1
+  },
+  {
+   "powerToDefense": 1.3,
+   "plain": 23.1,
+   "suppressed": 6.5,
+   "reductionPct": 71.8,
+   "withFinal20": 77.5
+  },
+  {
+   "powerToDefense": 1.1,
+   "plain": 10,
+   "suppressed": 6.5,
+   "reductionPct": 35,
+   "withFinal20": 48
+  }
+ ],
+ "T4": [
+  {
+   "owner": "B",
+   "target": "F",
+   "targetHp": 190,
+   "plainPctHp": 164.8,
+   "core19PctHp": 238.9,
+   "hitsPlain": 1,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "B",
+   "target": "E",
+   "targetHp": 400,
+   "plainPctHp": 75.3,
+   "core19PctHp": 109.9,
+   "hitsPlain": 2,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "B",
+   "target": "D",
+   "targetHp": 625,
+   "plainPctHp": 46.1,
+   "core19PctHp": 67.8,
+   "hitsPlain": 3,
+   "hitsCore19": 2
+  },
+  {
+   "owner": "B",
+   "target": "C",
+   "targetHp": 850,
+   "plainPctHp": 32.4,
+   "core19PctHp": 48,
+   "hitsPlain": 4,
+   "hitsCore19": 3
+  },
+  {
+   "owner": "A",
+   "target": "F",
+   "targetHp": 190,
+   "plainPctHp": 206.5,
+   "core19PctHp": 298.9,
+   "hitsPlain": 1,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "A",
+   "target": "E",
+   "targetHp": 400,
+   "plainPctHp": 95.1,
+   "core19PctHp": 138.4,
+   "hitsPlain": 2,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "A",
+   "target": "D",
+   "targetHp": 625,
+   "plainPctHp": 58.8,
+   "core19PctHp": 86.1,
+   "hitsPlain": 2,
+   "hitsCore19": 2
+  },
+  {
+   "owner": "A",
+   "target": "C",
+   "targetHp": 850,
+   "plainPctHp": 41.7,
+   "core19PctHp": 61.5,
+   "hitsPlain": 3,
+   "hitsCore19": 2
+  },
+  {
+   "owner": "A",
+   "target": "B",
+   "targetHp": 1075,
+   "plainPctHp": 31.9,
+   "core19PctHp": 31.9,
+   "hitsPlain": 4,
+   "hitsCore19": 4
+  },
+  {
+   "owner": "S",
+   "target": "F",
+   "targetHp": 190,
+   "plainPctHp": 253.9,
+   "core19PctHp": 367.1,
+   "hitsPlain": 1,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "S",
+   "target": "E",
+   "targetHp": 400,
+   "plainPctHp": 117.6,
+   "core19PctHp": 170.8,
+   "hitsPlain": 1,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "S",
+   "target": "D",
+   "targetHp": 625,
+   "plainPctHp": 73.2,
+   "core19PctHp": 106.8,
+   "hitsPlain": 2,
+   "hitsCore19": 1
+  },
+  {
+   "owner": "S",
+   "target": "C",
+   "targetHp": 850,
+   "plainPctHp": 52.3,
+   "core19PctHp": 76.7,
+   "hitsPlain": 2,
+   "hitsCore19": 2
+  },
+  {
+   "owner": "S",
+   "target": "B",
+   "targetHp": 1075,
+   "plainPctHp": 40.2,
+   "core19PctHp": 40.2,
+   "hitsPlain": 3,
+   "hitsCore19": 3
+  },
+  {
+   "owner": "S",
+   "target": "A",
+   "targetHp": 1300,
+   "plainPctHp": 32.3,
+   "core19PctHp": 32.3,
+   "hitsPlain": 4,
+   "hitsCore19": 4
+  }
+ ]
+}

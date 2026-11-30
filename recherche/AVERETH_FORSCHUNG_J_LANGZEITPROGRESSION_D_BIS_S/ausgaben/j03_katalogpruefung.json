@@ -1,0 +1,351 @@
+{
+ "module": 86,
+ "stand": {
+  "V": 74,
+  "K": 8,
+  "X": 4
+ },
+ "rang": {
+  "D": 33,
+  "C": 26,
+  "B": 7,
+  "E": 7,
+  "F": 1
+ },
+ "kategorien": {
+  "Bewegung": 7,
+  "Schutz anderer": 5,
+  "Abfangen": 3,
+  "Kontrolle": 7,
+  "Konter": 3,
+  "Vorbereitung und Reaktion": 4,
+  "Flächenangriffe": 4,
+  "Mehrbandangriffe": 3,
+  "Temporäre Barrieren": 4,
+  "Beschwörungen": 4,
+  "Begleiterwesen": 3,
+  "Täuschung": 4,
+  "Magische Wahrnehmung": 4,
+  "Transformation": 3,
+  "Illusionen": 3,
+  "Unterstützung": 4,
+  "Heilung": 5,
+  "Teamkombinationen": 3,
+  "Elementare Wechselwirkungen": 3,
+  "Nichtkampf": 10
+ },
+ "risikoV": {
+  "mittel": 39,
+  "niedrig": 25,
+  "hoch": 10
+ },
+ "nurBestehendV": [
+  "J-BEW-01",
+  "J-BEW-06",
+  "J-KTR-07",
+  "J-FLA-01",
+  "J-MBA-01",
+  "J-MBA-02",
+  "J-MBA-03",
+  "J-WAH-02",
+  "J-UNT-03"
+ ],
+ "haeufigkeitNeu": {
+  "B-02": 13,
+  "B-09": 11,
+  "B-01": 9,
+  "B-19": 9,
+  "B-16": 7,
+  "B-04": 6,
+  "B-13": 5,
+  "B-18": 5,
+  "B-06": 4,
+  "B-08": 4,
+  "B-15": 4,
+  "B-03": 3,
+  "B-05": 3,
+  "B-07": 3,
+  "B-20": 3,
+  "B-12": 3,
+  "B-10": 2,
+  "B-11": 2,
+  "B-21": 1,
+  "B-17": 1,
+  "B-22": 1
+ },
+ "reihenfolge": [
+  {
+   "baustein": "B-01",
+   "name": "Verbündetenziel",
+   "neuFrei": [
+    "J-BEW-02",
+    "J-SCH-01",
+    "J-ILL-02",
+    "J-UNT-01",
+    "J-UNT-02",
+    "J-HEI-01",
+    "J-NKA-05"
+   ],
+   "kumuliert": 16
+  },
+  {
+   "baustein": "B-09",
+   "name": "Affordanzen und Merkmalszustände",
+   "neuFrei": [
+    "J-BAR-02",
+    "J-TAE-02",
+    "J-NKA-01",
+    "J-NKA-03",
+    "J-NKA-09"
+   ],
+   "kumuliert": 21
+  },
+  {
+   "baustein": "B-13",
+   "name": "Rang von Hindernissen und Proben",
+   "neuFrei": [
+    "J-BEW-04",
+    "J-REA-02",
+    "J-NKA-02",
+    "J-NKA-04"
+   ],
+   "kumuliert": 25
+  },
+  {
+   "baustein": "B-02",
+   "name": "Zustandsliste",
+   "neuFrei": [
+    "J-SCH-03",
+    "J-KTR-06",
+    "J-TAE-01",
+    "J-HEI-03"
+   ],
+   "kumuliert": 29
+  },
+  {
+   "baustein": "B-19",
+   "name": "Wirkungsschwelle nach Rang",
+   "neuFrei": [
+    "J-BEW-03",
+    "J-KTR-02",
+    "J-KTR-03",
+    "J-KTR-04",
+    "J-KTR-05",
+    "J-HEI-02"
+   ],
+   "kumuliert": 35
+  },
+  {
+   "baustein": "B-18",
+   "name": "Elementzustand und Wechselwirkung",
+   "neuFrei": [
+    "J-ELE-01",
+    "J-ELE-02",
+    "J-ELE-03"
+   ],
+   "kumuliert": 38
+  },
+  {
+   "baustein": "B-04",
+   "name": "Vorbereitete Reaktion",
+   "neuFrei": [
+    "J-KON-01",
+    "J-KON-02",
+    "J-REA-01"
+   ],
+   "kumuliert": 41
+  },
+  {
+   "baustein": "B-03",
+   "name": "Erzwungene Bewegung",
+   "neuFrei": [
+    "J-SCH-04",
+    "J-KTR-01",
+    "J-FLA-03"
+   ],
+   "kumuliert": 44
+  },
+  {
+   "baustein": "B-06",
+   "name": "Zone/Feld",
+   "neuFrei": [
+    "J-FLA-02",
+    "J-BAR-01",
+    "J-TEA-03"
+   ],
+   "kumuliert": 47
+  },
+  {
+   "baustein": "B-16",
+   "name": "Reservierung/Unterhalt",
+   "neuFrei": [
+    "J-SCH-02",
+    "J-REA-03",
+    "J-BAR-03"
+   ],
+   "kumuliert": 50
+  },
+  {
+   "baustein": "B-05",
+   "name": "Abfangen/Umleiten",
+   "neuFrei": [
+    "J-SCH-05",
+    "J-ABF-01",
+    "J-ABF-02"
+   ],
+   "kumuliert": 53
+  },
+  {
+   "baustein": "B-15",
+   "name": "Täuschung",
+   "neuFrei": [
+    "J-TAE-03",
+    "J-ILL-01",
+    "J-ILL-03"
+   ],
+   "kumuliert": 56
+  },
+  {
+   "baustein": "B-07",
+   "name": "Gerufene Kampfeinheit",
+   "neuFrei": [
+    "J-BES-01",
+    "J-BES-02",
+    "J-BES-03"
+   ],
+   "kumuliert": 59
+  },
+  {
+   "baustein": "B-12",
+   "name": "Form",
+   "neuFrei": [
+    "J-TRA-01",
+    "J-TRA-02",
+    "J-TRA-03"
+   ],
+   "kumuliert": 62
+  },
+  {
+   "baustein": "B-20",
+   "name": "Nicht sprechender Gefährte",
+   "neuFrei": [
+    "J-BGL-01",
+    "J-BGL-03"
+   ],
+   "kumuliert": 64
+  },
+  {
+   "baustein": "B-08",
+   "name": "Offenbaren",
+   "neuFrei": [
+    "J-BGL-02",
+    "J-WAH-01",
+    "J-NKA-10"
+   ],
+   "kumuliert": 67
+  },
+  {
+   "baustein": "B-10",
+   "name": "Ankündigung/Ladung",
+   "neuFrei": [
+    "J-KON-03",
+    "J-REA-04"
+   ],
+   "kumuliert": 69
+  },
+  {
+   "baustein": "B-11",
+   "name": "Kombinationsmarke",
+   "neuFrei": [
+    "J-TEA-01",
+    "J-TEA-02"
+   ],
+   "kumuliert": 71
+  },
+  {
+   "baustein": "B-17",
+   "name": "Gegnersignatur",
+   "neuFrei": [
+    "J-WAH-03"
+   ],
+   "kumuliert": 72
+  },
+  {
+   "baustein": "B-21",
+   "name": "Linie halten",
+   "neuFrei": [
+    "J-ABF-03"
+   ],
+   "kumuliert": 73
+  },
+  {
+   "baustein": "B-22",
+   "name": "Eigene Lehrquelle",
+   "neuFrei": [
+    "J-UNT-04"
+   ],
+   "kumuliert": 74
+  }
+ ],
+ "bausteineJeRang": {
+  "D": [
+   "B-01",
+   "B-02",
+   "B-03",
+   "B-04",
+   "B-05",
+   "B-08",
+   "B-09",
+   "B-10",
+   "B-11",
+   "B-13",
+   "B-16",
+   "B-17",
+   "B-18",
+   "B-19",
+   "B-20",
+   "B-21"
+  ],
+  "C": [
+   "B-01",
+   "B-02",
+   "B-03",
+   "B-04",
+   "B-05",
+   "B-06",
+   "B-07",
+   "B-08",
+   "B-09",
+   "B-11",
+   "B-12",
+   "B-13",
+   "B-15",
+   "B-16",
+   "B-18",
+   "B-19",
+   "B-20",
+   "B-22"
+  ],
+  "B": [
+   "B-02",
+   "B-03",
+   "B-05",
+   "B-06",
+   "B-09",
+   "B-12",
+   "B-15",
+   "B-16",
+   "B-18",
+   "B-19"
+  ]
+ },
+ "errors": [],
+ "flags": [
+  "J-BEW-04 (Durchgang (Blink durch Hindernis)): hohes Dominanzrisiko vor B (C) – nur mit enger Begrenzung",
+  "J-ABF-03 (Linie halten): ohne Ressourcenkosten bei Risiko mittel",
+  "J-KTR-06 (Entwaffnen): braucht Nutzerentscheidung zur Vereinbarkeit mit Monster A2 (Kanon §4)",
+  "J-TAE-02 (Schattenwechsel): hohes Dominanzrisiko vor B (C) – nur mit enger Begrenzung",
+  "J-TAE-03 (Verkleidung): hohes Dominanzrisiko vor B (C) – nur mit enger Begrenzung",
+  "J-ELE-01 (Elementzustand): ohne Ressourcenkosten bei Risiko mittel"
+ ]
+}

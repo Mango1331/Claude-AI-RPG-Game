@@ -1,0 +1,53 @@
+{
+  "_status": "Forschung J · Forschungsvorschlag [V], keine Produktregel. Geschlossene Welteffektarten, Affordanzen und Größenstufen als Grundlage von Prototyp J06. Größenstufen sind Beispiele [X], keine Balancewerte.",
+  "groessen": {
+    "_doc": "Wie groß darf das Ding sein, auf das eine Welteffektart wirkt? Rang ist der Machtrang des Handelnden; die Stufe ist eine Obergrenze, keine Garantie (Probe bleibt).",
+    "klein": "F",
+    "personengross": "E",
+    "gruppe_oder_raum": "D",
+    "gebaeude_oder_flussarm": "C",
+    "landschaftsteil": "B",
+    "region_oder_wetter": "S_ereignis"
+  },
+  "affordanzen": {
+    "brennbar": "trockenes Holz, Stroh, Zunder, Öl, Netze, Spinnweben, Signalfeuer",
+    "brennend": "Feuer an einem Merkmal oder Objekt",
+    "wasser": "stehendes oder fließendes Wasser, Pfütze, Bach, Teich, Fluss",
+    "leicht": "Papier, Rauch, Staub, Laub, Federn, Asche",
+    "gas": "Rauch, Giftdampf, Nebel",
+    "dunkel": "unbeleuchteter Bereich",
+    "verborgen": "verborgenes Merkmal oder verborgener Weltanker im Weltbestand",
+    "verschlossen": "verschlossene Tür, Truhe, Gitter",
+    "schwer": "schweres Objekt, Geröll, Fallgitter",
+    "kluft": "Spalt, Graben, Abgrund",
+    "hoehe": "Mauer, Felswand, Sims",
+    "erde_stein": "Erdboden, Fels, Lehm",
+    "verletzt": "Person mit Werteblatt und LP unter Maximum",
+    "vergiftet": "gebuchter Vergiftungszustand",
+    "magisch": "Objekt oder Ort mit gebuchtem Merkmal, Herkunft oder magischer Eigenschaft",
+    "beschriftet": "Inschrift, Dokument, Karte"
+  },
+  "welteffekte": {
+    "entzuenden": { "quelle": { "aspekt": ["Fire", "Lightning"] }, "auf": ["brennbar"], "ergebnis": "Merkmal/Objekt erhält Zustand brennend; Folgen (Licht, Rauch, Signal, Zerstörung) als Weltereignis" },
+    "loeschen": { "quelle": { "aspekt": ["Water", "Ice", "Wind"] }, "auf": ["brennend"], "ergebnis": "Zustand brennend endet; Wind nur bei kleinen Flammen" },
+    "gefrieren": { "quelle": { "aspekt": ["Ice"] }, "auf": ["wasser"], "ergebnis": "befristetes Eismerkmal (begehbar bis zur Größenstufe des Rangs)" },
+    "bewegen_leicht": { "quelle": { "aspekt": ["Wind"] }, "auf": ["leicht", "gas"], "ergebnis": "leichte Dinge/Gas verschoben; ein Gas-Gefahrenmerkmal kann entschärft werden" },
+    "erhellen": { "quelle": { "aspekt": ["Light", "Fire"] }, "auf": ["dunkel"], "ergebnis": "Zustand dunkel endet für die Szene; Verbergen dort schwerer" },
+    "verhuellen": { "quelle": { "aspekt": ["Shadow"] }, "auf": [], "ergebnis": "Heimlichkeitsprobe erleichtert, nie automatisch; Beobachter bleiben Engine" },
+    "offenbaren": { "quelle": { "tag": ["Arcane"], "wert": ["PER"] }, "auf": ["verborgen", "magisch"], "ergebnis": "nur Vorhandenes aus dem Weltbestand wird offengelegt; sonst ehrliches Nichts" },
+    "formen": { "quelle": { "aspekt": ["Earth"] }, "auf": ["erde_stein"], "ergebnis": "befristete kleine Form: Stufe, Deckung, Wall bis zur Größenstufe" },
+    "sperren": { "quelle": { "funktion": ["ward", "guard"] }, "auf": [], "ergebnis": "befristetes Hindernismerkmal mit Rang und Schwierigkeit; Durchbrechen ist eine Engineprobe" },
+    "aufbrechen": { "quelle": { "tag": ["Martial"] }, "auf": ["verschlossen", "schwer"], "ergebnis": "heute schon: ability_world gegen Merkmalsschwierigkeit (Kanon/IST)" },
+    "ueberwinden": { "quelle": { "tag": ["Mobility"] }, "auf": ["kluft", "hoehe"], "ergebnis": "Probe mit AGI oder automatisch innerhalb der Größenstufe" },
+    "heilen": { "quelle": { "funktion": ["mend"], "effekt": ["heal"] }, "auf": ["verletzt"], "ergebnis": "gebuchte LP der Person; braucht Verbündetenziel (Baustein B-01); nie Tod rückgängig" },
+    "reinigen": { "quelle": { "aspekt": ["Nature", "Water"], "funktion": ["mend"] }, "auf": ["vergiftet"], "ergebnis": "Zustand endet; braucht Zustandsliste (Baustein B-02)" },
+    "untersuchen": { "quelle": { "tag": ["Arcane"], "wert": ["INT", "PER"] }, "auf": ["magisch", "beschriftet"], "ergebnis": "gespeicherte Wahrheit des Objekts (Merkmal, Herkunft, Inschrift); nie erfunden" }
+  },
+  "ausgeschlossen": {
+    "teleport_reise": "keine universellen Teleports (Kanon §7)",
+    "wiederbelebung": "Tod bei 0 LP ist Kanon (rules.combat.death_at_zero_hp)",
+    "gedanken_lesen": "NPC-Wissen und Autonomie (Kanon §2/§3); nur gebuchte Quellen",
+    "wetter_region": "Weltwirkung auf Regionsebene nur als seltenes Weltereignis der S-Ebene, nie als Skillwirkung",
+    "fernsicht_beliebig": "Fernsicht an beliebige Orte entwertet Erkundung und Wissensgrenzen (ENT-69)"
+  }
+}

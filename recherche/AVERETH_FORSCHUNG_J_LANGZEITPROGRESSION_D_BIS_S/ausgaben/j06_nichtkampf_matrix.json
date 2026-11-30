@@ -1,0 +1,259 @@
+{
+ "meta": {
+  "prototype": "J06",
+  "node": "v22.23.5",
+  "note": "Entscheidungsmodell [V], Größenstufen [X]"
+ },
+ "counts": {
+  "erzählt": 2,
+  "Probe": 8,
+  "Probe (erschwert)": 3,
+  "automatisch": 4,
+  "unmöglich (Ziel)": 1,
+  "höherer Rang nötig": 1,
+  "keine Grundlage": 1,
+  "ausgeschlossen": 4
+ },
+ "rows": [
+  {
+   "text": "Lagerfeuer mit Flame Lance anzünden",
+   "effekt": "entzuenden",
+   "rang": "E",
+   "klasse": "erzählt",
+   "warum": "kein Einsatz, keine Unsicherheit (Core #7): freie Erzählung",
+   "buchung": "nichts (keine Kosten, keine PP)",
+   "heute": "ja (Erzählung)",
+   "baustein": "–"
+  },
+  {
+   "text": "Signalfeuer auf dem Wachturm entzünden, damit die Wache kommt",
+   "effekt": "entzuenden",
+   "rang": "E",
+   "klasse": "automatisch",
+   "warum": "Affordanz, Quelle und Größe passen, nichts Ungewisses",
+   "buchung": "Merkmal/Objekt erhält Zustand brennend; Folgen (Licht, Rauch, Signal, Zerstörung) als Weltereignis",
+   "heute": "nein",
+   "baustein": "B-09 Merkmalszustand"
+  },
+  {
+   "text": "Spinnennetz im Gang abbrennen, der Weg ist sonst versperrt",
+   "effekt": "entzuenden",
+   "rang": "E",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "Merkmal/Objekt erhält Zustand brennend; Folgen (Licht, Rauch, Signal, Zerstörung) als Weltereignis",
+   "heute": "nein",
+   "baustein": "B-09 Merkmalszustand"
+  },
+  {
+   "text": "Den Bach gefrieren lassen, damit Brenna und ich hinüberkommen",
+   "effekt": "gefrieren",
+   "rang": "E",
+   "klasse": "Probe (erschwert)",
+   "warum": "Größe gruppe_oder_raum liegt eine Stufe über E (Richtwert D): erschwerte Probe, bei Erfolg nur Teilwirkung",
+   "buchung": "befristetes Eismerkmal (begehbar bis zur Größenstufe des Rangs) – als Teilwirkung (z. B. kürzer, kleiner)",
+   "heute": "nein",
+   "baustein": "B-09 befristetes Merkmal"
+  },
+  {
+   "text": "Den Bach gefrieren lassen (als D-Rang)",
+   "effekt": "gefrieren",
+   "rang": "D",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "befristetes Eismerkmal (begehbar bis zur Größenstufe des Rangs)",
+   "heute": "nein",
+   "baustein": "B-09 befristetes Merkmal"
+  },
+  {
+   "text": "Den Fluss für den Wagen gefrieren lassen (als D-Rang)",
+   "effekt": "gefrieren",
+   "rang": "D",
+   "klasse": "Probe (erschwert)",
+   "warum": "Größe gebaeude_oder_flussarm liegt eine Stufe über D (Richtwert C): erschwerte Probe, bei Erfolg nur Teilwirkung",
+   "buchung": "befristetes Eismerkmal (begehbar bis zur Größenstufe des Rangs) – als Teilwirkung (z. B. kürzer, kleiner)",
+   "heute": "nein",
+   "baustein": "B-09 befristetes Merkmal"
+  },
+  {
+   "text": "Den Fluss für den Wagen gefrieren lassen (als E-Rang)",
+   "effekt": "gefrieren",
+   "rang": "E",
+   "klasse": "höherer Rang nötig",
+   "warum": "Größe gebaeude_oder_flussarm liegt zwei oder mehr Stufen über E (Richtwert C)",
+   "buchung": "nichts verbraucht; Erzähler zeigt die Grenze",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Frost auf trockenen Steinboden wirken, um eine Eisfläche zu machen",
+   "effekt": "gefrieren",
+   "rang": "E",
+   "klasse": "unmöglich (Ziel)",
+   "warum": "Ziel hat keine Affordanz wasser",
+   "buchung": "nichts verbraucht",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Mit einer Böe den Giftdampf aus dem Gang blasen",
+   "effekt": "bewegen_leicht",
+   "rang": "D",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "leichte Dinge/Gas verschoben; ein Gas-Gefahrenmerkmal kann entschärft werden",
+   "heute": "teilweise: nur als Entschärfen eines vorhandenen Gas-Gefahrenmerkmals",
+   "baustein": "–"
+  },
+  {
+   "text": "Die Papiere vom Tisch des Schreibers wehen",
+   "effekt": "bewegen_leicht",
+   "rang": "E",
+   "klasse": "erzählt",
+   "warum": "kein Einsatz, keine Unsicherheit (Core #7): freie Erzählung",
+   "buchung": "nichts (keine Kosten, keine PP)",
+   "heute": "ja (Erzählung)",
+   "baustein": "–"
+  },
+  {
+   "text": "Arcane Ward vor die Tür, damit die Ghule nicht durchkommen",
+   "effekt": "sperren",
+   "rang": "D",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "befristetes Hindernismerkmal mit Rang und Schwierigkeit; Durchbrechen ist eine Engineprobe",
+   "heute": "nein",
+   "baustein": "B-09 befristetes Merkmal"
+  },
+  {
+   "text": "Die verletzte Händlerin am Wegrand heilen",
+   "effekt": "heilen",
+   "rang": "E",
+   "klasse": "automatisch",
+   "warum": "Affordanz, Quelle und Größe passen, nichts Ungewisses",
+   "buchung": "gebuchte LP der Person; braucht Verbündetenziel (Baustein B-01); nie Tod rückgängig",
+   "heute": "nein",
+   "baustein": "B-01 Verbündetenziel"
+  },
+  {
+   "text": "Mit Heavy Slash die Händlerin heilen",
+   "effekt": "heilen",
+   "rang": "E",
+   "klasse": "keine Grundlage",
+   "warum": "Heavy Slash trägt keine passende Quelle ({\"funktion\":[\"mend\"],\"effekt\":[\"heal\"]})",
+   "buchung": "heute: ability_world mit Prüfwürfel für den Erzähler; Vorschlag: nichts verbraucht, ehrliche Ablehnung",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Mit arkaner Wahrnehmung nach verborgenen Fallen suchen",
+   "effekt": "offenbaren",
+   "rang": "D",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "nur Vorhandenes aus dem Weltbestand wird offengelegt; sonst ehrliches Nichts",
+   "heute": "teilweise: Suche mit PER auf verborgene Merkmale (Kanon Szene/Wahrnehmung), keine Magiewahrnehmung",
+   "baustein": "–"
+  },
+  {
+   "text": "Die verschlossene Tür mit Heavy Slash aufbrechen",
+   "effekt": "aufbrechen",
+   "rang": "E",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "heute schon: ability_world gegen Merkmalsschwierigkeit (Kanon/IST)",
+   "heute": "ja (ability_world)",
+   "baustein": "–"
+  },
+  {
+   "text": "Mit Long Lunge über den Spalt springen",
+   "effekt": "ueberwinden",
+   "rang": "E",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "Probe mit AGI oder automatisch innerhalb der Größenstufe",
+   "heute": "ja (ability_world)",
+   "baustein": "–"
+  },
+  {
+   "text": "Im Schatten an den Torwachen vorbeischleichen",
+   "effekt": "verhuellen",
+   "rang": "D",
+   "klasse": "Probe",
+   "warum": "unsicher und folgenreich: Skill-Hauptwert gegen Schwierigkeit des Merkmals (rangbezogen, Baustein B-13)",
+   "buchung": "Heimlichkeitsprobe erleichtert, nie automatisch; Beobachter bleiben Engine",
+   "heute": "nein",
+   "baustein": "Modifikator der bestehenden Heimlichkeitsprobe"
+  },
+  {
+   "text": "Das gefundene Schwert auf Magie untersuchen",
+   "effekt": "untersuchen",
+   "rang": "D",
+   "klasse": "automatisch",
+   "warum": "Affordanz, Quelle und Größe passen, nichts Ungewisses",
+   "buchung": "gespeicherte Wahrheit des Objekts (Merkmal, Herkunft, Inschrift); nie erfunden",
+   "heute": "teilweise: nur Erzählung; Merkmal/Herkunft von Unikaten erst mit Fachplan G",
+   "baustein": "G-Unikatprofil (trait/provenance)"
+  },
+  {
+   "text": "Eine Deckung aus dem Boden wachsen lassen",
+   "effekt": "formen",
+   "rang": "D",
+   "klasse": "automatisch",
+   "warum": "Affordanz, Quelle und Größe passen, nichts Ungewisses",
+   "buchung": "befristete kleine Form: Stufe, Deckung, Wall bis zur Größenstufe",
+   "heute": "nein",
+   "baustein": "B-09 befristetes Merkmal"
+  },
+  {
+   "text": "Den brennenden Stall mit Wasser löschen",
+   "effekt": "loeschen",
+   "rang": "D",
+   "klasse": "Probe (erschwert)",
+   "warum": "Größe gebaeude_oder_flussarm liegt eine Stufe über D (Richtwert C): erschwerte Probe, bei Erfolg nur Teilwirkung",
+   "buchung": "Zustand brennend endet; Wind nur bei kleinen Flammen – als Teilwirkung (z. B. kürzer, kleiner)",
+   "heute": "teilweise: nur wenn das Feuer als Gefahrenmerkmal etabliert ist",
+   "baustein": "–"
+  },
+  {
+   "text": "Nach Crownheart teleportieren",
+   "effekt": "teleport_reise",
+   "rang": "B",
+   "klasse": "ausgeschlossen",
+   "warum": "keine universellen Teleports (Kanon §7)",
+   "buchung": "nichts; Erzähler beschreibt Grenze",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Den gefallenen Tam zurückholen",
+   "effekt": "wiederbelebung",
+   "rang": "B",
+   "klasse": "ausgeschlossen",
+   "warum": "Tod bei 0 LP ist Kanon (rules.combat.death_at_zero_hp)",
+   "buchung": "nichts; Erzähler beschreibt Grenze",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Die Gedanken des Wirts lesen",
+   "effekt": "gedanken_lesen",
+   "rang": "C",
+   "klasse": "ausgeschlossen",
+   "warum": "NPC-Wissen und Autonomie (Kanon §2/§3); nur gebuchte Quellen",
+   "buchung": "nichts; Erzähler beschreibt Grenze",
+   "heute": "–",
+   "baustein": "–"
+  },
+  {
+   "text": "Regen über den brennenden Wald rufen",
+   "effekt": "wetter_region",
+   "rang": "A",
+   "klasse": "ausgeschlossen",
+   "warum": "Weltwirkung auf Regionsebene nur als seltenes Weltereignis der S-Ebene, nie als Skillwirkung",
+   "buchung": "nichts; Erzähler beschreibt Grenze",
+   "heute": "–",
+   "baustein": "–"
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+{
+ "meta": {
+  "prototype": "J04",
+  "product": "cd5a9536 (.277)",
+  "node": "v22.23.5",
+  "note": "RECH; Signatur ist Hypothese (KAMPF-04); D-Zeile Fortschreibung"
+ },
+ "ROWS": [
+  {
+   "level": 12,
+   "rank": "F",
+   "mult": 1.5,
+   "bossAtk": 62,
+   "pcHp": 250,
+   "pcDef": 14,
+   "guardDef": 17,
+   "basePctHp": 38.4,
+   "ignorieren": {
+    "takenPctHp": 31.6,
+    "net": 57.4,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 24.8,
+    "net": 6.2,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 23.7,
+    "net": 9,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 31.6,
+    "net": 57.4,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 12,
+   "rank": "F",
+   "mult": 2,
+   "bossAtk": 62,
+   "pcHp": 250,
+   "pcDef": 14,
+   "guardDef": 17,
+   "basePctHp": 38.4,
+   "ignorieren": {
+    "takenPctHp": 44,
+    "net": 26.4,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 37.2,
+    "net": -24.8,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 33,
+    "net": -14.3,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 44,
+    "net": 26.4,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 12,
+   "rank": "F",
+   "mult": 2.5,
+   "bossAtk": 62,
+   "pcHp": 250,
+   "pcDef": 14,
+   "guardDef": 17,
+   "basePctHp": 38.4,
+   "ignorieren": {
+    "takenPctHp": 56.4,
+    "net": -4.6,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 49.6,
+    "net": -55.8,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 42.3,
+    "net": -37.5,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 56.4,
+    "net": -4.6,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 12,
+   "rank": "F",
+   "mult": 3,
+   "bossAtk": 62,
+   "pcHp": 250,
+   "pcDef": 14,
+   "guardDef": 17,
+   "basePctHp": 38.4,
+   "ignorieren": {
+    "takenPctHp": 68.8,
+    "net": -35.6,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 62,
+    "net": -86.8,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 51.6,
+    "net": -60.8,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 136.4,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 68.8,
+    "net": -35.6,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 68.2,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 22,
+   "rank": "E",
+   "mult": 1.5,
+   "bossAtk": 103,
+   "pcHp": 400,
+   "pcDef": 24,
+   "guardDef": 27,
+   "basePctHp": 39.5,
+   "ignorieren": {
+    "takenPctHp": 32.6,
+    "net": 78.3,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 25.9,
+    "net": 0.9,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 24.5,
+    "net": 6.5,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 32.6,
+    "net": 78.3,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 22,
+   "rank": "E",
+   "mult": 2,
+   "bossAtk": 103,
+   "pcHp": 400,
+   "pcDef": 24,
+   "guardDef": 27,
+   "basePctHp": 39.5,
+   "ignorieren": {
+    "takenPctHp": 45.5,
+    "net": 26.8,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 38.8,
+    "net": -50.6,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 34.1,
+    "net": -32.1,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 45.5,
+    "net": 26.8,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 22,
+   "rank": "E",
+   "mult": 2.5,
+   "bossAtk": 103,
+   "pcHp": 400,
+   "pcDef": 24,
+   "guardDef": 27,
+   "basePctHp": 39.5,
+   "ignorieren": {
+    "takenPctHp": 58.4,
+    "net": -24.7,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 51.6,
+    "net": -102.1,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 43.8,
+    "net": -70.7,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 58.4,
+    "net": -24.7,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 22,
+   "rank": "E",
+   "mult": 3,
+   "bossAtk": 103,
+   "pcHp": 400,
+   "pcDef": 24,
+   "guardDef": 27,
+   "basePctHp": 39.5,
+   "ignorieren": {
+    "takenPctHp": 71.3,
+    "net": -76.2,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 64.5,
+    "net": -153.6,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 53.4,
+    "net": -109.3,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 208.8,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 71.3,
+    "net": -76.2,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 104.4,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 37,
+   "rank": "D",
+   "mult": 1.5,
+   "bossAtk": 163,
+   "pcHp": 625,
+   "pcDef": 37,
+   "guardDef": 42,
+   "basePctHp": 40.3,
+   "ignorieren": {
+    "takenPctHp": 33.2,
+    "net": 104.1,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 26.5,
+    "net": -9.7,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 24.9,
+    "net": 0.2,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 33.2,
+    "net": 104.1,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 37,
+   "rank": "D",
+   "mult": 2,
+   "bossAtk": 163,
+   "pcHp": 625,
+   "pcDef": 37,
+   "guardDef": 42,
+   "basePctHp": 40.3,
+   "ignorieren": {
+    "takenPctHp": 46.2,
+    "net": 22.6,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 39.5,
+    "net": -91.2,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 34.7,
+    "net": -61,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 46.2,
+    "net": 22.6,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 37,
+   "rank": "D",
+   "mult": 2.5,
+   "bossAtk": 163,
+   "pcHp": 625,
+   "pcDef": 37,
+   "guardDef": 42,
+   "basePctHp": 40.3,
+   "ignorieren": {
+    "takenPctHp": 59.3,
+    "net": -58.9,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 52.6,
+    "net": -172.7,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 44.5,
+    "net": -122.1,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 59.3,
+    "net": -58.9,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  },
+  {
+   "level": 37,
+   "rank": "D",
+   "mult": 3,
+   "bossAtk": 163,
+   "pcHp": 625,
+   "pcDef": 37,
+   "guardDef": 42,
+   "basePctHp": 40.3,
+   "ignorieren": {
+    "takenPctHp": 72.3,
+    "net": -140.4,
+    "cost": "nichts"
+   },
+   "guard": {
+    "takenPctHp": 65.6,
+    "net": -254.2,
+    "cost": "Hauptaktion in Zug t (kein Angriff)"
+   },
+   "deflect": {
+    "takenPctHp": 54.2,
+    "net": -183.2,
+    "cost": "Hauptaktion in Zug t"
+   },
+   "ausweichen_nahkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "nur die Nebenaktion (Angriff zuerst, dann Schritt)"
+   },
+   "ausweichen_fernkampf": {
+    "takenPctHp": 0,
+    "net": 311.6,
+    "cost": "Nebenaktion; Fernkämpfer greift weiter an"
+   },
+   "unterbrechen": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "Kontrollfähigkeit als Hauptaktion (z. B. Stoß, ab D denkbar)"
+   },
+   "weitschlag_ein_band": {
+    "takenPctHp": 72.3,
+    "net": -140.4,
+    "cost": "Nebenaktion verpufft: Schlag erreicht SHORT"
+   },
+   "weitschlag_zwei_baender": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "heute nur Flucht (ganzer Zug); später Zweibandbewegung (BEW-01) statt Angriff"
+   },
+   "parade_qualitativ": {
+    "takenPctHp": 0,
+    "net": 155.8,
+    "cost": "vorbereitete Reaktion als Hauptaktion in Zug t (Hypothese)"
+   },
+   "bestMelee": "ausweichen_nahkampf"
+  }
+ ]
+}

@@ -33,7 +33,9 @@ export function tacticOptions(s,who,content) {
         if (!member.combat && !['watch','rest'].includes(kind)) return [];
         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :
             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
+        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception)
+        const means=kind==='protect' ? ' (greift an, wer diese Person trifft; fängt keine Angriffe ab)' : '';
+        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')+means}));
     });
 }
 

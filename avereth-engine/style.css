@@ -517,3 +517,67 @@
    World panel, combat panels and system messages stay. */
 body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(~ details[class*="avereth-hud"]:not([class*="combat"])),
 body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }
+
+/* .279 (K4.1, User22 R5/U4): the combat line. Wide: the line (B) with the chosen target and the reach of the chosen
+   attack marked (C); narrow: the line folds away, the target table below with its band to the chosen target is the list
+   (D). Positions and bands come from the engine (enc.line.x, lineBand); the CSS only places them. */
+.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .45em 0 .35em; font-family: inherit; }
+.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .82em; color: var(--av-ink-dim); margin: 0 0 .25em; }
+.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .03em; }
+.mes_text :is(.avereth-line-grid, .custom-avereth-line-grid) {
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px;
+  border: 1px solid var(--av-line); border-radius: var(--av-radius-s); background: rgba(33, 27, 21, .55);
+}
+.mes_text :is(.avereth-line-cell, .custom-avereth-line-cell) {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 3.4em; padding: 3px;
+  border-radius: 4px; background: rgba(0, 0, 0, .22); border: 1px solid transparent;
+}
+.mes_text :is(.avereth-line-stack, .custom-avereth-line-stack) { border-color: var(--av-line); }
+.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .66em; letter-spacing: .05em; text-align: center; color: var(--av-ink-faint); }
+.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) {
+  display: block; width: 100%; box-sizing: border-box; margin: 0; text-align: left; font: inherit; font-size: .78em; line-height: 1.2;
+  padding: .16em .3em; border-radius: 4px; border: 1px solid var(--av-line-strong); border-left-width: 3px;
+  background: var(--av-panel-2); color: var(--av-ink); overflow-wrap: anywhere; cursor: default;
+}
+.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig) { cursor: pointer; }
+.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig):disabled { cursor: default; opacity: .85; }
+.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) small { display: block; font-size: .86em; color: var(--av-ink-dim); font-variant-numeric: tabular-nums; }
+.mes_text :is(.avereth-line-pc, .custom-avereth-line-pc) { border-color: var(--av-gold); }
+.mes_text :is(.avereth-line-ally, .custom-avereth-line-ally) { border-left-color: var(--av-good); }
+.mes_text :is(.avereth-line-hostile, .custom-avereth-line-hostile) { border-left-color: var(--av-bad); }
+.mes_text :is(.avereth-line-other, .custom-avereth-line-other) { border-left-color: var(--av-ink-faint); }
+.mes_text :is(.avereth-line-ghost, .custom-avereth-line-ghost) { border-style: dashed; background: transparent; color: var(--av-ink-faint); opacity: .75; }
+.mes_text :is(.avereth-line-moveonly, .custom-avereth-line-moveonly):not(:is(.avereth-line-ghost, .custom-avereth-line-ghost)) { box-shadow: inset 0 -2px 0 rgba(224, 122, 106, .55); }
+.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); font-weight: 600; }
+.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .8em; color: var(--av-ink-dim); margin-top: .25em; overflow-wrap: anywhere; }
+.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig)[aria-pressed="true"] { outline: 2px solid var(--av-gold-hi); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(240, 215, 158, .18); }
+.mes_text [data-line-range="0"] [data-line-reach="0"],
+.mes_text [data-line-range="1"] [data-line-reach="0"],
+.mes_text [data-line-range="1"] [data-line-reach="1"],
+.mes_text [data-line-range="2"] [data-line-reach="0"],
+.mes_text [data-line-range="2"] [data-line-reach="1"],
+.mes_text [data-line-range="2"] [data-line-reach="2"],
+.mes_text [data-line-range="3"] [data-line-reach="0"],
+.mes_text [data-line-range="3"] [data-line-reach="1"],
+.mes_text [data-line-range="3"] [data-line-reach="2"],
+.mes_text [data-line-range="3"] [data-line-reach="3"] { background: rgba(212, 174, 104, .16); border-color: rgba(212, 174, 104, .35); }
+.mes_text :is(.avereth-line-to, .custom-avereth-line-to) { display: block; font-size: .76em; color: var(--av-gold); margin-top: .15em; }
+.mes_text :is(.avereth-line-to, .custom-avereth-line-to):empty { display: none; }
+/* the figures are the panel's own target buttons: same handles and behaviour, the line's own compact look */
+.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target] {
+  width: 100%; text-align: left; font-size: .78em; line-height: 1.2; padding: .16em .3em; border-radius: 4px;
+  background: var(--av-panel-2); border: 1px solid var(--av-line-strong); border-left-width: 3px;
+}
+.mes_text button:is(.avereth-line-ally, .custom-avereth-line-ally)[data-avereth-select-target] { border-left-color: var(--av-good); }
+.mes_text button:is(.avereth-line-hostile, .custom-avereth-line-hostile)[data-avereth-select-target] { border-left-color: var(--av-bad); }
+.mes_text button:is(.avereth-line-other, .custom-avereth-line-other)[data-avereth-select-target] { border-left-color: var(--av-ink-faint); }
+.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target][aria-pressed="true"] { background: var(--av-btn-on); }
+@container avereth-combat (max-width: 440px) {
+  .mes_text :is(.avereth-line-grid, .custom-avereth-line-grid),
+  .mes_text :is(.avereth-line-title, .custom-avereth-line-title) { display: none; }
+}
+/* .279 (K4.2): "Taktik anfragen" in the action draft */
+#avereth-tactic-ask { margin-top: .35em; font-family: inherit; }
+#avereth-tactic-ask > summary { cursor: pointer; font-family: var(--av-head, inherit); color: var(--av-gold-hi, inherit); letter-spacing: .02em; }
+#avereth-tactic-ask select { margin: .3em .3em .3em 0; max-width: 100%; }
+#avereth-tactic-note { margin-top: .2em; }

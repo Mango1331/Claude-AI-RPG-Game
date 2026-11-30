@@ -21,6 +21,7 @@ import { goalLines } from './v4/intents.js';
 import { formatCoin } from './economy.js';
 import { playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
 import { targetLabel } from './combat.js';
+import { combatLine, bandRank } from './ui/model/combat_line.js';
 import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util.js';
 import { sceneHandle, attackTargetHere } from './v4/scene_handles.js';
 import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
@@ -260,6 +261,35 @@ function effectShort(skill) {
     return words.join(', ') || null;
 }
 
+/**
+ * .279 (K4.1, User22 R5/U4): the combat line. Wide: the line itself (variant B), each point with its band to Alaric,
+ * figures stacked where they stand, a dashed mark where one stood before it moved since his last action. Narrow: the
+ * line folds away and the target table below is the list (variant D). The chosen target and the reach of the chosen
+ * attack are marked by the action composer (variant C) from these data: the figure buttons are the table's own target
+ * buttons, data-line-reach is each point's band to Alaric, data-line-bands the band between every two figures. All
+ * values come from src/ui/model/combat_line.js (enc.line.x, lineBand); nothing here measures a distance.
+ */
+function combatLineHtml(line) {
+    const attr = (v) => esc(v).replace(/"/g, '&quot;');
+    const side = (f) => (f.side === 'pc' ? 'pc' : f.side === 'hostile' ? 'hostile' : f.side === 'ally' ? 'ally' : 'other');
+    const hp = (f) => (f.hp === null ? '' : ` <small class="avereth-line-hp">${f.hp}/${f.max}</small>`);
+    const fig = (f) => {
+        const tip = f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`;
+        const cls = `avereth-line-fig avereth-line-${side(f)}${f.moveOnly ? ' avereth-line-moveonly' : ''}`;
+        return f.side === 'pc'
+            ? `<span class="${cls}" title="${attr(tip)}">Alaric${hp(f)}</span>`
+            : `<button type="button" class="${cls}" data-avereth-select-target="${esc(f.id)}" title="${attr(tip)}">${esc(f.label)}${hp(f)}</button>`;
+    };
+    const ghost = (f) => `<span class="avereth-line-fig avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}">${esc(f.label)} <small>before</small></span>`;
+    const cells = line.cells.map((c) => {
+        const here = line.figures.filter((f) => f.x === c.x);
+        const was = line.figures.filter((f) => f.before === c.x);
+        return `<div class="avereth-line-cell${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}"><span class="avereth-line-band" title="${attr(`${c.band} from Alaric`)}">${esc(c.band)}</span>${here.map(fig).join('')}${was.map(ghost).join('')}</div>`;
+    }).join('');
+    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <strong class="avereth-line-moveonly-note">moved, no attack</strong>' : ''}`).join(' · ');
+    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · bands from Alaric · same field = ENGAGED</div><div class="avereth-line-grid">${cells}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
+}
+
 function combatHud(state, content) {
     const enc = state.encounter;
     if (!enc) return '';
@@ -269,13 +299,15 @@ function combatHud(state, content) {
         .filter((x) => x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
     const range = (b) => `<span class="avereth-range avereth-range-${String(b || 'unknown').toLowerCase()}">${esc(b || '—')}</span>`;
-    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    // .279 (K4.1, variant D): under the band to Alaric the composer names the band to the chosen target (data-line-of)
+    const toTarget = (id) => (enc.line ? `<small class="avereth-line-to" data-line-of="${esc(id)}"></small>` : '');
+    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     // Patch 10A: non-hostile combatants already in Initiative also deserve a row.
     // This is presentation-only: it never creates an ally or changes the encounter.
     const othersInFight = Object.values(enc.combatants)
         .filter((x) => x.id !== 'pc' && x.side !== 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
-    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     // Keep tactical context the player can already see even when those actors have not formally joined the encounter yet.
     // This is display-only: it never makes a bystander hostile or inserts them into Initiative.
     const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')
@@ -298,7 +330,8 @@ function combatHud(state, content) {
             : s.ammo && pc.fixed.weapon_family === 'bow' && (pc.current.ammo?.[s.ammo.item] || 0) < s.ammo.qty ? 'arrows' : null;
         const bits = [cost ? `${cost.amount} ${cost.resource.toUpperCase()}` : null, s.ammo && pc.fixed.weapon_family === 'bow' ? `${s.ammo.qty} arrow` : null, kind === 'attack' ? null : effectShort(s)].filter(Boolean).join(', ');
         const reach = kind === 'attack' ? ` <span class="avereth-skill-range">${range(s.range?.band)}${(s.effects || []).some((e) => e.kind === 'area') ? ' AoE' : ''}</span>` : '';
-        return `<span class="avereth-skill${short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}">${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${short ? ` <span class="avereth-skill-short">not enough ${esc(short)}</span>` : ''}</span>`;
+        const reachMark = kind === 'attack' && bandRank(s.range?.band) >= 0 ? ` data-avereth-skill-reach="${bandRank(s.range.band)}"` : '';
+        return `<span class="avereth-skill${short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}"${reachMark}>${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${short ? ` <span class="avereth-skill-short">not enough ${esc(short)}</span>` : ''}</span>`;
     }).join(' · ');
     const attacks = skillRow('attack');
     const defenses = skillRow('defense');
@@ -306,10 +339,12 @@ function combatHud(state, content) {
     const current = enc.current === 'pc' ? "Alaric's turn" : `${name(enc.current)} to act`;
     const arrows = Object.values(pc.current.ammo || {}).reduce((a, n) => a + n, 0);
     const arrowText = arrows || state.entities.pc?.sheet?.equipment?.quiver ? ` · Arrows ${arrows}` : '';
+    const line = combatLine(state, name);
+    const lineHtml = line ? `${combatLineHtml(line)}\n` : '';
     const firstStrike = enc.first_strike && !enc.ambush && state.last?.outcome?.started && state.last.outcome.records?.some(r => r.actor === 'pc' && r.kind === 'attack' && r.round === 0);
     return `<details class="avereth-hud avereth-combat-hud" open><summary>⚔ COMBAT · Round ${enc.round} · ${esc(current)}${dungeonLevel(state) ? ` · ${esc(dungeonLevel(state))}` : ''}</summary><div class="avereth-combat-body">
 <div class="avereth-combat-resources"><strong>Alaric</strong> · HP ${pc.current.hp}/${pc.fixed.max_hp} · MP ${pc.current.mp}/${pc.fixed.max_mp} · STA ${pc.current.sta}/${pc.fixed.max_sta}${arrowText}</div>
-<div class="avereth-combat-table"><div class="avereth-combat-row avereth-combat-head"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div>${rows || '<div class="avereth-combat-empty">No active enemies</div>'}${otherRows ? `<div class="avereth-combat-subhead">Other combatants · not hostile</div>${otherRows}` : ''}${visibleRows ? `<div class="avereth-combat-subhead">Visible · not in the fight yet</div>${visibleRows}` : ''}</div>
+${lineHtml}<div class="avereth-combat-table"><div class="avereth-combat-row avereth-combat-head"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div>${rows || '<div class="avereth-combat-empty">No active enemies</div>'}${otherRows ? `<div class="avereth-combat-subhead">Other combatants · not hostile</div>${otherRows}` : ''}${visibleRows ? `<div class="avereth-combat-subhead">Visible · not in the fight yet</div>${visibleRows}` : ''}</div>
 <div class="avereth-combat-meta"><strong>Turn order</strong> · ${order}</div>
 ${firstStrike ? '<details class="avereth-combat-help"><summary>First Strike explained</summary>Your opening attack used your action of round 1. A faster opponent can act twice before your next action: once in round 1 and again early in round 2. A true ambush is a separate opening; awareness alone does not grant one.</details>' : ''}
 <div class="avereth-combat-meta"><strong>Attack</strong> · ${attacks || '—'}</div>

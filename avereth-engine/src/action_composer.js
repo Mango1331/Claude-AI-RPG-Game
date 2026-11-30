@@ -16,6 +16,7 @@ import {combatSlot} from './combat.js';
 import {installTradePanel} from './ui_trade.js';
 import {chatOrigin,originKey} from './v4/action_persistence.js';
 import {guardArea} from './ui/view/guard.js';
+import {tacticAsk} from './ui/model/tactic_ask.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
 export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
@@ -43,6 +44,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
       <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
       <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><button id="avereth-action-send" type="button">Aktion senden</button></div>
+      <details id="avereth-tactic-ask" hidden><summary></summary><select aria-label="Taktische Anfrage"></select> <button type="button" id="avereth-tactic-send"></button><div class="av-note av-dim" id="avereth-tactic-note"></div></details>
       <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
     box.querySelector('#avereth-action-home').append(controls);
     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
@@ -400,7 +402,37 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         controls.querySelector('#avereth-action-revise').hidden=!(d && r?.action_error && !r.events?.length);
         activePanel?.querySelectorAll('[data-avereth-select-skill]').forEach(b=>b.setAttribute('aria-pressed',String(choice.action===`skill:${b.dataset.averethSelectSkill}`)));
         activePanel?.querySelectorAll('[data-avereth-select-target]').forEach(b=>b.setAttribute('aria-pressed',String(choice.target===b.dataset.averethSelectTarget)));
+        markLine();
+        drawTacticAsk(s,!!d);
         updateStatus();
+    }
+    // .279 (K4.1, variant C): the chosen target and the reach of the chosen attack in the combat line, and under each
+    // band to Alaric the band to that target; all from the panel's own data (lineBand), no distance measured here
+    function markLine(){
+        const line=activePanel?.querySelector('[data-line-bands]');
+        if(!line)return;
+        const id=choice.action?.startsWith('skill:')?choice.action.slice(6):null;
+        const skillButton=id?[...activePanel.querySelectorAll('[data-avereth-select-skill]')].find(b=>b.dataset.averethSelectSkill===id):null;
+        line.dataset.lineRange=skillButton?.dataset.averethSkillReach ?? '';
+        let bands={};try{bands=JSON.parse(line.dataset.lineBands || '{}');}catch{bands={};}
+        const of=choice.target?bands[choice.target] || {}:{};
+        const name=choice.target?[...activePanel.querySelectorAll('[data-avereth-select-target]')].find(b=>b.dataset.averethSelectTarget===choice.target)?.firstChild?.textContent?.trim():'';
+        activePanel.querySelectorAll('[data-line-of]').forEach(el=>{const b=of[el.dataset.lineOf];el.textContent=b && name?`to ${name}: ${b}`:'';});
+    }
+    // .279 (K4.2): "Taktik anfragen" in the action draft: the party tab's request (same options, same command)
+    let tacticStamp=null;
+    function drawTacticAsk(s,drafted){
+        const box=controls.querySelector('#avereth-tactic-ask'),ask=tacticAsk(s,content(),{draft:drafted});
+        box.hidden=!ask;if(!ask){tacticStamp=null;return;}
+        box.querySelector('summary').textContent=ask.summary;
+        box.querySelector('#avereth-tactic-note').textContent=ask.note;
+        box.querySelector('#avereth-tactic-send').textContent=ask.button;
+        const stamp=key()+'|'+stampNow()+'|'+ask.options.map(o=>o.value).join(',');
+        if(stamp===tacticStamp)return;
+        tacticStamp=stamp;
+        const select=box.querySelector('select'),prior=select.value;
+        select.replaceChildren(...ask.options.map(o=>new Option(o.label,o.value)));
+        if(ask.options.some(o=>o.value===prior))select.value=prior;
     }
     function selectChoice(){
         drafts.delete(key());
@@ -473,6 +505,19 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;selectChoice();};
     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
     controls.querySelector('#avereth-action-clear').onclick=()=>{drafts.delete(key());clearControls();refresh();};
+    // .279 (K4.2): asking is his turn: the drafted action is set aside first, said in the button and the note; only a
+    // request that can be sent sets it aside (typed text or a closed input keep both as they are)
+    controls.querySelector('#avereth-tactic-send').onclick=()=>{
+        const box=controls.querySelector('#avereth-tactic-ask'),value=box.querySelector('select').value;
+        if(!value || box.hidden)return;
+        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
+            || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
+        if(busy){tell(busy);return;}
+        if(!tacticAsk(state(),content(),{draft:!!draft()})?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+        if(draft()){drafts.delete(key());clearControls();}
+        box.open=false;
+        sendSystem('#party tactic '+value);
+    };
     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
     box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
     controls.querySelector('#avereth-action-revise').onclick=async()=>{

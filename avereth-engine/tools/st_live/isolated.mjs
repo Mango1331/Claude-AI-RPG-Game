@@ -52,6 +52,8 @@ const MODES = {
     campaign277: { AVERETH_SMOKE_CAMPAIGN277: '1' },
     // .278: a new mock campaign through Fachplan B package 1 and C stage C-0 (tools/st_live/campaign278_smoke.mjs)
     campaign278: { AVERETH_SMOKE_CAMPAIGN278: '1' },
+    // .279 (K4): the combat line and "Taktik anfragen" in the action draft (tools/st_live/line279_smoke.mjs)
+    line279: { AVERETH_SMOKE_LINE279: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

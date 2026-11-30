@@ -1,0 +1,6118 @@
+[
+ {
+  "i": 49,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 20,
+     "input_hash": "59ec9ebd",
+     "input": "*i go look at the questboard*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 5861,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "board.read",
+       "rank": null,
+       "quote": "i go look at the questboard"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "board.shown",
+    "d": {
+     "branch": "loc.glassmere",
+     "rank": "Novice",
+     "listings": [
+      "quest.cull_the_mudflat_snappers_at_the_eel_weirs",
+      "quest.drive_down_the_quarryside_boar",
+      "quest.thin_the_barrow_ghouls"
+     ]
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "board.read",
+     "status": "resolved",
+     "quote": "i go look at the questboard"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. READS the Novice board — BOARD (System cards display the official catalogue once this read is confirmed. Tell the reading briefly, atmosphere and NPC reactions; do not reproduce the catalogue or repeat every title, objective, reward and risk line. Discussing an individual contract or answering requested details is allowed. Invent no other official contract; these are the notices posted earlier today, the same as before, nothing new: do not call them new, fresh or just posted, and do not claim, withdraw or remove any of them during this display):\nREFERENCE ONLY — authoritative contract data, not a prose catalogue:\n**Cull the Mudflat Snappers at the Eel-Weirs** (4) · 4 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous — client: Warden's Steward of the Glassmere Eel-Fishers · reward: 65 cp · Kill 4 mudflat snappers at the eel-weirs of the Saltmere Flats, south of Glassmere. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Drive Down the Quarryside Boar** (3) · 3 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 3 — client: Master of the Chalkstone Quarry · reward: 110 cp · Kill 3 tusked quarry boars at the old chalk workings west of the north road. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\n**Thin the Barrow Ghouls** (3) · 3 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 3 — client: Glassmere Grave-Wardens' Guild · reward: 160 cp · Kill 3 grave ghouls at the old barrow field on the heath east of Glassmere. Only engine-recorded kills of this population count. Return to the Guild to claim payment.\nStored objectives and any verification examples are continuity memory only."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "board.read",
+        "status": "resolved",
+        "quote": "i go look at the questboard"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "eligible": false,
+        "reason": "board"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": {
+       "branch": "loc.glassmere",
+       "rank": "Novice",
+       "listings": [
+        "quest.cull_the_mudflat_snappers_at_the_eel_weirs",
+        "quest.drive_down_the_quarryside_boar",
+        "quest.thin_the_barrow_ghouls"
+       ]
+      },
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "engine_lines": [
+       "SHOP — Guild: Primer of Strike · 1 for 80 cp · manual · F · teaches strike · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Bolt · 1 for 80 cp · manual · F · teaches bolt · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Guard · 1 for 80 cp · manual · F · teaches guard · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Ward · 1 for 80 cp · manual · F · teaches ward · value guide ~120 cp each (not the asking price)",
+       "SHOP — Guild: Primer of Mend · 1 for 80 cp · manual · F · teaches mend · value guide ~120 cp each (not the asking price)",
+       "SYSTEM — GUILD BOARD · Novice · Glassmere",
+       "Cull the Mudflat Snappers at the Eel-Weirs (4) · 4 kills total · reported individuals L1–3 · kills are a total contract goal, not encounter group size; groups may be dangerous · Novice · client: Warden's Steward of the Glassmere Eel-Fishers · reward: 65 cp (6 Silver 5 Copper) · Kill 4 mudflat snappers at the eel-weirs of the Saltmere Flats, south of Glassmere. Only engine-recorded kills of this p",
+       "Drive Down the Quarryside Boar (3) · 3 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 3 · Novice · client: Master of the Chalkstone Quarry · reward: 110 cp (1 Gold 1 Silver) · Kill 3 tusked quarry boars at the old chalk workings west of the north road. Only engine-recorded kills of this populati",
+       "Thin the Barrow Ghouls (3) · 3 kills total · reported individuals L4–7 · kills are a total contract goal, not encounter group size; groups may be dangerous · reported minimum exceeds your level 3 · Novice · client: Glassmere Grave-Wardens' Guild · reward: 160 cp (1 Gold 6 Silver) · Kill 3 grave ghouls at the old barrow field on the heath east of Glassmere. Only engine-recorded kills of this populatio"
+      ]
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 50,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t20.m50.d1.1",
+      "s": "npc.clerk",
+      "p": "manner",
+      "o": "offers unprompted advice about the board's contracts",
+      "since": {
+       "turn": 20,
+       "minute": 868
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 50,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t20.m50.ep",
+      "turn": 20,
+      "minute": 868,
+      "text": "Adventurers' Guild hall, Glassmere: {pc}: \"*i go look at the questboard*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.glassmere",
+      "place": "Adventurers' Guild hall, Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 50
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 20,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 54338,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 51,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 21,
+     "input_hash": "638583e6",
+     "input": "Annehmen: Thin the Barrow Ghouls"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "quest.accept",
+       "quest": "quest.thin_the_barrow_ghouls"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "quest.status",
+    "d": {
+     "id": "quest.thin_the_barrow_ghouls",
+     "from": "listed",
+     "to": "active",
+     "taker": "pc",
+     "at": "loc.glassmere.guild_hall",
+     "step": 1
+    }
+   },
+   {
+    "t": "board.refreshed",
+    "d": {
+     "key": "loc.glassmere|Novice",
+     "branch": "loc.glassmere",
+     "rank": "Novice",
+     "day": 1,
+     "listings": [
+      "quest.cull_the_mudflat_snappers_at_the_eel_weirs",
+      "quest.drive_down_the_quarryside_boar"
+     ]
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.slip.thin_the_barrow_ghouls",
+      "name": "Guild contract slip: Thin the Barrow Ghouls",
+      "kind": "document",
+      "stack": false,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [
+       "quest.thin_the_barrow_ghouls"
+      ],
+      "source": {
+       "turn": 21,
+       "how": "guild"
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.pc.accepted.quest.thin_the_barrow_ghouls",
+      "s": "pc",
+      "p": "accepted_contract",
+      "o": "Thin the Barrow Ghouls",
+      "since": {
+       "turn": 21,
+       "minute": 868
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.7,
+      "hard": false,
+      "source": {
+       "kind": "engine"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.clerk",
+     "about": "f.pc.accepted.quest.thin_the_barrow_ghouls",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 21,
+     "minute": 868
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "quest.accept",
+     "status": "resolved",
+     "quote": null
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 21,
+     "at": "loc.glassmere.guild_hall",
+     "exposure": "scene",
+     "frame": "inside",
+     "phase": "day",
+     "base": 3,
+     "region": "settlement",
+     "misses_before": 3,
+     "p": 6,
+     "roll": 76.43,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. ACCEPTS — \"Thin the Barrow Ghouls\" at the Guild desk; the clerk logs it and hands him its contract slip. Contract memory: 3 grave ghouls killed at the old barrow field on the heath east of Glassmere.. Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot. The stored objectives and any verification examples are continuity guidance, not mandatory steps or wording. Payout (160 cp), XP, completed-contract credit and promotion remain engine-owned at explicit turn-in."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "quest.accept",
+        "status": "resolved",
+        "quote": null
+       }
+      ],
+      "expected_keys": {
+       "1": "desk"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "inside",
+        "phase": "day",
+        "p": 6,
+        "roll": 76.43,
+        "misses": 3,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "contract slip"
+       ],
+       "turnIns": [],
+       "accepted": [
+        "quest.thin_the_barrow_ghouls"
+       ],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "desk": {
+       "1": {
+        "quest": "quest.thin_the_barrow_ghouls",
+        "kind": "accept"
+       }
+      }
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 52,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "quest.detailed",
+    "d": {
+     "id": "quest.thin_the_barrow_ghouls",
+     "note": "detail: Three confirmed at the east barrows; digging reported; ghoul work, quick in the dark",
+     "schedule": null
+    }
+   },
+   {
+    "t": "quest.detailed",
+    "d": {
+     "id": "quest.thin_the_barrow_ghouls",
+     "note": "Clerk: the east gate puts you on the heath road inside the hour; ghouls are quick in the dark and don't die neatly; daylight and being near the mounds when they come up help",
+     "schedule": null
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.glassmere.the_weary_cart",
+     "set": {},
+     "report": {
+      "by": "npc.clerk",
+      "how": "told",
+      "where": "two streets east of the Guild hall",
+      "turn": 21,
+      "minute": 868
+     }
+    }
+   },
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 3,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "dungeon.booked",
+    "d": {
+     "id": "loc.glimmerdeep_grotto",
+     "to": 871
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t21.m52.ep",
+      "turn": 21,
+      "minute": 871,
+      "text": "Adventurers' Guild hall, Glassmere: {pc}: \"Annehmen: Thin the Barrow Ghouls\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.glassmere",
+      "place": "Adventurers' Guild hall, Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 52
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 21,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 53383,
+     "repaired": false,
+     "deltas": 4,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 53,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 22,
+     "input_hash": "778cd681",
+     "input": "Reise: the old barrow field on the heath east of Glassmere"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+       "quote": "I go to the old barrow field on the heath east of Glassmere"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.2",
+      "goal": "reach the old barrow field on the heath east of Glassmere",
+      "place": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "status": "active",
+      "since": {
+       "turn": 22,
+       "minute": 871
+      },
+      "updated": {
+       "turn": 22,
+       "minute": 871
+      },
+      "quote": "I go to the old barrow field on the heath east of Glassmere",
+      "why": "he set off for it"
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go to the old barrow field on the heath east of Glassmere"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 22,
+     "at": "loc.glassmere.guild_hall",
+     "exposure": "travel",
+     "frame": "travel",
+     "phase": "day",
+     "base": 10,
+     "region": "outdoor",
+     "misses_before": 1,
+     "p": 11,
+     "roll": 35.7,
+     "open": false,
+     "kind": null,
+     "leg": 1
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to the old barrow field on the heath east of Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [
+       "THE ROAD — this leg toward the old barrow field on the heath east of Glassmere is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go to the old barrow field on the heath east of Glassmere"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+        "name": "the old barrow field on the heath east of Glassmere",
+        "hall": false,
+        "newName": null,
+        "mode": "travel",
+        "enter": null,
+        "scope": null
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+         "name": "the old barrow field on the heath east of Glassmere",
+         "hall": false,
+         "newName": null,
+         "mode": "travel",
+         "enter": null,
+         "scope": null
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 10080,
+       "road": "quiet",
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "travel",
+        "sought": [
+         {
+          "population": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+         }
+        ],
+        "eligible": true,
+        "frame": "travel",
+        "phase": "day",
+        "p": 11,
+        "roll": 35.7,
+        "misses": 1,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 54,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 60,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "mp",
+     "value": 59,
+     "why": "travel",
+     "fraction": 200
+    }
+   },
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+     "location": "realm.caelreth",
+     "place": "the old barrow field on the heath east of Glassmere",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+     "set": {
+      "known": "visited",
+      "visited": {
+       "turn": 22,
+       "minute": 931
+      }
+     }
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.2",
+      "goal": "reach the old barrow field on the heath east of Glassmere",
+      "place": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "status": "done",
+      "since": {
+       "turn": 22,
+       "minute": 871
+      },
+      "updated": {
+       "turn": 22,
+       "minute": 931
+      },
+      "quote": "I go to the old barrow field on the heath east of Glassmere",
+      "why": "he arrived at the old barrow field on the heath east of Glassmere"
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t22.m54.d3.1",
+      "s": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "p": "fresh_diggings",
+      "o": "a mound near the tall central ones has its flank opened, dark soil thrown out, no birds work that part",
+      "since": {
+       "turn": 22,
+       "minute": 931
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 54,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t22.1",
+      "text": "Fresh diggings at the far side of the barrow field: a mound opened, pale things among the spoil, the crows giving the open bowl a wide berth",
+      "kind": "sign",
+      "status": "open",
+      "since": {
+       "turn": 22,
+       "minute": 931
+      },
+      "updated": {
+       "turn": 22,
+       "minute": 931
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 54
+      },
+      "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "recall_at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+     }
+    }
+   },
+   {
+    "t": "dungeon.booked",
+    "d": {
+     "id": "loc.glimmerdeep_grotto",
+     "to": 931
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t22.m54.ep",
+      "turn": 22,
+      "minute": 931,
+      "text": "the old barrow field on the heath east of Glassmere: {pc}: \"Reise: the old barrow field on the heath east of Glassmere\"",
+      "who": [
+       "pc"
+      ],
+      "about": [],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 2,
+      "kind": "episode",
+      "msg": 54
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 22,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 27376,
+     "repaired": false,
+     "deltas": 4,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 55,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 23,
+     "input_hash": "25b3f6a7",
+     "input": "*i walk towards the mound*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 9243,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": {
+        "scene": "the mound with its flank opened"
+       },
+       "within": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+       "quote": "i walk towards the mound"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "refused",
+     "quote": "i walk towards the mound"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. A local approach needs a focus in this scene."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "refused",
+        "quote": "i walk towards the mound"
+       }
+      ],
+      "expected_keys": {},
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "hunts": [
+         {
+          "population": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+          "hunt": "quest.thin_the_barrow_ghouls"
+         }
+        ],
+        "eligible": false,
+        "reason": "invalid"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 56,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.creaturegrave_ghoul_1",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "grey body the color of dead grass and gr",
+       "face like a skull pushed through skin, t",
+       "creature.grave_ghoul_1"
+      ],
+      "traits": "grey body the color of dead grass and grave-dirt, face like a skull pushed through skin, teeth always showing, small black eyes",
+      "status": "alive",
+      "location": "realm.caelreth",
+      "created": {
+       "turn": 23,
+       "minute": 931
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 56
+      },
+      "card": {},
+      "species": "grave ghoul",
+      "anchor": "ghoul"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "set": {
+      "life_stage": "adult",
+      "population_at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "set": {
+      "anchor": "ghoul",
+      "profile": {
+       "model": "creature",
+       "anchor": "ghoul",
+       "body_plan": "Ghoul / flesh-eating undead",
+       "level": 5,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 72,
+       "atk": 23,
+       "def": 3,
+       "mdef": 1,
+       "init": 12,
+       "attack": {
+        "name": "Rending claws",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       }
+      }
+     }
+    },
+    "rng_to": 31
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 2,
+      "type": "hostile",
+      "by": [
+       "creature.grave_ghoul_1"
+      ],
+      "scope": null,
+      "evidence": "It comes."
+     },
+     "rule": "attack_commitment",
+     "reason": "mon.creaturegrave_ghoul_1: no immediate attack established in this reply"
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t23.m56.ep",
+      "turn": 23,
+      "minute": 931,
+      "text": "the old barrow field on the heath east of Glassmere: {pc}: \"*i walk towards the mound*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.creaturegrave_ghoul_1"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 56
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 23,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 1,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 19315,
+     "repaired": false,
+     "deltas": 2,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 57,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 24,
+     "input_hash": "9e43e829",
+     "input": "Flame Lance → Grave Ghoul A → Zurückweichen · 16 MP"
+    }
+   },
+   {
+    "t": "encounter.started",
+    "d": {
+     "encounter": {
+      "id": "enc.t24",
+      "phase": "ACTIVE",
+      "round": 2,
+      "order": [
+       "mon.creaturegrave_ghoul_1",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 3,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 7,
+          "INT": 10,
+          "PER": 7,
+          "WIL": 8
+         },
+         "max_hp": 90,
+         "max_mp": 112,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 10,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 18
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 36
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 80,
+         "mp": 43,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.creaturegrave_ghoul_1": {
+        "id": "mon.creaturegrave_ghoul_1",
+        "name": "Grave Ghoul A",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 5,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 72,
+         "atk": 23,
+         "def": 3,
+         "mdef": 1,
+         "init": 12,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 315
+        },
+        "current": {
+         "hp": 25,
+         "band": "SHORT",
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul A"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 0,
+      "defeated": [],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.creaturegrave_ghoul_1",
+       "skill": "mage.flame_lance",
+       "phase": [
+        {
+         "kind": "attack",
+         "skill": "mage.flame_lance",
+         "target": "mon.creaturegrave_ghoul_1",
+         "target_how": "hud",
+         "move": null,
+         "move_target": null
+        },
+        {
+         "kind": "move",
+         "dir": "away",
+         "target": null
+        }
+       ],
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.creaturegrave_ghoul_1",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 59,
+         "after": 43
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 49.75,
+        "raw_text": "16 + INT 10×2.375 + MATK 10 = 49.75",
+        "strikes": [
+         {
+          "target": "mon.creaturegrave_ghoul_1",
+          "power": 49.75,
+          "defense": 1,
+          "post_def": 48.75,
+          "variance": 0.96,
+          "final": 47,
+          "absorbed": 0,
+          "hp_before": 72,
+          "hp_after": 25,
+          "steps": [
+           "Raw 49.75",
+           "MDEF 1: max(49.75-1, 49.75×0.10) = 48.75",
+           "×0.96 variance = 46.8",
+           "round once = 47"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul A MEDIUM -> LONG",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "LONG -> MEDIUM",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 24,
+       "minute": 931
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: unknown -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+      "first_strike": true,
+      "career": {
+       "damage": {
+        "mon.creaturegrave_ghoul_1": 47
+       },
+       "personal": {
+        "mon.creaturegrave_ghoul_1": 47
+       }
+      },
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": false,
+       "last": "mage.flame_lance",
+       "answer": "mage.flame_lance",
+       "guarding": null,
+       "offense": {
+        "mage.flame_lance": true
+       }
+      },
+      "trigger_done": true,
+      "spent": {},
+      "round_marker": 2.01
+     }
+    },
+    "rng_to": 32
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "mp",
+     "value": 43
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": {
+       "reason": "target awareness: unknown -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+       "order": "Grave Ghoul A > Alaric",
+       "ambush": false
+      },
+      "records": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.creaturegrave_ghoul_1",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 59,
+         "after": 43
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 49.75,
+        "raw_text": "16 + INT 10×2.375 + MATK 10 = 49.75",
+        "strikes": [
+         {
+          "target": "mon.creaturegrave_ghoul_1",
+          "power": 49.75,
+          "defense": 1,
+          "post_def": 48.75,
+          "variance": 0.96,
+          "final": 47,
+          "absorbed": 0,
+          "hp_before": 72,
+          "hp_after": 25,
+          "steps": [
+           "Raw 49.75",
+           "MDEF 1: max(49.75-1, 49.75×0.10) = 48.75",
+           "×0.96 variance = 46.8",
+           "round once = 47"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul A MEDIUM -> LONG",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "LONG -> MEDIUM",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       }
+      ],
+      "illegal": null,
+      "next": "Alaric's Turn (Round 2)",
+      "board": {
+       "round": 2,
+       "order": [
+        {
+         "id": "mon.creaturegrave_ghoul_1",
+         "init": 12
+        },
+        {
+         "id": "pc",
+         "init": 10
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.creaturegrave_ghoul_1",
+         "hp": 25,
+         "max": 72,
+         "state": null,
+         "band": "SHORT",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 80,
+         "max": 90,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.creaturegrave_ghoul_1": "Grave Ghoul A"
+       },
+       "pc": {
+        "mp": 43,
+        "max_mp": 112,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 58,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 1,
+      "type": "position",
+      "who": "mon.creaturegrave_ghoul_1",
+      "band": "ENGAGED",
+      "cover": "none",
+      "evidence": "It stands a stride away, wound smoking, teeth always showing.",
+      "cluster": null,
+      "scope": null
+     },
+     "rule": "world_rule",
+     "reason": "positions of combatants are engine-owned during ACTIVE combat"
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 11846,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 59,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 25,
+     "input_hash": "fad1d58a",
+     "input": "Basic Attack → Grave Ghoul A"
+    }
+   },
+   {
+    "t": "encounter.updated",
+    "d": {
+     "encounter": {
+      "id": "enc.t24",
+      "phase": "ACTIVE",
+      "round": 3,
+      "order": [
+       "mon.creaturegrave_ghoul_1",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 3,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 7,
+          "INT": 10,
+          "PER": 7,
+          "WIL": 8
+         },
+         "max_hp": 90,
+         "max_mp": 112,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 10,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 18
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 36
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 80,
+         "mp": 43,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.creaturegrave_ghoul_1": {
+        "id": "mon.creaturegrave_ghoul_1",
+        "name": "Grave Ghoul A",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 5,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 72,
+         "atk": 23,
+         "def": 3,
+         "mdef": 1,
+         "init": 12,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 315
+        },
+        "current": {
+         "hp": 0,
+         "band": "SHORT",
+         "cover": "none",
+         "effects": [],
+         "defeated": true,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul A"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 315,
+      "defeated": [
+       "mon.creaturegrave_ghoul_1"
+      ],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.creaturegrave_ghoul_1",
+       "skill": "mage.flame_lance",
+       "phase": [
+        {
+         "kind": "attack",
+         "skill": "mage.flame_lance",
+         "target": "mon.creaturegrave_ghoul_1",
+         "target_how": "hud",
+         "move": null,
+         "move_target": null
+        },
+        {
+         "kind": "move",
+         "dir": "away",
+         "target": null
+        }
+       ],
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.creaturegrave_ghoul_1",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 59,
+         "after": 43
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 49.75,
+        "raw_text": "16 + INT 10×2.375 + MATK 10 = 49.75",
+        "strikes": [
+         {
+          "target": "mon.creaturegrave_ghoul_1",
+          "power": 49.75,
+          "defense": 1,
+          "post_def": 48.75,
+          "variance": 0.96,
+          "final": 47,
+          "absorbed": 0,
+          "hp_before": 72,
+          "hp_after": 25,
+          "steps": [
+           "Raw 49.75",
+           "MDEF 1: max(49.75-1, 49.75×0.10) = 48.75",
+           "×0.96 variance = 46.8",
+           "round once = 47"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul A MEDIUM -> LONG",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "LONG -> MEDIUM",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.creaturegrave_ghoul_1",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.creaturegrave_ghoul_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 26.5,
+        "raw_text": "4 + INT 10×1.25 + MATK 10 = 26.5",
+        "strikes": [
+         {
+          "target": "mon.creaturegrave_ghoul_1",
+          "power": 26.5,
+          "defense": 1,
+          "post_def": 25.5,
+          "variance": 0.97,
+          "final": 25,
+          "absorbed": 0,
+          "hp_before": 25,
+          "hp_after": 0,
+          "steps": [
+           "Raw 26.5",
+           "MDEF 1: max(26.5-1, 26.5×0.10) = 25.5",
+           "×0.97 variance = 24.735",
+           "round once = 25"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 315
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 24,
+       "minute": 931
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: unknown -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+      "first_strike": true,
+      "career": {
+       "damage": {
+        "mon.creaturegrave_ghoul_1": 72
+       },
+       "personal": {
+        "mon.creaturegrave_ghoul_1": 72
+       }
+      },
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe",
+        "mage.basic_attack": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": false,
+       "last": "mage.basic_attack",
+       "answer": "mage.basic_attack",
+       "guarding": null,
+       "offense": {
+        "mage.flame_lance": true,
+        "mage.basic_attack": true
+       },
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      },
+      "trigger_done": true,
+      "spent": {},
+      "round_marker": 3.01
+     }
+    },
+    "rng_to": 33
+   },
+   {
+    "t": "entity.status",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "status": "dead"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.mon.creaturegrave_ghoul_1.status.t25",
+      "s": "mon.creaturegrave_ghoul_1",
+      "p": "status",
+      "o": "dead",
+      "since": {
+       "turn": 25,
+       "minute": 931
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.9,
+      "hard": true,
+      "source": {
+       "kind": "engine",
+       "encounter": "enc.t24"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "pc",
+     "about": "f.mon.creaturegrave_ghoul_1.status.t25",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 25,
+     "minute": 931
+    }
+   },
+   {
+    "t": "xp.changed",
+    "d": {
+     "id": "pc",
+     "xp": 434,
+     "amount": 315,
+     "reason": "Combat XP (Grave Ghoul A 315)"
+    }
+   },
+   {
+    "t": "level.up",
+    "d": {
+     "id": "pc",
+     "level": 4,
+     "xp_after": 134,
+     "free_points": 5,
+     "favored": [],
+     "rank": "F"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.flame_lance",
+     "name": "Flame Lance",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 36
+     },
+     "to": {
+      "prof": 1,
+      "pp": 54
+     },
+     "need": 75,
+     "why": "an attack on a foe in enc.t24",
+     "key": "fight:enc.t24:mage.flame_lance"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.basic_attack",
+     "name": "Basic Attack",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 18
+     },
+     "to": {
+      "prof": 1,
+      "pp": 36
+     },
+     "need": 50,
+     "why": "an attack on a foe in enc.t24",
+     "key": "fight:enc.t24:mage.basic_attack"
+    }
+   },
+   {
+    "t": "growth.noted",
+    "d": {
+     "fight": "enc.t24",
+     "marks": {},
+     "pairs": [
+      "mage.basic_attack+mage.flame_lance"
+     ]
+    }
+   },
+   {
+    "t": "career.recorded",
+    "d": {
+     "source": "fight:enc.t24",
+     "stats": {
+      "fights_won": 1,
+      "foes_defeated": 1,
+      "stronger_defeated": 1,
+      "extraordinary_wins": 0
+     },
+     "feats": [],
+     "style": {
+      "Arcane": 2,
+      "offense": 2
+     }
+    }
+   },
+   {
+    "t": "encounter.ended",
+    "d": {
+     "id": "enc.t24",
+     "summary": {
+      "defeated": [
+       "mon.creaturegrave_ghoul_1"
+      ],
+      "escaped": [],
+      "xp_awarded": 315,
+      "pc_dead": false,
+      "pc_escaped": false,
+      "pp": [
+       {
+        "skill": "mage.flame_lance",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 36
+        },
+        "to": {
+         "prof": 1,
+         "pp": 54
+        },
+        "need": 75
+       },
+       {
+        "skill": "mage.basic_attack",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 18
+        },
+        "to": {
+         "prof": 1,
+         "pp": 36
+        },
+        "need": 50
+       }
+      ],
+      "noted": {
+       "skills": [],
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.enc.t24",
+      "turn": 25,
+      "minute": 931,
+      "text": "Fight at the old barrow field on the heath east of Glassmere: {pc} (Flame Lance, Basic Attack) vs the grey body the color of dead grass and gr — killed.",
+      "who": [
+       "pc",
+       "mon.creaturegrave_ghoul_1"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 7,
+      "kind": "combat"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.creaturegrave_ghoul_1",
+     "set": {
+      "looted": "enc.t24"
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.loot.grave_ghoul.dust.f",
+      "name": "F-Rank Grave Ghoul Grave Dust",
+      "kind": "resource",
+      "stack": true,
+      "qty": 1,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 25,
+       "how": "loot",
+       "encounter": "enc.t24"
+      },
+      "rank": "F",
+      "level": 5,
+      "material": "dust",
+      "species": "Grave Ghoul",
+      "anchor": "ghoul",
+      "value_cp": 2
+     }
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": null,
+      "records": [
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.creaturegrave_ghoul_1",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 26.5,
+        "raw_text": "4 + INT 10×1.25 + MATK 10 = 26.5",
+        "strikes": [
+         {
+          "target": "mon.creaturegrave_ghoul_1",
+          "power": 26.5,
+          "defense": 1,
+          "post_def": 25.5,
+          "variance": 0.97,
+          "final": 25,
+          "absorbed": 0,
+          "hp_before": 25,
+          "hp_after": 0,
+          "steps": [
+           "Raw 26.5",
+           "MDEF 1: max(26.5-1, 26.5×0.10) = 25.5",
+           "×0.97 variance = 24.735",
+           "round once = 25"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 315
+       }
+      ],
+      "illegal": null,
+      "next": null,
+      "board": {
+       "round": 3,
+       "order": [
+        {
+         "id": "mon.creaturegrave_ghoul_1",
+         "init": 12
+        },
+        {
+         "id": "pc",
+         "init": 10
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.creaturegrave_ghoul_1",
+         "hp": 0,
+         "max": 72,
+         "state": "defeated",
+         "band": "SHORT",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 80,
+         "max": 90,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.creaturegrave_ghoul_1": "Grave Ghoul A"
+       },
+       "pc": {
+        "mp": 43,
+        "max_mp": 112,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "ended": {
+       "defeated": [
+        "mon.creaturegrave_ghoul_1"
+       ],
+       "escaped": [],
+       "xp_awarded": 315,
+       "pc_dead": false,
+       "pc_escaped": false,
+       "pp": [
+        {
+         "skill": "mage.flame_lance",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 36
+         },
+         "to": {
+          "prof": 1,
+          "pp": 54
+         },
+         "need": 75
+        },
+        {
+         "skill": "mage.basic_attack",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 18
+         },
+         "to": {
+          "prof": 1,
+          "pp": 36
+         },
+         "need": 50
+        }
+       ],
+       "noted": {
+        "skills": [],
+        "pairs": [
+         "mage.basic_attack+mage.flame_lance"
+        ]
+       }
+      },
+      "levelups": [
+       "Level 4"
+      ],
+      "loot": [
+       "F-Rank Grave Ghoul Grave Dust ×1"
+      ],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "F-Rank Grave Ghoul Grave Dust"
+       ],
+       "turnIns": [],
+       "accepted": []
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 60,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 1,
+      "type": "time",
+      "during": "event",
+      "evidence": "the ghoul goes down and Alaric stands watching it for a long count",
+      "minutes": 2
+     },
+     "rule": "time_authority",
+     "reason": "Event minutes need an open event and a narrated delay."
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 11172,
+     "repaired": false,
+     "deltas": 1,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 61,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "stat.assigned",
+    "d": {
+     "id": "pc",
+     "stat": "INT",
+     "amount": 2
+    }
+   },
+   {
+    "t": "stat.assigned",
+    "d": {
+     "id": "pc",
+     "stat": "AGI",
+     "amount": 1
+    }
+   },
+   {
+    "t": "stat.assigned",
+    "d": {
+     "id": "pc",
+     "stat": "PER",
+     "amount": 2
+    }
+   }
+  ]
+ },
+ {
+  "i": 63,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 26,
+     "input_hash": "e3753ca1",
+     "input": "*i continue walking around for more Ghouls*"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 31717,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "activity",
+       "kind": "search",
+       "what": "more grave ghouls in the barrow field",
+       "minutes": null,
+       "until": null,
+       "quote": "i continue walking around for more Ghouls",
+       "learn": null,
+       "teacher": null,
+       "tags": null,
+       "aspects": null,
+       "material": null
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "check.recorded",
+    "d": {
+     "what": "more grave ghouls in the barrow field",
+     "stat": "PER",
+     "actor": 9,
+     "opposition": 6,
+     "chance": 60,
+     "roll": 1,
+     "success": true,
+     "claimed": true,
+     "by": "engine",
+     "seq": 1,
+     "search": true,
+     "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+     "focus": [
+      "more",
+      "grave",
+      "ghouls",
+      "barrow",
+      "field"
+     ],
+     "found": null,
+     "sig": ""
+    },
+    "rng_to": 34
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "activity",
+     "status": "authorized",
+     "cap": 120,
+     "quote": "i continue walking around for more Ghouls"
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. SEARCHES more grave ghouls in the barrow field for a while. SEARCH CHECK (PER 9 vs 6): 60% (d100 1) → SUCCESS — reveal a concrete discovery, encounter or actionable lead; a teaser-only answer is not a resolved search."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "activity",
+        "status": "authorized",
+        "cap": 120,
+        "quote": "i continue walking around for more Ghouls"
+       }
+      ],
+      "expected_keys": {
+       "1": "activity"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": true,
+       "take": [],
+       "takeNames": {},
+       "gather": true,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": false,
+        "exposure": "scene",
+        "sought": [
+         {
+          "population": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+         }
+        ],
+        "hunts": [
+         {
+          "population": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+          "hunt": "quest.thin_the_barrow_ghouls"
+         }
+        ],
+        "eligible": false,
+        "reason": "sought"
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [
+       {
+        "what": "more grave ghouls in the barrow field",
+        "stat": "PER",
+        "actor": 9,
+        "opposition": 6,
+        "chance": 60,
+        "roll": 1,
+        "success": true,
+        "claimed": true,
+        "by": "engine",
+        "seq": 1,
+        "search": true,
+        "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+        "focus": [
+         "more",
+         "grave",
+         "ghouls",
+         "barrow",
+         "field"
+        ],
+        "found": null,
+        "sig": ""
+       }
+      ],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": []
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 64,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 20,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t26.m64.d2.1",
+      "s": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "p": "trail",
+      "o": "drag-marks, knuckle-prints and smears from the dug-open mound to a trench at the largest barrow",
+      "since": {
+       "turn": 26,
+       "minute": 951
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 64,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.mongrave_ghoul_flat",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "lying flat on the spoil-heap, the color ",
+       "black eyes closed or nearly so, long fin",
+       "mon.grave_ghoul_flat"
+      ],
+      "traits": "lying flat on the spoil-heap, the color of dead grass and dirt, black eyes closed or nearly so, long fingers spread on the earth",
+      "status": "alive",
+      "location": "realm.caelreth",
+      "created": {
+       "turn": 26,
+       "minute": 951
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 64
+      },
+      "card": {},
+      "species": "grave ghoul",
+      "anchor": "ghoul"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "band": "SHORT"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "set": {
+      "life_stage": "adult",
+      "population_at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "set": {
+      "anchor": "ghoul",
+      "profile": {
+       "model": "creature",
+       "anchor": "ghoul",
+       "body_plan": "Ghoul / flesh-eating undead",
+       "level": 7,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 88,
+       "atk": 28,
+       "def": 3,
+       "mdef": 1,
+       "init": 13,
+       "attack": {
+        "name": "Rending claws",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       }
+      }
+     }
+    },
+    "rng_to": 35
+   },
+   {
+    "t": "entity.created",
+    "d": {
+     "entity": {
+      "id": "mon.mongrave_ghoul_trench",
+      "kind": "creature",
+      "name": null,
+      "descriptors": [
+       "down in the old trench, wrenching at som",
+       "mon.grave_ghoul_trench"
+      ],
+      "traits": "down in the old trench, wrenching at something among the grey split timbers",
+      "status": "alive",
+      "location": "realm.caelreth",
+      "created": {
+       "turn": 26,
+       "minute": 951
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 64
+      },
+      "card": {},
+      "species": "grave ghoul",
+      "anchor": "ghoul"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "band": "MEDIUM"
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "set": {
+      "life_stage": "adult",
+      "population_at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "set": {
+      "anchor": "ghoul",
+      "profile": {
+       "model": "creature",
+       "anchor": "ghoul",
+       "body_plan": "Ghoul / flesh-eating undead",
+       "level": 4,
+       "rank": "F",
+       "type": "normal",
+       "max_hp": 64,
+       "atk": 20,
+       "def": 2,
+       "mdef": 1,
+       "init": 12,
+       "attack": {
+        "name": "Rending claws",
+        "damage_type": "physical",
+        "range": "ENGAGED"
+       }
+      }
+     }
+    },
+    "rng_to": 36
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "level": "unaware"
+    }
+   },
+   {
+    "t": "thread.set",
+    "d": {
+     "thread": {
+      "id": "thread.t26.1",
+      "text": "The ghoul in the trench is wrenching at something hidden under the stones among the old timbers — a slow grinding and a wet creak of wood.",
+      "kind": "mystery",
+      "status": "open",
+      "since": {
+       "turn": 26,
+       "minute": 951
+      },
+      "updated": {
+       "turn": 26,
+       "minute": 951
+      },
+      "source": {
+       "kind": "narration",
+       "msg": 64
+      },
+      "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+      "recall_at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere"
+     }
+    }
+   },
+   {
+    "t": "dungeon.booked",
+    "d": {
+     "id": "loc.glimmerdeep_grotto",
+     "to": 951
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t26.m64.ep",
+      "turn": 26,
+      "minute": 951,
+      "text": "the old barrow field on the heath east of Glassmere: {pc}: \"*i continue walking around for more Ghouls*\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "mon.mongrave_ghoul_flat",
+       "mon.mongrave_ghoul_trench"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 64
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 26,
+     "rolled": false,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 1,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 2,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 49932,
+     "repaired": false,
+     "deltas": 7,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 65,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 27,
+     "input_hash": "0b236f5a",
+     "input": "Flame Lance → Grave Ghoul B · 16 MP"
+    }
+   },
+   {
+    "t": "encounter.started",
+    "d": {
+     "encounter": {
+      "id": "enc.t27",
+      "phase": "ACTIVE",
+      "round": 1,
+      "order": [
+       "mon.mongrave_ghoul_flat",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 4,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 8,
+          "INT": 12,
+          "PER": 9,
+          "WIL": 8
+         },
+         "max_hp": 95,
+         "max_mp": 128,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 12,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 36
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 54
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 56,
+         "mp": 27,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.mongrave_ghoul_flat": {
+        "id": "mon.mongrave_ghoul_flat",
+        "name": "Grave Ghoul B",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 7,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 88,
+         "atk": 28,
+         "def": 3,
+         "mdef": 1,
+         "init": 13,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 435
+        },
+        "current": {
+         "hp": 15,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul B"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 0,
+      "defeated": [],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.mongrave_ghoul_flat",
+       "skill": "mage.flame_lance",
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_flat",
+        "opening": true,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 43,
+         "after": 27
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 54.5,
+        "raw_text": "16 + INT 12×2.375 + MATK 10 = 54.5",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_flat",
+          "crit": {
+           "ambush": true,
+           "multiplier": 1.5
+          },
+          "power": 54.5,
+          "defense": 1,
+          "post_def": 53.5,
+          "variance": 0.91,
+          "final": 73,
+          "absorbed": 0,
+          "hp_before": 88,
+          "hp_after": 15,
+          "steps": [
+           "Raw 54.5",
+           "MDEF 1: max(54.5-1, 54.5×0.10) = 53.5",
+           "×0.91 variance = 48.685",
+           "×1.5 Ambush Crit = 73.0275",
+           "round once = 73"
+          ]
+         }
+        ],
+        "note": "Opening Action (true Ambush: every strike is a Critical Hit ×1.5)"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_flat",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 28,
+        "raw_text": "natural attack Raw = ATK 28",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 28,
+          "defense": 3,
+          "post_def": 25,
+          "variance": 0.95,
+          "final": 24,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 56,
+          "steps": [
+           "Raw 28",
+           "DEF 3: max(28-3, 28×0.10) = 25",
+           "×0.95 variance = 23.75",
+           "round once = 24"
+          ]
+         }
+        ]
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 27,
+       "minute": 951
+      },
+      "intents": {},
+      "ambush": true,
+      "ambush_reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5)",
+      "career": {
+       "damage": {
+        "mon.mongrave_ghoul_flat": 73
+       },
+       "personal": {
+        "mon.mongrave_ghoul_flat": 73
+       }
+      },
+      "trigger_done": true,
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "last": "mage.flame_lance",
+       "answer": "mage.flame_lance",
+       "guarding": null,
+       "offense": {
+        "mage.flame_lance": true
+       },
+       "trial": {
+        "start": 84,
+        "low": 58,
+        "foes": [
+         "mon.mongrave_ghoul_flat"
+        ],
+        "taken": {
+         "physical": 24,
+         "magical": 0
+        }
+       },
+       "marks": {
+        "mage.flame_lance": [
+         "riposte"
+        ]
+       }
+      },
+      "round_marker": 1.01
+     }
+    },
+    "rng_to": 38
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "hp",
+     "value": 56
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "mp",
+     "value": 27
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": {
+       "reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5)",
+       "order": "Grave Ghoul B > Alaric",
+       "ambush": true
+      },
+      "records": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_flat",
+        "opening": true,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 43,
+         "after": 27
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 54.5,
+        "raw_text": "16 + INT 12×2.375 + MATK 10 = 54.5",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_flat",
+          "crit": {
+           "ambush": true,
+           "multiplier": 1.5
+          },
+          "power": 54.5,
+          "defense": 1,
+          "post_def": 53.5,
+          "variance": 0.91,
+          "final": 73,
+          "absorbed": 0,
+          "hp_before": 88,
+          "hp_after": 15,
+          "steps": [
+           "Raw 54.5",
+           "MDEF 1: max(54.5-1, 54.5×0.10) = 53.5",
+           "×0.91 variance = 48.685",
+           "×1.5 Ambush Crit = 73.0275",
+           "round once = 73"
+          ]
+         }
+        ],
+        "note": "Opening Action (true Ambush: every strike is a Critical Hit ×1.5)"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_flat",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 28,
+        "raw_text": "natural attack Raw = ATK 28",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 28,
+          "defense": 3,
+          "post_def": 25,
+          "variance": 0.95,
+          "final": 24,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 56,
+          "steps": [
+           "Raw 28",
+           "DEF 3: max(28-3, 28×0.10) = 25",
+           "×0.95 variance = 23.75",
+           "round once = 24"
+          ]
+         }
+        ]
+       }
+      ],
+      "illegal": null,
+      "next": "Alaric's Turn (Round 1)",
+      "board": {
+       "round": 1,
+       "order": [
+        {
+         "id": "mon.mongrave_ghoul_flat",
+         "init": 13
+        },
+        {
+         "id": "pc",
+         "init": 12
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.mongrave_ghoul_flat",
+         "hp": 15,
+         "max": 88,
+         "state": null,
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 56,
+         "max": 95,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.mongrave_ghoul_flat": "Grave Ghoul B"
+       },
+       "pc": {
+        "mp": 27,
+        "max_mp": 128,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 66,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 1,
+      "type": "fact",
+      "s": "mon.mongrave_ghoul_flat",
+      "p": "condition",
+      "o": "half its flank burned to a black crust, still moving"
+     },
+     "rule": "world_rule",
+     "reason": "mon.mongrave_ghoul_flat is a combatant; its condition is resolved by the engine"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 2,
+      "type": "position",
+      "who": "mon.mongrave_ghoul_flat",
+      "band": "ENGAGED",
+      "cover": "none",
+      "evidence": "the thing standing an arm's length off, swaying",
+      "cluster": null,
+      "scope": null
+     },
+     "rule": "world_rule",
+     "reason": "positions of combatants are engine-owned during ACTIVE combat"
+    }
+   },
+   {
+    "t": "combat.intent",
+    "d": {
+     "who": "mon.mongrave_ghoul_flat",
+     "intent": "attack"
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "scene.position",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "band": "SHORT",
+     "cover": "partial"
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 30484,
+     "repaired": false,
+     "deltas": 6,
+     "rejected": 2
+    }
+   }
+  ]
+ },
+ {
+  "i": 67,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 28,
+     "input_hash": "865ad6f1",
+     "input": "Basic Attack → Grave Ghoul B → Zurückweichen"
+    }
+   },
+   {
+    "t": "encounter.updated",
+    "d": {
+     "encounter": {
+      "id": "enc.t27",
+      "phase": "ACTIVE",
+      "round": 2,
+      "order": [
+       "mon.mongrave_ghoul_flat",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 4,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 8,
+          "INT": 12,
+          "PER": 9,
+          "WIL": 8
+         },
+         "max_hp": 95,
+         "max_mp": 128,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 12,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 1,
+           "pp": 36
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 54
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 56,
+         "mp": 27,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.mongrave_ghoul_flat": {
+        "id": "mon.mongrave_ghoul_flat",
+        "name": "Grave Ghoul B",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 7,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 88,
+         "atk": 28,
+         "def": 3,
+         "mdef": 1,
+         "init": 13,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 435
+        },
+        "current": {
+         "hp": 0,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": true,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul B"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 435,
+      "defeated": [
+       "mon.mongrave_ghoul_flat"
+      ],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.mongrave_ghoul_flat",
+       "skill": "mage.flame_lance",
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_flat",
+        "opening": true,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 43,
+         "after": 27
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 54.5,
+        "raw_text": "16 + INT 12×2.375 + MATK 10 = 54.5",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_flat",
+          "crit": {
+           "ambush": true,
+           "multiplier": 1.5
+          },
+          "power": 54.5,
+          "defense": 1,
+          "post_def": 53.5,
+          "variance": 0.91,
+          "final": 73,
+          "absorbed": 0,
+          "hp_before": 88,
+          "hp_after": 15,
+          "steps": [
+           "Raw 54.5",
+           "MDEF 1: max(54.5-1, 54.5×0.10) = 53.5",
+           "×0.91 variance = 48.685",
+           "×1.5 Ambush Crit = 73.0275",
+           "round once = 73"
+          ]
+         }
+        ],
+        "note": "Opening Action (true Ambush: every strike is a Critical Hit ×1.5)"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_flat",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 28,
+        "raw_text": "natural attack Raw = ATK 28",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 28,
+          "defense": 3,
+          "post_def": 25,
+          "variance": 0.95,
+          "final": 24,
+          "absorbed": 0,
+          "hp_before": 80,
+          "hp_after": 56,
+          "steps": [
+           "Raw 28",
+           "DEF 3: max(28-3, 28×0.10) = 25",
+           "×0.95 variance = 23.75",
+           "round once = 24"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 1,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_flat",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 29,
+        "raw_text": "4 + INT 12×1.25 + MATK 10 = 29",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_flat",
+          "power": 29,
+          "defense": 1,
+          "post_def": 28,
+          "variance": 1,
+          "final": 28,
+          "absorbed": 0,
+          "hp_before": 15,
+          "hp_after": 0,
+          "steps": [
+           "Raw 29",
+           "MDEF 1: max(29-1, 29×0.10) = 28",
+           "×1 variance = 28",
+           "round once = 28"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 435,
+        "phase_slot": "major"
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 27,
+       "minute": 951
+      },
+      "intents": {
+       "mon.mongrave_ghoul_flat": "attack"
+      },
+      "ambush": true,
+      "ambush_reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5)",
+      "career": {
+       "damage": {
+        "mon.mongrave_ghoul_flat": 88
+       },
+       "personal": {
+        "mon.mongrave_ghoul_flat": 88
+       }
+      },
+      "trigger_done": true,
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe",
+        "mage.basic_attack": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "last": "mage.basic_attack",
+       "answer": "mage.basic_attack",
+       "guarding": null,
+       "offense": {
+        "mage.flame_lance": true,
+        "mage.basic_attack": true
+       },
+       "trial": {
+        "start": 84,
+        "low": 58,
+        "foes": [
+         "mon.mongrave_ghoul_flat"
+        ],
+        "taken": {
+         "physical": 24,
+         "magical": 0
+        }
+       },
+       "marks": {
+        "mage.flame_lance": [
+         "riposte"
+        ]
+       },
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      },
+      "round_marker": 2.01
+     }
+    },
+    "rng_to": 39
+   },
+   {
+    "t": "entity.status",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "status": "dead"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.mon.mongrave_ghoul_flat.status.t28",
+      "s": "mon.mongrave_ghoul_flat",
+      "p": "status",
+      "o": "dead",
+      "since": {
+       "turn": 28,
+       "minute": 951
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.9,
+      "hard": true,
+      "source": {
+       "kind": "engine",
+       "encounter": "enc.t27"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "pc",
+     "about": "f.mon.mongrave_ghoul_flat.status.t28",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 28,
+     "minute": 951
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "mon.mongrave_ghoul_trench",
+     "about": "f.mon.mongrave_ghoul_flat.status.t28",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 28,
+     "minute": 951
+    }
+   },
+   {
+    "t": "xp.changed",
+    "d": {
+     "id": "pc",
+     "xp": 569,
+     "amount": 435,
+     "reason": "Combat XP (Grave Ghoul B 435)"
+    }
+   },
+   {
+    "t": "level.up",
+    "d": {
+     "id": "pc",
+     "level": 5,
+     "xp_after": 169,
+     "free_points": 5,
+     "favored": [],
+     "rank": "F"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.flame_lance",
+     "name": "Flame Lance",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 54
+     },
+     "to": {
+      "prof": 1,
+      "pp": 72
+     },
+     "need": 75,
+     "why": "an attack on a foe in enc.t27",
+     "key": "fight:enc.t27:mage.flame_lance"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.basic_attack",
+     "name": "Basic Attack",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 36
+     },
+     "to": {
+      "prof": 2,
+      "pp": 4
+     },
+     "need": 50,
+     "why": "an attack on a foe in enc.t27",
+     "key": "fight:enc.t27:mage.basic_attack"
+    }
+   },
+   {
+    "t": "growth.noted",
+    "d": {
+     "fight": "enc.t27",
+     "marks": {
+      "mage.flame_lance": {
+       "prof": 1,
+       "patterns": [
+        "riposte"
+       ]
+      }
+     },
+     "pairs": [
+      "mage.basic_attack+mage.flame_lance"
+     ]
+    }
+   },
+   {
+    "t": "career.recorded",
+    "d": {
+     "source": "fight:enc.t27",
+     "stats": {
+      "fights_won": 1,
+      "foes_defeated": 1,
+      "stronger_defeated": 1,
+      "extraordinary_wins": 0
+     },
+     "feats": [],
+     "style": {
+      "Arcane": 2,
+      "offense": 2
+     }
+    }
+   },
+   {
+    "t": "encounter.ended",
+    "d": {
+     "id": "enc.t27",
+     "summary": {
+      "defeated": [
+       "mon.mongrave_ghoul_flat"
+      ],
+      "escaped": [],
+      "xp_awarded": 435,
+      "pc_dead": false,
+      "pc_escaped": false,
+      "pp": [
+       {
+        "skill": "mage.flame_lance",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 54
+        },
+        "to": {
+         "prof": 1,
+         "pp": 72
+        },
+        "need": 75
+       },
+       {
+        "skill": "mage.basic_attack",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 36
+        },
+        "to": {
+         "prof": 2,
+         "pp": 4
+        },
+        "need": 50
+       }
+      ],
+      "noted": {
+       "skills": [
+        "mage.flame_lance"
+       ],
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "set": {
+      "wary": {
+       "turn": 28,
+       "minute": 951,
+       "encounter": "enc.t27"
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.enc.t27",
+      "turn": 28,
+      "minute": 951,
+      "text": "Fight at the old barrow field on the heath east of Glassmere: {pc} (Flame Lance, Basic Attack) vs the lying flat on the spoil-heap, the color  — killed.",
+      "who": [
+       "pc",
+       "mon.mongrave_ghoul_flat"
+      ],
+      "witnesses": [
+       "pc",
+       "mon.mongrave_ghoul_trench"
+      ],
+      "seen": [
+       "pc",
+       "mon.mongrave_ghoul_trench"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 7,
+      "kind": "combat"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_flat",
+     "set": {
+      "looted": "enc.t27"
+     }
+    }
+   },
+   {
+    "t": "object.created",
+    "d": {
+     "object": {
+      "id": "obj.loot.grave_ghoul.claw.f",
+      "name": "F-Rank Grave Ghoul Claw",
+      "kind": "resource",
+      "stack": true,
+      "qty": 2,
+      "unit": null,
+      "holder": {
+       "entity": "pc"
+      },
+      "marks": [],
+      "for_quests": [],
+      "source": {
+       "turn": 28,
+       "how": "loot",
+       "encounter": "enc.t27"
+      },
+      "rank": "F",
+      "level": 7,
+      "material": "claw",
+      "species": "Grave Ghoul",
+      "anchor": "ghoul",
+      "value_cp": 2
+     }
+    }
+   },
+   {
+    "t": "object.added",
+    "d": {
+     "id": "obj.loot.grave_ghoul.dust.f",
+     "qty": 1
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": null,
+      "records": [
+       {
+        "round": 1,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_flat",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 29,
+        "raw_text": "4 + INT 12×1.25 + MATK 10 = 29",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_flat",
+          "power": 29,
+          "defense": 1,
+          "post_def": 28,
+          "variance": 1,
+          "final": 28,
+          "absorbed": 0,
+          "hp_before": 15,
+          "hp_after": 0,
+          "steps": [
+           "Raw 29",
+           "MDEF 1: max(29-1, 29×0.10) = 28",
+           "×1 variance = 28",
+           "round once = 28"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 435,
+        "phase_slot": "major"
+       }
+      ],
+      "illegal": null,
+      "next": null,
+      "board": {
+       "round": 2,
+       "order": [
+        {
+         "id": "mon.mongrave_ghoul_flat",
+         "init": 13
+        },
+        {
+         "id": "pc",
+         "init": 12
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.mongrave_ghoul_flat",
+         "hp": 0,
+         "max": 88,
+         "state": "defeated",
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 56,
+         "max": 95,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.mongrave_ghoul_flat": "Grave Ghoul B"
+       },
+       "pc": {
+        "mp": 27,
+        "max_mp": 128,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "ended": {
+       "defeated": [
+        "mon.mongrave_ghoul_flat"
+       ],
+       "escaped": [],
+       "xp_awarded": 435,
+       "pc_dead": false,
+       "pc_escaped": false,
+       "pp": [
+        {
+         "skill": "mage.flame_lance",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 54
+         },
+         "to": {
+          "prof": 1,
+          "pp": 72
+         },
+         "need": 75
+        },
+        {
+         "skill": "mage.basic_attack",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 36
+         },
+         "to": {
+          "prof": 2,
+          "pp": 4
+         },
+         "need": 50
+        }
+       ],
+       "noted": {
+        "skills": [
+         "mage.flame_lance"
+        ],
+        "pairs": [
+         "mage.basic_attack+mage.flame_lance"
+        ]
+       }
+      },
+      "levelups": [
+       "Level 5"
+      ],
+      "loot": [
+       "F-Rank Grave Ghoul Claw ×2",
+       "F-Rank Grave Ghoul Grave Dust ×1"
+      ],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "F-Rank Grave Ghoul Claw",
+        "F-Rank Grave Ghoul Grave Dust"
+       ],
+       "turnIns": [],
+       "accepted": []
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 68,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 1,
+      "type": "quest.ready",
+      "quest": "quest.thin_the_barrow_ghouls",
+      "note": "Third grave ghoul killed at the old barrow field: the bolt punched through it at arm's length and it lies dead on the spoil-heap — 3 of 3 defeated",
+      "alternative": null,
+      "depends_on": null
+     },
+     "rule": "quest_count",
+     "reason": "the engine counts 2 of 3 grave ghouls defeated; trophies or a claimed number do not make the count"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t28.m68.d2.1",
+      "s": "mon.mongrave_ghoul_trench",
+      "p": "position",
+      "o": "crouched at the timber's edge in the trench, watching Alaric, not leaving",
+      "since": {
+       "turn": 28,
+       "minute": 951
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 68,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t28.m68.d3_2.1",
+      "s": "mon.mongrave_ghoul_trench",
+      "p": "gave_up",
+      "o": "abandoned wrenching at the half-bared pale shape under the stones to watch Alaric",
+      "since": {
+       "turn": 28,
+       "minute": 951
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 68,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 14842,
+     "repaired": false,
+     "deltas": 3,
+     "rejected": 1
+    }
+   }
+  ]
+ },
+ {
+  "i": 69,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "stat.assigned",
+    "d": {
+     "id": "pc",
+     "stat": "INT",
+     "amount": 5
+    }
+   }
+  ]
+ },
+ {
+  "i": 71,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 29,
+     "input_hash": "915c740b",
+     "input": "Flame Lance → Grave Ghoul C → Zurückweichen · 16 MP"
+    }
+   },
+   {
+    "t": "encounter.started",
+    "d": {
+     "encounter": {
+      "id": "enc.t29",
+      "phase": "ACTIVE",
+      "round": 2,
+      "order": [
+       "mon.mongrave_ghoul_trench",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 5,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 8,
+          "INT": 17,
+          "PER": 9,
+          "WIL": 8
+         },
+         "max_hp": 100,
+         "max_mp": 168,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 12,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 2,
+           "pp": 4
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 72
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 37,
+         "mp": 11,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.mongrave_ghoul_trench": {
+        "id": "mon.mongrave_ghoul_trench",
+        "name": "Grave Ghoul C",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 4,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 64,
+         "atk": 20,
+         "def": 2,
+         "mdef": 1,
+         "init": 12,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 255
+        },
+        "current": {
+         "hp": 18,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul C"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 0,
+      "defeated": [],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.mongrave_ghoul_trench",
+       "skill": "mage.flame_lance",
+       "phase": [
+        {
+         "kind": "attack",
+         "skill": "mage.flame_lance",
+         "target": "mon.mongrave_ghoul_trench",
+         "target_how": "hud",
+         "move": null,
+         "move_target": null
+        },
+        {
+         "kind": "move",
+         "dir": "away",
+         "target": null
+        }
+       ],
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_trench",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 27,
+         "after": 11
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 66.375,
+        "raw_text": "16 + INT 17×2.375 + MATK 10 = 66.375",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_trench",
+          "cover": "-25%",
+          "power": 66.375,
+          "defense": 1,
+          "post_def": 65.375,
+          "variance": 0.93,
+          "final": 46,
+          "absorbed": 0,
+          "hp_before": 64,
+          "hp_after": 18,
+          "steps": [
+           "Raw 66.375",
+           "MDEF 1: max(66.375-1, 66.375×0.10) = 65.375",
+           "×0.93 variance = 60.79875",
+           "Partial Cover -25% = 45.5990625",
+           "round once = 46"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul C SHORT -> MEDIUM",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 20,
+        "raw_text": "natural attack Raw = ATK 20",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 20,
+          "defense": 3,
+          "post_def": 17,
+          "variance": 1.1,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 56,
+          "hp_after": 37,
+          "steps": [
+           "Raw 20",
+           "DEF 3: max(20-3, 20×0.10) = 17",
+           "×1.1 variance = 18.7",
+           "round once = 19"
+          ]
+         }
+        ]
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 29,
+       "minute": 951
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: aware -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+      "first_strike": true,
+      "career": {
+       "damage": {
+        "mon.mongrave_ghoul_trench": 46
+       },
+       "personal": {
+        "mon.mongrave_ghoul_trench": 46
+       }
+      },
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "last": "mage.flame_lance",
+       "answer": "mage.flame_lance",
+       "guarding": null,
+       "marks": {
+        "mage.flame_lance": [
+         "cover",
+         "riposte"
+        ]
+       },
+       "offense": {
+        "mage.flame_lance": true
+       },
+       "trial": {
+        "start": 56,
+        "low": 37,
+        "foes": [
+         "mon.mongrave_ghoul_trench"
+        ],
+        "taken": {
+         "physical": 19,
+         "magical": 0
+        }
+       }
+      },
+      "trigger_done": true,
+      "spent": {},
+      "round_marker": 2.01
+     }
+    },
+    "rng_to": 42
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "hp",
+     "value": 37
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "mp",
+     "value": 11
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": {
+       "reason": "target awareness: aware -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+       "order": "Grave Ghoul C > Alaric",
+       "ambush": false
+      },
+      "records": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_trench",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 27,
+         "after": 11
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 66.375,
+        "raw_text": "16 + INT 17×2.375 + MATK 10 = 66.375",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_trench",
+          "cover": "-25%",
+          "power": 66.375,
+          "defense": 1,
+          "post_def": 65.375,
+          "variance": 0.93,
+          "final": 46,
+          "absorbed": 0,
+          "hp_before": 64,
+          "hp_after": 18,
+          "steps": [
+           "Raw 66.375",
+           "MDEF 1: max(66.375-1, 66.375×0.10) = 65.375",
+           "×0.93 variance = 60.79875",
+           "Partial Cover -25% = 45.5990625",
+           "round once = 46"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul C SHORT -> MEDIUM",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 20,
+        "raw_text": "natural attack Raw = ATK 20",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 20,
+          "defense": 3,
+          "post_def": 17,
+          "variance": 1.1,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 56,
+          "hp_after": 37,
+          "steps": [
+           "Raw 20",
+           "DEF 3: max(20-3, 20×0.10) = 17",
+           "×1.1 variance = 18.7",
+           "round once = 19"
+          ]
+         }
+        ]
+       }
+      ],
+      "illegal": null,
+      "next": "Alaric's Turn (Round 2)",
+      "board": {
+       "round": 2,
+       "order": [
+        {
+         "id": "mon.mongrave_ghoul_trench",
+         "init": 12
+        },
+        {
+         "id": "pc",
+         "init": 12
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.mongrave_ghoul_trench",
+         "hp": 18,
+         "max": 64,
+         "state": null,
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 37,
+         "max": 100,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.mongrave_ghoul_trench": "Grave Ghoul C"
+       },
+       "pc": {
+        "mp": 11,
+        "max_mp": 168,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 72,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 1,
+      "type": "fact",
+      "s": "mon.mongrave_ghoul_trench",
+      "p": "condition",
+      "o": "badly burned by Flame Lance, half its chest charred, one arm hanging low, but still fighting"
+     },
+     "rule": "world_rule",
+     "reason": "mon.mongrave_ghoul_trench is a combatant; its condition is resolved by the engine"
+    }
+   },
+   {
+    "t": "delta.rejected",
+    "d": {
+     "item": {
+      "scene": null,
+      "seq": 2,
+      "type": "position",
+      "who": "mon.mongrave_ghoul_trench",
+      "band": "ENGAGED",
+      "cover": "none",
+      "evidence": "The ghoul stands over him at arm's length, smoking, its charred chest rising and falling wrong",
+      "cluster": null,
+      "scope": null
+     },
+     "rule": "world_rule",
+     "reason": "positions of combatants are engine-owned during ACTIVE combat"
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 16095,
+     "repaired": false,
+     "deltas": 2,
+     "rejected": 2
+    }
+   }
+  ]
+ },
+ {
+  "i": 73,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 30,
+     "input_hash": "f8d1d264",
+     "input": "Basic Attack → Grave Ghoul C"
+    }
+   },
+   {
+    "t": "encounter.updated",
+    "d": {
+     "encounter": {
+      "id": "enc.t29",
+      "phase": "ACTIVE",
+      "round": 3,
+      "order": [
+       "mon.mongrave_ghoul_trench",
+       "pc"
+      ],
+      "turn_index": 1,
+      "current": "pc",
+      "combatants": {
+       "pc": {
+        "id": "pc",
+        "name": "Alaric",
+        "side": "pc",
+        "model": "character",
+        "fixed": {
+         "level": 5,
+         "rank": "F",
+         "class": "mage",
+         "stats": {
+          "STR": 5,
+          "VIT": 5,
+          "AGI": 8,
+          "INT": 17,
+          "PER": 9,
+          "WIL": 8
+         },
+         "max_hp": 100,
+         "max_mp": 168,
+         "max_sta": 100,
+         "atk": 0,
+         "matk": 10,
+         "def": 3,
+         "mdef": 5,
+         "init": 12,
+         "type": "normal",
+         "actions": {
+          "mage.basic_attack": {
+           "prof": 2,
+           "pp": 4
+          },
+          "mage.flame_lance": {
+           "prof": 1,
+           "pp": 72
+          },
+          "mage.arcane_wave": {
+           "prof": 1,
+           "pp": 0
+          }
+         },
+         "weapon_family": "focus",
+         "temperament": null,
+         "sapient": true
+        },
+        "current": {
+         "hp": 37,
+         "mp": 11,
+         "sta": 100,
+         "ammo": {},
+         "band": null,
+         "cover": "none",
+         "effects": [],
+         "defeated": false,
+         "escaped": false,
+         "surrendered": false
+        }
+       },
+       "mon.mongrave_ghoul_trench": {
+        "id": "mon.mongrave_ghoul_trench",
+        "name": "Grave Ghoul C",
+        "side": "hostile",
+        "model": "creature",
+        "fixed": {
+         "level": 4,
+         "rank": "F",
+         "type": "normal",
+         "body_plan": "Ghoul / flesh-eating undead",
+         "max_hp": 64,
+         "atk": 20,
+         "def": 2,
+         "mdef": 1,
+         "init": 12,
+         "attack": {
+          "name": "Rending claws",
+          "damage_type": "physical",
+          "range": "ENGAGED"
+         },
+         "sapient": false,
+         "defeat_xp": 255
+        },
+        "current": {
+         "hp": 0,
+         "band": "ENGAGED",
+         "cover": "none",
+         "effects": [],
+         "defeated": true,
+         "escaped": false,
+         "surrendered": false
+        },
+        "label": "Grave Ghoul C"
+       }
+      },
+      "pc_rank": "F",
+      "pending_xp": 255,
+      "defeated": [
+       "mon.mongrave_ghoul_trench"
+      ],
+      "escaped": [],
+      "trigger": {
+       "actor": "pc",
+       "target": "mon.mongrave_ghoul_trench",
+       "skill": "mage.flame_lance",
+       "phase": [
+        {
+         "kind": "attack",
+         "skill": "mage.flame_lance",
+         "target": "mon.mongrave_ghoul_trench",
+         "target_how": "hud",
+         "move": null,
+         "move_target": null
+        },
+        {
+         "kind": "move",
+         "dir": "away",
+         "target": null
+        }
+       ],
+       "move": null,
+       "move_target": null
+      },
+      "log": [
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_trench",
+        "opening": false,
+        "cost": {
+         "resource": "mp",
+         "amount": 16,
+         "before": 27,
+         "after": 11
+        },
+        "skill": "mage.flame_lance",
+        "skill_name": "Flame Lance",
+        "raw": 66.375,
+        "raw_text": "16 + INT 17×2.375 + MATK 10 = 66.375",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_trench",
+          "cover": "-25%",
+          "power": 66.375,
+          "defense": 1,
+          "post_def": 65.375,
+          "variance": 0.93,
+          "final": 46,
+          "absorbed": 0,
+          "hp_before": 64,
+          "hp_after": 18,
+          "steps": [
+           "Raw 66.375",
+           "MDEF 1: max(66.375-1, 66.375×0.10) = 65.375",
+           "×0.93 variance = 60.79875",
+           "Partial Cover -25% = 45.5990625",
+           "round once = 46"
+          ]
+         }
+        ],
+        "phase_slot": "major",
+        "first_strike": true,
+        "note": "First Strike (an open attack that opens the fight: no Ambush bonus; its maker's action of Round 1)"
+       },
+       {
+        "round": 0,
+        "actor": "pc",
+        "kind": "move",
+        "dir": "away",
+        "change": "Grave Ghoul C SHORT -> MEDIUM",
+        "focus": null,
+        "phase_slot": "minor"
+       },
+       {
+        "round": 1,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "move",
+        "dir": "closer",
+        "change": "MEDIUM -> SHORT",
+        "why": "closing distance"
+       },
+       {
+        "round": 2,
+        "actor": "mon.mongrave_ghoul_trench",
+        "kind": "attack",
+        "target": "pc",
+        "opening": false,
+        "move": {
+         "bands": 1,
+         "from": "SHORT",
+         "to": "ENGAGED"
+        },
+        "skill_name": "Rending claws",
+        "raw": 20,
+        "raw_text": "natural attack Raw = ATK 20",
+        "strikes": [
+         {
+          "target": "pc",
+          "power": 20,
+          "defense": 3,
+          "post_def": 17,
+          "variance": 1.1,
+          "final": 19,
+          "absorbed": 0,
+          "hp_before": 56,
+          "hp_after": 37,
+          "steps": [
+           "Raw 20",
+           "DEF 3: max(20-3, 20×0.10) = 17",
+           "×1.1 variance = 18.7",
+           "round once = 19"
+          ]
+         }
+        ]
+       },
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_trench",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 35.25,
+        "raw_text": "4 + INT 17×1.25 + MATK 10 = 35.25",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_trench",
+          "power": 35.25,
+          "defense": 1,
+          "post_def": 34.25,
+          "variance": 0.98,
+          "final": 34,
+          "absorbed": 0,
+          "hp_before": 18,
+          "hp_after": 0,
+          "steps": [
+           "Raw 35.25",
+           "MDEF 1: max(35.25-1, 35.25×0.10) = 34.25",
+           "×0.98 variance = 33.565",
+           "round once = 34"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 255
+       }
+      ],
+      "opening": true,
+      "started": {
+       "turn": 29,
+       "minute": 951
+      },
+      "intents": {},
+      "ambush": false,
+      "ambush_reason": "target awareness: aware -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)",
+      "first_strike": true,
+      "career": {
+       "damage": {
+        "mon.mongrave_ghoul_trench": 64
+       },
+       "personal": {
+        "mon.mongrave_ghoul_trench": 64
+       }
+      },
+      "pp": {
+       "used": {
+        "mage.flame_lance": "an attack on a foe",
+        "mage.basic_attack": "an attack on a foe"
+       },
+       "wait": null,
+       "threatened": true,
+       "last": "mage.basic_attack",
+       "answer": "mage.basic_attack",
+       "guarding": null,
+       "marks": {
+        "mage.flame_lance": [
+         "cover",
+         "riposte"
+        ]
+       },
+       "offense": {
+        "mage.flame_lance": true,
+        "mage.basic_attack": true
+       },
+       "trial": {
+        "start": 56,
+        "low": 37,
+        "foes": [
+         "mon.mongrave_ghoul_trench"
+        ],
+        "taken": {
+         "physical": 19,
+         "magical": 0
+        }
+       },
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      },
+      "trigger_done": true,
+      "spent": {},
+      "round_marker": 3.01
+     }
+    },
+    "rng_to": 43
+   },
+   {
+    "t": "entity.status",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "status": "dead"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.mon.mongrave_ghoul_trench.status.t30",
+      "s": "mon.mongrave_ghoul_trench",
+      "p": "status",
+      "o": "dead",
+      "since": {
+       "turn": 30,
+       "minute": 951
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.9,
+      "hard": true,
+      "source": {
+       "kind": "engine",
+       "encounter": "enc.t29"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "pc",
+     "about": "f.mon.mongrave_ghoul_trench.status.t30",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 30,
+     "minute": 951
+    }
+   },
+   {
+    "t": "xp.changed",
+    "d": {
+     "id": "pc",
+     "xp": 424,
+     "amount": 255,
+     "reason": "Combat XP (Grave Ghoul C 255)"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.flame_lance",
+     "name": "Flame Lance",
+     "gained": 18,
+     "from": {
+      "prof": 1,
+      "pp": 72
+     },
+     "to": {
+      "prof": 2,
+      "pp": 15
+     },
+     "need": 75,
+     "why": "an attack on a foe in enc.t29",
+     "key": "fight:enc.t29:mage.flame_lance"
+    }
+   },
+   {
+    "t": "skill.progress",
+    "d": {
+     "id": "pc",
+     "skill": "mage.basic_attack",
+     "name": "Basic Attack",
+     "gained": 18,
+     "from": {
+      "prof": 2,
+      "pp": 4
+     },
+     "to": {
+      "prof": 2,
+      "pp": 22
+     },
+     "need": 50,
+     "why": "an attack on a foe in enc.t29",
+     "key": "fight:enc.t29:mage.basic_attack"
+    }
+   },
+   {
+    "t": "growth.noted",
+    "d": {
+     "fight": "enc.t29",
+     "marks": {
+      "mage.flame_lance": {
+       "prof": 1,
+       "patterns": [
+        "cover",
+        "riposte"
+       ]
+      }
+     },
+     "pairs": [
+      "mage.basic_attack+mage.flame_lance"
+     ]
+    }
+   },
+   {
+    "t": "career.recorded",
+    "d": {
+     "source": "fight:enc.t29",
+     "stats": {
+      "fights_won": 1,
+      "foes_defeated": 1,
+      "stronger_defeated": 0,
+      "extraordinary_wins": 0
+     },
+     "feats": [],
+     "style": {
+      "Arcane": 2,
+      "offense": 2
+     }
+    }
+   },
+   {
+    "t": "encounter.ended",
+    "d": {
+     "id": "enc.t29",
+     "summary": {
+      "defeated": [
+       "mon.mongrave_ghoul_trench"
+      ],
+      "escaped": [],
+      "xp_awarded": 255,
+      "pc_dead": false,
+      "pc_escaped": false,
+      "pp": [
+       {
+        "skill": "mage.flame_lance",
+        "gained": 18,
+        "from": {
+         "prof": 1,
+         "pp": 72
+        },
+        "to": {
+         "prof": 2,
+         "pp": 15
+        },
+        "need": 75
+       },
+       {
+        "skill": "mage.basic_attack",
+        "gained": 18,
+        "from": {
+         "prof": 2,
+         "pp": 4
+        },
+        "to": {
+         "prof": 2,
+         "pp": 22
+        },
+        "need": 50
+       }
+      ],
+      "noted": {
+       "skills": [
+        "mage.flame_lance"
+       ],
+       "pairs": [
+        "mage.basic_attack+mage.flame_lance"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.enc.t29",
+      "turn": 30,
+      "minute": 951,
+      "text": "Fight at the old barrow field on the heath east of Glassmere: {pc} (Flame Lance, Basic Attack) vs the down in the old trench, wrenching at som — killed.",
+      "who": [
+       "pc",
+       "mon.mongrave_ghoul_trench"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "realm.caelreth",
+      "place": "the old barrow field on the heath east of Glassmere",
+      "importance": 7,
+      "kind": "combat"
+     }
+    }
+   },
+   {
+    "t": "entity.updated",
+    "d": {
+     "id": "mon.mongrave_ghoul_trench",
+     "set": {
+      "looted": "enc.t29"
+     }
+    }
+   },
+   {
+    "t": "object.added",
+    "d": {
+     "id": "obj.loot.grave_ghoul.claw.f",
+     "qty": 1
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "combat",
+      "started": null,
+      "records": [
+       {
+        "round": 2,
+        "actor": "pc",
+        "kind": "attack",
+        "target": "mon.mongrave_ghoul_trench",
+        "opening": false,
+        "skill": "mage.basic_attack",
+        "skill_name": "Basic Attack",
+        "raw": 35.25,
+        "raw_text": "4 + INT 17×1.25 + MATK 10 = 35.25",
+        "strikes": [
+         {
+          "target": "mon.mongrave_ghoul_trench",
+          "power": 35.25,
+          "defense": 1,
+          "post_def": 34.25,
+          "variance": 0.98,
+          "final": 34,
+          "absorbed": 0,
+          "hp_before": 18,
+          "hp_after": 0,
+          "steps": [
+           "Raw 35.25",
+           "MDEF 1: max(35.25-1, 35.25×0.10) = 34.25",
+           "×0.98 variance = 33.565",
+           "round once = 34"
+          ],
+          "defeated": true
+         }
+        ],
+        "pending_xp_added": 255
+       }
+      ],
+      "illegal": null,
+      "next": null,
+      "board": {
+       "round": 3,
+       "order": [
+        {
+         "id": "mon.mongrave_ghoul_trench",
+         "init": 12
+        },
+        {
+         "id": "pc",
+         "init": 12
+        }
+       ],
+       "hp": [
+        {
+         "id": "mon.mongrave_ghoul_trench",
+         "hp": 0,
+         "max": 64,
+         "state": "defeated",
+         "band": "ENGAGED",
+         "cover": "none"
+        },
+        {
+         "id": "pc",
+         "hp": 37,
+         "max": 100,
+         "state": null
+        }
+       ],
+       "labels": {
+        "mon.mongrave_ghoul_trench": "Grave Ghoul C"
+       },
+       "pc": {
+        "mp": 11,
+        "max_mp": 168,
+        "sta": 100,
+        "max_sta": 100,
+        "arrows": 0
+       }
+      },
+      "ended": {
+       "defeated": [
+        "mon.mongrave_ghoul_trench"
+       ],
+       "escaped": [],
+       "xp_awarded": 255,
+       "pc_dead": false,
+       "pc_escaped": false,
+       "pp": [
+        {
+         "skill": "mage.flame_lance",
+         "gained": 18,
+         "from": {
+          "prof": 1,
+          "pp": 72
+         },
+         "to": {
+          "prof": 2,
+          "pp": 15
+         },
+         "need": 75
+        },
+        {
+         "skill": "mage.basic_attack",
+         "gained": 18,
+         "from": {
+          "prof": 2,
+          "pp": 4
+         },
+         "to": {
+          "prof": 2,
+          "pp": 22
+         },
+         "need": 50
+        }
+       ],
+       "noted": {
+        "skills": [
+         "mage.flame_lance"
+        ],
+        "pairs": [
+         "mage.basic_attack+mage.flame_lance"
+        ]
+       }
+      },
+      "levelups": [],
+      "loot": [
+       "F-Rank Grave Ghoul Claw ×1"
+      ],
+      "booked": {
+       "registration": false,
+       "grants": [
+        "F-Rank Grave Ghoul Claw"
+       ],
+       "turnIns": [],
+       "accepted": []
+      },
+      "c": true
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 74,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "object.marked",
+    "d": {
+     "id": "obj.slip.thin_the_barrow_ghouls",
+     "mark": "READY — the Guild seal shows the contract fulfilled",
+     "by": "guild",
+     "turn": 30
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 4408,
+     "repaired": false,
+     "deltas": 0,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 75,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 31,
+     "input_hash": "85a5a188",
+     "input": "Reise: Adventurers' Guild hall, Glassmere"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "go",
+       "to": "loc.glassmere.guild_hall",
+       "quote": "I go to Adventurers' Guild hall, Glassmere"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Adventurers' Guild hall, Glassmere",
+      "place": "loc.glassmere.guild_hall",
+      "status": "active",
+      "since": {
+       "turn": 17,
+       "minute": 723
+      },
+      "updated": {
+       "turn": 31,
+       "minute": 951
+      },
+      "quote": "I go to Adventurers' Guild hall, Glassmere",
+      "why": "he set off for it"
+     }
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "go",
+     "status": "authorized",
+     "quote": "I go to Adventurers' Guild hall, Glassmere"
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 31,
+     "at": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+     "exposure": "travel",
+     "frame": "travel",
+     "phase": "day",
+     "base": 10,
+     "region": "outdoor",
+     "misses_before": 2,
+     "p": 12,
+     "roll": 62.58,
+     "open": false,
+     "kind": null,
+     "leg": 1
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. GOES — to Adventurers' Guild hall, Glassmere (the story decides whether and where he arrives). Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop."
+      ],
+      "extra": [
+       "KNOWN AT Adventurers' Guild hall, Glassmere (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): clerk, narrow man with ink-stained cuffs (npc.clerk)",
+       "THE ROAD — this leg toward Adventurers' Guild hall, Glassmere is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him."
+      ],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "go",
+        "status": "authorized",
+        "quote": "I go to Adventurers' Guild hall, Glassmere"
+       }
+      ],
+      "expected_keys": {
+       "1": "go"
+      },
+      "auth": {
+       "go": {
+        "seq": 1,
+        "to": "loc.glassmere.guild_hall",
+        "name": "Adventurers' Guild hall, Glassmere",
+        "hall": true,
+        "newName": null,
+        "mode": "travel",
+        "enter": null,
+        "scope": null
+       },
+       "gos": [
+        {
+         "seq": 1,
+         "to": "loc.glassmere.guild_hall",
+         "name": "Adventurers' Guild hall, Glassmere",
+         "hall": true,
+         "newName": null,
+         "mode": "travel",
+         "enter": null,
+         "scope": null
+        }
+       ],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 10080,
+       "road": "quiet",
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "travel",
+        "hunts": [
+         {
+          "population": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+          "hunt": "quest.thin_the_barrow_ghouls"
+         }
+        ],
+        "eligible": true,
+        "frame": "travel",
+        "phase": "day",
+        "p": 12,
+        "roll": 62.58,
+        "misses": 2,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "known_at": {
+       "1": [
+        "npc.clerk"
+       ]
+      }
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 76,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 110,
+     "why": "travel",
+     "travellers": [
+      "pc"
+     ]
+    }
+   },
+   {
+    "t": "resource.changed",
+    "d": {
+     "id": "pc",
+     "resource": "mp",
+     "value": 26,
+     "why": "travel",
+     "fraction": 2600
+    }
+   },
+   {
+    "t": "scene.moved",
+    "d": {
+     "at": "loc.glassmere.guild_hall",
+     "location": "loc.glassmere",
+     "place": "Adventurers' Guild hall, Glassmere",
+     "reset_present": true,
+     "track_history": true
+    }
+   },
+   {
+    "t": "intent.set",
+    "d": {
+     "intent": {
+      "id": "intent.1",
+      "goal": "reach Adventurers' Guild hall, Glassmere",
+      "place": "loc.glassmere.guild_hall",
+      "status": "done",
+      "since": {
+       "turn": 17,
+       "minute": 723
+      },
+      "updated": {
+       "turn": 31,
+       "minute": 1061
+      },
+      "quote": "I go to Adventurers' Guild hall, Glassmere",
+      "why": "he arrived at Adventurers' Guild hall, Glassmere"
+     }
+    }
+   },
+   {
+    "t": "scene.entered",
+    "d": {
+     "id": "npc.clerk",
+     "band": null
+    }
+   },
+   {
+    "t": "scene.awareness",
+    "d": {
+     "id": "npc.clerk",
+     "level": "aware"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t31.m76.d4_3.1",
+      "s": "npc.clerk",
+      "p": "offers",
+      "o": "a chair by the fire and a choice of healing or paperwork first",
+      "since": {
+       "turn": 31,
+       "minute": 1061
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 76,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "dungeon.booked",
+    "d": {
+     "id": "loc.glimmerdeep_grotto",
+     "to": 1061
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t31.m76.ep",
+      "turn": 31,
+      "minute": 1061,
+      "text": "Adventurers' Guild hall, Glassmere: {pc}: \"Reise: Adventurers' Guild hall, Glassmere\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.glassmere",
+      "place": "Adventurers' Guild hall, Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 76
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 31,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 1,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 0,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 19045,
+     "repaired": false,
+     "deltas": 4,
+     "rejected": 0
+    }
+   }
+  ]
+ },
+ {
+  "i": 77,
+  "user": true,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "turn.begun",
+    "d": {
+     "turn": 32,
+     "input_hash": "59156412",
+     "input": "Abgeben: Thin the Barrow Ghouls"
+    }
+   },
+   {
+    "t": "cmd.interpreted",
+    "d": {
+     "version": "plan-c0.2",
+     "source": "json",
+     "ms": 0,
+     "failed": false,
+     "commands": [
+      {
+       "seq": 1,
+       "type": "quest.turn_in",
+       "quest": "quest.thin_the_barrow_ghouls"
+      }
+     ],
+     "dropped": []
+    }
+   },
+   {
+    "t": "proof.checked",
+    "d": {
+     "quest": "quest.thin_the_barrow_ghouls",
+     "ok": true,
+     "reason": null,
+     "mode": "engine_count"
+    }
+   },
+   {
+    "t": "coin.changed",
+    "d": {
+     "id": "pc",
+     "value": 203,
+     "delta": 160,
+     "why": "Guild payout: Thin the Barrow Ghouls"
+    }
+   },
+   {
+    "t": "transaction.completed",
+    "d": {
+     "to": "pc",
+     "from": "guild",
+     "cp": 160,
+     "for": "Thin the Barrow Ghouls",
+     "quest": "quest.thin_the_barrow_ghouls",
+     "at": "loc.glassmere.guild_hall"
+    }
+   },
+   {
+    "t": "xp.changed",
+    "d": {
+     "id": "pc",
+     "xp": 1549,
+     "amount": 1125,
+     "reason": "Quest XP: Thin the Barrow Ghouls",
+     "quest": "quest.thin_the_barrow_ghouls"
+    }
+   },
+   {
+    "t": "level.up",
+    "d": {
+     "id": "pc",
+     "level": 6,
+     "xp_after": 1049,
+     "free_points": 5,
+     "favored": [],
+     "rank": "F"
+    }
+   },
+   {
+    "t": "level.up",
+    "d": {
+     "id": "pc",
+     "level": 7,
+     "xp_after": 449,
+     "free_points": 5,
+     "favored": [],
+     "rank": "F"
+    }
+   },
+   {
+    "t": "quest.status",
+    "d": {
+     "id": "quest.thin_the_barrow_ghouls",
+     "from": "active",
+     "to": "completed",
+     "at": "loc.glassmere.guild_hall",
+     "step": 1
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.pc.completed.quest.thin_the_barrow_ghouls",
+      "s": "pc",
+      "p": "completed_contract",
+      "o": "Thin the Barrow Ghouls",
+      "since": {
+       "turn": 32,
+       "minute": 1061
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.7,
+      "hard": false,
+      "source": {
+       "kind": "engine"
+      }
+     }
+    }
+   },
+   {
+    "t": "knowledge.gained",
+    "d": {
+     "who": "npc.clerk",
+     "about": "f.pc.completed.quest.thin_the_barrow_ghouls",
+     "stance": "knows",
+     "source": "witnessed",
+     "turn": 32,
+     "minute": 1061
+    }
+   },
+   {
+    "t": "cmd.resolved",
+    "d": {
+     "seq": 1,
+     "type": "quest.turn_in",
+     "status": "resolved",
+     "quote": null
+    }
+   },
+   {
+    "t": "pulse.rolled",
+    "d": {
+     "v": 2,
+     "turn": 32,
+     "at": "loc.glassmere.guild_hall",
+     "exposure": "scene",
+     "frame": "inside",
+     "phase": "day",
+     "base": 3,
+     "region": "settlement",
+     "misses_before": 4,
+     "p": 7,
+     "roll": 27.31,
+     "open": false,
+     "kind": null,
+     "leg": null
+    }
+   },
+   {
+    "t": "outcome.recorded",
+    "d": {
+     "outcome": {
+      "kind": "v4",
+      "actions": [
+       "1. TURNS IN — \"Thin the Barrow Ghouls\": the world has established the contract outcome; the Guild accepts the turn-in and pays 160 cp (1 Gold 6 Silver). Wallet 203 cp (2 Gold 3 Copper). The slip's READY seal is the proof: no trophies are handed over; his hunting loot stays his."
+      ],
+      "extra": [],
+      "resolutions": [
+       {
+        "seq": 1,
+        "type": "quest.turn_in",
+        "status": "resolved",
+        "quote": null
+       }
+      ],
+      "expected_keys": {
+       "1": "desk"
+      },
+      "auth": {
+       "go": null,
+       "gos": [],
+       "roam": false,
+       "take": [],
+       "takeNames": {},
+       "gather": false,
+       "rest": false,
+       "timeCap": 120,
+       "pulse": {
+        "v": 2,
+        "governs": true,
+        "rolled": true,
+        "exposure": "scene",
+        "eligible": true,
+        "frame": "inside",
+        "phase": "day",
+        "p": 7,
+        "roll": 27.31,
+        "misses": 4,
+        "open": false,
+        "kind": null
+       },
+       "c": true,
+       "booked_min": 0,
+       "recovered": false
+      },
+      "conditionals": [],
+      "booked": {
+       "registration": false,
+       "grants": [],
+       "turnIns": [
+        "quest.thin_the_barrow_ghouls"
+       ],
+       "accepted": [],
+       "sellers": [],
+       "goods": []
+      },
+      "board": null,
+      "search_checks": [],
+      "check_die": null,
+      "interp_failed": false,
+      "dropped": [],
+      "desk": {
+       "1": {
+        "quest": "quest.thin_the_barrow_ghouls",
+        "kind": "turn_in"
+       }
+      },
+      "coin": [
+       {
+        "kind": "payout",
+        "delta": 160,
+        "before": 43,
+        "after": 203,
+        "why": "Guild payout: Thin the Barrow Ghouls"
+       }
+      ]
+     },
+     "situations": []
+    }
+   }
+  ]
+ },
+ {
+  "i": 78,
+  "user": false,
+  "build": "4.3.0-c.6.6.276",
+  "events": [
+   {
+    "t": "time.advanced",
+    "d": {
+     "minutes": 6,
+     "why": "narration"
+    }
+   },
+   {
+    "t": "place.created",
+    "d": {
+     "place": {
+      "id": "loc.glassmere.mother_selthes_healing_room",
+      "name": "Mother Selthe's healing room",
+      "kind": "site",
+      "parent": "loc.glassmere",
+      "realm": "realm.caelreth",
+      "tags": [],
+      "by": "reply",
+      "created": {
+       "turn": 32,
+       "minute": 1067
+      },
+      "known": "reported",
+      "reports": []
+     }
+    }
+   },
+   {
+    "t": "place.updated",
+    "d": {
+     "id": "loc.glassmere.mother_selthes_healing_room",
+     "set": {},
+     "report": {
+      "by": "npc.clerk",
+      "how": "told",
+      "where": "two streets up, off the market square — the door with the green lintel",
+      "turn": 32,
+      "minute": 1067
+     }
+    }
+   },
+   {
+    "t": "fact.ended",
+    "d": {
+     "id": "f.t20.m50.d1.1",
+     "until": {
+      "turn": 32,
+      "minute": 1067
+     },
+     "reason": "superseded by npc.clerk manner slow, patient with paperwork; unhurried, observant of a fighter's wounds"
+    }
+   },
+   {
+    "t": "fact.asserted",
+    "d": {
+     "fact": {
+      "id": "f.t32.m78.d3.1",
+      "s": "npc.clerk",
+      "p": "manner",
+      "o": "slow, patient with paperwork; unhurried, observant of a fighter's wounds",
+      "since": {
+       "turn": 32,
+       "minute": 1067
+      },
+      "until": null,
+      "visibility": "public",
+      "importance": 0.5,
+      "hard": false,
+      "source": {
+       "kind": "narration",
+       "msg": 78,
+       "because": null
+      }
+     }
+    }
+   },
+   {
+    "t": "dungeon.booked",
+    "d": {
+     "id": "loc.glimmerdeep_grotto",
+     "to": 1067
+    }
+   },
+   {
+    "t": "object.marked",
+    "d": {
+     "id": "obj.slip.thin_the_barrow_ghouls",
+     "mark": "COMPLETED — paid out by the Guild",
+     "by": "guild",
+     "turn": 32
+    }
+   },
+   {
+    "t": "memory.recorded",
+    "d": {
+     "memory": {
+      "id": "m.t32.m78.ep",
+      "turn": 32,
+      "minute": 1067,
+      "text": "Adventurers' Guild hall, Glassmere: {pc}: \"Abgeben: Thin the Barrow Ghouls\"",
+      "who": [
+       "pc"
+      ],
+      "about": [
+       "npc.clerk"
+      ],
+      "witnesses": [
+       "pc"
+      ],
+      "seen": [
+       "pc"
+      ],
+      "location": "loc.glassmere",
+      "place": "Adventurers' Guild hall, Glassmere",
+      "importance": 3,
+      "kind": "episode",
+      "msg": 78
+     }
+    }
+   },
+   {
+    "t": "pulse.outcome",
+    "d": {
+     "v": 2,
+     "turn": 32,
+     "rolled": true,
+     "open": false,
+     "kind": null,
+     "narrated": null,
+     "heuristic": true,
+     "persisted": {
+      "threads": 0,
+      "npc_reentries": 0,
+      "persons": 0,
+      "creatures": 0,
+      "features": 0,
+      "objects": 0,
+      "places": 1,
+      "fight": false,
+      "rejected_pulse": 0
+     }
+    }
+   },
+   {
+    "t": "extract.applied",
+    "d": {
+     "version": "extract-5.26",
+     "source": "extractor",
+     "ms": 15402,
+     "repaired": false,
+     "deltas": 3,
+     "rejected": 0
+    }
+   }
+  ]
+ }
+]

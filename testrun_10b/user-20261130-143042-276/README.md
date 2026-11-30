@@ -1,5 +1,7 @@
 # User21 · .276 · erster persönlicher Stand (30.11.2026)
 
+**Abschließende Fortsetzung:** [User21 Teil 2, M49–M78 / T20–T32](fortsetzung_2/README.md) · [GPT-Abschlussreview R2-05–08](fortsetzung_2/REVIEW_2.md) · [Zusatzmessung](fortsetzung_2/PERFORMANCE_2.md). Die erste Teilprüfung und [Patchentscheidung .277](PATCHENTSCHEIDUNG_277.md) bleiben erhalten.
+
 **Natürlicher Spieltest, neue Kampagne.** Mage Alaric Red in Glassmere; Seed 2636968305. ST 1.19.1, release 82b64a45c, Node 24.19.0. Chatbeginn 30.11.2026 14:30:42 Ortszeit. Alle exportierten Engine-Records und der tatsächlich gesendete Narrator-Vertrag melden `4.3.0-c.6.6.276`. Referenzprodukt [d2a4ba58](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d2a4ba580d5c4f5113994746bf5f48b801e61443), Test-HEAD [572fc297](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/572fc29714f4f3437ef6abf87d7eed1e41efb639). Die lokale Installation ist per Version/Vertrag belegt; ein byteweiser Installationsvergleich ist nicht Teil des Uploads.
 
 [Unabhängiger GPT-Review](REVIEW.md) · [Spielerfeedback (Original)](originals/feedback.txt) · [Messwerte](PERFORMANCE.md). Claude-/Codex-Gegenreview und Patchentscheidung stehen aus. Keine neue Produktfreigabe, kein Produktpatch, kein Auftrag zur Fortsetzung dieses Saves auf einem anderen Build.

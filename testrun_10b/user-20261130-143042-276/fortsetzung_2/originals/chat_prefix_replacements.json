@@ -1,0 +1,14 @@
+{
+ "base": "../../originals/chat.jsonl",
+ "format": "1-based original JSONL lines, no final newline; replace exactly these raw lines before appending chat_M49_M78.jsonl",
+ "replacements": [
+  {
+   "line": 1,
+   "message": null,
+   "original_changed_keys": [
+    "chat_metadata"
+   ],
+   "replacement": "{\"chat_metadata\":{\"integrity\":\"fd638bca-a14b-4fec-8220-50409643595d\",\"chat_id_hash\":4665651417613221,\"note_prompt\":\"\",\"note_interval\":1,\"note_position\":1,\"note_depth\":4,\"note_role\":0,\"avereth_save_revision\":198,\"timedWorldInfo\":{\"sticky\":{},\"cooldown\":{}},\"tainted\":true,\"lastInContextMessageId\":71},\"user_name\":\"unused\",\"character_name\":\"unused\"}"
+  }
+ ]
+}

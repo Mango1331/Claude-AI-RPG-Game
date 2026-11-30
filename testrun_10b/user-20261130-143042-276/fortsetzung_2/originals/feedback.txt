@@ -1,0 +1,5 @@
+vllt sollten wir first strike einfach wieder rausnehmen. ich bekomme quasie immer first strike solange Combat nicht aktive ist egal ob Gegner hostile schon in Bewegung ist oder nicht
+
+es hat tatsächlich 2 ghouls generiert auf 2 unterschiedlichen entfernungsbändern was cool zu sehen ist hatten wir davor noch nie in meinen Tests. aber nach dem ambush konnte ich nur den angegriffenen auswählen mit Buttons und der andere wurde als "visible" aber nicht im fight angehzeigt weswegen ich in mit der UI nicht angreifen konnte. es wurde auch Combat beendet nachdem ich den ersten besiegt habe. der 2. ghouls hat einfach nicht reagiert. Also er hat schon reagiert aber zählt nicht in den selben Combat rein und ich kann ihn nun neu angreifen.
+
+Beim clerk war nur tag 1 wo er mich das erste mal gesehen hat gespeichert. nicht die quest die ich mit der Party abgegeben habe. weiß nicht ob das so richtig is oder einfach nur nicht in der UI angezeigt wird

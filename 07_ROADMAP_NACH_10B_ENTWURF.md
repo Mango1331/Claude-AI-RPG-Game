@@ -1,15 +1,15 @@
 # Avereth – Roadmap nach 10B
 
-Den nächsten Schritt nennt ausschließlich der [Projektstand](03_AKTUELLER_PROJEKTSTAND.md#nächste-schritte). Claim + State, Rangfundament und erste E-Implementierung sind abgeschlossen.
+Den nächsten Schritt nennt ausschließlich der [Projektstand](03_AKTUELLER_PROJEKTSTAND.md#nächste-schritte). Claim + State, Rangfundament und erste E-Implementierung sind abgeschlossen. Diese Roadmap wählt nur strategische Richtungen aus; einzelne Ideen, ihr Umsetzungs- und Entscheidungsstand stehen ausschließlich im [Ideen- und Entscheidungsregister](ideenregister/REGISTER.md) ([Übersicht 04](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md)).
 
 | Thema | Entscheidung erst nach |
 |---|---|
-| E-Spielgefühl und Wirtschaft | Natürliche Spieltests; [Beobachtungsfragen](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md). Kein beauftragter .264-Patch. |
-| D und weitere Ränge | E-Erfahrungen; [Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) und [Balanceforschung](recherche/README.md). Waffenrichtung ca. ×1,4, Wirtschaft ca. ×2,5 bis B; konkrete Werte offen. |
+| E-Spielgefühl und Wirtschaft | Natürliche Spieltests; [Beobachtungsfragen](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md). Kein beauftragter .264-Patch. Register: PROG-01, HANDEL-01–08. |
+| D und weitere Ränge | E-Erfahrungen; [Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) und [Balanceforschung](recherche/README.md). Waffenrichtung ca. ×1,4, Wirtschaft ca. ×2,5 bis B; konkrete Werte offen. Register: PROG-02. |
 | B/A/S | Gesonderte qualitative Entwicklungsbedingungen, Seltenheit und besondere wirtschaftliche Sprünge A/S. |
-| Neue Abenteuerfamilien | Jagd/Dungeon bleiben aktiver Besitzstand; Aufklärung, Schutz, Rettung, Beschaffung sowie Wiederaufnahme Lieferung/Eskorte nur nach Fachentscheidung. |
-| Weltleben, NPC und Party | Natürliche Befunde zu Kontinuität, Ereignissen, Begleitern und Verhandlungen. [Historische Fachpläne](patch_plans_10b/README.md). |
-| UI und Skalierung | E0–E10 auf .276 umgesetzt/konsolidiert. User21 vor neuen UI-Paketen; E11 optional, [UI-Ideen](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) bleiben erhalten. Kontext-/Speicherumbau erst bei belegtem Nutzen. |
+| Neue Abenteuerfamilien | Jagd/Dungeon bleiben aktiver Besitzstand; Aufklärung, Schutz, Rettung, Beschaffung sowie Wiederaufnahme Lieferung/Eskorte nur nach Fachentscheidung. Register: QUEST-01–04, QUEST-09. |
+| Weltleben, NPC und Party | Natürliche Befunde zu Kontinuität, Ereignissen, Begleitern und Verhandlungen. [Historische Fachpläne](patch_plans_10b/README.md). Register: WELT-*, NPC-*, PARTY-*. |
+| UI und Skalierung | E0–E10 auf .276 umgesetzt/konsolidiert. User21 vor neuen UI-Paketen; E11 optional, [UI-Ideen](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) bleiben erhalten. Kontext-/Speicherumbau erst bei belegtem Nutzen. Register: UI-*, UI-I1–I8. |
 
 ## Forschungsvorrat A–G (30.11.2026)
 
@@ -26,9 +26,9 @@ Ergänzt um H nach dem .276-Diffreview; A–H bilden einen Ideen- und Forschungs
 | E | Progression F–S und Wirtschaft | Auf E-Fachentscheidungen aufbauen; qualitative Rang- und Klassenentwicklung, Spezialisierungen, Ausrüstung, Seltenheit, Kaufkraft, Monster-/Dungeon-Skalierung und Balance-Simulationen. D+ erst nach E-Erfahrung freigeben. |
 | F | Performance nach UI-Ausbau | Neue Messbasis, Systemaktionen und vermiedene Modellaufrufe, Prompt-/Kontextgröße, Rollenverteilung, Modellkombinationen, lokale Kontextverdichtungsversuche, lange Kampagnen. Bestehende Performanceforschung nutzen. |
 | G | Explorative Spielideen | Besondere Begegnungen, seltene Entdeckungen, Dungeonvarianten, besondere Händler/Lehrer, persönliche Langzeitziele, sinnvolle Verwendung seltener Materialien und Gegenstände. |
-| H | Historische Ideen und Entscheidungen | Alte 33-/141-Punkte-Sammlungen und Fachpläne mit .276 und Kanon abgleichen. Status umgesetzt/teilweise/offen/zurückgestellt/verworfen/ersetzt/ungeklärt mit Quellen; offene Ideen erhalten, Doppellungen auf einen kanonischen Eintrag reduzieren. [Quellen im Ideenkatalog](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#historische-ideen-und-entscheidungsgedächtnis). Keine historischen Save-Läufe als Pflicht. |
+| H | Historische Ideen und Entscheidungen | **Abgeschlossen 30.11.2026:** drei unabhängige Berichte und ihre Konsolidierung ([Bericht](recherche/AVERETH_276_FORSCHUNG_H_KONSOLIDIERUNG.md)). Ergebnis ist das gemeinsame [Ideen- und Entscheidungsregister](ideenregister/REGISTER.md); Pflege nach [01](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister). Die Forschungen B–G nutzen das Register als Eingangsliste. |
 
-**Start parallel zu User21 (Vorschlag):** H (Ideen-/Entscheidungsinventur), B (Weltleben/PULSE) und F (Performance und Tokenökonomie, zunächst Offline-Basis) in getrennten Chats; D (Abenteuerfamilien) als nächste unabhängige Untersuchung, C/E/G nach Kapazität. A erst wieder bei neuen UI-Spielbefunden. H darf spätere B–G-Planung informieren, aber parallel laufende Analysen arbeiten mit ihrer fixen Ausgangsbasis. E/D+ bleiben Forschung bis zur E-Spielerfahrung. Die endgültige Priorisierung entscheidet der Nutzer.
+**Start parallel zu User21 (Vorschlag):** H (Ideen-/Entscheidungsinventur), B (Weltleben/PULSE) und F (Performance und Tokenökonomie, zunächst Offline-Basis) in getrennten Chats; D (Abenteuerfamilien) als nächste unabhängige Untersuchung, C/E/G nach Kapazität. A erst wieder bei neuen UI-Spielbefunden. H ist abgeschlossen; laufende Analysen dürfen die H-Berichte oder das Register nutzen, ohne auf weitere Pflege zu warten. E/D+ bleiben Forschung bis zur E-Spielerfahrung. Die endgültige Priorisierung entscheidet der Nutzer.
 
 **Erwartete Ergebnisse je beauftragtem Thema:** Code- und Originaldatenanalyse, bestehende Fachquellen statt Wiederholung alter Forschung, Alternativen mit Vor-/Nachteilen, bei Nutzen isolierte Offline-Prototypen und Messungen, offene Designentscheidungen, später nutzbarer Fach-/Implementierungsplan mit Abnahmematrix. Berichte und reproduzierbare Belege unter `recherche/` ablegen und im [Forschungsindex](recherche/README.md) verlinken; Status als Forschung, nicht als beschlossener Kanon.
 
@@ -40,12 +40,12 @@ Ergänzt um H nach dem .276-Diffreview; A–H bilden einen Ideen- und Forschungs
 
 | ID | Erste Untersuchungsrichtung und Ergebnis |
 |---|---|
-| H | Historische Listen und Quellen systematisch klassifizieren, verworfene Entscheidungen und unerledigte Ideen mit Commit/Quelle kennzeichnen; eine kompakte aktuelle Übersicht plus Detailbelege als Bericht. Vorhandene UI-I1–I8 und A–G bewahren. |
+| H | Abgeschlossen; siehe Register und [Konsolidierung](recherche/AVERETH_276_FORSCHUNG_H_KONSOLIDIERUNG.md). |
 | B | Gegenwärtigen PULSE-/Weltzustand lesen; Ereignisvielfalt und Abwechslung, fortlaufende Konflikte, Gerüchte, Rückkehr von NPCs und Reisefenster untersuchen. Alternativen und kurze Offline-Prototypen nur bei Bedarf. Kein neuer paralleler Encounter-Würfel. |
 | F | .276-Modellpfade, vermiedene Aufrufe, Promptgrößen und UI-/Hostkosten mit bisheriger Performanceforschung abgleichen; Kosten/Token pro brauchbarer Handlung und Messplan für User21. Keine aktuelle natürliche .276-Messung behaupten, bevor Originale vorliegen. Claude-Entwicklungszeit und OpenRouter-Spielkosten getrennt. |
 | D | Vorhandene Questfamilien, ruhende Delivery/Escort, Aufklärung, Schutz/Rettung, Bergung und organische Abenteuer fachlich untersuchen; überprüfbare Ziele und Varianten, keine Doppelbuchung und keine starre Plotfolge. |
 
-Jeder Auftrag bekommt einen eigenen Dateinamen `recherche/AVERETH_276_FORSCHUNG_<ID>_<THEMA>.md` und bei Bedarf einen gleichnamigen Belegordner. H liefert einen Vorschlag für die Ideenkatalogpflege; keine parallelen eigenmächtigen Änderungen an Kanon, Roadmap oder Produkt. Keine automatische neue Spielmechanikfreigabe.
+Jeder Auftrag bekommt einen eigenen Dateinamen `recherche/AVERETH_276_FORSCHUNG_<ID>_<THEMA>.md` und bei Bedarf einen gleichnamigen Belegordner. Neue Ideen und Restpunkte werden nach [01](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister) dem Register zugeordnet; keine parallelen eigenmächtigen Änderungen an Kanon, Roadmap oder Produkt. Keine automatische neue Spielmechanikfreigabe.
 
 ## Historische Planung
 

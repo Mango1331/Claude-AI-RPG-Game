@@ -9,7 +9,7 @@
 | Verbindliche Spielregeln und aktuelle Entwicklungsentscheidungen | [02 · Design-Kanon](02_DESIGN_KANON.md) |
 | Forschungsberichte, Gegenreviews und technische Abnahmen | [Forschungsindex](recherche/README.md) · [06 · Etappen](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md) · [Fachplanarchiv](patch_plans_10b/README.md) |
 | Echte persönliche und automatisierte Runs | [Aktuelle Testbasis](testrun_10b/README.md) · [Runarchiv](testrun_10b/archiv/README.md) · [Messungen](testrun_10b/durchschnittsmessungen/README.md) |
-| Spätere Features | [Ideenkatalog](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) |
+| Ideen, Umsetzungs- und Entscheidungsstand, spätere Features | [Ideen- und Entscheidungsregister](ideenregister/REGISTER.md) (Quelle `ideenregister/register.json`) · [04 · Übersicht](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [07 · Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) |
 
 ## Einstieg eines neuen GPT-Chats
 
@@ -28,7 +28,8 @@ Lies auf dem verifizierten main zunächst vollständig:
 - 01_ARBEITSWEISE_GPT_CODEX.md – Rollen, Freigaben, Arbeitsweise, Modellwahl und Prüfregeln.
 - 03_AKTUELLER_PROJEKTSTAND.md – Übergabestand, aktuelle Referenzen, offene Befunde und nächste Schritte.
 - 02_DESIGN_KANON.md – verbindliche Spielregeln und Architekturgrundsätze. Lies ihn bei der Projektübernahme vollständig, falls nötig in Abschnitten; historische oder durch spätere Entscheidungen ersetzte Regeln nicht als aktuellen Kanon behandeln.
-- 04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md und 07_ROADMAP_NACH_10B_ENTWURF.md – offene Ideen, zurückgestellte Vorhaben, Forschungsaufträge und Entscheidungsgeschichte.
+- ideenregister/register.json (einzige gepflegte Quelle; lesbar als ideenregister/REGISTER.md) und das daraus erzeugte 04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md – alle Ideen mit getrenntem Umsetzungs- und Entscheidungsstand, verworfene und ersetzte Ansätze (Entscheidungsgedächtnis ENT-…) und die Zuordnung historischer Kennungen (ideenregister/ZUORDNUNG.md). Neue Ideen und Nutzerentscheidungen ordnest du nach 01 dem Register zu; Reviewer-Empfehlungen sind keine Nutzerentscheidungen.
+- 07_ROADMAP_NACH_10B_ENTWURF.md – strategische Auswahl künftiger Richtungen und Forschungsaufträge, kein zweites Register.
 
 Ermittle darüber hinaus anhand der jüngsten Commits auf main, des Entwicklungsbranches und der aktuellen Indizes, ob seit dem letzten Projektstand weitere Reviews, Forschungsberichte, Testoriginale oder Teilimplementierungen veröffentlicht wurden. Insbesondere können neue Runordner oder Forschungsergebnisse schon existieren, bevor 03 aktualisiert wird. Ein Dokumentationsstand ist ein Snapshot, kein Beweis, dass seitdem nichts geschehen ist.
 

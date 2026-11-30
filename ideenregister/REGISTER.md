@@ -1,0 +1,2269 @@
+# Avereth – Ideen- und Entscheidungsregister (Detailansicht)
+
+> **Erzeugt aus [`register.json`](register.json) mit `python3 -I ideenregister/register.py --schreiben`. Nicht von Hand bearbeiten.** Kompakte Übersicht: [04](../04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · Zuordnung historischer Kennungen: [ZUORDNUNG.md](ZUORDNUNG.md).
+
+## Begriffe
+
+| Umsetzung | Bedeutung |
+|---|---|
+| umgesetzt | Kern im Produkt belegt (Code oder Kanon mit Abnahme). Natürliche Bewährung ist damit nicht behauptet. |
+| teilweise | Ein Teil ist umgesetzt; Besitzstand und offener Rest sind benannt. |
+| nicht umgesetzt | Im Produkt nicht vorhanden. |
+| ungeklärt | Aus Quellen und Code nicht sicher bestimmbar; nicht geraten. |
+
+| Entscheidung | Bedeutung |
+|---|---|
+| beschlossen | Nutzer oder Kanon hat die Umsetzung bzw. Regel beschlossen. |
+| gewünscht | Der Nutzer hat den Wunsch oder die Richtung geäußert; Umfang und Umsetzung sind nicht beschlossen. |
+| vorgeschlagen | Nur von GPT, Claude, Codex, Sol, Fable, einem Fachplan oder einer Ideenliste vorgeschlagen; keine Nutzerentscheidung. |
+| zur Entscheidung | Ausdrücklich als offene Nutzerentscheidung markiert. |
+| zurückgestellt | Ausdrücklich vertagt (Nutzer, Kanon, Roadmap oder Reviewer); die Bedingung steht im Eintrag. |
+| abgelehnt | Vom Nutzer oder Kanon abgelehnt; Einzelheiten im Entscheidungsgedächtnis. |
+
+**Wer entscheidet:** Nutzer und Kanon sind verbindlich; „Reviewer (…)“, „Fachplan“, „Analyse“, „Katalog“ und „Roadmap“ bezeichnen Empfehlungen oder Planstände, keine Nutzerentscheidungen.
+
+**Forschung:** aktuelle Zuordnung zu den Forschungsbereichen A UI-Gesamtqualität, B Lebendige Welt und PULSE, C NPC-Tiefe und Beziehungen, D Neue Abenteuerfamilien, E Progression F–S und Wirtschaft, F Performance, G Explorative Spielideen, H Historische Ideen und Entscheidungen (abgeschlossen). Sie kann sich ändern; die Kennung bleibt.
+
+## WELT – Welt, PULSE und Orte
+
+<a name="welt-01"></a>
+
+### WELT-01 · PULSE: ein deterministisches Ereignisfenster je geeignetem Zug
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Pakete A/C/B .162–.168; Zählweise .269 (ENT-47)) · **Forschung:** B
+- **Besitzstand:** Pakete A (.162), C (.164), B (.167); seit .269 additive Chance außerhalb von Dungeons; Pakete A/C/B .162–.168; seit .269 additive Chance mit Kappe
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/pulse.js:340–344` · `content/rules.json pulse.additive`
+- **Quellenhinweise aus Bericht D:** W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19
+- **Aliase:** `INV:H-B01`, `REG:WELT-01`
+- **Historische Kennungen:** `33.W5`, `141.TRV.03`, `141.TRV.04`, `141.TRV.06`
+- **Siehe:** [WELT-15](#welt-15), [ENT-47](#ent-47)
+- **Belege:** [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [PULSE-Plan](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Codebeleg C18](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-02"></a>
+
+### WELT-02 · ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (04.11.: kein eigener Reisewurf (ENT-14)) · **Forschung:** –
+- **Besitzstand:** Reiserahmen des einen PULSE-Fensters; Reisehalt .181
+- **Quellenhinweise aus Bericht D:** W6, K12
+- **Aliase:** `REG:WELT-02`
+- **Historische Kennungen:** `33.W6`, `K20.K12`, `S141.4.2.hash`
+- **Siehe:** [ENT-14](#ent-14)
+- **Belege:** [Bericht D §3 (WELT-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-03"></a>
+
+### WELT-03 · Gefahr bei Rast und Warten außerhalb sicherer Unterkunft
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Nutzerfeedback .26 (6a), Paket C) · **Forschung:** –
+- **Besitzstand:** Paket C .164, Dungeon .167
+- **Spielerwunsch:** User02/04/08 (Rastgefahr)
+- **Quellenhinweise aus Bericht D:** W7, 6a, U02/U04/U08
+- **Aliase:** `REG:WELT-03`
+- **Historische Kennungen:** `33.W7`, `S141.6a.rast`
+- **Siehe:** [WELT-11](#welt-11)
+- **Belege:** [Bericht D §3 (WELT-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-04"></a>
+
+### WELT-04 · Begrenzte NPC- und Fraktionsuhren
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (Roadmap 21.11.: erst nach belastbarer E2/E3-/PULSE-Evidenz) · **Forschung:** B/C
+- **Offener Rest:** wenige Uhren je Region mit kleinen engine-eigenen Folgen
+- **Bedingung:** nach belastbarer E2/E3-/PULSE-Evidenz
+- **Leitplanke:** Uhr bildet Absicht ab, kein Drehbuch; nur kleine engine-eigene Folgen, nie XP/Geld/Kampf; Uhr bildet Absicht ab, kein Drehbuch; nie XP/Geld/Kampf
+- **Abweichende Einstufung der Quellberichte:** HIS stufte „offen“ ein; INV und REG „zurückgestellt“. Entschieden nach Roadmap 21.11. (ausdrückliche Vertagung): zurückgestellt.
+- **Quellenhinweise aus Bericht D:** W8, AIR §4.2
+- **Aliase:** `INV:H-B03`, `REG:WELT-04`, `HIS:IK-B03`
+- **Historische Kennungen:** `33.W8`, `141.NPC.09`, `04.mem.uhren`
+- **Siehe:** [NPC-06](#npc-06), [ENT-56](#ent-56)
+- **Belege:** [Recherche §4.2](../recherche/AI_RPG_RECHERCHE_20261028.md#42-npc--und-fraktionsuhren) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-05"></a>
+
+### WELT-05 · Gerüchte und Wissensweitergabe außerhalb der Szene
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Reviewer (Claude/GPT 28.10.) (nur „bei nachgewiesenem Bedarf“) · **Forschung:** B
+- **Besitzstand:** Quellenwissen told/rumor/inferred mit Haltung „suspects“ innerhalb der Szene; Gerücht als Quelle („suspects“), Orte „by rumour“, Dungeon-Hörensagen
+- **Offener Rest:** Verbreitung über Zeit, Ort, kontaktreiche Berufe; Geheimnisse nie; Weitergabe zwischen NPCs über Ort/Beruf/Beziehung mit Verzögerung
+- **Bedingung:** bei nachgewiesenem Bedarf
+- **Leitplanke:** keine Engine-Verfälschungen, kein globaler Ruf, Geheimnisse nie
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/delta.js:581–610`
+- **Quellenhinweise aus Bericht D:** W9, AIR §4.3
+- **Aliase:** `INV:H-B04`, `REG:WELT-05`, `HIS:IK-B04`
+- **Historische Kennungen:** `33.W9`, `141.NPC.08`, `04.mem.geruechte`
+- **Siehe:** [ENT-20](#ent-20)
+- **Belege:** [Recherche §4.3](../recherche/AI_RPG_RECHERCHE_20261028.md#43-wissensverbreitung-außerhalb-der-szene) · [Codebeleg C14](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-06"></a>
+
+### WELT-06 · Story Sifting: einzelner Anschlusshinweis aus echten Events
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Claude/GPT 28.10.) (nur „bei nachgewiesenem Bedarf“) · **Forschung:** B
+- **Offener Rest:** Muster wie Rettung → Wiedersehen, Frist fällig; höchstens ein Hinweis je Zug, nie gebucht; höchstens ein Hinweis je Zug aus gebuchten Events
+- **Leitplanke:** nie gebucht, keine Quest, keine neue Wahrheit
+- **Quellenhinweise aus Bericht D:** W10, AIR §4.5, FB203 §8
+- **Aliase:** `INV:H-B05`, `REG:WELT-06`, `HIS:IK-B05`
+- **Historische Kennungen:** `33.W10`, `04.mem.sifting`
+- **Siehe:** [ENT-20](#ent-20)
+- **Belege:** [Recherche §4.5](../recherche/AI_RPG_RECHERCHE_20261028.md#45-story-sifting-nur-als-erzählhinweis) · [Codebeleg C15](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (WELT-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-07"></a>
+
+### WELT-07 · Erkundungs- und Fundvielfalt außerhalb von Kämpfen
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (L2 zurückgestellt (Roadmap 28.11.)) · **Forschung:** G
+- **Besitzstand:** Campausstattung L1 und Suche .204, sichtbare Bodenfunde .157
+- **Offener Rest:** L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial
+- **Bedingung:** Forschung G
+- **Leitplanke:** keine Gratisbeute, kein freier Lootkatalog
+- **Spielerwunsch:** User01/02/04/07 (Höhlen, Banditenlager, Campplündern)
+- **Quellenhinweise aus Bericht D:** Q4-Teil, K13, L2, U01/U02/U04/U07P2
+- **Aliase:** `INV:H-D10`, `REG:WELT-07`, `HIS:IK-G03`
+- **Historische Kennungen:** `K20.K13`, `33.Q4`, `S0511.explorationsbeute`, `S1911.elitematerial`, `S2811.L2`, `FPCAMP.L2`, `04.erkundung`, `04.mem.funde`, `SU01.loot`, `SU07.camp`, `SU0611.welt`
+- **Siehe:** [MON-06](#mon-06)
+- **Belege:** [Camp/Suche](../patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md) · [33 Kandidaten Q4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §3 (WELT-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-G03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-08"></a>
+
+### WELT-08 · Monster-Sapienz, Lageanlässe, Populationen, sapiente Anführer, Monsterkulturen
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Reviewer (Monsteranalyse 28.10.) (Nutzerentscheidungen der Monsteranalyse §7 offen (MON-05)) · **Forschung:** G
+- **Besitzstand:** Populationen .132; Temperament und Kapitulation intelligenter NPC-Gegner; Population/Lebensstadium und örtliche Gefahr (.261–.263)
+- **Offener Rest:** Kreaturen im Kampf stets sapient:false; Paket C (C1–C4); Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E
+- **Bedingung:** Forschung E/G
+- **Leitplanke:** keine Moralzahl, keine Ökosimulation
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:88` · `src/v4/population.js`
+- **Quellenhinweise aus Bericht D:** K3, MON C1–C4
+- **Aliase:** `INV:H-K04`, `REG:WELT-08`, `HIS:IK-G01`
+- **Historische Kennungen:** `33.K3`, `04.monster`, `04.mem.kulturen`, `RMON.C`
+- **Siehe:** [MON-05](#mon-05), [KAMPF-07](#kampf-07)
+- **Belege:** [Monsteranalyse Paket C](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [E-Rang (Population)](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (WELT-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-G01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-09"></a>
+
+### WELT-09 · Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (.190–.265) · **Forschung:** User21
+- **Besitzstand:** Ortsbuch .190, Szene/Wahrnehmung .221, Ortswahl .245, Ortsidentität .264, Reisefluss .265; Ortsbuch .190, Ortsidentität .264, Szene/Wahrnehmung .221, Reisefortsetzung
+- **Beobachtung:** Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund
+- **Quellenhinweise aus Bericht D:** K10, U05C–U20, O1/O2
+- **Aliase:** `INV:H-D11`, `REG:WELT-09`
+- **Historische Kennungen:** `141.TRV.01`, `141.TRV.02`, `141.TRV.05`, `141.TRV.07`, `141.TRV.08`, `K20.K10`, `FP190O.resolver`, `SU05C.raeume`
+- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Kanon §4](../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life) · [Bericht D §3 (WELT-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-10"></a>
+
+### WELT-10 · Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (Fachplan .208 §2 stellte tödliche Sturzsimulation zurück) · **Forschung:** G
+- **Spielerwunsch:** User09
+- **Quellenhinweise aus Bericht D:** U09, Fachplan .208 §2
+- **Aliase:** `REG:WELT-10`, `HIS:IK-G06`
+- **Historische Kennungen:** `FP208.natur`
+- **Belege:** [Fachplan .208](../patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Bericht D §3 (WELT-10)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-G06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-11"></a>
+
+### WELT-11 · Vorsichtsmaßnahmen (Wache, verstecktes Lager) senken das Rastrisiko
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Recherche 28.10.) (Paket C kennt nur „Dach“) · **Forschung:** B
+- **Quellenhinweise aus Bericht D:** AIR Z. 64
+- **Aliase:** `REG:WELT-11`
+- **Belege:** [Recherche 28.10. §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Bericht D §3 (WELT-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-12"></a>
+
+### WELT-12 · PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (zwei Nutzerentscheidungen (Tiefenanalyse 15.11. §10)) · **Forschung:** B
+- **Offener Rest:** zwei offene Nutzerentscheidungen (bekannte Personen bevorzugen, Gesprächsschutz weich/hart); A1–A3 als Plan
+- **Bedingung:** natürliche Beobachtung; Forschung B
+- **Quellenhinweise aus Bericht D:** PUL §10.1/10.2, NPC-B1-Plan
+- **Aliase:** `INV:H-B08`, `REG:WELT-12`, `HIS:IK-B02`
+- **Historische Kennungen:** `RPULSENPC.B`, `RPULSENPC.C`, `FPPULSEA.A`
+- **Belege:** [Tiefenanalyse 15.11.](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [PULSE/NPC-Analyse §9/§10](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Fachplan PULSE-NPC A](../patch_plans_10b/FACHPLAN_PULSE_NPC_A_BEGEGNUNGSBUCHUNG_2026-11-15.md) · [Bericht D §3 (WELT-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-13"></a>
+
+### WELT-13 · Städte-Grundgerüst / Stadtgenerator; Offline-Prüfung des Ortsgraphen
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Nutzeridee Mauer + Distrikte (Diskussion 29.11.)) · **Forschung:** G
+- **Besitzstand:** Gewerbe je Siedlungsgröße (settlement.js); Szene als Standard, `scene.approaching` (.269)
+- **Offener Rest:** Generator für Mauer/Distrikte, Ortsgraph-Prüfung; größenabhängige Viertel als späteres Paket
+- **Leitplanke:** keine feste Viertelzahl
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/settlement.js`
+- **Quellenhinweise aus Bericht D:** DOR, CRAFT #4
+- **Aliase:** `INV:H-B09`, `REG:WELT-13`, `HIS:IK-B10`
+- **Historische Kennungen:** `RDISK.stadt`, `RUSER16.B`
+- **Belege:** [Diskussion 29.11.](../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [User16](../recherche/AVERETH_USER16_ORTS_UND_SZENENARCHITEKTUR_ENTSCHEIDUNGSVORLAGE.md) · [Bericht D §3 (WELT-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte) · [Bericht HIS §4 (IK-B10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-14"></a>
+
+### WELT-14 · Obhut von Bodenobjekten als Zustand (Diebstahl, Fundsachen, Lager)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Gegenreview .275 §9) (Architekturfrage) · **Forschung:** G
+- **Quellenhinweise aus Bericht D:** F275 §9
+- **Aliase:** `REG:WELT-14`
+- **Belege:** [Bericht D §3 (WELT-14)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte)
+
+<a name="welt-15"></a>
+
+### WELT-15 · PULSE Paket D: Auswertung und Feinjustierung
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Kanon (Kanon §8 [GEPLANT]; nach natürlichen Läufen) · **Forschung:** B
+- **Besitzstand:** .269 änderte Chance und Zählweise außerhalb des Pakets (ENT-47); .269: additive Chance (Basis 3, Umgebung, Tageszeit, +1 je Fehlwurf bis +10, Kappe 40 %) nach User19
+- **Offener Rest:** Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“, PULSE-Fenster auf dem kombinierten Rückweg (F1 b); weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit)
+- **Bedingung:** natürliche Daten (User21); Forschung B; natürliche Daten User21; Forschung B
+- **Leitplanke:** Kanon §8 beschreibt noch die Paket-A-Formel (Drift, siehe Bericht §6)
+- **Aliase:** `INV:H-B02`, `HIS:IK-B01`
+- **Historische Kennungen:** `KAN.pulseD`, `S2111.pulseD`, `R269.pulse`, `SU19.pulse`, `RUIEV.F1b`, `FPPULSE.10`
+- **Siehe:** [WELT-01](#welt-01), [ENT-47](#ent-47)
+- **Belege:** [PULSE-Umsetzungsplan Paket D](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Abnahme .269 (additive Formel)](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [PULSE-Plan §6/§10](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · [Codebeleg C22](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht HIS §4 (IK-B01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-16"></a>
+
+### WELT-16 · Fremde Abenteurergruppen und wiederkehrende Abenteurer
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Katalog (141er) · **Forschung:** B/G
+- **Besitzstand:** Abenteurergruppen auf Dungeonebenen; benannte fremde Gruppen in Living Dungeons, fremde Clears ohne PC-Credit
+- **Offener Rest:** wiederkehrende Abenteurer außerhalb von Dungeons
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/living.js:414`
+- **Aliase:** `INV:H-B07`, `HIS:IK-B08`
+- **Historische Kennungen:** `141.NPC.10`, `141.DUN.12`
+- **Belege:** [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bericht HIS §4 (IK-B08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-17"></a>
+
+### WELT-17 · Routenbewertung / Gefahrenkarte (sicherer, normaler, gefährlicher Weg)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (PULSE-Designidee User19) (in .269 ausdrücklich nicht umgesetzt) · **Forschung:** B
+- **Offener Rest:** braucht kanonische Geografie, Verkehr und Wachen
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/rules.json pulse.additive.note „No route rating“`
+- **Aliase:** `HIS:IK-B07`
+- **Belege:** [Abnahme .269](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Bericht HIS §4 (IK-B07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="welt-18"></a>
+
+### WELT-18 · Wetter und Ressourcen als PULSE-Modifikatoren
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Claude 15.11.) („jetzt nicht begründet“) · **Forschung:** B
+- **Aliase:** `HIS:IK-B09`
+- **Belege:** [Tiefenanalyse 15.11. §2](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md) · [Bericht HIS §4 (IK-B09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## NPC – NPC-Gedächtnis und Beziehungen
+
+<a name="npc-02"></a>
+
+### NPC-02 · Stabile NPC-Identität, Wiederbegegnung und Rollenwissen
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (E0–E2 .158–.192) · **Forschung:** –
+- **Besitzstand:** E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252
+- **Quellenhinweise aus Bericht D:** W3-Kern, K09, U16, U79
+- **Aliase:** `INV:H-C01`, `REG:NPC-02`
+- **Historische Kennungen:** `33.W3`, `K20.K09`, `141.NPC.01`, `141.NPC.05`, `141.NPC.06`
+- **Siehe:** [NPC-11](#npc-11)
+- **Belege:** [Kanon §3](../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding) · [NPC-Analyse](../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [Bericht D §3 (NPC-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="npc-03"></a>
+
+### NPC-03 · Absprachen und Persönlichkeitsanker (E2-B/E3)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (D1–D13 (09.11.), .172–.183) · **Forschung:** C
+- **Besitzstand:** Absprachen .172/.173, Anker voice/manner/interest .174, V-1 .183; E2-B .172/.173, E3 .174, V-1 .183
+- **Beobachtung:** Belegprüfung der Anker modellabhängig (P3); Ankeränderung natürlich kaum belegt; Kompaktkopf B1 im Code vorhanden (.200), D12 siehe NPC-11, Beziehungswandel siehe NPC-04
+- **Quellenhinweise aus Bericht D:** E3
+- **Aliase:** `INV:H-C02`, `REG:NPC-03`
+- **Historische Kennungen:** `33.W2`, `S0511.E2E3`, `FPNPCB1.B1`, `FPNPC.D12`
+- **Belege:** [Kanon §3](../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding) · [NPC-Fachplan](../patch_plans_10b/NPC_E2_E3_FACHPLAN.md) · [Bericht D §3 (NPC-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="npc-04"></a>
+
+### NPC-04 · Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (erst nach realen E2/E3-Daten) · **Forschung:** C
+- **Offener Rest:** automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen
+- **Bedingung:** natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C
+- **Leitplanke:** kein Beziehungs- oder Punktesystem (ENT-09); keine Beziehungspunkte, keine zweite Dossierbank
+- **Quellenhinweise aus Bericht D:** W2-Rest, E4 (NPC), „NPC-Favoriten“, Entwurf 27.10., NKA §5.9
+- **Aliase:** `INV:H-C03`, `REG:NPC-04`, `HIS:IK-C01`
+- **Historische Kennungen:** `S141.3b.zweistufig`, `S0511.E4`, `04.mem.favoriten`, `141.NPC.07`, `RNPCK.7`
+- **Siehe:** [NPC-05](#npc-05), [NPC-12](#npc-12), [ENT-09](#ent-09)
+- **Belege:** [NPC-Analyse §6/§7](../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [141-Archiv §3b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Codebeleg C07](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (NPC-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-C01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-05"></a>
+
+### NPC-05 · Spieler markiert wichtige NPCs (`#npc pin`)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (NPC-Fachplan D7: außerhalb E2/E3) · **Forschung:** C
+- **Spielerwunsch:** User01 (Befehl zum Merken wichtiger NPCs)
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/commands.js (#npc nur Infopanel)`
+- **Quellenhinweise aus Bericht D:** `#NPC Name`, D7, U01 Z24
+- **Aliase:** `REG:NPC-05`
+- **Historische Kennungen:** `S141.3b.npcbefehl`, `S0511.npcpin`, `SU01.npcbefehl`
+- **Belege:** [Bericht D §3 (NPC-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="npc-06"></a>
+
+### NPC-06 · NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (nach E4 und PULSE-Evidenz) · **Forschung:** C/B
+- **Offener Rest:** begrenzte Absichten mit kleinen Folgen während Abwesenheit
+- **Bedingung:** nach E4 und PULSE-Evidenz
+- **Leitplanke:** keine Tick-Agenten je NPC (ENT-08)
+- **Quellenhinweise aus Bericht D:** W4, E5 (heute), E6 (NKA)
+- **Aliase:** `INV:H-C04`, `REG:NPC-06`, `HIS:IK-C02`
+- **Historische Kennungen:** `33.W4`, `S0511.E5`
+- **Siehe:** [WELT-04](#welt-04)
+- **Belege:** [Roadmap 21.11. §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [.261 §8](../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md) · [Bericht D §3 (NPC-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-C02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-07"></a>
+
+### NPC-07 · Plausible kleine Tagesroutinen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (33er W3 „optional“) · **Forschung:** B/C
+- **Offener Rest:** wenige typische Orte/Zeiten für Stammpersonal
+- **Bedingung:** nur bei belegtem Kontinuitätsbedarf
+- **Leitplanke:** nur als erzählerischer Hinweis; keine NPC-Tagesablauf-Simulation (V3 .251)
+- **Einwand:** Reviewer (GPT .251, Claude 04.11.): keine Tagespläne als Engine-Zustand (ENT-56) – Reviewereinwand, keine Nutzerentscheidung
+- **Quellenhinweise aus Bericht D:** W3-Option, 141#57–70
+- **Aliase:** `INV:H-B06`, `REG:NPC-07`, `HIS:IK-B06`
+- **Historische Kennungen:** `141.NPC.02`, `04.mem.routinen`
+- **Siehe:** [ENT-56](#ent-56)
+- **Belege:** [33 Kandidaten W3](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [.251 §7 (V3 verworfen)](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [Bericht D §3 (NPC-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-B06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-08"></a>
+
+### NPC-08 · NPC-Gedächtnis einsehbar und gezielt korrigierbar
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Richtung bestätigt (Analyse .200 §9); Umfang offen) · **Forschung:** C/A
+- **Besitzstand:** #npc-Infopanel, Personenkarten mit Spielerwissen (UI-I3 nur lesend)
+- **Offener Rest:** protokollierte Korrektur (letzte Absprache, später ältere Einträge); Umfang der Geheimniseinsicht; Herkunft sichtbar, Korrektur der letzten unabhängigen Absprache
+- **Leitplanke:** nur Spielerwissen (F9); keine frei editierbaren JSON-Pfade; Geheimnisse getrennt
+- **Quellenhinweise aus Bericht D:** .200-Zielbild §6, A200 §5/§9
+- **Aliase:** `INV:H-C07`, `REG:NPC-08`, `HIS:IK-C07`
+- **Historische Kennungen:** `Z08.6`, `R200.memoryeditor`
+- **Siehe:** [UI-I3](#ui-i3)
+- **Belege:** [Analyse .200 §9](../recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md#9-bestätigtes-ziel-und-noch-offene-ausgestaltung) · [Zielbild 08 §6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md) · [Analyse .200 §5](../recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md) · [Bericht D §3 (NPC-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht HIS §4 (IK-C07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-10"></a>
+
+### NPC-10 · Bogen-Gedächtnis: verdichtete Beziehungsgeschichte an Szenenbrüchen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Recherche 28.10.) (erst nach Messung) · **Forschung:** C/F
+- **Offener Rest:** Event mit Quell-IDs, verfällt mit Quelle
+- **Bedingung:** nach Messung der Abruflücken
+- **Aliase:** `INV:H-C05`, `HIS:IK-C03`
+- **Historische Kennungen:** `S3010.7a.bogen`
+- **Siehe:** [TECH-05](#tech-05)
+- **Belege:** [Recherche §4.4](../recherche/AI_RPG_RECHERCHE_20261028.md#44-bogen-gedächtnis-ebene-4-erst-nach-der-messung-aus-3b) · [Bericht HIS §4 (IK-C03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-11"></a>
+
+### NPC-11 · Kontinuitäts-Restbefunde (P3, nur bei natürlichem Befund)
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Reviewer (GPT/Claude) (kein Vorabpatch) · **Forschung:** C
+- **Besitzstand:** Kontinuität .210–.269
+- **Offener Rest:** belegfreier enter-Pfad (D12), Teillieferung relevant (V-2), Schalterbuchung ohne Verb (V-3), „last meaningful“ (K3), parteilose Absprachen (K5), unbenannte NPCs (K6), U19-P1–P3, getrennter Verbündeter nach Sichtverlust; NPC-Ressourcen im Gespräch, Identitätsbeschreibung, Awareness, met_evidence
+- **Bedingung:** gezählte Fehlfälle in natürlichen Läufen; weitere natürliche Evidenz
+- **Leitplanke:** keine Wortlisten, keine Munitionsmechanik
+- **Aliase:** `INV:H-C09`, `HIS:IK-C06`
+- **Historische Kennungen:** `R268.U19`, `R245.wiedererkennung`
+- **Belege:** [Kontinuitätsaudit](../recherche/NPC_E2_E3_KONTINUITAETSAUDIT_OPUS55.md) · [GPT .268](../recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) · [.245](../recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md) · [Bericht HIS §4 (IK-C06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="npc-12"></a>
+
+### NPC-12 · Reichweite von Flirt und Romantik; bewusstes Verblassen unwichtiger Momente
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (NPC-Kontinuitätsanalyse §7 Nr. 4–5) · **Forschung:** C
+- **Leitplanke:** keine automatische Zuneigung aus Flirt (ENT-09)
+- **Aliase:** `HIS:IK-C04`
+- **Belege:** [NPC-Kontinuitätsanalyse](../recherche/NPC_KONTINUITAET_ANALYSE_20261104.md) · [Bericht HIS §4 (IK-C04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## PARTY – Party und Begleiter
+
+<a name="party-01"></a>
+
+### PARTY-01 · Dauerhafte Party, gemeinsamer Kampf, Teilung
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (D1–D12, .217–.267) · **Forschung:** –
+- **Spielerwunsch:** User14, User18
+- **Quellenhinweise aus Bericht D:** U14, U18
+- **Aliase:** `REG:PARTY-01`
+- **Belege:** [Kanon „Dauerhafte Party“](../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich) · [Bericht D §3 (PARTY-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="party-02"></a>
+
+### PARTY-02 · Party-Onboarding: wann und wie einladen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** A
+- **Spielerwunsch:** User18
+- **Quellenhinweise aus Bericht D:** U18 Z3, Z15
+- **Aliase:** `REG:PARTY-02`
+- **Belege:** [Bericht D §3 (PARTY-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="party-03"></a>
+
+### PARTY-03 · Mehrfacheinladung in einem Zug
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** A/C
+- **Spielerwunsch:** User18 (wie bei #assign)
+- **Quellenhinweise aus Bericht D:** U18_02 Z1
+- **Aliase:** `REG:PARTY-03`
+- **Historische Kennungen:** `SU18A.mehrfach`
+- **Belege:** [Bericht D §3 (PARTY-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="party-04"></a>
+
+### PARTY-04 · P7: Party-Rückübersetzung im X-Vertrag vereinfachen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (bis natürliche E-Kampagne) · **Forschung:** F/C
+- **Quellenhinweise aus Bericht D:** V252C Z. 126
+- **Aliase:** `REG:PARTY-04`
+- **Belege:** [Validierung .252](../recherche/AVERETH_252_VALIDIERUNGSVEREINFACHUNG_ABNAHME.md) · [Bericht D §3 (PARTY-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="party-05"></a>
+
+### PARTY-05 · Begleiter: Abfangen, Warten, Obergrenze, eigenes Wachstum, Nachlass, E-Söldner
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Fachplan/Reviewer · **Forschung:** C
+- **Besitzstand:** .217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung
+- **Offener Rest:** Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug
+- **Bedingung:** natürliches Spiel; Forschung C
+- **Quellenhinweise aus Bericht D:** PSF §4/§10/§12, Party-Fachplan Z. 138/148
+- **Aliase:** `INV:H-C08`, `REG:PARTY-05`
+- **Historische Kennungen:** `RPARTY.offen`, `R261CL.begleiter`
+- **Siehe:** [PROG-10](#prog-10)
+- **Belege:** [Kanon Party](../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich) · [Party-Fachplanung §12](../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md) · [Bericht D §3 (PARTY-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+## KAMPF – Kampf und Aktionen
+
+<a name="kampf-01"></a>
+
+### KAMPF-01 · Haupt- und Nebenaktion je Zug inkl. Charge-Extraband und NPC-Taktik
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (designbeschlossen, .208) · **Forschung:** –
+- **Besitzstand:** .208 Engine, .209 kompakte Auswahl
+- **Quellenhinweise aus Bericht D:** K1, .192-D, U06/U11
+- **Aliase:** `INV:H-K01`, `REG:KAMPF-01`
+- **Historische Kennungen:** `33.K1`
+- **Belege:** [Kanon §5](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Codebeleg C12](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="kampf-02"></a>
+
+### KAMPF-02 · Flucht und Verfolgung (Chase)
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Mechanik seit .154; C1–C3 nur Optionen) · **Forschung:** User21
+- **Besitzstand:** pcFlee/escapeRoll/chase; pcFlee/escapeRoll/chase im Kampf
+- **Offener Rest:** natürliche End-to-End-Abnahme (C0), Optionen C1–C3; natürliche End-to-End-Abnahme; Fluchtwerte/Gruppenmalus
+- **Bedingung:** Befund in User21; nur bei reproduzierter Lücke
+- **Leitplanke:** kein neues Chase-Minispiel
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:1348–1351`
+- **Quellenhinweise aus Bericht D:** Q4-Teil, Chase-Plan Z1–Z14
+- **Aliase:** `INV:H-K06`, `REG:KAMPF-02`, `HIS:IK-E08`
+- **Historische Kennungen:** `S33.q4.c0`, `S33.q4.c13`, `S33.q4.menschentest`, `FPKAMPFW.flucht`
+- **Belege:** [33 Kandidaten Q4 Ist-Stand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Codebeleg C11](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-04"></a>
+
+### KAMPF-04 · Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Monsteranalyse 28.10.) (Gate (Main/Minor, F→E) erfüllt; Nutzerentscheidungen der Monsteranalyse offen) · **Forschung:** G/E
+- **Offener Rest:** zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit
+- **Bedingung:** historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt
+- **Leitplanke:** nur mit Enginewirkung
+- **Einwand:** GPT (Gegenreview Monsteranalyse, 28.10.): zuerst nur ein Signaturtyp mit Enginewirkung und taktischer Gegenmöglichkeit; ein Körperteil als Beute erzwingt keinen Kampfeffekt
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:413 (Resistenz nur über Passive)`
+- **Quellenhinweise aus Bericht D:** K4, K17, MON B1/B3/B4, 141#14–28/71–87
+- **Aliase:** `INV:H-K05`, `REG:KAMPF-04`, `HIS:IK-G02`
+- **Historische Kennungen:** `33.K4`, `K20.K17`, `141.DUN.07`, `141.PRG.10`, `04.mem.bossphasen`, `RMON.B`
+- **Siehe:** [MON-05](#mon-05), [ENT-19](#ent-19)
+- **Belege:** [Monsteranalyse Paket B](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Codebeleg C10](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-05"></a>
+
+### KAMPF-05 · Summons
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Recherche 28.10.) (Gate „nach Main/Minor“ erfüllt) · **Forschung:** E/G
+- **Offener Rest:** Hypothese: ein Wesen, Befehl kostet Minor
+- **Bedingung:** historisches Gate Main/Minor seit .208 erfüllt
+- **Leitplanke:** ein Wesen, Befehl = Nebenaktion, keine Gratisaktionen
+- **Einwand:** GPT-Einwand (Recherche 28.10., angenommen): nur Prototyp-Hypothese, keine Balance ohne Aktionsökonomie
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:75 (nur Kommentar)`
+- **Quellenhinweise aus Bericht D:** K6, AIR §4.7
+- **Aliase:** `INV:H-K10`, `REG:KAMPF-05`, `HIS:IK-E05`
+- **Historische Kennungen:** `33.K6`, `04.mem.summons`
+- **Belege:** [Recherche §4.7](../recherche/AI_RPG_RECHERCHE_20261028.md#47-summons-und-begleiter) · [Codebeleg C09](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-06"></a>
+
+### KAMPF-06 · Erweiterte AoE (Mehrband, Sektor, Geometrie)
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Kanon (Kanon §9: erst bei konkretem Bedarf) · **Forschung:** E
+- **Besitzstand:** Band-AoE, eindeutiges Band .157, extra_band
+- **Offener Rest:** einzelne Mehrband-Skills
+- **Bedingung:** konkreter Spielbedarf
+- **Leitplanke:** Band-AoE nicht neu bauen
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/skills.js (area, extra_band)`
+- **Quellenhinweise aus Bericht D:** K7, U01 Z4/Z14, U05B
+- **Aliase:** `INV:H-K09`, `REG:KAMPF-06`, `HIS:IK-E06`
+- **Historische Kennungen:** `33.K7`, `S3010.7d.mehrband`, `S3010.7d.sektoren`, `04.mem.aoe`
+- **Belege:** [Katalog 30.10. §7d](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (KAMPF-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-07"></a>
+
+### KAMPF-07 · Kapitulation, Verhandlung und Zusatzwurf
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Nutzer (Zusatzwurf ausdrücklich ohne Freigabe (04)) · **Forschung:** E
+- **Besitzstand:** Surrender und Übergabe .214/.215, Teilfrieden; .214/.215 Surrender, Narratorentscheidung
+- **Offener Rest:** Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden
+- **Bedingung:** nur bei spielerischem Mehrwert (keine Freigabe)
+- **Spielerwunsch:** User13
+- **Quellenhinweise aus Bericht D:** 04-Zeile, U13
+- **Aliase:** `INV:H-K07`, `REG:KAMPF-07`, `HIS:IK-E09`
+- **Historische Kennungen:** `04.kapitulationswurf`, `R214.wurf`
+- **Belege:** [.215](../recherche/AVERETH_215_KAPITULATION_AUTORISIERUNG.md) · [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-08"></a>
+
+### KAMPF-08 · Stealth außerhalb des Kampfes: S2 heimliche Suche/TAKE und weitere leise Handlungen
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Nutzer (bis nach persönlichem Test (Fachplan 05.11.)) · **Forschung:** G
+- **Besitzstand:** S1 schleichende Bewegung (.156), Detection am erreichten Ort; D11 (.271)
+- **Offener Rest:** S2 heimliche Suche/TAKE, leises Überwinden von Hindernissen (attempt mit Detection), heimliches drop/give/use
+- **Leitplanke:** keine Diebstahl-/Geräuschsimulation
+- **Spielerwunsch:** User07
+- **Abweichende Einstufung der Quellberichte:** REG „offen“ (nur S2 betrachtet), INV „offen“ mit S1 als Kontext. Zusammengeführt als eine Idee mit Besitzstand S1 und Rest S2: teilweise.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/planner.js:86`
+- **Quellenhinweise aus Bericht D:** S2, U07P2
+- **Aliase:** `INV:H-K12`, `REG:KAMPF-08`, `HIS:IK-G04`
+- **Historische Kennungen:** `S0511.stealthS2`, `04.mem.s2`, `FPSTEALTH.weitere`
+- **Siehe:** [ENT-39](#ent-39)
+- **Belege:** [Fachplan S1/S2](../patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md) · [Bericht D §3 (KAMPF-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-09"></a>
+
+### KAMPF-09 · Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (nie entschieden) · **Forschung:** G/E
+- **Besitzstand:** .208: offener Erstschlag verbraucht genau eine eigene Phase, echter Hinterhalt getrennt
+- **Offener Rest:** Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler)
+- **Bedingung:** Beobachtung User21; Forschung E
+- **Leitplanke:** keine Gegner-KI-Simulation
+- **Spielerwunsch:** User02, User04, User18
+- **Quellenhinweise aus Bericht D:** U02 Z7, U04 Z3, U18_04 Z5
+- **Aliase:** `INV:H-K16`, `REG:KAMPF-09`
+- **Historische Kennungen:** `SU0511.firststrike`, `SU0611.firststrike`, `SU18B.ki`
+- **Belege:** [Abnahme .208 (offener Erstschlag)](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [User18](../testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt) · [Bericht D §3 (KAMPF-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="kampf-10"></a>
+
+### KAMPF-10 · Bewegliche, verwundbare Gegner (z. B. Magier) gegen Fernkampf-Dominanz
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** E
+- **Offener Rest:** einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit
+- **Bedingung:** Balance-Forschung E
+- **Leitplanke:** kein pauschaler Nerf aus Einzelfall
+- **Spielerwunsch:** User05
+- **Quellenhinweise aus Bericht D:** U05C Z3
+- **Aliase:** `INV:H-K17`, `REG:KAMPF-10`
+- **Historische Kennungen:** `SU05C.squishy`
+- **Belege:** [User05 Phase C](../testrun_10b/archiv/user-20261118-011503/originals/phase_c_user_feedback.txt) · [Bericht D §3 (KAMPF-10)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="kampf-11"></a>
+
+### KAMPF-11 · Kampfbalance-Prüfpunkte: Sidestep-Dominanz, Blink-Zweck, Solo-Aktionsverhältnis, Cleave+Guard
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Codex/Claude .208) (vor Zahländerung messen) · **Forschung:** E
+- **Offener Rest:** Prüfplan ohne Zahländerung
+- **Bedingung:** natürliche Daten; Forschung E
+- **Quellenhinweise aus Bericht D:** MM208 §2
+- **Aliase:** `INV:H-K13`, `REG:KAMPF-11`, `HIS:IK-E04`
+- **Historische Kennungen:** `R208MM.sidestep`, `FPBATCH22.T31`
+- **Siehe:** [KAMPF-13](#kampf-13)
+- **Belege:** [.208-Vergleich](../recherche/AVERETH_208_MAJOR_MINOR_RPG_VERGLEICH_BALANCE_2026-11-24.md) · [Bericht D §3 (KAMPF-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-12"></a>
+
+### KAMPF-12 · Kampfbewegung: Angriff mit Annäherung, Teilbewegung außerhalb des Kampfes, Konter/Lauer, volle Ambush-Phase
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Fachplan .192 (Variante A durch .208 entschärft) · **Forschung:** E
+- **Besitzstand:** Bandschritt als Nebenaktion (.208)
+- **Offener Rest:** Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build
+- **Bedingung:** HUD-/Freitextblockaden im Spiel
+- **Leitplanke:** keine stille Teilbuchung der Bewegung
+- **Quellenhinweise aus Bericht D:** .192-A/B/C, Main/Minor-Plan Z. 174
+- **Aliase:** `INV:H-K08`, `REG:KAMPF-12`, `HIS:IK-E02`
+- **Historische Kennungen:** `S2111.angriffannaeherung`, `S2811.konter`, `FP192.A`, `FP192.B`, `FP192.CD`, `FP208.kiten`
+- **Siehe:** [ENT-37](#ent-37)
+- **Belege:** [Fachplan .192](../patch_plans_10b/FACHPLAN_KAMPF_BEWEGUNG_ANGRIFF_192.md) · [Fachplan .208](../patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Bericht D §3 (KAMPF-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="kampf-13"></a>
+
+### KAMPF-13 · Fluchtmalus −10 → −5 je weiterem Verfolger; Gruppen-Burst
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Fachplan (Kampfwerte .71/.72) (historischer Balancekandidat) · **Forschung:** E
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:1350`
+- **Quellenhinweise aus Bericht D:** PATCH_KAMPFWERTE Schritt 3/4
+- **Aliase:** `REG:KAMPF-13`
+- **Belege:** [Kampfwerte-Plan](../patch_plans_10b/PATCH_KAMPFWERTE_GRUPPEN_FLUCHT.md) · [Bericht D §3 (KAMPF-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="kampf-14"></a>
+
+### KAMPF-14 · Echte ortsgebundene Deckung als PC-Nebenaktion
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Fachplan .208 (vorerst Seitwärtsschritt) · **Forschung:** E
+- **Quellenhinweise aus Bericht D:** Fachplan .208 Z. 54
+- **Aliase:** `REG:KAMPF-14`
+- **Belege:** [Bericht D §3 (KAMPF-14)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="kampf-15"></a>
+
+### KAMPF-15 · Aktionsökonomie-Erweiterungen: Flucht plus defensive Nebenaktion, spätere Minor-Skills, schnellerer Nahkampf
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Fachplan (Main/Minor) (braucht neue Nutzerentscheidung) · **Forschung:** E
+- **Aliase:** `HIS:IK-E03`
+- **Siehe:** [KAMPF-12](#kampf-12)
+- **Belege:** [Bericht HIS §4 (IK-E03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## MON – Monster und Beute
+
+<a name="mon-01"></a>
+
+### MON-01 · Monsterkörper, Bewaffnungsquelle und anatomische Beute
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (A1 .184, A2 .186) · **Forschung:** G
+- **Besitzstand:** A1 .184, A2-1–3 .186
+- **Offener Rest:** A1-β (Körperteilvokabular), A2-4 (Ausrüstung in DUNGEON AHEAD), Kreatur-Fernkampf D2, Standard-Loadouts, Entwaffnen; A2-4 (zurückgestellt), Fernkampfreichweite bewaffneter Kreaturen, Standard-Loadouts als Option
+- **Leitplanke:** kein globaler Art→Anker-Lock
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/loot.js:101` · `src/engine.js:557`
+- **Quellenhinweise aus Bericht D:** K2, A1/A2
+- **Aliase:** `INV:H-K02`, `REG:MON-01`, `HIS:IK-G05`
+- **Historische Kennungen:** `33.K2`, `S2111.a24`, `S3010.7b.loadouts`, `RMON.A`, `FPMON.D2`, `FPMON.beta`
+- **Belege:** [Kanon §4 A1/A2](../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life) · [Fachplan A1/A2](../patch_plans_10b/FACHPLAN_MONSTER_ANATOMIE_LOOT_A1_A2.md) · [Bericht D §3 (MON-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="mon-02"></a>
+
+### MON-02 · Besondere Belohnung Elite/Guardian/Boss (Bossloot V1)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (U1–U11, .193/.194) · **Forschung:** –
+- **Besitzstand:** .193/.194
+- **Quellenhinweise aus Bericht D:** Bossloot V1, U1–U11
+- **Aliase:** `INV:H-K03`, `REG:MON-02`
+- **Historische Kennungen:** `S2111.bossloot`
+- **Siehe:** [MON-06](#mon-06)
+- **Belege:** [Kanon §4](../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life) · [U1–U11](../patch_plans_10b/GEGENREVIEW_BOSSLOOT_GPT_ENTSCHEIDUNGEN_2026-11-15.md) · [Bericht D §3 (MON-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="mon-03"></a>
+
+### MON-03 · Lootqualität, automatische Beute, Sammelverkauf, Wertbereiche
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Kanon · **Forschung:** –
+- **Besitzstand:** Autoloot, Qualitätsstufen, Gebotsverkauf mehrerer Teile
+- **Abweichende Einstufung der Quellberichte:** REG „teilweise“ (Blockebene), INV „umgesetzt“. Entschieden: umgesetzt (Qualitätsstufen, Autoloot, Gebotsverkauf mehrerer Teile im Handels-HUD .207).
+- **Quellenhinweise aus Bericht D:** 141#71–87
+- **Aliase:** `INV:H-E03`, `REG:MON-03`
+- **Historische Kennungen:** `141.PRG.11`, `141.PRG.12`, `141.PRG.13`, `141.PRG.14`
+- **Belege:** [Kanon §4](../02_DESIGN_KANON.md#4-allgemeines-pacing-und-quality-of-life) · [Bericht D §3 (MON-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="mon-04"></a>
+
+### MON-04 · Stärkere Floor- und Endbosse
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (seit 22.11. nicht mehr geführt) · **Forschung:** E
+- **Spielerwunsch:** User04, User06
+- **Einwand:** Reviewer: kein pauschaler Bossbuff ohne Datenbeleg (ENT-33)
+- **Quellenhinweise aus Bericht D:** U04 Z13, AK195
+- **Aliase:** `REG:MON-04`
+- **Historische Kennungen:** `S2111.bossstaerke`, `SU0611.boss`
+- **Siehe:** [ENT-33](#ent-33), [PROG-08](#prog-08)
+- **Belege:** [Bericht D §3 (MON-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="mon-05"></a>
+
+### MON-05 · Artkonsistenz, Artkarte, Content-Ehrlichkeit; Nutzerentscheidungen der Monsteranalyse
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (Monsteranalyse §7 (acht Entscheidungen, u. a. Artkarte, Sapienz-Modell, Paket B vorziehen)) · **Forschung:** G
+- **Offener Rest:** A3 Artkonsistenz, A4 Elite-Text ohne Mechanik, M-E Artkarte; acht Entscheidungen plus zehn Fragen unbeantwortet
+- **Einwand:** GPT (Gegenreview Monsteranalyse, 28.10.): keine starre Artkonsistenz und kein globaler Art→Anker-Lock
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/monsters.json:546 (elite_boss_text)` · `src/content.js:245`
+- **Quellenhinweise aus Bericht D:** MON A3/A4/M-E, A1-γ
+- **Aliase:** `INV:H-K14`, `REG:MON-05`
+- **Historische Kennungen:** `RMON.ME`, `S3010.7b.nutzerentsch`, `RMON.7`
+- **Siehe:** [WELT-08](#welt-08), [KAMPF-04](#kampf-04)
+- **Belege:** [Monsteranalyse §7/§10.6](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Bericht D §3 (MON-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Ideenarchiv 30.10. §7b](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#7b-vertiefende-externe-recherche-a--monsterökologie-und-creature-design-28102026)
+
+<a name="mon-06"></a>
+
+### MON-06 · Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Bossloot U1–U11) (eigener E+-Fachplan) · **Forschung:** E/G
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/commands.js:1285–1286`
+- **Quellenhinweise aus Bericht D:** Bossloot-Varianten C/E, Plan Z. 377–382
+- **Aliase:** `REG:MON-06`, `HIS:IK-E12`
+- **Historische Kennungen:** `FPBOSS.hort`, `FPBOSS.U8`, `FPBOSS.unikate`
+- **Siehe:** [MON-02](#mon-02), [PROG-08](#prog-08)
+- **Belege:** [Bericht D §3 (MON-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E12)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## PROG – Progression und Ränge
+
+<a name="prog-01"></a>
+
+### PROG-01 · F→E-Balance, XP und Startwerte
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (E-Fachentscheidungen .263; XP nicht zu wenig (ENT-48)) · **Forschung:** E
+- **Besitzstand:** 5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263)
+- **Offener Rest:** natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild
+- **Bedingung:** E-Erfahrung User21; Forschung E
+- **Abweichende Einstufung der Quellberichte:** REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).
+- **Quellenhinweise aus Bericht D:** K8, U01 Z20, U04 Z13
+- **Aliase:** `INV:H-E04`, `REG:PROG-01`
+- **Historische Kennungen:** `33.K8`
+- **Siehe:** [ENT-48](#ent-48)
+- **Belege:** [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [E-Gegenreview](../recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) · [Bericht D §3 (PROG-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-02"></a>
+
+### PROG-02 · Ränge D–S, B+-Passivkapazität, Wirtschaft vor D
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (bis E-Spielerfahrung) · **Forschung:** E
+- **Offener Rest:** Materialfaktor, D-Waffen ≈ ×1,4, Wirtschaft ≈ ×2,5, Skill-Rang S-B, Rare Defense; qualitative Rangschritte, E-Einstieg je Startstadt
+- **Bedingung:** E-Spielerfahrung
+- **Quellenhinweise aus Bericht D:** K9, C261 §10.9
+- **Aliase:** `INV:H-E05`, `REG:PROG-02`, `HIS:IK-E01`
+- **Historische Kennungen:** `R261CL.wirtschaft`, `33.K9`, `KAN.bplus`
+- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Roadmap](../07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="prog-03"></a>
+
+### PROG-03 · Rang-/Qualitätskalibrierung der Ausrüstung (F/E)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (F-fine-Schild .198; E-Waffenwerte .263) · **Forschung:** –
+- **Besitzstand:** f_shield_fine_def 5 (.198); e_weapon_values 20/25/31 (.263)
+- **Abweichende Einstufung der Quellberichte:** REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/gear.json:672–680` · `src/v4/items.js:286`
+- **Quellenhinweise aus Bericht D:** Analyse .195, Bossloot-Gegenreview Z. 71
+- **Aliase:** `REG:PROG-03`
+- **Historische Kennungen:** `S2111.ruestkalib`, `R195.schild`
+- **Siehe:** [PROG-02](#prog-02)
+- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-04"></a>
+
+### PROG-04 · Organische Skills, Klassen, Passive und Evolution
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Patch 9, .263) · **Forschung:** –
+- **Besitzstand:** Patch 9A–9D, .263 Rank-Evolution
+- **Beobachtung:** LP-/Lernraten nur falls Lernen unpraktisch
+- **Quellenhinweise aus Bericht D:** K14, K15, S-B
+- **Aliase:** `INV:H-E01`, `REG:PROG-04`
+- **Historische Kennungen:** `K20.K14`, `K20.K15`, `141.PRG.02`, `141.PRG.03`, `141.PRG.04`, `141.PRG.06`, `141.PRG.07`, `141.PRG.09`, `141.ALT.02`, `FPBATCH22.lp`
+- **Siehe:** [ENT-03](#ent-03), [ENT-04](#ent-04)
+- **Belege:** [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [Kanon §5](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Bericht D §3 (PROG-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-05"></a>
+
+### PROG-05 · Eigene Welteffektarten für Skills (über ability_world hinaus)
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Reviewer (Recherche 28.10.) („später eigenständig designen“) · **Forschung:** G
+- **Besitzstand:** ability_world: Skill auf Ding/Hindernis mit Kosten und Prüfwurf (seit Patch 6); Patch 6 `ability_world`: bekannter Skill auf Hindernis/Gefahr am Ort mit Engine-Probe und gebuchten Kosten
+- **Offener Rest:** typisierte kreative Welteffektarten (Licht, Barriere, Objekte bewegen, Wege öffnen); Aspekte ohne Enginewirkung; Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus
+- **Leitplanke:** kein freier Modellcode
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/combat.js:783` · `src/engine.js:232` · `src/skills.js:86–89`
+- **Quellenhinweise aus Bericht D:** K5, K16, AIR §4.6
+- **Aliase:** `INV:H-K11`, `REG:PROG-05`, `HIS:IK-E07`
+- **Historische Kennungen:** `33.K5`, `K20.K16`, `141.PRG.05`, `04.mem.worldskills`
+- **Belege:** [Recherche §4.6](../recherche/AI_RPG_RECHERCHE_20261028.md#46-skills-als-weltoperationen) · [Codebeleg C21](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (PROG-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="prog-07"></a>
+
+### PROG-07 · Skill-Synergien und Elitefähigkeiten
+
+- **Umsetzung:** ungeklärt · **Entscheidung:** vorgeschlagen – Katalog (141er) (nur Blockebene überliefert) · **Forschung:** E
+- **Offener Rest:** nie spezifiziert; kein Code, kein Fachplan
+- **Quellenhinweise aus Bericht D:** 141#71–87
+- **Aliase:** `INV:H-E02`, `REG:PROG-07`
+- **Historische Kennungen:** `141.PRG.08`
+- **Siehe:** [KAMPF-04](#kampf-04)
+- **Belege:** [141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (PROG-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-08"></a>
+
+### PROG-08 · Tatenbuch: bedeutsame Taten als Entwicklungsbeleg
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (seit 22.11. nicht geführt) · **Forschung:** E
+- **Besitzstand:** Karriere-Statistik und kontextgebundene Feats (#feats, Patch 9D)
+- **Offener Rest:** bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige
+- **Spielerwunsch:** User04
+- **Abweichende Einstufung der Quellberichte:** REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/feats.js`
+- **Quellenhinweise aus Bericht D:** U04 Z13, 07 (292a4372), Bossloot-Plan
+- **Aliase:** `INV:H-E07`, `REG:PROG-08`
+- **Historische Kennungen:** `S2111.tatenbuch`
+- **Siehe:** [MON-04](#mon-04), [MON-06](#mon-06), [TECH-02](#tech-02)
+- **Belege:** [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §3 (PROG-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-09"></a>
+
+### PROG-09 · E-Einstiege je Startstadt (Glassmere, Alderwatch, Ashbridge)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (Kanonorte offen) · **Forschung:** E
+- **Quellenhinweise aus Bericht D:** C261 §10.6
+- **Aliase:** `REG:PROG-09`
+- **Historische Kennungen:** `R261CL.startstadt`
+- **Belege:** [Bericht D §3 (PROG-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+
+<a name="prog-10"></a>
+
+### PROG-10 · NPC-Wachstum: Statangleichung und Rare+
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Roadmap 21.11. (Rare+-Wachstum offen) · **Forschung:** C/E
+- **Besitzstand:** Menschliche NPCs Basis 5, fünf Punkte je Level (.197); menschliche NPCs Basis 5 und 5 Punkte je Level (.197)
+- **Offener Rest:** Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt
+- **Aliase:** `INV:H-E06`, `HIS:IK-C05`
+- **Historische Kennungen:** `S2111.rareplus`
+- **Siehe:** [PARTY-05](#party-05)
+- **Belege:** [Kanon §5 (.195/.197)](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht HIS §4 (IK-C05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## QUEST – Aufträge und Dungeons
+
+<a name="quest-01"></a>
+
+### QUEST-01 · Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Roadmap (Forschung D) · **Forschung:** D
+- **Offener Rest:** Questfamilien als Gerüst; nur Jagd/Clearance aktiv; Zielverben im Generator vorhanden; automatische Boards erzeugen nur Jagd und Clearance
+- **Bedingung:** Fachentscheidung nach Forschung D
+- **Quellenhinweise aus Bericht D:** Q6, K07, 141#29–43, C261 §9
+- **Aliase:** `INV:H-D03`, `REG:QUEST-01`, `HIS:IK-D02`
+- **Historische Kennungen:** `141.QST.01`, `04.abenteuerfamilien`
+- **Siehe:** [QUEST-09](#quest-09), [QUEST-02](#quest-02)
+- **Belege:** [Forschung D](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="quest-02"></a>
+
+### QUEST-02 · Delivery/Escort-Angebote gezielt reaktivieren
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Kanon (Kanon §0/§6: ruhend, nicht abgeschafft) · **Forschung:** D
+- **Besitzstand:** Lieferung/Eskorte im Code erhalten, ruhend
+- **Offener Rest:** neue Angebote; neue Angebote nach Agency-/Übergabe-Gegenfällen
+- **Bedingung:** Fachentscheidung (offene Nutzerentscheidung .261)
+- **Leitplanke:** Mechanik nicht als Legacy entfernen
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/runtime.js:778` · `src/v4/guild.js:720`
+- **Quellenhinweise aus Bericht D:** Q7
+- **Aliase:** `INV:H-D04`, `REG:QUEST-02`, `HIS:IK-D01`
+- **Historische Kennungen:** `33.Q7`, `141.QST.08`, `R261B.offen`
+- **Belege:** [Kanon §0/§6](../02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung) · [Codebeleg C05](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (QUEST-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="quest-03"></a>
+
+### QUEST-03 · Überlappende Jagden und Spezialziele ohne Doppelcredit
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Kanon (Kanon §6 „vorerst keine“; Nutzerwunsch 30.10.) · **Forschung:** D
+- **Offener Rest:** jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel
+- **Bedingung:** Nutzerwunsch vom 30.10. vorhanden; Kill-Kreditmodell fehlt
+- **Leitplanke:** keine Doppelzahlung
+- **Quellenhinweise aus Bericht D:** Q8
+- **Aliase:** `INV:H-D05`, `REG:QUEST-03`, `HIS:IK-D03`
+- **Historische Kennungen:** `33.Q8`, `S3010.7e.alpha`, `S3010.7e.kreditreihenfolge`, `04.mem.jagden`, `KAN.ueberlappung`
+- **Belege:** [Katalog 30.10. §7e](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="quest-04"></a>
+
+### QUEST-04 · Dungeonvielfalt (Varianten, seltene Ereignisse, Resetvarianten)
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Roadmap · **Forschung:** D/G
+- **Besitzstand:** Abschnitte .190, Reset je Rang, Wanderbegegnung .167; Abschnittsfolge B5, Zyklen, Wanderminion (PULSE B)
+- **Offener Rest:** Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege
+- **Bedingung:** Forschung D/G
+- **Leitplanke:** Verzweigungen nur mit Kanonänderung (Kanon §7 D1a, ENT-30); keine Seitenkammern (D1a), kein Drei-Kampf-Skript
+- **Quellenhinweise aus Bericht D:** Q9, 141#14–28
+- **Aliase:** `INV:H-D08`, `REG:QUEST-04`, `HIS:IK-D04`
+- **Historische Kennungen:** `33.Q9`, `141.DUN.04`, `141.DUN.08`, `141.DUN.09`, `S2111.b5boss`
+- **Siehe:** [ENT-30](#ent-30)
+- **Belege:** [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bossloot §2 C](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Bericht D §3 (QUEST-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="quest-05"></a>
+
+### QUEST-05 · Boardzusammensetzung, Qualitätsfilter, Folgetag
+
+- **Umsetzung:** teilweise · **Entscheidung:** zur Entscheidung – Nutzer (4+1 zur Diskussion; L1-Pflicht entfallen (Sandbox-Wunsch)) · **Forschung:** D
+- **Besitzstand:** Boardvalidierung und Qualitätsfilter, Tagesboard mit Folgetag (.208), 4 Jagden + 1 Dungeonräumung
+- **Offener Rest:** Zusammensetzung 4+1 zur Diskussion; Sandbox-Wunsch „keine Pflicht-L1-Quest“ gegen Kanon §6 „sinnvoller F-Einstieg“ klären
+- **Spielerwunsch:** User07
+- **Quellenhinweise aus Bericht D:** K08, U07 Z25–29
+- **Aliase:** `REG:QUEST-05`
+- **Historische Kennungen:** `141.QST.14`, `K20.K08`
+- **Siehe:** [QUEST-08](#quest-08)
+- **Belege:** [Bericht D §3 (QUEST-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="quest-06"></a>
+
+### QUEST-06 · Board bei Ankunft erzeugen; Gerüchte als Auftragsinspiration
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Katalog 04 · **Forschung:** D
+- **Offener Rest:** Board früher erzeugen
+- **Leitplanke:** Boardlesen erzeugt keine Monster/Ortswechsel
+- **Spielerwunsch:** User18
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/runtime.js:751–757 (Board nur beim Lesen)`
+- **Quellenhinweise aus Bericht D:** 04 „Gildenboard“, U18 Z11
+- **Aliase:** `INV:H-D07`, `REG:QUEST-06`
+- **Historische Kennungen:** `04.gildenboard`, `R266.board`
+- **Belege:** [User18 .266](../recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [Bericht D §3 (QUEST-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="quest-07"></a>
+
+### QUEST-07 · Dungeon-Cull-Credit mit Ortsbezug
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Patch 8.3) · **Forschung:** –
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/guild.js:128`
+- **Quellenhinweise aus Bericht D:** K03
+- **Aliase:** `REG:QUEST-07`
+- **Historische Kennungen:** `K20.K03`
+- **Belege:** [Bericht D §3 (QUEST-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="quest-08"></a>
+
+### QUEST-08 · Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer · **Forschung:** –
+- **Besitzstand:** Patch 8.x, .157, .208
+- **Aliase:** `INV:H-D01`
+- **Historische Kennungen:** `141.QST.02`, `141.QST.05`, `141.QST.06`, `141.QST.07`, `141.QST.10`, `141.QST.12`, `S141.4.1.questgen`
+- **Belege:** [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Tagesboard .208](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Codebeleg C13](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md)
+
+<a name="quest-09"></a>
+
+### QUEST-09 · Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Roadmap · **Forschung:** D
+- **Besitzstand:** Vertreiben zählt (drive_off); Proven-Aufträge (.263)
+- **Offener Rest:** Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND
+- **Bedingung:** E-Erfahrung; Forschung D
+- **Leitplanke:** keine starre Plotkette, keine Privatquest-Formalisierung
+- **Aliase:** `INV:H-D02`
+- **Historische Kennungen:** `K20.K07`, `33.Q6`, `S141.5.zielbausteine`, `04.mem.questvarianten`, `141.QST.09`
+- **Siehe:** [QUEST-01](#quest-01)
+- **Belege:** [141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Rang (Proven-Verträge)](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)
+
+<a name="quest-10"></a>
+
+### QUEST-10 · Board mit Weltbezug: kausale Folgeaufträge, regionale Identität
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Katalog (141er) · **Forschung:** D
+- **Offener Rest:** kausale Folgeaufträge, regionale Identität
+- **Aliase:** `INV:H-D06`, `HIS:IK-D05`
+- **Historische Kennungen:** `141.QST.11`, `141.QST.13`
+- **Siehe:** [QUEST-06](#quest-06)
+- **Belege:** [Boardprüfung .208](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Bericht HIS §4 (IK-D05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="quest-11"></a>
+
+### QUEST-11 · Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Kanon (Kanon §7) · **Forschung:** –
+- **Besitzstand:** Patch 8, .157, .190
+- **Aliase:** `INV:H-D09`
+- **Historische Kennungen:** `141.DUN.01`, `141.DUN.02`, `141.DUN.03`, `141.DUN.06`, `141.DUN.11`
+- **Belege:** [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)
+
+## HANDEL – Handel und Zahlungen
+
+<a name="handel-01"></a>
+
+### HANDEL-01 · Engine-Shops mit Katalog als Alternativentwurf; Standardsortiment
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Kanon (Kanon §2: separat zu entscheidender Alternativentwurf) · **Forschung:** E
+- **Offener Rest:** Designfragen D1–D6 des Fachplans; Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager
+- **Bedingung:** ausdrücklich zurückgestellt (Review .207, Kanon §2); belegte Handelsreibung
+- **Leitplanke:** nie als Fallback für ungültige Belege (ENT-36); kein Fallback für ungültige Extraktion, keine zwei Preisquellen
+- **Einwand:** Sol (Gegenreview 04.11.): Engine-Shops sind kein Stabilitätszwang, nur bei tatsächlich störender Handelsreibung
+- **Quellenhinweise aus Bericht D:** Q1, Board-/Offer-Plan B, U08 Z11
+- **Aliase:** `INV:H-E08`, `REG:HANDEL-01`, `HIS:IK-E10`
+- **Historische Kennungen:** `33.Q1`, `141.NPC.03`, `141.NPC.04`, `KAN.shop`, `04.mem.shops`, `Z08.3`, `R200.sortiment`, `R200.betrieb`, `FPSHOP.lager`, `FPSHOP.ankauf`, `FPSHOP.6entsch`, `FPBOARD.B`, `FPFIN.ankauf`
+- **Siehe:** [ENT-36](#ent-36), [HANDEL-06](#handel-06)
+- **Belege:** [Fachplan Engine-Shops](../patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md) · [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Bericht D §3 (HANDEL-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-E10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [33 Kandidaten §5 (Sol)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md#5-sol-gegenreview-und-empfohlene-priorisierung)
+
+<a name="handel-02"></a>
+
+### HANDEL-02 · Bekannte Boards und Angebote ohne erneute Erzählung
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Dopplung tolerieren (ENT-50)) · **Forschung:** F
+- **Besitzstand:** strukturiertes Board im HUD, native Annahme/Handelsaktionen
+- **Offener Rest:** erneutes Lesen ohne Erzählung; shop.read (Paket B)
+- **Quellenhinweise aus Bericht D:** Q2, K01, Board-Plan A
+- **Aliase:** `REG:HANDEL-02`, `HIS:IK-F05`
+- **Historische Kennungen:** `33.Q2`, `S141.6.shopfast`, `K20.K01`, `141.PRF.03`, `FPBOARD.A`, `SU0611.board`
+- **Siehe:** [ENT-50](#ent-50), [TECH-15](#tech-15)
+- **Belege:** [Bericht D §3 (HANDEL-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-F05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="handel-03"></a>
+
+### HANDEL-03 · Kleinzahlungen ohne zweite Bestätigung, Ausgabengrenze, Standardtavernen
+
+- **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Richtung bestätigt (Analyse .200 §9); Grenzen offen) · **Forschung:** F
+- **Besitzstand:** #pay-Karte, Handels-HUD, Bett 24 h; Handels-HUD, gebundene Annahme, #pay-Karte
+- **Offener Rest:** Kleinzahlung ohne Kartenbestätigung, #buy
+- **Spielerwunsch:** User08, User12
+- **Quellenhinweise aus Bericht D:** .200-Zielbild §3, A200 §4/§9
+- **Aliase:** `INV:H-E09`, `REG:HANDEL-03`
+- **Historische Kennungen:** `04.handel`
+- **Siehe:** [HANDEL-07](#handel-07)
+- **Belege:** [Handels-HUD .207](../recherche/ABNAHME_207_HANDELS_HUD.md) · [Kanon §2 #pay](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Bericht D §3 (HANDEL-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="handel-04"></a>
+
+### HANDEL-04 · Erstgebot direkt verbindlich; eine Preisquelle und Preistransparenz
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** F/D
+- **Spielerwunsch:** User12
+- **Quellenhinweise aus Bericht D:** U12 Z23–37, R263
+- **Aliase:** `REG:HANDEL-04`
+- **Belege:** [Bericht D §3 (HANDEL-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="handel-05"></a>
+
+### HANDEL-05 · Mengenwahl: frei gemischte Mengen, Stapel, Teilmengen, Rest eines Angebots, Warenkorb über Angebote
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Fachplan Handels-HUD .207 (P2-UX) · **Forschung:** A
+- **Besitzstand:** Mengenwähler im Handels-HUD .207
+- **Offener Rest:** Verhandeln übernimmt HUD-Teilmengen nicht; Rest/Warenkorb
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/ui_trade.js:49`
+- **Quellenhinweise aus Bericht D:** Handels-HUD-Plan, U08H §6.2, GPT-04
+- **Aliase:** `REG:HANDEL-05`
+- **Historische Kennungen:** `FP207.mengen`, `FP207.verhandeln`
+- **Belege:** [Bericht D §3 (HANDEL-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="handel-06"></a>
+
+### HANDEL-06 · Engine-Ankauf für Standardloot; native Kaufkarte
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Fachplan (Finanz) („später gesondert“) · **Forschung:** F
+- **Quellenhinweise aus Bericht D:** Finanzplan „Später“
+- **Aliase:** `REG:HANDEL-06`
+- **Siehe:** [HANDEL-01](#handel-01)
+- **Belege:** [Bericht D §3 (HANDEL-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="handel-07"></a>
+
+### HANDEL-07 · Preis-/Planner-Belegpaket P1a–e/P1g, Rabattsperre mit geprüftem Betrag, pay ohne Verbliste (E-2), Schlaf nur mit Buchung (E-4)
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Nutzer (Stabilisierung .185: Z4/Z5 bewusst zurückgestellt; E-2 „nur bedingt ja“) · **Forschung:** F
+- **Besitzstand:** P1f: begrenzte Reparaturanweisung nach leerer Planner-Antwort (.187)
+- **Offener Rest:** Belegpaket; Rabattsperre fällt heute durch übereinstimmendes agreed_cp; Status P1a–e/P1g und P9 nach .183 nicht dokumentiert
+- **Bedingung:** nur bei Handelsreibung in User21
+- **Abweichende Einstufung der Quellberichte:** INV „ungeklärt“, HIS „zurückgestellt, nicht umgesetzt“. Quelle REVIEW_STABILIZATION_185 („bewusst zurückgestellten Z4/Z5“) und unveränderter Code (trade.js:123–124): Entscheidung zurückgestellt; da P1f als Reparaturanweisung in .187 umgesetzt ist, Umsetzung „teilweise“.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/trade.js:123–124`
+- **Aliase:** `INV:H-E10`, `HIS:IK-E11`
+- **Historische Kennungen:** `S2111.p1`, `ROPUS.P1`, `R251.P9`
+- **Belege:** [Review Stabilisierung .185](../patch_plans_10b/REVIEW_STABILIZATION_185_PRODUKTDIFF_GPT.md) · [Opus-Gegenreview §5.3](../recherche/ARCHITEKTUR_GEGENREVIEW_10B_OPUS55.md) · [Opus §5.3](../recherche/ARCHITEKTUR_GEGENREVIEW_10B_OPUS55.md) · [Payment .183](../recherche/PAYMENT_TIEFENANALYSE_183.md) · [Bericht HIS §4 (IK-E11)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="handel-08"></a>
+
+### HANDEL-08 · Handwerk/Crafting aus Trophäen und Materialien
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Fachplan (Bossloot) · **Forschung:** E
+- **Offener Rest:** nur als spätere Erweiterung erwähnt, kein Fachplan
+- **Bedingung:** eigene Planung; Forschung G (seltene Materialien)
+- **Aliase:** `INV:H-E12`
+- **Historische Kennungen:** `FPBOSS.handwerk`
+- **Belege:** [Bossloot §8](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md)
+
+## PLAN – Planner, Validierung und Spielerhoheit
+
+<a name="plan-01"></a>
+
+### PLAN-01 · Mehrere Absichten in einer Nachricht zuverlässig umsetzen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (laut User12-Review „wichtigstes Signal“) · **Forschung:** User21
+- **Spielerwunsch:** User12, User18
+- **Quellenhinweise aus Bericht D:** U12 Z25/Z35, U18_02 Z3
+- **Aliase:** `REG:PLAN-01`
+- **Belege:** [Bericht D §3 (PLAN-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="plan-02"></a>
+
+### PLAN-02 · Smalltalk nicht als Mechanik deuten
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** User21
+- **Spielerwunsch:** User02, User12
+- **Quellenhinweise aus Bericht D:** U02 Z30/32, U12 Z15
+- **Aliase:** `REG:PLAN-02`
+- **Belege:** [Bericht D §3 (PLAN-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="plan-03"></a>
+
+### PLAN-03 · G1: Planner-Regeln für fehlenden GO und Halt an der Schwelle
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (29.11.; Kostenfreigabe nötig) · **Forschung:** –
+- **Offener Rest:** fehlender GO, Halt vor Tür; Wiederöffnungskriterium für Variante C
+- **Bedingung:** Kostenfreigabe (~160 Planner-Aufrufe)
+- **Quellenhinweise aus Bericht D:** G1, „vierte Richtung“ U11E
+- **Aliase:** `INV:H-F10`, `REG:PLAN-03`
+- **Historische Kennungen:** `ROAD.G1`, `RPH1.C`
+- **Belege:** [Phase 1 Planner](../recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Phase 1 §7](../recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Bericht D §3 (PLAN-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+
+<a name="plan-04"></a>
+
+### PLAN-04 · Agency-Regel in der tatsächlich verwendeten Character Description
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Richtung bestätigt (Analyse .200 §9)) · **Forschung:** –
+- **Besitzstand:** Narratorvertrag v4 als Description (.265 ff.)
+- **Aliase:** `INV:H-A22`
+- **Historische Kennungen:** `Z08.7`
+- **Belege:** [Narrator-Contract-AB .265](../recherche/AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md)
+
+<a name="plan-05"></a>
+
+### PLAN-05 · Agency-Guard und Validierungsreste (P5/P6, Angriffsautorität als Quellentabelle, owner-Feld, Ablehnungsvertrag, Eröffnungslage, Suche am Ziel)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Fable/Opus/Claude) (Etappe F der Validierung nicht ausgeführt) · **Forschung:** F
+- **Offener Rest:** Guard einfrieren, messen, Regeln entfernen oder halten; Angriffsautorität als positive Quelle
+- **Bedingung:** T2-Messung je Route; Messung; Forschung F
+- **Einwand:** GPT (Fable-Audit §14.6): die Arbeitsregel „zweiter Fix = Strukturfall“ ist zu kategorisch
+- **Aliase:** `INV:H-F12`, `HIS:IK-F09`
+- **Historische Kennungen:** `R251.P6`, `RFABLE.V2`, `R251.P5`, `ROPUS.KE`, `ROPUS.O3O4`
+- **Belege:** [Validierungsarchitektur .251](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [.251 P5/P6](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [Fable V2/V8](../recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md) · [Bericht HIS §4 (IK-F09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="plan-06"></a>
+
+### PLAN-06 · Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Kanon §1 ab .265; Claim + State .252) · **Forschung:** A/C
+- **Besitzstand:** Claim+State .252, Spielerhoheit/Reisefluss .265
+- **Offener Rest:** weitere Routineautonomie (Mitgehen in Nebenräume, Fakten ohne Wortlautbeweis); erweiterte Routineautonomie, „Anders erzählen“ als eigene Bedienung
+- **Abweichende Einstufung der Quellberichte:** INV „umgesetzt“ (Grundsatz), HIS „teilweise“ (Rest benannt). Entschieden: teilweise mit Besitzstand .252/.265.
+- **Aliase:** `INV:H-F13`, `HIS:IK-A05`
+- **Historische Kennungen:** `141.ALT.08`, `Z08.toleranz`, `Z08.5`, `S1911.astra`, `R200.anderserzaehlen`, `R200.alpha`, `FPHUD200.routine`
+- **Siehe:** [UI-09](#ui-09), [UI-21](#ui-21)
+- **Belege:** [Kanon §1](../02_DESIGN_KANON.md#1-spielerfahrung-und-prioritätensystem) · [Abnahme .252](../recherche/AVERETH_252_VALIDIERUNGSVEREINFACHUNG_ABNAHME.md) · [.265](../recherche/AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md) · [Bericht HIS §4 (IK-A05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="plan-07"></a>
+
+### PLAN-07 · Eine Ankunftsantwort je Schritt (A4)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (D4 (14.11.): nicht umgesetzt; „eine Modellprobe wert“) · **Forschung:** F
+- **Bedingung:** Modellprobe mit Kostenfreigabe
+- **Abweichende Einstufung der Quellberichte:** INV „verworfen“ (V-19), HIS/Rohsichtung „zurückgestellt“. Kanon §2: „nicht umgesetzt (D4)“, Architekturnotiz .190: „worth one model probe“ → zurückgestellt, nicht verworfen.
+- **Aliase:** `INV:V-19`
+- **Historische Kennungen:** `KAN.D4`
+- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Review .190](../patch_plans_10b/REVIEW_BUILD190_GESAMTARCHITEKTUR_OPUS.md)
+
+## UI – Bedienung und Anzeige
+
+<a name="ui-01"></a>
+
+### UI-01 · Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (UI E0–E10 .271–.276) · **Forschung:** –
+- **Besitzstand:** 9A-HUD, Action-HUD .201–.209, .263-Skillanzeige
+- **Quellenhinweise aus Bericht D:** K05, Q5, 141#88–101, U01–U18
+- **Aliase:** `INV:H-A02`, `REG:UI-01`
+- **Historische Kennungen:** `K20.K05`, `141.UI.04`, `141.UI.05`, `141.UI.06`, `141.UI.07`, `Z08.1`, `141.QST.03`, `33.Q5`
+- **Belege:** [Abnahme .209](../recherche/ABNAHME_209_KOMPAKTES_AKTIONS_HUD.md) · [Kanon §5](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Bericht D §3 (UI-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-02"></a>
+
+### UI-02 · Weltabgleich-/Speicherstatus mit Vortippen
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (.203) · **Forschung:** A
+- **Besitzstand:** .203 Weltabschlussstatus
+- **Beobachtung:** Ehrlichkeit der Anzeige in User21 beobachten
+- **Quellenhinweise aus Bericht D:** .200-Zielbild §4, U05C Z9, U17 Z1
+- **Aliase:** `INV:H-A17`, `REG:UI-02`
+- **Historische Kennungen:** `Z08.4`
+- **Belege:** [Codebeleg C17](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (UI-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-03"></a>
+
+### UI-03 · Ereignis- und Systemkarten (Zugkarte, Quest bereit, Clear, Level-up, Tod)
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer · **Forschung:** A
+- **Besitzstand:** Boardkarten/Etage .157, Zugkarte D5 .272, Korrekturen .276; Tod in Ergebnis- und Statuszeile; keine kostenlose Rettung
+- **Offener Rest:** eigene Todeskarte CHARACTER DEAD; eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel)
+- **Leitplanke:** kein Knopf ohne echte Funktion
+- **Quellenhinweise aus Bericht D:** K04
+- **Aliase:** `INV:H-A01`, `INV:H-A14`, `REG:UI-03`
+- **Historische Kennungen:** `K20.K04`, `141.UI.01`, `141.UI.03`, `141.DUN.10`, `S141.4.2.pctod`
+- **Belege:** [Abnahme .276](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (UI-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-04"></a>
+
+### UI-04 · Ziel- und Fokuszeile
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer · **Forschung:** –
+- **Besitzstand:** Spielerziele per intent.set (GOALS im HUD), „Wege & Ziele“ .271; aktive Aufträge mit Ziel, „Wege & Ziele“
+- **Beobachtung:** Anheften eines Ziels per Klick wäre zusätzlicher Komfort
+- **Abweichende Einstufung der Quellberichte:** INV „teilweise“ (Rest: frei angeheftetes Ziel), REG „umgesetzt“. Spielerziele lassen sich seit intent.set festlegen → umgesetzt; Anheften per Klick wäre Komfort.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/commands.json intent.set`
+- **Quellenhinweise aus Bericht D:** K06
+- **Aliase:** `INV:H-A05`, `REG:UI-04`
+- **Historische Kennungen:** `K20.K06`, `141.UI.08`, `141.QST.04`
+- **Belege:** [M1 „Wege & Ziele“](../recherche/abnahme_271/M1_ABNAHME_271.md) · [Bericht D §3 (UI-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-06"></a>
+
+### UI-06 · Schematische Dungeonkarte
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (E9 .274) · **Forschung:** –
+- **Besitzstand:** F8 .274; Reste N13/C13 siehe H-A16
+- **Quellenhinweise aus Bericht D:** Q5
+- **Aliase:** `INV:H-A06`, `REG:UI-06`
+- **Historische Kennungen:** `141.DUN.05`
+- **Siehe:** [UI-I1](#ui-i1), [ENT-25](#ent-25)
+- **Belege:** [M4 .274](../recherche/abnahme_274/M4_ABNAHME_274.md) · [Codebeleg C19](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (UI-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-07"></a>
+
+### UI-07 · Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (E0–E10; ST-Quick-Replies ersetzt (ENT-17)) · **Forschung:** –
+- **Besitzstand:** Aktionsbereich mit Reitern E0–E10; ST-Quick-Replies bewusst nicht verwendet
+- **Quellenhinweise aus Bericht D:** K20, .200-Zielbild §1
+- **Aliase:** `INV:H-A03`, `REG:UI-07`
+- **Historische Kennungen:** `K20.K20`, `141.UI.11`
+- **Siehe:** [TECH-15](#tech-15)
+- **Belege:** [Gesamtabnahme .275](../recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [ST-UI-Analyse](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) · [Bericht D §3 (UI-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-08"></a>
+
+### UI-08 · Rast, Warten und Reise als Systemweg
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer · **Forschung:** A/B
+- **Besitzstand:** #rest, „Bis zum Abend“, #go, Wege & Ziele; #rest mit Dauer/„until dawn“, „Bis zum Abend“, #go auf alle bekannten Ziele (D4), kombinierter Rückweg D10
+- **Offener Rest:** allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt
+- **Leitplanke:** kein Teleport (ENT-16); kein Teleport; Rast behält PULSE- und Zeitregeln
+- **Quellenhinweise aus Bericht D:** Q3
+- **Aliase:** `INV:H-A23`, `REG:UI-08`
+- **Historische Kennungen:** `33.Q3`, `S141.6.wait`, `S141.6.fasttravel`, `141.TRV.09`, `141.ALT.07`, `R245.rueckweg`, `RSTUI.rasthalt`, `SU15.rest`
+- **Belege:** [Codebeleg C07](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C08](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Kanon §9 F2](../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien) · [Bericht D §3 (UI-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-09"></a>
+
+### UI-09 · Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Analyse .200) (weitgehend durch Kanon §1 (.265) und Claim + State (.252) entschärft) · **Forschung:** A
+- **Offener Rest:** Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt
+- **Bedingung:** nur bei wieder belegter Reparaturlast
+- **Quellenhinweise aus Bericht D:** .200-Zielbild §2, A200 §5
+- **Aliase:** `INV:H-A18`, `REG:UI-09`, `HIS:IK-A01`
+- **Historische Kennungen:** `Z08.2`
+- **Siehe:** [PLAN-06](#plan-06)
+- **Belege:** [Zielbild 08 §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md) · [Analyse .200 §5](../recherche/ANALYSE_200_VEREINFACHUNG_UND_NARRATORFREIHEIT_2026-11-17.md) · [Codebeleg C16](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (UI-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung) · [Bericht HIS §4 (IK-A01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="ui-18"></a>
+
+### UI-18 · E11 grafische Charaktererstellung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (F10: optional, nicht beauftragt) · **Forschung:** A
+- **Offener Rest:** Auswahlkarten senden die gewöhnliche Erstellungsnachricht
+- **Bedingung:** optional, unbeauftragt
+- **Quellenhinweise aus Bericht D:** UI-Masterplan
+- **Aliase:** `INV:H-A15`, `REG:UI-18`
+- **Historische Kennungen:** `ROAD.E11`
+- **Belege:** [UI-Masterplan E11](../recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) · [Bericht D §3 (UI-18)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-19"></a>
+
+### UI-19 · Hintergrundbilder je Ort
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (E5) · **Forschung:** –
+- **Quellenhinweise aus Bericht D:** ST-UI-Analyse
+- **Aliase:** `REG:UI-19`
+- **Belege:** [Bericht D §3 (UI-19)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-21"></a>
+
+### UI-21 · Welt-Swipe-Semantik: „letzte Antwort ersetzen“ vs. „anders erzählen“, sichtbarer Rücksprung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zur Entscheidung – Nutzer (Analyse .200 §7/§9) · **Forschung:** A
+- **Quellenhinweise aus Bericht D:** A200 §7/§9
+- **Aliase:** `REG:UI-21`, `HIS:IK-A02`
+- **Belege:** [Bericht D §3 (UI-21)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung) · [Bericht HIS §4 (IK-A02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="ui-22"></a>
+
+### UI-22 · .275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (nach Spieltest User21) · **Forschung:** A
+- **Offener Rest:** R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom
+- **Bedingung:** Auswertung User21; Forschung A nur zielgerichtet
+- **Quellenhinweise aus Bericht D:** K276 §6, G276, F275
+- **Aliase:** `INV:H-A16`, `REG:UI-22`
+- **Historische Kennungen:** `R275GR.C`, `R275GR.N`, `R276GPT.0304`, `R275GA.T6`, `R276.umgebung`
+- **Belege:** [Abnahme .276 §6](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#6-verbleibende-beobachtungs--und-komfortpunkte) · [Gegenreview .275 §4](../recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [GPT .276](../recherche/AVERETH_276_GPT_DIFFREVIEW.md) · [Bericht D §3 (UI-22)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-23"></a>
+
+### UI-23 · Aktionsverzeichnis als Grundlage für UI-I1–I8; Turn-Inspector / Debug-Ansicht
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Reviewer (Gegenreview .275 §9) · **Forschung:** A
+- **Besitzstand:** #audit/#log
+- **Offener Rest:** Architekturvereinfachungen ohne Auftrag
+- **Quellenhinweise aus Bericht D:** F275 §9, CRAFT #2
+- **Aliase:** `INV:H-A21`, `REG:UI-23`
+- **Historische Kennungen:** `141.UI.02`, `R275GR.9`
+- **Belege:** [Gegenreview .275 §9](../recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Bericht D §3 (UI-23)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-24"></a>
+
+### UI-24 · Weitere typisierte Aktionen: Kampf als Vorrang-Panel (F3 b), Untersuchen, Suche, Verkauf, Registrierung, Engine-Angebote, Popup-Dialog
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (F3 b: erst nach M2-Test bzw. bei Bedarf) · **Forschung:** A
+- **Offener Rest:** Katalogvorschläge ohne Umsetzung; „Untersuchen“ erst bei Bedarf
+- **Leitplanke:** keine Typisierung sozialer Handlungen, keine Spielerwürfe per Knopf
+- **Quellenhinweise aus Bericht D:** UIF, UI01, UI3 §3.4–3.5
+- **Aliase:** `INV:H-A20`, `REG:UI-24`, `HIS:IK-A03`
+- **Historische Kennungen:** `RUIEV.F3b`, `RUI3.typen`
+- **Belege:** [Aktionskatalog §3](../recherche/AVERETH_UI3_AKTIONSKATALOG.md) · [Fachplan .207 Stufe 3](../patch_plans_10b/FACHPLAN_207_HANDELS_HUD.md) · [Bericht D §3 (UI-24)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung) · [Bericht HIS §4 (IK-A03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="ui-25"></a>
+
+### UI-25 · Zielknöpfe bei mehrdeutigem Ziel
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (.262) · **Forschung:** A
+- **Offener Rest:** Rückfrage direkt mit Zielknöpfen beantworten, auch vor Kampfbeginn
+- **Leitplanke:** kein automatischer Angriff auf den „nächsten“ Gegner
+- **Aliase:** `INV:H-A19`
+- **Historische Kennungen:** `R262.ziel`
+- **Belege:** [.262 §10](../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) · [.245](../recherche/AVERETH_245_ORTSSTEUERUNG_UND_SPIELTESTS.md)
+
+<a name="ui-26"></a>
+
+### UI-26 · E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (.263) · **Forschung:** A/E
+- **Besitzstand:** .263 Gefahren-/Skill-/Ausrüstungsanzeigen
+- **Offener Rest:** Hinweis „F-Gegner nur halbe XP“; Rangaufstiegshinweis (halbe XP) und Begleiterrang nicht belegt
+- **Aliase:** `INV:H-A24`
+- **Historische Kennungen:** `R262.hud`
+- **Belege:** [.262 §10](../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) · [Kanon §9 (.263-Anzeigen)](../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien)
+
+<a name="ui-27"></a>
+
+### UI-27 · Gröbere Orts- und Dungeonanzeige (Schalter/Nischen als Szenendetail)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Analyse .200) (kein Orts-/Dungeonumbau) · **Forschung:** A
+- **Aliase:** `HIS:IK-A04`
+- **Belege:** [Bericht HIS §4 (IK-A04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="ui-i1"></a>
+
+### UI-I1 · Schematische Welt- und Reisekarte
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte.
+- **Offener Rest:** Weltkarte bekannter Orte und Verbindungen
+- **Leitplanke:** keine erfundene Geometrie, keine unbekannten Orte
+- **Aliase:** `INV:H-A07`
+- **Historische Kennungen:** `UI-I1`, `141.UI.09`
+- **Siehe:** [UI-06](#ui-06)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)
+
+<a name="ui-i2"></a>
+
+### UI-I2 · Erweitertes Abenteuerjournal
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle.
+- **Besitzstand:** #journal, #quests; #journal (Ziele, bekannte Orte, offene/erledigte Fäden), Aufträge-Bereich E6
+- **Offener Rest:** erweitertes Journal; erweitertes Abenteuerjournal UI-I2 aus vorhandenen Records; Q5 als Ganzes siehe H-A03/H-A05/H-A07
+- **Leitplanke:** keine zweite Zustandsquelle
+- **Quellenhinweise aus Bericht D:** K11
+- **Aliase:** `INV:H-A04`, `REG:UI-05`
+- **Historische Kennungen:** `K20.K11`, `141.UI.10`, `UI-I2`
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [Codebeleg C06](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (UI-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+
+<a name="ui-i3"></a>
+
+### UI-I3 · NPC-Verzeichnis
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten.
+- **Besitzstand:** #npc, Personenkarten mit Spielerwissen
+- **Offener Rest:** Verzeichnis; Korrektur siehe NPC-08; Übersicht bekannter Personen (Rolle, Erlebnisse, letzter Ort); heute #npc einzeln und Personenkarten F9
+- **Leitplanke:** nur Spielerwissen (F9)
+- **Quellenhinweise aus Bericht D:** U18_04 Z11
+- **Aliase:** `INV:H-A08`, `REG:NPC-09`
+- **Historische Kennungen:** `UI-I3`
+- **Siehe:** [NPC-08](#npc-08)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [Bericht D §3 (NPC-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party)
+
+<a name="ui-i4"></a>
+
+### UI-I4 · Bestiarium
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Entdeckte Monster und tatsächlich erworbenes Wissen über sie; keine vorzeitige Offenlegung unbekannter Werte, Fähigkeiten oder Begegnungen.
+- **Offener Rest:** Ansicht aus vorhandenem Wissen
+- **Leitplanke:** Spieleransicht erworbenen Wissens, keine Arten-Inhaltsdatenbank (ENT-22); nicht mit der verworfenen Bestiarium-Datenbank M-A verwechseln
+- **Aliase:** `INV:H-A09`
+- **Historische Kennungen:** `UI-I4`
+- **Siehe:** [ENT-22](#ent-22)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)
+
+<a name="ui-i5"></a>
+
+### UI-I5 · Erweiterter Ausrüstungsvergleich
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik.
+- **Besitzstand:** Grundvergleich im Inventar; E7-Vergleichstext
+- **Offener Rest:** erweiterter Vergleich; erweiterter Vergleich UI-I5
+- **Leitplanke:** keine zweite Berechnung
+- **Aliase:** `INV:H-A10`
+- **Historische Kennungen:** `UI-I5`
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [E-HUD .262](../recherche/AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md)
+
+<a name="ui-i6"></a>
+
+### UI-I6 · Individuell konfigurierbare HUDs
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten.
+- **Besitzstand:** #audit als Prüfansicht; F4 ältere HUDs eingeklappt/gedämpft
+- **Offener Rest:** individuell konfigurierbare Anzeige (F4 b/c: ältere HUDs ausblenden, Einstellung immer/nur ältere/nie)
+- **Bedingung:** nach Spielerfahrung (F4)
+- **Aliase:** `INV:H-A11`
+- **Historische Kennungen:** `UI-I6`, `RUIEV.F4c`
+- **Siehe:** [UI-23](#ui-23)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [F4](../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [Codebeleg C06](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md)
+
+<a name="ui-i7"></a>
+
+### UI-I7 · Optionale Hintergrundmusik und Umgebungsgeräusche
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem.
+- **Offener Rest:** lokale abschaltbare Audiowiedergabe
+- **Bedingung:** eigene Nutzerentscheidung; Sprachausgabe (TTS) ist verworfen
+- **Aliase:** `INV:H-A12`
+- **Historische Kennungen:** `UI-I7`
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [ST-UI-Analyse §2](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)
+
+<a name="ui-i8"></a>
+
+### UI-I8 · Inventarsuche und Filter
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Möglicher Nutzen / Leitplanke (wortgleich):** Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf.
+- **Offener Rest:** Suche/Filter in langen Kampagnen auf Basis von E7
+- **Aliase:** `INV:H-A13`
+- **Historische Kennungen:** `UI-I8`
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026)
+
+## TECH – Technik und Performance
+
+<a name="tech-01"></a>
+
+### TECH-01 · Modellaufrufe, Latenz und Kosten je Handlung messen und senken
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (fortlaufend; Forschung F) · **Forschung:** F
+- **Besitzstand:** Patch 8.2a, .203-Serie (Streaming, Board-Slotrepair), Rollenmessung
+- **Offener Rest:** Zeit je Handlung gegen die Wartezeitziele des Nutzers (20/30/40/<60 s, unverbindlich), X-Länge/Reasoning, kleines Planner-/X-Modell
+- **Bedingung:** Forschung F
+- **Quellenhinweise aus Bericht D:** T1, K19, 141#102–117, U05/U07
+- **Aliase:** `INV:H-F03`, `REG:TECH-01`
+- **Historische Kennungen:** `33.T1`, `141.PRF.10`, `141.PRF.11`, `141.PRF.12`, `141.PRF.14`, `S3010.7.zeitjehandlung`, `S3010.7.erzlaenge`, `S141.7.p82`
+- **Belege:** [Messungen](../testrun_10b/durchschnittsmessungen/README.md) · [Performance .203](../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md) · [Bericht D §3 (TECH-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-02"></a>
+
+### TECH-02 · Gegner-Lebenszyklus und kompakte Zählung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (nur bei gemessenem Wachstum; Migrationssorge seit 30.11. entfallen) · **Forschung:** F
+- **Offener Rest:** Messung von Entity-/Fold-/Promptwachstum
+- **Bedingung:** nur bei gemessenem Wachstum (Forschung F)
+- **Leitplanke:** Slot-/Bossnachweise nie vor dauerhaftem Ergebnis löschen
+- **Quellenhinweise aus Bericht D:** T2
+- **Aliase:** `INV:H-F02`, `REG:TECH-02`, `HIS:IK-F01`
+- **Historische Kennungen:** `141.ARC.05`, `33.T2`, `S3010.7c.handles`, `04.mem.lebenszyklus`
+- **Siehe:** [PROG-08](#prog-08)
+- **Belege:** [Katalog 30.10. §7c](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (TECH-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-03"></a>
+
+### TECH-03 · Altpfad-Rückbau (Ruleset 1, V3/V4-A, Pfad A, Privatquest-Reste) und Entflechtung world.js
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (nach Nutzungskarte; seit 30.11. neu abzuwägen) · **Forschung:** F
+- **Offener Rest:** 192 Ruleset-Weichen in 28 Dateien; vom C-Pfad mitbenutzte Altmodule; Testfixtures; 181 Ruleset-Weichen (41 Altpfade), Altklassen-Content, 78/356 Testdateien berühren Altpfade
+- **Bedingung:** Nutzungsinventar; durch Spielstandsentscheidung 30.11. neu bewertbar
+- **Leitplanke:** gemeinsam genutzte Funktionen nicht als Legacy entfernen (Kanon §0); gemeinsam genutzte Pfade (Delivery/Escort) nicht entfernen; Mechaniktests erhalten
+- **Quellenhinweise aus Bericht D:** T3, B2/E, B261
+- **Aliase:** `INV:H-F08`, `REG:TECH-03`, `HIS:IK-F02`
+- **Historische Kennungen:** `33.T3`, `FPARCH.B2E`, `RFABLE.V6V8`
+- **Belege:** [Beleg 03 §3 (HIS)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#3-umfang-der-altformat-pfade-im-produktcode-276) · [Architektur .126 §B2/E](../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md) · [Codebeleg C02](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C03](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C04](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (TECH-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-04"></a>
+
+### TECH-04 · Explorative Architekturvergleiche (Gen4, Resolver, Craft, dynamischer GM)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (als isolierte Versuche; Produktpfad archiviert (ENT-15)) · **Forschung:** F
+- **Besitzstand:** Prototypen B/C1 und Dynamic-GM als isolierte Versuche (archiviert 17.11.), Modell-A/B .203/.268
+- **Beobachtung:** weitere Vergleiche nur als ausdrücklicher Auftrag und isolierte Messung
+- **Bedingung:** ausdrücklicher Auftrag
+- **Abweichende Einstufung der Quellberichte:** INV „teilweise“, REG „erforscht/ersetzt“, HIS „ersetzt“. Entschieden: als Forschung umgesetzt, als Produktpfad archiviert (ENT-15).
+- **Quellenhinweise aus Bericht D:** T5
+- **Aliase:** `INV:H-F09`, `REG:TECH-04`
+- **Historische Kennungen:** `33.T5`
+- **Siehe:** [ENT-15](#ent-15)
+- **Belege:** [33 Kandidaten T5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Experimentarchiv](../recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md) · [Bericht D §3 (TECH-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-05"></a>
+
+### TECH-05 · Kontext- und Tokenökonomie: Promptpflege, Kontextverdichtung, T7, Fold-Messung
+
+- **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Roadmap (bis belegter Engpass; Forschung F) · **Forschung:** F
+- **Besitzstand:** Kontextabschnitte mit Budget (buildContext), Narrator-Vertrag v4, Messwerkzeuge .203
+- **Offener Rest:** T7, szenenabhängige Module, Raumfakten-Abruf; Messung vor Cache
+- **Bedingung:** belegter Nutzen; Forschung F; nur bei gemessenem Engpass
+- **Leitplanke:** keine Kürzung als Selbstzweck
+- **Quellenhinweise aus Bericht D:** T7, AIR §4.4, Arch. 126 Z. 171
+- **Aliase:** `INV:H-F05`, `INV:H-F07`, `REG:TECH-05`, `HIS:IK-F04`
+- **Historische Kennungen:** `141.PRF.04`, `141.PRF.05`, `141.PRF.06`, `141.PRF.08`, `141.PRF.15`, `S2811.T7`, `S3010.7a.kontext`, `04.mem.kontext`, `ROAD.kontext`, `FPU07B.raumfakten`, `141.PRF.09`
+- **Siehe:** [NPC-10](#npc-10)
+- **Belege:** [T7](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Roadmap (Kontextumbau erst bei Nutzen)](../07_ROADMAP_NACH_10B_ENTWURF.md) · [.261 §8](../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md) · [Bericht D §3 (TECH-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-06"></a>
+
+### TECH-06 · Extractor-Skip / Combat-Extractor-lite / kompakter X-Output
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (nur kontrollierter Versuch mit Nutzerzustimmung) · **Forschung:** F
+- **Offener Rest:** nur als isoliertes Experiment mit identischen Weltresultaten
+- **Bedingung:** gemessener Nutzen
+- **Leitplanke:** keine Heuristik aus Narratortext
+- **Einwand:** Reviewer (21.10.): nicht per Dialog- oder Großbuchstabenheuristik entscheiden (ENT-27); Einsparung liegt möglicherweise nur in Promptanweisungen, daher nur als A/B
+- **Quellenhinweise aus Bericht D:** K18, A200 §6.4
+- **Aliase:** `INV:H-F06`, `REG:TECH-06`, `HIS:IK-F03`
+- **Historische Kennungen:** `R200.xskip`, `K20.K18`, `S3010.7.xkompakt`, `S2111.x2`
+- **Siehe:** [ENT-27](#ent-27)
+- **Belege:** [.261 §9](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [T7 (X2)](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Bericht D §3 (TECH-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-07"></a>
+
+### TECH-07 · Provider-Caching A/B
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (erforscht .203) · **Forschung:** F
+- **Beobachtung:** Ergebnis in Forschung F weiterführen
+- **Quellenhinweise aus Bericht D:** 141#102–117, P5
+- **Aliase:** `REG:TECH-07`
+- **Historische Kennungen:** `141.PRF.07`
+- **Belege:** [Bericht D §3 (TECH-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-08"></a>
+
+### TECH-08 · Alte Einzelbefunde ohne Folgebeleg (Batch28-Objektidentität, K02-Promptregel, Finanz-Audit §11-2/3/5)
+
+- **Umsetzung:** ungeklärt · **Entscheidung:** zur Entscheidung – Nutzer (schließen oder bis zur Reproduktion offen halten) · **Forschung:** –
+- **Offener Rest:** sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert; keine spätere Reproduktion dokumentiert
+- **Bedingung:** Testfall in natürlichem Lauf
+- **Aliase:** `INV:H-K15`, `INV:H-E11`, `REG:TECH-08`, `HIS:IK-F07`
+- **Historische Kennungen:** `K20.K02`, `S33.batch28`
+- **Belege:** [141-Archiv §3a](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [33 Kandidaten §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §3 (TECH-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-09"></a>
+
+### TECH-09 · Wartezeitziele je Zugart (20/30/40/< 60 s)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (unverbindliches Ziel, keine SLA) · **Forschung:** F
+- **Spielerwunsch:** User07, User12
+- **Quellenhinweise aus Bericht D:** U07P2 Z3, U12 Z39, User07 T5
+- **Aliase:** `REG:TECH-09`
+- **Historische Kennungen:** `SU07.latenz`
+- **Siehe:** [ENT-51](#ent-51)
+- **Belege:** [Bericht D §3 (TECH-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-10"></a>
+
+### TECH-10 · Vergleichstest mit anderer KI-RPG-Plattform
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Recherche 28.10.) (optional) · **Forschung:** F
+- **Quellenhinweise aus Bericht D:** AIR §6
+- **Aliase:** `REG:TECH-10`
+- **Belege:** [Bericht D §3 (TECH-10)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-11"></a>
+
+### TECH-11 · Modell-/Schema-Experimente: kleineres Modell je Rolle, Ausgabeschema, Antwortlänge/Reasoning, Zusammenlegung von Aufrufen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (optional A/B; Ein-Aufruf-Variante von Claude nicht empfohlen) · **Forschung:** F
+- **Einwand:** Claude (.261): Narration und Deltas in einem Aufruf nicht empfohlen
+- **Quellenhinweise aus Bericht D:** B261, V251G
+- **Aliase:** `REG:TECH-11`, `HIS:IK-F10`
+- **Historische Kennungen:** `R261B.xlaenge`, `R203.xmodell`, `R261G.D1`, `141.PRF.13`, `R251.V2`
+- **Belege:** [Bericht D §3 (TECH-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-12"></a>
+
+### TECH-12 · Eigenständige Anwendung statt ST-Erweiterung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Claude .261) („allenfalls, wenn ST-Grenzen real stören“) · **Forschung:** –
+- **Quellenhinweise aus Bericht D:** B261
+- **Aliase:** `REG:TECH-12`
+- **Belege:** [Bericht D §3 (TECH-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-13"></a>
+
+### TECH-13 · AGENTS.md für Content-Arbeit mit Coding-Agents
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Craft-Recherche) · **Forschung:** –
+- **Quellenhinweise aus Bericht D:** CRAFT #9
+- **Aliase:** `REG:TECH-13`
+- **Belege:** [Bericht D §3 (TECH-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="tech-14"></a>
+
+### TECH-14 · Architektur- und Gerüstgrundsätze (bindender Zustand, Endzustände, Fakten vs. Behauptungen, Spielerwissen)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Kanon (Kanon §2) · **Forschung:** –
+- **Besitzstand:** V4-C, Fail-soft .105–.110, Claim+State .252
+- **Aliase:** `INV:H-F01`
+- **Historische Kennungen:** `141.ARC.01`, `141.ARC.02`, `141.ARC.03`, `141.ARC.04`, `141.ARC.06`, `141.ARC.07`, `141.ARC.08`, `141.ARC.09`, `141.ARC.10`, `141.ALT.01`
+- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)
+
+<a name="tech-15"></a>
+
+### TECH-15 · Modellfreie Systemansichten und -aktionen (Panels, F2-Systemaktionen)
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (F2 .273) · **Forschung:** F
+- **Besitzstand:** #-Befehle, Panels ohne LLM, F2-Verwaltungsaktionen; #-Befehle als Panels, F2-Systemaktionen ohne Erzählung (.273), Board-Generator nur bei Bedarf/Tagesboard
+- **Offener Rest:** weitere sichere Fastpaths; reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch
+- **Bedingung:** Forschung F
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/native_actions.js`
+- **Aliase:** `INV:H-F04`
+- **Historische Kennungen:** `K20.K19`, `141.PRF.01`, `141.PRF.02`, `S141.6.questpanel`, `04.mem.fastpaths`
+- **Siehe:** [HANDEL-02](#handel-02), [UI-07](#ui-07)
+- **Belege:** [Kanon §9 F2](../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien) · [Board-Fachplan Paket A](../patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md)
+
+<a name="tech-16"></a>
+
+### TECH-16 · Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierungstest, Invarianten-Prüfer
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Claude .261) · **Forschung:** F
+- **Bedingung:** gemessener Bedarf (Forschung F)
+- **Aliase:** `HIS:IK-F08`
+- **Belege:** [Gesamtarchitektur .261](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [Bericht HIS §4 (IK-F08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="tech-17"></a>
+
+### TECH-17 · Technik-Beobachtungsfälle: eng gehaltene Parser, Inventarverbrauch aus Prosa, „Stale origin“, Zitatfilter am Dungeoneintritt, ST-Generationstyp loggen, Runner no_result
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (nur bei Wiederholung) · **Forschung:** F
+- **Offener Rest:** automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln
+- **Bedingung:** belegter Spielbedarf
+- **Aliase:** `INV:H-F14`, `HIS:IK-F11`
+- **Historische Kennungen:** `FPFIX161.G2`
+- **Belege:** [Review .161 G2](../patch_plans_10b/REVIEW_FIX161_USER_QOL_GPT.md) · [Fachplan .208](../patch_plans_10b/FACHPLAN_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Bericht HIS §4 (IK-F11)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+## PROZ – Prozess und Qualitätssicherung
+
+<a name="proz-01"></a>
+
+### PROZ-01 · Natürliche Langzeittests und Spielgefühl-Metriken
+
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Arbeitsweise; Metriken nicht als Werkzeug) · **Forschung:** F/User21
+- **Besitzstand:** persönliche Usertests User01–User20 mit Reviews
+- **Offener Rest:** „unsichtbare Wände“ je 100 Eingaben, 5-Gramm-/Motivwiederholung, Zeit je Handlung; objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug
+- **Bedingung:** User21-Auswertung, Forschung F
+- **Leitplanke:** LLM-Bewerter kein Abnahmekriterium
+- **Quellenhinweise aus Bericht D:** W1
+- **Aliase:** `INV:H-C06`, `REG:NPC-01`, `REG:PROZ-01`, `HIS:IK-F06`
+- **Historische Kennungen:** `33.W1`, `33.T4`, `S141.3b.test`, `S3010.7a.spielgefuehl`, `RAIR.4.9`
+- **Siehe:** [ENT-53](#ent-53)
+- **Belege:** [Testindex](../testrun_10b/README.md) · [Recherche §4.9](../recherche/AI_RPG_RECHERCHE_20261028.md#49-spielgefühl-messen) · [Bericht D §3 (NPC-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Bericht D §3 (PROZ-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+
+<a name="proz-02"></a>
+
+### PROZ-02 · QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
+
+- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (seit 30.11. ohne Pflicht zu historischen Kampagnen (ENT-54)) · **Forschung:** –
+- **Besitzstand:** Replaykorpora, isolierte ST-Smokes, natürliche Serien
+- **Quellenhinweise aus Bericht D:** 141#131–141, F275 §9
+- **Aliase:** `INV:H-Q01`, `REG:PROZ-02`
+- **Historische Kennungen:** `141.QS.01`, `141.QS.02`, `141.QS.03`, `141.QS.04`, `141.QS.08`, `141.QS.10`, `141.QS.11`
+- **Belege:** [Arbeitsweise Testfolge](../01_ARBEITSWEISE_GPT_CODEX.md#testfolge) · [Bericht D §3 (PROZ-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+
+<a name="proz-03"></a>
+
+### PROZ-03 · R3a: echte Narrationsprobe mit Modell
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (gesonderte Kostenfreigabe) · **Forschung:** A
+- **Offener Rest:** echte Modellprobe der Haltzeilen
+- **Bedingung:** gesonderte Providerfreigabe
+- **Aliase:** `INV:H-F11`
+- **Historische Kennungen:** `ROAD.R3a`
+- **Belege:** [Abnahme .276 §6](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#6-verbleibende-beobachtungs--und-komfortpunkte)
+
+<a name="proz-04"></a>
+
+### PROZ-04 · Weitere Prüfarten: kreative Freiheit, abgelehnte Deltas, Latenz/Promptwachstum je Release
+
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Katalog (141er) · **Forschung:** F
+- **Besitzstand:** #audit, Messordner
+- **Offener Rest:** feste Release-Latenzprüfung, Kennzahl unsichtbare Wände
+- **Bedingung:** Forschung F
+- **Aliase:** `INV:H-Q02`
+- **Historische Kennungen:** `141.QS.05`, `141.QS.06`, `141.QS.07`, `141.QS.09`, `RSTUI.timelines`
+- **Belege:** [Codebeleg C06](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Messungen](../testrun_10b/durchschnittsmessungen/README.md)
+
+## Entscheidungsgedächtnis
+
+<a name="ent-01"></a>
+
+### ENT-01 · Harte Traglast, Waffenhaltbarkeit, Hunger/Durst
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** bürokratisch, kein Spielwert (141er 118–130; Kanon §4/§10)
+- **Aliase:** `INV:V-02`, `INV:V-03`, `INV:V-04`, `REG:VERW-01`, `HIS:EV-02`
+- **Historische Kennungen:** `141.ALT.03`, `141.ALT.04`, `141.ALT.05`
+- **Belege:** [Kanon §10](../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse) · [Codebeleg C20](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [141-Index 118–130](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §4 (VERW-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-02"></a>
+
+### ENT-02 · Geskriptete Kampagne, Pflicht-Hauptquest, starres Dungeon-Drehbuch
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** freie High-Fantasy-Entwicklung (Kanon §7/§10)
+- **Aliase:** `INV:V-05`, `REG:VERW-02`, `HIS:EV-03`
+- **Historische Kennungen:** `141.ALT.06`, `S141.4.2.questketten`
+- **Belege:** [Kanon §10](../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse) · [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §4 (VERW-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-03"></a>
+
+### ENT-03 · Feste spätere Skill- und Klassenbäume
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** organische Entwicklung (Kanon §8)
+- **Aliase:** `REG:VERW-03`, `HIS:EV-04`
+- **Siehe:** [ENT-04](#ent-04), [PROG-04](#prog-04)
+- **Belege:** [Bericht D §4 (VERW-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-04"></a>
+
+### ENT-04 · #71 Umstellung der Startklassen
+
+- **Art:** ersetzt · **Entscheider:** Nutzer · **Gültigkeit:** gilt · **Seit:** 22.10.2026 / .33
+- **Inhalt/Grund:** 21.10. als isolierte Katalogidee „ignorieren“; am 22.10. durch die Nutzerentscheidung zu Patch 9 ersetzt: drei Startklassen Warrior/Mage/Rogue (.33–.35). Die frühere Ablehnung ist nur noch Entscheidungsgeschichte; die 33er-Liste (04.11.) nennt #71 fälschlich weiter „verworfen“.
+- **Aliase:** `INV:V-01`, `HIS:EV-01`, `REG:PROG-06`
+- **Historische Kennungen:** `141.PRG.71`, `S1022.71`
+- **Siehe:** [PROG-04](#prog-04), [ENT-03](#ent-03)
+- **Belege:** [Klärung 22.10.](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/91d2f47f8a74e5cc3065445c81f78b5f272a4745) · [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [Klärung 22.10.](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/91d2f47f8a74e5cc3065445c81f78b5f272a4745/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33er-Roadmap §4 (veraltet)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Codebeleg C01](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht HIS §5 (EV-01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze) · [Bericht D §4 (PROG-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-05"></a>
+
+### ENT-05 · PC-Level-Skalierung von NPCs, Monstern und Boards
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Stärke folgt Ort/Population (Kanon §5/§10)
+- **Aliase:** `REG:VERW-04`, `HIS:EV-18`
+- **Belege:** [Bericht D §4 (VERW-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-18)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-06"></a>
+
+### ENT-06 · Formale Privatquests, Arbeitsnachweise, Trophäen
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** nur Gildenquests formal (Kanon §4/§6)
+- **Aliase:** `REG:VERW-05`, `HIS:EV-16`
+- **Belege:** [Bericht D §4 (VERW-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-16)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-07"></a>
+
+### ENT-07 · Pflichtmenüs, Autopilot-PC, Pflicht-Continues, Bestätigung jeder unsicheren Weltfolge
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerhoheit und Tempo (Kanon §1/§10)
+- **Aliase:** `REG:VERW-06`, `HIS:EV-17`
+- **Belege:** [Bericht D §4 (VERW-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-17)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-08"></a>
+
+### ENT-08 · Laufende LLM-Agenten, NPC-Vollsimulation, zweite Zustands-/Memorybank, Vektor-DB als Pflicht
+
+- **Art:** verworfen · **Entscheider:** Kanon + Reviewerkonsens · **Gültigkeit:** gilt
+- **Inhalt/Grund:** eine Zustandsquelle aus dem Eventlog; Kosten und Integrität
+- **Aliase:** `INV:V-12`, `REG:VERW-07`, `HIS:EV-11`, `HIS:EV-19`
+- **Historische Kennungen:** `S3010.7a.nichtverfolgen`
+- **Siehe:** [ENT-09](#ent-09)
+- **Belege:** [Recherche §5](../recherche/AI_RPG_RECHERCHE_20261028.md) · [Bericht D §4 (VERW-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-11)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze) · [Bericht HIS §5 (EV-19)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-09"></a>
+
+### ENT-09 · Beziehungs-/Sympathiepunkte, automatische Zuneigung aus Flirt
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** E3-Entscheidung D2 (Kanon §3)
+- **Aliase:** `INV:V-14`, `HIS:EV-15`
+- **Historische Kennungen:** `S0511.attitude`
+- **Siehe:** [NPC-04](#npc-04), [NPC-12](#npc-12)
+- **Belege:** [Kanon §3](../02_DESIGN_KANON.md#3-figurenhoheit-erzählstil-und-autonomes-worldbuilding) · [NPC-Fachplan §1](../patch_plans_10b/NPC_E2_E3_FACHPLAN.md) · [Bericht HIS §5 (EV-15)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-10"></a>
+
+### ENT-10 · Persistentes turn.mode-Feld / großes Router-Framework
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Konsens 21.10.) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** abgeleitete Ausführungsprofile genügen
+- **Aliase:** `INV:V-07`, `REG:VERW-08`, `HIS:EV-06`
+- **Historische Kennungen:** `S141.2.turnmode`
+- **Belege:** [141-Archiv §2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §4 (VERW-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-06)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-11"></a>
+
+### ENT-11 · Starrer Narrator-Längen-Cap (150 Wörter)
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Konsens 21.10.) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Richtwerte statt Cap
+- **Aliase:** `INV:V-06`, `REG:VERW-09`, `HIS:EV-05`
+- **Historische Kennungen:** `S141.4.2.laengencap`
+- **Belege:** [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §4 (VERW-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-12"></a>
+
+### ENT-12 · Kostenlose Rettung beim PC-Tod; Wiederbelebung, Downed-Zustand, Ersatzheld
+
+- **Art:** verworfen · **Entscheider:** Nutzer (bestätigt) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Systemkarte und Swipe genügen
+- **Aliase:** `REG:VERW-10`, `HIS:EV-08`
+- **Belege:** [Bericht D §4 (VERW-10)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-13"></a>
+
+### ENT-13 · PULSE nach Zeitexposition, Hybrid, λ-Zeitrate; Reisegate ausweiten
+
+- **Art:** verworfen · **Entscheider:** Nutzer · **Gültigkeit:** gilt · **Seit:** 04.11.2026
+- **Inhalt/Grund:** nachrichtenbasiertes PULSE (Nutzer 04.11.); λ-Modell durch Paket C ersetzt
+- **Aliase:** `INV:V-20`, `INV:V-21`, `REG:VERW-11`, `HIS:EV-12`
+- **Historische Kennungen:** `S33.pulse.zeit`, `RAIR.4.1`
+- **Belege:** [33 Kandidaten W5/W6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [Recherche §4.1](../recherche/AI_RPG_RECHERCHE_20261028.md#41-gefahr-bei-rast-warten-und-reise-nutzerfeedback-6a) · [Kanon §8 Paket C](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [Bericht D §4 (VERW-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-12)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-14"></a>
+
+### ENT-14 · Eigenständiger ROAD-AHEAD-Encounterwurf
+
+- **Art:** ersetzt · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** durch das eine PULSE-Fenster ersetzt (04.11.)
+- **Aliase:** `REG:VERW-12`, `HIS:EV-13`
+- **Siehe:** [WELT-02](#welt-02)
+- **Belege:** [Bericht D §4 (VERW-12)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-13)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-15"></a>
+
+### ENT-15 · Dynamischer GM / Architekturalpha, Hybrid B/C1 als Produktpfad
+
+- **Art:** archiviert · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** als Produktpfad nicht weiterverfolgt (17.11.)
+- **Aliase:** `INV:V-15`, `REG:VERW-13`, `HIS:EV-21`
+- **Historische Kennungen:** `S2111.dyngm`
+- **Siehe:** [TECH-04](#tech-04)
+- **Belege:** [Experimentarchiv](../recherche/ARCHITEKTUR_EXPERIMENTE_ARCHIV_2026-11-17.md) · [Bericht D §4 (VERW-13)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-21)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-16"></a>
+
+### ENT-16 · Teleport bzw. universelle Schnellreise
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** kompakte bekannte Wege statt Teleport (Kanon §7)
+- **Aliase:** `REG:VERW-14`, `HIS:EV-23`
+- **Siehe:** [UI-08](#ui-08)
+- **Belege:** [Bericht D §4 (VERW-14)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-23)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-17"></a>
+
+### ENT-17 · TTS, Bildgenerierung im Zug, Function Calling, ST-Quick-Replies, modellbefüllte Tracker, Spielerwürfe per Knopf
+
+- **Art:** verworfen · **Entscheider:** Nutzer (TTS 29.11.) / Analyse · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Quick Replies durch eigenen Aktionsbereich ersetzt
+- **Aliase:** `INV:V-23`, `INV:V-24`, `REG:VERW-15`, `REG:UI-20`, `HIS:EV-22`
+- **Historische Kennungen:** `RSTUI.tts`, `RSTUI.fremd`
+- **Siehe:** [UI-07](#ui-07)
+- **Belege:** [ST-UI-Analyse](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) · [ST-UI-Analyse §2/§7](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) · [Bericht D §4 (VERW-15)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht D §4 (UI-20)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-22)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-18"></a>
+
+### ENT-18 · User15-D2 (P2-Regel für Basic Attack)
+
+- **Art:** verworfen · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** bestehende Kostenreduktion bleibt
+- **Aliase:** `INV:V-16`, `REG:VERW-16`, `HIS:EV-20`
+- **Historische Kennungen:** `KAN.user15D2`
+- **Belege:** [Kanon .219](../02_DESIGN_KANON.md#reise-und-skillfortschritt-ab-219) · [Bericht D §4 (VERW-16)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-20)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-19"></a>
+
+### ENT-19 · Gegner-Intent jeden Zug als Großumbau
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Konsens 21.10.) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** nur starke Angriffe ankündigen (KAMPF-04)
+- **Aliase:** `INV:V-10`, `REG:VERW-17`, `HIS:EV-07`
+- **Historische Kennungen:** `S141.4.2.intent`
+- **Siehe:** [KAMPF-04](#kampf-04)
+- **Belege:** [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §4 (VERW-17)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-07)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-20"></a>
+
+### ENT-20 · Gerüchte-Stufenabstieg, globaler Ruf, Story Sifting als gebuchter Thread
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Korrektur 28.10.) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** nur Quellenwissen und Erzählhinweise
+- **Aliase:** `REG:VERW-18`
+- **Siehe:** [WELT-05](#welt-05), [WELT-06](#welt-06)
+- **Belege:** [Bericht D §4 (VERW-18)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-21"></a>
+
+### ENT-21 · Planner abschaffen, Rollen zusammenlegen, Ein-Agent mit Tool-Calls, DB statt Event-Sourcing, zweiter Prosa-Pass; weitere Validierungs-/Architekturausschlüsse
+
+- **Art:** verworfen · **Entscheider:** Reviewer (.251/.261) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** verschiebt Fehlerklassen, verliert Autorität
+- **Aliase:** `INV:V-30`, `REG:VERW-19`
+- **Historische Kennungen:** `R251.aus`, `R261G.aus`
+- **Belege:** [.251 §6/§7](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [.261 §9](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [Bericht D §4 (VERW-19)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-22"></a>
+
+### ENT-22 · Großes Arten-Bestiarium als Inhaltsdatenbank (M-A), LLM-Statblock je Art, Ökosimulation, Moral-/Temperamentzahl, Lootbox-Mechanik, Nemesis
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Monsteranalyse) / Kanon (Temperamentloops) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Ankermodell genügt. Abgrenzung: UI-I4 ist eine Spieleransicht erworbenen Wissens, keine Artendatenbank.
+- **Aliase:** `INV:V-28`, `REG:VERW-20`, `HIS:EV-30`
+- **Historische Kennungen:** `RMON.MF`
+- **Siehe:** [UI-I4](#ui-i4)
+- **Belege:** [Monsteranalyse §5](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Bericht D §4 (VERW-20)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-30)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-23"></a>
+
+### ENT-23 · Endliche Händlerlager, Bank, Kredit, Tausch, NPC-Börsen, Marktsimulation als Reparatur
+
+- **Art:** verworfen · **Entscheider:** Fachplan / Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Nichtziel des Handelsdesigns
+- **Aliase:** `REG:VERW-21`, `HIS:EV-27`
+- **Belege:** [Bericht D §4 (VERW-21)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-27)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-24"></a>
+
+### ENT-24 · „Engine bucht zuerst“: Vorabbuchung, Umkehr der Ankunftsregel, Ankunft vor Erzählung
+
+- **Art:** verworfen · **Entscheider:** Nutzer · **Gültigkeit:** gilt · **Seit:** 29.11.2026
+- **Inhalt/Grund:** Architektur A bleibt (29.11.)
+- **Wiederaufnahme nur:** nur bei ≥ 3 Verlusten je 100 GO
+- **Aliase:** `INV:V-25`, `REG:VERW-22`, `HIS:EV-34`
+- **Historische Kennungen:** `RDISK.vorab`
+- **Belege:** [Diskussion 29.11.](../recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md) · [Phase 1](../recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Bericht D §4 (VERW-22)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-34)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-25"></a>
+
+### ENT-25 · Layout B, Engine-Tag für Ortsfunktionen (F7 c), räumliche Dungeonkarte (F8 b), Anker/Haltung auf Personenkarten (F9 b/c)
+
+- **Art:** verworfen · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Nutzer wählte jeweils Variante a (D1, F1–F12)
+- **Aliase:** `INV:V-22`, `INV:V-26`, `INV:V-27`, `REG:VERW-23`, `HIS:EV-35`
+- **Historische Kennungen:** `RUI01.layoutB`, `RUIEV.F9bc`, `RUIEV.F8b`
+- **Siehe:** [ENT-46](#ent-46)
+- **Belege:** [UI-01 §4](../recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) · [Kanon §9 D1](../02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien) · [F9](../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [F8](../recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [Bericht D §4 (VERW-23)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt) · [Bericht HIS §5 (EV-35)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-26"></a>
+
+### ENT-26 · Persistenter, replay-riskanter Fold-Cache
+
+- **Art:** verworfen · **Entscheider:** Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** höchstens kurzlebiger Cache
+- **Aliase:** `INV:V-08`, `HIS:EV-09`
+- **Historische Kennungen:** `S141.4.2.foldmemo`
+- **Belege:** [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht HIS §5 (EV-09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-27"></a>
+
+### ENT-27 · Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik
+
+- **Art:** verworfen · **Entscheider:** Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Methode verworfen; Experiment selbst offen (TECH-06)
+- **Aliase:** `INV:V-09`, `HIS:EV-10`
+- **Historische Kennungen:** `S141.4.2.xlite`
+- **Siehe:** [TECH-06](#tech-06)
+- **Belege:** [141-Archiv §4.2](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht HIS §5 (EV-10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-28"></a>
+
+### ENT-28 · Globale Temperamentmaschine / Fluchtloops
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Temperament als Neigung (Kanon §10)
+- **Aliase:** `INV:V-11`, `HIS:EV-24`
+- **Historische Kennungen:** `141.NPC.11`
+- **Belege:** [Kanon §10](../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse) · [Bericht HIS §5 (EV-24)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-29"></a>
+
+### ENT-29 · Katalog unerwünschter Auswüchse
+
+- **Art:** ausgeschlossen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Kanon §10 als Grundsatzliste
+- **Aliase:** `INV:V-13`
+- **Historische Kennungen:** `S33.4.nichtgewuenscht`, `KAN.10`
+- **Belege:** [Kanon §10](../02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse) · [33 Kandidaten §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md)
+
+<a name="ent-30"></a>
+
+### ENT-30 · Dungeon-Seitenkammern und Schleifen (D1a)
+
+- **Art:** ausgeschlossen · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Living Dungeons als lineare Abschnittsfolge (14.11., Kanon §7)
+- **Aliase:** `INV:V-17`
+- **Historische Kennungen:** `KAN.D1a`
+- **Siehe:** [QUEST-04](#quest-04)
+- **Belege:** [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur)
+
+<a name="ent-31"></a>
+
+### ENT-31 · Bedingtes Mitgehen (D2 .190)
+
+- **Art:** ausgeschlossen · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** „Ich folge ihr“ ist GO (Kanon §2)
+- **Aliase:** `INV:V-18`
+- **Historische Kennungen:** `KAN.D2`
+- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)
+
+<a name="ent-32"></a>
+
+### ENT-32 · Party-Ausschlüsse (Verträge reparieren, Default-Ja/Nein, XP an Anwesende, Gruppeninventar, Loyalitätsdatenbank, Agency lockern)
+
+- **Art:** ausgeschlossen · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** natürliche Kooperation (D1–D12)
+- **Aliase:** `INV:V-29`, `HIS:EV-31`
+- **Historische Kennungen:** `RPARTY.aus`
+- **Belege:** [Party §12](../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md) · [Bericht HIS §5 (EV-31)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-33"></a>
+
+### ENT-33 · Balance ohne Datenbeleg (pauschaler Bossbuff, Rüstungsnerf, Rüstungsgewicht)
+
+- **Art:** verworfen · **Entscheider:** Reviewer / Arbeitsweise · **Gültigkeit:** gilt
+- **Inhalt/Grund:** nur mit Messbefund
+- **Aliase:** `INV:V-31`
+- **Historische Kennungen:** `R195.aus`
+- **Siehe:** [MON-04](#mon-04)
+- **Belege:** [.195 §7.4](../recherche/AUSRUESTUNG_KAMPFBALANCE_ANALYSE_195_2026-11-15.md)
+
+<a name="ent-34"></a>
+
+### ENT-34 · Nicht gewählte E-Rang-Varianten
+
+- **Art:** ersetzt · **Entscheider:** Nutzer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** E-Fachentscheidungen .263
+- **Aliase:** `INV:V-32`
+- **Historische Kennungen:** `R263.ersetzt`
+- **Belege:** [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)
+
+<a name="ent-35"></a>
+
+### ENT-35 · PULSE-Frequenzhebel ohne Beleg
+
+- **Art:** verworfen · **Entscheider:** Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Änderungen nur nach natürlichen Daten
+- **Aliase:** `INV:V-33`
+- **Historische Kennungen:** `RPULSENPC.aus`
+- **Siehe:** [WELT-15](#welt-15)
+- **Belege:** [PULSE/NPC §8/§10](../recherche/PULSE_NPC_E2_E3_SPIELGEFUEHL_TIEFENANALYSE_2026-11-15.md)
+
+<a name="ent-36"></a>
+
+### ENT-36 · Engine-Shop als Notfallback; Shopangebote über canon:true; Pflicht-Verhandlungsphase
+
+- **Art:** verworfen · **Entscheider:** Fachplan / Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** keine Fallbackbuchung ungültiger Belege
+- **Aliase:** `INV:V-34`, `HIS:EV-14`
+- **Historische Kennungen:** `FPSHOP.canon`
+- **Siehe:** [HANDEL-01](#handel-01)
+- **Belege:** [Engine-Shops §5.2](../patch_plans_10b/FACHPLAN_ENGINE_SHOPS.md) · [Board-Fachplan](../patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md) · [Bericht HIS §5 (EV-14)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-37"></a>
+
+### ENT-37 · Stille Teilbuchung der Bewegung bei Angriff mit Annäherung
+
+- **Art:** verworfen · **Entscheider:** Fachplan .192 · **Gültigkeit:** gilt
+- **Inhalt/Grund:** keine verdeckte Buchung
+- **Aliase:** `INV:V-35`
+- **Historische Kennungen:** `FP192.still`
+- **Siehe:** [KAMPF-12](#kampf-12)
+- **Belege:** [Fachplan .192 §3](../patch_plans_10b/FACHPLAN_KAMPF_BEWEGUNG_ANGRIFF_192.md)
+
+<a name="ent-38"></a>
+
+### ENT-38 · Satzparser und neue Sonderwortlisten für Bewegung
+
+- **Art:** verworfen · **Entscheider:** Arbeitsweise · **Gültigkeit:** gilt
+- **Inhalt/Grund:** keine Wortlisten für Einzelfälle
+- **Aliase:** `INV:V-36`
+- **Historische Kennungen:** `R265.satzparser`
+- **Belege:** [Kanon §1](../02_DESIGN_KANON.md#1-spielerfahrung-und-prioritätensystem) · [Arbeitsweise](../01_ARBEITSWEISE_GPT_CODEX.md#spielerhoheit-im-review-und-bei-der-implementierung)
+
+<a name="ent-39"></a>
+
+### ENT-39 · Stealth-Ressource, Geräuschtabelle, Observer-KI, Dauerstealth
+
+- **Art:** ausgeschlossen · **Entscheider:** Fachplan · **Gültigkeit:** gilt
+- **Inhalt/Grund:** S1 eng; S2 offen (KAMPF-08)
+- **Aliase:** `INV:V-37`, `HIS:EV-29`
+- **Historische Kennungen:** `FPSTEALTH.aus`
+- **Siehe:** [KAMPF-08](#kampf-08)
+- **Belege:** [Stealth §7](../patch_plans_10b/PATCH_STEALTH_ACTION_MANNER.md) · [Bericht HIS §5 (EV-29)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-40"></a>
+
+### ENT-40 · Separater Attributpunkte-Editor
+
+- **Art:** ersetzt · **Entscheider:** Nutzer · **Gültigkeit:** gilt · **Seit:** .267 / .274
+- **Inhalt/Grund:** User18: separates HUD unnötig; .267 entfernte den Editor (AP8). Die integrierte Verteilfläche im Charakterbereich (E8, .274) war Bestandteil des vom Nutzer am 29.11. beauftragten UI-Masterplans E0–E10 – kein Verstoß gegen eine Nutzerentscheidung. Ob die integrierte Darstellung dauerhaft bleibt, wird nach User21 entschieden.
+- **Wiederaufnahme nur:** Entscheidung nach User21
+- **Aliase:** `INV:V-38`
+- **Historische Kennungen:** `SU18C.assignhud`
+- **Belege:** [Abnahme .267](../recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [UI-Masterplan E8](../recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) · [.267 AP8](../recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [M4 E8](../recherche/abnahme_274/M4_ABNAHME_274.md)
+
+<a name="ent-41"></a>
+
+### ENT-41 · Zahlungen: Bagatellschwelle, „alles bestätigen“, Bestätigung per Worten oder zweitem pay, Geschenkdeckel, Betragsduplikatsperre, weitere Verbmuster
+
+- **Art:** verworfen · **Entscheider:** Fachplan / Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** natives #pay <ID> (.144)
+- **Aliase:** `HIS:EV-25`
+- **Siehe:** [HANDEL-03](#handel-03)
+- **Belege:** [Bericht HIS §5 (EV-25)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-42"></a>
+
+### ENT-42 · Preise aus Prosa errechnen (Bündel/Stück, Teilpreise), Ankauf über value_cp
+
+- **Art:** verworfen · **Entscheider:** Kanon · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Endsumme für das Los (Kanon §2)
+- **Aliase:** `HIS:EV-26`
+- **Belege:** [Bericht HIS §5 (EV-26)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-43"></a>
+
+### ENT-43 · Kampf: Main + Minor + Gratisschritt, Main→Minor-Tausch, Aktionsart aus Tags/LLM, AP-Pool/Geländesystem, Prozent-Siegchancen, garantierte Flucht
+
+- **Art:** verworfen · **Entscheider:** Fachplan · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Kanon §5
+- **Aliase:** `HIS:EV-28`
+- **Siehe:** [KAMPF-01](#kampf-01)
+- **Belege:** [Bericht HIS §5 (EV-28)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-44"></a>
+
+### ENT-44 · PULSE-Umsetzungsvarianten (Wurf in playerTurnV4, Wandergegner-Spawner, wandernder Guard, Rast voll buchen und zurücknehmen, Commit nach Extraktion, 5–8-Nachrichten-Takt, Chancen nach Modellurteil)
+
+- **Art:** verworfen · **Entscheider:** Fachplan / Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** PULSE-Pläne 07.–15.11.
+- **Aliase:** `HIS:EV-32`
+- **Siehe:** [WELT-01](#welt-01)
+- **Belege:** [Bericht HIS §5 (EV-32)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-45"></a>
+
+### ENT-45 · Technik: pauschal höheres Tokenbudget, Auto-Respawn, automatische Reparatur alter Saves, reichsweites Kill-Zählen, X parallel oder auslassen, Selbsthosting
+
+- **Art:** verworfen · **Entscheider:** Diverse Reviewer · **Gültigkeit:** gilt
+- **Inhalt/Grund:** keine Migrationspflicht (Kanon §0)
+- **Aliase:** `HIS:EV-36`
+- **Belege:** [Bericht HIS §5 (EV-36)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)
+
+<a name="ent-46"></a>
+
+### ENT-46 · Bedienung .200: isolierter Skill-Button, Menüs je Halbsatz, Sequenzeditoren, Pflichtcheckbox, typisierter Gesprächsbefehl, Lernen als Systemaktion, Zeitreise-/Reroll-Editor
+
+- **Art:** verworfen · **Entscheider:** Analyse .200 / UI-Entscheidungen · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Layout A und Aktionsbereich
+- **Siehe:** [ENT-25](#ent-25), [UI-07](#ui-07)
+- **Belege:** [Bericht HIS §5](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#5-entscheidungsgedächtnis)
+
+<a name="ent-47"></a>
+
+### ENT-47 · PULSE-Zählweise: relative globale Serie → additive Chance mit Bereichszählern
+
+- **Art:** festgelegt · **Entscheider:** Nutzer · **Gültigkeit:** gilt · **Seit:** 29.11.2026 / .269
+- **Inhalt/Grund:** Am 07.11. wurden getrennte Zähler und absoluter Bonus im Umsetzungsplan verworfen; am 29.11. beschloss der Nutzer für .269 die additive Chance außerhalb von Dungeons (Grundwert 3 + Rahmen + Abend/Nacht bei Reise/Wildnis + 1 je Fehlwurf bis 10, Kappe 40 %) mit getrennten Zählbereichen. Dungeons behalten die relative Serie. Die Ablehnung vom 07.11. ist Entscheidungsgeschichte.
+- **Siehe:** [WELT-01](#welt-01), [WELT-15](#welt-15)
+- **Belege:** [Abnahme .269](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen)
+
+<a name="ent-48"></a>
+
+### ENT-48 · XP ist nicht zu wenig; kein Farmnerf ohne Beschluss
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Spielerfeedback User01) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerentscheidung; Quelle laut Bericht D: U01 Z20; Kanon §5
+- **Aliase:** `REG:FEST-01`
+- **Belege:** [Bericht D §4 (FEST-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-49"></a>
+
+### ENT-49 · CLARIFY statt Narrator-Token bei Unklarheit beibehalten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Spielerfeedback User01) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerentscheidung; Quelle laut Bericht D: U01 Z8
+- **Aliase:** `REG:FEST-02`
+- **Belege:** [Bericht D §4 (FEST-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-50"></a>
+
+### ENT-50 · Board-Dopplung durch den Narrator tolerieren, solange keine relevante Zeit verloren geht
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Spielerfeedback User07) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerentscheidung; Quelle laut Bericht D: U07 Z10
+- **Aliase:** `REG:FEST-03`
+- **Belege:** [Bericht D §4 (FEST-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-51"></a>
+
+### ENT-51 · Keine Mikrooptimierung für wenige Tokens; Streaming ist keine Wartezeitlösung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Spielerfeedback User07) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerentscheidung; Quelle laut Bericht D: U07 Z8, Z12–13
+- **Aliase:** `REG:FEST-04`
+- **Belege:** [Bericht D §4 (FEST-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-52"></a>
+
+### ENT-52 · Paraphrase der Spielerrede: beobachten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Spielerfeedback User12) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Spielerentscheidung; Quelle laut Bericht D: U12 Z11
+- **Aliase:** `REG:FEST-05`
+- **Belege:** [Bericht D §4 (FEST-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-53"></a>
+
+### ENT-53 · Abnahme über natürliche Spielfolgen statt nur grüner Einzeltests
+
+- **Art:** festgelegt · **Entscheider:** Arbeitsweise (01) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Arbeitsweise; Quelle laut Bericht D: U16 Z9; `01`
+- **Aliase:** `REG:FEST-06`
+- **Belege:** [Bericht D §4 (FEST-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-54"></a>
+
+### ENT-54 · Spielstände nur innerhalb eines Builds bis zur Beta
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (30.11.) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Nutzerentscheidung 30.11.; Quelle laut Bericht D: Kanon §0
+- **Aliase:** `REG:FEST-07`
+- **Belege:** [Bericht D §4 (FEST-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-55"></a>
+
+### ENT-55 · Keine eigene Smartphone-/Touch-Optimierung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (F11) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Nutzerentscheidung (F11); Quelle laut Bericht D: UIM; K276 §6
+- **Aliase:** `REG:FEST-08`
+- **Belege:** [Bericht D §4 (FEST-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#4-entscheidungsgedächtnis-verworfen-ersetzt-festgelegt)
+
+<a name="ent-56"></a>
+
+### ENT-56 · Uhr als Drehbuch; LLM-Bewerter als Abnahmekriterium; Tagespläne als Engine-Zustand
+
+- **Art:** verworfen · **Entscheider:** Reviewer (Recherche 28.10., GPT .251) · **Gültigkeit:** gilt
+- **Inhalt/Grund:** Reviewereinwand, keine Nutzerentscheidung
+- **Aliase:** `HIS:EV-33`
+- **Siehe:** [WELT-04](#welt-04), [NPC-07](#npc-07), [ENT-20](#ent-20)
+- **Belege:** [Bericht HIS §5 (EV-33)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#51-verworfene-und-ersetzte-ansätze)

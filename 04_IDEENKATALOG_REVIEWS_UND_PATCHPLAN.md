@@ -1,46 +1,272 @@
-# Avereth Engine – unpriorisierte Ideen
+# Avereth Engine – Ideen- und Entscheidungsübersicht
 
-Hier stehen Vorschläge, über deren Umsetzung noch zu entscheiden ist. Fachlich eingeplante Arbeiten führt die [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md).
+> **Erzeugt aus [`ideenregister/register.json`](ideenregister/register.json) mit `python3 -I ideenregister/register.py --schreiben`. Nicht von Hand bearbeiten:** Änderungen an Ideen, Status und Entscheidungen erfolgen nur im Register.
 
-| Idee | Offene Frage |
-|---|---|
-| Gildenboard | Soll das Board bereits beim Eintreffen entstehen? Welche bekannten Gerüchte eignen sich als Inspiration für lokale Aufträge? [User18 und Abgrenzung .266](recherche/AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) |
-| Erkundung und Beute | Welche orts- oder risikogebundenen Funde ergänzen Suche, Dungeon und Kampfbeute sinnvoll? [Camp-Fachplan](patch_plans_10b/USER07_C_CAMPAUSSTATTUNG_UND_SUCHE.md) |
-| Handel und kleine Zahlungen | Welche bekannten Angebote lassen sich direkt über die vorhandene Preis- und Zahlungslogik abwickeln? [Vorschlag für Board und Handel](patch_plans_10b/PATCH_ENGINE_BOARD_AND_TRADE_OFFERS.md) |
-| Monster und lebendige Welt | Wie könnten Flucht, Sapienz, Kulturen oder Bossphasen zur jeweiligen Art passen? [Monsterdesign](recherche/MONSTERDESIGN_ANALYSE_20261028.md) |
-| Zusatzwurf für situative Kapitulation | Surrender und Narratorentscheidung seit .214/.215 implementiert. Ob ein zusätzlicher Wurf einen spielerischen Mehrwert hat, bleibt offen; keine Freigabe für diesen Zusatz. [User13-Feedback](testrun_10b/user-20261125-212154-213/USER_FEEDBACK_REVIEW.md) |
-| Neue Abenteuerfamilien | Unter welchen Bedingungen passen Aufklärung, Schutz, Rettung, Beschaffung, Lieferung oder Eskorte ins freie Spiel? Keine automatische Freischaltung. |
+Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
+
+**Stand 2026-11-30:** 134 Einträge (26 umgesetzt, 42 teilweise, 64 nicht umgesetzt, 2 ungeklärt) · 56 Entscheidungen.
+
+**Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
+
+## Offene, teilweise umgesetzte und ungeklärte Ideen
+
+### WELT – Welt, PULSE und Orte
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [WELT-04](ideenregister/REGISTER.md#welt-04) | Begrenzte NPC- und Fraktionsuhren | nicht umgesetzt | zurückgestellt · Roadmap | wenige Uhren je Region mit kleinen engine-eigenen Folgen; nach belastbarer E2/E3-/PULSE-Evidenz |
+| [WELT-05](ideenregister/REGISTER.md#welt-05) | Gerüchte und Wissensweitergabe außerhalb der Szene | teilweise | vorgeschlagen · Reviewer (Claude/GPT 28.10.) | Verbreitung über Zeit, Ort, kontaktreiche Berufe; Geheimnisse nie; Weitergabe zwischen NPCs über Ort/Beruf/Beziehung mit Verzögerung; bei nachgewiesenem Bedarf |
+| [WELT-06](ideenregister/REGISTER.md#welt-06) | Story Sifting: einzelner Anschlusshinweis aus echten Events | nicht umgesetzt | vorgeschlagen · Reviewer (Claude/GPT 28.10.) | Muster wie Rettung → Wiedersehen, Frist fällig; höchstens ein Hinweis je Zug, nie gebucht; höchstens ein Hinweis je Zug aus gebuchten Events |
+| [WELT-07](ideenregister/REGISTER.md#welt-07) | Erkundungs- und Fundvielfalt außerhalb von Kämpfen | teilweise | gewünscht · Nutzer (Spielerfeedback) | L2 Fundvariation, seltene ortsgebundene Funde, Elite-/Minibossmaterial; Forschung G |
+| [WELT-08](ideenregister/REGISTER.md#welt-08) | Monster-Sapienz, Lageanlässe, Populationen, sapiente Anführer, Monsterkulturen | teilweise | vorgeschlagen · Reviewer (Monsteranalyse 28.10.) | Kreaturen im Kampf stets sapient:false; Paket C (C1–C4); Sapienz mit Beleg, Lageanlässe, sapiente Anführer, Artkarte M-E; Forschung E/G |
+| [WELT-10](ideenregister/REGISTER.md#welt-10) | Fail-forward bei Hindernissen; faire, vorher erkennbare Natur- und Sturzgefahren | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [WELT-11](ideenregister/REGISTER.md#welt-11) | Vorsichtsmaßnahmen (Wache, verstecktes Lager) senken das Rastrisiko | nicht umgesetzt | vorgeschlagen · Reviewer (Recherche 28.10.) | – |
+| [WELT-12](ideenregister/REGISTER.md#welt-12) | PULSE: bekannte Personen bevorzugen; Gespräche vor neuen Anlässen schützen | nicht umgesetzt | zur Entscheidung · Nutzer | zwei offene Nutzerentscheidungen (bekannte Personen bevorzugen, Gesprächsschutz weich/hart); A1–A3 als Plan; natürliche Beobachtung; Forschung B |
+| [WELT-13](ideenregister/REGISTER.md#welt-13) | Städte-Grundgerüst / Stadtgenerator; Offline-Prüfung des Ortsgraphen | teilweise | gewünscht · Nutzer | Generator für Mauer/Distrikte, Ortsgraph-Prüfung; größenabhängige Viertel als späteres Paket |
+| [WELT-14](ideenregister/REGISTER.md#welt-14) | Obhut von Bodenobjekten als Zustand (Diebstahl, Fundsachen, Lager) | nicht umgesetzt | vorgeschlagen · Reviewer (Gegenreview .275 §9) | – |
+| [WELT-15](ideenregister/REGISTER.md#welt-15) | PULSE Paket D: Auswertung und Feinjustierung | teilweise | zurückgestellt · Kanon | Abklingzeit/Häufung, Stadt-danger nachts, Reset nach Kampf, Lernen als geeigneter Zug, „Rast, dann Reise“, PULSE-Fenster auf dem kombinierten Rückweg (F1 b); weitere Auswertung; F1 Option b; offene §10-Fragen (Reset nach Kampf, Stadt nachts, Abklingzeit); natürliche Daten (User21); Forschung B; natürliche Daten User21; Forschung B |
+| [WELT-16](ideenregister/REGISTER.md#welt-16) | Fremde Abenteurergruppen und wiederkehrende Abenteurer | teilweise | vorgeschlagen · Katalog (141er) | wiederkehrende Abenteurer außerhalb von Dungeons |
+| [WELT-17](ideenregister/REGISTER.md#welt-17) | Routenbewertung / Gefahrenkarte (sicherer, normaler, gefährlicher Weg) | nicht umgesetzt | vorgeschlagen · Nutzer (PULSE-Designidee User19) | braucht kanonische Geografie, Verkehr und Wachen |
+| [WELT-18](ideenregister/REGISTER.md#welt-18) | Wetter und Ressourcen als PULSE-Modifikatoren | nicht umgesetzt | zurückgestellt · Reviewer (Claude 15.11.) | – |
+
+### NPC – NPC-Gedächtnis und Beziehungen
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [NPC-04](ideenregister/REGISTER.md#npc-04) | Salienz und Beziehungsentwicklung wichtiger NPCs (zweistufiges Gedächtnis, E4) | nicht umgesetzt | zurückgestellt · Roadmap | automatische Wichtigkeit, begründeter Beziehungswandel, optional #npc pin; sechs Designentscheidungen offen; natürliche E2/E3-Evidenz (seit .183 teilweise vorhanden); Forschung C |
+| [NPC-05](ideenregister/REGISTER.md#npc-05) | Spieler markiert wichtige NPCs (`#npc pin`) | nicht umgesetzt | zur Entscheidung · Nutzer | – |
+| [NPC-06](ideenregister/REGISTER.md#npc-06) | NPC-Eigeninitiative mit kleinen gebuchten Folgen (E5) | nicht umgesetzt | zurückgestellt · Roadmap | begrenzte Absichten mit kleinen Folgen während Abwesenheit; nach E4 und PULSE-Evidenz |
+| [NPC-07](ideenregister/REGISTER.md#npc-07) | Plausible kleine Tagesroutinen | nicht umgesetzt | zurückgestellt · Roadmap (33er W3 „optional“) | wenige typische Orte/Zeiten für Stammpersonal; nur bei belegtem Kontinuitätsbedarf |
+| [NPC-08](ideenregister/REGISTER.md#npc-08) | NPC-Gedächtnis einsehbar und gezielt korrigierbar | teilweise | gewünscht · Nutzer | protokollierte Korrektur (letzte Absprache, später ältere Einträge); Umfang der Geheimniseinsicht; Herkunft sichtbar, Korrektur der letzten unabhängigen Absprache |
+| [NPC-10](ideenregister/REGISTER.md#npc-10) | Bogen-Gedächtnis: verdichtete Beziehungsgeschichte an Szenenbrüchen | nicht umgesetzt | zurückgestellt · Reviewer (Recherche 28.10.) | Event mit Quell-IDs, verfällt mit Quelle; nach Messung der Abruflücken |
+| [NPC-11](ideenregister/REGISTER.md#npc-11) | Kontinuitäts-Restbefunde (P3, nur bei natürlichem Befund) | teilweise | zurückgestellt · Reviewer (GPT/Claude) | belegfreier enter-Pfad (D12), Teillieferung relevant (V-2), Schalterbuchung ohne Verb (V-3), „last meaningful“ (K3), parteilose Absprachen (K5), unbenannte NPCs (K6), U19-P1–P3, getrennter Verbündeter nach Sichtverlust; NPC-Ressourcen im Gespräch, Identitätsbeschreibung, Awareness, met_evidence; gezählte Fehlfälle in natürlichen Läufen; weitere natürliche Evidenz |
+| [NPC-12](ideenregister/REGISTER.md#npc-12) | Reichweite von Flirt und Romantik; bewusstes Verblassen unwichtiger Momente | nicht umgesetzt | zur Entscheidung · Nutzer | – |
+
+### PARTY – Party und Begleiter
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [PARTY-02](ideenregister/REGISTER.md#party-02) | Party-Onboarding: wann und wie einladen | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [PARTY-03](ideenregister/REGISTER.md#party-03) | Mehrfacheinladung in einem Zug | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [PARTY-04](ideenregister/REGISTER.md#party-04) | P7: Party-Rückübersetzung im X-Vertrag vereinfachen | nicht umgesetzt | zurückgestellt · Nutzer | – |
+| [PARTY-05](ideenregister/REGISTER.md#party-05) | Begleiter: Abfangen, Warten, Obergrenze, eigenes Wachstum, Nachlass, E-Söldner | teilweise | vorgeschlagen · Fachplan/Reviewer | Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug; natürliches Spiel; Forschung C |
+
+### KAMPF – Kampf und Aktionen
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [KAMPF-02](ideenregister/REGISTER.md#kampf-02) | Flucht und Verfolgung (Chase) | teilweise | beschlossen · Nutzer | natürliche End-to-End-Abnahme (C0), Optionen C1–C3; natürliche End-to-End-Abnahme; Fluchtwerte/Gruppenmalus; Befund in User21; nur bei reproduzierter Lücke |
+| [KAMPF-04](ideenregister/REGISTER.md#kampf-04) | Signaturbaukasten: Status, Resistenz/Schwäche, angekündigte Angriffe, Flug, Rudeltaktik, Bossphasen | nicht umgesetzt | vorgeschlagen · Reviewer (Monsteranalyse 28.10.) | zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit; historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt |
+| [KAMPF-05](ideenregister/REGISTER.md#kampf-05) | Summons | nicht umgesetzt | vorgeschlagen · Reviewer (Recherche 28.10.) | Hypothese: ein Wesen, Befehl kostet Minor; historisches Gate Main/Minor seit .208 erfüllt |
+| [KAMPF-06](ideenregister/REGISTER.md#kampf-06) | Erweiterte AoE (Mehrband, Sektor, Geometrie) | teilweise | zurückgestellt · Kanon | einzelne Mehrband-Skills; konkreter Spielbedarf |
+| [KAMPF-07](ideenregister/REGISTER.md#kampf-07) | Kapitulation, Verhandlung und Zusatzwurf | teilweise | zurückgestellt · Nutzer | Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden; nur bei spielerischem Mehrwert (keine Freigabe) |
+| [KAMPF-08](ideenregister/REGISTER.md#kampf-08) | Stealth außerhalb des Kampfes: S2 heimliche Suche/TAKE und weitere leise Handlungen | teilweise | zurückgestellt · Nutzer | S2 heimliche Suche/TAKE, leises Überwinden von Hindernissen (attempt mit Detection), heimliches drop/give/use |
+| [KAMPF-09](ideenregister/REGISTER.md#kampf-09) | Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten | teilweise | gewünscht · Nutzer (Spielerfeedback) | Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler); Beobachtung User21; Forschung E |
+| [KAMPF-10](ideenregister/REGISTER.md#kampf-10) | Bewegliche, verwundbare Gegner (z. B. Magier) gegen Fernkampf-Dominanz | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit; Balance-Forschung E |
+| [KAMPF-11](ideenregister/REGISTER.md#kampf-11) | Kampfbalance-Prüfpunkte: Sidestep-Dominanz, Blink-Zweck, Solo-Aktionsverhältnis, Cleave+Guard | nicht umgesetzt | vorgeschlagen · Reviewer (Codex/Claude .208) | Prüfplan ohne Zahländerung; natürliche Daten; Forschung E |
+| [KAMPF-12](ideenregister/REGISTER.md#kampf-12) | Kampfbewegung: Angriff mit Annäherung, Teilbewegung außerhalb des Kampfes, Konter/Lauer, volle Ambush-Phase | teilweise | vorgeschlagen · Fachplan .192 | Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build; HUD-/Freitextblockaden im Spiel |
+| [KAMPF-13](ideenregister/REGISTER.md#kampf-13) | Fluchtmalus −10 → −5 je weiterem Verfolger; Gruppen-Burst | nicht umgesetzt | vorgeschlagen · Fachplan (Kampfwerte .71/.72) | – |
+| [KAMPF-14](ideenregister/REGISTER.md#kampf-14) | Echte ortsgebundene Deckung als PC-Nebenaktion | nicht umgesetzt | vorgeschlagen · Fachplan .208 | – |
+| [KAMPF-15](ideenregister/REGISTER.md#kampf-15) | Aktionsökonomie-Erweiterungen: Flucht plus defensive Nebenaktion, spätere Minor-Skills, schnellerer Nahkampf | nicht umgesetzt | zurückgestellt · Fachplan (Main/Minor) | – |
+
+### MON – Monster und Beute
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [MON-01](ideenregister/REGISTER.md#mon-01) | Monsterkörper, Bewaffnungsquelle und anatomische Beute | teilweise | beschlossen · Nutzer | A1-β (Körperteilvokabular), A2-4 (Ausrüstung in DUNGEON AHEAD), Kreatur-Fernkampf D2, Standard-Loadouts, Entwaffnen; A2-4 (zurückgestellt), Fernkampfreichweite bewaffneter Kreaturen, Standard-Loadouts als Option |
+| [MON-04](ideenregister/REGISTER.md#mon-04) | Stärkere Floor- und Endbosse | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [MON-05](ideenregister/REGISTER.md#mon-05) | Artkonsistenz, Artkarte, Content-Ehrlichkeit; Nutzerentscheidungen der Monsteranalyse | nicht umgesetzt | zur Entscheidung · Nutzer | A3 Artkonsistenz, A4 Elite-Text ohne Mechanik, M-E Artkarte; acht Entscheidungen plus zehn Fragen unbeantwortet |
+| [MON-06](ideenregister/REGISTER.md#mon-06) | Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite | nicht umgesetzt | zurückgestellt · Nutzer (Bossloot U1–U11) | – |
+
+### PROG – Progression und Ränge
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [PROG-01](ideenregister/REGISTER.md#prog-01) | F→E-Balance, XP und Startwerte | teilweise | beschlossen · Nutzer | natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild; E-Erfahrung User21; Forschung E |
+| [PROG-02](ideenregister/REGISTER.md#prog-02) | Ränge D–S, B+-Passivkapazität, Wirtschaft vor D | nicht umgesetzt | zurückgestellt · Nutzer | Materialfaktor, D-Waffen ≈ ×1,4, Wirtschaft ≈ ×2,5, Skill-Rang S-B, Rare Defense; qualitative Rangschritte, E-Einstieg je Startstadt; E-Spielerfahrung |
+| [PROG-05](ideenregister/REGISTER.md#prog-05) | Eigene Welteffektarten für Skills (über ability_world hinaus) | teilweise | vorgeschlagen · Reviewer (Recherche 28.10.) | typisierte kreative Welteffektarten (Licht, Barriere, Objekte bewegen, Wege öffnen); Aspekte ohne Enginewirkung; Effekt-Tags (Licht, Barriere, Aufdecken) auf vorhandene Delta-Typen über Hindernisse hinaus |
+| [PROG-07](ideenregister/REGISTER.md#prog-07) | Skill-Synergien und Elitefähigkeiten | ungeklärt | vorgeschlagen · Katalog (141er) | nie spezifiziert; kein Code, kein Fachplan |
+| [PROG-08](ideenregister/REGISTER.md#prog-08) | Tatenbuch: bedeutsame Taten als Entwicklungsbeleg | teilweise | gewünscht · Nutzer (Spielerfeedback) | bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige |
+| [PROG-09](ideenregister/REGISTER.md#prog-09) | E-Einstiege je Startstadt (Glassmere, Alderwatch, Ashbridge) | nicht umgesetzt | zur Entscheidung · Nutzer | – |
+| [PROG-10](ideenregister/REGISTER.md#prog-10) | NPC-Wachstum: Statangleichung und Rare+ | teilweise | vorgeschlagen · Roadmap 21.11. | Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt |
+
+### QUEST – Aufträge und Dungeons
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [QUEST-01](ideenregister/REGISTER.md#quest-01) | Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer) | nicht umgesetzt | vorgeschlagen · Roadmap | Questfamilien als Gerüst; nur Jagd/Clearance aktiv; Zielverben im Generator vorhanden; automatische Boards erzeugen nur Jagd und Clearance; Fachentscheidung nach Forschung D |
+| [QUEST-02](ideenregister/REGISTER.md#quest-02) | Delivery/Escort-Angebote gezielt reaktivieren | teilweise | zurückgestellt · Kanon | neue Angebote; neue Angebote nach Agency-/Übergabe-Gegenfällen; Fachentscheidung (offene Nutzerentscheidung .261) |
+| [QUEST-03](ideenregister/REGISTER.md#quest-03) | Überlappende Jagden und Spezialziele ohne Doppelcredit | nicht umgesetzt | zurückgestellt · Kanon | jeder Kill höchstens einem Vertrag; spezifisches vor allgemeinem Ziel; Nutzerwunsch vom 30.10. vorhanden; Kill-Kreditmodell fehlt |
+| [QUEST-04](ideenregister/REGISTER.md#quest-04) | Dungeonvielfalt (Varianten, seltene Ereignisse, Resetvarianten) | teilweise | vorgeschlagen · Roadmap | Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege; Forschung D/G |
+| [QUEST-05](ideenregister/REGISTER.md#quest-05) | Boardzusammensetzung, Qualitätsfilter, Folgetag | teilweise | zur Entscheidung · Nutzer | Zusammensetzung 4+1 zur Diskussion; Sandbox-Wunsch „keine Pflicht-L1-Quest“ gegen Kanon §6 „sinnvoller F-Einstieg“ klären |
+| [QUEST-06](ideenregister/REGISTER.md#quest-06) | Board bei Ankunft erzeugen; Gerüchte als Auftragsinspiration | nicht umgesetzt | vorgeschlagen · Katalog 04 | Board früher erzeugen |
+| [QUEST-09](ideenregister/REGISTER.md#quest-09) | Höhere Aufträge: Pflicht-/optionale/alternative Meilensteine, alternative Lösungswege | teilweise | vorgeschlagen · Roadmap | Pflicht-/optionale/alternative Teilziele für E/D über Zielbausteine; RECOVER/DEFEND; E-Erfahrung; Forschung D |
+| [QUEST-10](ideenregister/REGISTER.md#quest-10) | Board mit Weltbezug: kausale Folgeaufträge, regionale Identität | nicht umgesetzt | vorgeschlagen · Katalog (141er) | kausale Folgeaufträge, regionale Identität |
+
+### HANDEL – Handel und Zahlungen
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [HANDEL-01](ideenregister/REGISTER.md#handel-01) | Engine-Shops mit Katalog als Alternativentwurf; Standardsortiment | nicht umgesetzt | zurückgestellt · Kanon | Designfragen D1–D6 des Fachplans; Alternativentwurf mit sechs offenen Designentscheidungen; Lootankauf, endliche Lager; ausdrücklich zurückgestellt (Review .207, Kanon §2); belegte Handelsreibung |
+| [HANDEL-02](ideenregister/REGISTER.md#handel-02) | Bekannte Boards und Angebote ohne erneute Erzählung | teilweise | beschlossen · Nutzer | erneutes Lesen ohne Erzählung; shop.read (Paket B) |
+| [HANDEL-03](ideenregister/REGISTER.md#handel-03) | Kleinzahlungen ohne zweite Bestätigung, Ausgabengrenze, Standardtavernen | teilweise | gewünscht · Nutzer | Kleinzahlung ohne Kartenbestätigung, #buy |
+| [HANDEL-04](ideenregister/REGISTER.md#handel-04) | Erstgebot direkt verbindlich; eine Preisquelle und Preistransparenz | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [HANDEL-05](ideenregister/REGISTER.md#handel-05) | Mengenwahl: frei gemischte Mengen, Stapel, Teilmengen, Rest eines Angebots, Warenkorb über Angebote | teilweise | vorgeschlagen · Fachplan Handels-HUD .207 | Verhandeln übernimmt HUD-Teilmengen nicht; Rest/Warenkorb |
+| [HANDEL-06](ideenregister/REGISTER.md#handel-06) | Engine-Ankauf für Standardloot; native Kaufkarte | nicht umgesetzt | zurückgestellt · Fachplan (Finanz) | – |
+| [HANDEL-07](ideenregister/REGISTER.md#handel-07) | Preis-/Planner-Belegpaket P1a–e/P1g, Rabattsperre mit geprüftem Betrag, pay ohne Verbliste (E-2), Schlaf nur mit Buchung (E-4) | teilweise | zurückgestellt · Nutzer | Belegpaket; Rabattsperre fällt heute durch übereinstimmendes agreed_cp; Status P1a–e/P1g und P9 nach .183 nicht dokumentiert; nur bei Handelsreibung in User21 |
+| [HANDEL-08](ideenregister/REGISTER.md#handel-08) | Handwerk/Crafting aus Trophäen und Materialien | nicht umgesetzt | zurückgestellt · Fachplan (Bossloot) | nur als spätere Erweiterung erwähnt, kein Fachplan; eigene Planung; Forschung G (seltene Materialien) |
+
+### PLAN – Planner, Validierung und Spielerhoheit
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [PLAN-01](ideenregister/REGISTER.md#plan-01) | Mehrere Absichten in einer Nachricht zuverlässig umsetzen | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [PLAN-02](ideenregister/REGISTER.md#plan-02) | Smalltalk nicht als Mechanik deuten | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [PLAN-03](ideenregister/REGISTER.md#plan-03) | G1: Planner-Regeln für fehlenden GO und Halt an der Schwelle | nicht umgesetzt | zurückgestellt · Nutzer | fehlender GO, Halt vor Tür; Wiederöffnungskriterium für Variante C; Kostenfreigabe (~160 Planner-Aufrufe) |
+| [PLAN-05](ideenregister/REGISTER.md#plan-05) | Agency-Guard und Validierungsreste (P5/P6, Angriffsautorität als Quellentabelle, owner-Feld, Ablehnungsvertrag, Eröffnungslage, Suche am Ziel) | nicht umgesetzt | vorgeschlagen · Reviewer (Fable/Opus/Claude) | Guard einfrieren, messen, Regeln entfernen oder halten; Angriffsautorität als positive Quelle; T2-Messung je Route; Messung; Forschung F |
+| [PLAN-06](ideenregister/REGISTER.md#plan-06) | Narratorfreiheit und tolerantere Weltfolgen statt Sonderfall-Validatoren | teilweise | beschlossen · Nutzer | weitere Routineautonomie (Mitgehen in Nebenräume, Fakten ohne Wortlautbeweis); erweiterte Routineautonomie, „Anders erzählen“ als eigene Bedienung |
+| [PLAN-07](ideenregister/REGISTER.md#plan-07) | Eine Ankunftsantwort je Schritt (A4) | nicht umgesetzt | zurückgestellt · Nutzer | Modellprobe mit Kostenfreigabe |
+
+### UI – Bedienung und Anzeige
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [UI-03](ideenregister/REGISTER.md#ui-03) | Ereignis- und Systemkarten (Zugkarte, Quest bereit, Clear, Level-up, Tod) | teilweise | beschlossen · Nutzer | eigene Todeskarte CHARACTER DEAD; eigene Karte mit Swipe-Hinweis nicht belegt (ungeprüft im Spiel) |
+| [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt |
+| [UI-09](ideenregister/REGISTER.md#ui-09) | Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld | nicht umgesetzt | vorgeschlagen · Reviewer (Analyse .200) | Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt; nur bei wieder belegter Reparaturlast |
+| [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | zurückgestellt · Nutzer | Auswahlkarten senden die gewöhnliche Erstellungsnachricht; optional, unbeauftragt |
+| [UI-21](ideenregister/REGISTER.md#ui-21) | Welt-Swipe-Semantik: „letzte Antwort ersetzen“ vs. „anders erzählen“, sichtbarer Rücksprung | nicht umgesetzt | zur Entscheidung · Nutzer | – |
+| [UI-22](ideenregister/REGISTER.md#ui-22) | .275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom) | nicht umgesetzt | zurückgestellt · Nutzer | R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom; Auswertung User21; Forschung A nur zielgerichtet |
+| [UI-23](ideenregister/REGISTER.md#ui-23) | Aktionsverzeichnis als Grundlage für UI-I1–I8; Turn-Inspector / Debug-Ansicht | teilweise | vorgeschlagen · Reviewer (Gegenreview .275 §9) | Architekturvereinfachungen ohne Auftrag |
+| [UI-24](ideenregister/REGISTER.md#ui-24) | Weitere typisierte Aktionen: Kampf als Vorrang-Panel (F3 b), Untersuchen, Suche, Verkauf, Registrierung, Engine-Angebote, Popup-Dialog | nicht umgesetzt | zurückgestellt · Nutzer | Katalogvorschläge ohne Umsetzung; „Untersuchen“ erst bei Bedarf |
+| [UI-25](ideenregister/REGISTER.md#ui-25) | Zielknöpfe bei mehrdeutigem Ziel | nicht umgesetzt | vorgeschlagen · Reviewer (.262) | Rückfrage direkt mit Zielknöpfen beantworten, auch vor Kampfbeginn |
+| [UI-26](ideenregister/REGISTER.md#ui-26) | E-HUD: Gefahrenzeile, Rangaufstiegshinweis, Begleiterrang | teilweise | beschlossen · Nutzer | Hinweis „F-Gegner nur halbe XP“; Rangaufstiegshinweis (halbe XP) und Begleiterrang nicht belegt |
+| [UI-27](ideenregister/REGISTER.md#ui-27) | Gröbere Orts- und Dungeonanzeige (Schalter/Nischen als Szenendetail) | nicht umgesetzt | zurückgestellt · Reviewer (Analyse .200) | – |
+
+### TECH – Technik und Performance
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [TECH-01](ideenregister/REGISTER.md#tech-01) | Modellaufrufe, Latenz und Kosten je Handlung messen und senken | teilweise | beschlossen · Nutzer | Zeit je Handlung gegen die Wartezeitziele des Nutzers (20/30/40/<60 s, unverbindlich), X-Länge/Reasoning, kleines Planner-/X-Modell; Forschung F |
+| [TECH-02](ideenregister/REGISTER.md#tech-02) | Gegner-Lebenszyklus und kompakte Zählung | nicht umgesetzt | zurückgestellt · Roadmap | Messung von Entity-/Fold-/Promptwachstum; nur bei gemessenem Wachstum (Forschung F) |
+| [TECH-03](ideenregister/REGISTER.md#tech-03) | Altpfad-Rückbau (Ruleset 1, V3/V4-A, Pfad A, Privatquest-Reste) und Entflechtung world.js | nicht umgesetzt | zurückgestellt · Roadmap | 192 Ruleset-Weichen in 28 Dateien; vom C-Pfad mitbenutzte Altmodule; Testfixtures; 181 Ruleset-Weichen (41 Altpfade), Altklassen-Content, 78/356 Testdateien berühren Altpfade; Nutzungsinventar; durch Spielstandsentscheidung 30.11. neu bewertbar |
+| [TECH-05](ideenregister/REGISTER.md#tech-05) | Kontext- und Tokenökonomie: Promptpflege, Kontextverdichtung, T7, Fold-Messung | teilweise | zurückgestellt · Roadmap | T7, szenenabhängige Module, Raumfakten-Abruf; Messung vor Cache; belegter Nutzen; Forschung F; nur bei gemessenem Engpass |
+| [TECH-06](ideenregister/REGISTER.md#tech-06) | Extractor-Skip / Combat-Extractor-lite / kompakter X-Output | nicht umgesetzt | vorgeschlagen · Reviewer | nur als isoliertes Experiment mit identischen Weltresultaten; gemessener Nutzen |
+| [TECH-08](ideenregister/REGISTER.md#tech-08) | Alte Einzelbefunde ohne Folgebeleg (Batch28-Objektidentität, K02-Promptregel, Finanz-Audit §11-2/3/5) | ungeklärt | zur Entscheidung · Nutzer | sollte gegen 10B-Umsetzungen geprüft werden; Prompts seither mehrfach neu gefasst, kein Befund dokumentiert; keine spätere Reproduktion dokumentiert; Testfall in natürlichem Lauf |
+| [TECH-09](ideenregister/REGISTER.md#tech-09) | Wartezeitziele je Zugart (20/30/40/< 60 s) | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | – |
+| [TECH-10](ideenregister/REGISTER.md#tech-10) | Vergleichstest mit anderer KI-RPG-Plattform | nicht umgesetzt | vorgeschlagen · Reviewer (Recherche 28.10.) | – |
+| [TECH-11](ideenregister/REGISTER.md#tech-11) | Modell-/Schema-Experimente: kleineres Modell je Rolle, Ausgabeschema, Antwortlänge/Reasoning, Zusammenlegung von Aufrufen | nicht umgesetzt | vorgeschlagen · Reviewer | – |
+| [TECH-12](ideenregister/REGISTER.md#tech-12) | Eigenständige Anwendung statt ST-Erweiterung | nicht umgesetzt | zurückgestellt · Reviewer (Claude .261) | – |
+| [TECH-13](ideenregister/REGISTER.md#tech-13) | AGENTS.md für Content-Arbeit mit Coding-Agents | nicht umgesetzt | vorgeschlagen · Reviewer (Craft-Recherche) | – |
+| [TECH-15](ideenregister/REGISTER.md#tech-15) | Modellfreie Systemansichten und -aktionen (Panels, F2-Systemaktionen) | teilweise | beschlossen · Nutzer | weitere sichere Fastpaths; reines Board-Lesen als Engine-Panel (Paket A), X-Skip als Versuch; Forschung F |
+| [TECH-16](ideenregister/REGISTER.md#tech-16) | Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierungstest, Invarianten-Prüfer | nicht umgesetzt | zurückgestellt · Reviewer (Claude .261) | gemessener Bedarf (Forschung F) |
+| [TECH-17](ideenregister/REGISTER.md#tech-17) | Technik-Beobachtungsfälle: eng gehaltene Parser, Inventarverbrauch aus Prosa, „Stale origin“, Zitatfilter am Dungeoneintritt, ST-Generationstyp loggen, Runner no_result | nicht umgesetzt | zurückgestellt · Reviewer | automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln; belegter Spielbedarf |
+
+### PROZ – Prozess und Qualitätssicherung
+
+| ID | Idee | Umsetzung | Entscheidung | Rest / Bedingung |
+|---|---|---|---|---|
+| [PROZ-01](ideenregister/REGISTER.md#proz-01) | Natürliche Langzeittests und Spielgefühl-Metriken | teilweise | beschlossen · Nutzer | „unsichtbare Wände“ je 100 Eingaben, 5-Gramm-/Motivwiederholung, Zeit je Handlung; objektive Metriken (unsichtbare Wände je 100 Eingaben, 5-Gramme) nicht als Werkzeug; User21-Auswertung, Forschung F |
+| [PROZ-03](ideenregister/REGISTER.md#proz-03) | R3a: echte Narrationsprobe mit Modell | nicht umgesetzt | zurückgestellt · Nutzer | echte Modellprobe der Haltzeilen; gesonderte Providerfreigabe |
+| [PROZ-04](ideenregister/REGISTER.md#proz-04) | Weitere Prüfarten: kreative Freiheit, abgelehnte Deltas, Latenz/Promptwachstum je Release | teilweise | vorgeschlagen · Katalog (141er) | feste Release-Latenzprüfung, Kennzahl unsichtbare Wände; Forschung F |
 
 ## UI-Ideenvorrat nach .275 (30.11.2026)
 
-**Unpriorisierte Erweiterungsideen, kein Implementierungsauftrag.** Der UI-Masterplan E0–E10 ist technisch umgesetzt; die unabhängigen Reviews und der persönliche Spieltest sind eigene Schritte. E11 (grafische Charaktererstellung) bleibt bereits im [UI-Masterplan](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) als optionale spätere Etappe erhalten. Die folgenden Ideen gehen über diesen Masterplan hinaus und sollen auch bei längeren Spieltestphasen oder Chatwechseln nicht verloren gehen.
+Unpriorisierte Erweiterungsideen, kein Implementierungsauftrag; Text unverändert seit 30.11.2026, Status aus dem Register.
 
-| ID | Idee | Möglicher Nutzen / Leitplanke |
-|---|---|---|
-| UI-I1 | Schematische Welt- und Reisekarte | Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte. |
-| UI-I2 | Erweitertes Abenteuerjournal | Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle. |
-| UI-I3 | NPC-Verzeichnis | Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten. |
-| UI-I4 | Bestiarium | Entdeckte Monster und tatsächlich erworbenes Wissen über sie; keine vorzeitige Offenlegung unbekannter Werte, Fähigkeiten oder Begegnungen. |
-| UI-I5 | Erweiterter Ausrüstungsvergleich | Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik. |
-| UI-I6 | Individuell konfigurierbare HUDs | Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten. |
-| UI-I7 | Optionale Hintergrundmusik und Umgebungsgeräusche | Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem. |
-| UI-I8 | Inventarsuche und Filter | Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf. |
+| ID | Idee | Möglicher Nutzen / Leitplanke | Umsetzung |
+|---|---|---|---|
+| [UI-I1](ideenregister/REGISTER.md#ui-i1) | Schematische Welt- und Reisekarte | Bekannte Siedlungen, Orte und tatsächlich bekannte Verbindungen außerhalb von Dungeons; bessere Orientierung und Reiseentwürfe, keine erfundene Geometrie oder Offenlegung unbekannter Orte. | nicht umgesetzt |
+| [UI-I2](ideenregister/REGISTER.md#ui-i2) | Erweitertes Abenteuerjournal | Erlebte Ereignisse, offene Handlungsstränge, Zusagen und Ziele leichter wiederfinden; aus den bestehenden Records ableiten, keine zweite Zustandsquelle. | teilweise |
+| [UI-I3](ideenregister/REGISTER.md#ui-i3) | NPC-Verzeichnis | Übersicht bereits kennengelernter Personen, bekannte Rollen, gemeinsame Erlebnisse und letzter bekannter Aufenthaltsort; keine verborgene Haltung oder internen Persönlichkeitsdaten. | teilweise |
+| [UI-I4](ideenregister/REGISTER.md#ui-i4) | Bestiarium | Entdeckte Monster und tatsächlich erworbenes Wissen über sie; keine vorzeitige Offenlegung unbekannter Werte, Fähigkeiten oder Begegnungen. | nicht umgesetzt |
+| [UI-I5](ideenregister/REGISTER.md#ui-i5) | Erweiterter Ausrüstungsvergleich | Verständlicher Vergleich von getragenen und verfügbaren Gegenständen, vorhandenen Werten und relevanten Auswirkungen; keine zweite Berechnung der Spielmechanik. | teilweise |
+| [UI-I6](ideenregister/REGISTER.md#ui-i6) | Individuell konfigurierbare HUDs | Anzeigeumfang, historische HUDs und Informationsdichte nach Spielerpräferenz anpassen; F4 zunächst wie beschlossen beibehalten. | teilweise |
+| [UI-I7](ideenregister/REGISTER.md#ui-i7) | Optionale Hintergrundmusik und Umgebungsgeräusche | Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem. | nicht umgesetzt |
+| [UI-I8](ideenregister/REGISTER.md#ui-i8) | Inventarsuche und Filter | Gegenstände auch in langen Kampagnen schnell finden, z. B. nach Kategorie, Name oder Auftragsbezug; baut auf E7 auf. | nicht umgesetzt |
 
-Die Ideen können nach persönlicher Spielerfahrung einzeln bewertet oder im Rahmen des [Forschungsvorrats A–G](07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) untersucht werden. Sie sind nicht mit offenen Reviewbefunden von .275 gleichzusetzen. Keine automatische Umsetzung oder neue UI-Ausbauphase; jede Erweiterung benötigt eine eigene Entscheidung.
+## Umgesetzter Besitzstand
 
-Inventarfilter bleibt als UI-I8 erhalten. Bereits umgesetzte HUD-Grundfunktionen nicht erneut planen. Wirtschaftliche Beobachtungen: [E-Rang-Review](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md), höhere Ränge: [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md). Die älteren Gildenboard-/Handelszeilen oben sind Vorschläge mit erneut zu prüfendem Restumfang, nicht Behauptungen fehlender Grundfunktionen.
+Vollständig umgesetzte historische Ideen (Einzelheiten im Register):
 
-## Historische Ideen und Entscheidungsgedächtnis
+- **WELT:** [WELT-01](ideenregister/REGISTER.md#welt-01) PULSE: ein deterministisches Ereignisfenster je geeignetem Zug · [WELT-02](ideenregister/REGISTER.md#welt-02) ROAD AHEAD als Reiserahmen des PULSE-Fensters, Reisehalt · [WELT-03](ideenregister/REGISTER.md#welt-03) Gefahr bei Rast und Warten außerhalb sicherer Unterkunft · [WELT-09](ideenregister/REGISTER.md#welt-09) Orts- und Bewegungsflexibilität (Reiseabsicht, Bewegungsarten, Suche, Ortsbuch)
+- **NPC:** [NPC-02](ideenregister/REGISTER.md#npc-02) Stabile NPC-Identität, Wiederbegegnung und Rollenwissen · [NPC-03](ideenregister/REGISTER.md#npc-03) Absprachen und Persönlichkeitsanker (E2-B/E3)
+- **PARTY:** [PARTY-01](ideenregister/REGISTER.md#party-01) Dauerhafte Party, gemeinsamer Kampf, Teilung
+- **KAMPF:** [KAMPF-01](ideenregister/REGISTER.md#kampf-01) Haupt- und Nebenaktion je Zug inkl. Charge-Extraband und NPC-Taktik
+- **MON:** [MON-02](ideenregister/REGISTER.md#mon-02) Besondere Belohnung Elite/Guardian/Boss (Bossloot V1) · [MON-03](ideenregister/REGISTER.md#mon-03) Lootqualität, automatische Beute, Sammelverkauf, Wertbereiche
+- **PROG:** [PROG-03](ideenregister/REGISTER.md#prog-03) Rang-/Qualitätskalibrierung der Ausrüstung (F/E) · [PROG-04](ideenregister/REGISTER.md#prog-04) Organische Skills, Klassen, Passive und Evolution
+- **QUEST:** [QUEST-07](ideenregister/REGISTER.md#quest-07) Dungeon-Cull-Credit mit Ortsbezug · [QUEST-08](ideenregister/REGISTER.md#quest-08) Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard) · [QUEST-11](ideenregister/REGISTER.md#quest-11) Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege)
+- **PLAN:** [PLAN-04](ideenregister/REGISTER.md#plan-04) Agency-Regel in der tatsächlich verwendeten Character Description
+- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort
+- **TECH:** [TECH-04](ideenregister/REGISTER.md#tech-04) Explorative Architekturvergleiche (Gen4, Resolver, Craft, dynamischer GM) · [TECH-07](ideenregister/REGISTER.md#tech-07) Provider-Caching A/B · [TECH-14](ideenregister/REGISTER.md#tech-14) Architektur- und Gerüstgrundsätze (bindender Zustand, Endzustände, Fakten vs. Behauptungen, Spielerwissen)
+- **PROZ:** [PROZ-02](ideenregister/REGISTER.md#proz-02) QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
 
-Bei der Kürzung älterer Übersichten blieben manche Einzelideen nur in Git-Archivständen. Bis zum vollständigen Abgleich H sind sie **wiederauffindbare Kandidaten**, kein bestätigter aktueller Fehlbestand.
+<a name="historische-ideen-und-entscheidungsgedächtnis"></a>
 
-| Themenfeld | Wieder aufzugreifende Einzelideen / Forschung |
-|---|---|
-| Welt/NPC | begrenzte NPC-/Fraktionsuhren, nachvollziehbare Gerüchte, Story Sifting (natürliche Anschlussgeschichten), plausible Tagesroutinen, NPC-Favoriten (B/C, UI-I3) |
-| Mechanik | Standard-Engine-Shops, Stealth S2 (heimliche Suche/TAKE), kreative World-Skills, Summons, Bossphasen, Monsterkulturen, erweiterte AoE-Geometrie (D/E/G) |
-| Abenteuer | überlappende Jagden ohne Doppelcredit, natürliche Explorationsfunde, Questvarianten (D/G) |
-| Technik | Lebenszyklus abgeschlossener Gegner, Kontextverdichtung, sichere Fastpaths (F) |
+## Entscheidungsgedächtnis
 
-Quellen: [33 historische Roadmap-Kandidaten](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [ausführlicher Ideenkatalog 05.11.](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/55d20eaf65f521a25ea3e85cfa3390e215270683/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [ursprüngliche 141-Punkte-Sammlung](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf449/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md). [Forschung H](07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) soll umgesetzt/teilweise/offen/zurückgestellt/verworfen/ersetzt/ungeklärt sauber trennen. Ausdrücklich ausgeschlossene Ansätze stehen im [Kanon §10](02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse). Kein stilles Reaktivieren verworfener Konzepte.
+Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbelebt; eine Wiederaufnahme braucht eine ausdrückliche Nutzerentscheidung.
 
-Frühere HUD-Ideen und ihre Begründungen stehen im [Spielfluss-Zielbild](08_SPIELFLUSS_VEREINFACHUNG_200_ANALYSEBRIEF_2026-11-17.md). Der [frühere Ideenkatalog](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) erschließt die weiteren Vorschläge und älteren Sammlungen.
+| ID | Ansatz | Art | Entscheider | Gültigkeit |
+|---|---|---|---|---|
+| [ENT-01](ideenregister/REGISTER.md#ent-01) | Harte Traglast, Waffenhaltbarkeit, Hunger/Durst | verworfen | Kanon | gilt |
+| [ENT-02](ideenregister/REGISTER.md#ent-02) | Geskriptete Kampagne, Pflicht-Hauptquest, starres Dungeon-Drehbuch | verworfen | Kanon | gilt |
+| [ENT-03](ideenregister/REGISTER.md#ent-03) | Feste spätere Skill- und Klassenbäume | verworfen | Kanon | gilt |
+| [ENT-04](ideenregister/REGISTER.md#ent-04) | #71 Umstellung der Startklassen | ersetzt | Nutzer | gilt |
+| [ENT-05](ideenregister/REGISTER.md#ent-05) | PC-Level-Skalierung von NPCs, Monstern und Boards | verworfen | Kanon | gilt |
+| [ENT-06](ideenregister/REGISTER.md#ent-06) | Formale Privatquests, Arbeitsnachweise, Trophäen | verworfen | Kanon | gilt |
+| [ENT-07](ideenregister/REGISTER.md#ent-07) | Pflichtmenüs, Autopilot-PC, Pflicht-Continues, Bestätigung jeder unsicheren Weltfolge | verworfen | Kanon | gilt |
+| [ENT-08](ideenregister/REGISTER.md#ent-08) | Laufende LLM-Agenten, NPC-Vollsimulation, zweite Zustands-/Memorybank, Vektor-DB als Pflicht | verworfen | Kanon + Reviewerkonsens | gilt |
+| [ENT-09](ideenregister/REGISTER.md#ent-09) | Beziehungs-/Sympathiepunkte, automatische Zuneigung aus Flirt | verworfen | Kanon | gilt |
+| [ENT-10](ideenregister/REGISTER.md#ent-10) | Persistentes turn.mode-Feld / großes Router-Framework | verworfen | Reviewer (Konsens 21.10.) | gilt |
+| [ENT-11](ideenregister/REGISTER.md#ent-11) | Starrer Narrator-Längen-Cap (150 Wörter) | verworfen | Reviewer (Konsens 21.10.) | gilt |
+| [ENT-12](ideenregister/REGISTER.md#ent-12) | Kostenlose Rettung beim PC-Tod; Wiederbelebung, Downed-Zustand, Ersatzheld | verworfen | Nutzer (bestätigt) | gilt |
+| [ENT-13](ideenregister/REGISTER.md#ent-13) | PULSE nach Zeitexposition, Hybrid, λ-Zeitrate; Reisegate ausweiten | verworfen | Nutzer | gilt |
+| [ENT-14](ideenregister/REGISTER.md#ent-14) | Eigenständiger ROAD-AHEAD-Encounterwurf | ersetzt | Nutzer | gilt |
+| [ENT-15](ideenregister/REGISTER.md#ent-15) | Dynamischer GM / Architekturalpha, Hybrid B/C1 als Produktpfad | archiviert | Nutzer | gilt |
+| [ENT-16](ideenregister/REGISTER.md#ent-16) | Teleport bzw. universelle Schnellreise | verworfen | Kanon | gilt |
+| [ENT-17](ideenregister/REGISTER.md#ent-17) | TTS, Bildgenerierung im Zug, Function Calling, ST-Quick-Replies, modellbefüllte Tracker, Spielerwürfe per Knopf | verworfen | Nutzer (TTS 29.11.) / Analyse | gilt |
+| [ENT-18](ideenregister/REGISTER.md#ent-18) | User15-D2 (P2-Regel für Basic Attack) | verworfen | Nutzer | gilt |
+| [ENT-19](ideenregister/REGISTER.md#ent-19) | Gegner-Intent jeden Zug als Großumbau | verworfen | Reviewer (Konsens 21.10.) | gilt |
+| [ENT-20](ideenregister/REGISTER.md#ent-20) | Gerüchte-Stufenabstieg, globaler Ruf, Story Sifting als gebuchter Thread | verworfen | Reviewer (Korrektur 28.10.) | gilt |
+| [ENT-21](ideenregister/REGISTER.md#ent-21) | Planner abschaffen, Rollen zusammenlegen, Ein-Agent mit Tool-Calls, DB statt Event-Sourcing, zweiter Prosa-Pass; weitere Validierungs-/Architekturausschlüsse | verworfen | Reviewer (.251/.261) | gilt |
+| [ENT-22](ideenregister/REGISTER.md#ent-22) | Großes Arten-Bestiarium als Inhaltsdatenbank (M-A), LLM-Statblock je Art, Ökosimulation, Moral-/Temperamentzahl, Lootbox-Mechanik, Nemesis | verworfen | Reviewer (Monsteranalyse) / Kanon (Temperamentloops) | gilt |
+| [ENT-23](ideenregister/REGISTER.md#ent-23) | Endliche Händlerlager, Bank, Kredit, Tausch, NPC-Börsen, Marktsimulation als Reparatur | verworfen | Fachplan / Reviewer | gilt |
+| [ENT-24](ideenregister/REGISTER.md#ent-24) | „Engine bucht zuerst“: Vorabbuchung, Umkehr der Ankunftsregel, Ankunft vor Erzählung | verworfen | Nutzer | gilt |
+| [ENT-25](ideenregister/REGISTER.md#ent-25) | Layout B, Engine-Tag für Ortsfunktionen (F7 c), räumliche Dungeonkarte (F8 b), Anker/Haltung auf Personenkarten (F9 b/c) | verworfen | Nutzer | gilt |
+| [ENT-26](ideenregister/REGISTER.md#ent-26) | Persistenter, replay-riskanter Fold-Cache | verworfen | Reviewer | gilt |
+| [ENT-27](ideenregister/REGISTER.md#ent-27) | Combat-Extractor-lite per Dialog-/Großbuchstabenheuristik | verworfen | Reviewer | gilt |
+| [ENT-28](ideenregister/REGISTER.md#ent-28) | Globale Temperamentmaschine / Fluchtloops | verworfen | Kanon | gilt |
+| [ENT-29](ideenregister/REGISTER.md#ent-29) | Katalog unerwünschter Auswüchse | ausgeschlossen | Kanon | gilt |
+| [ENT-30](ideenregister/REGISTER.md#ent-30) | Dungeon-Seitenkammern und Schleifen (D1a) | ausgeschlossen | Nutzer | gilt |
+| [ENT-31](ideenregister/REGISTER.md#ent-31) | Bedingtes Mitgehen (D2 .190) | ausgeschlossen | Nutzer | gilt |
+| [ENT-32](ideenregister/REGISTER.md#ent-32) | Party-Ausschlüsse (Verträge reparieren, Default-Ja/Nein, XP an Anwesende, Gruppeninventar, Loyalitätsdatenbank, Agency lockern) | ausgeschlossen | Nutzer | gilt |
+| [ENT-33](ideenregister/REGISTER.md#ent-33) | Balance ohne Datenbeleg (pauschaler Bossbuff, Rüstungsnerf, Rüstungsgewicht) | verworfen | Reviewer / Arbeitsweise | gilt |
+| [ENT-34](ideenregister/REGISTER.md#ent-34) | Nicht gewählte E-Rang-Varianten | ersetzt | Nutzer | gilt |
+| [ENT-35](ideenregister/REGISTER.md#ent-35) | PULSE-Frequenzhebel ohne Beleg | verworfen | Reviewer | gilt |
+| [ENT-36](ideenregister/REGISTER.md#ent-36) | Engine-Shop als Notfallback; Shopangebote über canon:true; Pflicht-Verhandlungsphase | verworfen | Fachplan / Reviewer | gilt |
+| [ENT-37](ideenregister/REGISTER.md#ent-37) | Stille Teilbuchung der Bewegung bei Angriff mit Annäherung | verworfen | Fachplan .192 | gilt |
+| [ENT-38](ideenregister/REGISTER.md#ent-38) | Satzparser und neue Sonderwortlisten für Bewegung | verworfen | Arbeitsweise | gilt |
+| [ENT-39](ideenregister/REGISTER.md#ent-39) | Stealth-Ressource, Geräuschtabelle, Observer-KI, Dauerstealth | ausgeschlossen | Fachplan | gilt |
+| [ENT-40](ideenregister/REGISTER.md#ent-40) | Separater Attributpunkte-Editor | ersetzt | Nutzer | gilt |
+| [ENT-41](ideenregister/REGISTER.md#ent-41) | Zahlungen: Bagatellschwelle, „alles bestätigen“, Bestätigung per Worten oder zweitem pay, Geschenkdeckel, Betragsduplikatsperre, weitere Verbmuster | verworfen | Fachplan / Reviewer | gilt |
+| [ENT-42](ideenregister/REGISTER.md#ent-42) | Preise aus Prosa errechnen (Bündel/Stück, Teilpreise), Ankauf über value_cp | verworfen | Kanon | gilt |
+| [ENT-43](ideenregister/REGISTER.md#ent-43) | Kampf: Main + Minor + Gratisschritt, Main→Minor-Tausch, Aktionsart aus Tags/LLM, AP-Pool/Geländesystem, Prozent-Siegchancen, garantierte Flucht | verworfen | Fachplan | gilt |
+| [ENT-44](ideenregister/REGISTER.md#ent-44) | PULSE-Umsetzungsvarianten (Wurf in playerTurnV4, Wandergegner-Spawner, wandernder Guard, Rast voll buchen und zurücknehmen, Commit nach Extraktion, 5–8-Nachrichten-Takt, Chancen nach Modellurteil) | verworfen | Fachplan / Reviewer | gilt |
+| [ENT-45](ideenregister/REGISTER.md#ent-45) | Technik: pauschal höheres Tokenbudget, Auto-Respawn, automatische Reparatur alter Saves, reichsweites Kill-Zählen, X parallel oder auslassen, Selbsthosting | verworfen | Diverse Reviewer | gilt |
+| [ENT-46](ideenregister/REGISTER.md#ent-46) | Bedienung .200: isolierter Skill-Button, Menüs je Halbsatz, Sequenzeditoren, Pflichtcheckbox, typisierter Gesprächsbefehl, Lernen als Systemaktion, Zeitreise-/Reroll-Editor | verworfen | Analyse .200 / UI-Entscheidungen | gilt |
+| [ENT-47](ideenregister/REGISTER.md#ent-47) | PULSE-Zählweise: relative globale Serie → additive Chance mit Bereichszählern | festgelegt | Nutzer | gilt |
+| [ENT-48](ideenregister/REGISTER.md#ent-48) | XP ist nicht zu wenig; kein Farmnerf ohne Beschluss | festgelegt | Nutzer (Spielerfeedback User01) | gilt |
+| [ENT-49](ideenregister/REGISTER.md#ent-49) | CLARIFY statt Narrator-Token bei Unklarheit beibehalten | festgelegt | Nutzer (Spielerfeedback User01) | gilt |
+| [ENT-50](ideenregister/REGISTER.md#ent-50) | Board-Dopplung durch den Narrator tolerieren, solange keine relevante Zeit verloren geht | festgelegt | Nutzer (Spielerfeedback User07) | gilt |
+| [ENT-51](ideenregister/REGISTER.md#ent-51) | Keine Mikrooptimierung für wenige Tokens; Streaming ist keine Wartezeitlösung | festgelegt | Nutzer (Spielerfeedback User07) | gilt |
+| [ENT-52](ideenregister/REGISTER.md#ent-52) | Paraphrase der Spielerrede: beobachten | festgelegt | Nutzer (Spielerfeedback User12) | gilt |
+| [ENT-53](ideenregister/REGISTER.md#ent-53) | Abnahme über natürliche Spielfolgen statt nur grüner Einzeltests | festgelegt | Arbeitsweise (01) | gilt |
+| [ENT-54](ideenregister/REGISTER.md#ent-54) | Spielstände nur innerhalb eines Builds bis zur Beta | festgelegt | Nutzer (30.11.) | gilt |
+| [ENT-55](ideenregister/REGISTER.md#ent-55) | Keine eigene Smartphone-/Touch-Optimierung | festgelegt | Nutzer (F11) | gilt |
+| [ENT-56](ideenregister/REGISTER.md#ent-56) | Uhr als Drehbuch; LLM-Bewerter als Abnahmekriterium; Tagespläne als Engine-Zustand | verworfen | Reviewer (Recherche 28.10., GPT .251) | gilt |
+
+## Historische Quellen
+
+Die Forschung H hat alle historischen Listen gegen .276 abgeglichen und ist abgeschlossen; ihre Berichte bleiben unveränderte Belege: [INV](recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR.md) · [REG](recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md) · [HIS](recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md) · [Konsolidierung](recherche/AVERETH_276_FORSCHUNG_H_KONSOLIDIERUNG.md).
+Frühere Fassungen dieser Datei: [Katalog bis 30.11.2026](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [verdichteter 141-Punkte-Index, Einzelpunkte nie im Repository](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md). Grundsätzlich ausgeschlossene Auswüchse: [Kanon §10](02_DESIGN_KANON.md#10-explizit-unerwünschte-auswüchse).

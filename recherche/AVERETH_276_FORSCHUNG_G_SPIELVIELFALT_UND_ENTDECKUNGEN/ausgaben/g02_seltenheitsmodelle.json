@@ -1,0 +1,239 @@
+{
+ "annahmen": {
+  "PROFILES": {
+   "gilde": {
+    "windows": 2.4,
+    "newRegions": 1.5,
+    "oldRegions": 1
+   },
+   "erkunder": {
+    "windows": 2.4,
+    "newRegions": 3,
+    "oldRegions": 0.5
+   },
+   "dungeongaenger": {
+    "windows": 4.1,
+    "newRegions": 0.5,
+    "oldRegions": 1.5
+   },
+   "farmer": {
+    "windows": 10,
+    "newRegions": 0,
+    "oldRegions": 0,
+    "farm": true
+   }
+  },
+  "RUNS": 400,
+  "BLOCKS": 10,
+  "einheit": "je 100 Nachrichten ≈ 1 Spieltag (G01)"
+ },
+ "tabelle": [
+  {
+   "modell": "A5",
+   "profil": "gilde",
+   "je_100_nachrichten": 0.11,
+   "keine_in_100": "90 %",
+   "keine_in_300": "70 %",
+   "laengste_duerre_median": 773,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.11
+  },
+  {
+   "modell": "A5",
+   "profil": "erkunder",
+   "je_100_nachrichten": 0.11,
+   "keine_in_100": "90 %",
+   "keine_in_300": "73 %",
+   "laengste_duerre_median": 755,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.1
+  },
+  {
+   "modell": "A5",
+   "profil": "dungeongaenger",
+   "je_100_nachrichten": 0.18,
+   "keine_in_100": "81 %",
+   "keine_in_300": "52 %",
+   "laengste_duerre_median": 634,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.17
+  },
+  {
+   "modell": "A5",
+   "profil": "farmer",
+   "je_100_nachrichten": 0.49,
+   "keine_in_100": "58 %",
+   "keine_in_300": "17 %",
+   "laengste_duerre_median": 382,
+   "laengste_duerre_p95": 672,
+   "spaete_bloecke_6_10": 0.48
+  },
+  {
+   "modell": "A10",
+   "profil": "gilde",
+   "je_100_nachrichten": 0.21,
+   "keine_in_100": "80 %",
+   "keine_in_300": "49 %",
+   "laengste_duerre_median": 586,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.21
+  },
+  {
+   "modell": "A10",
+   "profil": "erkunder",
+   "je_100_nachrichten": 0.21,
+   "keine_in_100": "78 %",
+   "keine_in_300": "46 %",
+   "laengste_duerre_median": 577,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.21
+  },
+  {
+   "modell": "A10",
+   "profil": "dungeongaenger",
+   "je_100_nachrichten": 0.36,
+   "keine_in_100": "65 %",
+   "keine_in_300": "29 %",
+   "laengste_duerre_median": 474,
+   "laengste_duerre_p95": 798,
+   "spaete_bloecke_6_10": 0.35
+  },
+  {
+   "modell": "A10",
+   "profil": "farmer",
+   "je_100_nachrichten": 0.97,
+   "keine_in_100": "19 %",
+   "keine_in_300": "0 %",
+   "laengste_duerre_median": 217,
+   "laengste_duerre_p95": 354,
+   "spaete_bloecke_6_10": 0.99
+  },
+  {
+   "modell": "B",
+   "profil": "gilde",
+   "je_100_nachrichten": 0.22,
+   "keine_in_100": "92 %",
+   "keine_in_300": "58 %",
+   "laengste_duerre_median": 507,
+   "laengste_duerre_p95": 812,
+   "spaete_bloecke_6_10": 0.25
+  },
+  {
+   "modell": "B",
+   "profil": "erkunder",
+   "je_100_nachrichten": 0.23,
+   "keine_in_100": "94 %",
+   "keine_in_300": "56 %",
+   "laengste_duerre_median": 483,
+   "laengste_duerre_p95": 830,
+   "spaete_bloecke_6_10": 0.26
+  },
+  {
+   "modell": "B",
+   "profil": "dungeongaenger",
+   "je_100_nachrichten": 0.42,
+   "keine_in_100": "79 %",
+   "keine_in_300": "18 %",
+   "laengste_duerre_median": 328,
+   "laengste_duerre_p95": 530,
+   "spaete_bloecke_6_10": 0.44
+  },
+  {
+   "modell": "B",
+   "profil": "farmer",
+   "je_100_nachrichten": 1.11,
+   "keine_in_100": "29 %",
+   "keine_in_300": "0 %",
+   "laengste_duerre_median": 162,
+   "laengste_duerre_p95": 235,
+   "spaete_bloecke_6_10": 1.14
+  },
+  {
+   "modell": "C",
+   "profil": "gilde",
+   "je_100_nachrichten": 0.24,
+   "keine_in_100": "79 %",
+   "keine_in_300": "41 %",
+   "laengste_duerre_median": 541,
+   "laengste_duerre_p95": 940,
+   "spaete_bloecke_6_10": 0.24
+  },
+  {
+   "modell": "C",
+   "profil": "erkunder",
+   "je_100_nachrichten": 0.44,
+   "keine_in_100": "60 %",
+   "keine_in_300": "16 %",
+   "laengste_duerre_median": 390,
+   "laengste_duerre_p95": 724,
+   "spaete_bloecke_6_10": 0.45
+  },
+  {
+   "modell": "C",
+   "profil": "dungeongaenger",
+   "je_100_nachrichten": 0.1,
+   "keine_in_100": "88 %",
+   "keine_in_300": "69 %",
+   "laengste_duerre_median": 760,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.09
+  },
+  {
+   "modell": "C",
+   "profil": "farmer",
+   "je_100_nachrichten": 0.03,
+   "keine_in_100": "75 %",
+   "keine_in_300": "74 %",
+   "laengste_duerre_median": 1000,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0
+  },
+  {
+   "modell": "D",
+   "profil": "gilde",
+   "je_100_nachrichten": 0.23,
+   "keine_in_100": "77 %",
+   "keine_in_300": "38 %",
+   "laengste_duerre_median": 548,
+   "laengste_duerre_p95": 945,
+   "spaete_bloecke_6_10": 0.22
+  },
+  {
+   "modell": "D",
+   "profil": "erkunder",
+   "je_100_nachrichten": 0.45,
+   "keine_in_100": "57 %",
+   "keine_in_300": "18 %",
+   "laengste_duerre_median": 403,
+   "laengste_duerre_p95": 723,
+   "spaete_bloecke_6_10": 0.46
+  },
+  {
+   "modell": "D",
+   "profil": "dungeongaenger",
+   "je_100_nachrichten": 0.11,
+   "keine_in_100": "90 %",
+   "keine_in_300": "68 %",
+   "laengste_duerre_median": 742,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0.1
+  },
+  {
+   "modell": "D",
+   "profil": "farmer",
+   "je_100_nachrichten": 0.04,
+   "keine_in_100": "71 %",
+   "keine_in_300": "68 %",
+   "laengste_duerre_median": 1000,
+   "laengste_duerre_p95": 1000,
+   "spaete_bloecke_6_10": 0
+  }
+ ],
+ "farmhebel": {
+  "A5": 4.45,
+  "A10": 4.62,
+  "B": 5.05,
+  "C": 0.13,
+  "D": 0.17
+ }
+}

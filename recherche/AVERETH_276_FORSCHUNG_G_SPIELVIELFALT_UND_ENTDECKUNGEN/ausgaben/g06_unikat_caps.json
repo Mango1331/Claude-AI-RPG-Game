@@ -1,0 +1,135 @@
+{
+ "version": "4.3.0-c.6.6.276",
+ "frage": "Unikatmerkmale im geschlossenen Effektvokabular und unter gemeinsamen Caps",
+ "fälle": [
+  {
+   "name": "Schildbuckel der Glimmer-Königin (Erstsieg-Trophäe verarbeitet)",
+   "budget": "unikat_gewoehnlich",
+   "gültig": true,
+   "fehler": []
+  },
+  {
+   "name": "Stab mit Kristallkern (Anfertigung aus Glimmer-Kristall)",
+   "budget": "unikat_gewoehnlich",
+   "gültig": true,
+   "fehler": []
+  },
+  {
+   "name": "Klinge des Palisadenhäuptlings, „in Not geschärft“",
+   "budget": "unikat_gewoehnlich",
+   "gültig": true,
+   "fehler": []
+  },
+  {
+   "name": "Ossuarkönig-Reif (Hortfund, außergewöhnlich)",
+   "budget": "unikat_aussergewoehnlich",
+   "gültig": true,
+   "fehler": []
+  },
+  {
+   "name": "UNGÜLTIG: ATK +8 an gewöhnlichem Unikat",
+   "budget": "unikat_gewoehnlich",
+   "gültig": false,
+   "fehler": [
+    "effects[0] stat_bonus.value: 1-2"
+   ]
+  },
+  {
+   "name": "UNGÜLTIG: zwei Merkmale",
+   "budget": "unikat_gewoehnlich",
+   "gültig": false,
+   "fehler": [
+    "effects: 1-1"
+   ]
+  },
+  {
+   "name": "UNGÜLTIG: „verleiht eine Extraaktion“ (Modellerfindung)",
+   "budget": "unikat_aussergewoehnlich",
+   "gültig": false,
+   "fehler": [
+    "effects[0]: kind extra_action is not supported"
+   ]
+  },
+  {
+   "name": "UNGÜLTIG: Kernwert nur im Kampf",
+   "budget": "unikat_aussergewoehnlich",
+   "gültig": false,
+   "fehler": [
+    "effects[0] core_stat_bonus: only with scope always"
+   ]
+  }
+ ],
+ "gemeinsame_grenzen": {
+  "gesamtgrenzen": {
+   "core_stat_bonus": 6,
+   "stat_bonus": 10,
+   "max_bonus": 80,
+   "cost_reduction": 30,
+   "resist": 30
+  },
+  "vorher": {
+   "MATK": 10,
+   "resist_magical": 10,
+   "max_mp": 10
+  },
+  "mit_unikat": {
+   "MATK": 10,
+   "resist_magical": 15,
+   "max_mp": 10
+  },
+  "lesart": "Liegt das Unikatmerkmal in derselben Quelle wie Passive/Klassenmerkmal (effectSources), kann es die Gesamtgrenze nicht überschreiten: MATK bleibt bei der Grenze, nur ungenutzter Spielraum (Resistenz) wirkt."
+ },
+ "qualitätsstufen_heute": [
+  {
+   "stufe": "crude",
+   "faktor": 0.75,
+   "wörter": [
+    "crude",
+    "rusty",
+    "rusted",
+    "cracked"
+   ]
+  },
+  {
+   "stufe": "common",
+   "faktor": 1,
+   "wörter": []
+  },
+  {
+   "stufe": "fine",
+   "faktor": 1.25,
+   "wörter": [
+    "fine",
+    "good",
+    "quality",
+    "well made"
+   ]
+  },
+  {
+   "stufe": "superior",
+   "faktor": 1.5,
+   "wörter": [
+    "superior",
+    "masterwork",
+    "master made",
+    "master-made"
+   ]
+  },
+  {
+   "stufe": "exceptional",
+   "faktor": 1.85,
+   "wörter": [
+    "enchanted",
+    "runed",
+    "rune-etched",
+    "rare"
+   ]
+  }
+ ],
+ "befund": [
+  "Das vorhandene geschlossene Effektvokabular (core_stat_bonus, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen hp_at_most_pct/foe_engaged) reicht für kleine, nachvollziehbare Unikatmerkmale.",
+  "effectErrors lehnt zu starke, mehrfache, unbekannte oder falsch gescopte Merkmale ab – die Prüfung existiert bereits und wird heute schon von Klassenmerkmalen mitbenutzt.",
+  "Unter passiveTotals bleiben Gesamtgrenzen gewahrt; ein Unikat ist dann eine Wahl (welche Quelle füllt den Spielraum), keine Stapelung.",
+  "Heute unterscheiden sich „exceptional“, „runed“, „ancient“ und „legendary“ nur durch einen Zahlenfaktor (1,85); Name und Herkunft geben keine Eigenart."
+ ]
+}

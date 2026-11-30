@@ -1,0 +1,895 @@
+{
+ "quelle": "persönliche Usertests testrun_10b/user-* (Eventexporte), je Lauf nach Nachrichtenindex entdoppelt",
+ "laeufe": 17,
+ "nachrichten": 733,
+ "spieltage_gesamt": 6.85,
+ "je_lauf": {
+  "user-20261104-162404": {
+   "builds": [
+    "4.3.0-c.6.6.155"
+   ],
+   "nachrichten": 67,
+   "spieltage": 1.16,
+   "object.created": 17,
+   "dungeon.established": 1,
+   "place.created": 14,
+   "feature.set": 0,
+   "transaction.completed": 4,
+   "offer.created": 4,
+   "encounter.started": 3
+  },
+  "user-20261105-050449": {
+   "builds": [
+    "4.3.0-c.6.6.157"
+   ],
+   "nachrichten": 69,
+   "spieltage": 0.99,
+   "object.created": 9,
+   "dungeon.established": 1,
+   "place.created": 14,
+   "feature.set": 1,
+   "transaction.completed": 5,
+   "offer.created": 5,
+   "encounter.started": 3
+  },
+  "user-20261118-011503": {
+   "builds": [
+    "4.3.0-c.6.6.202"
+   ],
+   "nachrichten": 41,
+   "spieltage": 0.38,
+   "object.created": 5,
+   "dungeon.established": 1,
+   "place.created": 9,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 3
+  },
+  "user-20261119-010838": {
+   "builds": [
+    "4.3.0-c.6.6.203"
+   ],
+   "nachrichten": 24,
+   "spieltage": 0.15,
+   "object.created": 2,
+   "dungeon.established": 1,
+   "place.created": 5,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261121-171341-204": {
+   "builds": [
+    "4.3.0-c.6.6.204"
+   ],
+   "nachrichten": 58,
+   "spieltage": 0.69,
+   "object.created": 9,
+   "dungeon.established": 1,
+   "place.created": 11,
+   "feature.set": 1,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 3
+  },
+  "user-20261122-161817-205": {
+   "builds": [
+    "4.3.0-c.6.6.205"
+   ],
+   "nachrichten": 60,
+   "spieltage": 0.47,
+   "object.created": 12,
+   "dungeon.established": 1,
+   "place.created": 12,
+   "feature.set": 0,
+   "transaction.completed": 3,
+   "offer.created": 3,
+   "encounter.started": 3
+  },
+  "user-20261123-042623-207": {
+   "builds": [
+    "4.3.0-c.6.6.207"
+   ],
+   "nachrichten": 25,
+   "spieltage": 0.26,
+   "object.created": 2,
+   "dungeon.established": 1,
+   "place.created": 7,
+   "feature.set": 5,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261123-075443-207": {
+   "builds": [
+    "4.3.0-c.6.6.207"
+   ],
+   "nachrichten": 27,
+   "spieltage": 0.09,
+   "object.created": 3,
+   "dungeon.established": 0,
+   "place.created": 7,
+   "feature.set": 1,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261124-014928-208": {
+   "builds": [
+    "4.3.0-c.6.6.208"
+   ],
+   "nachrichten": 25,
+   "spieltage": 0.11,
+   "object.created": 2,
+   "dungeon.established": 1,
+   "place.created": 7,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261125-212154-213": {
+   "builds": [
+    "4.3.0-c.6.6.213"
+   ],
+   "nachrichten": 21,
+   "spieltage": 0.19,
+   "object.created": 3,
+   "dungeon.established": 1,
+   "place.created": 4,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261126-010332-215": {
+   "builds": [
+    "4.3.0-c.6.6.215"
+   ],
+   "nachrichten": 24,
+   "spieltage": 0.07,
+   "object.created": 4,
+   "dungeon.established": 1,
+   "place.created": 5,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 1
+  },
+  "user-20261126-085419-218": {
+   "builds": [
+    "4.3.0-c.6.6.218"
+   ],
+   "nachrichten": 99,
+   "spieltage": 1.23,
+   "object.created": 13,
+   "dungeon.established": 1,
+   "place.created": 14,
+   "feature.set": 3,
+   "transaction.completed": 4,
+   "offer.created": 5,
+   "encounter.started": 5
+  },
+  "user-20261126-233937-220": {
+   "builds": [
+    "4.3.0-c.6.6.220"
+   ],
+   "nachrichten": 33,
+   "spieltage": 0.18,
+   "object.created": 6,
+   "dungeon.established": 1,
+   "place.created": 5,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 2
+  },
+  "user-20261128-051828-263": {
+   "builds": [
+    "4.3.0-c.6.6.263"
+   ],
+   "nachrichten": 21,
+   "spieltage": 0.1,
+   "object.created": 3,
+   "dungeon.established": 1,
+   "place.created": 9,
+   "feature.set": 0,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 0
+  },
+  "user-20261129-004725-268": {
+   "builds": [
+    "4.3.0-c.6.6.268"
+   ],
+   "nachrichten": 21,
+   "spieltage": 0.15,
+   "object.created": 3,
+   "dungeon.established": 1,
+   "place.created": 6,
+   "feature.set": 1,
+   "transaction.completed": 1,
+   "offer.created": 2,
+   "encounter.started": 0
+  },
+  "user-20261129-173129-270": {
+   "builds": [
+    "4.3.0-c.6.6.270"
+   ],
+   "nachrichten": 48,
+   "spieltage": 0.26,
+   "object.created": 12,
+   "dungeon.established": 1,
+   "place.created": 8,
+   "feature.set": 3,
+   "transaction.completed": 2,
+   "offer.created": 2,
+   "encounter.started": 3
+  },
+  "user-20261130-143042-276": {
+   "builds": [
+    "4.3.0-c.6.6.276"
+   ],
+   "nachrichten": 70,
+   "spieltage": 0.37,
+   "object.created": 23,
+   "dungeon.established": 1,
+   "place.created": 9,
+   "feature.set": 0,
+   "transaction.completed": 6,
+   "offer.created": 2,
+   "encounter.started": 6
+  }
+ },
+ "objekte_nach_herkunft": [
+  [
+   "loot",
+   44
+  ],
+  [
+   "guild",
+   37
+  ],
+  [
+   "story",
+   32
+  ],
+  [
+   "equipped",
+   8
+  ],
+  [
+   "special_reward",
+   5
+  ],
+  [
+   "bought",
+   1
+  ],
+  [
+   "taken",
+   1
+  ]
+ ],
+ "objekte_nach_rang": [
+  [
+   "-",
+   78
+  ],
+  [
+   "F",
+   50
+  ]
+ ],
+ "ausruestung_nach_qualitaet": [
+  [
+   "common",
+   11
+  ],
+  [
+   "superior",
+   2
+  ],
+  [
+   "crude",
+   1
+  ]
+ ],
+ "sonderbelohnungen": [
+  [
+   "guardian/first",
+   3
+  ],
+  [
+   "boss/first",
+   1
+  ]
+ ],
+ "dungeons_etabliert": [
+  [
+   "loc.mossback_warrens",
+   7
+  ],
+  [
+   "loc.old_crown_catacombs",
+   5
+  ],
+  [
+   "loc.glimmerdeep_grotto",
+   4
+  ]
+ ],
+ "orte_nach_art": [
+  [
+   "site/-",
+   84
+  ],
+  [
+   "interior/-",
+   50
+  ],
+  [
+   "wilderness/-",
+   10
+  ],
+  [
+   "district/-",
+   2
+  ]
+ ],
+ "ortsmeldungen": [
+  [
+   "told",
+   13
+  ]
+ ],
+ "ortsmerkmale": [
+  [
+   "hazard",
+   10
+  ],
+  [
+   "obstacle",
+   4
+  ],
+  [
+   "hazard/hidden",
+   1
+  ]
+ ],
+ "threads_nach_art": [
+  [
+   "sign",
+   39
+  ],
+  [
+   "threat",
+   22
+  ],
+  [
+   "promise",
+   15
+  ],
+  [
+   "mystery",
+   8
+  ]
+ ],
+ "taten": [
+  [
+   "stat:foes_defeated",
+   64
+  ],
+  [
+   "stat:stronger_defeated",
+   35
+  ],
+  [
+   "stat:fights_won",
+   30
+  ],
+  [
+   "stat:extraordinary_wins",
+   2
+  ],
+  [
+   "giant",
+   1
+  ],
+  [
+   "survival",
+   1
+  ],
+  [
+   "stat:dangerous_wins",
+   1
+  ]
+ ],
+ "angebote": [
+  [
+   "-",
+   43
+  ]
+ ],
+ "wachstum_ereignisse": [
+  [
+   "skill.progress",
+   55
+  ],
+  [
+   "growth.noted",
+   23
+  ],
+  [
+   "growth.evidence",
+   1
+  ],
+  [
+   "skill.defined",
+   1
+  ]
+ ],
+ "kreaturen": [
+  [
+   "dungeon/normal/F",
+   53
+  ],
+  [
+   "aussen/normal/F",
+   40
+  ],
+  [
+   "dungeon/boss/F",
+   4
+  ],
+  [
+   "dungeon/elite/F",
+   3
+  ],
+  [
+   "aussen/normal/F/variation",
+   2
+  ]
+ ],
+ "beispiele": {
+  "orte": [
+   "user-20261104-162404 M11: the eel-weirs of the Reed Flats [site]",
+   "user-20261104-162404 M11: Thornfell Woods [site]",
+   "user-20261104-162404 M11: the old millpond spillway at Lower Wattle [site]",
+   "user-20261104-162404 M11: the Old Cairn Field on the eastern moors [site]",
+   "user-20261104-162404 M54: the Drowned Lantern [site]",
+   "user-20261104-162404 M70: shepherd's shelter on the eastern road [site]",
+   "user-20261105-050449 M11: the eel-weirs of the Reed Flats [site]",
+   "user-20261105-050449 M11: the Ashen Orchards [site]",
+   "user-20261105-050449 M11: Pale Ridge [site]",
+   "user-20261105-050449 M11: the Hollowbrook millpond [site]",
+   "user-20261105-050449 M60: the Drowned Lantern [site]",
+   "user-20261118-011503 M11: the vineyard terraces of Southfield [site]",
+   "user-20261118-011503 M11: the mire causeway east of Glassmere [site]",
+   "user-20261118-011503 M11: Hollowmere Wood [site]",
+   "user-20261118-011503 M11: the tanning sheds of Tanner's Row [site]",
+   "user-20261118-011503 M18: the pulsing hollow [wilderness]",
+   "user-20261119-010838 M11: the eel weirs on the Reed Flats [site]",
+   "user-20261119-010838 M11: the hedgerows and fallow strips around Rootfield market gardens [site]",
+   "user-20261119-010838 M11: the old quarry track east of Ashbridge [site]",
+   "user-20261119-010838 M11: the marsh ford south of Ashbridge [site]",
+   "user-20261121-171341-204 M11: the quarry track waystation [site]",
+   "user-20261121-171341-204 M11: the eel-weirs of the Reed Flats [site]",
+   "user-20261121-171341-204 M11: Thornmere Woods north of the mill road [site]",
+   "user-20261121-171341-204 M11: the causeway across the southern moor [site]",
+   "user-20261121-171341-204 M16: churned stretch of the quarry track [wilderness]",
+   "user-20261121-171341-204 M18: wrecked cart hollow [wilderness]",
+   "user-20261121-171341-204 M22: Cobb's farm [site]",
+   "user-20261121-171341-204 M34: rise above the goblin camp [wilderness]",
+   "user-20261122-161817-205 M11: the millpond at Gristbeck [site]",
+   "user-20261122-161817-205 M11: the cider orchards on Hollow Row [site]",
+   "user-20261122-161817-205 M11: the old barrowfield east of the river [site]",
+   "user-20261122-161817-205 M11: the south ferry road and its verges [site]",
+   "user-20261122-161817-205 M16: dry ditch by the west road [wilderness]",
+   "user-20261122-161817-205 M60: Mirela's stone-broker shop on Candlemakers' Row [site]",
+   "user-20261122-161817-205 M60: the mages' hall in Vessa [site]",
+   "user-20261123-042623-207 M11: the old quarry track east of Ashbridge [site]",
+   "user-20261123-042623-207 M11: the millpond sluice works at Ashbridge [site]",
+   "user-20261123-042623-207 M11: the charcoal camp in the coppice north of the quarry track [site]",
+   "user-20261123-042623-207 M11: the Ditch Marsh causeway [site]",
+   "user-20261123-042623-207 M16: the swollen ford on the quarry track [site]",
+   "user-20261123-042623-207 M16: the old footbridge over the narrows [site]",
+   "user-20261123-075443-207 M13: the millpond sluice east of Ashbridge [site]",
+   "user-20261123-075443-207 M13: the old quarry track east of Ashbridge [site]",
+   "user-20261123-075443-207 M13: the Pommel Row orchard boundary walls [site]",
+   "user-20261123-075443-207 M13: Tanner's Gully, south of Ashbridge [site]",
+   "user-20261123-075443-207 M20: the orchard-keeper's gate [site]",
+   "user-20261123-075443-207 M22: the old wasp nest in the wall [site]",
+   "user-20261124-014928-208 M11: the curing sheds and scrap yards along Tanners' Row, Alderwatch [site]",
+   "user-20261124-014928-208 M11: the Millbrook market-garden plots south of Alderwatch [site]",
+   "user-20261124-014928-208 M11: the old pear orchard of Orchard Hollow, half a day east of Alderwatch [site]",
+   "user-20261124-014928-208 M11: the ferry landing and stone shallows at Stoneford crossing [site]",
+   "user-20261124-014928-208 M16: Old Crown road near the ruined chapel [wilderness]",
+   "user-20261125-212154-213 M11: old quarry track east of Ashbridge [site]",
+   "user-20261125-212154-213 M11: eel weirs and reedbanks by the river near Ashbridge [site]",
+   "user-20261125-212154-213 M11: tannery runoff ditch, Ashbridge outskirts [site]",
+   "user-20261125-212154-213 M11: Gorsefield pastures west of Ashbridge [site]",
+   "user-20261126-010332-215 M11: the millpond sluice and shallows below Alderwatch's mill [site]",
+   "user-20261126-010332-215 M11: the terraced orchards east of Alderwatch [site]",
+   "user-20261126-010332-215 M11: the gorge thickets along the drovers' road west of Alderwatch [site]",
+   "user-20261126-010332-215 M11: the barrow burial field north of the ruined chapel [site]"
+  ],
+  "objekte_besonders": [
+   "user-20261104-162404 M45: Return Stone (loot)",
+   "user-20261105-050449 M39: Return Stone (loot)",
+   "user-20261122-161817-205 M49: F-Rank Skill Stone (special_reward)",
+   "user-20261125-212154-213 M8: measuring stone (story)",
+   "user-20261126-085419-218 M51: superior F-Rank sceptre (special_reward)",
+   "user-20261126-233937-220 M8: measuring stone (story)",
+   "user-20261129-173129-270 M43: F-Rank Gallery Warden Trophy (special_reward)",
+   "user-20261130-143042-276 M37: Return Stone (loot)",
+   "user-20261130-143042-276 M37: superior F-Rank orb (special_reward)",
+   "user-20261130-143042-276 M37: F-Rank Glimmer Queen Trophy (special_reward)"
+  ],
+  "merkmale": [
+   "user-20261105-050449 M48: door-slab banded with dull metal [obstacle]",
+   "user-20261121-171341-204 M44: storm building over the western hills [hazard]",
+   "user-20261123-042623-207 M16: the washed-out ford [hazard]",
+   "user-20261123-042623-207 M17: the washed-out ford [hazard]",
+   "user-20261123-042623-207 M20: rotted span of the footbridge [hazard]",
+   "user-20261123-042623-207 M21: rotted span of the footbridge [hazard]",
+   "user-20261123-042623-207 M22: rotted span of the footbridge [hazard]",
+   "user-20261123-075443-207 M22: shadow's edge at the wall's foot [hazard]",
+   "user-20261126-085419-218 M16: slick moss [hazard]",
+   "user-20261126-085419-218 M18: crude palisade of sharpened stakes [obstacle]",
+   "user-20261126-085419-218 M62: barricade before the descending tunnel [obstacle]",
+   "user-20261129-004725-268 M20: the dark pool [obstacle]",
+   "user-20261129-173129-270 M30: swept ring with chipped stone bowl [hazard, hidden]",
+   "user-20261129-173129-270 M50: swept ring with chipped stone bowl [hazard]",
+   "user-20261129-173129-270 M50: swept ring with chipped stone bowl [hazard]"
+  ]
+ },
+ "eventtypen_gesamt": [
+  [
+   "entity.updated",
+   495
+  ],
+  [
+   "fact.asserted",
+   394
+  ],
+  [
+   "turn.begun",
+   360
+  ],
+  [
+   "outcome.recorded",
+   360
+  ],
+  [
+   "memory.recorded",
+   353
+  ],
+  [
+   "extract.applied",
+   327
+  ],
+  [
+   "knowledge.gained",
+   320
+  ],
+  [
+   "delta.rejected",
+   271
+  ],
+  [
+   "cmd.resolved",
+   260
+  ],
+  [
+   "cmd.interpreted",
+   250
+  ],
+  [
+   "time.advanced",
+   192
+  ],
+  [
+   "scene.entered",
+   177
+  ],
+  [
+   "pulse.outcome",
+   177
+  ],
+  [
+   "scene.awareness",
+   163
+  ],
+  [
+   "entity.created",
+   149
+  ],
+  [
+   "place.created",
+   146
+  ],
+  [
+   "resource.changed",
+   143
+  ],
+  [
+   "dungeon.booked",
+   137
+  ],
+  [
+   "object.created",
+   128
+  ],
+  [
+   "pulse.rolled",
+   128
+  ],
+  [
+   "scene.moved",
+   124
+  ],
+  [
+   "quest.created",
+   98
+  ],
+  [
+   "thread.set",
+   84
+  ],
+  [
+   "stat.assigned",
+   79
+  ],
+  [
+   "place.updated",
+   77
+  ],
+  [
+   "entity.status",
+   72
+  ],
+  [
+   "skill.progress",
+   55
+  ],
+  [
+   "xp.changed",
+   54
+  ],
+  [
+   "level.up",
+   49
+  ],
+  [
+   "link.set",
+   47
+  ],
+  [
+   "scene.tactical",
+   46
+  ],
+  [
+   "scene.position",
+   46
+  ],
+  [
+   "coin.changed",
+   45
+  ],
+  [
+   "offer.created",
+   43
+  ],
+  [
+   "dungeon.part",
+   41
+  ],
+  [
+   "board.refreshed",
+   40
+  ],
+  [
+   "quest.status",
+   39
+  ],
+  [
+   "encounter.started",
+   37
+  ],
+  [
+   "encounter.updated",
+   37
+  ],
+  [
+   "quest.detailed",
+   36
+  ],
+  [
+   "dungeon.ahead",
+   36
+  ],
+  [
+   "transaction.completed",
+   35
+  ],
+  [
+   "career.recorded",
+   35
+  ],
+  [
+   "encounter.ended",
+   35
+  ],
+  [
+   "dungeon.slot",
+   31
+  ],
+  [
+   "decision.opened",
+   26
+  ],
+  [
+   "intent.set",
+   26
+  ],
+  [
+   "offer.closed",
+   24
+  ],
+  [
+   "decision.closed",
+   24
+  ],
+  [
+   "growth.noted",
+   23
+  ],
+  [
+   "check.recorded",
+   23
+  ],
+  [
+   "board.shown",
+   21
+  ],
+  [
+   "dungeon.party",
+   19
+  ],
+  [
+   "fact.ended",
+   18
+  ],
+  [
+   "campaign.started",
+   17
+  ],
+  [
+   "creation.class_selected",
+   17
+  ],
+  [
+   "creation.completed",
+   17
+  ],
+  [
+   "guild.registered",
+   17
+  ],
+  [
+   "dungeon.established",
+   16
+  ],
+  [
+   "object.marked",
+   15
+  ],
+  [
+   "feature.set",
+   15
+  ],
+  [
+   "scene.left",
+   13
+  ],
+  [
+   "object.moved",
+   12
+  ],
+  [
+   "scene.concealed",
+   12
+  ],
+  [
+   "combat.intent",
+   8
+  ],
+  [
+   "party.member",
+   8
+  ],
+  [
+   "item.equipped",
+   8
+  ],
+  [
+   "proof.checked",
+   7
+  ],
+  [
+   "entity.sheet_set",
+   7
+  ],
+  [
+   "dungeon.cleared",
+   6
+  ],
+  [
+   "party.claim",
+   6
+  ],
+  [
+   "quest.ready",
+   5
+  ],
+  [
+   "party.agreement",
+   5
+  ],
+  [
+   "service.granted",
+   4
+  ],
+  [
+   "claim.created",
+   4
+  ],
+  [
+   "object.added",
+   4
+  ],
+  [
+   "cmd.completed",
+   3
+  ],
+  [
+   "quest.party_work",
+   3
+  ],
+  [
+   "overreach.noted",
+   2
+  ],
+  [
+   "quest.progressed",
+   2
+  ],
+  [
+   "growth.evidence",
+   1
+  ],
+  [
+   "board.failed",
+   1
+  ],
+  [
+   "skill.defined",
+   1
+  ],
+  [
+   "relation.set",
+   1
+  ],
+  [
+   "cmd.expired",
+   1
+  ],
+  [
+   "scene.focus",
+   1
+  ]
+ ]
+}

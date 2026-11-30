@@ -1,0 +1,40 @@
+{
+ "weltanker_hinweis": {
+  "token": 40,
+  "zeichen": 170
+ },
+ "weltanker_vor_ort": {
+  "token": 54,
+  "zeichen": 228
+ },
+ "seltener_bewohner": {
+  "token": 47,
+  "zeichen": 202
+ },
+ "zyklusmerkmal_dungeon": {
+  "token": 37,
+  "zeichen": 156
+ },
+ "kalender": {
+  "token": 36,
+  "zeichen": 154
+ },
+ "reisender_haendler": {
+  "token": 39,
+  "zeichen": 167
+ },
+ "meisterlehrer": {
+  "token": 48,
+  "zeichen": 205
+ },
+ "unikat_karte": {
+  "token": 36,
+  "zeichen": 152
+ },
+ "persoenliches_vorhaben": {
+  "token": 27,
+  "zeichen": 115
+ },
+ "_summe_falls_alle_zugleich": 364,
+ "_lesart": "Einzeln 27–54 Token, nur bei tatsächlichem Anlass; selbst alle neun zugleich (praktisch ausgeschlossen) kosteten rund 360 Token. Kein zusätzlicher Modellaufruf."
+}

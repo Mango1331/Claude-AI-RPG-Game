@@ -1,0 +1,242 @@
+{
+ "annahmen": {
+  "MARKETS_PER_WEEK": {
+   "village": 1,
+   "town": 1,
+   "city": 2
+  },
+  "FESTIVALS_PER_60": {
+   "village": 1,
+   "town": 1,
+   "city": 2
+  },
+  "merchants": 6,
+  "takt": "≈ 100 Nachrichten je Spieltag (G01)"
+ },
+ "determinismus": true,
+ "etappen_plausibel": true,
+ "haeufigkeit_je_siedlung": {
+  "loc.alderwatch": {
+   "groesse": "city",
+   "markttage": "29 %",
+   "festtage": "6 %",
+   "haendler_da": "19 %",
+   "irgendetwas": "45 %"
+  },
+  "loc.crownheart": {
+   "groesse": "city",
+   "markttage": "29 %",
+   "festtage": "5 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "43 %"
+  },
+  "v.millbrook": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "2 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "28 %"
+  },
+  "v.hollowmere": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "3 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "29 %"
+  },
+  "t.ferrywick": {
+   "groesse": "town",
+   "markttage": "14 %",
+   "festtage": "3 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "29 %"
+  },
+  "loc.glassmere": {
+   "groesse": "city",
+   "markttage": "29 %",
+   "festtage": "5 %",
+   "haendler_da": "23 %",
+   "irgendetwas": "49 %"
+  },
+  "loc.asterhall": {
+   "groesse": "city",
+   "markttage": "14 %",
+   "festtage": "5 %",
+   "haendler_da": "18 %",
+   "irgendetwas": "33 %"
+  },
+  "v.rootfield": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "3 %",
+   "haendler_da": "18 %",
+   "irgendetwas": "32 %"
+  },
+  "t.southfield": {
+   "groesse": "town",
+   "markttage": "14 %",
+   "festtage": "2 %",
+   "haendler_da": "18 %",
+   "irgendetwas": "31 %"
+  },
+  "v.reedflats": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "3 %",
+   "haendler_da": "12 %",
+   "irgendetwas": "28 %"
+  },
+  "loc.ashbridge": {
+   "groesse": "city",
+   "markttage": "29 %",
+   "festtage": "4 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "42 %"
+  },
+  "loc.blackgate": {
+   "groesse": "city",
+   "markttage": "28 %",
+   "festtage": "4 %",
+   "haendler_da": "10 %",
+   "irgendetwas": "38 %"
+  },
+  "v.lowerwattle": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "3 %",
+   "haendler_da": "20 %",
+   "irgendetwas": "33 %"
+  },
+  "t.quarryford": {
+   "groesse": "town",
+   "markttage": "14 %",
+   "festtage": "2 %",
+   "haendler_da": "15 %",
+   "irgendetwas": "29 %"
+  },
+  "v.gristbeck": {
+   "groesse": "village",
+   "markttage": "14 %",
+   "festtage": "2 %",
+   "haendler_da": "10 %",
+   "irgendetwas": "24 %"
+  }
+ },
+ "sichtbarkeit": {
+  "sesshaft_1d": {
+   "markttag": "27 %",
+   "fest": "6 %",
+   "haendler": "15 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "sesshaft_3d": {
+   "markttag": "69 %",
+   "fest": "13 %",
+   "haendler": "33 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "sesshaft_10d": {
+   "markttag": "100 %",
+   "fest": "33 %",
+   "haendler": "83 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "sesshaft_30d": {
+   "markttag": "100 %",
+   "fest": "77 %",
+   "haendler": "100 %",
+   "haendler_wiedergesehen": "94 %"
+  },
+  "pendler_1d": {
+   "markttag": "31 %",
+   "fest": "7 %",
+   "haendler": "19 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "pendler_3d": {
+   "markttag": "76 %",
+   "fest": "16 %",
+   "haendler": "43 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "pendler_10d": {
+   "markttag": "100 %",
+   "fest": "41 %",
+   "haendler": "92 %",
+   "haendler_wiedergesehen": "28 %"
+  },
+  "pendler_30d": {
+   "markttag": "100 %",
+   "fest": "84 %",
+   "haendler": "100 %",
+   "haendler_wiedergesehen": "100 %"
+  },
+  "reisender_1d": {
+   "markttag": "24 %",
+   "fest": "2 %",
+   "haendler": "15 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "reisender_3d": {
+   "markttag": "52 %",
+   "fest": "8 %",
+   "haendler": "39 %",
+   "haendler_wiedergesehen": "0 %"
+  },
+  "reisender_10d": {
+   "markttag": "88 %",
+   "fest": "26 %",
+   "haendler": "75 %",
+   "haendler_wiedergesehen": "9 %"
+  },
+  "reisender_30d": {
+   "markttag": "100 %",
+   "fest": "56 %",
+   "haendler": "97 %",
+   "haendler_wiedergesehen": "64 %"
+  }
+ },
+ "token": {
+  "kalender": 36,
+  "fest": 37,
+  "haendler": 39
+ },
+ "beispiel_sortiment": [
+  {
+   "id": "caravan.amberline",
+   "route": [
+    "v.millbrook",
+    "t.ferrywick",
+    "loc.alderwatch",
+    "loc.crownheart",
+    "v.hollowmere"
+   ],
+   "tag10": {
+    "at": "t.ferrywick",
+    "visit": 6
+   },
+   "sortiment_besuch0": [
+    "rare reagents",
+    "E-rank fine weapon"
+   ]
+  },
+  {
+   "id": "pedlar.wren",
+   "route": [
+    "t.ferrywick",
+    "v.hollowmere",
+    "v.millbrook",
+    "loc.crownheart",
+    "loc.alderwatch"
+   ],
+   "tag10": {
+    "at": "loc.alderwatch",
+    "visit": 4
+   },
+   "sortiment_besuch0": [
+    "curios of a far realm",
+    "E-rank fine weapon"
+   ]
+  }
+ ]
+}

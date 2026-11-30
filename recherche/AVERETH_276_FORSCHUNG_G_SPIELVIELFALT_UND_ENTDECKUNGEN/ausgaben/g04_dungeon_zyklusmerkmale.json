@@ -1,0 +1,236 @@
+{
+ "version": "Produktfunktion establishEvents .276 + Prototyp-Merkmale",
+ "dungeons": [
+  {
+   "id": "loc.mossback_warrens",
+   "reset_tage": 3,
+   "kapazitaet": 8,
+   "gesellschaften": [
+    "the Ashen Hands",
+    "the Low Road Brothers"
+   ],
+   "ebenen": {
+    "1": {
+     "rang": {
+      "min": "F",
+      "max": "F"
+     },
+     "spannen": {
+      "minion": [
+       1,
+       5
+      ],
+      "guard": [
+       4,
+       8
+      ],
+      "boss": [
+       5,
+       9
+      ]
+     },
+     "slots": [
+      "minion:goblin scout/goblin lookout",
+      "minion:goblin warrior/goblin spearman",
+      "guard:goblin chief"
+     ]
+    },
+    "2": {
+     "rang": {
+      "min": "E",
+      "max": "E"
+     },
+     "spannen": {
+      "minion": [
+       15,
+       19
+      ],
+      "guard": [
+       18,
+       22
+      ],
+      "boss": [
+       20,
+       24
+      ]
+     },
+     "slots": [
+      "minion:goblin warrior/goblin brute",
+      "boss:goblin shaman"
+     ]
+    }
+   }
+  },
+  {
+   "id": "loc.glimmerdeep_grotto",
+   "reset_tage": 3,
+   "kapazitaet": 6,
+   "gesellschaften": [
+    "the Lantern Five",
+    "the Millward Blades"
+   ],
+   "ebenen": {
+    "1": {
+     "rang": {
+      "min": "F",
+      "max": "F"
+     },
+     "spannen": {
+      "minion": [
+       1,
+       5
+      ],
+      "guard": [
+       4,
+       8
+      ],
+      "boss": [
+       5,
+       9
+      ]
+     },
+     "slots": [
+      "minion:crystal beetle/glass beetle",
+      "minion:mineral slime/quartz ooze",
+      "boss:crystal beetle queen"
+     ]
+    }
+   }
+  },
+  {
+   "id": "loc.old_crown_catacombs",
+   "reset_tage": 3,
+   "kapazitaet": 6,
+   "gesellschaften": [
+    "the Three Oaks Company",
+    "the Grey Pennants"
+   ],
+   "ebenen": {
+    "1": {
+     "rang": {
+      "min": "F",
+      "max": "F"
+     },
+     "spannen": {
+      "minion": [
+       1,
+       5
+      ],
+      "guard": [
+       4,
+       8
+      ],
+      "boss": [
+       5,
+       9
+      ]
+     },
+     "slots": [
+      "minion:restless skeleton/risen bones",
+      "minion:restless skeleton/skeletal gravekeeper",
+      "guard:armoured skeleton"
+     ]
+    },
+    "2": {
+     "rang": {
+      "min": "E",
+      "max": "E"
+     },
+     "spannen": {
+      "minion": [
+       15,
+       19
+      ],
+      "guard": [
+       18,
+       22
+      ],
+      "boss": [
+       20,
+       24
+      ]
+     },
+     "slots": [
+      "minion:ghoul/ghast",
+      "boss:ghoul lord"
+     ]
+    }
+   }
+  }
+ ],
+ "werte_cp": {
+  "sonderbelohnung_erwartung": {
+   "elite_wiederholt": 24.75,
+   "guardian_wiederholt": 45.15,
+   "guardian_erst": 153.64,
+   "boss_wiederholt": 96.96,
+   "boss_erst": 289.08
+  },
+  "merkmal_mehrwert": {
+   "none": 0,
+   "seltener_bewohner": 24.75,
+   "reiche_ader": 25,
+   "gefallene_gesellschaft": 160,
+   "hort": 192.12
+  }
+ },
+ "verteilung_3000_zyklen": {
+  "none": "71.0 %",
+  "gefallene_gesellschaft": "5.5 %",
+  "seltener_bewohner": "12.5 %",
+  "reiche_ader": "7.3 %",
+  "hort": "3.7 %"
+ },
+ "profile": {
+  "stammgast_1_zyklen": {
+   "mindestens_ein_merkmal": "27 %",
+   "merkmale_mittel": 0.27,
+   "mehrwert_cp_je_zyklus": 20.42
+  },
+  "stammgast_3_zyklen": {
+   "mindestens_ein_merkmal": "61 %",
+   "merkmale_mittel": 0.85,
+   "mehrwert_cp_je_zyklus": 21.61
+  },
+  "stammgast_10_zyklen": {
+   "mindestens_ein_merkmal": "95 %",
+   "merkmale_mittel": 2.95,
+   "mehrwert_cp_je_zyklus": 21.14
+  },
+  "gelegentlich_1_zyklen": {
+   "mindestens_ein_merkmal": "13 %",
+   "merkmale_mittel": 0.13,
+   "mehrwert_cp_je_zyklus": 9.45
+  },
+  "gelegentlich_3_zyklen": {
+   "mindestens_ein_merkmal": "37 %",
+   "merkmale_mittel": 0.43,
+   "mehrwert_cp_je_zyklus": 11.24
+  },
+  "gelegentlich_10_zyklen": {
+   "mindestens_ein_merkmal": "80 %",
+   "merkmale_mittel": 1.46,
+   "mehrwert_cp_je_zyklus": 10.6
+  },
+  "farmer_mehrfach_je_zyklus_1_zyklen": {
+   "mindestens_ein_merkmal": "27 %",
+   "merkmale_mittel": 0.27,
+   "mehrwert_cp_je_zyklus": 20.42
+  },
+  "farmer_mehrfach_je_zyklus_3_zyklen": {
+   "mindestens_ein_merkmal": "61 %",
+   "merkmale_mittel": 0.85,
+   "mehrwert_cp_je_zyklus": 21.61
+  },
+  "farmer_mehrfach_je_zyklus_10_zyklen": {
+   "mindestens_ein_merkmal": "95 %",
+   "merkmale_mittel": 2.95,
+   "mehrwert_cp_je_zyklus": 21.14
+  }
+ },
+ "einordnung": {
+  "erwarteter_mehrwert_je_zyklus_cp": 22.25,
+  "vergleich": "F-Auftrag solo L4–7 ≈ 162 cp, L12–14 ≈ 547 cp je Auftrag (Forschung E §8)",
+  "farmhebel": "Merkmal hängt am Zyklus: mehrfaches Betreten desselben Zyklus liefert kein zweites Merkmal (Profil farmer = stammgast)."
+ }
+}

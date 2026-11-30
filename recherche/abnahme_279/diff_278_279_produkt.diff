@@ -1,0 +1,1305 @@
+diff --git a/avereth-engine/content/commands.json b/avereth-engine/content/commands.json
+index 423ccf51..62cda57c 100644
+--- a/avereth-engine/content/commands.json
++++ b/avereth-engine/content/commands.json
+@@ -32,7 +32,7 @@
+   "commands": [
+     {
+       "type": "party",
+-      "summary": "Invite a present NPC to a lasting ordinary party with invite, even when inviting them for the current adventure. Use offer only for a special explicit fee, loot or other negotiated terms. offer: agreement=null for a new proposal, quest=active contract ID, combat=true if proposing to fight together. Equal split: share=\"half\", amount=null even if they name the payout; fixed fee: amount in copper, share=null. accept/decline: copy the OPEN agreement ID, never prose. No open proposal? Report an actual new offer only. An explicit amendment of an earned fee cites the accepted agreement ID and its new total. wait/follow/leave describe a real change. Ordinary tactics discussion and plans beyond the supported priorities remain dialogue. Ordinary equal shares already apply to the whole party. coordinate names the request to attack a target, protect a person, act independently, take point or bring up the rear. A request outside agreed tactical authority awaits the addressed partner. Report their own acceptance or refusal with coordinate and the same priority and target. Use the speaker's exact decision, never a guess or mere co-presence. Use loot/goods for named loot or its half sale proceeds. due is only for an explicit fixed advance or partial payment. pay requires an existing claim ID and literal money. Only what the current player actually decides.",
++      "summary": "Invite a present NPC to a lasting ordinary party with invite, even when inviting them for the current adventure; the ordinary equal share (splitting fifty-fifty with one partner, equal shares, teaming up) is invite. His counter-proposal to their offer is his own proposal: invite or offer, never no command. Use offer only for a special explicit fee, loot or other negotiated terms. offer: agreement=null for a new proposal, quest=active contract ID, combat=true if proposing to fight together. Half the contract payout for one partner as a special term: share=\"half\", amount=null even if they name the payout; fixed fee: amount in copper, share=null. A share like 60:40, two-thirds or a percentage is no supported term: no party command, it stays dialogue. accept/decline: copy the OPEN agreement ID, never prose. No open proposal? Report an actual new offer only. An explicit amendment of an earned fee cites the accepted agreement ID and its new total. wait/follow/leave describe a real change. Ordinary tactics discussion and plans beyond the supported priorities remain dialogue. Ordinary equal shares already apply to the whole party. coordinate names the request to attack a target, protect a person, act independently, take point or bring up the rear. A request outside agreed tactical authority awaits the addressed partner. Report their own acceptance or refusal with coordinate and the same priority and target. Use the speaker's exact decision, never a guess or mere co-presence. Use loot/goods for named loot or its half sale proceeds. due is only for an explicit fixed advance or partial payment. pay requires an existing claim ID and literal money. Only what the current player actually decides.",
+       "args": {
+         "act": {
+           "enum": [
+diff --git a/avereth-engine/content/deltas.json b/avereth-engine/content/deltas.json
+index 388ba0f6..0771a1fc 100644
+--- a/avereth-engine/content/deltas.json
++++ b/avereth-engine/content/deltas.json
+@@ -1,5 +1,5 @@
+ {
+-  "version": "delta-1.17",
++  "version": "delta-1.18",
+   "note": "Runtime V4 world-delta vocabulary (docs/RUNTIME_V4_PLAN.md §5). One source for the extractor prompt, its schema and the validator (src/v4/extract.js); the domain/authority firewall (src/v4/firewall.js) decides what of a schema-valid answer the engine commits. D2 = A (P0/S2): the narrator writes prose only, the extractor reads each reply afterwards. delta-0.2 against the P0 draft delta-0.1-draft: expected of a pending buy/pay also asks taken_anyway (P0/S2 v12_08: the reply had Alaric take the room unasked, the free overreach delta was missed, the expected fields were 25/25); position, aware, intent and thread as in 3.x; creature.new and person.new carry the distance band a fight needs; check without the numbers the prose does not show. delta-0.3 (product 4.0): expected of a sell asks sold and price_cp (the world applier books a sale by them; before, a sell fell back to {done} and could never be booked); no delta type changed. delta-0.4 (live run 28.09.2026): the extractor also reads the PLAYER MESSAGE; what it has Alaric say or do himself (\"*i sign the card*\") is never overreach, a payment, purchase, acceptance, registration or journey that PLAYER ACTIONS did not book still is; a name Alaric gives is learned by those who hear it; no delta type changed. delta-0.5 (live run 28.09.2026 afternoon): name learning requires diegetic transmission; deltas caused only by an overreaching Alaric action are omitted; no delta type changed. delta-0.6 (live run 28.09.2026 15:17): an engine-resolved SEARCH CHECK is never re-reported as a check; tracks/signs of an unseen unknown creature are evidence, not creature.new; Guild quest.detail may add operational fiction but never payout/proof/completion/rank mechanics; no delta type changed. delta-0.7: explicit null names stay anonymous; booked objects are not recreated; extractor gets Core Range Band semantics. delta-0.8: visible fantasy creatures carry a separate mechanical F1 body-plan anchor so creative species names never fail entity creation; a revealed creature is immediately profile-locked for target/HP display. Quest gather yields: concrete gathered amounts for an active Guild GATHER objective become canonical quest resource objects, so later proof checks use real inventory rather than a progress-only fact. delta-0.9 soft-world simplification: ordinary NPC/world causality is stored rather than pre-authorized; NPC->PC hand-overs are allowed; Guild proof is guidance, while quest.ready records that the desired story outcome has been achieved before deterministic turn-in/payout/XP. delta-0.10 boundary cleanup: remove obsolete generic check deltas, allow explicit externally-forced relocation, keep soft persistence tolerant while Combat/progression remain strict. delta-0.11: preserve first-read Board availability and treat ambient herds as grouped background rather than Combat entities. delta-0.12 (integration of 30.09.2026): companions and names keep one identity across scene changes — arrive.with (and with in an expected go answer) lists who arrives together with Alaric, everyone else stays behind; person.named gives a person known without a name the name the story now says, instead of a second person.new. A group is always reported as creature.new with its count: whether a large passive group of skittish animals is background (one fact) or individual combatants is the engine's decision (src/v4/world.js), not the extractor's. Coin is a number, never an object: loose coin in object.new is refused, coin Alaric gains (a gift, loot, a found purse's contents) is coin.gift; the Guild's payout and coin the engine already booked are never coin.gift. An unpriced buy stays an open decision until the player agrees: the expected buy/pay answer counts consent the reply invents for Alaric (\"at his nod\") and service, consumption or payment before his own agreement as taken_anyway (live 30.09.2026: water poured, paid and drunk before a price was agreed). The overreach rule keeps the two clauses of delta-0.4 that the soft-overreach rewrite of delta-0.9 had dropped (live 28.09.2026): the PLAYER MESSAGE's own words and gestures are never overreach, and a commitment PLAYER ACTIONS did not book stays overreach even when the player wrote it. delta-0.13 (review of 4.1.0): an offer line is a lot, qty units for price_cp together (a price per piece is qty 1); coin.gift names in from the person who hands it over, or where Alaric takes it from (the engine books coin nobody hands him only after his own TAKE, and never twice); quest.offer is work someone asks Alaric to do for them: someone offering to guide, accompany or help him is a fact or an intent, not a quest. delta-0.14 (live run 30.09.2026 14:56): quest.ready carries alternative: when fewer targets of a DEFEAT objective were defeated than it names (the engine counts the kills), how the story reached the outcome otherwise, else null; trophies are no count. Only the listed delta types exist: a new place comes into being through the place ref of an arrive (or of person.new at), never a delta of its own (the run's extractor twice sent type \"place\"). The natural steps of an action PLAYER ACTIONS booked (registering: signing, the measuring stone, back to the counter) are part of it, never overreach. delta-0.15 (live run 30.09.2026 22:41): creature.new carries stronger: true when the reply clearly establishes the individual as bigger or stronger than ordinary ones of its kind; the engine then gives it the individual variation of Content #7 (its numbers, and by them its Defeat XP); a name alone, anger or drama is no such evidence, and Elite/Boss are never inferred. A Guild contract's quest.detail keeps the story; its status, payout, XP and rank are the engine's (the run stored \"Contract registered and active; payout 60 cp\" while the contract was still on the board). delta-0.94 (Patch 7, dungeon foundations): passage, a way between two rooms of a place explored room by room (a door, a stair, a secret passage) with what stands in it; object.new in, the container feature a thing lies in (a locked chest). delta-0.95 (review of Patch 7): dungeon, a true Dungeon as the world establishes it or someone tells of it (theme, Rank range, a level's Rank, who controls access; how: seen, guild, hidden, rumor). Not every cave or ruin is a Dungeon; its Rank is the world's, never fitted to Alaric. delta-1.1 (Patch 9C-2b): object.new and an offer line carry teaches, what a Skill Stone or a manual teaches as the reply establishes it ({source, fn, tags, aspects}, null for what it does not say); the engine fixes the source's profile from it once (src/v4/items.js skillSource). An ordinary stone, a return stone or a storybook teaches nothing. delta-1.13 (Build .142, finance consolidation): bid and every offer line carry phase (firm: the other side offers this price now and only Alaric's acceptance is missing; conditional: something must still happen first – condition says what; unclear), condition and pricing (which words carry the price: basis total, unit or, for a bid, positions per line, or unknown). coin.gift carries phase (transferred now, promised, unclear), relation (independent, trade_settlement, recount, unclear) and money (the exact words of the handed-over coin). A missing field is unclear/unknown, never firm or transferred. delta-1.14 (Build .144, finance simplification S2): pricing is ONE total in the reply's words ({basis total, quote}) or unknown; a price per piece for several pieces, part prices (positions) or an open count are no binding price: the engine asks for the total, it never multiplies or adds up prices from prose. A unit price of exactly one piece is its total. delta-1.15 (Build .186, Monster A2): creature.new carries armed, the weapon a humanoid creature holds ready as the reply shows it (for a group only when shown for every one, else null), unarmed when shown bare-handed; the engine fixes it with the creature's profile, its attack and its loot read it.",
+   "rules": [
+     "Report only what THIS reply establishes, in the order it happens (seq 1, 2, 3 …). Invent nothing.",
+@@ -13,7 +13,7 @@
+     "Paid work FOR an NPC is quest.offer with that employer as giver and the promised wage as reward_cp, never an offer selling a service TO Alaric. Unpaid help may have reward_cp 0. Accepting work never charges him; after actual performance use the existing private quest.close and coin.gift from the employer only when payment really occurs. Do not invent payment or award it twice.",
+     "During the reply that FIRST SHOWS the just-generated official BOARD, every listed quest is still available. Do not claim it was already taken or emit listing.gone in that SAME reading reply. Later, causally established world changes may remove an ignored listing.",
+     "A price someone merely mentions is a fact; an offer is a price for something Alaric could buy now.",
+-    "A person learns Alaric's name only from diegetic evidence in this reply: Alaric explicitly says it where they hear him, or visibly writes/shows it where the reply establishes they read it; someone who already knows it says it where they hear it; or they themselves address or name him by it in their own direct speech. Report learn {who, s: \"Alaric\", p: \"name\", o: the name exactly as heard, read or used (only \"Red\" when only his surname), how: \"told\" with from = who said it, else \"witnessed\" (for a reading, from = the id of the thing of his it was read on, e.g. his Guild plate)}. A given name or a surname alone is only that name. Third-person narration merely calling the protagonist \"Alaric\" or \"Alaric Red\" is never evidence that an NPC learned his name; being present, travelling or fighting together or joining his party is none either.",
++    "A person learns Alaric's name only from a source this reply shows: Alaric says it himself where they hear him (from \"pc\", how \"told\"); someone here who already knows it says it in their own direct speech (from that speaker's id, how \"told\", for each person here who hears it); or they read it on a document of his he holds, and the reply shows them reading or being shown it (from the document's id, e.g. his Guild plate, how \"witnessed\"). Report learn {who: the person who learns it, s: \"Alaric\" (always Alaric, never the learner), p: \"name\", o: the name exactly as heard or read (only \"Red\" when only his surname), how, from}. Someone addressing or naming him in their own speech had the name before: no source, report nothing; nobody is their own source. Narration calling the protagonist by name, being present, a document only carried or mentioned, travelling or fighting together or joining his party is no evidence.",
+     "Tracks, spoor, hair, a wallow, sounds, shadows or other evidence of an unseen/unknown creature are evidence, not creature.new. Report the evidence as a fact or thread, scene = the observer’s actual place ID even when a different arrival fails. An unseen speaker is only a clue. For individuals actually visible through the entrance of the approached Dungeon, report creature.new at the observer’s scene: across = literal narrated view through the opening, desc = one short literal identifying visual detail per individual in order, band = actual distance. Use position for actual cover. This neither enters the Dungeon nor starts combat. Use creature.new only when the reply establishes the creature itself as an actual individual/group; keep its in-world species name and choose the separate nearest mechanical anchor.",
+     "For a known Guild contract, quest.detail may freely store operational story information such as contacts, routes, witnesses, schedules, discovered requirements or plausible verification. It may never alter or restate the engine-owned payout, Guild rank, Quest XP, formal status (registered, active, completed, turned in) or promotion mechanics: those clauses are dropped.",
+     "Range Bands use Core #12 only: ENGAGED = immediate contact/melee reach; SHORT = one normal combat movement from ENGAGED; MEDIUM = two; LONG = three. Convert an exact narrated distance once to the most reasonable band. A person about forty yards ahead is not ENGAGED. Preserve an established band unless the reply clearly changes distance; threat/intensity alone never changes a band.",
+@@ -102,7 +102,7 @@
+   "deltas": [
+     {
+       "type": "party",
+-      "summary": "Voluntary cooperation with one present NPC. offer: agreement=null for a new proposal, quest=active contract ID, combat=true if proposing to fight together. Equal split: share=\"half\", amount=null even if they name the payout; fixed fee: amount in copper, share=null. accept/decline: copy the OPEN agreement ID, never prose. No open proposal? Report an actual new offer only. An explicit amendment of an earned fee cites the accepted agreement ID and its new total. wait/follow/leave describe a real change. coordinate names the request to attack a target, protect a person, act independently, take point or bring up the rear. A request outside agreed tactical authority awaits the addressed partner. Report their own acceptance or refusal with coordinate and the same priority and target. Use the speaker's exact decision, never a guess or mere co-presence. Outside combat an actual owner may explicitly equip/use one held object or give its named quantity to target. Only the identified NPC's own proposal or decision. Quote one contiguous decision by that speaker verbatim, without combining lines or paraphrasing. An unchanged yes to the player’s open offer is accept.",
++      "summary": "Voluntary cooperation with one present NPC. offer: agreement=null for a new proposal, quest=active contract ID, combat=true if proposing to fight together. Equal split: share=\"half\", amount=null even if they name the payout; fixed fee: amount in copper, share=null. accept/decline: copy the OPEN agreement ID, never prose. No open proposal? Report an actual new offer only. An explicit amendment of an earned fee cites the accepted agreement ID and its new total. wait/follow/leave describe a real change; leave only for their own declared exit from his party (a companion walking off for a while is the leave of the scene, membership stays). A share like 60:40 or a percentage: report the offer as said (the engine keeps it as talk). coordinate names the request to attack a target, protect a person, act independently, take point or bring up the rear. A request outside agreed tactical authority awaits the addressed partner. Report their own acceptance or refusal with coordinate and the same priority and target. Use the speaker's exact decision, never a guess or mere co-presence. Outside combat an actual owner may explicitly equip/use one held object or give its named quantity to target. Only the identified NPC's own proposal or decision. Quote one contiguous decision by that speaker verbatim, without combining lines or paraphrasing. An unchanged yes to the player’s open offer is accept.",
+       "fields": {
+         "act": {
+           "enum": [
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 9ae490f2..61f420f0 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.278
++Contract revision: 4.3.0-c.6.6.279
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+@@ -135,6 +135,7 @@ ATTACK FORM: Narrate each of Alaric's attacks as the engine block gives its kind
+ 
+ TRADE: Laying goods out, showing them or putting them on a counter for a trader to look at, weigh or price leaves them his; they change hands only when PLAYER ACTIONS book a sale or a gift. A trader's price for his things is an offer to buy them, not a sale: stop at the price. When PLAYER ACTIONS show SELLS, the goods and the coin have changed hands as booked; show exactly that coin, no other sum.
+ 
++PARTY TALK: When someone offers to join Alaric, names a share or answers his offer, put their name (or the role he knows them by) in the same paragraph as their spoken words, so the speaker is clear. A party agreement exists only as the engine block shows it: a nod or an "all right" to a share the engine has not booked (60:40 or a percentage never is) agrees nothing, and a companion's reaction to his tactical words is no agreement to a tactic the engine has not booked.
+ FREE HELP: When the engine block says FREE HELP, only Guild contracts are formal Quests. NPCs may ask for help, offer work, promise payment and respond freely; preserve the human story without private quest acceptance, objectives, READY, turn-in or automatic rewards. A present NPC may actually give Alaric a credible thank-you gift, advance or payment without any formal job or work certificate. State the amount and currency clearly when money really changes hands. A promise is not payment, and recalling money already received never pays it again. Existing campaigns without FREE HELP retain their stored private jobs.
+ 
+ COIN: A toll, fee, fine or theft of Alaric's coin is told as done only when the engine block books it. Otherwise it is a demand or a price that is still open; do not narrate coin leaving his purse.
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 460c7db7..fb399ec5 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.278",
++  "version": "4.3.0-c.6.6.279",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index 8926f486..ccaf7a1a 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.278",
++  "version": "4.3.0-c.6.6.279",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+@@ -22,7 +22,7 @@
+     "live:st:check": "node tools/st_live/live/run_live.mjs --check",
+     "live:st:selftest": "node tools/st_live/live/selftest.mjs",
+     "sim:combat": "node tools/sim/combat.mjs",
+-    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r278.json",
++    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r279.json",
+     "replay:modern": "node tools/replay/modern.mjs",
+     "live:st:openrouter": "node tools/st_live/live/run_live.mjs --openrouter"
+   },
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index 51765318..2d151e7c 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -16,6 +16,7 @@ import {combatSlot} from './combat.js';
+ import {installTradePanel} from './ui_trade.js';
+ import {chatOrigin,originKey} from './v4/action_persistence.js';
+ import {guardArea} from './ui/view/guard.js';
++import {tacticAsk} from './ui/model/tactic_ask.js';
+ 
+ // A single typed draft and ST send path; the current combat panel is its input surface.
+ export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
+@@ -43,6 +44,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
+       <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
+       <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><button id="avereth-action-send" type="button">Aktion senden</button></div>
++      <details id="avereth-tactic-ask" hidden><summary></summary><select aria-label="Taktische Anfrage"></select> <button type="button" id="avereth-tactic-send"></button><div class="av-note av-dim" id="avereth-tactic-note"></div></details>
+       <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
+     box.querySelector('#avereth-action-home').append(controls);
+     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
+@@ -400,8 +402,38 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         controls.querySelector('#avereth-action-revise').hidden=!(d && r?.action_error && !r.events?.length);
+         activePanel?.querySelectorAll('[data-avereth-select-skill]').forEach(b=>b.setAttribute('aria-pressed',String(choice.action===`skill:${b.dataset.averethSelectSkill}`)));
+         activePanel?.querySelectorAll('[data-avereth-select-target]').forEach(b=>b.setAttribute('aria-pressed',String(choice.target===b.dataset.averethSelectTarget)));
++        markLine();
++        drawTacticAsk(s,!!d);
+         updateStatus();
+     }
++    // .279 (K4.1, variant C): the chosen target and the reach of the chosen attack in the combat line, and under each
++    // band to Alaric the band to that target; all from the panel's own data (lineBand), no distance measured here
++    function markLine(){
++        const line=activePanel?.querySelector('[data-line-bands]');
++        if(!line)return;
++        const id=choice.action?.startsWith('skill:')?choice.action.slice(6):null;
++        const skillButton=id?[...activePanel.querySelectorAll('[data-avereth-select-skill]')].find(b=>b.dataset.averethSelectSkill===id):null;
++        line.dataset.lineRange=skillButton?.dataset.averethSkillReach ?? '';
++        let bands={};try{bands=JSON.parse(line.dataset.lineBands || '{}');}catch{bands={};}
++        const of=choice.target?bands[choice.target] || {}:{};
++        const name=choice.target?[...activePanel.querySelectorAll('[data-avereth-select-target]')].find(b=>b.dataset.averethSelectTarget===choice.target)?.firstChild?.textContent?.trim():'';
++        activePanel.querySelectorAll('[data-line-of]').forEach(el=>{const b=of[el.dataset.lineOf];el.textContent=b && name?`to ${name}: ${b}`:'';});
++    }
++    // .279 (K4.2): "Taktik anfragen" in the action draft: the party tab's request (same options, same command)
++    let tacticStamp=null;
++    function drawTacticAsk(s,drafted){
++        const box=controls.querySelector('#avereth-tactic-ask'),ask=tacticAsk(s,content(),{draft:drafted});
++        box.hidden=!ask;if(!ask){tacticStamp=null;return;}
++        box.querySelector('summary').textContent=ask.summary;
++        box.querySelector('#avereth-tactic-note').textContent=ask.note;
++        box.querySelector('#avereth-tactic-send').textContent=ask.button;
++        const stamp=key()+'|'+stampNow()+'|'+ask.options.map(o=>o.value).join(',');
++        if(stamp===tacticStamp)return;
++        tacticStamp=stamp;
++        const select=box.querySelector('select'),prior=select.value;
++        select.replaceChildren(...ask.options.map(o=>new Option(o.label,o.value)));
++        if(ask.options.some(o=>o.value===prior))select.value=prior;
++    }
+     function selectChoice(){
+         drafts.delete(key());
+         choice.hint='';
+@@ -473,6 +505,19 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+     minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;selectChoice();};
+     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
+     controls.querySelector('#avereth-action-clear').onclick=()=>{drafts.delete(key());clearControls();refresh();};
++    // .279 (K4.2): asking is his turn: the drafted action is set aside first, said in the button and the note; only a
++    // request that can be sent sets it aside (typed text or a closed input keep both as they are)
++    controls.querySelector('#avereth-tactic-send').onclick=()=>{
++        const box=controls.querySelector('#avereth-tactic-ask'),value=box.querySelector('select').value;
++        if(!value || box.hidden)return;
++        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
++            || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
++        if(busy){tell(busy);return;}
++        if(!tacticAsk(state(),content(),{draft:!!draft()})?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
++        if(draft()){drafts.delete(key());clearControls();}
++        box.open=false;
++        sendSystem('#party tactic '+value);
++    };
+     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
+     box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
+     controls.querySelector('#avereth-action-revise').onclick=async()=>{
+diff --git a/avereth-engine/src/combat.js b/avereth-engine/src/combat.js
+index 91602959..aec57e79 100644
+--- a/avereth-engine/src/combat.js
++++ b/avereth-engine/src/combat.js
+@@ -233,6 +233,8 @@ export function addCombatant(enc, state, content, id, side, intent = 'attack', {
+     c.current.cover = pos.cover || 'none';
+     if (side === 'hostile') c.fixed.defeat_xp = hostileXp(c, state, content, enc.pc_rank);
+     enc.combatants[id] = c;
++    // .279 (GPT-278-03): who comes into a fight already under way has seen nothing of it before (the place in its log)
++    if (enc.log?.length) c.current.joined_log = enc.log.length;
+     if (enc.line) {
+         const line=enc.line;
+         line.x[id] ??= line.x.pc + bandIndex(pos.band);
+@@ -1099,6 +1101,19 @@ function asideTurn(ctx, npcId) {
+     return { round: enc.round, actor: npcId, kind: 'hold', why: `${who}: keeps out of the fight` };
+ }
+ 
++/**
++ * .279 (K3.2): can this actor strike that foe in this Turn by the product's own legality? The attack it would choose
++ * (npcAttackSkill: its known skills, weapon, ammunition and resources; a creature's natural attack) after at most its
++ * one normal step, checked by attackAction as a dry run on a copy of the line (edge, cover, relation, reach, contact).
++ * No dice, no resource, nothing moved.
++ */
++export function reachesThisTurn(ctx, actorId, targetId) {
++    const me = ctx.enc.combatants[actorId];
++    const sid = me.model === 'creature' ? null : npcAttackSkill(ctx, me, targetId);
++    if (me.model !== 'creature' && !sid) return false;
++    return !attackAction(ctx, actorId, targetId, sid, { autoNormalMove: true, validateOnly: true }).illegal;
++}
++
+ function npcTurn(ctx, npcId) {
+     const me = ctx.enc.combatants[npcId];
+     if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId])) {
+@@ -1107,7 +1122,7 @@ function npcTurn(ctx, npcId) {
+         // Ordinary fauna already have a disposition and a natural attack. Humanoid
+         // equipment profiles and creatures without an established bias keep retaliation.
+         const instinctive = !!traits && !traits.humanoid && !!me.fixed.temperament && me.fixed.attack?.damage_type === 'physical';
+-        const target=lineTarget(ctx.enc,npcId,{instinctive});
++        const target=lineTarget(ctx.enc,npcId,{instinctive,reaches:(id)=>reachesThisTurn(ctx,npcId,id)});
+         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
+             // The call is shared. This actor's existing commitment and the person they
+             // guard still matter when their own initiative slot actually arrives.
+diff --git a/avereth-engine/src/context.js b/avereth-engine/src/context.js
+index d5219a2c..41f1f329 100644
+--- a/avereth-engine/src/context.js
++++ b/avereth-engine/src/context.js
+@@ -310,6 +310,14 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
+         const parts = [head, e.sheet.class, e.sheet.equipment?.weapon?.name || 'unarmed', m.mode, m.combat ? 'combat ready' : 'traveller'];
+         if (!state.encounter) parts.push(`${state.scene.positions[id]?.band || 'distance unknown'}, ${state.scene.awareness[id] || 'awareness unknown'}`);
+         fields[id] = ['mechanics'];
++        // .279 (User22 M50, K1.3): what of his name this companion knows, so that a companion who learned it is never
++        // shown as not knowing it (and one who never heard it is not given it by the party); the card says it for one with
++        // a card of their own
++        if (!focusNpcIds.includes(id)) {
++            const ident = pcIdentityFor(state, id);
++            parts.push(ident.level === 'name' ? `knows him as "${ident.label}"` : 'does NOT know his name');
++            fields[id].push('identity');
++        }
+         // the person's own: an anchor, a turning point, the short history; one with a card of their own carries it there
+         if (!state.encounter && !focusNpcIds.includes(id)) {
+             const anchor = ['voice', 'manner', 'interest'].map((p) => truth(state, id, p)[0]?.o).find(Boolean);
+@@ -322,7 +330,8 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
+     });
+     const words = normText(scan);
+     const away = Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
+-        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || mentioned(state.entities[m.who].known_name ?? state.entities[m.who].name ?? '', words)))
++        // .279 (K5.3): his own word for them is enough ("where did Dole go" for Dole Merrow)
++        && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || [state.entities[m.who].known_name ?? state.entities[m.who].name ?? ''].flatMap((n) => [n, n.split(' ')[0]]).some((n) => mentioned(n, words))))
+         .map((m) => {
+             const where = m.lastSeen?.at || m.at;
+             fields[m.who] = ['away'];
+diff --git a/avereth-engine/src/delta.js b/avereth-engine/src/delta.js
+index 941104c0..a9496aa8 100644
+--- a/avereth-engine/src/delta.js
++++ b/avereth-engine/src/delta.js
+@@ -4,7 +4,7 @@ import { privateQuestsOf } from './content.js';
+ // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
+ // dice) can never enter through this channel.
+ import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
+-import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameEvents, seenBy } from './knowledge.js';
++import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy } from './knowledge.js';
+ import { awardXp, questXp } from './progression.js';
+ import { applyCoin, parseCoin, formatCoin } from './economy.js';
+ import { deriveCharacter } from './derived.js';
+@@ -581,9 +581,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
+             if (!part) { reject(k, `"${o.slice(0, 40)}" is not a name of ${pcName}'s: a person learns only his actual given name, surname or full name`); continue; }
+             if (!present.has(who) && !leftNow.has(who)) { reject(k, `${who} is not here and cannot have heard or read his name`); continue; }
+             const from = k.from ? resolve(k.from) || String(k.from).slice(0, 60) : null;
+-            const source = pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
+-            if (!source) { reject(k, `nobody here gave ${who} the name "${o.slice(0, 40)}": not said by ${pcName} this turn, nor by someone here who knows it`); continue; }
+-            const evs = pcNameEvents(state, who, part, source, at, events);
++            // .279 (K1.1): one source model (knowledge.js pcNameSourceCheck): his own words, a knower's own speech, a
++            // document of his read or shown in this reply; never mere presence, a mention or the learner themself
++            const check = pcNameSourceCheck(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
++            if (!check.source) { reject(k, `nobody here gave ${who} the name "${o.slice(0, 40)}": ${check.why}`); continue; }
++            const source = check.source === 'known' ? null : check.source;
++            const evs = source ? pcNameEvents(state, who, part, source, at, events) : [];
+             events.push(...evs);
+             accepted.push(`${who} learns pc ${part === 'full' ? 'full name' : part === 'surname' ? 'surname' : 'name'} ${o.slice(0, 60)}${evs.length ? '' : ' (already known)'}`);
+             continue;
+@@ -596,7 +599,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
+             reject(k, `"${s} ${p}" is a secret; it can only be learned by being told or witnessing it`); continue;
+         }
+         const from = k.from ? resolve(k.from) || String(k.from).slice(0, 60) : null;
+-        const source = from ? `told:${from}` : how;
++        // .279 (K1.1): a document of his the learner read is a reading, not someone telling them
++        const doc = from && !ent(from) ? heldDocument(state, from) : null;
++        const source = doc ? `read:${doc.id}` : from ? `told:${from}` : how;
+         // told by Alaric in this reply: the listener is with him (Testrun 4: back in the Guild hall, Serah heard his
+         // report of the cellar while the engine still had her at the counter he had left hours before)
+         if (from === 'pc' && how === 'told' && person(who) && !present.has(who) && state.entities[who] && !leftNow.has(who)) bringIn(who, k);
+@@ -628,7 +633,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
+         // .277: only as far as that name is his given name, surname or full name, and only with a source this turn
+         const part = s === 'pc' && p !== 'name' && stance === 'knows' ? pcNamePart(state, o) : null;
+         const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
+-        if (given) {
++        if (given && given !== 'known') {
+             const evs = pcNameEvents(state, who, part, given, at, events);
+             events.push(...evs);
+             if (evs.length) accepted.push(`${who} learns pc ${part === 'full' ? 'full name' : part} ${o.slice(0, 40)}`);
+diff --git a/avereth-engine/src/engine.js b/avereth-engine/src/engine.js
+index 81ad23e5..25270e07 100644
+--- a/avereth-engine/src/engine.js
++++ b/avereth-engine/src/engine.js
+@@ -1016,7 +1016,20 @@ function fightRecord(s, enc, summary) {
+     const fateOf = (c) => (s.entities[c.id]?.status === 'dead' ? 'died' : c.current.peace ? 'terms' : c.current.escaped ? 'fled' : c.current.surrendered ? 'surrendered' : 'survived');
+     const bosses = foes.filter((id) => ['boss', 'guardian'].includes(enc.combatants[id].fixed?.type) && (summary.defeated || []).includes(id));
+     const near = allies.filter((id) => { const c = enc.combatants[id]; return s.entities[id]?.status !== 'dead' && c.fixed?.max_hp > 0 && c.current.hp > 0 && c.current.hp / c.fixed.max_hp <= 0.15; });
+-    return { allies, foes, bosses, fates: Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])])), ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead };
++    const fates = Object.fromEntries([...allies, ...foes].map((id) => [id, fateOf(enc.combatants[id])]));
++    // .279 (GPT-278-03): when each one was in it, by the place in the fight's own log: the fate of each one who did not
++    // simply stay to the end (a death, a flight, a surrender) and the span of Alaric and of each ally (from joining a
++    // fight under way, to leaving it). A person knows of the fight what fell inside their own span
++    const log = enc.log || [], at = {};
++    log.forEach((r, i) => {
++        for (const k of r.strikes || []) if (k.defeated && at[k.target] == null) at[k.target] = i;
++        if ((r.escaped || r.kind === 'surrender') && at[r.actor] == null) at[r.actor] = i;
++    });
++    const fateAt = Object.fromEntries(Object.entries(fates).filter(([id, f]) => f !== 'survived' && at[id] != null).map(([id]) => [id, at[id]]));
++    const span = (id) => [enc.combatants[id]?.current?.joined_log ?? null, (id === 'pc' ? (summary.pc_dead || enc.combatants.pc?.current?.escaped) : fates[id] !== 'survived') ? at[id] ?? null : null];
++    const when = Object.fromEntries(['pc', ...allies].map((id) => [id, span(id)]).filter(([, w]) => w[0] != null || w[1] != null));
++    return { allies, foes, bosses, fates, ...(near.length ? { near_death: near } : {}), pc_dead: !!summary.pc_dead,
++        ...(Object.keys(fateAt).length ? { fate_at: fateAt } : {}), ...(Object.keys(when).length ? { when } : {}) };
+ }
+ 
+ function fightMemory(s, content, enc, summary) {
+diff --git a/avereth-engine/src/hud.js b/avereth-engine/src/hud.js
+index 92e7d1c9..ec597da7 100644
+--- a/avereth-engine/src/hud.js
++++ b/avereth-engine/src/hud.js
+@@ -21,6 +21,7 @@ import { goalLines } from './v4/intents.js';
+ import { formatCoin } from './economy.js';
+ import { playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
+ import { targetLabel } from './combat.js';
++import { combatLine, bandRank } from './ui/model/combat_line.js';
+ import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util.js';
+ import { sceneHandle, attackTargetHere } from './v4/scene_handles.js';
+ import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
+@@ -260,6 +261,35 @@ function effectShort(skill) {
+     return words.join(', ') || null;
+ }
+ 
++/**
++ * .279 (K4.1, User22 R5/U4): the combat line. Wide: the line itself (variant B), each point with its band to Alaric,
++ * figures stacked where they stand, a dashed mark where one stood before it moved since his last action. Narrow: the
++ * line folds away and the target table below is the list (variant D). The chosen target and the reach of the chosen
++ * attack are marked by the action composer (variant C) from these data: the figure buttons are the table's own target
++ * buttons, data-line-reach is each point's band to Alaric, data-line-bands the band between every two figures. All
++ * values come from src/ui/model/combat_line.js (enc.line.x, lineBand); nothing here measures a distance.
++ */
++function combatLineHtml(line) {
++    const attr = (v) => esc(v).replace(/"/g, '&quot;');
++    const side = (f) => (f.side === 'pc' ? 'pc' : f.side === 'hostile' ? 'hostile' : f.side === 'ally' ? 'ally' : 'other');
++    const hp = (f) => (f.hp === null ? '' : ` <small class="avereth-line-hp">${f.hp}/${f.max}</small>`);
++    const fig = (f) => {
++        const tip = f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`;
++        const cls = `avereth-line-fig avereth-line-${side(f)}${f.moveOnly ? ' avereth-line-moveonly' : ''}`;
++        return f.side === 'pc'
++            ? `<span class="${cls}" title="${attr(tip)}">Alaric${hp(f)}</span>`
++            : `<button type="button" class="${cls}" data-avereth-select-target="${esc(f.id)}" title="${attr(tip)}">${esc(f.label)}${hp(f)}</button>`;
++    };
++    const ghost = (f) => `<span class="avereth-line-fig avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}">${esc(f.label)} <small>before</small></span>`;
++    const cells = line.cells.map((c) => {
++        const here = line.figures.filter((f) => f.x === c.x);
++        const was = line.figures.filter((f) => f.before === c.x);
++        return `<div class="avereth-line-cell${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}"><span class="avereth-line-band" title="${attr(`${c.band} from Alaric`)}">${esc(c.band)}</span>${here.map(fig).join('')}${was.map(ghost).join('')}</div>`;
++    }).join('');
++    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <strong class="avereth-line-moveonly-note">moved, no attack</strong>' : ''}`).join(' · ');
++    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · bands from Alaric · same field = ENGAGED</div><div class="avereth-line-grid">${cells}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
++}
++
+ function combatHud(state, content) {
+     const enc = state.encounter;
+     if (!enc) return '';
+@@ -269,13 +299,15 @@ function combatHud(state, content) {
+         .filter((x) => x.side === 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
+         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
+     const range = (b) => `<span class="avereth-range avereth-range-${String(b || 'unknown').toLowerCase()}">${esc(b || '—')}</span>`;
+-    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
++    // .279 (K4.1, variant D): under the band to Alaric the composer names the band to the chosen target (data-line-of)
++    const toTarget = (id) => (enc.line ? `<small class="avereth-line-to" data-line-of="${esc(id)}"></small>` : '');
++    const rows = foes.map((x) => `<div class="avereth-combat-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+     // Patch 10A: non-hostile combatants already in Initiative also deserve a row.
+     // This is presentation-only: it never creates an ally or changes the encounter.
+     const othersInFight = Object.values(enc.combatants)
+         .filter((x) => x.id !== 'pc' && x.side !== 'hostile' && !x.current.defeated && !x.current.escaped && !x.current.surrendered)
+         .sort((a, b) => bandIndex(a.current.band) - bandIndex(b.current.band) || name(a.id).localeCompare(name(b.id)));
+-    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
++    const otherRows = othersInFight.map((x) => `<div class="avereth-combat-row avereth-combat-other-row"><span class="avereth-combat-name"><button type="button" data-avereth-select-target="${esc(x.id)}">${esc(name(x.id))}</button></span><span class="avereth-combat-hp">${x.current.hp}/${x.fixed.max_hp}</span><span class="avereth-combat-range">${range(x.current.band)}${toTarget(x.id)}</span><span class="avereth-combat-cover">${esc(x.current.cover && x.current.cover !== 'none' ? x.current.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+     // Keep tactical context the player can already see even when those actors have not formally joined the encounter yet.
+     // This is display-only: it never makes a bystander hostile or inserts them into Initiative.
+     const visible = (state.scene?.present || []).filter((id) => id !== 'pc' && state.entities?.[id] && !enc.combatants[id] && statusOf(state, id) !== 'dead')
+@@ -298,7 +330,8 @@ function combatHud(state, content) {
+             : s.ammo && pc.fixed.weapon_family === 'bow' && (pc.current.ammo?.[s.ammo.item] || 0) < s.ammo.qty ? 'arrows' : null;
+         const bits = [cost ? `${cost.amount} ${cost.resource.toUpperCase()}` : null, s.ammo && pc.fixed.weapon_family === 'bow' ? `${s.ammo.qty} arrow` : null, kind === 'attack' ? null : effectShort(s)].filter(Boolean).join(', ');
+         const reach = kind === 'attack' ? ` <span class="avereth-skill-range">${range(s.range?.band)}${(s.effects || []).some((e) => e.kind === 'area') ? ' AoE' : ''}</span>` : '';
+-        return `<span class="avereth-skill${short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}">${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${short ? ` <span class="avereth-skill-short">not enough ${esc(short)}</span>` : ''}</span>`;
++        const reachMark = kind === 'attack' && bandRank(s.range?.band) >= 0 ? ` data-avereth-skill-reach="${bandRank(s.range.band)}"` : '';
++        return `<span class="avereth-skill${short ? ' avereth-skill-unusable' : ''}"><button type="button" data-avereth-select-skill="${esc(s.id)}"${reachMark}>${esc(s.name)}</button>${reach}${bits ? ` <span class="avereth-skill-cost">(${esc(bits)})</span>` : ''}${short ? ` <span class="avereth-skill-short">not enough ${esc(short)}</span>` : ''}</span>`;
+     }).join(' · ');
+     const attacks = skillRow('attack');
+     const defenses = skillRow('defense');
+@@ -306,10 +339,12 @@ function combatHud(state, content) {
+     const current = enc.current === 'pc' ? "Alaric's turn" : `${name(enc.current)} to act`;
+     const arrows = Object.values(pc.current.ammo || {}).reduce((a, n) => a + n, 0);
+     const arrowText = arrows || state.entities.pc?.sheet?.equipment?.quiver ? ` · Arrows ${arrows}` : '';
++    const line = combatLine(state, name);
++    const lineHtml = line ? `${combatLineHtml(line)}\n` : '';
+     const firstStrike = enc.first_strike && !enc.ambush && state.last?.outcome?.started && state.last.outcome.records?.some(r => r.actor === 'pc' && r.kind === 'attack' && r.round === 0);
+     return `<details class="avereth-hud avereth-combat-hud" open><summary>⚔ COMBAT · Round ${enc.round} · ${esc(current)}${dungeonLevel(state) ? ` · ${esc(dungeonLevel(state))}` : ''}</summary><div class="avereth-combat-body">
+ <div class="avereth-combat-resources"><strong>Alaric</strong> · HP ${pc.current.hp}/${pc.fixed.max_hp} · MP ${pc.current.mp}/${pc.fixed.max_mp} · STA ${pc.current.sta}/${pc.fixed.max_sta}${arrowText}</div>
+-<div class="avereth-combat-table"><div class="avereth-combat-row avereth-combat-head"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div>${rows || '<div class="avereth-combat-empty">No active enemies</div>'}${otherRows ? `<div class="avereth-combat-subhead">Other combatants · not hostile</div>${otherRows}` : ''}${visibleRows ? `<div class="avereth-combat-subhead">Visible · not in the fight yet</div>${visibleRows}` : ''}</div>
++${lineHtml}<div class="avereth-combat-table"><div class="avereth-combat-row avereth-combat-head"><span>Target</span><span>HP</span><span>Range</span><span>Cover / awareness</span></div>${rows || '<div class="avereth-combat-empty">No active enemies</div>'}${otherRows ? `<div class="avereth-combat-subhead">Other combatants · not hostile</div>${otherRows}` : ''}${visibleRows ? `<div class="avereth-combat-subhead">Visible · not in the fight yet</div>${visibleRows}` : ''}</div>
+ <div class="avereth-combat-meta"><strong>Turn order</strong> · ${order}</div>
+ ${firstStrike ? '<details class="avereth-combat-help"><summary>First Strike explained</summary>Your opening attack used your action of round 1. A faster opponent can act twice before your next action: once in round 1 and again early in round 2. A true ambush is a separate opening; awareness alone does not grant one.</details>' : ''}
+ <div class="avereth-combat-meta"><strong>Attack</strong> · ${attacks || '—'}</div>
+diff --git a/avereth-engine/src/knowledge.js b/avereth-engine/src/knowledge.js
+index d4e305d1..9f3dd565 100644
+--- a/avereth-engine/src/knowledge.js
++++ b/avereth-engine/src/knowledge.js
+@@ -197,48 +197,162 @@ const escapeRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+ const spoken = (text, name) => !!name && new RegExp(`(?:^|[^\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'iu').test(String(text || ''));
+ 
+ const sig = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter((w) => w.length > 3);
+-/** .277: does a teller's name ("guild plate/quest slip") name a thing Alaric actually holds? */
+-function holdsThing(state, from) {
+-    const words = new Set(sig(from));
+-    const held = [...Object.values(state.objects || {}).filter((o) => o.holder?.entity === 'pc').map((o) => o.name),
+-        ...Object.keys(state.entities.pc?.sheet?.inventory || {}).map((id) => id.replace(/_/g, ' '))];
+-    return held.some((name) => { const w = sig(name); return w.length > 0 && w.some((x) => words.has(x)); });
++/** .277: a document Alaric holds that this reference names (its id, or words of its name: "guild plate"), or null. */
++export function heldDocument(state, ref) {
++    if (!ref) return null;
++    const held = Object.values(state.objects || {}).filter((o) => o.holder?.entity === 'pc' && o.kind === 'document');
++    const byId = held.find((o) => o.id === ref);
++    if (byId) return byId;
++    const words = new Set(sig(String(ref).replace(/^obj\./, '').replace(/_/g, ' ')));
++    return held.find((o) => { const w = sig(String(o.name || '').split(':')[0]); return w.length > 0 && w.every((x) => words.has(x)); }) || null;
++}
++
++// .279 (User22 R2, K1.1): one model of where a person can have a name of Alaric's from in this turn, read off the reply
++// itself: his own words (the player's message), a person here who knows it and says it in their own direct speech
++// (heard by everyone here), a document of his that a person here reads or is shown in this reply. A person merely
++// present who knows it and says nothing, a document only mentioned or carried, and someone naming him in their own
++// speech (they must have had it from somewhere: no self-confirming leak) are no source.
++const paragraphs = (prose) => String(prose || '').split(/\n\s*\n|\n/).map((p) => p.trim()).filter(Boolean);
++const QUOTES = /["“”«»]([^"“”«»]+)["“”«»]/g;
++const READING = /\b(?:read|reads|reading|glances?|glanced|looks?|looked|peers?|peered|squints?|squinted|stares?|stared|stud(?:y|ies|ied)|examines?|examined|inspects?|inspected|checks?|checked|scans?|scanned|takes?|took|turns?|turned|holds? up|held up|shows?|showed|shown|hands?|handed)\b|\beyes? (?:went|go|goes|fell|falls|dropped|drops|moved|moves|flicked|flicks|settled|settles|ran|runs)\b/i;
++const PRONOUN = /^\W*(?:she|he|they|her|his|their)\b/i;
++const STOP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'behind', 'before', 'after', 'under', 'between', 'beside', 'through', 'person', 'people', 'someone', 'young', 'older', 'little', 'large', 'small', 'guild', 'alaric']);
++/** The words this reply could name a person by: their name, the name Alaric knows, their role and their look. */
++function personWords(state, id) {
++    const e = state.entities?.[id];
++    if (!e) return [];
++    const role = truth(state, id, 'occupation')[0]?.o;
++    const text = [e.name, e.known_name, role, ...(e.descriptors || []).slice(0, 2)].filter(Boolean).join(' ');
++    return [...new Set(normText(text).replace(/[^\p{L}\p{N} ]+/gu, ' ').split(' ').filter((w) => w.length > 3 && !STOP.has(w)))];
++}
++/** Where in this text the given people are named (by their own words; a document's words never name a person). */
++function mentionsIn(state, ids, text, skip = new Set()) {
++    const out = [];
++    for (const id of ids) for (const w of personWords(state, id)) {
++        if (skip.has(w)) continue;
++        for (const m of String(text).matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(w)}(?![\\p{L}\\p{N}])`, 'giu'))) out.push({ id, at: m.index });
++    }
++    return out.sort((a, b) => a.at - b.at);
++}
++const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.full) || (spoken(text, parts.given) && spoken(text, parts.surname)) : spoken(text, parts[part]));
++/**
++ * Who speaks this quote: the person its own sentence attributes it to (the first one named after it, "… ," the clerk
++ * says; else the last one named before it, The clerk said, "…"; a pronoun there is the last person named before it in
++ * the paragraph), or null.
++ */
++function speakerOf(state, people, para, at, end) {
++    const after = para.slice(end).split(/(?<=[.!?…])\s/)[0];
++    const before = para.slice(0, at);
++    // a tag led by a pronoun ('," she said, and pushed one stack across to Dole') is the person told of before it, not
++    // the next name in the sentence
++    const tagged = PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, ''));
++    const firstAfter = tagged ? null : mentionsIn(state, people, after)[0];
++    if (firstAfter) return firstAfter.id;
++    const sentence = before.slice(Math.max(before.lastIndexOf('. '), before.lastIndexOf('! '), before.lastIndexOf('? '), before.lastIndexOf('\u201d '), -1) + 1);
++    const lastBefore = mentionsIn(state, people, sentence).at(-1);
++    if (lastBefore) return lastBefore.id;
++    if (PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, '')) || PRONOUN.test(sentence.trim())) return mentionsIn(state, people, before).at(-1)?.id || null;
++    return null;
++}
++/**
++ * Does this person say the name in their own direct speech in this reply? With a reported speaker (explicit), a quote
++ * no sentence attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph
++ * just before it ("Alaric. Two of you." after the keeper took his plate).
++ */
++function speaksName(state, id, part, prose, people, { explicit = false } = {}) {
++    const parts = pcNameParts(state);
++    const paras = paragraphs(prose);
++    return paras.some((para, i) => [...para.matchAll(QUOTES)].some((q) => {
++        if (!namedIn(q[1], parts, part)) return false;
++        const by = speakerOf(state, people, para, q.index, q.index + q[0].length);
++        if (by) return by === id;
++        if (!explicit || mentionsIn(state, people, para.replace(QUOTES, ' ')).length) return false;
++        return mentionsIn(state, people, paras[i - 1] || '').at(-1)?.id === id;
++    }));
++}
++/** Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence? */
++function readsDocument(state, id, doc, prose, people) {
++    const label = normText(String(doc.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
++    if (!label) return false;
++    const skip = new Set(label.split(' '));
++    return paragraphs(prose).some((para) => {
++        const sentences = para.split(/(?<=[.!?…])\s+|\s+[—–]\s+/);
++        let seen = '';
++        return sentences.some((sentence) => {
++            const before = seen;
++            seen += ` ${sentence}`;
++            const t = ` ${normText(sentence).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
++            if (!t.includes(` ${label} `) || !READING.test(sentence)) return false;
++            const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
++            // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
++            // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
++            const at = normText(sentence).indexOf(label.split(' ')[0]);
++            const actor = own.find((m) => m.at <= Math.max(at, 0)) || (PRONOUN.test(sentence) ? mentionsIn(state, people, before, skip).at(-1) : null) || (own[0]?.id === id && own.length === 1 ? own[0] : null);
++            return actor?.id === id;
++        });
++    });
+ }
+ 
++// .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
++const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
+ /**
+- * .277 (User21 R2-02): where a person can have this name of Alaric's from in this turn, or null. Alaric's own words this
+- * turn (the player's message holds the name); someone else here who knows it and says it (from), or whom they overhear
+- * or whose word they repeat in their own speech. A name the story merely puts into someone's mouth, with nobody here
+- * who could have given it, is no source: no self-confirming leak, and presence or joining his party is none either.
++ * Does this reply have this person say something in their own direct speech before it tells them leaving? A speaker who
++ * goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing his
++ * leave first); being here at the start is no licence for anything later. Without a sentence of leaving, their speech is
++ * enough.
+  */
+-/** .277 (User21 R2-02, documented reading): a document he holds whose name ("Guild plate", "Guild contract slip") the reply
+- * itself writes: what a person here reads on it (b19-warrior#354: the clerk glances at the Guild plate on his chest). */
+-function documentRead(state, prose) {
+-    const text = ` ${normText(prose || '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
+-    if (text.trim() === '') return null;
+-    return Object.values(state.objects || {}).find((o) => {
+-        if (o.holder?.entity !== 'pc' || o.kind !== 'document') return false;
+-        const label = normText(String(o.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+-        return label.split(' ').length >= 2 && text.includes(` ${label} `);
+-    }) || null;
+-}
+-
+-export function pcNameSource(state, who, part, { from = null, input = '', present = [], prose = '' } = {}) {
++export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || []) {
++    const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
++    let offset = 0, said = null, left = null;
++    for (const para of paragraphs(prose)) {
++        const at = String(prose).indexOf(para, offset);
++        offset = at + para.length;
++        for (const q of para.matchAll(QUOTES)) if (said === null && speakerOf(state, people, para, q.index, q.index + q[0].length) === id) said = at + q.index;
++        if (left === null && mentionsIn(state, people, para).some((m) => m.id === id)) {
++            const outside = para.replace(QUOTES, (m) => ' '.repeat(m.length));
++            const d = DEPARTURE.exec(outside);
++            if (d) left = at + d.index;
++        }
++    }
++    return said !== null && (left === null || said < left);
++}
++
++/**
++ * .279 (K1.1): where this person has this name of Alaric's from in this turn: { source } (told:pc, told:<id>,
++ * read:<document>, known) or { why } when the reply shows no such source. from is what the report named: 'pc', a person,
++ * a document of his (id or name), or null (then the reply's own evidence is looked for).
++ */
++export function pcNameSourceCheck(state, who, part, { from = null, input = '', present = [], prose = '' } = {}) {
+     const parts = pcNameParts(state);
+-    if (!parts[part]) return null;
+-    const said = part === 'full' ? spoken(input, parts.full) || (spoken(input, parts.given) && spoken(input, parts.surname)) : spoken(input, parts[part]);
+-    if (from === 'pc') return said ? 'told:pc' : null;
+-    const knowers = [...new Set(present)].filter((id) => id !== who && id !== 'pc' && state.entities[id]?.kind === 'npc'
+-        && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part]);
+-    // told by a person: that person, here and knowing it
+-    if (from && state.entities[from]?.kind === 'npc') return knowers.includes(from) ? `told:${from}` : null;
+-    // read on a thing of his that he holds (his Guild plate, a contract slip): only a thing he actually has (a legacy V3
+-    // campaign keeps no such things and takes the reply's word for it, as before)
+-    if (from && !state.entities[from] && (holdsThing(state, from) || state.meta?.runtime !== 'v4')) return 'witnessed';
+-    if (said) return 'told:pc';
+-    if (knowers.length) return 'witnessed';
+-    // read on a document of his that the reply has him show or carry openly (named in the reply, held by him)
+-    return state.meta?.runtime === 'v4' && documentRead(state, prose) ? 'witnessed' : null;
++    if (!parts[part]) return { why: 'no such name of his' };
++    if (pcNamesKnown(state, who)[part]) return { source: 'known' };
++    if (from && from === who) return { why: 'a person is not their own source: they must have had the name from someone or something else' };
++    const here = new Set(present);
++    // the people this reply can name as speaker or reader: everyone here and the learner
++    const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities[id]);
++    const said = namedIn(input, parts, part);
++    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not say this name' };
++    const knower = (id) => id !== who && id !== 'pc' && here.has(id) && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part];
++    if (from && state.entities[from]?.kind === 'npc') {
++        if (!knower(from)) return { why: `${from} is not here or does not know this name` };
++        return speaksName(state, from, part, prose, people, { explicit: true }) ? { source: `told:${from}` } : { why: `the reply does not have ${from} say the name in their own words` };
++    }
++    const doc = from ? heldDocument(state, from) : null;
++    // a legacy V3 campaign keeps no such things and takes the reply's word for a thing read, as before
++    if (from && !doc && !state.entities[from] && state.meta?.runtime !== 'v4') return { source: 'witnessed' };
++    if (from && !doc) return { why: `"${String(from).slice(0, 40)}" is no person here and no document of his he holds` };
++    if (doc) return readsDocument(state, who, doc, prose, people) ? { source: `read:${doc.id}` } : { why: `the reply does not show ${who} reading or being shown his ${doc.name}` };
++    // no source reported: what the reply itself shows (his own words; a knower saying it; a document of his read)
++    if (said) return { source: 'told:pc' };
++    const teller = [...here].find((id) => knower(id) && speaksName(state, id, part, prose, people));
++    if (teller) return { source: `told:${teller}` };
++    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && readsDocument(state, who, o, prose, people));
++    if (read) return { source: `read:${read.id}` };
++    return { why: 'not said by him this turn, not said by someone here who knows it, not read on a document of his' };
++}
++/** The source string of pcNameSourceCheck, or null. */
++export function pcNameSource(state, who, part, opts = {}) {
++    return pcNameSourceCheck(state, who, part, opts).source || null;
+ }
+ 
+ /** .277: the events by which a person comes to know this name of Alaric's (its fact first, the first time anyone does). */
+@@ -322,9 +436,18 @@ export function sharedHistory(state, id, { viewer = id } = {}) {
+     const meeting = mems.find((m) => m.kind === 'meeting' && (m.who || []).includes(id));
+     const member = state.party?.members?.[id];
+     const fights = mems.filter((m) => m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id));
++    // .279 (GPT-278-03): of each fight the viewer knows what fell inside their own part of it (fight.when: joined a
++    // fight under way, left it early or died; fight.fate_at: when each fate fell). A record from before .279 has no
++    // such spans: as before, the whole fight
++    const saw = (m, other) => {
++        const r = m.fight.fate_at?.[other];
++        if (r == null) return true;
++        const [from, to] = m.fight.when?.[viewer] || [null, null];
++        return (from == null || r >= from) && (to == null || r <= to);
++    };
+     const fell = new Set(), fled = new Set();
+     for (const m of fights) for (const [who, fate] of Object.entries(m.fight.fates || {})) {
+-        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who)) continue;
++        if (who === id || who === 'pc' || !(m.fight.allies || []).includes(who) || !saw(m, who)) continue;
+         if (fate === 'died') fell.add(who);
+         else if (fate === 'fled') fled.add(who);
+     }
+@@ -347,7 +470,7 @@ export function sharedHistory(state, id, { viewer = id } = {}) {
+         viewer,
+         met: meeting ? { minute: meeting.minute, place: firstPart(meeting.place) } : null,
+         party: member ? { now: member.mode !== 'left' ? member.mode : null, spans: spansOf(member) } : null,
+-        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).length),
++        fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).some((b) => saw(m, b))),
+             lastMinute: fights.at(-1).minute, fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
+         contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null, agreements,
+     };
+diff --git a/avereth-engine/src/party.js b/avereth-engine/src/party.js
+index 380a8c44..25250834 100644
+--- a/avereth-engine/src/party.js
++++ b/avereth-engine/src/party.js
+@@ -25,6 +25,41 @@ const negated = /\b(?:not|never|no deal|cannot|\w+n['’]t|refuse|decline|reject
+ const halfShare = /\b(?:half each|halves|half (?:of|the)|fifty.fifty|split (?:it |the (?:pay|reward|money) )?(?:evenly|equally)|equal shares)\b/i;
+ const together = /\b(?:together|join|team up|come with|go with|travel with|fight with|help (?:me|you)|two of us|with (?:me|you)|half each|split|share|partner|companion)\b/i;
+ const escapedName = name => String(name || '').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
++// .279 (K2.3): the narrator calls a person by their given name as well ("Dole said" for Dole Merrow); that word names
++// them when no one else here bears it
++const nameOf = (s, id) => {
++    const full = String(s.entities[id]?.name || '').trim();
++    const given = full.split(/\s+/)[0];
++    const own = given && given !== full && given.length > 2
++        && !s.scene.present.some((x) => x !== id && String(s.entities[x]?.name || '').split(/\s+/)[0].toLowerCase() === given.toLowerCase());
++    return full ? (own ? `(?:${escapedName(full)}|${escapedName(given)})` : escapedName(full)) : '';
++};
++// .279 (User22 R3, K2.1): a share the engine cannot book (60:40, sixty-forty, 70 percent, two-thirds, a third): never stored
++// or paid as anything else (until .278 a correctly attributed 60:40 was booked with its text alone and paid out as the
++// ordinary equal share). Fifty-fifty and half are the supported equal and half shares.
++const WORD_TENS = '(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
++const UNSUPPORTED_SHARE = new RegExp([
++    // a pair of numbers, never fifty-fifty and never a time of day ("at 10:30", "10:30 am")
++    '(?<!\\b(?:at|by|until|till|from)\\s)\\b(?!50\\s*[:/]\\s*50\\b)\\d{1,3}\\s*[:/]\\s*\\d{1,3}\\b(?!\\s*(?:am|pm|a\\.m|p\\.m|o.clock|hours?)\\b)',
++    `\\b(?!fifty[\\s-]fifty\\b)${WORD_TENS}[\\s-]${WORD_TENS}\\b`,
++    '\\b\\d{1,3}\\s*(?:%|percent\\b|per cent\\b)',
++    `\\b${WORD_TENS}(?:[\\s-](?:one|two|three|four|five|six|seven|eight|nine))?\\s+(?:percent|per cent)\\b`,
++    '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
++    '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
++].join('|'), 'i');
++export function unsupportedShare(words) {
++    const m = UNSUPPORTED_SHARE.exec(String(words || ''));
++    return m ? m[0] : null;
++}
++const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
++// .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
++const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\b/i;
++/** Is this the ordinary equal share of a party he and this one partner would form (nothing else named)? */
++export function ordinaryEqualSplit(s, words, who) {
++    const others = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left' && m.who !== who).length;
++    return others === 0 && EQUAL_SPLIT.test(String(words || '')) && !unsupportedShare(words)
++        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(String(words || ''));
++}
+ 
+ // A quote belongs to one paragraph of dialogue. A named tag or the speaker's
+ // own introduction establishes identity, never a name addressed in the speech.
+@@ -36,9 +71,9 @@ function evidenceOf(s, who, source, words, actor, listener) {
+     if (passage) {
+         // The dialogue tag can identify the addressee independently of "you".
+         if (s.scene.present.some(id=>id!==listener && id!==who && s.entities[id]?.name &&
+-            new RegExp('\\b(?:tells?|asks?|says? to|repl(?:y|ies) to|turns? to)\\s+'+escapedName(s.entities[id].name)+'\\s*[,.:]?\\s*$','i').test(passage.before))) return null;
++            new RegExp('\\b(?:tells?|asks?|says? to|repl(?:y|ies) to|turns? to)\\s+'+nameOf(s,id)+'\\s*[,.:]?\\s*$','i').test(passage.before))) return null;
+         const speakers = s.scene.present.filter(id => {
+-            const name = escapedName(s.entities[id]?.name);
++            const name = nameOf(s, id);
+             return name && (new RegExp('\\b'+name+'\\s+(?:'+SPEECH_TAG+'\\b[^.!?]*|:)\\s*$','i').test(passage.before)
+                 || new RegExp('^\\s*,?\\s*(?:'+name+'\\s+'+SPEECH_TAG+'|'+SPEECH_TAG+'\\s+'+name+')\\b','i').test(passage.after));
+         });
+@@ -47,7 +82,7 @@ function evidenceOf(s, who, source, words, actor, listener) {
+     if (!passage) {
+         const scope=sentenceOf(source,at.start,at.end);
+         const statement=source.slice(scope.start,scope.end);
+-        if (new RegExp('^\\s*'+escapedName(s.entities[who].name)+'\\b','i').test(statement) && narratedEvent(source,words).ok)
++        if (new RegExp('^\\s*'+nameOf(s,who)+'\\b','i').test(statement) && narratedEvent(source,words).ok)
+             return statement;
+     }
+     const previous = source.lastIndexOf('\n\n', at.start);
+@@ -58,12 +93,12 @@ function evidenceOf(s, who, source, words, actor, listener) {
+     // A possessive description of someone else's name is not an introduction.
+     const introduces = name => new RegExp("(?:^|[.!?]\\s*|[\"“])(?:I am|I['’]m|(?:my )?name(?: is|['’]s)) "+escapedName(name)+'\\b','i').test(paragraph);
+     const names = s.scene.present.filter(id => {
+-        const n = escapedName(s.entities[id]?.name);
++        const n = nameOf(s, id);
+         return n && (new RegExp('\\b'+n+"(?:'s|’s|\\b)",'i').test(outside)
+             || introduces(s.entities[id].name));
+     });
+     // Prefer an explicit speech tag to a name merely mentioned in narration.
+-    const tagged = names.filter(id => new RegExp('\\b'+escapedName(s.entities[id].name)+'\\s+(?:said|says|offers?|offered|replied|asks?|agrees?|accepts?|declines?|refuses?|answers?|calls?|tells?)\\b','i').test(outside));
++    const tagged = names.filter(id => new RegExp('\\b'+nameOf(s,id)+'\\s+(?:said|says|offers?|offered|replied|asks?|agrees?|accepts?|declines?|refuses?|answers?|calls?|tells?)\\b','i').test(outside));
+     const introduced = names.filter(id => introduces(s.entities[id].name));
+     const owners = tagged.length ? tagged : introduced.length ? introduced : names;
+     if (owners.length !== 1 || owners[0] !== who) return null;
+@@ -79,7 +114,7 @@ function statementOf(words,quote) {
+ 
+ function addressedTo(s,words,expected) {
+     return !s.scene.present.some(id => id!==expected && s.entities[id]?.name &&
+-        new RegExp('(?:^|[.!?]\\s*)'+escapedName(s.entities[id].name)+'\\s*[:,]','i').test(words.trim()));
++        new RegExp('(?:^|[.!?]\\s*)'+nameOf(s,id)+'\\s*[:,]','i').test(words.trim()));
+ }
+ 
+ function targetsPerson(s,words,target,actor) {
+@@ -240,6 +275,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
+     const sourceRef = { actor, quote:['accept','decline'].includes(c.act) ? statement : c.quote, turn:s.turn, at:s.scene.at };
+     const memberEvent = (mode, extras={}) => emit({t:'party.member',d:{...member,who,mode,at:s.scene.at,source:sourceRef,previous:member?.revision || 0, ...extras}});
+     if (c.act === 'offer') {
++        const odd = unsupportedShare(statement) || unsupportedShare(c.quote);
++        if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
+         if ((!together.test(c.quote) && !member) || no.test(statement) || negated.test(statement)) return failure('Quote the specific voluntary offer.');
+         let terms = termsFrom(s, content, c, words, actor);
+         if (!terms) return failure('The work and compensation must match the quoted terms.');
+@@ -261,6 +298,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
+         emit({t:'party.agreement',d:{id,who,phase:'open',terms,...(amends?{amends:c.agreement}:{}),...(installmentOn?{installmentOn}:{}),proposer:actor,source:sourceRef,previous:0}});
+     } else if (['accept','decline'].includes(c.act)) {
+         if (!agreement || agreement.who !== who || agreement.phase !== 'open' || agreement.proposer === actor) return failure('Identify one current offer from the other party.');
++        const odd = c.act === 'accept' && (unsupportedShare(agreement.terms?.text) || unsupportedShare(statement));
++        if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
+         const answer=withoutAddress(s,statement);
+         if (c.act === 'accept' ? !nativeAccept && !unchangedAnswer(s,content,agreement,words,statement,actor) :
+             answer.includes('?') || qualified.test(answer) || !(decisionOf(answer)==='refuse' || /^(?:no thanks|I (?:decline|refuse|won't|will not))\b/i.test(answer)))
+@@ -405,7 +444,9 @@ export function partyDecision(s, content, command, source, actor, emit, contract
+     }
+     const response = c.act === 'offer' && actor === 'pc'
+         ? ' The proposal is open. Let the partner answer freely. Put their name with their spoken decision in the same paragraph, so its speaker and terms are clear. No journey or other player action has been chosen by making this offer.'
+-        : '';
++        // .279 (K2.3): an NPC's offer waits for his answer; their own words keep their name beside them
++        : c.act === 'offer' ? ' The proposal is open; Alaric answers it himself. When they speak of it again, put their name with their words in the same paragraph.'
++            : '';
+     return {status:'resolved',done:true,line:'PARTY — '+person.name+' · '+c.act+' · '+c.quote+response};
+ }
+ 
+@@ -430,7 +471,10 @@ export function reduceParty(s,t,d) {
+ export function partySummary(s) {
+     const lines = membersOf(s).filter(m=>m.mode!=='left').map(m => {
+         const e = s.entities[m.who];
+-        return [m.who,e?.name,m.mode,m.combat?'combat ready':'traveller',m.agreement,
++        // .279 (User22 M54, K5.3): a member who went off stays a member, never shown as here
++        const away = !s.scene.present.includes(m.who)
++            ? 'NOT PRESENT'+(m.lastSeen?.at && s.places?.[m.lastSeen.at] ? ' (last seen at '+s.places[m.lastSeen.at].name+')' : '') : null;
++        return [m.who,e?.name,m.mode,away,m.combat?'combat ready':'traveller',m.agreement,
+             m.request?'asked, awaiting reply: '+m.request.quote:null].filter(Boolean).join(' · ');
+     });
+     for (const a of agreementsOf(s).filter(a=>a.phase==='open' || (s.party.members[a.who]?.mode!=='left' && s.party.members[a.who]?.agreement===a.id)))
+diff --git a/avereth-engine/src/party_line.js b/avereth-engine/src/party_line.js
+index cfd264cd..104ab808 100644
+--- a/avereth-engine/src/party_line.js
++++ b/avereth-engine/src/party_line.js
+@@ -51,7 +51,15 @@ export function stepLine(enc,actor,dir,target) {
+     projectBands(enc);
+     return {...step,change:step.from+' → '+step.to};
+ }
+-export function lineTarget(enc,actor,{instinctive=false}={}) {
++/**
++ * Whom this actor goes for in its Turn: a declared target, the one who struck its charge, its own last attacker, else
++ * the nearest foe. .279 (User22 R5, K3): reaches(id) is the product's own legality of striking that foe in this Turn
++ * (src/combat.js reachesThisTurn: its attack after at most its one normal step; skills, weapon, resources, cover,
++ * relation). A last attacker it cannot reach this Turn gives way to one it can, the latest of its other attackers first,
++ * else the nearest; only when none is in reach does it go after its last attacker (Kampf 3: the Chief left Dole at his
++ * side every round to walk after the mage and never struck). A declared target or charge is kept as declared.
++ */
++export function lineTarget(enc,actor,{instinctive=false,reaches=null}={}) {
+     const c=enc.combatants[actor], p=c.current.priority;
+     const targets=enc.order.filter(id=>canFight(enc,actor,id) && enc.combatants[id].current.cover!=='full');
+     const harm=who=>enc.log?.findLast(r=>targets.includes(r.actor) && r.strikes?.some(k=>k.target===who))?.actor;
+@@ -62,6 +70,14 @@ export function lineTarget(enc,actor,{instinctive=false}={}) {
+         const engaged=targets.filter(id=>lineBand(enc.line,actor,id)==='ENGAGED');
+         if (engaged.length && !engaged.includes(attacker)) return engaged[0];
+     }
++    if (attacker && reaches && !reaches(attacker)) {
++        const inReach=targets.filter(id=>id!==attacker && reaches(id));
++        if (inReach.length) {
++            const struck=id=>enc.log.findLastIndex(r=>r.actor===id && r.strikes?.some(k=>k.target===actor));
++            const near=id=>Math.abs(enc.line.x[id]-enc.line.x[actor]);
++            return inReach.sort((a,b)=>struck(b)-struck(a) || near(a)-near(b))[0];
++        }
++    }
+     if (attacker) return attacker;
+     const ref=p?.kind==='protect' && enc.combatants[p.target] ? p.target : actor;
+     return targets.sort((a,b)=>Math.abs(enc.line.x[a]-enc.line.x[ref])-Math.abs(enc.line.x[b]-enc.line.x[ref]))[0];
+diff --git a/avereth-engine/src/ui/model/combat_line.js b/avereth-engine/src/ui/model/combat_line.js
+new file mode 100644
+index 00000000..4ad6b621
+--- /dev/null
++++ b/avereth-engine/src/ui/model/combat_line.js
+@@ -0,0 +1,71 @@
++// .279 (K4.1, User22 R5/U4): the combat line of the HUD, as data. Positions are the fight's own enc.line.x; every band
++// (each point of the line to Alaric, each figure to Alaric and to every other figure) is the product's lineBand. The
++// view draws these values and computes no distance of its own. Movement is what the fight log booked since Alaric's
++// last action began (his own step included): where each figure stood before it moved, and a foe whose whole Turn was a
++// move without an attack.
++import { lineBand } from '../../party_line.js';
++
++const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
++export const bandRank = (band) => BANDS.indexOf(band);
++const active = (c) => c && !c.current.defeated && !c.current.escaped && !c.current.surrendered;
++
++/** The positions a record moved its actor between (the line's x values), if it says so. */
++function moveOf(r) {
++    const out = [];
++    for (const m of [r, r.after_move, r.move]) {
++        if (!m) continue;
++        if (Number.isFinite(m.from) && Number.isFinite(m.to)) out.push([m.from, m.to]);
++        const c = typeof m.change === 'string' && /(-?\d+)\s*→\s*(-?\d+)/.exec(m.change);
++        if (c) out.push([Number(c[1]), Number(c[2])]);
++    }
++    return out;
++}
++
++/** Where Alaric's last action began in the log (the start of what the HUD shows as this round's movement). */
++function windowStart(log) {
++    let i = log.findLastIndex((r) => r.actor === 'pc');
++    if (i < 0) return 0;
++    while (i > 0 && log[i - 1].actor === 'pc' && log[i - 1].round === log[i].round) i -= 1;
++    return i;
++}
++
++/**
++ * @param {object} state the campaign state (its encounter with a line)
++ * @param {(id: string) => string} label the name the combat panel shows (the same handle as its target buttons)
++ * @returns {null | {lo:number, hi:number, cells:{x:number, band:string}[], figures:object[], bands:object, moved:object[]}}
++ */
++export function combatLine(state, label) {
++    const enc = state?.encounter;
++    if (!enc?.line?.x || !Number.isFinite(enc.line.x.pc)) return null;
++    const line = enc.line;
++    const ids = Object.keys(line.x).filter((id) => id === 'pc' || active(enc.combatants[id]));
++    const cells = [];
++    for (let x = line.lo; x <= line.hi; x++) cells.push({ x, band: lineBand({ x: { pc: line.x.pc, at: x } }, 'pc', 'at') });
++    const log = enc.log || [];
++    const since = log.slice(windowStart(log));
++    const before = {}, turns = {};
++    for (const r of since) {
++        for (const [from] of moveOf(r)) if (!(r.actor in before)) before[r.actor] = from;
++        const key = `${r.actor}|${r.round}`;
++        const t = (turns[key] ||= { actor: r.actor, moved: false, struck: false, other: false });
++        if (moveOf(r).length) t.moved = true;
++        if ((r.strikes || []).length || r.kind === 'attack') t.struck = true;
++        if (!['move', 'attack'].includes(r.kind)) t.other = true;
++    }
++    const moveOnly = new Set(Object.values(turns).filter((t) => t.moved && !t.struck && !t.other && t.actor !== 'pc' && enc.combatants[t.actor]?.side === 'hostile').map((t) => t.actor));
++    const figures = ids.map((id) => {
++        const c = enc.combatants[id];
++        const was = Number.isFinite(before[id]) && before[id] !== line.x[id] ? before[id] : null;
++        return {
++            id, label: id === 'pc' ? 'Alaric' : label(id), side: id === 'pc' ? 'pc' : c.side, x: line.x[id],
++            hp: c?.current.hp ?? null, max: c?.fixed.max_hp ?? null, toPc: id === 'pc' ? null : lineBand(line, 'pc', id),
++            before: was, beforeBand: was === null ? null : lineBand({ x: { pc: line.x.pc, at: was } }, 'pc', 'at'), moveOnly: moveOnly.has(id),
++        };
++    });
++    const bands = Object.fromEntries(ids.map((a) => [a, Object.fromEntries(ids.filter((b) => b !== a).map((b) => [b, lineBand(line, a, b)]))]));
++    // what the others did, told by their band to Alaric where he stands now (his own step is the ghost in the line)
++    const moved = figures.filter((f) => f.before !== null && f.id !== 'pc').map((f) => ({ id: f.id, label: f.label, from: f.beforeBand, to: f.toPc, moveOnly: f.moveOnly,
++        dir: bandRank(f.toPc) < bandRank(f.beforeBand) ? 'closer' : bandRank(f.toPc) > bandRank(f.beforeBand) ? 'away' : 'along' }));
++    return { lo: line.lo, hi: line.hi, pcX: line.x.pc, cells, figures, bands, moved };
++}
++
+diff --git a/avereth-engine/src/ui/model/tactic_ask.js b/avereth-engine/src/ui/model/tactic_ask.js
+new file mode 100644
+index 00000000..63c65ce3
+--- /dev/null
++++ b/avereth-engine/src/ui/model/tactic_ask.js
+@@ -0,0 +1,27 @@
++// .279 (K4.2, User22 R4): "Taktik anfragen" in the action draft. The same request as the party tab (tacticOptions, the
++// command "#party tactic <who> <kind> [target]", the companion's own decision); no free text, no free action: in a
++// fight the request is Alaric's turn (the engine books it as his hold), so a drafted attack is not carried out with it.
++// Nothing here says the companion agreed: only the engine's answer in the report does.
++import { tacticOptions } from '../../v4/party_actions.js';
++import { membersOf } from '../../party.js';
++import { sceneHandle } from '../../v4/scene_handles.js';
++
++/**
++ * @param {object} state
++ * @param {object} content
++ * @param {{draft?: boolean}} opts draft: an action is drafted for this turn
++ * @returns {null | {summary: string, options: {value: string, label: string}[], note: string, button: string}}
++ */
++export function tacticAsk(state, content, { draft = false } = {}) {
++    if (!state?.party) return null;
++    const asked = membersOf(state).filter((m) => m.mode === 'follow').map((m) => ({ who: m.who, options: tacticOptions(state, m.who, content) })).filter((m) => m.options.length);
++    if (!asked.length) return null;
++    const name = (id) => sceneHandle(state, content, id);
++    const options = asked.flatMap((m) => m.options.map((o) => ({ value: [m.who, o.kind, o.target].filter(Boolean).join(' '), label: asked.length > 1 ? `${name(m.who)} · ${o.label}` : o.label })));
++    const who = asked.length === 1 ? name(asked[0].who) : 'Gefährten';
++    const fight = !!state.encounter;
++    const note = fight
++        ? `Fragen ist Alarics Zug: Er wartet ab${draft ? ', die gewählte Aktion wird nicht ausgeführt' : ''}. Ob ${who} zustimmt, entscheidet ${asked.length === 1 ? who : 'jede Person'} selbst; es gilt erst die Antwort im Kampfbericht.`
++        : `${asked.length === 1 ? who : 'Jede Person'} entscheidet selbst; es gilt erst die Antwort im Systembericht.`;
++    return { summary: asked.length === 1 ? `Taktik an ${who} …` : 'Taktik anfragen …', options, note, button: fight ? (draft ? 'Statt der Aktion fragen' : 'Fragen und Zug abwarten') : 'Fragen' };
++}
+diff --git a/avereth-engine/src/ui/model/turn_changes.js b/avereth-engine/src/ui/model/turn_changes.js
+index ac0cb279..dc5bdcb5 100644
+--- a/avereth-engine/src/ui/model/turn_changes.js
++++ b/avereth-engine/src/ui/model/turn_changes.js
+@@ -210,6 +210,8 @@ export function turnChanges(before, after, player, answer, content) {
+     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
+         const t = e.d.item?.type, rule = e.d.rule;
+         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
++        // .279 (K2.1): a share like 60:40 is a discussion, never booked as another share
++        else if (t === 'party' && rule === 'party_share') add('note', 'warn', 'Partyabsprache: Anteil wie 60:40 ist nicht buchbar – nichts vereinbart, das Gespräch bleibt offen');
+         else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" or "Nicht angekommen" */ }
+         // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
+         // coin); a payment, purchase or sale not done is told from its own step above
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index 63e496d5..76b90c9c 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.278';
++export const ENGINE_VERSION = '4.3.0-c.6.6.279';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.278';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.279';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/combat_truth.js b/avereth-engine/src/v4/combat_truth.js
+index ba71ec83..793deac8 100644
+--- a/avereth-engine/src/v4/combat_truth.js
++++ b/avereth-engine/src/v4/combat_truth.js
+@@ -126,11 +126,16 @@ export function combatTruth(s, content, chronicle = null, excludedFoes = []) {
+         // a count of the dead of a kind
+         const m = COUNTED_THEM.exec(c) || COUNTED_DEAD.exec(c) || KILLED_COUNT.exec(c) || DEAD_COUNT.exec(c);
+         if (!m || !at(m.index) || NEGATED.test(c.slice(Math.max(0, m.index - 12), m.index + m[0].length))) return null;
+-        const noun = m[2].trim().replace(/^(?:of\s+)?(?:the|them|those)\s+/, '');
++        // .279 (User22 M36, K5.1): a reflexive pronoun closing the phrase is no part of it ("cut down the staggered
++        // survivor himself" is a survivor, never a kind called "survivor himself")
++        const noun = m[2].trim().replace(/^(?:of\s+)?(?:the|them|those)\s+/, '').replace(/\s+(?:himself|herself|itself|themselves|themself|myself|yourself|ourselves)$/, '');
+         const claimed = countOf(m[1], noun);
+         if (claimed === null) return null;
+         const pronoun = /^(?:them|those|they)$/.test(noun);
+-        const kind = pronoun ? here(creatures) : ofKind(noun);
++        // a word for a fighter of this fight ("the survivor", "the last attacker", "the stragglers") counts against the
++        // dead here, as "them" does; a kind it names counts against that kind
++        const fighterWord = /(?:^|\s)(?:survivors?|stragglers?|attackers?|enemy|enemies|foes?|assailants?|opponents?|last one|other one|others|rest)$/.test(noun);
++        const kind = pronoun || fighterWord ? here(creatures) : ofKind(noun);
+         // a kind the engine never fought, killed by someone else than Alaric, is the world's lore
+         if (!kind.length && !ALARIC.test(c)) return null;
+         const fell = dead(kind).length;
+diff --git a/avereth-engine/src/v4/extract.js b/avereth-engine/src/v4/extract.js
+index 2affbb94..7d581dad 100644
+--- a/avereth-engine/src/v4/extract.js
++++ b/avereth-engine/src/v4/extract.js
+@@ -4,6 +4,7 @@ import { thresholdSlot } from './living.js';
+ import { placeKey } from './place_refs.js';
+ import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint } from './movement.js';
+ import { privateQuestsOf } from '../content.js';
++import { pcNamePart } from '../knowledge.js';
+ // Runtime V4: the world-delta extractor (docs/RUNTIME_V4_PLAN.md §5, D2 = A). After every story reply a separate call
+ // reads the reply and reports, as typed deltas in story order, what it established in the world; the engine answers
+ // its own questions through `expected`. The narrator writes prose only.
+@@ -36,7 +37,7 @@ export function worldVocab(vocab, state) {
+     };
+ }
+ 
+-export const EXTRACTOR_VERSION = 'extract-5.28';
++export const EXTRACTOR_VERSION = 'extract-5.29';
+ export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
+ const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
+ 
+@@ -591,6 +592,20 @@ export function flatNewPlaceRefs(value, state = null) {
+     return value;
+ }
+ 
++// .279 (User22 M8/M10, K1.2): two harmless slips of a report item, each read the one way it can mean, before the schema
++// check drops the whole item (and with a new person everything that depends on them): a new person's or creature's own
++// ref echoed as "who"; a name of Alaric's learned with the predicate put in s ("s": "name") and p left out. Nothing else
++// of the schema is relaxed and no repair call is made.
++const NAME_WORD = /^(?:name|full[ _]?name|given[ _]?name|surname|family[ _]?name|last[ _]?name)$/i;
++function readAsMeant(value, state) {
++    if (!Array.isArray(value?.deltas)) return;
++    for (const d of value.deltas) {
++        if (!d || typeof d !== 'object') continue;
++        if ((d.type === 'person.new' || d.type === 'creature.new') && Object.hasOwn(d, 'who') && (d.who === null || d.who === d.ref)) delete d.who;
++        if (d.type === 'learn' && (d.p === undefined || d.p === null || d.p === '') && typeof d.s === 'string' && NAME_WORD.test(d.s.trim())
++            && state && pcNamePart(state, d.o)) { d.p = d.s.trim().toLowerCase().replace(/\s+/g, '_'); d.s = 'Alaric'; }
++    }
++}
+ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequired = false, startScene = null, state = null, content = null, explicitArrivals = sceneRequired, reply = null, previous = null } = {}) {
+     const parsed = readDeltaEnvelope(answer, expectedKeys);
+     const { error, raw } = parsed;
+@@ -598,6 +613,7 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
+     const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content) : normalizeSoftFields(resolved, vocab);
+     const want = Object.keys(expectedKeys || {});
+     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };
++    readAsMeant(value, state);
+     // .190 (stage 5): an expected key nobody asked for (no step of this turn has it) is left out, empty or not: it never
+     // spoils the report and never stands for a step or an arrival
+     if (value && value.expected && typeof value.expected === 'object' && !Array.isArray(value.expected)) {
+diff --git a/avereth-engine/src/v4/party_actions.js b/avereth-engine/src/v4/party_actions.js
+index fdb55eec..a0564c3c 100644
+--- a/avereth-engine/src/v4/party_actions.js
++++ b/avereth-engine/src/v4/party_actions.js
+@@ -33,7 +33,9 @@ export function tacticOptions(s,who,content) {
+         if (!member.combat && !['watch','rest'].includes(kind)) return [];
+         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :
+             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
+-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
++        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception)
++        const means=kind==='protect' ? ' (greift an, wer diese Person trifft; fängt keine Angriffe ab)' : '';
++        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')+means}));
+     });
+ }
+ 
+diff --git a/avereth-engine/src/v4/runtime.js b/avereth-engine/src/v4/runtime.js
+index 8ddef301..3ea8e749 100644
+--- a/avereth-engine/src/v4/runtime.js
++++ b/avereth-engine/src/v4/runtime.js
+@@ -6,7 +6,7 @@ import {extractJsonObject} from './json.js';
+ import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
+ import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
+ import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard } from './guild.js';
+-import { hasPartyTerms } from '../party.js';
++import { hasPartyTerms, ordinaryEqualSplit } from '../party.js';
+ import { partyControl } from './party_actions.js';
+ import { nativeAction } from './native_actions.js';
+ import { ordinaryChoice, localApproach } from './travel_continuation.js';
+@@ -458,7 +458,9 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
+         (!before.party?.members[pc.who] || before.party.members[pc.who].mode==='left'));
+     if(pc?.type==='party' && (!recruitment || rest.every(c=>c.seq>pc.seq)) && pc.needs==null && rest.every(c=>['go','other'].includes(c.type)) && (recruitment || pc.act === 'disband' || ['wait','follow','leave'].includes(pc.act) && before.party?.members[pc.who] && before.party.members[pc.who].mode!=='left')){
+         const local=await partyControl(before,content,{act:recruitment?'invite':pc.act==='leave'?'remove':pc.act,ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),
+-            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc)) ? pc : null},
++            // .279 (K2.2): the ordinary equal share with one partner ("split fifty-fifty and we can team up") is the
++            // ordinary invitation, no special term
++            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc) && !ordinaryEqualSplit(before,msg.mes,pc.who)) ? pc : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         const receipt={v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
+         if (!rest.length) return receipt;
+@@ -583,7 +585,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
+         if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
+         const {state,command} = step.value;
+         const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,
+-            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) ? command : null},
++            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) && !ordinaryEqualSplit(state,msg.mes,command.who) ? command : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         if (receipt.party_call) calls.push(receipt.party_call);
+         step = sequence.next(receipt);
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 48bcd296..151b6688 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -33,7 +33,9 @@ import { travelManaEvent } from './commands.js';
+ import { deriveCharacter } from '../derived.js';
+ import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
+ import { sceneHandle } from './scene_handles.js';
+-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore } from '../knowledge.js';
++import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving } from '../knowledge.js';
++// .279 (K1.2): the predicates of a name
++const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
+ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
+ import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
+ import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
+@@ -292,6 +294,27 @@ function noRoleWords(answer) {
+     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
+ }
+ 
++// .279 (GPT-278-02): the reply's own order of a journey with a newcomer in it. On the way: the sentence that first names
++// the newcomer tells the road ("a drover falls in beside him on the road"), or the reply told him on the way before it
++// (setting out, the road, the miles) and has not told him arrive in between. Words in direct speech count for neither.
++const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
++const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
++const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
++function toldOnTheWay(prose, d) {
++    const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
++    const words = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string')
++        .flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w));
++    if (!words.length) return false;
++    const sentences = text.split(/(?<=[.!?…])\s+|\n+/);
++    const names = (t) => { const low = normText(t); return words.some((w) => new RegExp(`(?:^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(low)); };
++    const at = sentences.findIndex(names);
++    if (at < 0) return false;
++    if (ON_THE_WAY.test(sentences[at])) return true;
++    const before = sentences.slice(0, at).join(' ');
++    const road = ON_THE_WAY.exec(before);
++    return !!road && !ARRIVING.test(before.slice(road.index));
++}
++
+ export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
+     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
+     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
+@@ -752,6 +775,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const absentRef = (ref) => { const id = makeResolver(s, new Map(), content)(ref); return !!id && s.entities[id]?.kind === 'creature' && !s.scene.present.includes(id); };
+     // K8 (pilot 01 B11, .177): a name fact of a person whose value is Alaric's own name (T16: learn with the carter as
+     // its subject, "name = Alaric Red") is a mixed-up subject, never their name
++    // .279 (K1.2): is this value the person's own name (their name or the name Alaric knows them by)?
++    const ownName = (id, o) => { const e = s.entities[id]; const v = normText(String(o || '')); return !!e && !!v && [e.name, e.known_name].filter(Boolean).some((n) => normText(n) === v || normText(n).split(/\s+/)[0] === v); };
+     const pcNameOnNpc = (subject, p, o) => {
+         if (typeof subject !== 'string' || subject === 'pc' || s.entities[subject]?.kind !== 'npc' || typeof o !== 'string') return false;
+         if (!/^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name)$/i.test(String(p || '').trim())) return false;
+@@ -1244,8 +1269,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const passingEvidence = (d) => {
+         if (!localSceneDelta(d) || atStart(d)) return false;
+         const at = sceneOf(d);
+-        if (at != null && at !== 'here') return true;
+-        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
++        // .279 (GPT-278-02): a step told at his target is there, not on the way
++        if (at != null && at !== 'here') return !(typeof at === 'string' && auth.gos.at(-1)?.to && samePlace(s, at, auth.gos.at(-1).to, content));
++        // .279 (GPT-278-02): a newcomer with no place of its own is on the way only where the reply tells it there: after
++        // the reply has him on the way and before it has him arrive (a clerk he meets at the hall before he sets out stays
++        // at the hall); no word of the way, or no word of the newcomer, moves nobody
++        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref))) && toldOnTheWay(prose, d);
+         if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
+         return false;
+     };
+@@ -1421,8 +1450,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             case 'arrive': {
+                 if (s.encounter) { reject(d, 'combat', 'no travel while combat is ACTIVE'); refusedArrival(d); break; }
+                 // .278 B1 (1A, GPT-B-02): past a halt on the road he gets nowhere in this reply; the first place the reply
+-                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself
+-                if (haltNew && usableRoad && !String(d.forced_by || '').trim()) {
++                // names out on the road (not the target, a town, a Dungeon or a room) is the stop itself.
++                // .279 (GPT-278-01): the halt belongs to the step PULSE interrupted (go.halt, set where its window was
++                // decided): no arrival at its target or beyond, also when he already stood on the road (then no new point
++                // on the way is needed: he stays where it met him). A place an earlier step of the message reached before
++                // it, and a move the story forces on him, stand
++                const haltedGo = (auth.gos || []).find((g) => g.halt === 'road');
++                const reachedBefore = haltedGo && (auth.gos || []).some((g) => (g.seq ?? 0) < (haltedGo.seq ?? 0) && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
++                // the road he already stands on is no step beyond the halt
++                const staying = typeof d.at === 'string' && samePlace(s, d.at, s.scene.at, content);
++                const halted = (haltNew && usableRoad) || (!!haltedGo && !staying);
++                if (halted && !reachedBefore && !String(d.forced_by || '').trim()) {
+                     if (roadStop) {
+                         bookRoadStop(d.at);
+                         if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+@@ -1843,17 +1881,34 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             }
+             case 'learn': {
+                 // who/s may be concrete references; o is literal proposition text.
+-                const who = mapRef(d.who), subject = mapRef(d.s);
++                const who = mapRef(d.who);
++                let subject = mapRef(d.s);
+                 if (missingEntityRef(who) || missingEntityRef(subject)) {
+                     reject(d, 'entity_fact', 'learning cannot reference an unknown NPC or creature');
+                     break;
+                 }
+-                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
+                 const from = d.from ? mapRef(d.from) : null;
+-                if (from && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
+-                    reject(d,'knowledge_source','A direct report needs its speaker and listener here.'); break;
++                // .279 (User22 M8/M24, K1.2): the learner reported as the subject of a name they learn is a recurring slip
++                // of the report. Only where it is unambiguous it is read as meant: the name is one of Alaric's (or the
++                // name of the person they learn it from) and not the learner's own; a person who is called "Alaric"
++                // themself keeps the report as it is (and its refusal). No source is made up by it.
++                if (subject === who && who !== 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' && !ownName(who, d.o)) {
++                    if (pcNamePart(s, d.o)) subject = 'pc';
++                    else if (from && s.entities[from]?.kind === 'npc' && ownName(from, d.o)) subject = from;
++                }
++                if (pcNameOnNpc(subject, d.p, d.o)) { reject(d, 'identity_subject', `"${String(d.o).slice(0, 40)}" is Alaric's name, not ${entityLabel(s, subject)}'s: what someone learns of him is about pc`); break; }
++                // .279 (K1.1): a source is a person here who tells it (told), Alaric, or a document of his that he holds
++                // (read: how witnessed); whether this reply shows the telling or the reading is the source model's
++                // (knowledge.js pcNameSourceCheck, for his names)
++                // a name of his the learner already knows needs no source again (nothing is booked twice)
++                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' ? pcNamePart(s, d.o) : null;
++                if (part && s.entities[who] && pcNamesKnown(s, who)[part]) break;
++                const document = from && from !== 'pc' && !s.entities[from] ? heldDocument(s, d.from) : null;
++                if (from && !document && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
++                    reject(d,'knowledge_source','A direct report needs its speaker and listener here; a reading names a document of his that he holds.'); break;
+                 }
+-                const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: d.how, from }] }, d);
++                if (document && (!s.scene.present.includes(who) || !['witnessed', 'told'].includes(d.how))) { reject(d, 'knowledge_source', 'A reading needs the reader here.'); break; }
++                const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: document ? 'witnessed' : d.how, from: document ? document.id : from }] }, d);
+                 const observer = who==='pc' ? from : from==='pc' ? who : null;
+                 if (!learned.rejected.length && observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
+                     emit({t:'scene.awareness',d:{id:observer,level:'aware'}});
+@@ -1888,7 +1943,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 const r = cPath && rulesetOf(s)>=2 && partyDecision(s,content,{...d,who},prose,who,e=>{
+                     grant('owner.party_decision');emit(e);
+                 },contractReady);
+-                if (!r?.done) reject(d,'party_decision',r?.reason || 'Unsupported campaign.');
++                // .279 (K2.1): a share the engine cannot book is a discussion, told as such to the narrator and the player
++                if (!r?.done && r?.code === 'unsupported_share') { reject(d, 'party_share', r.reason); if (!corrections.includes(r.reason)) corrections.push(r.reason); }
++                else if (!r?.done) reject(d,'party_decision',r?.reason || 'Unsupported campaign.');
+                 break;
+             }
+             case 'thread': {
+@@ -1935,7 +1992,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     if (npcs.length) who = ids.filter((x) => x !== 'pc' || faceToFace).slice(0, 3);
+                 }
+                 const reporter=d.reporter ? mapRef(d.reporter) : null;
+-                if (reporter && (s.entities[reporter]?.kind!=='npc' || !s.scene.present.includes(reporter))) {
++                // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
++                // has them say before going, whatever order the report lists it in; nothing they say after it, and no
++                // later presence is assumed
++                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose);
++                if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
+                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
+                 }
+                 v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(who ? { who } : {}) }] }, d);
+@@ -2531,7 +2592,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         // shelter that kept the weather off and the watch with its check and what came of an unseen group (diagnosis only)
+         const b1 = {
+             ...(typeof pulse.halt === 'boolean' ? { halt: pulse.halt } : {}),
+-            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked } : {}),
++            // .279 (GPT-278-01): halted where he already stood on the road, that is the stop
++            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked ?? ((auth.gos || []).some((g) => g.halt === 'road') && s.places[s.scene.at]?.kind === 'realm' ? s.scene.at : null) } : {}),
+             ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: passBooked, arrived_after_passing: !!passBooked && !!arrived && arrived !== passBooked && s.scene.at === arrived } : {}),
+             ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
+             ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }
+diff --git a/avereth-engine/style.css b/avereth-engine/style.css
+index fee9d44b..b9338518 100644
+--- a/avereth-engine/style.css
++++ b/avereth-engine/style.css
+@@ -517,3 +517,67 @@
+    World panel, combat panels and system messages stay. */
+ body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(~ details[class*="avereth-hud"]:not([class*="combat"])),
+ body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }
++
++/* .279 (K4.1, User22 R5/U4): the combat line. Wide: the line (B) with the chosen target and the reach of the chosen
++   attack marked (C); narrow: the line folds away, the target table below with its band to the chosen target is the list
++   (D). Positions and bands come from the engine (enc.line.x, lineBand); the CSS only places them. */
++.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .45em 0 .35em; font-family: inherit; }
++.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .82em; color: var(--av-ink-dim); margin: 0 0 .25em; }
++.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .03em; }
++.mes_text :is(.avereth-line-grid, .custom-avereth-line-grid) {
++  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px;
++  border: 1px solid var(--av-line); border-radius: var(--av-radius-s); background: rgba(33, 27, 21, .55);
++}
++.mes_text :is(.avereth-line-cell, .custom-avereth-line-cell) {
++  display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 3.4em; padding: 3px;
++  border-radius: 4px; background: rgba(0, 0, 0, .22); border: 1px solid transparent;
++}
++.mes_text :is(.avereth-line-stack, .custom-avereth-line-stack) { border-color: var(--av-line); }
++.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .66em; letter-spacing: .05em; text-align: center; color: var(--av-ink-faint); }
++.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) {
++  display: block; width: 100%; box-sizing: border-box; margin: 0; text-align: left; font: inherit; font-size: .78em; line-height: 1.2;
++  padding: .16em .3em; border-radius: 4px; border: 1px solid var(--av-line-strong); border-left-width: 3px;
++  background: var(--av-panel-2); color: var(--av-ink); overflow-wrap: anywhere; cursor: default;
++}
++.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig) { cursor: pointer; }
++.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig):disabled { cursor: default; opacity: .85; }
++.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) small { display: block; font-size: .86em; color: var(--av-ink-dim); font-variant-numeric: tabular-nums; }
++.mes_text :is(.avereth-line-pc, .custom-avereth-line-pc) { border-color: var(--av-gold); }
++.mes_text :is(.avereth-line-ally, .custom-avereth-line-ally) { border-left-color: var(--av-good); }
++.mes_text :is(.avereth-line-hostile, .custom-avereth-line-hostile) { border-left-color: var(--av-bad); }
++.mes_text :is(.avereth-line-other, .custom-avereth-line-other) { border-left-color: var(--av-ink-faint); }
++.mes_text :is(.avereth-line-ghost, .custom-avereth-line-ghost) { border-style: dashed; background: transparent; color: var(--av-ink-faint); opacity: .75; }
++.mes_text :is(.avereth-line-moveonly, .custom-avereth-line-moveonly):not(:is(.avereth-line-ghost, .custom-avereth-line-ghost)) { box-shadow: inset 0 -2px 0 rgba(224, 122, 106, .55); }
++.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); font-weight: 600; }
++.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .8em; color: var(--av-ink-dim); margin-top: .25em; overflow-wrap: anywhere; }
++.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig)[aria-pressed="true"] { outline: 2px solid var(--av-gold-hi); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(240, 215, 158, .18); }
++.mes_text [data-line-range="0"] [data-line-reach="0"],
++.mes_text [data-line-range="1"] [data-line-reach="0"],
++.mes_text [data-line-range="1"] [data-line-reach="1"],
++.mes_text [data-line-range="2"] [data-line-reach="0"],
++.mes_text [data-line-range="2"] [data-line-reach="1"],
++.mes_text [data-line-range="2"] [data-line-reach="2"],
++.mes_text [data-line-range="3"] [data-line-reach="0"],
++.mes_text [data-line-range="3"] [data-line-reach="1"],
++.mes_text [data-line-range="3"] [data-line-reach="2"],
++.mes_text [data-line-range="3"] [data-line-reach="3"] { background: rgba(212, 174, 104, .16); border-color: rgba(212, 174, 104, .35); }
++.mes_text :is(.avereth-line-to, .custom-avereth-line-to) { display: block; font-size: .76em; color: var(--av-gold); margin-top: .15em; }
++.mes_text :is(.avereth-line-to, .custom-avereth-line-to):empty { display: none; }
++/* the figures are the panel's own target buttons: same handles and behaviour, the line's own compact look */
++.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target] {
++  width: 100%; text-align: left; font-size: .78em; line-height: 1.2; padding: .16em .3em; border-radius: 4px;
++  background: var(--av-panel-2); border: 1px solid var(--av-line-strong); border-left-width: 3px;
++}
++.mes_text button:is(.avereth-line-ally, .custom-avereth-line-ally)[data-avereth-select-target] { border-left-color: var(--av-good); }
++.mes_text button:is(.avereth-line-hostile, .custom-avereth-line-hostile)[data-avereth-select-target] { border-left-color: var(--av-bad); }
++.mes_text button:is(.avereth-line-other, .custom-avereth-line-other)[data-avereth-select-target] { border-left-color: var(--av-ink-faint); }
++.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target][aria-pressed="true"] { background: var(--av-btn-on); }
++@container avereth-combat (max-width: 440px) {
++  .mes_text :is(.avereth-line-grid, .custom-avereth-line-grid),
++  .mes_text :is(.avereth-line-title, .custom-avereth-line-title) { display: none; }
++}
++/* .279 (K4.2): "Taktik anfragen" in the action draft */
++#avereth-tactic-ask { margin-top: .35em; font-family: inherit; }
++#avereth-tactic-ask > summary { cursor: pointer; font-family: var(--av-head, inherit); color: var(--av-gold-hi, inherit); letter-spacing: .02em; }
++#avereth-tactic-ask select { margin: .3em .3em .3em 0; max-width: 100%; }
++#avereth-tactic-note { margin-top: .2em; }

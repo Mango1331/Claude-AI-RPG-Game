@@ -2595,9 +2595,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung B, 30.11.2026)",
-    "hinweis": "U1-B/U2-B; umgesetzt in .278 (B1)"
+    "hinweis": "U1-B/U2-B; umgesetzt in .278 (B1); .279 GPT-278-01/02 korrigiert"
    },
-   "besitzstand": "Reiserahmen des einen PULSE-Fensters; Reisehalt .181; .278 B1 (U1/U2, ENT-57/58): Halt nur bei Gefahr oder einem den Weg versperrenden Hindernis, sonst Unterwegs-Ereignis mit Weiterreise in derselben Antwort und Durchgangspunkt; spätere Schritte nach einem Halt abgelehnt (road halted); Überlandfenster auch auf dem Weg zu einem Dungeon und zurück, vor Tor, Reservierung und Fallen",
+   "besitzstand": "Reiserahmen des einen PULSE-Fensters; Reisehalt .181; .278 B1 (U1/U2, ENT-57/58): Halt nur bei Gefahr oder einem den Weg versperrenden Hindernis, sonst Unterwegs-Ereignis mit Weiterreise in derselben Antwort und Durchgangspunkt; spätere Schritte nach einem Halt abgelehnt (road halted); Überlandfenster auch auf dem Weg zu einem Dungeon und zurück, vor Tor, Reservierung und Fallen .279 (GPT-278-01/02): Halt an den unterbrochenen Reiseschritt gebunden (go.halt), auch auf bereits begonnener Straße und beim Verlassen eines Dungeons; Neuankömmling ohne Ortsangabe nur nach erzählter Chronologie unterwegs.",
    "rest": "",
    "bedingung": "Beschlossene Zielregel, Umsetzung gesondert zu beauftragen.",
    "leitplanke": "Ein Fenster je geeignetem Zug; D9, tatsächliche Ankunft, Gate und Slotidentität erhalten; kein vorzeitiger Encounterverbrauch, keine spätere Buchung nach Halt.",
@@ -2643,6 +2643,10 @@
     [
      "Abnahme .278",
      "recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (GPT-278-01/02)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k6"
     ]
    ],
    "quellen_d": "W6, K12",
@@ -4156,9 +4160,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "R2-02; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
+    "hinweis": "R2-02; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K1 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252. .277 (K1.2): Rufname/Nachname/voller Name getrennt, Erwerb nur aus Quelle im Zug (eigene Worte, anwesender Kenner, genanntes eigenes Dokument), kein Leak durch Anwesenheit oder Beitritt; Karten und memoryText mit dem bekannten Namen.",
+   "besitzstand": "E0–E2, met am erreichten Ort .192; E0/E1 .158, E2-A .169–.171, met am Zielort .192, Schalterzeuge .252. .277 (K1.2): Rufname/Nachname/voller Name getrennt, Erwerb nur aus Quelle im Zug (eigene Worte, anwesender Kenner, genanntes eigenes Dokument), kein Leak durch Anwesenheit oder Beitritt; Karten und memoryText mit dem bekannten Namen. .279 (K1, User22 R2): ein Quellenmodell für eigene Worte, Rede eines anwesenden Kenners und gelesenes Dokument (read:<Dokument>); schweigender Kenner, nur erwähnte oder getragene Plakette keine Quelle; enge Lesart einer harmlosen Subjektvertauschung im Extractor (extract-5.29); Identitätszeile im Begleiterblock.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -4169,7 +4173,8 @@
    "siehe": [
     "NPC-11",
     "ENT-90",
-    "NPC-14"
+    "NPC-14",
+    "ENT-276"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4219,10 +4224,22 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (K1)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k1"
+    ],
+    [
+     "User22 Erstreview",
+     "testrun_10b/user-20261130-195255-277/REVIEW.md"
+    ],
+    [
+     "User22 Gegenreview §2",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort."
   },
   {
    "id": "NPC-03",
@@ -4953,9 +4970,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (Forschung C, 30.11.2026)",
-    "hinweis": "C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag"
+    "hinweis": "C4-B: gemeinsame Geschichte aus tatsächlich belegtem Erleben; kein Implementierungsauftrag; .279 GPT-278-03 umgesetzt"
    },
-   "besitzstand": ".277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.; .278 C-0 (C4-B, C10-B, ENT-138/147): sharedHistory/historyText – perspektivgebundene Geschichte aus Kennenlernen, Partyspannen, Kampfdatensatz (Seiten, Gefallene, Boss nach Profil), Verträgen mit eigenem Anteil; Narratorkarte, Begleiterblock, KNOWN PEOPLE, #npc und Personenkarte (Alarics Sicht)",
+   "besitzstand": ".277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.; .278 C-0 (C4-B, C10-B, ENT-138/147): sharedHistory/historyText – perspektivgebundene Geschichte aus Kennenlernen, Partyspannen, Kampfdatensatz (Seiten, Gefallene, Boss nach Profil), Verträgen mit eigenem Anteil; Narratorkarte, Begleiterblock, KNOWN PEOPLE, #npc und Personenkarte (Alarics Sicht) .279 (GPT-278-03): Kampfdatensatz mit Teilnahmespannen (fate_at, when, joined_log); eine Person kennt je Kampf nur, was in ihre eigene Teilnahme fällt; gezeigter eigener Anteil ist stets Alarics persönliche Zahlung.",
    "rest": "",
    "beobachtung": "Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags.",
    "bedingung": "C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.",
@@ -5041,6 +5058,10 @@
     [
      "Abnahme .278",
      "recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (GPT-278-03)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k6"
     ]
    ]
   },
@@ -5214,9 +5235,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "R2-01/E2-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
+    "hinweis": "R2-01/E2-B; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K2/K5 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). .277 (K1.1): einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest (feeAgreement: nur Abrede mit eigener Vergütung ist Sonderanspruch), Sachbeute-Abrede lässt Geldanteil, Dedupe; User21 5 × 10 cp.",
+   "besitzstand": "Dauerhafte Party mit Kampf-/Quest-XP, Standardteilung und Sonderansprüchen (.217–.267). .277 (K1.1): einheitliche Anteilsklasse in recordWork/vestQuest/settleQuest (feeAgreement: nur Abrede mit eigener Vergütung ist Sonderanspruch), Sachbeute-Abrede lässt Geldanteil, Dedupe; User21 5 × 10 cp. .279 (K2, User22 R3): nicht buchbare Anteile (60:40, Prozent, Drittel) bleiben Gespräch (party_share, PARTY DISCUSSION), nie als anderer Anteil gespeichert oder ausgezahlt; Gegenvorschlag des gewöhnlichen gleichen Anteils ist die gewöhnliche Einladung (eigene Entscheidung der Person); Sprechervertrag mit Rufnamen; Begleiter, der weggeht, bleibt Mitglied (NOT PRESENT).",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -5225,7 +5246,8 @@
    "forschung": "–",
    "codebelege": [],
    "siehe": [
-    "ENT-70"
+    "ENT-70",
+    "ENT-274"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5260,6 +5282,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (K2)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k2"
+    ],
+    [
+     "User22 Gegenreview §3",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "U14, U18",
@@ -6103,10 +6133,10 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21-Fortsetzung R2-05, 30.11.2026)",
-    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); Monstertaktik nicht entschieden"
+    "hinweis": "First Strike für beide Seiten abgeschafft (ENT-116); umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); Monstertaktik nicht entschieden; .279 K3 reach umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug.",
-   "rest": "einfache Monstertaktik (nicht jeder rennt zum Spieler), Tier- vs. Intelligenzverhalten",
+   "besitzstand": ".208: Haupt-/Nebenaktion, echter Hinterhalt getrennt. .277 (R2-05): kein First Strike mehr; offene Angriffe in regulärer Initiative mit den Bändern des eigenen Zuges, erklärte Phase übertragen, unmögliche Eröffnung bucht nichts, Hinterhalt unverändert; auch zugesagte NPC-Angriffe warten auf ihren Zug. .279 (K3, User22 R5): Zielwahl nach tatsächlicher Reichweite (reach): ein unerreichbarer letzter Angreifer weicht einem in diesem Zug erreichbaren Gegner (Legalität des Produkts als Trockenlauf); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme unverändert.",
+   "rest": "Tier- vs. Intelligenzverhalten darüber hinaus; Antwort auf Kiting in der Gruppe (Sprint, Nahkampfbindung, Abfangen: U2/U3 des User22-Gegenreviews, Nutzerentscheidung)",
    "bedingung": "Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E",
    "leitplanke": "keine Gegner-KI-Simulation",
    "einwaende": [],
@@ -6118,7 +6148,8 @@
     "KAMPF-11",
     "PROG-11",
     "KAMPF-17",
-    "ENT-116"
+    "ENT-116",
+    "ENT-273"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6170,10 +6201,18 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (K3)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k3"
+    ],
+    [
+     "User22 Gegenreview §4",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
-   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen."
+   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert."
   },
   {
    "id": "KAMPF-10",
@@ -9910,9 +9949,9 @@
    "entscheidung": {
     "stand": "beschlossen",
     "durch": "Nutzer (User21/.277, 30.11.2026)",
-    "hinweis": "User21 UI-01b/04/05/09/10, E4-C; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend)"
+    "hinweis": "User21 UI-01b/04/05/09/10, E4-C; umgesetzt in .277 (technisch abgenommen; GPT-Diffreview ausstehend); .279 K4 umgesetzt (technisch abgenommen; GPT-Diffreview ausstehend)"
    },
-   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden).",
+   "besitzstand": "9A-HUD, Action-HUD .201–.209, .263-Skillanzeige. .277 (K2): Ortsarten, kompakte Dungeonziele mit Details, Charakterreiter ohne Doppelungen mit aufklappbaren Skills, Verteilfläche entfernt (#assign bleibt), Kampfabschluss nur PC-Fortschritt, alte Charakter-/Party-HUDs standardmäßig ausgeblendet (Einstellung zum Wiedereinblenden). .279 (K4, U4): Kampflinie im Kampf-HUD (breit Linie mit Bändern, Stapeln und Bewegung seit seiner letzten Aktion, schmal Liste; Markierung von Ziel und Reichweite), alle Bänder aus lineBand; „Taktik anfragen“ im Aktionsentwurf.",
    "rest": "",
    "bedingung": "",
    "leitplanke": "",
@@ -9922,7 +9961,8 @@
    "codebelege": [],
    "siehe": [
     "ENT-40",
-    "ENT-72"
+    "ENT-72",
+    "ENT-275"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9975,6 +10015,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Abnahme .279 (K4)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k4"
+    ],
+    [
+     "User22 Gegenreview §8",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
@@ -20067,6 +20115,109 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-273",
+   "titel": "Zielwahl nach tatsächlicher Reichweite statt Verfolgung eines unerreichbaren letzten Angreifers",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (.279-Auftrag K3, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "User22 R5 und Gegenreview §4: Der Chief verließ jede Runde den angrenzenden Dole, um dem Mage nachzugehen, und griff nicht an. Mindestkorrektur reach mit der Legalität des Produkts (Trockenlauf ohne Würfel und Ressourcen); Vergeltung in Reichweite, erklärte Ziele, Schutz, instinktive Ausnahme, neutrale Beziehungen, Flucht, Deckung, Initiative und Aktionsökonomie unverändert. Keine Aggrotabelle, kein Pflicht-Tank. Sprint, Nahkampfbindung, Gelegenheitsangriffe und Abfangen sind nicht Teil davon und bleiben Nutzerentscheidungen (U2/U3).",
+   "aliase": [],
+   "seit": "30.11.2026 (.279)",
+   "reaktivierung": "Sprint, Bindung oder Abfangen nur nach eigener Nutzerentscheidung (U2/U3)",
+   "siehe": [
+    "KAMPF-09",
+    "KAMPF-17",
+    "PARTY-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Abnahme .279 (K3)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k3"
+    ],
+    [
+     "User22 Gegenreview §4",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-274",
+   "titel": "Nicht buchbare Partyanteile bleiben Gespräch; keine Prozentvergütungsarchitektur",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (.279-Auftrag K2, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "User22 R3 (M16–M19): Ein korrekt zugeordnetes 60:40 wurde bis .278 mit seinem Text gespeichert und als gewöhnlicher Anteil ausgezahlt. Ab .279 wird ein solcher Anteil weder gespeichert noch umgedeutet; die Engine sagt es als Gespräch, das Gespräch bleibt offen. Gleicher Anteil, halbe Auszahlung und feste Gebühr bleiben die buchbaren Formen. Sein Gegenvorschlag des gleichen Anteils ist eine gewöhnliche Einladung.",
+   "aliase": [],
+   "seit": "30.11.2026 (.279)",
+   "reaktivierung": "Prozent- oder Quotenanteile nur als eigene künftige Architektur nach Nutzerentscheidung",
+   "siehe": [
+    "PARTY-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Abnahme .279 (K2)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k2"
+    ],
+    [
+     "User22 Gegenreview §3",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-275",
+   "titel": "Kampflinie im HUD (B breit, D schmal, C Markierung) und Taktik im Aktionsentwurf",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (.279-Auftrag K4, U4, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "User22 R4/R5 und Gegenreview §5/§8: Die Linie aus enc.line.x macht Lage, Stapel und Bewegung sichtbar, ohne zweite Geometrie (alle Bänder aus lineBand). Die Taktikanfrage des Party-Reiters erscheint dort, wo der Spieler handelt; sie ist im Kampf sein Zug, eine entworfene Attacke wird nicht ausgeführt, die Person entscheidet selbst, erst die gebuchte Antwort gilt. „Person schützen“ heißt angreifen, wer die Person trifft, kein Abfangen.",
+   "aliase": [],
+   "seit": "30.11.2026 (.279)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-01",
+    "KAMPF-09"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Abnahme .279 (K4)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k4"
+    ],
+    [
+     "User22 Gegenreview §8",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-276",
+   "titel": "Namenswissen aus einem Quellenmodell ohne Stellvertreterbelege",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (.279-Auftrag K1, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "User22 R2 (M8/M10/M12/M24/M52): Eigene Worte, Rede eines anwesenden Kenners, gelesenes Dokument und bestehendes Wissen gehen über eine gemeinsame Prüfung. Ein schweigend anwesender Kenner, eine nur erwähnte Plakette oder ein nicht gelesenes Dokument sind keine Quelle. Eine harmlose Vertauschung im Extractor wird eng als gemeint gelesen; keine erfundene Quelle, keine allgemeine Lockerung, kein Reparaturaufruf.",
+   "aliase": [],
+   "seit": "30.11.2026 (.279)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-02"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Abnahme .279 (K1)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k1"
+    ],
+    [
+     "User22 Gegenreview §2",
+     "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
     ]
    ]
   }

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 272 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 276 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -75,7 +75,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [KAMPF-06](ideenregister/REGISTER.md#kampf-06) | Erweiterte AoE (Mehrband, Sektor, Geometrie) | teilweise | zurückgestellt · Kanon | einzelne Mehrband-Skills; konkreter Spielbedarf |
 | [KAMPF-07](ideenregister/REGISTER.md#kampf-07) | Kapitulation, Verhandlung und Zusatzwurf | teilweise | zurückgestellt · Nutzer | Zusatz-/Verhandlungswurf, Verhandlung mit Monstern (an WELT-08), mehrstufige Abreden; nur bei spielerischem Mehrwert (keine Freigabe) N6-B beschließt nur spätere vertragsspezifische gewaltfreie Ergebnisse; keine Freigabe des Zusatzwurfs oder allgemeiner Änderungen an Jagd-, Clear- oder Kampf-XP-Regeln. |
 | [KAMPF-08](ideenregister/REGISTER.md#kampf-08) | Stealth außerhalb des Kampfes: S2 heimliche Suche/TAKE und weitere leise Handlungen | teilweise | zurückgestellt · Nutzer | S2 heimliche Suche/TAKE, leises Überwinden von Hindernissen (attempt mit Detection), heimliches drop/give/use |
-| [KAMPF-09](ideenregister/REGISTER.md#kampf-09) | Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten | teilweise | beschlossen · Nutzer (User21-Fortsetzung R2-05, 30.11.2026) | einfache Monstertaktik (nicht jeder rennt zum Spieler), Tier- vs. Intelligenzverhalten; Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E |
+| [KAMPF-09](ideenregister/REGISTER.md#kampf-09) | Gegnerinitiative, First Strike, Tier- vs. Intelligenzverhalten | teilweise | beschlossen · Nutzer (User21-Fortsetzung R2-05, 30.11.2026) | Tier- vs. Intelligenzverhalten darüber hinaus; Antwort auf Kiting in der Gruppe (Sprint, Nahkampfbindung, Abfangen: U2/U3 des User22-Gegenreviews, Nutzerentscheidung); Spielgefühl/Balance ohne First Strike in User22 beobachten (langsamer F-Rang gegen viele schnellere Gegner); Forschung E |
 | [KAMPF-10](ideenregister/REGISTER.md#kampf-10) | Bewegliche, verwundbare Gegner (z. B. Magier) gegen Fernkampf-Dominanz | nicht umgesetzt | gewünscht · Nutzer (Spielerfeedback) | einzelne schwache Arten mit zwei Bändern Bewegung oder Mobilitätsfähigkeit; Balance-Forschung E |
 | [KAMPF-11](ideenregister/REGISTER.md#kampf-11) | Kampfbalance-Prüfpunkte: Sidestep-Dominanz, Blink-Zweck, Solo-Aktionsverhältnis, Cleave+Guard | nicht umgesetzt | vorgeschlagen · Reviewer (Codex/Claude .208) | Prüfplan ohne Zahländerung; natürliche Daten; Forschung E |
 | [KAMPF-12](ideenregister/REGISTER.md#kampf-12) | Kampfbewegung: Angriff mit Annäherung, Teilbewegung außerhalb des Kampfes, Konter/Lauer, volle Ambush-Phase | teilweise | vorgeschlagen · Fachplan .192 | Entscheidungskarte „reicht nicht“ (A), Teilbewegung (B), Konter/Lauer (C), Ambush-Kombination; Varianten A/B ohne Umsetzungsnachweis; Konter/Lauer in keinem Build; HUD-/Freitextblockaden im Spiel |
@@ -521,6 +521,10 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-270](ideenregister/REGISTER.md#ent-270) | Relevante Langzeitabnahme neuer Inhalte | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
 | [ENT-271](ideenregister/REGISTER.md#ent-271) | Langzeitfähigkeit ohne Kampagnenlimit | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
 | [ENT-272](ideenregister/REGISTER.md#ent-272) | Gemessene Kosten und semantische Qualität | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-273](ideenregister/REGISTER.md#ent-273) | Zielwahl nach tatsächlicher Reichweite statt Verfolgung eines unerreichbaren letzten Angreifers | festgelegt | Nutzer (.279-Auftrag K3, 30.11.2026) | gilt |
+| [ENT-274](ideenregister/REGISTER.md#ent-274) | Nicht buchbare Partyanteile bleiben Gespräch; keine Prozentvergütungsarchitektur | festgelegt | Nutzer (.279-Auftrag K2, 30.11.2026) | gilt |
+| [ENT-275](ideenregister/REGISTER.md#ent-275) | Kampflinie im HUD (B breit, D schmal, C Markierung) und Taktik im Aktionsentwurf | festgelegt | Nutzer (.279-Auftrag K4, U4, 30.11.2026) | gilt |
+| [ENT-276](ideenregister/REGISTER.md#ent-276) | Namenswissen aus einem Quellenmodell ohne Stellvertreterbelege | festgelegt | Nutzer (.279-Auftrag K1, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

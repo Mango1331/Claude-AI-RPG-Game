@@ -4,6 +4,7 @@ Nur Wegweiser; aktueller Stand in [03](03_AKTUELLER_PROJEKTSTAND.md), künftige 
 
 | Etappe | Maßgebliche Quelle |
 |---|---|
+| .279 Korrekturen aus User22 und GPT-Diffreview .278 (technisch abgenommen; GPT-Diffreview ausstehend) | [Abnahme/Installation](recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Belege](recherche/abnahme_279/README.md) · [User22-Review](testrun_10b/user-20261130-195255-277/REVIEW.md) · [Gegenreview](testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) |
 | .278 Fachplan B Paket 1 und Fachplan C Stufe C-0 (technisch abgenommen; GPT-Diffreview ausstehend) | [Abnahme/Installation](recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Diffs](recherche/abnahme_278/README.md) · [Fachplan B](recherche/AVERETH_FACHPLAN_B_WELT_UND_PULSE.md) · [Fachplan C](recherche/AVERETH_FACHPLAN_C_NPC_UND_BEZIEHUNGEN.md) |
 | .277 User21-Korrekturen K1–K4 (technisch abgenommen; GPT-Diffreview ausstehend) | [Abnahme/Installation](recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Gegenreview R2-01–04](testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Gegenreview R2-05–08](testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md) |
 | .276 Konsolidierung und GPT-GO für User21 | [Abnahme/Installation](recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [Diffreview](recherche/AVERETH_276_GPT_DIFFREVIEW.md) |

@@ -4,7 +4,8 @@ Aktuelle Quellen zuerst. Historische Forschung ist keine offene Aufgabenliste.
 
 | Zweck | Maßgebliche Quelle |
 |---|---|
-| **.278, technisch abgenommen (GPT-Diffreview ausstehend; keine Spielfreigabe)** | [Abnahme und Installation](AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Diffs](abnahme_278/README.md) |
+| **.279, technisch abgenommen (GPT-Diffreview ausstehend; keine Spielfreigabe)** | [Abnahme und Installation](AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md): Korrekturen aus User22 (Namensquellen, Partyverhandlung, Zielwahl nach Reichweite, Kampflinie, Taktik im Entwurf, Kontinuität) und GPT-278-01–04 · [Diffs, Simulation, Bilder](abnahme_279/README.md) |
+| .278, technisch abgenommen (GPT-Diffreview ausstehend; keine Spielfreigabe) | [Abnahme und Installation](AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md) · [Diffs](abnahme_278/README.md) |
 | **.277, technisch abgenommen (GPT-Diffreview ausstehend; User22 läuft darauf)** | [Abnahme und Installation](AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md) · [Diffs](abnahme_277/README.md) |
 | **.276, letzter freigegebener Teststand (User21)** | [Abnahme und Installation](AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md) · [GPT-Diffreview](AVERETH_276_GPT_DIFFREVIEW.md) · [Diff/Bilder](abnahme_276/README.md) |
 | UI-Grundabnahme .275 und offene Beobachtungen | [Gesamtabnahme](AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [Unabhängiger Gegenreview mit Befunden](AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Soll-Ist-Matrix und Belege](gegenreview_275/README.md); alle Detailpläne/M1–M5 im [UI-Archiv](archiv/README.md#ui-ausbau-271275). |

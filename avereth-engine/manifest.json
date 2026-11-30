@@ -4,7 +4,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Avereth RPG project",
-  "version": "4.3.0-c.6.6.277",
+  "version": "4.3.0-c.6.6.278",
   "auto_update": false,
   "generate_interceptor": "averethInterceptor"
 }

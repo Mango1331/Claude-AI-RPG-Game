@@ -1,0 +1,43 @@
+== R2-01 settlement (state before M43, i.e. after M42)
+Doran agreement party.npc.doran.7.3ad10252 {"quest":"quest.clear_glimmerdeep_grotto_level_1","combat":true,"text":"We split the fifty and whatever carries out four ways, evenly. You'd be the fifth."} questFee= 0
+party_work {"loc.glimmerdeep_grotto/1/1/beetles":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"],"loc.glimmerdeep_grotto/1/1/slimes":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"],"loc.glimmerdeep_grotto/1/1/queen":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"]} standard_workers ["npc.brenna","npc.sera","npc.tam"]
+as played: paid {"npc.doran":0,"npc.brenna":13,"npc.sera":12,"npc.tam":12} pc keeps 13 of 50
+PASS R2-01 reproduced: Doran 0, Brenna 13, Sera 12, Tam 12
+recorded M43 payments: npc.brenna:13 npc.sera:12 npc.tam:12
+PASS counterfactual ordinary share: 10 each — {"npc.doran":10,"npc.brenna":10,"npc.sera":10,"npc.tam":10}
+PASS fix at settlement alone is not enough while standard_workers is frozen without Doran — {"npc.doran":0,"npc.brenna":13,"npc.sera":12,"npc.tam":12}
+PASS explicit half fee path: Doran 25, rest split 25 by pc+3 — {"npc.doran":25,"npc.brenna":6,"npc.sera":6,"npc.tam":6}
+PASS explicit fixed fee path: Doran 10, rest split 40 by pc+3 — {"npc.doran":10,"npc.brenna":10,"npc.sera":10,"npc.tam":10}
+PASS duplicated standard list in the M25 event is deduplicated by the fold — event 9, folded 3
+== R2-02 name knowledge
+npc.clerk {"level":"name","label":"Alaric Red"} knows f.pc.name true
+npc.doran {"level":"seen","label":"the stranger"} knows f.pc.name false
+npc.brenna {"level":"seen","label":"the stranger"} knows f.pc.name false
+npc.sera {"level":"seen","label":"the stranger"} knows f.pc.name false
+npc.tam {"level":"seen","label":"the stranger"} knows f.pc.name false
+PASS no companion knows his name at the end
+f.pc.name = "Alaric" | f.pc.given_full_name = "Alaric Red"
+learn o="Red" -> rejected: contradicts world truth "pc name Alaric"; change the world with "facts" (hard facts need "because")
+learn o="Alaric" -> gained f.pc.name
+learn o="Alaric Red" -> gained f.pc.name
+self-introduction to the group (after M18) -> npc.doran:f.pc.name npc.brenna:f.pc.name npc.sera:f.pc.name npc.tam:f.pc.name
+== R2-03 stealth observers
+present at the check: pc, npc.sera, npc.tam, npc.doran, npc.brenna, mon.glimmerdeep_grotto_c1_l1_e3
+as played: Stealth (AGI 5) vs Detection of Sera (PER 10) chance 33.33 roll 81 FAILURE | npc.sera=aware npc.tam=suspicious npc.doran=suspicious npc.brenna=suspicious mon.glimmerdeep_grotto_c1_l1_e3=suspicious
+PASS R2-03 reproduced: observer is the companion Sera
+companions excluded, roll 81: Stealth (AGI 5) vs Detection of Glimmer Queen (PER 5) chance 50 FAILURE | mon.glimmerdeep_grotto_c1_l1_e3=aware
+companions excluded, roll 40: Stealth (AGI 5) vs Detection of Glimmer Queen (PER 5) chance 50 SUCCESS | mon.glimmerdeep_grotto_c1_l1_e3=unaware
+as coded, a success sets the companions to: npc.sera=unaware npc.tam=unaware npc.doran=unaware npc.brenna=unaware
+== R2-04 gate card and capacity
+at loc.glimmerdeep_grotto capacity 6 following 4
+card as shown (no group): Status: OPEN · Inside: 0/6 · His party: 1 · Cycle 1: renews in 2d 22h
+PASS R2-04 reproduced: card says His party: 1
+card with the entry group: Status: OPEN · Inside: 0/6 · His party: 5 · Cycle 1: renews in 2d 22h
+gateState group 5: open
+gateState group 6: open
+gateState group 7: REFUSED Glimmerdeep Grotto is full: 0 adventurers are inside and it 
+another company of 1 inside, party 5: open | card shows Status: OPEN · Inside: 1/6 · His party: 1
+another company of 2 inside, party 5: REFUSED | card shows Status: OPEN · Inside: 2/6 · His party: 1
+Tam waiting at the gate -> following 3 -> group 4
+Tam dead -> following 3
+absent companions already inside are counted by occupancy() as waiting places (living.js L444-450), not re-tested here

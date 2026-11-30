@@ -1,0 +1,38 @@
+Version: "version": "4.3.0-c.6.6.276"
+WELT-01 | PULSE-Fenster, additive Formel seit .269 | 3 | 32:export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: 
+WELT-01 | PULSE additive Kappe in rules.json | 1 | 599:    "additive": {
+WELT-03 | Rastunterbrechung vor Zeitbuchung (Paket C) | 12 | src/v4/world.js:536:    // .165/.166 (reviews of .164 and .165, P2): a pause the engine cut short (PULSE packa
+WELT-04 | Fraktions-/NPC-Uhren | 0 | –
+WELT-06 | Story Sifting | 0 | –
+WELT-05 | Orte per Bericht (Wissensweitergabe-Grundlage) | 1 | 420:    const known = Object.values(state.places || {}).filter((p) => p.known === 'reported' || p.known === 'f
+NPC-04 | NPC-Salienz/Pins (E4) | 1 | src/context.js:1110:/** Deterministic salience from this input and existing shared records, independent of pre
+NPC-06 | NPC-Agenda als Fakt (passiv) | 4 | src/knowledge.js:18:    called: 'name', named: 'name', has_name: 'name', name_is: 'name', full_name: 'name', g
+NPC-09 | Personenkarten nur Anwesende (E10) | 1 | 24:    return (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]).map((id) => {
+KAMPF-01 | Haupt-/Nebenaktion (.208) | 3 | 1424:    if (['sidestep','move'].includes(act.kind)) return 'minor';
+KAMPF-02 | Flucht/Verfolgung | 3 | 1348:function escapeRoll(ctx, runner, from) {
+KAMPF-04 | Statuseffekte Gift/Blutung/Betäubung | 0 | –
+KAMPF-04 | Telegraphierte Angriffe/Bossphasen | 0 | –
+KAMPF-04 | Resistenz (nur Passive phys./mag.) | 2 | 413:    const resist = guard ? guard.resist[magical ? 'magical' : 'physical'] : 0;
+KAMPF-05 | Summons | 1 | src/combat.js:75:/** Opponents are on different sides of the hostile line (future allies/summons stay on Alari
+KAMPF-06 | AoE-Formen | 1 | 33:    area: { on: 'attack', fields: { shape: ['caster_engaged', 'target_band'], shared_rolls: 'bool' } },
+KAMPF-08 | Stealth-Manner nur bei Bewegung (S2 offen) | 1 | 568:                errors.push(`${at}: manner supports only {kind:"stealth",scope:"action"|"destination"} on 
+PROG-05 | Skill auf Hindernis/Gefahr (ability_world) | 1 | 288:function worldUse(s, content, act, dice, emit) {
+PROG-05 | Effektarten der Skills | 12 | 24:    temp_def: { on: 'self', fields: { base: [0, 6], stat: ['VIT', 'WIL'], coef: [0, 0.8], floor: 'bool', un
+QUEST-01 | Questverben im Generator | 1 | 27:const VERBS = ['GO', 'FIND', 'TALK', 'GET', 'GATHER', 'GIVE', 'DELIVER', 'USE', 'REPAIR', 'DEFEND', 'ESCORT
+QUEST-02 | Neue Lieferungen ausgesetzt | 1 | 736:        if (profile.noDelivery) return 'new delivery generation is suspended; retain published contracts o
+QUEST-07 | Dungeon-Cull-Credit q.dungeon | 10 | 128:    if (q.dungeon) cullPopulation(s, content, q.dungeon, sl => {
+HANDEL-01 | Engine-Shop-Katalog (Fachplan Q1) | 0 | –
+HANDEL-02 | Brett lesen als typisierter Zug | 4 | 111:    'board.read': {
+HANDEL-03 | Freie Zahlung nur #pay | 1 | 498:            case 'pay': {
+UI-02 | Weltabgleich-Status | 2 | 5:    if(worldRunning)return {text:'Weltabgleich läuft; Text bleibt als Entwurf erhalten',blocked:true,retry:
+UI-04 | Ziele im HUD (Fokus) | 2 | 20:import { goalLines } from './v4/intents.js';
+UI-05 | #journal | 1 | 411:function journal(state, content) {
+UI-06 | Dungeonkarte | 1 | 16:export function dungeonMapModel(s, content) {
+UI-06 | Weltkarte (UI-I1) | 0 | –
+UI-08 | #rest als Systemweg mit PULSE | 1 | 511:            case 'equip': case 'unequip': case 'take': case 'drop': case 'use': case 'rest':
+UI-12 | Bestiarium (UI-I4) | 0 | –
+UI-17 | Inventarsuche/-filter (UI-I8) | 0 | –
+UI-15 | Audio/Musik (UI-I7) | 0 | –
+TECH-02 | Lebenszyklus-Kompression toter Gegner | 0 | –
+TECH-03 | Legacy-/Altstand-Verweise | 117 | src/derived.js:31: * no Proficiency of its own) and comes and goes with the weapon. Only under the rules of Pa
+TECH-03 | Stillgelegter Interpreter-Pfad A | 1 | 144:        : d.path !== 'c' ? `it plays ${d.path === 'a' ? 'the retired path A (interpreter)' : 'no pinned pl

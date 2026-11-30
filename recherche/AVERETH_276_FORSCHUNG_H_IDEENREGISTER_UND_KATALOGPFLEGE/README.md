@@ -9,6 +9,6 @@ Belege zum Bericht [Forschung H – Historische Ideen und Entscheidungen](../AVE
 | [C_SPIELERWUENSCHE_USER01_USER20.md](C_SPIELERWUENSCHE_USER01_USER20.md) | Wünsche und Entscheidungen aus den Spielertexten User01–User20 |
 | [D_FORSCHUNGSBERICHTE_RESTIDEEN.md](D_FORSCHUNGSBERICHTE_RESTIDEEN.md) | zurückgestellte, offene, verworfene und ersetzte Ideen aus `recherche/` |
 | [codebelege_276.sh](codebelege_276.sh) · [Ausgabe](codebelege_276_ausgabe.txt) | statische Codefundstellen auf `d2a4ba58` (Aufruf: `bash codebelege_276.sh <checkout>/avereth-engine`) |
-| [id_kollisionen.py](id_kollisionen.py) · [Ausgabe](id_kollisionen_ausgabe.txt) | Zählung mehrfach belegter Kurzkennungen in Markdown-Dateien (Aufruf: `python3 -I id_kollisionen.py <repo-root>`); Bedeutungsfamilien nur heuristisch |
+| [id_kollisionen.py](id_kollisionen.py) · [Ausgabe](id_kollisionen_ausgabe.txt) | Zählung mehrfach belegter Kurzkennungen in Markdown-Dateien (Aufruf: `python3 -I id_kollisionen.py <repo-root>`); Bedeutungsfamilien nur heuristisch; Ausgabe erzeugt auf `main` `3f74ac91`, also vor den H-Berichten selbst |
 
 Erhebung: drei reine Leseaufträge (Fachpläne, Forschungsberichte, Spielerfeedback). Ihre Ergebnisse sind in B–D aufbereitet; Code- und Kanonabgleich sowie Stichproben der Zeilenangaben stammen aus der Hauptbearbeitung.

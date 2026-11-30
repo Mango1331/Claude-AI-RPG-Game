@@ -39,7 +39,7 @@ Alle Pfade relativ zu `testrun_10b/`.
 | 4 | Kontrast HUD-Buttons; später „nicht zu schwarz“ | U06 Z3; U07P2 Z5; U17 Z1; U18 Z15; U18_02 Z5; U18_04 Z1 | umgesetzt (.205, .267, Designsystem .271–.276) | UI-01 |
 | 5 | Schönere Button-Texte | U06 Z1 | – (durch UI-Masterplan vermutlich erledigt) | UI-01 |
 | 6 | HUD-CSS-Leitfaden | U17 Z1 | umgesetzt (ein Bronze/Gold-Designsystem) | UI-01 |
-| 7 | HUD-Anordnung/Bündelung | U17 Z1, Z3 | umgesetzt (Layout A); Konfigurierbarkeit = UI-I6 | UI-14 |
+| 7 | HUD-Anordnung/Bündelung | U17 Z1, Z3 | umgesetzt (Layout A); Konfigurierbarkeit = UI-I6 | UI-I6 |
 | 8 | Attributpunkte-HUD entfernen | U18_05 Z1; U12 Z5 | umgesetzt .267 | UI-01 |
 | 9 | Dungeonebene im HUD | U01 Z10; U02 Z15 | umgesetzt (Kanon §9) | UI-01 |
 | 10 | Awareness im Ziel-HUD | U01 Z12 | umgesetzt (Kanon §9) | UI-01 |
@@ -114,7 +114,7 @@ Alle Pfade relativ zu `testrun_10b/`.
 | 79 | NPC-Wissensgrenzen | U02 Z22; U12 Z33 | Kanon §2 | NPC-02 |
 | 80 | Threads ohne Namensnennung | U16 Z3 | umgesetzt .221 | NPC-02 |
 | 81 | Verabredungen verlässlich | U18_05 Z3 | offen → Forschung C | NPC-04 |
-| 82 | Was Alaric über NPCs weiß | U18_04 Z11 | offen (UI-I3) | NPC-09 |
+| 82 | Was Alaric über NPCs weiß | U18_04 Z11 | offen (UI-I3) | UI-I3 |
 | 83 | Paraphrase der Spielerrede beobachten | U12 Z11 | Entscheidung: beobachten | – |
 | 84 | Clerk kennt Nachnamen | U15 Z9 | umgesetzt .219 | – |
 | 85–86 | Party-System, gemeinsamer Kampf | U14 Z5, Z7 | umgesetzt .217 | PARTY-01 |

@@ -1,0 +1,119 @@
+U01 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber
+U01 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L4   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber
+U01 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L1   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber
+U01 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L2   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber
+U01 i 32 DUNG sp=mineral slime              anchor=slime        type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.crystal_gallery_above_the_climbing_passage
+U01 i 32 DUNG sp=mineral slime              anchor=slime        type=normal  L2   name=None               loc=loc.glimmerdeep_grotto.crystal_gallery_above_the_climbing_passage
+U01 i 40 DUNG sp=crystal beetle queen       anchor=arthropod    type=boss    L9   name=Glimmer Queen      loc=loc.glimmerdeep_grotto.queens_chamber_crystal_face
+U01 i 72 OUT  sp=sheepdog                   anchor=wolf         type=normal  L1   name=None               loc=realm.caelreth
+U01 i 72 OUT  sp=sheepdog                   anchor=wolf         type=normal  L1   name=None               loc=realm.caelreth
+U01 i 72 OUT  sp=sheepdog                   anchor=wolf         type=normal  L1   name=None               loc=realm.caelreth
+U02 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L1   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber
+U02 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L2   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber
+U02 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber
+U02 i 18 DUNG sp=glass beetle               anchor=arthropod    type=normal  L4   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber
+U02 i 30 DUNG sp=mineral slime              anchor=slime        type=normal  L1   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_low_right_passage
+U02 i 30 DUNG sp=mineral slime              anchor=slime        type=normal  L5   name=None               loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_low_right_passage
+U02 i 36 DUNG sp=crystal beetle queen       anchor=arthropod    type=boss    L8   name=Glimmer Queen      loc=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber
+U04 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L5   name=None               loc=loc.old_crown_catacombs.upper_burial_galleries
+U04 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L4   name=None               loc=loc.old_crown_catacombs.upper_burial_galleries
+U04 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L3   name=None               loc=loc.old_crown_catacombs.upper_burial_galleries
+U04 i 42 DUNG sp=skeletal gravekeeper       anchor=skeleton     type=normal  L4   name=None               loc=loc.old_crown_catacombs.room_behind_the_black_oak_door
+U04 i 48 DUNG sp=armoured skeleton          anchor=skeleton     type=elite   L7   name=Gallery Warden     loc=loc.old_crown_catacombs.vaulted_hall_of_the_warden
+U04 i 80 OUT  sp=marsh titan                anchor=armored_beast type=normal  L12  name=None               loc=realm.valedorn_crown
+U05 i 22 DUNG sp=crystal beetle             anchor=arthropod    type=normal  L2   name=None               loc=loc.glimmerdeep_grotto.l1_s2
+U05 i 22 DUNG sp=crystal beetle             anchor=arthropod    type=normal  L1   name=None               loc=loc.glimmerdeep_grotto.l1_s2
+U05 i 22 DUNG sp=crystal beetle             anchor=arthropod    type=normal  L4   name=None               loc=loc.glimmerdeep_grotto.l1_s2
+U05 i 22 DUNG sp=crystal beetle             anchor=arthropod    type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.l1_s2
+U05 i 34 DUNG sp=quartz ooze                anchor=slime        type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.l1_s3
+U05 i 38 DUNG sp=crystal beetle queen       anchor=arthropod    type=boss    L8   name=Glimmer Queen      loc=loc.glimmerdeep_grotto.l1_s4
+U06 i 18 DUNG sp=goblin lookout             anchor=goblin       type=normal  L4   name=None               loc=loc.mossback_warrens.l1_s1
+U06 i 18 DUNG sp=goblin lookout             anchor=goblin       type=normal  L5   name=None               loc=loc.mossback_warrens.l1_s1
+U07 i 26 OUT  sp=goblin                     anchor=goblin       type=normal  L2   name=None               loc=realm.duskreach
+U07 i 34 OUT  sp=goblin                     anchor=goblin       type=normal  L1   name=None               loc=realm.duskreach
+U07 i 34 OUT  sp=goblin                     anchor=goblin       type=normal  L2   name=None               loc=realm.duskreach
+U07 i 34 OUT  sp=goblin                     anchor=goblin       type=normal  L3   name=None               loc=realm.duskreach
+U07 i 54 DUNG sp=goblin spearman            anchor=goblin       type=normal  L1   name=None               loc=loc.mossback_warrens.l1_s2
+U07 i 54 DUNG sp=goblin spearman            anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s2
+U08 i 22 DUNG sp=risen bones                anchor=skeleton     type=normal  L1   name=None               loc=loc.old_crown_catacombs.l1_s1
+U08 i 22 DUNG sp=risen bones                anchor=skeleton     type=normal  L2   name=None               loc=loc.old_crown_catacombs.l1_s1
+U08 i 32 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L4   name=None               loc=loc.old_crown_catacombs.l1_s2
+U08 i 32 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L3   name=None               loc=loc.old_crown_catacombs.l1_s2
+U08 i 46 DUNG sp=armoured skeleton          anchor=skeleton     type=elite   L5   name=Gallery Warden     loc=loc.old_crown_catacombs.l1_s4
+U09 i 16 OUT  sp=dog                        anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U09 i 24 DUNG sp=goblin scout               anchor=goblin       type=normal  L3   name=None               loc=loc.mossback_warrens.l1_s1
+U09 i 24 DUNG sp=goblin scout               anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s1
+U09 i 24 DUNG sp=goblin scout               anchor=goblin       type=normal  L5   name=None               loc=loc.mossback_warrens.l1_s1
+U10 i 20 OUT  sp=farm dog                   anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L6   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L6   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L6   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L4   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L6   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L7   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L5   name=None               loc=realm.duskreach
+U10 i 26 OUT  sp=giant wall-wasp            anchor=arthropod    type=normal  L7   name=None               loc=realm.duskreach
+U11 i 16 OUT  sp=dog                        anchor=wolf         type=normal  L1   name=None               loc=realm.valedorn_crown
+U11 i 22 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L3   name=None               loc=loc.old_crown_catacombs.l1_s2
+U11 i 22 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L2   name=None               loc=loc.old_crown_catacombs.l1_s2
+U11 i 22 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L5   name=None               loc=loc.old_crown_catacombs.l1_s2
+U12 i 24 DUNG sp=goblin lookout             anchor=goblin       type=normal  L5   name=None               loc=loc.mossback_warrens.l1_s1
+U12 i 24 DUNG sp=goblin lookout             anchor=goblin       type=normal  L1   name=None               loc=loc.mossback_warrens.l1_s1
+U12 i 38 DUNG sp=goblin spearman            anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s2
+U12 i 38 DUNG sp=goblin spearman            anchor=goblin       type=normal  L3   name=None               loc=loc.mossback_warrens.l1_s2
+U12 i 50 DUNG sp=goblin chief               anchor=goblin       type=elite   L4   name=Palisade Chief     loc=loc.mossback_warrens.l1_s4
+U14 i 22 DUNG sp=risen bones                anchor=skeleton     type=normal  L1   name=None               loc=loc.old_crown_catacombs.l1_s1
+U14 i 22 DUNG sp=risen bones                anchor=skeleton     type=normal  L2   name=None               loc=loc.old_crown_catacombs.l1_s1
+U15 i 18 DUNG sp=goblin scout               anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s1
+U15 i 18 DUNG sp=goblin scout               anchor=goblin       type=normal  L1   name=None               loc=loc.mossback_warrens.l1_s1
+U15 i 18 DUNG sp=goblin scout               anchor=goblin       type=normal  L5   name=None               loc=loc.mossback_warrens.l1_s1
+U15 i 34 DUNG sp=goblin warrior             anchor=goblin       type=normal  L3   name=None               loc=loc.mossback_warrens.l1_s2
+U15 i 34 DUNG sp=goblin warrior             anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s2
+U15 i 34 DUNG sp=goblin warrior             anchor=goblin       type=normal  L1   name=None               loc=loc.mossback_warrens.l1_s2
+U15 i 44 OUT  sp=goblin young               anchor=goblin       type=None    LNone name=None               loc=realm.duskreach
+U15 i 44 OUT  sp=goblin young               anchor=goblin       type=None    LNone name=None               loc=realm.duskreach
+U15 i 44 OUT  sp=goblin young               anchor=goblin       type=None    LNone name=None               loc=realm.duskreach
+U15 i 44 OUT  sp=goblin young               anchor=goblin       type=None    LNone name=None               loc=realm.duskreach
+U15 i 46 DUNG sp=goblin chief               anchor=goblin       type=elite   L5   name=Palisade Chief     loc=loc.mossback_warrens.l1_s4
+U15 i 90 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U15 i 90 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U15 i 90 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U15 i 90 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L1   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L5   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L6   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L4   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L4   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L7   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L4   name=None               loc=realm.duskreach
+U15 i 94 OUT  sp=reedflat wolf              anchor=wolf         type=normal  L7   name=None               loc=realm.duskreach
+U16 i 22 OUT  sp=giant whip strider         anchor=raptor       type=normal  L3   name=None               loc=realm.duskreach
+U16 i 28 OUT  sp=goblin lookout             anchor=goblin       type=normal  L2   name=None               loc=realm.duskreach
+U18 i 28 OUT  sp=gnasher lizard             anchor=aquatic      type=normal  L1   name=None               loc=realm.valedorn_crown
+U18 i 28 OUT  sp=gnasher lizard             anchor=aquatic      type=normal  L2   name=None               loc=realm.valedorn_crown
+U18 i 28 OUT  sp=gnasher lizard             anchor=aquatic      type=normal  L1   name=None               loc=realm.valedorn_crown
+U18 i 28 OUT  sp=gnasher lizard             anchor=aquatic      type=normal  L1   name=None               loc=realm.valedorn_crown
+U18 i 52 DUNG sp=risen bones                anchor=skeleton     type=normal  L5   name=None               loc=loc.old_crown_catacombs.l1_s1
+U18 i 52 DUNG sp=risen bones                anchor=skeleton     type=normal  L1   name=None               loc=loc.old_crown_catacombs.l1_s1
+U18 i 62 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L2   name=None               loc=loc.old_crown_catacombs.l1_s2
+U18 i 62 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L1   name=None               loc=loc.old_crown_catacombs.l1_s2
+U18 i 68 OUT  sp=pale dungeon cat           anchor=feline       type=None    LNone name=None               loc=realm.valedorn_crown
+U18 i 70 DUNG sp=armoured skeleton          anchor=skeleton     type=elite   L5   name=Gallery Warden     loc=loc.old_crown_catacombs.l1_s4
+U20 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L4   name=None               loc=loc.old_crown_catacombs.l1_s1
+U20 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L3   name=None               loc=loc.old_crown_catacombs.l1_s1
+U20 i 18 DUNG sp=restless skeleton          anchor=skeleton     type=normal  L2   name=None               loc=loc.old_crown_catacombs.l1_s1
+U20 i 32 DUNG sp=skeletal gravekeeper       anchor=skeleton     type=normal  L4   name=None               loc=loc.old_crown_catacombs.l1_s3
+U20 i 40 DUNG sp=armoured skeleton          anchor=skeleton     type=elite   L7   name=Gallery Warden     loc=loc.old_crown_catacombs.l1_s4
+U21 i 24 DUNG sp=glass beetle               anchor=arthropod    type=normal  L2   name=None               loc=loc.glimmerdeep_grotto.l1_s1
+U21 i 24 DUNG sp=glass beetle               anchor=arthropod    type=normal  L3   name=None               loc=loc.glimmerdeep_grotto.l1_s1
+U21 i 24 DUNG sp=glass beetle               anchor=arthropod    type=normal  L4   name=None               loc=loc.glimmerdeep_grotto.l1_s1
+U21 i 30 DUNG sp=mineral slime              anchor=slime        type=normal  L5   name=None               loc=loc.glimmerdeep_grotto.l1_s3
+U21 i 30 DUNG sp=mineral slime              anchor=slime        type=normal  L4   name=None               loc=loc.glimmerdeep_grotto.l1_s3
+U21 i 36 DUNG sp=crystal beetle queen       anchor=arthropod    type=boss    L6   name=Glimmer Queen      loc=loc.glimmerdeep_grotto.l1_s4
+U21 i 56 OUT  sp=grave ghoul                anchor=ghoul        type=normal  L5   name=None               loc=realm.caelreth
+U21 i 64 OUT  sp=grave ghoul                anchor=ghoul        type=normal  L7   name=None               loc=realm.caelreth
+U21 i 64 OUT  sp=grave ghoul                anchor=ghoul        type=normal  L4   name=None               loc=realm.caelreth
+U22 i 24 DUNG sp=goblin lookout             anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s1
+U22 i 24 DUNG sp=goblin lookout             anchor=goblin       type=normal  L3   name=None               loc=loc.mossback_warrens.l1_s1
+U22 i 34 DUNG sp=goblin spearman            anchor=goblin       type=normal  L1   name=None               loc=loc.mossback_warrens.l1_s2
+U22 i 34 DUNG sp=goblin spearman            anchor=goblin       type=normal  L2   name=None               loc=loc.mossback_warrens.l1_s2
+U22 i 42 DUNG sp=goblin chief               anchor=goblin       type=elite   L7   name=Palisade Chief     loc=loc.mossback_warrens.l1_s4

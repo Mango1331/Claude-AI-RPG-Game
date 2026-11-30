@@ -1,0 +1,169 @@
+{
+ "_doc": "Manuell kuratierte NPC-Liste aus entity.created (E), Erzaehltext (N) und Boardauftraggebern (B). i = Nachrichten-/Recordindex. arch = Archetyp fuer die Haeufigkeitszaehlung. Engine-Namen (Dungeon-Gesellschaften) mit engine=true.",
+ "U01": [
+  {"name": "Brenna", "job": "Gildenschreiberin (stout, grey-streaked)", "ort": "Glassmere, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Doran", "job": "Abenteurer (boiled-leather cuirass, am Herd)", "ort": "Glassmere, Gildenhalle", "i": 12, "src": "E", "arch": "Abenteurer"},
+  {"name": "Warden Hallis", "job": "Akademie-Waechter an der Glimmerdeep-Kluft (laut Doran maennlich); Boardauftraggeber", "ort": "Glimmerdeep", "i": 12, "src": "N/B", "arch": "Dungeon-Torwaechter"},
+  {"name": "(unbenannt)", "job": "Torhueterin mit Kettenbuch, Akademiesiegel blau", "ort": "Glimmerdeep-Kluft", "i": 16, "src": "E", "arch": "Dungeon-Torwaechter"},
+  {"name": "Marda", "job": "Wirtin des Drowned Lantern", "ort": "Glassmere", "i": 56, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "Tilly", "job": "Magd (Feuer vor Morgengrauen)", "ort": "Glassmere, Drowned Lantern", "i": 60, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "Maerin", "job": "Kristall-Broker an der hinteren Theke", "ort": "Glassmere, Gildenhalle", "i": 64, "src": "N", "arch": "Gildenbroker/Gutachter"},
+  {"name": "Hesk", "job": "alter Schaefer", "ort": "Hirtenhuette an der Oststrasse (Caelreth)", "i": 70, "src": "E", "arch": "Hirte"},
+  {"name": "Osric Hale", "job": "Mueller von Wattle (Boardauftraggeber)", "ort": "Lower Wattle", "i": 68, "src": "B", "arch": "Mueller"}
+ ],
+ "U02": [
+  {"name": "Tam Ostler", "job": "Gildenschreiber, 30 Jahre am Schalter", "ort": "Glassmere, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Bess", "job": "Schankfrau im Gilden-Schankraum", "ort": "Glassmere, Gildenhalle", "i": 56, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "(unbenannt)", "job": "Wirtin des Drowned Lantern (Mehl an den Armen)", "ort": "Glassmere", "i": 60, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "Marda", "job": "Gilden-Gutachterin/Brokerin (Brille, Wurzeln sortierend)", "ort": "Glassmere, Gildenhalle Nebenraum", "i": 68, "src": "E", "arch": "Gildenbroker/Gutachter"},
+  {"name": "old Marda", "job": "Muellerin von Hollowbrook (nur Erwaehnung M12; Board M74 nennt Aldous Wren)", "ort": "Hollowbrook", "i": 12, "src": "N", "arch": "Mueller"},
+  {"name": "Aldous Wren", "job": "Mueller von Hollowbrook (Boardauftraggeber)", "ort": "Hollowbrook", "i": 74, "src": "B", "arch": "Mueller"}
+ ],
+ "U04": [
+  {"name": "(zwei Schreiber)", "job": "Gildenschreiberinnen (eine grauhaarig mit Brille)", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Harl Vess", "job": "Anfuehrer einer Flusshandels-Abenteurercrew (3 Gefaehrten)", "ort": "Alderwatch (trinkt im Drowned Oar)", "i": 66, "src": "E", "arch": "Abenteurer"},
+  {"name": "(unbenannt)", "job": "Armbrustschuetze, Kartenleserin (Abenteurer)", "ort": "Alderwatch, Gildenhalle", "i": 66, "src": "E", "arch": "Abenteurer"},
+  {"name": "(unbenannt)", "job": "Wirt des Drowned Oar", "ort": "Alderwatch, am Muehlgraben", "i": 68, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "(unbenannt)", "job": "Torfstecherin (ca. 50)", "ort": "Hollowmere-Torfstiche", "i": 76, "src": "E", "arch": "Land-/Waldarbeiter"},
+  {"name": "Tam", "job": "Torfstecher (Hund vom Marschtitan geholt)", "ort": "Hollowmere", "i": 76, "src": "N", "arch": "Land-/Waldarbeiter"},
+  {"name": "Harl Ottery", "job": "Mueller von Alderwatch (Board)", "ort": "Millrace Fields", "i": 12, "src": "B", "arch": "Mueller"},
+  {"name": "Warden-Captain Bryn Haldo", "job": "Waechter-Hauptmann des Holzfaellerlagers (Board)", "ort": "Ashfen", "i": 12, "src": "B", "arch": "Wache/Amt"}
+ ],
+ "U05": [
+  {"name": "Mistress Brenna Hallowell", "job": "Gildenschreiberin", "ort": "Glassmere, Gildenhalle (Geweih-Schild)", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Betta Crull", "job": "Gerberin (Board)", "ort": "Tanner's Row, Glassmere", "i": 12, "src": "B", "arch": "Gerber"},
+  {"name": "Marrec Ollwin", "job": "Winzer von Southfield (Board)", "ort": "Southfield", "i": 12, "src": "B", "arch": "Bauer/Obst/Wein"}
+ ],
+ "U06": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin mit gruener Schaerpe", "ort": "Ashbridge, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Torhueterin mit Buch, flickt Fischernetz", "ort": "Mossback, Palisadentor", "i": 18, "src": "E", "arch": "Dungeon-Torwaechter"},
+  {"name": "Tamsin Reed", "job": "Anfuehrerin der Low Road Brothers (Erzaehlung: 'Low Road Boys')", "ort": "Mossback", "i": 16, "src": "E", "arch": "Abenteurer", "engine": true}
+ ],
+ "U07": [
+  {"name": "(unbenannt)", "job": "Gildenschreiber (Bart)", "ort": "Ashbridge, Gildenhalle (blaue Tuer)", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Fuhrmann, unter Karren eingeklemmt", "ort": "Quarry-Track-Senke", "i": 18, "src": "E", "arch": "Fuhrmann"},
+  {"name": "(unbenannt)", "job": "alter Torhueter mit Buch unter Rinden-Unterstand", "ort": "Mossback", "i": 52, "src": "E", "arch": "Dungeon-Torwaechter"}
+ ],
+ "U08": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin in Gildenfarben", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Haeute-/Monsterteilekaeuferin", "ort": "Alderwatch, Marktviertel", "i": 58, "src": "E", "arch": "Haendler"},
+  {"name": "Mirela", "job": "Steinhaendlerin (Skill Stones), gruene Tuer", "ort": "Candlemakers' Row, Alderwatch", "i": 60, "src": "N", "arch": "Haendler"},
+  {"name": "Mira Fenwick", "job": "Anfuehrerin der Wren Company", "ort": "Old Crown", "i": 29, "src": "E", "arch": "Abenteurer", "engine": true}
+ ],
+ "U09": [
+  {"name": "(unbenannt)", "job": "Registrierschreiberin (Brille)", "ort": "Ashbridge, Gildenhalle", "i": 8, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Fuhrmann mit Haselstangen an der Furt", "ort": "angeschwollene Furt am Quarry Track", "i": 16, "src": "E", "arch": "Fuhrmann"},
+  {"name": "Harl", "job": "Streitfall um Brueckenzoll (Gespraech)", "ort": "Ashbridge", "i": 10, "src": "N", "arch": "sonstige"},
+  {"name": "Odrik Weirwright", "job": "Muehlteich-Waerter (Board)", "ort": "Ashbridge", "i": 11, "src": "B", "arch": "Mueller"},
+  {"name": "Brenna Hollis", "job": "Koehlerin (Board)", "ort": "Koehlerlager noerdlich Quarry Track", "i": 11, "src": "B", "arch": "Land-/Waldarbeiter"}
+ ],
+ "U10": [
+  {"name": "(unbenannt)", "job": "Torwache (Lederwams)", "ort": "Ashbridge, Tor", "i": 6, "src": "E", "arch": "Wache/Amt"},
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (Brille)", "ort": "Ashbridge, Gildenhalle (Copperlane)", "i": 8, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Harl Otto", "job": "Obstgartenhueter (Auftraggeber)", "ort": "Pommel Row", "i": 20, "src": "E", "arch": "Bauer/Obst/Wein"}
+ ],
+ "U11": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Abenteurerin mit Armbrust (nimmt Natternauftrag)", "ort": "Alderwatch, Gildenhalle", "i": 12, "src": "E", "arch": "Abenteurer"},
+  {"name": "Bren", "job": "Fuhrmann mit Brennholzkarren, verstauchter Knoechel", "ort": "Old-Crown-Strasse", "i": 16, "src": "E", "arch": "Fuhrmann"},
+  {"name": "Mam / Brens Tochter", "job": "Kapellenkate, verkaufen Kerzen an Besucher", "ort": "an der Kapelle", "i": 18, "src": "N", "arch": "Familie/Kind"},
+  {"name": "Warden Ottel", "job": "Waechter der Tanners'-Row-Wache (Board)", "ort": "Alderwatch", "i": 11, "src": "B", "arch": "Wache/Amt"},
+  {"name": "Marga Fenwick", "job": "Gemuesegaertnerin, Millbrook (Board)", "ort": "Millbrook", "i": 11, "src": "B", "arch": "Bauer/Obst/Wein"},
+  {"name": "Corvin Hale", "job": "Faehrmann Stoneford (Board)", "ort": "Stoneford", "i": 11, "src": "B", "arch": "Faehrmann"}
+ ],
+ "U12": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (Feder hinterm Ohr)", "ort": "Ashbridge, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(drei Wegelagerer)", "job": "Zoll-Banditen (zwei Maenner, eine Frau)", "ort": "Feldweg vor dem Armenfriedhof", "i": 72, "src": "E", "arch": "Bandit"},
+  {"name": "(unbenannt)", "job": "Wirt des Wethered Bridge", "ort": "Ashbridge, zweiter Platz", "i": 90, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "Marta", "job": "Klingenschmiedin/Ankaeuferin", "ort": "Ashbridge, Marktviertel Ostecke", "i": 104, "src": "E", "arch": "Haendler"},
+  {"name": "(unbenannt)", "job": "Ladeninhaberin Warded Goods (Tinten, Reagenzien)", "ort": "Ashbridge, Marktviertel", "i": 128, "src": "E", "arch": "Haendler"},
+  {"name": "Tomas", "job": "Verkaeufer im Ashbridge Emporium", "ort": "Ashbridge", "i": 132, "src": "E", "arch": "Haendler"},
+  {"name": "Ambrose", "job": "Kaufmann (Siegelring) im Emporium", "ort": "Ashbridge", "i": 132, "src": "E", "arch": "Haendler"},
+  {"name": "Bram", "job": "junger Abenteurer mit Handarmbrust", "ort": "Ashbridge, Gildenhalle", "i": 146, "src": "E/N", "arch": "Abenteurer"},
+  {"name": "(unbenannt)", "job": "Abenteurerin in geflicktem Kettenhemd", "ort": "Ashbridge, Gildenhalle", "i": 146, "src": "E", "arch": "Abenteurer"},
+  {"name": "Hedley Carr", "job": "Mautstrassen-Waechter (Board)", "ort": "Quarry Track", "i": 13, "src": "B", "arch": "Wache/Amt"},
+  {"name": "Ossa Brand", "job": "Mueller der Aldermill (Board)", "ort": "Aldermill", "i": 13, "src": "B", "arch": "Mueller"},
+  {"name": "Maren Vole", "job": "Weinbauerin, Duskreach-Terrassen (Board)", "ort": "Duskreach-Terrassen", "i": 13, "src": "B", "arch": "Bauer/Obst/Wein"},
+  {"name": "Tolben Rusk", "job": "Grabwaechter von Ashbridge (Board)", "ort": "Armenfriedhof", "i": 13, "src": "B", "arch": "Tempel/Grab/Kirche"}
+ ],
+ "U13": [
+  {"name": "(unbenannt)", "job": "Registrierschreiberin (grauer Zopf)", "ort": "Ashbridge, Gildenhalle", "i": 8, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Fenn", "job": "Wegelagerer (Knueppel), Wortfuehrer", "ort": "Quarry Track", "i": 16, "src": "E", "arch": "Bandit"},
+  {"name": "Berrin", "job": "Wegelagerer (Axt)", "ort": "Quarry Track", "i": 16, "src": "E", "arch": "Bandit"},
+  {"name": "Martel", "job": "Wegelagerer (Langmesser)", "ort": "Quarry Track", "i": 16, "src": "E", "arch": "Bandit"},
+  {"name": "Odrik", "job": "Gerbermeister (Board)", "ort": "Ashbridge", "i": 11, "src": "B", "arch": "Gerber"}
+ ],
+ "U14": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (eisengraue Zoepfe)", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Ossen", "job": "Kundschafter (Boegen, Fallen), Wuerfelspieler, Begleiter", "ort": "Alderwatch", "i": 14, "src": "E", "arch": "Abenteurer"},
+  {"name": "Garrick", "job": "Abenteurerin im Ringpanzer", "ort": "Alderwatch, Gildenhalle", "i": 14, "src": "E", "arch": "Abenteurer"},
+  {"name": "Pell", "job": "Kundschafter (Anekdote)", "ort": "Alderwatch", "i": 20, "src": "N", "arch": "Abenteurer"},
+  {"name": "Warden Hessa", "job": "Waechterin der Kronobstgaerten (Board)", "ort": "Terrassengaerten oestlich Alderwatch", "i": 11, "src": "B", "arch": "Wache/Amt"}
+ ],
+ "U15": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (zaehlt Muenzen in Kasse)", "ort": "Ashbridge, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Wirtin der Copper Kettle", "ort": "Ashbridge", "i": 72, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "(unbenannt)", "job": "Aalfischer mit Fischkarren", "ort": "Oststrasse", "i": 84, "src": "E", "arch": "Fischer"},
+  {"name": "(unbenannt)", "job": "Fischerjunge (ca. 10)", "ort": "Oststrasse", "i": 84, "src": "E", "arch": "Familie/Kind"},
+  {"name": "(unbenannt)", "job": "Wehrfischer an der dritten Reuse", "ort": "Aalreusen, Duskreach-Schilfflaechen", "i": 92, "src": "E", "arch": "Fischer"},
+  {"name": "Tomas", "job": "vermisster Fischer (obere Reusen)", "ort": "Aalreusen", "i": 100, "src": "N", "arch": "Fischer"},
+  {"name": "Tam", "job": "Mann am Stake-house der Fischer", "ort": "Stake-house", "i": 86, "src": "N", "arch": "Fischer"},
+  {"name": "(unbenannt)", "job": "Haeutehaendler (Hargun & Sons)", "ort": "Ashbridge, Marktviertel", "i": 110, "src": "E", "arch": "Haendler"},
+  {"name": "Millward Hessa", "job": "Muehlteich-Waerterin (Board)", "ort": "Ashbridge, Muehlteich-Pferche", "i": 11, "src": "B", "arch": "Mueller"},
+  {"name": "(Gildenmeister)", "job": "Gildenmeister von Ashbridge (nur erwaehnt)", "ort": "Ashbridge", "i": 104, "src": "N", "arch": "Gildenschreiber"}
+ ],
+ "U16": [
+  {"name": "(unbenannt)", "job": "Gildenschreiber (Brille)", "ort": "Ashbridge, Gildenhalle (ehem. Herrenhaus)", "i": 8, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "Armbrust-Abenteurerin, 4er-Crew", "ort": "Ashbridge, Gildenhalle", "i": 12, "src": "E", "arch": "Abenteurer"},
+  {"name": "Dammar", "job": "Sammler und Fischer am gefluteten Steinbruch", "ort": "Quarry Track", "i": 18, "src": "E", "arch": "Land-/Waldarbeiter"},
+  {"name": "Old Wenna", "job": "'an der Theke' (verbot Dammar Sammelrechte)", "ort": "Ashbridge (Gilde?)", "i": 20, "src": "N", "arch": "Gildenschreiber"}
+ ],
+ "U17": [
+  {"name": "(unbenannt)", "job": "Gildenschreiber", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Ossler", "job": "Hofwart der Kapelle", "ort": "Ruinenkapelle ueber der Furt", "i": 18, "src": "E", "arch": "Tempel/Grab/Kirche"},
+  {"name": "Foreman Dagny", "job": "Vorarbeiter Slate Hollow Steinbruch (Board)", "ort": "Quarry Ridge", "i": 11, "src": "B", "arch": "Steinbruch"},
+  {"name": "Warden Ansel", "job": "Waechter der Kronobstgaerten (Board)", "ort": "oestlich Alderwatch", "i": 11, "src": "B", "arch": "Wache/Amt"}
+ ],
+ "U18": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (Brille)", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Herr Brandt", "job": "Bauer, streitet ueber Gerstensaat-Rechnung", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "N", "arch": "Bauer/Obst/Wein"},
+  {"name": "Dann Weaver", "job": "Abenteurer (Kettenhemd)", "ort": "Alderwatch", "i": 10, "src": "E", "arch": "Abenteurer"},
+  {"name": "Sera", "job": "Abenteurerin, Bogenschuetzin", "ort": "Alderwatch", "i": 12, "src": "E", "arch": "Abenteurer"},
+  {"name": "Hesta Crowan", "job": "Muellerin (Board)", "ort": "Crowan's Mill", "i": 13, "src": "B", "arch": "Mueller"},
+  {"name": "(unbenannt)", "job": "Tempelwaechterin in Grau mit Schwert", "ort": "Obstweg unter der Ruinenkapelle", "i": 48, "src": "E", "arch": "Tempel/Grab/Kirche"},
+  {"name": "Tomen", "job": "Junge des Waechters (Kochfeuer)", "ort": "Obstweg", "i": 48, "src": "E", "arch": "Familie/Kind"},
+  {"name": "(zwei junge Abenteurer)", "job": "schlanker Bursche, rundgesichtiges Maedchen", "ort": "Alderwatch, Gildenhalle", "i": 82, "src": "E", "arch": "Abenteurer"},
+  {"name": "(unbenannt)", "job": "Barmann", "ort": "Alderwatch, Gildenhalle", "i": 88, "src": "E", "arch": "Wirt/Schank"},
+  {"name": "(Warden of Bridges)", "job": "Alderwatch Crown Roads Office (Board)", "ort": "Well Road", "i": 13, "src": "B", "arch": "Wache/Amt"}
+ ],
+ "U19": [
+  {"name": "(unbenannt)", "job": "Gildenschreiber (Brille, Messstab)", "ort": "Ashbridge, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Aldous Merrin", "job": "Mueller von Ashbridge (Board)", "ort": "Getreidemuehle", "i": 11, "src": "B", "arch": "Mueller"},
+  {"name": "(Rector)", "job": "Rektor von Saint Hallow's-in-Ruins, Dioezese Ashbridge (Board)", "ort": "Ruinenkapelle", "i": 11, "src": "B", "arch": "Tempel/Grab/Kirche"}
+ ],
+ "U20": [
+  {"name": "(unbenannt)", "job": "Gildenschreiberin (graue Straehnen)", "ort": "Alderwatch, Gildenhalle", "i": 6, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "alter Tempelwaechter in Grau mit Hacke", "ort": "Old Crown, Waechterhuette", "i": 16, "src": "E", "arch": "Tempel/Grab/Kirche"}
+ ],
+ "U21": [
+  {"name": "(unbenannt)", "job": "Gildenschreiber (Brille), zweite Schreiberin", "ort": "Glassmere, Gildenhalle", "i": 8, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "(unbenannt)", "job": "vernarbter Mann im Kettenhemd (Passant)", "ort": "Glassmere, Gildenhalle", "i": 12, "src": "E", "arch": "Abenteurer"},
+  {"name": "Doran", "job": "Abenteurer, Anfuehrer, Bruder von Tam", "ort": "Glassmere", "i": 14, "src": "E", "arch": "Abenteurer"},
+  {"name": "Tam", "job": "Abenteurer, Fackel- und Seiltraeger", "ort": "Glassmere", "i": 18, "src": "E", "arch": "Abenteurer"},
+  {"name": "Brenna (\"Bren\")", "job": "Abenteurerin mit Handaxt", "ort": "Glassmere", "i": 18, "src": "E", "arch": "Abenteurer"},
+  {"name": "Sera", "job": "Abenteurerin, Karten und Schloesser", "ort": "Glassmere", "i": 18, "src": "E", "arch": "Abenteurer"},
+  {"name": "(unbenannt)", "job": "Akademiestudent in grauer Robe, bewacht die Kluft", "ort": "Glimmerdeep", "i": 22, "src": "E", "arch": "Student/Akademie"},
+  {"name": "Mother Selthe", "job": "Heilerin (Raum mit gruenem Tuersturz)", "ort": "Glassmere, am Marktplatz", "i": 78, "src": "N", "arch": "Heiler"},
+  {"name": "(Warden's Steward)", "job": "Verwalter der Glassmere-Aalfischer (Board)", "ort": "Saltmere Flats", "i": 11, "src": "B", "arch": "Fischer"},
+  {"name": "(Master of the Chalkstone Quarry)", "job": "Steinbruchmeister (Board)", "ort": "Kreidebruch", "i": 11, "src": "B", "arch": "Steinbruch"}
+ ],
+ "U22": [
+  {"name": "Maren", "job": "Gildenschreiberin (morgens), 11 Jahre am Schalter", "ort": "Ashbridge, Gildenhalle", "i": 12, "src": "E", "arch": "Gildenschreiber"},
+  {"name": "Dole Merrow", "job": "junger Holzfaeller, Begleiter", "ort": "Ashbridge", "i": 16, "src": "E", "arch": "Land-/Waldarbeiter"},
+  {"name": "Doles Mutter", "job": "backt Brot", "ort": "Bread Row, Ashbridge", "i": 22, "src": "N", "arch": "Familie/Kind"},
+  {"name": "Berta", "job": "Doles Frau (Eintopf, Temperament)", "ort": "Ashbridge", "i": 52, "src": "N", "arch": "Familie/Kind"},
+  {"name": "Doles Onkel", "job": "ehem. Steinbrecher am Quarry Track", "ort": "Quarry Track", "i": 16, "src": "N", "arch": "Steinbruch"},
+  {"name": "(unbenannt)", "job": "Registerfuehrerin der Gilde an der Palisade", "ort": "Mossback", "i": 24, "src": "E", "arch": "Dungeon-Torwaechter"},
+  {"name": "Tanner Yorvo", "job": "Gerber (Board)", "ort": "Ashbridge, Westufer", "i": 13, "src": "B", "arch": "Gerber"}
+ ]
+}

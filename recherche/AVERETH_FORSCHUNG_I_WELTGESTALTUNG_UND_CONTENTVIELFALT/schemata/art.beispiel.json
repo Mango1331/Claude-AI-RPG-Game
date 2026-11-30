@@ -1,0 +1,20 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Artkarten aus Beleg 05 §8. Lore; 'sapience' hätte erst mit Vorschlag M-S1 einen Engine-Verbraucher. Nur vorhandene Körperpläne.",
+  "species": [
+    { "id": "species.goblin.moss", "name": "moss goblins", "anchor": "goblin", "caster_anchor": "goblin_shaman",
+      "sapience": "S4", "society": "warren under a chief and a shaman",
+      "habitat": ["hills", "forest edge"], "diet": "omnivore; raids stores in winter",
+      "needs": ["space", "metal", "food"], "signs": ["tally marks", "stolen tools", "snares", "smoke from burrows"],
+      "human_relation": ["raiders", "occasional traders"],
+      "reasons_not_to_fight": ["ransom", "trade for salt", "a truce over a boundary"],
+      "rank_tendency": "F, a few E in old warrens", "realms": ["realm.duskreach"] },
+    { "id": "species.ogre.hill", "name": "hill ogres", "anchor": "ogre",
+      "sapience": "S3", "society": "solitary or a mated pair",
+      "habitat": ["hills", "under bridges", "caves"], "diet": "great eater of game and stolen livestock",
+      "needs": ["food", "a place of its own"], "signs": ["broken saplings", "huge tracks", "gnawed cattle bones"],
+      "human_relation": ["toll-takers", "hired muscle", "feared neighbours"],
+      "reasons_not_to_fight": ["food as toll", "a contest of strength or riddles in the story", "being left alone"],
+      "rank_tendency": "upper F to E", "realms": ["realm.duskreach", "realm.ashen_scale_dominion"] }
+  ]
+}

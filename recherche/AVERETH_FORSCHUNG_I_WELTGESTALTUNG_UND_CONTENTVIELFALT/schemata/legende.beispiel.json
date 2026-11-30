@@ -1,0 +1,19 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Legende L1 aus Beleg 07 §4 in der Struktur von Fachplan G §3.7 (G-L2), ergänzt um 'unknown' und eine unauflösbare Teilfrage. Die Weltwahrheit gehört NIE ins Lorebook.",
+  "id": "anchor.w.duskreach.ash_of_the_bridge",
+  "kind": "legend",
+  "owner": { "kind": "world" },
+  "origin": "content",
+  "category": ["earlier_wars", "contradictory"],
+  "realms": ["realm.duskreach", "realm.ashen_scale_dominion"],
+  "truth": [ "fact.w.ashbridge_defenders_burned_the_bridge", "fact.w.column_was_refugees_under_dominion_escort" ],
+  "unresolvable": [ "where the name Ashbridge comes from" ],
+  "versions": [
+    { "text": "we held the bridge against the Dominion", "truth": "partial", "holders": ["town chronicle", "garrison"] },
+    { "text": "a dragon burned the bridge; touch the scorched beam for luck", "truth": "false", "holders": ["hunters", "taverns"] },
+    { "text": "the ash was strewn on the water as an oath-sign", "truth": "partial", "holders": ["kobold traders of the Cinder March"] },
+    { "text": "Ashbridge is named for the ash trees on the bank", "truth": "unknown", "holders": ["a scholar from Caelreth"] }
+  ],
+  "remains": [ "landmark.ashbridge.scorched_beam", "anchor.w.duskreach.cinder_oathstone", "fact.w.council_record_struck_page" ]
+}

@@ -1,0 +1,2466 @@
+{
+ "files_read": 402,
+ "worlds": 8,
+ "errors": [],
+ "start_locations": {
+  "loc.alderwatch": 4,
+  "loc.ashbridge": 4
+ },
+ "places_by_worlds": [
+  [
+   "Alderwatch market square",
+   2
+  ],
+  [
+   "eel-weirs of the Reed Flats",
+   2
+  ],
+  [
+   "old quarry track east of Ashbridge",
+   2
+  ],
+  [
+   "Alder stand on the west road",
+   1
+  ],
+  [
+   "Alderwatch east gate",
+   1
+  ],
+  [
+   "Ashbridge gate",
+   1
+  ],
+  [
+   "Ashbridge market district",
+   1
+  ],
+  [
+   "Barrowfield burial mounds north of the river ford",
+   1
+  ],
+  [
+   "Berta's crossing",
+   1
+  ],
+  [
+   "Blackman's Ford, the river crossing south of Alderwatch",
+   1
+  ],
+  [
+   "Bowman's Hollow, the overgrown ravine beside the old orchard road",
+   1
+  ],
+  [
+   "Brandt farm",
+   1
+  ],
+  [
+   "Bren's fish stall",
+   1
+  ],
+  [
+   "Bridge road, half mile short of the ford",
+   1
+  ],
+  [
+   "Broken Latch",
+   1
+  ],
+  [
+   "Buyer of Hides, Fangs, Horn, Guts and Bones",
+   1
+  ],
+  [
+   "Chandler's Row",
+   1
+  ],
+  [
+   "Chandler's shop on Dyer's Lane",
+   1
+  ],
+  [
+   "Circle hall on Ropewalk",
+   1
+  ],
+  [
+   "Cleansing Temple",
+   1
+  ],
+  [
+   "Corner by the smith",
+   1
+  ],
+  [
+   "Crowan's Mill millpond and sluice, two miles east of Alderwatch",
+   1
+  ],
+  [
+   "Deylmere's Readings & Requisites",
+   1
+  ],
+  [
+   "Dock Street",
+   1
+  ],
+  [
+   "Dunmore market",
+   1
+  ],
+  [
+   "Facinatus the apothecary's shop",
+   1
+  ],
+  [
+   "Fairholme",
+   1
+  ],
+  [
+   "Far bank of the mill causeway",
+   1
+  ],
+  [
+   "Ferren's croft",
+   1
+  ],
+  [
+   "Fish Gate ferry",
+   1
+  ],
+  [
+   "Furrier two streets down",
+   1
+  ],
+  [
+   "Gap in the stone wall on the west road",
+   1
+  ],
+  [
+   "Gorsefield pastures west of Ashbridge",
+   1
+  ],
+  [
+   "Halloran house",
+   1
+  ],
+  [
+   "Halloran house kitchen",
+   1
+  ],
+  [
+   "Halloran house main room",
+   1
+  ],
+  [
+   "Halloran kitchen",
+   1
+  ],
+  [
+   "Halloran low field",
+   1
+  ],
+  [
+   "Halloran steading",
+   1
+  ],
+  [
+   "Halloran yard",
+   1
+  ],
+  [
+   "Hargun & Sons — Hides, Fangs, Parts Bought Fair",
+   1
+  ],
+  [
+   "Harsk's farm on the mill road",
+   1
+  ],
+  [
+   "Hermit's cell and bell on the moor edge",
+   1
+  ],
+  [
+   "Market Row",
+   1
+  ],
+  [
+   "Marrow's Ford",
+   1
+  ],
+  [
+   "Meg's Supply",
+   1
+  ],
+  [
+   "Mill causeway",
+   1
+  ],
+  [
+   "Mother Wren's house",
+   1
+  ],
+  [
+   "Narrow pinch on the high road",
+   1
+  ],
+  [
+   "Old Crown chapel yard",
+   1
+  ],
+  [
+   "Old Crown road near the ruined chapel",
+   1
+  ],
+  [
+   "Old Crown warden house by the catacomb entrance on the south lane",
+   1
+  ],
+  [
+   "Osser's mill",
+   1
+  ],
+  [
+   "Provisioner's shop",
+   1
+  ],
+  [
+   "Quarry Ridge above the Slate Hollow quarry",
+   1
+  ],
+  [
+   "Reed-cutter's fence on the road south toward Alderwatch",
+   1
+  ],
+  [
+   "Ridge road by the second stone bridge",
+   1
+  ],
+  [
+   "Roadside Culvert on the West Road",
+   1
+  ],
+  [
+   "Room at the end of the landing, The Slaked Lime",
+   1
+  ],
+  [
+   "Rope and Kettle",
+   1
+  ],
+  [
+   "Serra's hut",
+   1
+  ],
+  [
+   "Shepherd's cot",
+   1
+  ],
+  [
+   "Tam's loft",
+   1
+  ],
+  [
+   "Tannery on Dyer's Row",
+   1
+  ],
+  [
+   "The Boatwright's",
+   1
+  ],
+  [
+   "The Copper Kettle",
+   1
+  ],
+  [
+   "The Drowned Otter",
+   1
+  ],
+  [
+   "The Oak and Barrel",
+   1
+  ],
+  [
+   "The Slaked Lime",
+   1
+  ],
+  [
+   "Tomen's meadow",
+   1
+  ],
+  [
+   "Upstairs room at The Slaked Lime",
+   1
+  ],
+  [
+   "Vasse dyer's house on Green Street",
+   1
+  ],
+  [
+   "Waystone by the alders on the west road",
+   1
+  ],
+  [
+   "Weapon shop on the market square",
+   1
+  ],
+  [
+   "Westman's Walk, the wooded ridge road northwest of Alderwatch",
+   1
+  ],
+  [
+   "Widow Marek's house",
+   1
+  ],
+  [
+   "Widow Selby's plot",
+   1
+  ],
+  [
+   "alders on the west road",
+   1
+  ],
+  [
+   "almshouse on the far bank",
+   1
+  ],
+  [
+   "burnt ruin with tunnel breach",
+   1
+  ],
+  [
+   "clay-bank narrows on the ford road",
+   1
+  ],
+  [
+   "corner by the grain market",
+   1
+  ],
+  [
+   "drain corner",
+   1
+  ],
+  [
+   "drovers' camp at the river ford",
+   1
+  ],
+  [
+   "east fold below the moss-grown hill",
+   1
+  ],
+  [
+   "eel weirs and reedbanks by the river near Ashbridge",
+   1
+  ],
+  [
+   "far bank of the river",
+   1
+  ],
+  [
+   "fishmongers' quay, Alderwatch riverfront",
+   1
+  ],
+  [
+   "flooded cut through the meadow",
+   1
+  ],
+  [
+   "flooded hollow on the ridge road",
+   1
+  ],
+  [
+   "flooded lane behind the tithe barn",
+   1
+  ],
+  [
+   "flooded quarry",
+   1
+  ],
+  [
+   "flooded stretch of the ridge road",
+   1
+  ],
+  [
+   "foot of the mill bridge",
+   1
+  ],
+  [
+   "gap in the drystone wall on the bridge road",
+   1
+  ],
+  [
+   "hedgerows of Cinderhook Fields",
+   1
+  ],
+  [
+   "market district of Ashbridge",
+   1
+  ],
+  [
+   "market square",
+   1
+  ],
+  [
+   "material broker's shop on Cooper's Row",
+   1
+  ],
+  [
+   "mill road turning",
+   1
+  ],
+  [
+   "moot hall",
+   1
+  ],
+  [
+   "narrows of the quarry track between spoil heap and thorn thicket",
+   1
+  ],
+  [
+   "old brick kiln ruins on the south bank",
+   1
+  ],
+  [
+   "old bridge",
+   1
+  ],
+  [
+   "old charcoal burner's hut",
+   1
+  ],
+  [
+   "provisioner's stall on the north row of the market",
+   1
+  ],
+  [
+   "reed bank",
+   1
+  ],
+  [
+   "reed shallows of the Alderwatch millpond",
+   1
+  ],
+  [
+   "ridge road cutting",
+   1
+  ],
+  [
+   "rise above the river bend",
+   1
+  ],
+  [
+   "river path below the thorn hedge",
+   1
+  ],
+  [
+   "riverside square with the torn market awning",
+   1
+  ],
+  [
+   "roadside inn toward Ashbridge",
+   1
+  ],
+  [
+   "roadside timber stands along the King's Road",
+   1
+  ],
+  [
+   "roadside west of Alderwatch",
+   1
+  ],
+  [
+   "shelter shed on the rise above the ford",
+   1
+  ],
+  [
+   "storehouse by the market",
+   1
+  ],
+  [
+   "tanner's yard",
+   1
+  ],
+  [
+   "tanner's yard shortcut track",
+   1
+  ],
+  [
+   "tannery runoff ditch, Ashbridge outskirts",
+   1
+  ],
+  [
+   "tanning ditches of the Willow Dens yard",
+   1
+  ],
+  [
+   "terraced orchard rows east of Alderwatch",
+   1
+  ],
+  [
+   "terraced vineyards on the Duskreach slopes",
+   1
+  ],
+  [
+   "the Bonefield common west of Ashbridge",
+   1
+  ],
+  [
+   "the Coldwell boathouses and reed bank on the Coldwell water, north of Alderwatch",
+   1
+  ],
+  [
+   "the Drowned Ford on the old Valedorn road",
+   1
+  ],
+  [
+   "the Fowl-Mire goose pens and the reed margins around them",
+   1
+  ],
+  [
+   "the Mended Herron",
+   1
+  ],
+  [
+   "the Millbrook market-garden plots south of Alderwatch",
+   1
+  ],
+  [
+   "the Pilgrim's Rest by the east gate",
+   1
+  ],
+  [
+   "the Weary Cart",
+   1
+  ],
+  [
+   "the Weary Ox",
+   1
+  ],
+  [
+   "the barrow burial field north of the ruined chapel",
+   1
+  ],
+  [
+   "the curing sheds and scrap yards along Tanners' Row, Alderwatch",
+   1
+  ],
+  [
+   "the dead willow",
+   1
+  ],
+  [
+   "the den of pale wolves around the fallen rot-crystal in Winter Hollow",
+   1
+  ],
+  [
+   "the docks",
+   1
+  ],
+  [
+   "the east gate of Alderwatch",
+   1
+  ],
+  [
+   "the east road by the fish cart",
+   1
+  ],
+  [
+   "the eel-weirs on the Duskreach reed flats",
+   1
+  ],
+  [
+   "the ferry landing and stone shallows at Stoneford crossing",
+   1
+  ],
+  [
+   "the fletcher's stall",
+   1
+  ],
+  [
+   "the ford",
+   1
+  ],
+  [
+   "the fords and willow brakes at the Nine Mile Crossing east of Alderwatch",
+   1
+  ],
+  [
+   "the gorge thickets along the drovers' road west of Alderwatch",
+   1
+  ],
+  [
+   "the hayfields, hedges and wall breaks of Wicklow Meads south of Alderwatch",
+   1
+  ],
+  [
+   "the high pastures and rock shelves around the Snowmargin fold above the tree line",
+   1
+  ],
+  [
+   "the mill at Weirbridge",
+   1
+  ],
+  [
+   "the millpond pens at Ashbridge",
+   1
+  ],
+  [
+   "the millpond sluice and shallows below Alderwatch's mill",
+   1
+  ],
+  [
+   "the old Gibbet Hill overlooking the Crown Road",
+   1
+  ],
+  [
+   "the old barrow field by the Weeping Ford, west of Alderwatch",
+   1
+  ],
+  [
+   "the old pear orchard of Orchard Hollow, half a day east of Alderwatch",
+   1
+  ],
+  [
+   "the old quarry track",
+   1
+  ],
+  [
+   "the old quarry track east of Ashbridge",
+   1
+  ],
+  [
+   "the reed margins around the Fowl-Mire goose pens",
+   1
+  ],
+  [
+   "the ruined chapel",
+   1
+  ],
+  [
+   "the ruined chapel on the Old Crown road",
+   1
+  ],
+  [
+   "the stake-house",
+   1
+  ],
+  [
+   "the stone culvert under the Well Road, half a day's ride north of Alderwatch",
+   1
+  ],
+  [
+   "the tanner's yard on Channel Row",
+   1
+  ],
+  [
+   "the terraced orchards east of Alderwatch",
+   1
+  ],
+  [
+   "the treeline south of Ashbridge",
+   1
+  ],
+  [
+   "the water meadows",
+   1
+  ],
+  [
+   "the west furrows and forest edge at Harrowfield",
+   1
+  ],
+  [
+   "the widened causeway by the side path",
+   1
+  ],
+  [
+   "third bunk past the loom",
+   1
+  ],
+  [
+   "upstairs room at the Slaked Lime",
+   1
+  ],
+  [
+   "warden post at the market gate",
+   1
+  ],
+  [
+   "wayside shrine at the stream crossing",
+   1
+  ],
+  [
+   "west gate",
+   1
+  ]
+ ],
+ "npc_first_names_by_worlds": [
+  [
+   "Bren",
+   2
+  ],
+  [
+   "Dann",
+   2
+  ],
+  [
+   "Marta",
+   2
+  ],
+  [
+   "Aldous",
+   1
+  ],
+  [
+   "Asha",
+   1
+  ],
+  [
+   "Berta",
+   1
+  ],
+  [
+   "Birta",
+   1
+  ],
+  [
+   "Bors",
+   1
+  ],
+  [
+   "Brammel",
+   1
+  ],
+  [
+   "Brann",
+   1
+  ],
+  [
+   "Brannoc",
+   1
+  ],
+  [
+   "Brigid",
+   1
+  ],
+  [
+   "Dagny",
+   1
+  ],
+  [
+   "Dammar",
+   1
+  ],
+  [
+   "Dellan",
+   1
+  ],
+  [
+   "Dennel",
+   1
+  ],
+  [
+   "Deylmere",
+   1
+  ],
+  [
+   "Facinatus",
+   1
+  ],
+  [
+   "Garl",
+   1
+  ],
+  [
+   "Garrick",
+   1
+  ],
+  [
+   "Hal",
+   1
+  ],
+  [
+   "Harl",
+   1
+  ],
+  [
+   "Hessel",
+   1
+  ],
+  [
+   "Lia",
+   1
+  ],
+  [
+   "Madge",
+   1
+  ],
+  [
+   "Maren",
+   1
+  ],
+  [
+   "Marla",
+   1
+  ],
+  [
+   "Meg",
+   1
+  ],
+  [
+   "Merrin",
+   1
+  ],
+  [
+   "Mistress",
+   1
+  ],
+  [
+   "Mother",
+   1
+  ],
+  [
+   "Nesta",
+   1
+  ],
+  [
+   "Odd",
+   1
+  ],
+  [
+   "Ossen",
+   1
+  ],
+  [
+   "Osser",
+   1
+  ],
+  [
+   "Otty",
+   1
+  ],
+  [
+   "Pell",
+   1
+  ],
+  [
+   "Sera",
+   1
+  ],
+  [
+   "Serra",
+   1
+  ],
+  [
+   "Sorrel",
+   1
+  ],
+  [
+   "Tam",
+   1
+  ],
+  [
+   "Tamsin",
+   1
+  ],
+  [
+   "Tomen",
+   1
+  ],
+  [
+   "Vessa",
+   1
+  ],
+  [
+   "Widow",
+   1
+  ],
+  [
+   "Wren",
+   1
+  ]
+ ],
+ "clients_by_worlds": [
+  [
+   "Temple wardens of Alderwatch",
+   4
+  ],
+  [
+   "Adventurers' Guild of Ashbridge",
+   3
+  ],
+  [
+   "Alderwatch Toll-house of the Crown Road",
+   1
+  ],
+  [
+   "Alderwatch fishmongers' guild",
+   1
+  ],
+  [
+   "Alderwatch miller's cooperative",
+   1
+  ],
+  [
+   "Alderwatch millers' cooperative",
+   1
+  ],
+  [
+   "Ashbridge eel-fishers' wharf",
+   1
+  ],
+  [
+   "Ashbridge quarry track wainwrights",
+   1
+  ],
+  [
+   "Barley farmers of Cinderhook Fields",
+   1
+  ],
+  [
+   "Bonefield common shepherds",
+   1
+  ],
+  [
+   "Clay quarry foreman of the south bank",
+   1
+  ],
+  [
+   "Coaching-yard keepers of the King's Road mile-stations",
+   1
+  ],
+  [
+   "Corvin Hale, ferryman at the Stoneford crossing",
+   1
+  ],
+  [
+   "Drover's Cooperative of Alderwatch",
+   1
+  ],
+  [
+   "Drovers' Caravan League, west road",
+   1
+  ],
+  [
+   "Duskreach eel-fishers' association",
+   1
+  ],
+  [
+   "Eel Boat Cooperative of the Reed Flats",
+   1
+  ],
+  [
+   "Eel-boat owners of the Reed Flats weirs",
+   1
+  ],
+  [
+   "Eel-weir fishers of the Duskreach reed flats",
+   1
+  ],
+  [
+   "Falconer's Mews of Alderwatch",
+   1
+  ],
+  [
+   "Ferryman Odred, Blackman's Ford crossing",
+   1
+  ],
+  [
+   "Ford ferry-keeper of the Valedorn road",
+   1
+  ],
+  [
+   "Foreman Dagny of the Slate Hollow quarry",
+   1
+  ],
+  [
+   "Gravekeeper's office of Alderwatch",
+   1
+  ],
+  [
+   "Hamlet of Corley Fen",
+   1
+  ],
+  [
+   "Harriet Vell, Alderwatch miller",
+   1
+  ],
+  [
+   "Harrowfield field-reeve Melda Corryn",
+   1
+  ],
+  [
+   "Harrowfield hamlet elders",
+   1
+  ],
+  [
+   "Haulers' cartage yard of Ashbridge",
+   1
+  ],
+  [
+   "Hesta Crowan, miller at Crowan's Mill",
+   1
+  ],
+  [
+   "Marga Fenwick, market gardener of the Millbrook plots",
+   1
+  ],
+  [
+   "Master tanner Odrik of Ashbridge",
+   1
+  ],
+  [
+   "Millward Hessa of the Ashbridge millpond",
+   1
+  ],
+  [
+   "Orchard Hollow cider cooperative",
+   1
+  ],
+  [
+   "Orchardmen's League of the eastern terraces",
+   1
+  ],
+  [
+   "Quarry track haulers' cartel of Ashbridge",
+   1
+  ],
+  [
+   "Quarry track hauliers' cartel",
+   1
+  ],
+  [
+   "Reed Flats eel fishermen",
+   1
+  ],
+  [
+   "Sheep reeves of the Gorsefield hamlets",
+   1
+  ],
+  [
+   "Sheepdrovers' guild of the Crown road",
+   1
+  ],
+  [
+   "Shepherd Adelric of the Winter Hollow",
+   1
+  ],
+  [
+   "Shepherds of the Bonefield common",
+   1
+  ],
+  [
+   "Temple Wardens of Alderwatch",
+   1
+  ],
+  [
+   "Terraced vineyard keeper, Duskreach slopes",
+   1
+  ],
+  [
+   "The Alderwatch road-wardens' tollhouse",
+   1
+  ],
+  [
+   "The Fowl-Mire gooselords' pen association",
+   1
+  ],
+  [
+   "The Redfern charcoal burners' camp",
+   1
+  ],
+  [
+   "The charcoal-burners' camp of the Hollow fringe",
+   1
+  ],
+  [
+   "The temple wardens of Alderwatch",
+   1
+  ],
+  [
+   "Warden Ansel of the Valedorn Crown orchards",
+   1
+  ],
+  [
+   "Warden Hessa of the Valedorn Crown orchards",
+   1
+  ],
+  [
+   "Warden Odric of the ruined chapel",
+   1
+  ],
+  [
+   "Warden Ottel, Tanners' Row watch",
+   1
+  ],
+  [
+   "Warden of Bridges, Alderwatch Crown Roads Office",
+   1
+  ],
+  [
+   "Warden-Captain Elsbeth, Alderwatch wall garrison",
+   1
+  ],
+  [
+   "Wardens of the Fowl-Mire goose pens",
+   1
+  ],
+  [
+   "Willow Dens tanners' yard",
+   1
+  ],
+  [
+   "millpond pen keepers of Ashbridge",
+   1
+  ],
+  [
+   "the Alderwatch drovers' guild",
+   1
+  ],
+  [
+   "the Coldwell fishing sheds association",
+   1
+  ],
+  [
+   "the Wicklow Meads commoners' committee",
+   1
+  ],
+  [
+   "the high pastures shepherds of the Snowmargin fold",
+   1
+  ],
+  [
+   "the temple wardens of Alderwatch",
+   1
+  ]
+ ],
+ "worlds_detail": {
+  "3509323178": {
+   "series": [
+    "openrouter-20261127-ac-234",
+    "openrouter-20261127-ae-235",
+    "openrouter-20261127-af-235",
+    "openrouter-20261127-ag-235",
+    "openrouter-20261127-ah-235",
+    "openrouter-20261127-ai-235",
+    "openrouter-20261127-aj-235",
+    "openrouter-20261127-ak-235",
+    "openrouter-20261127-am-235",
+    "openrouter-20261127-ash-244",
+    "openrouter-20261127-b-222",
+    "openrouter-20261127-birch-247",
+    "openrouter-20261127-c-223",
+    "openrouter-20261127-cypress-250",
+    "openrouter-20261127-d-224",
+    "openrouter-20261127-elm-250",
+    "openrouter-20261127-ember-241",
+    "openrouter-20261127-f-225",
+    "openrouter-20261127-fern-250",
+    "openrouter-20261127-h-226",
+    "openrouter-20261127-hazel-248",
+    "openrouter-20261127-hearth-243",
+    "openrouter-20261127-heron-250",
+    "openrouter-20261127-i-227",
+    "openrouter-20261127-juniper-249",
+    "openrouter-20261127-kestrel-250",
+    "openrouter-20261127-l-229",
+    "openrouter-20261127-lantern-244",
+    "openrouter-20261127-linden-246",
+    "openrouter-20261127-m-230",
+    "openrouter-20261127-martin-251",
+    "openrouter-20261127-moss-242",
+    "openrouter-20261127-n-231",
+    "openrouter-20261127-oriole-251",
+    "openrouter-20261127-pine-250",
+    "openrouter-20261127-quill-244",
+    "openrouter-20261127-reed-251",
+    "openrouter-20261127-rook-250",
+    "openrouter-20261127-rowan-244",
+    "openrouter-20261127-sage-248",
+    "openrouter-20261127-swift-250",
+    "openrouter-20261127-vale-242",
+    "openrouter-20261127-willow-247",
+    "openrouter-20261127-x-233",
+    "openrouter-20261127-z-234",
+    "openrouter-20261128-e-rank-263",
+    "openrouter-20261128-fundament-262"
+   ],
+   "start": "loc.alderwatch",
+   "places": {
+    "the millpond sluice and shallows below Alderwatch's mill": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "snapping turtle"
+    },
+    "the terraced orchards east of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wild boar"
+    },
+    "the gorge thickets along the drovers' road west of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wolf"
+    },
+    "the barrow burial field north of the ruined chapel": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "ghoul"
+    },
+    "market square": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "The Slaked Lime": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "The Boatwright's": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Upstairs room at The Slaked Lime": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch.the_slaked_lime",
+     "species": null
+    },
+    "Alderwatch market square": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the fletcher's stall": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch.alderwatch_market_square",
+     "species": null
+    },
+    "Provisioner's shop": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Room at the end of the landing, The Slaked Lime": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch.the_slaked_lime",
+     "species": null
+    },
+    "provisioner's stall on the north row of the market": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Deylmere's Readings & Requisites": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the fords and willow brakes at the Nine Mile Crossing east of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wolf"
+    },
+    "the hayfields, hedges and wall breaks of Wicklow Meads south of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "boar"
+    },
+    "the Coldwell boathouses and reed bank on the Coldwell water, north of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "bear"
+    },
+    "the high pastures and rock shelves around the Snowmargin fold above the tree line": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "great feline"
+    },
+    "Tannery on Dyer's Row": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Reed-cutter's fence on the road south toward Alderwatch": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Cleansing Temple": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Circle hall on Ropewalk": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Furrier two streets down": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "moot hall": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "material broker's shop on Cooper's Row": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Weapon shop on the market square": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch.market_square",
+     "species": null
+    },
+    "upstairs room at the Slaked Lime": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch.the_slaked_lime",
+     "species": null
+    },
+    "the Weary Cart": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "foot of the mill bridge": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Broken Latch": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "west gate": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "old bridge": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Dock Street": {
+     "kind": "district",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    }
+   },
+   "npcs": {
+    "Ossen": "lean man in a patched leather jerkin, smell of cheap ale about him, dice cup in hand, has been down in the catacombs twi",
+    "Garrick": "broad woman in ringmail, sitting on a bench, pretending not to listen",
+    "Tamsin Reed": "leads Kettle's Company (4 strong), hired blades of a local house",
+    "Madge": "broad woman with flour on her forearms, hauling a small barrel onto a shoulder-shelf behind the counter",
+    "Deylmere": "small, grey, precise man, spectacles on a chain, copying a page in an even hand",
+    "Mistress Corr": "broad woman with work-worn hands in a carter's coat, comes in fast, plants a flat hand on the counter",
+    "Dennel": "old man who has fished that water forty years, sits his bench by the well regardless of weather"
+   },
+   "clients": {
+    "Alderwatch miller's cooperative": "Cull the Millpond Snapping Turtles",
+    "Warden Hessa of the Valedorn Crown orchards": "Thin the Orchard Boar Sounder",
+    "Sheepdrovers' guild of the Crown road": "Cull the Gorge Wolves",
+    "Temple wardens of Alderwatch": "Clear the Old Crown Catacombs, Level 1",
+    "Falconer's Mews of Alderwatch": "Cull the Thornfin Kestrels",
+    "The Redfern charcoal burners' camp": "Cull the Boar of the Redfern Drives",
+    "Eel Boat Cooperative of the Reed Flats": "Cull the Reedbank Water Wyrms",
+    "Hamlet of Corley Fen": "Cull the Howling Pack of Corley Fen",
+    "Temple Wardens of Alderwatch": "Clear Old Crown Catacombs level 2",
+    "the Alderwatch drovers' guild": "Cull the Ford Wolves of the Nine Mile Crossing",
+    "the Wicklow Meads commoners' committee": "Thin the Boar Sounder Rooting the Wicklow Meads",
+    "the Coldwell fishing sheds association": "Rid the Coldwell Boathouses of the Dock Bear",
+    "the high pastures shepherds of the Snowmargin fold": "Cull the Snowmargin Cats at the High Pastures",
+    "the temple wardens of Alderwatch": "Secure Level 2 of the Old Crown Catacombs",
+    "Harriet Vell, Alderwatch miller": "Cull Snapping Turtles at the Millpond Sluice",
+    "Orchardmen's League of the eastern terraces": "Cull Boars in the Terraced Orchards",
+    "Drovers' Caravan League, west road": "Cull Wolves Along the Drovers' Road",
+    "Warden Odric of the ruined chapel": "Cull Ghouls in the Barrow Burial Field"
+   }
+  },
+  "3042268705": {
+   "series": [
+    "openrouter-20261127-ab-234",
+    "openrouter-20261127-ad-234",
+    "openrouter-20261127-k-229",
+    "openrouter-20261127-s-232",
+    "openrouter-20261127-t-232",
+    "openrouter-20261128-narrator-ab-265"
+   ],
+   "start": "loc.ashbridge",
+   "places": {
+    "the old quarry track east of Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "quarry track boar"
+    },
+    "the eel-weirs on the Duskreach reed flats": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "reedflat wolf"
+    },
+    "the millpond pens at Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "millpond marsh cat"
+    },
+    "the Bonefield common west of Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "Bonefield ridge serpent"
+    },
+    "The Copper Kettle": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "the east road by the fish cart": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the stake-house": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+     "species": null
+    },
+    "the widened causeway by the side path": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Ashbridge market district": {
+     "kind": "district",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Hargun & Sons — Hides, Fangs, Parts Bought Fair": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge.ashbridge_market_district",
+     "species": null
+    },
+    "market district of Ashbridge": {
+     "kind": "district",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Buyer of Hides, Fangs, Horn, Guts and Bones": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge.market_district_of_ashbridge",
+     "species": null
+    },
+    "reed bank": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+     "species": null
+    }
+   },
+   "npcs": {},
+   "clients": {
+    "Quarry track haulers' cartel of Ashbridge": "Cull the Quarry Track Boars",
+    "Eel-weir fishers of the Duskreach reed flats": "Thin the Reedflat Wolves",
+    "Millward Hessa of the Ashbridge millpond": "A Single Beast at the Millpond",
+    "Shepherds of the Bonefield common": "Cull the Bonefield Serpents",
+    "Adventurers' Guild of Ashbridge": "Clear Mossback Warrens Level 1",
+    "Ashbridge quarry track wainwrights": "Cull the Quarry Track Boars",
+    "Duskreach eel-fishers' association": "Thin the Reedflat Wolves at the Eel-Weirs",
+    "millpond pen keepers of Ashbridge": "Cull the Millpond Marsh Cat",
+    "Bonefield common shepherds": "Cull the Bonefield Ridge Serpents"
+   }
+  },
+  "526138360": {
+   "series": [
+    "openrouter-20261127-aa-234",
+    "openrouter-20261127-e-224",
+    "openrouter-20261127-flint-243",
+    "openrouter-20261127-g-226",
+    "openrouter-20261127-j-228",
+    "openrouter-20261127-o-231",
+    "openrouter-20261127-p-231",
+    "openrouter-20261127-q-232",
+    "openrouter-20261127-r-232",
+    "openrouter-20261127-slate-242",
+    "openrouter-20261127-u-233",
+    "openrouter-20261127-v-233",
+    "openrouter-20261127-w-233",
+    "openrouter-20261127-y-234"
+   ],
+   "start": "loc.ashbridge",
+   "places": {
+    "old quarry track east of Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "giant whip strider"
+    },
+    "eel-weirs of the Reed Flats": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "bog strider"
+    },
+    "terraced vineyards on the Duskreach slopes": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "burrow boar"
+    },
+    "flooded quarry": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "east fold below the moss-grown hill": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "burnt ruin with tunnel breach": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.east_fold_below_the_moss_grown_hill",
+     "species": null
+    },
+    "narrows of the quarry track between spoil heap and thorn thicket": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+     "species": null
+    }
+   },
+   "npcs": {
+    "Dammar": "scrawny forty-something man in a patched fisherman's oilskin, hand-line wound on a bottle, reed creel, pale dug-up roots"
+   },
+   "clients": {
+    "Haulers' cartage yard of Ashbridge": "Cull the Quarry Track Striders",
+    "Reed Flats eel fishermen": "Cull the Eel-Weir Bog Striders",
+    "Terraced vineyard keeper, Duskreach slopes": "Cull the Vineyard Root-Gnawers",
+    "Adventurers' Guild of Ashbridge": "Clear Mossback Warrens Level 1"
+   }
+  },
+  "717544094": {
+   "series": [
+    "openrouter-20261128-narrator-ab-265",
+    "openrouter-20261128-ortsidentitaet-264"
+   ],
+   "start": "loc.alderwatch",
+   "places": {
+    "reed shallows of the Alderwatch millpond": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "snapping turtle"
+    },
+    "terraced orchard rows east of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wild boar"
+    },
+    "Barrowfield burial mounds north of the river ford": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "ghoul"
+    },
+    "Quarry Ridge above the Slate Hollow quarry": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "cockatrice"
+    },
+    "Market Row": {
+     "kind": "district",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Meg's Supply": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch.market_row",
+     "species": null
+    },
+    "alders on the west road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Old Crown chapel yard": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Waystone by the alders on the west road": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "roadside west of Alderwatch": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "wayside shrine at the stream crossing": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "clay-bank narrows on the ford road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "fishmongers' quay, Alderwatch riverfront": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "feral cat"
+    },
+    "tanning ditches of the Willow Dens yard": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "giant marsh centipede"
+    },
+    "the Drowned Ford on the old Valedorn road": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "Drowned Ford serpent"
+    },
+    "Alder stand on the west road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Westman's Walk, the wooded ridge road northwest of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "ridge wolf"
+    },
+    "Blackman's Ford, the river crossing south of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "great mire serpent"
+    },
+    "Bowman's Hollow, the overgrown ravine beside the old orchard road": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "goblin"
+    },
+    "Roadside Culvert on the West Road": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Chandler's shop on Dyer's Lane": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Corner by the smith": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Gap in the stone wall on the west road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    }
+   },
+   "npcs": {},
+   "clients": {
+    "Alderwatch millers' cooperative": "Cull the Millpond Snapping Turtles",
+    "Warden Ansel of the Valedorn Crown orchards": "Thin the Orchard Boar Sounder",
+    "Gravekeeper's office of Alderwatch": "Cull the Barrowfield Ghouls",
+    "Foreman Dagny of the Slate Hollow quarry": "Cull the Quarry Ridge Cockatrice",
+    "Temple wardens of Alderwatch": "Clear the Old Crown Catacombs, Level 1",
+    "Alderwatch fishmongers' guild": "Cull the Feral Cat Prowling the Fishmongers' Quay",
+    "Willow Dens tanners' yard": "Cull the Centipedes in the Tanning Ditches",
+    "Ford ferry-keeper of the Valedorn road": "Cull the Drowned Ford Serpent",
+    "Drover's Cooperative of Alderwatch": "Cull 4 Ridge Wolves on the Westman's Walk",
+    "Ferryman Odred, Blackman's Ford crossing": "Hunt the Mire Serpent at Blackman's Ford",
+    "Warden-Captain Elsbeth, Alderwatch wall garrison": "Thin the Bowman's Hollow Goblins"
+   }
+  },
+  "1466412210": {
+   "series": [
+    "openrouter-20261127-al-235"
+   ],
+   "start": "loc.ashbridge",
+   "places": {
+    "old quarry track east of Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "boar"
+    },
+    "eel weirs and reedbanks by the river near Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "water serpent"
+    },
+    "tannery runoff ditch, Ashbridge outskirts": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "giant rat"
+    },
+    "Gorsefield pastures west of Ashbridge": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.duskreach",
+     "species": "wolf"
+    }
+   },
+   "npcs": {},
+   "clients": {
+    "Quarry track hauliers' cartel": "Cull the Quarry Track Boars",
+    "Ashbridge eel-fishers' wharf": "Thin the Reedbank Serpents",
+    "Master tanner Odrik of Ashbridge": "A Single Beast at the Tannery Runoff",
+    "Sheep reeves of the Gorsefield hamlets": "Cull the Gorsefield Wolves",
+    "Adventurers' Guild of Ashbridge": "Clear Mossback Warrens Level 1"
+   }
+  },
+  "2716486382": {
+   "series": [
+    "openrouter-20261124-kontinuitaet-a-209",
+    "openrouter-20261124-kontinuitaet-b-210",
+    "openrouter-20261124-kontinuitaet-fokus",
+    "openrouter-20261124-kontinuitaet-pilot-210",
+    "openrouter-20261124-kontinuitaet-zusatz-wren-210",
+    "openrouter-20261124-langzeit-211",
+    "openrouter-20261124-trust-b-208",
+    "openrouter-20261124-trust-c-208"
+   ],
+   "start": "loc.ashbridge",
+   "places": {
+    "Halloran steading": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Brandt farm": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Widow Selby's plot": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Mother Wren's house": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Halloran house main room": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "Ferren's croft": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "drovers' camp at the river ford": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "rise above the river bend": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Dunmore market": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Halloran house": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "Widow Marek's house": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Tam's loft": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.halloran_steading.halloran_house",
+     "species": null
+    },
+    "Halloran yard": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "Vasse dyer's house on Green Street": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "corner by the grain market": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Fairholme": {
+     "kind": "settlement",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the ford": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Bridge road, half mile short of the ford": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "shelter shed on the rise above the ford": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.the_ford",
+     "species": null
+    },
+    "flooded cut through the meadow": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Tomen's meadow": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Berta's crossing": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.the_ford",
+     "species": null
+    },
+    "gap in the drystone wall on the bridge road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Narrow pinch on the high road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "almshouse on the far bank": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Fish Gate ferry": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "far bank of the river": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "flooded hollow on the ridge road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "ridge road cutting": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "flooded stretch of the ridge road": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Halloran house kitchen": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "Ashbridge gate": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "the docks": {
+     "kind": "district",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "the Weary Ox": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Bren's fish stall": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "drain corner": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "the water meadows": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the mill at Weirbridge": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the old quarry track": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the treeline south of Ashbridge": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "river path below the thorn hedge": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "the dead willow": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Chandler's Row": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "roadside inn toward Ashbridge": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Shepherd's cot": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Mill causeway": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Far bank of the mill causeway": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Halloran low field": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Hermit's cell and bell on the moor edge": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "storehouse by the market": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    },
+    "Halloran kitchen": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.halloran_steading",
+     "species": null
+    },
+    "mill road turning": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Ridge road by the second stone bridge": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "Osser's mill": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "old charcoal burner's hut": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.duskreach",
+     "species": null
+    },
+    "flooded lane behind the tithe barn": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.ashbridge",
+     "species": null
+    }
+   },
+   "npcs": {
+    "Maren Halloran": "big man gone thick around the middle, gray-bearded, sleeves rolled over heavy forearms, chews as he talks, spits to the ",
+    "Dann": "a man on the stone cart who stood up and looked over without answering",
+    "Pell": "a boy who packed the wagon bed, treading sheaf layers down with his boots, whooped as the rain chased the wagon into the",
+    "Tam Halloran": "Maren's nineteen-year-old son, thin and gray around the mouth, fever settled in his chest, lying on the cot by the heart",
+    "Brigid Halloran": "(name via update)",
+    "Mother Wren": "grey hair pinned tight, apron over a dark dress, weathered face, low but carrying voice, unhurried",
+    "Asha": "Tam's mother, small and square through the shoulders, gray coming into dark hair, cooking at the hearth bench",
+    "Brann Trask": "thin, stooped old man with wet boots and an apron, a dishcloth in one hand; Mother Wren's man",
+    "Widow Marek": "small and round and sharp-eyed, keeps beehives, has lent Mother Wren the mule Sorrel for ten years",
+    "Wren": "short, broad woman in a dark rain-soaked shawl, hair plastered flat, basket over one arm, smell of childbirth and lamp s",
+    "Dann Halloran": "(name via update)",
+    "Tam": "Marta's youngest, nineteen; behind the hung cloth, coughing hollow and dragging, by evening he doesn't know where he is,",
+    "Nesta": "the girl of the Halloran household, pushed the porridge bowl at Alaric with a look that refused refusal",
+    "Tomen": "neighbor from up the lane, lan-thin, rain-caped, mud to the knee",
+    "Bors": "(name via update)",
+    "Berta": "a woman come up behind on the piebald, storm wind picking at her hood, doing her own sums as the water rises",
+    "Hessel": "big lad in an oilcloth gone gray with wear, stands in the gap with a felled birch dragged crooked across the track, dema",
+    "Marta Halloran": "Halloran's wife, hand rough as bark, appraising look, wipes her hand on her apron before offering it",
+    "Odd": "big through the shoulders and the hands, shapeless oiled hat, rope belt, low rough voice",
+    "Marta": "broad through the shoulders, gray-streaked hair pinned back tight, strong forearms dusted with flour, looked Alaric over",
+    "Meg": "one of Dann's young sisters, shelling peas at the kitchen table; sent to bring broth",
+    "Bren": "squat man with a leather apron, hands gone white at the fingertips from thirty years of brine",
+    "Hal": "voice from the back of the Weary Ox, unbothered about his beer tasting of the barrel",
+    "Otty": "old woman selling kindling and bent nails off a handcart, half out from the drain corner, talks a great deal",
+    "Aldous Merrick": "older lean gray-whiskered man in a coat too good for the mud, carries a stick he doesn't need; keeps the land on the hil",
+    "Garl": "square man with a counting look, wax tablet and slate pencil behind his ear",
+    "Sorrel": "(name via update)",
+    "Lia Halloran": "gray-haired woman with a shawl over her shoulders, cold fingers, a grip firmer than her size suggested, voice held level",
+    "Osser": "big grey-bearded man, forearms like ham hocks, sleeves rolled, hauling sacks in the mill yard",
+    "Birta": "(name via update)"
+   },
+   "clients": {}
+  },
+  "310361370": {
+   "series": [
+    "openrouter-20261124-kontinuitaet-fokus",
+    "openrouter-20261124-langzeit-211"
+   ],
+   "start": "loc.alderwatch",
+   "places": {
+    "the Fowl-Mire goose pens and the reed margins around them": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "mire serpent"
+    },
+    "the west furrows and forest edge at Harrowfield": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "tusker boar"
+    },
+    "the old Gibbet Hill overlooking the Crown Road": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "gibbet goblin"
+    },
+    "the den of pale wolves around the fallen rot-crystal in Winter Hollow": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "rot-crystal wolf"
+    },
+    "The Oak and Barrel": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Facinatus the apothecary's shop": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the Mended Herron": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the Pilgrim's Rest by the east gate": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "riverside square with the torn market awning": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the reed margins around the Fowl-Mire goose pens": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "mire serpent"
+    },
+    "the east gate of Alderwatch": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "roadside timber stands along the King's Road": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "gray wolf"
+    },
+    "eel-weirs of the Reed Flats": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "bog strider"
+    },
+    "hedgerows of Cinderhook Fields": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wild boar"
+    },
+    "old brick kiln ruins on the south bank": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "feral dog"
+    },
+    "Serra's hut": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Rope and Kettle": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "third bunk past the loom": {
+     "kind": "interior",
+     "by": "reply",
+     "parent": "loc.alderwatch.rope_and_kettle",
+     "species": null
+    },
+    "warden post at the market gate": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Old Crown warden house by the catacomb entrance on the south lane": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "tanner's yard shortcut track": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "tanner's yard": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the curing sheds and scrap yards along Tanners' Row, Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "loc.alderwatch",
+     "species": "feral dogs"
+    },
+    "the Millbrook market-garden plots south of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "wild boar"
+    },
+    "the old pear orchard of Orchard Hollow, half a day east of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "giant hornets"
+    },
+    "the ferry landing and stone shallows at Stoneford crossing": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "marsh adders"
+    },
+    "Old Crown road near the ruined chapel": {
+     "kind": "wilderness",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "the ruined chapel on the Old Crown road": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "the ruined chapel": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.old_crown_road_near_the_ruined_chapel",
+     "species": null
+    }
+   },
+   "npcs": {
+    "Dellan": "young fellow with a bolt of wavy dark hair, day old off the farm, new Novice who took the Level 1 catacombs this morning",
+    "Facinatus": "long-nosed, long-fingered man grinding something in a mortar, works with disciplined patience, finishes his pestle turn ",
+    "Brannoc": "round-faced novice with a novice's plate on a cord at his throat, stubble on his jaw, has been down catacombs level one ",
+    "Merrin": "low, slightly roughened voice, unhurried tread, measures a companion's gear with a look",
+    "Serra": "old woman, seamed face, quick eyes, keeps the ledger and seal of the catacomb door at a bench by her hut",
+    "Marla": "wipes tables, takes orders without ceremony, sweeps coin into her apron without counting",
+    "Vessa": "a neighbour at the next step, shawl on her shoulders, flat morning voice, guarded but not unfriendly, carries a bucket",
+    "Harl": "older warden at the market gate post, grey in his beard, doesn't smile",
+    "Dagny": "(name via update)",
+    "Bren": "man in his forties, mud to the knee, sprained ankle from a tipped handcart loaded with firewood, travelling with a curly",
+    "Marta": "Bren's daughter, a girl of perhaps fifteen, ran out of the cottage door at the sight of him"
+   },
+   "clients": {
+    "Wardens of the Fowl-Mire goose pens": "Cull the Fowl-Mire Serpents",
+    "Harrowfield hamlet elders": "Drive Down the Boar of the West Furrows",
+    "Alderwatch Toll-house of the Crown Road": "Thin the Gibbet-Hill Goblins",
+    "Shepherd Adelric of the Winter Hollow": "Purge the Rot-Crystal Wolves",
+    "Temple wardens of Alderwatch": "Clear the Old Crown Catacombs, Level 1",
+    "The Fowl-Mire gooselords' pen association": "Cull Mire Serpents at the Fowl-Mire Goose Pens",
+    "Harrowfield field-reeve Melda Corryn": "Cull Tusker Boars on the Harrowfield West Furrows",
+    "The Alderwatch road-wardens' tollhouse": "Clear Gibbet Goblins from the Crown Road Overlook",
+    "The charcoal-burners' camp of the Hollow fringe": "Cull Rot-Crystal Wolves of Winter Hollow",
+    "The temple wardens of Alderwatch": "Secure Old Crown Catacombs Level 1",
+    "Coaching-yard keepers of the King's Road mile-stations": "Cull the Wolf Pack of the King's Road",
+    "Eel-boat owners of the Reed Flats weirs": "Cull the Bog Striders at the Reed Flats",
+    "Barley farmers of Cinderhook Fields": "Cull the Burrow Boar of Cinderhook Fields",
+    "Clay quarry foreman of the south bank": "Thin the Feral Dogs of the Brick Kiln Ruins",
+    "Warden Ottel, Tanners' Row watch": "Feral Dogs at the Tannery Rows",
+    "Marga Fenwick, market gardener of the Millbrook plots": "Tusker in the Bean Rows",
+    "Orchard Hollow cider cooperative": "Hornets over the Orchard Hollow",
+    "Corvin Hale, ferryman at the Stoneford crossing": "Adders in the Ferry Stones"
+   }
+  },
+  "1242180955": {
+   "series": [
+    "openrouter-20261128-user18-ab-268"
+   ],
+   "start": "loc.alderwatch",
+   "places": {
+    "Marrow's Ford": {
+     "kind": "settlement",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Crowan's Mill millpond and sluice, two miles east of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "gnasher lizard"
+    },
+    "the stone culvert under the Well Road, half a day's ride north of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "banded rock serpent"
+    },
+    "the old barrow field by the Weeping Ford, west of Alderwatch": {
+     "kind": "site",
+     "by": "guild",
+     "parent": "realm.valedorn_crown",
+     "species": "barrow ghoul"
+    },
+    "Alderwatch east gate": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "Harsk's farm on the mill road": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "realm.valedorn_crown",
+     "species": null
+    },
+    "Alderwatch market square": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "The Drowned Otter": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    },
+    "the tanner's yard on Channel Row": {
+     "kind": "site",
+     "by": "reply",
+     "parent": "loc.alderwatch",
+     "species": null
+    }
+   },
+   "npcs": {
+    "Dann Weaver": "(name via update)",
+    "Sera": "woman with a bow, does the thinking, quick to complain",
+    "Brammel": "woman fifty-odd, grey braided hair, broken crooked nose, wind-chewed face, boiled-leather cuirass scarred across the che"
+   },
+   "clients": {
+    "Hesta Crowan, miller at Crowan's Mill": "Cull the Millpond Gnashers",
+    "Warden of Bridges, Alderwatch Crown Roads Office": "Cull the Serpent of the Well Road",
+    "Temple wardens of Alderwatch": "Clear Old Crown Catacombs, Level 1"
+   }
+  }
+ }
+}

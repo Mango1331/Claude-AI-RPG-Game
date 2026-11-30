@@ -1,0 +1,786 @@
+[
+ {
+  "run": "U01",
+  "build": ".155",
+  "folder": "testrun_10b/archiv/user-20261104-162404",
+  "builds_in_export": [
+   "4.3.0-c.6.6.155"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261104-162404/originals/chat.jsonl",
+     "messages": 75,
+     "min_i": 0,
+     "max_i": 74
+    },
+    "events": {
+     "path": "archiv/user-20261104-162404/originals/events.json",
+     "records": 67,
+     "events": 635,
+     "min_i": 0,
+     "max_i": 74
+    }
+   }
+  ],
+  "messages_dedup": 75,
+  "roles": {
+   "narrator": 32,
+   "user": 37,
+   "system": 6
+  },
+  "records_dedup": 67,
+  "events_dedup": 635
+ },
+ {
+  "run": "U02",
+  "build": ".157",
+  "folder": "testrun_10b/archiv/user-20261105-050449",
+  "builds_in_export": [
+   "4.3.0-c.6.6.157"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261105-050449/originals/chat.jsonl",
+     "messages": 75,
+     "min_i": 0,
+     "max_i": 74
+    },
+    "events": {
+     "path": "archiv/user-20261105-050449/originals/events.json",
+     "records": 69,
+     "events": 609,
+     "min_i": 0,
+     "max_i": 74
+    }
+   }
+  ],
+  "messages_dedup": 75,
+  "roles": {
+   "narrator": 33,
+   "user": 37,
+   "system": 5
+  },
+  "records_dedup": 69,
+  "events_dedup": 609
+ },
+ {
+  "run": "U04",
+  "build": ".159",
+  "folder": "testrun_10b/archiv/user-20261106-072640",
+  "builds_in_export": [
+   "4.3.0-c.6.6.159"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261106-072640/originals/chat.jsonl.gz",
+     "messages": 93,
+     "min_i": 0,
+     "max_i": 92
+    },
+    "events": {
+     "path": "archiv/user-20261106-072640/originals/events.json.gz",
+     "records": 78,
+     "events": 634,
+     "min_i": 0,
+     "max_i": 92
+    }
+   }
+  ],
+  "messages_dedup": 93,
+  "roles": {
+   "narrator": 37,
+   "user": 46,
+   "system": 10
+  },
+  "records_dedup": 78,
+  "events_dedup": 634
+ },
+ {
+  "run": "U05",
+  "build": ".202",
+  "folder": "testrun_10b/archiv/user-20261118-011503",
+  "builds_in_export": [
+   "4.3.0-c.6.6.202"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261118-011503/originals/chat.jsonl",
+     "messages": 15,
+     "min_i": 0,
+     "max_i": 14
+    },
+    "events": {
+     "path": "archiv/user-20261118-011503/originals/events.json",
+     "records": 13,
+     "events": 90,
+     "min_i": 0,
+     "max_i": 14
+    }
+   },
+   {
+    "chat": {
+     "path": "archiv/user-20261118-011503/originals/phase_b_chat.jsonl",
+     "messages": 31,
+     "min_i": 0,
+     "max_i": 30
+    },
+    "events": {
+     "path": "archiv/user-20261118-011503/originals/phase_b_events.json",
+     "records": 28,
+     "events": 243,
+     "min_i": 0,
+     "max_i": 29
+    }
+   },
+   {
+    "chat": {
+     "path": "archiv/user-20261118-011503/originals/phase_c_chat.jsonl",
+     "messages": 54,
+     "min_i": 0,
+     "max_i": 53
+    },
+    "events": {
+     "path": "archiv/user-20261118-011503/originals/phase_c_events.json",
+     "records": 41,
+     "events": 341,
+     "min_i": 0,
+     "max_i": 45
+    }
+   }
+  ],
+  "messages_dedup": 54,
+  "roles": {
+   "narrator": 20,
+   "user": 26,
+   "system": 8
+  },
+  "records_dedup": 41,
+  "events_dedup": 341
+ },
+ {
+  "run": "U06",
+  "build": ".203",
+  "folder": "testrun_10b/archiv/user-20261119-010838",
+  "builds_in_export": [
+   "4.3.0-c.6.6.203"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261119-010838/originals/Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms.jsonl",
+     "messages": 26,
+     "min_i": 0,
+     "max_i": 25
+    },
+    "events": {
+     "path": "archiv/user-20261119-010838/originals/avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-19@01h08m38s866ms_].json",
+     "records": 24,
+     "events": 190,
+     "min_i": 0,
+     "max_i": 25
+    }
+   }
+  ],
+  "messages_dedup": 26,
+  "roles": {
+   "narrator": 12,
+   "user": 12,
+   "system": 2
+  },
+  "records_dedup": 24,
+  "events_dedup": 190
+ },
+ {
+  "run": "U07",
+  "build": ".204",
+  "folder": "testrun_10b/archiv/user-20261121-171341-204",
+  "builds_in_export": [
+   "4.3.0-c.6.6.204"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "archiv/user-20261121-171341-204/ORIGINAL_CHAT.jsonl",
+     "messages": 13,
+     "min_i": 0,
+     "max_i": 12
+    },
+    "events": {
+     "path": "archiv/user-20261121-171341-204/ORIGINAL_EVENTS.json",
+     "records": 11,
+     "events": 73,
+     "min_i": 0,
+     "max_i": 12
+    }
+   },
+   {
+    "chat": {
+     "path": "archiv/user-20261121-171341-204/ORIGINAL_CHAT_PHASE2.jsonl",
+     "messages": 63,
+     "min_i": 0,
+     "max_i": 62
+    },
+    "events": {
+     "path": "archiv/user-20261121-171341-204/ORIGINAL_EVENTS_PHASE2.json",
+     "records": 58,
+     "events": 474,
+     "min_i": 0,
+     "max_i": 62
+    }
+   }
+  ],
+  "messages_dedup": 63,
+  "roles": {
+   "narrator": 27,
+   "user": 31,
+   "system": 5
+  },
+  "records_dedup": 58,
+  "events_dedup": 474
+ },
+ {
+  "run": "U08",
+  "build": ".205",
+  "folder": "testrun_10b/user-20261122-161817-205",
+  "builds_in_export": [
+   "4.3.0-c.6.6.205"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261122-161817-205/originals/chat.jsonl",
+     "messages": 65,
+     "min_i": 0,
+     "max_i": 64
+    },
+    "events": {
+     "path": "user-20261122-161817-205/originals/events.json",
+     "records": 60,
+     "events": 501,
+     "min_i": 0,
+     "max_i": 64
+    }
+   }
+  ],
+  "messages_dedup": 65,
+  "roles": {
+   "narrator": 28,
+   "user": 32,
+   "system": 5
+  },
+  "records_dedup": 60,
+  "events_dedup": 501
+ },
+ {
+  "run": "U09",
+  "build": ".207",
+  "folder": "testrun_10b/user-20261123-042623-207",
+  "builds_in_export": [
+   "4.3.0-c.6.6.207"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261123-042623-207/originals/chat.jsonl",
+     "messages": 27,
+     "min_i": 0,
+     "max_i": 26
+    },
+    "events": {
+     "path": "user-20261123-042623-207/originals/events.json",
+     "records": 25,
+     "events": 235,
+     "min_i": 0,
+     "max_i": 26
+    }
+   }
+  ],
+  "messages_dedup": 27,
+  "roles": {
+   "narrator": 12,
+   "user": 13,
+   "system": 2
+  },
+  "records_dedup": 25,
+  "events_dedup": 235
+ },
+ {
+  "run": "U10",
+  "build": ".207",
+  "folder": "testrun_10b/user-20261123-075443-207",
+  "builds_in_export": [
+   "4.3.0-c.6.6.207"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261123-075443-207/originals/chat.jsonl",
+     "messages": 31,
+     "min_i": 0,
+     "max_i": 30
+    },
+    "events": {
+     "path": "user-20261123-075443-207/originals/events.json",
+     "records": 27,
+     "events": 284,
+     "min_i": 0,
+     "max_i": 30
+    }
+   }
+  ],
+  "messages_dedup": 31,
+  "roles": {
+   "narrator": 13,
+   "user": 15,
+   "system": 3
+  },
+  "records_dedup": 27,
+  "events_dedup": 284
+ },
+ {
+  "run": "U11",
+  "build": ".208",
+  "folder": "testrun_10b/user-20261124-014928-208",
+  "builds_in_export": [
+   "4.3.0-c.6.6.208"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261124-014928-208/originals/chat.jsonl",
+     "messages": 27,
+     "min_i": 0,
+     "max_i": 26
+    },
+    "events": {
+     "path": "user-20261124-014928-208/originals/events.json",
+     "records": 25,
+     "events": 225,
+     "min_i": 0,
+     "max_i": 26
+    }
+   }
+  ],
+  "messages_dedup": 27,
+  "roles": {
+   "narrator": 12,
+   "user": 13,
+   "system": 2
+  },
+  "records_dedup": 25,
+  "events_dedup": 225
+ },
+ {
+  "run": "U12",
+  "build": ".211",
+  "folder": "testrun_10b/user-20261125-005145-211",
+  "builds_in_export": [
+   "4.3.0-c.6.6.211"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip::phase-a/chat.jsonl",
+     "messages": 61,
+     "min_i": 0,
+     "max_i": 60
+    },
+    "events": {
+     "path": "user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip::phase-a/events.json",
+     "records": 55,
+     "events": 421,
+     "min_i": 0,
+     "max_i": 59
+    }
+   },
+   {
+    "chat": {
+     "path": "user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip::phase-b/chat.jsonl",
+     "messages": 149,
+     "min_i": 0,
+     "max_i": 148
+    },
+    "events": {
+     "path": "user-20261125-005145-211/originals/User12_211_Quellenarchiv.zip::phase-b/events.json",
+     "records": 136,
+     "events": 1090,
+     "min_i": 0,
+     "max_i": 147
+    }
+   }
+  ],
+  "messages_dedup": 149,
+  "roles": {
+   "narrator": 66,
+   "user": 74,
+   "system": 9
+  },
+  "records_dedup": 136,
+  "events_dedup": 1090
+ },
+ {
+  "run": "U13",
+  "build": ".213",
+  "folder": "testrun_10b/user-20261125-212154-213",
+  "builds_in_export": [
+   "4.3.0-c.6.6.213"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261125-212154-213/originals/chat.jsonl",
+     "messages": 23,
+     "min_i": 0,
+     "max_i": 22
+    },
+    "events": {
+     "path": "user-20261125-212154-213/originals/avereth-events.json",
+     "records": 21,
+     "events": 175,
+     "min_i": 0,
+     "max_i": 22
+    }
+   }
+  ],
+  "messages_dedup": 23,
+  "roles": {
+   "narrator": 10,
+   "user": 11,
+   "system": 2
+  },
+  "records_dedup": 21,
+  "events_dedup": 175
+ },
+ {
+  "run": "U14",
+  "build": ".215",
+  "folder": "testrun_10b/user-20261126-010332-215",
+  "builds_in_export": [
+   "4.3.0-c.6.6.215"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261126-010332-215/originals/chat.jsonl",
+     "messages": 27,
+     "min_i": 0,
+     "max_i": 26
+    },
+    "events": {
+     "path": "user-20261126-010332-215/originals/avereth-events.json",
+     "records": 24,
+     "events": 214,
+     "min_i": 0,
+     "max_i": 25
+    }
+   }
+  ],
+  "messages_dedup": 27,
+  "roles": {
+   "narrator": 12,
+   "user": 13,
+   "system": 2
+  },
+  "records_dedup": 24,
+  "events_dedup": 214
+ },
+ {
+  "run": "U15",
+  "build": ".218",
+  "folder": "testrun_10b/user-20261126-085419-218",
+  "builds_in_export": [
+   "4.3.0-c.6.6.218"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261126-085419-218/originals/chat.jsonl",
+     "messages": 127,
+     "min_i": 0,
+     "max_i": 126
+    },
+    "events": {
+     "path": "user-20261126-085419-218/originals/avereth-events.json",
+     "records": 99,
+     "events": 979,
+     "min_i": 0,
+     "max_i": 126
+    }
+   }
+  ],
+  "messages_dedup": 127,
+  "roles": {
+   "narrator": 46,
+   "user": 63,
+   "system": 18
+  },
+  "records_dedup": 99,
+  "events_dedup": 979
+ },
+ {
+  "run": "U16",
+  "build": ".220",
+  "folder": "testrun_10b/user-20261126-233937-220",
+  "builds_in_export": [
+   "4.3.0-c.6.6.220"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261126-233937-220/originals/chat.jsonl",
+     "messages": 39,
+     "min_i": 0,
+     "max_i": 38
+    },
+    "events": {
+     "path": "user-20261126-233937-220/originals/avereth-events.json",
+     "records": 33,
+     "events": 259,
+     "min_i": 0,
+     "max_i": 38
+    }
+   }
+  ],
+  "messages_dedup": 39,
+  "roles": {
+   "narrator": 15,
+   "user": 19,
+   "system": 5
+  },
+  "records_dedup": 33,
+  "events_dedup": 259
+ },
+ {
+  "run": "U17",
+  "build": ".263",
+  "folder": "testrun_10b/user-20261128-051828-263",
+  "builds_in_export": [
+   "4.3.0-c.6.6.263"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261128-051828-263/originals/chat.jsonl",
+     "messages": 23,
+     "min_i": 0,
+     "max_i": 22
+    },
+    "events": {
+     "path": "user-20261128-051828-263/originals/avereth-events.json",
+     "records": 21,
+     "events": 167,
+     "min_i": 0,
+     "max_i": 22
+    }
+   }
+  ],
+  "messages_dedup": 23,
+  "roles": {
+   "narrator": 10,
+   "user": 11,
+   "system": 2
+  },
+  "records_dedup": 21,
+  "events_dedup": 167
+ },
+ {
+  "run": "U18",
+  "build": ".265/.266",
+  "folder": "testrun_10b/user-20261128-163231-265",
+  "builds_in_export": [
+   "4.3.0-c.6.6.265",
+   "4.3.0-c.6.6.266"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261128-163231-265/originals/chat.jsonl.gz",
+     "messages": 36,
+     "min_i": 0,
+     "max_i": 35
+    },
+    "events": {
+     "path": "user-20261128-163231-265/originals/avereth-events.json.gz",
+     "records": 23,
+     "events": 194,
+     "min_i": 0,
+     "max_i": 35
+    }
+   },
+   {
+    "chat": {
+     "path": "user-20261128-163231-265/originals_266/chat.jsonl.gz",
+     "messages": 93,
+     "min_i": 0,
+     "max_i": 92
+    },
+    "events": {
+     "path": "user-20261128-163231-265/originals_266/avereth-events.json.gz",
+     "records": 77,
+     "events": 746,
+     "min_i": 0,
+     "max_i": 92
+    }
+   }
+  ],
+  "messages_dedup": 93,
+  "roles": {
+   "narrator": 34,
+   "user": 46,
+   "system": 13
+  },
+  "records_dedup": 78,
+  "events_dedup": 750
+ },
+ {
+  "run": "U19",
+  "build": ".268",
+  "folder": "testrun_10b/user-20261129-004725-268",
+  "builds_in_export": [
+   "4.3.0-c.6.6.268"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261129-004725-268/originals/chat.jsonl",
+     "messages": 23,
+     "min_i": 0,
+     "max_i": 22
+    },
+    "events": {
+     "path": "user-20261129-004725-268/originals/events.json",
+     "records": 21,
+     "events": 158,
+     "min_i": 0,
+     "max_i": 22
+    }
+   }
+  ],
+  "messages_dedup": 23,
+  "roles": {
+   "narrator": 10,
+   "user": 11,
+   "system": 2
+  },
+  "records_dedup": 21,
+  "events_dedup": 158
+ },
+ {
+  "run": "U20",
+  "build": ".270",
+  "folder": "testrun_10b/user-20261129-173129-270",
+  "builds_in_export": [
+   "4.3.0-c.6.6.270"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261129-173129-270/originals/chat.jsonl",
+     "messages": 53,
+     "min_i": 0,
+     "max_i": 52
+    },
+    "events": {
+     "path": "user-20261129-173129-270/originals/events.json",
+     "records": 48,
+     "events": 391,
+     "min_i": 0,
+     "max_i": 52
+    }
+   }
+  ],
+  "messages_dedup": 53,
+  "roles": {
+   "narrator": 22,
+   "user": 26,
+   "system": 5
+  },
+  "records_dedup": 48,
+  "events_dedup": 391
+ },
+ {
+  "run": "U21",
+  "build": ".276",
+  "folder": "testrun_10b/user-20261130-143042-276",
+  "builds_in_export": [
+   "4.3.0-c.6.6.276"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261130-143042-276/originals/chat.jsonl",
+     "messages": 49,
+     "min_i": 0,
+     "max_i": 48
+    },
+    "events": {
+     "path": "user-20261130-143042-276/originals/events.json",
+     "records": 42,
+     "events": 649,
+     "min_i": 0,
+     "max_i": 48
+    }
+   },
+   {
+    "chat": {
+     "path": "user-20261130-143042-276/fortsetzung_2/originals/chat_M49_M78.jsonl",
+     "messages": 30,
+     "min_i": 49,
+     "max_i": 78
+    },
+    "events": {
+     "path": "user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json",
+     "records": 28,
+     "events": 208,
+     "min_i": 49,
+     "max_i": 78
+    }
+   }
+  ],
+  "messages_dedup": 79,
+  "roles": {
+   "narrator": 31,
+   "user": 39,
+   "system": 9
+  },
+  "records_dedup": 70,
+  "events_dedup": 857
+ },
+ {
+  "run": "U22",
+  "build": ".277",
+  "folder": "testrun_10b/user-20261130-195255-277",
+  "builds_in_export": [
+   "4.3.0-c.6.6.277"
+  ],
+  "sources": [
+   {
+    "chat": {
+     "path": "user-20261130-195255-277/originals/chat.jsonl",
+     "messages": 63,
+     "min_i": 0,
+     "max_i": 62
+    },
+    "events": {
+     "path": "user-20261130-195255-277/originals/events.json",
+     "records": 56,
+     "events": 551,
+     "min_i": 0,
+     "max_i": 62
+    }
+   }
+  ],
+  "messages_dedup": 63,
+  "roles": {
+   "narrator": 25,
+   "user": 31,
+   "system": 7
+  },
+  "records_dedup": 56,
+  "events_dedup": 551
+ }
+]

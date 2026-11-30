@@ -1,0 +1,185 @@
+===== U01 .155 start=loc.glassmere
+  i 11 site  guild the eel-weirs of the Reed Flats                              <realm.caelreth> pop=bog strider[arthropod] L[4, 7]
+  i 11 site  guild Thornfell Woods                                              <realm.caelreth> pop=wolf[wolf] L[4, 7]
+  i 11 site  guild the old millpond spillway at Lower Wattle                    <realm.caelreth> pop=millpond serpent[serpent] L[1, 1]
+  i 11 site  guild the Old Cairn Field on the eastern moors                     <realm.caelreth> pop=ghoul[ghoul] L[8, 11]
+  i 18 inter reply Glimmerdeep Grotto, level 1 — crystal gallery chamber        <loc.glimmerdeep_grotto>
+  i 22 inter reply passage beyond the fallen vein                               <loc.glimmerdeep_grotto>
+  i 28 inter reply pillar-field chamber                                         <loc.glimmerdeep_grotto>
+  i 28 inter reply climbing passage, warden-marked                              <loc.glimmerdeep_grotto>
+  i 28 inter reply south fork, descending                                       <loc.glimmerdeep_grotto>
+  i 32 inter reply crystal gallery above the climbing passage                   <loc.glimmerdeep_grotto>
+  i 40 inter reply queen's chamber, crystal face                                <loc.glimmerdeep_grotto>
+  i 48 inter reply dark seam in the northeast wall                              <loc.glimmerdeep_grotto>
+  i 54 site  reply the Drowned Lantern                                          <loc.glassmere>
+  i 70 site  reply shepherd's shelter on the eastern road                       <realm.caelreth>
+===== U02 .157 start=loc.glassmere
+  i 11 site  guild the eel-weirs of the Reed Flats                              <realm.caelreth> pop=bog strider[arthropod] L[4, 7]
+  i 11 site  guild the Ashen Orchards                                           <realm.caelreth> pop=thornback boar[boar] L[8, 11]
+  i 11 site  guild Pale Ridge                                                   <realm.caelreth> pop=direwolf[wolf] L[12, 14]
+  i 11 site  guild the Hollowbrook millpond                                     <realm.caelreth> pop=mire serpent[serpent] L[1, 1]
+  i 18 inter reply Glimmerdeep Grotto, level 1 — first chamber                  <loc.glimmerdeep_grotto>
+  i 22 inter reply Glimmerdeep Grotto, level 1 — way on down                    <loc.glimmerdeep_grotto>
+  i 28 inter reply Glimmerdeep Grotto, level 1 — crystal knot chamber           <loc.glimmerdeep_grotto>
+  i 28 inter reply Glimmerdeep Grotto, level 1 — sloping left passage           <loc.glimmerdeep_grotto>
+  i 28 inter reply Glimmerdeep Grotto, level 1 — low right passage              <loc.glimmerdeep_grotto>
+  i 44 inter reply brood tunnel behind the crystal knot chamber                 <loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber>
+  i 46 inter reply Glimmerdeep Grotto, level 2 — long gallery                   <loc.glimmerdeep_grotto>
+  i 48 inter reply pool chamber past the crystal fall                           <loc.glimmerdeep_grotto>
+  i 48 inter reply far passage running on and down                              <loc.glimmerdeep_grotto>
+  i 60 site  reply the Drowned Lantern                                          <loc.glassmere>
+===== U04 .159 start=loc.alderwatch
+  i 11 site  guild Millrace Fields east of Alderwatch                           <realm.valedorn_crown> pop=mill-shed adder[serpent] L[1, 1]
+  i 11 site  guild Saltmere Tidal Flats drying racks                            <realm.valedorn_crown> pop=gull-wyrm[serpent] L[4, 7]
+  i 11 site  guild Ashfen timber stands south of Alderwatch                     <realm.valedorn_crown> pop=ashfen stalker[bear] L[8, 11]
+  i 11 site  guild Hollowmere peat cuttings                                     <realm.valedorn_crown> pop=marsh titan[armored_beast] L[12, 14]
+  i 16 site  reply Ruined chapel above Old Crown Catacombs                      <realm.valedorn_crown>
+  i 16 inter reply Old Crown Catacombs upper entrance steps                     <loc.old_crown_catacombs>
+  i 18 inter reply Upper burial galleries                                       <loc.old_crown_catacombs>
+  i 34 inter reply Sarcophagus chamber                                          <loc.old_crown_catacombs>
+  i 34 inter reply Sloping worn passage                                         <loc.old_crown_catacombs>
+  i 34 inter reply Room behind the black oak door                               <loc.old_crown_catacombs>
+  i 34 inter reply Way beyond the rubble breach                                 <loc.old_crown_catacombs>
+  i 48 inter reply Vaulted hall of the Warden                                   <loc.old_crown_catacombs>
+  i 62 wilde reply Clearing at the burial mound                                 <realm.valedorn_crown>
+  i 66 site  reply the Drowned Oar                                              <loc.alderwatch>
+  i 78 wilde reply East cut near the old flood line                             <realm.valedorn_crown.hollowmere_peat_cuttings>
+  i 80 wilde reply Pool at the east cut den                                     <realm.valedorn_crown.hollowmere_peat_cuttings>
+===== U05 .202 start=loc.glassmere
+  i 11 site  guild the vineyard terraces of Southfield                          <realm.caelreth> pop=ditch boars[boar] L[4, 7]
+  i 11 site  guild the mire causeway east of Glassmere                          <realm.caelreth> pop=reedfang serpents[serpent] L[8, 11]
+  i 11 site  guild Hollowmere Wood                                              <realm.caelreth> pop=pale stag[deer] L[12, 14]
+  i 11 site  guild the tanning sheds of Tanner's Row                            <realm.caelreth> pop=stray hound[wolf] L[1, 1]
+  i 18 wilde reply the pulsing hollow                                           <realm.caelreth>
+===== U06 .203 start=loc.ashbridge
+  i 11 site  guild the eel weirs on the Reed Flats                              <realm.duskreach> pop=marsh adder[serpent] L[1, 1]
+  i 11 site  guild the hedgerows and fallow strips around Rootfield market gardens <realm.duskreach> pop=thistleback boars[boar] L[4, 7]
+  i 11 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=grey howlers[wolf] L[8, 11]
+  i 11 site  guild the marsh ford south of Ashbridge                            <realm.duskreach> pop=armored ravager[armored_beast] L[12, 14]
+===== U07 .204 start=loc.ashbridge
+  i 11 site  guild the quarry track waystation                                  <realm.duskreach> pop=feral cat[feline] L[1, 1]
+  i 11 site  guild the eel-weirs of the Reed Flats                              <realm.duskreach> pop=bog striders[arthropod] L[4, 7]
+  i 11 site  guild Thornmere Woods north of the mill road                       <realm.duskreach> pop=feral boars[boar] L[8, 11]
+  i 11 site  guild the causeway across the southern moor                        <realm.duskreach> pop=armored moor beast[armored_beast] L[12, 14]
+  i 16 wilde reply churned stretch of the quarry track                          <realm.duskreach>
+  i 18 wilde reply wrecked cart hollow                                          <realm.duskreach>
+  i 22 site  reply Cobb's farm                                                  <realm.duskreach>
+  i 34 wilde reply rise above the goblin camp                                   <realm.duskreach>
+===== U08 .205 start=loc.alderwatch
+  i 11 site  guild the millpond at Gristbeck                                    <realm.valedorn_crown> pop=snapping turtle[armored_beast] L[4, 7]
+  i 11 site  guild the cider orchards on Hollow Row                             <realm.valedorn_crown> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild the old barrowfield east of the river                        <realm.valedorn_crown> pop=ghoul[ghoul] L[4, 7]
+  i 11 site  guild the south ferry road and its verges                          <realm.valedorn_crown> pop=wolf[wolf] L[4, 7]
+  i 16 wilde reply dry ditch by the west road                                   <realm.valedorn_crown>
+  i 58 distr reply Alderwatch market district                                   <loc.alderwatch>
+  i 60 site  reply Mirela's stone-broker shop on Candlemakers' Row              <loc.alderwatch>
+  i 60 site  reply the mages' hall in Vessa                                     <realm.valedorn_crown>
+===== U09 .207 start=loc.ashbridge
+  i 11 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild the millpond sluice works at Ashbridge                       <realm.duskreach> pop=water serpent[serpent] L[4, 7]
+  i 11 site  guild the charcoal camp in the coppice north of the quarry track   <realm.duskreach> pop=grey wolf[wolf] L[4, 7]
+  i 11 site  guild the Ditch Marsh causeway                                     <realm.duskreach> pop=marsh raptor[raptor] L[4, 7]
+  i 16 site  reply the swollen ford on the quarry track                         <realm.duskreach>
+  i 16 site  reply the old footbridge over the narrows                          <realm.duskreach>
+===== U10 .207 start=loc.ashbridge
+  i 13 site  guild the millpond sluice east of Ashbridge                        <realm.duskreach> pop=snapping terrapin[aquatic] L[4, 7]
+  i 13 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=grey wolf[wolf] L[4, 7]
+  i 13 site  guild the Pommel Row orchard boundary walls                        <realm.duskreach> pop=giant wall-wasp[arthropod] L[4, 7]
+  i 13 site  guild Tanner's Gully, south of Ashbridge                           <realm.duskreach> pop=scarred old boar[boar] L[4, 7]
+  i 20 site  reply the orchard-keeper's gate                                    <realm.duskreach.the_pommel_row_orchard_boundary_walls>
+  i 22 site  reply the old wasp nest in the wall                                <realm.duskreach.the_pommel_row_orchard_boundary_walls>
+  i 26 inter reply the wasp nest crevice                                        <realm.duskreach.the_pommel_row_orchard_boundary_walls>
+===== U11 .208 start=loc.alderwatch
+  i 11 site  guild the curing sheds and scrap yards along Tanners' Row, Alderwatch <loc.alderwatch> pop=feral dogs[wolf] L[1, 3]
+  i 11 site  guild the Millbrook market-garden plots south of Alderwatch        <realm.valedorn_crown> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild the old pear orchard of Orchard Hollow, half a day east of Alderwatch <realm.valedorn_crown> pop=giant hornets[arthropod] L[4, 7]
+  i 11 site  guild the ferry landing and stone shallows at Stoneford crossing   <realm.valedorn_crown> pop=marsh adders[serpent] L[4, 7]
+  i 16 wilde reply Old Crown road near the ruined chapel                        <realm.valedorn_crown>
+===== U12 .211 start=loc.ashbridge
+  i 13 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=tusked boar[boar] L[4, 7]
+  i 13 site  guild the millpond sluice at Aldermill flour mill                  <realm.duskreach> pop=water serpent[serpent] L[4, 7]
+  i 13 site  guild the vine rows of the Duskreach terraces                      <realm.duskreach> pop=strangleweed[spirit] L[4, 7]
+  i 13 site  guild the paupers' field north of Ashbridge                        <realm.duskreach> pop=grave ghoul[ghoul] L[4, 7]
+  i 18 wilde reply the knoll on the quarry track                                <realm.duskreach.the_old_quarry_track_east_of_ashbridge>
+  i 20 site  reply trampled shelf camp on the slope                             <realm.duskreach.the_old_quarry_track_east_of_ashbridge>
+  i 20 inter reply low opening under the shelf                                  <loc.trampled_shelf_camp_on_the_slope>
+  i 64 site  reply bone-piece buyer on Tanners' Row                             <loc.ashbridge>
+  i 70 site  reply washed-out ford on the north road                            <realm.duskreach>
+  i 72 wilde reply bend in the lane through the bare elms                       <realm.duskreach>
+  i 82 wilde reply flooded stream bank below the paupers' field                 <realm.duskreach>
+  i 88 site  reply Stationer on the second square                               <loc.ashbridge>
+  i 88 site  reply Market reeve's office                                        <loc.ashbridge>
+  i 90 site  reply The Wethered Bridge                                          <loc.ashbridge>
+  i 96 distr reply market district                                              <loc.ashbridge>
+  i100 site  reply Armorer's shop with painted shield sign                      <loc.ashbridge.market_district>
+  i100 site  reply Plain-edged blade shop by the east corner                    <loc.ashbridge.market_district>
+  i126 site  reply Warded Goods                                                 <loc.ashbridge.market_district>
+  i130 site  reply emporium with the gold scales                                <loc.ashbridge.market_district>
+===== U13 .213 start=loc.ashbridge
+  i 11 site  guild old quarry track east of Ashbridge                           <realm.duskreach> pop=boar[boar] L[1, 3]
+  i 11 site  guild eel weirs and reedbanks by the river near Ashbridge          <realm.duskreach> pop=water serpent[serpent] L[1, 3]
+  i 11 site  guild tannery runoff ditch, Ashbridge outskirts                    <realm.duskreach> pop=giant rat[rat] L[1, 1]
+  i 11 site  guild Gorsefield pastures west of Ashbridge                        <realm.duskreach> pop=wolf[wolf] L[4, 7]
+===== U14 .215 start=loc.alderwatch
+  i 11 site  guild the millpond sluice and shallows below Alderwatch's mill     <realm.valedorn_crown> pop=snapping turtle[armored_beast] L[1, 3]
+  i 11 site  guild the terraced orchards east of Alderwatch                     <realm.valedorn_crown> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild the gorge thickets along the drovers' road west of Alderwatch <realm.valedorn_crown> pop=wolf[wolf] L[4, 7]
+  i 11 site  guild the barrow burial field north of the ruined chapel           <realm.valedorn_crown> pop=ghoul[ghoul] L[8, 11]
+===== U15 .218 start=loc.ashbridge
+  i 11 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=quarry track boar[boar] L[1, 3]
+  i 11 site  guild the eel-weirs on the Duskreach reed flats                    <realm.duskreach> pop=reedflat wolf[wolf] L[4, 7]
+  i 11 site  guild the millpond pens at Ashbridge                               <realm.duskreach> pop=millpond marsh cat[feline] L[1, 3]
+  i 11 site  guild the Bonefield common west of Ashbridge                       <realm.duskreach> pop=Bonefield ridge serpent[serpent] L[4, 7]
+  i 72 site  reply The Copper Kettle                                            <loc.ashbridge>
+  i 84 wilde reply the east road by the fish cart                               <realm.duskreach>
+  i 84 site  reply the stake-house                                              <realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats>
+  i 88 wilde reply the widened causeway by the side path                        <realm.duskreach>
+  i110 distr reply Ashbridge market district                                    <loc.ashbridge>
+  i110 site  reply Hargun & Sons — Hides, Fangs, Parts Bought Fair              <loc.ashbridge.ashbridge_market_district>
+===== U16 .220 start=loc.ashbridge
+  i 11 site  guild old quarry track east of Ashbridge                           <realm.duskreach> pop=giant whip strider[raptor] L[1, 3]
+  i 11 site  guild eel-weirs of the Reed Flats                                  <realm.duskreach> pop=bog strider[raptor] L[1, 3]
+  i 11 site  guild terraced vineyards on the Duskreach slopes                   <realm.duskreach> pop=burrow boar[boar] L[4, 7]
+  i 20 site  reply flooded quarry                                               <realm.duskreach>
+  i 28 wilde reply east fold below the moss-grown hill                          <realm.duskreach>
+===== U17 .263 start=loc.alderwatch
+  i 11 site  guild reed shallows of the Alderwatch millpond                     <realm.valedorn_crown> pop=snapping turtle[armored_beast] L[1, 3]
+  i 11 site  guild terraced orchard rows east of Alderwatch                     <realm.valedorn_crown> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild Barrowfield burial mounds north of the river ford            <realm.valedorn_crown> pop=ghoul[ghoul] L[8, 11]
+  i 11 site  guild Quarry Ridge above the Slate Hollow quarry                   <realm.valedorn_crown> pop=cockatrice[raptor] L[4, 7]
+  i 16 wilde reply roadside west of Alderwatch                                  <realm.valedorn_crown>
+  i 18 site  reply Ruined chapel above the ford                                 <realm.valedorn_crown>
+  i 18 inter reply Chapel stairwell beneath the altar slab                      <loc.ruined_chapel_above_the_ford>
+  i 18 inter reply Old Crown Catacombs, first level door                        <loc.old_crown_catacombs>
+  i 20 inter reply Landing before the iron-banded door                          <loc.ruined_chapel_above_the_ford>
+===== U18 .265/.266 start=loc.alderwatch
+  i 12 settl reply Marrow's Ford                                                <realm.valedorn_crown>
+  i 13 site  guild Crowan's Mill millpond and sluice, two miles east of Alderwatch <realm.valedorn_crown> pop=gnasher lizard[aquatic] L[1, 3]
+  i 13 site  guild the stone culvert under the Well Road, half a day's ride north of Alderwatch <realm.valedorn_crown> pop=banded rock serpent[serpent] L[4, 7]
+  i 13 site  guild the old barrow field by the Weeping Ford, west of Alderwatch <realm.valedorn_crown> pop=barrow ghoul[ghoul] L[8, 11]
+  i 26 site  reply Alderwatch east gate                                         <loc.alderwatch>
+  i 48 wilde reply Orchard track below the ruined chapel                        <realm.valedorn_crown>
+===== U19 .268 start=loc.ashbridge
+  i 11 site  guild the old quarry track east of Ashbridge                       <realm.duskreach> pop=wolf[wolf] L[1, 3]
+  i 11 site  guild the millpond below Ashbridge's grain mill                    <realm.duskreach> pop=snapping turtle[armored_beast] L[1, 3]
+  i 11 site  guild the drystone walls of the Barrow Fields south of Ashbridge   <realm.duskreach> pop=barrow wall serpent[serpent] L[4, 7]
+  i 11 site  guild the graveyard of the ruined chapel of Saint Hallow's         <realm.duskreach> pop=ghoul[ghoul] L[4, 7]
+  i 16 site  reply the fork on the old quarry track                             <realm.duskreach>
+  i 20 inter reply the flooded den under the brambles                           <loc.the_fork_on_the_old_quarry_track>
+===== U20 .270 start=loc.alderwatch
+  i 11 site  guild the millpond below the Alderwatch weir                       <realm.valedorn_crown> pop=snapping turtle[armored_beast] L[1, 3]
+  i 11 site  guild the Westgate cider orchards outside Alderwatch               <realm.valedorn_crown> pop=wild boar[boar] L[4, 7]
+  i 11 site  guild the ferry channel at the Valedorn crossing                   <realm.valedorn_crown> pop=giant pike[aquatic] L[4, 7]
+  i 11 site  guild the old barrow fields north of the river                     <realm.valedorn_crown> pop=ghoul[ghoul] L[8, 11]
+===== U21 .276 start=loc.glassmere
+  i 11 site  guild the eel-weirs of the Saltmere Flats, south of Glassmere      <realm.caelreth> pop=mudflat snapper[aquatic] L[1, 3]
+  i 11 site  guild the old chalk workings west of the north road                <realm.caelreth> pop=tusked quarry boar[boar] L[4, 7]
+  i 11 site  guild the old barrow field on the heath east of Glassmere          <realm.caelreth> pop=grave ghoul[ghoul] L[4, 7]
+  i 48 site  reply the Weary Cart                                               <loc.glassmere>
+  i 78 site  reply Mother Selthe's healing room                                 <loc.glassmere>
+===== U22 .277 start=loc.ashbridge
+  i 13 site  guild reedbeds at the eel-weirs south of Ashbridge                 <realm.duskreach> pop=marsh serpent[serpent] L[4, 7]
+  i 13 site  guild tannery run, west bank of Ashbridge                          <realm.duskreach> pop=great feline[feline] L[4, 7]
+  i 13 site  guild old barrow field north of Ashbridge                          <realm.duskreach> pop=wolf[wolf] L[4, 7]
+  i 18 site  reply east gate                                                    <loc.ashbridge>
+  i 22 distr reply Bread Row                                                    <loc.ashbridge>

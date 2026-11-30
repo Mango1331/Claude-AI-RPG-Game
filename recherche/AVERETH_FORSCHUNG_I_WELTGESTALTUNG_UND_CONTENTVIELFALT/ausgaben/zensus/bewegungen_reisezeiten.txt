@@ -1,0 +1,212 @@
+===== U01
+  M  6 from=loc.glassmere | loc.glassmere.guild_hall | t=15(travel) | 
+  M 16 from=loc.glassmere.guild_hall | loc.glimmerdeep_grotto | t=180(narration) | 
+  M 18 from=loc.glimmerdeep_grotto | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber | t=15(travel) | 
+  M 28 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_gallery_chamber | loc.glimmerdeep_grotto.passage_beyond_the_fallen_vein -> loc.glimmerdeep_grotto.pillar_field_chamber | t=15(travel) | 
+  M 32 from=loc.glimmerdeep_grotto.pillar_field_chamber | loc.glimmerdeep_grotto.climbing_passage_warden_marked -> loc.glimmerdeep_grotto.crystal_gallery_above_the_climbing_passage | t=20(narration) | 
+  M 37 from=loc.glimmerdeep_grotto.crystal_gallery_above_the_climbing_passage |  | t=120(rest) | *i sit down to rest for 2 hours*
+  M 40 from=loc.glimmerdeep_grotto.crystal_gallery_above_the_climbing_passage | loc.glimmerdeep_grotto.queens_chamber_crystal_face | t=15(travel) | 
+  M 52 from=loc.glimmerdeep_grotto.queens_chamber_crystal_face | loc.glassmere.guild_hall | t=150(narration) | 
+  M 56 from=loc.glassmere.guild_hall | loc.glassmere.the_drowned_lantern | t=12(narration), 3(travel) | 
+  M 61 from=loc.glassmere.the_drowned_lantern |  | t=803(sleep) | *i sleep until morning. the next morning i go back to the guild hall*
+  M 62 from=loc.glassmere.the_drowned_lantern | loc.glassmere.guild_hall | t=15(travel) | 
+  M 72 from=loc.glassmere.guild_hall | loc.shepherds_shelter_on_the_eastern_road | t=240(narration) | 
+  M 74 from=loc.shepherds_shelter_on_the_eastern_road |  | t=30(narration) | 
+===== U02
+  M  6 from=loc.glassmere | loc.glassmere.guild_hall | t=15(travel) | 
+  M 16 from=loc.glassmere.guild_hall | loc.glimmerdeep_grotto | t=120(narration) | 
+  M 18 from=loc.glimmerdeep_grotto | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber | t=15(travel) | 
+  M 25 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber |  | t=120(rest) | *i sit down and rest for 2 hours*
+  M 28 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_first_chamber | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_way_on_down -> loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber | t=12(narration), 3(travel) | 
+  M 30 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_low_right_passage | t=12(narration), 3(travel) | 
+  M 35 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_low_right_passage |  | t=120(rest) | *i sit down and rest for another 2 hours. after i continue deeper look
+  M 36 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_low_right_passage | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber | t=15(travel) | 
+  M 46 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber | loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_crystal_knot_chamber.brood_tunnel_behind_the_crystal_knot_chamber -> loc.glimmerdeep_grotto.glimmerdeep_grotto_level_1_way_on_down -> loc.glimmerdeep_grotto.glimmerdeep_grotto_level_2_long_gallery | t=25(narration) | 
+  M 48 from=loc.glimmerdeep_grotto.glimmerdeep_grotto_level_2_long_gallery | loc.glimmerdeep_grotto.pool_chamber_past_the_crystal_fall | t=12(narration), 3(travel) | 
+  M 50 from=loc.glimmerdeep_grotto.pool_chamber_past_the_crystal_fall |  | t=90(narration) | 
+  M 52 from=loc.glimmerdeep_grotto.pool_chamber_past_the_crystal_fall | loc.glassmere.guild_hall | t=120(narration) | 
+  M 60 from=loc.glassmere.guild_hall | loc.glassmere.the_drowned_lantern | t=30(narration) | 
+  M 61 from=loc.glassmere.the_drowned_lantern |  | t=626(sleep) | *i pay for the room and then go to sleep until morning*
+  M 64 from=loc.glassmere.the_drowned_lantern | loc.glassmere.guild_hall | t=40(narration) | 
+===== U04
+  M  6 from=loc.alderwatch | loc.alderwatch -> loc.alderwatch.guild_hall | t=15(travel) | 
+  M 16 from=loc.alderwatch.guild_hall | loc.old_crown_catacombs | t=70(narration) | 
+  M 18 from=loc.old_crown_catacombs | loc.old_crown_catacombs.upper_burial_galleries | t=15(travel) | 
+  M 31 from=loc.old_crown_catacombs.upper_burial_galleries |  | t=180(rest) | *i sit down and rest for 3 hours*
+  M 34 from=loc.old_crown_catacombs.upper_burial_galleries | loc.old_crown_catacombs.sarcophagus_chamber | t=10(narration), 5(travel) | 
+  M 42 from=loc.old_crown_catacombs.sarcophagus_chamber | loc.old_crown_catacombs.room_behind_the_black_oak_door | t=15(travel) | 
+  M 47 from=loc.old_crown_catacombs.room_behind_the_black_oak_door |  | t=180(rest) | *i rest for 3 hours and then i take the keys and then walk towards the
+  M 48 from=loc.old_crown_catacombs.room_behind_the_black_oak_door | loc.old_crown_catacombs.vaulted_hall_of_the_warden | t=15(narration) | 
+  M 60 from=loc.old_crown_catacombs.vaulted_hall_of_the_warden |  | t=30(narration) | 
+  M 62 from=loc.old_crown_catacombs.vaulted_hall_of_the_warden | loc.clearing_at_the_burial_mound | t=25(narration) | 
+  M 64 from=loc.clearing_at_the_burial_mound | loc.alderwatch.guild_hall | t=60(travel) | 
+  M 68 from=loc.alderwatch.guild_hall | loc.alderwatch.the_drowned_oar | t=12(narration), 3(travel) | 
+  M 69 from=loc.alderwatch.the_drowned_oar |  | t=650(sleep) | just the room *i say and pay for it. i then go to sleep until morning*
+  M 72 from=loc.alderwatch.the_drowned_oar | loc.alderwatch.guild_hall | t=15(narration) | 
+  M 76 from=loc.alderwatch.guild_hall | realm.valedorn_crown.hollowmere_peat_cuttings | t=120(narration) | 
+  M 78 from=realm.valedorn_crown.hollowmere_peat_cuttings | loc.east_cut_near_the_old_flood_line | t=25(narration) | 
+  M 80 from=loc.east_cut_near_the_old_flood_line | loc.pool_at_the_east_cut_den | t=15(narration) | 
+===== U05
+  M  6 from=loc.glassmere | loc.glassmere.guild_hall | t=15(travel) | 
+  M 16 from=loc.glassmere.guild_hall | realm.caelreth -> None | t=180(narration) | 
+  M 18 from=loc.glassmere.guild_hall | loc.the_pulsing_hollow | t=15(travel) | 
+  M 20 from=loc.the_pulsing_hollow | loc.glimmerdeep_grotto.l1_s1 | t=40(narration) | 
+  M 22 from=loc.glimmerdeep_grotto.l1_s1 | loc.glimmerdeep_grotto.l1_s2 | t=15(travel) | 
+  M 31 from=loc.glimmerdeep_grotto.l1_s2 |  | t=240(rest) | *i sit down and rest for 4 hours*
+  M 34 from=loc.glimmerdeep_grotto.l1_s2 | loc.glimmerdeep_grotto.l1_s3 | t=15(travel) | 
+  M 38 from=loc.glimmerdeep_grotto.l1_s3 | loc.glimmerdeep_grotto.l1_s4 | t=15(travel) | 
+===== U06
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=15(travel) | 
+  M 16 from=loc.ashbridge.guild_hall | loc.mossback_warrens | t=150(narration) | 
+  M 18 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=15(travel) | 
+  M 25 from=loc.mossback_warrens.l1_s1 |  | t=30(narration) | 
+===== U07
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=15(travel) | 
+  M 16 from=loc.ashbridge.guild_hall | loc.churned_stretch_of_the_quarry_track | t=165(narration) | 
+  M 18 from=loc.churned_stretch_of_the_quarry_track | loc.wrecked_cart_hollow | t=15(travel) | 
+  M 31 from=loc.wrecked_cart_hollow |  | t=120(rest) | *i sit down and rest for 2 hours*
+  M 34 from=loc.wrecked_cart_hollow | loc.rise_above_the_goblin_camp | t=40(activity) | 
+  M 44 from=loc.rise_above_the_goblin_camp |  | t=30(narration) | 
+  M 47 from=loc.rise_above_the_goblin_camp |  | t=240(rest) | *i rest 4 hours*
+  M 50 from=loc.rise_above_the_goblin_camp | loc.mossback_warrens | t=300(narration) | 
+  M 52 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=10(narration), 5(travel) | 
+  M 54 from=loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | t=15(travel) | 
+  M 62 from=loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3 | t=15(travel) | 
+===== U08
+  M  6 from=loc.alderwatch | loc.alderwatch.guild_hall | t=25(narration) | 
+  M 16 from=loc.alderwatch.guild_hall | loc.dry_ditch_by_the_west_road | t=60(travel) | 
+  M 18 from=loc.dry_ditch_by_the_west_road | loc.old_crown_catacombs | t=60(narration) | 
+  M 22 from=loc.old_crown_catacombs | loc.old_crown_catacombs.l1_s1 | t=15(travel) | 
+  M 29 from=loc.old_crown_catacombs.l1_s1 |  | t=120(rest) | *i sit down and rest for 2 hours*
+  M 32 from=loc.old_crown_catacombs.l1_s1 | loc.old_crown_catacombs.l1_s2 | t=15(travel) | 
+  M 39 from=loc.old_crown_catacombs.l1_s2 |  | t=180(rest) | *i rest for 3 hours*
+  M 42 from=loc.old_crown_catacombs.l1_s2 | loc.old_crown_catacombs.l1_s3 | t=6(narration), 9(travel) | 
+  M 46 from=loc.old_crown_catacombs.l1_s3 | loc.old_crown_catacombs.l1_s4 | t=15(travel) | 
+  M 56 from=loc.old_crown_catacombs.l1_s4 | loc.old_crown_catacombs.l1_s3 -> loc.old_crown_catacombs.l1_s2 -> loc.old_crown_catacombs.l1_s1 -> loc.old_crown_catacombs -> loc.alderwatch.guild_hall | t=80(narration) | 
+  M 58 from=loc.alderwatch.guild_hall | loc.alderwatch.alderwatch_market_district | t=10(narration), 5(travel) | 
+===== U09
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=15(travel) | 
+  M 16 from=loc.ashbridge.guild_hall | loc.the_swollen_ford_on_the_quarry_track | t=90(narration) | 
+  M 20 from=loc.the_swollen_ford_on_the_quarry_track | loc.the_old_footbridge_over_the_narrows | t=45(narration) | 
+  M 22 from=loc.the_old_footbridge_over_the_narrows | loc.mossback_warrens | t=180(narration) | 
+  M 24 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=15(travel) | 
+===== U10
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=20(narration) | 
+  M 18 from=loc.ashbridge.guild_hall | realm.duskreach.the_pommel_row_orchard_boundary_walls | t=30(narration), 30(travel) | 
+  M 20 from=realm.duskreach.the_pommel_row_orchard_boundary_walls | loc.the_orchard_keepers_gate | t=15(travel) | 
+  M 22 from=loc.the_orchard_keepers_gate | loc.the_old_wasp_nest_in_the_wall | t=15(travel) | 
+  M 26 from=loc.the_old_wasp_nest_in_the_wall | loc.the_wasp_nest_crevice | t=5(narration), 10(travel) | 
+===== U11
+  M  6 from=loc.alderwatch | loc.alderwatch.guild_hall | t=15(travel) | 
+  M 16 from=loc.alderwatch.guild_hall | loc.old_crown_road_near_the_ruined_chapel | t=70(narration) | 
+  M 18 from=loc.old_crown_road_near_the_ruined_chapel |  | t=35(narration) | 
+  M 20 from=loc.old_crown_road_near_the_ruined_chapel | loc.old_crown_catacombs.l1_s1 | t=15(travel) | 
+  M 22 from=loc.old_crown_catacombs.l1_s1 | loc.old_crown_catacombs.l1_s2 | t=10(narration), 5(travel) | 
+===== U12
+  M  6 from=loc.ashbridge | loc.ashbridge -> loc.ashbridge.guild_hall | t=15(travel) | 
+  M 18 from=loc.ashbridge.guild_hall | loc.the_knoll_on_the_quarry_track | t=240(narration) | 
+  M 20 from=loc.the_knoll_on_the_quarry_track | loc.trampled_shelf_camp_on_the_slope | t=15(travel) | 
+  M 22 from=loc.trampled_shelf_camp_on_the_slope | loc.mossback_warrens | t=90(narration) | 
+  M 24 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=15(travel) | 
+  M 35 from=loc.mossback_warrens.l1_s1 |  | t=300(rest) | *i sit down and rest for 5 hours*
+  M 38 from=loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | t=15(travel) | 
+  M 48 from=loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3 | t=4(narration), 11(travel) | 
+  M 50 from=loc.mossback_warrens.l1_s3 | loc.mossback_warrens.l1_s4 | t=15(travel) | 
+  M 59 from=loc.mossback_warrens.l1_s4 |  | t=620(sleep) | *i stay inside the dungeon and lie down to sleep until morning knowing
+  M 62 from=loc.mossback_warrens.l1_s4 | loc.ashbridge.guild_hall | t=330(narration) | 
+  M 70 from=loc.ashbridge.guild_hall | loc.washed_out_ford_on_the_north_road | t=45(narration), 15(travel) | 
+  M 72 from=loc.washed_out_ford_on_the_north_road | loc.bend_in_the_lane_through_the_bare_elms | t=30(narration) | 
+  M 82 from=loc.bend_in_the_lane_through_the_bare_elms | loc.flooded_stream_bank_below_the_paupers_field | t=15(travel) | 
+  M 84 from=loc.flooded_stream_bank_below_the_paupers_field | loc.ashbridge.guild_hall | t=45(narration), 15(travel) | 
+  M 87 from=loc.ashbridge.guild_hall |  | t=220(rest) | tomorrow maybe. ill take a rest for today *i say and then add* does th
+  M 90 from=loc.ashbridge.guild_hall | loc.ashbridge -> loc.ashbridge.the_wethered_bridge | t=15(travel) | 
+  M 92 from=loc.ashbridge.the_wethered_bridge |  | t=60(narration) | 
+  M 93 from=loc.ashbridge.the_wethered_bridge |  | t=645(sleep) | *i sleep in the loft until morning*
+  M 96 from=loc.ashbridge.the_wethered_bridge | loc.ashbridge.market_district | t=15(narration) | 
+  M104 from=loc.ashbridge.market_district | loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner | t=15(travel) | 
+  M126 from=loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner | loc.ashbridge.market_district | t=15(travel) | 
+  M128 from=loc.ashbridge.market_district | loc.ashbridge.market_district.warded_goods | t=15(travel) | 
+  M132 from=loc.ashbridge.market_district.warded_goods | loc.ashbridge.market_district.emporium_with_the_gold_scales | t=15(travel) | 
+  M146 from=loc.ashbridge.market_district.emporium_with_the_gold_scales | loc.ashbridge.guild_hall | t=12(narration), 3(travel) | 
+===== U13
+  M  6 from=loc.ashbridge | loc.ashbridge -> loc.ashbridge.guild_hall | t=60(narration) | 
+  M 16 from=loc.ashbridge.guild_hall | realm.duskreach.old_quarry_track_east_of_ashbridge | t=210(narration) | 
+===== U14
+  M  6 from=loc.alderwatch | loc.alderwatch.guild_hall | t=15(travel) | 
+  M 20 from=loc.alderwatch.guild_hall | loc.old_crown_catacombs | t=65(narration) | 
+  M 22 from=loc.old_crown_catacombs | loc.old_crown_catacombs.l1_s1 | t=15(travel) | 
+===== U15
+  M  6 from=loc.ashbridge | loc.ashbridge -> loc.ashbridge.guild_hall | t=15(travel) | 
+  M 16 from=loc.ashbridge.guild_hall | loc.mossback_warrens | t=240(narration) | 
+  M 18 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=15(travel) | 
+  M 29 from=loc.mossback_warrens.l1_s1 |  | t=120(rest) | *I rest for 2 hours*
+  M 32 from=loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | t=15(travel) | 
+  M 44 from=loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3 | t=5(narration), 10(travel) | 
+  M 46 from=loc.mossback_warrens.l1_s3 | loc.mossback_warrens.l1_s4 | t=15(travel) | 
+  M 64 from=loc.mossback_warrens.l1_s4 | loc.mossback_warrens | t=20(narration) | 
+  M 66 from=loc.mossback_warrens | loc.ashbridge.guild_hall | t=120(narration) | 
+  M 72 from=loc.ashbridge.guild_hall | loc.ashbridge.the_copper_kettle | t=15(travel) | 
+  M 74 from=loc.ashbridge.the_copper_kettle |  | t=120(narration) | 
+  M 75 from=loc.ashbridge.the_copper_kettle |  | t=630(sleep) | *i go to sleep until morning*
+  M 78 from=loc.ashbridge.the_copper_kettle | loc.ashbridge.guild_hall | t=15(travel) | 
+  M 84 from=loc.ashbridge.guild_hall | loc.the_east_road_by_the_fish_cart | t=60(travel) | 
+  M 88 from=loc.the_east_road_by_the_fish_cart | loc.the_widened_causeway_by_the_side_path | t=90(narration) | 
+  M 90 from=loc.the_widened_causeway_by_the_side_path | realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats | t=25(narration) | 
+  M 94 from=realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats |  | t=30(narration) | 
+  M104 from=realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats | loc.ashbridge.guild_hall | t=150(narration) | 
+  M110 from=loc.ashbridge.guild_hall | loc.ashbridge.ashbridge_market_district | t=15(travel) | 
+===== U16
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=40(travel) | 
+  M 18 from=loc.ashbridge.guild_hall | realm.duskreach.old_quarry_track_east_of_ashbridge | t=180(travel) | 
+  M 28 from=realm.duskreach.old_quarry_track_east_of_ashbridge | loc.east_fold_below_the_moss_grown_hill | t=15(travel) | 
+===== U17
+  M  6 from=loc.alderwatch | loc.alderwatch -> loc.alderwatch.guild_hall | t=15(travel) | 
+  M 16 from=loc.alderwatch.guild_hall | loc.roadside_west_of_alderwatch | t=60(travel) | 
+  M 18 from=loc.roadside_west_of_alderwatch | loc.ruined_chapel_above_the_ford -> loc.ruined_chapel_above_the_ford.chapel_stairwell_beneath_the_altar_slab | t=60(travel) | 
+  M 20 from=loc.ruined_chapel_above_the_ford.chapel_stairwell_beneath_the_altar_slab | loc.ruined_chapel_above_the_ford.landing_before_the_iron_banded_door | t=15(travel) | 
+===== U18
+  M  6 from=loc.alderwatch | loc.alderwatch -> loc.alderwatch.guild_hall | t=15(travel) | 
+  M  8 from=loc.alderwatch.guild_hall |  | t=35(narration) | 
+  M 26 from=loc.alderwatch.guild_hall | loc.alderwatch.alderwatch_east_gate | t=10(travel), 5(travel) | 
+  M 28 from=loc.alderwatch.alderwatch_east_gate | realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch | t=40(travel), 20(travel) | 
+  M 36 from=realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch | loc.alderwatch.guild_hall | t=45(travel), 15(travel) | 
+  M 48 from=loc.alderwatch.guild_hall | loc.orchard_track_below_the_ruined_chapel | t=60(travel) | 
+  M 49 from=loc.orchard_track_below_the_ruined_chapel |  | t=120(rest) | #rest 120
+  M 52 from=loc.orchard_track_below_the_ruined_chapel | loc.old_crown_catacombs.l1_s1 | t=20(travel) | 
+  M 59 from=loc.old_crown_catacombs.l1_s1 |  | t=120(rest) | #rest 120
+  M 62 from=loc.old_crown_catacombs.l1_s1 | loc.old_crown_catacombs.l1_s2 | t=6(travel), 9(travel) | 
+  M 68 from=loc.old_crown_catacombs.l1_s2 | loc.old_crown_catacombs.l1_s3 | t=15(travel) | 
+  M 70 from=loc.old_crown_catacombs.l1_s3 | loc.old_crown_catacombs.l1_s4 | t=15(travel) | 
+  M 78 from=loc.old_crown_catacombs.l1_s4 | loc.alderwatch.guild_hall | t=60(travel) | 
+===== U19
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=15(travel) | 
+  M 16 from=loc.ashbridge.guild_hall | loc.the_fork_on_the_old_quarry_track | t=180(travel) | 
+  M 20 from=loc.the_fork_on_the_old_quarry_track | loc.the_fork_on_the_old_quarry_track.the_flooded_den_under_the_brambles | t=15(travel) | 
+===== U20
+  M  6 from=loc.alderwatch | loc.alderwatch.guild_hall | t=15(travel) | 
+  M 16 from=loc.alderwatch.guild_hall | loc.old_crown_catacombs | t=60(travel) | 
+  M 18 from=loc.old_crown_catacombs | loc.old_crown_catacombs.l1_s1 | t=5(travel), 10(travel) | 
+  M 27 from=loc.old_crown_catacombs.l1_s1 |  | t=120(rest) | #rest 120
+  M 30 from=loc.old_crown_catacombs.l1_s1 | loc.old_crown_catacombs.l1_s2 | t=12(travel), 3(travel) | 
+  M 32 from=loc.old_crown_catacombs.l1_s2 | loc.old_crown_catacombs.l1_s3 | t=12(travel), 3(travel) | 
+  M 40 from=loc.old_crown_catacombs.l1_s3 | loc.old_crown_catacombs.l1_s4 | t=15(travel) | 
+  M 50 from=loc.old_crown_catacombs.l1_s4 | loc.old_crown_catacombs.l1_s3 -> loc.old_crown_catacombs.l1_s2 | t=15(travel), 20(travel), 60(travel) | 
+===== U21
+  M  6 from=loc.glassmere | loc.glassmere -> loc.glassmere.guild_hall | t=15(travel) | 
+  M 22 from=loc.glassmere.guild_hall | loc.glimmerdeep_grotto | t=90(travel) | 
+  M 24 from=loc.glimmerdeep_grotto | loc.glimmerdeep_grotto.l1_s1 | t=12(travel), 3(travel) | 
+  M 28 from=loc.glimmerdeep_grotto.l1_s1 | loc.glimmerdeep_grotto.l1_s2 | t=10(narration), 15(travel) | 
+  M 30 from=loc.glimmerdeep_grotto.l1_s2 | loc.glimmerdeep_grotto.l1_s3 | t=8(travel), 7(travel) | 
+  M 36 from=loc.glimmerdeep_grotto.l1_s3 | loc.glimmerdeep_grotto.l1_s4 | t=15(travel) | 
+  M 42 from=loc.glimmerdeep_grotto.l1_s4 | loc.glassmere.guild_hall | t=40(travel), 90(travel) | 
+  M 54 from=loc.glassmere.guild_hall | realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere | t=60(travel) | 
+  M 76 from=realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere | loc.glassmere.guild_hall | t=110(travel) | 
+===== U22
+  M  6 from=loc.ashbridge | loc.ashbridge.guild_hall | t=20(travel) | 
+  M 22 from=loc.ashbridge.guild_hall | loc.ashbridge.east_gate -> loc.mossback_warrens | t=5(narration), 180(travel) | 
+  M 24 from=loc.mossback_warrens | loc.mossback_warrens.l1_s1 | t=10(narration), 15(travel) | 
+  M 34 from=loc.mossback_warrens.l1_s1 | loc.mossback_warrens.l1_s2 | t=12(travel), 3(travel) | 
+  M 37 from=loc.mossback_warrens.l1_s2 |  | t=60(rest) | #rest 60
+  M 40 from=loc.mossback_warrens.l1_s2 | loc.mossback_warrens.l1_s3 | t=8(travel), 7(travel) | 
+  M 42 from=loc.mossback_warrens.l1_s3 | loc.mossback_warrens.l1_s4 | t=10(travel), 5(travel) | 
+  M 52 from=loc.mossback_warrens.l1_s4 | loc.mossback_warrens -> loc.ashbridge.guild_hall | t=15(travel), 30(travel), 15(travel) | 

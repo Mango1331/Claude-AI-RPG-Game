@@ -1,0 +1,25 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Landschaft R1 aus Beleg 01 §10. Arbeitsnamen. Kanonisch sind nur Ashbridge (Duskreach) und Mossback Warrens (halber Tagesmarsch östlich).",
+  "id": "region.duskreach.ashbridge_march",
+  "name": "the Ashbridge March",
+  "kind": "region",
+  "realm": "realm.duskreach",
+  "known": "unknown",
+  "landform": ["river_valley", "farmland", "forest", "moor", "hills"],
+  "features": ["a grey river crossed by Ashbridge's stone bridge", "the old quarry hills to the east", "mixed woods to the north-east", "heath with standing stones beyond the woods"],
+  "danger": [
+    { "part": "fields and the river road", "window": [1, 1] },
+    { "part": "woodland edge and quarry hills", "window": [1, 3] },
+    { "part": "deep woods and the heath", "window": [4, 7] }
+  ],
+  "populations": [
+    { "species": "roe deer", "anchor": "deer", "window": [1, 3] },
+    { "species": "wild pigs", "anchor": "boar", "window": [1, 3] },
+    { "species": "grey wolves", "anchor": "wolf", "window": [4, 7] },
+    { "species": "lynx", "anchor": "feline", "window": [4, 7] }
+  ],
+  "culture": "culture.duskreach.march",
+  "settlements": ["loc.ashbridge"],
+  "borders": [ { "with": "realm.valedorn_crown", "kind": "open road, toll at the bridge" } ]
+}

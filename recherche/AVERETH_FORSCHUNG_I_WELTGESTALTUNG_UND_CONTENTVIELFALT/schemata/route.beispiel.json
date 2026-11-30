@@ -1,0 +1,16 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Wegkanten R1. Kanonisch nur die Lage von Mossback (halber Tagesmarsch östlich, alte Steinbruchstraße). Keine Kilometer.",
+  "routes": [
+    { "id": "route.duskreach.ashbridge-mossback", "from": "loc.ashbridge", "to": "loc.mossback_warrens",
+      "stage": "W2", "way": "track", "via": ["the east gate", "the old quarry", "the mossy hill"],
+      "terrain": ["hills"], "crossing": null, "frame": "travel", "origin": "content", "known_with": ["loc.mossback_warrens"] },
+    { "id": "route.duskreach.ashbridge-blackgate", "from": "loc.ashbridge", "to": "loc.blackgate",
+      "stage": "W4", "way": "road", "via": ["the river road", "a toll bridge", "the garrison villages"],
+      "terrain": ["river_valley", "farmland"], "crossing": "bridge", "frame": "travel", "origin": "content", "known_with": ["loc.blackgate"] },
+    { "id": "route.duskreach.ashbridge-hollins_quarry", "from": "loc.ashbridge", "to": "site.duskreach.hollins_quarry",
+      "stage": "W1", "way": "track", "via": ["the east gate"], "terrain": ["hills"], "crossing": null,
+      "frame": "travel", "origin": "journey", "known_with": [],
+      "_journey": "organische Kante: entsteht beim ersten gereisten Abschnitt; Stufe aus gebuchten Minuten (z. B. 95 Min. → W1)" }
+  ]
+}

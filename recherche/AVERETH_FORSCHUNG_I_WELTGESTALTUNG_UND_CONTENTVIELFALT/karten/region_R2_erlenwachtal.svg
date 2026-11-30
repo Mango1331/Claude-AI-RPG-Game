@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img">
+  <rect x="0" y="0" width="900" height="620" fill="#ffffff"/>
+  <text x="450.0" y="28" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#2b2b2b" font-weight="bold" text-anchor="middle">R2 · Erlenwachtal (Valedorn) – Wegnetz-Entwurf [V]</text>
+  <polyline points="450,300 200,300" fill="none" stroke="#1d4e89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="199.0" y="287.0" width="227.0" height="17" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="312.5" y="300.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1d4e89" font-weight="normal" text-anchor="middle">W1 Old Crown Road [K: 1 Reitstunde]</text>
+  <polyline points="450,300 330,190" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="348.0" y="226.5" width="72.0" height="17" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="384.0" y="239.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b5542b" font-weight="normal" text-anchor="middle">W1 Uferweg</text>
+  <polyline points="450,300 560,190" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="474.5" y="226.5" width="72.0" height="17" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="510.5" y="239.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b5542b" font-weight="normal" text-anchor="middle">W2 Uferweg</text>
+  <polyline points="450,300 700,380" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="536.0" y="331.0" width="103.0" height="17" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="587.5" y="344.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b5542b" font-weight="normal" text-anchor="middle">W4 Königsstraße</text>
+  <polyline points="450,300 330,420" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="357.3" y="353.0" width="53.4" height="17" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="384.0" y="366.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b5542b" font-weight="normal" text-anchor="middle">W1 Pfad</text>
+  <circle cx="450" cy="300" r="8" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="462" y="288" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="start">Alderwatch [K]</text>
+  <polygon points="200,293.0 193.0,307.0 207.0,307.0" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="200" y="326" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="middle">Kapellenruine / Old Crown Catacombs [K]</text>
+  <circle cx="330" cy="190" r="5" fill="#b5542b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="341" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="start">Mühlendorf [V]</text>
+  <circle cx="560" cy="190" r="5" fill="#b5542b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="571" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="start">Furt mit Fährhaus [V]</text>
+  <rect x="693.5" y="373.5" width="13" height="13" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="700" y="406" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="middle">nach Crownheart [K: Hauptstadt]</text>
+  <circle cx="330" cy="420" r="5" fill="#b5542b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="341" y="411" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="start">Erlenbruch (Auwald) [V]</text>
+  <text x="30" y="560" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start" font-style="italic">Kanonisch: Alderwatch (Valedorn), Old Crown Catacombs unter einer Kapellenruine eine Reitstunde westlich;</text>
+  <text x="30" y="577" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start" font-style="italic">Tempelwächter halten den Zugang. Alles andere Vorschlag; Old Crown bleibt mechanisch unverändert.</text>
+  <rect x="590" y="52" width="300" height="86" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+  <polyline points="598,66 624,66" fill="none" stroke="#1d4e89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="632" y="70" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">kanonische Lage/Verbindung</text>
+  <polyline points="598,84 624,84" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="632" y="88" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Vorschlag (Arbeitsname)</text>
+  <polygon points="611,97.0 606.0,107.0 616.0,107.0" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="632" y="106" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">echter Dungeon (unverändert)</text>
+  <circle cx="611" cy="120" r="5" fill="#6b6b6b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="632" y="124" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">B-Beispiel aus Forschung/Fachplan G</text>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Neuer eigenständiger oberer F-Dungeon nach dem Muster des V2-Prüfkandidaten 'Wolfsklamm' (ENT-162/163/165/167). Spannen sind die experimentellen V2-Ausgangswerte F_K/F_H/F_HH, KEINE beschlossenen Gegnerlevel (ENT-166). Felder spans/with/retinue/title nach Fachplan E (E2), public/founding nach Fachplan G (G-M6); lore.* ohne Mechanik. Bestehende Einstiegsdungeons bleiben unverändert.",
+  "id": "loc.howling_cleft",
+  "name": "the Howling Cleft",
+  "near": "loc.ashbridge",
+  "where": "a narrow wooded cleft in the hills beyond the north-east woods, a long day's walk from Ashbridge",
+  "theme": "beast gorge: a cleft fed by a mana spring that draws deer and boar, and the wolves, cats and bears that hunt them",
+  "rank": { "min": "F", "max": "F" },
+  "levels": { "1": { "min": "F", "max": "F" }, "2": { "min": "F", "max": "F" } },
+  "control": "no one holds it; the Guild of Ashbridge has no record of it",
+  "public": false,
+  "lore": {
+    "origin": "a warm mana spring rises at the head of the cleft; game gathers there in every season",
+    "ecology": "the spring draws prey, the prey draws hunters; after a pack is broken, other wolves move in from the woods",
+    "history": "herders lost cattle here for generations and call the place cursed",
+    "returns": "the spring keeps drawing beasts, so the cleft refills on its own rhythm"
+  },
+  "living": {
+    "gate": { "names": ["cleft mouth", "spring cleft"], "text": "the mouth of the cleft, where warm mist drifts out between the rocks", "requires": null, "fee_cp": 0, "keeper": null },
+    "founding": [ { "kind": "signature_reward", "floor": 1, "base": "leathers", "quality": "superior", "rank": "F", "note": "the pack leader's pelt worked into leathers, first own clear only" } ],
+    "floors": {
+      "1": {
+        "title": "the lower cleft",
+        "spans": { "minion": [7, 9], "guard": [9, 10], "boss": [10, 11] },
+        "slots": [
+          { "id": "pack", "role": "minion", "anchor": "wolf", "species": ["grey wolf"], "count": [1, 2] },
+          { "id": "boar", "role": "minion", "anchor": "boar", "species": ["spring boar"], "count": [1, 1] },
+          { "id": "cat", "role": "minion", "anchor": "feline", "species": ["lynx"], "count": [1, 1] },
+          { "id": "bear", "role": "guard", "anchor": "bear", "name": "the old she-bear", "species": "brown bear" },
+          { "id": "leader", "role": "boss", "anchor": "wolf", "name": "the pack leader", "species": "grey wolf",
+            "retinue": [ { "anchor": "wolf", "count": 1, "band": "SHORT" } ] }
+        ],
+        "manifest": "the howling at the head of the cleft falls silent and the mist lies still over the spring"
+      },
+      "2": {
+        "title": "the spring terraces",
+        "spans": { "minion": [8, 10], "guard": [10, 11], "boss": [11, 12] },
+        "slots": [
+          { "id": "pack", "role": "minion", "anchor": "wolf", "species": ["grey wolf"], "count": [1, 2] },
+          { "id": "cats", "role": "minion", "anchor": "feline", "species": ["lynx"], "count": [1, 2] },
+          { "id": "bear", "role": "guard", "anchor": "bear", "name": "the scarred boar-killer", "species": "brown bear" },
+          { "id": "leader", "role": "boss", "anchor": "wolf", "name": "the grey matriarch", "species": "grey wolf" }
+        ],
+        "manifest": "the warm spring runs quiet and the terraces empty of tracks"
+      }
+    }
+  }
+}

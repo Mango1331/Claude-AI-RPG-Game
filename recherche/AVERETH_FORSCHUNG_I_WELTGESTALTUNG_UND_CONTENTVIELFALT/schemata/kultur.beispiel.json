@@ -1,0 +1,22 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "Kulturkarte aus Beleg 04 §10. Nur Lore (Lorebook), keine Enginefunktion.",
+  "id": "culture.duskreach.march",
+  "realm": "realm.duskreach",
+  "scope": "frontier communities of the western march",
+  "values": ["usefulness", "kept word", "mending what breaks"],
+  "taboo": ["asking after the fallen at the wrong time", "leaving a wall unmended"],
+  "address": "first name or byname; rank when known",
+  "greeting": "what can you do?",
+  "service": "haggling, payment before work, letters of protection for travel",
+  "on_rank": "rank is protection",
+  "on_guild": "a lifeline, sometimes resented",
+  "on_monsters": "daily management; some beasts are spared because they keep worse ones away",
+  "naming": "short hard given names, bynames from deeds or trades",
+  "food": ["smoked meat", "stew", "game", "cider from the replanted orchards"],
+  "build": ["fieldstone", "palisade", "watchtowers", "repaired walls"],
+  "subgroups": ["garrison town", "moor villages", "hill clans", "east forts"],
+  "tensions": ["dependence on Valedorn", "border trade with the Dominion", "mercenaries against townsfolk"],
+  "on_death": "resurrection is a rumour from the capitals; the dead get a stone and a name",
+  "on_learning": "drill and practice, taught by those who survived"
+}

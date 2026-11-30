@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img">
+  <rect x="0" y="0" width="1000" height="760" fill="#ffffff"/>
+  <text x="500.0" y="28" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Avereth – schematischer Lageplan (Entwurf Forschung I, kein Kanon außer Grundrichtungen)</text>
+  <polygon points="30,60 970,60 970,700 30,700" fill="none" fill-opacity="1.0" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="4,6"/>
+  <text x="40" y="78" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#8a8a8a" font-weight="normal" text-anchor="start" font-style="italic">ferne Ränder / Küsten: Lage nicht etabliert [K: nur an den fernen Rändern]</text>
+  <polygon points="60,95 940,95 940,165 60,165" fill="#f2f2f2" fill-opacity="1.0" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="3,5"/>
+  <text x="500" y="135" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8a8a8a" font-weight="normal" text-anchor="middle" font-style="italic">Norden: offen – kleinere Herrschaften, freie Städte möglich, nichts etabliert [O]</text>
+  <polygon points="60,610 540,610 540,680 60,680" fill="#f2f2f2" fill-opacity="1.0" stroke="#8a8a8a" stroke-width="1" stroke-dasharray="3,5"/>
+  <text x="300" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#8a8a8a" font-weight="normal" text-anchor="middle" font-style="italic">Süden/Südwesten: offen [O]</text>
+  <polygon points="60,180 250,180 270,300 240,420 260,590 60,590" fill="#cfe3c8" fill-opacity="1.0" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="150" y="205" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Verdant Fang Court</text>
+  <text x="150" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="middle">alte Westwälder [K]</text>
+  <polygon points="250,180 430,185 445,330 430,470 260,480 240,420 270,300" fill="#dcd6ef" fill-opacity="1.0" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="345" y="440" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Caelreth</text>
+  <text x="345" y="457" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="middle">Westen [K]</text>
+  <polygon points="430,185 660,180 690,300 650,420 560,450 430,470 445,330" fill="#f1e3c2" fill-opacity="1.0" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="555" y="205" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Valedorn Crown</text>
+  <text x="555" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="middle">zentral [K]</text>
+  <polygon points="560,450 650,420 760,430 800,520 780,600 560,600" fill="#e6d2c6" fill-opacity="1.0" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="690" y="585" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Duskreach</text>
+  <text x="690" y="600" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="middle">südöstliche Marken [K]</text>
+  <polygon points="690,300 930,230 950,560 800,520 760,430 650,420" fill="#e9c9bd" fill-opacity="1.0" stroke="#1d4e89" stroke-width="1.5"/>
+  <text x="840" y="270" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#2b2b2b" font-weight="bold" text-anchor="middle">Ashen Scale Dominion</text>
+  <text x="840" y="287" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="middle">vulkanisches Osthochland [K]</text>
+  <polygon points="860,322.0 852.0,338.0 868.0,338.0" fill="#7a2e1d" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="895,392.0 887.0,408.0 903.0,408.0" fill="#7a2e1d" stroke="#ffffff" stroke-width="1"/>
+  <polygon points="840,447.0 832.0,463.0 848.0,463.0" fill="#7a2e1d" stroke="#ffffff" stroke-width="1"/>
+  <polyline points="880,360 790,420 700,455 612,470 560,420 520,330 470,300 420,360 380,470 330,560 300,690" fill="none" stroke="#3a7bbf" stroke-width="3" stroke-dasharray="7,5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="392" y="548" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#3a7bbf" font-weight="normal" text-anchor="start" font-style="italic">Hauptstrom (Vorschlag, Lauf offen)</text>
+  <polyline points="525,300 470,380" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="525,300 330,300" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="330,300 300,235" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="525,300 612,470 690,535" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="690,535 780,480" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="300,235 230,300" fill="none" stroke="#b5542b" stroke-width="2" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="519.5" y="294.5" width="11" height="11" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="534" y="292" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="start">Crownheart</text>
+  <rect x="324.5" y="294.5" width="11" height="11" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="339" y="292" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="start">Asterhall</text>
+  <rect x="684.5" y="529.5" width="11" height="11" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="699" y="527" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="start">Blackgate</text>
+  <rect x="854.5" y="374.5" width="11" height="11" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="850" y="372" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="end">Cinder Throne</text>
+  <rect x="144.5" y="324.5" width="11" height="11" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="159" y="322" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="bold" text-anchor="start">Thornheart</text>
+  <circle cx="470" cy="380" r="6" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="479" y="384" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="start">Alderwatch</text>
+  <circle cx="300" cy="235" r="6" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="309" y="239" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="start">Glassmere</text>
+  <circle cx="612" cy="470" r="6" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="602" y="474" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#2b2b2b" font-weight="normal" text-anchor="end">Ashbridge</text>
+  <polygon points="438,376.5 432.5,387.5 443.5,387.5" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="446" y="400" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5a3d8a" font-weight="normal" text-anchor="start">Old Crown Catacombs (W, 1 Reitstunde) [K]</text>
+  <polygon points="300,201.5 294.5,212.5 305.5,212.5" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="310" y="203" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5a3d8a" font-weight="normal" text-anchor="start">Glimmerdeep (N, Morgenmarsch) [K]</text>
+  <polygon points="650,464.5 644.5,475.5 655.5,475.5" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="640" y="490" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5a3d8a" font-weight="normal" text-anchor="start">Mossback Warrens (O, Halbtag) [K]</text>
+  <text x="700" y="438" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#b5542b" font-weight="normal" text-anchor="start" font-style="italic">Glutmark (R4) [V]</text>
+  <text x="205" y="280" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#b5542b" font-weight="normal" text-anchor="start" font-style="italic">Waldsaum (R5) [V]</text>
+  <rect x="632" y="622" width="300" height="122" fill="#ffffff" stroke="#2b2b2b" stroke-width="1"/>
+  <polyline points="640,636 666,636" fill="none" stroke="#1d4e89" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="674" y="640" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Reich/Grundrichtung: Kanon (Umriss schematisch)</text>
+  <rect x="648.5" y="649.5" width="9" height="9" fill="#1d4e89" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="674" y="658" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Hauptstadt/Sitz: Reich Kanon, Lage Vorschlag</text>
+  <circle cx="653" cy="672" r="5" fill="#1d4e89" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="674" y="676" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Startstadt: Reich Kanon, Lage Vorschlag</text>
+  <polygon points="653,685.0 648.0,695.0 658.0,695.0" fill="#5a3d8a" stroke="#ffffff" stroke-width="1"/>
+  <text x="674" y="694" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Einstiegsdungeon: relative Richtung Kanon</text>
+  <polyline points="640,708 666,708" fill="none" stroke="#b5542b" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="674" y="712" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Straße: Vorschlag</text>
+  <polyline points="640,726 666,726" fill="none" stroke="#3a7bbf" stroke-width="2.5" stroke-dasharray="6,4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="674" y="730" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2b2b2b" font-weight="normal" text-anchor="start">Fluss: Vorschlag</text>
+</svg>

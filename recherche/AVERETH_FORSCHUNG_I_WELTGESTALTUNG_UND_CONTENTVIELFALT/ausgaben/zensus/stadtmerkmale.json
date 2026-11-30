@@ -1,0 +1,1334 @@
+{
+ "U01": {
+  "bell tower": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " as he walked—grey stone, old, patched in places with newer brick, the top of a bell tower showing beyond them. Carts and foot traffic thickened as the verge gave way to "
+  },
+  "bakers": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "\" was all he said, and waved him through. Inside, morning had the city working. Bakers' smoke hung over the first streets; a water-carter splashed through the gutter "
+  },
+  "chandler's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " water-carter splashed through the gutter muck; shutters clattered open above a chandler's shop. Stone gave way to timber-framed fronts as the street bent downhill, and t"
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ave way to timber-framed fronts as the street bent downhill, and the noise of a market square rose somewhere to the left. Nobody paid a blond stranger with a staff much mind"
+  },
+  "cobbler's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ed sword and arrow cut into a hanging board above a wide door, wedged between a cobbler's and a moneylender's window. The door swung open at a push into a long hall that"
+  },
+  "moneylender's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ow cut into a hanging board above a wide door, wedged between a cobbler's and a moneylender's window. The door swung open at a push into a long hall that smelled of tallow, "
+  },
+  "bridge": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " of notices stood in plain view. The carter was still talking—something about a bridge, and what he'd been promised—when the woman's eyes lifted and found Alaric over"
+  },
+  "well": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ghouls at the Old Cairn Field on the eastern moors. Reported individuals L8–11, well above his level; kills are a total goal, and groups may be dangerous. **Clear G"
+  },
+  "academy": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "gerous. **Clear Glimmerdeep Grotto Level 1** — 60 cp · Warden Hallis, Glassmere Academy of Magic · Clear level 1 of Glimmerdeep Grotto. Risk noted in plain hand: group"
+  },
+  "stream": {
+   "i": 14,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "r. \"You know where it is? Cleft in the hills, a morning's walk north, where the stream comes out of the rock. The academy keeps the cleft—\" She angled her head toward"
+  },
+  "north gate": {
+   "i": 14,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "leave the city, so the desk knows who's out on what. Glimmerdeep's an easy road—north gate, follow the stream. Any other questions, ask now or ask the warden at the cleft"
+  },
+  "ford": {
+   "i": 52,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "arkets, a shepherd driving his flock off the verge. Once, at a bend by a stream ford, a pair of drovers argued over a mule that refused the water, and one of them l"
+  },
+  "inn": {
+   "i": 54,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": ". \"Charm costs extra here.\" But the corner of her mouth had shifted, a little. \"Inn you want is the Drowned Lantern. Two streets down toward the river, sign's a la"
+  },
+  "river": {
+   "i": 54,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ed, a little. \"Inn you want is the Drowned Lantern. Two streets down toward the river, sign's a lantern half-sunk in a blue wave, you can't miss it. Marda runs it. B"
+  },
+  "cookshop": {
+   "i": 56,
+   "loc": "loc.glassmere.the_drowned_lantern",
+   "ctx": ", and the smell of someone's supper—onions, frying fat—hung in the doorway of a cookshop he passed. Two streets down, the river announced itself before it showed: gulls"
+  },
+  "pilings": {
+   "i": 56,
+   "loc": "loc.glassmere.the_drowned_lantern",
+   "ctx": ", the river announced itself before it showed: gulls, the slap of water against pilings, a coolness coming off the water. The sign hung out from a broad, low building "
+  },
+  "baker's": {
+   "i": 62,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " The walk to the Guild hall took him back up through streets waking in stages—a baker's shutters coming down, a boy hauling buckets, two women arguing cheerfully about"
+  },
+  "south gate": {
+   "i": 70,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "not for graves.\" Doran set his bowl down with a clack. \"Eastern road's past the south gate. Half a day's walk, the moors after that.\" He looked Alaric over the same way B"
+  }
+ },
+ "U02": {
+  "college tower": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "behind it stacked up a low hill, a few slate, most thatch, and above them all a college tower with something faintly luminous set into its peak. Traffic thickened near the g"
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": ", morning noise closed over him. A street of timber fronts sloped down toward a market square where fish and bread were being argued over in equal measure; a chandler's boy "
+  },
+  "chandler's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "a market square where fish and bread were being argued over in equal measure; a chandler's boy slopped past with a yoke of buckets; somewhere a hammer rang on iron, stead"
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "He passed a small shop window where skill-stones sat on velvet like loaves in a baker's case, each with a painted price tag, and a student in college grey pressed her "
+  },
+  "college": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " like loaves in a baker's case, each with a painted price tag, and a student in college grey pressed her nose to the glass from the inside. The Guild hall he found by "
+  },
+  "square": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " rather than any directions — a crossed sword and staff over a wide door on the square's north side. It was a plain, solid building of dark timber, doors propped open"
+  },
+  "mill": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " Kill 1 mire serpent at the Hollowbrook millpond. Client: Miller of Hollowbrook Mill. Return to the Guild to claim payment. **Clear Glimmerdeep Grotto Level 1** — 9"
+  },
+  "academy": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "otto Level 1** — 90 cp · Clear level 1 of Glimmerdeep Grotto. Client: Glassmere Academy of Magic. Risk: groups and stronger foes; a matching rank does not guarantee a "
+  },
+  "bakery": {
+   "i": 52,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ke. A dog trotted the wall's shadow, a woman was pulling shutters closed over a bakery window, and the smell of woodsmoke and frying onions hung in the street. The sq"
+  },
+  "well": {
+   "i": 52,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ing, his grey beard catching the light. He set the ruler down across the page. \"Well,\" he said. \"Back in one piece, then.\""
+  },
+  "lane": {
+   "i": 60,
+   "loc": "loc.glassmere.the_drowned_lantern",
+   "ctx": "tside, the night had cooled and the street lamps burned low and yellow down the lane. Glassmere at this hour was quieter but not dead: a watchman's boots ringing of"
+  },
+  "tavern": {
+   "i": 60,
+   "loc": "loc.glassmere.the_drowned_lantern",
+   "ctx": "reets over, a dog somewhere, the smell of chimney smoke and spilled beer from a tavern further down where light and laughter still spilled through shutters. His side "
+  },
+  "inn": {
+   "i": 60,
+   "loc": "loc.glassmere.the_drowned_lantern",
+   "ctx": "g at that tavern and was pointed up the hill: the Drowned Lantern, a wide-built inn with a painted sign swinging on iron, windows still lit. Inside, a low-ceilinge"
+  },
+  "row": {
+   "i": 70,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "\"Certainly.\" Marda laid each lot out in a neat row beside the scale and ran a fingertip down the line. \"Six chitin plates at six c"
+  },
+  "tower": {
+   "i": 72,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "uld see it: a gold piece, then six silver, then nine coppers stacked in a short tower. \"One gold, six silver, nine copper. Count it if you like.\" Tam watched the gol"
+  }
+ },
+ "U04": {
+  "temple": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "carts of early vegetables, a herder nudging geese along the verge, two women in temple grey walking side by side with their hoods down. Nobody gave him more than a gl"
+  },
+  "fountain": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "smith's hammer somewhere to the left, a crier calling the price of flour near a fountain. The street ran straight past timber-fronted shops toward a market square, and "
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "our near a fountain. The street ran straight past timber-fronted shops toward a market square, and the smell of fresh bread drifted out of an open baker's door, warm enough "
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ops toward a market square, and the smell of fresh bread drifted out of an open baker's door, warm enough to turn his head. He asked a carter with his tongue; the man "
+  },
+  "square": {
+   "i": 10,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "istered.\" She stamped the page, blotted it, and reached under the counter for a square of pale metal — a plate the size of a coin's bigger cousin, plain-edged, with t"
+  },
+  "millrace": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "e his own. He found the Novice column along the lower half and read down. **The Millrace Viper** — 40 cp · client: Harl Ottery, miller of Alderwatch · Kill 1 mill-shed "
+  },
+  "mill": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "e Millrace Viper** — 40 cp · client: Harl Ottery, miller of Alderwatch · Kill 1 mill-shed adder at Millrace Fields east of the city. Return to the Guild to claim pa"
+  },
+  "chapel": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "first level of the Old Crown Catacombs, the burial galleries beneath the ruined chapel an hour west of the city. Restless skeletons in the upper galleries, worse thin"
+  },
+  "west gate": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "the Guild's seal into the soft wax at the slip's foot. \"Logged. You'll want the west gate road, then follow the old chapel track — ask at the gate, the wall men know it."
+  },
+  "gatehouse": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "ted road busy with carts — grain going in, timber coming out. A wall man at the gatehouse pointed him along when he asked for the chapel track: \"Past the second mileston"
+  },
+  "milestone": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "atehouse pointed him along when he asked for the chapel track: \"Past the second milestone, left where the elm split. Can't miss the ruin.\" An hour of walking carried him"
+  },
+  "stream": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "ng carried him out of the city's noise and into open country — hedged fields, a stream with sheep at its banks, crows working a stubble lot. The morning had warmed by"
+  },
+  "tower": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "a ruin squatting on a low rise, roof long gone, walls the color of wet ash, its tower stub half-fallen and thick with ivy gone brown at the edges. No doors remained,"
+  },
+  "river": {
+   "i": 66,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "her nose under the spectacles. \"I'll say what I know. There's a crew out of the river trade — Harl Vess and his three — been talking about the lower galleries a whil"
+  },
+  "bakery": {
+   "i": 68,
+   "loc": "loc.alderwatch.the_drowned_oar",
+   "ctx": "nd the evening air smelled of cook-smoke, horse and river. A woman shuttering a bakery window glanced at him and went back to her work. He followed the sound of water"
+  },
+  "inn": {
+   "i": 68,
+   "loc": "loc.alderwatch.the_drowned_oar",
+   "ctx": "found the Drowned Oar within two streets of the Guild hall: a low, wide-fronted inn by the millrace, its sign creaking on iron, lamplight warm in its windows, voic"
+  },
+  "stable": {
+   "i": 68,
+   "loc": "loc.alderwatch.the_drowned_oar",
+   "ctx": "thout particular surprise; adventurers came through here. \"Room's eight copper, stable for no beast,\" he said. \"Stew and bread, three. Pay at the counter, bed's upsta"
+  }
+ },
+ "U05": {
+  "baker's": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "already loud. A water cart trundled along the gutter, slopping. Smoke rose from baker's chimneys, and the smell of fresh loaves mixed with the sharper tang of a tanner"
+  },
+  "tannery": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "aker's chimneys, and the smell of fresh loaves mixed with the sharper tang of a tannery somewhere downwind. A boy hurried past under a stack of firewood taller than hi"
+  },
+  "gate square": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "of firewood taller than himself, shouting for people to clear the way. Near the gate square, a clerk in college robes haggled with a carter over a crate that ticked faintl"
+  },
+  "college": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "himself, shouting for people to clear the way. Near the gate square, a clerk in college robes haggled with a carter over a crate that ticked faintly, and neither of th"
+  },
+  "square": {
+   "i": 8,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "can't grant it or take it away. Guild Rank is just our ledger.\" She set a small square slab of grey stone on the counter, unremarkable except that it hummed very fain"
+  },
+  "row": {
+   "i": 10,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "ok a small rectangular plate of dull tin, stamped with the Guild's antler and a row of notches, and slid it across to him. \"Your plate. Don't lose it—it's your pro"
+  },
+  "tanning sheds": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " the Stray Hound of Tanner's Row** — 40 cp · Kill 1 stray hound loose among the tanning sheds, for Betta Crull, tanner. **Clear the Outer Grottos of Glimmerdeep** — 90 cp · "
+  },
+  "academy": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " Glimmerdeep** — 90 cp · Clear level 1 of Glimmerdeep Grotto, for the Glassmere Academy of Magic. Each slip carried the same caution line beneath the reward, the ink s"
+  },
+  "well": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "f a safe trip. The boars and the serpents both noted reported animals of a size well past a fresh F-rank's level. Behind him, dice clicked against the tabletop."
+  },
+  "west gate": {
+   "i": 14,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " at all. \"Grotto's a half-day west of the city, past the quarry road—ask at the west gate and they'll point you. Beetles bite and the slimes eat leather, so mind your bo"
+  }
+ },
+ "U06": {
+  "toll table": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "one's eyes passed over the staff slung at Alaric's side, then moved on. A small toll table stood to one side with a bored clerk behind it, but the flow of foot traffic we"
+  },
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "e between two- and three-story buildings whose upper floors leaned out over the lane on timber brackets. Smoke rose from a dozen chimneys. Somewhere a hammer was al"
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "mmer was already working, quick and regular, and the smell of bread came from a baker's open front where a queue of four people waited without hurry. A water cart stoo"
+  },
+  "smithy": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "y they looked at everything—briefly, and only if he was in the way. He passed a smithy with its door propped wide, a cooper's yard, a shrine alcove set into a wall wi"
+  },
+  "cooper's yard": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "and only if he was in the way. He passed a smithy with its door propped wide, a cooper's yard, a shrine alcove set into a wall with a stub of candle burning in it. A chalked"
+  },
+  "shrine": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "s in the way. He passed a smithy with its door propped wide, a cooper's yard, a shrine alcove set into a wall with a stub of candle burning in it. A chalked sign on a"
+  },
+  "side street": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "l with a stub of candle burning in it. A chalked sign on a board pointed down a side street: GUILD HALL, and beneath it, crudely drawn, a crossed sword and staff. The side"
+  },
+  "well": {
+   "i": 8,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "e repeated, taking him in: the staff, the robes, the unbroken boots. \"New face. Well, that's most of who walks through that door.\" She set down her papers and pulle"
+  },
+  "square": {
+   "i": 10,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "sk. Rank climbs when you do.\" She stamped the page, blew on it, and set a small square of metal on the counter between them—a thin plate, stamped with the Guild's cro"
+  },
+  "ford": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "er** — 550 copper · one armored ravager, reported levels 12 to 14, at the marsh ford south of Ashbridge; posted by the crown toll office. **Clear Mossback Warrens, "
+  },
+  "toll office": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "rted levels 12 to 14, at the marsh ford south of Ashbridge; posted by the crown toll office. **Clear Mossback Warrens, Level 1** — 120 copper · clear the first level of th"
+  }
+ },
+ "U07": {
+  "main street": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " staff, once at the robes, and jerked a thumb at the archway. \"Guild's down the main street, left side, blue door. Mind the cart tracks, they're deep this year.\" Morning t"
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " the cart tracks, they're deep this year.\" Morning traffic carried him along: a baker's boy balancing a tray of rolls against his hip, two women arguing cheerfully abo"
+  },
+  "stable": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ded fence, the smell of woodsmoke and hot bread mixing with the sourness of the stable lane. The city went about its work as though it had always done so, and would a"
+  },
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ce, the smell of woodsmoke and hot bread mixing with the sourness of the stable lane. The city went about its work as though it had always done so, and would always"
+  },
+  "waystation": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "**Slay the Trackside Stray Cat** — 40 cp · a feral cat killing the coops at the waystation on the old quarry track **Thin the Reed Flat Bog Striders** — 150 cp · six bog "
+  },
+  "mill": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " the Boar Sounder of Thornmere Woods** — 300 cp · four grown boars north of the mill road **Slay the Ashbridge Moor Beast** — 550 cp · one armored beast on the caus"
+  },
+  "well": {
+   "i": 18,
+   "loc": "loc.wrecked_cart_hollow",
+   "ctx": "If it's still about, I'd as soon it didn't hear us talking.\" His leg was pinned well and truly; the bar would take two hands and a lever to lift, and he had clearly"
+  },
+  "stream": {
+   "i": 20,
+   "loc": "loc.wrecked_cart_hollow",
+   "ctx": "ween their trunks, and the only sounds were the slow creak of the wheel and the stream muttering over its stones. No branch moved out of place. No bird called and no "
+  },
+  "square": {
+   "i": 28,
+   "loc": "loc.wrecked_cart_hollow",
+   "ctx": "es between them with a hiss like a poker plunged in water and took the creature square in the back. It lifted off its feet — small, light, burned — and struck a pine "
+  }
+ },
+ "U08": {
+  "tavern": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "en argued over a bolt of dyed wool in an open shopfront. A chalkboard outside a tavern promised ale at two coppers. He found the Guild by its sign: a painted shield c"
+  },
+  "row": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "hard Boar Sounder** — 150 cp · Kill 3 wild boar at the cider orchards on Hollow Row, for the ciderwrights. **Cull the Barrowfield Ghouls** — 220 cp · Kill 2 ghouls"
+  },
+  "river": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "arrowfield Ghouls** — 220 cp · Kill 2 ghouls at the old barrowfield east of the river, for the Temple wardens. **Cull the Ferry Road Wolf Pack** — 180 cp · Kill 4 wo"
+  },
+  "temple": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ls** — 220 cp · Kill 2 ghouls at the old barrowfield east of the river, for the Temple wardens. **Cull the Ferry Road Wolf Pack** — 180 cp · Kill 4 wolves on the sout"
+  },
+  "ferry": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ls at the old barrowfield east of the river, for the Temple wardens. **Cull the Ferry Road Wolf Pack** — 180 cp · Kill 4 wolves on the south ferry road, for the wago"
+  },
+  "chapel": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": ", about an hour walking for most folk, a bit less if you ride. There's a ruined chapel standing over the entrance—the catacombs run underneath it. Skeletons mostly, o"
+  },
+  "tower": {
+   "i": 16,
+   "loc": "loc.dry_ditch_by_the_west_road",
+   "ctx": "g gold at the edges. The Old Crown showed itself before he reached it: a broken tower on a rise, and near it the low roofless walls of the ruined chapel, its arch st"
+  },
+  "lane": {
+   "i": 56,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "lds; a carter nodded from his seat and rolled by; the road turned to mud-rutted lane and the lane to street, and the town received him with lamp-lighters working th"
+  },
+  "market district": {
+   "i": 58,
+   "loc": "loc.alderwatch.alderwatch_market_district",
+   "ctx": "dger, and the pen resumed its scratching behind him as the door swung shut. The market district lay two streets east, and it was a place already folding itself up for the nigh"
+  },
+  "chandler's": {
+   "i": 58,
+   "loc": "loc.alderwatch.alderwatch_market_district",
+   "ctx": "fishwife slopped a bucket across cobbles that glistened with scale and brine; a chandler's boy turned a hand-lamp over his shoulder and shuttered a window against the dar"
+  },
+  "square": {
+   "i": 58,
+   "loc": "loc.alderwatch.alderwatch_market_district",
+   "ctx": "oe, a sheaf of wheat, a mortar and pestle—and one door at the narrow end of the square still stood open, spilling warm light: a low-fronted shop with a painted board "
+  },
+  "well": {
+   "i": 60,
+   "loc": "loc.alderwatch.alderwatch_market_district",
+   "ctx": "kers' Row's your answer.\" She glanced back at the row of bones on her counter. \"Well? The thirty-four twelve—yes or no? I've a kettle and a fire waiting.\""
+  }
+ },
+ "U09": {
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "an scrubbing her doorstep, and she pointed without straightening up. \"Down this lane, past the well, the big door with the crossed swords. Can't miss it.\" She was r"
+  },
+  "well": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "r doorstep, and she pointed without straightening up. \"Down this lane, past the well, the big door with the crossed swords. Can't miss it.\" She was right. The Adven"
+  },
+  "bridge": {
+   "i": 10,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "e knot of armed men by the map had grown louder about somebody named Harl and a bridge toll, and the morning traffic of boots and voices carried on through the hall a"
+  },
+  "stream": {
+   "i": 16,
+   "loc": "loc.the_swollen_ford_on_the_quarry_track",
+   "ctx": "l visible now as a green shoulder ahead, when the track's cause dipped toward a stream and he saw the problem before he reached it. The ford was gone. Rain somewhere "
+  },
+  "ford": {
+   "i": 16,
+   "loc": "loc.the_swollen_ford_on_the_quarry_track",
+   "ctx": "s cause dipped toward a stream and he saw the problem before he reached it. The ford was gone. Rain somewhere upstream had swollen the water — it ran brown and fast"
+  }
+ },
+ "U10": {
+  "well": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "n't miss it.\" Inside, the city was already awake. A woman hauled buckets from a well, splashing the cobbles. Smoke lifted from chimneys in thin threads. Somebody wa"
+  },
+  "smithy": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "he words worn smooth by habit rather than heat. Copperlane ran uphill between a smithy — hammer-falls ringing out through its open front — and a shop hung with dried "
+  },
+  "row": {
+   "i": 14,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "wolf pack along the old quarry track, giant wall-wasps burrowed into the Pommel Row orchard walls, and a single scarred boar that the Tanner's Gully tan-houses wan"
+  },
+  "tan-houses": {
+   "i": 14,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "the Pommel Row orchard walls, and a single scarred boar that the Tanner's Gully tan-houses wanted gone at a higher price than any of the others. The fifth was different —"
+  },
+  "ropewalk": {
+   "i": 16,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " Alaric Red.\" She held the slip out. \"Pommel Row's south side of town, past the ropewalk — anyone can point you to it. Client's the orchard-keeper, a fellow called Harl"
+  },
+  "square": {
+   "i": 30,
+   "loc": "loc.the_wasp_nest_crevice",
+   "ctx": " the hip. Another low in the back of the arm as he turned. The last one hit him square in the chest, and the strength went out of his legs all at once. He went down i"
+  }
+ },
+ "U11": {
+  "lane": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ready heading—a painted sign, crossed swords over an open door, at the end of a lane where a water seller was arguing with a dog. The Guild hall was bigger than its"
+  },
+  "tannery": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ips, written in the same clerkish hand. Four were culls: dogs gone feral at the tannery rows in the city's working quarter; a boar wrecking bean rows on the Millbrook "
+  },
+  "ferry": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ots; giant hornets at an orchard half a day east; marsh adders at the Stoneford ferry crossing. The fifth was longer, a proper sheet rather than a scrap—wardens' sea"
+  },
+  "chapel": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "they're done with a floor, so you'll know what's cleared and what isn't. Ruined chapel marks the entrance, hour west along the road.\" She nodded toward the side door."
+  },
+  "west gate": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "arks the entrance, hour west along the road.\" She nodded toward the side door. \"West gate's that way. Ask the gate wardens for the Old Crown road and they'll point you.\""
+  },
+  "well": {
+   "i": 16,
+   "loc": "loc.old_crown_road_near_the_ruined_chapel",
+   "ctx": "mile to the chapel, that's where you're headed, isn't it—everyone your sort is. Well. I'm not asking you to carry me to town, that's mad. But if you'd help me up an"
+  }
+ },
+ "U12": {
+  "river": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": ": first a stone gate in an old wall, then the smell of bread and horse dung and river water all at once. Ashbridge sat across a wide, slow river, and the bridge that"
+  },
+  "bridge": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "g and river water all at once. Ashbridge sat across a wide, slow river, and the bridge that named it carried a constant rattle of wheels underfoot. Inside the gate th"
+  },
+  "main street": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "se ahead of them with sticks, shouting. A smith's hammer rang somewhere off the main street, steady as a clock. Nobody looked at Alaric twice beyond a glance at the staff "
+  },
+  "side street": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " He asked his way once, of a carter unloading barrels, who jerked his chin up a side street without pausing his counting. \"Past the chandlery. Big door, green trim.\" The G"
+  },
+  "chandlery": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "s, who jerked his chin up a side street without pausing his counting. \"Past the chandlery. Big door, green trim.\" The Guild hall stood where the side street opened onto "
+  },
+  "square": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "or, green trim.\" The Guild hall stood where the side street opened onto a small square: a long, solid building of grey stone, the green-painted doors propped open to "
+  },
+  "mill": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "N. One by one he turned them back to the wall. A wolf cull, gone. A escort to a mill town, gone. A request for herb-gathering, edges browned with age, crossed out. "
+  },
+  "high street": {
+   "i": 18,
+   "loc": "loc.the_knoll_on_the_quarry_track",
+   "ctx": "he morning. Ashbridge was waking properly now—a cart of turnips creaking up the high street, a woman beating a rug from an upstairs window, the smell of woodsmoke and wet "
+  },
+  "stream": {
+   "i": 62,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " standing—nothing in it but bread gone firm overnight—and washed it down at the stream, and then he was on the old quarry track with half a day under his boots and th"
+  },
+  "tanning yards": {
+   "i": 62,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " up out of the fields. The gate, the streets, the smell of bread and horses and tanning yards. The Guild hall's door stood open on the smell of lamp oil and paper. The clerk"
+  },
+  "row": {
+   "i": 64,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "t drilling. Fighters bring those back for trinkets. There's a woman on Tanners' Row who buys odd bone pieces—don't ask me why.\" A shrug. \"Or keep it. Some say they"
+  },
+  "inn": {
+   "i": 64,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": ". \"Board's got new work on it if you're staying in town tonight. Or there's the inn, if you're staying upright. You look like a man who hasn't slept in a bed latel"
+  },
+  "leper's stone": {
+   "i": 68,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": ", wrote a line, and slid the slip across. \"Paupers' field, north road, past the leper's stone. The sexton's office pays the pool; they've had trouble with the ground giving "
+  },
+  "lane": {
+   "i": 70,
+   "loc": "loc.washed_out_ford_on_the_north_road",
+   "ctx": "nd found the seams. Ashbridge thinned out around him in a dozen streets, then a lane, then ruts between hedgerows. The north road was packed earth gone soft at the "
+  },
+  "ford": {
+   "i": 70,
+   "loc": "loc.washed_out_ford_on_the_north_road",
+   "ctx": "s where the road stopped being a road. The stream had taken the near end of the ford. Water ran brown and fast over what had been the crossing, and a stretch of the"
+  },
+  "well": {
+   "i": 84,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "raft. \"You're dripping on my floor,\" she said, dry as ever, pen still in hand. \"Well. You came back standing. Most novices who take that field job come back shorter"
+  },
+  "market district": {
+   "i": 88,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " to her slips. \"No map of the city. We chart monsters and roads, not shops. The market district's simple enough anyway — down the main street from the gate, two squares, every"
+  },
+  "stationer": {
+   "i": 88,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "eet from the gate, two squares, everything signs itself. If you want paper, the stationer on the second square sells maps. The market reeve's office keeps a trading list"
+  },
+  "second square": {
+   "i": 88,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": ", two squares, everything signs itself. If you want paper, the stationer on the second square sells maps. The market reeve's office keeps a trading list, too, if you'd rathe"
+  },
+  "market square": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "grey that promised a fair day if it kept. Down the main street, past the folded market square, and the city opened up around him. This was the market district proper — not o"
+  },
+  "smithy": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "g the morning's catch off a cart still dripping river water. Two doors along, a smithy threw its own light — orange glow through the open front, the ring of hammer on"
+  },
+  "general store": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "mer on iron keeping a steady rhythm like a slow bell. He took it at a stroll. A general store with barrels of nails, rope by the coil, lamp oil and tallow candles under the "
+  },
+  "apothecary": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "s of nails, rope by the coil, lamp oil and tallow candles under the counter. An apothecary's, its window crowded with stoppered bottles, bundles of dried herbs hanging in"
+  },
+  "great square": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "man at a bench humming through a mouthful of tacks. The heart of it all was the great square, twice the size of the one by the inn, where the proper market stood: fruit and"
+  },
+  "poulterer's": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "f the one by the inn, where the proper market stood: fruit and winter greens, a poulterer's hanging row, a cheese stall whose smell carried three tables off, a knife-grind"
+  },
+  "cheese stall": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": " the proper market stood: fruit and winter greens, a poulterer's hanging row, a cheese stall whose smell carried three tables off, a knife-grinder working his wheel for a q"
+  },
+  "knife-grinder": {
+   "i": 96,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "poulterer's hanging row, a cheese stall whose smell carried three tables off, a knife-grinder working his wheel for a queue of farmers. At the square's far corner, a shop wi"
+  },
+  "forge": {
+   "i": 100,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "arket noise. It sat in a lane off the great square, front open to the cold, the forge glowing in the back half. What it sold, mostly, showed in the yard: horseshoes "
+  },
+  "armorer's": {
+   "i": 100,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "dow gleamed sword hilts and the dull shine of mail shirts on wooden stands — an armorer's, or a weaponsmith's, with a customer already inside bent over a rack of spearhe"
+  },
+  "palisade": {
+   "i": 110,
+   "loc": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "ctx": "the axe she'd just set down. \"Goblin loot, that fresh, means you've been up the palisade country.\" A glance over her shoulder, casual. \"If you bring more of that in, co"
+  },
+  "market row": {
+   "i": 112,
+   "loc": "loc.ashbridge.market_district.plain_edged_blade_shop_by_the_east_corner",
+   "ctx": "that turns a blade. Nothing enchanted on my rack — that's for the houses on the market row, and their prices will offend you.\" The three sets hung on the counter between "
+  },
+  "chandler's": {
+   "i": 126,
+   "loc": "loc.ashbridge.market_district",
+   "ctx": "ainted boot. A green goose. A set of scales in gold leaf. And, two doors past a chandler's, a board with a sign burned into the wood rather than painted — a six-pointed s"
+  },
+  "emporium": {
+   "i": 130,
+   "loc": "loc.ashbridge.market_district.warded_goods",
+   "ctx": " her head. \"I'm not the one for that. Wands, foci, that sort of thing — try the emporium off the square, the one with the gold scales. They keep the fighting sticks.\" S"
+  },
+  "alley": {
+   "i": 132,
+   "loc": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "ctx": "emporium wasn't hard to find. Two doors down from the chandler's, past a narrow alley breathing cold air, its frontage was wider than its neighbors and the sign abov"
+  },
+  "barracks": {
+   "i": 132,
+   "loc": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "ctx": " clearly been built to impress — staves racked upright like a weapons rack in a barracks, wands laid on velvet in a glass case, a few crystal foci on stands, each with "
+  },
+  "temple": {
+   "i": 134,
+   "loc": "loc.ashbridge.market_district.emporium_with_the_gold_scales",
+   "ctx": "ots quick on the floorboards. \"Skill stones we don't carry — that's the Guild's temple annex, and they charge like it too. What we keep for a mage is this.\" He swept "
+  },
+  "baker's": {
+   "i": 146,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " the counter in something like a farewell. The morning streets were filling — a baker's boy with an empty tray under his arm, two carters arguing about a load of hurdl"
+  }
+ },
+ "U13": {
+  "palisade": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "at him once and looking back at his mules. Ashbridge grew as he walked: first a palisade line and a stone gatehouse, smoke rising behind it from a hundred chimneys, the"
+  },
+  "gatehouse": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ck at his mules. Ashbridge grew as he walked: first a palisade line and a stone gatehouse, smoke rising behind it from a hundred chimneys, then the gate itself with its "
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " that size had seen stranger things before breakfast. He asked the way twice. A baker's boy with flour to his elbows pointed without slowing. An old woman sweeping her"
+  },
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " woman sweeping her step gave him a longer look and a jerk of her chin toward a lane between a cooper's yard and a dyer's, where vats of something sharp-smelling st"
+  },
+  "cooper's yard": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " her step gave him a longer look and a jerk of her chin toward a lane between a cooper's yard and a dyer's, where vats of something sharp-smelling steamed in the morning sun"
+  },
+  "dyer's": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " longer look and a jerk of her chin toward a lane between a cooper's yard and a dyer's, where vats of something sharp-smelling steamed in the morning sun. The Guild h"
+  },
+  "square": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "med in the morning sun. The Guild hall stood where the lane opened onto a wider square: a two-story stone building with heavy oak doors standing open, a painted sign "
+  },
+  "river": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "auliers' cartel that ran stone down that road. Serpents at the eel weirs by the river, two of them, fifty-five coppers from the wharf. A single beast in the tannery "
+  },
+  "wharf": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "erpents at the eel weirs by the river, two of them, fifty-five coppers from the wharf. A single beast in the tannery runoff ditch on the outskirts — a giant rat, by "
+  },
+  "tannery": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "he river, two of them, fifty-five coppers from the wharf. A single beast in the tannery runoff ditch on the outskirts — a giant rat, by the look of the writing, forty "
+  },
+  "well": {
+   "i": 16,
+   "loc": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+   "ctx": "lf on the road and turned the cudgel over in his hands like a man weighing it. \"Well now.\" His eyes went over Alaric the way a horse trader looks at teeth: the staf"
+  }
+ },
+ "U14": {
+  "baker's": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "thout a word. Inside, the city woke around him. Shutters clattered open above a baker's front where a queue already stood three deep; the smell of hot bread and wood s"
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "h to find: a wooden shield painted with crossed swords hung above a door on the market square's north side, and two mud-flecked men came out of it arguing about a split fee."
+  },
+  "mill": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "perative · three snapping turtles at the millpond sluice and shallows below the mill. **Thin the Orchard Boar Sounder** — 150 cp · client: Warden Hessa of the Crown"
+  },
+  "temple": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "along the drovers' road west. **Cull the Barrow Ghouls** — 300 cp · client: the Temple wardens · three ghouls at the barrow burial field north of the ruined chapel. *"
+  },
+  "chapel": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "he Temple wardens · three ghouls at the barrow burial field north of the ruined chapel. **Clear the Old Crown Catacombs, Level 1** — 90 cp · client: the Temple warden"
+  },
+  "west gate": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " on the old west road. People do get lost finding it the first time; ask at the west gate for the chapel track and they'll point you.\" She closed the ledger. \"Skeletons,"
+  },
+  "well": {
+   "i": 16,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "Ossen's eyebrows went up a fraction, then settled. \"A Mage. Well, that's a better answer than most novices give.\" He picked his dice cup back up"
+  },
+  "bakers": {
+   "i": 20,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "led the way out of the hall and down through Alderwatch's morning streets, past bakers venting ovens and a woman beating a rug over a rail, until the west gate swallo"
+  },
+  "inn": {
+   "i": 20,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "thigh from his own bowstring at practice, about the quality of the ale at every inn they passed. Alaric's answers could be as short as they liked; Ossen filled the"
+  },
+  "square": {
+   "i": 20,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "d with his chin. Low stone steps went down through the chapel floor into a dark square mouth, an old door lying beside it like a felled tree. A cold draft came up out"
+  }
+ },
+ "U15": {
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "oot traffic, and then the city had him: cobbles worn slick in the middle of the lane, a smell of bread from an oven-side, tallow and horse dung and river water. Ash"
+  },
+  "river": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ddle of the lane, a smell of bread from an oven-side, tallow and horse dung and river water. Ashbridge sat on a broad stream, and bridges—three of them, wooden and s"
+  },
+  "stream": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "m an oven-side, tallow and horse dung and river water. Ashbridge sat on a broad stream, and bridges—three of them, wooden and stone—gave the place its name. Gulls arg"
+  },
+  "bridges": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "de, tallow and horse dung and river water. Ashbridge sat on a broad stream, and bridges—three of them, wooden and stone—gave the place its name. Gulls argued over the "
+  },
+  "weir": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "—three of them, wooden and stone—gave the place its name. Gulls argued over the weir. The Guild hall was not hard to find. He asked no one; its sign hung from an ir"
+  },
+  "bridge": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "n hung from an iron bracket on a corner building two streets in from the middle bridge—a painted shield crossed by a sword, green paint faded but legible. The door wa"
+  },
+  "cookshop": {
+   "i": 66,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "into its evening. He came in by the same streets as before, past the smell of a cookshop's frying onions, and the Guild hall's door stood warm-lit at the end of its lan"
+  },
+  "well": {
+   "i": 72,
+   "loc": "loc.ashbridge.the_copper_kettle",
+   "ctx": "\"Suit yourself,\" the clerk said, and went back to her lockbox. \"Rest well, Red.\" The door shut the Guild's lamplight behind him, and the evening street t"
+  },
+  "market square": {
+   "i": 72,
+   "loc": "loc.ashbridge.the_copper_kettle",
+   "ctx": "ok. Two streets up from the Guild, on the corner where the lane bent toward the market square, a building showed a painted sign swinging on its bracket: an iron kettle, blac"
+  },
+  "square": {
+   "i": 98,
+   "loc": "realm.duskreach.the_eel_weirs_on_the_duskreach_reed_flats",
+   "ctx": " the mud, dead, teeth still bared. The one dragging at his thigh took the force square in its heaving flanks and slumped against his leg, jaws slackening, and then th"
+  },
+  "market district": {
+   "i": 110,
+   "loc": "loc.ashbridge.ashbridge_market_district",
+   "ctx": "The market district sat a short walk from the Guild hall, down a lane that widened into a square lo"
+  },
+  "fishmongers' row": {
+   "i": 110,
+   "loc": "loc.ashbridge.ashbridge_market_district",
+   "ctx": "the price of smoked eel from a stall under striped canvas, and the smell of the fishmongers' row drifted over everything — brine, tar, and smoke from a brazier where someone wa"
+  },
+  "general store": {
+   "i": 110,
+   "loc": "loc.ashbridge.ashbridge_market_district",
+   "ctx": " a brazier where someone was roasting chestnuts despite the season. He passed a general store with tools and rope in the window, a smith with a hammer ringing somewhere behi"
+  },
+  "shambles": {
+   "i": 110,
+   "loc": "loc.ashbridge.ashbridge_market_district",
+   "ctx": "r ringing somewhere behind it, and then, on the corner where the square met the shambles, a low-fronted shop with a painted board: a boar's head over a tusk, and beneat"
+  },
+  "apothecary": {
+   "i": 126,
+   "loc": "loc.ashbridge.ashbridge_market_district",
+   "ctx": "scraping the edge. \"Crude, but goblin-forged holds an edge worse than it looks. Apothecary buys the blood out of the hafts, smith buys the metal by weight.\" He looked up."
+  }
+ },
+ "U16": {
+  "lane": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "rking. A woman beat a rug from an upper window. Boys herded geese across a side lane with long sticks, shouting. The cobbles near the gate were worn smooth and slic"
+  },
+  "cooper's yard": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "n, gutters ran down the middle of the street, and shopfronts opened onto them—a cooper's yard ringing with mallet blows, an apothecary's dark window hung with bundled dried "
+  },
+  "apothecary": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": ", and shopfronts opened onto them—a cooper's yard ringing with mallet blows, an apothecary's dark window hung with bundled dried plants, a smith's forge breathing heat ou"
+  },
+  "forge": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "et blows, an apothecary's dark window hung with bundled dried plants, a smith's forge breathing heat out onto the pavement. He passed a notice post with layers of pa"
+  },
+  "square": {
+   "i": 8,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "a drawer beneath the counter and laid out a contract slip, a quill, and a small square of pale stone that hummed faintly, like a glass being run with a wet finger. \"T"
+  },
+  "palisade": {
+   "i": 14,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "—follow the track past the quarry proper and you'll see the hill. Mossy on top, palisade stakes stuck in it like a bad haircut. You can't miss it.\" He stamped the slip,"
+  },
+  "ford": {
+   "i": 16,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "w woman and her friend bent over their map, still arguing in low voices about a ford somewhere north. Near the door, two young men in matching leather vests talked "
+  },
+  "east gate": {
+   "i": 18,
+   "loc": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+   "ctx": "He left Ashbridge by the east gate with the contract slip folded inside his robe. The cobbles gave way to packed m"
+  },
+  "row": {
+   "i": 20,
+   "loc": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+   "ctx": "the north slope again. Old Wenna at the counter banned me two years back over a row about the mushroom beds. I just need the word said by a Guild man that's used i"
+  },
+  "well": {
+   "i": 24,
+   "loc": "realm.duskreach.old_quarry_track_east_of_ashbridge",
+   "ctx": "the pale body. Dammar's head rose slowly out of the gorse, both eyes wide now. \"Well.\" He got to his feet, keeping a cautious eye on the dead bird even so. \"Well, t"
+  }
+ },
+ "U17": {
+  "main street": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "s hammer somewhere off to the left, a woman calling a price from a doorway. The main street ran uphill, and the Guild hall sat partway along it where everyone could see it"
+  },
+  "river": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "rrowfield Ghouls** — 260 cp · Three ghouls among the burial mounds north of the river ford. Gravekeeper's office. **Cull the Quarry Ridge Cockatrice** — 170 cp · One"
+  },
+  "ford": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "eld Ghouls** — 260 cp · Three ghouls among the burial mounds north of the river ford. Gravekeeper's office. **Cull the Quarry Ridge Cockatrice** — 170 cp · One cock"
+  },
+  "temple": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "tacombs, Level 1** — 110 cp · Clear the first level of the Old Crown Catacombs. Temple wardens. A note in the corner warned of groups and stronger foes below. Each pa"
+  },
+  "chapel": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "aying no. Saying know what you're walking into. It's a Living Dungeon — the old chapel west of the city, the one with the collapsed tower. Hour's ride. The warden's o"
+  },
+  "tower": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " a Living Dungeon — the old chapel west of the city, the one with the collapsed tower. Hour's ride. The warden's office keeps the upper stair clear down to the first"
+  },
+  "square": {
+   "i": 20,
+   "loc": "loc.ruined_chapel_above_the_ford.landing_before_the_iron_banded_door",
+   "ctx": "is way in a while, and nothing had gone down either. The stair ended at a small square landing. Facing him was the door — iron-banded oak, older than anything above, "
+  },
+  "lane": {
+   "i": 22,
+   "loc": "loc.ruined_chapel_above_the_ford.landing_before_the_iron_banded_door",
+   "ctx": "r everything in a level grey carpet, and the floor carried a wide, much-scuffed lane down its center where feet had gone back and forth across centuries. Warden's m"
+  }
+ },
+ "U18": {
+  "cooper's yard": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "out a wheel tax. Inside, the city smelled of bread and horse and the tar from a cooper's yard. Morning trade was still building; shutters clattered open, a woman hauled a ba"
+  },
+  "side street": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "led a basket of wet washing past his hip without a glance, and somewhere down a side street a dog barked itself hoarse at nothing. A hand-painted sign swung above a baker'"
+  },
+  "baker's": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "street a dog barked itself hoarse at nothing. A hand-painted sign swung above a baker's door, and a boy of maybe ten darted under his elbow chasing a rolling apple, ca"
+  },
+  "square": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "y its boards rather than any sign — a broad timbered building set back from the square, doors wide open despite the chill, the smell inside of ink, old wood and somet"
+  },
+  "mill": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ed over a slip of paper, arguing in low voices. \"...third one this week out the mill road,\" the wiry one was saying. \"Farmer's offering twelve silver, but twelve si"
+  },
+  "ford": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "fering twelve silver, but twelve silver split two ways off the road to Marrow's Ford isn't worth the walk.\" The woman shrugged and tapped the paper. \"It's worth rea"
+  },
+  "well": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " sixty-five coppers from a miller. The second, a serpent under a culvert on the Well Road, half a day north, a hundred and fifty coppers, though the warden's slip w"
+  },
+  "temple": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "thing had been reported big. Third, barrow ghouls out west by the Weeping Ford, Temple coin, two hundred and eighty coppers, and a risk line written in a heavier hand"
+  },
+  "east gate": {
+   "i": 16,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "aric's hand, warm from the stamp. \"Millpond's Crowan's, two miles east past the east gate. Sixty-five coppers on turn-in. The seal shows when the work's done; bring the "
+  },
+  "bridge": {
+   "i": 36,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "past midmorning. Dann talked most of the way — a story about a cull near Ferren Bridge where a gnasher had got into a fisherman's boot and been discovered the hard wa"
+  },
+  "chapel": {
+   "i": 46,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " She turned the ledger back toward herself and picked up her pen, then paused. \"Chapel's an hour west by the mill road, then the track up past the old orchard. Door's"
+  },
+  "bell tower": {
+   "i": 48,
+   "loc": "loc.orchard_track_below_the_ruined_chapel",
+   "ctx": "d see the ruin on its low rise: a roofless chapel, walls of pale stone, a squat bell tower missing its top. He was still a furlong from the turn-off when he heard voices."
+  },
+  "tower": {
+   "i": 52,
+   "loc": "loc.old_crown_catacombs.l1_s1",
+   "ctx": "e ruin opened out around him: a chapel floor of broken flags gone to weeds, the tower stump against the sky, birds arguing somewhere in the old rafters of nothing. T"
+  },
+  "palisade": {
+   "i": 78,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ng the other way, the driver giving him a nod and nothing more. By the time the palisade of Alderwatch rose against the last of the light, the watch on the gate had cha"
+  },
+  "high street": {
+   "i": 78,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "im through with the boredom of the evening shift. Lamplighters were working the high street. The Guild hall still burned bright, its doors open, the common room loud with "
+  },
+  "chandlery": {
+   "i": 92,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "kets kept to the wall side, but the mill gate end itself was quieter — a closed chandlery, a wheelwright's yard with its shutters up, the gate itself a dark arch where t"
+  },
+  "river": {
+   "i": 92,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ts shutters up, the gate itself a dark arch where the road bent away toward the river. No strap, no scuffed buckle, no broad-shouldered man weaving along the wall. T"
+  },
+  "lane": {
+   "i": 92,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "marks trodden together, nothing that could be picked out as one man's. Down the lane past the gate a dog trotted by with something in its mouth, uninterested in him"
+  },
+  "gate square": {
+   "i": 92,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "was past the last lamp by now. If he had gone anywhere else — the lanes off the gate square, a lodging, another door — the street gave no sign of it. A lamplighter worked "
+  },
+  "row": {
+   "i": 92,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "or — the street gave no sign of it. A lamplighter worked his way along the near row with his pole, the flame wobbling as he fed each wick. Aside from him, the squa"
+  }
+ },
+ "U19": {
+  "bridge": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "The road took him between hedgerows and a drainage ditch, then over a stone bridge where the water ran brown and quick. Carts came the other way, one loaded with "
+  },
+  "side street": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "a cartwheel in an open workshop and the smell of bread came from somewhere up a side street. The main road ran straight through, cobbled, sloping gently toward a market sq"
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "de street. The main road ran straight through, cobbled, sloping gently toward a market square where awnings were still being cranked open. The Guild hall stood off the squar"
+  },
+  "square": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "quare where awnings were still being cranked open. The Guild hall stood off the square, and it was hard to miss: a wide stone front, a carved sign above the door show"
+  },
+  "grain mill": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "d, the carters' guild paying for it. Snapping turtles in the millpond below the grain mill — four of those, posted for a miller named Aldous Merrin, the smallest purse on"
+  },
+  "chapel": {
+   "i": 12,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " of the Barrow Fields, marked L4 to L7, and ghouls in the graveyard of a ruined chapel, posted for the diocese, the richest of the culls at one hundred eighty copper."
+  },
+  "tanneries": {
+   "i": 16,
+   "loc": "loc.the_fork_on_the_old_quarry_track",
+   "ctx": "The quarry track left Ashbridge through the eastern gate, past the tanneries and their smell, and then the city was behind him and the road was dirt, wheel-"
+  },
+  "stream": {
+   "i": 18,
+   "loc": "loc.the_fork_on_the_old_quarry_track",
+   "ctx": "b closed overhead, thin and twiggy, and the ground dipped into a hollow where a stream oozed through mud, barely more than a trickle. The track led straight to the wa"
+  }
+ },
+ "U20": {
+  "tower": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " down between hedged fields, and the city grew as he walked: first a stone gate tower with banners hanging limp in the morning air, then the smell of bread and horse"
+  },
+  "river": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ers hanging limp in the morning air, then the smell of bread and horse dung and river water all at once. The gate guards barely looked up. One of them did glance at "
+  },
+  "shrine": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ordinary, and no one stopped him. He followed the wider street downhill, past a shrine with a battered offering bowl, past a smithy with three blades cooling in a rac"
+  },
+  "smithy": {
+   "i": 6,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": " the wider street downhill, past a shrine with a battered offering bowl, past a smithy with three blades cooling in a rack, until the boards on a corner building came"
+  },
+  "square": {
+   "i": 10,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "carter's mark from two days before. She pulled the book back, blotted it with a square of felt, and jerked her thumb toward the far end of the counter, where a rounde"
+  },
+  "weir": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "urtles** — 70 cp · Kill 3 snapping turtles at the millpond below the Alderwatch weir. Client: the millers' guild. **Thin the Orchard Boar Sounder** — 140 cp · Kill "
+  },
+  "ferry": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "ravel in groups. **Slay the Weirside Pike** — 180 cp · Kill 1 giant pike in the ferry channel at the Valedorn crossing. Client: the ferrymen. **Cull the Barrow Field"
+  },
+  "temple": {
+   "i": 12,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "tacombs Level 1** — 90 cp · Clear the first level of the catacombs. Client: the temple wardens. Someone had underlined the word level twice. Behind him, the clerk's p"
+  },
+  "chapel": {
+   "i": 14,
+   "loc": "loc.alderwatch.guild_hall",
+   "ctx": "act number into a fresh column with his name beside it. \"Old Crown's the ruined chapel out on the west road, about an hour's ride. Stair down beneath it, one level op"
+  },
+  "mile marker": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "walked. By the time the town's smoke had sunk behind the tree line, he passed a mile marker and little else—crows in a stubble field, the sun climbing warm on his left sho"
+  },
+  "bell tower": {
+   "i": 16,
+   "loc": "loc.old_crown_catacombs",
+   "ctx": "d: a roofless stone shell, ivy pouring through the empty window arches, a squat bell tower at one end still standing. The road bent toward it past a leaning post that mig"
+  }
+ },
+ "U21": {
+  "well": {
+   "i": 6,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " once, and a woman carrying a bolt of dyed wool points with her chin. \"Past the well, the big door with the crossed spears. Can't miss it.\" The Guild hall is easy t"
+  },
+  "row": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "The Novice board is the lowest row, close enough to the floor that its papers have been thumbed soft at the corner"
+  },
+  "academy": {
+   "i": 12,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "rchment gone waxy with handling: Glimmerdeep Grotto, level one, cleared for the Academy of the Glassmere Cleft, fifty copper plus whatever crystal and beetle-parts a p"
+  },
+  "stream": {
+   "i": 22,
+   "loc": "loc.glimmerdeep_grotto",
+   "ctx": "stuffs it down her vest. \"Morning's wasting,\" Doran says. \"North road, then the stream path. Hour and a half if we don't dawdle.\" They fall in ahead of him out the Gu"
+  },
+  "market street": {
+   "i": 22,
+   "loc": "loc.glimmerdeep_grotto",
+   "ctx": "e.\" They fall in ahead of him out the Guild door, into the noise of Glassmere's market street — cart wheels, a fishwife shouting prices, the smell of woodsmoke and wet cobbl"
+  },
+  "east gate": {
+   "i": 52,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": "his fingers, the ink still tacky at the edge of the seal. \"If you go today, the east gate puts you on the heath road inside the hour,\" the clerk says, returning to his c"
+  },
+  "square": {
+   "i": 60,
+   "loc": "realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere",
+   "ctx": "and a bolt of pale force leaps the last stride between them. It takes the ghoul square in the face, and the black head snaps back with a crack of bone, the whole long"
+  },
+  "market square": {
+   "i": 78,
+   "loc": "loc.glassmere.guild_hall",
+   "ctx": " you argue with me about it. Mother Selthe keeps a room two streets up, off the market square — the door with the green lintel. She's fair with Guild folk and she'll see you"
+  }
+ },
+ "U22": {
+  "river": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ew dye and wool. Ashbridge announced itself before he saw the walls: a smell of river mud and smoke from tanneries downstream, the clatter of a mill, geese being dri"
+  },
+  "tanneries": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "e announced itself before he saw the walls: a smell of river mud and smoke from tanneries downstream, the clatter of a mill, geese being driven along the verge by a bare"
+  },
+  "mill": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "lls: a smell of river mud and smoke from tanneries downstream, the clatter of a mill, geese being driven along the verge by a barefoot boy who gave him one glance a"
+  },
+  "market square": {
+   "i": 6,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ifted from an oven mouth. A dog scratched itself in a doorway. Carts filled the market square's near half, and between two timber-framed houses a wider street ran uphill tow"
+  },
+  "row": {
+   "i": 14,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " board was old oak gone grey with handling, notices layered three deep, the top row pinned fresh. A woman with sawdust on her sleeves was leaving as Alaric came up"
+  },
+  "tannery": {
+   "i": 14,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " Ashbridge, for the eel fishers of the Duskreach flats. **A Single Beast at the Tannery Run** — 150 copper · One great feline on the west bank, for Tanner Yorvo of Ash"
+  },
+  "east gate": {
+   "i": 18,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": " else when I don't come back.\" A crooked grin. \"Half hour. I'll meet you at the east gate, or come with me, whichever suits.\" Behind the counter, Maren turned a page wit"
+  },
+  "well": {
+   "i": 22,
+   "loc": "loc.mossback_warrens",
+   "ctx": "oving for the door. \"Ten minutes. My mother's on Bread Row, one street past the well — I'll catch you up at the east gate before you've found it.\" He was true to hi"
+  },
+  "palisade": {
+   "i": 22,
+   "loc": "loc.mossback_warrens",
+   "ctx": "he others, its eastern face broken by a dark opening. Someone had built a rough palisade across the mouth once — sharpened logs, now grey and leaning — with a gate gone"
+  },
+  "baker's": {
+   "i": 54,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "ehind him and the street noise came in briefly with the smell of bread from the baker's next door."
+  },
+  "square": {
+   "i": 60,
+   "loc": "loc.ashbridge.guild_hall",
+   "ctx": "oise, and through the narrowing gap came a cheerful wave from the middle of the square, silver-heavy and bound for Berta. Then the door settled back into its frame an"
+  }
+ }
+}

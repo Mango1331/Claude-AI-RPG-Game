@@ -1,0 +1,157 @@
+===== U01
+  M14: Cleft in the hills, a morning's walk north, where the stream comes out of the rock.
+  M14: Glimmerdeep's an easy road—north gate, follow the stream.
+  M16: The north gate was busy with carts—grain, wool, a load of split firewood—and the gatewarden waved him through without a second look.
+  M54: Two streets down toward the river, sign's a lantern half-sunk in a blue wave, you can't miss it.
+  M56: Two streets down, the river announced itself before it showed: gulls, the slap of water against pilings, a coolness coming off the water.
+  M64: The board's fresh—new paper went up not an hour ago.
+  M68: The moors job's been up three days.
+  M70: That's a Veteran's paper, most days, and it's sat up there three days because the Veterans who'd want it are busy elsewhere and everyone else has sense."
+  M70: "Eastern road's past the south gate.
+  M70: Half a day's walk, the moors after that."
+  M72: The south gate let him out onto the eastern road with the morning still cool and the dew not yet burned off.
+  M72: "Dusk's three hours off yet.
+===== U02
+  M12: Hollowbrook's a half-day walk south, and old Marda the miller pays quick.
+  M56: The direwolves up on Pale Ridge, the boars in the orchards — those posts pay better than the Grotto ever will, and they eat F-rank boys who go alone with a day's confidence in their pocket.
+  M60: Glassmere at this hour was quieter but not dead: a watchman's boots ringing off stone two streets over, a dog somewhere, the smell of chimney smoke and spilled beer from a tavern further down where light and laughter still spilled through shutters.
+  M68: Could be more in Asterhall, if you've the patience to sit on it a fortnight."
+  M72: "Bring me the next Queen's plate before you sell it in Asterhall.
+===== U04
+  M6: The Adventurers' Guild hall sat on a corner where two streets met: stone on the ground floor, timber above, a carved sign of crossed swords and a stag hanging over the door.
+  M14: You'll want the west gate road, then follow the old chapel track — ask at the gate, the wall men know it."
+  M16: The west gate let him out onto a rutted road busy with carts — grain going in, timber coming out.
+  M16: An hour of walking carried him out of the city's noise and into open country — hedged fields, a stream with sheep at its banks, crows working a stubble lot.
+  M62: The path back toward Alderwatch ran down from the clearing, a half-hour's walk to the town's temple wardens and, beyond them, the road to the Guild.
+  M68: He followed the sound of water — the millrace, running loud somewhere below the near street — and found the Drowned Oar within two streets of the Guild hall: a low, wide-fronted inn by the millrace, its sign creaking on iron, lamplight warm in its windows, voices and the smell of fried onions and spilled ale coming out with the 
+  M72: "Millrace Fields, east, half a morning's walk.
+  M76: An hour out the land began to sink: pasture gave way to sedge, the ditches widened into black channels, and the smell of the country changed — wet earth, cut peat, somewhere the sourness of standing water.
+===== U05
+  M14: "Grotto's a half-day west of the city, past the quarry road—ask at the west gate and they'll point you.
+  M14: The west gate lay somewhere down the street, past whatever the day put in the way.
+  M16: The west gate let him through for a nod to the watchman, and the quarry road unrolled westward under a high white morning.
+  M16: A mile on, the road forked where Brenna had said; a leaning post with a chiseled arrow read GLIMMERDEEP, and beyond the fork the land began to rise into grey, craggy hills with old quarry scars stepped into their flanks.
+  M16: The track went on ahead, climbing toward a dark cut in the hillside half a mile on where the grotto's mouth would be.
+===== U06
+  M10: Every Guild hall honors it, so you can take work in Blackgate or anywhere the roads reach and turn it in the same as here."
+  M14: "Warrens are a half day east, off the old quarry track—a moss-grown hill, you can't miss the entrance once you're on it.
+===== U07
+  M14: Half a day east, off the old quarry track — the hill with the moss over its mouth, you can't miss it if you keep to the track."
+  M16: The Warrens' mossy hill sat farther east, an hour or more off still, a green hump just visible against the treeline on the horizon.
+  M22: "There's a drover's track over that rise, half a mile.
+  M32: It was a little past mid-afternoon, and the light would start failing in three or four hours.
+  M34: The beaten foot-road came out of the fold and ran on north past the camp, deeper into the trees, toward where the ground rose into a long moss-grown hill — the Warrens itself, if the Guild's description held, half a day's walk from Ashbridge and off the old quarry track, which meant this was its edge.
+  M44: Clouds were stacking up beyond Duskreach's ridgeline, low and bruise-dark, and the wind that had been carrying the smoke off the camp was cooler than it had been an hour ago.
+  M48: The clouds over Duskreach's ridge thickened from bruise-dark to a low, rolling grey-black, and the mutter he'd guessed at earlier arrived as real thunder, far off, then nearer.
+===== U08
+  M14: Road west out of the town, about an hour walking for most folk, a bit less if you ride.
+  M56: The hour's walk west to Alderwatch passed without event.
+  M58: The market district lay two streets east, and it was a place already folding itself up for the night.
+===== U09
+  M12: Boars to be culled along the old quarry track east of the city, four of them, for a hundred and twenty copper from the carters' cooperative.
+  M14: Half a day east on the old quarry track — past the turnoff for the boar work, hill covered in moss, you can't miss it.
+  M16: Rain somewhere upstream had swollen the water — it ran brown and fast over where the crossing stones should have been, only two of their flat tops breaking the surface, and it had undercut the near bank besides.
+  M16: "There's the old footbridge — log over the narrows, back a half mile west where the track forks.
+  M20: A fish jumped downstream somewhere.
+===== U10
+  M6: Somebody was arguing about a price two streets over, the words worn smooth by habit rather than heat.
+  M18: The ropewalk ran long and low along the south road, its hemp cords hanging in damp ropes between posts, and past it the ground rose gently into the Pommel Row orchards.
+===== U11
+  M10: Lose it, it costs you a day's pay to replace.
+  M10: Board's mostly stripped this morning—the caravans came through and took the good body of it—but new work goes up most days, and the wardens always want bodies for the catacombs west of here if you're the digging sort."
+  M12: Four were culls: dogs gone feral at the tannery rows in the city's working quarter; a boar wrecking bean rows on the Millbrook plots; giant hornets at an orchard half a day east; marsh adders at the Stoneford ferry crossing.
+  M14: "West gate's that way.
+  M16: The side door let him into a lane that ran down toward the west gate, and the gate wardens pointed him with a jerk of a chin once the Guild slip showed: the Old Crown road, past the sheep pens, keep to the left where it forked.
+  M16: He was still a quarter mile off when he heard the swearing.
+===== U12
+  M16: "Mossback's the moss-grown hill half a day east, off the old quarry track,"
+  M16: Half a day's walk, so start soon if you're starting today."
+  M18: Then, an hour or so short of where the moss-grown hill was said to sit, the track bent around a knoll and the knoll's foot told him something.
+  M20: So did the bare ones, mostly—though a few trails led off the shelf in three directions: one back down toward the track, one east, toward the moss-grown hill visible now from this height as a long green shoulder a mile or so off, and one to a low opening in the shelf's far edge, half-hidden by gorse, where the trampled grass went
+  M62: He ate from the pouch standing—nothing in it but bread gone firm overnight—and washed it down at the stream, and then he was on the old quarry track with half a day under his boots and the trophy's thong looped through his pouch strings where it could be seen.
+  M68: "Paupers' field, north road, past the leper's stone.
+  M70: The north road was packed earth gone soft at the edges, and a carter coming the other way gave him a nod and a look at his staff and nothing more.
+  M70: On this side, the markers of the paupers' field were a quarter-hour's walk back and around — if the field reached the stream anywhere shallower.
+  M70: Downstream, the water gurgled over stones where the bank had given way, patient as anything.
+  M72: The way around took him off the north road onto a lane between hedgerows, then a field-edge path where the rain had flattened the grass into a wet comb.
+  M82: Upstream the banks rose slightly toward a stand of willows; downstream, maybe two hundred paces, the water bent out of sight behind a low rise.
+  M84: Duskreach thinned behind him, and after a while the country opened into the wider road that ran to Ashbridge, ruts deepened to channels, hedgerows streaming.
+  M86: "Half the novice contracts north of town drown with it.
+  M92: Straw's fresh as of two days ago, which is better than most places can claim.
+  M102: The east corner was three streets off through the morning traffic, and he went at his own pace, letting carts and porters set the rhythm.
+  M146: The Guild hall stood the same as it had two days ago: heavy door, worn brass plate, the smell of ink and old plaster inside.
+  M146: Most of the slips were new since his last visit — a boar cull on the old quarry track, a water serpent at the Aldermill millpond, strangleweed in the Duskreach vine terraces, grave ghouls in the paupers' field.
+===== U13
+  M12: Boars on the old quarry track east of the city, three wanted, eighty coppers, posted by the hauliers' cartel that ran stone down that road.
+  M14: Half a day's walk, the moss-grown hill — you'll see it before you see anything else.
+  M16: Past it the land dipped toward marshy ground, reeds standing in standing water, and there — the clerk had it right — the hill showed itself before anything else did: a rounded hump maybe half a mile off, dark green to its crown, moss so thick it looked poured on.
+===== U14
+  M14: "Entrance is under the ruined chapel, an hour or so west of the city, on the old west road.
+  M14: People do get lost finding it the first time; ask at the west gate for the chapel track and they'll point you."
+  M16: We go out the west gate together, chapel track, down the stairs.
+  M18: "West gate, then.
+  M18: Two's enough for a first level if they're not fools, and three ways means I walk an hour to earn thirty."
+  M18: Gate's this way, and the mule carts jam up the west road by mid-morning."
+  M20: Ossen led the way out of the hall and down through Alderwatch's morning streets, past bakers venting ovens and a woman beating a rug over a rail, until the west gate swallowed them into a queue of mule carts and let them out the other side.
+  M20: The old west road was packed dirt and wheel ruts, hedgerows on either side, larks somewhere above.
+===== U15
+  M6: He asked no one; its sign hung from an iron bracket on a corner building two streets in from the middle bridge—a painted shield crossed by a sword, green paint faded but legible.
+  M14: "Ground's east of the city, off the old quarry track.
+  M14: Half a day's walk for most legs.
+  M66: Duskreach's western country was quiet at this hour.
+  M72: Two streets up from the Guild, on the corner where the lane bent toward the market square, a building showed a painted sign swinging on its bracket: an iron kettle, black on white board, and below it in smaller letters, The Copper Kettle.
+  M82: "Duskreach flats, the fishers' stakes down the reed causeway.
+  M82: "The causeway's the east road out, then follow the smoke of the eel-drying sheds where the reed banks start.
+  M84: The east road left Ashbridge between hedgerows still beaded with dew, the town's smoke sliding off his shoulders behind him.
+  M84: A mile on, the hedges thinned and the ground opened into flat grass going sedge, and the smell changed: mud and salt-rot and fish, carried on a breeze with nothing to stop it.
+  M86: Ahead, the reed banks ran out in long grey-green lines toward the flat water, the causeway cutting straight between them, and the third weir was maybe half a mile on.
+  M100: "Meat's poor this time of year, but the pelts'll fetch a bit at Duskreach."
+===== U16
+  M12: Striders, by the look of it—two separate contracts for them, one out at the old quarry track east of the city, another down at the eel-weirs on the Reed Flats, both paying modestly, both noting the same caution in small print: kills counted toward a total, and the creatures ran in groups.
+  M12: A third offered more coin for burrow boars rooting up terraced vineyards on the Duskreach slopes, though the reported size of the beasts sat above his level.
+  M12: The last was the boldest of the lot: the Mossback Warrens, level one, the goblin hill half a day east—Guild-posted, paying the best of the four, with a blunt risk line about groups and stronger foes.
+  M14: Half a day east, off the old quarry track—follow the track past the quarry proper and you'll see the hill.
+  M18: He left Ashbridge by the east gate with the contract slip folded inside his robe.
+  M18: He passed the quarry itself an hour or so out: a grey scar in the hillside, terraced and flooded at the bottom, a rusted windlass leaning over nothing.
+  M18: A painted board nailed to a post, older than him, read DUSKREACH MINING CONCERN — NO BLASTING WITHOUT LEAVE, the letters half flaked away.
+===== U17
+  M14: It's a Living Dungeon — the old chapel west of the city, the one with the collapsed tower.
+  M14: Hour's ride.
+===== U18
+  M12: Two days' work at most, probably one.
+  M14: The first was a cull at a millpond east of town — gnasher lizards, four of them, sixty-five coppers from a miller.
+  M14: The second, a serpent under a culvert on the Well Road, half a day north, a hundred and fifty coppers, though the warden's slip warned the thing had been reported big.
+  M16: "Millpond's Crowan's, two miles east past the east gate.
+  M16: East gate, now, and the split however you want it.
+  M26: The east gate rose ahead, two towers of grey stone with the road running out between them, fields opening gold and green beyond.
+  M44: The first was road work — a banded rock serpent denning under the Well Road culvert, half a day north, a hundred and fifty copper for the kill.
+  M46: "Chapel's an hour west by the mill road, then the track up past the old orchard.
+===== U19
+  M12: Wolves on the old quarry track east of the city, three wanted, the carters' guild paying for it.
+  M14: Half a day's walk east, off the old quarry track.
+===== U20
+  M10: The ink was thick and the pen scratchy, but the name went down on the line beneath a carter's mark from two days before.
+  M14: "Old Crown's the ruined chapel out on the west road, about an hour's ride.
+  M16: The west road out of Alderwatch was packed dirt and wheel ruts, hedged with blackthorn, busy enough near town with carts hauling casks and a shepherd driving three fat sheep ahead of his stick.
+  M16: By the time the town's smoke had sunk behind the tree line, he passed a mile marker and little else—crows in a stubble field, the sun climbing warm on his left shoulder.
+  M16: An hour out, the chapel showed itself across a fallow field: a roofless stone shell, ivy pouring through the empty window arches, a squat bell tower at one end still standing.
+===== U21
+  M22: "North road, then the stream path.
+  M48: Otherwise, the Weary Cart does a room and a meal that won't poison you, two streets east."
+  M50: Three notices remain, and he takes them in: a culling job down at the eel-weirs on the flats, south of town, modest pay; a boar drive at the old chalk quarry to the west; and a ghoul contract for the barrow field on the eastern heath, the most dangerous of the three by its pay, and the one that names beasts above what he's faced
+  M52: "If you go today, the east gate puts you on the heath road inside the hour,"
+  M52: "If you'd rather go with rest and a full belly, the Weary Cart is still two streets east.
+  M54: The east gate lets him out onto a track of packed dirt and old wheel-ruts, hedgerows falling away behind him as the ground lifts into heath.
+  M54: The heath road runs straight for the better part of an hour.
+  M78: Mother Selthe keeps a room two streets up, off the market square — the door with the green lintel.
+===== U22
+  M6: Ashbridge announced itself before he saw the walls: a smell of river mud and smoke from tanneries downstream, the clatter of a mill, geese being driven along the verge by a barefoot boy who gave him one glance and no greeting.
+  M16: "Half a day east, off the old quarry track.
+  M18: It's a half-day walk, and I'd rather be at the door while the sun's still climbing.
+  M18: I'll meet you at the east gate, or come with me, whichever suits."
+  M18: "Gate's east and two streets down,"
+  M22: My mother's on Bread Row, one street past the well — I'll catch you up at the east gate before you've found it."
+  M22: Alaric reached the east gate to find Dole leaning on the stone, a heel of dark bread in one hand and a second one held out, still warm through the cloth.
+  M52: Half an hour if we don't dawdle, and I intend to dawdle exactly none."
+  M52: Ashbridge rose out of the low ground before long — chimney smoke, a market square winding down for the day, and the Guild hall on its corner with the charter-board by the door and the Duskreach crown worked into the lintel.
+  M60: And half an hour later you two walk out with the level-one slip green."

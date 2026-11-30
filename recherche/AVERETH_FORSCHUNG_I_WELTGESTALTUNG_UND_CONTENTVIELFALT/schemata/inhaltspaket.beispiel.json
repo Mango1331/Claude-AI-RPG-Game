@@ -1,0 +1,10 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "package": "content.forschung_i.duskreach_march.v1",
+  "canon": "proposal",
+  "requires": ["G-M0", "G-M1", "G-K2"],
+  "provides": ["region", "routes", "settlement_character", "culture_lore", "species_lore", "legend_lore", "new_dungeon"],
+  "touches_existing": [],
+  "lorebook_entries": ["Ashbridge March (region)", "march culture", "moss goblins", "hill ogres", "the Ash of the Bridge (versions only)"],
+  "review": { "canon_check": "open", "user_decision": "open", "token_measurement": "open" }
+}

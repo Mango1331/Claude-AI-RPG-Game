@@ -1,0 +1,84 @@
+{
+  "_status": "VORSCHLAG Forschung I – nicht angewendet. Registeränderungen nur nach Nutzerentscheidung I-R1 über register.json und register.py --schreiben.",
+  "_herkunft": "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md §16",
+  "_nummerierung": "MON-08 ist durch den ebenfalls nicht angewendeten Registervorschlag von Forschung J (main a5a03aff) belegt; dieser Vorschlag nutzt deshalb MON-09. Wird nur einer der beiden Vorschläge übernommen, bleibt die Nummer trotzdem frei zu prüfen.",
+  "forschungsbereich": { "I": "Weltgestaltung und Contentvielfalt" },
+  "neue_eintraege": [
+    {
+      "id": "WELT-28", "domaene": "WELT",
+      "titel": "Regionsgerüst und Wegnetz mit Wegstufen (Gerüst + organisches Wachstum)",
+      "status": "nicht umgesetzt",
+      "entscheidung": { "stand": "vorgeschlagen", "durch": "Reviewer (Claude, Forschung I, 30.11.2026)", "hinweis": "Nutzerentscheidungen I-G1–I-G4 offen" },
+      "besitzstand": "",
+      "rest": "Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.",
+      "beobachtung": "Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest.",
+      "bedingung": "Nach G-M0/D1a und .278; Nutzerentscheidung über Gerüstumfang.",
+      "leitplanke": "Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf.",
+      "einwaende": [], "spielerwunsch": "",
+      "forschung": "I", "codebelege": ["src/v4/domain.js PLACE_KINDS, seedPlaces", "src/v4/guild.js bookBoard (Habitat-Elternort)", "content/rules.json time.engine_clock"],
+      "siehe": ["WELT-09", "WELT-13", "WELT-17", "WELT-23", "WELT-24", "UI-I1", "UI-08", "ENT-16", "ENT-69"],
+      "klassifikation": "", "kennungen": [], "aliase": [],
+      "belege": [
+        ["Forschung I, Beleg 01 Geografie und Reise", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md"],
+        ["Forschung I, Beleg 02 Kartenentwürfe", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md"]
+      ]
+    },
+    {
+      "id": "WELT-29", "domaene": "WELT",
+      "titel": "Reichsrichtungen, Teilkulturen und Kulturkarten als Lore",
+      "status": "nicht umgesetzt",
+      "entscheidung": { "stand": "vorgeschlagen", "durch": "Reviewer (Claude, Forschung I, 30.11.2026)", "hinweis": "Nutzerentscheidung I-K1/I-K2 offen" },
+      "besitzstand": "",
+      "rest": "Je Reich eine gewählte Gestaltungsrichtung mit Teilkulturen (Hauptstadt, Provinz, Grenze, Berufsgruppen) als schlüsselwortgetriggerte Lorebook-Einträge; Kulturkarte (Werte, Tabus, Anrede, Dienstleistung, Haltung zu Rang/Gilde/Monstern, Namen, Baustoffe, Spannungen) ohne Enginefunktion.",
+      "beobachtung": "",
+      "bedingung": "Nutzerentscheidung über Richtungen; Tokenmessung am Host.",
+      "leitplanke": "Keine Monokultur und kein Einzelklischee je Reich; keine Ruf- oder Haltungszahl (ENT-09, ENT-20); keine politische Hintergrundsimulation (ENT-08, ENT-66).",
+      "einwaende": [], "spielerwunsch": "",
+      "forschung": "I", "codebelege": [], "siehe": ["WELT-25", "WELT-08", "ENT-08", "ENT-09", "ENT-20", "ENT-66"],
+      "klassifikation": "", "kennungen": [], "aliase": [],
+      "belege": [["Forschung I, Beleg 04 Reiche und Kulturen", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/04_REICHE_UND_KULTUREN.md"]]
+    },
+    {
+      "id": "WELT-30", "domaene": "WELT",
+      "titel": "Legendeninhalte als Überlieferungen vor dem Legendenanker",
+      "status": "nicht umgesetzt",
+      "entscheidung": { "stand": "vorgeschlagen", "durch": "Reviewer (Claude, Forschung I, 30.11.2026)", "hinweis": "Nutzerentscheidung I-L1 offen" },
+      "besitzstand": "",
+      "rest": "Konkrete Legenden (z. B. L0–L6) zunächst nur als Überlieferungen mit Trägern im Lorebook; Weltwahrheit erst mit G-L2/D3 als geheimer Fakt; Überreste als Weltanker (G-M1).",
+      "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant.",
+      "bedingung": "Nach Nutzerentscheidung; Wahrheit nie ins Lorebook.",
+      "leitplanke": "Keine automatisch ausgelöste Hauptquest (ENT-02), keine Pflichtkette (ENT-159), keine Engine-Verfälschung (ENT-20), unauflösbare Legenden erlaubt.",
+      "einwaende": [], "spielerwunsch": "",
+      "forschung": "I", "codebelege": [], "siehe": ["WELT-24", "QUEST-12", "ENT-02", "ENT-20", "ENT-159"],
+      "klassifikation": "", "kennungen": [], "aliase": [],
+      "belege": [["Forschung I, Beleg 07 Legenden", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/07_LEGENDEN_UND_HISTORISCHE_KONTINUITAET.md"]]
+    },
+    {
+      "id": "MON-09", "domaene": "MON",
+      "titel": "Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan",
+      "status": "nicht umgesetzt",
+      "entscheidung": { "stand": "vorgeschlagen", "durch": "Reviewer (Claude, Forschung I, 30.11.2026)", "hinweis": "Lore-Artkarte ohne Event; abzugrenzen von der eventbasierten Artkarte M-E (MON-05, A1-γ NO-GO)" },
+      "besitzstand": "",
+      "rest": "Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.",
+      "beobachtung": "",
+      "bedingung": "Nur bei wiederholtem Bedarf einer Art.",
+      "leitplanke": "Kein Bestiarium als Inhaltsdatenbank, keine Ökosimulation, keine Moral-/Temperamentzahl (ENT-22); Bestiarium bleibt Spielerwissen (UI-I4).",
+      "einwaende": [], "spielerwunsch": "",
+      "forschung": "I", "codebelege": ["src/v4/envelope.js actorTraits (sapient = kind !== 'creature')"], "siehe": ["WELT-08", "MON-05", "MON-07", "UI-I4", "ENT-22"],
+      "klassifikation": "", "kennungen": [], "aliase": [],
+      "belege": [["Forschung I, Beleg 05 Monsterökologie", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"]]
+    }
+  ],
+  "ergaenzungen": [
+    { "id": "WELT-08", "beobachtung": "Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1).", "beleg": ["Forschung I, Beleg 05", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"] },
+    { "id": "WELT-13", "beobachtung": "Forschung I: Siedlungsbaukasten mit zehn Siedlungsarten, zwölf Gesellschaftsformen und größenabhängigem Viertel-Rahmen ohne feste Viertelzahl.", "beleg": ["Forschung I, Beleg 03", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/03_SIEDLUNGSBAUKASTEN.md"] },
+    { "id": "WELT-17", "beobachtung": "Forschung I: Wegstufen und Wegkanten (WELT-28) wären die geforderte kanonische Geografie; Routenbewertung selbst bleibt offen.", "beleg": ["Forschung I, Beleg 01", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/01_GEOGRAFIE_UND_REISE.md"] },
+    { "id": "WELT-24", "beobachtung": "Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker.", "beleg": ["Forschung I, Beleg 06", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/06_DUNGEONS_UND_BESONDERE_ORTE.md"] },
+    { "id": "WELT-25", "beobachtung": "Forschung I: G-K2-Vorschläge für alle acht Inhaltssiedlungen und ein 16×16×16-Katalog für organische Siedlungen (O-G12-A).", "beleg": ["Forschung I, Beleg 03", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/03_SIEDLUNGSBAUKASTEN.md"] },
+    { "id": "MON-05", "beobachtung": "Forschung I (Beleg 11): MA-01, MA-02, MA-09–MA-12 und MA-14 sind durch A1 (.184) und A2 (.186) de facto beantwortet, MA-07 und MA-16 teilweise; offen bleiben MA-03–MA-06, MA-08, MA-13, MA-15, MA-17, MA-18.", "beleg": ["Forschung I, Beleg 11", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/11_HISTORISCHE_ENTWUERFE.md"] },
+    { "id": "MON-07", "beobachtung": "Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7).", "beleg": ["Forschung I, Beleg 05", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"] },
+    { "id": "PROG-11", "beobachtung": "Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte.", "beleg": ["Forschung I, Hauptbericht", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md"] },
+    { "id": "PROG-09", "beobachtung": "Forschung I: neue eigenständige obere F-Dungeons je Startregion könnten als Brücke zu E-Einstiegen dienen; keine Entscheidung.", "beleg": ["Forschung I, Hauptbericht", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md"] },
+    { "id": "UI-I1", "beobachtung": "Forschung I: schematische Kartenentwürfe als Autorenartefakt; im Spiel nur Projektion aus Spielerwissen.", "beleg": ["Forschung I, Beleg 02", "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/02_KARTENENTWUERFE.md"] }
+  ]
+}

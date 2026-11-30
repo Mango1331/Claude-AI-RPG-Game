@@ -1,0 +1,17 @@
+{
+  "_status": "VORSCHLAG Forschung I – kein Kanon, kein Produktformat",
+  "_note": "G-K2-Felder (bestätigt als Richtung, ENT-155) plus Lore-Erweiterung aus Beleg 08 §4.3 (nur Lore, keine Mechanik).",
+  "id": "loc.ashbridge",
+  "character": {
+    "specialty": "monster-hide tanning and bone-glue works for the realm's armourers",
+    "custom": "returning hunters touch the scorched beam set into the bridge parapet for luck",
+    "landmark": "the stone bridge with a blackened old timber beam in its parapet",
+    "trades": ["monster_parts", "smith"],
+    "specialists": [],
+    "purpose": "a fortified river crossing on the road east, living from the hunt and the garrison",
+    "pressure": "goblin raids on the quarry track and too few hands on the walls",
+    "authority": "crown",
+    "texture": ["the stink of the tanneries downstream", "signal horns from the east gate at dusk"],
+    "on_adventurers": "needed"
+  }
+}

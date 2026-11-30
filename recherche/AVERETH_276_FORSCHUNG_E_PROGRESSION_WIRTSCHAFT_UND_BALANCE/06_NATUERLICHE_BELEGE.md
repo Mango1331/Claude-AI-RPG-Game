@@ -29,6 +29,8 @@ Regelstände unterscheiden sich je Build (Punkte 5+0 seit .195, Partyteilung sei
 | Solo-F1-Etage | 990–1.415 Kampf-XP, L1 → L5, danach Abgabe +150 bis +900 Quest-XP (→ L6/L7) |
 | Gruppe User21 (5) | Pool 1.980 → 396 je Person (L1 → L3), Quest 115 → 23 je Person |
 
+**Nachtrag User21-Fortsetzung (M49–M78, während dieser Forschung archiviert, [README](../../testrun_10b/user-20261130-143042-276/fortsetzung_2/README.md)), von Claude an `events_M49_M78.json` geprüft:** Alaric (Mage L3) nimmt allein „Thin the Barrow Ghouls“ an und besiegt drei Ghoule L5/L7/L4 in **drei getrennten Kämpfen ohne Rast** (First Strike, echter Hinterhalt ×1,5, First Strike). HP vor den Kämpfen 80 → 56 → 37 (von 90–100), Ende 37/110 HP, 26/168 MP. Kampf-XP 315 + 435 + 255 = 1.005, Quest-XP 1.125 (Questlevel 5, dangerous) → **L3 → L7 durch einen einzigen Jagdauftrag**; Lohn 160 cp. Belegt zweierlei: (a) **über den Auftrag verteilte Einzelgegner erzeugen echte Abnutzung** (HP 89 % → 34 %), (b) ein Einzelgegner 4 Level über dem PC ist solo schaffbar (Simulation C: Einzelgegner bis +4 sicher). Dazu der neue Nutzerwunsch, First Strike ggf. abzuschaffen (GPT-Review R2-05, Nutzerentscheidung offen) – die Simulation dieser Forschung eröffnet ohnehin ohne First Strike.
+
 **Bewertung:** Das XP-Tempo ist im natürlichen Spiel sehr hoch, sobald gekämpft wird; die Spielzeit bis L5 entfällt zu großen Teilen auf den Einstieg. Eine Hochrechnung bis L15 (10.500 XP) liegt bei mehreren aktiven Stunden (User15-Tempo: ~8–10 h). Belastbar ist das nicht: ein Spieler, eine Klasse, wenige Läufe.
 
 ## 3. Kampf

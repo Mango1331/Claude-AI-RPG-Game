@@ -3,6 +3,12 @@ import {partyView,membersOf} from './party.js';
 import {sceneHandle} from './v4/scene_handles.js';
 
 // Selections belong to this chat revision. Opening or reading the panel never sends input.
+// The second steps of the panel (D3): money out, and the end of a bond that only the person can renew.
+const ASK={
+    pay:()=>({text:'Wirklich zahlen? Die Münzen gehen sofort über.',yes:'Ja, zahlen'}),
+    remove:(who)=>({text:`${who || 'Diese Person'} wirklich aus der Party entlassen? Ob sie wieder mitkommt, entscheidet sie selbst.`,yes:'Ja, entlassen'}),
+    disband:()=>({text:'Die Party wirklich auflösen? Alle Gefährten gehen; ob jemand wieder mitkommt, entscheidet jede Person selbst.',yes:'Ja, auflösen'}),
+};
 export function installPartyPanel(box,{state,content,revision,blocked,send,tell}) {
     const el=(tag,parent,text)=>{
         const node=document.createElement(tag);
@@ -36,7 +42,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
         }
         drawn=stamp;
         body.replaceChildren();
-        const button=(parent,label,act,ref)=>{
+        const button=(parent,label,act,ref,who=null)=>{
             const b=el('button',parent,label);
             b.type='button'; b.dataset.partyAction=act;
             if (typeof ref==='string') b.dataset.ref=ref;
@@ -49,12 +55,14 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
                 panel.open=false;
                 send(['#party',act,value].filter(Boolean).join(' '));
             };
-            // E10 (§6.9, D3): paying a claim is money out: asked again in the same row first
-            b.onclick=act!=='pay'?go:()=>{
+            // E10 (§6.9, D3): paying a claim is money out; .276 (review B7, D3): dismissing a companion or disbanding the
+            // party ends a bond that only the person can renew: each is asked again in the same row first
+            const ask=ASK[act]?.(who);
+            b.onclick=!ask?go:()=>{
                 if (b.nextElementSibling?.dataset?.partyConfirm) return;
-                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.setAttribute('role','group');
-                const text=document.createElement('span');text.textContent='Wirklich zahlen? Die Münzen gehen sofort über.';
-                const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, zahlen';yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
+                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.dataset.partyAsk=act;row.setAttribute('role','group');
+                const text=document.createElement('span');text.textContent=ask.text;
+                const yes=document.createElement('button');yes.type='button';yes.textContent=ask.yes;yes.dataset.partyYes=act;if(act==='pay')yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
                 const no=document.createElement('button');no.type='button';no.textContent='Abbrechen';no.className='av-btn av-btn-small';no.onclick=()=>{row.remove();b.focus();};
                 row.append(text,' ',yes,' ',no);b.after(row);no.focus();
             };
@@ -89,7 +97,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
             }
             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
         }
-        for(const a of actions.filter(a=>a.act!=='invite')) button(body,a.label,a.act,a.ref);
+        for(const a of actions.filter(a=>a.act!=='invite')) button(body,a.label,a.act,a.ref,a.act==='remove'?sceneHandle(s,content(),a.ref):null);
         lockControls();
     }
     panel.ontoggle=()=>{ if (panel.open) draw(); else drawn=null; };

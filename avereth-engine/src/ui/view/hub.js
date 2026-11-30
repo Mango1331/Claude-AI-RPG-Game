@@ -286,7 +286,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
         const i = list.indexOf(document.activeElement);
         if (i < 0) return;
         const go = e.key === 'ArrowRight' ? list[(i + 1) % list.length] : e.key === 'ArrowLeft' ? list[(i - 1 + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list.at(-1) : null;
-        if (go) { e.preventDefault(); go.focus(); }
+        // .276 (review B5): a key the tab row uses goes no further (SillyTavern swipes on the arrows when no text field has
+        // the focus); the composer box keeps the area's other keys the same way (src/ui/view/guard.js)
+        if (go) { e.preventDefault(); e.stopPropagation(); go.focus(); }
         // review of .275: an Escape the hub uses goes no further (SillyTavern's document handler stops a running generation)
         if (e.key === 'Escape' && active) { e.preventDefault(); e.stopPropagation(); close(); }
     });

@@ -14,6 +14,7 @@ import {skillOf} from './content.js';
 import {combatSlot} from './combat.js';
 import {installTradePanel} from './ui_trade.js';
 import {chatOrigin,originKey} from './v4/action_persistence.js';
+import {guardArea} from './ui/view/guard.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
 export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
@@ -45,6 +46,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     box.querySelector('#avereth-action-home').append(controls);
     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
     const tell=text=>{box.querySelector('#avereth-action-status').textContent=text;};
+    // .276 (review B5–B7): the area's keys stay in the area (no swipe or regenerate of SillyTavern), and the second click
+    // of a double-click acts only on what the first one hit (no confirmation, pane action or draft under the pointer)
+    const areaGuard=guardArea([box,controls],{tell});
     let options=[],targets=[],choice={},controlsOrigin=null,activePanel=null;
     const minor = controls.querySelector('#avereth-minor'), order = controls.querySelector('#avereth-order');
     const clearControls=()=>{choice={};minor.value='';direction.value='away';}; // choice.openFight (E10) goes with it
@@ -322,6 +326,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         hub.refresh();
         const panels=[...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')];
         activePanel=s.encounter?panels.at(-1):null;
+        if(activePanel)areaGuard.add(activePanel);
         // Historical panels remain history, never additional input surfaces.
         for(const p of panels)p.querySelectorAll('[data-avereth-select-skill],[data-avereth-select-target]').forEach(b=>b.disabled=p!==activePanel);
         const home=activePanel || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);

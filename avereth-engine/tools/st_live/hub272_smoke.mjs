@@ -77,8 +77,12 @@ export async function hubSmoke({ page, idle, calls, onReload, out }) {
         await page.locator('#avereth-tab-quests').focus();
         await page.keyboard.press('ArrowRight');
         checks.arrowKeys = await page.evaluate(() => document.activeElement?.id === 'avereth-tab-present');
+        // .276 (review of .275, B5): a model call that a key starts comes a moment later; watch for a while before the count
+        let started = false;
+        for (let t = 0; t < 3000; t += 100) { started ||= await page.evaluate(() => getComputedStyle(document.querySelector('#mes_stop')).display !== 'none'); await page.waitForTimeout(100); }
+        if (started) await idle();
         const after = await world();
-        checks.openReadCloseNoCall = calls.length === n0 && after.events === before.events && after.length === before.length;
+        checks.openReadCloseNoCall = !started && calls.length === n0 && after.events === before.events && after.length === before.length;
         // the input stays usable; an open pane takes at most 46 % of the window
         await page.locator('#avereth-tab-inventory').click();
         const box = await page.evaluate(() => {

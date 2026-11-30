@@ -50,7 +50,8 @@
   "F": "Performance",
   "G": "Explorative Spielideen",
   "H": "Historische Ideen und Entscheidungen (abgeschlossen)",
-  "I": "Weltgestaltung und Contentvielfalt"
+  "I": "Weltgestaltung und Contentvielfalt",
+  "J": "Langzeitprogression D–S"
  },
  "alias_praefixe": {
   "INV": "Bericht „Ideen- und Entscheidungsinventur“ (Auftrag B): H-…, V-…",
@@ -5628,7 +5629,8 @@
    "siehe": [
     "PARTY-05",
     "PARTY-06",
-    "WELT-08"
+    "WELT-08",
+    "ENT-239"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5641,6 +5643,10 @@
     [
      "GPT-Gegenreview und Registerentscheidung",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": ""
@@ -5761,7 +5767,7 @@
     "GPT (Gegenreview Monsteranalyse, 28.10.): zuerst nur ein Signaturtyp mit Enginewirkung und taktischer Gegenmöglichkeit; ein Körperteil als Beute erzwingt keinen Kampfeffekt"
    ],
    "spielerwunsch": "",
-   "forschung": "G/E",
+   "forschung": "G/E/J",
    "codebelege": [
     "src/combat.js:413 (Resistenz nur über Passive)"
    ],
@@ -5773,7 +5779,9 @@
     "ENT-106",
     "PROG-11",
     "PROG-14",
-    "MON-07"
+    "MON-07",
+    "ENT-238",
+    "ENT-247"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -5829,10 +5837,18 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "K4, K17, MON B1/B3/B4, 141#14–28/71–87",
-   "beobachtung": "M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1. Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle."
+   "beobachtung": "M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1. Forschung G: Bosssignatur (G-15) und außergewöhnliche Individuen (MON-07) als Anwendungsfälle. Forschung J (J04): Ankündigung nur auf ENGAGED ist durch die freie Nebenaktion wertlos; Weitschlag ohne D-Antwort ist Strafe; erste Signatur besser Ansturm oder Rudeltaktik"
   },
   {
    "id": "KAMPF-05",
@@ -5852,11 +5868,13 @@
     "GPT-Einwand (Recherche 28.10., angenommen): nur Prototyp-Hypothese, keine Balance ohne Aktionsökonomie"
    ],
    "spielerwunsch": "",
-   "forschung": "E/G",
+   "forschung": "E/G/J",
    "codebelege": [
     "src/combat.js:75 (nur Kommentar)"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-239"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.K6",
@@ -5883,10 +5901,18 @@
     [
      "Bericht HIS §4 (IK-E05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "K6, AIR §4.7",
-   "beobachtung": ""
+   "beobachtung": "Forschung J: gerufene Einheit (B-07) mit Befehl als Nebenaktion, keine XP/Beute/Taten, endet bei Kampfunfähigkeit des Rufers"
   },
   {
    "id": "KAMPF-06",
@@ -5904,11 +5930,13 @@
    "leitplanke": "Band-AoE nicht neu bauen",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [
     "src/skills.js (area, extra_band)"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-246"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.K7",
@@ -5933,10 +5961,18 @@
     [
      "Bericht HIS §4 (IK-E06)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "K7, U01 Z4/Z14, U05B",
-   "beobachtung": ""
+   "beobachtung": "Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“"
   },
   {
    "id": "KAMPF-07",
@@ -6266,10 +6302,12 @@
    "leitplanke": "keine stille Teilbuchung der Bewegung",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [],
    "siehe": [
-    "ENT-37"
+    "ENT-37",
+    "ENT-229",
+    "ENT-238"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6301,10 +6339,18 @@
     [
      "Bericht HIS §4 (IK-E02)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
-   "beobachtung": ""
+   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis"
   },
   {
    "id": "KAMPF-13",
@@ -6394,10 +6440,12 @@
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [],
    "siehe": [
-    "KAMPF-12"
+    "KAMPF-12",
+    "ENT-248",
+    "ENT-250"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -6408,9 +6456,17 @@
     [
      "Bericht HIS §4 (IK-E03)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Forschung J: keine Zusatzaktion in Domains oder Reaktionen ohne eigene Entscheidung"
   },
   {
    "id": "KAMPF-16",
@@ -6848,12 +6904,12 @@
    },
    "besitzstand": "",
    "rest": "Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.",
-   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7).",
+   "beobachtung": "G01: außerhalb von Dungeons 40 normale Kreaturenprofile, 0 Elite, 0 Boss. Forschung I: regionale Kandidaten für Populationsbesonderheiten je Beispielregion (Beleg 05 §7). Forschung J: Populationsbesonderheiten als Träger von Signaturen und Wahrnehmungsprofil",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit.",
    "leitplanke": "Kein Nemesis, kein Wachstum über bloße Zeit (ENT-22, ENT-65), keine PC-Skalierung (ENT-05); Elite nur als feste Festlegung, nie aus Prosa (Designation Lock); Kampf nach normalen Regeln; Bossloot-Elitestufe unverändert.",
    "einwaende": [],
    "spielerwunsch": "User04 („einzelne high Level f Gegner“, „es ist zu einfach“)",
-   "forschung": "G",
+   "forschung": "G/J",
    "codebelege": [
     "src/v4/population.js:13–58",
     "content/monsters.json elite, elite_boss_text"
@@ -6868,7 +6924,8 @@
     "ENT-22",
     "ENT-65",
     "ENT-79",
-    "ENT-150"
+    "ENT-150",
+    "ENT-231"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -6889,6 +6946,14 @@
     [
      "Forschung I, Beleg 05",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT/05_MONSTEROEKOLOGIE_UND_SAPIENZ.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": ""
@@ -7015,7 +7080,7 @@
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [],
    "siehe": [
     "ENT-102",
@@ -7024,7 +7089,12 @@
     "ENT-112",
     "PROG-13",
     "PROG-14",
-    "HANDEL-09"
+    "HANDEL-09",
+    "ENT-228",
+    "ENT-236",
+    "ENT-242",
+    "ENT-243",
+    "ENT-254"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7085,10 +7155,18 @@
     [
      "Forschung E Beleg 5",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "K9, C261 §10.9",
-   "beobachtung": ""
+   "beobachtung": "Forschung J: Drei-Achsen-Modell (Zugang, Vertiefung, Wirkungsgrad); D+ weiter zurückgestellt"
   },
   {
    "id": "PROG-03",
@@ -7246,13 +7324,15 @@
    "leitplanke": "kein freier Modellcode",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "G",
+   "forschung": "G/J",
    "codebelege": [
     "src/combat.js:783",
     "src/engine.js:232",
     "src/skills.js:86–89"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-232"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.K5",
@@ -7285,10 +7365,18 @@
     [
      "Forschung G (Abschlussbericht .276)",
      "recherche/AVERETH_276_FORSCHUNG_G_SPIELVIELFALT_UND_ENTDECKUNGEN.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "K5, K16, AIR §4.6",
-   "beobachtung": "Forschung G: Kuriositäten als features mit Engineprüfung (G-09)."
+   "beobachtung": "Forschung G: Kuriositäten als features mit Engineprüfung (G-09). Forschung J: Affordanzmatrix (ability_world + Affordanzen + Aspekt-Tags), 24 Absichten eindeutig klassifiziert (J06); kein zweites Skillsystem"
   },
   {
    "id": "PROG-07",
@@ -7306,14 +7394,15 @@
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [
     "src/v4/skill_growth.js:92 combination, 165–173 Kombinationsbelege"
    ],
    "siehe": [
     "KAMPF-04",
     "ENT-105",
-    "PROG-04"
+    "PROG-04",
+    "ENT-229"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7343,10 +7432,18 @@
     [
      "Forschung E Beleg 4",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "141#71–87",
-   "beobachtung": "GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen."
+   "beobachtung": "GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen. Forschung J: Teamkombination über Kombinationsmarke (B-11) als spätere Erweiterung des Kombinationsdurchbruchs"
   },
   {
    "id": "PROG-08",
@@ -7364,7 +7461,7 @@
    "leitplanke": "Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.",
    "einwaende": [],
    "spielerwunsch": "User04",
-   "forschung": "E/G",
+   "forschung": "E/G/J",
    "codebelege": [
     "src/v4/feats.js"
    ],
@@ -7382,7 +7479,9 @@
     "PROG-04",
     "WELT-24",
     "ENT-161",
-    "ENT-157"
+    "ENT-157",
+    "ENT-237",
+    "ENT-251"
    ],
    "klassifikation": "REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.",
    "kennungen": [
@@ -7444,10 +7543,18 @@
     [
      "Bestätigte Forschung-G-Entscheidung",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g10"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
-   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27)."
+   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte"
   },
   {
    "id": "PROG-09",
@@ -7504,7 +7611,7 @@
    "leitplanke": "",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "C/E",
+   "forschung": "C/E/J",
    "codebelege": [],
    "siehe": [
     "PARTY-05",
@@ -7512,7 +7619,8 @@
     "ENT-97",
     "ENT-107",
     "ENT-108",
-    "PARTY-07"
+    "PARTY-07",
+    "ENT-236"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -7562,9 +7670,17 @@
     [
      "Forschung E Beleg 4",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
-   "beobachtung": "Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E. F-Begleiter im simulierten Vergleich oft nahe PC, ab E strukturell schwächer; keine natürliche E-Abnahme. Rangpassende Erstausrüstung PARTY-07, weitere Entwicklung E-N2 erst nach C/E."
+   "beobachtung": "Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E. F-Begleiter im simulierten Vergleich oft nahe PC, ab E strukturell schwächer; keine natürliche E-Abnahme. Rangpassende Erstausrüstung PARTY-07, weitere Entwicklung E-N2 erst nach C/E. Forschung J: Begleiterentwicklung über dieselben Belegregeln, Alaric als Lehrer (B-22)"
   },
   {
    "id": "PROG-11",
@@ -7788,13 +7904,17 @@
    "leitplanke": "Keine starre Freischaltliste, Skill-/Klassenbäume, universelle geometrische Rangmacht oder dynamische PC-Skalierung; keine endgültige D–S-Kalibrierung.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "E",
+   "forschung": "E/J",
    "codebelege": [],
    "siehe": [
     "PROG-02",
     "PROG-13",
     "KAMPF-04",
-    "ENT-102"
+    "ENT-102",
+    "ENT-228",
+    "ENT-234",
+    "ENT-244",
+    "ENT-247"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7819,10 +7939,18 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Theoretische Fortschreibung zeigt relative Annäherung; D–S-Qualitätsmechanik nicht simuliert oder abgenommen."
+   "beobachtung": "Theoretische Fortschreibung zeigt relative Annäherung; D–S-Qualitätsmechanik nicht simuliert oder abgenommen. Forschung J: Rangprofile D–S und Leitfragen beantwortet; S nicht vorplanen"
   },
   {
    "id": "PROG-15",
@@ -7836,12 +7964,12 @@
    },
    "besitzstand": "",
    "rest": "Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.",
-   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück.",
+   "beobachtung": "G06: effectErrors validiert 4/4 sinnvolle und lehnt 4/4 falsche Merkmale ab; passiveTotals hält die Gesamtgrenze bei zusätzlichem Unikat. G06 simuliert Effektquelle über Passivenstruktur, keine vollständige Ausrüstungsintegration; sein Caps-Beispiel enthält zwei Effekte an einem simulierten Stück. Forschung J: wachsendes Erbstück widerspricht G5-B („fest bei Entstehung“); Alternative Umarbeitung = neue Entstehung",
    "bedingung": "Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan.",
    "leitplanke": "Keine parallele Bonusengine (Kanon §8), keine freien Modellwirkungen, kein Neu-Würfeln, kein Lootbox-Mechanismus (ENT-22); Merkmal bei Entstehung fest.",
    "einwaende": [],
    "spielerwunsch": "",
-   "forschung": "G",
+   "forschung": "G/J",
    "codebelege": [
     "src/passives.js:81 effectErrors, :161 effectSources, :170 passiveTotals",
     "content/gear.json instances.quality"
@@ -7854,7 +7982,8 @@
     "PROG-04",
     "ENT-22",
     "ENT-152",
-    "ENT-153"
+    "ENT-153",
+    "ENT-240"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7875,6 +8004,14 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g5"
+    ],
+    [
+     "Forschung J, Registervorschlag und Belegzuordnung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": ""
@@ -11205,7 +11342,8 @@
    "siehe": [
     "NPC-10",
     "ENT-226",
-    "ENT-227"
+    "ENT-227",
+    "ENT-252"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11251,6 +11389,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
@@ -11691,7 +11833,9 @@
    "spielerwunsch": "",
    "forschung": "F",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-252"
+   ],
    "klassifikation": "",
    "kennungen": [],
    "aliase": [
@@ -11705,6 +11849,10 @@
     [
      "Bericht HIS §4 (IK-F08)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ],
    "beobachtung": ""
@@ -12163,7 +12311,8 @@
     "ENT-210",
     "ENT-211",
     "ENT-212",
-    "ENT-222"
+    "ENT-222",
+    "ENT-253"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12176,8 +12325,246 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ]
+  },
+  {
+   "id": "PROG-17",
+   "domaene": "PROG",
+   "titel": "Rang von Hindernissen, Fundstätten und Proben statt fester Schwierigkeit",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O3, GPT-J-02 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "Merkmale und Proben tragen einen Rang; Schwierigkeit relativ zum Rang. J01: feste very_hard-Proben gelingen ab D zu 84–88 %, bei S zu 93–95 %.",
+   "leitplanke": "Rang gehört dem Weltobjekt, nie dem PC (ENT-05); keine Werte ohne Kalibrierung",
+   "forschung": "J/E",
+   "siehe": [
+    "PROG-02",
+    "PROG-05",
+    "PROG-14",
+    "ENT-05",
+    "ENT-230",
+    "ENT-245"
+   ],
+   "belege": [
+    [
+     "Forschung J, Prototyp J01",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/ausgaben/j01_weltproben.md"
+    ],
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "besitzstand": ""
+  },
+  {
+   "id": "MON-08",
+   "domaene": "MON",
+   "titel": "Rangbezogene Wahrnehmung von Kreaturen (Profilwert oder Wahrnehmungssignatur)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O4, GPT-J-02, GPT-J-10 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "Kreaturen ohne PER nutzen den Vorschlagswert 5 (checks.js); Heimlichkeit gegen Kreaturen gelingt ab D zu 94 %, bei S zu 97,5 % (J01).",
+   "leitplanke": "Profil der Art/Population, keine PC-Skalierung",
+   "forschung": "J/E",
+   "siehe": [
+    "KAMPF-04",
+    "MON-07",
+    "KAMPF-08",
+    "ENT-231",
+    "ENT-245",
+    "ENT-253"
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
+  },
+  {
+   "id": "KAMPF-18",
+   "domaene": "KAMPF",
+   "titel": "Verbündetenziel für bestehende Schutz-, Heil- und Stärkungswirkungen",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O2, GPT-J-03, GPT-J-05 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "temp_def, barrier, heal, restore, next_attack_buff auf Verbündete (B-01); größter Hebel im Katalog (J03).",
+   "forschung": "J/E",
+   "siehe": [
+    "ENT-168",
+    "ENT-106",
+    "PROG-08",
+    "ENT-229",
+    "ENT-246",
+    "ENT-248"
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
+  },
+  {
+   "id": "KAMPF-19",
+   "domaene": "KAMPF",
+   "titel": "Abfangen und Linie halten als Schutzrolle",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O2, GPT-J-03, GPT-J-05 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "Dazwischentreten (Reaktion mit Umleitung, B-04/B-05), Linie halten (B-21) auf der Partylinie; messbare Schutzbeiträge für E-K3.",
+   "forschung": "J/E",
+   "siehe": [
+    "KAMPF-12",
+    "ENT-106",
+    "ENT-171",
+    "ENT-229",
+    "ENT-246",
+    "ENT-248"
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
+  },
+  {
+   "id": "KAMPF-20",
+   "domaene": "KAMPF",
+   "titel": "Zustände und Kontrolle mit Wirkungsschwelle nach Rang",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O2, J-O6, GPT-J-03, GPT-J-06 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "geschlossene Zustandsliste (B-02), erzwungene Bewegung (B-03), Schwelle je Wirkung (B-19), keine globale Resistenz.",
+   "forschung": "J/E",
+   "siehe": [
+    "KAMPF-04",
+    "PROG-14",
+    "ENT-229",
+    "ENT-233",
+    "ENT-246",
+    "ENT-249"
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
+  },
+  {
+   "id": "PROG-18",
+   "domaene": "PROG",
+   "titel": "Domain als angekündigtes Gesetzesfeld ohne numerische Rangunterdrückung (Architektur)",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O7, J-O8, J-O15, GPT-J-07 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "B+, Ankündigung, ein Gesetz aus geschlossener Regelstellenliste, Unterhalt, Kollaps, Zusammenstoß; J05 13/13; J02: core.19-Unterdrückung entwertet niedrigere Ränge.",
+   "forschung": "J",
+   "siehe": [
+    "PROG-02",
+    "PROG-14",
+    "KAMPF-15",
+    "ENT-234",
+    "ENT-235",
+    "ENT-242",
+    "ENT-250"
+   ],
+   "bedingung": "Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
+  },
+  {
+   "id": "TECH-19",
+   "domaene": "TECH",
+   "titel": "Historischen Domain-Regeltext core.19 im Regelabruf kennzeichnen",
+   "status": "nicht umgesetzt",
+   "entscheidung": {
+    "stand": "beschlossen",
+    "durch": "Nutzer (Forschung J, 30.11.2026)",
+    "hinweis": "J-O14 bestätigt; Planungsrichtung, keine Implementierungs- oder D+-Freigabe."
+   },
+   "rest": "rules_text core.19 (Core v1.21 #19) liegt im BM25-Index für #system-Fragen (context.js ruleParagraphs) und beschreibt nicht geltende Domainzahlen.",
+   "forschung": "J",
+   "siehe": [
+    "PROG-02",
+    "ENT-241"
+   ],
+   "bedingung": "Spätere beauftragte Wartung, kein Patch jetzt.",
+   "belege": [
+    [
+     "Forschung J, ursprünglicher Registervorschlag",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ],
+   "besitzstand": ""
   }
  ],
  "entscheidungen": [
@@ -18308,6 +18695,644 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-228",
+   "titel": "Drei-Achsen-Rangarchitektur",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O1: A – R2 als Zugang zu Merkmalsfamilien, Vertiefung eigener Techniken und Wirkungsgrad; Erwerb nur aus belegtem Spiel, legitimer Quelle und Entscheidung. Keine festen Freischaltlisten oder geometrische Rangmacht. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-02",
+    "PROG-14",
+    "ENT-102"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-229",
+   "titel": "Erste qualitative D-Familien",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O2: A – Schutz, Reaktion, Abfangen und Grundkontrolle mit wirkungsspezifischer Schwelle als erste D-Familien; Gegnersignaturen parallel vorbereiten. Allgemeine niedrigrangige Taktik separat prüfen; keine neue F/E- oder D-Freigabe. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-18",
+    "KAMPF-19",
+    "KAMPF-20",
+    "KAMPF-04",
+    "ENT-168"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-230",
+   "titel": "Eigenrang von Hindernissen und Proben",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O3: A – Weltgegenstände tragen ihren eigenen Rang und tatsächliche Schwierigkeit (B-13), nicht vom PC abgeleitet. Vor D-Inhalten vorbereiten; alte einfache Herausforderungen dürfen leichter werden. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-17",
+    "PROG-05",
+    "ENT-05"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-231",
+   "titel": "Kreaturenwahrnehmung nach Profil und Rang",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O4: A – Wahrnehmungswert aus Art/Körperplan, Individuum und Rang, B als besondere Ergänzung: Wahrnehmungssignaturen bei passenden Arten. Keine PC-Skalierung und kein Automatismus allein aus Rang. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-08",
+    "KAMPF-04"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-232",
+   "titel": "Affordanzmatrix für Nichtkampf",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O5: A – N-B+N-D+N-E: vorhandenen ability_world-Pfad mit geschlossenen Welteffektarten, geeigneten Affordanzen und explizit kalibrierten Skill-Tags/Funktionen ausbauen. Kein zweites Skillsystem und keine Wirkung aus bloßem Namen oder Prosa. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-05",
+    "PROG-17"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-233",
+   "titel": "Wirkungsspezifische Kontrollschwellen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O6: A – Kontrolle mit Schwelle je Wirkung (B-19), nicht globaler Rangregel oder pauschaler Immunität. Konkrete Werte erst kalibrieren. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-20",
+    "PROG-14"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-234",
+   "titel": "Domain als Gesetzesfeld ohne Rangunterdrückung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O7: A – Angekündigtes, räumlich begrenztes Gesetzesfeld ohne universelle numerische Rangunterdrückung; Kosten und Gegenmöglichkeiten. R3 bleibt nach B-Daten gesondert ergebnisoffen (ENT-102), keine Domain-Freigabe. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-18",
+    "PROG-14",
+    "ENT-102"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-235",
+   "titel": "Domain und Klassenmerkmal koexistieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O8: A – Domain neben Klassenmerkmal, Gesetz aus tatsächlicher Klassen-/Entwicklungsrichtung abgeleitet; gemeinsame Caps und Budgets später kalibrieren. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-18",
+    "PROG-02"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-236",
+   "titel": "Organische D-Klassenentwicklung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O9: A – Vertiefung, Nachbarrichtung, Hybrid (K-A/B/C) mit mehreren belegten Quellen, Lehrtradition als zusätzliche, nie einzige Quelle. Spieler wählt, schiebt auf oder bleibt Generalist; kein fester Baum. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-02",
+    "PROG-14"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-237",
+   "titel": "Taten als mögliche spätere Entwicklungsbelege",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O10: A als langfristige Zielrichtung – T-B Zugang und T-C Lehrbedingung; T-D Titel als Weltwahrnehmung, T-A unverändert. O-B1 ausdrücklich weiterhin offen: Taten zunächst ohne Klassenwirkung, erst nach natürlicher E-Erfahrung gesondert entscheiden. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-08",
+    "ENT-171"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-238",
+   "titel": "Erste Gegnersignaturen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O11: A – Ansturm oder Rudeltaktik zuerst als Kandidaten mit vorhandenen Gegenmitteln; Ankündigungen und Weitschlag nach echten Encounter-Gegenproben, nicht pauschal erst D. Separater Auftrag und Kalibrierung, auch für F/E. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-04",
+    "KAMPF-12"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-239",
+   "titel": "Tiergefährten und Beschwörungen zurückstellen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O12: C – Beide bis zur späteren C-Planung zurückstellen; dann A: Tiergefährte im bestehenden Partysystem (B-20) vor Rufen (B-07), nach Bedarf und gesonderter Freigabe. Kein aktuelles Tier-/Beschwörungspaket. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-05",
+    "PARTY-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-240",
+   "titel": "Unikatbudget nach Herkunft und Rang",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O13: A – Festes Merkmalbudget nach Herkunft und Rang; kein wachsendes Erbstück, Umarbeitung als neue Entstehung. Keine neuen D+-Werte. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-15",
+    "ENT-152"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-241",
+   "titel": "Historischen Domain-Regeltext kennzeichnen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O14: A – core.19 bei späterer beauftragter Wartung als historisch kennzeichnen oder im Regelabruf ausblenden; kein aktueller Produktpatch. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-19",
+    "PROG-18"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-242",
+   "titel": "Vier Passive auch ab B als Planungsrichtung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O15: A – Vier Passive bleiben auch ab B, Domain als mögliche zusätzliche qualitative Ebene; anhand späterer B-Erfahrung überprüfbar. Kein Slot- oder Domainpatch. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-02",
+    "PROG-18"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-243",
+   "titel": "S-Rang zunächst Welt-NPC-Ebene",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "J-O16: B – S zunächst nur als außergewöhnliche Welt-NPC-Ebene ausgestalten, Alarics Inhalte bis A planen. Kein endgültiger Ausschluss späterer S-Entwicklung, kein Levelcap, keine aktuelle A-/S-Freigabe. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-02",
+    "PROG-14",
+    "ENT-187"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-244",
+   "titel": "Rangprofile als Leitbilder",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-01: Rangprofile sind Leitbilder, keine festen Freischaltlisten. Zugang, tatsächlicher Erwerb und individueller Wirkungsgrad bleiben getrennt. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-14",
+    "ENT-102"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-245",
+   "titel": "Weltproben ohne PC-Skalierung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-02: Weltproben und Wahrnehmung folgen tatsächlichen Eigenschaften von Objekt, Art, Individuum und Rang. Keine PC-Skalierung und keine universelle Rangbarriere. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-17",
+    "MON-08",
+    "ENT-05"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-246",
+   "titel": "Allgemeine Kampfbausteine nicht künstlich an D binden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-03: Niederrangige Anwendungen separat entscheiden und kalibrieren. Bestehende F/E-Freigaben bleiben unverändert, insbesondere ENT-168; keine automatische Einführung neuer Schutz-/Kontrollmechaniken. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-18",
+    "KAMPF-19",
+    "KAMPF-20",
+    "ENT-168"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-247",
+   "titel": "Echte Encounterpfade vor Balanceentscheidungen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-04: J02 und J04 sind vereinfachte Rechnungen, keine vollständigen Kampfsimulationen. Initiative, Positionen, Gruppen, Ressourcen und erreichbare Gegenmittel im tatsächlichen Encounterpfad prüfen; kein allgemeines Verbot angekündigter Nahkampfangriffe. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-04",
+    "PROG-14",
+    "PROG-11"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-248",
+   "titel": "Schutz und Ressourcen ohne kostenlose Zyklen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-05: Verbündetenheilung, Ressourcentransfer und Schutz benötigen gemeinsame Caps und geschlossene Aktionsökonomie. Keine unendlichen Ressourcenzyklen oder kostenlosen Zusatzhandlungen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-18",
+    "KAMPF-19",
+    "KAMPF-15"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-249",
+   "titel": "Wirkungsschwellen statt Rangimmunität",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-06: Kontrolle nutzt wirkungsspezifische Schwellen, nicht pauschale Rangimmunität. Körperplan und tatsächlich vorhandene Eigenschaften bleiben relevant. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-20",
+    "MON-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-250",
+   "titel": "Domains erhalten Handlungsmöglichkeiten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-07: Domains dürfen gewöhnliche Handlungsmöglichkeiten nicht vollständig beseitigen. Regelstellen, Unterhalt, räumliche Grenzen, Zusammenstoß und Gegenmöglichkeiten explizit prüfen; konkrete Prototypgesetze sind keine beschlossenen Regeln. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-18",
+    "KAMPF-15"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-251",
+   "titel": "Tatenbuch und Klassenwirkung trennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-08: O-B1 bleibt offen; J-O10 nur langfristige Planung. Keine rückwirkenden Klassenboni, Tatensammellisten oder Rare-Credit aus bloßer Teilnahme. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-08",
+    "ENT-171"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-252",
+   "titel": "Kontextkosten nach Forschung F",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-09: Fähigkeiten, Gegnerzustände und Domaininformationen dürfen den Kontext nicht überfrachten. Forschungsbefunde F sind verbindliche Abnahmegrundlage für spätere Erweiterungen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-05",
+    "TECH-16"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-253",
+   "titel": "Sapienz und Kampfprofil nach Forschung I trennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-10: Sapienz, Reichszugehörigkeit, tatsächliche Feindschaft, Rang und Kampfprofil gemäß Forschung I getrennt. Keine automatisch feindlichen hochrangigen Monster. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-08",
+    "MON-09",
+    "WELT-08",
+    "ENT-222"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-254",
+   "titel": "S-Entwicklung bleibt grundsätzlich offen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-J-11: S zunächst nicht mechanisch ausarbeiten; keine dauerhafte Spieler-Levelgrenze oder grundsätzlicher Ausschluss späterer S-Entwicklung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.",
+   "aliase": [],
+   "seit": "30.11.2026 (Forschung J)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-02",
+    "PROG-14",
+    "ENT-187"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-255",
+   "titel": "Universelle numerische Rangunterdrückung in Domains (core.19) und feste Freischaltleiter je Rang",
+   "art": "verworfen",
+   "entscheider": "Reviewer (Claude, Forschung J, 30.11.2026)",
+   "gueltig": "gilt",
+   "grund": "Reviewerempfehlung, keine Nutzerentscheidung: J02 zeigt, dass ×0,65 vor subtraktiver Verteidigung 39–83 % mindert und niedrigere Ränge aus B-Kämpfen nimmt (E-Beitrag gegen B 28 % → 11 %); feste Freischaltleiter widerspricht ENT-102/PROG-14 (keine Freischaltlisten). J-O1-A und J-O7-A bestätigen die alternative Planungsrichtung; R3 bleibt ergebnisoffen gemäß ENT-102. Dieser Beleg bleibt als Reviewerempfehlung gekennzeichnet.",
+   "reaktivierung": "nur durch ausdrückliche Nutzerentscheidung",
+   "siehe": [
+    "PROG-02",
+    "PROG-14",
+    "ENT-102",
+    "ENT-228",
+    "ENT-234"
+   ],
+   "aliase": [],
+   "kennungen": [],
+   "seit": "30.11.2026 (Forschung J, Reviewer)",
+   "belege": [
+    [
+     "Historischer Registervorschlag – Reviewerempfehlung",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
     ]
    ]
   }

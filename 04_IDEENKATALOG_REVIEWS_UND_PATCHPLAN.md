@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 168 Einträge (33 umgesetzt, 44 teilweise, 90 nicht umgesetzt, 1 ungeklärt) · 227 Entscheidungen.
+**Stand 2026-11-30:** 175 Einträge (33 umgesetzt, 44 teilweise, 97 nicht umgesetzt, 1 ungeklärt) · 255 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -82,6 +82,9 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [KAMPF-13](ideenregister/REGISTER.md#kampf-13) | Fluchtmalus −10 → −5 je weiterem Verfolger; Gruppen-Burst | nicht umgesetzt | vorgeschlagen · Fachplan (Kampfwerte .71/.72) | – |
 | [KAMPF-14](ideenregister/REGISTER.md#kampf-14) | Echte ortsgebundene Deckung als PC-Nebenaktion | nicht umgesetzt | vorgeschlagen · Fachplan .208 | – |
 | [KAMPF-15](ideenregister/REGISTER.md#kampf-15) | Aktionsökonomie-Erweiterungen: Flucht plus defensive Nebenaktion, spätere Minor-Skills, schnellerer Nahkampf | nicht umgesetzt | zurückgestellt · Fachplan (Main/Minor) | – |
+| [KAMPF-18](ideenregister/REGISTER.md#kampf-18) | Verbündetenziel für bestehende Schutz-, Heil- und Stärkungswirkungen | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | temp_def, barrier, heal, restore, next_attack_buff auf Verbündete (B-01); größter Hebel im Katalog (J03).; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
+| [KAMPF-19](ideenregister/REGISTER.md#kampf-19) | Abfangen und Linie halten als Schutzrolle | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | Dazwischentreten (Reaktion mit Umleitung, B-04/B-05), Linie halten (B-21) auf der Partylinie; messbare Schutzbeiträge für E-K3.; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
+| [KAMPF-20](ideenregister/REGISTER.md#kampf-20) | Zustände und Kontrolle mit Wirkungsschwelle nach Rang | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | geschlossene Zustandsliste (B-02), erzwungene Bewegung (B-03), Schwelle je Wirkung (B-19), keine globale Resistenz.; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
 
 ### MON – Monster und Beute
 
@@ -93,6 +96,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [MON-06](ideenregister/REGISTER.md#mon-06) | Bossloot-Erweiterungen: Schatzkammer/Hort, benannte Unikate, Passive Stone ab E, höherer Rang, menschliche Elite | nicht umgesetzt | zurückgestellt · Nutzer (Bossloot U1–U11) | – |
 | [MON-07](ideenregister/REGISTER.md#mon-07) | Außergewöhnliche Individuen in Populationen (Populationsbesonderheit, Rang-Irrläufer) | nicht umgesetzt | beschlossen · Nutzer (Forschung G, 30.11.2026) | Eine etablierte Population trägt mit kleiner fester Chance (Seed + Population) ein außergewöhnliches Individuum mit Elite-Profil und einem sichtbaren Merkmal; Zeichen vorab erkennbar (Spuren, Schäden, Gerücht). Später ein seltener höherrangiger Irrläufer (E in F-Gebiet) nach gleicher Regel. Möglicher späterer Einzelzielvertrag (DEFEAT_ONE, Fachplan D). Höherrangige Irrläufer sind noch nicht für die erste Stufe freigegeben; gesondert ausgestalten, mit erkennbarer Gefahr und Ausweich-/Rückzugsmöglichkeiten.; Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Weltanker v1 oder gemeinsam damit. |
 | [MON-09](ideenregister/REGISTER.md#mon-09) | Artkarten als Lore mit Sapienzstufe, getrennt vom Körperplan | nicht umgesetzt | beschlossen · Nutzer (Forschung I, 30.11.2026) | Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.; Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag. |
+| [MON-08](ideenregister/REGISTER.md#mon-08) | Rangbezogene Wahrnehmung von Kreaturen (Profilwert oder Wahrnehmungssignatur) | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | Kreaturen ohne PER nutzen den Vorschlagswert 5 (checks.js); Heimlichkeit gegen Kreaturen gelingt ab D zu 94 %, bei S zu 97,5 % (J01).; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
 
 ### PROG – Progression und Ränge
 
@@ -111,6 +115,8 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [PROG-14](ideenregister/REGISTER.md#prog-14) | Qualitative Rangschwellen D–S statt linearer Fortschreibung (Modell R2) | nicht umgesetzt | beschlossen · Nutzer (Forschung E, 30.11.2026) | Moderate Zahlen mit qualitativen Unterschieden; D mögliche Vertiefung, C außergewöhnliche Technik/regionale Bedeutung, B Half-Divine und mögliche neue Mechanik, A/S Seltenheit/Weltwirkung als Leitbilder.; Konkrete D-Planung erst nach E-Erfahrung und Freigabe; B+-Mechanik, Slots, A/S und möglicher späterer R3-Zahlensprung gesondert entscheiden. |
 | [PROG-15](ideenregister/REGISTER.md#prog-15) | Unikatmerkmal im gemeinsamen Effektvokabular (einzigartige Ausrüstung) | nicht umgesetzt | beschlossen · Nutzer (Forschung G, 30.11.2026) | Erste F/E-Einführung: Ein Stück aus außergewöhnlicher Herkunft (Trophäen-Anfertigung, Weltanker, Hort) trägt höchstens ein Merkmal aus dem vorhandenen Effektvokabular (core_stat_bonus nur always, stat_bonus, max_bonus, cost_reduction, resist; Bedingungen wie Passive) mit Budget ordinary bzw. rare; als weitere Quelle in effectSources neben Passiven und Klassenmerkmal unter den gemeinsamen Gesamtgrenzen; nur getragen wirksam. Trophäen-Unikate durch Weltinhalt begrenzt (heute höchstens fünf Erstsieg-Rollen). Höhere Ränge später gesondert entscheiden. Echte Ausrüstungspfade (An-/Ablegen, Tausch, Weitergabe, Kampf, Ressourcen, Caps) prüfen.; Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. mit HANDEL-08/HANDEL-09 und E-Wirtschaftsfachplan. |
 | [PROG-16](ideenregister/REGISTER.md#prog-16) | Meister und besondere Lehrquellen als Weltanker | nicht umgesetzt | beschlossen · Nutzer (Forschung G, 30.11.2026) | Wenige feste Lehrpersonen mit besonderer Technik (E-Rang oder seltene Disziplin) an festen Orten, mit eigener im Spiel ausgesprochener Bedingung; die Engine prüft nur Belegbares (Tat, P-Stufe, bezeugte Handlung, Lehrzusage) über bestehende Lehrerprüfung. Dazu Lehrstätten (Akademie, Tempel) und Lehrquellen als Fund eines Weltankers. Bedingungen individuell und optional; nicht jeder Meister verlangt Prüfung oder Auftrag.; Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend. nach Tatenbuch (Fachplan D §12) und WELT-24. |
+| [PROG-17](ideenregister/REGISTER.md#prog-17) | Rang von Hindernissen, Fundstätten und Proben statt fester Schwierigkeit | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | Merkmale und Proben tragen einen Rang; Schwierigkeit relativ zum Rang. J01: feste very_hard-Proben gelingen ab D zu 84–88 %, bei S zu 93–95 %.; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
+| [PROG-18](ideenregister/REGISTER.md#prog-18) | Domain als angekündigtes Gesetzesfeld ohne numerische Rangunterdrückung (Architektur) | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | B+, Ankündigung, ein Gesetz aus geschlossener Regelstellenliste, Unterhalt, Kollaps, Zusammenstoß; J05 13/13; J02: core.19-Unterdrückung entwertet niedrigere Ränge.; Gesonderte Freigabe, passende natürliche Erfahrung und Kalibrierung; bestehende F/E-Freigaben bleiben unverändert. |
 
 ### QUEST – Aufträge und Dungeons
 
@@ -188,6 +194,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [TECH-16](ideenregister/REGISTER.md#tech-16) | Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierungstest, Invarianten-Prüfer | nicht umgesetzt | zurückgestellt · Reviewer (Claude .261) | gemessener Bedarf (Forschung F) |
 | [TECH-17](ideenregister/REGISTER.md#tech-17) | Technik-Beobachtungsfälle: eng gehaltene Parser, Inventarverbrauch aus Prosa, „Stale origin“, Zitatfilter am Dungeoneintritt, ST-Generationstyp loggen, Runner no_result | nicht umgesetzt | zurückgestellt · Reviewer | automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln; belegter Spielbedarf |
 | [TECH-18](ideenregister/REGISTER.md#tech-18) | Lesart seltener Hashziehungen absichern | nicht umgesetzt | vorgeschlagen · Reviewer (Claude, Forschung G, 30.11.2026) | Neue seltene Ziehungen (1–5 %) aus hash32 per Modulo (wie PULSE) oder mit festem Suffix hinter der variablen Schlüsselstelle lesen; billiger Gleichverteilungs-Regressionstest.; Bei Umsetzung von WELT-24, MON-07, QUEST-04-Merkmalen. |
+| [TECH-19](ideenregister/REGISTER.md#tech-19) | Historischen Domain-Regeltext core.19 im Regelabruf kennzeichnen | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | rules_text core.19 (Core v1.21 #19) liegt im BM25-Index für #system-Fragen (context.js ruleParagraphs) und beschreibt nicht geltende Domainzahlen.; Spätere beauftragte Wartung, kein Patch jetzt. |
 
 ### PROZ – Prozess und Qualitätssicherung
 
@@ -463,6 +470,34 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-225](ideenregister/REGISTER.md#ent-225) | E-Kalibrierung und Slotarchitektur | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
 | [ENT-226](ideenregister/REGISTER.md#ent-226) | Lore und Kontext gegen Forschung F prüfen | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
 | [ENT-227](ideenregister/REGISTER.md#ent-227) | Prompt-Hygiene ohne Vertragsverlust | festgelegt | Nutzer (Forschung I, 30.11.2026) | gilt |
+| [ENT-228](ideenregister/REGISTER.md#ent-228) | Drei-Achsen-Rangarchitektur | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-229](ideenregister/REGISTER.md#ent-229) | Erste qualitative D-Familien | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-230](ideenregister/REGISTER.md#ent-230) | Eigenrang von Hindernissen und Proben | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-231](ideenregister/REGISTER.md#ent-231) | Kreaturenwahrnehmung nach Profil und Rang | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-232](ideenregister/REGISTER.md#ent-232) | Affordanzmatrix für Nichtkampf | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-233](ideenregister/REGISTER.md#ent-233) | Wirkungsspezifische Kontrollschwellen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-234](ideenregister/REGISTER.md#ent-234) | Domain als Gesetzesfeld ohne Rangunterdrückung | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-235](ideenregister/REGISTER.md#ent-235) | Domain und Klassenmerkmal koexistieren | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-236](ideenregister/REGISTER.md#ent-236) | Organische D-Klassenentwicklung | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-237](ideenregister/REGISTER.md#ent-237) | Taten als mögliche spätere Entwicklungsbelege | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-238](ideenregister/REGISTER.md#ent-238) | Erste Gegnersignaturen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-239](ideenregister/REGISTER.md#ent-239) | Tiergefährten und Beschwörungen zurückstellen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-240](ideenregister/REGISTER.md#ent-240) | Unikatbudget nach Herkunft und Rang | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-241](ideenregister/REGISTER.md#ent-241) | Historischen Domain-Regeltext kennzeichnen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-242](ideenregister/REGISTER.md#ent-242) | Vier Passive auch ab B als Planungsrichtung | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-243](ideenregister/REGISTER.md#ent-243) | S-Rang zunächst Welt-NPC-Ebene | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-244](ideenregister/REGISTER.md#ent-244) | Rangprofile als Leitbilder | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-245](ideenregister/REGISTER.md#ent-245) | Weltproben ohne PC-Skalierung | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-246](ideenregister/REGISTER.md#ent-246) | Allgemeine Kampfbausteine nicht künstlich an D binden | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-247](ideenregister/REGISTER.md#ent-247) | Echte Encounterpfade vor Balanceentscheidungen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-248](ideenregister/REGISTER.md#ent-248) | Schutz und Ressourcen ohne kostenlose Zyklen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-249](ideenregister/REGISTER.md#ent-249) | Wirkungsschwellen statt Rangimmunität | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-250](ideenregister/REGISTER.md#ent-250) | Domains erhalten Handlungsmöglichkeiten | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-251](ideenregister/REGISTER.md#ent-251) | Tatenbuch und Klassenwirkung trennen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-252](ideenregister/REGISTER.md#ent-252) | Kontextkosten nach Forschung F | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-253](ideenregister/REGISTER.md#ent-253) | Sapienz und Kampfprofil nach Forschung I trennen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-254](ideenregister/REGISTER.md#ent-254) | S-Entwicklung bleibt grundsätzlich offen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
+| [ENT-255](ideenregister/REGISTER.md#ent-255) | Universelle numerische Rangunterdrückung in Domains (core.19) und feste Freischaltleiter je Rang | verworfen | Reviewer (Claude, Forschung J, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

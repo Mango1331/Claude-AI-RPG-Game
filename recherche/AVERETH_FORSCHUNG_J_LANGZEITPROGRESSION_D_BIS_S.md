@@ -1,6 +1,6 @@
 # Avereth – Forschung J: Langzeitprogression, qualitative Rangentwicklung und außergewöhnliche Fähigkeiten D–S
 
-**30.11.2026 · Claude · eigenständige Design- und Grundlagenforschung.** Keine Produktimplementierung, keine D+-Freigabe, keine neuen verbindlichen Balancewerte, keine Providerrequests, keine Register- oder Kanonänderung, keine neuen Remote-Branches.
+**30.11.2026 · Claude · eigenständige Design- und Grundlagenforschung.** Keine Produktimplementierung, keine D+-Freigabe, keine neuen verbindlichen Balancewerte, keine Providerrequests, keine Änderung des Design-Kanons, keine neuen Remote-Branches. **Nach GPT-Gegenreview: Nutzerentscheidungen und Registerübernahme bestätigt (§22/24).**
 - **Dokumentationsbasis:** `main` = [`ca01c709`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/ca01c7093eb0f2f4787fb535830758ceadcbf58b).
 - **Produkt:** .277 [`cd5a9536`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/cd5a9536642524b8cb8e47140aae1e6258445928), nur gelesen in einem isolierten Worktree.
 - **Prototypen:** offline gegen diesen Stand.
@@ -35,13 +35,13 @@ Evidenzmarken: **IST** Code/Content .277 · **NAT** natürliche Spielbelege · *
 
    Erworben wird nichts durch Levelaufstieg allein. Dazu braucht es Belege aus tatsächlichem Spiel und einen gebuchten Lernmoment (Fachplan E B2). Gesellschaftliche Stellung folgt nur aus gebuchten Ereignissen.
 2. **Die linearen Zahlen trennen die Ränge bereits deutlich (PROTO J02).**
-   - Ein S-Kämpfer verursacht an einem F-Bären je Treffer 323 % von dessen LP, ein E-Kämpfer an einem B-Bären 9 %. Vier E-Kämpfer erreichen den Rundenschaden eines B-Kämpfers.
+   - Ein S-Kämpfer verursacht an einem F-Bären je Treffer 323 % von dessen LP, ein E-Kämpfer an einem B-Bären 9 %. Vier E-Kämpfer erreichen rechnerisch bei linear addierten Trefferschäden ungefähr den Schaden eines B-Kämpfers; keine Aussage über tatsächliche Rundenschäden oder Kampfergebnisse (GPT-J-04).
    - Die qualitative Ebene muss deshalb **neue Entscheidungen** schaffen, keinen größeren Abstand.
 3. **Größte Lücke im Ist (IST): Alles, was nicht angreift, wirkt auf den Handelnden selbst.**
    - Es gibt keine Wirkung auf Verbündete, keine Kontrolle, keine Zustände am Gegner und keine Reaktionen.
    - Aspekte (Feuer, Eis …) sind reine Metadaten. Gegner haben keine Signaturen.
    - Das D-Leitbild „Vertiefung, außergewöhnliche Kompetenz“ hat heute keinen mechanischen Träger.
-4. **Eine Welt ohne Rang wird ab D trivial (PROTO J01).**
+4. **Feste Probenwiderstände verlieren bei höheren Attributen ihre Schwierigkeit (PROTO J01).**
    - Feste „very hard“-Proben gelingen bei F (L7) zu 55–62 %, bei D zu 84–88 %, bei S zu 93–95 %.
    - Heimlichkeit gegen Kreaturen (fester Vorschlagswert 5) gelingt ab D zu 94 %. Weil dieser Wert nicht vom Rang abhängt, gilt das auch gegen einen B-Wyrm.
    - Gegen gleichstufige Menschen bleibt sie stabil bei ≈ 65 %.
@@ -68,13 +68,13 @@ Evidenzmarken: **IST** Code/Content .277 · **NAT** natürliche Spielbelege · *
    - J05: Speicherung, Kollaps, Zusammenstoß, Replay und Swipe funktionieren deterministisch (13/13).
 10. **Gegner [V]:**
     - Signaturen am festen Profil mit mindestens zwei Gegenmitteln.
-    - J04: Eine Ankündigung nur auf ENGAGED ist wertlos, weil die freie Nebenaktion sie vermeidet. Ein Weitschlag ohne D-Antwort ist reine Strafe.
+    - J04: Im vereinfachten Zweizugmodell ist eine reine ENGAGED-Ankündigung ohne Zusatzbedingungen kostenlos vermeidbar. Das ist kein Beweis gegen angekündigte Nahkampfangriffe allgemein; echte Encounterpfade und erreichbare Gegenmittel prüfen (GPT-J-04).
     - Erste Signatur besser Ansturm oder Rudeltaktik; Kreaturenwahrnehmung mit Rang.
 11. **Ausrüstung und Wirtschaft:**
     - ×1,4 und ×2,5 bleiben Unterbau [Z]. Spitzenstücke tragen eher ein Merkmal als größere Zahlen [V]; Zugang über Welt statt nur Preis [V]; freiwillige Investitionen statt Pflichtausgaben [V].
     - Ein „wachsendes Erbstück“ widerspricht G5-B [X]. Die Alternative ist eine Umarbeitung als neue Entstehung.
 12. **Taten [V]:** Für die offene Entscheidung O-B1 eignen sich später „Tat als Zugangsbeleg“ und „Tat als Lehrbedingung“, ohne Punkte, Listen oder Zähler.
-13. **Keine Freigabe.** 16 offene Nutzerentscheidungen (J-O1–J-O16); eine modulare Reihenfolge J0–J6 mit Toren. Natürliche E-Erfahrung und eine gesonderte D-Freigabe bleiben Voraussetzung [Z].
+13. **Keine Freigabe.** 16 bestätigte Nutzerentscheidungen (J-O1–J-O16) und elf bestätigte GPT-Präzisierungen; eine modulare Reihenfolge J0–J6 mit Toren. Natürliche E-Erfahrung und eine gesonderte D-Freigabe bleiben Voraussetzung [Z].
 
 <a name="auftrag"></a>
 
@@ -676,7 +676,7 @@ Unabhängig von J1 und früher möglich, falls der Nutzer KAMPF-04 für F/E frei
 
 ## 22. Offene Nutzerentscheidungen
 
-Keine dieser Entscheidungen ist für den laufenden Stand nötig; sie bereiten D–S vor.
+Historische Auswahlvarianten der ursprünglichen Forschung. Die bestätigte Planungsrichtung folgt unter der Tabelle; kein aktueller Produktauftrag.
 
 | ID | Frage | A | B | C | Empfehlung |
 |---|---|---|---|---|---|
@@ -702,6 +702,44 @@ Weitere Einzelfragen in den Belegen:
 - Totenerweckung als Lore-Entscheidung (Beleg 04).
 - Größenstufen und Schwellenwerte, erst bei Kalibrierung (Belege 05, 07).
 
+<a name="bestaetigte-nutzerentscheidungen-forschung-j"></a>
+
+### Bestätigte Nutzerentscheidungen Forschung J (30.11.2026)
+
+J-O1–11 und J-O13–15 mit A, J-O12 mit C (später A), J-O16 mit B bestätigt. Alle GPT-J-01–11 übernommen. O-B1 bleibt ausdrücklich offen, bestehende F/E-Regeln und die fehlende D+-Freigabe bleiben unverändert. Konkrete Modulwerte, Domaingesetze und nicht bestätigte Beispiele bleiben Entwürfe.
+
+| Kennung | Bestätigter Inhalt | Register |
+|---|---|---|
+| J-O1 | A – R2 als Zugang zu Merkmalsfamilien, Vertiefung eigener Techniken und Wirkungsgrad; Erwerb nur aus belegtem Spiel, legitimer Quelle und Entscheidung. Keine festen Freischaltlisten oder geometrische Rangmacht. | [ENT-228](../ideenregister/REGISTER.md#ent-228) |
+| J-O2 | A – Schutz, Reaktion, Abfangen und Grundkontrolle mit wirkungsspezifischer Schwelle als erste D-Familien; Gegnersignaturen parallel vorbereiten. Allgemeine niedrigrangige Taktik separat prüfen; keine neue F/E- oder D-Freigabe. | [ENT-229](../ideenregister/REGISTER.md#ent-229) |
+| J-O3 | A – Weltgegenstände tragen ihren eigenen Rang und tatsächliche Schwierigkeit (B-13), nicht vom PC abgeleitet. Vor D-Inhalten vorbereiten; alte einfache Herausforderungen dürfen leichter werden. | [ENT-230](../ideenregister/REGISTER.md#ent-230) |
+| J-O4 | A – Wahrnehmungswert aus Art/Körperplan, Individuum und Rang, B als besondere Ergänzung: Wahrnehmungssignaturen bei passenden Arten. Keine PC-Skalierung und kein Automatismus allein aus Rang. | [ENT-231](../ideenregister/REGISTER.md#ent-231) |
+| J-O5 | A – N-B+N-D+N-E: vorhandenen ability_world-Pfad mit geschlossenen Welteffektarten, geeigneten Affordanzen und explizit kalibrierten Skill-Tags/Funktionen ausbauen. Kein zweites Skillsystem und keine Wirkung aus bloßem Namen oder Prosa. | [ENT-232](../ideenregister/REGISTER.md#ent-232) |
+| J-O6 | A – Kontrolle mit Schwelle je Wirkung (B-19), nicht globaler Rangregel oder pauschaler Immunität. Konkrete Werte erst kalibrieren. | [ENT-233](../ideenregister/REGISTER.md#ent-233) |
+| J-O7 | A – Angekündigtes, räumlich begrenztes Gesetzesfeld ohne universelle numerische Rangunterdrückung; Kosten und Gegenmöglichkeiten. R3 bleibt nach B-Daten gesondert ergebnisoffen (ENT-102), keine Domain-Freigabe. | [ENT-234](../ideenregister/REGISTER.md#ent-234) |
+| J-O8 | A – Domain neben Klassenmerkmal, Gesetz aus tatsächlicher Klassen-/Entwicklungsrichtung abgeleitet; gemeinsame Caps und Budgets später kalibrieren. | [ENT-235](../ideenregister/REGISTER.md#ent-235) |
+| J-O9 | A – Vertiefung, Nachbarrichtung, Hybrid (K-A/B/C) mit mehreren belegten Quellen, Lehrtradition als zusätzliche, nie einzige Quelle. Spieler wählt, schiebt auf oder bleibt Generalist; kein fester Baum. | [ENT-236](../ideenregister/REGISTER.md#ent-236) |
+| J-O10 | A als langfristige Zielrichtung – T-B Zugang und T-C Lehrbedingung; T-D Titel als Weltwahrnehmung, T-A unverändert. O-B1 ausdrücklich weiterhin offen: Taten zunächst ohne Klassenwirkung, erst nach natürlicher E-Erfahrung gesondert entscheiden. | [ENT-237](../ideenregister/REGISTER.md#ent-237) |
+| J-O11 | A – Ansturm oder Rudeltaktik zuerst als Kandidaten mit vorhandenen Gegenmitteln; Ankündigungen und Weitschlag nach echten Encounter-Gegenproben, nicht pauschal erst D. Separater Auftrag und Kalibrierung, auch für F/E. | [ENT-238](../ideenregister/REGISTER.md#ent-238) |
+| J-O12 | C – Beide bis zur späteren C-Planung zurückstellen; dann A: Tiergefährte im bestehenden Partysystem (B-20) vor Rufen (B-07), nach Bedarf und gesonderter Freigabe. Kein aktuelles Tier-/Beschwörungspaket. | [ENT-239](../ideenregister/REGISTER.md#ent-239) |
+| J-O13 | A – Festes Merkmalbudget nach Herkunft und Rang; kein wachsendes Erbstück, Umarbeitung als neue Entstehung. Keine neuen D+-Werte. | [ENT-240](../ideenregister/REGISTER.md#ent-240) |
+| J-O14 | A – core.19 bei späterer beauftragter Wartung als historisch kennzeichnen oder im Regelabruf ausblenden; kein aktueller Produktpatch. | [ENT-241](../ideenregister/REGISTER.md#ent-241) |
+| J-O15 | A – Vier Passive bleiben auch ab B, Domain als mögliche zusätzliche qualitative Ebene; anhand späterer B-Erfahrung überprüfbar. Kein Slot- oder Domainpatch. | [ENT-242](../ideenregister/REGISTER.md#ent-242) |
+| J-O16 | B – S zunächst nur als außergewöhnliche Welt-NPC-Ebene ausgestalten, Alarics Inhalte bis A planen. Kein endgültiger Ausschluss späterer S-Entwicklung, kein Levelcap, keine aktuelle A-/S-Freigabe. | [ENT-243](../ideenregister/REGISTER.md#ent-243) |
+| GPT-J-01 | Rangprofile sind Leitbilder, keine festen Freischaltlisten. Zugang, tatsächlicher Erwerb und individueller Wirkungsgrad bleiben getrennt. | [ENT-244](../ideenregister/REGISTER.md#ent-244) |
+| GPT-J-02 | Weltproben und Wahrnehmung folgen tatsächlichen Eigenschaften von Objekt, Art, Individuum und Rang. Keine PC-Skalierung und keine universelle Rangbarriere. | [ENT-245](../ideenregister/REGISTER.md#ent-245) |
+| GPT-J-03 | Niederrangige Anwendungen separat entscheiden und kalibrieren. Bestehende F/E-Freigaben bleiben unverändert, insbesondere ENT-168; keine automatische Einführung neuer Schutz-/Kontrollmechaniken. | [ENT-246](../ideenregister/REGISTER.md#ent-246) |
+| GPT-J-04 | J02 und J04 sind vereinfachte Rechnungen, keine vollständigen Kampfsimulationen. Initiative, Positionen, Gruppen, Ressourcen und erreichbare Gegenmittel im tatsächlichen Encounterpfad prüfen; kein allgemeines Verbot angekündigter Nahkampfangriffe. | [ENT-247](../ideenregister/REGISTER.md#ent-247) |
+| GPT-J-05 | Verbündetenheilung, Ressourcentransfer und Schutz benötigen gemeinsame Caps und geschlossene Aktionsökonomie. Keine unendlichen Ressourcenzyklen oder kostenlosen Zusatzhandlungen. | [ENT-248](../ideenregister/REGISTER.md#ent-248) |
+| GPT-J-06 | Kontrolle nutzt wirkungsspezifische Schwellen, nicht pauschale Rangimmunität. Körperplan und tatsächlich vorhandene Eigenschaften bleiben relevant. | [ENT-249](../ideenregister/REGISTER.md#ent-249) |
+| GPT-J-07 | Domains dürfen gewöhnliche Handlungsmöglichkeiten nicht vollständig beseitigen. Regelstellen, Unterhalt, räumliche Grenzen, Zusammenstoß und Gegenmöglichkeiten explizit prüfen; konkrete Prototypgesetze sind keine beschlossenen Regeln. | [ENT-250](../ideenregister/REGISTER.md#ent-250) |
+| GPT-J-08 | O-B1 bleibt offen; J-O10 nur langfristige Planung. Keine rückwirkenden Klassenboni, Tatensammellisten oder Rare-Credit aus bloßer Teilnahme. | [ENT-251](../ideenregister/REGISTER.md#ent-251) |
+| GPT-J-09 | Fähigkeiten, Gegnerzustände und Domaininformationen dürfen den Kontext nicht überfrachten. Forschungsbefunde F sind verbindliche Abnahmegrundlage für spätere Erweiterungen. | [ENT-252](../ideenregister/REGISTER.md#ent-252) |
+| GPT-J-10 | Sapienz, Reichszugehörigkeit, tatsächliche Feindschaft, Rang und Kampfprofil gemäß Forschung I getrennt. Keine automatisch feindlichen hochrangigen Monster. | [ENT-253](../ideenregister/REGISTER.md#ent-253) |
+| GPT-J-11 | S zunächst nicht mechanisch ausarbeiten; keine dauerhafte Spieler-Levelgrenze oder grundsätzlicher Ausschluss späterer S-Entwicklung. | [ENT-254](../ideenregister/REGISTER.md#ent-254) |
+
+Die vorherigen Forschungsaussagen sind im Licht dieser Präzisierungen zu lesen: J02/J04 sind vereinfachte Rechnungen, nicht Produktabnahmen; allgemeine taktische Möglichkeiten können separat für F/E geprüft werden; der gewöhnliche Weltwiderstand darf bei höherem Machtrang leichter werden. Die S-Entwicklung bleibt grundsätzlich offen.
+
 <a name="kategorien"></a>
 
 ## 23. Abgrenzung nach den fünf Kategorien
@@ -718,13 +756,13 @@ Weitere Einzelfragen in den Belegen:
 
 ## 24. Registerbezug und Pflege
 
-Keine Registeränderung (Auftrag). [Beleg 11](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) enthält einen nicht angewendeten Vorschlag:
+**Registerübernahme bestätigt.** Forschungsbereich J, sieben neue Sachideen (alle nicht umgesetzt), 13 vorgeschlagene Beobachtungs-/Belegergänzungen, ENT-228–ENT-254 für 16 Nutzerentscheidungen und elf GPT-Präzisierungen. Die ursprüngliche Reviewerempfehlung zu Rangunterdrückung und Freischaltleiter ist separat als ENT-255 dokumentiert, nicht als weitere Nutzerentscheidung. ENT-195 ist bereits durch Forschung I vergeben. [Beleg 11](AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) enthält den ursprünglichen, unverändert aufbewahrten Vorschlag:
 - Forschungsbereich J.
 - Ergänzungen bei PROG-02/05/07/08/10/14/15, KAMPF-04/05/06/12/15, MON-07.
 - Mögliche neue Sachideen PROG-17, PROG-18, MON-08, KAMPF-18–20, TECH-19.
 - Eine als Reviewerempfehlung gekennzeichnete Ablehnung (universelle Rangunterdrückung, feste Freischaltleiter).
 
-`python3 -I ideenregister/register.py` bleibt auf dem unveränderten Stand fehlerfrei.
+Die ursprüngliche Prüfung des unveränderten Registers bleibt historischer Beleg; der neue Stand ist in `ideenregister/register.json` und den erzeugten Ansichten dokumentiert.
 
 ## Anhang · Dateien und Reproduktion
 

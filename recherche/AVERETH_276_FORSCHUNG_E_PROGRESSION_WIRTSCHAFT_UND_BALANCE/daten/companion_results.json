@@ -1,0 +1,1229 @@
+[
+ {
+  "cls": "warrior",
+  "level": 3,
+  "pc": {
+   "raw": 31,
+   "skill": "warrior.cleave",
+   "hp": 115,
+   "def": 8,
+   "mdef": 3,
+   "atk": 10,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 25,
+   "skill": "warrior.quick_slash",
+   "hp": 115,
+   "def": 8,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 10,
+   "VIT": 10,
+   "AGI": 7,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.81,
+   "hp": 1,
+   "def": 0
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 6,
+  "pc": {
+   "raw": 48,
+   "skill": "warrior.heavy_slash",
+   "hp": 160,
+   "def": 11,
+   "mdef": 3,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 46,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 160,
+   "def": 10,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 16,
+   "VIT": 16,
+   "AGI": 10,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.96,
+   "hp": 1,
+   "def": -1
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 10,
+  "pc": {
+   "raw": 60,
+   "skill": "warrior.heavy_slash",
+   "hp": 220,
+   "def": 13,
+   "mdef": 3,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 58,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 220,
+   "def": 12,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 24,
+   "VIT": 24,
+   "AGI": 14,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.97,
+   "hp": 1,
+   "def": -1
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 14,
+  "pc": {
+   "raw": 72,
+   "skill": "warrior.heavy_slash",
+   "hp": 280,
+   "def": 15,
+   "mdef": 3,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 70,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 280,
+   "def": 14,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 32,
+   "VIT": 32,
+   "AGI": 18,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.97,
+   "hp": 1,
+   "def": -1
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 18,
+  "pc": {
+   "raw": 103,
+   "skill": "warrior.heavy_slash",
+   "hp": 340,
+   "def": 22,
+   "mdef": 5,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 82,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 340,
+   "def": 16,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 40,
+   "VIT": 40,
+   "AGI": 22,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.8,
+   "hp": 1,
+   "def": -6
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 24,
+  "pc": {
+   "raw": 122,
+   "skill": "warrior.heavy_slash",
+   "hp": 430,
+   "def": 25,
+   "mdef": 5,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 101,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 430,
+   "def": 19,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 52,
+   "VIT": 52,
+   "AGI": 28,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.83,
+   "hp": 1,
+   "def": -6
+  }
+ },
+ {
+  "cls": "warrior",
+  "level": 29,
+  "pc": {
+   "raw": 138,
+   "skill": "warrior.heavy_slash",
+   "hp": 505,
+   "def": 27,
+   "mdef": 5,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 116,
+   "skill": "dyn.companion_s_rushing_quick_slash",
+   "hp": 505,
+   "def": 21,
+   "mdef": 3,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 62,
+   "VIT": 62,
+   "AGI": 33,
+   "INT": 5,
+   "PER": 5,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "warrior.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.quick_slash": {
+    "prof": 1,
+    "pp": 0
+   },
+   "warrior.deflect": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_rushing_quick_slash": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Longsword 6",
+   "Starter Heavy Armor  DEF 6"
+  ],
+  "ratio": {
+   "raw": 0.84,
+   "hp": 1,
+   "def": -6
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 3,
+  "pc": {
+   "raw": 50,
+   "skill": "mage.flame_lance",
+   "hp": 110,
+   "def": 4,
+   "mdef": 5,
+   "atk": 0,
+   "matk": 10,
+   "mp": 112
+  },
+  "npc": {
+   "raw": 35,
+   "skill": "mage.arcane_bolt",
+   "hp": 90,
+   "def": 3,
+   "mdef": 5,
+   "atk": 0,
+   "matk": 6,
+   "mp": 120
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 10,
+   "PER": 7,
+   "WIL": 10
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.7,
+   "hp": 0.82,
+   "def": -1
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 6,
+  "pc": {
+   "raw": 68,
+   "skill": "mage.flame_lance",
+   "hp": 155,
+   "def": 6,
+   "mdef": 6,
+   "atk": 0,
+   "matk": 14,
+   "mp": 172
+  },
+  "npc": {
+   "raw": 51,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 105,
+   "def": 3,
+   "mdef": 7,
+   "atk": 0,
+   "matk": 6,
+   "mp": 192
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 16,
+   "PER": 10,
+   "WIL": 16
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.75,
+   "hp": 0.68,
+   "def": -3
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 10,
+  "pc": {
+   "raw": 91,
+   "skill": "mage.flame_lance",
+   "hp": 215,
+   "def": 8,
+   "mdef": 7,
+   "atk": 0,
+   "matk": 14,
+   "mp": 252
+  },
+  "npc": {
+   "raw": 66,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 125,
+   "def": 3,
+   "mdef": 9,
+   "atk": 0,
+   "matk": 6,
+   "mp": 288
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 24,
+   "PER": 14,
+   "WIL": 24
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.73,
+   "hp": 0.58,
+   "def": -5
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 14,
+  "pc": {
+   "raw": 111,
+   "skill": "mage.flame_lance",
+   "hp": 275,
+   "def": 10,
+   "mdef": 8,
+   "atk": 0,
+   "matk": 14,
+   "mp": 332
+  },
+  "npc": {
+   "raw": 81,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 145,
+   "def": 3,
+   "mdef": 11,
+   "atk": 0,
+   "matk": 6,
+   "mp": 384
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 32,
+   "PER": 18,
+   "WIL": 32
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.73,
+   "hp": 0.53,
+   "def": -7
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 18,
+  "pc": {
+   "raw": 160,
+   "skill": "mage.flame_lance",
+   "hp": 335,
+   "def": 15,
+   "mdef": 12,
+   "atk": 0,
+   "matk": 28,
+   "mp": 412
+  },
+  "npc": {
+   "raw": 97,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 165,
+   "def": 3,
+   "mdef": 13,
+   "atk": 0,
+   "matk": 6,
+   "mp": 480
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 40,
+   "PER": 22,
+   "WIL": 40
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.61,
+   "hp": 0.49,
+   "def": -12
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 24,
+  "pc": {
+   "raw": 193,
+   "skill": "mage.flame_lance",
+   "hp": 425,
+   "def": 18,
+   "mdef": 14,
+   "atk": 0,
+   "matk": 28,
+   "mp": 532
+  },
+  "npc": {
+   "raw": 120,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 195,
+   "def": 3,
+   "mdef": 16,
+   "atk": 0,
+   "matk": 6,
+   "mp": 624
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 52,
+   "PER": 28,
+   "WIL": 52
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.62,
+   "hp": 0.46,
+   "def": -15
+  }
+ },
+ {
+  "cls": "mage",
+  "level": 29,
+  "pc": {
+   "raw": 220,
+   "skill": "mage.flame_lance",
+   "hp": 500,
+   "def": 21,
+   "mdef": 15,
+   "atk": 0,
+   "matk": 28,
+   "mp": 632
+  },
+  "npc": {
+   "raw": 139,
+   "skill": "dyn.companion_s_piercing_arcane_bolt",
+   "hp": 220,
+   "def": 3,
+   "mdef": 18,
+   "atk": 0,
+   "matk": 6,
+   "mp": 744
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 5,
+   "AGI": 5,
+   "INT": 62,
+   "PER": 33,
+   "WIL": 62
+  },
+  "npcSkills": {
+   "mage.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   },
+   "mage.focused_ward": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_arcane_bolt": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Arcane Staff 6",
+   "Starter Light Robes  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.63,
+   "hp": 0.44,
+   "def": -18
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 3,
+  "pc": {
+   "raw": 27,
+   "skill": "rogue.fan_of_blades",
+   "hp": 110,
+   "def": 4,
+   "mdef": 4,
+   "atk": 10,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 29,
+   "skill": "rogue.long_lunge",
+   "hp": 100,
+   "def": 3,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 7,
+   "AGI": 10,
+   "INT": 5,
+   "PER": 10,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 1.07,
+   "hp": 0.91,
+   "def": -1
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 6,
+  "pc": {
+   "raw": 53,
+   "skill": "rogue.piercing_thrust",
+   "hp": 155,
+   "def": 6,
+   "mdef": 5,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 51,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 130,
+   "def": 4,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 10,
+   "AGI": 16,
+   "INT": 5,
+   "PER": 16,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.96,
+   "hp": 0.84,
+   "def": -2
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 10,
+  "pc": {
+   "raw": 67,
+   "skill": "rogue.piercing_thrust",
+   "hp": 215,
+   "def": 8,
+   "mdef": 5,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 66,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 170,
+   "def": 5,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 14,
+   "AGI": 24,
+   "INT": 5,
+   "PER": 24,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.99,
+   "hp": 0.79,
+   "def": -3
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 14,
+  "pc": {
+   "raw": 81,
+   "skill": "rogue.piercing_thrust",
+   "hp": 275,
+   "def": 10,
+   "mdef": 5,
+   "atk": 14,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 81,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 210,
+   "def": 6,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 18,
+   "AGI": 32,
+   "INT": 5,
+   "PER": 32,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 1,
+   "hp": 0.76,
+   "def": -4
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 18,
+  "pc": {
+   "raw": 114,
+   "skill": "rogue.piercing_thrust",
+   "hp": 335,
+   "def": 15,
+   "mdef": 8,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 97,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 250,
+   "def": 7,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 22,
+   "AGI": 40,
+   "INT": 5,
+   "PER": 40,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.85,
+   "hp": 0.75,
+   "def": -8
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 24,
+  "pc": {
+   "raw": 137,
+   "skill": "rogue.piercing_thrust",
+   "hp": 425,
+   "def": 18,
+   "mdef": 8,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 120,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 310,
+   "def": 9,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 28,
+   "AGI": 52,
+   "INT": 5,
+   "PER": 52,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.88,
+   "hp": 0.73,
+   "def": -9
+  }
+ },
+ {
+  "cls": "rogue",
+  "level": 29,
+  "pc": {
+   "raw": 155,
+   "skill": "rogue.piercing_thrust",
+   "hp": 500,
+   "def": 21,
+   "mdef": 8,
+   "atk": 28,
+   "matk": 0,
+   "mp": 60
+  },
+  "npc": {
+   "raw": 139,
+   "skill": "dyn.companion_s_piercing_long_lunge",
+   "hp": 360,
+   "def": 10,
+   "mdef": 4,
+   "atk": 6,
+   "matk": 0,
+   "mp": 60
+  },
+  "npcStats": {
+   "STR": 5,
+   "VIT": 33,
+   "AGI": 62,
+   "INT": 5,
+   "PER": 62,
+   "WIL": 5
+  },
+  "npcSkills": {
+   "rogue.basic_attack": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.long_lunge": {
+    "prof": 1,
+    "pp": 0
+   },
+   "rogue.feint": {
+    "prof": 1,
+    "pp": 0
+   },
+   "dyn.companion_s_piercing_long_lunge": {
+    "prof": 1,
+    "pp": 0
+   }
+  },
+  "npcGear": [
+   "Starter Dagger 6",
+   "Starter Light Armor  DEF 2"
+  ],
+  "ratio": {
+   "raw": 0.9,
+   "hp": 0.72,
+   "def": -11
+  }
+ }
+]

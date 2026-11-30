@@ -1,0 +1,602 @@
+[
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.41,
+  "restH": 1.4,
+  "potions": 0.34
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.41,
+  "restH": 1.4,
+  "potions": 0.34
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 99,
+  "death": 1,
+  "rests": 0.54,
+  "restH": 2.2,
+  "potions": 0.47
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Werte: offensiv",
+  "clear": 97,
+  "death": 3,
+  "rests": 0.42,
+  "restH": 1.6,
+  "potions": 0.4
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Werte: defensiv",
+  "clear": 99,
+  "death": 1,
+  "rests": 0.34,
+  "restH": 1.2,
+  "potions": 0.35
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Start: ENGAGED",
+  "clear": 99,
+  "death": 1,
+  "rests": 0.14,
+  "restH": 0.5,
+  "potions": 0.33
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Start: LONG",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.57,
+  "restH": 1.6,
+  "potions": 0.31
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 87,
+  "death": 13,
+  "rests": 0.02,
+  "restH": 0.1,
+  "potions": 0.59
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.27,
+  "restH": 3.2,
+  "potions": 0.17
+ },
+ {
+  "model": "M0_ist",
+  "cls": "warrior",
+  "variant": "Trank schon <60 % HP",
+  "clear": 99,
+  "death": 1,
+  "rests": 0.4,
+  "restH": 1.2,
+  "potions": 0.92
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.67,
+  "restH": 2.6,
+  "potions": 0.13
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.67,
+  "restH": 2.6,
+  "potions": 0.13
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 99,
+  "death": 1,
+  "rests": 0.58,
+  "restH": 2.2,
+  "potions": 0.17
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Werte: offensiv",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.74,
+  "restH": 2.8,
+  "potions": 0.21
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Werte: defensiv",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.98,
+  "restH": 3.8,
+  "potions": 0.33
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Start: ENGAGED",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.91,
+  "restH": 3.5,
+  "potions": 0.47
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Start: LONG",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.66,
+  "restH": 2.6,
+  "potions": 0.04
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 87,
+  "death": 13,
+  "rests": 0.14,
+  "restH": 0.5,
+  "potions": 0.56
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.29,
+  "restH": 4.4,
+  "potions": 0.02
+ },
+ {
+  "model": "M0_ist",
+  "cls": "mage",
+  "variant": "Trank schon <60 % HP",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.67,
+  "restH": 2.4,
+  "potions": 0.78
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.97,
+  "restH": 3.7,
+  "potions": 0.42
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 100,
+  "death": 0,
+  "rests": 0.97,
+  "restH": 3.7,
+  "potions": 0.42
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 95,
+  "death": 5,
+  "rests": 0.83,
+  "restH": 3.3,
+  "potions": 0.44
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Werte: offensiv",
+  "clear": 97,
+  "death": 3,
+  "rests": 1.01,
+  "restH": 3.8,
+  "potions": 0.55
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Werte: defensiv",
+  "clear": 98,
+  "death": 2,
+  "rests": 0.98,
+  "restH": 3.2,
+  "potions": 0.32
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Start: ENGAGED",
+  "clear": 98,
+  "death": 2,
+  "rests": 0.43,
+  "restH": 1.6,
+  "potions": 0.36
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Start: LONG",
+  "clear": 98,
+  "death": 2,
+  "rests": 0.97,
+  "restH": 3.5,
+  "potions": 0.33
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 75,
+  "death": 25,
+  "rests": 0.06,
+  "restH": 0.3,
+  "potions": 1.07
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.56,
+  "restH": 5.2,
+  "potions": 0.26
+ },
+ {
+  "model": "M0_ist",
+  "cls": "rogue",
+  "variant": "Trank schon <60 % HP",
+  "clear": 91,
+  "death": 9,
+  "rests": 0.94,
+  "restH": 3.4,
+  "potions": 1.17
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.41,
+  "restH": 4.3,
+  "potions": 0.31
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.41,
+  "restH": 4.3,
+  "potions": 0.31
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.64,
+  "restH": 5.9,
+  "potions": 0.44
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Werte: offensiv",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.47,
+  "restH": 4.8,
+  "potions": 0.39
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Werte: defensiv",
+  "clear": 97,
+  "death": 3,
+  "rests": 1.36,
+  "restH": 4.1,
+  "potions": 0.27
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Start: ENGAGED",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.08,
+  "restH": 2.8,
+  "potions": 0.26
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Start: LONG",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.51,
+  "restH": 4.3,
+  "potions": 0.29
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 85,
+  "death": 15,
+  "rests": 0.79,
+  "restH": 1.8,
+  "potions": 0.94
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 2.57,
+  "restH": 6.4,
+  "potions": 0.22
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "warrior",
+  "variant": "Trank schon <60 % HP",
+  "clear": 96,
+  "death": 4,
+  "rests": 1.41,
+  "restH": 3.9,
+  "potions": 0.99
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.78,
+  "restH": 6.8,
+  "potions": 0.25
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.78,
+  "restH": 6.8,
+  "potions": 0.25
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 98,
+  "death": 2,
+  "rests": 1.76,
+  "restH": 6.8,
+  "potions": 0.29
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Werte: offensiv",
+  "clear": 100,
+  "death": 0,
+  "rests": 1.93,
+  "restH": 7.4,
+  "potions": 0.37
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Werte: defensiv",
+  "clear": 100,
+  "death": 0,
+  "rests": 2.15,
+  "restH": 8.5,
+  "potions": 0.49
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Start: ENGAGED",
+  "clear": 99,
+  "death": 1,
+  "rests": 2.11,
+  "restH": 8.3,
+  "potions": 0.58
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Start: LONG",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.77,
+  "restH": 6.9,
+  "potions": 0.14
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 81,
+  "death": 19,
+  "rests": 1.09,
+  "restH": 4.1,
+  "potions": 0.94
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 2.66,
+  "restH": 9.3,
+  "potions": 0.04
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "mage",
+  "variant": "Trank schon <60 % HP",
+  "clear": 99,
+  "death": 1,
+  "rests": 1.76,
+  "restH": 6.4,
+  "potions": 0.98
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Referenz (AoE-Kit, ausgewogen, schwächstes Ziel, Rast <70 % HP / <50 % Ressource)",
+  "clear": 93,
+  "death": 7,
+  "rests": 2.01,
+  "restH": 8,
+  "potions": 0.64
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Fokus: stärkster Angreifer zuerst",
+  "clear": 93,
+  "death": 7,
+  "rests": 2.01,
+  "restH": 8,
+  "potions": 0.64
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Kit: Einzelziel statt Fläche",
+  "clear": 86,
+  "death": 14,
+  "rests": 2.02,
+  "restH": 8.2,
+  "potions": 0.58
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Werte: offensiv",
+  "clear": 92,
+  "death": 8,
+  "rests": 2.25,
+  "restH": 8.7,
+  "potions": 0.69
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Werte: defensiv",
+  "clear": 98,
+  "death": 2,
+  "rests": 2.02,
+  "restH": 6.8,
+  "potions": 0.54
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Start: ENGAGED",
+  "clear": 97,
+  "death": 3,
+  "rests": 1.56,
+  "restH": 5.2,
+  "potions": 0.32
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Start: LONG",
+  "clear": 94,
+  "death": 6,
+  "rests": 2.03,
+  "restH": 7.3,
+  "potions": 0.51
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Rast erst <40 % HP / <25 % Ressource",
+  "clear": 58,
+  "death": 42,
+  "rests": 1.29,
+  "restH": 4.2,
+  "potions": 1.52
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Rast schon <90 % HP / <70 % Ressource",
+  "clear": 100,
+  "death": 0,
+  "rests": 3.11,
+  "restH": 10.4,
+  "potions": 0.34
+ },
+ {
+  "model": "M1_verteilt",
+  "cls": "rogue",
+  "variant": "Trank schon <60 % HP",
+  "clear": 82,
+  "death": 18,
+  "rests": 2.04,
+  "restH": 8.2,
+  "potions": 1.46
+ }
+]

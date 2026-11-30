@@ -1,0 +1,2132 @@
+{
+ "rows": [
+  {
+   "rank": "F",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 6,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 48,
+   "retail": 48
+  },
+  {
+   "rank": "F",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 6,
+   "def": 0,
+   "mdef": 0,
+   "value": 48,
+   "retail": 48
+  },
+  {
+   "rank": "F",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 1,
+   "value": 48,
+   "retail": 48
+  },
+  {
+   "rank": "F",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 2,
+   "mdef": 2,
+   "value": 32,
+   "retail": 32
+  },
+  {
+   "rank": "F",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 3,
+   "mdef": 2,
+   "value": 40,
+   "retail": 40
+  },
+  {
+   "rank": "F",
+   "q": "common",
+   "base": "longsword",
+   "atk": 10,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 80,
+   "retail": 80
+  },
+  {
+   "rank": "F",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 10,
+   "def": 0,
+   "mdef": 0,
+   "value": 80,
+   "retail": 80
+  },
+  {
+   "rank": "F",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 6,
+   "mdef": 2,
+   "value": 64,
+   "retail": 64
+  },
+  {
+   "rank": "F",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 3,
+   "mdef": 3,
+   "value": 48,
+   "retail": 48
+  },
+  {
+   "rank": "F",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 4,
+   "mdef": 3,
+   "value": 56,
+   "retail": 56
+  },
+  {
+   "rank": "F",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 14,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 140,
+   "retail": 140
+  },
+  {
+   "rank": "F",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 14,
+   "def": 0,
+   "mdef": 0,
+   "value": 140,
+   "retail": 140
+  },
+  {
+   "rank": "F",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 7,
+   "mdef": 2,
+   "value": 72,
+   "retail": 72
+  },
+  {
+   "rank": "F",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 3,
+   "mdef": 4,
+   "value": 56,
+   "retail": 56
+  },
+  {
+   "rank": "F",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 3,
+   "value": 64,
+   "retail": 64
+  },
+  {
+   "rank": "F",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 18,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 252,
+   "retail": 260
+  },
+  {
+   "rank": "F",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 18,
+   "def": 0,
+   "mdef": 0,
+   "value": 252,
+   "retail": 260
+  },
+  {
+   "rank": "F",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 8,
+   "mdef": 3,
+   "value": 88,
+   "retail": 88
+  },
+  {
+   "rank": "F",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 4,
+   "mdef": 5,
+   "value": 72,
+   "retail": 72
+  },
+  {
+   "rank": "F",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 4,
+   "value": 72,
+   "retail": 72
+  },
+  {
+   "rank": "F",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 22,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 440,
+   "retail": 480
+  },
+  {
+   "rank": "F",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 22,
+   "def": 0,
+   "mdef": 0,
+   "value": 440,
+   "retail": 480
+  },
+  {
+   "rank": "F",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 4,
+   "value": 104,
+   "retail": 104
+  },
+  {
+   "rank": "F",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 6,
+   "value": 88,
+   "retail": 88
+  },
+  {
+   "rank": "F",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 6,
+   "mdef": 5,
+   "value": 88,
+   "retail": 88
+  },
+  {
+   "rank": "E",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 8,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 120,
+   "retail": 120
+  },
+  {
+   "rank": "E",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 8,
+   "def": 0,
+   "mdef": 0,
+   "value": 120,
+   "retail": 120
+  },
+  {
+   "rank": "E",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 2,
+   "value": 154,
+   "retail": 154
+  },
+  {
+   "rank": "E",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 4,
+   "mdef": 4,
+   "value": 112,
+   "retail": 112
+  },
+  {
+   "rank": "E",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 4,
+   "value": 126,
+   "retail": 126
+  },
+  {
+   "rank": "E",
+   "q": "common",
+   "base": "longsword",
+   "atk": 14,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 200,
+   "retail": 200
+  },
+  {
+   "rank": "E",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 14,
+   "def": 0,
+   "mdef": 0,
+   "value": 200,
+   "retail": 200
+  },
+  {
+   "rank": "E",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 3,
+   "value": 196,
+   "retail": 196
+  },
+  {
+   "rank": "E",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 5,
+   "value": 140,
+   "retail": 140
+  },
+  {
+   "rank": "E",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 6,
+   "mdef": 5,
+   "value": 154,
+   "retail": 154
+  },
+  {
+   "rank": "E",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 20,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 350,
+   "retail": 350
+  },
+  {
+   "rank": "E",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 20,
+   "def": 0,
+   "mdef": 0,
+   "value": 350,
+   "retail": 350
+  },
+  {
+   "rank": "E",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 12,
+   "mdef": 4,
+   "value": 224,
+   "retail": 224
+  },
+  {
+   "rank": "E",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 6,
+   "mdef": 7,
+   "value": 182,
+   "retail": 182
+  },
+  {
+   "rank": "E",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 8,
+   "mdef": 6,
+   "value": 196,
+   "retail": 196
+  },
+  {
+   "rank": "E",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 25,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 650,
+   "retail": 650
+  },
+  {
+   "rank": "E",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 25,
+   "def": 0,
+   "mdef": 0,
+   "value": 650,
+   "retail": 650
+  },
+  {
+   "rank": "E",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 14,
+   "mdef": 5,
+   "value": 266,
+   "retail": 266
+  },
+  {
+   "rank": "E",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 7,
+   "mdef": 9,
+   "value": 224,
+   "retail": 224
+  },
+  {
+   "rank": "E",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 7,
+   "value": 224,
+   "retail": 224
+  },
+  {
+   "rank": "E",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 31,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1200,
+   "retail": 1200
+  },
+  {
+   "rank": "E",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 31,
+   "def": 0,
+   "mdef": 0,
+   "value": 1200,
+   "retail": 1200
+  },
+  {
+   "rank": "E",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 15,
+   "mdef": 6,
+   "value": 294,
+   "retail": 294
+  },
+  {
+   "rank": "E",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 8,
+   "mdef": 10,
+   "value": 252,
+   "retail": 252
+  },
+  {
+   "rank": "E",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 10,
+   "mdef": 8,
+   "value": 252,
+   "retail": 252
+  },
+  {
+   "rank": "D",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 10,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 200,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 10,
+   "def": 0,
+   "mdef": 0,
+   "value": 200,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 13,
+   "mdef": 3,
+   "value": 320,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 5,
+   "mdef": 5,
+   "value": 200,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 8,
+   "mdef": 5,
+   "value": 260,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "common",
+   "base": "longsword",
+   "atk": 15,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 300,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 15,
+   "def": 0,
+   "mdef": 0,
+   "value": 300,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 15,
+   "mdef": 4,
+   "value": 380,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 7,
+   "mdef": 8,
+   "value": 300,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 7,
+   "value": 320,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 21,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 420,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 21,
+   "def": 0,
+   "mdef": 0,
+   "value": 420,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 18,
+   "mdef": 6,
+   "value": 480,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 10,
+   "value": 380,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 9,
+   "value": 400,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 25,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 500,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 25,
+   "def": 0,
+   "mdef": 0,
+   "value": 500,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 20,
+   "mdef": 8,
+   "value": 560,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 10,
+   "mdef": 13,
+   "value": 460,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 13,
+   "mdef": 10,
+   "value": 460,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 29,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 580,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 29,
+   "def": 0,
+   "mdef": 0,
+   "value": 580,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 22,
+   "mdef": 9,
+   "value": 620,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 14,
+   "value": 500,
+   "retail": null
+  },
+  {
+   "rank": "D",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 14,
+   "mdef": 11,
+   "value": 500,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 13,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 338,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 13,
+   "def": 0,
+   "mdef": 0,
+   "value": 338,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 16,
+   "mdef": 3,
+   "value": 494,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 7,
+   "mdef": 7,
+   "value": 364,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 10,
+   "mdef": 7,
+   "value": 442,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "common",
+   "base": "longsword",
+   "atk": 20,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 520,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 20,
+   "def": 0,
+   "mdef": 0,
+   "value": 520,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 20,
+   "mdef": 6,
+   "value": 676,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 9,
+   "mdef": 10,
+   "value": 494,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 12,
+   "mdef": 9,
+   "value": 546,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 27,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 702,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 27,
+   "def": 0,
+   "mdef": 0,
+   "value": 702,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 23,
+   "mdef": 8,
+   "value": 806,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 13,
+   "value": 624,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 14,
+   "mdef": 11,
+   "value": 650,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 33,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 858,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 33,
+   "def": 0,
+   "mdef": 0,
+   "value": 858,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 26,
+   "mdef": 10,
+   "value": 936,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 13,
+   "mdef": 16,
+   "value": 754,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 16,
+   "mdef": 13,
+   "value": 754,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 37,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 962,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 37,
+   "def": 0,
+   "mdef": 0,
+   "value": 962,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 28,
+   "mdef": 11,
+   "value": 1014,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 15,
+   "mdef": 19,
+   "value": 884,
+   "retail": null
+  },
+  {
+   "rank": "C",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 18,
+   "mdef": 15,
+   "value": 858,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 16,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 512,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 16,
+   "def": 0,
+   "mdef": 0,
+   "value": 512,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 20,
+   "mdef": 4,
+   "value": 768,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 8,
+   "mdef": 8,
+   "value": 512,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 12,
+   "mdef": 8,
+   "value": 640,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "common",
+   "base": "longsword",
+   "atk": 24,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 768,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 24,
+   "def": 0,
+   "mdef": 0,
+   "value": 768,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 24,
+   "mdef": 7,
+   "value": 992,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 12,
+   "value": 736,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 15,
+   "mdef": 11,
+   "value": 832,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 33,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1056,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 33,
+   "def": 0,
+   "mdef": 0,
+   "value": 1056,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 28,
+   "mdef": 10,
+   "value": 1216,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 14,
+   "mdef": 16,
+   "value": 960,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 18,
+   "mdef": 14,
+   "value": 1024,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 40,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1280,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 40,
+   "def": 0,
+   "mdef": 0,
+   "value": 1280,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 32,
+   "mdef": 12,
+   "value": 1408,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 16,
+   "mdef": 20,
+   "value": 1152,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 20,
+   "mdef": 16,
+   "value": 1152,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 46,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1472,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 46,
+   "def": 0,
+   "mdef": 0,
+   "value": 1472,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 35,
+   "mdef": 14,
+   "value": 1568,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 18,
+   "mdef": 23,
+   "value": 1312,
+   "retail": null
+  },
+  {
+   "rank": "B",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 22,
+   "mdef": 18,
+   "value": 1280,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 19,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 722,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 19,
+   "def": 0,
+   "mdef": 0,
+   "value": 722,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 24,
+   "mdef": 5,
+   "value": 1102,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 10,
+   "mdef": 10,
+   "value": 760,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 14,
+   "mdef": 10,
+   "value": 912,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "common",
+   "base": "longsword",
+   "atk": 29,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1102,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 29,
+   "def": 0,
+   "mdef": 0,
+   "value": 1102,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 29,
+   "mdef": 8,
+   "value": 1406,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 13,
+   "mdef": 14,
+   "value": 1026,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 18,
+   "mdef": 13,
+   "value": 1178,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 39,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1482,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 39,
+   "def": 0,
+   "mdef": 0,
+   "value": 1482,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 34,
+   "mdef": 11,
+   "value": 1710,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 16,
+   "mdef": 19,
+   "value": 1330,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 21,
+   "mdef": 16,
+   "value": 1406,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 48,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1824,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 48,
+   "def": 0,
+   "mdef": 0,
+   "value": 1824,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 38,
+   "mdef": 14,
+   "value": 1976,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 19,
+   "mdef": 24,
+   "value": 1634,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 24,
+   "mdef": 19,
+   "value": 1634,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 55,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 2090,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 55,
+   "def": 0,
+   "mdef": 0,
+   "value": 2090,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 42,
+   "mdef": 17,
+   "value": 2242,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 21,
+   "mdef": 27,
+   "value": 1824,
+   "retail": null
+  },
+  {
+   "rank": "A",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 26,
+   "mdef": 21,
+   "value": 1786,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "crude",
+   "base": "longsword",
+   "atk": 22,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 968,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "crude",
+   "base": "staff",
+   "atk": 0,
+   "matk": 22,
+   "def": 0,
+   "mdef": 0,
+   "value": 968,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "crude",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 28,
+   "mdef": 6,
+   "value": 1496,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "crude",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 11,
+   "mdef": 11,
+   "value": 968,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "crude",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 17,
+   "mdef": 11,
+   "value": 1232,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "common",
+   "base": "longsword",
+   "atk": 34,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1496,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "common",
+   "base": "staff",
+   "atk": 0,
+   "matk": 34,
+   "def": 0,
+   "mdef": 0,
+   "value": 1496,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "common",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 33,
+   "mdef": 9,
+   "value": 1848,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "common",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 15,
+   "mdef": 17,
+   "value": 1408,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "common",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 20,
+   "mdef": 15,
+   "value": 1540,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "fine",
+   "base": "longsword",
+   "atk": 45,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 1980,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "fine",
+   "base": "staff",
+   "atk": 0,
+   "matk": 45,
+   "def": 0,
+   "mdef": 0,
+   "value": 1980,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "fine",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 39,
+   "mdef": 13,
+   "value": 2288,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "fine",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 19,
+   "mdef": 23,
+   "value": 1848,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "fine",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 24,
+   "mdef": 19,
+   "value": 1892,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "superior",
+   "base": "longsword",
+   "atk": 55,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 2420,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "superior",
+   "base": "staff",
+   "atk": 0,
+   "matk": 55,
+   "def": 0,
+   "mdef": 0,
+   "value": 2420,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "superior",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 44,
+   "mdef": 17,
+   "value": 2684,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "superior",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 22,
+   "mdef": 28,
+   "value": 2200,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "superior",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 28,
+   "mdef": 22,
+   "value": 2200,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "exceptional",
+   "base": "longsword",
+   "atk": 63,
+   "matk": 0,
+   "def": 0,
+   "mdef": 0,
+   "value": 2772,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "exceptional",
+   "base": "staff",
+   "atk": 0,
+   "matk": 63,
+   "def": 0,
+   "mdef": 0,
+   "value": 2772,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "exceptional",
+   "base": "chainmail",
+   "atk": 0,
+   "matk": 0,
+   "def": 48,
+   "mdef": 19,
+   "value": 2948,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "exceptional",
+   "base": "robes",
+   "atk": 0,
+   "matk": 0,
+   "def": 25,
+   "mdef": 32,
+   "value": 2508,
+   "retail": null
+  },
+  {
+   "rank": "S",
+   "q": "exceptional",
+   "base": "shield",
+   "atk": 0,
+   "matk": 0,
+   "def": 30,
+   "mdef": 25,
+   "value": 2420,
+   "retail": null
+  }
+ ],
+ "restore": [
+  {
+   "rank": "F",
+   "n": "Healing Potion",
+   "amount": 30,
+   "value": 24
+  },
+  {
+   "rank": "F",
+   "n": "Mana Potion",
+   "amount": 25,
+   "value": 20
+  },
+  {
+   "rank": "F",
+   "n": "Stamina Tonic",
+   "amount": 30,
+   "value": 15
+  },
+  {
+   "rank": "E",
+   "n": "Healing Potion",
+   "amount": 53,
+   "value": 74
+  },
+  {
+   "rank": "E",
+   "n": "Mana Potion",
+   "amount": 44,
+   "value": 62
+  },
+  {
+   "rank": "E",
+   "n": "Stamina Tonic",
+   "amount": 53,
+   "value": 46
+  },
+  {
+   "rank": "D",
+   "n": "Healing Potion",
+   "amount": 75,
+   "value": 150
+  },
+  {
+   "rank": "D",
+   "n": "Mana Potion",
+   "amount": 63,
+   "value": 126
+  },
+  {
+   "rank": "D",
+   "n": "Stamina Tonic",
+   "amount": 75,
+   "value": 94
+  }
+ ],
+ "sources": [
+  {
+   "rank": "F",
+   "n": "skill stone"
+  },
+  {
+   "rank": "F",
+   "n": "manual"
+  },
+  {
+   "rank": "E",
+   "n": "skill stone"
+  },
+  {
+   "rank": "E",
+   "n": "manual"
+  }
+ ],
+ "matsF": {
+  "rat": 1.5,
+  "wolf": 12,
+  "boar": 12.5,
+  "deer": 9,
+  "horse": 7.5,
+  "bear": 24,
+  "feline": 18,
+  "serpent": 10.25,
+  "raptor": 6.5,
+  "arthropod": 7.25,
+  "aquatic": 7.5,
+  "armored_beast": 10,
+  "spirit": 5,
+  "skeleton": 2.5,
+  "ghoul": 3,
+  "slime": 4.5
+ },
+ "rankValueFactor": 3,
+ "special": {
+  "elite": {
+   "first": {
+    "chance": 0.25,
+    "types": {
+     "gear": 50,
+     "potions": 30,
+     "material": 20
+    },
+    "quality": {
+     "fine": 90,
+     "superior": 10
+    },
+    "stone": 0
+   },
+   "repeat": {
+    "chance": 0.25,
+    "types": {
+     "gear": 50,
+     "potions": 30,
+     "material": 20
+    },
+    "quality": {
+     "fine": 90,
+     "superior": 10
+    },
+    "stone": 0
+   }
+  },
+  "guardian": {
+   "first": {
+    "chance": 1,
+    "types": {
+     "gear": 65,
+     "potions": 20,
+     "material": 15
+    },
+    "quality": {
+     "fine": 50,
+     "superior": 48,
+     "exceptional": 2
+    },
+    "stone": 0.02
+   },
+   "repeat": {
+    "chance": 0.35,
+    "types": {
+     "gear": 65,
+     "potions": 20,
+     "material": 15
+    },
+    "quality": {
+     "fine": 75,
+     "superior": 25
+    },
+    "stone": 0.01
+   }
+  },
+  "boss": {
+   "first": {
+    "chance": 1,
+    "types": {
+     "gear": 100
+    },
+    "quality": {
+     "superior": 90,
+     "exceptional": 10
+    },
+    "stone": 0.06
+   },
+   "repeat": {
+    "chance": 0.6,
+    "types": {
+     "gear": 70,
+     "potions": 30
+    },
+    "quality": {
+     "fine": 60,
+     "superior": 37,
+     "exceptional": 3
+    },
+    "stone": 0.03
+   }
+  }
+ },
+ "boardGuide": {
+  "Novice": [
+   30,
+   600
+  ],
+  "Proven": [
+   100,
+   800
+  ],
+  "Veteran": [
+   300,
+   1500
+  ],
+  "Elite": [
+   800,
+   4000
+  ]
+ },
+ "novice": "- F hunt payout guidance by actual challenge: levels 1–3: 30–80 cp; 4–7: 90–180 cp; 8–11: 200–350 cp; 12–14: 350–600 cp. Consider actual quantity, elite/boss risk, supplies and travel; a level label alone does not justify a high price. These are guidelines, not validation limits.",
+ "proven": "- E hunt payout guidance in copper by recommended level: 15–17: 100–200; 18–21: 200–350; 22–25: 350–550; 26–29: 550–800. Adjust for actual group, body plan, route and work; these are guides.",
+ "registration": 20,
+ "manualF": [
+  80,
+  120
+ ]
+}

@@ -1,0 +1,1653 @@
+{
+ "rows": [
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 0.5,
+   "party": 1,
+   "payout": 120,
+   "loot_value": 203,
+   "per_person_cp": 323,
+   "xp_per_person": 1857
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 0.5,
+   "party": 2,
+   "payout": 120,
+   "loot_value": 203,
+   "per_person_cp": 162,
+   "xp_per_person": 928.5
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 0.5,
+   "party": 3,
+   "payout": 120,
+   "loot_value": 203,
+   "per_person_cp": 108,
+   "xp_per_person": 619
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 0.5,
+   "party": 4,
+   "payout": 120,
+   "loot_value": 203,
+   "per_person_cp": 81,
+   "xp_per_person": 464.56666666666666
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 0.5,
+   "party": 5,
+   "payout": 120,
+   "loot_value": 203,
+   "per_person_cp": 65,
+   "xp_per_person": 371.4
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 0.5,
+   "party": 1,
+   "payout": 120,
+   "loot_value": 84,
+   "per_person_cp": 204,
+   "xp_per_person": 1857
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 0.5,
+   "party": 2,
+   "payout": 120,
+   "loot_value": 84,
+   "per_person_cp": 102,
+   "xp_per_person": 928.5
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 0.5,
+   "party": 3,
+   "payout": 120,
+   "loot_value": 84,
+   "per_person_cp": 68,
+   "xp_per_person": 619
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 0.5,
+   "party": 4,
+   "payout": 120,
+   "loot_value": 84,
+   "per_person_cp": 51,
+   "xp_per_person": 464.56666666666666
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 0.5,
+   "party": 5,
+   "payout": 120,
+   "loot_value": 84,
+   "per_person_cp": 41,
+   "xp_per_person": 371.4
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 1.0,
+   "party": 1,
+   "payout": 120,
+   "loot_value": 406,
+   "per_person_cp": 526,
+   "xp_per_person": 1857
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 1.0,
+   "party": 2,
+   "payout": 120,
+   "loot_value": 406,
+   "per_person_cp": 263,
+   "xp_per_person": 928.5
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 1.0,
+   "party": 3,
+   "payout": 120,
+   "loot_value": 406,
+   "per_person_cp": 175,
+   "xp_per_person": 619
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 1.0,
+   "party": 4,
+   "payout": 120,
+   "loot_value": 406,
+   "per_person_cp": 132,
+   "xp_per_person": 464.56666666666666
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": true,
+   "sale_share": 1.0,
+   "party": 5,
+   "payout": 120,
+   "loot_value": 406,
+   "per_person_cp": 105,
+   "xp_per_person": 371.4
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 1.0,
+   "party": 1,
+   "payout": 120,
+   "loot_value": 168,
+   "per_person_cp": 288,
+   "xp_per_person": 1857
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 1.0,
+   "party": 2,
+   "payout": 120,
+   "loot_value": 168,
+   "per_person_cp": 144,
+   "xp_per_person": 928.5
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 1.0,
+   "party": 3,
+   "payout": 120,
+   "loot_value": 168,
+   "per_person_cp": 96,
+   "xp_per_person": 619
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 1.0,
+   "party": 4,
+   "payout": 120,
+   "loot_value": 168,
+   "per_person_cp": 72,
+   "xp_per_person": 464.56666666666666
+  },
+  {
+   "scenario": "F-Dungeon Glimmerdeep F1",
+   "first": false,
+   "sale_share": 1.0,
+   "party": 5,
+   "payout": 120,
+   "loot_value": 168,
+   "per_person_cp": 58,
+   "xp_per_person": 371.4
+  },
+  {
+   "scenario": "F-Jagd L1\u20133",
+   "party": 1,
+   "payout": 55.0,
+   "loot_value": 9,
+   "per_person_cp": 64
+  },
+  {
+   "scenario": "F-Jagd L1\u20133",
+   "party": 2,
+   "payout": 55.0,
+   "loot_value": 9,
+   "per_person_cp": 32
+  },
+  {
+   "scenario": "F-Jagd L1\u20133",
+   "party": 4,
+   "payout": 55.0,
+   "loot_value": 9,
+   "per_person_cp": 16
+  },
+  {
+   "scenario": "F-Jagd L4\u20137",
+   "party": 1,
+   "payout": 135.0,
+   "loot_value": 27,
+   "per_person_cp": 162
+  },
+  {
+   "scenario": "F-Jagd L4\u20137",
+   "party": 2,
+   "payout": 135.0,
+   "loot_value": 27,
+   "per_person_cp": 81
+  },
+  {
+   "scenario": "F-Jagd L4\u20137",
+   "party": 4,
+   "payout": 135.0,
+   "loot_value": 27,
+   "per_person_cp": 40
+  },
+  {
+   "scenario": "F-Jagd L8\u201311",
+   "party": 1,
+   "payout": 275.0,
+   "loot_value": 54,
+   "per_person_cp": 329
+  },
+  {
+   "scenario": "F-Jagd L8\u201311",
+   "party": 2,
+   "payout": 275.0,
+   "loot_value": 54,
+   "per_person_cp": 164
+  },
+  {
+   "scenario": "F-Jagd L8\u201311",
+   "party": 4,
+   "payout": 275.0,
+   "loot_value": 54,
+   "per_person_cp": 82
+  },
+  {
+   "scenario": "F-Jagd L12\u201314",
+   "party": 1,
+   "payout": 475.0,
+   "loot_value": 72,
+   "per_person_cp": 547
+  },
+  {
+   "scenario": "F-Jagd L12\u201314",
+   "party": 2,
+   "payout": 475.0,
+   "loot_value": 72,
+   "per_person_cp": 274
+  },
+  {
+   "scenario": "F-Jagd L12\u201314",
+   "party": 4,
+   "payout": 475.0,
+   "loot_value": 72,
+   "per_person_cp": 137
+  },
+  {
+   "scenario": "E-Jagd L15\u201317",
+   "party": 1,
+   "payout": 150.0,
+   "loot_value": 54,
+   "per_person_cp": 204
+  },
+  {
+   "scenario": "E-Jagd L15\u201317",
+   "party": 2,
+   "payout": 150.0,
+   "loot_value": 54,
+   "per_person_cp": 102
+  },
+  {
+   "scenario": "E-Jagd L15\u201317",
+   "party": 4,
+   "payout": 150.0,
+   "loot_value": 54,
+   "per_person_cp": 51
+  },
+  {
+   "scenario": "E-Jagd L18\u201321",
+   "party": 1,
+   "payout": 275.0,
+   "loot_value": 108,
+   "per_person_cp": 383
+  },
+  {
+   "scenario": "E-Jagd L18\u201321",
+   "party": 2,
+   "payout": 275.0,
+   "loot_value": 108,
+   "per_person_cp": 192
+  },
+  {
+   "scenario": "E-Jagd L18\u201321",
+   "party": 4,
+   "payout": 275.0,
+   "loot_value": 108,
+   "per_person_cp": 96
+  },
+  {
+   "scenario": "E-Jagd L22\u201325",
+   "party": 1,
+   "payout": 450.0,
+   "loot_value": 162,
+   "per_person_cp": 612
+  },
+  {
+   "scenario": "E-Jagd L22\u201325",
+   "party": 2,
+   "payout": 450.0,
+   "loot_value": 162,
+   "per_person_cp": 306
+  },
+  {
+   "scenario": "E-Jagd L22\u201325",
+   "party": 4,
+   "payout": 450.0,
+   "loot_value": 162,
+   "per_person_cp": 153
+  },
+  {
+   "scenario": "E-Jagd L26\u201329",
+   "party": 1,
+   "payout": 675.0,
+   "loot_value": 162,
+   "per_person_cp": 837
+  },
+  {
+   "scenario": "E-Jagd L26\u201329",
+   "party": 2,
+   "payout": 675.0,
+   "loot_value": 162,
+   "per_person_cp": 418
+  },
+  {
+   "scenario": "E-Jagd L26\u201329",
+   "party": 4,
+   "payout": 675.0,
+   "loot_value": 162,
+   "per_person_cp": 209
+  }
+ ],
+ "cycles": [
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 0.86
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 1.73
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 3.5
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.43
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 0.85
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 1.71
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.26
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.51
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 1.02
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 0.69
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 1.37
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 2.75
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.23
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.46
+  },
+  {
+   "target": "F fine Waffe 140",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 0.92
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 1.6
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 3.21
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 6.5
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.79
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 1.59
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 3.17
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.48
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.95
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 1.9
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 1.27
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 2.55
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 5.1
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.42
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.85
+  },
+  {
+   "target": "F superior Waffe 260",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 1.7
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 2.96
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 5.93
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 12.0
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 1.46
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 2.93
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 5.85
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.88
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 1.75
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 3.5
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 2.35
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 4.71
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 9.41
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.78
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 1.57
+  },
+  {
+   "target": "F exceptional Waffe 480",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 3.14
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 0.44
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 0.89
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 1.8
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.22
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 0.44
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 0.88
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.13
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.26
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 0.53
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 0.35
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 0.71
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 1.41
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.12
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.24
+  },
+  {
+   "target": "F fine R\u00fcstung (Kette) 72",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 0.47
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 2.16
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 4.32
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 8.75
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 1.06
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 2.13
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 4.27
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.64
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 1.28
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 2.55
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 1.72
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 3.43
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 6.86
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.57
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 1.14
+  },
+  {
+   "target": "E fine Waffe 350",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 2.29
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 4.01
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 8.02
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 16.25
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 1.98
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 3.96
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 7.93
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 1.19
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 2.37
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 4.74
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 3.19
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 6.37
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 12.75
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 1.06
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 2.12
+  },
+  {
+   "target": "E superior Waffe 650",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 4.25
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 7.41
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 14.81
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 30.0
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 3.65
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 7.32
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 14.63
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 2.19
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 4.38
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 8.76
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 5.88
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 11.76
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 23.53
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 1.96
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 3.92
+  },
+  {
+   "target": "E exceptional Waffe 1200",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 7.84
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 1.38
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 2.77
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 5.6
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.68
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 1.37
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 2.73
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.41
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.82
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 1.64
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 1.1
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 2.2
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 4.39
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.37
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.73
+  },
+  {
+   "target": "E fine R\u00fcstung 224",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 1.46
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 1.48
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 2.96
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 6.0
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.73
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 1.46
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 2.93
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.44
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.88
+  },
+  {
+   "target": "E Manual 240",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 1.75
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 1.18
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 2.35
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 4.71
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.39
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.78
+  },
+  {
+   "target": "E Manual 240",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 1.57
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 4.94
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 9.88
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 20.0
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 2.43
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 4.88
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 9.76
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 1.46
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 2.92
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 5.84
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 3.92
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 7.84
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 15.69
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 1.31
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 2.61
+  },
+  {
+   "target": "E Skill Stone 800",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 5.23
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 0.62
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 1.23
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 2.5
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.3
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 0.61
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 1.22
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.18
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.36
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 0.73
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 0.49
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 0.98
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 1.96
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.16
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.33
+  },
+  {
+   "target": "F Gildenprimer 80/120",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 0.65
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 0.15
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 0.3
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 0.6
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.07
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 0.15
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 0.29
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.04
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.09
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 0.18
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 0.12
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 0.24
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 0.47
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.04
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.08
+  },
+  {
+   "target": "F Heiltrank 24",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 0.16
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L4\u20137",
+   "party": 1,
+   "contracts_needed": 0.46
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L4\u20137",
+   "party": 2,
+   "contracts_needed": 0.91
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L4\u20137",
+   "party": 4,
+   "contracts_needed": 1.85
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L8\u201311",
+   "party": 1,
+   "contracts_needed": 0.22
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L8\u201311",
+   "party": 2,
+   "contracts_needed": 0.45
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L8\u201311",
+   "party": 4,
+   "contracts_needed": 0.9
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L12\u201314",
+   "party": 1,
+   "contracts_needed": 0.14
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L12\u201314",
+   "party": 2,
+   "contracts_needed": 0.27
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "F-Jagd L12\u201314",
+   "party": 4,
+   "contracts_needed": 0.54
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L15\u201317",
+   "party": 1,
+   "contracts_needed": 0.36
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L15\u201317",
+   "party": 2,
+   "contracts_needed": 0.73
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L15\u201317",
+   "party": 4,
+   "contracts_needed": 1.45
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L22\u201325",
+   "party": 1,
+   "contracts_needed": 0.12
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L22\u201325",
+   "party": 2,
+   "contracts_needed": 0.24
+  },
+  {
+   "target": "E Heiltrank 74",
+   "income": "E-Jagd L22\u201325",
+   "party": 4,
+   "contracts_needed": 0.48
+  }
+ ],
+ "scenarios": [
+  {
+   "rank": "F",
+   "wage_mid_x2_5": 105,
+   "material_wolf_today_x3": 12,
+   "material_wolf_x2_5": 12,
+   "fine_weapon_x2_5": 140,
+   "fine_weapon_quadratic_formula": 140,
+   "wolves_per_fine_weapon_today": 11.7,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.33,
+   "contracts_per_fine_weapon_quadratic": 1.33
+  },
+  {
+   "rank": "E",
+   "wage_mid_x2_5": 350,
+   "material_wolf_today_x3": 36,
+   "material_wolf_x2_5": 30,
+   "fine_weapon_x2_5": 350,
+   "fine_weapon_quadratic_formula": 429,
+   "wolves_per_fine_weapon_today": 9.7,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 1.23
+  },
+  {
+   "rank": "D",
+   "wage_mid_x2_5": 875,
+   "material_wolf_today_x3": 108,
+   "material_wolf_x2_5": 75,
+   "fine_weapon_x2_5": 875,
+   "fine_weapon_quadratic_formula": 875,
+   "wolves_per_fine_weapon_today": 8.1,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 1.0
+  },
+  {
+   "rank": "C",
+   "wage_mid_x2_5": 2188,
+   "material_wolf_today_x3": 324,
+   "material_wolf_x2_5": 188,
+   "fine_weapon_x2_5": 2188,
+   "fine_weapon_quadratic_formula": 1479,
+   "wolves_per_fine_weapon_today": 6.8,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 0.68
+  },
+  {
+   "rank": "B",
+   "wage_mid_x2_5": 5469,
+   "material_wolf_today_x3": 972,
+   "material_wolf_x2_5": 469,
+   "fine_weapon_x2_5": 5469,
+   "fine_weapon_quadratic_formula": 2240,
+   "wolves_per_fine_weapon_today": 5.6,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 0.41
+  },
+  {
+   "rank": "A",
+   "wage_mid_x2_5": 13672,
+   "material_wolf_today_x3": 2916,
+   "material_wolf_x2_5": 1172,
+   "fine_weapon_x2_5": 13672,
+   "fine_weapon_quadratic_formula": 3159,
+   "wolves_per_fine_weapon_today": 4.7,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 0.23
+  },
+  {
+   "rank": "S",
+   "wage_mid_x2_5": 34180,
+   "material_wolf_today_x3": 8748,
+   "material_wolf_x2_5": 2930,
+   "fine_weapon_x2_5": 34180,
+   "fine_weapon_quadratic_formula": 4235,
+   "wolves_per_fine_weapon_today": 3.9,
+   "wolves_per_fine_weapon_x2_5": 11.7,
+   "contracts_per_fine_weapon_x2_5": 1.0,
+   "contracts_per_fine_weapon_quadratic": 0.12
+  }
+ ],
+ "inputs": {
+  "mats": {
+   "rat": 1.5,
+   "wolf": 12,
+   "boar": 12.5,
+   "deer": 9,
+   "horse": 7.5,
+   "bear": 24,
+   "feline": 18,
+   "serpent": 10.25,
+   "raptor": 6.5,
+   "arthropod": 7.25,
+   "aquatic": 7.5,
+   "armored_beast": 10,
+   "spirit": 5,
+   "skeleton": 2.5,
+   "ghoul": 3,
+   "slime": 4.5
+  },
+  "boss_first_value": 367,
+  "boss_repeat_value": 129,
+  "mat_glim": 39.375
+ }
+}

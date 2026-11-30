@@ -1,0 +1,355 @@
+{
+ "_note": "Simulator V2 (Fachplan E): Etagenkandidaten nach den bestätigten Entscheidungen O-A1-A (neue eigenständige Dungeons), O-A2-A (schwere Körperpläne als Wächter/Einzelgegner), O-A4-A (überwiegend 1–2 gleichzeitig kämpfende Gegner je gewöhnlichem Abschnitt, Teilgruppen mitgezählt), O-A6-C (Kandidat vor schwereren Folgeetagen), O-A7-A (gelegentlich Nahkampfgefolge). EXPERIMENTELLE PRÜFKÖRPER, kein Content. Nur vorhandene Körperpläne. 'simul' = Zahl gleichzeitig kämpfender Gegner des Abschnitts (Spannweite). Die V1-Etagen (Fachplan E) liegen unverändert in ../../AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT/sim/beispieletagen.json.",
+ "spans": {
+  "F_K": {
+   "minion": [
+    7,
+    9
+   ],
+   "guard": [
+    9,
+    10
+   ],
+   "boss": [
+    10,
+    11
+   ]
+  },
+  "F_H": {
+   "minion": [
+    8,
+    10
+   ],
+   "guard": [
+    10,
+    11
+   ],
+   "boss": [
+    11,
+    12
+   ]
+  },
+  "F_L": {
+   "minion": [
+    6,
+    8
+   ],
+   "guard": [
+    8,
+    9
+   ],
+   "boss": [
+    9,
+    10
+   ]
+  },
+  "E_K": {
+   "minion": [
+    20,
+    22
+   ],
+   "guard": [
+    22,
+    23
+   ],
+   "boss": [
+    23,
+    24
+   ]
+  },
+  "E_H": {
+   "minion": [
+    22,
+    24
+   ],
+   "guard": [
+    24,
+    25
+   ],
+   "boss": [
+    25,
+    26
+   ]
+  },
+  "E_L": {
+   "minion": [
+    19,
+    21
+   ],
+   "guard": [
+    21,
+    22
+   ],
+   "boss": [
+    22,
+    23
+   ]
+  },
+  "F_HH": {
+   "minion": [
+    9,
+    11
+   ],
+   "guard": [
+    11,
+    12
+   ],
+   "boss": [
+    12,
+    13
+   ]
+  },
+  "E_HH": {
+   "minion": [
+    24,
+    26
+   ],
+   "guard": [
+    26,
+    27
+   ],
+   "boss": [
+    27,
+    28
+   ]
+  }
+ },
+ "floors": {
+  "klamm": {
+   "title": "Wolfsklamm (Rudel, Keiler, Großkatze, Bär als Wächter, Leitwolf)",
+   "slots": [
+    {
+     "id": "rudel",
+     "role": "minion",
+     "anchor": "wolf",
+     "count": [
+      1,
+      2
+     ],
+     "simul": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "keiler",
+     "role": "minion",
+     "anchor": "boar",
+     "count": [
+      1,
+      1
+     ],
+     "simul": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "katze",
+     "role": "minion",
+     "anchor": "feline",
+     "count": [
+      1,
+      1
+     ],
+     "simul": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "baer",
+     "role": "guard",
+     "anchor": "bear",
+     "simul": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "leitwolf",
+     "role": "boss",
+     "anchor": "wolf",
+     "name": "the pack leader",
+     "retinue": [
+      {
+       "anchor": "wolf",
+       "count": 1,
+       "band": "SHORT"
+      }
+     ],
+     "simul": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "feste": {
+   "title": "Goblinfeste K2 (Späher, Trupp mit Schamane, Krieger, Häuptling, Kriegsherr mit Leibwache)",
+   "slots": [
+    {
+     "id": "spaeher",
+     "role": "minion",
+     "anchor": "goblin",
+     "count": [
+      1,
+      2
+     ],
+     "simul": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "trupp",
+     "role": "minion",
+     "anchor": "goblin",
+     "count": [
+      1,
+      1
+     ],
+     "with": [
+      {
+       "anchor": "goblin_shaman",
+       "count": 1,
+       "band": "LONG"
+      }
+     ],
+     "simul": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "krieger",
+     "role": "minion",
+     "anchor": "goblin",
+     "count": [
+      1,
+      2
+     ],
+     "simul": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "haeuptling",
+     "role": "guard",
+     "anchor": "goblin",
+     "simul": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "kriegsherr",
+     "role": "boss",
+     "anchor": "goblin",
+     "retinue": [
+      {
+       "anchor": "goblin",
+       "count": 1,
+       "band": "SHORT"
+      }
+     ],
+     "simul": [
+      2,
+      2
+     ]
+    }
+   ]
+  },
+  "gruft": {
+   "title": "Gruft K2 (Gebeine, Ghule, Skelett mit Totengeist, Ghul, Gruftherr mit Skelett)",
+   "slots": [
+    {
+     "id": "gebeine",
+     "role": "minion",
+     "anchor": "skeleton",
+     "count": [
+      1,
+      2
+     ],
+     "simul": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "ghule",
+     "role": "minion",
+     "anchor": "ghoul",
+     "count": [
+      1,
+      2
+     ],
+     "simul": [
+      1,
+      2
+     ]
+    },
+    {
+     "id": "geist",
+     "role": "minion",
+     "anchor": "skeleton",
+     "count": [
+      1,
+      1
+     ],
+     "with": [
+      {
+       "anchor": "spirit",
+       "count": 1,
+       "band": "LONG"
+      }
+     ],
+     "simul": [
+      2,
+      2
+     ]
+    },
+    {
+     "id": "ghul2",
+     "role": "minion",
+     "anchor": "ghoul",
+     "count": [
+      1,
+      1
+     ],
+     "simul": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": "gruftherr",
+     "role": "boss",
+     "anchor": "ghoul",
+     "retinue": [
+      {
+       "anchor": "skeleton",
+       "count": 1,
+       "band": "SHORT"
+      }
+     ],
+     "simul": [
+      2,
+      2
+     ]
+    }
+   ]
+  }
+ },
+ "variants": {
+  "_note": "Abwandlungen für die ergebnisoffene Kalibrierung; jede ändert genau eine Größe gegenüber dem Kandidaten.",
+  "ohne_gefolge": "retinue entfällt (O-A7-A 'gelegentlich')",
+  "fern_gefolge": "Bossgefolge Fernkampf statt Nahkampf (feste: goblin_shaman LONG, gruft: spirit LONG, klamm: unverändert)",
+  "gross": "Dienerabschnitte 2–3 gleichzeitig (O-A4 Gegenprobe)",
+  "sechs": "ein zusätzlicher Dienerabschnitt (Abschnittszahl 6)",
+  "vier": "ein Dienerabschnitt weniger (Abschnittszahl 4)",
+  "baer_boss": "Klamm mit Bär als Boss statt Wächter (V1-Tierbau-Prüfung, O-A2-A Gegenprobe)",
+  "kette": "keine Rast vor Wächter und Boss (Ressourcenanforderung)"
+ }
+}

@@ -1,0 +1,687 @@
+{
+ "meta": {
+  "276": "4.3.0-c.6.6.276",
+  "277": "4.3.0-c.6.6.277",
+  "node": "v22.23.5"
+ },
+ "checks": {
+  "E01_open_attack_277": {
+   "n": 40,
+   "first_strike": 0,
+   "foeActsFirst": 0,
+   "pcAttackInRound0": 0,
+   "foeFirstRecord": 0,
+   "sample": [
+    {
+     "seed": 1,
+     "first_strike": false,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 1,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": false,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 1
+    },
+    {
+     "seed": 2,
+     "first_strike": false,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 1,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": false,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 1
+    },
+    {
+     "seed": 3,
+     "first_strike": false,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 1,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": false,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 1
+    }
+   ]
+  },
+  "E01_open_attack_276": {
+   "n": 40,
+   "first_strike": 40,
+   "foeActsFirst": 0,
+   "pcAttackInRound0": 40,
+   "foeFirstRecord": 0,
+   "sample": [
+    {
+     "seed": 1,
+     "first_strike": true,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 0,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": true,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 0
+    },
+    {
+     "seed": 2,
+     "first_strike": true,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 0,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": true,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 0
+    },
+    {
+     "seed": 3,
+     "first_strike": true,
+     "order0": "pc",
+     "first": {
+      "actor": "pc",
+      "round": 0,
+      "kind": "attack",
+      "skill": "warrior.heavy_slash",
+      "first_strike": true,
+      "opening": false,
+      "phase_slot": null,
+      "crit": false
+     },
+     "pcRound": 0
+    }
+   ]
+  },
+  "E01_quicker_foe_277": {
+   "n": 40,
+   "first_strike": 0,
+   "foeFirstInOrder": 40,
+   "firstRecordByFoe": 40,
+   "pcRound0": 0,
+   "sample": {
+    "seed": 1,
+    "first_strike": false,
+    "order0": "mon.creqf1_0",
+    "first": {
+     "actor": "mon.creqf1_0",
+     "round": 1,
+     "kind": "move",
+     "skill": null,
+     "first_strike": false,
+     "opening": false,
+     "phase_slot": null,
+     "crit": false
+    }
+   }
+  },
+  "E01_quicker_foe_276": {
+   "n": 40,
+   "first_strike": 40,
+   "foeFirstInOrder": 40,
+   "firstRecordByFoe": 0,
+   "pcRound0": 40,
+   "sample": {
+    "seed": 1,
+    "first_strike": true,
+    "order0": "mon.creqf1_0",
+    "first": {
+     "actor": "pc",
+     "round": 0,
+     "kind": "attack",
+     "skill": "mage.flame_lance",
+     "first_strike": true,
+     "opening": false,
+     "phase_slot": null,
+     "crit": false
+    }
+   }
+  },
+  "E01_ambush_277": {
+   "n": 40,
+   "chance": 83.87,
+   "stealthOk": 31,
+   "ambush": 31,
+   "ambushWithoutStealth": 0,
+   "openingCrit": 31
+  },
+  "E01_ambush_276": {
+   "n": 40,
+   "chance": 83.87,
+   "stealthOk": 31,
+   "ambush": 31,
+   "ambushWithoutStealth": 0,
+   "openingCrit": 31
+  },
+  "E01_ordered_phase_277": {
+   "records": [
+    {
+     "actor": "pc",
+     "round": 2,
+     "kind": "move",
+     "skill": null,
+     "first_strike": false,
+     "opening": false,
+     "phase_slot": "minor",
+     "crit": false
+    },
+    {
+     "actor": "pc",
+     "round": 2,
+     "kind": "attack",
+     "skill": "mage.flame_lance",
+     "first_strike": false,
+     "opening": false,
+     "phase_slot": "major",
+     "crit": false
+    }
+   ],
+   "illegal": null
+  },
+  "E01_multiband_277": {
+   "bands": [
+    "SHORT",
+    "MEDIUM"
+   ],
+   "oneGroup": true,
+   "inEncounter": 2
+  },
+  "E01_multiband_276": {
+   "bands": [
+    null,
+    null
+   ],
+   "oneGroup": true,
+   "inEncounter": 0
+  },
+  "E01_hidden_attacker_277": {
+   "n": 27,
+   "ambush": 27,
+   "onlyTargetAtStart": 0,
+   "alertedJoined": 27,
+   "sample": [
+    {
+     "seed": 1,
+     "ambush": true,
+     "atStart": 3,
+     "after": 3,
+     "ended": false,
+     "reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5); Goblin B, Goblin C join the fight, alerted by it"
+    },
+    {
+     "seed": 2,
+     "ambush": true,
+     "atStart": 3,
+     "after": 3,
+     "ended": false,
+     "reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5); Goblin B, Goblin C join the fight, alerted by it"
+    },
+    {
+     "seed": 3,
+     "ambush": true,
+     "atStart": 3,
+     "after": 3,
+     "ended": false,
+     "reason": "target awareness: unaware -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5); Goblin B, Goblin C join the fight, alerted by it"
+    }
+   ]
+  },
+  "E01_party_stealth_277": {
+   "onlyParty": {
+    "automatic": true,
+    "label": "Stealth",
+    "note": "only his own party here (automatic, no roll)"
+   },
+   "withFoe": {
+    "label": "Stealth (AGI 26) vs Detection of a goblin-like (PER 5)",
+    "chance": 83.87
+   },
+   "companionAwareness": null
+  },
+  "E01_party_stealth_276": {
+   "onlyParty": {
+    "automatic": false,
+    "label": "Stealth (AGI 26) vs Detection of Doran (PER 5)",
+    "note": null
+   },
+   "withFoe": {
+    "label": "Stealth (AGI 26) vs Detection of Doran (PER 5)",
+    "chance": 83.87
+   },
+   "companionAwareness": "unaware"
+  },
+  "E01_fresh_target_277": {
+   "before": 1,
+   "after": 3,
+   "reason": "Wolf B joins the fight with its group"
+  },
+  "E01_creature_opens_277": {
+   "n": 30,
+   "first_strike": 0,
+   "creatureRound0": 0,
+   "pcFirstInOrder": 30
+  },
+  "E01_creature_opens_276": {
+   "n": 30,
+   "first_strike": 30,
+   "creatureRound0": 30,
+   "pcFirstInOrder": 30
+  },
+  "E02_companions_277": {
+   "normal": {
+    "levels0": {
+     "pc": 11,
+     "npc.doran": 9,
+     "npc.brenna": 12,
+     "npc.sera": 10
+    },
+    "shares": {
+     "pc": 520,
+     "npc.brenna": 520,
+     "npc.doran": 520,
+     "npc.sera": 520
+    },
+    "pool": 2080,
+    "ups": [],
+    "npcStatEvents": 0,
+    "pp": [
+     [
+      "pc",
+      "warrior.cleave",
+      18
+     ],
+     [
+      "pc",
+      "warrior.heavy_slash",
+      18
+     ],
+     [
+      "npc.brenna",
+      "dyn.brenna_s_piercing_guarded_cut",
+      18
+     ],
+     [
+      "npc.doran",
+      "mage.arcane_burst",
+      18
+     ],
+     [
+      "npc.sera",
+      "dyn.sera_s_rushing_quick_slash",
+      18
+     ]
+    ],
+    "dead": [],
+    "waitedOut": null,
+    "levelsEnd": {
+     "pc": 11,
+     "npc.doran": 9,
+     "npc.brenna": 12,
+     "npc.sera": 10
+    }
+   },
+   "oneWaits": {
+    "levels0": {
+     "pc": 11,
+     "npc.doran": 9,
+     "npc.brenna": 12,
+     "npc.sera": 10
+    },
+    "shares": {
+     "pc": 694,
+     "npc.brenna": 693,
+     "npc.doran": 693
+    },
+    "pool": 2080,
+    "ups": [],
+    "npcStatEvents": 0,
+    "pp": [
+     [
+      "pc",
+      "warrior.cleave",
+      18
+     ],
+     [
+      "npc.brenna",
+      "dyn.brenna_s_piercing_long_lunge",
+      18
+     ],
+     [
+      "npc.doran",
+      "dyn.doran_s_piercing_arcane_bolt",
+      18
+     ]
+    ],
+    "dead": [],
+    "waitedOut": "npc.sera",
+    "levelsEnd": {
+     "pc": 11,
+     "npc.doran": 9,
+     "npc.brenna": 12,
+     "npc.sera": 10
+    }
+   },
+   "deathSeries": {
+    "n": 25,
+    "dead": 11,
+    "deadWithShare": 0,
+    "deadWithPp": 0,
+    "deadMode": [
+     "left"
+    ],
+    "sample": [
+     {
+      "seed": 1,
+      "dead": true,
+      "share": null,
+      "pcShare": 2010,
+      "pool": 2010,
+      "pp": 0,
+      "partyMode": "left"
+     },
+     {
+      "seed": 4,
+      "dead": true,
+      "share": null,
+      "pcShare": 2010,
+      "pool": 2010,
+      "pp": 0,
+      "partyMode": "left"
+     }
+    ]
+   },
+   "flight": {
+    "n": 20,
+    "escaped": 20,
+    "withPool": 1,
+    "compWithShare": 1,
+    "compWithPp": 0,
+    "pcWithPp": 0,
+    "compMode": [
+     "wait"
+    ],
+    "compEscaped": [
+     false
+    ],
+    "compDead": 0,
+    "pcDead": 0,
+    "sample": [
+     {
+      "seed": 7,
+      "escaped": true,
+      "attempts": 1,
+      "pool": 805,
+      "pcShare": 403,
+      "compShare": 402,
+      "compPp": 0,
+      "pcPp": 0,
+      "compMode": "wait",
+      "compEscaped": false,
+      "compStatus": "alive",
+      "pcDead": false
+     }
+    ]
+   },
+   "levelUps": {
+    "start": {
+     "pc": 11,
+     "npc.doran": 6,
+     "npc.brenna": 11
+    },
+    "ups": [
+     [
+      0,
+      "npc.doran",
+      7
+     ],
+     [
+      1,
+      "pc",
+      12
+     ],
+     [
+      1,
+      "npc.brenna",
+      12
+     ],
+     [
+      1,
+      "npc.doran",
+      8
+     ]
+    ],
+    "npcStatAssignments": 9,
+    "sample": [
+     [
+      "npc.doran",
+      "INT",
+      2
+     ],
+     [
+      "npc.doran",
+      "WIL",
+      2
+     ],
+     [
+      "npc.doran",
+      "PER",
+      1
+     ],
+     [
+      "npc.brenna",
+      "AGI",
+      2
+     ],
+     [
+      "npc.brenna",
+      "PER",
+      2
+     ]
+    ],
+    "end": {
+     "pc": 12,
+     "npc.doran": 8,
+     "npc.brenna": 12
+    }
+   }
+  },
+  "E03_pp_277": {
+   "powerFactors": {
+    "1": 1,
+    "2": 1,
+    "3": 1.05,
+    "4": 1.15,
+    "5": 1.2
+   },
+   "qualified_warrior": {
+    "won": true,
+    "pp": [
+     {
+      "skill": "warrior.cleave",
+      "gained": 18,
+      "from": {
+       "prof": 3,
+       "pp": 0
+      },
+      "to": {
+       "prof": 3,
+       "pp": 18
+      },
+      "why": "an attack on a foe in enc.t1"
+     },
+     {
+      "skill": "warrior.heavy_slash",
+      "gained": 18,
+      "from": {
+       "prof": 2,
+       "pp": 0
+      },
+      "to": {
+       "prof": 2,
+       "pp": 18
+      },
+      "why": "an attack on a foe in enc.t1"
+     }
+    ],
+    "used": [
+     "warrior.cleave",
+     "warrior.heavy_slash"
+    ]
+   },
+   "qualified_mage": {
+    "won": true,
+    "pp": [
+     {
+      "skill": "mage.arcane_wave",
+      "gained": 18,
+      "from": {
+       "prof": 3,
+       "pp": 0
+      },
+      "to": {
+       "prof": 3,
+       "pp": 18
+      },
+      "why": "an attack on a foe in enc.t1"
+     },
+     {
+      "skill": "mage.flame_lance",
+      "gained": 18,
+      "from": {
+       "prof": 3,
+       "pp": 0
+      },
+      "to": {
+       "prof": 3,
+       "pp": 18
+      },
+      "why": "an attack on a foe in enc.t1"
+     }
+    ],
+    "used": [
+     "mage.arcane_wave",
+     "mage.flame_lance"
+    ]
+   },
+   "not_qualified_low_foes": {
+    "won": true,
+    "pp": [],
+    "used": [
+     "warrior.cleave",
+     "warrior.heavy_slash"
+    ]
+   },
+   "carry_over": {
+    "won": true,
+    "pp": [
+     {
+      "skill": "warrior.cleave",
+      "gained": 18,
+      "from": {
+       "prof": 3,
+       "pp": 70
+      },
+      "to": {
+       "prof": 4,
+       "pp": 13
+      },
+      "why": "an attack on a foe in enc.t1"
+     },
+     {
+      "skill": "warrior.heavy_slash",
+      "gained": 18,
+      "from": {
+       "prof": 2,
+       "pp": 70
+      },
+      "to": {
+       "prof": 3,
+       "pp": 38
+      },
+      "why": "an attack on a foe in enc.t1"
+     }
+    ],
+    "used": [
+     "warrior.cleave",
+     "warrior.heavy_slash"
+    ]
+   },
+   "ppAward": {
+    "warrior": {
+     "warrior.cleave": 18,
+     "warrior.guard": 15,
+     "mage.flame_lance": 9,
+     "mage.arcane_ward": 15,
+     "rogue.piercing_thrust": 12,
+     "rogue.evasive_step": 15,
+     "warrior.basic_attack": 18
+    },
+    "mage": {
+     "warrior.cleave": 9,
+     "warrior.guard": 12,
+     "mage.flame_lance": 18,
+     "mage.arcane_ward": 18,
+     "rogue.piercing_thrust": 12,
+     "rogue.evasive_step": 12,
+     "warrior.basic_attack": 9
+    },
+    "rogue": {
+     "warrior.cleave": 12,
+     "warrior.guard": 12,
+     "mage.flame_lance": 9,
+     "mage.arcane_ward": 12,
+     "rogue.piercing_thrust": 18,
+     "rogue.evasive_step": 15,
+     "warrior.basic_attack": 12
+    }
+   },
+   "defensive_guard": [
+    {
+     "skill": "warrior.guard",
+     "gained": 15,
+     "why": "a defense under attack in enc.t1"
+    },
+    {
+     "skill": "warrior.heavy_slash",
+     "gained": 18,
+     "why": "an attack on a foe in enc.t1"
+    }
+   ]
+  },
+  "E05_level_cap_277": {
+   "from": 29,
+   "events": [
+    {
+     "level": 30,
+     "rank": "D"
+    }
+   ]
+  }
+ }
+}

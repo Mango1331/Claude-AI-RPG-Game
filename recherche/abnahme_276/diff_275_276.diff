@@ -1,0 +1,1834 @@
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 0b966aa0..ea20ac83 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.275
++Contract revision: 4.3.0-c.6.6.276
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/index.js b/avereth-engine/index.js
+index df635990..00fb1add 100644
+--- a/avereth-engine/index.js
++++ b/avereth-engine/index.js
+@@ -1053,15 +1053,25 @@ function scheduleBackground(chatChanged = false) {
+         c.eventSource.on(ev.CHAT_CHANGED,()=>actionComposer?.resume());
+         actionComposer?.resume();
+         // E4 (UI masterplan §6.5): turn cards under the last answers, from the projection; display only, after every render
++        // .276 (review B4): a player who follows the story (the chat stands at its end) sees the newest card: after it is put
++        // in or changed (a narrated turn, a system action, a world reading that ends later) the chat goes on to its end; a
++        // player who scrolled up keeps his place. Whether he follows is read from his own scrolling, before the card grows
++        // (a scroll up that the scroll event has not reported yet counts too: the position is lower than the last one seen)
++        const chatEl=document.getElementById('chat');
++        const atEnd=()=>!chatEl || chatEl.scrollHeight-chatEl.scrollTop-chatEl.clientHeight<=48;
++        let following=atEnd(),lastTop=chatEl?.scrollTop??0;
++        chatEl?.addEventListener('scroll',()=>{following=atEnd();lastTop=chatEl.scrollTop;},{passive:true});
+         let cardTimer=null;
+         const cards=()=>{clearTimeout(cardTimer);cardTimer=setTimeout(()=>{
+             let now;try{now=ctx();}catch{return;} // the host is gone (page or test teardown)
+             if(!now?.chat)return;
+             const on=settings().enabled && content && settings().turnCards!==false && hasCampaign(now.chat) && campaignRuntime(now.chat)==='v4';
+             if(!on){document.querySelectorAll('#chat .av-turncard').forEach(x=>x.remove());return;}
++            const follow=(following && (chatEl?.scrollTop??0)>=lastTop-2) || atEnd();
+             const t0=performance.now();
+             try{decorateTurnCards({chat:now.chat,projection,content});}catch(err){console.warn('[Avereth] turn cards',err);}
+             globalThis.averethTurnCardMs=Math.round(performance.now()-t0);
++            if(follow && chatEl && !atEnd()){chatEl.scrollTop=chatEl.scrollHeight;lastTop=chatEl.scrollTop;}
+         },100);};
+         for(const k of ['CHAT_CHANGED','CHARACTER_MESSAGE_RENDERED','USER_MESSAGE_RENDERED','MESSAGE_UPDATED','MESSAGE_SWIPED','MESSAGE_DELETED','MESSAGE_EDITED','MESSAGE_RECEIVED','GENERATION_ENDED'])
+             if(ev[k])c.eventSource.on(ev[k],cards);
+@@ -1071,7 +1081,6 @@ function scheduleBackground(chatChanged = false) {
+             if(ev[k])c.eventSource.on(ev[k],()=>scheduleBackground(false));
+         if(ev.CHAT_CHANGED)c.eventSource.on(ev.CHAT_CHANGED,()=>scheduleBackground(true));
+         scheduleBackground(true);
+-        const chatEl=document.getElementById('chat');
+         if(chatEl)new MutationObserver(cards).observe(chatEl,{childList:true});
+         scheduleTurnCards=cards;
+         cards();
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 8b8bb678..b1ed4e47 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.275",
++  "version": "4.3.0-c.6.6.276",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index 5e45b670..a6c14a08 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.275",
++  "version": "4.3.0-c.6.6.276",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index d2fb066e..2774560b 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -3,7 +3,8 @@ import { travelOptions, travelById, stealthOf, OUT_SHOWN } from './v4/travel_opt
+ import { tradePartners } from './trade_input.js';
+ import { installHub } from './ui/view/hub.js';
+ import { restPlaceLine } from './ui/model/rest.js';
+-import { systemPreview } from './ui/model/system_actions.js';
++import { systemPreview, FOES } from './ui/model/system_actions.js';
++import { adminBlocked } from './v4/native_actions.js';
+ import { talkDraft, teachDraft } from './ui/model/people.js';
+ import { sceneHandle } from './v4/scene_handles.js';
+ import { dungeonOf } from './v4/dungeon.js';
+@@ -14,6 +15,7 @@ import {skillOf} from './content.js';
+ import {combatSlot} from './combat.js';
+ import {installTradePanel} from './ui_trade.js';
+ import {chatOrigin,originKey} from './v4/action_persistence.js';
++import {guardArea} from './ui/view/guard.js';
+ 
+ // A single typed draft and ST send path; the current combat panel is its input surface.
+ export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
+@@ -45,6 +47,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+     box.querySelector('#avereth-action-home').append(controls);
+     const chip=controls.querySelector('#avereth-action-chip'),mode=controls.querySelector('#avereth-action-mode');
+     const tell=text=>{box.querySelector('#avereth-action-status').textContent=text;};
++    // .276 (review B5–B7): the area's keys stay in the area (no swipe or regenerate of SillyTavern), and the second click
++    // of a double-click acts only on what the first one hit (no confirmation, pane action or draft under the pointer)
++    const areaGuard=guardArea([box,controls],{tell});
+     let options=[],targets=[],choice={},controlsOrigin=null,activePanel=null;
+     const minor = controls.querySelector('#avereth-minor'), order = controls.querySelector('#avereth-order');
+     const clearControls=()=>{choice={};minor.value='';direction.value='away';}; // choice.openFight (E10) goes with it
+@@ -270,7 +275,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             travelKey:key=>{const o=travelOptions(state(),content()).options.find(x=>x.key===key);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
+             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
+             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
+-            equip:id=>sendSystem('#equip '+id),
++            // .276 (review C4): the same foe check as #equip itself, before anything is sent
++            equip:id=>{const s=state(),why=adminBlocked(s)?FOES:null;if(why){tell(why);return;}sendSystem('#equip '+id);},
+             board:()=>proposeTyped({kind:'board.read'},'Gildenbrett lesen',{immediate:true}),
+             turnIn:id=>proposeTyped({kind:'quest.turn_in',quest:id},`Abgeben: ${questTitle(id)}`,{immediate:true}),
+             abandon:id=>proposeTyped({kind:'quest.abandon',quest:id},`Aufgeben: ${questTitle(id)}`,{immediate:true}),
+@@ -322,6 +328,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         hub.refresh();
+         const panels=[...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')];
+         activePanel=s.encounter?panels.at(-1):null;
++        if(activePanel)areaGuard.add(activePanel);
+         // Historical panels remain history, never additional input surfaces.
+         for(const p of panels)p.querySelectorAll('[data-avereth-select-skill],[data-avereth-select-target]').forEach(b=>b.disabled=p!==activePanel);
+         const home=activePanel || box.querySelector('#avereth-action-home');if(controls.parentNode!==home)home.append(controls);
+diff --git a/avereth-engine/src/action_input.js b/avereth-engine/src/action_input.js
+index 7335df5e..06101a39 100644
+--- a/avereth-engine/src/action_input.js
++++ b/avereth-engine/src/action_input.js
+@@ -220,6 +220,10 @@ function learnCheck(state, content, s, { kind, material, teacher }) {
+     if (why) return refusal(why);
+     const timed = (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440 ? 1 : 0) + (LEARN_UNTIL.includes(s.until) ? 1 : 0);
+     if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Eine Dauer wählen.');
++    // .276 (review B8): an end of the day already past would run to the same hour tomorrow (a day in one turn): the
++    // typed learning takes an end only while it lies ahead today ("Bis zum Abend" before 18:00), checked again on sending
++    const end = s.until != null ? content.rules.time.until[s.until] : null;
++    if (Number.isInteger(end) && end <= state.clock.minute % 1440) return refusal(s.until === 'evening' ? 'Bis zum Abend geht nur vor 18:00 Uhr; eine Dauer wählen.' : 'Diese Endzeit ist heute vorbei; eine Dauer wählen.');
+     if (s.learn != null && typeof s.learn !== 'string') return refusal('Ungültige Auswahl');
+     const command = { type: 'activity', kind, what: null, minutes: s.minutes ?? null, until: s.until ?? null, learn: s.learn ?? null, learn_rank: null, teacher, tags: null, aspects: null, material };
+     const r = previewCommand(state, content, command);
+diff --git a/avereth-engine/src/ui/model/growth.js b/avereth-engine/src/ui/model/growth.js
+index ee13db53..40d61fac 100644
+--- a/avereth-engine/src/ui/model/growth.js
++++ b/avereth-engine/src/ui/model/growth.js
+@@ -15,6 +15,17 @@ import { statusOf } from '../../knowledge.js';
+ 
+ const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
+ export const LEARN_DURATIONS = [{ value: '60', label: '1 Stunde' }, { value: '120', label: '2 Stunden' }, { value: '240', label: '4 Stunden' }, { value: 'until:evening', label: 'Bis zum Abend' }];
++const span = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
++const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
++/**
++ * .276 (review B8): the durations offered now. "Bis zum Abend" only while 18:00 of this day lies ahead, named with its end
++ * and its length (from 18:00 on it would run to the next evening: a day in one turn); the fixed ones always.
++ */
++export function learnDurations(s, content) {
++    const fixed = LEARN_DURATIONS.filter((d) => !d.value.startsWith('until:'));
++    const evening = content.rules.time.until.evening, now = (s?.clock?.minute ?? 0) % 1440;
++    return now < evening ? [...fixed, { value: 'until:evening', label: `Bis zum Abend – ${hhmm(evening)}, ${span(evening - now)}` }] : fixed;
++}
+ /** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
+ export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
+ 
+@@ -36,5 +47,5 @@ export function growthModel(s, content) {
+     const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
+         .map((id) => ({ id, label: sceneHandle(s, content, id) }));
+     const goals = openGoals(s).map((g) => ({ id: g.id, label: g.target?.name || g.target?.fn || g.id }));
+-    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals } };
++    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals }, durations: learnDurations(s, content) };
+ }
+diff --git a/avereth-engine/src/ui/model/panes.js b/avereth-engine/src/ui/model/panes.js
+index e5032155..cb01af69 100644
+--- a/avereth-engine/src/ui/model/panes.js
++++ b/avereth-engine/src/ui/model/panes.js
+@@ -14,7 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
+ import { returnStone } from '../../v4/living.js';
+ import { stoneActivation } from '../../v4/growth.js';
+ import { characterRows } from '../../hud.js';
+-import { takeBlocked } from '../../v4/native_actions.js';
++import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
+ import { formatCoin } from '../../economy.js';
+ // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
+ const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
+@@ -91,7 +91,10 @@ const CATEGORY = [['equipment', 'Ausrüstung'], ['consumable', 'Verbrauchsgüter
+ export function inventoryModel(s, content, { usable = [] } = {}) {
+     const sh = s.entities.pc.sheet;
+     const calm = !s.encounter && !s.pending_combat?.length;
+-    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm }));
++    // .276 (review C4): with a foe at hand nothing goes by the silent system path; a restorative or food is a turn of the
++    // story ("Benutzen…"), equipping, taking off and dropping are his own words (src/v4/native_actions.js adminBlocked)
++    const foes = calm && !!adminBlocked(s);
++    const worn = Object.entries(sh.equipment || {}).filter(([, r]) => r).map(([slot, r]) => ({ slot, name: typeof r === 'string' ? content.items.get(r)?.name || r : r?.name || String(r), unequip: calm && !foes }));
+     const can = new Set(usable);
+     const people = calm ? (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && sideOf(s, id) !== 'hostile')
+         .map((id) => ({ id, label: sceneHandle(s, content, id) })) : [];
+@@ -107,14 +110,14 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
+         // a turn of its own: a tool, a Return Stone, a Skill Stone that can teach (the existing check decides); gear is
+         // worn (Ausrüsten) and loot parts are traded, both stay open to free text
+         const kind = use === 'tool' || (returnStone(s, content, o) && !returnStone(s, content, o).refuse) || (stoneActivation(s, content, o) && !stoneActivation(s, content, o).refuse);
+-        const turn = calm && !plain && !!kind && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
+-        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && use === 'equipment' && !!p,
+-            useAs: calm ? (plain ? 'system' : turn ? 'turn' : null) : null, drop: calm, give: calm && people.length > 0,
++        const turn = calm && (!plain || foes) && (!!kind || plain) && validateActionSelection({ id: 'probe', kind: 'use', object: o.id }, s, content).ok;
++        return { id: o.id, name: o.name, units, use, quest, usable: can.has(o.id), equippable: calm && !foes && use === 'equipment' && !!p,
++            useAs: calm ? (plain && !foes ? 'system' : turn ? 'turn' : null) : null, drop: calm && !foes, give: calm && people.length > 0,
+             compare: use === 'equipment' && p ? equipmentComparison(s, content, p) || null : null };
+     }).filter((x) => x.units > 0);
+     const groups = CATEGORY.map(([key, label]) => ({ key, label, items: items.filter((x) => (key === 'tool' ? !['equipment', 'consumable', 'food'].includes(x.use) : x.use === key)) }))
+         .filter((g) => g.items.length);
+-    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm };
++    return { worn, groups, coin_cp: sh.coin_cp, count: items.length, people, calm, foes };
+ }
+ 
+ const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };
+diff --git a/avereth-engine/src/ui/model/system_actions.js b/avereth-engine/src/ui/model/system_actions.js
+index aea5f312..4b8e40e4 100644
+--- a/avereth-engine/src/ui/model/system_actions.js
++++ b/avereth-engine/src/ui/model/system_actions.js
+@@ -2,6 +2,7 @@
+ // (src/v4/commands.js previewCommand) says whether it would do anything, so a refusal is shown at once and no turn is
+ // spent on it; after the turn the turn card reads the booked resolution the same way. Display only.
+ import { previewCommand } from '../../v4/commands.js';
++import { adminBlocked } from '../../v4/native_actions.js';
+ 
+ export const VERB = { take: 'Nicht aufgenommen', drop: 'Nicht fallen gelassen', use: 'Nicht benutzt', equip: 'Nicht ausgerüstet', unequip: 'Nicht abgelegt', give: 'Übergabe nicht erfolgt' };
+ const REASON = {
+@@ -25,6 +26,8 @@ const REASON = {
+     'not equipped': 'Das ist nicht ausgerüstet.',
+     'nobody to give it to': 'Diese Person ist nicht hier.',
+ };
++/** .276 (review C4): why the silent path is closed with a foe at hand, and what is open instead. */
++export const FOES = 'Gegner in der Nähe: jetzt nur im eigenen Text oder als Spielzug („Benutzen…“, Kampfsteuerung).';
+ /** The German reason of a refused handler result (its reason code; else a neutral sentence). */
+ export const refusalText = (r) => REASON[r?.reason] || 'Die Engine hat das abgelehnt.';
+ 
+@@ -35,6 +38,8 @@ export const refusalText = (r) => REASON[r?.reason] || 'Die Engine hat das abgel
+ export function systemPreview(state, content, command) {
+     if (state?.entities?.pc?.status === 'dead') return { ok: false, reason: 'Alaric ist tot; die Kampagne ist beendet.' };
+     if (state?.encounter || state?.pending_combat?.length) return { ok: false, reason: 'Nicht während eines Kampfes.' };
++    // .276 (review C4): the same check as #command itself (src/v4/native_actions.js adminBlocked)
++    if (adminBlocked(state)) return { ok: false, reason: FOES };
+     let r;
+     try { r = previewCommand(state, content, command); } catch { return { ok: false, reason: 'Die Engine hat das abgelehnt.' }; }
+     if (r.status === 'resolved' && !r.done) return { ok: true, line: r.line };
+diff --git a/avereth-engine/src/ui/model/turn_changes.js b/avereth-engine/src/ui/model/turn_changes.js
+index 6b7b5595..ac0cb279 100644
+--- a/avereth-engine/src/ui/model/turn_changes.js
++++ b/avereth-engine/src/ui/model/turn_changes.js
+@@ -4,7 +4,7 @@
+ // (world events, rejections, extraction state). Nothing is stored or asked; it shows effects, never a future chance.
+ // Plain text and the important numbers are shown at once (place, time, damage, recovery, XP, coin); the dice of done
+ // checks and the technical refusals are details (F6). No card when nothing changed and nothing needs telling (D5).
+-import { placeName } from '../../v4/domain.js';
++import { placeName, lineage } from '../../v4/domain.js';
+ import { formatCoin } from '../../economy.js';
+ import { formatClock } from '../../util.js';
+ import { deriveCharacter } from '../../derived.js';
+@@ -21,9 +21,34 @@ const sign = (n) => (n > 0 ? `+${n}` : `−${Math.abs(n)}`);
+ const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
+ const STEP = { 'quest.turn_in': 'Auftrag nicht abgegeben', 'quest.accept': 'Auftrag nicht angenommen', 'quest.abandon': 'Auftrag nicht aufgegeben',
+     give: 'Übergabe nicht erfolgt', buy: 'Kauf nicht erfolgt', 'offer.accept': 'Kauf nicht erfolgt', sell: 'Verkauf nicht erfolgt', pay: 'Zahlung nicht erfolgt',
+-    'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt' };
+-// neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275)
+-const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'die Ankunft steht noch aus' };
++    'board.read': 'Brett nicht gelesen', 'guild.register': 'Registrierung nicht erfolgt', take: 'Nicht aufgenommen', go: 'Weiterreise nicht ausgeführt',
++    // .276 (review B3): the other steps a player waits for
++    activity: 'Tätigkeit nicht ausgeführt', attempt: 'Versuch nicht ausgeführt', party: 'Partyschritt nicht ausgeführt', use: 'Nicht benutzt',
++    equip: 'Nicht ausgerüstet', unequip: 'Nicht abgelegt', drop: 'Nicht fallen gelassen', 'guild.promote': 'Aufstieg nicht erfolgt' };
++// neutral words: the stop of a walk is a hidden trap's room until the reply confirms him there (review of .275); .276
++// (review C1): a step that waits for an arrival was refused for good in this message, so it is said as such
++const HALT = { 'walk stopped': 'der Weg endete vorzeitig', 'rest interrupted': 'die Rast wurde unterbrochen', 'arrival pending': 'erst nach der Ankunft möglich' };
++/**
++ * .276 (review B3): the reasons a player can read, in German (a fixed table: a handler's own words can be technical or
++ * name what is hidden, so any other reason stays unnamed and the step is told without it).
++ */
++const WHY = {
++    'not at a Guild hall': 'nicht in einer Gildenhalle', 'not at the Guild hall of that board': 'nicht in der Halle dieses Bretts',
++    already_completed: 'bereits abgeschlossen', 'no Guild board here': 'hier hängt kein Gildenbrett', 'not a Guild member': 'kein Gildenmitglied',
++    'already a member': 'bereits Mitglied', fee: 'Gebühr noch nicht bezahlt', no_price: 'Preis noch nicht vereinbart',
++    'price still under appraisal': 'Preis wird noch geprüft', 'room not booked': 'das Zimmer ist noch nicht gebucht',
++    'not during a fight': 'nicht während eines Kampfes', 'he does not hold it': 'er trägt das nicht bei sich',
++    'nobody to pay': 'kein Empfänger hier', 'payee unclear': 'Empfänger unklar', 'nobody to give it to': 'diese Person ist nicht hier',
++    'the giver is not here': 'die Person ist nicht hier', 'the buyer is not here': 'kein Käufer hier', 'nobody to sell to': 'kein Käufer hier',
++    'no open offer': 'kein offenes Angebot', 'paid already': 'bereits bezahlt', 'not in that amount': 'nicht in dieser Menge',
++    'no known way': 'kein bekannter Weg dorthin', 'already here': 'er ist schon dort', 'payment_unconfirmed': 'Zahlung nicht bestätigt',
++    'not binding': 'nicht verbindlich vereinbart', 'unknown contract': 'kein passender Auftrag', 'no such contract': 'kein passender Auftrag',
++    'no active contract': 'kein passender Auftrag', 'the contract outcome has not yet been established as achieved in the world': 'die Bedingungen sind noch nicht erfüllt',
++};
++const why = (r) => WHY[r?.reason] || (/^which\b/.test(r?.reason || '') ? 'unklar, was gemeint ist' : /^the engine counts\b/.test(r?.reason || '') ? 'die Bedingungen sind noch nicht erfüllt' : null);
++// a purchase, sale or registration still open is not done in this turn either (said with its reason)
++const OPEN = new Set(['buy', 'offer.accept', 'sell', 'guild.register']);
++const quoteOf = (r) => (r.quote ? `„${String(r.quote).slice(0, 60)}“` : null);
+ 
+ function carried(s, content) {
+     const out = new Map();
+@@ -51,23 +76,49 @@ export function turnChanges(before, after, player, answer, content) {
+     const haltAt = (o?.conditionals || []).find((k) => k.kind === 'spring' && k.success === false)?.at ?? null;
+     const unconfirmed = (r) => r.reason === 'walk stopped' && !(haltAt && after.scene.at === haltAt);
+     const planned = (seq) => (player?.events || []).find((e) => e.t === 'cmd.interpreted')?.d?.commands?.find((c) => c.seq === seq) || null;
++    // .276 (review C1): what the reply did is known once its world reading is booked. While it streams (no record, or the
++    // stream's placeholder) or its reading runs or failed, nothing is concluded from a booking that is still missing; a
++    // system action has no reply to read
++    const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
++    const reading = answer?.extraction?.status ?? null;
++    const settled = native || reading === 'applied' || reading === 'skipped';
+     // where
+     const moved = (answer?.events || []).filter((e) => e.t === 'scene.moved').map((e) => e.d.at);
++    // .276 (review C1): an arrival inside the destination reaches it (the hall of the town he set out for, the first part
++    // of a Dungeon), as a goal counts reached there (src/v4/intents.js)
++    const reached = (to) => moved.includes(to) || lineage(after, after.scene.at).includes(to);
+     if (after.scene.at !== before.scene.at && after.places[after.scene.at]) add('where', 'gold', `Ort: ${placeName(after, after.scene.at)}`);
+-    for (const g of o?.auth?.gos || []) {
++    if (settled) for (const g of o?.auth?.gos || []) {
+         if (!g.to || g.to === before.scene.at) continue;
+-        if (moved.includes(g.to) || after.scene.at === g.to) continue;
++        if (reached(g.to)) continue;
+         const name = after.places[g.to] ? placeName(after, g.to) : g.name || 'das Ziel';
+         // the stop only where he stands: a stop the reply did not reach is the room of a trap that is still hidden (GPR1)
+         const why = g.stop && after.scene.at === g.stop ? ` (Halt in ${placeName(after, g.stop)})` : after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : '';
+         add('where', 'warn', `Reise unterbrochen: ${name} nicht erreicht${why}`);
+     }
+-    // a later walk the unconfirmed stop refused reads as a walk that did not arrive
+-    for (const r of (o?.resolutions || []).filter((x) => x.type === 'go' && x.status === 'refused' && unconfirmed(x))) {
++    // a later walk the unconfirmed stop refused reads as a walk that did not arrive; .276 (review B3): so does a later walk
++    // of the same message refused for a reason of its own, or left unclear (the two are alike before the reply reaches a
++    // trap's room, GPR1)
++    const firstGo = Math.min(...(o?.auth?.gos || []).map((g) => g.seq).filter(Number.isInteger));
++    const laterWalk = (x) => x.type === 'go' && Number.isInteger(x.seq) && x.seq > firstGo && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify');
++    if (settled) for (const r of (o?.resolutions || []).filter((x) => (x.type === 'go' && x.status === 'refused' && unconfirmed(x)) || laterWalk(x))) {
+         const to = planned(r.seq)?.to;
+-        if (typeof to !== 'string' || to === before.scene.at || moved.includes(to) || after.scene.at === to) continue;
++        if (typeof to !== 'string' || to === before.scene.at || reached(to)) continue;
+         add('where', 'warn', `Reise unterbrochen: ${after.places[to] ? placeName(after, to) : 'das Ziel'} nicht erreicht${after.scene.at !== before.scene.at ? ` (jetzt in ${placeName(after, after.scene.at)})` : ''}`);
+     }
++    // .276 (review B3): a later walk to a place without an id yet ("on", "down the stair": a new place) is reached when the
++    // reply booked one arrival per walk of the message; refused for a reason of its own, left unclear, held back by a stop
++    // the reply did not reach or simply not reached, it reads the same (GPR1), without the handler's words
++    const walks = ((player?.events || []).find((e) => e.t === 'cmd.interpreted')?.d?.commands || []).filter((c) => c.type === 'go' && Number.isInteger(c.seq)).sort((x, y) => x.seq - y.seq);
++    if (settled) walks.forEach((c, k) => {
++        if (typeof c.to === 'string' || !(c.seq > firstGo) || moved.length >= k + 1) return;
++        const r = (o?.resolutions || []).find((x) => x.seq === c.seq);
++        if (r?.status === 'refused' && HALT[r.reason] && !unconfirmed(r)) return; // told with its stop below
++        add('where', 'warn', `Weiterreise nicht ausgeführt${quoteOf(r || c) ? `: ${quoteOf(r || c)}` : ''}`);
++    });
++    // .276 (review B3): a narrated arrival the world reading refused, also without a journey of the player's own
++    const notArrived = (answer?.events || []).some((e) => e.t === 'delta.rejected' && e.d.item?.type === 'arrive' && NOT_ARRIVED_RULES.has(e.d.rule));
++    if (settled && notArrived && !items.some((i) => i.group === 'where' && i.tone === 'warn')) add('where', 'warn', `Nicht angekommen: bleibt in ${placeName(after, after.scene.at)}`);
+     // when
+     const dm = (after.clock?.minute ?? 0) - (before.clock?.minute ?? 0);
+     if (dm > 0) add('time', 'dim', `+${dur(dm)} · ${formatClock(after.clock.minute).split(' (')[0]}`);
+@@ -126,27 +177,42 @@ export function turnChanges(before, after, player, answer, content) {
+         const r = step(e.d.seq);
+         add('note', 'warn', `${STEP[r?.type] || `Schritt ${e.d.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
+     }
++    // .276 (review C1): the destination of this message's last journey, reached once the reply is booked: a step refused
++    // because it had to wait for that arrival can be sent again now
++    const lastGo = (o?.auth?.gos || []).at(-1)?.to ?? null;
++    const again = settled && lastGo && lastGo !== before.scene.at && reached(lastGo) ? '; jetzt erneut senden' : '';
+     for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && HALT[x.reason])) {
+-        const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${r.quote ? `„${String(r.quote).slice(0, 60)}“` : r.type}`;
+-        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}`);
++        const what = `${STEP[r.type] || 'Nicht ausgeführt'}: ${quoteOf(r) || r.type}`;
++        if (!unconfirmed(r)) add('note', 'warn', `${what} – ${HALT[r.reason]}${r.reason === 'arrival pending' ? again : ''}`);
+         // with the roll passed: a step at the destination waits for the arrival; a later walk is told above; any other step
+         // is a condition that did not come
+-        else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}`);
++        else if (AFTER_TRAVEL_TYPES.includes(r.type) || r.type === 'party') add('note', 'warn', `${what} – ${HALT['arrival pending']}${again}`);
+         else if (r.type !== 'go') add('note', 'warn', `${STEP[r.type] || `Schritt ${r.seq} nicht ausgeführt`} (Bedingung nicht eingetreten)`);
+     }
+     // E7 (GPR5): a system action that was refused says so in plain words (there is no story to tell it)
+-    const native = (player?.events || []).some((e) => e.t === 'cmd.interpreted' && e.d?.source === 'native');
+     if (native) for (const r of (o?.resolutions || []).filter((x) => x.status === 'refused' && !HALT[x.reason])) add('note', 'warn', `${VERB[r.type] || 'Nicht ausgeführt'}: ${refusalText(r)}`);
+-    // the world reading of the answer
+-    const world = answer?.extraction?.status === 'pending' ? 'pending' : answer?.extraction?.status === 'failed' ? 'failed' : null;
++    // .276 (review B3): a step of the planned turn that the engine refused, could not place or left open, in plain German.
++    // A step after a journey of the same message waits for that arrival: it is told as a condition that did not come, the
++    // same as when a hidden trap's stop holds it back (GPR1: nothing tells the two apart before the reply reaches the room)
++    if (!native) {
++        for (const r of (o?.resolutions || []).filter((x) => STEP[x.type] && !HALT[x.reason] && (x.status === 'refused' || x.status === 'clarify' || (x.status === 'pending' && OPEN.has(x.type))))) {
++            if (r.type === 'go' && Number.isInteger(r.seq) && r.seq > firstGo) continue; // a later walk: told above
++            if (Number.isInteger(r.seq) && r.seq > firstGo) { add('note', 'warn', `${STEP[r.type]} (Bedingung nicht eingetreten)`); continue; }
++            const reason = r.status === 'clarify' && !why(r) ? 'unklar, was gemeint ist' : why(r);
++            add('note', 'warn', `${r.type === 'go' ? 'Weg nicht genommen' : STEP[r.type]}${quoteOf(r) ? `: ${quoteOf(r)}` : ''}${reason ? ` – ${reason}` : ''}`);
++        }
++    }
++    // the world reading of the answer (a reading closed late by the next turn is not booked either)
++    const world = reading === 'pending' ? 'pending' : reading === 'failed' || reading === 'late' ? 'failed' : null;
+     if (world === 'pending') add('note', 'warn', 'Weltabgleich läuft');
+     if (world === 'failed') add('note', 'bad', 'Weltabgleich fehlgeschlagen – die Welt dieser Antwort ist noch nicht gebucht');
+     // refusals of the answer: the ones that matter in plain text, the rest as details
+     for (const e of (answer?.events || []).filter((x) => x.t === 'delta.rejected')) {
+         const t = e.d.item?.type, rule = e.d.rule;
+         if (rule === 'past_stop') add('note', 'dim', 'Erzählte Zeit jenseits des Halts nicht gebucht');
+-        else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" */ }
+-        else if (['pay', 'buy', 'transaction', 'coin'].includes(t)) add('note', 'warn', `Zahlung nicht gebucht: ${String(e.d.reason || rule).slice(0, 90)}`);
++        else if ((t === 'arrive' && NOT_ARRIVED_RULES.has(rule)) || (t === 'expected' && rule === 'arrival_evidence')) { /* told by "Reise unterbrochen" or "Nicht angekommen" */ }
++        // .276 (review B3): the former line for payments asked for report types V4 does not have (pay, buy, transaction,
++        // coin); a payment, purchase or sale not done is told from its own step above
+         // the rule only: a rejection's own words can name a hidden feature, a hidden way or the room of a rolled trap
+         details.push(`${t || '?'} abgelehnt (${rule})`);
+     }
+diff --git a/avereth-engine/src/ui/view/guard.js b/avereth-engine/src/ui/view/guard.js
+new file mode 100644
+index 00000000..1ef4c67d
+--- /dev/null
++++ b/avereth-engine/src/ui/view/guard.js
+@@ -0,0 +1,93 @@
++// .276 (review of .275, B5–B7): the action area keeps its keys and its clicks to itself.
++//
++// Keys (B5): SillyTavern's document handlers swipe on ArrowLeft/ArrowRight whenever no text field has the focus (a
++// button or a select list does not count), regenerate on Ctrl+Enter and continue on Alt+Enter. A key pressed on a control
++// of the action area (tab row, select lists, buttons, panes, the fight controls) is the area's own and goes no further;
++// outside the area SillyTavern's keyboard stays as it is. Escape stays with the hub (it closes an open pane there and
++// otherwise reaches SillyTavern, which stops a running generation).
++//
++// Clicks (B6, B7): a click can redraw the area under the pointer (a confirmation takes the place of its button, a pane
++// opened by a tab pushes the tab row up). The second click of a double-click, and a quick second click at about the same
++// place, act only on the control the first click hit; an action that appeared there in between (a confirmation, a
++// button of the pane, a travel card) ignores it. Opening or closing a disclosure or a tab that appeared there sends and
++// books nothing, so it acts. A deliberate click later, and every keyboard activation, act as before; no ordinary action
++// gets a dialog of its own.
++
++/** The keys the area handles itself (moving in the tab row and in select lists, activating a control). */
++export const AREA_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', 'Enter', ' ', 'Spacebar']);
++
++/** Keep the area's keys inside `el` (bubbling: the area's own handlers below it run first). Installed once per element. */
++export function keepKeys(el) {
++    if (!el || el.__avKeys) return el;
++    el.addEventListener('keydown', (e) => { if (AREA_KEYS.has(e.key)) e.stopPropagation(); });
++    Object.defineProperty(el, '__avKeys', { value: true });
++    return el;
++}
++
++/** What counts as a control for the pointer guard (a click elsewhere in the area does nothing that needs guarding). */
++export const CONTROLS = 'button, summary, a[href], [role="button"], [role="tab"], input[type="checkbox"], input[type="radio"], [data-av-map-travel]';
++/** Toggles: the second click of a double-click is never a second toggle (a double-click on a tab opens it). */
++const TOGGLES = '[role="tab"], summary';
++
++/** The identity of a control across redraws: its id, else its data attributes, else its tag and text. */
++export function controlKey(el) {
++    if (!el) return '';
++    if (el.id) return `#${el.id}`;
++    const data = [...(el.attributes || [])].filter((a) => a.name.startsWith('data-')).map((a) => `${a.name}=${a.value}`).join('|');
++    return data || `${el.tagName}:${String(el.textContent || '').trim().slice(0, 80)}`;
++}
++
++/**
++ * The pointer guard (pure; time and keys are given): `check(click)` is false for a click that must not act.
++ * click: {detail, x, y, t, key, toggle}. A click continues the sequence of the first click when it is at about the same
++ * place and either the browser counts it as part of a double-click (detail > 1, within `sequence` ms) or it comes within
++ * `within` ms. A keyboard activation (detail 0) always acts and starts no sequence.
++ */
++export function clickGuard({ within = 600, sequence = 1500, radius = 12 } = {}) {
++    let first = null; // the click a sequence started with: {key, x, y, t}
++    return function check(c) {
++        if (!c.detail) { first = null; return true; }
++        const close = first && Math.hypot(c.x - first.x, c.y - first.y) <= radius;
++        const again = close && c.t - first.t <= (c.detail > 1 ? sequence : within);
++        if (again) {
++            // an action new under the pointer is not what he clicked; a disclosure or a tab only shows something
++            if (c.key !== first.key) return !!c.toggle;
++            if (c.toggle && c.detail > 1) return false; // a double-click on a tab or a disclosure toggles once
++            first = { ...first, t: c.t };
++            return true;
++        }
++        first = { key: c.key, x: c.x, y: c.y, t: c.t };
++        return true;
++    };
++}
++
++/**
++ * Install both guards on the area's containers (the composer box, and the controls when they live in the fight message).
++ * `tell`: a short status line for a click that was held back (so a held-back click is not silent).
++ */
++export function guardArea(list, { tell = null, now = () => performance.now() } = {}) {
++    const check = clickGuard();
++    const seen = new WeakSet();
++    let roots = [];
++    const onClick = (e) => {
++        if (seen.has(e)) return;
++        seen.add(e);
++        const control = e.target?.closest?.(CONTROLS);
++        if (!control || !roots.some((r) => r.contains(control))) return;
++        const ok = check({ detail: e.detail || 0, x: e.clientX, y: e.clientY, t: now(), key: controlKey(control), toggle: control.matches(TOGGLES) });
++        if (ok) return;
++        e.preventDefault(); e.stopImmediatePropagation();
++        if (tell && !control.matches(TOGGLES)) tell('Doppelklick: Der zweite Klick wurde nicht ausgeführt.');
++    };
++    /** A further container of the area (the fight controls of the last fight message); one guard for the whole area. */
++    function add(r) {
++        if (!r || roots.includes(r)) return;
++        roots = [...roots.filter((x) => x.isConnected !== false), r];
++        if (r.__avClicks) return;
++        r.addEventListener('click', onClick, true);
++        Object.defineProperty(r, '__avClicks', { value: true });
++        keepKeys(r);
++    }
++    for (const r of list) add(r);
++    return { check, add };
++}
+diff --git a/avereth-engine/src/ui/view/hub.js b/avereth-engine/src/ui/view/hub.js
+index 20b7694a..2d619359 100644
+--- a/avereth-engine/src/ui/view/hub.js
++++ b/avereth-engine/src/ui/view/hub.js
+@@ -6,7 +6,7 @@
+ import { esc, meter, badge, button, heading, note, empty, disclosure, card } from './components.js';
+ import { statusModel } from '../model/status.js';
+ import { questsModel, presentModel, inventoryModel, sheetModel, boardHere, paymentsModel } from '../model/panes.js';
+-import { growthModel, LEARN_DURATIONS, durationFields } from '../model/growth.js';
++import { growthModel, durationFields } from '../model/growth.js';
+ import { dungeonMapModel } from '../model/dungeon_map.js';
+ import { peopleModel } from '../model/people.js';
+ import { dungeonMapHtml } from './dungeon_map_svg.js';
+@@ -147,6 +147,8 @@ export function presentHtml(m, people = null) {
+     const ground = m.ground.length ? heading('Am Boden', m.ground.length) + `<ul class="av-list">${m.ground.map((o) => `<li>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''} `
+         + `${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim">Ware: über den Handel kaufen</small>'
+             : o.why === 'trader' ? '<small class="av-dim">Ein Händler ist hier: kaufen oder im eigenen Text erfragen</small>'
++            // .276 (review B2): beside someone who is not with him it may be theirs: the story takes it (the person answers)
++            : o.why === 'person' ? '<small class="av-dim">Jemand ist hier: im eigenen Text nehmen oder erfragen</small>'
+             : o.why === 'foes' ? '<small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small>' : ''}</li>`).join('')}</ul>` : '';
+     // E8 (action catalog §3.5): a known obstacle or feature as a draft of his own words (how he tries it is his: the
+     // planner reads it); nothing is booked by the button
+@@ -181,7 +183,10 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
+     };
+     const groups = m.groups.map((g) => heading(g.label, g.items.length) + `<ul class="av-list">${g.items.map((i) => `<li>${esc(i.name)}${i.units > 1 ? ` ×${i.units}` : ''}${i.quest ? ' <span class="av-tag av-tag-auftrag">Auftrag</span>' : ''}`
+         + ` ${row(i)}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
+-    return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '') + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
++    return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '')
++        // .276 (review C4): with a foe at hand the silent system path is closed, with its reason
++        + (m.foes ? note('Gegner in der Nähe: Ausrüsten, Ablegen und Fallenlassen jetzt nur im eigenen Text; Heilen und Essen als Spielzug („Benutzen…“).') : '')
++        + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
+         + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '');
+ }
+ 
+@@ -210,9 +215,10 @@ export function sheetHtml(m, g = null, ui = {}) {
+     const points = g.free ? heading('Attributpunkte', g.free) + `<div class="av-points">${g.stats.map((x) => `<span class="av-point"><span>${esc(x.label)} <small class="av-dim">${x.value}</small></span> `
+         + `${button('−', { kind: 'small', data: { 'av-pt-minus': x.key }, aria: `${x.label} weniger`, disabled: !alloc[x.key] })}<b class="av-pt-n">${alloc[x.key] ? `+${alloc[x.key]}` : '0'}</b>${button('+', { kind: 'small', data: { 'av-pt-plus': x.key }, aria: `${x.label} mehr`, disabled: left <= 0 || !g.calm })}</span>`).join('')}</div>`
+         + `<div class="av-row"><span class="av-dim">${left} verbleibend</span> ${c?.kind === 'assign' ? ask('assign', 'points', `Endgültig verteilen: ${Object.entries(alloc).filter(([, n]) => n).map(([k, n]) => `${k} +${n}`).join(', ')}?`, 'Ja, verteilen') : button('Verteilen…', { kind: 'small', data: { 'av-assign': 'points' }, disabled: spent ? false : 'Erst Punkte wählen' })}</div>` : '';
+-    const L = g.learning, dur = ui.duration || LEARN_DURATIONS[0].value;
++    // .276 (review B8): the durations of now ("Bis zum Abend" only before 18:00, with its end and length)
++    const L = g.learning, D = g.durations, dur = D.some((d) => d.value === ui.duration) ? ui.duration : D[0].value;
+     const learnBtn = (label, data) => button(label, { kind: 'small', data, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
+-    const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${LEARN_DURATIONS.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
++    const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${D.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
+         + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
+         + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
+         // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
+@@ -286,7 +292,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
+         const i = list.indexOf(document.activeElement);
+         if (i < 0) return;
+         const go = e.key === 'ArrowRight' ? list[(i + 1) % list.length] : e.key === 'ArrowLeft' ? list[(i - 1 + list.length) % list.length] : e.key === 'Home' ? list[0] : e.key === 'End' ? list.at(-1) : null;
+-        if (go) { e.preventDefault(); go.focus(); }
++        // .276 (review B5): a key the tab row uses goes no further (SillyTavern swipes on the arrows when no text field has
++        // the focus); the composer box keeps the area's other keys the same way (src/ui/view/guard.js)
++        if (go) { e.preventDefault(); e.stopPropagation(); go.focus(); }
+         // review of .275: an Escape the hub uses goes no further (SillyTavern's document handler stops a running generation)
+         if (e.key === 'Escape' && active) { e.preventDefault(); e.stopPropagation(); close(); }
+     });
+@@ -389,8 +397,9 @@ export function installHub(box, { state, content, generating, panes, counts, act
+         else if (learn) {
+             e.preventDefault();
+             const [kind, field, value] = learn.dataset.avLearn.split('|');
+-            const d = host.querySelector('[data-av-learn-duration]')?.value || sheetUi.duration || LEARN_DURATIONS[0].value;
+-            actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), LEARN_DURATIONS.find((x) => x.value === d)?.label || '');
++            // the duration as the pane shows it now (label with end and length); checked again when it is sent
++            const sel = host.querySelector('[data-av-learn-duration]'), d = sel?.value || '60';
++            actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), sel?.selectedOptions?.[0]?.textContent || '');
+         }
+     });
+     // the control he is on, found again after a redraw by its first data-av-* attribute (review of .275: focus was lost)
+diff --git a/avereth-engine/src/ui/view/turncard.js b/avereth-engine/src/ui/view/turncard.js
+index ce724eee..b3c6d337 100644
+--- a/avereth-engine/src/ui/view/turncard.js
++++ b/avereth-engine/src/ui/view/turncard.js
+@@ -23,7 +23,8 @@ export function turnPairs(chat, limit = TURN_CARDS) {
+         const m = chat[u];
+         if (!m?.is_user || m.avereth_inactive) continue;
+         const r = chat.findIndex((x, i) => i > u && !x.is_user && !x.avereth_inactive);
+-        if (r < 0 || chat.slice(u + 1, r).some((x) => x.is_user)) continue;
++        // .276 (review C1): a player message of an old branch (an edit and a new reply after it) is no turn in between
++        if (r < 0 || chat.slice(u + 1, r).some((x) => x.is_user && !x.avereth_inactive)) continue;
+         const rec = m.extra?.avereth;
+         if (!rec || (!rec.events?.length && !rec.action_error)) continue;
+         out.push([u, r]);
+diff --git a/avereth-engine/src/ui_party.js b/avereth-engine/src/ui_party.js
+index c6fa2eda..c2eb97a1 100644
+--- a/avereth-engine/src/ui_party.js
++++ b/avereth-engine/src/ui_party.js
+@@ -3,6 +3,12 @@ import {partyView,membersOf} from './party.js';
+ import {sceneHandle} from './v4/scene_handles.js';
+ 
+ // Selections belong to this chat revision. Opening or reading the panel never sends input.
++// The second steps of the panel (D3): money out, and the end of a bond that only the person can renew.
++const ASK={
++    pay:()=>({text:'Wirklich zahlen? Die Münzen gehen sofort über.',yes:'Ja, zahlen'}),
++    remove:(who)=>({text:`${who || 'Diese Person'} wirklich aus der Party entlassen? Ob sie wieder mitkommt, entscheidet sie selbst.`,yes:'Ja, entlassen'}),
++    disband:()=>({text:'Die Party wirklich auflösen? Alle Gefährten gehen; ob jemand wieder mitkommt, entscheidet jede Person selbst.',yes:'Ja, auflösen'}),
++};
+ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}) {
+     const el=(tag,parent,text)=>{
+         const node=document.createElement(tag);
+@@ -36,7 +42,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+         }
+         drawn=stamp;
+         body.replaceChildren();
+-        const button=(parent,label,act,ref)=>{
++        const button=(parent,label,act,ref,who=null)=>{
+             const b=el('button',parent,label);
+             b.type='button'; b.dataset.partyAction=act;
+             if (typeof ref==='string') b.dataset.ref=ref;
+@@ -49,12 +55,14 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+                 panel.open=false;
+                 send(['#party',act,value].filter(Boolean).join(' '));
+             };
+-            // E10 (§6.9, D3): paying a claim is money out: asked again in the same row first
+-            b.onclick=act!=='pay'?go:()=>{
++            // E10 (§6.9, D3): paying a claim is money out; .276 (review B7, D3): dismissing a companion or disbanding the
++            // party ends a bond that only the person can renew: each is asked again in the same row first
++            const ask=ASK[act]?.(who);
++            b.onclick=!ask?go:()=>{
+                 if (b.nextElementSibling?.dataset?.partyConfirm) return;
+-                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.setAttribute('role','group');
+-                const text=document.createElement('span');text.textContent='Wirklich zahlen? Die Münzen gehen sofort über.';
+-                const yes=document.createElement('button');yes.type='button';yes.textContent='Ja, zahlen';yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
++                const row=document.createElement('span');row.className='av-confirm';row.dataset.partyConfirm='1';row.dataset.partyAsk=act;row.setAttribute('role','group');
++                const text=document.createElement('span');text.textContent=ask.text;
++                const yes=document.createElement('button');yes.type='button';yes.textContent=ask.yes;yes.dataset.partyYes=act;if(act==='pay')yes.dataset.partyPayYes='1';yes.className='av-btn av-btn-danger';yes.onclick=go;
+                 const no=document.createElement('button');no.type='button';no.textContent='Abbrechen';no.className='av-btn av-btn-small';no.onclick=()=>{row.remove();b.focus();};
+                 row.append(text,' ',yes,' ',no);b.after(row);no.focus();
+             };
+@@ -89,7 +97,7 @@ export function installPartyPanel(box,{state,content,revision,blocked,send,tell}
+             }
+             button(group,'Auswahl einladen','invite',()=>[...group.querySelectorAll('input:checked')].map(i=>i.value).join(',') || null);
+         }
+-        for(const a of actions.filter(a=>a.act!=='invite')) button(body,a.label,a.act,a.ref);
++        for(const a of actions.filter(a=>a.act!=='invite')) button(body,a.label,a.act,a.ref,a.act==='remove'?sceneHandle(s,content(),a.ref):null);
+         lockControls();
+     }
+     panel.ontoggle=()=>{ if (panel.open) draw(); else drawn=null; };
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index 9e720c33..fc2617df 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.275';
++export const ENGINE_VERSION = '4.3.0-c.6.6.276';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.275';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.276';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/native_actions.js b/avereth-engine/src/v4/native_actions.js
+index 8335c89b..56b78311 100644
+--- a/avereth-engine/src/v4/native_actions.js
++++ b/avereth-engine/src/v4/native_actions.js
+@@ -18,18 +18,38 @@ const ADMIN = new Set(['equip', 'unequip', 'take', 'drop', 'use']);
+ const objectQty = (arg) => { const m = /^(\S+)(?:\s+(\d{1,4}))?$/.exec(arg); return m ? { ref: m[1], qty: m[2] ? Number(m[2]) : null } : null; };
+ const ofQty = (qty) => (qty ? { qty } : {});
+ 
++/**
++ * .276 (review C4): a foe at hand (a hostile creature or a threat in the scene, an attack about to begin) answers what he
++ * does there, so no administration goes by the silent system path then (equip, unequip, take, drop, a restorative or
++ * food): the story or the fight's controls do it. Shared by the panes, the check before sending and #command itself.
++ * #rest keeps its own time and PULSE rules. Returns 'foes' or null.
++ */
++export function adminBlocked(state) {
++    return tacticalHere(state, { friendly: false }).length ? 'foes' : null;
++}
++
++/** .276 (review B2): the living people here who are not with him (a companion of his party is with him). */
++function othersHere(state) {
++    const members = state.party?.members || {};
++    return (state.scene?.present || []).filter((id) => id !== 'pc' && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead'
++        && !(members[id] && members[id].mode !== 'left'));
++}
++
+ /**
+  * F2 (review of .275): what #take moves at once is a free object nobody may keep: on the ground here, no holder, open
+- * access, no trader or seller here who could own it (a ware on a counter whose offer names no object is still his) and
+- * no foe at hand (the world could not answer a system action). Returns null when it may be taken at once, else why the
+- * story takes it instead (free text or a narrated turn): 'kept' | 'trader' | 'foes'.
++ * access and no foe at hand (the world could not answer a system action). .276 (review B2, GPR5): beside a person here
++ * who is not with him, a thing he did not lay down himself may be theirs or in their keeping, so the story takes it (the
++ * person can answer); a ware on a counter is a trader's. What he laid down himself (laid_by_pc) is his to take back.
++ * Returns null when it may be taken at once, else why the story takes it instead (free text or a narrated turn):
++ * 'kept' | 'foes' | 'trader' | 'person'.
+  */
+ export function takeBlocked(state, o) {
+     if (!o || o.holder?.entity || !groundAccess(state, o).ok) return 'kept';
+-    if (tacticalHere(state, { friendly: false }).length) return 'foes';
+-    // what he laid down himself (laid_by_pc) is his to take back, a trader here or not
+-    if (!o.laid_by_pc && (state.scene?.present || []).some((id) => id !== 'pc' && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && traderHere(state, id))) return 'trader';
+-    return null;
++    if (adminBlocked(state)) return 'foes';
++    if (o.laid_by_pc) return null;
++    const others = othersHere(state);
++    if (!others.length) return null;
++    return others.some((id) => traderHere(state, id)) ? 'trader' : 'person';
+ }
+ 
+ /** Direct controls reuse the story action handler and its ordinary event log. */
+@@ -44,6 +64,9 @@ export function nativeAction(state, content, text, msg) {
+     // a dead PC: the campaign has ended, as on the V3 route of a dead PC (engine.js); nothing is resolved here either
+     if (state.entities.pc?.status === 'dead')
+         return panel('Alaric is dead (0 HP). The campaign has ended; nothing further is resolved.');
++    // .276 (review C4): with a foe at hand the world answers: a turn of the story or the fight's controls instead
++    if (ADMIN.has(name) && adminBlocked(state))
++        return panel('Not with foes at hand: this is a turn of the story (or of the fight\'s controls). Nothing was done.');
+     let action;
+     if (name === 'equip') {
+         const held = carriedObjects(state, content);
+@@ -66,6 +89,7 @@ export function nativeAction(state, content, text, msg) {
+         const blocked = takeBlocked(state, o);
+         if (blocked === 'kept') return panel('Use #take <object id> [quantity] for a free object on the ground here. Something a person keeps, or in a shut container, is asked for or opened in the story.');
+         if (blocked === 'trader') return panel(`A trader is here: what lies in a shop or by a seller is bought or asked for in the story. Nothing was taken.`);
++        if (blocked === 'person') return panel('Someone is here: what lies by a person may be theirs or in their keeping; take it or ask for it in the story. Nothing was taken.');
+         if (blocked === 'foes') return panel('Not with foes at hand: picking it up is a turn of the story. Nothing was taken.');
+         if (a.qty !== null && (a.qty < 1 || a.qty > (o.qty ?? 1))) return panel(`There are ${o.qty ?? 1} of ${o.name} here.`);
+         action = {type:'take',object:o.id,...ofQty(a.qty)};
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index c8a40090..ec1d1525 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -3351,8 +3351,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         }
+         // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js).
+         // D9 (UI-1, GPR1): a trap he avoided on the way springs once a confirmed arrival lies on or beyond its room on
+-        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone
++        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone.
++        // .276 (review B1, Fachplan E1 §4.4): or once the known way he walked from where he stood to this confirmed arrival
++        // holds its room behind the start, whatever node of a leg the arrival is: the town before the hall, a place of the
++        // town or the road, one arrival for several legs, a place inside the destination. Only a roll he passed (one that
++        // caught him is a stop, booked where he stands), once (done), and never without a confirmed arrival
++        const walked = (dungeonOf(s, from) || dungeonOf(s, id)) ? (wayBetween(s, from, id).path || []) : [];
+         const passedOn = (k) => {
++            if (k.success !== true) return false;
++            if (walked.indexOf(k.at) > 0) return true;
+             if (!k.passed || !Array.isArray(k.path) || !Number.isInteger(k.index)) return false;
+             const a = k.path.indexOf(from), b = k.path.indexOf(id);
+             return a >= 0 && b >= 0 && a < k.index && b >= k.index;
+diff --git a/avereth-engine/tests/ui/e4_turncard.test.js b/avereth-engine/tests/ui/e4_turncard.test.js
+index 40fee417..c7ced065 100644
+--- a/avereth-engine/tests/ui/e4_turncard.test.js
++++ b/avereth-engine/tests/ui/e4_turncard.test.js
+@@ -50,7 +50,9 @@ test('E4: archived turns show damage, recovery, coin, items, level, readiness, c
+ });
+ 
+ test('E4 (D5): no card when nothing changed; never the chip "Keine mechanische Änderung"', () => {
+-    const m = model(U20, 51, 52);
++    // .276 (review B3): the former example 51→52 refuses a turn-in, which the card tells now (tests/ui/r276_turncard.test.js);
++    // this turn (an attack without effect) changed nothing and refused nothing
++    const m = model(U20, 33, 34);
+     assert.deepEqual(m.items, []);
+     assert.equal(turnCardHtml(m), '');
+     for (const [u, r] of turnPairs(U20, 60)) assert.doesNotMatch(turnCardHtml(model(U20, u, r)), /Keine mechanische Änderung/);
+diff --git a/avereth-engine/tests/ui/r276_engine.test.js b/avereth-engine/tests/ui/r276_engine.test.js
+new file mode 100644
+index 00000000..e4160f2c
+--- /dev/null
++++ b/avereth-engine/tests/ui/r276_engine.test.js
+@@ -0,0 +1,196 @@
++// .276 (review of .275, package C): engine rules at the edge. B1: a hidden trap Alaric avoided on the way is booked once
++// when the confirmed arrival lies behind its room on the way he walked, whatever node of a leg it is (the review's lead
++// probes on User20 M49/M50 as fixed tests). B2/C4/B8 follow below.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
++import { rec, foldChat } from '../../src/host.js';
++import { lineage } from '../../src/v4/domain.js';
++
++const content = await loadProductContent();
++const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
++const S3 = 'loc.old_crown_catacombs.l1_s3', S2 = 'loc.old_crown_catacombs.l1_s2', S1 = 'loc.old_crown_catacombs.l1_s1';
++const GATE = 'loc.old_crown_catacombs', HALL = 'loc.alderwatch.guild_hall', TOWN = 'loc.alderwatch';
++const QUEST = 'quest.clear_old_crown_catacombs_level_1';
++const upTo = (n) => structuredClone(FX.chat.slice(0, n + 1));
++function scripted(queue) { return async ({ purpose }) => { const next = queue.shift(); assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`); return next.content; }; }
++const evs = (chat, i, t) => (rec(chat[i])?.events || []).filter((e) => e.t === t);
++const outcomeOf = (chat, i) => rec(chat[i]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
++
++/** User20 M49 (the walk out of the catacombs to the hall, the trap feat.1 in part 2 avoided: d100 10 at 60 %) and M50 with an edited world report. */
++async function walkOut(edit, { commands = null } = {}) {
++    const chat = upTo(50);
++    delete chat[49].extra.avereth;
++    if (commands) chat[49].mes = commands.map((c) => c.quote).join(', ');
++    const answers = commands ? [{ purpose: 'plan', content: JSON.stringify({ commands }) }] : structuredClone(FX.answers['49']);
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(answers) });
++    const ans = structuredClone(FX.answers['50']);
++    const before = foldChat(chat.slice(0, 49)).state;
++    ans[0].content = JSON.stringify(edit(JSON.parse(ans[0].content), before));
++    delete chat[50].extra.avereth;
++    assert.ok(processReplyAny(chat, 50, content, {}).extract);
++    await runExtraction(chat, 50, content, scripted(ans));
++    const s = foldChat(chat).state;
++    return { chat, s, trap: s.features['feat.1'], checks: evs(chat, 50, 'check.recorded'), rejected: evs(chat, 50, 'delta.rejected').map((e) => [e.d.item?.type, e.d.rule]) };
++}
++const atHall = (x) => x;
++const instead = (at) => (x) => { x.deltas.find((d) => d.type === 'arrive' && d.at === HALL).at = at; x.expected['2'] = { arrived: false }; delete x.expected['3']; return x; };
++const only = (at) => (x) => { x.deltas = x.deltas.filter((d) => !(d.type === 'arrive' && d.at === S3) && d.type !== 'feature'); x.deltas.find((d) => d.type === 'arrive').at = at; x.expected = { 1: { arrived: true }, 2: { arrived: false } }; return x; };
++
++test('B1: the avoided trap is booked once on a confirmed arrival behind its room off the legs\' nodes (town, its place, the road)', async () => {
++    const booked = (r, name) => {
++        assert.equal(r.trap.hidden, false, `${name}: the trap is found`);
++        assert.equal(r.checks.filter((c) => c.d.feature === 'feat.1').length, 1, `${name}: exactly one check in the record`);
++        assert.ok(r.checks.find((c) => c.d.feature === 'feat.1').d.success, `${name}: the avoided roll, unharmed`);
++    };
++    booked(await walkOut(atHall), 'hall (as before)');
++    booked(await walkOut(instead(TOWN)), 'the town before the hall');
++    booked(await walkOut(only(TOWN)), 'the town only');
++    booked(await walkOut(instead(GATE)), 'the gate');
++    booked(await walkOut(instead(S1)), 'part 1');
++    // a place of the town and the road (the review's off-path variants)
++    const placeOf = (s) => Object.values(s.places).find((p) => p.id !== HALL && p.id !== TOWN && lineage(s, p.id).includes(TOWN))?.id;
++    const realmOf = (s) => lineage(s, TOWN).find((id) => s.places[id]?.kind === 'realm');
++    const place = await walkOut((x, s) => instead(placeOf(s))(x));
++    booked(place, `a place of the town (${place.s.scene.at})`);
++    const road = await walkOut((x, s) => instead(realmOf(s))(x));
++    booked(road, `the road (${road.s.scene.at})`);
++});
++
++test('B1: one arrival for several legs (to the gate, to the hall, turn-in): booked once, the contract paid as before', async () => {
++    const commands = [{ seq: 1, type: 'go', to: GATE, quote: 'i turn back and exit the dungeon' }, { seq: 2, type: 'go', to: HALL, quote: 'I then make my way back to the guild hall' },
++        { seq: 3, type: 'quest.turn_in', quest: QUEST, quote: 'turn the quest in' }];
++    const r = await walkOut(() => ({ expected: { 1: { arrived: true }, 2: { arrived: true }, 3: { handled_by: 'npc.counter_woman' } },
++        deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back to Alderwatch', minutes: 95 }, { seq: 2, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] }), { commands });
++    const springs = outcomeOf(r.chat, 49).conditionals.filter((k) => k.kind === 'spring');
++    assert.equal(springs.length, 1, 'one roll for the trap, by the first leg');
++    assert.equal(r.s.scene.at, HALL);
++    assert.equal(r.trap.hidden, false, 'the trap is found');
++    assert.equal(r.checks.filter((c) => c.d.feature === 'feat.1').length, 1, 'exactly one check');
++    assert.equal(r.s.quests[QUEST].status, 'completed', 'the turn-in as before');
++});
++
++test('B1 guards: short of the trap room nothing is booked; a way not taken books nothing; no second roll', async () => {
++    // the reply ends in part 3, before the trap room (part 2) on the way out
++    const short = await walkOut((x) => { x.deltas = x.deltas.filter((d) => !(d.type === 'arrive' && d.at === HALL) && d.type !== 'feature'); x.expected['2'] = { arrived: false }; delete x.expected['3']; return x; });
++    assert.equal(short.s.scene.at, S3);
++    assert.equal(short.trap.hidden, true, 'still hidden');
++    assert.equal(short.checks.filter((c) => c.d.feature === 'feat.1').length, 0, 'no check booked');
++    // no arrival at all: nothing
++    const none = await walkOut((x) => { x.deltas = x.deltas.filter((d) => d.type !== 'arrive' && d.type !== 'feature'); x.expected = { 1: { arrived: false }, 2: { arrived: false } }; return x; });
++    assert.equal(none.trap.hidden, true);
++    assert.equal(none.checks.length, 0);
++    // the way the GO took (out through part 2) is the only one rolled: one conditional, once
++    assert.equal(outcomeOf(short.chat, 49).conditionals.filter((k) => k.kind === 'spring').length, 1);
++});
++
++// ------------------------------------------------------------------------------------------------ B2, C4, B8
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++const { presentModel, inventoryModel } = await import('../../src/ui/model/panes.js');
++const { nativeAction, takeBlocked, adminBlocked } = await import('../../src/v4/native_actions.js');
++const { systemPreview, FOES } = await import('../../src/ui/model/system_actions.js');
++const { learnDurations, growthModel } = await import('../../src/ui/model/growth.js');
++const { validateActionSelection } = await import('../../src/action_input.js');
++const { carriedObjects } = await import('../../src/v4/trade.js');
++
++/** A system command played as the composer sends it: no model may be called. */
++async function system(chat, text) {
++    chat.push({ mes: text, is_user: true, is_system: false, extra: {} });
++    const calls = [];
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: async ({ purpose }) => { calls.push(purpose); throw new Error('no model call expected'); } });
++    return { calls, events: rec(chat.at(-1))?.events || [], panel: (rec(chat.at(-1))?.command?.panels || []).join(' ') };
++}
++
++test('B2: beside a person who is not with him, "Aufheben" is not offered and #take moves nothing (the weir basket, s01_stadt 98)', async () => {
++    const chat = structuredClone(SC.s01_stadt.chat.slice(0, 99));
++    const s = foldChat(chat).state;
++    const basket = presentModel(s, content).ground.find((g) => /weir basket/.test(g.name));
++    assert.ok(basket, 'the basket lies here');
++    assert.deepEqual([basket.take, basket.why], [false, 'person'], 'no button, its reason');
++    assert.equal(takeBlocked(s, s.objects[basket.id]), 'person', 'one shared check for pane and command');
++    const r = await system(chat, `#take ${basket.id}`);
++    assert.deepEqual(r.calls, []);
++    assert.match(r.panel, /Someone is here/);
++    assert.equal(JSON.stringify(foldChat(chat).state.objects[basket.id].holder), JSON.stringify(s.objects[basket.id].holder), 'nothing moved');
++    assert.ok(!r.events.some((e) => e.t === 'object.moved'));
++});
++
++test('B2: still taken at once: a free thing in an empty room, a find beside his own companion, his own thing laid down beside a person', async () => {
++    // the rusted sword in the empty catacomb room (User20)
++    const u20 = foldChat(FX.chat.slice(0, 24)).state, sword = presentModel(u20, content).ground.find((g) => /rusted old sword/.test(g.name));
++    assert.equal(sword?.take, true, 'the sword');
++    // the warden's ledger beside Ossen, who follows him (s07_kampf 61)
++    const led = foldChat(SC.s07_kampf.chat.slice(0, 61)).state, ledger = presentModel(led, content).ground.find((g) => /ledger/.test(g.name));
++    assert.ok(led.party.members['npc.ossen'] && led.party.members['npc.ossen'].mode !== 'left');
++    assert.equal(ledger?.take, true, 'the ledger beside his companion');
++    // his own thing, laid down beside the weir worker: his to take back
++    const chat = structuredClone(SC.s01_stadt.chat.slice(0, 99));
++    const own = carriedObjects(foldChat(chat).state, content).find((o) => /^obj\.loot\./.test(o.id) && !o.for_quests?.length && o.holder?.entity === 'pc');
++    const dropped = await system(chat, `#drop ${own.id}`);
++    assert.ok(dropped.events.some((e) => e.t === 'object.moved'), 'dropped');
++    const after = foldChat(chat).state, again = presentModel(after, content).ground.find((g) => g.id === own.id);
++    assert.equal(after.objects[own.id].laid_by_pc, true);
++    assert.equal(again?.take, true, 'his own thing beside a person is taken at once');
++});
++
++/** A calm state with a foe at hand (no fight begun): the Mossback Warrens, s01_stadt 35. */
++const foesAtHand = () => structuredClone(SC.s01_stadt.chat.slice(0, 35));
++
++test('C4: with a foe at hand nothing goes by the silent system path: equip, unequip, drop, a restorative or food', async () => {
++    const chat = foesAtHand(), s = foldChat(chat).state;
++    assert.ok(!s.encounter && !s.pending_combat?.length, 'no fight has begun');
++    // the commands themselves (as the composer sends them): nothing is done, no model is asked
++    const held = carriedObjects(s, content).find((o) => o.holder?.entity === 'pc');
++    const slot = Object.keys(s.entities.pc.sheet.equipment || {}).find((k) => s.entities.pc.sheet.equipment[k]);
++    for (const text of [`#drop ${held.id}`, `#equip ${held.id}`, ...(slot ? [`#unequip ${slot}`] : [])]) {
++        const before = foldChat(chat).state, r = await system(chat, text);
++        assert.deepEqual(r.calls, [], text);
++        assert.equal(JSON.stringify(foldChat(chat).state.objects), JSON.stringify(before.objects), `${text}: nothing moved`);
++        assert.equal(JSON.stringify(foldChat(chat).state.entities.pc.sheet.equipment), JSON.stringify(before.entities.pc.sheet.equipment), `${text}: nothing worn changed`);
++        assert.match(r.panel, /Not with foes at hand/, text);
++    }
++    // the pane and the check before sending read the same rule
++    assert.equal(adminBlocked(s), 'foes');
++    const inv = inventoryModel(s, content);
++    assert.equal(inv.foes, true);
++    const items = inv.groups.flatMap((g) => g.items);
++    assert.ok(items.every((i) => !i.equippable && !i.drop && i.useAs !== 'system'), JSON.stringify(items.map((i) => [i.name, i.equippable, i.drop, i.useAs])));
++    assert.ok(inv.worn.every((w) => !w.unequip));
++    for (const command of [{ type: 'drop', object: held.id }, { type: 'take', object: held.id }, { type: 'use', object: held.id, qty: 1 }])
++        assert.deepEqual(systemPreview(s, content, command), { ok: false, reason: FOES }, command.type);
++});
++
++test('C4: without a foe the administration stays a quick system action; #rest keeps its own rules', async () => {
++    const calm = foldChat(SC.s01_stadt.chat.slice(0, 99)).state;
++    const inv = inventoryModel(calm, content), items = inv.groups.flatMap((g) => g.items);
++    assert.notEqual(inv.foes, true);
++    assert.ok(items.some((i) => i.drop) && items.some((i) => i.useAs === 'system' || i.equippable), 'the quick actions are offered');
++    const chat = foesAtHand();
++    const r = await system(chat, '#rest 30');
++    assert.doesNotMatch(r.panel, /Not with foes at hand/, 'a rest is no administration of C4');
++});
++
++test('B8: "Bis zum Abend" is offered with its end and length only before 18:00; later only the fixed durations', () => {
++    const s = foldChat(SC.s10_charakter.chat.slice(0, 83)).state, day = Math.floor(s.clock.minute / 1440) * 1440;
++    const at = (hh, mm) => { const x = structuredClone(s); x.clock.minute = day + hh * 60 + mm; return x; };
++    assert.deepEqual(learnDurations(at(13, 5), content).map((d) => d.label), ['1 Stunde', '2 Stunden', '4 Stunden', 'Bis zum Abend – 18:00, 4 h 55 min']);
++    for (const [hh, mm] of [[18, 0], [18, 15], [19, 15], [21, 30], [23, 59]])
++        assert.deepEqual(learnDurations(at(hh, mm), content).map((d) => d.value), ['60', '120', '240'], `${hh}:${mm}`);
++    assert.equal(learnDurations(at(5, 0), content).at(-1).label, 'Bis zum Abend – 18:00, 13 h', 'before dawn: today\'s 18:00 lies ahead');
++    assert.deepEqual(growthModel(at(18, 15), content).durations.map((d) => d.value), ['60', '120', '240'], 'the pane reads the same list');
++});
++
++test('B8: checked again when sent: a typed "until evening" from 18:00 on is refused; before, it books the minutes to 18:00', () => {
++    const s = foldChat(SC.s10_charakter.chat.slice(0, 83)).state, day = Math.floor(s.clock.minute / 1440) * 1440;
++    const at = (hh, mm) => { const x = structuredClone(s); x.clock.minute = day + hh * 60 + mm; return x; };
++    const sel = { id: 'x', kind: 'train', learn: 'STR', until: 'evening' };
++    for (const [hh, mm] of [[18, 0], [18, 45], [21, 30]]) assert.equal(validateActionSelection(sel, at(hh, mm), content).reason, 'Bis zum Abend geht nur vor 18:00 Uhr; eine Dauer wählen.', `${hh}:${mm}`);
++    const ok = validateActionSelection(sel, at(13, 5), content);
++    assert.equal(ok.ok, true);
++    assert.equal(ok.mapped.commands[0].until, 'evening');
++    // the fixed durations stay open in the evening; learning, day caps and PULSE are the handler's as before
++    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60 }, at(21, 30), content).ok, true);
++});
+diff --git a/avereth-engine/tests/ui/r276_input.test.js b/avereth-engine/tests/ui/r276_input.test.js
+new file mode 100644
+index 00000000..5c20b9c5
+--- /dev/null
++++ b/avereth-engine/tests/ui/r276_input.test.js
+@@ -0,0 +1,145 @@
++// .276 (review of .275, B5–B7): the action area keeps its keys and its clicks to itself (src/ui/view/guard.js). The
++// effect in SillyTavern itself (no swipe, no regenerate, no confirmation or pane action by a double-click) is checked in
++// the host by tools/st_live/fix276_smoke.mjs; here the rules as pure functions.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { AREA_KEYS, keepKeys, clickGuard, controlKey } from '../../src/ui/view/guard.js';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat } from '../../src/host.js';
++import { installPartyPanel } from '../../src/ui_party.js';
++
++const click = (key, { detail = 1, x = 100, y = 100, t = 0, toggle = false } = {}) => ({ key, detail, x, y, t, toggle });
++
++test('B6: the second click of a double-click never confirms the row its first click opened', () => {
++    const g = clickGuard();
++    assert.equal(g(click('data-av-abandon=q1', { t: 0 })), true, 'the first click opens the confirmation');
++    assert.equal(g(click('data-av-abandon-yes=q1', { detail: 2, t: 180 })), false, 'the second click of the double-click is held back');
++    assert.equal(g(click('data-av-abandon-yes=q1', { detail: 3, t: 300 })), false, 'a triple click as well');
++    assert.equal(g(click('data-av-abandon-yes=q1', { t: 1400 })), true, 'a deliberate click later confirms');
++    // the same for every second step: drop of a contract piece, a payment, a class choice put off, a give row
++    for (const [open, yes] of [['data-av-drop-ask=i1', 'data-av-drop-yes=i1'], ['data-av-pay=d1', 'data-av-pay-yes=d1'],
++        ['data-av-decline=dec.class.e', 'data-av-decline-yes=dec.class.e'], ['data-party-action=remove|data-ref=npc.a', 'data-party-yes=remove']]) {
++        const h = clickGuard();
++        assert.equal(h(click(open)), true);
++        assert.equal(h(click(yes, { detail: 2, t: 150 })), false, yes);
++    }
++});
++
++test('B6: a quick second click at the same place counts as part of the double-click even when the browser does not', () => {
++    const g = clickGuard();
++    g(click('data-av-abandon=q1', { t: 0, x: 200, y: 300 }));
++    // the pointer moved a few pixels (beyond the system's double-click square): detail 1, still within 600 ms and 12 px
++    assert.equal(g(click('data-av-abandon-yes=q1', { t: 260, x: 207, y: 304 })), false);
++    // far away (a deliberate click on "Abbrechen" next to it) acts at once
++    assert.equal(g(click('data-av-abandon-no=q1', { t: 300, x: 290, y: 300 })), true);
++});
++
++test('B7: a double-click on a tab opens its pane; nothing in the pane is hit by the second click', () => {
++    const g = clickGuard();
++    assert.equal(g(click('#avereth-tab-party', { toggle: true, t: 0 })), true, 'the tab opens its pane');
++    assert.equal(g(click('data-party-action=remove|data-ref=npc.a', { detail: 2, t: 170 })), false, 'the pane control under the old tab position');
++    const h = clickGuard();
++    h(click('#avereth-tab-travel', { toggle: true }));
++    assert.equal(h(click('data-avereth-travel=go:loc.a', { detail: 2, t: 200 })), false, 'no travel draft');
++    // where the tab row does not move, the second click hits the same tab: it toggles once (the pane stays open)
++    const k = clickGuard();
++    k(click('#avereth-tab-quests', { toggle: true }));
++    assert.equal(k(click('#avereth-tab-quests', { detail: 2, t: 160, toggle: true })), false);
++    // a disclosure or a tab that came under the pointer only shows something: it opens (no send, no booking, no draft)
++    const d = clickGuard();
++    d(click('SUMMARY:Ossen · follow', { toggle: true }));
++    assert.equal(d(click('SUMMARY:Taktik anfragen', { t: 120, toggle: true })), true, 'the pane grew upwards: "Taktik anfragen" opens');
++    assert.equal(d(click('data-party-action=wait|data-ref=npc.ossen', { t: 200 })), false, 'an action there does not act');
++});
++
++test('Quick repeated clicks on the same control still act (no extra dialog, no lost step)', () => {
++    const g = clickGuard();
++    assert.equal(g(click('data-av-pt-plus=STR')), true);
++    assert.equal(g(click('data-av-pt-plus=STR', { detail: 2, t: 150 })), true, 'a stepper counts each click');
++    assert.equal(g(click('data-av-pt-plus=STR', { detail: 3, t: 300 })), true);
++    // a second click elsewhere, or a keyboard activation, is never held back
++    assert.equal(g(click('data-av-pt-minus=STR', { t: 350, x: 160 })), true);
++    assert.equal(g(click('data-av-assign-yes=points', { detail: 0, t: 360, x: 160 })), true, 'keyboard (detail 0)');
++    // a stale first click far away does not start a sequence
++    const h = clickGuard();
++    h(click('data-av-board=1', { t: 0, x: 10, y: 10 }));
++    assert.equal(h(click('data-av-turnin=q1', { detail: 2, t: 100, x: 400, y: 300 })), true);
++});
++
++test('controlKey: the identity of a control across redraws', () => {
++    const el = (attrs, tag = 'BUTTON', text = '') => ({ id: attrs.id || '', tagName: tag, textContent: text, attributes: Object.entries(attrs).filter(([k]) => k !== 'id').map(([name, value]) => ({ name, value })) });
++    assert.equal(controlKey(el({ id: 'avereth-tab-party' })), '#avereth-tab-party');
++    assert.equal(controlKey(el({ 'data-av-abandon': 'q1', class: 'x' })), 'data-av-abandon=q1');
++    assert.equal(controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.a' })), 'data-party-action=remove|data-ref=npc.a');
++    assert.notEqual(controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.a' })), controlKey(el({ 'data-party-action': 'remove', 'data-ref': 'npc.b' })));
++    assert.equal(controlKey(el({}, 'SUMMARY', ' Mehr (3) ')), 'SUMMARY:Mehr (3)');
++});
++
++test('B5: the keys the area handles go no further; Escape and other keys reach SillyTavern', () => {
++    const target = new EventTarget(), key = (k) => { const e = new Event('keydown', { cancelable: true }); Object.defineProperty(e, 'key', { value: k }); target.dispatchEvent(e); return e.cancelBubble; };
++    keepKeys(target);
++    for (const k of ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown', 'Enter', ' ']) assert.equal(key(k), true, k);
++    for (const k of ['Escape', 'Tab', 'a', 'F5']) assert.equal(key(k), false, k);
++    assert.ok(AREA_KEYS.has('Enter'), 'Ctrl+Enter (regenerate) and Alt+Enter (continue) on a control of the area stay there');
++    keepKeys(target); // installed once
++    assert.equal(key('ArrowRight'), true);
++});
++
++// B7 (D3): the Party pane on the same minimal stand-in for its few DOM calls as tests/ui/e10_party_pane.test.js
++class El {
++    constructor(tag) { Object.assign(this, { tagName: tag.toUpperCase(), children: [], parent: null, dataset: {}, attrs: {}, text: '', hidden: false, open: false, disabled: false, className: '', id: '' }); }
++    set textContent(t) { this.children = []; this.text = String(t); }
++    get textContent() { return this.text + this.children.map((c) => (typeof c === 'string' ? c : c.textContent)).join(''); }
++    append(...xs) { for (const x of xs) { if (typeof x !== 'string') { x.remove(); x.parent = this; } this.children.push(x); } }
++    replaceChildren() { for (const c of this.children) if (typeof c !== 'string') c.parent = null; this.children = []; this.text = ''; }
++    setAttribute(k, v) { this.attrs[k] = String(v); }
++    getAttribute(k) { return this.attrs[k] ?? null; }
++    after(n) { n.remove(); const p = this.parent; p.children.splice(p.children.indexOf(this) + 1, 0, n); n.parent = p; }
++    remove() { if (this.parent) { this.parent.children.splice(this.parent.children.indexOf(this), 1); this.parent = null; } }
++    get nextElementSibling() { return this.parent?.children.slice(this.parent.children.indexOf(this) + 1).find((c) => typeof c !== 'string') || null; }
++    focus() { focusedEl = this; }
++    closest(sel) { assert.equal(sel, '[data-party-tactics]'); for (let n = this; n; n = n.parent) if ('partyTactics' in n.dataset) return n; return null; }
++    *all() { for (const c of this.children) if (typeof c !== 'string') { yield c; yield* c.all(); } }
++    querySelectorAll(sel) {
++        if (sel === 'button,input,select') return [...this.all()].filter((n) => ['BUTTON', 'INPUT', 'SELECT'].includes(n.tagName));
++        if (sel === 'input:checked') return [...this.all()].filter((n) => n.tagName === 'INPUT' && n.checked);
++        throw new Error(`selector ${sel}`);
++    }
++}
++let focusedEl = null;
++const content = await loadProductContent();
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++
++test('B7 (D3): dismissing a companion and disbanding the party ask again in the same row; only "Ja, …" sends', () => {
++    const prior = globalThis.document;
++    globalThis.document = { createElement: (tag) => new El(tag) };
++    try {
++        const s = foldChat(SC.s09_party.chat).state, sent = [], box = new El('div');
++        installPartyPanel(box, { state: () => s, content: () => content, revision: () => 'r1', blocked: () => '', send: (t) => sent.push(t), tell: () => {} }).open();
++        const buttons = () => [...box.all()].filter((n) => n.tagName === 'BUTTON');
++        const find = (re) => buttons().find((b) => re.test(b.textContent));
++        const remove = find(/^Entfernen · /), disband = find(/^Party auflösen$/);
++        assert.ok(remove && disband, 'both are offered with companions here');
++        remove.onclick();
++        const row = remove.nextElementSibling;
++        assert.equal(row?.dataset.partyAsk, 'remove');
++        assert.match(row.textContent, /wirklich aus der Party entlassen\? Ob sie wieder mitkommt, entscheidet sie selbst\./);
++        assert.equal(focusedEl?.textContent, 'Abbrechen', 'the safe choice has the focus');
++        assert.deepEqual(sent, [], 'asking sends nothing');
++        find(/^Abbrechen$/).onclick();
++        assert.equal(remove.nextElementSibling?.dataset?.partyAsk, undefined, 'cancelled: the row is gone');
++        disband.onclick();
++        assert.equal(disband.nextElementSibling?.dataset.partyAsk, 'disband');
++        assert.deepEqual(sent, []);
++        find(/^Ja, auflösen$/).onclick();
++        assert.deepEqual(sent, ['#party disband']);
++        remove.onclick();
++        find(/^Ja, entlassen$/).onclick();
++        assert.deepEqual(sent, ['#party disband', `#party remove ${remove.dataset.ref}`]);
++        // everything else sends at once as before (no new dialog): waiting here, coming along, an invitation
++        const wait = find(/^(Hier warten|Mitkommen) · /);
++        if (wait) { wait.onclick(); assert.match(sent.at(-1), /^#party (wait|follow) /); }
++    } finally { globalThis.document = prior; }
++});
+diff --git a/avereth-engine/tests/ui/r276_turncard.test.js b/avereth-engine/tests/ui/r276_turncard.test.js
+new file mode 100644
+index 00000000..9f816cc4
+--- /dev/null
++++ b/avereth-engine/tests/ui/r276_turncard.test.js
+@@ -0,0 +1,146 @@
++// .276 (review of .275, B3 and C1): the turn card "Was hat sich geändert?" tells the steps that did not happen in plain
++// German (a refusal makes a card of its own, also when nothing else changed), concludes nothing from a booking still
++// missing while the reply streams or its world reading runs, reads an arrival inside the destination as reached, says
++// of a step that waited for the arrival that it can be sent again once he is there, and follows an edit with a new reply
++// although the old branch holds a later player message. The archived turns of the review's probes are the fixtures.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat, rec } from '../../src/host.js';
++import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
++import { turnChanges } from '../../src/ui/model/turn_changes.js';
++import { turnCardHtml, turnPairs } from '../../src/ui/view/turncard.js';
++import { placeName } from '../../src/v4/domain.js';
++
++const content = await loadProductContent();
++const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++const U20 = FX.chat;
++const card = (chat, u, r) => {
++    const before = foldChat(chat.slice(0, u)).state, after = foldChat(chat.slice(0, r + 1)).state;
++    const m = turnChanges(before, after, rec(chat[u]), rec(chat[r]) || null, content);
++    return { texts: m.items.map((i) => i.text), html: turnCardHtml(m), world: m.world, details: m.details };
++};
++const outcomeOf = (r) => (r?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d?.outcome || null;
++function scripted(queue) { return async ({ purpose }) => { const next = queue.shift(); assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`); return next.content; }; }
++const HALL = 'loc.alderwatch.guild_hall', TOWN = 'loc.alderwatch', GATE = 'loc.old_crown_catacombs';
++
++test('B3: a refused turn-in and board reading make a card in plain German, also with nothing else changed (User20 51→52)', () => {
++    const c = card(U20, 51, 52);
++    assert.ok(c.html, 'a card is shown');
++    assert.ok(c.texts.some((t) => /^Auftrag nicht abgegeben: „.+“ – nicht in einer Gildenhalle$/.test(t)), JSON.stringify(c.texts));
++    assert.ok(c.texts.some((t) => /^Brett nicht gelesen: „.+“ – hier hängt kein Gildenbrett$/.test(t)), JSON.stringify(c.texts));
++});
++
++test('B3: a turn-in of a contract already done, a narrated arrival without a journey, a walk refused (archived turns)', () => {
++    const done = card(SC.s08_handel.chat, 47, 48);
++    assert.ok(done.html && done.texts.some((t) => /^Auftrag nicht abgegeben: „.+“ – bereits abgeschlossen$/.test(t)), JSON.stringify(done.texts));
++    const room = card(SC.s01_stadt.chat, 73, 74);
++    const at = foldChat(SC.s01_stadt.chat.slice(0, 75)).state;
++    assert.ok(room.texts.some((t) => t === `Nicht angekommen: bleibt in ${at.places[at.scene.at].name}` || t.startsWith('Nicht angekommen: bleibt in ')), JSON.stringify(room.texts));
++    const sealed = card(SC.s07_kampf.chat, 61, 62);
++    const go = sealed.texts.find((t) => /^(Weg nicht genommen|Weiterreise nicht ausgeführt)/.test(t));
++    assert.ok(go, JSON.stringify(sealed.texts));
++    // the handler's own words never reach the card (they can be technical or name what is hidden)
++    assert.ok(!/sealed|guardian|level 2/i.test(sealed.texts.join(' ')), go);
++    assert.match(go, /^Weiterreise nicht ausgeführt: „.+“$/, 'a later walk of the message, told as with an unconfirmed stop (GPR1)');
++});
++
++test('B3: over every archived turn a refused game step or a refused arrival is never silent, and no raw reason is shown', () => {
++    let refusedTurns = 0, silent = [];
++    for (const [name, chat] of [['user20', U20], ...Object.entries(SC).map(([k, v]) => [k, v.chat])]) {
++        for (const [u, r] of turnPairs(chat, 9999)) {
++            const o = outcomeOf(rec(chat[u])), answer = rec(chat[r]);
++            const refused = (o?.resolutions || []).filter((x) => x.status === 'refused' && ['quest.turn_in', 'buy', 'sell', 'pay', 'give', 'go', 'quest.accept', 'board.read', 'take', 'activity'].includes(x.type));
++            const notArrived = (answer?.events || []).filter((e) => e.t === 'delta.rejected' && (e.d.item?.type === 'arrive' && ['no_go', 'passage', 'place', 'combat'].includes(e.d.rule)));
++            if (!refused.length && !notArrived.length) continue;
++            refusedTurns++;
++            const c = card(chat, u, r);
++            const told = c.texts.filter((t) => /nicht|unterbrochen|Nicht angekommen|erst nach der Ankunft/.test(t));
++            if (!c.html || !told.length) silent.push(`${name} ${u}->${r}`);
++            for (const x of refused) if (x.reason && x.reason.length > 12) assert.ok(!c.texts.some((t) => t.includes(x.reason)), `${name} ${u}: raw reason "${x.reason}"`);
++        }
++    }
++    assert.ok(refusedTurns >= 12, `turns with a refusal: ${refusedTurns}`);
++    assert.deepEqual(silent, [], 'refused without a word');
++});
++
++test('C1: while the reply streams or its world reading runs, the card concludes nothing from the arrival still missing', async () => {
++    const chat = structuredClone(U20.slice(0, 51));
++    delete chat[49].extra.avereth;
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(FX.answers['49'])) });
++    const stored = chat[50].extra.avereth;
++    // (a) the reply row without a record (streaming), (b) the host's stream placeholder, (c) processed, reading pending
++    delete chat[50].extra.avereth;
++    const a = card(chat, 49, 50);
++    chat[50].extra.avereth = { events: [], extraction: { status: 'incomplete' } };
++    const b = card(chat, 49, 50);
++    delete chat[50].extra.avereth;
++    assert.ok(processReplyAny(chat, 50, content, {}).extract);
++    const c = card(chat, 49, 50);
++    for (const [k, x] of Object.entries({ a, b, c })) assert.ok(!x.texts.some((t) => /nicht erreicht|unterbrochen|Nicht angekommen/.test(t)), `${k}: ${JSON.stringify(x.texts)}`);
++    assert.equal(c.world, 'pending');
++    assert.ok(c.texts.includes('Weltabgleich läuft'));
++    // (d) the reading applied: he is in the hall, the turn-in is done; the card says so and nothing contrary
++    await runExtraction(chat, 50, content, scripted(structuredClone(FX.answers['50'])));
++    const d = card(chat, 49, 50);
++    assert.ok(d.texts.includes(`Ort: ${placeName(foldChat(chat).state, HALL)}`), JSON.stringify(d.texts));
++    assert.ok(!d.texts.some((t) => /nicht erreicht|unterbrochen|steht noch aus/.test(t)), JSON.stringify(d.texts));
++    assert.ok(stored, 'the archived record was there');
++});
++
++/** User20 M49 again with a plan of its own and M50 with a world report of its own (the lead probes of the review). */
++async function replay(commands, report) {
++    const chat = structuredClone(U20.slice(0, 51));
++    delete chat[49].extra.avereth;
++    chat[49].mes = commands.map((c) => c.quote).join(', ');
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands }) }]) });
++    delete chat[50].extra.avereth;
++    assert.ok(processReplyAny(chat, 50, content, {}).extract);
++    await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify(report) }]));
++    return chat;
++}
++
++test('C1: an arrival inside the destination reaches it (the hall of the town he set out for; a part of the Dungeon)', async () => {
++    const town = await replay([{ seq: 1, type: 'go', to: TOWN, quote: 'I make my way back to Alderwatch' }],
++        { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
++    const t = card(town, 49, 50);
++    assert.equal(foldChat(town).state.scene.at, HALL, 'the engine booked the hall');
++    assert.ok(t.texts.some((x) => x.startsWith('Ort: ')), JSON.stringify(t.texts));
++    assert.ok(!t.texts.some((x) => /nicht erreicht|unterbrochen/.test(x)), JSON.stringify(t.texts));
++    // the reverse stays a journey not completed: set out for the hall, booked in the town
++    const short = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }],
++        { expected: { 1: { arrived: false } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: TOWN, evidence: 'reached the streets of Alderwatch' }] });
++    const s = card(short, 49, 50), st = foldChat(short).state;
++    assert.equal(st.scene.at, TOWN, 'the engine booked the town');
++    assert.ok(s.texts.includes(`Reise unterbrochen: ${placeName(st, HALL)} nicht erreicht (jetzt in ${placeName(st, TOWN)})`), JSON.stringify(s.texts));
++});
++
++test('C1: a step that had to wait for the arrival is said as such; after the confirmed arrival it can be sent again', async () => {
++    const chat = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
++        { expected: { 1: { arrived: true } }, deltas: [{ seq: 1, type: 'time', during: 'travel', evidence: 'the road back', minutes: 95 }, { seq: 1, type: 'arrive', at: HALL, evidence: 'pushed open the Guild hall door' }] });
++    const o = outcomeOf(rec(chat[49]));
++    assert.ok(o.resolutions.some((r) => r.type === 'activity' && r.reason === 'arrival pending'), JSON.stringify(o.resolutions));
++    const c = card(chat, 49, 50);
++    assert.equal(foldChat(chat).state.scene.at, HALL);
++    assert.ok(c.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich; jetzt erneut senden$/.test(t)), JSON.stringify(c.texts));
++    assert.ok(!c.texts.some((t) => /steht noch aus/.test(t)), JSON.stringify(c.texts));
++    // not arrived: the same step without the invitation to send it again
++    const away = await replay([{ seq: 1, type: 'go', to: HALL, quote: 'I make my way back to the guild hall' }, { seq: 2, type: 'activity', kind: 'rest', what: null, minutes: 30, until: null, quote: 'rest there for half an hour' }],
++        { expected: { 1: { arrived: false } }, deltas: [] });
++    const n = card(away, 49, 50);
++    assert.ok(n.texts.some((t) => /^Tätigkeit nicht ausgeführt: „.+“ – erst nach der Ankunft möglich$/.test(t)), JSON.stringify(n.texts));
++});
++
++test('C1: an edited earlier message with a new reply gets its card although the old branch holds a later player message', () => {
++    const base = structuredClone(SC.s01_stadt.chat.slice(0, 75));
++    const u = 73, reply = base[74];
++    assert.ok(base[u].is_user && !reply.is_user);
++    // the old branch after the edit: its reply, a later player message and its reply, all inactive; then the new reply
++    const chat = [...base.slice(0, 74), { ...structuredClone(reply), avereth_inactive: true }, { ...structuredClone(base[71]), avereth_inactive: true },
++        { ...structuredClone(base[72]), avereth_inactive: true }, structuredClone(reply)];
++    const pairs = turnPairs(chat);
++    assert.deepEqual(pairs.at(-1), [u, chat.length - 1], JSON.stringify(pairs.slice(-2)));
++});
+diff --git a/avereth-engine/tools/st_live/fix276_smoke.mjs b/avereth-engine/tools/st_live/fix276_smoke.mjs
+new file mode 100644
+index 00000000..eb0e7029
+--- /dev/null
++++ b/avereth-engine/tools/st_live/fix276_smoke.mjs
+@@ -0,0 +1,444 @@
++// .276 (review of .275): the corrections in the real SillyTavern host, on archived game states
++// (tests/ui/fixtures/scenarios.json.gz). Package A (B5–B7): keys pressed in the action area (tab row, select lists,
++// buttons; arrows, Home/End, Ctrl+Enter, Alt+Enter) start no generation, no swipe and no SillyTavern dialog, also when
++// the model call would come late; a double-click on an action never confirms its new confirmation row; a double-click on
++// a tab never hits a control of the pane it opens (no send, no draft); dismissing a companion and disbanding the party
++// ask again; a deliberate slow confirmation and repeated clicks on the same control still act.
++// Package B (B4, C1, B3): while the world reading of a journey runs the turn card says so and nothing about an arrival
++// still missing; once it is booked it names the place; the newest card is fully in view after a narrated journey and
++// after a system action when the chat stood at its end; a player who scrolled up keeps his place.
++// Package C (B2, C4, B8): no "Aufheben" for a thing beside a person who is not with him; with a foe at hand the
++// inventory offers no silent administration and says why; "Bis zum Abend" is offered with its end and length before
++// 18:00 and not in the evening.
++import fs from 'node:fs';
++import path from 'node:path';
++import { gunzipSync } from 'node:zlib';
++import { openPane } from './hub_helpers.mjs';
++
++let replies = null;
++export const fixResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
++
++export async function fixSmoke({ page, idle, calls, onReload, out }) {
++    const base = '/scripts/extensions/third-party/avereth-engine/';
++    const engine = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
++    const SC = JSON.parse(gunzipSync(fs.readFileSync(path.join(engine, 'tests/ui/fixtures/scenarios.json.gz')))).scenarios;
++    const checks = {}, shots = [], notes = {};
++    async function seed(chat) {
++        await page.evaluate(async () => {
++            const host = await import('/script.js');
++            for (let quiet = 0, i = 0; quiet < 6 && i < 400; i++) { await new Promise((r) => setTimeout(r, 50)); quiet = host.isChatSaving ? 0 : quiet + 1; }
++        });
++        await idle();
++        await page.evaluate(async (chat) => {
++            const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat.map((m) => ({ ...m, name: m.is_user ? c.name1 : c.name2 })));
++            delete c.chatMetadata.pending_action_input; await c.saveChat(); await c.reloadCurrentChat();
++        }, chat);
++        onReload(); await idle();
++        // a draft of an earlier step (or of the old build's double-click) belongs to that step: start each state without one
++        await page.evaluate(() => { const b = document.querySelector('#avereth-action-clear'); if (b && b.offsetParent !== null) b.click(); });
++    }
++    const snap = () => page.evaluate(async (base) => {
++        const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state;
++        const last = c.chat.at(-1);
++        return { length: c.chat.length, events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0),
++            swipe: [last?.swipe_id ?? null, last?.swipes?.length ?? null], lastText: String(last?.mes || '').slice(0, 120),
++            quests: Object.fromEntries(Object.entries(s.quests).map(([k, q]) => [k, q.status])),
++            members: Object.fromEntries(Object.entries(s.party?.members || {}).map(([k, m]) => [k, m.mode])) };
++    }, base);
++    const ui = () => page.evaluate(() => ({
++        draft: !document.querySelector('#avereth-action-send-row')?.hidden, chip: document.querySelector('#avereth-action-chip span')?.textContent || '',
++        input: document.querySelector('#send_textarea')?.value || '', status: document.querySelector('#avereth-action-status')?.textContent || '',
++        open: [...document.querySelectorAll('#avereth-panes > .av-pane')].filter((p) => p.open).map((p) => p.dataset.avTab),
++        popup: !!document.querySelector('dialog.popup[open]') || document.querySelector('#dialogue_popup')?.offsetParent != null,
++    }));
++    // where the old build already acted, the step's own control is gone: go on without it (the check above says so)
++    const tryClick = (sel) => page.locator(sel).first().click({ timeout: 3000 }).catch(() => {});
++    // review of .275 (B5): a call that comes a moment after the key is a call; watch for a while that nothing starts
++    const watch = async (ms = 3000) => {
++        const n = calls.length;
++        let started = false;
++        for (let t = 0; t < ms; t += 100) {
++            started ||= await page.evaluate(() => getComputedStyle(document.querySelector('#mes_stop')).display !== 'none');
++            await page.waitForTimeout(100);
++        }
++        if (started) await idle();
++        return { started, calls: calls.length - n };
++    };
++    const still = async (label, work, ms = 3000) => {
++        const before = await snap();
++        await work();
++        const w = await watch(ms), after = await snap(), u = await ui();
++        notes[label] = { started: w.started, calls: w.calls, swipe: [before.swipe, after.swipe], events: [before.events, after.events], popup: u.popup };
++        checks[label] = !w.started && w.calls === 0 && before.events === after.events && before.length === after.length
++            && JSON.stringify(before.swipe) === JSON.stringify(after.swipe) && before.lastText === after.lastText && !u.popup;
++        if (u.popup) { await page.keyboard.press('Escape').catch(() => {}); await page.waitForTimeout(300); }
++    };
++    const shot = async (name, width = 1180) => {
++        await page.setViewportSize({ width, height: 900 });
++        await page.waitForTimeout(150);
++        const file = path.join(out, `fix276_${name}_${width}.png`);
++        await page.screenshot({ path: file }).catch(() => {});
++        shots.push(path.basename(file));
++    };
++    const closeAll = async () => { await page.evaluate(() => { for (const p of document.querySelectorAll('#avereth-panes > .av-pane')) p.open = false; }); await page.waitForTimeout(100); };
++    // a human reads a new row before confirming it (the guard holds back a click at the same place within 600 ms)
++    const deliberate = () => page.waitForTimeout(900);
++    try {
++        await page.setViewportSize({ width: 1180, height: 900 });
++        // ------------------------------------------------------------ A / B5: keys in the action area
++        await seed(structuredClone(SC.s08_handel.chat));
++        await still('keysTabRowNoGeneration', async () => {
++            await page.locator('#avereth-tab-quests').focus();
++            for (const k of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
++        });
++        checks.keysTabRowMove = await page.evaluate(() => document.activeElement?.getAttribute('role') === 'tab');
++        await still('keysAfterTabClickNoGeneration', async () => {
++            await page.locator('#avereth-tab-inventory').click();
++            await page.keyboard.press('ArrowRight'); await page.waitForTimeout(80); await page.keyboard.press('ArrowLeft');
++        });
++        await closeAll();
++        await still('keysSelectNoGeneration', async () => {
++            await openPane(page, 'rest');
++            await page.locator('#avereth-rest select').focus();
++            for (const k of ['ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
++        });
++        checks.keysSelectStillChanges = await page.evaluate(() => document.querySelector('#avereth-rest select')?.selectedIndex === 1);
++        await closeAll();
++        await still('keysButtonNoGeneration', async () => {
++            await openPane(page, 'quests');
++            await page.locator('[data-av-abandon]').first().focus();
++            for (const k of ['ArrowRight', 'ArrowLeft', 'ArrowDown']) { await page.keyboard.press(k); await page.waitForTimeout(80); }
++        });
++        await closeAll();
++        // Ctrl+Enter (SillyTavern: regenerate, after its own question) and Alt+Enter (continue) on a tab
++        await still('keysCtrlEnterNoGeneration', async () => { await page.locator('#avereth-tab-quests').focus(); await page.keyboard.press('Control+Enter'); });
++        await still('keysAltEnterNoGeneration', async () => { await page.locator('#avereth-tab-quests').focus(); await page.keyboard.press('Alt+Enter'); });
++        await closeAll();
++        // SillyTavern's keys outside the action area are untouched: a listener of its kind on the document still gets the
++        // arrow pressed with no control focused, and does not get the one pressed on a tab
++        const reach = await page.evaluate(async () => {
++            const got = []; const probe = (e) => got.push(e.key);
++            document.addEventListener('keydown', probe);
++            const press = (el, key) => el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
++            document.activeElement?.blur();
++            press(document.body, 'ArrowUp');
++            press(document.querySelector('#avereth-tab-quests'), 'ArrowUp');
++            press(document.querySelector('#send_textarea'), 'ArrowUp');
++            document.removeEventListener('keydown', probe);
++            return got;
++        });
++        checks.keysOutsideReachST = reach.length === 2 && reach.every((k) => k === 'ArrowUp');
++        notes.keysOutside = reach;
++        // ------------------------------------------------------------ A / B6: a double-click on an action with a second step
++        await seed(structuredClone(SC.s08_handel.chat));
++        await openPane(page, 'quests');
++        const quest = await page.evaluate(() => document.querySelector('[data-av-abandon]')?.dataset.avAbandon || null);
++        await still('dblAbandonNoSend', async () => {
++            await page.locator(`[data-av-abandon="${quest}"]`).dblclick();
++            await page.waitForTimeout(200);
++            checks.dblAbandonRowShown = await page.locator(`[data-av-abandon-yes="${quest}"]`).isVisible();
++            const u = await ui();
++            checks.dblAbandonNoDraft = !u.draft && !/Aufgeben/.test(u.input);
++        }, 2500);
++        await shot('dbl_abandon');
++        await tryClick(`[data-av-abandon-no="${quest}"]`);
++        await idle();
++        await openPane(page, 'inventory');
++        const piece = await page.evaluate(() => document.querySelector('[data-av-drop-ask]')?.dataset.avDropAsk || null);
++        checks.dropAskOffered = !!piece;
++        await still('dblDropNoSend', async () => {
++            if (!piece) return;
++            await page.locator(`[data-av-drop-ask="${piece}"]`).dblclick();
++            await page.waitForTimeout(200);
++            checks.dblDropRowShown = await page.locator(`[data-av-drop-yes="${piece}"]`).isVisible();
++        }, 2000);
++        if (piece) await tryClick('[data-av-cancel]');
++        await idle();
++        await openPane(page, 'sheet');
++        await still('dblClassLaterNoSend', async () => {
++            await page.locator('[data-av-decline="dec.class.e"]').dblclick();
++            await page.waitForTimeout(200);
++            checks.dblClassLaterRowShown = await page.locator('[data-av-decline-yes="dec.class.e"]').isVisible();
++        }, 2000);
++        await tryClick('[data-av-growth-no]');
++        await idle();
++        // repeated clicks on the same control still count (a stepper), and a give row opens without giving
++        await page.locator('[data-av-pt-plus="STR"]').dblclick();
++        await page.waitForTimeout(200);
++        checks.stepperCountsBoth = (await page.locator('[data-av-pt-plus="STR"]').locator('xpath=..').innerText()).includes('+2');
++        await closeAll();
++        // a deliberate slow confirmation still acts: give up the contract (a narrated turn)
++        await seed(structuredClone(SC.s08_handel.chat));
++        await openPane(page, 'quests');
++        await page.locator(`[data-av-abandon="${quest}"]`).click();
++        await deliberate();
++        const n = calls.length;
++        await page.locator(`[data-av-abandon-yes="${quest}"]`).click();
++        await page.waitForTimeout(500);
++        await idle();
++        const gaveUp = await snap();
++        checks.slowConfirmActs = calls.length > n && gaveUp.quests[quest] !== 'active';
++        notes.slowConfirm = { calls: calls.length - n, status: gaveUp.quests[quest] };
++        // ------------------------------------------------------------ A / B7: a double-click on every tab
++        for (const sc of ['s09_party', 's08_handel', 's01_stadt', 's07_kampf']) {
++            await seed(structuredClone(SC[sc].chat));
++            const tabs = await page.evaluate(() => [...document.querySelectorAll('#avereth-tabs .av-tab')].filter((b) => !b.hidden && !b.disabled).map((b) => b.dataset.avTab));
++            const bad = [];
++            await still(`dblTabs_${sc}`, async () => {
++                for (const k of tabs) {
++                    await closeAll();
++                    await page.locator(`#avereth-tab-${k}`).dblclick();
++                    await page.waitForTimeout(250);
++                    const u = await ui();
++                    if (u.draft || u.open.length !== 1 || u.open[0] !== k) bad.push({ k, draft: u.draft, chip: u.chip, open: u.open });
++                }
++            });
++            checks[`dblTabsPaneOnly_${sc}`] = bad.length === 0;
++            notes[`dblTabs_${sc}`] = { tabs, bad };
++            await closeAll();
++        }
++        // ------------------------------------------------------------ A / B7: dismissing and disbanding ask again
++        await seed(structuredClone(SC.s09_party.chat));
++        const party0 = await snap();
++        const member = Object.entries(party0.members).find(([, m]) => m !== 'left')?.[0];
++        await openPane(page, 'party');
++        await still('partyAsksNoSend', async () => {
++            await tryClick(`#avereth-party-panel [data-party-action="remove"][data-ref="${member}"]`);
++            checks.removeAsks = await page.locator('#avereth-party-panel [data-party-yes="remove"]').isVisible()
++                && /wirklich aus der Party entlassen/.test(await page.locator('#avereth-party-panel [data-party-ask="remove"]').innerText());
++            await tryClick('#avereth-party-panel [data-party-ask="remove"] button:not([data-party-yes])');
++            await openPane(page, 'party');
++            await tryClick('#avereth-party-panel [data-party-action="disband"]');
++            checks.disbandAsks = await page.locator('#avereth-party-panel [data-party-yes="disband"]').isVisible();
++            await shot('party_disband_asks');
++            await tryClick('#avereth-party-panel [data-party-ask="disband"] button:not([data-party-yes])');
++            await openPane(page, 'party');
++            // a double-click on "Entfernen" opens the question only
++            await page.locator(`#avereth-party-panel [data-party-action="remove"][data-ref="${member}"]`).dblclick({ timeout: 3000 }).catch(() => {});
++            await page.waitForTimeout(200);
++            checks.dblRemoveAsksOnly = await page.locator('#avereth-party-panel [data-party-yes="remove"]').isVisible();
++        }, 2000);
++        // the deliberate confirmation dismisses (a system action, no model call)
++        await deliberate();
++        const m0 = calls.length;
++        await tryClick('#avereth-party-panel [data-party-yes="remove"]');
++        await page.waitForTimeout(500);
++        await idle();
++        const party1 = await snap();
++        checks.removeConfirmedActs = party1.members[member] === 'left' && calls.length === m0;
++        notes.remove = { member, before: party0.members[member], after: party1.members[member], calls: calls.length - m0 };
++        // ------------------------------------------------------------ B / C1, B4: a journey whose world reading comes later
++        const card = () => page.evaluate(() => {
++            const chat = document.querySelector('#chat'), el = [...chat.querySelectorAll('.av-turncard')].at(-1);
++            if (!el) return null;
++            const a = chat.getBoundingClientRect(), b = el.getBoundingClientRect();
++            const visible = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
++            return { text: el.textContent, height: Math.round(b.height), visible: Math.round(visible), full: visible >= b.height - 1, inLast: !!el.closest('.last_mes'), top: chat.scrollTop };
++        });
++        const journey = async (tag) => {
++            await openPane(page, 'travel');
++            const pick = await page.evaluate(() => [...document.querySelectorAll('#avereth-travel [data-avereth-travel]')].filter((b) => !b.disabled && /^go:loc\.[^:]+:$/.test(b.dataset.averethTravel))
++                .map((b) => ({ key: b.dataset.averethTravel, label: b.querySelector('.av-option-title')?.textContent || '' }))[0] || null);
++            if (!pick) return null;
++            const to = pick.key.split(':')[1];
++            replies = { narrator: `He sets off and reaches the place before long. ${tag}`,
++                extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: to, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: to, with: null, forced_by: null }], memory: null }) };
++            await page.locator(`[data-avereth-travel="${pick.key}"]`).click();
++            await page.waitForTimeout(150);
++            await page.locator('#avereth-action-send').click();
++            return { to, label: pick.label };
++        };
++        await seed(structuredClone(SC.s01_stadt.chat));
++        await page.evaluate(() => { const c = document.querySelector('#chat'); c.scrollTop = c.scrollHeight; });
++        const go1 = await journey('HUB_WORLD_DELAY');
++        checks.journeyOffered = !!go1;
++        if (go1) {
++            const during = await page.waitForFunction(() => {
++                const m = SillyTavern.getContext().chat.at(-1), el = document.querySelector('#chat .last_mes .av-turncard');
++                return !m?.is_user && m?.extra?.avereth?.extraction?.status === 'pending' && el ? el.textContent : null;
++            }, null, { timeout: 20000, polling: 50 }).then((h) => h.jsonValue()).catch(() => '');
++            await shot('card_while_reading');
++            await idle();
++            await page.waitForFunction(() => SillyTavern.getContext().chat.at(-1)?.extra?.avereth?.extraction?.status === 'applied', null, { timeout: 20000 }).catch(() => {});
++            await page.waitForTimeout(800);
++            const done = await card();
++            replies = null;
++            notes.journey = { go1, during, done };
++            checks.readingCardNoFalseInterruption = /Weltabgleich läuft/.test(during) && !/nicht erreicht|unterbrochen|Nicht angekommen/.test(during);
++            checks.readingCardNamesPlace = !!done && /Ort: /.test(done.text) && !/nicht erreicht|unterbrochen|Weltabgleich läuft/.test(done.text);
++            // B4: the newest card is in view after the turn (the chat stood at its end)
++            checks.cardInViewAfterJourney = !!done && done.inLast && done.full;
++            await shot('card_after_journey');
++        }
++        // B4: a system action (a rest of 30 minutes): its card is in view
++        await closeAll();
++        await page.evaluate(() => { const c = document.querySelector('#chat'); c.scrollTop = c.scrollHeight; });
++        await openPane(page, 'rest');
++        await page.locator('#avereth-rest select').selectOption('30');
++        await page.locator('#avereth-rest button').click();
++        await page.waitForTimeout(500);
++        await idle();
++        await page.waitForTimeout(500);
++        const rested = await card();
++        notes.rest = rested;
++        checks.cardInViewAfterSystemAction = !!rested && rested.inLast && rested.full && /\+30 min/.test(rested.text);
++        await shot('card_after_rest');
++        // B4: a player who scrolled up while the reading runs keeps his place when the card changes
++        await closeAll();
++        const go2 = await journey('HUB_WORLD_DELAY');
++        if (go2) {
++            await page.waitForFunction(() => SillyTavern.getContext().chat.at(-1)?.extra?.avereth?.extraction?.status === 'pending', null, { timeout: 20000, polling: 50 }).catch(() => {});
++            // what he reads: the first message in view and where it stands (the browser's scroll anchoring may move
++            // scrollTop by a few pixels to keep exactly that in place; a jump to the end would move it by hundreds)
++            const view = () => page.evaluate(() => {
++                const c = document.querySelector('#chat'), top = c.getBoundingClientRect().top;
++                const m = [...c.querySelectorAll('.mes')].find((x) => x.getBoundingClientRect().bottom > top + 1);
++                return { mesid: m?.getAttribute('mesid'), at: Math.round((m?.getBoundingClientRect().top ?? 0) - top), fromEnd: Math.round(c.scrollHeight - c.scrollTop - c.clientHeight) };
++            });
++            // a player scrolls up a moment after the reply came (SillyTavern's own scroll after rendering is done by then)
++            await page.waitForTimeout(300);
++            await page.evaluate(() => { const c = document.querySelector('#chat'); c.scrollTop = Math.max(0, c.scrollTop - 600); });
++            await page.waitForTimeout(200);
++            const before = await view();
++            await idle();
++            await page.waitForTimeout(800);
++            const after = await view();
++            replies = null;
++            notes.scrolledUp = { before, after };
++            // the same message in view at about the same place (the browser's scroll anchoring moves it by a few pixels
++            // when an older card above is taken away), the scroll up in effect, and no jump to the end
++            checks.scrolledUpKeepsPlace = before.fromEnd > 300 && before.mesid === after.mesid && Math.abs(after.at - before.at) <= 16 && after.fromEnd > 300;
++        }
++        // ------------------------------------------------------------ C / B2: a thing beside a person who is not with him
++        await seed(structuredClone(SC.s01_stadt.chat.slice(0, 99)));
++        await openPane(page, 'present');
++        const ground = await page.evaluate(() => [...document.querySelectorAll('#avereth-present li')].filter((li) => /weir basket/.test(li.textContent))
++            .map((li) => ({ text: li.textContent, take: !!li.querySelector('[data-av-take]') }))[0] || null);
++        notes.basket = ground;
++        checks.takeBesidePersonNotOffered = !!ground && !ground.take && /Jemand ist hier/.test(ground.text);
++        await shot('take_beside_person');
++        await closeAll();
++        // ------------------------------------------------------------ C / C4: the inventory with a foe at hand
++        await seed(structuredClone(SC.s01_stadt.chat.slice(0, 35)));
++        await openPane(page, 'inventory');
++        const inv = await page.evaluate(() => ({ note: document.querySelector('#avereth-inventory')?.textContent.includes('Gegner in der Nähe') || false,
++            quick: document.querySelectorAll('#avereth-inventory [data-av-drop], #avereth-inventory [data-av-drop-ask], #avereth-inventory [data-av-equip], #avereth-inventory [data-av-unequip], #avereth-inventory [data-av-use-now]').length }));
++        notes.inventoryFoes = inv;
++        checks.adminClosedWithFoes = inv.note && inv.quick === 0;
++        await shot('inventory_foes');
++        await closeAll();
++        // ------------------------------------------------------------ C / B8: the learning durations in the evening and at noon
++        const durations = async () => {
++            await openPane(page, 'sheet');
++            const box = page.locator('#avereth-sheet [data-av-learn-box] > summary');
++            if (await box.count()) { await box.click(); await page.waitForTimeout(100); }
++            return page.evaluate(() => [...document.querySelectorAll('#avereth-sheet [data-av-learn-duration] option')].map((o) => o.textContent));
++        };
++        await seed(structuredClone(SC.s01_stadt.chat.slice(0, 75)));
++        const evening = await durations();
++        await closeAll();
++        await seed(structuredClone(SC.s10_charakter.chat.slice(0, 83)));
++        const noon = await durations();
++        await closeAll();
++        notes.durations = { evening, noon };
++        checks.untilEveningNotOfferedLate = evening.length > 0 && !evening.some((t) => /Bis zum Abend/.test(t));
++        checks.untilEveningNamesEnd = noon.includes('Bis zum Abend – 18:00, 4 h 55 min');
++    } finally {
++        replies = null;
++        fs.writeFileSync(path.join(out, 'fix276_notes.json'), JSON.stringify({ notes, shots }, null, 2));
++    }
++    return checks;
++}
++
++/**
++ * .276: a new mock campaign on this build, started fresh by run_c.mjs (greeting, creation): a narrated turn, a system
++ * action (rest) and a typed journey; saved, the page reloaded and the chat opened again (the fold, the status bar, the
++ * projection and the turn cards are the same); one more turn; a swipe of the last answer and back (a revision); saved
++ * and reloaded once more. No archived state is used.
++ */
++export async function campaignSmoke({ page, idle, calls, send, getDriver, setDriver, out }) {
++    const base = '/scripts/extensions/third-party/avereth-engine/';
++    const checks = {}, notes = {};
++    const look = () => page.evaluate(async (base) => {
++        const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
++        const events = c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0);
++        return { length: c.chat.length, events, errors: (f.errors || []).length, turn: s.turn, minute: s.clock.minute, at: s.scene.at, hp: sh.hp, mp: sh.mp, coin: sh.coin_cp,
++            quests: Object.keys(s.quests || {}).length, verify: globalThis.averethProjection?.verify?.() ?? null,
++            status: document.querySelector('#avereth-statusbar')?.innerText.replace(/\s+/g, ' ').trim() || '', cards: document.querySelectorAll('#chat .av-turncard').length,
++            last: { swipe: c.chat.at(-1)?.swipe_id ?? 0, swipes: c.chat.at(-1)?.swipes?.length ?? 0 } };
++    }, base);
++    const same = (a, b) => ['length', 'events', 'turn', 'minute', 'at', 'hp', 'mp', 'coin', 'quests'].every((k) => a[k] === b[k]);
++    try {
++        const start = await look();
++        notes.start = start;
++        checks.freshCampaign = start.errors === 0 && start.turn >= 1 && start.length >= 3;
++        // a narrated turn of free text
++        await send('I look around and listen for a while.');
++        await idle();
++        // a system action (a rest of 30 minutes from the Rasten pane)
++        await openPane(page, 'rest');
++        await page.locator('#avereth-rest select').selectOption('30');
++        await page.locator('#avereth-rest button').click();
++        await page.waitForTimeout(500);
++        await idle();
++        const rested = await look();
++        checks.restBooked = rested.minute >= start.minute + 30 && rested.errors === 0;
++        // a typed journey from "Wege & Ziele" (the reply arrives there)
++        await openPane(page, 'travel');
++        const pick = await page.evaluate(() => [...document.querySelectorAll('#avereth-travel [data-avereth-travel]')].filter((b) => !b.disabled && /^go:loc\.[^:]+:$/.test(b.dataset.averethTravel))
++            .map((b) => b.dataset.averethTravel)[0] || null);
++        notes.journey = pick;
++        if (pick) {
++            const to = pick.split(':')[1];
++            replies = { narrator: 'He sets off and arrives before long.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: to, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: to, with: null, forced_by: null }], memory: null }) };
++            await page.locator(`[data-avereth-travel="${pick}"]`).click();
++            await page.waitForTimeout(150);
++            await page.locator('#avereth-action-send').click();
++            await page.waitForTimeout(500);
++            await idle();
++            replies = null;
++        }
++        const played = await look();
++        notes.played = played;
++        checks.journeyBooked = !pick || played.at === pick.split(':')[1];
++        checks.playedConsistent = played.errors === 0 && played.verify === true && played.cards > 0;
++        // saved, the page reloaded and the chat opened again
++        await getDriver().reload();
++        setDriver();
++        await idle();
++        const reloaded = await look();
++        notes.reloaded = reloaded;
++        checks.reloadSameState = same(played, reloaded) && reloaded.errors === 0 && reloaded.verify === true;
++        checks.reloadSameStatus = reloaded.status === played.status && reloaded.cards > 0;
++        // one more turn after the reload
++        await send('I nod and wait a moment.');
++        await idle();
++        const cont = await look();
++        notes.cont = cont;
++        checks.continuedAfterReload = cont.length === reloaded.length + 2 && cont.events > reloaded.events && cont.errors === 0 && cont.verify === true;
++        // a revision: swipe the last answer (a new version) and back
++        const n = calls.length;
++        await page.locator('#chat .last_mes .swipe_right').click();
++        await page.waitForFunction(() => getComputedStyle(document.querySelector('#mes_stop')).display !== 'none', null, { timeout: 3000 }).catch(() => {});
++        await idle();
++        const swiped = await look();
++        notes.swiped = { ...swiped, calls: calls.length - n };
++        checks.swipeNewVersion = swiped.last.swipe === 1 && swiped.last.swipes === 2 && swiped.errors === 0 && swiped.verify === true && calls.length > n;
++        await page.locator('#chat .last_mes .swipe_left').click();
++        await page.waitForTimeout(600);
++        await idle();
++        const back = await look();
++        notes.back = back;
++        checks.swipeBackSameState = back.last.swipe === 0 && same(cont, back) && back.errors === 0 && back.verify === true;
++        await getDriver().reload();
++        setDriver();
++        await idle();
++        const again = await look();
++        notes.again = again;
++        checks.revisionSavedAndReloaded = same(back, again) && again.last.swipe === 0 && again.last.swipes === 2 && again.errors === 0 && again.verify === true;
++    } finally {
++        replies = null;
++        fs.writeFileSync(path.join(out, 'campaign276_notes.json'), JSON.stringify(notes, null, 2));
++    }
++    return checks;
++}
+diff --git a/avereth-engine/tools/st_live/hub272_smoke.mjs b/avereth-engine/tools/st_live/hub272_smoke.mjs
+index 15e3eafe..0d4e2109 100644
+--- a/avereth-engine/tools/st_live/hub272_smoke.mjs
++++ b/avereth-engine/tools/st_live/hub272_smoke.mjs
+@@ -77,8 +77,12 @@ export async function hubSmoke({ page, idle, calls, onReload, out }) {
+         await page.locator('#avereth-tab-quests').focus();
+         await page.keyboard.press('ArrowRight');
+         checks.arrowKeys = await page.evaluate(() => document.activeElement?.id === 'avereth-tab-present');
++        // .276 (review of .275, B5): a model call that a key starts comes a moment later; watch for a while before the count
++        let started = false;
++        for (let t = 0; t < 3000; t += 100) { started ||= await page.evaluate(() => getComputedStyle(document.querySelector('#mes_stop')).display !== 'none'); await page.waitForTimeout(100); }
++        if (started) await idle();
+         const after = await world();
+-        checks.openReadCloseNoCall = calls.length === n0 && after.events === before.events && after.length === before.length;
++        checks.openReadCloseNoCall = !started && calls.length === n0 && after.events === before.events && after.length === before.length;
+         // the input stays usable; an open pane takes at most 46 % of the window
+         await page.locator('#avereth-tab-inventory').click();
+         const box = await page.evaluate(() => {
+diff --git a/avereth-engine/tools/st_live/isolated.mjs b/avereth-engine/tools/st_live/isolated.mjs
+index 6f2ac744..bd5d69f8 100644
+--- a/avereth-engine/tools/st_live/isolated.mjs
++++ b/avereth-engine/tools/st_live/isolated.mjs
+@@ -44,6 +44,10 @@ const MODES = {
+     growth274: { AVERETH_SMOKE_GROWTH274: '1' },
+     // E10 (M5, .275): the people of the scene as cards (tools/st_live/people275_smoke.mjs)
+     people275: { AVERETH_SMOKE_PEOPLE275: '1' },
++    // .276 (review of .275): keys, double-clicks, the party's second steps, the turn card (tools/st_live/fix276_smoke.mjs)
++    fix276: { AVERETH_SMOKE_FIX276: '1' },
++    // .276: a new mock campaign: turns, save, reload, continuation and a revision (tools/st_live/fix276_smoke.mjs)
++    campaign276: { AVERETH_SMOKE_CAMPAIGN276: '1' },
+     base: {},
+     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
+     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },
+diff --git a/avereth-engine/tools/st_live/party217_smoke.mjs b/avereth-engine/tools/st_live/party217_smoke.mjs
+index 563b6ebf..b2142712 100644
+--- a/avereth-engine/tools/st_live/party217_smoke.mjs
++++ b/avereth-engine/tools/st_live/party217_smoke.mjs
+@@ -52,7 +52,15 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
+             await page.fill('#send_textarea','#party');await page.click('#send_but');
+             if (act==='invite') await page.locator('#avereth-party-panel input[value="'+ref+'"]').check();
+             const button=page.locator('#avereth-party-panel [data-party-action="'+act+'"]'+(ref && act!=='invite'?'[data-ref="'+ref+'"]':''));
+-            await button.click();await idle();
++            await button.click();
++            // .276 (review B7, D3): dismissing a companion and disbanding the party ask again in the same row; the second
++            // step is deliberate (a person reads the question first); without the question nothing is clicked again
++            if (act==='remove' || act==='disband') {
++                const yes=page.locator('#avereth-party-panel [data-party-yes="'+act+'"]');
++                checks[act==='disband'?'nativeDisbandAsks':'nativeRemoveAsks']=await yes.isVisible().catch(()=>false);
++                if (await yes.count()) { await page.waitForTimeout(700); await yes.click(); }
++            }
++            await idle();
+         };
+         replies={party_decision:req=>{const {invitation,who}=JSON.parse(req.messages.at(-1).content);return JSON.stringify({invitation,who,decision:'accept'});}};
+         const start=calls.length;
+diff --git a/avereth-engine/tools/st_live/run_c.mjs b/avereth-engine/tools/st_live/run_c.mjs
+index 5a7ca96a..a441dfb4 100644
+--- a/avereth-engine/tools/st_live/run_c.mjs
++++ b/avereth-engine/tools/st_live/run_c.mjs
+@@ -6,6 +6,7 @@ import { bgSmoke } from './bg272_smoke.mjs';
+ import { opsSmoke } from './ops273_smoke.mjs';
+ import { growthSmoke, growthResponse } from './growth274_smoke.mjs';
+ import { peopleSmoke, peopleResponse } from './people275_smoke.mjs';
++import { fixSmoke, fixResponse, campaignSmoke } from './fix276_smoke.mjs';
+ import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
+ import { hostCostSmoke } from './host_cost_smoke.mjs';
+ import { prefixSmoke } from './prompt_prefix_smoke.mjs';
+@@ -211,7 +212,7 @@ const mock = http.createServer(async (req, res) => {
+         narrated.set(t?.key, n);
+         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
+     }
+-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? text;
++    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? peopleResponse(purpose,j) ?? fixResponse(purpose,j) ?? text;
+     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
+     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
+     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
+@@ -381,6 +382,13 @@ try {
+     await send('Mage');
+     await send('Flame Lance + Arcane Wave');
+     const afterCreation = calls.filter((c) => c.purpose === 'plan').length;
++    // .276: a new mock campaign on this build: turns, save, reload, continuation and a revision (tools/st_live/fix276_smoke.mjs)
++    let campaignChecks = null;
++    if (process.env.AVERETH_SMOKE_CAMPAIGN276 === '1') {
++        stealthProbeMode = true;
++        campaignChecks = await campaignSmoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
++        stealthProbeMode = false;
++    }
+     const startStatsFive = await page.evaluate(async () => {
+         const { foldChat } = await import('/scripts/extensions/third-party/avereth-engine/src/host.js');
+         const s = foldChat(SillyTavern.getContext().chat).state.entities.pc.sheet;
+@@ -650,6 +658,13 @@ try {
+         peopleChecks=await peopleSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+         stealthProbeMode=false;
+     }
++    // .276 (review of .275): keys, double-clicks, the party's second steps and the turn card (tools/st_live/fix276_smoke.mjs)
++    let fixChecks;
++    if (process.env.AVERETH_SMOKE_FIX276==='1') {
++        stealthProbeMode=true;
++        fixChecks=await fixSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
++        stealthProbeMode=false;
++    }
+     let streamingChecks;
+     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
+         stealthProbeMode = true;
+@@ -664,7 +679,7 @@ try {
+         stealthProbeMode = false;
+     }
+     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
+-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
++    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+ } catch (error) {
+     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
+         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
+@@ -702,6 +717,8 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
+     ...Object.fromEntries(Object.entries(result.opsChecks || {}).map(([k,v]) => [`ops273_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.growthChecks || {}).map(([k,v]) => [`growth274_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.peopleChecks || {}).map(([k,v]) => [`people275_${k}`,v])),
++    ...Object.fromEntries(Object.entries(result.fixChecks || {}).map(([k,v]) => [`fix276_${k}`,v])),
++    ...Object.fromEntries(Object.entries(result.campaignChecks || {}).map(([k,v]) => [`campaign276_${k}`,v])),
+     ...result.streamingChecks,
+     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

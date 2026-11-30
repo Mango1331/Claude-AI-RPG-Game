@@ -50,6 +50,19 @@ Ein Upload der Usertest-Dateien ist bereits der Auftrag zur Archivierung und una
 4. Natürliche Modellläufe sind andere Evidenz als Mock-/Replaytests. Echte Anfragen, Reasoning, Kosten, Revisionsfälle und Abbrüche getrennt dokumentieren. Laufende Tests auf **festem Checkout** beenden, nicht still im Prozess den Branch wechseln.
 5. GPT-Gegenreview vor allgemeiner Übernahme. Nur neue belegte Ursachen weiterverfolgen – keine endlose Patch-/Review-Schleife.
 
+## Spielstände vor der Beta – verbindlich seit 30.11.2026
+
+Nutzerentscheidung, gültig bis zu einer gegenteiligen Entscheidung:
+
+- **Neue Kampagnen** müssen auf dem jeweils aktuellen Build zuverlässig starten und sich spielen, speichern, laden und fortsetzen lassen. Eventlog, Zustandsintegrität, Speichern und Neuladen, Edit, Swipe und Regenerate müssen innerhalb desselben Builds funktionieren.
+- **Ältere Spielstände:** Spielstände älterer Builds müssen von neueren Builds weder geladen noch fortgesetzt werden können; Spielstände neuerer Builds müssen auf älteren Builds nicht funktionieren. Keine Migrationspflicht.
+- **Abnahmen:** Umfassende historische Kampagnenvergleiche sind kein Bestandteil regulärer Abnahmen; die neue Architektur wird nicht allein für historische Spielstände angepasst. Geprüft wird stattdessen eine auf dem Build neu begonnene Kampagne mit Speichern, Neuladen, Fortsetzung und einer Revision.
+- **Erhalten bleiben** historische Originale, Testbelege und archivierte Produktstände. Einzelne historische Fälle dürfen weiter mechanische Probleme reproduzieren, ohne dass daraus eine Kompatibilitätspflicht entsteht.
+- **Tests:** Bestehende sinnvolle Mechanik-Regressionstests bleiben erhalten. Die Regel ist keine Erlaubnis, tatsächliche Produktfehler durch abgeschwächte Tests zu verdecken.
+- **Beta:** Eine spätere Beta-Veröffentlichung und deren Kompatibilitätsstrategie entscheidet der Nutzer gesondert.
+
+[Kanon §0](02_DESIGN_KANON.md#0-aktuelle-kompatibilitätsentscheidung) · [Abnahme .276](recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#1-neue-verbindliche-entscheidung-spielstände-vor-der-beta)
+
 ## Dokumentation nur beim Etappenabschluss
 
 | Ort | Inhalt und Pflege |

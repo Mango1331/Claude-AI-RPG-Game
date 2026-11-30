@@ -583,13 +583,13 @@
 - **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Fachplan/Reviewer · **Forschung:** C
 - **Besitzstand:** .217–.244 dauerhafte Party, Begleiter-XP, Beuteteilung
 - **Offener Rest:** Party-Obergrenze, Wachstum der Begleiter, E-Söldner, Mehrfacheinladung in einem Zug
-- **Beobachtung:** Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E.
+- **Beobachtung:** Soziale Entwicklung nach PARTY-06 beschlossen, quantitative Optionen bleiben Forschung E. E-N1 plausible E-NPC-Erstausrüstung PARTY-07; E-N2 weitere mechanische Entwicklung nach C-/E-Erfahrung. Keine automatische Angleichung oder ungefragte Nutzung von Alarics Geld.
 - **Bedingung:** natürliches Spiel; Forschung C
 - **Quellenhinweise aus Bericht D:** PSF §4/§10/§12, Party-Fachplan Z. 138/148
 - **Aliase:** `INV:H-C08`, `REG:PARTY-05`
 - **Historische Kennungen:** `RPARTY.offen`, `R261CL.begleiter`
-- **Siehe:** [PROG-10](#prog-10), [PARTY-06](#party-06), [ENT-97](#ent-97), [ENT-98](#ent-98)
-- **Belege:** [Kanon Party](../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich) · [Party-Fachplanung §12](../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md) · [Bericht D §3 (PARTY-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Forschung C §9](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12)
+- **Siehe:** [PROG-10](#prog-10), [PARTY-06](#party-06), [ENT-97](#ent-97), [ENT-98](#ent-98), [ENT-107](#ent-107), [ENT-108](#ent-108), [PARTY-07](#party-07)
+- **Belege:** [Kanon Party](../02_DESIGN_KANON.md#dauerhafte-party-ab-der-serie-236244-verbindlich) · [Party-Fachplanung §12](../recherche/AVERETH_PARTY_SYSTEM_FACHPLANUNG.md) · [Bericht D §3 (PARTY-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#32-npc-und-party) · [Forschung C §9](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-N1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n1) · [Nutzerentscheidung und GPT-Präzisierung E-N2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n2) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md)
 
 <a name="party-06"></a>
 
@@ -597,13 +597,26 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung C, 30.11.2026) (C11-B/C12-B: eigene Anliegen und Kontext bei Einladung; kein Implementierungsauftrag) · **Forschung:** C/E
 - **Offener Rest:** Ausgesprochenes eigenes Anliegen als agenda, frei erzählt, veränderbar und beendbar, kein Auftrag/Turn-in. Bestehende individuelle Einladungsentscheidung mit eigener relevanter Geschichte, qualitativen Notizen, Ankern und Anliegen; keine Gruppenmeinung als zusätzlicher Aufruf. Tatsächlich veränderte relevante Situation/Beziehung kann erneute Einladung ermöglichen, Schutz vor identischer Wiederholung/Spam/Re-Roll bleibt. Wiederaufnahme und qualitative Wendepunkte, freiwillige Kooperation und Widerspruch; quantitative Entwicklung mit E.
-- **Beobachtung:** Einladungsaufruf erhält heute Merkmale, Beruf, Kampftemperament, Ort, Bedingungen und Aufträge, keine Beziehungsgeschichte; Party-Abschnitt entfiel in User21 in jedem Dungeonzug.
+- **Beobachtung:** Einladungsaufruf erhält heute Merkmale, Beruf, Kampftemperament, Ort, Bedingungen und Aufträge, keine Beziehungsgeschichte; Party-Abschnitt entfiel in User21 in jedem Dungeonzug. E-N2 stellt zusätzliche mechanische Entwicklung zurück; C11/C12 bleiben beschlossen und erzeugen keine automatischen Skill-, Ausrüstungs- oder Statänderungen.
 - **Bedingung:** Nach NPC-15; Zahlen und Ausrüstung mit Forschung E.
 - **Leitplanke:** Individuelle Zustimmung, Besitz, Vergütung, XP und Autonomie unverändert (Kanon, ENT-32, ENT-70); kein Haltungsgrenzwert erzeugt allein einen Austritt; keine Begleiter-Privatquests (ENT-77). Keine ungefragte Ausgabe von Alarics Geld, keine automatische Ausrüstungs-/Skilländerung oder Zustimmung/Ablehnung aus Haltungsnotiz; geheime Informationen Dritter nicht in Entscheidungsprompt.
 - **Spielerwunsch:** User21 („wenn es um Schüler oder Gefährten geht“)
 - **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/party_actions.js L163–164 Einladungsentscheidung`
-- **Siehe:** [PARTY-05](#party-05), [PROG-10](#prog-10), [QUEST-12](#quest-12), [ENT-77](#ent-77), [NPC-15](#npc-15), [ENT-97](#ent-97), [ENT-98](#ent-98), [NPC-14](#npc-14), [NPC-16](#npc-16), [PARTY-01](#party-01)
-- **Belege:** [Forschung C §9](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur) · [Entscheidung C11](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c11) · [Entscheidung C12](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md)
+- **Siehe:** [PARTY-05](#party-05), [PROG-10](#prog-10), [QUEST-12](#quest-12), [ENT-77](#ent-77), [NPC-15](#npc-15), [ENT-97](#ent-97), [ENT-98](#ent-98), [NPC-14](#npc-14), [NPC-16](#npc-16), [PARTY-01](#party-01), [ENT-108](#ent-108), [PARTY-07](#party-07)
+- **Belege:** [Forschung C §9](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#9-begleiter-und-party-als-langfristige-soziale-struktur) · [Entscheidung C11](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c11) · [Entscheidung C12](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-N2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n2)
+
+<a name="party-07"></a>
+
+### PARTY-07 · Rangpassende Ausrüstung neu materialisierter E-NPCs
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-N1; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Neu materialisierte E-Abenteurer mit zu Herkunft, Tätigkeit und Besitz passender ranggerechter Ausrüstung statt pauschal F-Startvorlage; nicht jeder E-NPC braucht E-Gear.
+- **Beobachtung:** rulesetTwoSheet materialisiert Ausrüstung aus Vorlage/Override, Statentwicklung separat; E-NPC-Vorlagen können F-Startausrüstung tragen.
+- **Bedingung:** Kleiner späterer Konsistenzpunkt nach .277, gesonderter Auftrag.
+- **Leitplanke:** Kein PC-Scaling, kein automatisches Umrüsten bekannter NPCs, keine Erzeugung weiterer Gegenstände bei Wiederkehr/Partybeitritt/Reload. Vermögen, Herkunft und individuelle Zustimmung bleiben.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/npcgen.js:114–149 rulesetTwoSheet`
+- **Siehe:** [PROG-10](#prog-10), [PARTY-05](#party-05), [PARTY-06](#party-06), [PROG-03](#prog-03), [ENT-107](#ent-107)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md) · [Begleiterdaten](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/companion_results.json) · [Nutzerentscheidung und GPT-Präzisierung E-N1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n1) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 ## KAMPF – Kampf und Aktionen
 
@@ -639,6 +652,7 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Monsteranalyse 28.10.) (Gate (Main/Minor, F→E) erfüllt; Nutzerentscheidungen der Monsteranalyse offen) · **Forschung:** G/E
 - **Offener Rest:** zuerst ein konterbarer Signaturtyp; zuerst ein Signaturtyp mit Gegenmöglichkeit
+- **Beobachtung:** M5/M6 mit je zwei Gefolgsleuten auch bei Guardian erschweren E-Solospiel erheblich; abgeschwächte artgerechte Variante mit optional einem Bossgefolgsmann noch zu prüfen. Keine Freigabe neuer Signatur-/Bossphasenmechanik durch E-R1/D1.
 - **Bedingung:** historisches Gate „nach Main/Minor und F→E“ ist seit .208/.263 erfüllt
 - **Leitplanke:** nur mit Enginewirkung
 - **Einwand:** GPT (Gegenreview Monsteranalyse, 28.10.): zuerst nur ein Signaturtyp mit Enginewirkung und taktischer Gegenmöglichkeit; ein Körperteil als Beute erzwingt keinen Kampfeffekt
@@ -646,8 +660,8 @@
 - **Quellenhinweise aus Bericht D:** K4, K17, MON B1/B3/B4, 141#14–28/71–87
 - **Aliase:** `INV:H-K05`, `REG:KAMPF-04`, `HIS:IK-G02`
 - **Historische Kennungen:** `33.K4`, `K20.K17`, `141.DUN.07`, `141.PRG.10`, `04.mem.bossphasen`, `RMON.B`
-- **Siehe:** [MON-05](#mon-05), [ENT-19](#ent-19)
-- **Belege:** [Monsteranalyse Paket B](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Codebeleg C10](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [MON-05](#mon-05), [ENT-19](#ent-19), [ENT-99](#ent-99), [ENT-102](#ent-102), [ENT-106](#ent-106), [PROG-11](#prog-11), [PROG-14](#prog-14)
+- **Belege:** [Monsteranalyse Paket B](../recherche/MONSTERDESIGN_ANALYSE_20261028.md) · [Codebeleg C10](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (KAMPF-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-G02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md)
 
 <a name="kampf-05"></a>
 
@@ -719,13 +733,15 @@
 - **Umsetzung:** teilweise · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (nie entschieden) · **Forschung:** G/E
 - **Besitzstand:** .208: offener Erstschlag verbraucht genau eine eigene Phase, echter Hinterhalt getrennt
 - **Offener Rest:** Gegner, die bereits angreifen, eröffnen; einfache Monstertaktik (nicht jeder rennt zum Spieler)
+- **Beobachtung:** E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen.
 - **Bedingung:** Beobachtung User21; Forschung E
 - **Leitplanke:** keine Gegner-KI-Simulation
 - **Spielerwunsch:** User02, User04, User18
 - **Quellenhinweise aus Bericht D:** U02 Z7, U04 Z3, U18_04 Z5
 - **Aliase:** `INV:H-K16`, `REG:KAMPF-09`
 - **Historische Kennungen:** `SU0511.firststrike`, `SU0611.firststrike`, `SU18B.ki`
-- **Belege:** [Abnahme .208 (offener Erstschlag)](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [User18](../testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt) · [Bericht D §3 (KAMPF-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+- **Siehe:** [ENT-99](#ent-99), [KAMPF-11](#kampf-11), [PROG-11](#prog-11)
+- **Belege:** [Abnahme .208 (offener Erstschlag)](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [User18](../testrun_10b/user-20261128-163231-265/USER_FEEDBACK_04.txt) · [Bericht D §3 (KAMPF-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [User21 Fortsetzung: Claude-Gegenreview K4](../testrun_10b/user-20261130-143042-276/fortsetzung_2/CODEX_GEGENREVIEW.md)
 
 <a name="kampf-10"></a>
 
@@ -747,12 +763,13 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Codex/Claude .208) (vor Zahländerung messen) · **Forschung:** E
 - **Offener Rest:** Prüfplan ohne Zahländerung
+- **Beobachtung:** Aktionsökonomie und rechtzeitige Rast wichtige Hebel. Fokus-Test variiert primär PC-Zielpriorität, nicht koordinierte Gegnerfokussierung; einige Vergleiche kombinieren Rast und Tränke. Sehr hohe Gruppenräumquote ist keine Unverwundbarkeit. PP/Level/Beute und echte Ambush-Eröffnung später berücksichtigen.
 - **Bedingung:** natürliche Daten; Forschung E
 - **Quellenhinweise aus Bericht D:** MM208 §2
 - **Aliase:** `INV:H-K13`, `REG:KAMPF-11`, `HIS:IK-E04`
 - **Historische Kennungen:** `R208MM.sidestep`, `FPBATCH22.T31`
-- **Siehe:** [KAMPF-13](#kampf-13)
-- **Belege:** [.208-Vergleich](../recherche/AVERETH_208_MAJOR_MINOR_RPG_VERGLEICH_BALANCE_2026-11-24.md) · [Bericht D §3 (KAMPF-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [KAMPF-13](#kampf-13), [ENT-99](#ent-99), [ENT-106](#ent-106), [PROG-11](#prog-11)
+- **Belege:** [.208-Vergleich](../recherche/AVERETH_208_MAJOR_MINOR_RPG_VERGLEICH_BALANCE_2026-11-24.md) · [Bericht D §3 (KAMPF-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 <a name="kampf-12"></a>
 
@@ -856,11 +873,12 @@
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (seit 22.11. nicht mehr geführt) · **Forschung:** E
 - **Spielerwunsch:** User04, User06
 - **Einwand:** Reviewer: kein pauschaler Bossbuff ohne Datenbeleg (ENT-33)
+- **Einwand:** Forschung E + GPT: getestete M2-Variante ist für Gruppen wenig wirksam (veränderte Stärke und Zahl); kein allgemeiner Ausschluss starker Einzelgegner. Optionales artgerechtes Gefolge und verteilte Begegnungen als neue Etagenrichtung, kein pauschaler Bossbuff.
 - **Quellenhinweise aus Bericht D:** U04 Z13, AK195
 - **Aliase:** `REG:MON-04`
 - **Historische Kennungen:** `S2111.bossstaerke`, `SU0611.boss`
-- **Siehe:** [ENT-33](#ent-33), [PROG-08](#prog-08)
-- **Belege:** [Bericht D §3 (MON-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+- **Siehe:** [ENT-33](#ent-33), [PROG-08](#prog-08), [ENT-99](#ent-99), [ENT-101](#ent-101), [PROG-11](#prog-11)
+- **Belege:** [Bericht D §3 (MON-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-D3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 <a name="mon-05"></a>
 
@@ -896,27 +914,28 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (E-Fachentscheidungen .263; XP nicht zu wenig (ENT-48)) · **Forschung:** E
 - **Besitzstand:** 5+0 .195, E-Rang .263; E-Waffen F×1,4, Richtpreise, XP-Rangabstand (.263)
-- **Offener Rest:** natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild
-- **Beobachtung:** User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe.
-- **Bedingung:** E-Erfahrung User21; Forschung E
+- **Offener Rest:** natürliche Beobachtung in User21; Kaufkraft beobachten, Materialwert-Drift vor D, F-fine-Schild E-Beobachtung in längerer natürlicher Kampagne: Klassen, PP/Evolution, XP-Teilung, Eröffnung/Hinterhalt, Solo/Party, Rast/Verbrauchsmittel und tatsächliche Kaufkraft. F-fine-Schild ist bereits belegter Besitzstand PROG-03.
+- **Beobachtung:** User21-Dungeonbalance in QUEST-04 erhalten; kein pauschaler Bossbuff, keine Änderung der PULSE-Chance, keine Neubalance in .277. Forschung D: Lohn-/XP-Spannen und Teilstufen, Nichtkampf-Faktoren, Gegenstandsbelohnungen und Kaufkraft mit E abstimmen; N14 kein Gildencredit bei Teilstufe, N9 neue Taten ohne Klassenwirkung. Keine Balancefreigabe. Forschung E: bei gleichstufigen gewöhnlichen Vergleichsgegnern rechnerisch 1,67 Kills/Level, nicht tatsächliches Spieltempo. Fünf natürliche Mage-Solo-F1-Räumungen ab L1/L2 bis L5; User21 L3→L7 durch Ghoul-Jagd, kein natürlicher E-Beleg. Tränke im betrachteten natürlichen Dungeonspiel ungenutzt. Neue Begegnungen erhöhen XP/Beute, kein XP-Nerf. F→E-Einkommensdelle siehe PROG-12.
+- **Bedingung:** Natürliche F-/E-Erfahrung insbesondere nach .277-Kampfkorrekturen; keine D+-Freigabe.
 - **Abweichende Einstufung der Quellberichte:** REG „umgesetzt als Fachentscheidung“, INV/HIS „teilweise“. Entschieden: teilweise (Beobachtung offen).
 - **Quellenhinweise aus Bericht D:** K8, U01 Z20, U04 Z13
 - **Aliase:** `INV:H-E04`, `REG:PROG-01`
 - **Historische Kennungen:** `33.K8`
-- **Siehe:** [ENT-48](#ent-48), [QUEST-04](#quest-04), [ENT-83](#ent-83), [ENT-86](#ent-86), [QUEST-13](#quest-13), [QUEST-01](#quest-01)
-- **Belege:** [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [E-Gegenreview](../recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) · [Bericht D §3 (PROG-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14)
+- **Siehe:** [ENT-48](#ent-48), [QUEST-04](#quest-04), [ENT-83](#ent-83), [ENT-86](#ent-86), [QUEST-13](#quest-13), [QUEST-01](#quest-01), [ENT-99](#ent-99), [ENT-100](#ent-100), [ENT-105](#ent-105), [ENT-110](#ent-110), [PROG-11](#prog-11), [PROG-12](#prog-12), [QUEST-14](#quest-14)
+- **Belege:** [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [E-Gegenreview](../recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) · [Bericht D §3 (PROG-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-D2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d2) · [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Nutzerentscheidung und GPT-Präzisierung E-W2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w2) · [Forschung E Beleg 1](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/01_IST_ZUSTAND_F_E_CODEBELEGE.md) · [Forschung E Beleg 6](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/06_NATUERLICHE_BELEGE.md) · [User21 Fortsetzung: Originalevents](../testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json)
 
 <a name="prog-02"></a>
 
 ### PROG-02 · Ränge D–S, B+-Passivkapazität, Wirtschaft vor D
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (bis E-Spielerfahrung) · **Forschung:** E
-- **Offener Rest:** Materialfaktor, D-Waffen ≈ ×1,4, Wirtschaft ≈ ×2,5, Skill-Rang S-B, Rare Defense; qualitative Rangschritte, E-Einstieg je Startstadt
-- **Bedingung:** E-Spielerfahrung
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (D+ weiterhin zurückgestellt; E-R1/R2/W1/W4 nur langfristige Zielrichtung, keine Produktfreigabe) · **Forschung:** E
+- **Offener Rest:** Qualitative Rangrichtung und D-Waffen-/Preistabelle beschlossen, konkrete D–S-Mechanik nicht freigegeben (PROG-13/14). Wirtschaftsrahmen HANDEL-09; offene Materialkalibrierung, Skill-Ranggrenzen D–S, B+-Passivkapazität, Rare Defense und E-Einstiege je Startstadt gesondert prüfen.
+- **Bedingung:** Ausreichende natürliche E-Erfahrung und ausdrückliche Nutzerfreigabe vor D; B/A/S eigene Fachentscheidungen.
 - **Quellenhinweise aus Bericht D:** K9, C261 §10.9
 - **Aliase:** `INV:H-E05`, `REG:PROG-02`, `HIS:IK-E01`
 - **Historische Kennungen:** `R261CL.wirtschaft`, `33.K9`, `KAN.bplus`
-- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Roadmap](../07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-102](#ent-102), [ENT-103](#ent-103), [ENT-109](#ent-109), [ENT-112](#ent-112), [PROG-13](#prog-13), [PROG-14](#prog-14), [HANDEL-09](#handel-09)
+- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Roadmap](../07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Entscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Bericht HIS §4 (IK-E01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [Forschung E Beleg 3](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/03_RANGPROGRESSION_F_BIS_S.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md)
 
 <a name="prog-03"></a>
 
@@ -924,13 +943,14 @@
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (F-fine-Schild .198; E-Waffenwerte .263) · **Forschung:** –
 - **Besitzstand:** f_shield_fine_def 5 (.198); e_weapon_values 20/25/31 (.263)
+- **Beobachtung:** E hat explizite Waffentabelle, D braucht eigene vollständige Kalibrierung (PROG-13); bestehende F-/E-Werte unverändert.
 - **Abweichende Einstufung der Quellberichte:** REG „offen (F-exceptional 22 > E-exceptional 20)“, INV „teilweise“. Am Code entschieden: umgesetzt; der Rangbruch besteht seit .263 nicht mehr. Weiter reichende Variante „Umfassend“ gehört zu PROG-02.
 - **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/gear.json:672–680` · `src/v4/items.js:286`
 - **Quellenhinweise aus Bericht D:** Analyse .195, Bossloot-Gegenreview Z. 71
 - **Aliase:** `REG:PROG-03`
 - **Historische Kennungen:** `S2111.ruestkalib`, `R195.schild`
-- **Siehe:** [PROG-02](#prog-02)
-- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+- **Siehe:** [PROG-02](#prog-02), [ENT-103](#ent-103), [PROG-13](#prog-13)
+- **Belege:** [E-Fachentscheidungen](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Bericht D §3 (PROG-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2)
 
 <a name="prog-04"></a>
 
@@ -938,12 +958,12 @@
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (Patch 9, .263) · **Forschung:** –
 - **Besitzstand:** Patch 9A–9D, .263 Rank-Evolution
-- **Beobachtung:** LP-/Lernraten nur falls Lernen unpraktisch
+- **Beobachtung:** LP-/Lernraten nur falls Lernen unpraktisch Meisterschaft langsamer als Level; P5 bei 18 PP/Kampf und 50/75/100 PP je Stufe mindestens 12/17/23 qualifizierte Kämpfe pro Skill. User21-Fortsetzung zwei weitere PC-Beförderungen (Basic Attack P2/22 PP, Flame Lance P2/15 PP), zuvor User15. Keine natürliche Evolution, kein natürlicher E-Beleg. E-K2 PP unverändert beobachten; E-K1/K3 neue Klassenwirkung nicht jetzt.
 - **Quellenhinweise aus Bericht D:** K14, K15, S-B
 - **Aliase:** `INV:H-E01`, `REG:PROG-04`
 - **Historische Kennungen:** `K20.K14`, `K20.K15`, `141.PRG.02`, `141.PRG.03`, `141.PRG.04`, `141.PRG.06`, `141.PRG.07`, `141.PRG.09`, `141.ALT.02`, `FPBATCH22.lp`
-- **Siehe:** [ENT-03](#ent-03), [ENT-04](#ent-04)
-- **Belege:** [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [Kanon §5](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Bericht D §3 (PROG-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+- **Siehe:** [ENT-03](#ent-03), [ENT-04](#ent-04), [ENT-104](#ent-104), [ENT-105](#ent-105), [ENT-106](#ent-106), [PROG-07](#prog-07), [PROG-08](#prog-08)
+- **Belege:** [Kanon §8](../02_DESIGN_KANON.md#8-welt-lore-und-organische-klassen) · [Kanon §5](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Bericht D §3 (PROG-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-K1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k1) · [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md) · [User21 Fortsetzung: Originalevents](../testrun_10b/user-20261130-143042-276/fortsetzung_2/originals/events_M49_M78.json)
 
 <a name="prog-05"></a>
 
@@ -963,13 +983,16 @@
 
 ### PROG-07 · Skill-Synergien und Elitefähigkeiten
 
-- **Umsetzung:** ungeklärt · **Entscheidung:** vorgeschlagen – Katalog (141er) (nur Blockebene überliefert) · **Forschung:** E
-- **Offener Rest:** nie spezifiziert; kein Code, kein Fachplan
+- **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Katalog (141er) (nur Blockebene überliefert) · **Forschung:** E
+- **Besitzstand:** Organischer Kombinationsdurchbruch in src/v4/skill_growth.js: zwei bekannte Skills nacheinander in drei passenden anspruchsvollen Kämpfen können geprüftes Entwicklungsangebot begründen; Annahme und Beleg-/Wirkungsgrenzen bleiben.
+- **Offener Rest:** Allgemeine Skill-Synergien/Elitefähigkeiten über diesen Durchbruch hinaus nicht spezifiziert oder beschlossen. Kein separates Synergiesystem beauftragt.
+- **Beobachtung:** GPT-Codeprüfung bestätigt Teilbesitzstand .276; natürliche Bewährung einer Kombination bisher nicht nachgewiesen.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/skill_growth.js:92 combination, 165–173 Kombinationsbelege`
 - **Quellenhinweise aus Bericht D:** 141#71–87
 - **Aliase:** `INV:H-E02`, `REG:PROG-07`
 - **Historische Kennungen:** `141.PRG.08`
-- **Siehe:** [KAMPF-04](#kampf-04)
-- **Belege:** [141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (PROG-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression)
+- **Siehe:** [KAMPF-04](#kampf-04), [ENT-105](#ent-105), [PROG-04](#prog-04)
+- **Belege:** [141-Index 71–87](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (PROG-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md)
 
 <a name="prog-08"></a>
 
@@ -977,8 +1000,8 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung D, 30.11.2026) (N9-B: bedeutsame Abenteuerleistungen zunächst ohne Klassenwirkung; kein Implementierungsauftrag) · **Forschung:** E
 - **Besitzstand:** Karriere-Statistik und kontextgebundene Feats (#feats, Patch 9D)
-- **Offener Rest:** bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf classQuality().
-- **Bedingung:** Aufzeichnung Phase 2; Wirkung auf Klassenqualität und abgestufte Solo-Bosstaten weiterhin mit E entscheiden.
+- **Offener Rest:** bedeutsame Taten als Entwicklungsbeleg (solo, Erstbezwingung, Stufenabstand); Tatenbuchstufen für Siege über Höherstufige Phase 2: echte bedeutsame Abenteuerleistungen mit stabilen Tatschlüsseln einmal aufzeichnen; nicht jeden Botengang als außergewöhnliche Tat. Keine automatische neue Wirkung auf classQuality(). E-K1 besondere neue Taten zunächst ohne Klassenwirkung. E-K3 später belegte außergewöhnliche individuelle Gruppenleistung (Schutz/Kontrolle/Rettung/Taktik) als mögliche eigene Nachweisart, ohne heutige ≥50%-Schadensregel zu senken. Kein Rare-Credit aus bloßer Teilnahme.
+- **Bedingung:** Aufzeichnung nach D N9/Phase 2, kein classQuality()-Seiteneffekt; konkrete Klassenwirkung und Gruppennachweise erst nach natürlicher E-Erfahrung gesondert entscheiden.
 - **Leitplanke:** Keine ungeplante Rare-/Legendary-Freigabe durch neue feats; vorhandene Klassenregeln unverändert. Abenteuer-XP und Tatenbuch deduplizieren, Kampf-XP unverändert.
 - **Spielerwunsch:** User04
 - **Abweichende Einstufung der Quellberichte:** REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.
@@ -986,8 +1009,8 @@
 - **Quellenhinweise aus Bericht D:** U04 Z13, 07 (292a4372), Bossloot-Plan
 - **Aliase:** `INV:H-E07`, `REG:PROG-08`
 - **Historische Kennungen:** `S2111.tatenbuch`
-- **Siehe:** [MON-04](#mon-04), [MON-06](#mon-06), [TECH-02](#tech-02), [ENT-79](#ent-79), [ENT-81](#ent-81), [ENT-83](#ent-83), [QUEST-03](#quest-03), [QUEST-12](#quest-12)
-- **Belege:** [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §3 (PROG-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N9](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md)
+- **Siehe:** [MON-04](#mon-04), [MON-06](#mon-06), [TECH-02](#tech-02), [ENT-79](#ent-79), [ENT-81](#ent-81), [ENT-83](#ent-83), [QUEST-03](#quest-03), [QUEST-12](#quest-12), [ENT-104](#ent-104), [ENT-106](#ent-106), [PROG-04](#prog-04)
+- **Belege:** [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht D §3 (PROG-08)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N9](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-K1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k1) · [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md)
 
 <a name="prog-09"></a>
 
@@ -1005,12 +1028,64 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Roadmap 21.11. (Rare+-Wachstum offen) · **Forschung:** C/E
 - **Besitzstand:** Menschliche NPCs Basis 5, fünf Punkte je Level (.197); menschliche NPCs Basis 5 und 5 Punkte je Level (.197)
-- **Offener Rest:** Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt
-- **Beobachtung:** Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E.
+- **Offener Rest:** Rare+-Wachstum, NPC-Lernvorhaben, Annahme von Klassen-/Passive-Angeboten; Rare+-Statwachstum: .195 „keine neue Regel“, späterer Wunsch ungeklärt NPC-Signatur-Evolutionen, weitere Lern-/Kauf- und Rare+-Entwicklung gesondert nach C-/E-Daten; keine Stat-/Levelangleichung am PC.
+- **Beobachtung:** Forschung C: qualitative Begleiterentwicklung als Wendepunkte/Wünsche (PARTY-06); Zahlen bleiben Forschung E. F-Begleiter im simulierten Vergleich oft nahe PC, ab E strukturell schwächer; keine natürliche E-Abnahme. Rangpassende Erstausrüstung PARTY-07, weitere Entwicklung E-N2 erst nach C/E.
+- **Bedingung:** Weitere mechanische Entwicklung nach natürlicher C-/E-Erfahrung; soziale Anliegen PARTY-06 und Erstausrüstung PARTY-07 separat.
 - **Aliase:** `INV:H-E06`, `HIS:IK-C05`
 - **Historische Kennungen:** `S2111.rareplus`
-- **Siehe:** [PARTY-05](#party-05), [PARTY-06](#party-06), [ENT-97](#ent-97)
-- **Belege:** [Kanon §5 (.195/.197)](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht HIS §4 (IK-C05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md)
+- **Siehe:** [PARTY-05](#party-05), [PARTY-06](#party-06), [ENT-97](#ent-97), [ENT-107](#ent-107), [ENT-108](#ent-108), [PARTY-07](#party-07)
+- **Belege:** [Kanon §5 (.195/.197)](../02_DESIGN_KANON.md#5-kampf-und-progression) · [Roadmap 21.11. §1](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/292a4372654f027fb579bf8e338ff9d25d981da7/07_ROADMAP_NACH_10B_ENTWURF.md) · [Bericht HIS §4 (IK-C05)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung C (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md) · [Nutzerentscheidung und GPT-Präzisierung C11](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c11) · [Forschung C Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-N1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n1) · [Nutzerentscheidung und GPT-Präzisierung E-N2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n2) · [Forschung E Beleg 4](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/04_KLASSEN_SKILLS_TATEN_BEGLEITER.md)
+
+<a name="prog-11"></a>
+
+### PROG-11 · Dungeonetagen für die obere Bandhälfte (F L10–14, E L25–29)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-D1/E-D2/E-D3; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Zusätzliche statisch etablierte anspruchsvollere F-/E-Etagen oder Dungeons; M1 als Grundrichtung, optional artgerechtes einzelnes Bossgefolge, kein starres Fünf-Kämpfe-Profil. Bestehende Etagen behalten ihre Profile.
+- **Beobachtung:** Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet.
+- **Bedingung:** Nach .277/K4-Abnahme und gezielter F-/E-/Rogue-Beobachtung; konkretes Etagenprofil separat kalibrieren; mit D/G und F-Kosten abstimmen.
+- **Leitplanke:** Keine PC-/Gruppenskalierung, globale role_spans-Anhebung, pauschaler Bossbuff, PULSE-Eingriff oder neuer Levelzugangsriegel. Entwicklung, XP, Beute, Verbrauchsmittel und Aufwand mitprüfen; keine kompensatorische XP-Kürzung.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/rules.json living.role_spans` · `src/v4/living.js:72 spansFor`
+- **Siehe:** [QUEST-04](#quest-04), [PROG-01](#prog-01), [KAMPF-11](#kampf-11), [ENT-99](#ent-99), [ENT-100](#ent-100), [ENT-101](#ent-101)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [Experiment V, Wachstum](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/grow_results.json) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-D2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d2) · [Nutzerentscheidung und GPT-Präzisierung E-D3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d3) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
+
+<a name="prog-12"></a>
+
+### PROG-12 · Einkommensdelle am F→E-Übergang (Proven L15–17 unter Novice L12–14)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Nutzer (Forschung E, 30.11.2026) (E-W2; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Richtwertdifferenz beobachten; weder Proven-Lohn jetzt anheben noch Delle endgültig festschreiben. Alternative 300–450 cp bleibt Vorschlag.
+- **Beobachtung:** F L12–14: 350–600 cp; E L15–17: 100–200 cp. Modellierte Einkommen, kein natürlicher E-Wirtschaftsbeleg.
+- **Bedingung:** Natürliche E-Erfahrung: Auftragssortiment, F-Aufträge nach Beförderung, Risiko/Aufwand, Netto-Kaufkraft, Verkäufe/Parteianteile und Lernzugang.
+- **Leitplanke:** Keine automatische Lohnerhöhung durch Rang. Keine aktuellen Wertänderungen.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `content/rules.json guild.outdoor_boards`
+- **Siehe:** [PROG-01](#prog-01), [HANDEL-09](#handel-09), [ENT-110](#ent-110)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung E Beleg 6](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/06_NATUERLICHE_BELEGE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w2) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
+
+<a name="prog-13"></a>
+
+### PROG-13 · D-Waffen- und Preistabelle vor jeder D-Freigabe
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-R2/E-W4; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Explizite vollständige D-Waffentabelle je Qualität und Familie, D-Preistabelle, Prüfung von Rüstung, Schild, Beuteprofilen, Profilauflösung und Handel. Waffen etwa ×1,4, Wirtschaft etwa ×2,5 als Orientierung.
+- **Beobachtung:** Generische D-Fortschreibung ergibt laut Beleg bei exceptional ATK 29 statt E 31 und niedrigeren Richtpreis; itemProfile besitzt eigene E-Tabelle.
+- **Bedingung:** Vor gesondert freizugebender D-Entwicklung; natürliche E-Erfahrung.
+- **Leitplanke:** Keine aktuellen F/E- oder Bestandswertänderungen; keine globale Formel jetzt. Kein D-Profil unter gleichwertigem E-Profil durch generischen Rückfall; D+ nicht freigegeben.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/items.js:241–322 itemProfile/valueOf/gearRetailPrice`
+- **Siehe:** [PROG-02](#prog-02), [PROG-03](#prog-03), [HANDEL-09](#handel-09), [PROG-14](#prog-14), [ENT-103](#ent-103), [ENT-112](#ent-112)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 1](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/01_IST_ZUSTAND_F_E_CODEBELEGE.md) · [Forschung E Beleg 3](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/03_RANGPROGRESSION_F_BIS_S.md) · [Preistabelle](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/econ_table.json) · [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2) · [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
+
+<a name="prog-14"></a>
+
+### PROG-14 · Qualitative Rangschwellen D–S statt linearer Fortschreibung (Modell R2)
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-R1; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Moderate Zahlen mit qualitativen Unterschieden; D mögliche Vertiefung, C außergewöhnliche Technik/regionale Bedeutung, B Half-Divine und mögliche neue Mechanik, A/S Seltenheit/Weltwirkung als Leitbilder.
+- **Beobachtung:** Theoretische Fortschreibung zeigt relative Annäherung; D–S-Qualitätsmechanik nicht simuliert oder abgenommen.
+- **Bedingung:** Konkrete D-Planung erst nach E-Erfahrung und Freigabe; B+-Mechanik, Slots, A/S und möglicher späterer R3-Zahlensprung gesondert entscheiden.
+- **Leitplanke:** Keine starre Freischaltliste, Skill-/Klassenbäume, universelle geometrische Rangmacht oder dynamische PC-Skalierung; keine endgültige D–S-Kalibrierung.
+- **Siehe:** [PROG-02](#prog-02), [PROG-13](#prog-13), [KAMPF-04](#kampf-04), [ENT-102](#ent-102)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 3](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/03_RANGPROGRESSION_F_BIS_S.md) · [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 ## QUEST – Aufträge und Dungeons
 
@@ -1019,15 +1094,15 @@
 ### QUEST-01 · Neue Abenteuer- und Questfamilien (Aufklärung, Schutz, Rettung, Beschaffung/Bergung, organische Abenteuer)
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung D, 30.11.2026) (N1/N2/N4/N13: Zielbausteine und neue Familien gestaffelt; kein Implementierungsauftrag) · **Forschung:** D
-- **Offener Rest:** Phase 1: ein variabler Boardplatz, REACH/FIND/RECOVER für tatsächlich prüfbare Erkundung, Suche und Bergung. DEFEAT/CLEAR unverändert anbinden. Phase 2: BRING/HANDOVER/DEFEAT_ONE (Rettung, Eskorte, Lieferung, Einzelziel), Folgeaufträge und Tatenbuch. Phase 3: GUARD/LEARN und ausgewiesene gewaltfreie Lösungen; persönliche Vorhaben separat. Weitere Belohnungen mit E (N11).
+- **Offener Rest:** Phase 1: ein variabler Boardplatz, REACH/FIND/RECOVER für tatsächlich prüfbare Erkundung, Suche und Bergung. DEFEAT/CLEAR unverändert anbinden. Phase 2: BRING/HANDOVER/DEFEAT_ONE (Rettung, Eskorte, Lieferung, Einzelziel), Folgeaufträge und Tatenbuch. Phase 3: GUARD/LEARN und ausgewiesene gewaltfreie Lösungen; persönliche Vorhaben separat. Weitere Belohnungen mit E (N11). E-B1/B3: R-A als Ausgangsmodell mit Familienlohnorientierung, tatsächlicher Schwierigkeit und bestehendem XP-Typ; R-C spätere optionale Alternative. Gewöhnliche Gegenstandsbelohnungen im Vertragsrang zunächst höchstens fine, seltene spätere Ausnahme gesondert. Teilstufe QUEST-13.
 - **Beobachtung:** Nur Jagd und Clear aktiv; ruhende Profile gesondert. Prototyp 38/38 aus separatem Ledger; natürlicher Generator-/Narrator-/Extractorpfad nicht bewiesen.
 - **Bedingung:** Nach .277, notwendiger B-/C-/E-Abstimmung je Phase und gesondertem Auftrag. Keine feste Buildnummer oder Balancefreigabe.
-- **Leitplanke:** Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie.
+- **Leitplanke:** Situation statt Skript, 1–3 gebundene Zielbedingungen; tatsächlicher Weltbeleg und freie Methoden, keine Privatquests, keine Beweistrophäen, keine zusätzlichen Pflichtschritte/Modellaufrufe. Rang folgt Schwierigkeit, nicht starr Familie. Keine feste Nichtkampf-XP-Quote, kein automatischer Mehrlohn je technischem Zielbaustein; Konditionen vor Annahme, nicht nachträglich willkürlich ändern. Keine D+-Freigabe.
 - **Quellenhinweise aus Bericht D:** Q6, K07, 141#29–43, C261 §9
 - **Aliase:** `INV:H-D03`, `REG:QUEST-01`, `HIS:IK-D02`
 - **Historische Kennungen:** `141.QST.01`, `04.abenteuerfamilien`
-- **Siehe:** [QUEST-09](#quest-09), [QUEST-02](#quest-02), [ENT-73](#ent-73), [ENT-74](#ent-74), [ENT-76](#ent-76), [ENT-78](#ent-78), [ENT-83](#ent-83), [ENT-85](#ent-85), [QUEST-05](#quest-05), [QUEST-10](#quest-10), [QUEST-12](#quest-12), [QUEST-13](#quest-13), [WELT-23](#welt-23)
-- **Belege:** [Forschung D](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N1](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n1) · [Nutzerentscheidung und GPT-Präzisierung N2](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2) · [Nutzerentscheidung und GPT-Präzisierung N4](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4) · [Nutzerentscheidung und GPT-Präzisierung N6](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Nutzerentscheidung und GPT-Präzisierung N13](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Beschlossene Zielarchitektur und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur)
+- **Siehe:** [QUEST-09](#quest-09), [QUEST-02](#quest-02), [ENT-73](#ent-73), [ENT-74](#ent-74), [ENT-76](#ent-76), [ENT-78](#ent-78), [ENT-83](#ent-83), [ENT-85](#ent-85), [QUEST-05](#quest-05), [QUEST-10](#quest-10), [QUEST-12](#quest-12), [QUEST-13](#quest-13), [WELT-23](#welt-23), [ENT-113](#ent-113), [ENT-114](#ent-114), [ENT-115](#ent-115), [HANDEL-09](#handel-09)
+- **Belege:** [Forschung D](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N1](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n1) · [Nutzerentscheidung und GPT-Präzisierung N2](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2) · [Nutzerentscheidung und GPT-Präzisierung N4](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4) · [Nutzerentscheidung und GPT-Präzisierung N6](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6) · [Nutzerentscheidung und GPT-Präzisierung N11](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n11) · [Nutzerentscheidung und GPT-Präzisierung N13](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Beschlossene Zielarchitektur und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-B1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1) · [Nutzerentscheidung und GPT-Präzisierung E-B2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2) · [Nutzerentscheidung und GPT-Präzisierung E-B3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b3) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md)
 
 <a name="quest-02"></a>
 
@@ -1051,14 +1126,14 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung D, 30.11.2026) (N7-B: spezifisch vor allgemein in Phase 2; kein Implementierungsauftrag) · **Forschung:** D
 - **Offener Rest:** Einzelziel und Populationsjagd parallel, jeder Kill nur einmal. Nur zuvor tatsächlich anrechenbare Einzelziele aus der allgemeinen Zählmenge entfernen (Alter/Level/Population/Zeit/Mitwirkung); Annahme, Tod und Ende in Ereignisreihenfolge, kein Neuverteilen nach Abbruch. Nichtexklusive unabhängige Aufträge dürfen je Auftraggeber zahlen; Abenteuerleistung/Quest-XP/Tatenbuch derselben Tat höchstens einmal.
-- **Beobachtung:** Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit.
+- **Beobachtung:** Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit. R-A verändert N7 nicht: Kampf-XP separat, identische tatsächliche Abenteuerleistung höchstens einmal Abenteuer-XP und Tatenbuch.
 - **Bedingung:** Phase 2; gesonderter Auftrag und Gegenproben auch für Alpha außerhalb der Jagd-Levelspanne, Altersklasse, gleiche Züge, Abbruch, Replay.
 - **Leitplanke:** Keine doppelte Gutschrift, keine doppelte exklusive Vergütung. Kampf-XP unverändert, keine pauschale Subtraktion oder neuer Farmnerf.
 - **Quellenhinweise aus Bericht D:** Q8
 - **Aliase:** `INV:H-D05`, `REG:QUEST-03`, `HIS:IK-D03`
 - **Historische Kennungen:** `33.Q8`, `S3010.7e.alpha`, `S3010.7e.kreditreihenfolge`, `04.mem.jagden`, `KAN.ueberlappung`
-- **Siehe:** [ENT-79](#ent-79), [ENT-81](#ent-81), [QUEST-09](#quest-09), [PROG-08](#prog-08)
-- **Belege:** [Katalog 30.10. §7e](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N9](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md)
+- **Siehe:** [ENT-79](#ent-79), [ENT-81](#ent-81), [QUEST-09](#quest-09), [PROG-08](#prog-08), [ENT-113](#ent-113), [QUEST-01](#quest-01)
+- **Belege:** [Katalog 30.10. §7e](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Bericht D §3 (QUEST-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N9](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n9) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-B1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1)
 
 <a name="quest-04"></a>
 
@@ -1066,15 +1141,15 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** vorgeschlagen – Roadmap · **Forschung:** D/G
 - **Besitzstand:** Abschnitte .190, Reset je Rang, Wanderbegegnung .167; Abschnittsfolge B5, Zyklen, Wanderminion (PULSE B)
-- **Offener Rest:** Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege
-- **Beobachtung:** User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277.
-- **Bedingung:** Forschung D/G
-- **Leitplanke:** Verzweigungen nur mit Kanonänderung (Kanon §7 D1a, ENT-30); keine Seitenkammern (D1a), kein Drei-Kampf-Skript
+- **Offener Rest:** Varianten, Hort-Abschnitt, natürliche Ebenen-/Bossbelege E-D1/D2/D3: zusätzliche anspruchsvollere obere F-/E-Etagen mit verteilten Begegnungen und optionalem artgerechtem Gefolge in PROG-11; bestehende Etagenprofile unverändert. Andere Varianten und Hort eigene offene Themen.
+- **Beobachtung:** User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung.
+- **Bedingung:** Forschung E/G/D; neue Etagen erst auf abgenommenem .277+-Kampfstand mit späterem Fachplan.
+- **Leitplanke:** Verzweigungen nur mit Kanonänderung (Kanon §7 D1a, ENT-30); keine Seitenkammern (D1a), kein Drei-Kampf-Skript Keine globale role_spans-Anhebung, PULSE-/XP-Änderung oder PC-/Party-Skalierung; echte Weltbelege statt starrer Kampfanzahl.
 - **Quellenhinweise aus Bericht D:** Q9, 141#14–28
 - **Aliase:** `INV:H-D08`, `REG:QUEST-04`, `HIS:IK-D04`
 - **Historische Kennungen:** `33.Q9`, `141.DUN.04`, `141.DUN.08`, `141.DUN.09`, `S2111.b5boss`
-- **Siehe:** [ENT-30](#ent-30)
-- **Belege:** [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bossloot §2 C](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Bericht D §3 (QUEST-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [User21 Spielerfeedback](../testrun_10b/user-20261130-143042-276/originals/feedback.txt) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md)
+- **Siehe:** [ENT-30](#ent-30), [ENT-99](#ent-99), [ENT-100](#ent-100), [ENT-101](#ent-101), [ENT-111](#ent-111), [PROG-11](#prog-11), [QUEST-14](#quest-14)
+- **Belege:** [Kanon §7](../02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) · [Bossloot §2 C](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Bericht D §3 (QUEST-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Bericht HIS §4 (IK-D04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [User21 Spielerfeedback](../testrun_10b/user-20261130-143042-276/originals/feedback.txt) · [User21 unabhängiger Gegenreview](../testrun_10b/user-20261130-143042-276/CODEX_GEGENREVIEW.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Nutzerentscheidung und GPT-Präzisierung E-D2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d2) · [Nutzerentscheidung und GPT-Präzisierung E-D3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d3) · [Nutzerentscheidung und GPT-Präzisierung E-W3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w3) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 <a name="quest-05"></a>
 
@@ -1124,11 +1199,11 @@
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer · **Forschung:** –
 - **Besitzstand:** Patch 8.x, .157, .208
-- **Beobachtung:** N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt.
+- **Beobachtung:** N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg).
 - **Aliase:** `INV:H-D01`
 - **Historische Kennungen:** `141.QST.02`, `141.QST.05`, `141.QST.06`, `141.QST.07`, `141.QST.10`, `141.QST.12`, `S141.4.1.questgen`
-- **Siehe:** [ENT-86](#ent-86), [QUEST-13](#quest-13)
-- **Belege:** [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Tagesboard .208](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Codebeleg C13](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14)
+- **Siehe:** [ENT-86](#ent-86), [QUEST-13](#quest-13), [ENT-111](#ent-111), [ENT-114](#ent-114), [QUEST-14](#quest-14)
+- **Belege:** [Kanon §6](../02_DESIGN_KANON.md#6-quests-und-gilde) · [Tagesboard .208](../recherche/ABNAHME_208_TAGESBOARD_UND_KAMPFAKTIONEN.md) · [Codebeleg C13](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w3) · [Nutzerentscheidung und GPT-Präzisierung E-B2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2)
 
 <a name="quest-09"></a>
 
@@ -1136,13 +1211,13 @@
 
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (Forschung D, 30.11.2026) (N2/N3/N4/N7/N13: feste Zielbedingungen statt Schrittketten; kein Implementierungsauftrag) · **Forschung:** D
 - **Besitzstand:** Vertreiben zählt (drive_off); Proven-Aufträge (.263)
-- **Offener Rest:** Geschlossene Bibliothek: DEFEAT/CLEAR (bestehend), REACH/FIND/RECOVER Phase 1, BRING/HANDOVER/DEFEAT_ONE Phase 2, GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3. 1–3 feste Ziele, höchstens zwei alternative Vollbedingungen, optional eine Teilstufe. Vorübergehende belegte Ergebnisse durch Engine-Event einrasten, dauerhafte Bedingungen aus Weltzustand prüfen. Einrastung bei tatsächlicher Erfüllung seit Annahme, Handlungen/Fristen nach Eventreihenfolge, nicht nur Zugendzustand.
+- **Offener Rest:** Geschlossene Bibliothek: DEFEAT/CLEAR (bestehend), REACH/FIND/RECOVER Phase 1, BRING/HANDOVER/DEFEAT_ONE Phase 2, GUARD/LEARN und spezifische gewaltfreie Ergebnisse Phase 3. 1–3 feste Ziele, höchstens zwei alternative Vollbedingungen, optional eine Teilstufe. Vorübergehende belegte Ergebnisse durch Engine-Event einrasten, dauerhafte Bedingungen aus Weltzustand prüfen. Einrastung bei tatsächlicher Erfüllung seit Annahme, Handlungen/Fristen nach Eventreihenfolge, nicht nur Zugendzustand. R-A nach tatsächlichem Aufwand/Schwierigkeit statt Anzahl der Zielbausteine; passende Teilstufe T1 und zunächst begrenzte Gegenstandsbelohnungen (QUEST-13/QUEST-01).
 - **Bedingung:** Staffelung QUEST-01; Teilvergütung und XP mit E; keine Umsetzung beauftragt.
-- **Leitplanke:** Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen.
+- **Leitplanke:** Keine starre Plotkette, keine Privatquest-Formalisierung, kein Questskriptinterpreter, keine zweite Zustandsbank oder Erzählbehauptung als Erfolg. Ziel, Anker und Frist nach Veröffentlichung unveränderlich; alle Ereignisse revisionssicher. Ergebnis muss dem Auftragstext entsprechen. Questtyp, volle Belohnung und eventuelle Teilstufe bei Veröffentlichung festlegen; kein dynamischer Bonus durch spätere Schwierigkeiten, kein Doppel-Abenteuer-XP.
 - **Aliase:** `INV:H-D02`
 - **Historische Kennungen:** `K20.K07`, `33.Q6`, `S141.5.zielbausteine`, `04.mem.questvarianten`, `141.QST.09`
-- **Siehe:** [QUEST-01](#quest-01), [ENT-74](#ent-74), [ENT-75](#ent-75), [ENT-76](#ent-76), [ENT-78](#ent-78), [ENT-79](#ent-79), [ENT-80](#ent-80), [ENT-85](#ent-85), [ENT-86](#ent-86), [QUEST-02](#quest-02), [QUEST-03](#quest-03), [QUEST-13](#quest-13)
-- **Belege:** [141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Rang (Proven-Verträge)](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N2](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2) · [Nutzerentscheidung und GPT-Präzisierung N3](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3) · [Nutzerentscheidung und GPT-Präzisierung N4](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4) · [Nutzerentscheidung und GPT-Präzisierung N6](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N8](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n8) · [Nutzerentscheidung und GPT-Präzisierung N13](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Beschlossene Zielarchitektur und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md)
+- **Siehe:** [QUEST-01](#quest-01), [ENT-74](#ent-74), [ENT-75](#ent-75), [ENT-76](#ent-76), [ENT-78](#ent-78), [ENT-79](#ent-79), [ENT-80](#ent-80), [ENT-85](#ent-85), [ENT-86](#ent-86), [QUEST-02](#quest-02), [QUEST-03](#quest-03), [QUEST-13](#quest-13), [ENT-113](#ent-113), [ENT-114](#ent-114), [ENT-115](#ent-115)
+- **Belege:** [141-Archiv §5](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [33 Kandidaten Q6](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md) · [E-Rang (Proven-Verträge)](../recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Nutzerentscheidung und GPT-Präzisierung N2](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n2) · [Nutzerentscheidung und GPT-Präzisierung N3](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3) · [Nutzerentscheidung und GPT-Präzisierung N4](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n4) · [Nutzerentscheidung und GPT-Präzisierung N6](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n6) · [Nutzerentscheidung und GPT-Präzisierung N7](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n7) · [Nutzerentscheidung und GPT-Präzisierung N8](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n8) · [Nutzerentscheidung und GPT-Präzisierung N13](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n13) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14) · [Prototyp, 38/38 laut Offline-Ausgabe](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/prototyp/ausgabe.txt) · [Beschlossene Zielarchitektur und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#architektur) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-B1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1) · [Nutzerentscheidung und GPT-Präzisierung E-B2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2) · [Nutzerentscheidung und GPT-Präzisierung E-B3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b3)
 
 <a name="quest-10"></a>
 
@@ -1185,11 +1260,24 @@
 ### QUEST-13 · Vordefinierter Teilerfolg, Fehlschlag und Gildenbeförderung
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung D, 30.11.2026) (N3/N12/N14; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** D
-- **Offener Rest:** Bei geeigneten Verträgen eine vorher festgelegte Teilstufe; freiwillig bei Gilde abrechnen oder bei unmöglichem Vollziel erreichte Teilstufe einlösen. Unmöglichkeit aus echten Weltbelegen. Teilvergütung und anteilige Quest-XP nur wie vereinbart; kein Beförderungscredit für Teilabschluss. Fehlschlag ohne künstliche Strafe, reale Folgen bleiben.
-- **Bedingung:** Fachplanung Phase 1; konkrete Geld-/XP-Anteile und Balance mit E. Keine Produktimplementierung beauftragt.
+- **Offener Rest:** Bei geeigneten Verträgen eine vorher festgelegte Teilstufe; freiwillig bei Gilde abrechnen oder bei unmöglichem Vollziel erreichte Teilstufe einlösen. Unmöglichkeit aus echten Weltbelegen. Teilvergütung und anteilige Quest-XP nur wie vereinbart; kein Beförderungscredit für Teilabschluss. Fehlschlag ohne künstliche Strafe, reale Folgen bleiben. E-B2-A legt T1 als anfänglichen Standard bei geeigneten Verträgen fest: vorab definierte Teilstufe 50 % Geld und 50 % Quest-XP, kein Beförderungscredit. Ganzzahlige Berechnung/Restverteilung im Fachplan eindeutig machen.
+- **Bedingung:** Forschung D Phase 1: fachliche Planung der Teilstufe T1 und konkrete R-A-Werte; kein Implementierungsauftrag. Andere Teilstufenmodelle bei Bedarf neu entscheiden.
 - **Leitplanke:** Keine automatische Beendigung erreichbarer Vollziele, keine nachträgliche Teilstufe, keine Doppelzahlung oder wiederholte Vergütung abgegoltener Leistung. Kein anteiliges Rangpunktesystem. Vollständige Erfüllung nach bestehenden Regeln.
-- **Siehe:** [QUEST-01](#quest-01), [QUEST-09](#quest-09), [QUEST-08](#quest-08), [PROG-01](#prog-01), [ENT-75](#ent-75), [ENT-84](#ent-84), [ENT-86](#ent-86)
-- **Belege:** [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Nutzerentscheidung und GPT-Präzisierung N3](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3) · [Nutzerentscheidung und GPT-Präzisierung N12](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14)
+- **Siehe:** [QUEST-01](#quest-01), [QUEST-09](#quest-09), [QUEST-08](#quest-08), [PROG-01](#prog-01), [ENT-75](#ent-75), [ENT-84](#ent-84), [ENT-86](#ent-86), [ENT-113](#ent-113), [ENT-114](#ent-114), [PARTY-01](#party-01)
+- **Belege:** [Forschung D (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR.md) · [Forschung D Beleg 06 (Registervorschlag)](../recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md) · [Nutzerentscheidung und GPT-Präzisierung N3](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n3) · [Nutzerentscheidung und GPT-Präzisierung N12](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n12) · [Nutzerentscheidung und GPT-Präzisierung N14](../recherche/AVERETH_276_FORSCHUNG_D_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#n14) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-B1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1) · [Nutzerentscheidung und GPT-Präzisierung E-B2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md)
+
+<a name="quest-14"></a>
+
+### QUEST-14 · Questlevel einer Etagenräumung aus der Etage ableiten
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-W3; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** Fixen Referenzwert aus Etagenprofil und Questtyp aus belegter Schwierigkeit verwenden; nicht vom zufälligen exakten Bosslevel oder frei erfundener Zahl des Boardschreibers. Plausible flexible Vergütung und stabile Veröffentlichung.
+- **Beobachtung:** Natürliche F1-Räumungsaufträge 50–180 cp und stark variierende XP; keine kontrollierte Vergleichbarkeit.
+- **Bedingung:** Kleiner späterer Konsistenzpunkt nach .277, gesonderter Auftrag.
+- **Leitplanke:** Keine Hidden-Slot-/Boss-Spoiler, keine Änderung früher gebuchter Verträge oder XP-Formel; gleiche Etage nicht willkürlich verschieden bewerten.
+- **Codebelege (.276 `d2a4ba58`, `avereth-engine/`):** `src/v4/guild.js:567–589 questXp` · `src/v4/living.js spansFor`
+- **Siehe:** [QUEST-08](#quest-08), [QUEST-04](#quest-04), [PROG-01](#prog-01), [ENT-111](#ent-111)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Forschung E Beleg 6](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/06_NATUERLICHE_BELEGE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w3) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 ## HANDEL – Handel und Zahlungen
 
@@ -1240,10 +1328,12 @@
 ### HANDEL-04 · Erstgebot direkt verbindlich; eine Preisquelle und Preistransparenz
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) · **Forschung:** F/D
+- **Beobachtung:** Verkaufspreise stark variabel (historisch etwa ×1,6 bis ×32 des Richtwerts); Richtwerttransparenz als mögliche Richtung, keine Preisdeckel- oder Buchungssperre beschlossen. Flexible tatsächliche Preise und Zustimmung bleiben.
 - **Spielerwunsch:** User12
 - **Quellenhinweise aus Bericht D:** U12 Z23–37, R263
 - **Aliase:** `REG:HANDEL-04`
-- **Belege:** [Bericht D §3 (HANDEL-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung)
+- **Siehe:** [ENT-109](#ent-109), [ENT-112](#ent-112), [HANDEL-09](#handel-09)
+- **Belege:** [Bericht D §3 (HANDEL-04)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md)
 
 <a name="handel-05"></a>
 
@@ -1287,11 +1377,24 @@
 ### HANDEL-08 · Handwerk/Crafting aus Trophäen und Materialien
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Fachplan (Bossloot) · **Forschung:** E
-- **Offener Rest:** nur als spätere Erweiterung erwähnt, kein Fachplan
-- **Bedingung:** eigene Planung; Forschung G (seltene Materialien)
+- **Offener Rest:** nur als spätere Erweiterung erwähnt, kein Fachplan W6 als langfristige Wirtschaftsrichtung: Materialien/Trophäen später für glaubwürdige freiwillige Anfertigung/Dienste. Keine konkrete Craftingmechanik freigegeben.
+- **Bedingung:** Eigene Fachplanung G/E nach tatsächlicher Kaufkraft; keine verpflichtende Geldsenke.
 - **Aliase:** `INV:H-E12`
 - **Historische Kennungen:** `FPBOSS.handwerk`
-- **Belege:** [Bossloot §8](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md)
+- **Siehe:** [ENT-109](#ent-109), [HANDEL-09](#handel-09)
+- **Belege:** [Bossloot §8](../patch_plans_10b/FACHPLAN_BOSSLOOT_BESONDERE_BELOHNUNGEN.md) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md)
+
+<a name="handel-09"></a>
+
+### HANDEL-09 · Wirtschaftsrahmen D+: einheitlicher Rangfaktor, Sortiment nach Ort, seltene Spitzenstücke, freiwillige Senken
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung E, 30.11.2026) (E-W1/E-W4; Zielrichtung, keine Implementierungsfreigabe) · **Forschung:** E
+- **Offener Rest:** W1/W2/W4/W5/W6: konsistente Rangrichtwerte, ortsabhängiges Sortiment, glaubwürdig seltene Spitzenware, freiwillige Dienste/Lernen/Anfertigung/Zugang und Materialverwendung; etwa ×2,5 als Orientierung bis B.
+- **Beobachtung:** Wirtschaftsrechnung setzt Verkauf und theoretische Beuteteilung voraus; kein Nachweis verfügbarer Münzen.
+- **Bedingung:** Vor D-Freigabe Wirtschaftsfachplan auf Basis natürlicher E-Kaufkraft; W6 mit G, weitere Belohnungen mit D/E; A/S gesondert.
+- **Leitplanke:** Kein Pflicht-Engine-Shop, globale Marktverwaltung, Preisdeckel, Zwangssenken oder Scaling am PC-Vermögen. Keine rückwirkenden Preis-/Materialänderungen, außergewöhnliche tatsächliche Ware darf verkauft werden. Einzelwerte nach Herkunft, Seltenheit und Verwendung.
+- **Siehe:** [HANDEL-01](#handel-01), [HANDEL-04](#handel-04), [HANDEL-08](#handel-08), [PROG-02](#prog-02), [PROG-12](#prog-12), [PROG-13](#prog-13), [ENT-109](#ent-109), [ENT-112](#ent-112)
+- **Belege:** [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md) · [Forschung E Registerpflegevorschlag (Reviewer)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/08_REGISTER_PFLEGEVORSCHLAG.md) · [Forschung E Beleg 5](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md) · [Wirtschaftsszenarien](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/daten/econ_model.json) · [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 ## PLAN – Planner, Validierung und Spielerhoheit
 
@@ -2275,7 +2378,7 @@
 - **Aliase:** `INV:V-31`
 - **Historische Kennungen:** `R195.aus`
 - **Siehe:** [MON-04](#mon-04)
-- **Belege:** [.195 §7.4](../recherche/AUSRUESTUNG_KAMPFBALANCE_ANALYSE_195_2026-11-15.md)
+- **Belege:** [.195 §7.4](../recherche/AUSRUESTUNG_KAMPFBALANCE_ANALYSE_195_2026-11-15.md) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 <a name="ent-34"></a>
 
@@ -2526,7 +2629,7 @@
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung B, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung B)
 - **Inhalt/Grund:** U3-A: Bisherige Dungeonformel (Basis 15 %, relative gedeckelte Serie) und Ausschlüsse für DUNGEON AHEAD bleiben. Auch die sonstige .269-Chance und Artenschutz bleiben zunächst unverändert; keine pauschale Dungeongefahr-/Frequenzänderung aus Simulationen. Dungeonbalance gesondert an Population, Begegnungsverteilung und Ressourcen beobachten.
 - **Siehe:** [WELT-15](#welt-15), [WELT-01](#welt-01)
-- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U3](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u3) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung U3](../recherche/AVERETH_276_FORSCHUNG_B_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#u3) · [Forschung B (Abschlussbericht)](../recherche/AVERETH_276_FORSCHUNG_B_LEBENDIGE_WELT_UND_PULSE.md) · [Forschung E Beleg 2](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/02_KAMPF_DUNGEON_SOLO_PARTY.md) · [GPT-Präzisierungen und Abnahmegrenzen](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview)
 
 <a name="ent-60"></a>
 
@@ -2877,3 +2980,156 @@
 - **Inhalt/Grund:** C12-B: Bestehenden individuellen Einladungsaufruf um relevante gemeinsame Geschichte, belegte qualitative Notizen, Anker und eigene Anliegen der betreffenden Figur ergänzen, nicht um geheimes Wissen Dritter oder Gruppenabstimmung. Frühere gute oder schlechte Erfahrung kann Entscheidung beeinflussen, niemals automatische Zustimmung/Ablehnung oder Austritt erzwingen. Tatsächlich veränderte relevante Situation oder Beziehung darf erneute Einladung plausibel machen, ohne Schutz gegen identische Wiederholungen, Spam oder bloßes Re-Rollen einer Ablehnung zu verlieren. Keine weiteren Modellaufrufe; Einladungsbedingungen, Gegenangebot, NPC-Autonomie, XP, Besitz und Anteile unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe.
 - **Siehe:** [PARTY-06](#party-06), [NPC-14](#npc-14), [NPC-15](#npc-15), [NPC-16](#npc-16), [PARTY-01](#party-01), [ENT-70](#ent-70)
 - **Belege:** [Nutzerentscheidung und GPT-Präzisierung C12](../recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c12) · [Forschung C §14 – C12 (ursprüngliche Optionen)](../recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN.md#c12)
+
+<a name="ent-99"></a>
+
+### ENT-99 · Verteilte Begegnungen + optionales Bossgefolge
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-D1-A: Neue anspruchsvollere Etagen nach M1-Grundrichtung: mehr artgerechte, sinnvoll über Abschnitte verteilte Begegnungen, gelegentlich ein passender Gefolgsmann beim Boss (abgeschwächtes M5). Kein Pflichtgefolge, keine universelle Raum-/Kampffolge. Starker angemessen entwickelter Solist soll mit vernünftiger Vorbereitung, Rast und Ressourcenmanagement bewältigen können; geeignete Gruppe aus 3–4 vergleichsweise leicht. Kein pauschaler Bossbuff, keine PC-/Party-Skalierung und keine Änderung der Dungeon-PULSE-Chance. M2 nur als getestete Variante wenig wirksam; M3/M5/M6 belasten Rogue und E-Solisten. Konkrete neue obere Etage mit genau einem Gefolgsmann nicht direkt simuliert. Erst auf abgenommenem .277+-Kampfstand mit regulärer Initiative, gemeinsamer Gruppenbindung, tatsächlichem Ambush und realistischem Level-/PP-/Ausrüstungswachstum für alle Klassen kalibrieren. Mehr Gegner erhöhen auch XP, Beute und Modellaufrufe; vorhandene XP-Regeln bleiben, kein kompensatorischer Nerf. Simulationsquoten und Rasten/Tränke sind Orientierung, keine festgeschriebenen Zahlen. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [MON-04](#mon-04), [KAMPF-04](#kampf-04), [KAMPF-11](#kampf-11), [ENT-59](#ent-59)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-D1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-100"></a>
+
+### ENT-100 · Neue anspruchsvollere Etagen/Dungeons für die obere Ranghälfte
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-D2-A: Zusätzliche statische Weltinhalte für starke F-Abenteurer (Orientierung L10–14) und später obere E-Bandhälfte (L25–29), eigene fest etablierte Etagen-/Populationsprofile statt globaler Anhebung von role_spans. Neue Etagen oder Dungeons, keine Pflichtfolge. Gebiet, Ökologie und Individuen bestimmen Schwierigkeit, nicht PC-Level, Party oder Entfernung. Kein neuer starrer Levelzugangsriegel; bestehende Gate-/Kapazitäts-/Zugangsregeln und glaubwürdige Gefahrenhinweise bleiben. Konkrete Spannen, Anzahl, Verteilung, Boss-/Guardian-Gestaltung erst im Fachplan; D+ nicht freigegeben. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-11](#prog-11), [QUEST-04](#quest-04), [PROG-01](#prog-01)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-D2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-101"></a>
+
+### ENT-101 · Bestehende F1- und E2-Dungeons erhalten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-D3-A: Bestehende Etagen/Schwierigkeit, etablierte Gegnerprofile, Slot-/Zyklusidentitäten und Welthierarchie nicht global auf M1 umstellen. Einstiegsinhalte für neue Charaktere und freiwillige Herausforderungen erhalten. Allgemeine K4-Kampfkorrekturen aus .277 bleiben getrennt wirksam; keine Forderung nach exakt identischen simulierten Kampfergebnissen über verschiedene Produktregeln. Neue anspruchsvollere Varianten als eigener Weltinhalt; kein neuer PULSE- oder Balancepatch jetzt. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [QUEST-04](#quest-04), [PROG-11](#prog-11), [ENT-33](#ent-33)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-D3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-d3) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-102"></a>
+
+### ENT-102 · Moderate Zahlenentwicklung plus qualitative Rangschwellen D–S
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-R1-A: Modell R2 als langfristige Designrichtung: moderater numerischer Unterbau, qualitative Spezialisierung und neue nachvollziehbare mechanische Möglichkeiten statt ausschließlich größerer Zahlen. F Grundlagen, E Spezialisierung, D mögliche Vertiefung, C herausragende Techniken/regionale Bedeutung, B mögliche Half-Divine-Entwicklung gemäß Lore, A/S außergewöhnliche Seltenheit/Weltwirkung sind Leitbilder, keine festen Freischaltlisten oder Klassenbäume. Keine universelle geometrische Rangmacht (R1); begrenzte größere quantitative Sprünge ab B (R3) später ergebnisoffen prüfen. Keine endgültigen D–S-Formeln, Signatur-/Domänenregeln, B+-Slotzahl oder Freigabe weiterer Ränge. Ausreichende natürliche E-Erfahrung und gesonderte Nutzerentscheidung vor D. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-02](#prog-02), [PROG-14](#prog-14), [KAMPF-04](#kampf-04)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-R1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-103"></a>
+
+### ENT-103 · Waffenprogression etwa ×1,4 als langfristige Orientierung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-R2-A: Geltende F/E-Tabellen erhalten; ungefähr 1,4-facher Waffenwert je weiterem Rang als rechnerische Planungsrichtung, keine jetzt anzuwendende globale Formel oder verbindliche D–S-Tabelle. Vor jeder D-Freigabe explizite D-Tabelle pro Familie/Qualität mit konsistenten Werten und Preisen, inklusive Prüfung von Rüstung, Schild, Beute, Profilauflösung und Handel. Kein generischer Rückfall unter E; gespeicherte Einzelstücke und Angebote bleiben. A/S-Besonderheiten und qualitative Rangwirkung gesondert kalibrieren. Keine automatische Aufwertung. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-13](#prog-13), [PROG-03](#prog-03), [PROG-02](#prog-02), [HANDEL-09](#handel-09)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-R2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-r2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-104"></a>
+
+### ENT-104 · Bedeutsame Taten aufzeichnen, Klassenwirkung später entscheiden
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-K1-A: N9 bleibt: neue bedeutsame Abenteuerleistungen mit stabilem Tatschlüssel und tatsächlichem Beleg einmal aufzeichnen, zunächst ohne neue Wirkung auf classQuality(). Geeignete spätere Kandidaten: außergewöhnliche Solo-Etage/Erstbezwingung, persönlicher Sieg über erheblich Stärkere, außergewöhnliche Überlebens-, Schutz-, Erkenntnis-, Rettungs- oder Erkundungsleistung. Keine bloßen Kill-/Auftrags-/Tageszähler oder Pflichtlisten. Bestehende Feats und Normal-/Rare-Freigabe unverändert. Konkrete D+/Rare-/Legendary-Wirkung und Abstufungen erst nach natürlicher E-Erfahrung und neuer Entscheidung. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-08](#prog-08), [PROG-04](#prog-04), [ENT-81](#ent-81)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-K1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-105"></a>
+
+### ENT-105 · Meisterschaftstempo zunächst beobachten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-K2-A: PP, Affinitäten, Kampfqualifikation, Kosten, Beförderungsbedarf und Evolution unverändert. Levelanstieg in beobachteten F-Läufen schneller als Skill-Meisterschaft; keine natürliche Evolution belegt. Bei 18 PP je qualifiziertem Kampf benötigen vier Beförderungen à 50/75/100 PP mindestens 12/17/23 qualifizierte Kämpfe desselben Skills (mit Übertrag). Letzte User21-Fortsetzung: Basic Attack P2/22 PP, Flame Lance P2/15 PP, zusätzlich zur früher berichteten User15-Beförderung. Längere natürliche F→E-Kampagne mit tatsächlicher Skillnutzung, Lernangeboten, PP und Rank-Evolution beobachten; erst bei belegtem Missverhältnis neu entscheiden. Kein XP-/PP-Eingriff. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-04](#prog-04), [PROG-01](#prog-01), [PROG-07](#prog-07), [ENT-48](#ent-48)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-K2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-106"></a>
+
+### ENT-106 · Später außergewöhnliche individuelle Gruppenleistungen anerkennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-K3-B: Langfristig neben persönlichen offensiven Leistungen auch außergewöhnliche individuelle Schutz-, Kontroll-, Rettungs- oder taktische Beiträge in Gruppen anerkennen können, sofern mechanisch überprüfbar. Die bestehende persönliche Schadensregel ≥50 % bei gegnerbezogenen Feats und bisherige E-Klassenregeln bleiben bis zu gesonderter Entscheidung unverändert; keine ausdrückliche Solo-Pflicht und keine pauschale Senkung des Schwellenwerts. Kein Rare-/Legendary-Credit allein aus Anwesenheit, gemeinsamem Bosssieg oder Prosa. Individuelle kausale Beiträge, Gefahr, Einmaligkeit und nachweisbare Wirkung später klären. Keine neue Klassenwirkung aus N9 jetzt. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-08](#prog-08), [PROG-04](#prog-04), [KAMPF-04](#kampf-04), [ENT-81](#ent-81)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-K3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-k3) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-107"></a>
+
+### ENT-107 · Plausible rangpassende Ausrüstung neu materialisierter E-NPCs
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-N1-A: Kleiner späterer Konsistenzpunkt: neu materialisierte E-Abenteurer können zu Herkunft, Tätigkeit und Ausstattung passende E-Ausrüstung erhalten statt stets F-Vorlagenwerte. Kein Anspruch jedes E-NPC auf E-Gear; arme, ehemalige oder nicht aktiv kämpfende Personen können F-/gewöhnliche Gegenstände besitzen. Kampfstärke, Beruf, Vermögen und Besitz getrennt. Gültige konkrete Profile/IDs, bekannte NPC-Ausrüstung, Besitz, Einwilligung, Preise und Herkunft erhalten. Materialisierung, Partybeitritt, Wiederkehr, Reload und Revision dürfen keine wiederholte Beute-/Aufwertungserzeugung bewirken. Kein PC-Scaling. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PARTY-07](#party-07), [PARTY-05](#party-05), [PROG-10](#prog-10), [PROG-03](#prog-03)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-N1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-108"></a>
+
+### ENT-108 · Weitere Begleiterentwicklung nach C-/E-Erfahrung entscheiden
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-N2-A: Individuelle XP/PP, Attributverteilung, Ausrüstung, Autonomie und tatsächliche Ansprüche beibehalten. Weitere mechanische Lern-/Signatur-/Rank-Evolutionen, Rare+-Entwicklung, Ausrüstungskäufe aus eigenen Mitteln und langfristige Entwicklung erst auf Basis natürlicher C-/E-Erfahrung gesondert planen. Soziale Anliegen und Entscheidungskontext gemäß PARTY-06 bleiben beschlossen, ersetzen keine Lern-/Kaufbelege. Keine automatische Angleichung an Alaric, kein ungefragter Einsatz seines Geldes. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-10](#prog-10), [PARTY-05](#party-05), [PARTY-06](#party-06), [PARTY-07](#party-07), [ENT-97](#ent-97), [ENT-98](#ent-98)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-N2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-n2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-109"></a>
+
+### ENT-109 · Wirtschaftsrahmen W1/W2/W4/W5/W6 kombinieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-W1-A: Konsistente rangbezogene Richtwerte (W1), orts- und anbietergerechte Sortimente (W2), seltene hochwertige Stücke mit glaubwürdiger Herkunft (W4), freiwillige Ausgaben für Lernen/Anfertigung/Zugang/Dienste (W5), Verwendung von Materialien/Trophäen für spätere Anfertigung (W6). Höherwertige Ware nicht grundsätzlich unverkäuflich: tatsächlich etablierte spezialisierte Händler und glaubwürdige Einzelstücke möglich, keine beliebige Verfügbarkeit. Keine globale Angebot-/Nachfragesimulation, Pflicht-Engine-Shops, Preisdeckel, Zwangssenken/Unterhaltspflicht oder Scaling nach PC-Level/Vermögen. Verbindlicher F-Gear-Preis und variable E-/Verkaufspreise bleiben gemäß Kanon. Konkrete D+-Werte, Crafting, regionale Anbieter, weitere Dienste und Spitzenstücke gesondert planen; A/S-Seltenheit offen. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [HANDEL-09](#handel-09), [HANDEL-01](#handel-01), [HANDEL-04](#handel-04), [HANDEL-08](#handel-08), [PROG-02](#prog-02), [ENT-36](#ent-36)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-W1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-110"></a>
+
+### ENT-110 · Einkommensdelle F→E erst nach natürlichem E-Spiel entscheiden
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-W2-C: Bestehende Lohnrichtwerte nicht ändern. F L12–14 350–600 cp gegenüber E L15–17 100–200 cp sind belegte Richtwertdifferenz; riskante F-Arbeit darf mehr als einfache E-Arbeit zahlen. Ein dauerhaftes Kaufkraft-/Zugangsproblem ist natürlich unbelegt. Beobachten: tatsächlich wählbare F-/Proven-Aufträge nach Beförderung, Risiko/Anzahl/Weg, Verkaufserlöse, Parteianteile, Lehrer-/Ausrüstungszugang und tatsächliche Ausgaben. A (frühe Proven-Richtung etwa 300–450 cp) bleibt spätere Alternative, nicht freigegeben. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [PROG-12](#prog-12), [PROG-01](#prog-01), [HANDEL-09](#handel-09)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-W2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-111"></a>
+
+### ENT-111 · Questlevel von Dungeonaufträgen aus festem Etagenprofil ableiten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-W3-A: Kleine spätere Konsistenzkorrektur: mechanischen Referenzwert einer Räumung aus fest etabliertem Etagenprofil, nicht freier Board-Levelwahl oder zufällig gezogenem exaktem aktuellem Bosslevel ableiten. Questtyp nach tatsächlich belegter und bekanntmachbarer Schwierigkeit. Keine Offenlegung verborgener Gegner/Slots; veröffentlichte Konditionen unveränderlich, Revision konsistent. Lohn innerhalb glaubwürdiger Richtwerte flexibel, Auftraggeber und tatsächliche zusätzliche Arbeit können Unterschiede begründen. Gleiche mechanische Etage soll nicht wegen freier Zahlwahl stark unterschiedliche Quest-XP erzeugen. Kämpfe, XP-Regeln, Etagenprofile, bereits angenommene Verträge, Gate und Beförderung unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [QUEST-14](#quest-14), [QUEST-08](#quest-08), [QUEST-04](#quest-04), [PROG-01](#prog-01)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-W3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w3) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-112"></a>
+
+### ENT-112 · Wirtschaftlicher Rangfaktor etwa ×2,5 als spätere Orientierung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-W4-A: Gemeinsame langfristige Rangorientierung für gewöhnliche Löhne, Materialwerte und Ausrüstungspreise (historische Orientierung bis B), um Kaufkraft nicht ungewollt zu entwerten. Kein exakt gleicher Faktor für jedes Material: Seltenheit, Verwendung, tatsächliche Qualität/Herkunft rechtfertigen Unterschiede. Aktuelle F/E-Materialwerte und gespeicherte Preise/Angebote nicht rückwirkend ändern; konkrete Angleichung vor D gesondert mit natürlicher E-Kaufkraft ausarbeiten. Keine Preisdeckelung/Marktverwaltung. A/S-Ökonomie nicht verbindlich hochrechnen. Wirtschaftsmodelle mit angenommenem Verkauf, theoretischer Beuteteilung und erwartetem Bossloot sind Szenarien, kein tatsächliches Münzeinkommen. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [HANDEL-09](#handel-09), [PROG-02](#prog-02), [PROG-13](#prog-13), [PROG-12](#prog-12)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-W4](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-w4) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-113"></a>
+
+### ENT-113 · R-A für neue Questfamilien, alternative Belohnungen später
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-B1-A: Für Forschung D Phase 1 als Ausgangsmodell R-A: vorhandene Lohnrichtwerte mit plausibler familien-/aufgabenbezogener Orientierung, vorhandene Quest-XP-Formel und Typ nach tatsächlicher Schwierigkeit und belegter Gefahr. Berichtsfaktoren 0,5–1,4 und Beispielwerte sind Kalibrierungsvorschläge, keine starre Familie/Rang-Regel oder feste Geld-/XP-Grenze. Nichtkampf nicht automatisch geringer bewerten: anspruchsvolle Ermittlung/Rettung kann mehr wert sein als gewöhnliche Jagd. 34–68 % gegenüber einer Jagd sind nur Beispiel mit drei gleichstufigen Normalgegnern. Zusätzliche Zielbausteine erzeugen nicht automatisch +0,2 Lohn; wirklicher Aufwand, Risiko und Ziel statt technischer Anzahl. XP-Typ/Vergütung vor Annahme fixieren, spätere Schwierigkeiten ändern Vertrag nicht automatisch. Kampf-XP separat, dieselbe Abenteuerleistung höchstens einmal Abenteuer-XP/Tatenbuch (N7), keine Doppelvergütung. R-C als spätere optionale Ergänzung ab Forschung D Phase 2 (nicht Rang D): tatsächlich gebuchter Lernzugang, Gegenstand, Ortskenntnis oder Kontakt aus nachvollziehbarer Quelle; keine frei erfundenen mechanischen Belohnungen. R-B nicht als starre Weltstundenformel übernehmen. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [QUEST-01](#quest-01), [QUEST-09](#quest-09), [QUEST-03](#quest-03), [QUEST-13](#quest-13), [ENT-79](#ent-79), [ENT-83](#ent-83), [ENT-85](#ent-85)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-B1](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-114"></a>
+
+### ENT-114 · Optionale vordefinierte Teilstufe: 50 % Geld und 50 % Quest-XP
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-B2-A: T1 als erster Standard für geeignete Verträge: optional vorab definierte Teilstufe mit 50 % des vereinbarten Geldlohns und 50 % voller Quest-XP; konkrete ganzzahlige Beträge, Rundung und stabile Teilungsreihenfolge im Fachplan eindeutig festlegen. Kein Zwangsteilerfolg. Abrechnung nur nach tatsächlich erreichter Teilbedingung und gewähltem Teilabschluss beziehungsweise nach N3/N12 bei unmöglichem Vollziel; vorher weiter Vollerfüllung versuchen. Kein voller oder anteiliger Beförderungscredit (N14), keine automatische Zahlung, Doppelvergütung oder künstliche Rang-/Geldstrafe. T2/T3 erst bei Bedarf neu entscheiden; historische Verträge unverändert. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [QUEST-13](#quest-13), [QUEST-09](#quest-09), [QUEST-08](#quest-08), [PARTY-01](#party-01), [ENT-75](#ent-75), [ENT-84](#ent-84), [ENT-86](#ent-86)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-B2](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)
+
+<a name="ent-115"></a>
+
+### ENT-115 · Gewöhnliche Gegenstandsbelohnungen im Vertragsrang, zunächst höchstens fine
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung E, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung E)
+- **Inhalt/Grund:** E-B3-A: Für gewöhnliche neue Gildenverträge und erste Einführung: tatsächlicher Gegenstand aus glaubwürdiger Herkunft/Bestand eines berechtigten Auftraggebers, gültiges Engineprofil im Vertragsrang, zunächst höchstens fine. Vorab zugesicherte Kondition, keine freie Erfindung mechanischer Werte oder nachträgliche Aufwertung. Bossloot, vorhandene Beute und garantierter Erstfund bleiben unverändert. Kein dauerhaftes allgemeines Verbot höherwertiger Questbelohnungen: außergewöhnliche seltene Ausnahmen später gesondert fachlich begründen und freigeben, nicht aus gewöhnlichem Board würfeln. Weitere Belohnungsarten und konkrete Werte mit D/E abstimmen. Beschlossene Zielrichtung, keine Implementierungsfreigabe und keine D+-Freigabe.
+- **Siehe:** [QUEST-01](#quest-01), [QUEST-09](#quest-09), [PROG-03](#prog-03), [HANDEL-09](#handel-09), [ENT-83](#ent-83)
+- **Belege:** [Nutzerentscheidung und GPT-Präzisierung E-B3](../recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b3) · [Forschung E (Abschlussbericht .276)](../recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE.md)

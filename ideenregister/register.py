@@ -23,7 +23,7 @@ OUT_DET = 'ideenregister/REGISTER.md'
 OUT_ZUO = 'ideenregister/ZUORDNUNG.md'
 REPO = 'https://github.com/Mango1331/Claude-AI-RPG-Game'
 ID_ENTRY = re.compile(r'^(?:(WELT|NPC|PARTY|KAMPF|MON|PROG|QUEST|HANDEL|PLAN|UI|TECH|PROZ)-\d{2}|UI-I[1-9])$')
-ID_DEC = re.compile(r'^ENT-\d{2}$')
+ID_DEC = re.compile(r'^ENT-\d{2,}$')
 
 errors, warnings = [], []
 def err(m): errors.append(m)
@@ -90,7 +90,7 @@ def check(reg, use_git):
         if e['id'].startswith('UI-I') and not e.get('nutzen'): err(f"{e['id']}: UI-I-Text fehlt")
     for d in reg['entscheidungen']:
         ids[d['id']] += 1
-        if not ID_DEC.match(d['id']): err(f"{d['id']}: Kennung entspricht nicht ENT-NN")
+        if not ID_DEC.match(d['id']): err(f"{d['id']}: Kennung entspricht nicht ENT-NN (mindestens zwei Ziffern)")
         if d['art'] not in av: err(f"{d['id']}: Art '{d['art']}' unbekannt")
         if d.get('gueltig') not in ('gilt', 'historisch'): err(f"{d['id']}: Gültigkeit fehlt")
         if not d.get('entscheider'): err(f"{d['id']}: Entscheider fehlt")

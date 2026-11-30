@@ -1,0 +1,128 @@
+{
+ "listings": [
+  {
+   "title": "Pasture wolf",
+   "client": "local residents",
+   "rank": "Novice",
+   "level": 1,
+   "qtype": "minor",
+   "payout_cp": 30,
+   "task": "Pasture wolf",
+   "desired_end_state": "Pasture wolf",
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "wolf",
+     "qty": 1,
+     "unit": null,
+     "where": "the west pasture"
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "wolf",
+    "anchor": "wolf",
+    "min_level": 1,
+    "max_level": 1
+   }
+  },
+  {
+   "title": "Road beasts",
+   "client": "local residents",
+   "rank": "Novice",
+   "level": 4,
+   "qtype": "standard",
+   "payout_cp": 30,
+   "task": "Road beasts",
+   "desired_end_state": "Road beasts",
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "feral dogs",
+     "qty": 2,
+     "unit": null,
+     "where": "the old road"
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "feral dog",
+    "anchor": "wolf",
+    "min_level": 4,
+    "max_level": 7
+   }
+  },
+  {
+   "title": "Cull the pasture wolves 2",
+   "client": "local residents",
+   "rank": "Novice",
+   "level": 8,
+   "qtype": "standard",
+   "payout_cp": 30,
+   "task": "Cull a wolf at pasture 2.",
+   "desired_end_state": "The wolf at pasture 2 is defeated.",
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "wolf",
+     "qty": 1,
+     "unit": null,
+     "where": "pasture 2"
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "wolf",
+    "anchor": "wolf",
+    "min_level": 8,
+    "max_level": 11
+   }
+  },
+  {
+   "title": "Cull the pasture wolves 3",
+   "client": "local residents",
+   "rank": "Novice",
+   "level": 2,
+   "qtype": "standard",
+   "payout_cp": 30,
+   "task": "Cull a wolf at pasture 3.",
+   "desired_end_state": "The wolf at pasture 3 is defeated.",
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "wolf",
+     "qty": 1,
+     "unit": null,
+     "where": "pasture 3"
+    }
+   ],
+   "proof": [],
+   "habitat": {
+    "species": "wolf",
+    "anchor": "wolf",
+    "min_level": 1,
+    "max_level": 3
+   }
+  },
+  {
+   "title": "Clear Old Crown Catacombs",
+   "client": "local residents",
+   "rank": "Novice",
+   "level": 1,
+   "qtype": "minor",
+   "payout_cp": 30,
+   "task": "Clear level 1 of Old Crown Catacombs. Danger: groups may overwhelm a solo beginner.",
+   "desired_end_state": "Clear Old Crown Catacombs",
+   "objectives": [
+    {
+     "verb": "DEFEAT",
+     "what": "restless skeletons",
+     "qty": null,
+     "unit": null,
+     "where": "Old Crown Catacombs, level 1"
+    }
+   ],
+   "proof": []
+  }
+ ]
+}

@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { openPane } from './hub_helpers.mjs';
+import { openPane, closePane } from './hub_helpers.mjs';
 
 let replies = null;
 export const growthResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
@@ -60,14 +60,17 @@ export async function growthSmoke({ page, idle, calls, onReload, out }) {
         const start = await snap();
         await quiet('sheetOpenNoCall', async () => { await openPane(page, 'sheet'); await page.waitForTimeout(120); });
         checks.offersShown = await page.locator(`[data-av-accept="${EVO}"]`).isVisible() && await page.locator('[data-av-accept="class.e.arcane"]').isVisible();
-        await quiet('pointsChooseNoCall', async () => {
-            await click('[data-av-pt-plus="INT"]'); await click('[data-av-pt-plus="INT"]'); await click('[data-av-pt-plus="WIL"]');
-            await click('[data-av-assign]');
-            checks.assignAsksAgain = /Endgültig verteilen: INT \+2, WIL \+1\?/.test(await page.locator('#avereth-sheet').innerText());
+        // .277 (ENT-40, User21 UI-10): no distribution area in the pane any more; it names the free points and #assign
+        await quiet('pointsHintNoCall', async () => {
+            const text = await page.locator('#avereth-sheet').innerText();
+            checks.assignHint = new RegExp(`${start.free} freie Attributpunkte – verteilen mit #assign`).test(text);
+            checks.noAllocator = await page.locator('#avereth-sheet [data-av-pt-plus], #avereth-sheet [data-av-assign]').count() === 0;
         });
         await shot('sheet_assign');
         let n = calls.length;
-        await click('[data-av-assign-yes]');
+        await closePane(page, 'sheet').catch(() => {});
+        await page.fill('#send_textarea', '#assign INT 2 WIL 1');
+        await page.click('#send_but');
         await idle();
         const assigned = await snap();
         checks.assignNoCall = calls.length === n;

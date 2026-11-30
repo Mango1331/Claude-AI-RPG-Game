@@ -88,6 +88,10 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
     checks.persistedSkillOverview = (await sheet.allTextContents()).some(text =>
         /P[1-5] \(\d+\/\d+ PP\).*Rank F.*Raw Power/.test(text));
     const readCount = calls.length;
+    // .277 (decision E4): the old character panel in the answers is hidden by default; the player can show it again with
+    // the setting "Altes Charakter- und Party-HUD" (the same switch a player uses), and its Skill details read as before
+    const legacy = (on) => page.evaluate((on) => { const el = document.querySelector('#avereth_legacyhud'); if (!el) return false; el.checked = on; el.dispatchEvent(new Event('change', { bubbles: true })); return document.body.classList.contains('av-legacy-hud') === on; }, on);
+    checks.legacyHudShownOnRequest = await legacy(true);
     const skillRow = page.locator('#chat .mes').last().locator('details.avereth-skill-detail,details.custom-avereth-skill-detail').first();
     const skillGroup = skillRow.locator('xpath=ancestor::details[1]');
     if (!await skillGroup.evaluate(e => e.open)) await skillGroup.locator(':scope > summary').click();
@@ -96,6 +100,7 @@ export async function tradeHudSmoke({page,calls,worldTimings,idle,onReload,out})
         && /P[1-5]/.test(await skillRow.innerText()) && calls.length === readCount
         && JSON.stringify(await world()) === JSON.stringify(bought.s);
     await skillRow.locator('summary').click();
+    checks.legacyHudHiddenAgain = await legacy(false) && !(await skillGroup.isVisible());
     // Exercise the host click on the rendered candidates of a prepared clarification.
     const clarification = await page.evaluate(async () => {
         const c = SillyTavern.getContext(), path = '/scripts/extensions/third-party/avereth-engine/';

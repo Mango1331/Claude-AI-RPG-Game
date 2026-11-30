@@ -162,10 +162,9 @@ export async function fixSmoke({ page, idle, calls, onReload, out }) {
         }, 2000);
         await tryClick('[data-av-growth-no]');
         await idle();
-        // repeated clicks on the same control still count (a stepper), and a give row opens without giving
-        await page.locator('[data-av-pt-plus="STR"]').dblclick();
-        await page.waitForTimeout(200);
-        checks.stepperCountsBoth = (await page.locator('[data-av-pt-plus="STR"]').locator('xpath=..').innerText()).includes('+2');
+        // .277 (ENT-40): the point stepper this check double-clicked is gone with the distribution area (#assign stays);
+        // that repeated clicks on the same control still act is the guard's rule (tests/ui/r276_input.test.js)
+        checks.noStepperLeft = await page.locator('#avereth-sheet [data-av-pt-plus], #avereth-sheet [data-av-assign]').count() === 0;
         await closeAll();
         // a deliberate slow confirmation still acts: give up the contract (a narrated turn)
         await seed(structuredClone(SC.s08_handel.chat));

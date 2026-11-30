@@ -48,6 +48,8 @@ const MODES = {
     fix276: { AVERETH_SMOKE_FIX276: '1' },
     // .276: a new mock campaign: turns, save, reload, continuation and a revision (tools/st_live/fix276_smoke.mjs)
     campaign276: { AVERETH_SMOKE_CAMPAIGN276: '1' },
+    // .277: a new mock campaign through the .277 corrections (tools/st_live/campaign277_smoke.mjs)
+    campaign277: { AVERETH_SMOKE_CAMPAIGN277: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

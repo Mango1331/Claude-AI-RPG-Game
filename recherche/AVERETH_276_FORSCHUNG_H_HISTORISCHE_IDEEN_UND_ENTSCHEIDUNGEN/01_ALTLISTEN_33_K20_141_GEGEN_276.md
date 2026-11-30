@@ -121,7 +121,7 @@ Quellen der Listen:
 | | vereinfachte Fraktionsinteressen | offen | **IK-B03** |
 | | wiederkehrende Abenteurer | teilweise | Dungeon-Gruppen; außerhalb → **IK-B08** |
 | | keine globale Temperamentmaschine | verworfen (bestätigt) | Kanon §10 |
-| 71–87 Progression/Loot | #71 Startklassenumbau | **verworfen** | Nutzerentscheidung; nur historisch belegt → Entscheidungsregister |
+| 71–87 Progression/Loot | #71 Startklassenumbau | **ersetzt/umgesetzt** (Patch 9) | 21.10. als isolierte Katalogidee abgelehnt, am 22.10. durch die Nutzerentscheidung zu Patch 9 überholt ([`91d2f47`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/91d2f47f8a74e5cc3065445c81f78b5f272a4745)): drei Startklassen Warrior/Mage/Rogue ab .33–.35 (Kanon §8). Die 33er-Liste und dieser Index nennen #71 fälschlich weiter „verworfen“ → EV-01 (Umkehr). Korrektur nach Hinweis aus dem parallelen Bericht B |
 | | organische Klassenentwicklung, Skill-Bausteine, Training, Skill Stones, permanente Besonderheiten | umgesetzt Patch 9A–9D | Kanon §5/§8 |
 | | Targets/Reichweite | umgesetzt | Bänder, AoE |
 | | Umweltwirkungen | teilweise | **IK-E07** |

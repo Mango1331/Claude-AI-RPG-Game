@@ -63,6 +63,9 @@ def main():
     for f in files:
         p = Path(repo) / f
         text = p.read_text(encoding="utf-8")
+        # Codebloecke und Inline-Code sind keine Links (zitierte Markdown-Quelltexte)
+        text = re.sub(r"```.*?```", "", text, flags=re.S)
+        text = re.sub(r"`[^`\n]*`", "", text)
         for m in MDLINK_RE.finditer(text):
             url = m.group(1)
             gm = REPO_RE.match(url)

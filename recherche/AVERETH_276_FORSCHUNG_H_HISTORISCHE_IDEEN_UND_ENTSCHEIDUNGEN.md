@@ -7,9 +7,9 @@
 1. **Alle historischen Listen sind abgeglichen.** 33 Kandidaten (W/Q/K/T), K01–K20, sämtliche Stichworte des 141er-Index, die .200-Spielflussideen, die Kataloge vom 05.11./19.11./28.11., alle 65 Fachpläne und 46 einschlägige Fachberichte; zusammen über 800 Einzelpunkte. Von den 33 Kandidaten sind heute 6 umgesetzt, 15 teilweise, 6 zurückgestellt, 5 offen und einer ersetzt; von K01–K20 sind 9 umgesetzt, 5 teilweise, 3 offen und 3 ersetzt.
 2. **Die alten Listen überzeichnen die offene Arbeit.** Viele Ideen sind in anderer Form umgesetzt (Aktionsbereich statt Quick Replies, F2-Systemaktionen statt `full/panel`-Profilen, Kanon §1 ab .265 statt toleranter Sonderregeln, E-Waffenwerte .263 statt .195-Kalibrierung).
 3. **Aus über 800 Rohpunkten bleibt ein Register von 56 offenen oder zurückgestellten Ideen** (§4), jede mit eindeutiger Kennung, Bedingung, Alias und Quelle. Dazu kommen 36 Einträge Entscheidungsgedächtnis (§5).
-4. **12 Themen sind still verloren gegangen:** In 02/03/04/07 gibt es keinen sachlichen Hinweis mehr, nur noch historische Commits – darunter Kampf-Annäherung (.192), Chase-Abnahme, Preisbelege P1, Monster A2-4, Bogen-Gedächtnis, Combat-Extractor-lite, kausale Folgeaufträge und die ausdrückliche Verwerfung des Startklassen-Umbaus (#71).
+4. **11 Themen sind still verloren gegangen:** In 02/03/04/07 gibt es keinen sachlichen Hinweis mehr, nur noch historische Commits – darunter Kampf-Annäherung (.192), Chase-Abnahme, Preisbelege P1, Monster A2-4, Bogen-Gedächtnis, Combat-Extractor-lite und kausale Folgeaufträge.
 5. **Kanonlücke gefunden:** Seit .269 berechnet PULSE außerhalb von Dungeons die Ereignischance additiv mit getrennten Zählbereichen (Nutzerentscheidung 29.11.2026). Kanon §8 nennt weiterhin nur die relative Serienformel von .162. Zwei am 07.11. ausdrücklich verworfene Varianten sind damit legitim, aber unvermerkt wieder eingeführt (§5.2).
-6. **Links sind technisch gesund, Verweise nicht immer.** 393 Links in den Steuer- und Indexdateien zeigen auf vorhandene Dateien und Anker; alle Kanon-Commits außerhalb von main sind Vorfahren des Entwicklungsbranches. Semantisch verwaist ist Kanon §8 „Roadmap W5/W6/W7“.
+6. **Links sind technisch gesund, Verweise nicht immer.** 400 Links in den Steuer- und Indexdateien zeigen auf vorhandene Dateien und Anker; alle Kanon-Commits außerhalb von main sind Vorfahren des Entwicklungsbranches. Semantisch verwaist ist Kanon §8 „Roadmap W5/W6/W7“.
 7. **Kennungen kollidieren vielfach** (`K1`/`K01`, D1–D13 in fünf Bedeutungen, S1, F1, Pakete A–D, C1–C14, P1–P10). Das ist die Hauptursache dafür, dass Ideen nicht eindeutig zitierbar sind.
 8. **Die 141 Einzelpunkte gab es im Repository nie.** Erhalten ist nur ein verdichteter Index (`5522d05`: „keine wortgetreue Abschrift“); die Bezeichnung in 04 sollte das sagen.
 9. **Die Save-Entscheidung vom 30.11. verändert die Kosten-Nutzen-Lage von Legacy-Rückbau und Zustandsverdichtung**: Die Migrationssorge entfällt, aber 192 Ruleset-Weichen in 28 Dateien, vom C-Pfad mitbenutzte Altpfad-Module und bis zu 73 Testdateien mit Altformaten bleiben (§6.3).
@@ -43,7 +43,7 @@
 
 | Ort | Rolle laut [01](../01_ARBEITSWEISE_GPT_CODEX.md#dokumentation-nur-beim-etappenabschluss) | Tatsächlicher Inhalt zu historischen Ideen |
 |---|---|---|
-| 02 Kanon | Verbindliche Regeln; §10 unerwünschte Auswüchse | Allgemeine Verbote; konkrete verworfene Einzelideen (z. B. #71) fehlen |
+| 02 Kanon | Verbindliche Regeln; §10 unerwünschte Auswüchse | Allgemeine Verbote; konkrete verworfene Einzelideen (z. B. großes Arten-Bestiarium, Engine-Shop als Fallback) fehlen |
 | 04 Ideenkatalog | Unpriorisierte Ideen und Entscheidungsspuren | 6 Themenzeilen, UI-I1–I8, eine vierzeilige Tabelle „Historische Ideen und Entscheidungsgedächtnis“ mit Archivlinks |
 | 07 Roadmap | Künftige Fachrichtungen, Forschung A–H | Themenzeilen, Forschungsvorrat; die alten Kennungen W/Q/K/T stehen nicht mehr darin |
 | `patch_plans_10b/README.md` | Fachplanarchiv | „Archivierung bedeutet nicht Verwerfung“; Restideen sollen in H abgeglichen werden |
@@ -52,8 +52,8 @@
 
 ### 2.2 Befunde
 
-1. **Technisch intakt:** 393 geprüfte Links, 0 fehlende Dateien oder Anker. 15 Links zeigen auf Commits außerhalb von main; alle existieren und sind Vorfahren von `experiment/211-openrouter-helper-single-runner`. Eine spätere Ablösung des .200-Branches durch einen Tag gefährdet sie nicht.
-2. **Inhaltlich still verloren:** 12 Themen sind in den Steuerdateien nicht mehr auffindbar (§6.1).
+1. **Technisch intakt:** 400 geprüfte Links, 0 fehlende Dateien oder Anker. 20 Links zeigen auf 15 Commits außerhalb von main; alle existieren und sind Vorfahren von `experiment/211-openrouter-helper-single-runner`. Eine spätere Ablösung des .200-Branches durch einen Tag gefährdet sie nicht.
+2. **Inhaltlich still verloren:** 11 Themen sind in den Steuerdateien nicht mehr auffindbar (§6.1).
 3. **Mehrdeutige Kennungen:** Übersicht in [Beleg 02 §4](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/02_FACHPLAENE_RESTIDEEN.md#4-begriffs--und-kennungskollisionen).
 4. **Semantisch verwaiste Verweise:** Kanon §8 „[Roadmap W5/W6/W7]“ (07 enthält diese Kennungen nicht mehr); 04 nennt `0ebf449` „ursprüngliche 141-Punkte-Sammlung“.
 5. **Kanon hinter einer Nutzerentscheidung zurück:** PULSE-Formel seit .269 (§5.2).
@@ -77,7 +77,7 @@
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | 33 Kandidaten (04.11.) | 6 | 15 | 5 | 6 | 1 | – | – | [01 §1](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/01_ALTLISTEN_33_K20_141_GEGEN_276.md#1-die-33-historischen-kandidaten-wqkt) |
 | K01–K20 (21.10.) | 9 | 5 | 3 | – | 3 | – | – | [01 §2](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/01_ALTLISTEN_33_K20_141_GEGEN_276.md#2-die-20-konkreten-kandidaten-k01k20-21102026) |
-| 141er-Index (73 Stichwortzeilen) | 39 | 19 | 6 | 1 | 1 | 3 (#71; Traglast/Hunger/Haltbarkeit/Drehbuch; Temperamentmaschine) | 4 | [01 §3](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/01_ALTLISTEN_33_K20_141_GEGEN_276.md#3-der-verdichtete-141-punkte-index-punktbereiche) |
+| 141er-Index (73 Stichwortzeilen) | 39 | 19 | 6 | 1 | 2 (darunter #71) | 2 (Traglast/Hunger/Haltbarkeit/Drehbuch; Temperamentmaschine) | 4 | [01 §3](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/01_ALTLISTEN_33_K20_141_GEGEN_276.md#3-der-verdichtete-141-punkte-index-punktbereiche) |
 | Fachpläne und Berichte (808 Rohpunkte) | 97 | 32 | 187 | 133 | 53 | 261 | 44 | [02 §1](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/02_FACHPLAENE_RESTIDEEN.md#1-umfang-der-sichtung) |
 
 Die Rohpunktzahlen zählen überwiegend den Status **laut Quelle**; viele damals „offene“ Punkte sind inzwischen erledigt. Nach Abgleich, Deduplizierung und Abzug des Erledigten ergibt sich das Register in §4.
@@ -187,7 +187,7 @@ Eine Zeile je Entscheidung oder Gruppe; die Einzelbelege mit Zitat stehen jeweil
 
 | ID | Ansatz | Art | Quelle | Heute gültige Linie |
 |---|---|---|---|---|
-| EV-01 | Umbau der Startklassen (historischer Punkt #71) | verworfen (Nutzer) | [04 auf `0ebf449` §3a](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/0ebf4496f185a69ebac235a337ab9dd2e2b470c7/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#3a-konkrete-20-kandidaten--priorisierungsarchiv-keine-freigabe) | Warrior/Mage/Rogue (Kanon §8) |
+| EV-01 | Umbau der Startklassen (historischer Punkt #71) | 21.10. verworfen, am 22.10. durch die Patch-9-Entscheidung **umgekehrt** (§5.2) | [`91d2f47`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/91d2f47f8a74e5cc3065445c81f78b5f272a4745); 33er-Liste und 141er-Index führen fälschlich weiter „verworfen“ | Warrior/Mage/Rogue seit .33–.35 (Kanon §8) |
 | EV-02 | Harte Traglast, Waffenhaltbarkeit, Hunger/Durst | verworfen | 141er 118–130; Kanon §4/§10 | Pouch als Komfortinventar |
 | EV-03 | Geskriptete Kampagne, Pflicht-Hauptquest, feste Questketten, starres Dungeon-Drehbuch | verworfen | 141er 118–130; Kanon §7/§10 | Lokale Konflikte, kein Drehbuch |
 | EV-04 | Feste spätere Skill-/Klassenbäume | verworfen | [07 auf `834fcd3` §4](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/834fcd33de0f5043becf981bb16d675a6cdf0f73/07_ROADMAP_NACH_10B_ENTWURF.md#bewusst-nicht-erneut-als-offene-neue-ideen-aufführen) | Organische Entwicklung |
@@ -229,6 +229,7 @@ Eine Zeile je Entscheidung oder Gruppe; die Einzelbelege mit Zitat stehen jeweil
 | Thema | Früher | Später | Kanon nachgezogen? |
 |---|---|---|---|
 | **PULSE-Fehlwurfserie** | 07.11.: relative, globale Serie; getrennte Zähler und absoluter Bonus ausdrücklich verworfen ([PULSE-Plan §2 D](../patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)) | .269, Nutzerentscheidung 29.11.: additiv mit Kappe, drei Zählbereiche, Tageszuschlag nur Reise/Wildnis (`rules.json` `pulse.additive`) | **nein** – Kanon §8 nennt nur die Formel von .162 |
+| Startklassen (#71) | 21.10.: isolierte Katalogidee „ignorieren“ | 22.10.: Nutzerentscheidung zu Patch 9, drei Startklassen Warrior/Mage/Rogue, .33–.35 umgesetzt | ja (§8); aber 33er-Liste (04.11.) und 141er-Index nennen #71 weiter „ausdrücklich verworfen“ |
 | Main/Minor | Im .200-HUD-Plan ausgeklammert | .208 umgesetzt | ja (§5) |
 | Fallen auf dem Weg | Patch 7: erste Falle stoppt | D9 ab .271 | ja (§7) |
 | PC-Levelwachstum | 5 + 2 Favored | 5 + 0 ab .195 | ja (§5) |
@@ -239,7 +240,9 @@ Eine Zeile je Entscheidung oder Gruppe; die Einzelbelege mit Zitat stehen jeweil
 
 **Vorgeschlagener Kanonsatz für §8 (nur nach Bestätigung, gibt die Entscheidung vom 29.11. wieder):**
 
-> **[VERBINDLICH seit .269 · Nutzerentscheidung 29.11.2026] Ereignischance außerhalb von Dungeons.** Additiv und gedeckelt: Grundwert 3 % plus Rahmen (Innenraum 0, Straße 2, Reise 7, Wildnis 12), bei Reise und Wildnis zusätzlich Abend 2 oder Nacht 5, plus 1 je echtem Fehlwurf (höchstens 10), Kappe 40 %. Fehlwürfe zählen getrennt nach Bereich (draußen: Reise und Wildnis; Siedlung: Straße und Innenraum; Dungeon); ein offenes Fenster setzt nur den Zähler seines Bereichs zurück. Im Dungeon gelten Tabelle und relative Serienformel von Paket A unverändert. [Abnahme .269](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md)
+> **[VERBINDLICH seit .269 · Nutzerentscheidung 29.11.2026] Ereignischance außerhalb von Dungeons.** Additiv und gedeckelt: Grundwert 3 % plus Rahmen (Innenraum 0, Straße 2, Reise 7, Wildnis 12), bei Reise und Wildnis zusätzlich Abend 2 oder Nacht 5, plus 1 je echtem Fehlwurf (höchstens 10), Kappe 40 %. Fehlwürfe zählen getrennt nach Bereich (draußen: Reise und Wildnis; Siedlung: Straße und Innenraum; Dungeon); ein offenes Fenster setzt nur den Zähler seines Bereichs zurück. Im Dungeon gelten Tabelle und relative Serienformel von Paket A unverändert. [Abnahme .269](AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md)
+
+(In 02 lautet der Linkpfad `recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md`.)
 
 ## 6. Neue Erkenntnisse und Querbezüge
 
@@ -258,9 +261,8 @@ Eine Zeile je Entscheidung oder Gruppe; die Einzelbelege mit Zitat stehen jeweil
 | NPC-Entwicklung / Rare+ | IK-C05 |
 | Kausale Folgeaufträge | IK-D05 |
 | Gen4/Resolver/GM-Alternativen (abgeschlossen) | EV-21 |
-| Startklassen-Umbau #71 (verworfen) | EV-01 |
 
-Zwei weitere nicht auffindbare Themen sind sachlich erledigt: tolerantere Reisefolgen (Kanon §1 ab .265) und die .195-Ausrüstungskalibrierung (F-fine-Schild .198, E-Waffen 20/25/31 aus .263). [Beleg 03 §2](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#2-auffindbarkeit-offener-historischer-ideen)
+Drei weitere nicht auffindbare Themen sind sachlich erledigt: tolerantere Reisefolgen (Kanon §1 ab .265), die .195-Ausrüstungskalibrierung (F-fine-Schild .198, E-Waffen 20/25/31 aus .263) und #71 (drei Startklassen seit Patch 9; siehe §5.2). [Beleg 03 §2](AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#2-auffindbarkeit-offener-historischer-ideen)
 
 ### 6.2 Offene Ideen, die an Kanonregeln stoßen
 
@@ -317,7 +319,7 @@ Mit jeder Variante kombinierbar: die beiden Prüfskripte bei gebündelter Dokume
 3. **Eine Archivierungsregel in 01** (Beleg 04 §3): Restpunkte übertragen, Umgesetztes mit Build, Verworfenes ins Entscheidungsgedächtnis.
 4. **Ideen nur mit Präfix zitieren** (IK-…, EV-…, UI-I…, oder Quellkürzel + Kennung).
 5. **In der User21-Auswertung das Register als Zuordnungsanker nutzen** (§6.5); daraus keine Patches ohne eigene Entscheidung ableiten.
-6. **Die 12 still verlorenen Themen bewusst entscheiden:** behalten (Register) oder ausdrücklich verwerfen. Vorschlag: alle behalten außer EV-21 (abgeschlossen) und EV-01 (verworfen).
+6. **Die 11 still verlorenen Themen bewusst entscheiden:** behalten (Register) oder ausdrücklich verwerfen. Vorschlag: alle behalten außer EV-21 (abgeschlossen).
 7. **IK-F01/IK-F02 nicht nebenbei angehen.** Wenn überhaupt, als eigener F-Auftrag mit Nutzungskarte und Testfixture-Plan.
 8. **UI-I4 klarstellen:** Spieleransicht erworbenen Wissens, keine Artendatenbank.
 9. **04-Quellentext korrigieren:** „verdichteter 141-Punkte-Index, Einzelpunkte nie im Repository“.
@@ -331,7 +333,7 @@ Mit jeder Variante kombinierbar: die beiden Prüfskripte bei gebündelter Dokume
 | V-H2 | Kennungsschema | `IK`/`EV` (dieser Bericht) · Domänen-IDs (Bericht D) · `H`/`V` (Inventur) | eine Familie wählen, die anderen als Alias führen |
 | V-H3 | Kanon §8 PULSE nachziehen | Wortlaut §5.2 übernehmen / anpassen / nicht | übernehmen |
 | V-H4 | Ort des Entscheidungsgedächtnisses | 04 / Kanon §10 erweitern / beides | 04 (Kanon §10 bleibt Grundsatzliste) |
-| V-H5 | Still verlorene Themen | einzeln behalten oder verwerfen (§6.1) | behalten außer EV-01/EV-21 |
+| V-H5 | Still verlorene Themen | einzeln behalten oder verwerfen (§6.1) | behalten außer EV-21 |
 | V-H6 | Kampfmechanik und Handel im Forschungsvorrat | ausdrücklich unter E / eigener Bereich | unter E, beim Zuschnitt benennen |
 
 Aus den Quellen weiterhin offene Fachentscheidungen (nicht jetzt zu treffen, nur zugeordnet): bekannte NPCs in PULSE und Gesprächsschutz (IK-B02); Monsteranalyse §7 – Sapienz-Modell, Lageanlässe als Hinweis oder Enginewert, Paket B vorziehen, Boss-Zusatzaktionen, Rang statt Level im HUD (IK-G01/G02); Engine-Shop D1–D6 (IK-E10); E-2, E-4, E-5 und Rabattsperre E3 (IK-E11); Flirt-Reichweite und Vergessen (IK-C04); Swipe-Freiheit (IK-A02); Delivery/Escort (IK-D01).
@@ -346,14 +348,14 @@ Gilt nur nach Entscheidung V-H1 bis V-H4. Reine Dokumentationsarbeit auf main, e
 | 2 | 04 nach Beleg 04 §1 gliedern; Register §4 und Entscheidungsgedächtnis §5 übernehmen; heutige 04-Zeilen nach Beleg 04 §2 überführen | Jede heutige 04-Zeile ist einer IK- oder EV-Zeile zugeordnet (Tabelle im Commit-Text) |
 | 3 | Kanon §8: Satz aus §5.2 ergänzen, Verweis W5/W6/W7 ersetzen | GPT-Diffreview bestätigt: gibt nur die Entscheidung vom 29.11. wieder |
 | 4 | 01: Archivierungsregel (Beleg 04 §3) | Ein Satz im Abschnitt „Dokumentation nur beim Etappenabschluss“ |
-| 5 | Prüfskripte ausführen; `findability.py` um die IK-/EV-Kennungen erweitern | `linkcheck.py`: 0 fehlende Dateien/Anker; jede Kennung genau einmal definiert; alle 12 Verlustthemen in 04 |
+| 5 | Prüfskripte ausführen; `findability.py` um die IK-/EV-Kennungen erweitern | `linkcheck.py`: 0 fehlende Dateien/Anker; jede Kennung genau einmal definiert; alle 11 Verlustthemen in 04 |
 | 6 | Unabhängiger GPT-Gegenreview | GO; A–G, UI-I1–I8, Kanon §10 unverändert; keine Idee ohne Quelle als „umgesetzt“ |
 
 **Abnahmematrix**
 
 | Kriterium | Prüfweg | Soll |
 |---|---|---|
-| Kein stiller Verlust | `findability.py` mit den 12 Themen aus §6.1 | alle in 04 |
+| Kein stiller Verlust | `findability.py` mit den 11 Themen aus §6.1 | alle in 04 |
 | Eindeutige Kennungen | Suche je Kennung | genau eine Definitionszeile |
 | Statusvokabular | Sichtprüfung | nur die sieben Begriffe aus §2.3 |
 | Quellenpflicht | Stichprobe 10 Zeilen | jede Zeile mit Datei- oder Commitquelle |
@@ -378,15 +380,18 @@ Gilt nur nach Entscheidung V-H1 bis V-H4. Reine Dokumentationsarbeit auf main, e
 
 ## 12. Abgleich mit den parallelen H-Berichten
 
-Während dieser Arbeit haben zwei weitere unabhängige Aufträge zum selben Thema auf main veröffentlicht: [Bericht D „Ideenregister und Katalogpflege“](AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md) (abgeschlossen, `b60b07c`) und die [„Ideen- und Entscheidungsinventur“](AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/README.md) (Zwischenstand `5459eab`, maschinenlesbares Register). Gelesen habe ich davon erst nach Abschluss der eigenen Klassifikation nur Kurzfassung, Empfehlungen und Abgleich von Bericht D sowie das README der Inventur. Keine Datei der anderen Aufträge wurde verändert.
+Während dieser Arbeit haben zwei weitere unabhängige Aufträge zum selben Thema auf main veröffentlicht: [Bericht D „Ideenregister und Katalogpflege“](AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md) (abgeschlossen, `b60b07c`) und [Bericht B „Ideen- und Entscheidungsinventur“](AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR.md) (abgeschlossen, `a163436`, maschinenlesbares Register). Gelesen habe ich davon erst nach Abschluss der eigenen Klassifikation nur Kurzfassung, Empfehlungen und Abgleich von D sowie Kurzfassung, #71-Befund und Belegordner-README von B. Keine Datei der anderen Aufträge wurde verändert.
 
-| Punkt | Dieser Bericht | Bericht D | Inventur |
+**Korrektur durch den Abgleich:** Bericht B weist darauf hin, dass #71 nicht verworfen, sondern am 22.10. durch Patch 9 umgekehrt und umgesetzt wurde. Ich habe das an `91d2f47` nachgeprüft und EV-01, §5.2, §6.1 sowie Beleg 01/03/04 korrigiert.
+
+| Punkt | Dieser Bericht | Bericht D | Bericht B (Inventur) |
 |---|---|---|---|
 | 141 Punkte nur als Index | ja | ja | ja |
-| Kanon §8 hinter PULSE .269 | ja (§5.2, Wortlaut) | ja (I-Befund, N4) | nicht gelesen |
+| Kanon §8 hinter PULSE .269 | ja (§5.2, Wortlaut) | ja (I-Befund, N4) | ja (§6) |
+| #71 Startklassen | zunächst „verworfen“ übernommen, nach B korrigiert | – (nicht gelesen) | ersetzt durch Patch 9; 33er-Liste fehlerhaft |
 | Kanonisches Register empfohlen | ja, in 04 (P1) | ja, eigene Datei neben 04 + Kurzsicht in 04 (N1/N2) | ja, `inventar.json` mit Prüfer |
-| Kennungsschema | `IK-<A–G><Nr>`, `EV-<Nr>` | Domänen-IDs (`WELT-`, `NPC-`, `KAMPF-` …) | `H-…`, `V-…` |
-| Still verlorene Ideen | 12 Themen (Auffindbarkeitsprobe) | 31 fett markierte Einträge, davon 12 Spielerwünsche | – |
-| Eigene Schwerpunkte | 808 zitatgeprüfte Rohpunkte aus allen 65 Fachplänen; Entscheidungsumkehr; Linkcheck/Auffindbarkeit; Legacy-Messung; User21-Zuordnungsanker | Spielerwünsche User01–User20; Statusdefinitionen; Entscheidungsrückstand | 393 historische Kennungen maschinell zugeordnet, Prüfer/Generator |
+| Kennungsschema | `IK-<A–G><Nr>`, `EV-<Nr>` | Domänen-IDs (`WELT-`, `NPC-`, `KAMPF-` …) | `H-<A–G><Nr>`, `V-<Nr>` |
+| Still verlorene Ideen | 11 Themen (Auffindbarkeitsprobe) | 31 fett markierte Einträge, davon 12 Spielerwünsche | – |
+| Eigene Schwerpunkte | 808 zitatgeprüfte Rohpunkte aus allen 65 Fachplänen; Entscheidungsumkehr; Linkcheck/Auffindbarkeit; Legacy-Messung; User21-Zuordnungsanker | Spielerwünsche User01–User20; Statusdefinitionen; Entscheidungsrückstand | 409 historische Kennungen maschinell zugeordnet, Prüfer/Generator, 04-Textvorschlag |
 
 **Folgerung:** In der Sache stimmen die Berichte überein; sie unterscheiden sich in Kennungen, Ablageort und Werkzeug. Drei parallele Register wären genau die Zersplitterung, die H beheben soll. **Vor jeder Übernahme sollte der Nutzer eine Kennungsfamilie und einen Ablageort wählen (V-H1/V-H2)**; die übrigen Berichte dienen dann als Alias- und Belegquelle. Eine Zusammenführung ist reine Dokumentationsarbeit und kann die beiden Prüfwerkzeuge (Inventur-Prüfer, `linkcheck.py`/`findability.py`) gemeinsam nutzen.

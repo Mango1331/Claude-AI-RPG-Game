@@ -48,7 +48,7 @@ Umfang: ca. 56 Register- und 36 Entscheidungszeilen. Bisherige 04-Inhalte werden
 | Historische Ideen – Technik (Gegner-Lebenszyklus, Kontextverdichtung, sichere Fastpaths) | IK-F01, IK-F04, IK-F05 |
 | Quellenzeile und Verweis auf Kanon §10 | „Historische Quellen“ bzw. Entscheidungsgedächtnis |
 
-Neu hinzu kommen die 12 bisher nicht auffindbaren Themen ([Beleg 03 §2](03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#2-auffindbarkeit-offener-historischer-ideen)): IK-C03, IK-E08, IK-F03, IK-E02, IK-F02, IK-G05, IK-E11 (P1), IK-F07, IK-C05, IK-D05 und im Entscheidungsgedächtnis EV-21 (T5) und EV-01 (#71).
+Neu hinzu kommen die 11 bisher nicht auffindbaren Themen ([Beleg 03 §2](03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#2-auffindbarkeit-offener-historischer-ideen)): IK-C03, IK-E08, IK-F03, IK-E02, IK-F02, IK-G05, IK-E11 (P1), IK-F07, IK-C05, IK-D05 und im Entscheidungsgedächtnis EV-21 (T5). EV-01 (#71) dokumentiert die Umkehr durch Patch 9 und korrigiert die alte Angabe „verworfen“.
 
 ## 3. Pflegeregel (Vorschlag für 01, ein Satz)
 
@@ -58,6 +58,6 @@ Neu hinzu kommen die 12 bisher nicht auffindbaren Themen ([Beleg 03 §2](03_GEGE
 
 | Datei | Heute | Vorschlag | Regeländerung? |
 |---|---|---|---|
-| 02 §8, PULSE Paket D | „[Roadmap W5/W6/W7](07_ROADMAP_NACH_10B_ENTWURF.md)“ – 07 enthält W5–W7 nicht mehr | „[PULSE-Umsetzungsplan Paket D](patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md) · Register IK-B01“ | nein |
+| 02 §8, PULSE Paket D | `[Roadmap W5/W6/W7](07_ROADMAP_NACH_10B_ENTWURF.md)` – 07 enthält W5–W7 nicht mehr | `[PULSE-Umsetzungsplan Paket D](patch_plans_10b/PULSE_W5_W7_TECHNISCHER_UMSETZUNGSPLAN.md)` plus Registerverweis IK-B01 | nein |
 | 02 §8, PULSE Paket A | Nur relative Serienformel von .162 | Absatz zu .269 ergänzen (Wortlaut im Hauptbericht §5.2) | **ja – Übernahme einer bereits getroffenen Nutzerentscheidung**, daher ausdrückliche Bestätigung nötig |
 | 04 Quellenzeile | „ursprüngliche 141-Punkte-Sammlung“ | „verdichteter 141-Punkte-Index (Einzelpunkte nie im Repository)“ | nein |

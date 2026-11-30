@@ -8,15 +8,17 @@ Aufruf: `python3 werkzeuge/linkcheck.py . 01_ARBEITSWEISE_GPT_CODEX.md 02_DESIGN
 
 | Ergebnis | Anzahl |
 |---|---:|
-| Geprüfte Links (relativ und GitHub-Blob/Tree/Commit dieses Repos) | 393 |
+| Geprüfte Links (relativ und GitHub-Blob/Tree/Commit dieses Repos, ohne Code-Spans) | 400 |
 | Datei oder Anker fehlt | 0 |
-| Commit nicht in der lokalen main-Historie | 15 |
+| Links auf Commits außerhalb der lokalen main-Historie | 20 (15 verschiedene Commits) |
+
+Stand: main `a163436` plus dieser Bericht (die H-Zeilen im Forschungsindex sind mitgezählt). Ein erster Lauf auf `f8a2047`, damals noch einschließlich zitierter Links in Code-Spans, ergab 393 Links mit demselben Ergebnis.
 
 Die 15 Commits (Kanon-Patchnotes .162–.197, Branch-HEADs in 03/05) wurden einzeln über `gh api repos/…/commits/<sha>` gefunden. Über `compare/<sha>...<branch>` ist jeder davon Vorfahre von `experiment/211-openrouter-helper-single-runner` (Status `ahead` bzw. `identical`); `0cd14806` ist zugleich der .200-Kopf. Eine Ablösung des .200-Branches durch einen Tag gefährdet diese Kanonbelege also nicht.
 
-Plausibilitätsprobe des Prüfers: ein absichtlich falscher relativer Anker und ein falscher historischer Anker wurden als `REL_ANKER_FEHLT` bzw. `ANKER_FEHLT` erkannt, die richtigen akzeptiert.
+Plausibilitätsprobe des Prüfers: ein absichtlich falscher relativer Anker und ein falscher historischer Anker wurden als `REL_ANKER_FEHLT` bzw. `ANKER_FEHLT` erkannt, die richtigen akzeptiert. Codeblöcke und Inline-Code werden übersprungen, damit wörtlich zitierte Markdown-Links nicht als Fehler zählen (ebenfalls per Probe geprüft).
 
-**Nicht maschinell erkennbar:** semantisch verwaiste Verweise. Gefunden durch Lesen: Kanon §8 „[Roadmap W5/W6/W7](07_ROADMAP_NACH_10B_ENTWURF.md)“ – die Datei existiert, enthält W5–W7 aber nicht mehr; 04 bezeichnet `0ebf449` als „ursprüngliche 141-Punkte-Sammlung“, dort steht nur der verdichtete Index.
+**Nicht maschinell erkennbar:** semantisch verwaiste Verweise. Gefunden durch Lesen: Kanon §8 `[Roadmap W5/W6/W7](07_ROADMAP_NACH_10B_ENTWURF.md)` – die Datei existiert, enthält W5–W7 aber nicht mehr; 04 bezeichnet `0ebf449` als „ursprüngliche 141-Punkte-Sammlung“, dort steht nur der verdichtete Index.
 
 ## 2. Auffindbarkeit offener historischer Ideen
 
@@ -71,9 +73,9 @@ Aufruf: `python3 werkzeuge/findability.py .` – Stichwortsuche (case-insensitiv
 | Wiederkehrende Abenteurer | 02 | nur für Dungeons umgesetzt; außerhalb nicht vermerkt (Grenzfall) |
 | Persönliche Langzeitziele (G) | 07 | auffindbar |
 | Besondere Händler/Lehrer (G) | 07 | auffindbar |
-| **Startklassen-Umbau #71 (verworfen)** | – | **Entscheidung still verloren** |
+| Startklassen-Umbau #71 | – | Stichwort fehlt; sachlich erledigt: am 22.10. durch Patch 9 umgekehrt, drei Startklassen im Kanon §8 (`91d2f47`) |
 
-**Ergebnis:** 48 Themen, davon 12 ohne Treffer und 2 Scheintreffer, also 14 nicht auffindbar. Zwei davon sind inhaltlich erledigt („Tolerantere Reise“ als Kanon §1 ab .265, die .195-Kalibrierung durch .198/.263). Es bleiben **12 offene oder entschiedene Themen, die in den aktuellen Steuerdateien nicht mehr auffindbar sind**: Bogen-Gedächtnis, Chase-Abnahme, Combat-Extractor-lite, Kampf-Annäherung, Legacy-Rückbau, Monster A2-4, Preisbelege P1, Batch28-Objektidentität, NPC-Entwicklung Rare+, kausale Folgeaufträge sowie die abgeschlossenen bzw. verworfenen Entscheidungen T5 und #71.
+**Ergebnis:** 48 Themen, davon 12 ohne Treffer und 2 Scheintreffer, also 14 nicht auffindbar. Drei davon sind inhaltlich erledigt („Tolerantere Reise“ als Kanon §1 ab .265, die .195-Kalibrierung durch .198/.263, #71 durch Patch 9). Es bleiben **11 offene oder abgeschlossene Themen, die in den aktuellen Steuerdateien nicht mehr auffindbar sind**: Bogen-Gedächtnis, Chase-Abnahme, Combat-Extractor-lite, Kampf-Annäherung, Legacy-Rückbau, Monster A2-4, Preisbelege P1, Batch28-Objektidentität, NPC-Entwicklung Rare+, kausale Folgeaufträge sowie die abgeschlossene Architekturentscheidung T5.
 
 ## 3. Umfang der Altformat-Pfade im Produktcode (.276)
 

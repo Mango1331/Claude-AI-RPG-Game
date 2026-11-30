@@ -1,7 +1,7 @@
 # Avereth – Forschung F: Langzeitstabilität, Performance und nachhaltige LLM-Architektur
 
 **Stand 30.11.2026 · Produktbasis .277 (`cd5a9536642524b8cb8e47140aae1e6258445928`) · Forschung, keine Produktimplementierung.**
-Keine Kanon-, Register- oder Produktänderung, keine kostenpflichtigen Providerrequests, keine neuen Remote-Branches. Die parallel entstandene Version .278 (technisch abgenommen am 30.11., [Abnahme](AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)) und der [Claude-Gegenreview User22](../testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) wurden nicht verändert und nur zum Abgleich gelesen.
+Keine Kanon- oder Produktänderung, keine kostenpflichtigen Providerrequests, keine neuen Remote-Branches. **Nach GPT-Gegenreview: Nutzerentscheidungen und Registerübernahme bestätigt (§9.6/9.8).** Die parallel entstandene Version .278 (technisch abgenommen am 30.11., [Abnahme](AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)) und der [Claude-Gegenreview User22](../testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) wurden nicht verändert und nur zum Abgleich gelesen.
 
 [Belege, Werkzeuge und Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/README.md) · [Roadmap F](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Register TECH/PLAN](../ideenregister/REGISTER.md)
 
@@ -416,7 +416,7 @@ Quellstellen per Volltextsuche im .277-Code ermittelt ([Beleg 03](AVERETH_277_FO
 
 ### 3.3 Bewertung
 
-- **Rollenabhängige Module.** Die Rollen sind bereits getrennt: P, N und X bekommen verschiedene Kataloge. Eine weitere Zerlegung nach Szene wurde in .203 als Modul-Router geprüft und wegen abweichender Welten verworfen ([Suite](AVERETH_203_OPTIMIERUNGSSUITE_2026-11-19.md)). Neu ist: Die statischen Teile sind zu 77–92 % präfixstabil. **Prompt-Caching und Modularisierung sind Gegenspieler.** Jede szenenabhängige Variante des Systemprompts teilt den Cache in mehrere kürzere Präfixe auf. Mit funktionierendem Cache kostet der statische Teil nur noch einen Bruchteil (extern: Lesepreis 0,1–0,5 × Eingabepreis, [OpenRouter](https://openrouter.ai/docs/guides/features/prompt-caching)); die Modularisierung brächte dann wenig und hätte ihr Qualitätsrisiko. **Empfehlung:** statische Teile stabil halten und an den Anfang stellen (heute schon so); nicht modularisieren, solange die Cachefrage offen ist.
+- **Rollenabhängige Module.** Die Rollen sind bereits getrennt: P, N und X bekommen verschiedene Kataloge. Eine weitere Zerlegung nach Szene wurde in .203 als Modul-Router geprüft und wegen abweichender Welten verworfen ([Suite](AVERETH_203_OPTIMIERUNGSSUITE_2026-11-19.md)). Neu ist: Die statischen Teile sind zu ca. 77–92 % präfixstabil (Textpräfix, Tokenanteil geschätzt; kein garantierter Cache-Treffer). **Prompt-Caching und Modularisierung sind Gegenspieler.** Jede szenenabhängige Variante des Systemprompts teilt den Cache in mehrere kürzere Präfixe auf. Mit funktionierendem Cache kostet der statische Teil nur noch einen Bruchteil (extern: Lesepreis 0,1–0,5 × Eingabepreis, [OpenRouter](https://openrouter.ai/docs/guides/features/prompt-caching)); die Modularisierung brächte dann wenig und hätte ihr Qualitätsrisiko. **Empfehlung:** statische Teile stabil halten und an den Anfang stellen (heute schon so); nicht modularisieren, solange die Cachefrage offen ist.
 - **Szenenabhängige Informationen.** Der Narrator ist schon budgetiert und relevanzgerankt (`retrieveRelevant`, `context.js:678`). Das ist der richtige Ansatz und wurde in .278 über 1.070 Züge geprüft.
 - **Dynamische Kataloge von Planner und Extractor.** Sie sind **nicht budgetiert**. PLACES (über Kinder und Geschwister des aktuellen Ortes), PLACE ANCESTRY und OBJECTS wachsen mit der Erkundungsdichte eines Knotenortes und dem Inventar; .262 zeigte bei 1.000 Geschwisterorten 209 KB Extractor-Request, die Langläufe zeigen bei 5.000 Nachrichten ≈ +20.000 Zeichen je Extractor-Aufruf (§2.4). Das ist der einzige gemessene Pfad, auf dem Planner- und Extractor-Prompts mit dem Spielinhalt unbegrenzt wachsen. **Systematische Lösung:** derselbe Mechanismus wie beim Narrator, also Relevanzauswahl mit Budget. Vorrang haben das Ziel des Zuges, die aufgelösten Bezüge des Planners und die Orte auf dem Weg. Dazu eine Rückfrage statt eines Fehlers, wenn ein nicht gelisteter bekannter Ort genannt wird; die Ortsauflösung über `placeIdentity` gibt es schon.
 - **Selektiver NPC-Abruf.** Er existiert für X (`npcContinuity`) und N (KNOWN PEOPLE, Karten). Er ist begrenzt und gut.
@@ -516,7 +516,7 @@ Quellstellen per Volltextsuche im .277-Code ermittelt ([Beleg 03](AVERETH_277_FO
 |---|---|
 | Freitext-Erzählzug | P + N + X (7 von 27 Zügen hatten einen Planner) |
 | HUD-/typisierte Züge, Kampfaktionen über das HUD | N + X (kein P) |
-| Brettlesung | + 1 Brettaufruf (61 s für 1.162 Ausgabetokens) |
+| Brettlesung | + 1 Brettaufruf (1.162 Ausgabetokens; 61 s nur unsichere Schätzung, keine verifizierte Dauer (User22-Gegenreview)) |
 | Partyeinladung | + 1 Entscheidungsaufruf |
 | Systemaktionen (F2) | 0 Modellaufrufe |
 
@@ -843,7 +843,7 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 - Forschung I und J: Der Nutzer hat inzwischen festgelegt, dass zusätzliche Lore- und Kontextzeilen ([ENT-226](../ideenregister/REGISTER.md#ent-226)) sowie Fähigkeiten, Gegnerzustände und Domaininformationen ([ENT-252](../ideenregister/REGISTER.md#ent-252)) gegen Forschung F abgenommen werden. Als Prüfmaß eignen sich `kontext_verdraengung.mjs` (Begleiterblock, Personenkontinuität, Quest- und Autoritätsabschnitte im Erzählerblock) und `katalog_wachstum.mjs` (P/X-Kataloge) auf den Langläufen, mit den Schwellen von F5.
 - Fachplan C (Begleiterblock, Personenkarten): Die Langlaufverdrängung (§2.4) betrifft genau seine Inhalte. Die Abnahme von C-1 ff. sollte neben kurzen natürlichen Läufen Langläufe mit `kontext_verdraengung.mjs` enthalten; .278 (C-0) ist darauf noch nicht gemessen.
 
-### 9.6 Offene Nutzerentscheidungen
+### 9.6 Nutzerentscheidungen
 
 | Nr. | Frage | Optionen |
 |---|---|---|
@@ -854,20 +854,50 @@ Die neunte Mutation, ein veralteter Swipe-Record, wird absichtlich ignoriert (`t
 | F-N5 | Bezahlter A/B für Extractor-Kürzungen (F3) | ja / nein |
 | F-N6 | Rangfolge im Erzählerblock langer Kampagnen | Begleiter und Anwesende vor Quest-/Populationslisten / heutige Rangfolge / feste Anweisungstexte aus dem Budget nehmen |
 
+<a name="bestaetigte-nutzerentscheidungen-forschung-f"></a>
+
+#### Bestätigte Nutzerentscheidungen Forschung F (30.11.2026)
+
+F-N1 A, F-N2 B, F-N3 C, F-N4 C, F-N5 A, F-N6 D bestätigt. Alle GPT-F-01–11 übernommen. Die obige Tabelle bewahrt die ursprünglichen Varianten; C bei F-N4 und D bei F-N6 stammen aus dem GPT-Gegenreview. Keine Änderung der persönlichen ST-Konfiguration, keine kostenpflichtigen Requests, keine Produktfreigabe.
+
+| Kennung | Bestätigter Inhalt | Register |
+|---|---|---|
+| F-N1 | A – Narrator-Streaming einschalten; unvollständiges P/X-JSON ist keine gültige Buchung, sichere Folgeeingabe erst nach vollständiger Verarbeitung. Persönliches ST-Profil nicht durch diesen Dokumentationsauftrag ändern. | [ENT-256](../ideenregister/REGISTER.md#ent-256) |
+| F-N2 | B – Cachefähige Providerroute/Tarif kontrolliert gegen bisherige Route vergleichen; tatsächliche Kosten, Latenz, Cache-Treffer und semantische Qualität messen. Bezahlte Messungen nur nach gesonderter Budgetfreigabe; kein automatischer Providerwechsel. | [ENT-257](../ideenregister/REGISTER.md#ent-257) |
+| F-N3 | C – Kampagnen deutlich über 1.000 Nachrichten; 5.000 Nachrichten als technische Zielgröße, kein Kampagnenlimit und keine erzwungenen Neustarts. Getrennte persistente Ablage nur bei nachgewiesenem verbleibendem Bedarf und gesonderter Architekturentscheidung. | [ENT-258](../ideenregister/REGISTER.md#ent-258) |
+| F-N4 | C – Alte abgeleitete Anzeigen kompakt speichern und bei Bedarf aus dem damaligen Zustand rekonstruieren. Originalprosa, Events, Swipes, notwendige Diagnose- und Quelleninformationen erhalten; keine Änderung des persönlichen Profils oder heutiger UI durch diesen Auftrag. | [ENT-259](../ideenregister/REGISTER.md#ent-259) |
+| F-N5 | A – Später kontrollierter semantischer A/B-Vergleich für Extractor-Kürzungen auf aktuellem Produktstand; bezahlte Messungen erst nach ausdrücklicher gesonderter Budgetfreigabe. Kein X-Skip bei erzählten Zügen, keine Firewall-Abschwächung. | [ENT-260](../ideenregister/REGISTER.md#ent-260) |
+| F-N6 | D – A und C kombinieren: relevante Begleiter und aktuelle Szene priorisieren, feste Anweisungstexte vom dynamischen Budget trennen; mechanische Pflichtangaben schützen, situationsrelevante Quest-/Populationsfakten erhalten. Kein pauschaler Vorrang aller Erinnerungen. | [ENT-261](../ideenregister/REGISTER.md#ent-261) |
+| GPT-F-01 | Eventlog und deterministischer Fold bleiben die einzige mechanische Wahrheit. Kein Rewrite, keine zweite unabhängig veränderbare Zustandsbank. | [ENT-262](../ideenregister/REGISTER.md#ent-262) |
+| GPT-F-02 | Offline-CPU-Messungen und tatsächlich erlebte Hostwartezeit getrennt ausweisen. Speicheranzahl, Hintergrundverarbeitung und sichere Folgeeingabe im realen ST-Host messen. | [ENT-263](../ideenregister/REGISTER.md#ent-263) |
+| GPT-F-03 | Revisionsdienst und Persistenz müssen alle bestehenden Schutzfälle erhalten. Revisionsnummer und Dateigröße allein genügen nicht als Integritätsnachweis. | [ENT-264](../ideenregister/REGISTER.md#ent-264) |
+| GPT-F-04 | Alte abgeleitete Anzeigen nach Möglichkeit bei Bedarf rekonstruieren. Events, Originalprosa, Swipe-Varianten und erforderliche Belege bleiben erhalten. | [ENT-265](../ideenregister/REGISTER.md#ent-265) |
+| GPT-F-05 | Kontextbudget situationsabhängig organisieren. Mechanische Pflichtangaben und relevante anwesende Personen schützen. Keine pauschale Vorrangregel für alle Erinnerungen. | [ENT-266](../ideenregister/REGISTER.md#ent-266) |
+| GPT-F-06 | Katalogauswahl darf bekannte Ziele und Gegenstände nicht unerreichbar machen, unbekannte Inhalte nicht offenbaren und keine zusätzlichen Pflichtzüge erzeugen. Eindeutige Referenzen weiterhin über den bestehenden Gesamtzustand auflösen. | [ENT-267](../ideenregister/REGISTER.md#ent-267) |
+| GPT-F-07 | Historisch abgelehnte Deltas nicht als grundsätzlich nutzlos behandeln. Keine Abschwächung der Firewall; Extractor-Kürzungen auf dem tatsächlich aktuellen Produktstand prüfen. | [ENT-268](../ideenregister/REGISTER.md#ent-268) |
+| GPT-F-08 | Invariantenprüfer mit gestaffeltem Aufwand einsetzen. Mutationstests und echte Revisionsschutzfälle ergänzen; keine vollständige Langzeitprüfung pro Spielzug. | [ENT-269](../ideenregister/REGISTER.md#ent-269) |
+| GPT-F-09 | Für neue Inhalte aus B–J die relevanten Langzeitmessungen berücksichtigen, nicht jedes Mal sämtliche 41 Messmomentaufnahmen wiederholen. Bereits bestätigte Kontextabnahmen I/J bleiben verbindlich. | [ENT-270](../ideenregister/REGISTER.md#ent-270) |
+| GPT-F-10 | 5.000 Nachrichten als technische Zielgröße, nicht als Kampagnenlimit. Getrennte persistente Ablage nur bei nachgewiesenem verbleibendem Bedarf und gesonderter Architekturentscheidung. | [ENT-271](../ideenregister/REGISTER.md#ent-271) |
+| GPT-F-11 | Caching, Modellwechsel und Formatänderungen nach tatsächlichen Kosten, Zeitmessungen und semantischer Qualität beurteilen. Keine Hochrechnung als erwiesene Einsparung behandeln. | [ENT-272](../ideenregister/REGISTER.md#ent-272) |
+
+**Prüfvorbehalte des GPT-Gegenreviews:** Die ca. 35 s bei 5.000 Nachrichten sind aus Einzeloperationen und drei angenommenen Speicherungen abgeleitet, nicht gemessene End-to-End-Wartezeit im ST-Host. Der Präfixanteil ist eine Schätzung, nicht belegtes Cachepotenzial eines konkreten Providers. Die kompakte X-Gegenprobe ist 24/24 weltgleich, aber nur 20/24 im vollständigen Vergleich nach Normalisierung; 22/24 ursprüngliche Replays stimmen mit dem Original überein. Historisch verworfene Deltas können nach Fachkorrekturen gültig werden. Langlaufkontext auf C-0/.279 gesondert messen. Der Invariantenprüfer hat die Edit-Wirkung teilweise nur informativ klassifiziert; echte Revisionsschutzfälle ergänzen. Synthetische Messung ist keine natürliche Langzeitabnahme. Die Forschungsrohdaten bleiben unverändert.
+
+**Vorgeschlagene fachliche Reihenfolge (noch kein Auftrag):** F5 und geeignete Teile von F4 zuerst nach aktueller Basismessung; F1/F2 gemeinsam planen; F3 und F6 nach Nutzen und gesonderter Freigabe. Ein ausführlicher Fachplan F bleibt zu erstellen. Bestehende F/E-Produktfreigaben, laufende .279-Arbeit und persönliche Usertests bleiben unabhängig.
+
 ### 9.7 Eigenständige Implementierungspakete
 
 | Paket | Inhalt | Abnahme |
 |---|---|---|
 | F1 Revisionsdienst | ein inkrementeller Fingerabdruck je Nachricht; ersetzt die vier Ganzchat-Pfade; `canonical` einmal | Verify-Modus gegen die alten Funktionen in allen Tests; Zugprofil bei 1.000 Nachrichten |
-| F2 Persistenz | weniger Klone und Signaturen je Speicherung; Rücklesen über Revision und Größe statt Gesamtsignatur (nur wenn die Schutzziele erhalten bleiben); optional schlanke Anzeigen | Speicher-Rennen-Smokes (ST 1.19.1), Speicherkosten-Messung |
+| F2 Persistenz | weniger Klone und Signaturen je Speicherung; effizienter, gleichwertiger Integritätsnachweis beim Rücklesen (Revision und Größe allein genügen nicht); historische Anzeigen kompakt und rekonstruierbar | Speicher-Rennen-Smokes (ST 1.19.1), Speicherkosten-Messung |
 | F3 Extractor-Ausgabe | Räumungs-`quest.ready` entfällt; Nullfelder; firewall-abgeleitete Situationsvokabulare | bezahlter A/B mit semantischem Prüfmaß; Firewall unverändert |
 | F4 Invarianten | Prüfer in die reguläre Suite und als `#audit`-Werkzeug; Generator als modellbasierter Test | Mutationstest 8/8; keine Laufzeitabhängigkeit |
-| F5 Kontext- und Katalogbudget | Relevanzauswahl für PLACES/ANCESTRY/OBJECTS; im Erzählerblock feste Anweisungstexte der Questabschnitte außerhalb des Budgets oder gekürzt, Rangfolge Begleiter/Anwesende vor Quest- und Populationslisten | Langläufe 1.000/2.500 Nachrichten mit `kontext_verdraengung.mjs` und `katalog_wachstum.mjs`: Begleiterblock und Personenkontinuität ≤ 10 % verworfen, keine Pflichtangabe verdrängt |
+| F5 Kontext- und Katalogbudget | Relevanzauswahl für PLACES/ANCESTRY/OBJECTS; im Erzählerblock feste Anweisungstexte der Questabschnitte außerhalb des Budgets oder gekürzt, situationsabhängige Rangfolge mit geschützten Pflichtangaben und relevanten Begleitern/Anwesenden | Langläufe 1.000/2.500 Nachrichten mit `kontext_verdraengung.mjs` und `katalog_wachstum.mjs`: Begleiterblock und Personenkontinuität ≤ 10 % verworfen, keine Pflichtangabe verdrängt |
 | F6 Inkrementeller Fold | autoritativer Pfad nutzt geprüfte Stützpunkte | M2 an allen Grenzen, periodische Vollprüfung |
 
-### 9.8 Registerbezug (Vorschlag, keine Änderung)
+### 9.8 Registerbezug (übernommen)
 
-Für die Pflege nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister), nicht angewendet:
+Nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister) übernommen. Bestehende Produktstatus bleiben unverändert; die nachstehenden Beobachtungen und Querverweise wurden ergänzt:
 
 | Eintrag | Ergebnis dieses Berichts |
 |---|---|
@@ -881,7 +911,18 @@ Für die Pflege nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidung
 | TECH-03 | neu abwägbar, Nutzen nur Wartung |
 | ENT-226, ENT-252 (bestehend) | Abnahme gegen Forschung F: Prüfmaß und Schwellen nach §2.4 und F5 |
 
-Neue Einträge F1–F6 als Vorschlag.
+Neue Sachideen (jeweils beschlossen als Planungsrichtung, nicht umgesetzt):
+
+| Paket | Registerkennung |
+|---|---|
+| F1 | [TECH-20](../ideenregister/REGISTER.md#tech-20) |
+| F2 | [TECH-21](../ideenregister/REGISTER.md#tech-21) |
+| F3 | [TECH-22](../ideenregister/REGISTER.md#tech-22) |
+| F4 | [TECH-23](../ideenregister/REGISTER.md#tech-23) |
+| F5 | [TECH-24](../ideenregister/REGISTER.md#tech-24) |
+| F6 | [TECH-25](../ideenregister/REGISTER.md#tech-25) |
+
+Die sechs Nutzerentscheidungen und elf GPT-Präzisierungen stehen unter ENT-256–ENT-272. TECH-05/06/16 bleiben übergreifende Bestandseinträge; die konkreten Pakete sind über Querverweise verbunden, kein zweiter Implementierungsplan. Zusätzlich sind TECH-01/09/14 als betroffene Mess-/Architekturleitplanken verknüpft. Keine Produktstatuswechsel.
 
 ### 9.9 Messplan für natürliche Tests
 

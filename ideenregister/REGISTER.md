@@ -1688,11 +1688,13 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (Fable/Opus/Claude) (Etappe F der Validierung nicht ausgeführt) · **Forschung:** F
 - **Offener Rest:** Guard einfrieren, messen, Regeln entfernen oder halten; Angriffsautorität als positive Quelle
+- **Beobachtung:** Forschung F: Messwerkzeuge geliefert; natürliche T2-Messung je Route bleibt offen.
 - **Bedingung:** T2-Messung je Route; Messung; Forschung F
 - **Einwand:** GPT (Fable-Audit §14.6): die Arbeitsregel „zweiter Fix = Strukturfall“ ist zu kategorisch
 - **Aliase:** `INV:H-F12`, `HIS:IK-F09`
 - **Historische Kennungen:** `R251.P6`, `RFABLE.V2`, `R251.P5`, `ROPUS.KE`, `ROPUS.O3O4`
-- **Belege:** [Validierungsarchitektur .251](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [.251 P5/P6](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [Fable V2/V8](../recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md) · [Bericht HIS §4 (IK-F09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-263](#ent-263)
+- **Belege:** [Validierungsarchitektur .251](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [.251 P5/P6](../recherche/AVERETH_251_CLAUDE_VALIDIERUNGSARCHITEKTUR_ANALYSE_UND_PLAN.md) · [Fable V2/V8](../recherche/ARCHITEKTUR_AUDIT_10B_FABLE.md) · [Bericht HIS §4 (IK-F09)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="plan-06"></a>
 
@@ -2040,11 +2042,13 @@
 - **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (fortlaufend; Forschung F) · **Forschung:** F
 - **Besitzstand:** Patch 8.2a, .203-Serie (Streaming, Board-Slotrepair), Rollenmessung
 - **Offener Rest:** Zeit je Handlung gegen die Wartezeitziele des Nutzers (20/30/40/<60 s, unverbindlich), X-Länge/Reasoning, kleines Planner-/X-Modell
+- **Beobachtung:** Forschung F: echte Modelllatenz und geschätzte Offline-Hostkosten getrennt; reale Speicheranzahl und sichere Folgeeingabe noch messen.
 - **Bedingung:** Forschung F
 - **Quellenhinweise aus Bericht D:** T1, K19, 141#102–117, U05/U07
 - **Aliase:** `INV:H-F03`, `REG:TECH-01`
 - **Historische Kennungen:** `33.T1`, `141.PRF.10`, `141.PRF.11`, `141.PRF.12`, `141.PRF.14`, `S3010.7.zeitjehandlung`, `S3010.7.erzlaenge`, `S141.7.p82`
-- **Belege:** [Messungen](../testrun_10b/durchschnittsmessungen/README.md) · [Performance .203](../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md) · [Bericht D §3 (TECH-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+- **Siehe:** [ENT-256](#ent-256), [ENT-257](#ent-257), [ENT-263](#ent-263)
+- **Belege:** [Messungen](../testrun_10b/durchschnittsmessungen/README.md) · [Performance .203](../recherche/AVERETH_203_PERFORMANCE_EFFIZIENZ_UNABHAENGIGE_RECHERCHE_2026-11-19.md) · [Bericht D §3 (TECH-01)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-02"></a>
 
@@ -2052,13 +2056,14 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (nur bei gemessenem Wachstum; Migrationssorge seit 30.11. entfallen) · **Forschung:** F
 - **Offener Rest:** Messung von Entity-/Fold-/Promptwachstum
+- **Beobachtung:** Forschung F: Wachstum gemessen; kompakte Gegnerzählung bleibt zurückgestellt.
 - **Bedingung:** nur bei gemessenem Wachstum (Forschung F)
 - **Leitplanke:** Slot-/Bossnachweise nie vor dauerhaftem Ergebnis löschen
 - **Quellenhinweise aus Bericht D:** T2
 - **Aliase:** `INV:H-F02`, `REG:TECH-02`, `HIS:IK-F01`
 - **Historische Kennungen:** `141.ARC.05`, `33.T2`, `S3010.7c.handles`, `04.mem.lebenszyklus`
-- **Siehe:** [PROG-08](#prog-08)
-- **Belege:** [Katalog 30.10. §7c](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (TECH-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [PROG-08](#prog-08), [TECH-23](#tech-23)
+- **Belege:** [Katalog 30.10. §7c](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/7994fa42b115f21b705c0b770e2b4e31fde67f77/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md) · [Bericht D §3 (TECH-02)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F01)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-03"></a>
 
@@ -2066,12 +2071,14 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Roadmap (nach Nutzungskarte; seit 30.11. neu abzuwägen) · **Forschung:** F
 - **Offener Rest:** 192 Ruleset-Weichen in 28 Dateien; vom C-Pfad mitbenutzte Altmodule; Testfixtures; 181 Ruleset-Weichen (41 Altpfade), Altklassen-Content, 78/356 Testdateien berühren Altpfade
+- **Beobachtung:** Forschung F: Altpfad-Rückbau neu abwägbar, Nutzen primär Wartung, kein Rewrite.
 - **Bedingung:** Nutzungsinventar; durch Spielstandsentscheidung 30.11. neu bewertbar
 - **Leitplanke:** gemeinsam genutzte Funktionen nicht als Legacy entfernen (Kanon §0); gemeinsam genutzte Pfade (Delivery/Escort) nicht entfernen; Mechaniktests erhalten
 - **Quellenhinweise aus Bericht D:** T3, B2/E, B261
 - **Aliase:** `INV:H-F08`, `REG:TECH-03`, `HIS:IK-F02`
 - **Historische Kennungen:** `33.T3`, `FPARCH.B2E`, `RFABLE.V6V8`
-- **Belege:** [Beleg 03 §3 (HIS)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#3-umfang-der-altformat-pfade-im-produktcode-276) · [Architektur .126 §B2/E](../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md) · [Codebeleg C02](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C03](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C04](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (TECH-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-262](#ent-262)
+- **Belege:** [Beleg 03 §3 (HIS)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN/03_GEGENPROBEN_LINKS_AUFFINDBARKEIT_LEGACY.md#3-umfang-der-altformat-pfade-im-produktcode-276) · [Architektur .126 §B2/E](../patch_plans_10b/PATCH_ARCHITEKTUR_126_KONSOLIDIERT.md) · [Codebeleg C02](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C03](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Codebeleg C04](../recherche/AVERETH_276_FORSCHUNG_H_IDEEN_UND_ENTSCHEIDUNGSINVENTUR/codebelege_ausgabe.md) · [Bericht D §3 (TECH-03)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F02)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-04"></a>
 
@@ -2095,14 +2102,14 @@
 - **Umsetzung:** teilweise · **Entscheidung:** zurückgestellt – Roadmap (bis belegter Engpass; Forschung F) · **Forschung:** F
 - **Besitzstand:** Kontextabschnitte mit Budget (buildContext), Narrator-Vertrag v4, Messwerkzeuge .203
 - **Offener Rest:** T7, szenenabhängige Module, Raumfakten-Abruf; Messung vor Cache
-- **Beobachtung:** Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen.
+- **Beobachtung:** Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen.
 - **Bedingung:** belegter Nutzen; Forschung F; nur bei gemessenem Engpass
 - **Leitplanke:** keine Kürzung als Selbstzweck
 - **Quellenhinweise aus Bericht D:** T7, AIR §4.4, Arch. 126 Z. 171
 - **Aliase:** `INV:H-F05`, `INV:H-F07`, `REG:TECH-05`, `HIS:IK-F04`
 - **Historische Kennungen:** `141.PRF.04`, `141.PRF.05`, `141.PRF.06`, `141.PRF.08`, `141.PRF.15`, `S2811.T7`, `S3010.7a.kontext`, `04.mem.kontext`, `ROAD.kontext`, `FPU07B.raumfakten`, `141.PRF.09`
-- **Siehe:** [NPC-10](#npc-10), [ENT-226](#ent-226), [ENT-227](#ent-227), [ENT-252](#ent-252)
-- **Belege:** [T7](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Roadmap (Kontextumbau erst bei Nutzen)](../07_ROADMAP_NACH_10B_ENTWURF.md) · [.261 §8](../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md) · [Bericht D §3 (TECH-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
+- **Siehe:** [NPC-10](#npc-10), [ENT-226](#ent-226), [ENT-227](#ent-227), [ENT-252](#ent-252), [TECH-24](#tech-24), [ENT-261](#ent-261), [ENT-266](#ent-266), [ENT-267](#ent-267)
+- **Belege:** [T7](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Roadmap (Kontextumbau erst bei Nutzen)](../07_ROADMAP_NACH_10B_ENTWURF.md) · [.261 §8](../recherche/AVERETH_261_CLAUDE_BEWERTUNG_GPT_GEGENREVIEW_UND_NAECHSTE_SCHRITTE.md) · [Bericht D §3 (TECH-05)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F04)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-06"></a>
 
@@ -2110,25 +2117,27 @@
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (nur kontrollierter Versuch mit Nutzerzustimmung) · **Forschung:** F
 - **Offener Rest:** nur als isoliertes Experiment mit identischen Weltresultaten
+- **Beobachtung:** Forschung F: 1.082 natürliche X-Antworten; Nullfelder und Räumungs-quest.ready als Kandidaten; 24/24 weltgleiche Offline-Gegenprobe, semantischer A/B offen.
 - **Bedingung:** gemessener Nutzen
 - **Leitplanke:** keine Heuristik aus Narratortext
 - **Einwand:** Reviewer (21.10.): nicht per Dialog- oder Großbuchstabenheuristik entscheiden (ENT-27); Einsparung liegt möglicherweise nur in Promptanweisungen, daher nur als A/B
 - **Quellenhinweise aus Bericht D:** K18, A200 §6.4
 - **Aliase:** `INV:H-F06`, `REG:TECH-06`, `HIS:IK-F03`
 - **Historische Kennungen:** `R200.xskip`, `K20.K18`, `S3010.7.xkompakt`, `S2111.x2`
-- **Siehe:** [ENT-27](#ent-27)
-- **Belege:** [.261 §9](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [T7 (X2)](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Bericht D §3 (TECH-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-27](#ent-27), [TECH-22](#tech-22), [ENT-260](#ent-260), [ENT-268](#ent-268)
+- **Belege:** [.261 §9](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [T7 (X2)](../recherche/USER07_T7_PROMPTS_KONTEXT_UND_TOKENVERBRAUCH.md) · [Bericht D §3 (TECH-06)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F03)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-07"></a>
 
 ### TECH-07 · Provider-Caching A/B
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (erforscht .203) · **Forschung:** F
-- **Beobachtung:** Ergebnis in Forschung F weiterführen
+- **Beobachtung:** Ergebnis in Forschung F weiterführen Forschung F: Präfixstabilität ca. 81–84 % geschätzt, keine gemeldeten Cache-Treffer in User21/22; Route/Tarifvergleich separat freigeben.
 - **Quellenhinweise aus Bericht D:** 141#102–117, P5
 - **Aliase:** `REG:TECH-07`
 - **Historische Kennungen:** `141.PRF.07`
-- **Belege:** [Bericht D §3 (TECH-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+- **Siehe:** [ENT-257](#ent-257), [ENT-272](#ent-272)
+- **Belege:** [Bericht D §3 (TECH-07)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-08"></a>
 
@@ -2146,12 +2155,13 @@
 ### TECH-09 · Wartezeitziele je Zugart (20/30/40/< 60 s)
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** gewünscht – Nutzer (Spielerfeedback) (unverbindliches Ziel, keine SLA) · **Forschung:** F
+- **Beobachtung:** Forschung F: Hostwartezeit bei langen Chats prognostiziert, reale E2E-Zeit noch messen; Wartezeitziele unverbindlich.
 - **Spielerwunsch:** User07, User12
 - **Quellenhinweise aus Bericht D:** U07P2 Z3, U12 Z39, User07 T5
 - **Aliase:** `REG:TECH-09`
 - **Historische Kennungen:** `SU07.latenz`
-- **Siehe:** [ENT-51](#ent-51)
-- **Belege:** [Bericht D §3 (TECH-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess)
+- **Siehe:** [ENT-51](#ent-51), [ENT-263](#ent-263)
+- **Belege:** [Bericht D §3 (TECH-09)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-10"></a>
 
@@ -2167,11 +2177,13 @@
 ### TECH-11 · Modell-/Schema-Experimente: kleineres Modell je Rolle, Ausgabeschema, Antwortlänge/Reasoning, Zusammenlegung von Aufrufen
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Reviewer (optional A/B; Ein-Aufruf-Variante von Claude nicht empfohlen) · **Forschung:** F
+- **Beobachtung:** Forschung F §5.3: Rollen getrennt halten; Modell-/Formatversuche nur mit gemessener Qualität und gesonderter Budgetfreigabe.
 - **Einwand:** Claude (.261): Narration und Deltas in einem Aufruf nicht empfohlen
 - **Quellenhinweise aus Bericht D:** B261, V251G
 - **Aliase:** `REG:TECH-11`, `HIS:IK-F10`
 - **Historische Kennungen:** `R261B.xlaenge`, `R203.xmodell`, `R261G.D1`, `141.PRF.13`, `R251.V2`
-- **Belege:** [Bericht D §3 (TECH-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen)
+- **Siehe:** [ENT-257](#ent-257), [ENT-260](#ent-260), [ENT-272](#ent-272)
+- **Belege:** [Bericht D §3 (TECH-11)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#36-technik-und-prozess) · [Bericht HIS §4 (IK-F10)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-12"></a>
 
@@ -2197,9 +2209,11 @@
 
 - **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Kanon (Kanon §2) · **Forschung:** –
 - **Besitzstand:** V4-C, Fail-soft .105–.110, Claim+State .252
+- **Beobachtung:** Forschung F: mechanische Wahrheit bleibt Eventlog/Fold; Revisionsschutz erhalten.
 - **Aliase:** `INV:H-F01`
 - **Historische Kennungen:** `141.ARC.01`, `141.ARC.02`, `141.ARC.03`, `141.ARC.04`, `141.ARC.06`, `141.ARC.07`, `141.ARC.08`, `141.ARC.09`, `141.ARC.10`, `141.ALT.01`
-- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine)
+- **Siehe:** [TECH-20](#tech-20), [TECH-21](#tech-21), [TECH-25](#tech-25), [ENT-262](#ent-262), [ENT-264](#ent-264)
+- **Belege:** [Kanon §2](../02_DESIGN_KANON.md#2-zuständigkeiten-von-llm-und-engine) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-15"></a>
 
@@ -2220,10 +2234,11 @@
 ### TECH-16 · Architektur-Restarbeiten: Chatspeicher-Diät, Langzeitlauf > 300 Nachrichten, Katalog-Skalierungstest, Invarianten-Prüfer
 
 - **Umsetzung:** nicht umgesetzt · **Entscheidung:** zurückgestellt – Reviewer (Claude .261) · **Forschung:** F
+- **Beobachtung:** Forschung F: 9 synthetische Profile bis 5.000 Nachrichten, 41 Momentaufnahmen, Invariantenprüfer als Forschungswerkzeug; Produktintegration noch offen. F1/F2/F4/F6 konkretisieren Teilvorhaben.
 - **Bedingung:** gemessener Bedarf (Forschung F)
 - **Aliase:** `HIS:IK-F08`
-- **Siehe:** [ENT-252](#ent-252)
-- **Belege:** [Gesamtarchitektur .261](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [Bericht HIS §4 (IK-F08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
+- **Siehe:** [ENT-252](#ent-252), [TECH-20](#tech-20), [TECH-21](#tech-21), [TECH-23](#tech-23), [TECH-25](#tech-25), [ENT-258](#ent-258), [ENT-269](#ent-269)
+- **Belege:** [Gesamtarchitektur .261](../recherche/AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md) · [Bericht HIS §4 (IK-F08)](../recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 <a name="tech-17"></a>
 
@@ -2258,6 +2273,78 @@
 - **Bedingung:** Spätere beauftragte Wartung, kein Patch jetzt.
 - **Siehe:** [PROG-02](#prog-02), [ENT-241](#ent-241)
 - **Belege:** [Forschung J, ursprünglicher Registervorschlag](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
+
+<a name="tech-20"></a>
+
+### TECH-20 · F1 – gemeinsamer inkrementeller Revisionsdienst
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.
+- **Beobachtung:** Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline).
+- **Bedingung:** Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen.
+- **Leitplanke:** Keine schwächere Integritätsprüfung, kein Vertrauen allein in Revisionszähler oder Länge.
+- **Siehe:** [TECH-14](#tech-14), [TECH-16](#tech-16), [TECH-21](#tech-21), [TECH-25](#tech-25), [ENT-262](#ent-262), [ENT-264](#ent-264)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="tech-21"></a>
+
+### TECH-21 · F2 – verifizierte Persistenz und rekonstruierbare historische Anzeigen
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.
+- **Beobachtung:** Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung.
+- **Bedingung:** F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.
+- **Leitplanke:** Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.
+- **Siehe:** [TECH-16](#tech-16), [TECH-14](#tech-14), [TECH-20](#tech-20), [ENT-258](#ent-258), [ENT-259](#ent-259), [ENT-263](#ent-263), [ENT-264](#ent-264), [ENT-265](#ent-265), [ENT-271](#ent-271)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="tech-22"></a>
+
+### TECH-22 · F3 – kontrollierte Extractor-Ausgabekürzung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Räumungs-quest.ready gezielt vermeiden; Zählverträge mit alternative und erzählte Ziele schützen. Nullfelder und situative Vokabulare separat prüfen; keine pauschale Streichung historisch abgelehnter Deltas.
+- **Beobachtung:** User22-Offline-Gegenprobe: 24/24 weltgleich; 20/24 vollständig gleich nach Vergleichsnormalisierung, vier Unterschiede in Ablehnungsdaten; 22/24 Originalreplay, Modellverhalten offen.
+- **Bedingung:** Gegenprobe auf aktuellem Produktstand, bezahlter semantischer A/B erst mit gesonderter Budgetfreigabe; Party- und Namenskorrekturen berücksichtigen.
+- **Leitplanke:** Firewall und Weltfolgen unverändert, kein Extractor-Skip für erzählte Züge, keine Modellzusammenlegung.
+- **Siehe:** [TECH-06](#tech-06), [TECH-11](#tech-11), [ENT-260](#ent-260), [ENT-268](#ent-268), [ENT-272](#ent-272)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="tech-23"></a>
+
+### TECH-23 · F4 – gestaffelte universelle Invarianten- und Langzeitprüfung
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.
+- **Beobachtung:** F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest.
+- **Bedingung:** Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.
+- **Leitplanke:** Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.
+- **Siehe:** [TECH-16](#tech-16), [TECH-14](#tech-14), [ENT-269](#ent-269), [ENT-270](#ent-270)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="tech-24"></a>
+
+### TECH-24 · F5 – situationsbezogenes Kontext- und Katalogbudget
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.
+- **Beobachtung:** Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen.
+- **Bedingung:** Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.
+- **Leitplanke:** Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.
+- **Siehe:** [TECH-05](#tech-05), [ENT-226](#ent-226), [ENT-252](#ent-252), [TECH-23](#tech-23), [ENT-261](#ent-261), [ENT-266](#ent-266), [ENT-267](#ent-267), [ENT-270](#ent-270)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="tech-25"></a>
+
+### TECH-25 · F6 – inkrementeller autoritativer Fold
+
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Forschung F, 30.11.2026) (Registerübernahme und bestätigte Planungsrichtung; Paketumfang, Reihenfolge und Implementierung gesondert beauftragen.) · **Forschung:** F
+- **Offener Rest:** Autoritativen Pfad aus geprüften, abgeleiteten Stützpunkten fortsetzen; bei Zweifel vollständiger Fold. Keine persistente zweite Wahrheit.
+- **Beobachtung:** Offline 66–94 % kürzere Foldzeit bei 1.000–5.000 Nachrichten, bytegleich an 600 geprüften Grenzen; bei 5.000 nur ca. 1,1 s geschätzte Ersparnis je Zug.
+- **Bedingung:** Nach F1, verlässlicher Invalidierung und Messung verbleibenden Nutzens; M2/Verify gegen Voll-Fold, periodische Vollprüfung, Reload/Swipe/Edit/Regenerate.
+- **Leitplanke:** Nicht vor Revisionssicherheit; kein Rewrite; gesonderter Implementierungsauftrag.
+- **Siehe:** [TECH-16](#tech-16), [TECH-14](#tech-14), [TECH-20](#tech-20), [ENT-258](#ent-258), [ENT-262](#ent-262), [ENT-264](#ent-264), [ENT-271](#ent-271)
+- **Belege:** [Forschung F, Paketplanung §9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
 
 ## PROZ – Prozess und Qualitätssicherung
 
@@ -4400,8 +4487,8 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung I, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung I)
 - **Inhalt/Grund:** GPT-I-08: Zusätzliche Lore und Kontextzeilen gegen Forschung F prüfen. Keine Verdrängung relevanter Begleiter-, Quest-, Szenen- oder Autoritätsinformationen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.
-- **Siehe:** [TECH-05](#tech-05), [WELT-29](#welt-29)
-- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i)
+- **Siehe:** [TECH-05](#tech-05), [WELT-29](#welt-29), [TECH-24](#tech-24), [TECH-23](#tech-23), [ENT-270](#ent-270)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i) · [Forschung F, Abnahmekriterien §9.5/9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md)
 
 <a name="ent-227"></a>
 
@@ -4634,8 +4721,8 @@
 
 - **Art:** festgelegt · **Entscheider:** Nutzer (Forschung J, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung J)
 - **Inhalt/Grund:** GPT-J-09: Fähigkeiten, Gegnerzustände und Domaininformationen dürfen den Kontext nicht überfrachten. Forschungsbefunde F sind verbindliche Abnahmegrundlage für spätere Erweiterungen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder D+-Freigabe.
-- **Siehe:** [TECH-05](#tech-05), [TECH-16](#tech-16)
-- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
+- **Siehe:** [TECH-05](#tech-05), [TECH-16](#tech-16), [TECH-24](#tech-24), [TECH-23](#tech-23), [ENT-270](#ent-270)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j) · [Forschung F, Abnahmekriterien §9.5/9.7](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md)
 
 <a name="ent-253"></a>
 
@@ -4664,3 +4751,156 @@
 - **Wiederaufnahme nur:** nur durch ausdrückliche Nutzerentscheidung
 - **Siehe:** [PROG-02](#prog-02), [PROG-14](#prog-14), [ENT-102](#ent-102), [ENT-228](#ent-228), [ENT-234](#ent-234)
 - **Belege:** [Historischer Registervorschlag – Reviewerempfehlung](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S/11_REGISTERVORSCHLAG.md) · [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j)
+
+<a name="ent-256"></a>
+
+### ENT-256 · Narrator-Streaming als persönliche Einstellung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N1: A – Narrator-Streaming einschalten; unvollständiges P/X-JSON ist keine gültige Buchung, sichere Folgeeingabe erst nach vollständiger Verarbeitung. Persönliches ST-Profil nicht durch diesen Dokumentationsauftrag ändern. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-01](#tech-01), [TECH-09](#tech-09)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-257"></a>
+
+### ENT-257 · Cachefähige Providerroute kontrolliert vergleichen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N2: B – Cachefähige Providerroute/Tarif kontrolliert gegen bisherige Route vergleichen; tatsächliche Kosten, Latenz, Cache-Treffer und semantische Qualität messen. Bezahlte Messungen nur nach gesonderter Budgetfreigabe; kein automatischer Providerwechsel. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-07](#tech-07), [TECH-01](#tech-01), [TECH-11](#tech-11)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-258"></a>
+
+### ENT-258 · 5.000 Nachrichten als technische Zielgröße
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N3: C – Kampagnen deutlich über 1.000 Nachrichten; 5.000 Nachrichten als technische Zielgröße, kein Kampagnenlimit und keine erzwungenen Neustarts. Getrennte persistente Ablage nur bei nachgewiesenem verbleibendem Bedarf und gesonderter Architekturentscheidung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-16](#tech-16), [TECH-20](#tech-20), [TECH-21](#tech-21), [TECH-25](#tech-25)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-259"></a>
+
+### ENT-259 · Historische Anzeigen kompakt speichern und rekonstruieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N4: C – Alte abgeleitete Anzeigen kompakt speichern und bei Bedarf aus dem damaligen Zustand rekonstruieren. Originalprosa, Events, Swipes, notwendige Diagnose- und Quelleninformationen erhalten; keine Änderung des persönlichen Profils oder heutiger UI durch diesen Auftrag. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-16](#tech-16), [TECH-21](#tech-21)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-260"></a>
+
+### ENT-260 · Extractor-A/B nach gesonderter Budgetfreigabe
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N5: A – Später kontrollierter semantischer A/B-Vergleich für Extractor-Kürzungen auf aktuellem Produktstand; bezahlte Messungen erst nach ausdrücklicher gesonderter Budgetfreigabe. Kein X-Skip bei erzählten Zügen, keine Firewall-Abschwächung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-06](#tech-06), [TECH-11](#tech-11), [TECH-22](#tech-22)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-261"></a>
+
+### ENT-261 · Situatives Kontextbudget und feste Anweisungen trennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** F-N6: D – A und C kombinieren: relevante Begleiter und aktuelle Szene priorisieren, feste Anweisungstexte vom dynamischen Budget trennen; mechanische Pflichtangaben schützen, situationsrelevante Quest-/Populationsfakten erhalten. Kein pauschaler Vorrang aller Erinnerungen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-05](#tech-05), [TECH-24](#tech-24)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-262"></a>
+
+### ENT-262 · Eventlog und Fold als einzige mechanische Wahrheit
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-01: Eventlog und deterministischer Fold bleiben die einzige mechanische Wahrheit. Kein Rewrite, keine zweite unabhängig veränderbare Zustandsbank. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-14](#tech-14), [TECH-20](#tech-20), [TECH-21](#tech-21), [TECH-25](#tech-25)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-263"></a>
+
+### ENT-263 · Offline-CPU und tatsächliche Hostwartezeit trennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-02: Offline-CPU-Messungen und tatsächlich erlebte Hostwartezeit getrennt ausweisen. Speicheranzahl, Hintergrundverarbeitung und sichere Folgeeingabe im realen ST-Host messen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-01](#tech-01), [TECH-09](#tech-09), [TECH-21](#tech-21)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-264"></a>
+
+### ENT-264 · Revisions- und Persistenzschutz vollständig erhalten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-03: Revisionsdienst und Persistenz müssen alle bestehenden Schutzfälle erhalten. Revisionsnummer und Dateigröße allein genügen nicht als Integritätsnachweis. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-14](#tech-14), [TECH-20](#tech-20), [TECH-21](#tech-21), [TECH-25](#tech-25)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-265"></a>
+
+### ENT-265 · Historische Anzeigen bei Bedarf rekonstruieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-04: Alte abgeleitete Anzeigen nach Möglichkeit bei Bedarf rekonstruieren. Events, Originalprosa, Swipe-Varianten und erforderliche Belege bleiben erhalten. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-16](#tech-16), [TECH-21](#tech-21)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-266"></a>
+
+### ENT-266 · Situationsabhängige Kontextpriorisierung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-05: Kontextbudget situationsabhängig organisieren. Mechanische Pflichtangaben und relevante anwesende Personen schützen. Keine pauschale Vorrangregel für alle Erinnerungen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-05](#tech-05), [TECH-24](#tech-24)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-267"></a>
+
+### ENT-267 · Katalogauswahl ohne Wissens- oder Handlungsverlust
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-06: Katalogauswahl darf bekannte Ziele und Gegenstände nicht unerreichbar machen, unbekannte Inhalte nicht offenbaren und keine zusätzlichen Pflichtzüge erzeugen. Eindeutige Referenzen weiterhin über den bestehenden Gesamtzustand auflösen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-05](#tech-05), [ENT-69](#ent-69), [TECH-24](#tech-24)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-268"></a>
+
+### ENT-268 · Extractor-Kürzungen gegen aktuellen Produktstand prüfen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-07: Historisch abgelehnte Deltas nicht als grundsätzlich nutzlos behandeln. Keine Abschwächung der Firewall; Extractor-Kürzungen auf dem tatsächlich aktuellen Produktstand prüfen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-06](#tech-06), [TECH-22](#tech-22)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-269"></a>
+
+### ENT-269 · Gestaffelte Invariantenprüfung
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-08: Invariantenprüfer mit gestaffeltem Aufwand einsetzen. Mutationstests und echte Revisionsschutzfälle ergänzen; keine vollständige Langzeitprüfung pro Spielzug. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-16](#tech-16), [TECH-23](#tech-23)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-270"></a>
+
+### ENT-270 · Relevante Langzeitabnahme neuer Inhalte
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-09: Für neue Inhalte aus B–J die relevanten Langzeitmessungen berücksichtigen, nicht jedes Mal sämtliche 41 Messmomentaufnahmen wiederholen. Bereits bestätigte Kontextabnahmen I/J bleiben verbindlich. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [ENT-226](#ent-226), [ENT-252](#ent-252), [TECH-05](#tech-05), [TECH-23](#tech-23), [TECH-24](#tech-24)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-271"></a>
+
+### ENT-271 · Langzeitfähigkeit ohne Kampagnenlimit
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-10: 5.000 Nachrichten als technische Zielgröße, nicht als Kampagnenlimit. Getrennte persistente Ablage nur bei nachgewiesenem verbleibendem Bedarf und gesonderter Architekturentscheidung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-16](#tech-16), [TECH-12](#tech-12), [TECH-21](#tech-21), [TECH-25](#tech-25)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)
+
+<a name="ent-272"></a>
+
+### ENT-272 · Gemessene Kosten und semantische Qualität
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Forschung F, 30.11.2026) · **Gültigkeit:** gilt · **Seit:** 30.11.2026 (Forschung F)
+- **Inhalt/Grund:** GPT-F-11: Caching, Modellwechsel und Formatänderungen nach tatsächlichen Kosten, Zeitmessungen und semantischer Qualität beurteilen. Keine Hochrechnung als erwiesene Einsparung behandeln. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.
+- **Siehe:** [TECH-01](#tech-01), [TECH-07](#tech-07), [TECH-11](#tech-11), [TECH-22](#tech-22)
+- **Belege:** [Bestätigte Nutzerentscheidung nach GPT-Gegenreview](../recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f)

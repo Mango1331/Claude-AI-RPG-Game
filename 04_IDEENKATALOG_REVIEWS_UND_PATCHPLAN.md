@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 175 Einträge (33 umgesetzt, 44 teilweise, 97 nicht umgesetzt, 1 ungeklärt) · 255 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 272 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -195,6 +195,12 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [TECH-17](ideenregister/REGISTER.md#tech-17) | Technik-Beobachtungsfälle: eng gehaltene Parser, Inventarverbrauch aus Prosa, „Stale origin“, Zitatfilter am Dungeoneintritt, ST-Generationstyp loggen, Runner no_result | nicht umgesetzt | zurückgestellt · Reviewer | automatische Objektlöschung aus Prosa; faire Sturz-/Todesregeln; belegter Spielbedarf |
 | [TECH-18](ideenregister/REGISTER.md#tech-18) | Lesart seltener Hashziehungen absichern | nicht umgesetzt | vorgeschlagen · Reviewer (Claude, Forschung G, 30.11.2026) | Neue seltene Ziehungen (1–5 %) aus hash32 per Modulo (wie PULSE) oder mit festem Suffix hinter der variablen Schlüsselstelle lesen; billiger Gleichverteilungs-Regressionstest.; Bei Umsetzung von WELT-24, MON-07, QUEST-04-Merkmalen. |
 | [TECH-19](ideenregister/REGISTER.md#tech-19) | Historischen Domain-Regeltext core.19 im Regelabruf kennzeichnen | nicht umgesetzt | beschlossen · Nutzer (Forschung J, 30.11.2026) | rules_text core.19 (Core v1.21 #19) liegt im BM25-Index für #system-Fragen (context.js ruleParagraphs) und beschreibt nicht geltende Domainzahlen.; Spätere beauftragte Wartung, kein Patch jetzt. |
+| [TECH-20](ideenregister/REGISTER.md#tech-20) | F1 – gemeinsamer inkrementeller Revisionsdienst | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.; Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen. |
+| [TECH-21](ideenregister/REGISTER.md#tech-21) | F2 – verifizierte Persistenz und rekonstruierbare historische Anzeigen | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.; F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung. |
+| [TECH-22](ideenregister/REGISTER.md#tech-22) | F3 – kontrollierte Extractor-Ausgabekürzung | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Räumungs-quest.ready gezielt vermeiden; Zählverträge mit alternative und erzählte Ziele schützen. Nullfelder und situative Vokabulare separat prüfen; keine pauschale Streichung historisch abgelehnter Deltas.; Gegenprobe auf aktuellem Produktstand, bezahlter semantischer A/B erst mit gesonderter Budgetfreigabe; Party- und Namenskorrekturen berücksichtigen. |
+| [TECH-23](ideenregister/REGISTER.md#tech-23) | F4 – gestaffelte universelle Invarianten- und Langzeitprüfung | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.; Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug. |
+| [TECH-24](ideenregister/REGISTER.md#tech-24) | F5 – situationsbezogenes Kontext- und Katalogbudget | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.; Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt. |
+| [TECH-25](ideenregister/REGISTER.md#tech-25) | F6 – inkrementeller autoritativer Fold | nicht umgesetzt | beschlossen · Nutzer (Forschung F, 30.11.2026) | Autoritativen Pfad aus geprüften, abgeleiteten Stützpunkten fortsetzen; bei Zweifel vollständiger Fold. Keine persistente zweite Wahrheit.; Nach F1, verlässlicher Invalidierung und Messung verbleibenden Nutzens; M2/Verify gegen Voll-Fold, periodische Vollprüfung, Reload/Swipe/Edit/Regenerate. |
 
 ### PROZ – Prozess und Qualitätssicherung
 
@@ -498,6 +504,23 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-253](ideenregister/REGISTER.md#ent-253) | Sapienz und Kampfprofil nach Forschung I trennen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
 | [ENT-254](ideenregister/REGISTER.md#ent-254) | S-Entwicklung bleibt grundsätzlich offen | festgelegt | Nutzer (Forschung J, 30.11.2026) | gilt |
 | [ENT-255](ideenregister/REGISTER.md#ent-255) | Universelle numerische Rangunterdrückung in Domains (core.19) und feste Freischaltleiter je Rang | verworfen | Reviewer (Claude, Forschung J, 30.11.2026) | gilt |
+| [ENT-256](ideenregister/REGISTER.md#ent-256) | Narrator-Streaming als persönliche Einstellung | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-257](ideenregister/REGISTER.md#ent-257) | Cachefähige Providerroute kontrolliert vergleichen | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-258](ideenregister/REGISTER.md#ent-258) | 5.000 Nachrichten als technische Zielgröße | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-259](ideenregister/REGISTER.md#ent-259) | Historische Anzeigen kompakt speichern und rekonstruieren | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-260](ideenregister/REGISTER.md#ent-260) | Extractor-A/B nach gesonderter Budgetfreigabe | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-261](ideenregister/REGISTER.md#ent-261) | Situatives Kontextbudget und feste Anweisungen trennen | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-262](ideenregister/REGISTER.md#ent-262) | Eventlog und Fold als einzige mechanische Wahrheit | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-263](ideenregister/REGISTER.md#ent-263) | Offline-CPU und tatsächliche Hostwartezeit trennen | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-264](ideenregister/REGISTER.md#ent-264) | Revisions- und Persistenzschutz vollständig erhalten | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-265](ideenregister/REGISTER.md#ent-265) | Historische Anzeigen bei Bedarf rekonstruieren | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-266](ideenregister/REGISTER.md#ent-266) | Situationsabhängige Kontextpriorisierung | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-267](ideenregister/REGISTER.md#ent-267) | Katalogauswahl ohne Wissens- oder Handlungsverlust | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-268](ideenregister/REGISTER.md#ent-268) | Extractor-Kürzungen gegen aktuellen Produktstand prüfen | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-269](ideenregister/REGISTER.md#ent-269) | Gestaffelte Invariantenprüfung | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-270](ideenregister/REGISTER.md#ent-270) | Relevante Langzeitabnahme neuer Inhalte | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-271](ideenregister/REGISTER.md#ent-271) | Langzeitfähigkeit ohne Kampagnenlimit | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
+| [ENT-272](ideenregister/REGISTER.md#ent-272) | Gemessene Kosten und semantische Qualität | festgelegt | Nutzer (Forschung F, 30.11.2026) | gilt |
 
 ## Historische Quellen
 

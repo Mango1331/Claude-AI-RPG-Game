@@ -82,6 +82,13 @@ export async function growthSmoke({ page, idle, calls, onReload, out }) {
             await click('[data-av-learn="train|learn|STR"]');
             checks.learnDraft = /Lernen: Stärke \(2 Stunden\)/.test(await page.locator('#avereth-action-chip').innerText());
         });
+        // review of .275: switching a pane draft's text mode is that draft's choice; the default of fight and board drafts
+        // (the extension setting actionTextMode) stays as it was (F5)
+        await page.evaluate(() => { SillyTavern.getContext().extensionSettings.avereth.actionTextMode = 'hud_roleplay'; });
+        await page.selectOption('#avereth-action-mode', 'hud_free');
+        await page.waitForTimeout(150);
+        const modeAfter = await page.evaluate(() => ({ setting: SillyTavern.getContext().extensionSettings?.avereth?.actionTextMode ?? null, draft: document.querySelector('#avereth-action-mode')?.value }));
+        checks.paneModeKeepsDefault = modeAfter.draft === 'hud_free' && modeAfter.setting === 'hud_roleplay';
         await page.locator('#avereth-action-clear').click();
         // the Skill evolution: asked again, then a typed turn without a planner call
         await openPane(page, 'sheet');

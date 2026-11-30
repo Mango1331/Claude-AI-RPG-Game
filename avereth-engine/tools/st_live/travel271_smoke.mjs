@@ -116,6 +116,9 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
         const swipeFrom = calls.length;
         replies = { narrator: fx.chat[50].mes + ' The clerk looks up.', extract: answer(50, 'extract') };
         await page.locator('#chat .last_mes .swipe_right').click();
+        // the swipe's generation starts asynchronously: wait until it runs (or 3 s) before waiting for it to end (review of
+        // .275: under load idle() could see the old, finished reply and return before the swipe began)
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('#mes_stop')).display !== 'none', null, { timeout: 3000 }).catch(() => {});
         await idle();
         const swiped = await snap();
         checks.swipeSameWorld = swiped.at === after.at && swiped.feat1?.status === 'disabled' && swiped.minute === after.minute;
@@ -150,6 +153,18 @@ export async function travelSmoke({ page, idle, calls, onReload, out }) {
             return { sums, old: sums.includes('Weitere Aktionen / Ziele') };
         }));
         checks.noOldCombatLabel = !r1.old;
+        // 10. review of .275: a typed search filter lives only with its search box (ten options or more); at a place with
+        // fewer the ways are all shown again (the filter outlived the box and hid every way)
+        await seed(structuredClone(fx.chat.slice(0, 17)));
+        await openPane(page, 'travel');
+        const box10 = await page.locator('#avereth-travel .av-search').count();
+        if (box10) { await page.locator('#avereth-travel .av-search').fill('zzzz'); await page.waitForTimeout(150); }
+        const hiddenAll = (await page.locator('#avereth-travel [data-avereth-travel]').count()) === 0;
+        await seed(structuredClone(fx.chat.slice(0, 19)));
+        await openPane(page, 'travel').catch(() => {});
+        await page.waitForTimeout(200);
+        const few = await page.evaluate(() => ({ box: !!document.querySelector('#avereth-travel .av-search'), cards: document.querySelectorAll('#avereth-travel [data-avereth-travel]').length }));
+        checks.searchFilterLivesWithBox = box10 > 0 && hiddenAll && !few.box && few.cards > 0;
     } finally {
         replies = null;
         fs.writeFileSync(path.join(out, 'travel271_smoke.json'), JSON.stringify({ checks, shots }, null, 1));

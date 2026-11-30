@@ -76,6 +76,8 @@ export async function peopleSmoke({ page, idle, calls, onReload, out }) {
             await page.locator(`[data-av-give-to="${OSSEN}"]`).click();
             await page.waitForTimeout(150);
             const item = await page.evaluate(() => document.querySelector('[data-av-give]')?.dataset.avGive || null);
+            // review of .275: a control that is not drawn fails its own check instead of removing the checks behind it
+            checks.giveItemFound = !!item;
             checks.giveNote = /Geben an Ossen/.test(await page.locator('#avereth-inventory').innerText());
             if (item) {
                 await page.locator(`[data-av-give="${item}"]`).click();
@@ -107,6 +109,45 @@ export async function peopleSmoke({ page, idle, calls, onReload, out }) {
             const after = await snap();
             checks.inviteIsRequest = calls.slice(n).filter((c) => c.purpose === 'party_decision').length === 1 && calls.slice(n).filter((c) => c.purpose === 'plan').length === 0 && after.members[invitee] !== 'follow';
         }
+        // review of .275: a skill already chosen follows the mark of a person card (its draft kept attacking the old
+        // target); the goblin scouts of s01_stadt at 19
+        await seed(structuredClone(SC.s01_stadt.chat.slice(0, 19)));
+        const chipText = () => page.evaluate(() => document.querySelector('#avereth-action-chip [role="status"]')?.textContent || '');
+        const [A, B] = await page.evaluate(() => [...document.querySelectorAll('[data-avereth-aim]')].map((b) => b.dataset.averethAim));
+        checks.twoTargets = !!(A && B);
+        if (A && B) await quiet('attackFollowsQuiet', async () => {
+            const name = (id) => page.evaluate((id) => (document.querySelector(`[data-avereth-aim="${id}"]`)?.textContent || '').split(' · ')[0], id);
+            const [nameA, nameB] = [await name(A), await name(B)];
+            await page.locator('[data-avereth-action="skill:mage.basic_attack"]').click();
+            await page.locator(`[data-avereth-aim="${A}"]`).click();
+            const chipA = await chipText();
+            await openPane(page, 'present');
+            await page.locator(`[data-av-attack="${B}"]`).click();
+            await page.waitForTimeout(150);
+            const chipB = await chipText();
+            checks.attackMarkFollowsDraft = !!nameA && !!nameB && chipA.includes(nameA) && chipB.includes(nameB) && !chipB.includes(nameA);
+            await page.locator('#avereth-action-clear').click();
+        });
+        // review of .275: an open hint of "Kampf beginnen" ("Aktionsziel wählen.") stops a hub system action before
+        // anything is written into the input (the command stayed there, refused)
+        await seed(structuredClone(SC.s07_kampf.chat.slice(0, 25)));
+        await page.evaluate(() => { const d = document.querySelector('.avereth-combat-start'); if (d) d.open = true; });
+        await quiet('hintSystemQuiet', async () => {
+            await page.locator('[data-avereth-action="skill:mage.basic_attack"]').click();
+            await page.waitForTimeout(150);
+            const hinted = /Aktionsziel wählen/.test(await chipText());
+            await openPane(page, 'inventory');
+            await page.locator('[data-av-use-now="obj.t23.trail_ration"]').click();
+            await page.waitForTimeout(400);
+            const status = await page.evaluate(() => document.querySelector('#avereth-action-status')?.textContent || '');
+            checks.hintStopsSystemAction = hinted && (await page.inputValue('#send_textarea')) === '' && /Aktionsziel wählen/.test(status);
+            // second review of .275: the rest is held back with the same reason (it wrote "#rest" and left it, refused)
+            await openPane(page, 'rest');
+            const rest = await page.evaluate(() => ({ disabled: document.querySelector('#avereth-rest button')?.disabled === true, reason: document.querySelector('#avereth-rest-reason')?.textContent || '' }));
+            checks.restHeldByHint = rest.disabled && /Aktionsziel wählen/.test(rest.reason);
+            await page.fill('#send_textarea', '');
+            await page.locator('#avereth-action-clear').click().catch(() => {});
+        });
     } finally {
         replies = null;
         fs.writeFileSync(path.join(out, 'people275_smoke.json'), JSON.stringify({ checks, shots }, null, 1));

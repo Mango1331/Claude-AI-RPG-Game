@@ -225,6 +225,10 @@ const mock = http.createServer(async (req, res) => {
     }
     if (await scriptedNarratorResponse(res, purpose, j, text, TURNS[0].answer)) return;
     if(users.includes('REQUEST_CONTROL_DELAY'))delay=700;
+    // hub272 (review of .275): a narration that takes a moment, to press Escape while it runs
+    if(purpose==='narrator' && lastUser.includes('HUB_ESC_DELAY'))delay=2500;
+    // hub272 (review of .275): a world reading that ends well after the reply (as with a real model)
+    if(purpose==='extract' && JSON.stringify(msgs).includes('HUB_WORLD_DELAY'))delay=1500;
     if (delay) await sleep(delay);
     if (j.stream) {
         res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive' });
@@ -248,6 +252,12 @@ let stOut = '';
 st.stdout.on('data', (d) => { stOut += d; });
 st.stderr.on('data', (d) => { stOut += d; });
 for (let i = 0; i < 120 && !/listening on/.test(stOut); i++) await sleep(500);
+// review of .275: drive only the SillyTavern this run started; another one on the port would be reconfigured and saved
+if (!/listening on/.test(stOut) || st.exitCode !== null) {
+    console.error(`The SillyTavern of this sandbox did not start on port ${PORTS.st}; nothing is driven.\n${stOut.slice(-1500)}`);
+    try { st.kill(); } catch {}
+    process.exit(1);
+}
 
 const browser = await chromium.launch({executablePath:process.env.AVERETH_CHROMIUM_EXECUTABLE || undefined});
 const page = await browser.newPage();

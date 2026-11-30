@@ -86,7 +86,8 @@ export async function hubSmoke({ page, idle, calls, onReload, out }) {
             const ta = document.querySelector('#send_textarea');
             return { pane: pane?.getBoundingClientRect().height || 0, vh: innerHeight, input: !!ta && !ta.disabled && ta.getBoundingClientRect().height > 0 };
         });
-        checks.paneHeight = box.pane <= box.vh * 0.47;
+        // review of .275: a pane that is not found is no pass
+        checks.paneHeight = box.pane > 0 && box.pane <= box.vh * 0.47;
         checks.inputUsable = box.input;
         await page.locator('#avereth-tab-inventory').click();
         await shot('closed', 760);
@@ -134,6 +135,36 @@ export async function hubSmoke({ page, idle, calls, onReload, out }) {
         checks.projectionEqualsFold = perf.same === true;
         checks.turnCardsDrawn = perf.cards > 0 && perf.cardMs !== null;
         checks.turnNoEvent = (await world()).events === e0.events + (SC.s01_stadt.chat.slice(109, 111).reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0));
+        // review of .275: Escape that closes a pane while a turn generates leaves the turn alone (SillyTavern's document
+        // handler clicks #mes_stop on every Escape it receives)
+        await page.evaluate(() => { const c = SillyTavern.getContext(); globalThis.__avStops = 0; c.eventSource.on(c.eventTypes.GENERATION_STOPPED, () => { globalThis.__avStops++; }); });
+        const esc0 = await page.evaluate(() => SillyTavern.getContext().chat.length);
+        await page.fill('#send_textarea', 'I look around the hall for a moment. HUB_ESC_DELAY');
+        await page.click('#send_but');
+        await page.waitForSelector('#mes_stop', { state: 'visible', timeout: 15000 });
+        await page.locator('#avereth-tab-inventory').click();
+        await page.waitForTimeout(200);
+        const openDuring = await page.evaluate(() => document.querySelector('#avereth-inventory')?.open === true);
+        await page.keyboard.press('Escape');
+        await idle();
+        const esc1 = await page.evaluate(() => { const c = SillyTavern.getContext(); return { stops: globalThis.__avStops, length: c.chat.length, last: String(c.chat.at(-1)?.mes || ''), user: !!c.chat.at(-1)?.is_user, open: document.querySelector('#avereth-inventory')?.open === true }; });
+        checks.escapeDuringTurnKeepsTurn = openDuring && !esc1.open && esc1.stops === 0 && esc1.length === esc0 + 2 && !esc1.user && esc1.last.length > 0;
+        // review of .275: the turn card follows a world reading that completes after the reply (it said "läuft" until the
+        // next message)
+        await page.fill('#send_textarea', 'I nod to the clerk and wait. HUB_WORLD_DELAY');
+        await page.click('#send_but');
+        // while the delayed reading runs the card says so (second review of .275: the check must see that card, an absent
+        // one passed); once it is applied the card follows (here: nothing changed, so the card goes)
+        const cardDuring = await page.waitForFunction(() => {
+            const m = SillyTavern.getContext().chat.at(-1);
+            const card = document.querySelector('#chat .last_mes .av-turncard')?.textContent || '';
+            return !m?.is_user && m?.extra?.avereth?.extraction?.status === 'pending' && card ? card : null;
+        }, null, { timeout: 20000, polling: 50 }).then((h) => h.jsonValue()).catch(() => '');
+        await idle();
+        await page.waitForFunction(() => SillyTavern.getContext().chat.at(-1)?.extra?.avereth?.extraction?.status === 'applied', null, { timeout: 20000 });
+        await page.waitForTimeout(800);
+        const worldCard = await page.evaluate(() => document.querySelector('#chat .last_mes .av-turncard')?.textContent || '');
+        checks.turnCardFollowsWorld = /Weltabgleich läuft/.test(cardDuring) && !/Weltabgleich läuft/.test(worldCard);
     } finally {
         fs.writeFileSync(path.join(out, 'hub272_smoke.json'), JSON.stringify({ checks, shots, perf }, null, 1));
     }

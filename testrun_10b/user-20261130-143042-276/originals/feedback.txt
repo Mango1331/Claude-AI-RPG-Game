@@ -1,0 +1,29 @@
+in "Wege und Ziele": Weiter Weg sind schon ziele bekannt die ich theoretisch noch nicht kenne wie der Dungeon und Asterhall. auch steht Glassmere als Siedlung drinnen. sollte das nicht eine Großstadt sein? oder hatten wir Hauptstadt? wie sind da die Einteilungen? Asterhall steht auch als Siedlung.
+
+großer Fan der bronze/Goldenen css Stilrichtung wirkt Fantasy mäßig und weniger langweilig als davor. die Balken sind auch super bei HP MP und STA
+
+Bei Anwesend haben manche Buttons … dahinter. ich nehme an es geht um Freitext oder so den ich dazu addiere? ist nicht intuitiv erklärt.
+
+Wege und Ziele addiert die WEge zu den questlocations bevor die quests angezeigt werden. an sich okay aber kann das dazu führen dass da was falsches ist, falls das questboard verworfen und neu gemacht wird?
+Bim Dungeon unter weite Ziele ist die gesamte Beschreibung mit dabei das finde ich to mutch. am bestei Titel und drunter label was es ist sprich dungeon Straße Wald Siedlung usw... die Bemerkung das man dort noch nicht war und es nur aus bericht kennt, ist okay weiß nur nicht was mir das bis jetzt bringen soll. aber stört auch nicht 
+
+Character Sheet ist 3 mal abgebildet gefühlt. 1 mal in der besprochenen alten HUD dann als Character in der neuen Anzeige und dann einzlen als Character mit stats drüber dann Inventar extra usw. also der tab Character in der neuen Anzeige braucht nicht nochmal Ausgerüstet/mitgeführt/Aufträge/Münzen/Stufe/Ressourcen. Was bleiben kann da ich es nirgends anders sehe sind Werte/Kampfwerte/Fähigkeiten/Effekte. aber Fähigkeiten ist bisschen viel also vielleicht die Fähigkeiten als Buttons oder aufklappbare die dann die Beschreibung der Fähigkeit anzeigt. 
+
+Mechanik wenn ich zu einer Party eingeladen werde ist noch nicht ganz ausgereift. ich konnte die Einladung annehmen aber es hat nur Doran erkannt und er redet von einer 4er Party. Auch wurde die Frau aus seiner Party nicht als anwesend erkannt sondern nur der clerk und Doran
+
+okay mit der 2. Nachricht hat es die anderen 3 der Party erkannt was sinn macht und gut geklappt hat tatsächlich. wenn mehrere leute anwesend sind und ich die einladen kann in der Party anzeige bitte nebeneinander die Checkboxen statt übereinander da so viel freier platz horizontal ist in der anzeige. 
+
+Überlegung wäre nach dem senden einer message das die tabs automatisch eingeklappt werden da Wege und Ziele schon viel Platz einnehmen kann und ich es dann eh immer wegklicke um die Narration zu lesen. die größen der Wege Buttons sollte aber eh noch automatisch kleiner werden wenn beim Dungeon nicht die gesammte Beschreibung dabei steht die den button rießig macht. da kann mann vielleicht noch überelgen wie man wichtige Infos zu den orten anzeigen kann ohne das die UI überflutet wird. 
+Bestätigt. nun das ich beim Dungeon Tor stehe sind die Buttons der anderen Wege kleiner da dort weniger description dabei steht.
+
+Die dungeon message die als engine Nachricht über der Narration steht erkennt noch nicht wie groß meine Party ist. das ist wichtig für maximale Kapazität.
+
+Mit Party System soltlen wir auch dungeon balancing nochmal überdenken. wenn das ziel ist ein starker F rank kann es solo schafen mit rast oder heiltrönken zwischendurch und ein Team aus 3 oder 4 sollte es solange sie nicht komplett underlevelt sind easy schaffen. also vielleicht mehr Gegner in den dungeon aber halt auf räume verteilt statt alle auf einmal so das man Ressourcen schon gut planen muss alleine.
+
+Die "Karte" ist cool aber UI mäßig noch nicht ganz ausgereift mit den Verbindungen und text größer als die buttonfläche und Linie ist sichtbar unter der textfläche da die durchsichtig ist.
+
+Die fortschritte der Skills müssen nach kämpfen nicht für meine Party Mitglieder oben beim Combat log angezeigt werden. solange das gespeichert wird ist das für mich unwichtig zu sehen. da können wir in Zukunft nochmal drüber schauen wenn es um schüler oder gefährten geht usw. Das selbe für deren Level ups.
+
+Levelup Ansicht in Character ist mir ziemlich egal. ich nutze immer den befehl ist also nicht nötig aber charactersheet ist eh meist nicht aufgeklappt also ist jetzt auch nicht im weg. kann aber an sich raus.
+
+Selber fehler den ich beim letzen Party usertest erwähnt habe. quest ist zuende und nun sagen sie sie kennen die namen nicht. da wird was nicht gespeichert richtig oder übergeben

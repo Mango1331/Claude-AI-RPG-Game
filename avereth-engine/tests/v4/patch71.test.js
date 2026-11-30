@@ -35,7 +35,18 @@ function live(n) {
     g.chat = fx.messages.slice(0, n).map((m) => structuredClone(m));
     const ask = g.llm;
     g.llm = async (req) => (req.purpose.startsWith('plan') ? g.plans.shift() ?? null : ask(req));
+    quick(g);
     return g;
+}
+/** .277 (User21 R2-05, no First Strike): Alaric is quicker than the beetles (Initiative from AGI), so the scroll he opens
+ * the fight with is thrown on his Turn before any of them moves: these tests keep testing the burst at the knot. */
+function quick(g) {
+    const at = Math.min(g.chat.length, 37); // the record before the scroll turn (#37), also when #37 is played again
+    const m = g.chat[at - 1];
+    const sheet = structuredClone(foldChat(g.chat, at).state.entities.pc?.sheet || null);
+    if (!m?.extra?.avereth?.events?.length || !sheet) return;
+    sheet.stats.AGI += 30;
+    m.extra.avereth.events.splice(-1, 0, { t: 'entity.sheet_set', d: { id: 'pc', sheet } });
 }
 async function say(g, text, ...commands) {
     g.chat.push({ mes: text, is_user: true, is_system: false, extra: {} });

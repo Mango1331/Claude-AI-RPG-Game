@@ -5,7 +5,7 @@
 // ones: a draft to speak to them, the trade pane with them, handing something over, marking them in "Kampf beginnen"
 // (no attack), the party's invitation (a request: the person decides). No click creates consent, knowledge or a bond.
 import { sceneHandle, sideOf, attackTargetHere } from '../../v4/scene_handles.js';
-import { statusOf, truth, memoriesOf, memoryText } from '../../knowledge.js';
+import { statusOf, truth, momentsWith } from '../../knowledge.js';
 import { agreementsWith } from '../../context.js';
 import { tradePartners } from '../../trade_input.js';
 import { partyControls } from '../../v4/party_actions.js';
@@ -27,8 +27,8 @@ export function peopleModel(s, content) {
         const hostile = !dead && sideOf(s, id) === 'hostile';
         const member = s.party?.members?.[id];
         const between = e.kind === 'npc' ? agreementsWith(s, id) : { open: [] };
-        const moments = memoriesOf(s, 'pc').filter((m) => (m.who || []).includes(id) || (m.witnesses || []).includes(id)).slice(-2)
-            .map((m) => ({ when: formatClock(m.minute).split(' (')[0], text: memoryText(s, m, 'pc') }));
+        // .277 (User21 R2-07): the last three moments they shared, their memories and the turn-ins this person saw
+        const moments = momentsWith(s, id).slice(-3).map((m) => ({ when: formatClock(m.minute).split(' (')[0], text: m.text }));
         const npc = e.kind === 'npc' && !dead;
         return {
             id, label: sceneHandle(s, content, id), kind: e.kind,

@@ -35,10 +35,18 @@ test('160 original first fight control and new-base counterfactual retain the in
             if (s.entities.pc.status === 'dead') break;
             const r = playerTurn(s, content, action.input, { c: true, msg: action.i, intent: action.intent });
             s = r.state; hp.push(s.entities.pc.sheet.hp);
-            if (base === 7) assert.deepEqual(r.outcome.records, action.records);
+            // .277 (User21 R2-05, no First Strike): the archived records opened with his First Strike (Round 0); now his
+            // Arcane Wave is made on his own Turn after the quicker skeleton; the rest of the order is as before
+            if (base === 7 && action === f.combat[0]) {
+                assert.deepEqual(action.records.map((x) => [x.actor, x.round, !!x.first_strike]).slice(0, 2), [['pc', 0, true], [action.records[1].actor, 1, false]]);
+                assert.deepEqual(r.outcome.records.slice(0, 2).map((x) => [x.actor, x.round, !!x.first_strike]), [[action.records[1].actor, 1, false], ['pc', 1, false]]);
+            }
+            assert.ok(!(r.outcome?.records || []).some((x) => x.first_strike));
             assert.deepEqual(validateState(s, content), []);
         }
-        assert.deepEqual(hp, base === 7 ? [34, 17, 17] : [1, 0]);
+        // the intended lethal difference holds: with the original stats he lives (the second wave ends the fight, the
+        // third input finds no fight), with two points less in every stat the opening exchange kills him
+        assert.deepEqual(hp, base === 7 ? [35, 10, 10] : [0]);
         assert.equal(s.entities.pc.status, base === 7 ? 'alive' : 'dead');
     }
 });

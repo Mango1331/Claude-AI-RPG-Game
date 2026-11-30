@@ -668,6 +668,10 @@ const HANDLERS = {
     },
     go(s, content, c, ctx, emit, envx) {
         if (s.encounter) return { status: 'refused', reason: 'not during a fight', line: 'CANNOT GO — not while the fight runs.' };
+        // .277 (User21 R2-08, M55 "*i walk towards the mound*"): a focus in this scene named "within" the place he is at (or
+        // a place around it) says nothing more than the focus alone: the same local approach as without it. A focus
+        // "within" another place stays refused below
+        if (typeof c.to?.scene === 'string' && c.within && lineage(s, s.scene.at).includes(c.within)) c = { ...c, within: null };
         // A known doorway on the exterior site is a waypoint. When the
         // player explicitly enters the named destination, keep its entry rules.
         const approaching = approachingHere(s);
@@ -690,7 +694,8 @@ const HANDLERS = {
         }
         if (typeof c.to?.scene === 'string') {
             const focus = c.to.scene.trim();
-            if (!focus || focus.length > 200 || c.within) return {status:'refused', line:'A local approach needs a focus in this scene.'};
+            if (!focus || focus.length > 200) return {status:'refused', reason:'no local focus', line:'CANNOT GO — a local approach needs a focus in this scene.'};
+            if (c.within) return {status:'refused', reason:'focus in another place', line:`CANNOT GO — a local approach stays in this scene; "${focus.slice(0, 80)}" was placed in ${s.places[c.within] ? placeName(s, c.within) : 'another place'}, where he is not. Nothing moved.`};
             // The narration can cover several ordinary steps. Only its final standpoint persists.
             if (ctx.auth.approach) delete ctx.expectedKeys[String(ctx.auth.approach.seq)];
             const previous = ctx.auth.gos.at(-1);

@@ -581,7 +581,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
             if (!part) { reject(k, `"${o.slice(0, 40)}" is not a name of ${pcName}'s: a person learns only his actual given name, surname or full name`); continue; }
             if (!present.has(who) && !leftNow.has(who)) { reject(k, `${who} is not here and cannot have heard or read his name`); continue; }
             const from = k.from ? resolve(k.from) || String(k.from).slice(0, 60) : null;
-            const source = pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present] });
+            const source = pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
             if (!source) { reject(k, `nobody here gave ${who} the name "${o.slice(0, 40)}": not said by ${pcName} this turn, nor by someone here who knows it`); continue; }
             const evs = pcNameEvents(state, who, part, source, at, events);
             events.push(...evs);
@@ -627,7 +627,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // watched him write it and still "did not know his name"): whoever knows it knows his name
         // .277: only as far as that name is his given name, surname or full name, and only with a source this turn
         const part = s === 'pc' && p !== 'name' && stance === 'knows' ? pcNamePart(state, o) : null;
-        const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present] });
+        const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
         if (given) {
             const evs = pcNameEvents(state, who, part, given, at, events);
             events.push(...evs);

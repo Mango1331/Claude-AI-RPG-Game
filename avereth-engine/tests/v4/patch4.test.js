@@ -107,15 +107,14 @@ test('patch 4 (3): presence or kinship is no attack: two of four charge, one hol
 });
 
 // ------------------------------------------------------------------------------------------------ continuity, Initiative
-test('patch 4 (5, 8, 9): a wolf that joins mid-fight takes its own place in the order; every combatant acts at most once a Round; the First Strike is its maker\'s action of Round 1', async () => {
+test('patch 4 (5, 8, 9): a wolf that joins mid-fight takes its own place in the order; every combatant acts at most once a Round (.277 R2-05: no First Strike; the opening attack is its maker\'s Turn in the order)', async () => {
     const g = await pack();
     await say(g, '*i wait and watch*');
     await g.reply('Two wolves rush at him.', rush({ [W[0]]: 'SHORT', [W[1]]: 'SHORT' }, [W[0], W[1]]));
     const records = [];
     await say(g, '*i flame lance it*', LANCE(W[0]));
     records.push(...outcome(g).records);
-    const first = outcome(g).records[0];
-    assert.equal(first.first_strike, true);
+    assert.ok(!outcome(g).records.some((r) => r.first_strike), '.277: no First Strike');
     await g.reply('Another wolf comes down off the rim at him.', rush({ [W[2]]: 'MEDIUM' }, [W[2]]));
     let enc = g.state().encounter;
     assert.ok(enc.order.includes(W[2]), 'the joiner has its place');
@@ -127,15 +126,14 @@ test('patch 4 (5, 8, 9): a wolf that joins mid-fight takes its own place in the 
         records.push(...outcome(g).records);
         await g.reply('The fight goes on.', { expected: {}, deltas: [] });
     }
-    // at most one ordinary action per combatant per Round (the First Strike counts as Round 1)
+    // at most one ordinary action per combatant per Round
     const seen = new Set();
     for (const r of records.filter((x) => !x.reaction)) {
-        const round = r.first_strike ? 1 : r.round;
-        const key = `${round}:${r.actor}`;
+        const key = `${r.round}:${r.actor}`;
         assert.ok(!seen.has(key), `${key} acted twice`);
         seen.add(key);
     }
-    assert.ok(!records.some((r) => r.actor === W[0] && r.round === 1 && !r.first_strike), 'Wolf A used its Round 1 for the First Strike');
+    assert.ok(records.filter((r) => r.actor === W[0] && r.round === 1 && !r.reaction).length <= 1, 'Wolf A attacks once in Round 1, in its own Turn');
 });
 
 test('patch 4 (6, 7, 19): Wolf A dies, Wolf B stays wounded, Wolf C flees, Wolf D fights on; ids, letters and HP hold over the Rounds; the one that fled is not dead and gives no XP', async () => {

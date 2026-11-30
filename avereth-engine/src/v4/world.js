@@ -687,7 +687,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const otherActors = s.scene.present.filter((who) => who !== id && who !== 'pc').flatMap((who) => [s.entities[who]?.name, sceneHandle(s, content, who)]).filter(Boolean);
             if (!attackCommitted(prose, d.evidence, aliases, otherActors)) {
                 reject(d, 'attack_commitment', `${id}: no immediate attack established in this reply`);
-                const correction = `${entityLabel(s, id)} has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no First Strike or damage was booked.`;
+                const correction = `${entityLabel(s, id)} has not committed an attack. Threats, demands and raised weapons leave negotiation and Alaric's next choice open; no attack or damage was booked.`;
                 if (!corrections.includes(correction)) corrections.push(correction);
                 return false;
             }
@@ -938,7 +938,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const pool = own.length ? (d.more === true ? [] : own) : here.length ? (d.more === false ? here : []) : back;
         const again = d.stronger === true && !pool.some((id) => s.entities[id].variation === 'strong') ? [] : pool.slice(0, count);
-        for (const id of again.filter((x) => !s.scene.present.includes(x))) emit({ t: 'scene.entered', d: { id, band: d.band || 'MEDIUM' } });
+        // .277 (User21 R2-06): one group may stand spread over the bands (the ghoul on the spoil-heap at SHORT, the one in the
+        // trench at MEDIUM): bands gives each individual's own distance, in order (one per individual, else all at band)
+        const spread = kind === 'creature' && Array.isArray(d.bands) && d.bands.length === count && count > 1
+            && d.bands.every((b) => ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'].includes(b)) ? d.bands : null;
+        const bandOf = (i) => spread?.[i - 1] || d.band || undefined;
+        again.forEach((id, k) => { if (!s.scene.present.includes(id)) emit({ t: 'scene.entered', d: { id, band: bandOf(k + 1) || 'MEDIUM' } }); });
         for (let i = again.length + 1; i <= count; i++) {
             // a newcomer to a group here is one animal of it, numbered after its members ("cre.quarry_pack 5"), never the
             // group's own ref (that would be the whole pack held as one creature, src/delta.js isGroupCreature)
@@ -951,7 +956,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             for (let n = count + 1; kind === 'creature' && n < count + 64 && (entries.some((x) => normText(x.ref) === normText(ref)) || (numbered ? takenRef(ref) : absentRef(ref))); n++) ref = `${d.ref} ${n}`;
             entries.push(kind === 'npc'
                 ? { ref, kind: 'npc', name: d.name || undefined, anonymous: !d.name, desc: [...(d.role ? [d.role] : []), ...(d.desc || [])], traits: (d.desc || []).join(', '), band: d.band || undefined }
-                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : d.desc || [], band: d.band || undefined });
+                : { ref, present: d.present !== false, kind: 'creature', name: undefined, species: d.species, anchor: d.anchor, desc: sightAt ? [d.desc[i-1]] : spread && d.desc?.length === count ? [d.desc[i - 1]] : d.desc || [], band: bandOf(i) });
         }
         const joins = kind === 'creature' && d.present !== false && s.encounter && hostileRefs.has(normText(d.ref));
         if (joins) grant('envelope.fight'); // introduced by this reply: an ambush or a reinforcement is the world's move
@@ -984,7 +989,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (count > 1 || joined.length === 1) for (const id of [...again.filter((x) => !s.entities[x].group), ...created]) emit({ t: 'entity.updated', d: { id, set: { group } } });
         // final review of Patch 7.1: the knot they stand in only when the reply shows them packed close (cluster); a group
         // brought in together is one group, not one knot (src/v4/scene_handles.js clusterOf); "apart" is none (src/delta.js)
-        const knot = typeof d.cluster === 'string' && d.cluster.trim() ? d.cluster : null;
+        // a group spread over the bands stands in no knot (.277 R2-06)
+        const knot = typeof d.cluster === 'string' && d.cluster.trim() && !(spread && new Set(spread).size > 1) ? d.cluster : null;
         if (knot) {
             const placed = ids.filter((id) => s.scene.present.includes(id) && s.scene.positions?.[id] && !s.encounter?.combatants?.[id]);
             if (placed.length) v3({ position: placed.map((who) => ({ who, band: s.scene.positions[who].band, cover: s.scene.positions[who].cover || undefined, cluster: knot })) }, d);

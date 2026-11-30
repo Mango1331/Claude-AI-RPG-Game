@@ -207,16 +207,10 @@ export function initEncounter(state, content, dice, trigger, participants, encId
         enc.ambush_reason = enc.ambush ? `${combatants[trigger.actor].name} attacked from concealment -> true Ambush (Opening Action: guaranteed Critical Hit ×1.5)` : `${combatants[trigger.actor].name} attacks openly; its trigger action waits for its Turn`;
         if (!enc.ambush) enc.intents[trigger.actor] = 'attack';
     }
-    // Prototype C (4.3.0-c.6.6.7, live 18.10.2026: "*i arcane burst*" among four aware hounds waited for Alaric's place in
-    // the Turn order; C and D closed from SHORT first and the burst struck four instead of the two in reach): an open
-    // attack that starts the fight, his or an attacker's, is resolved first, without any Ambush bonus, as its maker's
-    // action of Round 1 (runCombat). An Ambush keeps its Opening Action; an open commitment to fight (engage) is no attack
-    if (c && !trigger.engage && !enc.ambush && (trigger.actor === 'pc' ? !!combatants[trigger.target] : !!combatants[trigger.actor])) {
-        enc.first_strike = true;
-        enc.ambush_reason = trigger.actor === 'pc'
-            ? `target awareness: ${state.scene.awareness[trigger.target] || 'unknown'} -> no Ambush; his declared attack opens the fight first (First Strike: no Ambush bonus; it is his action of Round 1)`
-            : `${combatants[trigger.actor].name} attacks openly; its attack opens the fight first (First Strike: no Ambush bonus; its action of Round 1)`;
-    }
+    // .277 (User21 R2-05, user decision): no First Strike for either side any more (introduced in 4.3.0-c.6.6.7, live
+    // 18.10.2026, so that an area attack among closing hounds struck those in reach when it was declared). An open attack
+    // that starts a fight is made on its maker's own Turn in the ordinary Initiative order; with the bands of that moment
+    // it is checked again, and one that has become impossible books nothing. A true Ambush keeps its Opening Action.
     if (members.length) {
         enc.line=startLine(state,enc,members);
         const known = new Map();
@@ -1547,39 +1541,15 @@ export function runCombat(ctx, pcAction) {
         enc.trigger_done = true;
         push(r);
     }
-    // Prototype C (4.3.0-c.6.6.7): First Strike, an open attack that starts the fight (initEncounter), before Round 1.
-    // It is its maker's action of Round 1: that place in the Turn order is passed over once (enc.spent)
-    if (ctx.c && enc.round === 0 && enc.first_strike && !enc.opening && !enc.trigger_done) {
+    // .277 (R2-05): the attack he opens a fight with is made on his own Turn, but whether it is possible at all is judged when
+    // he declares it (Core #24): one impossible from the start (no MP, nobody in reach) begins nothing and costs nothing;
+    // one that becomes impossible by what others do before his Turn books nothing then (checked again on his Turn)
+    if (enc.round === 0 && !enc.opening && !pcAction && enc.trigger?.actor === 'pc' && !enc.trigger_done) {
         const t = enc.trigger;
-        let r;
-        let openingRecords;
-        if (t.actor === 'pc') {
-            if (t.phase) {
-                const phase = orderedPhase(ctx,t.phase);
-                if (phase.illegal) return {enc,records,stopped:'illegal',illegal:phase.illegal};
-                openingRecords = phase.records;
-                r = openingRecords.find(action => action.kind === 'attack');
-            } else r = attackAction(ctx, 'pc', t.target, t.skill, { move: t.move, moveTarget: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd });
-            if (r.illegal) return { enc, records, stopped: 'illegal', illegal: r.illegal };
-            pcActed = true;
-        } else {
-            const me = enc.combatants[t.actor];
-            const aim=enc.line && canFight(enc,t.actor,t.target) ? t.target : 'pc';
-            const sid = me.model === 'creature' ? null : npcAttackSkill(ctx, me,aim);
-            r = me.model !== 'creature' && !sid ? { illegal: 'no attack reaches' } : attackAction(ctx, t.actor, aim, sid, { move: 'closer', autoNormalMove: true });
-            // out of reach even after its step: no First Strike, it attacks on its own Turn as before; made, the attack
-            // is the one its intent announced (npcDecide uses an intent once)
-            if (r.illegal) r = null;
-            else delete enc.intents[t.actor];
-        }
-        enc.opening = true;
-        enc.trigger_done = true;
-        if (r) {
-            r.first_strike = true;
-            r.note = 'First Strike (an open attack that opens the fight: no Ambush bonus; its maker\'s action of Round 1)';
-            enc.spent = { ...(enc.spent || {}), [t.actor]: 1 };
-            (openingRecords || [r]).forEach(push);
-        }
+        const check = t.phase?.length ? orderedPhase(ctx, t.phase, { preview: true })
+            : attackAction(ctx, 'pc', t.target, t.skill, { validateOnly: true, move: t.move, moveTarget: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd });
+        const illegal = check.illegal || check.records?.find((r) => r.illegal)?.illegal;
+        if (illegal) return { enc, records, stopped: 'illegal', illegal };
     }
     if (enc.round === 0) { enc.round = 1; enc.turn_index = -1; advance(enc); if (enc.round > 1) enc.round = 1; }
     let guard = 0;
@@ -1599,7 +1569,7 @@ export function runCombat(ctx, pcAction) {
         }
         const actorId = enc.current;
         if (enc.combatants[actorId].current.peace) { advance(enc); continue; }
-        // a place in the Turn order already used this Round (a First Strike, an answer to a strike) is passed over once
+        // a place in the Turn order already used this Round (an answer to a strike) is passed over once
         if (enc.spent?.[actorId] !== undefined) {
             const round = enc.spent[actorId];
             delete enc.spent[actorId];
@@ -1608,7 +1578,11 @@ export function runCombat(ctx, pcAction) {
         startTurn(enc, actorId);
         if (actorId === 'pc') {
             if (pcActed) return { enc, records, stopped: 'pc_turn' };
-            const act = pcAction || (enc.trigger && enc.trigger.actor === 'pc' && !enc.trigger_done ? { kind: 'attack', skill: enc.trigger.skill, target: enc.trigger.target, move: enc.trigger.move, move_target: enc.trigger.move_target, item: enc.trigger.item, burst: enc.trigger.burst, field: enc.trigger.field, crowd: enc.trigger.crowd } : null);
+            // the action he declared when he opened the fight, on his own Turn: its attack, a step and a minor action with it
+            // (.277: the whole phase, in its order, as he chose it)
+            const t = enc.trigger;
+            const act = pcAction || (t && t.actor === 'pc' && !enc.trigger_done ? (t.phase?.length ? { phase: t.phase }
+                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
             if (!act) return { enc, records, stopped: 'pc_turn' };
             const result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};

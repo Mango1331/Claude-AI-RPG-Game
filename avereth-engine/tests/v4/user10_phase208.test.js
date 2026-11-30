@@ -11,7 +11,13 @@ import {initEncounter,orderedPhase,partialCoverAt} from '../../src/combat.js';
 import {Dice} from '../../src/rng.js';
 import {itemProfile} from '../../src/v4/items.js';
 const content=await loadProductContent(),original=JSON.parse(gunzipSync(readFileSync(new URL('./fixtures/user10_207.json.gz',import.meta.url)))).chat;
-const prefix=()=>structuredClone(original.slice(0,27));
+const prefix=(quick=false)=>{
+    const chat=structuredClone(original.slice(0,27));
+    // .277 (User21 R2-05, no First Strike): the wasps (Initiative 9-10) are quicker than Alaric (7) and would kill him before
+    // his Turn; these tests are about his declared phase, so here he is the quicker one and his phase is made on his Turn
+    if(quick){const sheet=structuredClone(foldChat(chat).state.entities.pc.sheet);sheet.stats.AGI+=30;chat.findLast(m=>m.extra?.avereth?.events?.length).extra.avereth.events.splice(-1,0,{t:'entity.sheet_set',d:{id:'pc',sheet}});}
+    return chat;
+};
 const wave=original[27].extra.avereth_action_input.selection,retreat={id:'retreat',kind:'move',dir:'away',target:null};
 const phase=(...steps)=>({id:'phase',kind:'phase',steps});
 const sidestep={id:'dodge',kind:'sidestep'};
@@ -23,15 +29,15 @@ async function play(chat,input,answer) {
     const result=await run();
     return {msg,result,calls,run};
 }
-for(const before of [false,true]) test('User10 open First Strike with retreat '+(before?'before':'after')+' Wave',async()=>{
-    const chat=prefix(), input={...original[27].extra.avereth_action_input,mode:'hud_roleplay',text:'My declared phase',selection:before?phase(retreat,wave):phase(wave,retreat)};
+for(const before of [false,true]) test('User10 opening phase on his own Turn (.277: no First Strike) with retreat '+(before?'before':'after')+' Wave',async()=>{
+    const chat=prefix(true), input={...original[27].extra.avereth_action_input,mode:'hud_roleplay',text:'My declared phase',selection:before?phase(retreat,wave):phase(wave,retreat)};
     const {calls,msg,result,run}=await play(chat,input);
     assert.equal(result.action,'context',result.notice);
     assert.deepEqual(calls,[]);
     const events=rec(msg).events, outcome=events.find(e=>e.t==='outcome.recorded').d.outcome, mine=outcome.records.filter(r=>r.actor==='pc');
     assert.deepEqual(mine.map(r=>r.kind),before?['move','attack']:['attack','move']);
     const a=mine.find(r=>r.kind==='attack');
-    assert.ok(a.first_strike);assert.equal(a.strikes.length,8);assert.equal(a.cost.amount,14);
+    assert.ok(!a.first_strike);assert.equal(a.round,1);assert.equal(a.strikes.length,8);assert.equal(a.cost.amount,14);
     assert.ok(mine.find(r=>r.kind==='move').change.includes('SHORT -> MEDIUM'));
     assert.equal(foldChat(chat).state.entities.pc.sheet.mp,58);
     const expected=structuredClone(events);
@@ -42,10 +48,10 @@ for(const before of [false,true]) test('User10 open First Strike with retreat '+
 });
 test('User10 original companion retreat has an explicit order; contradictory free text stays refused',async()=>{
     const input=original[27].extra.avereth_action_input,raw=original[27].extra.avereth.plan.raw[0];
-    const ok=await play(prefix(),input,raw);
+    const ok=await play(prefix(true),input,raw);
     assert.equal(ok.result.action,'context',ok.result.notice);assert.deepEqual(ok.calls,['plan']);
     assert.deepEqual(rec(ok.msg).events.find(e=>e.t==='outcome.recorded').d.outcome.records.filter(r=>r.actor==='pc').map(r=>r.kind),['attack','move']);
-    const no=await play(prefix(),{...input,text:'Do not cast the spell. I jump backwards.'},raw);
+    const no=await play(prefix(true),{...input,text:'Do not cast the spell. I jump backwards.'},raw);
     assert.equal(no.result.action,'not_executed');assert.deepEqual(rec(no.msg).events,[]);
 });
 test('original refused chat input and notice stay in audit and leave the narrator projection; single .207 attack still ends the campaign',async()=>{
@@ -53,8 +59,12 @@ test('original refused chat input and notice stay in audit and leave the narrato
     projectPromptHistory(view,{keepTurns:0});assert.ok(!view.some(m=>m.mes===chat[27].mes || m===chat[28]));
     assert.equal(chat[27].extra.avereth.events.length,0);
     const {msg}=await play(chat,original[29].extra.avereth_action_input);
-    assert.equal(rec(msg).events.length,49);
-    const pc=foldChat(chat).state.entities.pc.sheet;assert.equal(pc.hp,0);assert.equal(pc.mp,58);
+    // .277 (User21 R2-05, no First Strike): the eight quicker wasps act before his Turn and kill him; his Arcane Wave is
+    // never made: 47 events instead of 49 (no MP cost of 14 and no career entry for the cast), MP stay 72
+    const events=rec(msg).events;assert.equal(events.length,47);
+    assert.ok(!events.find(e=>e.t==='outcome.recorded').d.outcome.records.some(r=>r.actor==='pc'));
+    assert.ok(!events.some(e=>e.t==='career.recorded'));
+    const pc=foldChat(chat).state.entities.pc.sheet;assert.equal(pc.hp,0);assert.equal(pc.mp,72);
 });
 function fight() {
     const s=foldChat(prefix()).state;
@@ -146,13 +156,13 @@ test('ordered Guard keeps defensive proficiency through the following minor, ins
     assert.equal(validateActionSelection(phase(retreat,guard),after,content).ok,false);
     assert.deepEqual(after,before);
 });
-test('first strike stops on victory, and an actual concealed opening retains its single critical strike',()=>{
-    const s=foldChat(prefix()).state,id=wave.target;
+test('an opening phase stops on victory (.277: on his own Turn, no First Strike), and an actual concealed opening retains its single critical strike',()=>{
+    const s=foldChat(prefix(true)).state,id=wave.target;
     for(const e of Object.values(s.entities).filter(e=>e.kind==='creature' && e.profile))e.profile.hp=1;
     const v=validateActionSelection(phase(wave,retreat),s,content);assert.ok(v.ok,v.reason);
     const r=playerTurn(s,content,'Attack, then step back',{intent:v.mapped.intent,c:true});
     const me=r.outcome.records.filter(r=>r.actor==='pc');assert.deepEqual(me.map(r=>r.kind),['attack']);
-    assert.ok(me[0].first_strike);
+    assert.ok(!me[0].first_strike);
     s.scene.awareness[id]='unaware';
     const opening=playerTurn(s,content,'Attack from concealment',{intent:validateActionSelection(wave,s,content).mapped.intent,c:true});
     const attack=opening.outcome.records.find(r=>r.actor==='pc');
@@ -181,7 +191,7 @@ test('lethal attack cannot authorize a second skill whose cost cannot be paid',(
 
 test('free-text turn uses the same ordered phase, and two unauthorised majors spend nothing',async()=>{
     async function tryPlan(commands,text) {
-        const chat=prefix(),msg={mes:text,is_user:true,extra:{}},roles=[];
+        const chat=prefix(true),msg={mes:text,is_user:true,extra:{}},roles=[];
         chat.push(msg);
         const res=await prepareGenerationAsync(chat,content,{llm:async({purpose})=>{
             roles.push(purpose);return JSON.stringify({commands});

@@ -71,7 +71,8 @@ const ACCEPTED186 = JSON.parse(fs.readFileSync(new URL('./accepted_monster186_vs
 const ACCEPTED187 = JSON.parse(fs.readFileSync(new URL('./accepted_travel187_vs_126.json', import.meta.url), 'utf8'));
 // .190 location architecture: the running list of the stages (place book, movement step, dungeon sections, movement kinds)
 const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.json', import.meta.url), 'utf8'));
-const CURRENT = readAccepted(new URL('./accepted_g23_270.json', import.meta.url).pathname);
+// .277 K4 R2-05 (user decision): First Strike abolished; 100 records of the full corpus, each reasoned and fingerprinted
+const CURRENT = readAccepted(new URL('./accepted_r277.json', import.meta.url).pathname);
 const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
 const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
@@ -546,4 +547,20 @@ test('.187 (batch-186 fixes) keeps every .186 acceptance exactly except 19 recor
     assert.deepEqual(Object.keys(ACCEPTED187.cases).filter((id) => !ACCEPTED186.cases[id]).sort(), ["b17-mage#110", "b17-rogue#100", "b18-rogue#138", "b18-rogue#228", "b18-rogue#388", "b19-mage#110", "b19-mage#46", "b19-warrior#208", "b19-warrior#262", "b19-warrior#390", "b19-warrior#80"]);
     assert.deepEqual(ACCEPTED187.returned, ACCEPTED186.returned);
     assert.equal(ACCEPTED187.engine, '4.3.0-c.6.6.187');
+});
+
+test('.277 R2-05/R2-06: the accepted list names every record First Strike and the bands field change, each with its exact output and reason', () => {
+    const list = JSON.parse(fs.readFileSync(new URL('./accepted_r277.json', import.meta.url), 'utf8'));
+    assert.equal(list.inherits, 'accepted_g23_270.json');
+    assert.equal(Object.keys(list.cases).length, 106);
+    const by = (c) => Object.values(list.cases).filter((x) => x.category === c);
+    assert.equal(by('semantic').length, 80);
+    assert.equal(by('protocol').length, 26);
+    assert.equal(Object.values(list.cases).filter((c) => /^delta-1\.16 \(\.277 R2-06/.test(c.reason)).length, 6);
+    for (const [id, c] of Object.entries(list.cases)) {
+        assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
+        assert.match(c.reason, /^(?:R2-05 \(\.277, user decision: no First Strike|delta-1\.16 \(\.277 R2-06, creature\.new bands\))/, id);
+        assert.equal(CURRENT.cases[id].fingerprint, c.fingerprint, id);
+    }
+    assert.ok(!Object.hasOwn(list.cases, 'b19-warrior#354'), 'K1.2 keeps the Guild clerk\'s reading of the plate as accepted at .270');
 });

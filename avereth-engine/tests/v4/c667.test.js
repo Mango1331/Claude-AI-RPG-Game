@@ -1,7 +1,10 @@
-// c.6.6.7: combat initiation and reaction continuity. An open attack that starts a fight is resolved first, without an
-// Ambush bonus, as its maker's action of Round 1 (First Strike; live 18.10.2026: "*i arcane burst*" among four aware
-// hounds struck all four after C and D had closed from SHORT in their Turns before his); someone who is no foe of his
-// and was struck answers the strike before the fight ends. Scenes from the live chat of 18.10.2026 (Branch #3).
+// c.6.6.7: combat initiation and reaction continuity. Scenes from the live chat of 18.10.2026 (Branch #3).
+// c.6.6.7 resolved an open attack that starts a fight first (First Strike; live: "*i arcane burst*" among four aware
+// hounds struck all four after C and D had closed from SHORT in their Turns before his). .277 (User21 R2-05, user
+// decision): First Strike is abolished for both sides. An open attack waits for its maker's place in the Initiative
+// order and is made with the bands of that Turn (so the live result, all four struck after C and D closed, is the rule
+// again, told to player and narrator in its order); an impossible one still commits nothing; a true Ambush keeps its
+// Opening Action. Someone who is no foe of his and was struck answers the strike before the fight ends.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -50,6 +53,15 @@ function hounds(bands, level = 'aware') {
     return g;
 }
 const pcRecords = (o) => o.records.filter((r) => r.actor === 'pc');
+/** .277: Alaric quicker than the hounds (Initiative from AGI), to see his own Turn come first in the order. */
+function quick(g) {
+    const sheet = structuredClone(g.state().entities.pc.sheet);
+    sheet.stats.AGI += 30;
+    inject(g, [{ t: 'entity.sheet_set', d: { id: 'pc', sheet } }]);
+    return g;
+}
+/** The actors of the records before his first one, and the Turn order of the fight. */
+const before = (o) => o.records.slice(0, o.records.findIndex((r) => r.actor === 'pc')).map((r) => r.actor);
 const struckBy = (r) => (r?.strikes || []).map((k) => k.target).sort();
 function horseEvents(s, band = 'ENGAGED') {
     return [
@@ -68,52 +80,72 @@ function guardEvents(s, band = 'ENGAGED', level = 6) {
 }
 
 // ------------------------------------------------------------------------------------------------ First Strike
-test('c.6.6.7 A: among four aware hounds (A, B ENGAGED; C, D SHORT) his Arcane Burst opens the fight first: A and B struck, one cost of 14 MP, no Ambush crit; C and D close in their own Turns after it; Alaric acts once', async () => {
+test('c.6.6.7 A (.277 R2-05): among four aware hounds his Arcane Burst waits for his place in the Initiative order; C and D close first, and the burst strikes all in its band on his Turn; one cost, no Ambush crit; he acts once', async () => {
     const g = hounds({ [A]: 'ENGAGED', [B]: 'ENGAGED', [C]: 'SHORT', [D]: 'SHORT' });
     const mp = g.state().entities.pc.sheet.mp;
     await say(g, '*i arcane burst*', BURST);
     const o = outcomeOf(g);
     const enc = opened(g);
     assert.equal(enc.ambush, false, 'they had noticed him: no Ambush');
-    assert.equal(enc.first_strike, true);
-    assert.match(o.started.reason, /First Strike: no Ambush bonus; it is his action of Round 1/);
-    const first = o.records[0];
-    assert.equal(first.actor, 'pc', 'his burst before anyone acts');
-    assert.equal(first.first_strike, true);
-    assert.ok(!first.opening);
-    assert.deepEqual(struckBy(first), [A, B].sort(), 'exactly the two in reach when he cast it (live: all four)');
+    assert.ok(!enc.first_strike, 'no First Strike any more');
+    assert.match(o.started.reason, /the trigger action waits for Alaric's Turn/);
+    assert.equal(enc.order.at(-1), 'pc', 'the hounds are quicker (Initiative 12-14 against his 7)');
+    assert.deepEqual(before(o), enc.order.slice(0, -1), 'every hound ahead of him acts first, in the order');
+    for (const id of [C, D]) assert.equal(o.records.find((r) => r.actor === id).move?.from, 'SHORT', `${id} closes in its Turn before his`);
+    const mine = pcRecords(o);
+    assert.equal(mine.length, 1, 'one action of his in Round 1');
+    const first = mine[0];
+    assert.equal(first.round, 1);
+    assert.ok(!first.first_strike && !first.opening);
+    assert.deepEqual(struckBy(first), [A, B, C, D].sort(), 'the bands of his Turn: C and D had closed (the live result)');
     assert.ok(first.strikes.every((k) => !k.crit?.ambush), 'no Ambush Critical Hit');
     assert.deepEqual(first.cost, { resource: 'mp', amount: 14, before: mp, after: mp - 14 });
     assert.equal(g.state().entities.pc.sheet.mp, mp - 14, 'one cost');
-    assert.equal(pcRecords(o).length, 1, 'no second action of his from his place in the Turn order');
-    // C and D close in their own Turns, after the burst; the dead do not act
-    const later = o.records.slice(1);
-    for (const id of [C, D]) {
-        const own = later.filter((r) => r.actor === id);
-        assert.ok(own.length >= 1, id);
-        assert.equal(own[0].move?.from, 'SHORT', `${id} was at SHORT when he cast`);
-    }
     const dead = first.strikes.filter((k) => k.defeated).map((k) => k.target);
-    assert.ok(!later.some((r) => dead.includes(r.actor)), 'the defeated do not act');
-    assert.match(o.next, /^Alaric's Turn \(Round 2\)$/, 'Round 1 was his First Strike; his next action is in Round 2');
-    assert.ok(!g.state().encounter.spent?.pc, 'his place in Round 1 was passed over once');
-    // what the narrator and the player read
+    assert.ok(!o.records.slice(o.records.indexOf(first) + 1).some((r) => dead.includes(r.actor)), 'the defeated do not act');
+    if (g.state().encounter) assert.match(o.next, /^Alaric's Turn \(Round 2\)$/);
+    // what the narrator and the player read: the order as it was, no First Strike
     const u = g.chat.findLastIndex((m) => m.is_user);
-    assert.match(turnBlock(g.chat, u, content).context.text, /Alaric: Arcane Burst \(FIRST STRIKE: opens the fight before the Turn order; no Ambush bonus\)/);
-    const x = await g.reply('The burst cracks out.');
-    assert.match(x.record.panel, /— First Strike \(no Ambush\) —/);
+    const text = turnBlock(g.chat, u, content).context.text;
+    assert.match(text, /Alaric: Arcane Burst -> /);
+    assert.doesNotMatch(text, /FIRST STRIKE/);
+    const x = await g.reply('The hounds close; the burst cracks out.');
+    assert.match(x.record.panel, /— Round 1 —/);
+    assert.doesNotMatch(x.record.panel, /First Strike/);
 });
 
-test('c.6.6.7 B: a single-target Flame Lance at an aware hound opens the fight first, without an Ambush bonus; then the Turn order runs and the hound answers', async () => {
+test('c.6.6.7 A2 (.277 R2-05): when he is the quicker, his burst comes first in the order and strikes only the two in reach; C and D close after it', async () => {
+    const g = quick(hounds({ [A]: 'ENGAGED', [B]: 'ENGAGED', [C]: 'SHORT', [D]: 'SHORT' }));
+    await say(g, '*i arcane burst*', BURST);
+    const o = outcomeOf(g);
+    assert.equal(opened(g).order[0], 'pc');
+    assert.equal(o.records[0].actor, 'pc');
+    assert.ok(!o.records[0].first_strike);
+    assert.deepEqual(struckBy(o.records[0]), [A, B].sort(), 'exactly the two in reach on his Turn');
+    for (const id of [C, D]) {
+        const own = o.records.filter((r) => r.actor === id);
+        if (own.length) assert.equal(own[0].move?.from, 'SHORT', `${id} was at SHORT when he cast`);
+    }
+    assert.equal(pcRecords(o).length, 1);
+});
+
+test('c.6.6.7 B (.277 R2-05): a single-target Flame Lance at an aware hound waits for his Turn; the quicker hound acts first; no Ambush bonus; the lance is made at the hound he chose', async () => {
     const g = hounds({ [A]: 'MEDIUM', [B]: 'MEDIUM' });
     await say(g, '*i flame lance hound A*', { type: 'use_skill', skill: 'mage.flame_lance', target: A, quote: 'i flame lance hound A' });
     const o = outcomeOf(g);
-    assert.equal(o.records[0].actor, 'pc');
-    assert.equal(o.records[0].first_strike, true);
-    assert.deepEqual(struckBy(o.records[0]), [A]);
-    assert.ok(!o.records[0].strikes[0].crit?.ambush);
-    assert.equal(pcRecords(o).length, 1);
-    if (g.state().entities[A].status !== 'dead') assert.ok(o.records.slice(1).some((r) => r.actor === A), 'the hound answers in its Turn');
+    assert.deepEqual(before(o), [A], 'the hound is quicker');
+    const mine = pcRecords(o);
+    assert.equal(mine.length, 1);
+    assert.ok(!mine[0].first_strike);
+    assert.deepEqual(struckBy(mine[0]), [A], 'his chosen target');
+    assert.ok(!mine[0].strikes[0].crit?.ambush);
+    // quicker than the hound: the lance first, then the hound answers in its Turn
+    const h = quick(hounds({ [A]: 'MEDIUM', [B]: 'MEDIUM' }));
+    await say(h, '*i flame lance hound A*', { type: 'use_skill', skill: 'mage.flame_lance', target: A, quote: 'i flame lance hound A' });
+    const q = outcomeOf(h);
+    assert.equal(q.records[0].actor, 'pc');
+    assert.deepEqual(struckBy(q.records[0]), [A]);
+    if (h.state().entities[A].status !== 'dead') assert.ok(q.records.slice(1).some((r) => r.actor === A), 'the hound answers in its Turn');
 });
 
 test('c.6.6.7 C: a hound that has not noticed him is still an Ambush: Opening Action with the Critical Hit, and his Round 1 Turn stays his', async () => {
@@ -130,7 +162,7 @@ test('c.6.6.7 C: a hound that has not noticed him is still an Ambush: Opening Ac
     if (g.state().encounter) assert.match(o.next, /\(Round 1\)$/, 'the Opening Action is extra: his Round 1 Turn is still to come');
 });
 
-test('c.6.6.7 D: a hound that already committed its attack keeps it: it strikes first, and Alaric\'s attack after it is an ordinary Turn, no First Strike of his', async () => {
+test('c.6.6.7 D (.277 R2-05): a hound that committed its attack makes it on its own Turn in the order, no First Strike for it either; Alaric\'s attack is an ordinary Turn', async () => {
     // committed in the reply: the fight opens at once with the hound's open attack
     const g = hounds({ [A]: 'ENGAGED', [B]: 'SHORT' });
     await say(g, '*i watch them*');
@@ -138,35 +170,57 @@ test('c.6.6.7 D: a hound that already committed its attack keeps it: it strikes 
     const opener = x.record.events.find((e) => e.t === 'encounter.started')?.d.encounter;
     assert.ok(opener, 'the reply opened the fight');
     assert.equal(opener.trigger.actor, A);
+    assert.deepEqual(opener.order, [A, 'pc'], 'the hound is the quicker');
     const pre = opener.log;
-    assert.equal(pre[0].actor, A, 'the hound\'s committed attack comes first');
-    assert.equal(pre[0].first_strike, true);
+    assert.equal(pre[0].actor, A, 'its Turn comes first in the order');
+    assert.ok(!pre[0].first_strike);
     assert.ok(!pre.some((r) => r.actor === 'pc'));
     await say(g, '*i arcane burst*', BURST);
     const o = outcomeOf(g);
     assert.ok(pcRecords(o).length <= 1);
-    assert.ok(pcRecords(o).every((r) => !r.first_strike), 'no First Strike of his in a fight already opened');
-    // still pending when he speaks (no reply opened it): the hound's attack goes first all the same
+    assert.ok(pcRecords(o).every((r) => !r.first_strike));
+    // still pending when he speaks (no reply opened it): the hound attacks in its place in the order, before his Turn
     const h = hounds({ [A]: 'ENGAGED', [B]: 'SHORT' });
     const s0 = h.state();
     inject(h, [{ t: 'combat.pending', d: { by: A, target: 'pc', turn: s0.turn, minute: s0.clock.minute } }]);
     await say(h, '*i arcane burst*', BURST);
     const p = outcomeOf(h);
-    assert.equal(p.records[0].actor, A, 'the commitment is not overtaken');
-    assert.equal(p.records[0].first_strike, true);
+    assert.equal(p.records[0].actor, A);
+    assert.ok(!p.records[0].first_strike);
     assert.ok(pcRecords(p).every((r) => !r.first_strike));
+    // the same commitment against a quicker Alaric: the hound's attack waits for its Turn; his burst comes first
+    const k = quick(hounds({ [A]: 'ENGAGED', [B]: 'SHORT' }));
+    const s1 = k.state();
+    inject(k, [{ t: 'combat.pending', d: { by: A, target: 'pc', turn: s1.turn, minute: s1.clock.minute } }]);
+    await say(k, '*i arcane burst*', BURST);
+    const q = outcomeOf(k);
+    assert.equal(q.records[0].actor, 'pc', 'no First Strike for the hound: Alaric is quicker');
+    assert.deepEqual(struckBy(q.records[0]), [A]);
 });
 
-test('c.6.6.7 E: a step combined with the burst is taken with it, before anyone acts: the bands are those at the moment it is cast; a step in an earlier message starts no fight by itself', async () => {
-    const g = hounds({ [A]: 'ENGAGED', [B]: 'SHORT', [C]: 'SHORT', [D]: 'MEDIUM' });
+test('c.6.6.7 E (.277 R2-05): a step combined with the burst is taken with it on his own Turn: the bands are those at the moment it is cast; a step in an earlier message starts no fight by itself', async () => {
+    // quicker than the hounds: his step and burst first; the step brings B and C into reach, D (MEDIUM) stays out
+    const g = quick(hounds({ [A]: 'ENGAGED', [B]: 'SHORT', [C]: 'SHORT', [D]: 'MEDIUM' }));
     await say(g, '*i step in among them and arcane burst*', { type: 'move', dir: 'closer', target: null, quote: 'i step in among them' }, { ...BURST, quote: 'arcane burst' });
     const first = outcomeOf(g).records[0];
     assert.equal(first.actor, 'pc');
-    assert.equal(first.first_strike, true);
+    assert.ok(!first.first_strike);
     assert.ok(first.move, 'the step is part of his action');
     assert.deepEqual(struckBy(first), [A, B, C].sort(), 'ENGAGED after his one-band step; D was at MEDIUM');
+    // slower than the hounds (the live sheet): they close first; on his Turn the step and the burst together, once
+    const k = hounds({ [A]: 'ENGAGED', [B]: 'SHORT', [C]: 'SHORT', [D]: 'MEDIUM' });
+    const mp = k.state().entities.pc.sheet.mp;
+    await say(k, '*i step in among them and arcane burst*', { type: 'move', dir: 'closer', target: null, quote: 'i step in among them' }, { ...BURST, quote: 'arcane burst' });
+    const o = outcomeOf(k);
+    const mine = pcRecords(o);
+    assert.equal(mine.length, 1);
+    assert.ok(mine[0].move, 'the step he chose, taken on his Turn');
+    assert.equal(mine[0].cost.amount, 14);
+    assert.equal(k.state().entities.pc.sheet.mp, mp - 14);
+    const engaged = Object.entries(k.state().scene.positions).filter(([id, p]) => [A, B, C, D].includes(id) && p.band === 'ENGAGED').map(([id]) => id);
+    for (const id of struckBy(mine[0])) assert.ok(engaged.includes(id) || k.state().entities[id].status === 'dead', `${id} was in his band on his Turn`);
     // the step on its own, the message before: the distances change, nobody attacks for it
-    const h = hounds({ [A]: 'SHORT', [B]: 'SHORT', [C]: 'MEDIUM', [D]: 'MEDIUM' });
+    const h = quick(hounds({ [A]: 'SHORT', [B]: 'SHORT', [C]: 'MEDIUM', [D]: 'MEDIUM' }));
     await say(h, '*i step closer*', { type: 'move', dir: 'closer', target: null, quote: 'i step closer' });
     const s = h.state();
     assert.ok(!s.encounter, 'no fight from a step');
@@ -177,7 +231,7 @@ test('c.6.6.7 E: a step combined with the burst is taken with it, before anyone 
     assert.deepEqual(struckBy(outcomeOf(h).records[0]), [A, B].sort(), 'those ENGAGED now');
 });
 
-test('c.6.6.7 F: an impossible First Strike commits nothing: no MP, no step, no fight', async () => {
+test('c.6.6.7 F: an impossible opening attack commits nothing: no MP, no step, no fight (.277: judged when he declares it, though it waits for his Turn)', async () => {
     const g = hounds({ [A]: 'ENGAGED', [B]: 'SHORT' });
     inject(g, [{ t: 'resource.changed', d: { id: 'pc', resource: 'mp', value: 5 } }]);
     const before = structuredClone(g.state());
@@ -212,9 +266,10 @@ test('c.6.6.7 G: a burst that strikes only a bystander (a packhorse, no foe): th
     // .148: a deliberate attack still triggers the existing bystander reaction.
     await say(g, 'I cast Arcane Burst at the packhorse.', { ...BURST, target: HORSE, quote: 'I cast Arcane Burst at the packhorse.' });
     const o = outcomeOf(g);
-    assert.equal(o.records[0].actor, 'pc');
-    assert.deepEqual(struckBy(o.records[0]), [HORSE]);
-    const answer = o.records.filter((r) => r.actor === HORSE);
+    // .277 (R2-05): the horse is quicker; in its Turn it keeps out of the fight (no foe of his), then his burst
+    assert.ok(before(o).every((id) => id === HORSE) && o.records.filter((r) => r.actor === HORSE && !r.reaction).every((r) => r.kind !== 'attack'));
+    assert.deepEqual(struckBy(pcRecords(o)[0]), [HORSE]);
+    const answer = o.records.filter((r) => r.actor === HORSE && r.reaction);
     if (g.state().entities[HORSE].status !== 'dead') {
         assert.equal(answer.length, 1, 'one answer');
         assert.equal(answer[0].reaction, true);
@@ -230,7 +285,8 @@ test('c.6.6.7 G: a burst that strikes only a bystander (a packhorse, no foe): th
     inject(h, guard.events);
     await say(h, 'I cast Arcane Burst at the guard.', { ...BURST, target: guard.id, quote: 'I cast Arcane Burst at the guard.' });
     const p = outcomeOf(h);
-    const turn = p.records.find((r) => r.actor === guard.id);
+    // .277 (R2-05): the guard is quicker; it keeps out of the fight in its Turn before his, then answers the burst
+    const turn = p.records.find((r) => r.actor === guard.id && r.reaction);
     const rounds = p.records.filter((r) => r.actor === guard.id).map((r) => r.round);
     assert.equal(new Set(rounds).size, rounds.length, `one action of the guard per Round: ${rounds}`);
     if (h.state().entities[guard.id].status !== 'dead') {

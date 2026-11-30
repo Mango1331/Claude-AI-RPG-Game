@@ -211,7 +211,19 @@ function holdsThing(state, from) {
  * or whose word they repeat in their own speech. A name the story merely puts into someone's mouth, with nobody here
  * who could have given it, is no source: no self-confirming leak, and presence or joining his party is none either.
  */
-export function pcNameSource(state, who, part, { from = null, input = '', present = [] } = {}) {
+/** .277 (User21 R2-02, documented reading): a document he holds whose name ("Guild plate", "Guild contract slip") the reply
+ * itself writes: what a person here reads on it (b19-warrior#354: the clerk glances at the Guild plate on his chest). */
+function documentRead(state, prose) {
+    const text = ` ${normText(prose || '').replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
+    if (text.trim() === '') return null;
+    return Object.values(state.objects || {}).find((o) => {
+        if (o.holder?.entity !== 'pc' || o.kind !== 'document') return false;
+        const label = normText(String(o.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+        return label.split(' ').length >= 2 && text.includes(` ${label} `);
+    }) || null;
+}
+
+export function pcNameSource(state, who, part, { from = null, input = '', present = [], prose = '' } = {}) {
     const parts = pcNameParts(state);
     if (!parts[part]) return null;
     const said = part === 'full' ? spoken(input, parts.full) || (spoken(input, parts.given) && spoken(input, parts.surname)) : spoken(input, parts[part]);
@@ -223,7 +235,10 @@ export function pcNameSource(state, who, part, { from = null, input = '', presen
     // read on a thing of his that he holds (his Guild plate, a contract slip): only a thing he actually has (a legacy V3
     // campaign keeps no such things and takes the reply's word for it, as before)
     if (from && !state.entities[from] && (holdsThing(state, from) || state.meta?.runtime !== 'v4')) return 'witnessed';
-    return said ? 'told:pc' : knowers.length ? 'witnessed' : null;
+    if (said) return 'told:pc';
+    if (knowers.length) return 'witnessed';
+    // read on a document of his that the reply has him show or carry openly (named in the reply, held by him)
+    return state.meta?.runtime === 'v4' && documentRead(state, prose) ? 'witnessed' : null;
 }
 
 /** .277: the events by which a person comes to know this name of Alaric's (its fact first, the first time anyone does). */
@@ -258,6 +273,25 @@ export function pcIdentityFor(state, who) {
 /** Memories an entity can recall (it was a participant or witness). */
 export function memoriesOf(state, who) {
     return state.memories.filter((m) => (m.who || []).includes(who) || (m.witnesses || []).includes(who));
+}
+
+/**
+ * .277 (User21 R2-07): what Alaric and this person lived through together, as Alaric remembers it, in the order of time:
+ * the memories they share, and each contract he turned in where this person saw it (their own witnessed knowledge of his
+ * completed contract, the engine's record of the turn-in: no invented memory, nothing they only heard of). A turn-in a
+ * shared memory already tells is not told twice. Deleting the turn-in's message takes it away (event sourced).
+ */
+export function momentsWith(state, id) {
+    const mems = memoriesOf(state, 'pc').filter((m) => (m.who || []).includes(id) || (m.witnesses || []).includes(id))
+        .map((m) => ({ minute: m.minute ?? 0, turn: m.turn ?? 0, text: memoryText(state, m, 'pc') }));
+    const turnIns = Object.entries(state.knowledge?.[id] || {})
+        .filter(([fid, k]) => fid.startsWith('f.pc.completed.') && k.stance === 'knows' && k.source === 'witnessed'
+            && state.facts[fid]?.p === 'completed_contract' && !state.facts[fid].until)
+        .map(([fid, k]) => ({ minute: k.minute ?? state.facts[fid].since?.minute ?? 0, turn: k.turn ?? state.facts[fid].since?.turn ?? 0,
+            text: `Contract turned in: ${state.facts[fid].o}`, title: String(state.facts[fid].o) }))
+        .filter((x) => !mems.some((m) => m.turn === x.turn && m.text.includes(x.title)))
+        .map(({ title, ...x }) => x);
+    return [...mems, ...turnIns].sort((a, b) => a.minute - b.minute || a.turn - b.turn);
 }
 
 /**

@@ -151,6 +151,9 @@ test('A09: original offensive scroll retains its explicit target in both H and F
  const events=[];
  for(const mode of ['hud_roleplay','hud_free']) {
   const g=new Chat4(content);g.chat=structuredClone(original.slice(0,37));
+  // .277 (User21 R2-05, no First Strike): the beetles are quicker than Alaric and would kill him before his Turn; this test
+  // is about the scroll's explicit target and its single use, so here he is the quicker one and throws it on his Turn
+  {const sheet=structuredClone(g.state().entities.pc.sheet);sheet.stats.AGI+=30;g.chat[36].extra.avereth.events.splice(-1,0,{t:'entity.sheet_set',d:{id:'pc',sheet}});}
   const sel={id:'scroll',kind:'use',object:'obj.t21.scorchburst_scroll_first_circle_one_use',target:'mon.crystal_beetle_swarm_2'};
   const {before,msg}=input(g,sel,'I use the selected scroll.',mode);
   const opts={settings:{planner:true},llm:async()=>JSON.stringify({commands:hudCommands(sel),hud_binding:{id:'scroll',decision:'use',seqs:[1]}})};

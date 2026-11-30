@@ -514,7 +514,9 @@ async function foe(c, person, later = []) {
     await say(g, '*i attack him*', { type: 'use_skill', skill: null, target: id, quote: 'i attack him' });
     const s = g.state();
     const sh = s.entities[id].sheet;
-    return { g, id, e: s.entities[id], sh, actions: Object.keys(actionsOf(sh, c, s.meta.ruleset)), hits: (outcomeOf(g)?.records || []).filter((r) => r.actor === id).map((r) => r.skill) };
+    // .277 (R2-05, no First Strike): one quicker than Alaric may hold in its Turn before his attack (not hostile, not yet
+    // harmed); the Skills it strikes with are those of its attacks
+    return { g, id, e: s.entities[id], sh, actions: Object.keys(actionsOf(sh, c, s.meta.ruleset)), hits: (outcomeOf(g)?.records || []).filter((r) => r.actor === id && r.kind === 'attack').map((r) => r.skill) };
 }
 const starters = (sh) => Object.keys(sh.skills).filter((id) => !content.skills.get(id).basic);
 

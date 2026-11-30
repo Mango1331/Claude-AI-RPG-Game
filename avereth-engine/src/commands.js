@@ -16,7 +16,7 @@ import { passiveTotals, skillCostAmount, passivesOf, passiveText, effectiveStats
 import { passiveLines, passiveOffers } from './v4/passive_growth.js';
 import { promotionPp, effectFactor, affinityFor } from './skills.js';
 import { assignStat } from './progression.js';
-import { knowledgeOf, memoriesOf, memoryText, propText, anyLabel, playerLabel, statusOf } from './knowledge.js';
+import { knowledgeOf, memoriesOf, memoryText, momentsWith, propText, anyLabel, playerLabel, statusOf } from './knowledge.js';
 import { applyEvent } from './state.js';
 import { skillSummary } from './context.js';
 import { clone, itemLabel, joinList, normText, formatClock, roundHalfUp, ENGINE_VERSION } from './util.js';
@@ -363,8 +363,8 @@ function npc(state, content, arg) {
     const {entity: e, label, clues} = hits[0];
     const publicLabel = id => state.entities[id] ? playerLabel(state, id) : anyLabel(state, content, id);
     const rows = knowledgeOf(state, 'pc', [e.id]).map((r) => `- ${propText(state, r, content, publicLabel)}${r.stance !== 'knows' ? ` (${r.stance})` : ''}${r.outdated ? ' (outdated)' : ''}`);
-    const mems = memoriesOf(state, 'pc').filter((m) => (m.who || []).includes(e.id) || (m.witnesses || []).includes(e.id)).slice(-5)
-        .map((m) => `- [${formatClock(m.minute).split(' (')[0]}] ${memoryText(state, m, 'pc')}`);
+    // .277 (R2-07): their shared memories and the turn-ins this person saw, as on the person card
+    const mems = momentsWith(state, e.id).slice(-5).map((m) => `- [${formatClock(m.minute).split(' (')[0]}] ${m.text}`);
     // NPC E2-B (D1): the open agreements of Alaric and this person (promise/debt threads with both as parties); one
     // between NPCs, a settled one or one without parties is none of his here
     const agreed = Object.values(state.threads || {}).filter((x) => x.status === 'open' && ['promise', 'debt'].includes(x.kind)

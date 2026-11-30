@@ -224,7 +224,9 @@ test('combat HUD keeps visible actors and their ranges when they have not joined
     assert.match(html, /Young Bandit A/);
     assert.match(html, /Young Bandit B/);
     // V3 encounter labels carry a letter even for a single one ("Bandit Leader A"); the C path names it plainly
-    assert.match(html, /Bandit Leader(?: A)?<\/span><span class="avereth-combat-hp">—<\/span><span class="avereth-combat-range"><span class="avereth-range avereth-range-short">SHORT<\/span>/);
+    // .277 (User21 R2-06): a visible one he could attack is a target button as well (choosing only marks it)
+    assert.match(html, /Bandit Leader(?: A)?(?:<\/button>)?<\/span><span class="avereth-combat-hp">—<\/span><span class="avereth-combat-range"><span class="avereth-range avereth-range-short">SHORT<\/span>/);
+    assert.match(html, /<button type="button" data-avereth-select-target="[^"]+">Bandit Leader(?: A)?<\/button><\/span><span class="avereth-combat-hp">—/);
     assert.ok((html.match(/avereth-range-medium/g) || []).length >= 3, 'crossbow/young bandit ranges remain visible at MEDIUM');
 });
 

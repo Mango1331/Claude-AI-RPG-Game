@@ -95,3 +95,27 @@ test('self-introduction: "call me Red" gives the surname alone, "I\'m red" with 
     assert.equal(pcIdentityFor(s, 'npc.doran').label, 'Red');
     assert.equal(pcIdentityFor(s, 'npc.clerk').label, 'Alaric Red', 'the clerk keeps the full name');
 });
+
+test('documented reading: the clerk reads his name on the Guild plate the reply names (b19-warrior#354); without that reading, no source', async () => {
+    const { default: zlib } = await import('node:zlib');
+    const d = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('../replay/corpus/b19-warrior.json.gz', import.meta.url))));
+    const clerk = 'npc.npcguild_clerk_thornhollow';
+    const prose = d.chat[354].mes;
+    assert.match(prose, /glanced up at the Guild plate pinned to Alaric's chest/);
+    const run = (text, item = {}) => {
+        const s = structuredClone(foldChat(d.chat, 354).state);
+        const r = reportToEvents({ learn: [{ who: clerk, s: 'Alaric', p: 'name', o: 'Alaric', how: 'witnessed', from: null, ...item }] }, s, content, { msg: 354, prose: text });
+        for (const e of r.events) applyEvent(s, e);
+        return { s, why: why(r) };
+    };
+    const read = run(prose);
+    assert.equal(read.why, '');
+    assert.ok(knows(read.s, clerk, PC_NAME_FACT));
+    assert.equal(read.s.knowledge[clerk][PC_NAME_FACT].source, 'witnessed');
+    // the extractor naming the plate itself (extract-5.27 rule) is the same source
+    assert.equal(run(prose.replace(/He glanced up at the Guild plate pinned to Alaric's chest, checked/, 'He checked'), { from: 'obj.guild_plate' }).why, '');
+    // the same words without the plate: the story puts his name into the clerk's mouth, nobody gave it to him
+    const leak = run(prose.replace(/He glanced up at the Guild plate pinned to Alaric's chest, checked/, 'He checked'));
+    assert.match(leak.why, /nobody here gave npc.npcguild_clerk_thornhollow the name "Alaric"/);
+    assert.ok(!knows(leak.s, clerk, PC_NAME_FACT));
+});

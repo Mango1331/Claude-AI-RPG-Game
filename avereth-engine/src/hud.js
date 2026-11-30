@@ -22,7 +22,7 @@ import { formatCoin } from './economy.js';
 import { playerLabel, statusOf, truth, currentFacts, propText } from './knowledge.js';
 import { targetLabel } from './combat.js';
 import { bandIndex, formatClock, itemLabel, normText, roundHalfUp } from './util.js';
-import { sceneHandle } from './v4/scene_handles.js';
+import { sceneHandle, attackTargetHere } from './v4/scene_handles.js';
 import { dungeonOf, trueDungeonOf, dungeonText, exitsFrom, exitText } from './v4/dungeon.js';
 import { groundAccess } from './v4/features.js';
 import { hallOf, settlementOf, lineage } from './v4/domain.js';
@@ -282,7 +282,11 @@ function combatHud(state, content) {
         .map((id) => ({ id, band: state.scene.positions?.[id]?.band || null, cover: state.scene.positions?.[id]?.cover || 'none' }))
         .filter((x) => x.band)
         .sort((a, b) => bandIndex(a.band) - bandIndex(b.band) || sceneHandle(state, content, a.id).localeCompare(sceneHandle(state, content, b.id)));
-    const visibleRows = visible.map((x) => `<div class="avereth-combat-row avereth-combat-visible-row"><span class="avereth-combat-name">${esc(sceneHandle(state, content, x.id))}</span><span class="avereth-combat-hp">—</span><span class="avereth-combat-range">${range(x.band)}</span><span class="avereth-combat-cover">${esc(x.cover && x.cover !== 'none' ? x.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
+    // .277 (User21 R2-06): one he could attack (attackTargetHere: here, alive, no companion of his) can be chosen as the
+    // target like the fighters; choosing marks it only, as in "Kampf beginnen": the attack is his to send (the engine
+    // then checks reach and lets it enter the fight), nothing makes it hostile or a fighter before that
+    const pick = (id) => attackTargetHere(state, id) && !(state.party?.members?.[id] && state.party.members[id].mode !== 'left');
+    const visibleRows = visible.map((x) => `<div class="avereth-combat-row avereth-combat-visible-row"><span class="avereth-combat-name">${pick(x.id) ? `<button type="button" data-avereth-select-target="${esc(x.id)}">${esc(sceneHandle(state, content, x.id))}</button>` : esc(sceneHandle(state, content, x.id))}</span><span class="avereth-combat-hp">—</span><span class="avereth-combat-range">${range(x.band)}</span><span class="avereth-combat-cover">${esc(x.cover && x.cover !== 'none' ? x.cover : '—')}<small class="avereth-awareness">${esc(awareness(state, x.id))}</small></span></div>`).join('');
     const order = enc.order.filter((id) => enc.combatants[id] && !enc.combatants[id].current.defeated && !enc.combatants[id].current.escaped && !enc.combatants[id].current.surrendered)
         .map((id) => id === enc.current ? `<strong>${esc(name(id))}</strong>` : esc(name(id))).join(' <span class="avereth-turn-arrow">›</span> ');
     // Patch 9A: every action he has in this fight (his Skills and his weapon's attack), by kind: attacks with reach and

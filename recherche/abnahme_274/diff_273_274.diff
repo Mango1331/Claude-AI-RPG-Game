@@ -1,0 +1,1149 @@
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 59db3ad7..bd8e87ca 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.273
++Contract revision: 4.3.0-c.6.6.274
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 0c04e82e..c0a6d9c1 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.273",
++  "version": "4.3.0-c.6.6.274",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index 2d56b1cf..5c5ac778 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.273",
++  "version": "4.3.0-c.6.6.274",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index bad6d271..d63ae96b 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -5,6 +5,7 @@ import { installHub } from './ui/view/hub.js';
+ import { restPlaceLine } from './ui/model/rest.js';
+ import { systemPreview } from './ui/model/system_actions.js';
+ import { sceneHandle } from './v4/scene_handles.js';
++import { dungeonOf } from './v4/dungeon.js';
+ import { tradeObject } from './v4/trade.js';
+ import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
+ import {surrenderAssets,negotiators,describeTerms} from './v4/surrender.js';
+@@ -244,12 +245,17 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         return sendSystem(text);
+     }
+     const itemName=id=>tradeObject(state(),content(),id)?.name || id;
++    const offerName=id=>{const s=state(),d=(s?.decisions||[]).find(x=>x.id===id);if(d)return d.skill?.name || d.passive?.name || d.what || id;
++        const o=(s?.decisions||[]).find(x=>x.kind==='class')?.options?.find(x=>x.id===id);return o?.name || id;};
+     const hub=installHub(box,{state,content,generating:()=>generating,tell,
+         panes:{travel,rest,party:box.querySelector('#avereth-party-panel'),trade:box.querySelector('#avereth-trade')},
+-        counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s)}),
++        counts:s=>({travel:travelCount,trade:s?.entities?.pc?.sheet?tradePartners(s).length:0,partyShown:!!s?.party || (s?.mode==='story' && s?.meta?.ruleset>=2),restOk:!!s?.entities?.pc?.sheet && canRestHere(s),
++            map:!!(s?.scene?.at && dungeonOf(s,s.scene.at))}),
+         actions:{
+             travelOption:id=>travelById(state(),content(),id),
+             travel:id=>{const o=travelById(state(),content(),id);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
++            // E9: a map node is the travel option of "Wege & Ziele" with that key (the map has no way of its own)
++            travelKey:key=>{const o=travelOptions(state(),content()).options.find(x=>x.key===key);if(o)proposeTravel(o);else tell('Dieses Ziel ist von hier aus nicht verfügbar.');},
+             usable:()=>options.filter(a=>a.kind==='use').map(a=>a.object),
+             use:id=>{const a=options.find(x=>x.kind==='use' && x.object===id);if(!a){tell('Dieser Gegenstand ist jetzt nicht als Aktion verfügbar.');return;}choice.action=a.key;choice.band=null;selectChoice();},
+             equip:id=>sendSystem('#equip '+id),
+@@ -263,6 +269,15 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             take:id=>systemAction('#take '+id,{type:'take',object:id}),
+             drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
+             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
++            // E8: one atomic #assign (system action, confirmed in the pane); the free points are checked again by #assign
++            assign:pairs=>{const s=state(),free=s?.entities?.pc?.sheet?.free_points||0,sum=pairs.reduce((a,[,n])=>a+n,0);
++                if(s?.encounter || s?.pending_combat?.length){tell('Nicht während eines Kampfes.');return;}
++                if(!sum || sum>free){tell(`Nur ${free} freie Attributpunkte.`);return;}
++                sendSystem('#assign '+pairs.map(([k,n])=>`${k} ${n}`).join(' '));},
++            accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
++            decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
++            learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
++            pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
+         }});
+     function updateStatus(){
+         partyPanel.update();
+diff --git a/avereth-engine/src/action_input.js b/avereth-engine/src/action_input.js
+index 72269ff8..31992e38 100644
+--- a/avereth-engine/src/action_input.js
++++ b/avereth-engine/src/action_input.js
+@@ -169,7 +169,57 @@ export const SELECTION_TYPES = {
+         },
+         bound(s) { return [{ seq: 1, type: 'give', object: s.object, to: s.to, qty: s.qty ?? null }]; },
+     },
++    // E8 (action catalog §3.6): his answer to a development the engine offers (a Passive, a Skill or its evolution, the E
++    // class choice: one of its options as `offer`); final, confirmed in the pane; checked by the handler on a copy
++    'development.accept': {
++        fields: ['offer', 'replace'],
++        confirm: true,
++        check(s, state, content) { return growthCheck(state, content, { type: 'development.accept', offer: s.offer, replace: s.replace ?? null }); },
++        bound(s) { return [{ seq: 1, type: 'development.accept', offer: s.offer, replace: s.replace ?? null }]; },
++    },
++    'development.decline': {
++        fields: ['offer'],
++        confirm: true,
++        check(s, state, content) { return growthCheck(state, content, { type: 'development.decline', offer: s.offer }); },
++        bound(s) { return [{ seq: 1, type: 'development.decline', offer: s.offer }]; },
++    },
++    // E8 (action catalog §3.7): studying a manual he holds, practising a Skill he knows, training a stat, a teacher who
++    // committed to teach him: the planner's activity with its duration; a turn with its story (never a system action:
++    // only the turn path grants what learning earns, runtime.js withGrowth)
++    study: {
++        fields: ['learn', 'material', 'minutes', 'until'],
++        check(s, state, content) { return learnCheck(state, content, s, { kind: 'study', material: s.material ?? null, teacher: null }); },
++        bound(s) { return [{ seq: 1, type: 'activity', kind: 'study', learn: s.learn ?? null, material: s.material ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
++        ignored: ['what', 'learn_rank', 'teacher', 'tags', 'aspects'],
++    },
++    train: {
++        fields: ['learn', 'teacher', 'minutes', 'until'],
++        check(s, state, content) { return learnCheck(state, content, s, { kind: 'train', material: null, teacher: s.teacher ?? null }); },
++        bound(s) { return [{ seq: 1, type: 'activity', kind: 'train', learn: s.learn ?? null, teacher: s.teacher ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
++        ignored: ['what', 'learn_rank', 'material', 'tags', 'aspects'],
++    },
+ };
++/** E8: the handler's answer on a private copy; its refusal is shown as the engine words it (development lines). */
++function growthCheck(state, content, command) {
++    const why = storyBlocked(state);
++    if (why) return refusal(why);
++    if (typeof command.offer !== 'string' || (command.replace != null && typeof command.replace !== 'string')) return refusal('Ungültige Auswahl');
++    const r = previewCommand(state, content, command);
++    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
++    return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
++}
++const LEARN_UNTIL = ['noon', 'evening', 'end_of_day', 'night', 'dawn', 'morning'];
++function learnCheck(state, content, s, { kind, material, teacher }) {
++    const why = storyBlocked(state);
++    if (why) return refusal(why);
++    const timed = (Number.isInteger(s.minutes) && s.minutes >= 1 && s.minutes <= 1440 ? 1 : 0) + (LEARN_UNTIL.includes(s.until) ? 1 : 0);
++    if (timed !== 1 || (s.minutes != null && !Number.isInteger(s.minutes)) || (s.until != null && !LEARN_UNTIL.includes(s.until))) return refusal('Eine Dauer wählen.');
++    if (s.learn != null && typeof s.learn !== 'string') return refusal('Ungültige Auswahl');
++    const command = { type: 'activity', kind, what: null, minutes: s.minutes ?? null, until: s.until ?? null, learn: s.learn ?? null, learn_rank: null, teacher, tags: null, aspects: null, material };
++    const r = previewCommand(state, content, command);
++    if (r.status !== 'resolved') return refusal(`Nicht möglich: ${String(r.line || r.reason || '').replace(/^[A-Z][A-Z ,'—-]+—\s*/, '').slice(0, 220)}`);
++    return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, ...command }] }, preview: { line: r.line } };
++}
+ /** A story command of the table is refused in a fight or a beginning one (planner.js: story commands wait), at creation. */
+ function storyBlocked(state) {
+     if (state.encounter || state.pending_combat?.length) return 'Nicht während eines Kampfes.';
+diff --git a/avereth-engine/src/ui/model/dungeon_map.js b/avereth-engine/src/ui/model/dungeon_map.js
+new file mode 100644
+index 00000000..e597dbc4
+--- /dev/null
++++ b/avereth-engine/src/ui/model/dungeon_map.js
+@@ -0,0 +1,74 @@
++// E9 (UI masterplan §6.8, F8): the schematic map of the Dungeon he is in, from the very source of #map (dungeon.js
++// mapText): the rooms he knows (roomKnown), the ways he knows (exitsFrom without hidden ones), where he stood, the
++// levels, where he is. A Living Dungeon is a chain of parts per level: no geometry is claimed. Highlighted: the gate,
++// where he is, the way back he knows, a known bar on a way (only when its feature is not hidden: blockerOf does not
++// check that), the next unexplored step at his own place only (the travel option of "Wege & Ziele", never the length of
++// a level). Nothing hidden is read: no hidden feature or way, no encounter not met, no slot, no track length. A click on
++// a node is the travel option of that place (the map has no way of its own). Nothing is stored.
++import { dungeonOf, roomsOf, roomKnown, visited, exitsFrom, blockerOf, dungeonText } from '../../v4/dungeon.js';
++import { featuresAt } from '../../v4/features.js';
++import { travelOptions, travelById } from '../../v4/travel_options.js';
++
++/** The known creatures he left in a room (the danger he knows of on the way through it). */
++const leftIn = (s, id) => Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.status !== 'dead' && e.threat !== false && e.left?.at === id && !(s.scene.present || []).includes(e.id));
++
++/** The map model of the Dungeon he is in (null outside one). */
++export function dungeonMapModel(s, content) {
++    const here = s?.scene?.at;
++    const d = here ? dungeonOf(s, here) : null;
++    if (!d || !s.places[d]) return null;
++    const rooms = [s.places[d], ...roomsOf(s, d)].filter((p) => roomKnown(s, p.id));
++    const ids = new Set(rooms.map((p) => p.id));
++    const nodes = rooms.map((p) => {
++        const option = p.id === here ? null : travelById(s, content, p.id);
++        return {
++            id: p.id, name: p.name, gate: p.id === d, here: p.id === here, visited: p.id === d || visited(s, p.id),
++            level: p.id === d ? 0 : Number.isInteger(p.level) ? p.level : null, section: Number.isInteger(p.section) ? p.section : null,
++            // what he knows of the room: its features he found (not hidden), the creatures he left there
++            notes: featuresAt(s, p.id).filter((f) => !f.hidden && f.at === p.id).map((f) => ({ name: f.name, kind: f.kind, status: f.status })),
++            danger: leftIn(s, p.id).length,
++            travel: option ? { key: option.key, disabled: option.disabled || null } : null,
++        };
++    });
++    const edges = [], seen = new Set();
++    for (const p of rooms) for (const e of exitsFrom(s, p.id)) {
++        if (!ids.has(e.to) || seen.has(e.link.id)) continue;
++        seen.add(e.link.id);
++        const bar = blockerOf(s, e.link);
++        edges.push({ id: e.link.id, from: p.id, to: e.to, dir: e.dir || null, oneWay: !e.link.both, blocked: bar && !bar.hidden ? bar.name : null });
++    }
++    // the way back he knows: through rooms he stood in, over ways he knows and can take, past no bar he knows of
++    const back = wayBack(nodes, edges, here, d);
++    const stubs = travelOptions(s, content).options.filter((o) => o.to && typeof o.to === 'object' && o.to.new)
++        .map((o) => ({ key: o.key, label: o.label, down: o.to.new === 'down', disabled: o.disabled || null }));
++    return { id: d, name: s.places[d].name, known: dungeonText(s, d), here, nodes, edges, back, stubs };
++}
++
++function wayBack(nodes, edges, from, gate) {
++    if (from === gate) return [];
++    const stood = new Set(nodes.filter((n) => n.visited).map((n) => n.id));
++    const prev = new Map([[from, null]]), queue = [from];
++    while (queue.length) {
++        const at = queue.shift();
++        if (at === gate) break;
++        for (const e of edges) {
++            if (e.blocked) continue;
++            const next = e.from === at ? e.to : !e.oneWay && e.to === at ? e.from : null;
++            if (!next || prev.has(next) || (next !== gate && !stood.has(next))) continue;
++            prev.set(next, at); queue.push(next);
++        }
++    }
++    if (!prev.has(gate)) return [];
++    const path = [];
++    for (let x = gate; x; x = prev.get(x)) path.unshift(x);
++    return path;
++}
++
++/** The map as plain lines (the accessible twin of the drawing): per level the rooms, where he is, the ways. */
++export function mapLines(m) {
++    if (!m) return [];
++    const levels = new Map();
++    for (const n of m.nodes) { const k = n.level ?? -1; levels.set(k, [...(levels.get(k) || []), n]); }
++    return [...levels.entries()].sort((a, b) => a[0] - b[0]).map(([k, ns]) => `${k === 0 ? 'Eingang' : k < 0 ? 'Ebene unbekannt' : `Ebene ${k}`}: ${ns.sort(order).map((n) => `${n.name}${n.here ? ' (hier)' : ''}${n.visited ? '' : ' (gesehen)'}`).join(' · ')}`);
++}
++const order = (a, b) => (a.section ?? 999) - (b.section ?? 999) || a.name.localeCompare(b.name);
+diff --git a/avereth-engine/src/ui/model/growth.js b/avereth-engine/src/ui/model/growth.js
+new file mode 100644
+index 00000000..ee13db53
+--- /dev/null
++++ b/avereth-engine/src/ui/model/growth.js
+@@ -0,0 +1,40 @@
++// E8 (UI masterplan §6.6, action catalog §3.6 and §3.7): what the Charakter pane offers him, from the projected state:
++// the free Stat Points (one #assign, atomic, confirmed), the developments the engine offers (a Passive, a Skill or its
++// evolution, the E class choice: accepted or declined for good, confirmed; with full Passive slots the Passive he gives
++// up), and what he can learn now: a manual he holds, a Skill he knows, a core stat, a teacher present who committed to
++// teach him, each with a duration (a turn with its story). Display data only; every action is checked again on sending.
++import { developmentOffers } from '../../v4/skill_growth.js';
++import { classOffer, classText } from '../../v4/class_growth.js';
++import { passiveText, passiveSlots, passivesOf } from '../../passives.js';
++import { carriedObjects, heldUnits } from '../../v4/trade.js';
++import { profileOf } from '../../v4/items.js';
++import { openGoals, teachingCommitment } from '../../v4/growth.js';
++import { skillOf } from '../../content.js';
++import { sceneHandle } from '../../v4/scene_handles.js';
++import { statusOf } from '../../knowledge.js';
++
++const STAT_DE = { STR: 'Stärke', VIT: 'Zähigkeit', AGI: 'Gewandtheit', INT: 'Verstand', PER: 'Wahrnehmung', WIL: 'Wille' };
++export const LEARN_DURATIONS = [{ value: '60', label: '1 Stunde' }, { value: '120', label: '2 Stunden' }, { value: '240', label: '4 Stunden' }, { value: 'until:evening', label: 'Bis zum Abend' }];
++/** A duration choice of the pane as the fields of a study/train selection ({minutes} or {until}). */
++export const durationFields = (v) => (String(v).startsWith('until:') ? { until: String(v).slice(6) } : { minutes: Number(v) });
++
++export function growthModel(s, content) {
++    const sh = s.entities.pc.sheet;
++    const calm = !s.encounter && !s.pending_combat?.length && s.entities.pc.status !== 'dead';
++    const stats = content.rules.stats.map((k) => ({ key: k, label: STAT_DE[k] || k, value: sh.stats?.[k] ?? 0 }));
++    const held = passivesOf(sh);
++    const full = held.length >= passiveSlots(content);
++    const offers = developmentOffers(s).map((d) => d.kind === 'skill'
++        ? { id: d.id, kind: 'skill', name: d.skill?.name || d.what, text: d.skill?.description || '', evolution: d.development === 'evolution' }
++        : { id: d.id, kind: 'passive', name: d.passive?.name || d.what, text: d.passive ? passiveText(d.passive) : '', replace: full && d.passive?.quality !== 'ordinary' ? held.map((p) => ({ id: p.id, name: p.name })) : null, blocked: full && d.passive?.quality === 'ordinary' ? 'Alle Passiv-Plätze sind belegt; ein gewöhnliches Passiv verdrängt keines.' : null });
++    const cls = classOffer(s);
++    if (cls) offers.push({ id: cls.id, kind: 'class', name: 'Klassenwahl (Rang E)', text: 'Eine Entwicklung der Klasse; Ablehnen verschiebt die Wahl nur.', options: (cls.options || []).map((o) => ({ id: o.id, name: o.name, text: classText(o) })) });
++    // learning: a manual he holds, a Skill he knows, a core stat; a teacher here who committed to teach him
++    const manuals = carriedObjects(s, content).filter((o) => heldUnits(s, o.id) && profileOf(content, o)?.kind === 'skill_source' && profileOf(content, o).source === 'manual')
++        .map((o) => ({ id: o.id, name: o.name }));
++    const skills = Object.keys(sh.skills || {}).map((id) => ({ id, name: skillOf(content, id, s)?.name || id })).filter((x) => x.name && !/basic attack/i.test(x.name));
++    const teachers = (s.scene?.present || []).filter((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && teachingCommitment(s, id))
++        .map((id) => ({ id, label: sceneHandle(s, content, id) }));
++    const goals = openGoals(s).map((g) => ({ id: g.id, label: g.target?.name || g.target?.fn || g.id }));
++    return { calm, free: sh.free_points || 0, stats, offers, learning: { manuals, skills, stats, teachers, goals } };
++}
+diff --git a/avereth-engine/src/ui/model/panes.js b/avereth-engine/src/ui/model/panes.js
+index 2eee2da0..5505313b 100644
+--- a/avereth-engine/src/ui/model/panes.js
++++ b/avereth-engine/src/ui/model/panes.js
+@@ -14,6 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
+ import { returnStone } from '../../v4/living.js';
+ import { stoneActivation } from '../../v4/growth.js';
+ import { characterRows } from '../../hud.js';
++import { formatCoin } from '../../economy.js';
+ // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
+ const awarenessOf = (s, id) => (['aware', 'unaware', 'suspicious'].includes(s.scene.awareness?.[id]) ? s.scene.awareness[id] : 'unknown');
+ 
+@@ -43,6 +44,18 @@ export function questsModel(s, content) {
+     }
+     return out;
+ }
++/**
++ * E8 (action catalog §3.4): the payment cards open now (the card's own rules, as display.js lists them: free route, needs
++ * confirmation, this turn, this place): amount, payee, purpose and the wallet after it. Paying is exactly #pay <id>.
++ */
++export function paymentsModel(s, content) {
++    const coin = s.entities?.pc?.sheet?.coin_cp ?? 0;
++    return (s.decisions || []).filter((d) => d.kind === 'payment' && d.route === 'free' && d.state === 'needs_confirmation'
++        && Number.isInteger(d.amount_cp) && d.amount_cp > 0 && d.turn === s.turn && d.at === s.scene?.at)
++        .map((d) => ({ id: d.id, amount: d.amount_cp, amountText: formatCoin(d.amount_cp, content), payee: s.entities[d.seller] ? sceneHandle(s, content, d.seller) : String(d.seller),
++            what: d.what && d.what !== 'a payment' ? String(d.what).slice(0, 80) : null, enough: coin >= d.amount_cp, afterText: formatCoin(Math.max(0, coin - d.amount_cp), content) }));
++}
++
+ /** E6: the Guild board of the hall he is in (reading it is a typed turn; the first look of a day asks the generator). */
+ export const boardHere = (s) => !!hallOf(s, s?.scene?.at) && !s?.encounter && !s?.pending_combat?.length;
+ 
+diff --git a/avereth-engine/src/ui/view/dungeon_map_svg.js b/avereth-engine/src/ui/view/dungeon_map_svg.js
+new file mode 100644
+index 00000000..55dd7e7b
+--- /dev/null
++++ b/avereth-engine/src/ui/view/dungeon_map_svg.js
+@@ -0,0 +1,74 @@
++// E9 (UI masterplan §6.8, F8): the schematic drawing of the map model (src/ui/model/dungeon_map.js) as inline SVG, no
++// library. One row per level (the gate above), the parts of a Living Dungeon in their order, other rooms by their
++// distance from the gate: a schema, never a claimed geometry. The lines of the model are its accessible twin.
++import { esc } from './components.js';
++import { mapLines } from '../model/dungeon_map.js';
++
++const W = 118, H = 64, BOX_W = 100, BOX_H = 34;
++
++/** Columns: a part's number in its level; other rooms by their distance from the gate over known ways. */
++function layout(m) {
++    const depth = new Map([[m.id, 0]]), queue = [m.id];
++    while (queue.length) {
++        const at = queue.shift();
++        for (const e of m.edges) {
++            const next = e.from === at ? e.to : e.to === at ? e.from : null;
++            if (next && !depth.has(next)) { depth.set(next, depth.get(at) + 1); queue.push(next); }
++        }
++    }
++    const levels = [...new Set(m.nodes.map((n) => n.level ?? 99))].sort((a, b) => a - b);
++    const pos = new Map(), used = new Map();
++    for (const n of m.nodes) {
++        const row = levels.indexOf(n.level ?? 99);
++        let col = n.gate ? 0 : Number.isInteger(n.section) ? n.section : (depth.get(n.id) ?? 1);
++        const slot = `${row}:${col}`;
++        const k = used.get(slot) || 0; used.set(slot, k + 1);
++        pos.set(n.id, { x: 12 + col * W, y: 26 + row * H + k * (BOX_H + 6), row });
++    }
++    return { pos, levels };
++}
++const short = (t, n = 15) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
++
++/** The map as SVG plus its lines (escaped HTML). Nodes with a travel option are buttons (data-av-map-travel). */
++export function dungeonMapHtml(m) {
++    if (!m) return '<div class="av-empty">Keine Karte hier.</div>';
++    const { pos, levels } = layout(m);
++    const back = new Set(m.back.slice(1).map((id, i) => `${m.back[i]}|${id}`));
++    const onBack = (e) => back.has(`${e.from}|${e.to}`) || back.has(`${e.to}|${e.from}`);
++    const here = m.nodes.find((n) => n.here);
++    const maxX = Math.max(...[...pos.values()].map((p) => p.x)) + BOX_W + (m.stubs.length ? W : 12);
++    const maxY = Math.max(...[...pos.values()].map((p) => p.y)) + BOX_H + 16;
++    const mid = (p) => ({ x: p.x + BOX_W / 2, y: p.y + BOX_H / 2 });
++    const parts = [];
++    // level labels
++    for (const [i, lv] of levels.entries()) parts.push(`<text class="av-map-level" x="4" y="${18 + i * H}">${esc(lv === 0 ? 'Eingang' : lv === 99 ? 'Ebene ?' : `Ebene ${lv}`)}</text>`);
++    for (const e of m.edges) {
++        const a = pos.get(e.from), b = pos.get(e.to);
++        if (!a || !b) continue;
++        const p = mid(a), q = mid(b);
++        parts.push(`<line class="av-map-way${onBack(e) ? ' av-map-back' : ''}${e.blocked ? ' av-map-blocked' : ''}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"${e.oneWay ? ' marker-end="url(#av-map-arrow)"' : ''}><title>${esc(e.blocked ? `versperrt: ${e.blocked}` : e.oneWay ? 'nur in eine Richtung' : 'Weg')}</title></line>`);
++        if (e.blocked) parts.push(`<text class="av-map-bar" x="${(p.x + q.x) / 2}" y="${(p.y + q.y) / 2 - 4}" text-anchor="middle">⛔</text>`);
++    }
++    for (const n of m.nodes) {
++        const p = pos.get(n.id);
++        const cls = ['av-map-node', n.here ? 'av-map-here' : '', n.gate ? 'av-map-gate' : '', n.visited ? '' : 'av-map-seen', n.travel && !n.travel.disabled ? 'av-map-go' : ''].filter(Boolean).join(' ');
++        const label = `${n.name}${n.here ? ' (hier)' : ''}${n.visited ? '' : ' (gesehen, nicht betreten)'}${n.notes.length ? ` · ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}` : ''}${n.danger ? ` · ${n.danger} bekannte Gefahr${n.danger > 1 ? 'en' : ''}` : ''}`;
++        const go = n.travel && !n.travel.disabled ? ` role="button" tabindex="0" data-av-map-travel="${esc(n.travel.key)}" aria-label="${esc(`Reise: ${n.name}`)}"` : '';
++        parts.push(`<g class="${cls}"${go}><title>${esc(label)}</title><rect x="${p.x}" y="${p.y}" width="${BOX_W}" height="${BOX_H}" rx="7"/>`
++            + `<text x="${p.x + BOX_W / 2}" y="${p.y + BOX_H / 2 + 4}" text-anchor="middle">${esc(short(n.gate ? `⛩ ${n.name}` : n.name))}</text>`
++            + `${n.notes.length ? `<text class="av-map-note" x="${p.x + BOX_W - 4}" y="${p.y + 11}" text-anchor="end">!</text>` : ''}${n.danger ? `<text class="av-map-danger" x="${p.x + 5}" y="${p.y + 11}">☠</text>` : ''}</g>`);
++    }
++    // the next unexplored step: a stub at his own place only
++    if (here) for (const [i, st] of m.stubs.entries()) {
++        const p = mid(pos.get(here.id)), x = pos.get(here.id).x + BOX_W + 18, y = pos.get(here.id).y + i * 22 + (st.down ? 18 : 0);
++        const go = st.disabled ? '' : ` role="button" tabindex="0" data-av-map-travel="${esc(st.key)}" aria-label="${esc(st.label)}"`;
++        parts.push(`<g class="av-map-stub${st.disabled ? ' av-map-sealed' : ''}"${go}><title>${esc(st.disabled ? `${st.label} – ${st.disabled}` : st.label)}</title><line x1="${p.x + BOX_W / 2}" y1="${p.y}" x2="${x}" y2="${y + 8}"/>`
++            + `<text x="${x + 4}" y="${y + 12}">${st.disabled ? '🔒' : st.down ? '↓ ?' : '→ ?'}</text></g>`);
++    }
++    const svg = `<svg class="av-map" role="img" aria-label="${esc(`Karte: ${m.name}`)}" viewBox="0 0 ${maxX} ${maxY}" width="${maxX}" height="${maxY}">`
++        + `<defs><marker id="av-map-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z"/></marker></defs>${parts.join('')}</svg>`;
++    const lines = mapLines(m);
++    return `<div class="av-map-head"><b>${esc(m.name)}</b>${m.back.length ? ` <span class="av-dim">· bekannter Rückweg ${m.back.length - 1} Abschnitt${m.back.length === 2 ? '' : 'e'}</span>` : ''}</div>`
++        + `<div class="av-map-scroll">${svg}</div>`
++        + `<details class="av-more"><summary>Als Liste</summary><ul class="av-list">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul></details>`;
++}
+diff --git a/avereth-engine/src/ui/view/hub.js b/avereth-engine/src/ui/view/hub.js
+index b77dd76d..62aef5d6 100644
+--- a/avereth-engine/src/ui/view/hub.js
++++ b/avereth-engine/src/ui/view/hub.js
+@@ -5,7 +5,10 @@
+ // every action goes through the composer's one send path. In a fight its controls stay in the last fight message (F3).
+ import { esc, meter, badge, button, heading, note, empty, disclosure, card } from './components.js';
+ import { statusModel } from '../model/status.js';
+-import { questsModel, presentModel, inventoryModel, sheetModel, boardHere } from '../model/panes.js';
++import { questsModel, presentModel, inventoryModel, sheetModel, boardHere, paymentsModel } from '../model/panes.js';
++import { growthModel, LEARN_DURATIONS, durationFields } from '../model/growth.js';
++import { dungeonMapModel } from '../model/dungeon_map.js';
++import { dungeonMapHtml } from './dungeon_map_svg.js';
+ 
+ export const TABS = [
+     { key: 'travel', label: 'Wege & Ziele', icon: '➶', pane: 'avereth-travel' },
+@@ -30,9 +33,24 @@ export function statusHtml(m) {
+         + `<div class="av-status-bars">${meter('hp', m.hp.v, m.hp.max)}${meter('mp', m.mp.v, m.mp.max)}${meter('sta', m.sta.v, m.sta.max)}${meter('xp', m.xp.v, m.xp.max)}</div>`
+         + `<div class="av-status-world"><span class="av-coin">${esc(m.coin)}</span><span>${esc(m.place)}${m.town ? ` · ${esc(m.town)}` : ''}</span><span>${esc(m.clock)} · ${esc(m.dayPart)}</span></div>`
+         + `${hints.length || party ? `<div class="av-status-extra">${hints.map((h) => `<span class="av-attn">${esc(h)}</span>`).join('')}${party ? `<span class="av-party-marks">${party}</span>` : ''}</div>` : ''}`
++        + paymentsHtml(m.payments || [], { confirm: m.payConfirm || null })
+         + '</div>';
+ }
+ 
++/**
++ * E8 (action catalog §3.4): an open payment card of this turn and place: "Bezahlen…" asks again in the same row (D3),
++ * then sends exactly #pay <id> (the card's own rules decide; nothing else is paid).
++ */
++export function paymentsHtml(list, { confirm = null } = {}) {
++    if (!list.length) return '';
++    return `<div class="av-payments" role="group" aria-label="Offene Zahlungen">${list.map((p) => `<div class="av-payment">`
++        + `<span>Zahlung offen: <b>${esc(p.amountText)}</b> an ${esc(p.payee)}${p.what ? ` für ${esc(p.what)}` : ''}</span> `
++        + (confirm === p.id
++            ? `<span class="av-confirm"><span>${esc(p.enough ? `Wirklich zahlen? Geldbeutel danach ${p.afterText}.` : 'Nicht genug Münzen.')}</span> ${p.enough ? button('Ja, zahlen', { kind: 'danger', data: { 'av-pay-yes': p.id } }) : ''} ${button('Abbrechen', { kind: 'small', data: { 'av-pay-no': p.id } })}</span>`
++            : button('Bezahlen…', { kind: 'small', data: { 'av-pay': p.id }, disabled: p.enough ? false : 'Nicht genug Münzen' }))
++        + '</div>').join('')}</div>`;
++}
++
+ /** Which tab is there, which is closed and why, its count and attention mark (the situation of this state). */
+ export function tabStates(s, content, { generating = false, trade = 0, travel = 0, partyShown = false, map = false, restOk = true } = {}) {
+     const fight = !!s?.encounter;
+@@ -93,7 +111,11 @@ export function presentHtml(m) {
+     // E7 (F2): a free object is taken at once (system action); a ware on sale is bought in the trade pane
+     const ground = m.ground.length ? heading('Am Boden', m.ground.length) + `<ul class="av-list">${m.ground.map((o) => `<li>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''} `
+         + `${o.take ? button('Aufheben', { kind: 'small', data: { 'av-take': o.id } }) : o.sale ? '<small class="av-dim">Ware: über den Handel kaufen</small>' : ''}</li>`).join('')}</ul>` : '';
+-    const features = m.features.length ? heading('Bekannt hier', m.features.length) + `<ul class="av-list">${m.features.map((f) => `<li>${esc(f.name)} <small class="av-dim">${esc(f.status)}</small></li>`).join('')}</ul>` : '';
++    // E8 (action catalog §3.5): a known obstacle or feature as a draft of his own words (how he tries it is his: the
++    // planner reads it); nothing is booked by the button
++    const draft = (label, text) => `<button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="${esc(text)}">${esc(label)}</button>`;
++    const features = m.features.length ? heading('Bekannt hier', m.features.length) + `<ul class="av-list">${m.features.map((f) => `<li>${esc(f.name)} <small class="av-dim">${esc(f.status)}</small> `
++        + `${f.kind === 'obstacle' && f.status === 'active' ? draft('Versuchen…', `I try to get past the ${f.name}.`) + ' ' : ''}${draft('Untersuchen…', `I examine the ${f.name}.`)}</li>`).join('')}</ul>` : '';
+     return heading('Personen und Kreaturen', m.people.length) + people + ground + features;
+ }
+ 
+@@ -125,9 +147,41 @@ export function inventoryHtml(m, { pending = null } = {}) {
+         + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '');
+ }
+ 
+-export function sheetHtml(m) {
+-    return `<dl class="av-sheet">${m.rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.value).replaceAll('\n', '<br>')}</dd>`).join('')}</dl>`
+-        + (m.freePoints ? note(`${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '');
++/**
++ * E8 (action catalog §3.6, §3.7): the Charakter pane: the developments offered (accept or decline for good, asked again;
++ * with full Passive slots the one he gives up), the free Stat Points (one atomic #assign, asked again), learning with a
++ * duration (a turn with its story, as a draft), then the sheet. `ui`: {alloc, confirm, duration} of the hub.
++ */
++export function sheetHtml(m, g = null, ui = {}) {
++    const rows = `<dl class="av-sheet">${m.rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.value).replaceAll('\n', '<br>')}</dd>`).join('')}</dl>`;
++    if (!g) return rows + (m.freePoints ? note(`${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '');
++    const c = ui.confirm || null, alloc = ui.alloc || {};
++    const ask = (kind, id, text, yes, extra = '') => `<span class="av-confirm" role="group"><span>${esc(text)}</span>${extra} ${button(yes, { kind: 'danger', data: { [`av-${kind}-yes`]: id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-growth-no': id } })}</span>`;
++    const offers = g.offers.map((o) => {
++        if (o.kind === 'class') return card({ title: o.name, body: `<p class="av-dim">${esc(o.text)}</p>`, badges: [badge('Angebot', 'gold')],
++            actions: o.options.map((x) => `<div class="av-option-row"><b>${esc(x.name)}</b> <small class="av-dim">${esc(x.text)}</small> `
++                + (c?.kind === 'accept' && c.id === x.id ? ask('accept', x.id, `${x.name} endgültig wählen?`, 'Ja, wählen') : button('Wählen…', { kind: 'small', data: { 'av-accept': x.id }, disabled: g.calm ? false : 'Nicht während eines Kampfes' })) + '</div>').join('')
++                + (c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, 'Die Klassenwahl verschieben? Sie bleibt in #class verfügbar.', 'Ja, später') : button('Später', { kind: 'small', data: { 'av-decline': o.id } })) });
++        const accept = c?.kind === 'accept' && c.id === o.id
++            ? ask('accept', o.id, `${o.name} endgültig annehmen?${o.replace ? ' Dafür gibt er dieses Passiv für immer auf:' : ''}`, 'Ja, annehmen', o.replace ? ` <select data-av-replace="${esc(o.id)}">${o.replace.map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>` : '')
++            : button('Annehmen…', { kind: 'small', data: { 'av-accept': o.id }, disabled: o.blocked || (g.calm ? false : 'Nicht während eines Kampfes') });
++        const decline = c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, `${o.name} endgültig ablehnen? Das Angebot kommt nicht wieder.`, 'Ja, ablehnen') : button('Ablehnen…', { kind: 'small', data: { 'av-decline': o.id } });
++        return card({ title: o.name, badges: [badge(o.kind === 'passive' ? 'Passiv' : o.evolution ? 'Evolution' : 'Fähigkeit', 'gold')], body: `${o.text ? `<p class="av-dim">${esc(o.text)}</p>` : ''}${o.blocked ? `<p class="av-why">${esc(o.blocked)}</p>` : ''}`, actions: `${accept} ${decline}` });
++    }).join('');
++    const spent = Object.values(alloc).reduce((a, n) => a + n, 0), left = g.free - spent;
++    const points = g.free ? heading('Attributpunkte', g.free) + `<div class="av-points">${g.stats.map((x) => `<span class="av-point"><span>${esc(x.label)} <small class="av-dim">${x.value}</small></span> `
++        + `${button('−', { kind: 'small', data: { 'av-pt-minus': x.key }, aria: `${x.label} weniger`, disabled: !alloc[x.key] })}<b class="av-pt-n">${alloc[x.key] ? `+${alloc[x.key]}` : '0'}</b>${button('+', { kind: 'small', data: { 'av-pt-plus': x.key }, aria: `${x.label} mehr`, disabled: left <= 0 || !g.calm })}</span>`).join('')}</div>`
++        + `<div class="av-row"><span class="av-dim">${left} verbleibend</span> ${c?.kind === 'assign' ? ask('assign', 'points', `Endgültig verteilen: ${Object.entries(alloc).filter(([, n]) => n).map(([k, n]) => `${k} +${n}`).join(', ')}?`, 'Ja, verteilen') : button('Verteilen…', { kind: 'small', data: { 'av-assign': 'points' }, disabled: spent ? false : 'Erst Punkte wählen' })}</div>` : '';
++    const L = g.learning, dur = ui.duration || LEARN_DURATIONS[0].value;
++    const learnBtn = (label, data) => button(label, { kind: 'small', data, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
++    const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${LEARN_DURATIONS.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
++        + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
++        + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
++        + (L.teachers.length ? heading('Lehrer hier', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('Bei ihm/ihr lernen', { 'av-learn': `train|teacher|${x.id}` })}</li>`).join('')}</ul>` : '')
++        + heading('Fähigkeiten üben', L.skills.length) + `<ul class="av-list">${L.skills.map((x) => `<li>${esc(x.name)} ${learnBtn('Üben', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>`
++        + heading('Eigenschaften trainieren') + `<div class="av-row">${L.stats.map((x) => learnBtn(x.label, { 'av-learn': `train|learn|${x.key}` })).join(' ')}</div>`
++        + note('Lernen ist ein Spielzug mit Erzählung; die Engine bucht Zeit und Fortschritt.'), { cls: 'av-more', open: !!ui.learnOpen, data: { 'av-learn-box': '1' } }) : '';
++    return (offers ? heading('Angebote', g.offers.length) + `<div class="av-cards">${offers}</div>` : '') + points + learning + rows;
+ }
+ 
+ /**
+@@ -192,11 +246,30 @@ export function installHub(box, { state, content, generating, panes, counts, act
+         if (e.key === 'Escape') { e.preventDefault(); close(); }
+     });
+     box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active && host.contains(e.target)) { e.preventDefault(); close(); } });
++    // E9: a map node is a button (Enter or Space chooses its travel option)
++    host.addEventListener('keydown', (e) => {
++        const g = e.target.closest?.('[data-av-map-travel]');
++        if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); actions.travelKey?.(g.dataset.avMapTravel); }
++    });
+     let confirming = null; // E6: the contract whose giving up waits for its second step (D3), per pane drawing
+     let pending = null;    // E7: the inventory row waiting for its second step ({kind: 'drop'|'give', id})
++    // E8: the Charakter pane's points chosen, its step waiting for confirmation, the learning duration; a payment card's
++    let sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }, payConfirm = null;
++    bar.addEventListener('click', (e) => {
++        const pay = e.target.closest('[data-av-pay]'), yes = e.target.closest('[data-av-pay-yes]'), no = e.target.closest('[data-av-pay-no]');
++        if (pay) { e.preventDefault(); payConfirm = pay.dataset.avPay; refresh(); bar.querySelector('[data-av-pay-no]')?.focus(); }
++        else if (no) { e.preventDefault(); payConfirm = null; refresh(); }
++        else if (yes) { e.preventDefault(); const id = yes.dataset.avPayYes; payConfirm = null; refresh(); actions.pay?.(id); }
++    });
++    host.addEventListener('change', (e) => {
++        const d = e.target.closest('[data-av-learn-duration]');
++        if (d) sheetUi.duration = d.value;
++    });
++    host.addEventListener('toggle', (e) => { if (e.target.matches?.('[data-av-learn-box]')) sheetUi.learnOpen = e.target.open; }, true);
+     host.addEventListener('click', (e) => {
+         const hit = (k) => e.target.closest(`[data-${k}]`);
+-        const to = hit('av-travel-to'), use = hit('av-use'), equip = hit('av-equip');
++        const to = hit('av-travel-to'), use = hit('av-use'), equip = hit('av-equip'), mapGo = hit('av-map-travel');
++        if (mapGo) { e.preventDefault(); actions.travelKey?.(mapGo.dataset.avMapTravel); return; }
+         const board = hit('av-board'), turnIn = hit('av-turnin'), ask = hit('av-abandon'), yes = hit('av-abandon-yes'), no = hit('av-abandon-no');
+         const useNow = hit('av-use-now'), useTurn = hit('av-use-turn'), unequip = hit('av-unequip'), take = hit('av-take');
+         const drop = hit('av-drop'), dropAsk = hit('av-drop-ask'), dropYes = hit('av-drop-yes'), give = hit('av-give'), giveYes = hit('av-give-yes'), cancel = hit('av-cancel');
+@@ -225,6 +298,33 @@ export function installHub(box, { state, content, generating, panes, counts, act
+             actions.give?.(id, sel?.value, Number.isInteger(qty) && qty > 1 ? qty : null);
+         }
+         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
++        // E8: the Charakter pane
++        const plus = hit('av-pt-plus'), minus = hit('av-pt-minus'), assign = hit('av-assign'), assignYes = hit('av-assign-yes');
++        const acc = hit('av-accept'), accYes = hit('av-accept-yes'), dec = hit('av-decline'), decYes = hit('av-decline-yes'), gNo = hit('av-growth-no'), learn = hit('av-learn');
++        if (plus) { e.preventDefault(); const k = plus.dataset.avPtPlus; sheetUi.alloc[k] = (sheetUi.alloc[k] || 0) + 1; drawPane('sheet'); host.querySelector(`[data-av-pt-plus="${k}"]`)?.focus(); }
++        else if (minus) { e.preventDefault(); const k = minus.dataset.avPtMinus; sheetUi.alloc[k] = Math.max(0, (sheetUi.alloc[k] || 0) - 1); drawPane('sheet'); host.querySelector(`[data-av-pt-minus="${k}"]`)?.focus(); }
++        else if (assign) { e.preventDefault(); sheetUi.confirm = { kind: 'assign', id: 'points' }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
++        else if (assignYes) {
++            e.preventDefault();
++            const pairs = Object.entries(sheetUi.alloc).filter(([, n]) => n > 0);
++            sheetUi = { ...sheetUi, alloc: {}, confirm: null }; drawPane('sheet');
++            if (pairs.length) actions.assign?.(pairs);
++        }
++        else if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
++        else if (accYes) {
++            e.preventDefault();
++            const id = accYes.dataset.avAcceptYes, sel = host.querySelector(`[data-av-replace="${CSS.escape(id)}"]`);
++            sheetUi.confirm = null; drawPane('sheet'); actions.accept?.(id, sel?.value || null);
++        }
++        else if (dec) { e.preventDefault(); sheetUi.confirm = { kind: 'decline', id: dec.dataset.avDecline }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
++        else if (decYes) { e.preventDefault(); const id = decYes.dataset.avDeclineYes; sheetUi.confirm = null; drawPane('sheet'); actions.decline?.(id); }
++        else if (gNo) { e.preventDefault(); sheetUi.confirm = null; drawPane('sheet'); }
++        else if (learn) {
++            e.preventDefault();
++            const [kind, field, value] = learn.dataset.avLearn.split('|');
++            const d = host.querySelector('[data-av-learn-duration]')?.value || sheetUi.duration || LEARN_DURATIONS[0].value;
++            actions.learn?.({ kind, [field]: value, ...durationFields(d) }, learn.closest('li')?.firstChild?.textContent?.trim() || learn.textContent.trim(), LEARN_DURATIONS.find((x) => x.value === d)?.label || '');
++        }
+     });
+     function drawPane(key) {
+         const pane = made[key] && paneOf(key);
+@@ -242,12 +342,24 @@ export function installHub(box, { state, content, generating, panes, counts, act
+             if (pending && !m.groups.some((g) => g.items.some((i) => i.id === pending.id && (pending.kind === 'drop' ? i.drop : i.give)))) pending = null;
+             body.innerHTML = inventoryHtml(m, { pending });
+         }
+-        else if (key === 'sheet') body.innerHTML = sheetHtml(sheetModel(s, content()));
+-        else if (key === 'map') body.innerHTML = actions.map ? actions.map(s) : empty('Keine Karte hier.');
++        else if (key === 'sheet') {
++            const g = growthModel(s, content());
++            // a point choice beyond the free points (after an assign or a level) starts again; a confirm of an offer gone ends
++            if (Object.values(sheetUi.alloc).reduce((a, n) => a + n, 0) > g.free) sheetUi.alloc = {};
++            if (sheetUi.confirm && sheetUi.confirm.kind !== 'assign' && !g.offers.some((o) => o.id === sheetUi.confirm.id || (o.options || []).some((x) => x.id === sheetUi.confirm.id))) sheetUi.confirm = null;
++            body.innerHTML = sheetHtml(sheetModel(s, content()), g, sheetUi);
++        }
++        else if (key === 'map') body.innerHTML = dungeonMapHtml(dungeonMapModel(s, content()));
+     }
+     function refresh() {
+         const s = state();
+-        bar.innerHTML = statusHtml(s?.meta?.started ? statusModel(s, content()) : null);
++        const sm = s?.meta?.started ? statusModel(s, content()) : null;
++        if (sm) {
++            sm.payments = s.entities?.pc?.sheet ? paymentsModel(s, content()) : [];
++            if (payConfirm && !sm.payments.some((p) => p.id === payConfirm)) payConfirm = null;
++            sm.payConfirm = payConfirm;
++        }
++        bar.innerHTML = statusHtml(sm);
+         last = tabStates(s, content(), { generating: generating(), ...counts(s) });
+         for (const t of TABS) {
+             const st = last[t.key], b = tabOf(t.key), pane = paneOf(t.key);
+@@ -263,6 +375,6 @@ export function installHub(box, { state, content, generating, panes, counts, act
+         if (active) drawPane(active);
+         mark();
+     }
+-    function reset() { active = null; confirming = null; pending = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
++    function reset() { active = null; confirming = null; pending = null; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
+     return { refresh, reset, select, close, active: () => active };
+ }
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index e9b168b4..3fc43f09 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.273';
++export const ENGINE_VERSION = '4.3.0-c.6.6.274';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.273';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.274';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 6ee28332..88e06ea8 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -1874,8 +1874,13 @@ export function previewQuestAcceptance(state, content, quest) {
+  */
+ export function previewCommand(state, content, command) {
+     const s = structuredClone(state), ctx = newTurnContext(content), events = [];
+-    ctx.env = { commands: [], text: '' };
+-    const r = HANDLERS[command.type](s, content, { seq: 1, ...command }, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
++    // the context commandSequence gives a planner-path handler (no PULSE window, no dice: a preview rolls nothing)
++    ctx.auth.c = true;
++    ctx.engineLines = [];
++    const c = { seq: 1, ...command };
++    ctx.env = { msg: s.turn, commands: [c], text: '' };
++    ctx.pulse = null;
++    const r = HANDLERS[command.type](s, content, c, ctx, (e) => { events.push(e); applyEvent(s, e); }, { c: true });
+     return { ...r, events };
+ }
+ 
+diff --git a/avereth-engine/style.css b/avereth-engine/style.css
+index 561e7111..5f165655 100644
+--- a/avereth-engine/style.css
++++ b/avereth-engine/style.css
+@@ -318,6 +318,35 @@
+ #avereth-action-composer.av-ui button.av-btn-small { padding: .16em .5em; font-size: .92em; }
+ #avereth-action-composer.av-ui .av-row { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; margin: .15em 0 .35em; }
+ #avereth-action-composer.av-ui .av-card .av-why { display: block; margin-top: .2em; }
++/* E8: payment cards in the status bar, the Stat Point steppers, the class options */
++#avereth-action-composer.av-ui .av-payments { display: flex; flex-direction: column; gap: .2em; margin-top: .25em; padding-top: .25em; border-top: 1px dashed var(--av-line); }
++#avereth-action-composer.av-ui .av-payment { display: flex; flex-wrap: wrap; gap: .35em; align-items: center; color: var(--av-warn); }
++#avereth-action-composer.av-ui .av-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)); gap: .25em .6em; margin: .2em 0; }
++#avereth-action-composer.av-ui .av-point { display: flex; align-items: center; gap: .3em; }
++#avereth-action-composer.av-ui .av-point > span:first-child { flex: 1; }
++#avereth-action-composer.av-ui .av-pt-n { min-width: 2em; text-align: center; color: var(--av-gold); }
++#avereth-action-composer.av-ui .av-option-row { display: flex; flex-wrap: wrap; gap: .3em; align-items: baseline; margin: .15em 0; }
++/* E9: the schematic Dungeon map (a schema of known parts and ways; never a claimed geometry) */
++#avereth-action-composer.av-ui .av-map-scroll { overflow-x: auto; max-width: 100%; padding: .2em 0; }
++#avereth-action-composer.av-ui svg.av-map { display: block; font: 11px var(--av-body, inherit); }
++.av-map .av-map-level { fill: var(--av-ink-faint); font-size: 10px; letter-spacing: .05em; }
++.av-map .av-map-way { stroke: var(--av-line-strong); stroke-width: 2; }
++.av-map .av-map-back { stroke: var(--av-gold); stroke-width: 3; }
++.av-map .av-map-blocked { stroke: var(--av-bad); stroke-dasharray: 5 4; }
++.av-map marker path { fill: var(--av-line-strong); }
++.av-map .av-map-node rect { fill: rgba(40,32,24,.9); stroke: var(--av-line-strong); stroke-width: 1.2; }
++.av-map .av-map-node text { fill: var(--av-ink); }
++.av-map .av-map-seen rect { stroke-dasharray: 4 3; fill: rgba(30,25,20,.6); }
++.av-map .av-map-gate rect { stroke: var(--av-bronze, #b07a46); }
++.av-map .av-map-here rect { stroke: var(--av-gold-hi); stroke-width: 2.5; fill: rgba(120,92,52,.55); }
++.av-map .av-map-go { cursor: pointer; }
++.av-map .av-map-go:hover rect, .av-map .av-map-go:focus rect { stroke: var(--av-gold); fill: rgba(96,76,50,.75); }
++.av-map .av-map-go:focus { outline: none; }
++.av-map .av-map-note { fill: var(--av-warn); font-weight: 700; }
++.av-map .av-map-danger { fill: var(--av-bad); }
++.av-map .av-map-stub line { stroke: var(--av-ink-faint); stroke-dasharray: 3 3; }
++.av-map .av-map-stub text { fill: var(--av-ink-dim); }
++.av-map .av-map-sealed text { fill: var(--av-bad); }
+ #avereth-action-composer.av-ui :is(select, input[type="number"], input[type="search"], input[type="text"]) {
+   background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .18em .4em; color-scheme: dark;
+ }
+diff --git a/avereth-engine/tests/ui/e8_growth.test.js b/avereth-engine/tests/ui/e8_growth.test.js
+new file mode 100644
+index 00000000..6920abc2
+--- /dev/null
++++ b/avereth-engine/tests/ui/e8_growth.test.js
+@@ -0,0 +1,149 @@
++// E8 (UI masterplan §6.6, action catalog §3.4–§3.7): developments, learning, Stat Points, the payment card and the
++// environment. Equality probes on archived states (tests/ui/fixtures/scenarios.json.gz, s10_charakter at 83: an E Mage
++// with a Skill evolution and the E class choice offered and 10 free points): the typed answer in "Text ist nur
++// Rollenspiel" books what the planned command books, without a planner call; counter-probes: a fight, an offer that is
++// gone, a missing source, no duration. The Stat Points are one atomic #assign; a payment card is exactly #pay <id>.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
++import { rec, foldChat } from '../../src/host.js';
++import { validateActionSelection, actionPrefix, reconcileHudPlan } from '../../src/action_input.js';
++import { growthModel, durationFields } from '../../src/ui/model/growth.js';
++import { sheetModel, paymentsModel, presentModel } from '../../src/ui/model/panes.js';
++import { sheetHtml, paymentsHtml, presentHtml } from '../../src/ui/view/hub.js';
++
++const content = await loadProductContent();
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++const U20 = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url)))).chat;
++const CHAR = SC.s10_charakter.chat;
++const base = () => structuredClone(CHAR.slice(0, 83));
++const EVO = 'dec.skill.evo_mage_flame_lance_rank_enc_t33_enc_t36';
++
++function scripted(queue, calls = []) {
++    return async ({ purpose }) => {
++        calls.push(purpose);
++        const next = queue.shift();
++        assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`);
++        return next.content;
++    };
++}
++async function typed(chat, selection, text = 'Aktion') {
++    const calls = [];
++    chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_roleplay', selection: { id: 'sel', ...selection }, text, label: text } } });
++    const r = await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
++    assert.deepEqual(calls, [], 'no planner call');
++    return r;
++}
++async function planned(chat, command, quote) {
++    chat.push({ mes: quote, is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, ...command, quote }] }) }]) });
++}
++const IGNORE = ['turn.begun', 'cmd.interpreted', 'cmd.resolved', 'outcome.recorded', 'intent.set'];
++const booked = (chat) => (rec(chat.at(-1))?.events || []).filter((e) => !IGNORE.includes(e.t)).map((e) => ({ ...e, d: { ...e.d, quote: undefined, input: undefined } }));
++
++test('E8 equality: accepting the Skill evolution, declining it and choosing the E class book the planned answers', async () => {
++    for (const [sel, cmd, quote] of [
++        [{ kind: 'development.accept', offer: EVO }, { type: 'development.accept', offer: EVO, replace: null }, 'I accept the new technique.'],
++        [{ kind: 'development.decline', offer: EVO }, { type: 'development.decline', offer: EVO }, 'No, I keep my old way.'],
++        [{ kind: 'development.accept', offer: 'class.e.arcane' }, { type: 'development.accept', offer: 'class.e.arcane', replace: null }, 'I take the Spellweaver path.'],
++    ]) {
++        const a = base(), b = base();
++        assert.ok(validateActionSelection({ id: 'x', ...sel }, foldChat(a).state, content).ok);
++        await typed(a, sel);
++        await planned(b, cmd, quote);
++        assert.ok(booked(a).length > 0, `${sel.kind} ${sel.offer} books something`);
++        assert.deepEqual(booked(a), booked(b), `${sel.kind} ${sel.offer}`);
++    }
++    const a = base();
++    await typed(a, { kind: 'development.accept', offer: 'class.e.arcane' });
++    assert.equal(foldChat(a).state.entities.pc.sheet.evolution?.id, 'class.e.arcane');
++});
++
++test('E8 counter-probes: an offer that is gone, a fight, a missing source, no duration; the preview changes nothing', () => {
++    const s = foldChat(base()).state, copy = JSON.stringify(s);
++    assert.match(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'dec.none' }, s, content).reason, /^Nicht möglich: /);
++    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR' }, s, content).reason, 'Eine Dauer wählen.');
++    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60, until: 'noon' }, s, content).reason, 'Eine Dauer wählen.');
++    assert.match(validateActionSelection({ id: 'x', kind: 'study', material: 'obj.no_such_manual', minutes: 60 }, s, content).reason, /^Nicht möglich: /);
++    assert.equal(JSON.stringify(s), copy, 'nothing of the state changed');
++    const fight = foldChat(SC.s07_kampf.chat, 81).state;
++    assert.ok(fight.encounter && fight.decisions.some((d) => d.kind === 'class'));
++    assert.equal(validateActionSelection({ id: 'x', kind: 'development.accept', offer: 'class.e.arcane' }, fight, content).reason, 'Nicht während eines Kampfes.');
++    assert.equal(validateActionSelection({ id: 'x', kind: 'train', learn: 'STR', minutes: 60 }, fight, content).reason, 'Nicht während eines Kampfes.');
++});
++
++test('E8 equality: practising a Skill and training a stat as a typed turn book the planned activity (time and progress)', async () => {
++    for (const [sel, quote] of [[{ kind: 'train', learn: 'mage.flame_lance', ...durationFields('60') }, 'I practise Flame Lance for an hour.'],
++        [{ kind: 'train', learn: 'STR', ...durationFields('until:evening') }, 'I train my strength until evening.']]) {
++        const a = base(), b = base();
++        await typed(a, sel);
++        await planned(b, { type: 'activity', kind: 'train', what: null, minutes: sel.minutes ?? null, until: sel.until ?? null, learn: sel.learn, learn_rank: null, teacher: null, tags: null, aspects: null, material: null }, quote);
++        assert.ok(booked(a).some((e) => e.t === 'time.advanced'), 'time passes');
++        assert.deepEqual(booked(a), booked(b), sel.learn);
++    }
++    // the mixed mode binds kind, learn and duration
++    const input = { selection: { id: 'sel', kind: 'train', learn: 'STR', minutes: 60 }, text: 'x' };
++    assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'activity', kind: 'train', what: null, minutes: 60, until: null, learn: 'STR', learn_rank: null, teacher: null, tags: null, aspects: null, material: null, quote: 'x' }], { id: 'sel', decision: 'use', seqs: [1] }).ok, true);
++    assert.equal(reconcileHudPlan(input, [{ seq: 1, type: 'activity', kind: 'train', minutes: 120, until: null, learn: 'STR', quote: 'x' }], { id: 'sel', decision: 'use', seqs: [1] }).ok, false);
++});
++
++test('E8: the Stat Points are one atomic #assign; the pane asks again before it', async () => {
++    const chat = base(), before = foldChat(chat).state.entities.pc.sheet;
++    chat.push({ mes: '#assign INT 2 WIL 1', is_user: true, is_system: false, extra: {} });
++    const calls = [];
++    const r = await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
++    assert.deepEqual(calls, []);
++    assert.equal(r.action, 'panels');
++    const after = foldChat(chat).state.entities.pc.sheet;
++    assert.equal(after.stats.INT, before.stats.INT + 2);
++    assert.equal(after.stats.WIL, before.stats.WIL + 1);
++    assert.equal(after.free_points, before.free_points - 3);
++    const s = foldChat(base()).state, g = growthModel(s, content), m = sheetModel(s, content);
++    assert.equal(g.free, 10);
++    assert.match(sheetHtml(m, g, { alloc: { INT: 2 } }), /data-av-assign="points"/);
++    assert.match(sheetHtml(m, g, { alloc: { INT: 2, WIL: 1 }, confirm: { kind: 'assign', id: 'points' } }), /Endgültig verteilen: INT \+2, WIL \+1\?/);
++    // the offers: final answers asked again; the class choice can be postponed
++    const html = sheetHtml(m, g, { confirm: { kind: 'accept', id: EVO } });
++    assert.match(html, /Ascendant Flame Lance endgültig annehmen\?/);
++    assert.match(sheetHtml(m, g), /data-av-accept="class\.e\.arcane"/);
++    assert.match(sheetHtml(m, g), /data-av-decline="dec\.class\.e"/);
++    assert.match(sheetHtml(m, g, { learnOpen: true }), /data-av-learn="train\|learn\|STR"/);
++});
++
++test('E8: a payment card of this turn and place is paid by exactly #pay <id> (asked again in the status bar)', async () => {
++    // the card as the engine opens it: his own words of a payment without a fixed sale (tests/v4/fix143_host.test.js)
++    const chat = structuredClone(SC.s07_kampf.chat.slice(0, 25)), s = foldChat(chat).state;
++    const seller = s.scene.present.find((id) => id !== 'pc' && s.entities[id]?.kind === 'npc' && s.entities[id]?.name);
++    const name = s.entities[seller].name, m = `I leave five copper on the counter for ${name}.`;
++    await planned(chat, { type: 'pay', to: seller, amount_cp: 5, for: null, money: { quote: 'five copper', currency_quote: null }, recipient_quote: name }, m);
++    chat.push({ mes: `${name} looks at the coins.`, is_user: false, is_system: false, extra: {} });
++    const i = chat.length - 1;
++    if (processReplyAny(chat, i, content, {})?.extract) await runExtraction(chat, i, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) }]));
++    const st = foldChat(chat).state;
++    const list = paymentsModel(st, content);
++    assert.equal(list.length, 1, 'one open card');
++    const id = list[0].id;
++    assert.equal(list[0].amount, 5);
++    assert.match(paymentsHtml(list), new RegExp(`data-av-pay="${id.replace(/\./g, '\\.')}"`));
++    assert.match(paymentsHtml(list, { confirm: id }), /Wirklich zahlen\?.*data-av-pay-yes/s);
++    const coin = st.entities.pc.sheet.coin_cp;
++    chat.push({ mes: `#pay ${id}`, is_user: true, is_system: false, extra: {} });
++    const calls = [];
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
++    assert.deepEqual(calls, []);
++    assert.equal(foldChat(chat).state.entities.pc.sheet.coin_cp, coin - 5);
++    assert.equal(paymentsModel(foldChat(chat).state, content).length, 0, 'the card is closed');
++});
++
++test('E8: a known feature here offers drafts of his own words; nothing hidden is listed', () => {
++    for (const n of [35, 53]) {
++        const s = foldChat(U20, n).state, m = presentModel(s, content);
++        const html = presentHtml(m);
++        for (const f of m.features) assert.match(html, new RegExp(`I examine the ${f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.`));
++        const hidden = Object.values(s.features || {}).filter((f) => f.hidden && f.at === s.scene.at);
++        for (const f of hidden) assert.doesNotMatch(html, new RegExp(f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
++    }
++});
+diff --git a/avereth-engine/tests/ui/e9_map.test.js b/avereth-engine/tests/ui/e9_map.test.js
+new file mode 100644
+index 00000000..1a420ec8
+--- /dev/null
++++ b/avereth-engine/tests/ui/e9_map.test.js
+@@ -0,0 +1,101 @@
++// E9 (UI masterplan §6.8, F8): the schematic Dungeon map. On archived states (User20 before and after the trap, two
++// levels of the Old Crown Catacombs, the Mossback Warrens with its way down) and an older building with told rooms: the
++// map names the rooms and ways #map names; changing hidden data changes nothing of it; the way back runs through rooms he
++// stood in; the unexplored step is a stub at his own place only; a node's click is the travel option of that place.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat } from '../../src/host.js';
++import { dungeonMapModel, mapLines } from '../../src/ui/model/dungeon_map.js';
++import { dungeonMapHtml } from '../../src/ui/view/dungeon_map_svg.js';
++import { mapText, dungeonOf } from '../../src/v4/dungeon.js';
++import { travelById, travelOptions } from '../../src/v4/travel_options.js';
++
++const content = await loadProductContent();
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++const U20 = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url)))).chat;
++const STATES = [['User20 in part 3 (before the trap)', U20, 35], ['User20 in part 2 (after the trap)', U20, 53],
++    ['two levels', SC.s07_kampf.chat, 81], ['Mossback Warrens, the way down', SC.s01_stadt.chat, 61]];
++
++test('E9: the map names the rooms and the ways #map names (the same source)', () => {
++    for (const [name, chat, n] of STATES) {
++        const s = foldChat(chat, n).state, m = dungeonMapModel(s, content), text = mapText(s, dungeonOf(s, s.scene.at));
++        assert.ok(m, name);
++        for (const node of m.nodes) assert.ok(text.includes(node.name), `${name}: ${node.name} in #map`);
++        const listed = [...text.matchAll(/^- (.+?)(?: \(seen, not entered\))?(?::|$)/gm)].map((x) => x[1]);
++        assert.deepEqual(new Set(listed), new Set(m.nodes.filter((x) => !x.gate || listed.includes(x.name)).map((x) => x.name)), `${name}: the same rooms`);
++        for (const e of m.edges) {
++            const from = m.nodes.find((x) => x.id === e.from), to = m.nodes.find((x) => x.id === e.to);
++            const line = text.split('\n').find((l) => l.startsWith(`- ${from.name}`));
++            assert.ok(line?.includes(to.name), `${name}: the way ${from.name} → ${to.name} in #map`);
++        }
++        assert.equal(m.nodes.filter((x) => x.here).length, 1);
++        assert.equal(m.nodes.find((x) => x.here).id, s.scene.at);
++    }
++});
++
++test('E9 secrecy: hidden features, hidden ways, unknown rooms, a hidden bar and the Dungeon\'s own data change nothing', () => {
++    for (const [name, chat, n] of STATES) {
++        const s = foldChat(chat, n).state, before = dungeonMapModel(s, content);
++        const t = structuredClone(s), d = dungeonOf(t, t.scene.at);
++        const known = before.nodes.filter((x) => !x.gate).map((x) => x.id);
++        // a hidden trap in every known room, a hidden way out of where he is to a room he never saw
++        known.forEach((id, i) => { t.features[`feat.secret${i}`] = { id: `feat.secret${i}`, name: `secret snare ${i}`, kind: 'trap', at: id, hidden: true, status: 'active' }; });
++        t.places[`${d}.l9_s9`] = { id: `${d}.l9_s9`, name: 'unseen vault', kind: 'interior', parent: d, level: 9, section: 9 };
++        t.links['link.secret'] = { id: 'link.secret', a: t.scene.at, b: `${d}.l9_s9`, both: true, hidden: true };
++        // a bar on a known way whose feature he has not found
++        const way = Object.values(t.links).find((l) => l.a === known[0] || l.b === known[0]);
++        t.features['feat.hiddenbar'] = { id: 'feat.hiddenbar', name: 'hidden portcullis', kind: 'obstacle', at: known[0], hidden: true, status: 'active' };
++        way.feature = 'feat.hiddenbar';
++        // the Dungeon's own data: its floors, its track, its encounters
++        if (t.dungeons?.[d]) t.dungeons[d] = { ...t.dungeons[d], secretTrack: [1, 2, 3], floors: { ...t.dungeons[d].floors, 9: { slots: 99 } } };
++        const after = dungeonMapModel(t, content);
++        assert.deepEqual(after.nodes, before.nodes, `${name}: the same rooms, notes and travel options (GPR3)`);
++        assert.deepEqual(after.stubs, before.stubs, `${name}: the same unexplored step`);
++        assert.deepEqual(after.edges, before.edges, `${name}: the same ways, no hidden bar`);
++        assert.deepEqual(after.back, before.back, `${name}: the same way back`);
++        const html = dungeonMapHtml(after);
++        assert.doesNotMatch(html, /secret snare|unseen vault|hidden portcullis/);
++    }
++});
++
++test('E9: the way back runs through rooms he stood in; the unexplored step only at his place; a node is its travel option', () => {
++    const s = foldChat(SC.s01_stadt.chat, 61).state, m = dungeonMapModel(s, content);
++    assert.equal(m.back[0], s.scene.at);
++    assert.equal(m.back.at(-1), m.id);
++    assert.ok(m.back.every((id) => m.nodes.find((x) => x.id === id).visited));
++    assert.deepEqual(m.stubs.map((x) => x.key), ['go:new:down'], 'the way down from where he is');
++    const options = travelOptions(s, content).options;
++    for (const st of m.stubs) assert.ok(options.some((o) => o.key === st.key), 'the stub is an option of "Wege & Ziele"');
++    for (const node of m.nodes.filter((x) => x.travel)) assert.equal(node.travel.key, travelById(s, content, node.id).key);
++    const html = dungeonMapHtml(m);
++    assert.match(html, /role="img"/);
++    assert.match(html, /data-av-map-travel="go:new:down"/);
++    assert.match(html, /av-map-here/);
++    assert.match(html, /Als Liste/);
++    // elsewhere than in a Dungeon there is no map
++    assert.equal(dungeonMapModel(foldChat(SC.s02_gildenbrett.chat, 15).state, content), null);
++});
++
++test('E9: an older building with told rooms is a general graph of what he knows; a way he has not found is not drawn', () => {
++    const s = structuredClone(foldChat(SC.s02_gildenbrett.chat, 15).state);
++    const town = 'loc.alderwatch';
++    const place = (id, name, more = {}) => { s.places[id] = { id, name, kind: 'interior', parent: 'loc.old_mill', ...more }; };
++    s.places['loc.old_mill'] = { id: 'loc.old_mill', name: 'Old mill', kind: 'site', parent: town, rooms: true, visited: true };
++    place('loc.old_mill.cellar', 'Cellar', { visited: true });
++    place('loc.old_mill.loft', 'Loft');
++    place('loc.old_mill.vault', 'Vault');
++    s.links['l.m1'] = { id: 'l.m1', a: 'loc.old_mill', b: 'loc.old_mill.cellar', both: true };
++    s.links['l.m2'] = { id: 'l.m2', a: 'loc.old_mill.cellar', b: 'loc.old_mill.loft', both: true, dir: 'up' };
++    s.links['l.m3'] = { id: 'l.m3', a: 'loc.old_mill.cellar', b: 'loc.old_mill.vault', both: true, hidden: true };
++    s.scene.at = 'loc.old_mill.cellar';
++    const m = dungeonMapModel(s, content);
++    assert.deepEqual(m.nodes.map((x) => x.name).sort(), ['Cellar', 'Loft', 'Old mill']);
++    assert.equal(m.nodes.find((x) => x.name === 'Loft').visited, false, 'seen, not entered');
++    assert.deepEqual(m.edges.map((e) => [e.from, e.to]), [['loc.old_mill', 'loc.old_mill.cellar'], ['loc.old_mill.cellar', 'loc.old_mill.loft']]);
++    assert.deepEqual(m.back, ['loc.old_mill.cellar', 'loc.old_mill']);
++    assert.ok(mapLines(m).some((l) => /Cellar \(hier\)/.test(l)));
++    assert.doesNotMatch(dungeonMapHtml(m), /Vault/);
++});
+diff --git a/avereth-engine/tools/st_live/growth274_smoke.mjs b/avereth-engine/tools/st_live/growth274_smoke.mjs
+new file mode 100644
+index 00000000..7f496ff6
+--- /dev/null
++++ b/avereth-engine/tools/st_live/growth274_smoke.mjs
+@@ -0,0 +1,156 @@
++// E8/E9 (M4, build .274, UI masterplan §6.6, §6.8, F8): the Charakter pane, the payment card and the Dungeon map in the
++// real SillyTavern host, on archived game states (tests/ui/fixtures/scenarios.json.gz). Checked: the Stat Points are one
++// #assign after a second step, without a model call; the Skill evolution is accepted as a typed turn after a second step
++// without a planner call; the class choice can be postponed; learning makes a draft and books nothing until it is sent;
++// a payment card in the status bar is paid by exactly #pay <id> after a second step; the map tab shows the known parts
++// and ways, its click makes the travel draft of "Wege & Ziele" (no event, no call), Enter works, and screenshots.
++import fs from 'node:fs';
++import path from 'node:path';
++import { gunzipSync } from 'node:zlib';
++import { openPane } from './hub_helpers.mjs';
++
++let replies = null;
++export const growthResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
++
++export async function growthSmoke({ page, idle, calls, onReload, out }) {
++    const base = '/scripts/extensions/third-party/avereth-engine/';
++    const engine = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
++    const SC = JSON.parse(gunzipSync(fs.readFileSync(path.join(engine, 'tests/ui/fixtures/scenarios.json.gz')))).scenarios;
++    const checks = {}, shots = [];
++    async function seed(chat) {
++        await page.evaluate(async () => {
++            const host = await import('/script.js');
++            for (let quiet = 0, i = 0; quiet < 6 && i < 400; i++) { await new Promise((r) => setTimeout(r, 50)); quiet = host.isChatSaving ? 0 : quiet + 1; }
++        });
++        await idle();
++        await page.evaluate(async (chat) => {
++            const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat.map((m) => ({ ...m, name: m.is_user ? c.name1 : c.name2 })));
++            delete c.chatMetadata.pending_action_input; await c.saveChat(); await c.reloadCurrentChat();
++        }, chat);
++        onReload(); await idle();
++    }
++    const snap = () => page.evaluate(async (base) => {
++        const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat), s = f.state, sh = s.entities.pc.sheet;
++        const last = c.chat.findLast((m) => m.is_user);
++        return { length: c.chat.length, errors: f.errors.length, stats: sh.stats, free: sh.free_points || 0, coin: sh.coin_cp,
++            skills: Object.keys(sh.skills || {}), decisions: (s.decisions || []).map((d) => d.id), evolution: sh.evolution?.id || null,
++            input: last?.extra?.avereth_action_input ? { kind: last.extra.avereth_action_input.selection?.kind, mode: last.extra.avereth_action_input.mode } : null,
++            events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0) };
++    }, base);
++    const since = (n, purpose) => calls.slice(n).filter((c) => c.purpose === purpose).length;
++    const quiet = async (label, work) => {
++        const before = await snap(), n = calls.length;
++        await work();
++        const after = await snap();
++        checks[label] = calls.length === n && before.events === after.events && before.length === after.length;
++    };
++    const shot = async (name, width = 1180) => {
++        await page.setViewportSize({ width, height: 900 });
++        await page.waitForTimeout(150);
++        const file = path.join(out, `growth274_${name}_${width}.png`);
++        await page.screenshot({ path: file }).catch(() => {});
++        shots.push(path.basename(file));
++    };
++    const click = async (sel) => { await page.locator(sel).first().click(); };
++    const EVO = 'dec.skill.evo_mage_flame_lance_rank_enc_t33_enc_t36';
++    try {
++        await page.setViewportSize({ width: 1180, height: 900 });
++        // ---------------------------------------------------------------- E8: the Charakter pane of an E Mage
++        await seed(structuredClone(SC.s10_charakter.chat.slice(0, 83)));
++        const start = await snap();
++        await quiet('sheetOpenNoCall', async () => { await openPane(page, 'sheet'); await page.waitForTimeout(120); });
++        checks.offersShown = await page.locator(`[data-av-accept="${EVO}"]`).isVisible() && await page.locator('[data-av-accept="class.e.arcane"]').isVisible();
++        await quiet('pointsChooseNoCall', async () => {
++            await click('[data-av-pt-plus="INT"]'); await click('[data-av-pt-plus="INT"]'); await click('[data-av-pt-plus="WIL"]');
++            await click('[data-av-assign]');
++            checks.assignAsksAgain = /Endgültig verteilen: INT \+2, WIL \+1\?/.test(await page.locator('#avereth-sheet').innerText());
++        });
++        await shot('sheet_assign');
++        let n = calls.length;
++        await click('[data-av-assign-yes]');
++        await idle();
++        const assigned = await snap();
++        checks.assignNoCall = calls.length === n;
++        checks.assignBooked = assigned.stats.INT === start.stats.INT + 2 && assigned.stats.WIL === start.stats.WIL + 1 && assigned.free === start.free - 3;
++        // the class choice: postponed (asked again), nothing changes
++        await openPane(page, 'sheet');
++        await quiet('classAskNoCall', async () => { await click('[data-av-decline="dec.class.e"]'); checks.postponeAsks = await page.locator('[data-av-decline-yes="dec.class.e"]').isVisible(); await click('[data-av-growth-no]'); });
++        // learning: a draft with its duration; nothing is booked before sending
++        await quiet('learnDraftNoCall', async () => {
++            await page.locator('#avereth-sheet [data-av-learn-box] > summary').click();
++            await page.selectOption('[data-av-learn-duration]', '120');
++            await click('[data-av-learn="train|learn|STR"]');
++            checks.learnDraft = /Lernen: Stärke \(2 Stunden\)/.test(await page.locator('#avereth-action-chip').innerText());
++        });
++        await page.locator('#avereth-action-clear').click();
++        // the Skill evolution: asked again, then a typed turn without a planner call
++        await openPane(page, 'sheet');
++        await click(`[data-av-accept="${EVO}"]`);
++        checks.acceptAsks = await page.locator(`[data-av-accept-yes="${EVO}"]`).isVisible();
++        await shot('sheet_accept');
++        n = calls.length;
++        await click(`[data-av-accept-yes="${EVO}"]`);
++        await idle();
++        const evolved = await snap();
++        checks.acceptTyped = evolved.input?.kind === 'development.accept' && evolved.input?.mode === 'hud_roleplay' && since(n, 'plan') === 0 && since(n, 'narrator') === 1;
++        checks.acceptBooked = !evolved.decisions.includes(EVO) && evolved.errors === 0;
++        // ---------------------------------------------------------------- E8: a payment card of this turn
++        await seed(structuredClone(SC.s07_kampf.chat.slice(0, 25)));
++        const shop = await page.evaluate(async (base) => {
++            const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), s = foldChat(c.chat).state;
++            const id = s.scene.present.find((x) => x !== 'pc' && s.entities[x]?.kind === 'npc' && s.entities[x]?.name);
++            return { id, name: s.entities[id]?.name };
++        }, base);
++        const words = `I leave five copper on the counter for ${shop.name}.`;
++        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: shop.id, amount_cp: 5, for: null, quote: words, money: { quote: 'five copper', currency_quote: null }, recipient_quote: shop.name }] }),
++            narrator: `${shop.name} looks at the coins on the counter.`, extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
++        await page.fill('#send_textarea', words);
++        await page.click('#send_but');
++        await idle();
++        replies = null;
++        const card = await page.evaluate(() => document.querySelector('[data-av-pay]')?.dataset.avPay || null);
++        checks.paymentCardShown = !!card;
++        if (card) {
++            const before = await snap();
++            await quiet('payAsksNoCall', async () => { await click(`[data-av-pay="${card}"]`); checks.payAsks = await page.locator(`[data-av-pay-yes="${card}"]`).isVisible(); });
++            await shot('payment');
++            n = calls.length;
++            await click(`[data-av-pay-yes="${card}"]`);
++            await idle();
++            const paid = await snap();
++            checks.payNoCall = calls.length === n;
++            checks.payBooked = paid.coin === before.coin - 5 && !(await page.locator('[data-av-pay]').count());
++        }
++        // ---------------------------------------------------------------- E9: the map of the Mossback Warrens
++        await seed(structuredClone(SC.s01_stadt.chat.slice(0, 61)));
++        await quiet('mapOpenNoCall', async () => { await openPane(page, 'map'); await page.waitForTimeout(150); });
++        const map = await page.evaluate(async (base) => {
++            const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), { mapText, dungeonOf } = await import(base + 'src/v4/dungeon.js');
++            const s = foldChat(c.chat).state, text = mapText(s, dungeonOf(s, s.scene.at));
++            const rooms = [...text.matchAll(/^- (.+?)(?: \(seen, not entered\))?(?::|$)/gm)].map((x) => x[1]);
++            const nodes = [...document.querySelectorAll('#avereth-map svg .av-map-node title')].map((t) => t.textContent.split(' (')[0].split(' · ')[0]);
++            return { rooms, nodes, here: !!document.querySelector('#avereth-map .av-map-here'), stub: !!document.querySelector('#avereth-map [data-av-map-travel="go:new:down"]'), go: document.querySelector('#avereth-map .av-map-node[data-av-map-travel]')?.dataset.avMapTravel || null };
++        }, base);
++        checks.mapSameRooms = map.rooms.every((r) => map.nodes.includes(r)) && map.here;
++        checks.mapStubAtHere = map.stub;
++        await shot('map');
++        await shot('map', 760);
++        await page.setViewportSize({ width: 1180, height: 900 });
++        if (map.go) {
++            await quiet('mapClickNoCall', async () => {
++                await page.locator(`#avereth-map [data-av-map-travel="${map.go}"]`).first().click();
++                checks.mapClickDraft = /^Reise: /.test(await page.locator('#avereth-action-chip > span[role="status"]').innerText());
++                await page.locator('#avereth-action-clear').click();
++                await openPane(page, 'map');
++                await page.locator(`#avereth-map [data-av-map-travel="${map.go}"]`).first().focus();
++                await page.keyboard.press('Enter');
++                checks.mapEnterDraft = /^Reise: /.test(await page.locator('#avereth-action-chip > span[role="status"]').innerText());
++                await page.locator('#avereth-action-clear').click();
++            });
++        }
++    } finally {
++        replies = null;
++        fs.writeFileSync(path.join(out, 'growth274_smoke.json'), JSON.stringify({ checks, shots }, null, 1));
++    }
++    return checks;
++}
+diff --git a/avereth-engine/tools/st_live/isolated.mjs b/avereth-engine/tools/st_live/isolated.mjs
+index 14d4c89f..f5da4ccf 100644
+--- a/avereth-engine/tools/st_live/isolated.mjs
++++ b/avereth-engine/tools/st_live/isolated.mjs
+@@ -40,6 +40,8 @@ const MODES = {
+     ui161: { AVERETH_SMOKE_UI161: '1' },
+     // E6/E7 (M3, .273): contracts, board, rest, inventory, ground (tools/st_live/ops273_smoke.mjs)
+     ops273: { AVERETH_SMOKE_OPS273: '1' },
++    // E8/E9 (M4, .274): Charakter pane, payment card, Dungeon map (tools/st_live/growth274_smoke.mjs)
++    growth274: { AVERETH_SMOKE_GROWTH274: '1' },
+     base: {},
+     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
+     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },
+diff --git a/avereth-engine/tools/st_live/run_c.mjs b/avereth-engine/tools/st_live/run_c.mjs
+index a5263793..a396a11a 100644
+--- a/avereth-engine/tools/st_live/run_c.mjs
++++ b/avereth-engine/tools/st_live/run_c.mjs
+@@ -4,6 +4,7 @@ import { travelSmoke, travelResponse } from './travel271_smoke.mjs';
+ import { hubSmoke } from './hub272_smoke.mjs';
+ import { bgSmoke } from './bg272_smoke.mjs';
+ import { opsSmoke } from './ops273_smoke.mjs';
++import { growthSmoke, growthResponse } from './growth274_smoke.mjs';
+ import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
+ import { hostCostSmoke } from './host_cost_smoke.mjs';
+ import { prefixSmoke } from './prompt_prefix_smoke.mjs';
+@@ -209,7 +210,7 @@ const mock = http.createServer(async (req, res) => {
+         narrated.set(t?.key, n);
+         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
+     }
+-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? text;
++    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? growthResponse(purpose,j) ?? text;
+     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
+     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
+     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
+@@ -624,6 +625,13 @@ try {
+         opsChecks=await opsSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+         stealthProbeMode=false;
+     }
++    // E8/E9 (M4, .274): the Charakter pane, the payment card and the Dungeon map (tools/st_live/growth274_smoke.mjs)
++    let growthChecks;
++    if (process.env.AVERETH_SMOKE_GROWTH274==='1') {
++        stealthProbeMode=true;
++        growthChecks=await growthSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
++        stealthProbeMode=false;
++    }
+     let streamingChecks;
+     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
+         stealthProbeMode = true;
+@@ -638,7 +646,7 @@ try {
+         stealthProbeMode = false;
+     }
+     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
+-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
++    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+ } catch (error) {
+     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
+         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
+@@ -674,6 +682,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
+     ...Object.fromEntries(Object.entries(result.hubChecks || {}).map(([k,v]) => [`hub272_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.bgChecks || {}).map(([k,v]) => [`bg272_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.opsChecks || {}).map(([k,v]) => [`ops273_${k}`,v])),
++    ...Object.fromEntries(Object.entries(result.growthChecks || {}).map(([k,v]) => [`growth274_${k}`,v])),
+     ...result.streamingChecks,
+     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

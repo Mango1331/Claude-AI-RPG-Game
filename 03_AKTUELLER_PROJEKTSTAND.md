@@ -1,67 +1,73 @@
 # Avereth Engine – aktueller Projektstand
 
-**29.11.2026 · Build 4.3.0-c.6.6.270 · persönlicher Spieltest User20 läuft (neue Kampagne, Zwischenstand T23/M52) · UI-Masterplan liegt vor, D1–D11 sind beschlossen · GPT-Gegenreview des Plans und Nutzerentscheidung F1–F12 stehen aus · keine Implementierung freigegeben.**
+**30.11.2026 · UI-Masterplan E0–E10 umgesetzt: Endstand 4.3.0-c.6.6.275 vollständig technisch abgenommen (Node-Suite, beide Replays, alle 32 Host-Modi und Revisions-Smoke auf SillyTavern 1.19.1, adversarialer Review mit Korrekturen); .271–.274 sind gezielt abgenommene Rücksetzpunkte · persönliche Spielfreigabe steht aus, freigegebene Spielversion bleibt .270 · unabhängiger GPT-Gesamtreview ist der nächste Schritt · E11 nicht beauftragt.**
 
 **Übergabestand:**
-- Der Produktbranch steht unverändert auf .270 und bleibt während User20 so.
-- **[UI-Masterplan](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md)** (Claude, reine Planung): gemeinsame technische Grundlage, alle Pakete UI-0 bis UI-6 und UI-D/UI-H, zwölf Etappen E0–E11 mit Abnahme, fünf spielbare Meilensteine, Teststrategie.
-  - Ergänzend: [Fachplan der Etappe 1](recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md) (46-Fälle-Matrix), [Aktionskatalog UI-3](recherche/AVERETH_UI3_AKTIONSKATALOG.md), [Entscheidungsvorlage F1–F12](recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md).
-  - **Beschlossen (D1–D11):** nur Layout A; ein Bronze-/Gold-Designsystem; Sofortaktion oder Entwurf nach Art der Handlung; `#go` für alle zulässigen bekannten Ziele; Zugkarte nur bei Änderungen; Hintergründe mit manuellem Vorrang; erstes Produktpaket UI-1 mit User20 R1 **und R3 in einem Build**; kombinierter Rückweg aus dem Dungeon schon mit UI-1; ein Stealth-Schalter („Leise gehen“ lokal, „Leise ankommen“ über Land).
-  - **D9 ist eine beschlossene spätere Kanonänderung:** Nach erfolgreichem Ausweichen vor einer Falle geht die autorisierte Reise weiter. Im [Kanon §7](02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur) als [GEPLANT] vermerkt; bis zur Umsetzung gilt Patch 7.
-  - Erste Etappe nach Freigabe: E0 (ST 1.19.1 vollständig abnehmen) und E1 (Wege & Ziele, „Kampf beginnen“, R3 mit D9).
-  - Spielmechanisch zu beachten: Der kombinierte Rückweg ist nach bestehender Regel ohne PULSE-Fenster (Frage F1); Verwaltungsaktionen ohne Erzählung und typisiertes Aufnehmen brauchen eine Entscheidung (Frage F2).
-- [User20](testrun_10b/user-20261129-173129-270/README.md):
-  - Originale sind auf main archiviert, der [GPT-Zwischenreview](testrun_10b/user-20261129-173129-270/REVIEW_01_270.md) und der [Claude-Gegenreview](testrun_10b/user-20261129-173129-270/CODEX_GEGENREVIEW.md) liegen vor.
-  - Hauptbefund R3 (Rückweg mit Fallenhalt: erzählte Ankunft und Auszahlung trotz Halt, 95 gebuchte Minuten, kopierte Falle) hat drei allgemeine Ursachen. Seine Behebung ist Teil der Etappe 1.
-  - R1 (Angriff außerhalb des Kampfes unter „Weitere Aktionen/Ziele“) ist ebenfalls Teil der Etappe 1. R2 (Rast und PULSE) ist kein Defekt.
-- Grundlagen der UI-Planung: [UI-1-Abnahmeplan](recherche/AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md), [ST-UI/HUD-Analyse](recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) mit GPT-Gegenreview §7. Der [UI-01-Bericht](recherche/AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) mit Prototyp ist Gestaltungsvorlage und historischer Beleg; Layout B ist entfallen. ST 1.19.1 ist mit unverändertem .270 teilweise geprüft (Welt-Smoke 31/31, Revisions-Smoke 313/313).
+- Entwicklungsbranch `experiment/211-openrouter-helper-single-runner` auf [588de253](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/588de2532e54d43280f88366f7afe8065c9933c4): Endstand .275 = Produktcommit [d853050e](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d853050e2a9e570df936bcdc0dec2921d8ea023a) (E10 in [7348dc67](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/7348dc67db63aceb20c7c5b154bbe92b1c9544b9), danach die Korrekturen aus dem adversarialen Review).
+- **[Gesamtabnahme und Installation](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md)** fasst zusammen:
+  - Meilensteine, Abnahmeumfang je Stand, Prüfergebnisse und spielmechanisch geänderte Punkte (D9, F2);
+  - den adversarialen Review mit allen Befunden, Korrekturen und Nachweisen;
+  - Installation im eigenen Profil, Hintergrunddateien, Fortsetzung einer .270-Kampagne, Rückweg zu .270;
+  - bekannte offene Punkte.
+- **[Paket für den GPT-Gesamtreview](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md):** Reihenfolge, Diffs je Meilenstein, Prüffragen und Belege.
+- Meilensteinberichte mit Diffs und Screenshots:
+  - [E0](recherche/abnahme_271/E0_ST_1191.md): SillyTavern 1.19.1 als Testbasis.
+  - [M1 .271](recherche/abnahme_271/M1_ABNAHME_271.md): Wege & Ziele, R1, R3 mit D9.
+  - [M2 .272](recherche/abnahme_272/M2_ABNAHME_272.md): Designsystem, Projektion, Aktionsbereich, Zugkarte, Hintergründe.
+  - [M3 .273](recherche/abnahme_273/M3_ABNAHME_273.md): Aufträge, Brett, Rast, Inventar, Boden.
+  - [M4 .274](recherche/abnahme_274/M4_ABNAHME_274.md): Entwicklung, Lernen, Zahlkarte, Dungeonkarte.
+  - [M5 .275](recherche/abnahme_275/M5_ABNAHME_275.md): Personen und Party.
+- Kanon:
+  - [§7](02_DESIGN_KANON.md#7-dungeon-design-langfristig-verbindliche-videospielstruktur): D9 (Fallen auf dem Weg, GPR1/GPR2) ist ab .271 verbindlich.
+  - [§9](02_DESIGN_KANON.md#9-ui-und-technische-komfortprinzipien): F2 (Systemaktionen der reinen Verwaltung) ist ab .273 verbindlich, im Endstand .275 genauer gefasst (kein Sofort-Nehmen bei Händler oder Gegnern); die Bedienflächen sind als umgesetzt markiert.
+- [User20](testrun_10b/user-20261129-173129-270/README.md) lief auf .270. Er kann nach Installation von .275 ohne Migration fortgesetzt werden; der kombinierte Rückweg steht unter „Wege & Ziele“.
+- Offen:
+  - die Narrationsprobe R3a mit echtem Modell (braucht eine gesonderte Freigabe);
+  - die F1-Beobachtung im Spiel;
+  - fünf veraltete npc169/npc172-Smokeprüfungen;
+  - die Autosave-Seitenfehler von SillyTavern;
+  - die Partyzahlbestätigung, die nur im Node-Klickpfad geprüft ist;
+  - die offenen Punkte aus dem Review ([Gesamtabnahme §9](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md#9-bekannt-und-offen)).
 
-.270 setzt die begrenzte Szenenautorität G2/G3 um und schließt die Architekturuntersuchung „Engine bucht zuerst“ ab:
-- Der Halt eines offenen Reise-PULSE-Fensters wird der Ort, den die Antwort für ihn nennt. Das ist ein bekannter Ort am Weg oder ein neuer Ort im Reich; sonst bleibt es wie bisher die Straße des Reichs.
-- Eine Person, die vor der Ankunft an ihrem Ort gemeldet wird, begegnet Alaric dort nach der Ankunft.
-- Architektur A und der Design-Kanon bleiben. Es gibt keine Vorabbuchung von Reisen. G1 (Planner) ist zurückgestellt.
+Vorstufe .270 (begrenzte Szenenautorität G2/G3, Abschluss der Architekturuntersuchung „Engine bucht zuerst“): Der Halt eines offenen Reise-PULSE-Fensters wird der Ort, den die Antwort nennt; eine vor der Ankunft gemeldete Person begegnet Alaric dort. [Abnahme .270](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](recherche/abnahme_270/diff_269_270.diff)
 
-Umgesetzt hat Claude auf ausdrücklichen Nutzerauftrag. Grundlage des laufenden Spieltests User20. [Abnahme .270](recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md) · [Diff .269→.270](recherche/abnahme_270/diff_269_270.diff) · [Entscheidungsvorlage G2/G3](recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Diskussion](recherche/DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)
-
-Vorstufe .269 (User19, T11/M22): additive PULSE-Chance mit getrennten Zählern, robuste Ortsreferenz und Standpunktübernahme, Abstecher, Korrektur abgelehnter Dungeonverbindungen, Gildenauftragsstatus nur aus der Engine, Besitz und Funktion vorgezeigter Gegenstände. [Abnahme .269 mit Wiederherstellungsanleitung](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [User19-Quellen und Reviews](testrun_10b/user-20261129-004725-268/README.md)
-
-Vorgeschichte: User18 endete auf .266; .267/.268 konsolidierten Auszahlung, Anwesenheit, Ortsübernahme, Zeit, Wahrnehmung, Threads und HUD. [Abnahme .267/.268](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [A/B-Vergleich](recherche/AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) · [GPT-Gegenreview .268](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md)
+Vorgeschichte: .269 (User19: PULSE-Balance, Abstecher, Weltkontinuität) · [Abnahme .269 mit Wiederherstellungsanleitung](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · .267/.268 (User18) · [Abnahme .267/.268](recherche/AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md).
 
 ## Verifizierte Referenzen
 
 | Zweck | Stand |
 |---|---|
-| Aktiver Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [5ae062b9](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5ae062b93819102ac056a87f4a4e15c6f1f6749c) (.270; Vorstufe .269 [95787651](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/957876512408e64923ecd1b9ab04f3e21c1576d6)) |
+| Aktiver Entwicklungs-/Testbranch | `experiment/211-openrouter-helper-single-runner` · [588de253](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/588de2532e54d43280f88366f7afe8065c9933c4) (Produkt .275 = [d853050e](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/d853050e2a9e570df936bcdc0dec2921d8ea023a)) |
+| Freigegebene Spielversion | .270 · [5ae062b9](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/5ae062b93819102ac056a87f4a4e15c6f1f6749c) |
 | Fester Kontinuitätsvergleich | `experiment/211-scene-continuity` · [c2ddc780](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/c2ddc780d4c57b219f9cd7a1d134efceca7e459d) |
 | Eingefrorenes Produkt .200 | `claude/c-planner-prototype-2026-10-02-gpt-c666` · [0cd14806](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/0cd14806cd0c7fe2ab0d54b8463c486ee572714b) |
+| SillyTavern-Testbasis | 1.19.1 (`82b64a4`), gleichwertig 1.19.0 (`7e8663c`) · [E0](recherche/abnahme_271/E0_ST_1191.md) |
 
 main ist die Dokumentations- und Originalarchivlinie. Vor neuer Arbeit Remote-HEADs und Engineversion prüfen.
 
 ## Maßgebliche Quellen
 
-- [Design-Kanon](02_DESIGN_KANON.md) · [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)
-- [Produktabnahme .263](recherche/AVERETH_263_E_RANK_IMPLEMENTIERUNG_ABNAHME.md) · [unabhängiger GPT-/Claude-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md)
+- [Design-Kanon](02_DESIGN_KANON.md) · [UI-Masterplan](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) · [Entscheidungen F1–F12](recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [Aktionskatalog](recherche/AVERETH_UI3_AKTIONSKATALOG.md)
+- [Gesamtabnahme .271–.275](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [E-Fachentscheidungen](recherche/AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md)
 - [Aktuelle Tests](testrun_10b/README.md) · [Vergleichsmessungen](testrun_10b/durchschnittsmessungen/README.md) · [Etappenindex](06_PATCH10B_MASTERPLAN_UND_REVIEWS.md)
 
 ## Nächste Schritte
 
-1. Unabhängiger GPT-Gegenreview des [UI-Masterplans](recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md). Danach entscheidet der Nutzer gesammelt über [F1–F12](recherche/AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md). Für die Etappe 1 ist keine weitere Entscheidung nötig; F1 empfiehlt den unveränderten Bestand.
-2. User20 fortsetzen, ohne M50 zu editieren: von s2 über bekannte Abschnitte zum Eingang, dann zur Guild hall, dort den Auftrag abgeben.
-3. Erst nach ausdrücklichem Implementierungsauftrag: E0 und E1 nach Masterplan §8 und Fachplan der Etappe 1. Kein Patch während des laufenden Tests ohne Freigabe.
-   - Die Anweisungsfassungen beim Halt (R3a) lassen sich offline nur am Prompt prüfen; eine Narrationsprobe mit echtem Modell braucht eine gesonderte Freigabe.
-   - Folgeetappen E2–E11 jeweils mit eigener Freigabe; persönliche Tests an den Meilensteinen M1–M5.
-4. Offen bleibt die Wirkung von .270 im echten Modell:
-   - Reisehalte bei offenem PULSE;
-   - Abstecher- und Korrekturzeilen;
-   - PULSE-Rate.
+1. Unabhängiger GPT-Gesamtreview des Endstands .275 nach dem [Reviewpaket](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md) (Forschungsvorrat A der [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md)). Befunde gehen gesammelt an den Nutzer.
+2. Danach entscheidet der Nutzer über die Installation von .275 im eigenen Profil und den persönlichen Spieltest. Anleitung: [Gesamtabnahme §5–§8](recherche/AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md#5-installation-vom-nutzer-im-eigenen-profil-auszuführen). Bis dahin bleibt .270 die Spielversion.
+3. Im Spieltest beobachten:
+   - F1 (kombinierter Rückweg ohne PULSE-Fenster);
+   - die Bedienung der neuen Bereiche mit echtem Modell;
+   - die Wirkung von D9.
 
-   User20 zeigt bisher keinen G2/G3-Zielfall. Die [Beobachtungspunkte .268](recherche/AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md) gelten weiter.
-5. G1 (Planner-Einordnung von „visit / walk up to / walk back“, Halt vor dem Eintritt, Absichtserklärung) bleibt zurückgestellt; Messgrundlage: [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md).
-6. Natürliches F→E-Spiel, Handel/Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Details: [E-Rank-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
+   Offen aus .270 bleiben die Reisehalte bei offenem PULSE, Abstecher- und Korrekturzeilen und die PULSE-Rate.
+4. Erst nach eigener Freigabe: die R3a-Narrationsprobe mit echtem Modell, E11 und G1 (Planner-Einordnung, zurückgestellt; [Phase 1](recherche/AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md)).
+5. Natürliches F→E-Spiel, Handel/Wirtschaft, Manual-/Lehrerfolgen, Rank-/Complexity-Evolution und gemischte Welt beobachten. Details: [E-Rank-Gegenreview](recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md).
+6. Der [Forschungsvorrat A–G](07_ROADMAP_NACH_10B_ENTWURF.md) bleibt Forschung für gesonderte Aufträge, keine Implementierungsfreigabe.
 7. Neue Originale und Feedback gemäß [Usertest-Ablauf](01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) archivieren; unabhängige Reviews, danach gemeinsame Patchentscheidung.
 
 User19 (.268/.269) ist nicht fortgesetzt worden. Die [Anleitung zur Wiederherstellung](recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md#5-wiederherstellung-und-fortsetzung-von-user19) bleibt gültig.
 
-Ein .264-Wirtschaftspaket wurde erwogen, aber nicht beauftragt. Keine automatische Budgetübertragung, weiteren Providerrequests oder Produktmerge. Nutzer entscheidet über Kanon, Prioritäten und Freigaben.
+Keine automatische Budgetübertragung, weiteren Providerrequests oder Produktmerge. Nutzer entscheidet über Kanon, Prioritäten und Freigaben.
 
-[Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) · [GPT-Startnachricht](README.md#einstieg-eines-neuen-gpt-chats) · [Vorheriger Projektstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a16d2723/03_AKTUELLER_PROJEKTSTAND.md)
+[Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md) · [Roadmap](07_ROADMAP_NACH_10B_ENTWURF.md) · [GPT-Startnachricht](README.md#einstieg-eines-neuen-gpt-chats) · [Vorheriger Projektstand](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/755f814b/03_AKTUELLER_PROJEKTSTAND.md)

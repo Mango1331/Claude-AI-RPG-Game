@@ -1,5 +1,7 @@
 # Avereth Engine – UI-Masterplan und Implementierungsetappen (29.11.2026)
 
+**Stand 30.11.2026:** E0–E10 umgesetzt (Builds .271–.275). Der Endstand .275 ist technisch vollständig abgenommen, die persönliche Spielfreigabe steht aus, E11 ist nicht beauftragt: [Gesamtabnahme und Installation](AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md).
+
 Zentrale Arbeitsgrundlage für alle folgenden UI-Implementierungsaufträge. Ergänzende Fachpläne:
 
 - [Fachplan der Etappe 1: UI-1 mit User20 R1/R3 und D8–D11](AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md)

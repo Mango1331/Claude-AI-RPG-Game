@@ -1,0 +1,200 @@
+{
+ "1.19.0 stream=on": {
+  "order": {
+   "endedBeforeReceived": true,
+   "endedAfterRendered": false
+  },
+  "life": [
+   "GENERATION_STARTED(normal)",
+   "GENERATION_AFTER_COMMANDS(normal)",
+   "MESSAGE_SENT(5)",
+   "USER_MESSAGE_RENDERED(5)",
+   "INTERCEPTOR(normal)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "GENERATION_ENDED(7)",
+   "MESSAGE_RECEIVED(6)",
+   "CHARACTER_MESSAGE_RENDERED(6)"
+  ],
+  "swipe": [
+   "MESSAGE_SWIPED(12)",
+   "GENERATION_STARTED(swipe)",
+   "GENERATION_AFTER_COMMANDS(swipe)",
+   "INTERCEPTOR(swipe)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "GENERATION_ENDED(13)",
+   "MESSAGE_RECEIVED(12)",
+   "CHARACTER_MESSAGE_RENDERED(12)"
+  ],
+  "checks": {
+   "eventNames": true,
+   "contextFunctions": true,
+   "contextMembers": true,
+   "listenerOrdering": true,
+   "nativeSaveExports": true,
+   "sseStreamModule": true,
+   "messageFormatting": true,
+   "interceptorRegistered": true,
+   "domAnchors": true,
+   "chatMetadataReadable": true,
+   "afterCommandsBeforeSent": true,
+   "interceptorSeesUserMessage": true,
+   "interceptorBeforeRequest": true,
+   "userRenderedAfterSent": true,
+   "characterRenderedAfterReceived": true,
+   "generationEnded": true,
+   "swipeRegenerates": true,
+   "interceptorCalled": true,
+   "displayTextRendered": true,
+   "backgroundLayer": true
+  },
+  "stream": true
+ },
+ "1.19.1 stream=on": {
+  "order": {
+   "endedBeforeReceived": true,
+   "endedAfterRendered": false
+  },
+  "life": [
+   "GENERATION_STARTED(normal)",
+   "GENERATION_AFTER_COMMANDS(normal)",
+   "MESSAGE_SENT(5)",
+   "USER_MESSAGE_RENDERED(5)",
+   "INTERCEPTOR(normal)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "GENERATION_ENDED(7)",
+   "MESSAGE_RECEIVED(6)",
+   "CHARACTER_MESSAGE_RENDERED(6)"
+  ],
+  "swipe": [
+   "MESSAGE_SWIPED(12)",
+   "GENERATION_STARTED(swipe)",
+   "GENERATION_AFTER_COMMANDS(swipe)",
+   "INTERCEPTOR(swipe)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "GENERATION_ENDED(13)",
+   "MESSAGE_RECEIVED(12)",
+   "CHARACTER_MESSAGE_RENDERED(12)"
+  ],
+  "checks": {
+   "eventNames": true,
+   "contextFunctions": true,
+   "contextMembers": true,
+   "listenerOrdering": true,
+   "nativeSaveExports": true,
+   "sseStreamModule": true,
+   "messageFormatting": true,
+   "interceptorRegistered": true,
+   "domAnchors": true,
+   "chatMetadataReadable": true,
+   "afterCommandsBeforeSent": true,
+   "interceptorSeesUserMessage": true,
+   "interceptorBeforeRequest": true,
+   "userRenderedAfterSent": true,
+   "characterRenderedAfterReceived": true,
+   "generationEnded": true,
+   "swipeRegenerates": true,
+   "interceptorCalled": true,
+   "displayTextRendered": true,
+   "backgroundLayer": true
+  },
+  "stream": true
+ },
+ "1.19.0 stream=off": {
+  "order": {
+   "endedBeforeReceived": false,
+   "endedAfterRendered": true
+  },
+  "life": [
+   "GENERATION_STARTED(normal)",
+   "GENERATION_AFTER_COMMANDS(normal)",
+   "MESSAGE_SENT(5)",
+   "USER_MESSAGE_RENDERED(5)",
+   "INTERCEPTOR(normal)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "MESSAGE_RECEIVED(6)",
+   "CHARACTER_MESSAGE_RENDERED(6)",
+   "GENERATION_ENDED(7)"
+  ],
+  "swipe": [
+   "MESSAGE_SWIPED(12)",
+   "GENERATION_STARTED(swipe)",
+   "GENERATION_AFTER_COMMANDS(swipe)",
+   "INTERCEPTOR(swipe)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "MESSAGE_RECEIVED(12)",
+   "CHARACTER_MESSAGE_RENDERED(12)"
+  ],
+  "checks": {
+   "eventNames": true,
+   "contextFunctions": true,
+   "contextMembers": true,
+   "listenerOrdering": true,
+   "nativeSaveExports": true,
+   "sseStreamModule": true,
+   "messageFormatting": true,
+   "interceptorRegistered": true,
+   "domAnchors": true,
+   "chatMetadataReadable": true,
+   "afterCommandsBeforeSent": true,
+   "interceptorSeesUserMessage": true,
+   "interceptorBeforeRequest": true,
+   "userRenderedAfterSent": true,
+   "characterRenderedAfterReceived": true,
+   "generationEnded": true,
+   "swipeRegenerates": true,
+   "interceptorCalled": true,
+   "displayTextRendered": true,
+   "backgroundLayer": true
+  },
+  "stream": false
+ },
+ "1.19.1 stream=off": {
+  "order": {
+   "endedBeforeReceived": false,
+   "endedAfterRendered": true
+  },
+  "life": [
+   "GENERATION_STARTED(normal)",
+   "GENERATION_AFTER_COMMANDS(normal)",
+   "MESSAGE_SENT(5)",
+   "USER_MESSAGE_RENDERED(5)",
+   "INTERCEPTOR(normal)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "MESSAGE_RECEIVED(6)",
+   "CHARACTER_MESSAGE_RENDERED(6)",
+   "GENERATION_ENDED(7)"
+  ],
+  "swipe": [
+   "MESSAGE_SWIPED(12)",
+   "GENERATION_STARTED(swipe)",
+   "GENERATION_AFTER_COMMANDS(swipe)",
+   "INTERCEPTOR(swipe)",
+   "CHAT_COMPLETION_SETTINGS_READY",
+   "MESSAGE_RECEIVED(12)",
+   "CHARACTER_MESSAGE_RENDERED(12)"
+  ],
+  "checks": {
+   "eventNames": true,
+   "contextFunctions": true,
+   "contextMembers": true,
+   "listenerOrdering": true,
+   "nativeSaveExports": true,
+   "sseStreamModule": true,
+   "messageFormatting": true,
+   "interceptorRegistered": true,
+   "domAnchors": true,
+   "chatMetadataReadable": true,
+   "afterCommandsBeforeSent": true,
+   "interceptorSeesUserMessage": true,
+   "interceptorBeforeRequest": true,
+   "userRenderedAfterSent": true,
+   "characterRenderedAfterReceived": true,
+   "generationEnded": true,
+   "swipeRegenerates": true,
+   "interceptorCalled": true,
+   "displayTextRendered": true,
+   "backgroundLayer": true
+  },
+  "stream": false
+ }
+}

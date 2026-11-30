@@ -1,0 +1,2166 @@
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index b8d5bdce..80ca1adb 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.270
++Contract revision: 4.3.0-c.6.6.271
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/docs/ST_SMOKE_ISOLATED.md b/avereth-engine/docs/ST_SMOKE_ISOLATED.md
+index 3f20dc23..b04f3a57 100644
+--- a/avereth-engine/docs/ST_SMOKE_ISOLATED.md
++++ b/avereth-engine/docs/ST_SMOKE_ISOLATED.md
+@@ -15,8 +15,8 @@ Einzeln: `node tools/st_live/isolated.mjs --mode standard|failsoft|base`. Andere
+ 
+ | | Wert |
+ |---|---|
+-| SillyTavern | **1.19.0** (Tag, Commit `7e8663c`), aus `github.com/SillyTavern/SillyTavern`, `npm ci` im Sandbox-Checkout |
+-| Node.js | ≥ 20 (ST 1.19.0); geprüft mit Node 22 |
++| SillyTavern | **1.19.1** (Tag, Commit `82b64a4`; seit E0 des UI-Masterplans technische Testbasis), aus `github.com/SillyTavern/SillyTavern`, `npm ci` im Sandbox-Checkout. `AVERETH_ST_VERSION=1.19.0` (Commit `7e8663c`) wählt für einen Vergleichslauf die frühere abgenommene Pinnung; andere Werte werden abgelehnt (`tools/st_live/sandbox.mjs` `ST_PINS`). Eine Sandbox gehört zu genau einer Version: für die andere `AVERETH_ST_SANDBOX` auf einen neuen Ordner setzen |
++| Node.js | ≥ 20 (ST 1.19.x); geprüft mit Node 22 |
+ | git, npm | im Pfad |
+ | Playwright + Chromium | vorhandenes Playwright wird genutzt; fehlt es, installiert der Lauf `playwright@1.49.1` **in die Sandbox** und lädt Chromium (`playwright install chromium`) |
+ | Ports | 8123 (SillyTavern), 5001 (Mockprovider) frei |
+@@ -34,6 +34,7 @@ Die Engine ist immer der aktuelle Checkout: `run_c.mjs` kopiert `index.js`, `src
+    - **Standard:** alle Modulprüfungen (`AVERETH_SMOKE_FINANCE, SAVE_RECOVERY, FETCH, STEALTH, UI, CONTINUITY, BOARD159, QOL160, UI161, PULSE162, PULSE164, PULSE167, NPC169, NPC172, PILOT01`).
+    - **Failsoft:** dieselben plus `AVERETH_SMOKE_FAILSOFT=1` (sichtbar nicht ausgeführter Planner, gespeicherter Fehlerrecord, terminaler Extractorfehler, keine doppelte Kampfbuchung, erkannter verschluckter Speicherfehler).
+    - `base`: nur der Grundlauf (Kampf, Alias, Tippfehler, Weltnutzung, Swipe, Suche, Flächenangriff).
++   - `host_contract` (seit E0): die Host-Vertragsprobe `tools/st_live/host_contract_smoke.mjs` über den Grundlauf: Kontextfunktionen und -felder, Ereignisnamen, DOM-Anker, native Module, Generate-Interceptor, Anzeige von `extra.display_text` und die aufgezeichnete Ereignisfolge eines erzählten Zuges und eines Swipes (`host_contract.json`, zum Zeilenvergleich zweier ST-Versionen). Sie ist auch Teil von Standard und Failsoft.
+ 6. **Bericht.**
+ 
+ Ein erneuter Aufruf baut nichts neu auf, was schon da ist, und beginnt jeden Smoke mit einem frischen Testchat in der Sandbox.
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index 948d5ddd..26c82f24 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.270",
++  "version": "4.3.0-c.6.6.271",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index f248b569..236a29f3 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,11 +1,11 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.270",
++  "version": "4.3.0-c.6.6.271",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+   "scripts": {
+-    "test": "node --test tests/unit/*.test.js tests/scenarios/*.test.js tests/testrun_v1/*.test.js tests/testrun_v2/*.test.js tests/testrun_v3/*.test.js tests/testrun_v4/*.test.js tests/testrun_v5/*.test.js tests/testrun_v6/*.test.js tests/testrun_v7/*.test.js tests/testrun_v8/*.test.js tests/testrun_v9/*.test.js tests/testrun_v10/*.test.js tests/testrun_v11/*.test.js tests/p0/*.test.js tests/v4/*.test.js tests/live_runner/*.test.js tests/sim/*.test.js tests/replay/*.test.js",
++    "test": "node --test tests/unit/*.test.js tests/scenarios/*.test.js tests/testrun_v1/*.test.js tests/testrun_v2/*.test.js tests/testrun_v3/*.test.js tests/testrun_v4/*.test.js tests/testrun_v5/*.test.js tests/testrun_v6/*.test.js tests/testrun_v7/*.test.js tests/testrun_v8/*.test.js tests/testrun_v9/*.test.js tests/testrun_v10/*.test.js tests/testrun_v11/*.test.js tests/p0/*.test.js tests/v4/*.test.js tests/live_runner/*.test.js tests/sim/*.test.js tests/replay/*.test.js tests/ui/*.test.js",
+     "migrate": "python3 tools/migrate_content.py",
+     "compare": "node tools/testrun_compare.js",
+     "smoke:browser": "node tools/browser_smoke.mjs",
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index 45e3d959..71be9855 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -1,5 +1,5 @@
+-import { knownRoutes } from './v4/known_routes.js';
+ import { installPartyPanel } from './ui_party.js';
++import { travelOptions, stealthOf, OUT_SHOWN } from './v4/travel_options.js';
+ import {availableActions,validateActionSelection,actionPrefix,actionInputOf,actionLabel,actionBands} from './action_input.js';
+ import {surrenderAssets,negotiators,describeTerms} from './v4/surrender.js';
+ import {skillOf} from './content.js';
+@@ -29,7 +29,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+       <label id="avereth-mobility-label" hidden>Bewegungsrichtung <select id="avereth-mobility-dir"><option value="away">Zurück</option><option value="closer">Näher</option></select></label>
+       <div id="avereth-phase-controls" hidden><select id="avereth-minor" aria-label="Nebenaktion"></select>
+         <button type="button" id="avereth-order" aria-label="Reihenfolge umkehren" hidden>⇄ Tauschen</button></div>
+-      <div id="avereth-action-chip" hidden><span role="status"></span><button id="avereth-action-clear" type="button">Entfernen</button></div>
++      <div id="avereth-action-chip" class="av-ui" hidden><span role="status"></span><label id="avereth-travel-stealth" class="av-check" hidden><input type="checkbox"> <span>Leise gehen</span></label><button id="avereth-action-clear" type="button">Entfernen</button></div>
+       <div id="avereth-action-send-row" hidden><label>Optionaler Text im ST-Eingabefeld: <select id="avereth-action-mode" aria-label="Bedeutung des Begleittexts"><option value="hud_free">Auch Handlungen im Text berücksichtigen</option><option value="hud_roleplay">Text ist nur Rollenspiel</option></select></label><button id="avereth-action-send" type="button">Aktion senden</button></div>
+       <button id="avereth-action-revise" type="button" hidden>Ungebuchte Eingabe: nur Auswahl mit Rollenspiel ausführen</button>`;
+     box.querySelector('#avereth-action-home').append(controls);
+@@ -77,26 +77,65 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             textarea().dispatchEvent(new Event('input',{bubbles:true}));
+             document.getElementById('send_but')?.click();
+         },tell});
+-    const routes=document.createElement('details');
+-    routes.className = 'avereth-shop';
+-    routes.innerHTML='<summary>Bekannte Wege</summary>';
+-    box.append(routes);
+-    function drawRoutes(s) {
+-        routes.querySelectorAll('button').forEach(b=>b.remove());
+-        const ids=knownRoutes(s);
+-        routes.hidden=!ids.length || !canRestHere(s);
+-        const stamp=actionPrefix(context().chat), owner=key();
+-        for (const id of ids) {
+-            const b=document.createElement('button');
+-            b.type='button';b.textContent=s.places[id].name;
+-            b.onclick=()=>{
+-                if (owner!==key() || stamp!==actionPrefix(context().chat) || blocked() || generating || draft() || textarea().value.trim() || textarea().disabled || textarea().readOnly) return tell('Ort oder Eingabe prüfen.');
+-                textarea().value='#go '+id;
+-                textarea().dispatchEvent(new Event('input',{bubbles:true}));
+-                document.getElementById('send_but')?.click();
+-            };
+-            routes.append(b);
++    // UI-1 (E1): "Wege & Ziele" in place of "Bekannte Wege". The choices come from the one read-only target source
++    // (src/v4/travel_options.js) that #go uses too; a click makes a draft (D3: "Aktion senden" plays it), never a turn.
++    const travel=document.createElement('details');
++    travel.id='avereth-travel';travel.className='avereth-shop av-ui av-panel';
++    travel.innerHTML='<summary>Wege &amp; Ziele <small class="av-count"></small></summary><div class="av-travel-body"></div>';
++    box.append(travel);
++    const travelOpen=new Set();let travelFilter='',travelKeys=new Map();
++    const SHOWN=6;
++    function travelCard(o) {
++        const tags=(o.tags || []).map(t=>`<span class="av-tag av-tag-${escape(t.toLowerCase())}">${escape(t)}</span>`).join('');
++        const d=draft(),pressed=d?.selection.kind==='go' && d.optionKey===o.key;
++        return `<button type="button" class="av-option" data-avereth-travel="${escape(o.key)}" aria-pressed="${pressed}"${o.disabled?' disabled aria-disabled="true"':''}>`
++            + `<span class="av-option-title">${escape(o.label)}</span>${o.sub?`<span class="av-option-sub">${escape(o.sub)}</span>`:''}`
++            + `${tags?`<span class="av-tags">${tags}</span>`:''}${o.disabled?`<span class="av-why">Gesperrt: ${escape(o.disabled)}</span>`:''}</button>`;
++    }
++    function drawTravel(s) {
++        const body=travel.querySelector('.av-travel-body');
++        const t=travelOptions(s,content());
++        travel.hidden=!!t.blocked;
++        travelKeys=new Map(t.options.map(o=>[o.key,o]));
++        travel.querySelector('.av-count').textContent=t.blocked?'':String(t.options.filter(o=>!o.disabled).length);
++        if(t.blocked){body.innerHTML='';return;}
++        const want=travelFilter.trim().toLowerCase();
++        const match=o=>!want || `${o.label} ${o.sub}`.toLowerCase().includes(want);
++        const party=[t.party.follow.length?`Folgt dir: ${t.party.follow.map(f=>escape(f.label)).join(', ')} (reist mit)`:'',
++            t.party.wait.length?`Wartet: ${t.party.wait.map(w=>escape(w.label)+(w.at && s.places[w.at]?` (${escape(s.places[w.at].name)})`:'')).join(', ')} (bleibt)`:''].filter(Boolean).join(' · ');
++        const html=[party?`<div class="av-note av-dim">${party}</div>`:''];
++        if(t.options.length>=10)html.push(`<input type="search" class="av-search" aria-label="Ziel suchen" placeholder="Ziel suchen" value="${escape(travelFilter)}">`);
++        for(const g of t.groups){
++            const list=g.options.filter(match);
++            if(!list.length)continue;
++            // D10/GPR3: the four destinations of the combined way out are a limit of the view only; the rest is under
++            // "Mehr" (and #go reaches all of them). Elsewhere six per group, the rest under "Mehr" or the search
++            const shown=want?list:g.key==='out'?list.filter(o=>!o.more).slice(0,OUT_SHOWN):list.filter(o=>!o.more).slice(0,SHOWN);
++            const more=list.filter(o=>!shown.includes(o));
++            html.push(`<div class="av-group" data-group="${g.key}"><div class="av-h">${escape(g.label)}</div><div class="av-options">${shown.map(travelCard).join('')}</div>`
++                +(more.length?`<details class="av-more" data-more="${g.key}"${travelOpen.has(g.key)?' open':''}><summary>Mehr (${more.length})</summary><div class="av-options">${more.map(travelCard).join('')}</div></details>`:'')+'</div>');
+         }
++        if(t.situation?.kind==='gate')html.push('<div class="av-note av-dim">Eine Reise zum Tor ist keine Zustimmung zum Eintritt oder zur Gebühr; das Tor fragt beim Eintreten.</div>');
++        const focused=document.activeElement && body.contains(document.activeElement) ? (document.activeElement.dataset?.averethTravel || (document.activeElement.classList.contains('av-search')?'search':null)) : null;
++        body.innerHTML=html.join('');
++        const search=body.querySelector('.av-search');
++        if(search)search.oninput=()=>{travelFilter=search.value;drawTravel(state());body.querySelector('.av-search')?.focus();};
++        for(const m of body.querySelectorAll('details.av-more'))m.ontoggle=()=>{if(m.open)travelOpen.add(m.dataset.more);else travelOpen.delete(m.dataset.more);};
++        if(focused==='search'){const f=body.querySelector('.av-search');f?.focus();f?.setSelectionRange?.(f.value.length,f.value.length);}
++        else if(focused)body.querySelector(`[data-avereth-travel="${CSS.escape(focused)}"]`)?.focus();
++    }
++    /** The travel draft of a chosen card (D3: a draft, sent deliberately; F5/UI-1: "Text ist nur Rollenspiel" by default). */
++    function proposeTravel(o){
++        const field=textarea(),d=draft();
++        const why=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
++            || (/^\s*[#/]/.test(field.value) && 'Systembefehl im Eingabefeld: zuerst senden oder leeren.')
++            || (d && d.selection.kind!=='go' && 'Eine andere Aktion ist bereits gewählt. Erst senden oder entfernen.') || (o.disabled && `Gesperrt: ${o.disabled}`) || null;
++        if(why){tell(why);return;}
++        const selection={id:uid(),kind:'go',move:o.kind,...(o.kind==='go'?{to:o.to}:{}),...(o.gate?{gate:true}:{}),...(o.enter?{enter:true}:{}),label:o.label};
++        const check=validateActionSelection(selection,state(),content());
++        if(!check.ok){tell(check.reason);return;}
++        drafts.set(key(),{selection,label:`Reise: ${o.label}`,mode:'hud_roleplay',base_revision:actionPrefix(context().chat),optionKey:o.key,stealth:stealthOf(o)});
++        refresh();
+     }
+     const duration = rest.querySelector('select'), minutes = rest.querySelector('input');
+     const startRest = rest.querySelector('button');
+@@ -168,7 +207,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;}
+         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
+         partyPanel.draw(s);
+-        drawRoutes(s);
++        drawTravel(s);
+         rest.hidden = !canRestHere(s);
+         refreshTrade(s,content());
+         const panels=[...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')];
+@@ -179,7 +218,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         const button=(a)=>`<button type="button" data-avereth-action="${escape(a.key)}" aria-pressed="${choice.action===a.key}">${escape(a.label)}</button>`;
+         const items=options.filter(a=>a.kind==='use');
+         const actions=options.filter(a=>a.kind!=='use' && (s.encounter || a.kind==='attack') && (!activePanel || ['move','flee','sidestep','surrender','negotiation_answer'].includes(a.kind)));
+-        controls.querySelector('#avereth-action-choices').innerHTML=`${projected.tactical?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:''}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}${!projected.tactical && targets.length?`<details><summary>Weitere Aktionen / Ziele</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div></details>`:''}`;
++        // User20 R1 (UI-1 §4.1): outside a fight the attacks are "Kampf beginnen", open while foes are present, folded
++        // when only someone attackable is; choosing a target or a skill only marks, the sent draft attacks
++        const startFight=!s.encounter && targets.length && actions.length;
++        const fightStart=startFight?`<details class="avereth-combat-start"${projected.tactical?' open':''}><summary>Kampf beginnen</summary><div class="avereth-action-buttons">${actions.map(button).join('')}</div><div class="av-note av-dim">Ziel und Fähigkeit wählen markiert nur; angegriffen wird erst mit „Aktion senden“.</div></details>`:'';
++        controls.querySelector('#avereth-action-choices').innerHTML=`${s.encounter?`<div class="avereth-action-buttons">${actions.map(button).join('')}</div>`:fightStart}${items.length?`<details><summary>Gegenstände</summary><div class="avereth-action-buttons">${items.map(button).join('')}</div></details>`:''}`;
+         const a=options.find(a=>a.key===choice.action);
+         const offer=controls.querySelector('#avereth-surrender-terms');
+         offer.hidden=a?.kind!=='surrender';
+@@ -233,6 +276,11 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         const d=draft();chip.hidden=!d && !choice.hint;controls.querySelector('#avereth-action-send-row').hidden=!d;
+         chip.querySelector('span').textContent=d?.label || choice.hint || '';
+         if(d)mode.value=d.mode;
++        // D11: one stealth switch, in the row of the chosen travel step; its label and scope follow the step
++        const quiet=controls.querySelector('#avereth-travel-stealth');
++        quiet.hidden=!(d?.selection.kind==='go' && d.stealth);
++        if(!quiet.hidden){quiet.querySelector('span').textContent=d.stealth.label;quiet.querySelector('input').checked=!!d.selection.stealth;}
++        travel.querySelectorAll('[data-avereth-travel]').forEach(b=>b.setAttribute('aria-pressed',String(d?.selection.kind==='go' && d.optionKey===b.dataset.averethTravel)));
+         const c=context(),u=c.chat.findLastIndex(m=>m.is_user),r=c.chat[u]?.extra?.avereth;
+         controls.querySelector('#avereth-action-revise').hidden=!(d && r?.action_error && !r.events?.length);
+         activePanel?.querySelectorAll('[data-avereth-select-skill]').forEach(b=>b.setAttribute('aria-pressed',String(choice.action===`skill:${b.dataset.averethSelectSkill}`)));
+@@ -296,7 +344,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         }
+         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:actionPrefix(context().chat)});refresh();
+     }
+-    mode.onchange=()=>{const d=draft();if(d){d.mode=mode.value;settings().actionTextMode=mode.value;context().saveSettingsDebounced();refresh();}};
++    mode.onchange=()=>{const d=draft();if(d){d.mode=mode.value;if(d.selection.kind!=='go'){settings().actionTextMode=mode.value;context().saveSettingsDebounced();}refresh();}};
++    controls.querySelector('#avereth-travel-stealth input').onchange=e=>{
++        const d=draft();if(!d || d.selection.kind!=='go')return;
++        const selection={...d.selection};if(e.target.checked)selection.stealth=true;else delete selection.stealth;
++        const check=validateActionSelection(selection,state(),content());
++        if(!check.ok){tell(check.reason);refresh();return;}
++        d.selection=selection;d.label=`Reise: ${selection.label}${selection.stealth?` · ${d.stealth.label.toLowerCase()}`:''}`;refresh();
++    };
+     direction.onchange=selectChoice;
+     minor.onchange=()=>{if(!minor.value)choice.minorFirst=false;selectChoice();};
+     order.onclick=()=>{choice.minorFirst=!choice.minorFirst;selectChoice();};
+@@ -362,6 +417,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             drafts.set(key(),{selection,label:`Annehmen: ${state().quests[selection.quest].title}`,mode:settings().actionTextMode || 'hud_free',base_revision:actionPrefix(context().chat)});
+             refresh();if(!textarea().value.trim())document.getElementById('send_but')?.click();return;
+         }
++        const go=event.target.closest?.('[data-avereth-travel]');
++        if(go && travel.contains(go)){event.preventDefault();const o=travelKeys.get(go.dataset.averethTravel);if(o)proposeTravel(o);return;}
+         const skill=event.target.closest?.('[data-avereth-select-skill]'),aim=event.target.closest?.('[data-avereth-select-target]'),action=event.target.closest?.('[data-avereth-action]'),target=event.target.closest?.('[data-avereth-aim]'),band=event.target.closest?.('[data-avereth-band]');
+         if(!skill && !aim && !action && !target && !band)return;
+         if((skill || aim) && (!activePanel || !(skill || aim).closest(':is(.avereth-combat-hud,.custom-avereth-combat-hud)')?.isSameNode(activePanel)))return;
+diff --git a/avereth-engine/src/action_input.js b/avereth-engine/src/action_input.js
+index f3a33d7b..e1017a5d 100644
+--- a/avereth-engine/src/action_input.js
++++ b/avereth-engine/src/action_input.js
+@@ -16,6 +16,8 @@ import { applyEvent } from './state.js';
+ import { isGroupCreature } from './delta.js';
+ import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
+ import { previewQuestAcceptance } from './v4/commands.js';
++import { travelChoice, travelCommands, stealthOf } from './v4/travel_options.js';
++import { placeName } from './v4/domain.js';
+ 
+ const canonical = x => JSON.stringify(x,(_k,v)=>v && typeof v==='object' && !Array.isArray(v)
+     ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])) : v);
+@@ -79,8 +81,48 @@ function validatePhase(selection,state,content) {
+     return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost)}};
+ }
+ 
++/**
++ * UI masterplan §5.3: the table of the typed selections added since E1. Each type names its fields, its check (made on
++ * choosing and again before it is executed), its lowering to the existing engine commands, the fields the planner binds
++ * in a mixed turn, and whether the host keeps its details (host-guided: the planner only places it in its plan, the host
++ * puts its own checked command back). The older combat, trade and contract types stay in their proven code below.
++ */
++export const SELECTION_TYPES = {
++    go: {
++        fields: ['move', 'to', 'gate', 'enter', 'stealth', 'label'],
++        hostGuided: true,
++        check(s, state, content) {
++            if (!['go', 'continue'].includes(s.move) || ['gate', 'enter', 'stealth'].some(k => s[k] !== undefined && typeof s[k] !== 'boolean')
++                || (s.label !== undefined && typeof s.label !== 'string')) return refusal('Ungültige Reiseauswahl');
++            const o = travelChoice(state, content, { kind: s.move, to: s.to ?? null, gate: !!s.gate, enter: !!s.enter });
++            if (!o) return refusal('Dieses Ziel ist von hier aus nicht (mehr) wählbar.');
++            return { ok: true, mapped: { route: 'v4', commands: travelCommands(o, { stealth: !!s.stealth, quote: travelQuote(state, o) }) }, preview: { label: o.label, stealth: s.stealth ? stealthOf(o) : null } };
++        },
++        // the planner binds a travel step by its kind and destination only; gate, entry and stealth are the host's
++        bound(s) { return s.move === 'continue' ? [{ seq: 1, type: 'journey.continue' }] : [{ seq: 1, type: 'go', to: s.to }]; },
++        ignored: ['within', 'manner', 'gateFirst'],
++    },
++};
++export const hostGuided = kind => kind?.startsWith?.('trade.') || !!SELECTION_TYPES[kind]?.hostGuided;
++/** The command quote of a travel choice: plain words of the step (the German label is only the button's). */
++function travelQuote(state, o) {
++    if (o.kind === 'continue') return 'I continue the journey';
++    if (o.to && typeof o.to === 'object') return o.to.new === 'down' ? 'I go down' : 'I go on';
++    const name = placeName(state, o.to);
++    if (o.enter) return `I enter ${name}`;
++    if (o.gate) return `I go to the gate of ${name}`;
++    return o.group === 'out' ? `I leave the dungeon and go on to ${name}` : `I go to ${name}`;
++}
++
+ export function validateActionSelection(selection,state,content,{ordered = false} = {}) {
+     if (selection?.kind === 'phase') return validatePhase(selection,state,content);
++    const typed = SELECTION_TYPES[selection?.kind];
++    if (typed) {
++        if (Object.keys(selection).some(k => !['id','kind',...typed.fields].includes(k))) return refusal('Unbekannte Aktionsfelder');
++        if (typeof selection.id !== 'string' || !selection.id) return refusal('Auswahl-ID fehlt');
++        if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
++        return typed.check(selection, state, content);
++    }
+     const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
+     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
+         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
+@@ -249,6 +291,7 @@ export function hudCommands(selection) {
+     if (s.kind==='negotiation_answer') return [{seq:1,type:s.kind,accept:s.accept}];
+     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
+     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
++    if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
+     const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:{type:'use_skill',skill:s.skill,target:s.target || null};
+     return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
+ }
+@@ -269,9 +312,11 @@ export function reconcileHudPlan(input,commands,binding) {
+     if(binding?.id!==input.selection.id || binding.decision!=='use' || !Array.isArray(binding.seqs))return refusal('HUD und Freitext sind noch nicht eindeutig verbunden');
+     const expected=hudCommands(input.selection),bound=commands.filter(c=>binding.seqs.includes(c.seq));
+     if(bound.length!==expected.length || binding.seqs.length!==expected.length || new Set(binding.seqs).size!==expected.length)return refusal('Auswahlbindung fehlt oder ist doppelt');
++    // a host-guided type of the table: fields the host sets itself may stand in the planner's command, never decide
++    const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
+     for(let i=0;i<expected.length;i++) {
+         const {seq,...fields}=expected[i],c=bound[i];
+-        if(Object.keys(c).some(k=>!['seq','quote','needs',...Object.keys(fields)].includes(k)))return refusal('Unbekannte Felder in der Auswahlbindung');
++        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k)))return refusal('Unbekannte Felder in der Auswahlbindung');
+         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
+         if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null)) || c.targets?.length || c.item || c.area)
+             return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');
+@@ -281,7 +326,13 @@ export function reconcileHudPlan(input,commands,binding) {
+     if (input.selection.kind.startsWith('trade.') && commands.some(c => !bound.includes(c)
+         && ['buy','sell','pay','give','drop','take','offer.accept','guild.register'].includes(c.type)))
+         return refusal('Zusätzlichen Handel als eigene freie Eingabe klären.');
+-    if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
++    if(commands.some(c=>!bound.includes(c) && expected.some(e=>c.type===e.type && (c.skill===e.skill && c.skill || c.object===e.object && c.object || c.type==='move'
++        // UI-1 (UI-R1): a second GO to the chosen destination or a second continuation duplicates the travel choice
++        || (c.type==='go' && canonical(c.to??null)===canonical(e.to??null)) || c.type==='journey.continue'))))return refusal('Die ausgewählte Aktion steht nochmals im Plan');
++    // UI-1 (planner.js stealth rule): a quiet movement is one travel leg; the host adds its manner only after binding,
++    // so it checks the rule itself here
++    if (input.selection.kind==='go' && input.selection.stealth && commands.filter(c=>['go','journey.continue'].includes(c.type)).length>1)
++        return refusal('Leise unterwegs geht nur eine Reiseetappe je Zug; die weitere Etappe getrennt senden.');
+     if (input.selection.kind === 'phase' && commands.some(c=>!bound.includes(c) || c.needs!=null))
+         return refusal('Zusatzhandlung und gewählte Kampffolge getrennt klären');
+     if (input.selection.kind === 'attack' && !input.selection.approach && bound.length === 1 && commands.length === 2) {
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index 79b5e56c..775c0a16 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.270';
++export const ENGINE_VERSION = '4.3.0-c.6.6.271';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.270';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.271';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 5a084c22..3621cc12 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -52,8 +52,8 @@ import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookP
+ import { approachedBy, sceneHandle } from './scene_handles.js';
+ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+ import { bookStealth } from '../checks.js';
+-import { groundAccess, attemptEvents, pendingSpring, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
+-import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, firstStop } from './dungeon.js';
++import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
++import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
+ import { livingOf, establishEvents, gateCheck, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents } from './living.js';
+ import {
+     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
+@@ -331,6 +331,7 @@ function roadLine(s, content, c, ctx, go) {
+     const roll = parseInt(hash32(`${s.meta?.seed ?? ''}|${s.turn}|${s.clock.minute}|${c.seq}|road`), 16) % 100;
+     ctx.auth.road = !held.length && roll < pct ? 'open' : 'quiet';
+     const toward = go.to ? placeName(s, go.to) : go.journey || go.name;
++    (ctx.roadLines ||= new Map()).set(go, ctx.extra.length);
+     if (held.length) ctx.extra.push(`THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${toward}: the story shows how they take it; nothing new meets him on this leg.`);
+     else if (ctx.auth.road === 'open') ctx.extra.push(`THE ROAD — this leg toward ${toward} may (not must) bring ONE concrete interruption that fits the land he crosses and the hour: people or creatures of this land, an obstacle on the way, a meeting. It stops the travel where it happens, short of where he is going; what he does about it (fight, pay, talk, flee, another way) is his decision, not the story's. Scenery, weather and far-off signs are atmosphere, not interruptions.`);
+     else ctx.extra.push(`THE ROAD — this leg toward ${toward} is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless travellers are atmosphere; carry the travel forward until he arrives or the day's travel ends, and leave every choice about it to him.`);
+@@ -441,7 +442,7 @@ function barred(f, toward) {
+  * part he has not seen yet he reaches by going on from where he is (the story shows it; the world applier keeps the
+  * way he took), unless what he names lies behind an obstacle here. Review of a5035f0: a room he knows of (a map) with
+  * no way to it known is something to look for a way to, not a place to arrive at; a walk through several rooms stops
+- * where a hidden trap waits (firstStop), so the trap is never stepped over.
++ * where a hidden trap catches him (D9, UI-1: the GO handler's trap loop over trapsOnWay; one he avoids stops nothing).
+  * @returns {{refuse?: object, to?: string, route?: object, explore?: string, stop?: string}}
+  */
+ /**
+@@ -517,8 +518,9 @@ function dungeonGo(s, c) {
+     if (w.danger) return { refuse: { status: 'clarify', reason: 'danger on the way', line: `CLARIFY — the way he knows to ${placeName(s, to)} leads back through ${placeName(s, w.danger.at)}, where he left ${w.danger.who.map((e) => who(s, e.id)).join(', ')}: does he go there?` } };
+     if (w.none && isRoom(s, to) && !linksAt(s, to).length) return { explore: to };
+     if (w.none) return { refuse: { status: 'refused', reason: 'no known way', line: `NO KNOWN WAY — he knows no open way from ${placeName(s, here)} to ${placeName(s, to)}: he stays where he is; another way has to be found first.` } };
+-    const stop = firstStop(s, w.path, w.ways);
+-    return { to, route: w, ...(stop ? { stop: stop.at } : {}) };
++    // D9 (UI-1): the hidden traps of this way are rolled by the GO handler in their order (trapsOnWay); a trap he
++    // avoids no longer stops the walk, only one that catches him
++    return { to, route: w };
+ }
+ 
+ /**
+@@ -865,16 +867,39 @@ const HANDLERS = {
+         // Patch 7: and one across the way he takes there (the tripwire on that doorway); review of a5035f0: a walk
+         // through several rooms that stops at a hidden trap on the way: the trap is the one at the stop, and the walk
+         // ends there (world.js viaStop)
+-        const stopAt = nav.stop || null;
+-        const legWays = stopAt ? nav.route.ways.slice(0, nav.route.path.indexOf(stopAt)) : nav.route?.ways || [];
+-        if (stopAt) go.stop = stopAt;
++        // D9 (UI-1, GPR1): every hidden trap of the way he takes, in the order he meets it (dungeon.js trapsOnWay), rolls now
++        // with this turn's dice; one he avoids does not stop him (the walk goes on to the next or to the end), the first
++        // that catches him is where the walk stops (go.stop), and the traps behind it are not rolled in this turn. A trap
++        // an earlier GO of this message rolled is not rolled again. Each is booked only once the reply confirms he got
++        // into its room (world.js): the authorization of a destination is no passage
++        let stopAt = null, passedTraps = 0;
+         if (envx?.c && known && envx.dice) {
+-            const pending = pendingSpring(s, content, envx.dice, { place: stopAt || c.to, seq: c.seq, ways: legWays.map((l) => l.feature).filter(Boolean) });
+-            if (pending) { ctx.conditionals.push(pending.conditional); ctx.extra.push(pending.line); }
++            const walk = nav.route?.path ? { path: nav.route.path, ways: nav.route.ways || [] } : { path: [s.scene.at, c.to], ways: [] };
++            const rolled = (ctx.trapsRolled ||= new Set());
++            for (const t of trapsOnWay(s, walk.path, walk.ways)) {
++                if (rolled.has(t.feature)) continue;
++                const passing = t.index < walk.path.length - 1;
++                const trap = wayTrap(s, content, envx.dice, { feature: t.feature, at: t.at, seq: c.seq, passing, room: placeName(s, t.at), path: walk.path, index: t.index });
++                if (!trap) continue;
++                rolled.add(t.feature);
++                ctx.conditionals.push(trap.conditional);
++                ctx.extra.push(trap.line);
++                if (trap.success) { if (passing) passedTraps++; continue; }
++                // GPR2: a trap that catches him is a fixed stop of this message; its later steps are not done
++                ctx.halt = { seq: c.seq, at: t.at };
++                if (passing) stopAt = t.at;
++                break;
++            }
++        }
++        if (stopAt) {
++            go.stop = stopAt;
++            // R3a: no line of this step drives on to the destination (THE ROAD of an older campaign included)
++            const road = ctx.roadLines?.get(go);
++            if (road != null && ctx.extra[road]?.startsWith('THE ROAD')) ctx.extra.splice(road, 1);
+         }
+         // Patch 7: back through rooms he knows, every way open: told in passing, no new decision on the way
+         if (stopAt) ctx.extra.push(`THE WAY — toward ${name}${nav.route.path.indexOf(stopAt) > 1 ? ` through ${nav.route.path.slice(1, nav.route.path.indexOf(stopAt)).map((id) => placeName(s, id)).join(', ')}` : ''}: the walk stops in ${placeName(s, stopAt)}, where what is said below happens; he is in ${placeName(s, stopAt)} after it, and goes on only by his next decision.`);
+-        else if (nav.route?.path?.length > 2) ctx.extra.push(`THE WAY — through ${nav.route.path.slice(1, -1).map((id) => placeName(s, id)).join(', ')}: rooms he knows, every way on it open; tell the walk briefly, nothing new on the way unless the story has its own reason.`);
++        else if (nav.route?.path?.length > 2) ctx.extra.push(`THE WAY — through ${nav.route.path.slice(1, -1).map((id) => placeName(s, id)).join(', ')}: rooms he knows, every way on it open; tell the walk briefly, ${passedTraps ? 'only the hidden danger told here springs on it, and the walk goes on' : 'nothing new on the way unless the story has its own reason'}.`);
+         // Patch 2: a destination beyond his settlement, or a place he knows by report, is his goal until he reaches it
+         // (src/v4/intents.js); a quest's journey is that quest's own
+         if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+@@ -884,6 +909,8 @@ const HANDLERS = {
+         if (there.length) ctx.extra.push(`KNOWN AT ${name} (met there before; when the story shows the people of that place, they are these, not new ones; whoever works there is at work unless the story establishes otherwise): ${there.map((p) => `${p.label} (${p.id})`).join(' · ')}`);
+         // Patch 8 (pacing): a way he chose is carried to its end, never stopped for what changes nothing
+         if (section) return { status: 'authorized', line: `GOES — on into ${section.down ? `level ${section.level} of ${placeName(s, section.root)}, down the way at the end of level ${section.level - 1}` : `part ${section.k} of level ${section.level} of ${placeName(s, section.root)}`} (the engine's next part: the story names and shapes it; it tells no other room, passage, stair or level). ${section.from === section.root ? 'Respect a stated stop outside. If he crosses, end the walk in this section.' : 'Stop in this section.'} Leave the next movement and any answer to Alaric.` };
++        // R3a (UI-1): once the stop of this step is fixed, no line of it has him reach the destination in this reply
++        if (stopAt) return { status: 'authorized', line: `GOES — toward ${name}: the walk ends in ${placeName(s, stopAt)} (THE WAY below); ${name} is not reached in this reply. Leave the next movement to Alaric.` };
+         const knownDungeonWay = envx?.c && inside && trueDungeonOf(s, c.to);
+         const pace = knownDungeonWay ? ' Follow the established way to the chosen place or its actual obstruction. Leave any further movement to Alaric.' :
+             envx?.c ? ' Carry the way forward in this reply until he arrives, something acts on him, or a real choice of way appears; a sound, a shadow or a track without consequence is passed in a clause, never a stop.' : '';
+@@ -2116,9 +2143,12 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+         // PULSE package C (plan §5.3, §12.4 a, §14.2): what cut his pause short came before every later step of the
+         // message; none of them is booked (nothing to roll back), the steps that build on them fall with them
+         const cutShort = ctx.pulse?.interruptedAt != null && (c.seq ?? 0) > ctx.pulse.interruptedAt;
+-        if (!cutShort && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
++        // GPR2 (UI-1): a hidden trap that caught him in an earlier step is a fixed stop of this message; no later step is
++        // done or booked (a payment, a handover, a turn-in, a further leg), as after a cut-short pause
++        const halted = !cutShort && ctx.halt != null && (c.seq ?? 0) > ctx.halt.seq;
++        if (!cutShort && !halted && !afterTravel && !unmet && c.type === 'buy') expirePurchaseRequest(s, c, emit, trade?.offer.seller);
+         let destinationBuy = null;
+-        if (!cutShort && afterTravel && !unmet && c.type === 'buy') {
++        if (!cutShort && !halted && afterTravel && !unmet && c.type === 'buy') {
+             const go = ctx.auth.gos.at(-1);
+             // Existing destination or its explicit new name, never a portable unlimited permission.
+             if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || c.any_price)) {
+@@ -2130,6 +2160,7 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
+             }
+         }
+         const r = cutShort ? { status: 'refused', reason: 'rest interrupted', line: `NOT DONE — ${quoted}: what ended his pause in step ${ctx.pulse.interruptedAt} came first (REST INTERRUPTED); he decides again. Nothing of it was booked; do not tell it as done.` }
++            : halted ? { status: 'refused', reason: 'walk stopped', line: `NOT DONE — ${quoted}: the walk of step ${ctx.halt.seq} stops in ${placeName(s, ctx.halt.at)}, where the hidden danger told there catches him; he decides again. Nothing of it was booked, and it does not happen in this reply.` }
+             : destinationBuy || (afterTravel ? { status: 'refused', reason: 'arrival pending', line: `NOT DONE — ${quoted}: the earlier journey has not arrived yet. Perform this action after confirmed arrival; no local check, payment or activity time was booked.` }
+             : waitingGive ? { status: 'refused', reason: 'handover still conditional', line: 'NOT DONE — the later journey waits for the handover at the first destination.' }
+             : room ? { status: 'refused', reason: 'room not booked', line: `NOT DONE — ${quoted}: he would ${c.kind} in the room or bed of step ${room.seq}, and it is not his yet: ${roomWhy(ctx.resolutions.find((x) => x.seq === room.seq))}. He does not ${c.kind} in this reply; tell no ${c.kind === 'sleep' ? 'night' : 'rest'} in it.` }
+diff --git a/avereth-engine/src/v4/dungeon.js b/avereth-engine/src/v4/dungeon.js
+index be4275d3..870fd298 100644
+--- a/avereth-engine/src/v4/dungeon.js
++++ b/avereth-engine/src/v4/dungeon.js
+@@ -316,6 +316,26 @@ export function firstStop(s, path, ways) {
+     return null;
+ }
+ 
++/**
++ * D9 (UI-1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §4.4, GPR1): every hidden, active trap on a way in
++ * the order he meets it: for each step into path[i] first a trap across the way he takes into it (trigger cross, on
++ * that way's feature), then the traps of the room itself (trigger enter), several of one room in the order they were
++ * established. The destination is a step like any other. Only the engine reads this (never a player-facing surface).
++ * @returns {{at: string, index: number, feature: string, trigger: 'cross'|'enter'}[]}
++ */
++export function trapsOnWay(s, path, ways = []) {
++    const out = [];
++    const order = (f) => Number(String(f.id).split('.')[1]);
++    const hidden = Object.values(s.features || {}).filter((f) => f.hidden && f.kind === 'hazard' && f.status === 'active')
++        .sort((a, b) => (order(a) - order(b)) || String(a.id).localeCompare(String(b.id)));
++    for (let i = 1; i < path.length; i++) {
++        const into = ways[i - 1];
++        for (const f of hidden) if (f.trigger === 'cross' && !!f.on && !!into?.feature && f.on === into.feature) out.push({ at: path[i], index: i, feature: f.id, trigger: 'cross' });
++        for (const f of hidden) if (f.trigger === 'enter' && f.at === path[i]) out.push({ at: path[i], index: i, feature: f.id, trigger: 'enter' });
++    }
++    return out;
++}
++
+ /**
+  * The room of a dungeon a new mention means: the same name (and level, where both are known) among its rooms, the one
+  * next to where he is first. Two rooms of that name and nothing to tell them apart: ambiguous, never a pick.
+diff --git a/avereth-engine/src/v4/features.js b/avereth-engine/src/v4/features.js
+index 11dbd3a4..bcf26673 100644
+--- a/avereth-engine/src/v4/features.js
++++ b/avereth-engine/src/v4/features.js
+@@ -145,25 +145,40 @@ export function springHidden(s, content, dice, emit, { place, triggers, seq, on
+ 
+ /**
+  * Review of 32c7d2c: a hidden hazard that springs on entering a place (trigger enter) springs only if he does enter it.
+- * His GO toward the place rolls his reaction now (the dice of this turn, so a swipe draws the same) and holds it as a
+- * condition of the arrival (conditional spring); the world applier books it, the check, the harm and the trap's
+- * change, only where the reply's arrival there is confirmed (src/v4/world.js). The narrator is told both outcomes in
+- * advance: if he gets in, exactly this happens; if not, nothing springs.
++ * His GO toward the place rolls his reaction now and holds it as a condition of the arrival (conditional spring); the
++ * world applier books it, the check, the harm and the trap's change, only where the reply's arrival there is confirmed
++ * (src/v4/world.js). The narrator is told both outcomes in advance: if he gets in, exactly this happens; if not,
++ * nothing springs. Since D9 (UI-1) every trap of the way is rolled in its order (wayTrap below; .270 had pendingSpring
++ * for the one trap at the end of the walk).
+  */
+-export function pendingSpring(s, content, dice, { place, seq, ways = [] }) {
+-    // Patch 7: and a hidden hazard across the way he takes there (the tripwire on that doorway: on, trigger cross)
+-    const f = featuresAt(s, place, { hidden: true }).find((x) => x.hidden && x.kind === 'hazard' && x.status === 'active' && x.trigger === 'enter' && x.at === place)
+-        || Object.values(s.features || {}).find((x) => x.hidden && x.kind === 'hazard' && x.status === 'active' && x.trigger === 'cross' && !!x.on && ways.includes(x.on));
+-    if (!f) return null;
++/**
++ * D9 (UI-1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §4.4, GPR1): the engine's roll for one hidden trap
++ * of his way (src/v4/dungeon.js trapsOnWay), made by his GO before the story with the dice of this turn (a swipe draws
++ * the same). Held as a condition: booked by the world applier only once the reply confirms that he got into its room
++ * (src/v4/world.js). A trap he avoids on the way (passing: a room before the end of the walk) does not stop him: the
++ * walk goes on; one that catches him is where the walk stops (the GO's stop). `room` is the name of the trap's room.
++ * @returns {{conditional: object, line: string, success: boolean}|null}
++ */
++export function wayTrap(s, content, dice, { feature, at, seq, passing = false, room = null, path = null, index = null }) {
++    const f = s.features?.[feature];
++    if (!f || !f.hidden || f.kind !== 'hazard' || f.status !== 'active') return null;
+     const r = roll(s, content, dice, { label: `Hidden ${f.name}`, stat: f.stat || 'AGI', difficulty: f.difficulty || 'moderate', feature: f.id, aim: 'react', seq });
+     const amount = r.success ? 0 : harmOf(content, f);
++    const how = f.trigger === 'cross' ? 'goes through' : 'enters';
++    const outcome = r.success ? '; he avoids it, unharmed' : `; it catches him${amount ? ` (${f.harm === 'sta' ? 'STA' : 'HP'} -${amount})` : ''}`;
++    const line = passing && r.success
++        ? `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id})${room ? ` in ${room}` : ''}, which he has not found, springs as he ${how}: his reaction ${r.text || r.auto}${outcome}; the walk goes on. Only if the story has him get that far; if he does not reach ${room || 'it'} in this reply, nothing springs. Tell exactly this; no other harm.`
++        : `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id}), which he has not found, springs as he ${how}: his reaction ${r.text || r.auto}${outcome}. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.`;
+     return {
+-        conditional: { seq, kind: 'spring', condition: 'arrive', at: place, feature: f.id, success: r.success, record: r.record || null, auto: r.auto || null },
+-        line: `HIDDEN DANGER, IF HE GETS IN — ${f.name} (${f.id}), which he has not found, springs as he ${f.trigger === 'cross' ? 'goes through' : 'enters'}: his reaction ${r.text || r.auto}${r.success ? '; he avoids it, unharmed' : `; it catches him${amount ? ` (${f.harm === 'sta' ? 'STA' : 'HP'} -${amount})` : ''}`}. Only if the story has him get in; if he does not reach it in this reply, nothing springs. Tell exactly this; no other harm.`,
++        success: r.success,
++        // path/index: the authorized way and the trap's place on it, so a confirmed arrival beyond it books it (passed)
++        conditional: { seq, kind: 'spring', condition: 'arrive', at, feature: f.id, success: r.success, record: r.record || null, auto: r.auto || null,
++            ...(passing && r.success ? { passed: true } : {}), ...(Array.isArray(path) ? { path: [...path], index } : {}) },
++        line,
+     };
+ }
+ 
+-/** The conditional spring of his GO, booked now that he has arrived there (src/v4/world.js arrive). */
++/** The conditional spring of his GO, booked now that he has arrived there or beyond it (src/v4/world.js arrive). */
+ export function applySpring(s, content, emit, k) {
+     const f = s.features?.[k.feature];
+     if (!f || !f.hidden || f.status !== 'active') return false;
+diff --git a/avereth-engine/src/v4/planner.js b/avereth-engine/src/v4/planner.js
+index 2293c1f9..0d8075e7 100644
+--- a/avereth-engine/src/v4/planner.js
++++ b/avereth-engine/src/v4/planner.js
+@@ -396,6 +396,11 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
+     if (ctx.actionInput?.selection.kind === 'trade.ask') {
+         messages.at(-1).content += '\nThis is only a request for terms, never consent to a sale, purchase or payment. Bind these selected steps in order (seq may change): ' + JSON.stringify(hudCommands(ctx.actionInput.selection));
+     }
++    // UI-1: the one binding sentence of a travel choice (as the trade line above); everything else stays as it is
++    if (ctx.actionInput?.selection.kind === 'go') {
++        const { seq, ...step } = hudCommands(ctx.actionInput.selection)[0];
++        messages.at(-1).content += `\nBind this travel step as ${JSON.stringify(step)}; how he goes (gate, entry, stealth) is the host's.`;
++    }
+     if (previous !== null && errors) messages.push({ role: 'assistant', content: String(previous) }, { role: 'user', content: planRepairMessage(errors) });
+     return { system, user, messages };
+ }
+diff --git a/avereth-engine/src/v4/pulse.js b/avereth-engine/src/v4/pulse.js
+index d6e21d28..4f370a8c 100644
+--- a/avereth-engine/src/v4/pulse.js
++++ b/avereth-engine/src/v4/pulse.js
+@@ -388,6 +388,8 @@ function toward(s, go) {
+ /** The one narrator line of this turn's window (ctx.extra): none for a quiet scene. */
+ function lineFor(s, content, d, exposure, held, later) {
+     if (exposure.type === 'travel') {
++        // R3a (UI-1): a step whose walk a hidden trap stops never gets on the road (THE WAY tells where it ends)
++        if (exposure.leg.go?.stop) return null;
+         const to = toward(s, exposure.leg.go);
+         // the held and quiet lines are Patch 5's own (ROAD AHEAD is this frame); only the open one is PULSE's
+         if (held.length) return `THE ROAD — ${held.map((id) => sceneHandle(s, content, id)).join(', ')} ${held.length > 1 ? 'are' : 'is'} still here as he goes on toward ${to}: the story shows how they take it; nothing new meets him on this leg.`;
+@@ -423,6 +425,8 @@ function dynamicReason(s, ctx, ordered, exposure, early = false) {
+     if (P.dungeonAhead) return 'dungeon_ahead';
+     // a leg from inside a Dungeon (going up and out) keeps package A's rule: no window on it
+     if (P.dungeon && exposure.type === 'travel') return 'dungeon_leg';
++    // GPR2 (UI-1): the walk of this leg stops at a hidden trap before it reaches the road: no window for a leg not taken
++    if (exposure.type === 'travel' && exposure.leg.go?.stop) return 'halt';
+     if (ctx.resolutions.some((r) => HARD_STOP.has(r.type) && r.status === 'pending')
+         || (s.decisions || []).some((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && x.turn === s.turn)) return 'hard_stop';
+     const types = ordered.map((c) => c.type);
+diff --git a/avereth-engine/src/v4/runtime.js b/avereth-engine/src/v4/runtime.js
+index 7d987cbd..f0f4d79a 100644
+--- a/avereth-engine/src/v4/runtime.js
++++ b/avereth-engine/src/v4/runtime.js
+@@ -1,9 +1,10 @@
+-import { knownRouteTarget, explicitJourneyClause, knownRoutes } from './known_routes.js';
++import { knownRouteTarget, explicitJourneyClause } from './known_routes.js';
++import { travelById, travelCommands } from './travel_options.js';
+ import {SurrenderTransferError} from './commands.js';
+ import {negotiationExtraction,reactionError,describeTerms} from './surrender.js';
+ import {extractJsonObject} from './json.js';
+ import { activeMessage, bindGeneratedReply, previousRevision, reconcileRevisions, rememberRevision } from './revisions.js';
+-import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan } from '../action_input.js';
++import { plannedNegotiation, actionInputOf, actionInputHash, actionPrefix, validateActionSelection, reconcileHudPlan, hostGuided } from '../action_input.js';
+ import { boardRepairGuidance, boardSlotRepair, parseBoardSlot, parseInitialBoard } from './guild.js';
+ import { hasPartyTerms } from '../party.js';
+ import { partyControl } from './party_actions.js';
+@@ -485,10 +486,12 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
+         if(!valid.ok)return actionRefused(inputHash,valid.reason,{plan,interp});
+         const chosen=valid.mapped;
+         // The planner only anchors the selection in its sequence. Quantities, price and
+-        // quote-only authority always come from the host, including in a mixed turn.
+-        if (m.route === 'v4' && actionInput.selection.kind.startsWith('trade.')) {
++        // quote-only authority always come from the host, including in a mixed turn. UI-1: one place for every
++        // host-guided type (trade.*, go): the host puts its own checked command back, keeping only seq and needs, so
++        // destination, gate, entry and stealth stay the player's choice
++        if (m.route === 'v4' && hostGuided(actionInput.selection.kind)) {
+             if (!hud.bound.every(seq => m.commands.some(c => c.seq === seq)))
+-                return actionRefused(inputHash,'Die Handelsauswahl ist im Gesamtplan unvollständig.',{plan,interp});
++                return actionRefused(inputHash,actionInput.selection.kind.startsWith('trade.') ? 'Die Handelsauswahl ist im Gesamtplan unvollständig.' : 'Die Reiseauswahl ist im Gesamtplan unvollständig.',{plan,interp});
+             m.commands = m.commands.map(c => {
+                 const i = hud.bound.indexOf(c.seq);
+                 return i < 0 ? c : { ...chosen.commands[i], seq:c.seq, ...(c.needs != null ? {needs:c.needs} : {}) };
+@@ -920,8 +923,12 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
+             ? nativeAction(before,content,msg.mes,u) : null;
+         const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
+         if (dest) {
+-            r = knownRoutes(before).includes(dest[1]) && before.entities.pc?.status!=='dead'
+-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:[{seq:1,type:'go',to:dest[1],quote:msg.mes}]},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
++            // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
++            // "Mehr", with the step form of its option (outside a Dungeon its gate, at the gate going in); the GO handler
++            // decides everything else exactly as for the panel or the planner
++            const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
++            r = choice
++                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
+                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
+         } else if (native?.combatRequest) {
+             // A standalone coordination request already uses the PC's hold in battle.
+diff --git a/avereth-engine/src/v4/travel_options.js b/avereth-engine/src/v4/travel_options.js
+new file mode 100644
+index 00000000..f1efd01c
+--- /dev/null
++++ b/avereth-engine/src/v4/travel_options.js
+@@ -0,0 +1,252 @@
++// UI-1 (E1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §3, D4, D10, D11, GPR3): the travel choices of
++// "Wege & Ziele" and the one target set "#go <id>" accepts. Read only: no event, roll, count, time or place is made,
++// and nothing the player does not know is read (no hidden way, feature or trap, no length of a level). A choice is a
++// request to the existing GO / journey.continue handler, which still decides access, time, PULSE, party and arrival
++// exactly as for typed or planned movement; the GO handler checks every choice again when it is sent.
++//
++// Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
++// and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
++import { knownPlace } from './place_book.js';
++import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom } from './dungeon.js';
++import { settlementOf, realmOf, childrenOf, hallOfSettlement, placeName, contracts, approachingHere, sameSettlement } from './domain.js';
++import { routePlaces, journeyReady } from './catalog.js';
++import { reportedPlaces } from './known.js';
++import { following, membersOf } from '../party.js';
++import { sectionStep } from './sections.js';
++import { gateState, livingOf } from './living.js';
++import { contractReady } from './guild.js';
++import { sceneHandle } from './scene_handles.js';
++
++export const TRAVEL_GROUPS = [
++    ['underway', 'Unterwegs'],
++    ['exits', 'Wege von hier'],
++    ['out', 'Hinaus und weiter'],
++    ['here', 'Hier'],
++    ['far', 'Weiter weg'],
++];
++/** D10/GPR3: the combined way out of a Dungeon shows at most this many destinations; the rest is under "Mehr". */
++export const OUT_SHOWN = 4;
++
++/**
++ * The player's view of the world for the choices: hidden features (an unseen trap, an unseen bar on a way) do not
++ * exist in it, so they cannot change what is offered, its order, its text or whether it is open (Fall 38, GPR3).
++ */
++function playerView(s) {
++    const features = Object.fromEntries(Object.entries(s.features || {}).filter(([, f]) => !f.hidden));
++    return { ...s, features };
++}
++
++/** Can travel be chosen now at all? A reason when not (the same blockers as the composer). */
++export function travelBlocked(s) {
++    if (!s?.entities?.pc?.sheet || s.mode === 'creation') return 'Charaktererstellung läuft.';
++    if (s.entities.pc.status === 'dead') return 'Alaric ist tot.';
++    if (s.encounter?.negotiation) return 'Erst die Verhandlung beantworten.';
++    if (s.encounter) return 'Nicht während eines Kampfes.';
++    if (s.pending_combat?.length) return 'Ein Angriff steht unmittelbar bevor.';
++    return null;
++}
++
++/** Where he stands, decided before any choice is made (UI-R3): in a Dungeon past its gate, at a gate, in a town, out. */
++export function travelSituation(s) {
++    const at = s.scene.at;
++    const complex = dungeonOf(s, at), root = trueDungeonOf(s, at);
++    if (complex && at !== complex) return { kind: 'inside', at, complex, root };
++    if (root && at === root) return { kind: 'gate', at, complex, root };
++    const town = settlementOf(s, at);
++    return { kind: town ? 'town' : 'out', at, complex, root, town };
++}
++
++/** Why a known way from here is closed to him, in what he knows: a known bar, creatures he left, no known way. */
++function wayReason(view, content, from, to) {
++    const w = wayBetween(view, from, to);
++    if (w.path) return null;
++    if (w.blocked) return `versperrt: ${w.blocked.feature.name}`;
++    if (w.danger) return `führt durch ${placeName(view, w.danger.at)}, wo er ${w.danger.who.map((e) => sceneHandle(view, content, e.id)).join(', ')} zurückließ`;
++    return 'kein bekannter offener Weg';
++}
++
++/** D11: the one stealth switch of a choice, labelled by what the step is (the host sets its scope). */
++export function stealthOf(option) {
++    if (!option || option.disabled) return null;
++    return option.scope === 'destination' ? { label: 'Leise ankommen', scope: 'destination' } : { label: 'Leise gehen', scope: 'action' };
++}
++
++/** The gate's known terms for the "Eintreten" card (UI-1 §3.5): fee due, waived, paid pass, Guild only, full. */
++function gateTerms(s, content, root) {
++    const party = following(s).length;
++    const g = gateState(s, content, root, { group: 1 + party });
++    if (!g) return { sub: 'Zugang prüft die Engine', disabled: null };
++    if (g.refuse) return { sub: g.full ? 'voll' : 'nur für Gildenmitglieder', disabled: g.full ? `${placeName(s, root)} ist voll` : 'nur für registrierte Gildenmitglieder' };
++    if (g.pass) return { sub: 'Pass bezahlt', disabled: null };
++    if (g.waived) return { sub: 'Gebühr erlassen (Auftrag)', disabled: null };
++    if (g.fee) return { sub: `Gebühr ${g.fee} cp fällig (das Tor fragt; Zahlung bleibt deine Entscheidung)`, disabled: null };
++    return { sub: 'freier Zugang', disabled: null };
++}
++
++/**
++ * The grouped travel choices of the current state. `options` holds every allowed choice (the groups show them; the
++ * view may fold some under "Mehr"), so #go and the typed choice share one set (D4, GPR3).
++ * @returns {{blocked: string|null, situation: object|null, groups: object[], options: object[], party: object}}
++ *   option: {key, kind: 'go'|'continue', to, gate?, enter?, label, sub, tags, disabled?, group, rank, scope, more?}
++ */
++export function travelOptions(s, content) {
++    const blocked = travelBlocked(s);
++    const at = s?.scene?.at;
++    if (blocked || !at || !s.places?.[at]) return { blocked: blocked || 'Kein bekannter Standort.', situation: null, groups: [], options: [], party: { follow: [], wait: [] } };
++    const view = playerView(s);
++    const sit = travelSituation(s);
++    const town = settlementOf(s, at), realm = realmOf(s, at);
++    const options = [], seen = new Set();
++    const tagsOf = (id) => {
++        const p = s.places[id], tags = [];
++        if (p.known === 'reported') tags.push('gehört');
++        else if ((s.scene.history || []).includes(id)) tags.push('besucht');
++        if (contracts(s).some((q) => q.status === 'active' && (q.hunt?.at === id || q.clear?.dungeon === id))) tags.push('Auftrag');
++        if (Object.values(s.intents || {}).some((i) => (i.status === 'active' || i.status === 'paused') && i.place === id)) tags.push('Ziel');
++        if (p.dungeon?.real) tags.push('Dungeon');
++        if ((p.tags || []).includes('guild_hall')) tags.push('Gilde');
++        return tags;
++    };
++    // a place he may name as a destination: known, no land, no room of another Dungeon, a room only of his own and known
++    const fits = (id) => {
++        if (!id || id === at || !s.places[id] || s.places[id].kind === 'realm' || !knownPlace(s, id)) return false;
++        const d = dungeonOf(s, id);
++        return !d || d === id || (d === sit.complex && roomKnown(s, id));
++    };
++    const push = (o) => {
++        if (seen.has(o.key)) return null;
++        seen.add(o.key);
++        options.push({ tags: [], sub: '', rank: options.length, ...o });
++        return options.at(-1);
++    };
++    const add = (group, id, extra = {}) => {
++        if (!fits(id)) return null;
++        // a room of a Dungeon is reached only by its known way from where he is, never as a far destination
++        if (!['exits'].includes(group) && isRoom(s, id)) return null;
++        const p = s.places[id];
++        const root = trueDungeonOf(s, id) === id ? id : null;
++        // a true Dungeon from outside: the step ends at its gate; going in is the next, separate choice (UI-1 §3.5)
++        const gate = extra.gate ?? (root && root !== sit.root ? true : undefined);
++        const key = `${extra.kind || 'go'}:${id}:${gate ? 'gate' : ''}`;
++        if (seen.has(key)) return null;
++        const sub = [p.kind === 'settlement' ? 'Siedlung' : null, root ? (dungeonText(s, id) || 'Dungeon').replace(/^a Dungeon: /, '') : null,
++            p.known === 'reported' ? 'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
++        // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
++        // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
++        const local = !gate && ((!!sit.complex && dungeonOf(s, id) === sit.complex) || sameSettlement(s, id, at));
++        return push({ key, kind: 'go', to: id, label: placeName(s, id), sub, tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
++            ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
++    };
++
++    // Unterwegs: a stored journey to continue; the goal he left for a detour and the way back to it (not in a Dungeon)
++    const ready = journeyReady(s, { c: true });
++    if (ready && sit.kind !== 'inside') push({ key: `continue:${ready.id}`, kind: 'continue', to: null, label: `Weiter: ${ready.label}`, sub: ready.companion ? 'mit Begleitung des Auftrags' : 'laufende Reise', tags: ['Reise'], group: 'underway', rank: -3, scope: 'destination' });
++    const goal = s.scene?.approaching;
++    if (sit.kind !== 'inside' && goal && s.places[goal]) {
++        if (!approachingHere(s) && s.scene.approaching_at && s.scene.approaching_at !== at)
++            add('underway', s.scene.approaching_at, { label: `Zurück zum Weg: ${placeName(s, s.scene.approaching_at)}`, sub: 'Rückkehr vom Abstecher', rank: -2 });
++        add('underway', goal, { label: `Weiter nach ${placeName(s, goal)}`, sub: 'Ziel der Reise', rank: -1 });
++    }
++    if (sit.kind === 'out') for (const i of Object.values(s.intents || {})) if ((i.status === 'active' || i.status === 'paused') && s.places[i.place])
++        add('underway', i.place, { label: `Weiter nach ${placeName(s, i.place)}`, sub: `Ziel: ${i.goal}` });
++
++    if (sit.kind === 'inside') {
++        // Wege von hier: the ways he knows from this room; "Zum Ausgang"; the next part or the way down as the section
++        // rules know them (never a pre-made id, never the length of a level)
++        for (const e of exitsFrom(view, at)) {
++            const label = e.out ? `Hinaus: ${placeName(s, e.to)}` : `${e.name ? `${e.name} → ` : ''}${placeName(s, e.to)}`;
++            add('exits', e.to, { label, sub: e.link.both ? '' : 'Einbahnweg', gate: false, ...(e.blocker ? { disabled: `versperrt: ${e.blocker.name}` } : {}) });
++        }
++        const out = sit.root || sit.complex;
++        const toGate = wayReason(view, content, at, out);
++        add('exits', out, { label: `Zum Ausgang: ${placeName(s, out)}`, sub: 'über die bekannten Wege', gate: false, rank: -1, ...(toGate ? { disabled: toGate } : {}) });
++        if (sit.root && livingOf(s, sit.root)) for (const [word, label] of [['on', 'Weiter (unerkundet)'], ['down', 'Hinab (unerkundet)']]) {
++            const st = sectionStep(s, word);
++            if (st?.preview && !seen.has('go:new:on')) push({ key: `go:new:${word}`, kind: 'go', to: { new: word }, label: `${label}: ${st.preview.name}`, sub: 'die Abschnittsregel des Dungeons entscheidet', tags: ['Dungeon'], group: 'exits', scope: 'action' });
++            else if (word === 'down' && st?.refuse && /sealed/i.test(st.refuse)) push({ key: 'go:new:down', kind: 'go', to: { new: 'down' }, label: 'Hinab', sub: '', tags: ['Dungeon'], group: 'exits', scope: 'action', disabled: 'versiegelt, bis der Wächter dieser Ebene fällt' });
++        }
++        // D10: out of the Dungeon and on in one step, only to destinations of the four sources (UI-1 §3.2), never a
++        // room; open when the known way to the gate is (the GO handler's own way check decides when it is sent)
++        if (out) {
++            const far = [];
++            if (goal && s.places[goal]) far.push(goal);
++            for (const i of Object.values(s.intents || {})) if ((i.status === 'active' || i.status === 'paused') && s.places[i.place]) far.push(i.place);
++            const left = routePlaces(s).filter((r) => dungeonOf(s, r.id) !== sit.complex).at(-1)?.id || null;
++            const leftTown = left ? settlementOf(s, left) || null : null;
++            for (const q of contracts(s)) if (q.status === 'active' && contractReady(s, content, q, { c: true })?.ok)
++                far.push((leftTown && hallOfSettlement(s, leftTown)) || q.source?.board || null);
++            if (left) far.push(left);
++            let n = 0;
++            for (const id of far) {
++                if (!id || dungeonOf(s, id) === sit.complex) continue;
++                const o = add('out', id, { label: `Hinaus und weiter: ${placeName(s, id)}`, sub: `durch ${placeName(s, out)} hinaus`, gate: false, scope: 'destination', ...(toGate ? { disabled: toGate } : {}) });
++                if (o && ++n > OUT_SHOWN) o.more = true;
++            }
++        }
++    }
++    if (sit.kind === 'gate') {
++        // standing at the gate: going in is its own deliberate choice through the existing gate check (fee, seals)
++        const terms = gateTerms(s, content, at);
++        push({ key: `go:${at}:enter`, kind: 'go', to: at, enter: true, label: `Eintreten: ${placeName(s, at)}`, sub: terms.sub, tags: ['Dungeon'], group: 'exits', rank: -1, scope: 'action', ...(terms.disabled ? { disabled: terms.disabled } : {}) });
++        const outside = s.places[at]?.parent;
++        if (outside && s.places[outside]?.kind !== 'realm') add('here', outside);
++    }
++    if (sit.kind === 'town') {
++        add('here', hallOfSettlement(s, town));
++        for (const p of Object.values(s.places)) if (settlementOf(s, p.id) === town && !trueDungeonOf(s, p.id) && !isRoom(s, p.id) && p.id !== town) add('here', p.id);
++        add('here', town);
++    } else if (sit.kind === 'out') {
++        // out in the land: the parts of this place and the place it lies in; its neighbours are further away
++        const here = s.places[at];
++        if (here?.parent && s.places[here.parent]?.kind !== 'realm') add('here', here.parent);
++        for (const c of childrenOf(s, at)) if (!dungeonOf(s, c) || trueDungeonOf(s, c) === c) add('here', c);
++        if (here?.parent) for (const c of childrenOf(s, here.parent)) if (!dungeonOf(s, c) || trueDungeonOf(s, c) === c) add('far', c);
++    }
++    // Weiter weg: contract and goal places, the towns and Dungeons of this land, places known by report, the recent
++    // route, and every other place of this land he knows (D4: #go reaches every allowed known destination)
++    if (sit.kind !== 'inside') {
++        for (const q of contracts(s)) if (q.status === 'active') { add('far', q.hunt?.at); add('far', q.clear?.dungeon); }
++        for (const i of Object.values(s.intents || {})) if (i.status === 'active' || i.status === 'paused') add('far', i.place);
++        for (const r of routePlaces(s)) add(town && settlementOf(s, r.id) === town ? 'here' : 'far', r.id);
++        if (realm) {
++            for (const p of Object.values(s.places)) if (p.kind === 'settlement' && realmOf(s, p.id) === realm) add('far', p.id);
++            for (const id of nearDungeons(s, town, realm)) add('far', id);
++        }
++        for (const p of reportedPlaces(s)) add('far', p.id);
++        for (const p of Object.values(s.places)) if (realm && realmOf(s, p.id) === realm && !isRoom(s, p.id) && !(trueDungeonOf(s, p.id) && trueDungeonOf(s, p.id) !== p.id)) add('far', p.id, { more: true });
++    }
++
++    const followers = following(s).map((m) => ({ id: m.who, label: sceneHandle(s, content, m.who) }));
++    const waiting = membersOf(s).filter((m) => m.mode === 'wait' && s.entities[m.who]?.status !== 'dead').map((m) => ({ id: m.who, label: sceneHandle(s, content, m.who), at: m.at || null }));
++    for (const o of options) if (followers.length && !o.disabled) o.party = followers.map((f) => f.label);
++    const groups = TRAVEL_GROUPS.map(([key, label]) => ({ key, label, options: options.filter((o) => o.group === key).sort((a, b) => a.rank - b.rank) })).filter((g) => g.options.length);
++    return { blocked: null, situation: sit, groups, options, party: { follow: followers, wait: waiting } };
++}
++
++const sameTo = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
++
++/** The open option a typed selection names, if it is one of the current choices (checked on choosing and sending). */
++export function travelChoice(s, content, { to = null, kind = 'go', gate = false, enter = false } = {}) {
++    const { options } = travelOptions(s, content);
++    return options.find((o) => o.kind === kind && (kind === 'continue' || sameTo(o.to, to)) && !!o.gate === !!gate && !!o.enter === !!enter && !o.disabled) || null;
++}
++
++/**
++ * D4 (UI-R2): "#go <id>" picks the one open option with this destination, whatever kind of step it is: outside a
++ * Dungeon its gate, at the gate going in, inside also a destination of the combined way out. Null: refused, no turn.
++ */
++export function travelById(s, content, id) {
++    if (typeof id !== 'string' || !id) return null;
++    const open = travelOptions(s, content).options.filter((o) => o.kind === 'go' && o.to === id && !o.disabled);
++    return open.find((o) => o.enter) || open.find((o) => o.gate) || open[0] || null;
++}
++
++/**
++ * The engine commands of a chosen option: the same GO / journey.continue the planner would issue. Gate, entry and the
++ * stealth scope are the host's (D11; never the planner's in a mixed turn).
++ */
++export function travelCommands(option, { stealth = false, quote } = {}) {
++    const manner = stealth ? { manner: { kind: 'stealth', scope: option.scope === 'destination' ? 'destination' : 'action' } } : {};
++    if (option.kind === 'continue') return [{ seq: 1, type: 'journey.continue', quote: quote || option.label, ...manner }];
++    return [{ seq: 1, type: 'go', to: option.to, quote: quote || option.label, ...(option.gate ? { gateFirst: true } : {}), ...manner }];
++}
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 7a3416a8..c8a40090 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -49,7 +49,7 @@ import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits
+ import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral } from './finance_evidence.js';
+ import { reportPlace, knownByName, reportedTarget, visitEvents } from './known.js';
+ import { reachedEvents, setIntentEvents } from './intents.js';
+-import { featureNamed, featureEvent, applySpring } from './features.js';
++import { featureNamed, featureEvent, applySpring, featuresAt } from './features.js';
+ import { complexOf, dungeonOf, trueDungeonOf, classified, rankText, linkBetween, sameWay, linksAt, wayBetween, roomByName, roomKnown, markEvents, newLink, linkEvent, levelVia, blockerOf, visited } from './dungeon.js';
+ import { freeObjectId, itemTraits, useOf, itemProfile, priceAudit, gearRetailPrice, gearOfferProfile, gearOfferName, gearOfferWhy, openEquipmentStock } from './items.js';
+ import { groupMembers, groupWords as groupWordsOf, resolveRef } from './identity.js';
+@@ -1355,6 +1355,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 if (part?.refuse) { reject(d, 'passage', part.refuse); const fix = `Alaric is still in ${placeName(s, s.scene.at)}: ${part.refuse}.`; if (!corrections.includes(fix)) corrections.push(fix); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
+                 let at = part?.id ? { id: part.id } : viaStop(arrivalPlace(ref));
+                 if (at.error) { unmake(); reject(d, 'place', at.error); travel.push({ seq: d.seq ?? 0, ok: false, away }); break; }
++                // R3b (UI-1, User20): the minutes the reply gave the way beyond the engine's stop are not the walk to the
++                // stop; the minutes before it and the turn's minimum travel time stay as they were (no time per room)
++                if (at.cut) for (const x of pendingRoadTime.filter((y) => y.end === d.seq)) {
++                    reject(x.delta, 'past_stop', `${x.minutes} min told for the way beyond ${placeName(s, at.id)}, where the walk stopped`);
++                    pendingRoadTime = pendingRoadTime.filter((y) => y !== x);
++                }
+                 if (continuation?.delta === d && at.id !== s.scene.at) {
+                     const restricted = id => trueDungeonOf(s, id) || lineage(s, id).some(p => s.places[p]?.population);
+                     const chosenTarget = continuation.choice.to;
+@@ -1865,8 +1871,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 // one (no copy). What it takes, how hard and whether it hurts is fixed when the story establishes it; what
+                 // Alaric achieves on it (got past, made harmless, found) is the engine's; the world itself may destroy it
+                 const here = s.scene.at;
+-                const known = (typeof d.feature === 'string' && s.features?.[d.feature]?.at === here ? s.features[d.feature] : null)
+-                    || featureNamed(s, here, d.feature) || featureNamed(s, here, d.name);
++                // R3c (UI-1, User20 feat.2): an existing feature named by its id is that one; one of another place is
++                // never copied here
++                const byId = typeof d.feature === 'string' ? s.features?.[d.feature] || null : null;
++                const local = !!byId && featuresAt(s, here, { hidden: true }).some((f) => f.id === byId.id); // its room or a way of it
++                if (byId && !local) { reject(d, 'elsewhere', `${byId.id} is a feature of ${placeName(s, byId.at)}, not of ${placeName(s, here)}; not copied`); break; }
++                const known = byId || featureNamed(s, here, d.feature) || featureNamed(s, here, d.name);
+                 if (known) {
+                     if (d.status === 'destroyed' && known.status !== 'destroyed') { emit(featureEvent({ ...known, status: 'destroyed', history: [...(known.history || []), { turn: s.turn, minute: s.clock.minute, what: 'destroyed (the story)' }] })); break; }
+                     const fixed = ['kind', 'trigger', 'stat', 'difficulty', 'harm'].filter((k) => d[k] != null && d[k] !== known[k]);
+@@ -1874,6 +1884,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     if (fixed.length) reject(d, 'engine_owned', `${known.id}: ${fixed.join(', ')} of a known feature stay as established (found, passed and made harmless only by the engine)`);
+                     break;
+                 }
++                // R3c: a trap of this turn's way by its name (the room it stopped him in or one he passed) is that trap;
++                // a new one of the same name in a room of no trap of this turn may still be told (two rooms, two plates)
++                const trapRooms = [...new Set(conditionals.filter((k) => k.kind === 'spring' && k.at && k.at !== here).map((k) => k.at))];
++                const there = trapRooms.map((r) => featureNamed(s, r, d.feature) || featureNamed(s, r, d.name)).find(Boolean);
++                if (there) { reject(d, 'elsewhere', `${there.id} is a feature of ${placeName(s, there.at)}, not of ${placeName(s, here)}; not copied`); break; }
+                 if (!kindOk(d)) { reject(d, 'world_rule', 'a feature needs a name and a kind'); break; }
+                 const id = `feat.${Object.keys(s.features || {}).length + 1}`;
+                 const harm = d.harm || (d.kind === 'hazard' ? 'hp' : null);
+@@ -2886,7 +2901,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     function viaStop(at) {
+         const stop = (auth.gos || []).map((g) => g.stop).find(Boolean);
+         if (at.error || !stop || at.id === stop || s.scene.at === stop) return at;
+-        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop } : at;
++        // cut: the place the report named beyond the stop (R3b: its told minutes are refused)
++        return wayBetween(s, s.scene.at, at.id).path?.includes(stop) ? { id: stop, cut: at.id } : at;
+     }
+ 
+     function wayRefused(to, d, { forced = false } = {}) {
+@@ -3333,8 +3349,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+             else if (explicitTravel && dec.destination && dec.turn === s.turn) continue;
+             else emit({ t: 'decision.closed', d: { id: dec.id, status: 'expired' } });
+         }
+-        // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js)
+-        for (const k of conditionals.filter((x) => !x.done && x.kind === 'spring' && x.at === id)) {
++        // Patch 6 (review of 32c7d2c): the hidden trap his GO rolled for springs now that he is in (src/v4/features.js).
++        // D9 (UI-1, GPR1): a trap he avoided on the way springs once a confirmed arrival lies on or beyond its room on
++        // the way his GO was authorized to take, from a place before it on that way; never by the authorization alone
++        const passedOn = (k) => {
++            if (!k.passed || !Array.isArray(k.path) || !Number.isInteger(k.index)) return false;
++            const a = k.path.indexOf(from), b = k.path.indexOf(id);
++            return a >= 0 && b >= 0 && a < k.index && b >= k.index;
++        };
++        for (const k of conditionals.filter((x) => !x.done && x.kind === 'spring' && (x.at === id || passedOn(x)))) {
+             k.done = true;
+             grant('conditional');
+             applySpring(s, content, emit, k);
+diff --git a/avereth-engine/style.css b/avereth-engine/style.css
+index 581186e9..029f601a 100644
+--- a/avereth-engine/style.css
++++ b/avereth-engine/style.css
+@@ -226,3 +226,58 @@
+ /* Saved messages from older builds may still carry the old live action. */
+ .mes_text [data-avereth-party] { display: none; }
+ #avereth-party-panel details, #avereth-party-panel label { display:block; margin:.3em 0 .3em .6em; }
++
++/* ==========================================================================================================
++   UI-1 (E1): the first building blocks of the one Bronze/Gold design system (D2, masterplan §6.3). Tokens and blocks
++   hang on .av-ui, never on the place in the composer, so they move into the hub of E3 unchanged. No web fonts, no CDN.
++   The rest of the restyle (all existing surfaces) is E2.
++   ========================================================================================================== */
++.av-ui {
++  --av-ink: #ece4d4; --av-ink-dim: #b9ad96; --av-ink-faint: #8a7f6b;
++  --av-panel: rgba(21, 18, 14, .95); --av-panel-2: rgba(33, 27, 21, .96); --av-panel-3: rgba(46, 38, 29, .96);
++  --av-line: rgba(204, 166, 98, .22); --av-line-strong: rgba(204, 166, 98, .5);
++  --av-gold: #d4ae68; --av-gold-hi: #f0d79e; --av-bronze: #a9773d; --av-leather: #6b4a2b;
++  --av-good: #8dbb6f; --av-bad: #dc7262; --av-warn: #e3ac4f; --av-info: #b9c7d6;
++  --av-radius: 8px; --av-radius-s: 5px;
++  --av-head: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
++  --av-num: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
++  --av-focus: 0 0 0 2px #14110e, 0 0 0 4px var(--av-gold-hi);
++}
++/* panel frame */
++.avereth-shop.av-panel { color: var(--av-ink); background: linear-gradient(180deg, var(--av-panel-2), var(--av-panel)); border: 1px solid var(--av-line); border-radius: var(--av-radius); margin: .3em 0; }
++.avereth-shop.av-panel > summary { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .04em; }
++.avereth-shop.av-panel > summary small { font-family: var(--av-num); color: var(--av-ink-faint); margin-left: .2em; }
++.avereth-shop.av-panel[open] { max-height: min(46vh, 28em); overflow: auto; }
++.av-ui .av-h { margin: .55em 0 .3em; font-family: var(--av-head); font-size: .82em; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--av-gold); }
++.av-ui .av-note { font-size: .86em; margin: .3em 0; }
++.av-ui .av-dim { color: var(--av-ink-dim); }
++.av-ui .av-search { min-width: 12em; margin: .3em 0; background: rgba(12,10,8,.85); color: var(--av-ink); border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); padding: .2em .4em; }
++/* option cards (travel; later quests, people, items) */
++.av-ui .av-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5em, 1fr)); gap: .35em; }
++:is(.avereth-action-composer, .avereth-action-controls) .av-ui button.av-option, .av-ui button.av-option {
++  display: flex; flex-direction: column; align-items: flex-start; gap: .12em; text-align: left; padding: .38em .55em; min-height: 2.6em;
++  background: linear-gradient(180deg, rgba(70,56,40,.55), rgba(40,32,24,.65)); color: var(--av-ink);
++  border: 1px solid var(--av-line-strong); border-radius: var(--av-radius-s); font: inherit; cursor: pointer; text-shadow: none;
++}
++.av-ui button.av-option:hover:enabled { border-color: var(--av-gold); background: linear-gradient(180deg, rgba(96,76,50,.7), rgba(52,41,29,.8)); text-decoration: none; }
++.av-ui button.av-option[aria-pressed="true"] { border-color: var(--av-gold-hi); box-shadow: inset 0 0 0 1px var(--av-gold-hi), 0 0 10px rgba(240,215,158,.25); background: linear-gradient(180deg, rgba(120,92,52,.75), rgba(70,54,34,.85)); }
++.av-ui button.av-option:focus-visible { outline: none; box-shadow: var(--av-focus); }
++.av-ui button.av-option:disabled { opacity: .45; cursor: not-allowed; border-style: solid; }
++.av-option-title { font-weight: 600; line-height: 1.25; }
++.av-option-sub { font-size: .8em; color: var(--av-ink-dim); line-height: 1.2; }
++.av-why { font-size: .78em; color: var(--av-warn); line-height: 1.2; }
++/* tags */
++.av-tags { display: flex; flex-wrap: wrap; gap: .2em; margin-top: .12em; }
++.av-tag { font-size: .7em; line-height: 1.3; padding: 0 .4em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); }
++.av-tag-auftrag, .av-tag-ziel { border-color: var(--av-gold); color: var(--av-gold-hi); }
++.av-tag-gehört { border-style: dashed; }
++.av-tag-dungeon { border-color: rgba(220,114,98,.6); color: #f0b3a8; }
++.av-ui .av-more > summary { cursor: pointer; color: var(--av-ink-dim); margin: .35em 0; }
++.av-ui .av-more > summary:hover { color: var(--av-ink); }
++/* the selection chip and its stealth switch */
++#avereth-action-chip.av-ui > span { border: 1px solid var(--av-gold); border-radius: 99px; padding: .1em .6em; background: rgba(212,174,104,.12); color: var(--av-gold-hi); }
++.av-ui .av-check { display: inline-flex; align-items: center; gap: .35em; cursor: pointer; }
++.av-ui :is(input, select, summary):focus-visible { outline: none; box-shadow: var(--av-focus); }
++@media (prefers-reduced-motion: reduce) { .av-ui * { transition: none !important; animation: none !important; } }
++/* R1: "Kampf beginnen" outside a fight */
++.avereth-combat-start > summary { cursor: pointer; font-weight: 700; }
+diff --git a/avereth-engine/tests/ui/fixtures/scenarios.json.gz b/avereth-engine/tests/ui/fixtures/scenarios.json.gz
+new file mode 100644
+index 00000000..b6220771
+Binary files /dev/null and b/avereth-engine/tests/ui/fixtures/scenarios.json.gz differ
+diff --git a/avereth-engine/tests/ui/ui1_scenarios.test.js b/avereth-engine/tests/ui/ui1_scenarios.test.js
+new file mode 100644
+index 00000000..c8e9ec50
+--- /dev/null
++++ b/avereth-engine/tests/ui/ui1_scenarios.test.js
+@@ -0,0 +1,258 @@
++// UI-1 (E1) acceptance matrix on archived game states (tests/ui/fixtures/scenarios.json.gz, cut from the model series
++// on main by recherche/ui01_design/tools/prep_scenarios.mjs): the equality of the three ways to travel (#go, the typed
++// choice in "Text ist nur Rollenspiel", a planned free text), PULSE, the gate, sections, party and the mixed mode.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
++import { rec, foldChat } from '../../src/host.js';
++import { travelOptions, travelById } from '../../src/v4/travel_options.js';
++import { actionPrefix, validateActionSelection, reconcileHudPlan } from '../../src/action_input.js';
++
++const content = await loadProductContent();
++const SC = JSON.parse(gunzipSync(fs.readFileSync(new URL('./fixtures/scenarios.json.gz', import.meta.url)))).scenarios;
++const U20 = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
++const chatOf = (id) => structuredClone(SC[id].chat);
++const scripted = (queue, calls = []) => async ({ purpose }) => {
++    calls.push(purpose);
++    const next = queue.shift();
++    assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`);
++    return next.content;
++};
++const last = (chat) => rec(chat.at(-1));
++const outcome = (chat) => last(chat)?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
++/** The three ways of one travel step from the same state. */
++async function threeWays(id, option, { planned, force = null } = {}) {
++    const was = content.rules.pulse.force;
++    if (force) content.rules.pulse.force = force;
++    try {
++        const out = {};
++        // 1. #go
++        const a = chatOf(id);
++        a.push({ mes: `#go ${option.to}`, is_user: true, is_system: false, extra: {} });
++        const ca = [];
++        await prepareGenerationAsync(a, content, { type: 'normal', llm: scripted([], ca) });
++        out.go = { chat: a, calls: ca };
++        // 2. the typed choice, text only roleplay
++        const b = chatOf(id);
++        const selection = { id: 'sel', kind: 'go', move: option.kind, ...(option.kind === 'go' ? { to: option.to } : {}), ...(option.gate ? { gate: true } : {}), ...(option.enter ? { enter: true } : {}), label: option.label };
++        const label = `Reise: ${option.label}`;
++        b.push({ mes: label, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(b), encounter: null, mode: 'hud_roleplay', selection, text: label, label } } });
++        const cb = [];
++        await prepareGenerationAsync(b, content, { type: 'normal', llm: scripted([], cb) });
++        out.typed = { chat: b, calls: cb };
++        // 3. planned free text (the planner answer a test gives)
++        if (planned) {
++            const c = chatOf(id);
++            c.push({ mes: planned.text, is_user: true, is_system: false, extra: {} });
++            const cc = [];
++            await prepareGenerationAsync(c, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands: planned.commands }) }], cc) });
++            out.planned = { chat: c, calls: cc };
++        }
++        return out;
++    } finally { content.rules.pulse.force = was; }
++}
++/** The mechanical events of a player turn, apart from the input quotes and words. */
++const mech = (chat) => (last(chat)?.events || []).filter((e) => !['turn.begun', 'cmd.interpreted', 'outcome.recorded'].includes(e.t))
++    .map((e) => JSON.parse(JSON.stringify(e, (k, v) => (['quote', 'input', 'input_hash', 'why'].includes(k) ? undefined : v))));
++const gos = (chat) => (outcome(chat)?.auth?.gos || []).map((g) => ({ to: g.to, mode: g.mode, stop: g.stop ?? null, way_in: !!g.way_in, with: g.with || null, section: g.section?.id || null }));
++const pulse = (chat) => { const p = outcome(chat)?.auth?.pulse; return p && { rolled: p.rolled, reason: p.reason ?? null, open: p.open ?? null, kind: p.kind ?? null, roll: p.roll ?? null }; };
++function same(ways, what) {
++    const ref = ways.go;
++    for (const [name, w] of Object.entries(ways)) {
++        assert.ok(outcome(w.chat), `${what}: ${name} played (${last(w.chat)?.action_error || ''})`);
++        assert.deepEqual(mech(w.chat), mech(ref.chat), `${what}: ${name} books the same events as #go`);
++        assert.deepEqual(gos(w.chat), gos(ref.chat), `${what}: ${name} authorizes the same GO`);
++        assert.deepEqual(pulse(w.chat), pulse(ref.chat), `${what}: ${name} draws the same PULSE`);
++    }
++    assert.deepEqual(ways.typed.calls, [], `${what}: no planner call for the typed choice`);
++    assert.deepEqual(ways.go.calls, [], `${what}: no planner call for #go`);
++}
++const option = (id, pred) => travelOptions(foldChat(SC[id].chat).state, content).options.find(pred);
++
++test('UI-1 case 1: a place of the same settlement; three ways, one GO; arrival books the town minimum on confirmation', async () => {
++    const o = option('s01_stadt', (x) => x.label === "Adventurers' Guild hall, Ashbridge");
++    assert.ok(o);
++    const ways = await threeWays('s01_stadt', o, { planned: { text: 'I walk over to the Guild hall.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I walk over to the Guild hall' }] } });
++    same(ways, 'town');
++    // Z: the story has him arrive
++    const chat = ways.typed.chat;
++    chat.push({ mes: 'He crosses the market to the Guild hall.', is_user: false, is_system: false, extra: {} });
++    assert.ok(processReplyAny(chat, chat.length - 1, content, {}).extract);
++    const before = foldChat(chat.slice(0, -2)).state.clock.minute;
++    await runExtraction(chat, chat.length - 1, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: o.to, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: o.to, with: null, forced_by: null }], memory: null }) }]));
++    const s = foldChat(chat).state;
++    assert.equal(s.scene.at, o.to);
++    assert.equal(s.clock.minute - before, content.rules.time.engine_clock.go_min_same_settlement);
++});
++
++test('UI-1 cases 2, 5: overland to another settlement; the same leg and the same PULSE draw in all three ways, window closed and open', async () => {
++    const o = option('s02_gildenbrett', (x) => x.label === 'Crownheart');
++    assert.ok(o);
++    assert.equal(o.scope, 'destination');
++    const planned = { text: 'I set off for Crownheart.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I set off for Crownheart' }] };
++    same(await threeWays('s02_gildenbrett', o, { planned }), 'overland, closed');
++    const open = await threeWays('s02_gildenbrett', o, { planned, force: { open: true, kind: 'danger' } });
++    same(open, 'overland, open');
++    assert.equal(pulse(open.typed.chat).open, true);
++});
++
++test('UI-1 case 9: a Dungeon from outside: the step ends at its gate in all three ways (no entry, no fee)', async () => {
++    const o = option('s02_gildenbrett', (x) => x.gate && /Old Crown Catacombs/.test(x.label));
++    assert.ok(o);
++    const ways = await threeWays('s02_gildenbrett', o, { planned: { text: 'I walk to the gate of the Old Crown Catacombs.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I walk to the gate of the Old Crown Catacombs' }] } });
++    same(ways, 'gate from outside');
++    assert.equal(gos(ways.typed.chat)[0].way_in, true, 'ends at the gate');
++    assert.ok(!mech(ways.typed.chat).some((e) => e.t === 'transaction.completed'), 'no fee');
++});
++
++test('UI-1 case 10: at the gate, "Eintreten" is the existing gate check; #go <gate> means the same step', async () => {
++    const o = option('s10_charakter', (x) => x.enter);
++    assert.ok(o, 'Eintreten offered at the gate');
++    const ways = await threeWays('s10_charakter', o, { planned: { text: 'I enter the Old Crown Catacombs.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I enter the Old Crown Catacombs' }] } });
++    same(ways, 'enter at the gate');
++});
++
++test('UI-1 case 11: the next unexplored part only by the section rules (no pre-made id); the typed choice equals the planned "I go on"', async () => {
++    const o = option('s06_dungeon', (x) => x.key === 'go:new:on');
++    assert.ok(o);
++    const chat = chatOf('s06_dungeon');
++    const selection = { id: 'sel', kind: 'go', move: 'go', to: { new: 'on' }, label: o.label };
++    const label = `Reise: ${o.label}`;
++    chat.push({ mes: label, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_roleplay', selection, text: label, label } } });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
++    const planned = chatOf('s06_dungeon');
++    planned.push({ mes: 'I go on.', is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(planned, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'go', to: { new: 'on' }, quote: 'I go on' }] }) }]) });
++    assert.deepEqual(mech(chat), mech(planned));
++    assert.deepEqual(gos(chat), gos(planned));
++    assert.ok(gos(chat)[0].section, 'the engine\'s next section');
++});
++
++test('UI-1 case 6, 7: a halted journey: "Weiter nach" is the same GO as #go and as the planned continuation', async () => {
++    const o = option('s05_pulse_halt', (x) => x.group === 'underway');
++    assert.ok(o);
++    const ways = await threeWays('s05_pulse_halt', o, { planned: { text: 'I continue on to Alderwatch.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'I continue on to Alderwatch' }] } });
++    same(ways, 'journey on');
++});
++
++test('UI-1 case 12: the whole known way out in one step when no hidden trap waits: "Zum Ausgang" through every known part', async () => {
++    const chat = structuredClone(U20.chat.slice(0, 49));
++    // the same Dungeon without its hidden trap (the world as the player sees it)
++    rec(chat[48]).events.push({ t: 'feature.set', d: { feature: { ...foldChat(chat).state.features['feat.1'], status: 'disabled', hidden: false } } });
++    const s = foldChat(chat).state;
++    const o = travelOptions(s, content).options.find((x) => x.label.startsWith('Zum Ausgang'));
++    assert.ok(o && !o.disabled);
++    chat.push({ mes: '#go ' + o.to, is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
++    const out = outcome(chat);
++    assert.equal(out.auth.gos.length, 1);
++    assert.ok(!out.auth.gos[0].stop);
++    assert.match(out.extra.join('\n'), /THE WAY — through part 3 of level 1, part 2 of level 1, part 1 of level 1: rooms he knows, every way on it open/);
++});
++
++test('UI-1 case 14 (negative): the hall not reached: the turn-in conditional expires, the contract stays ready and unpaid', async () => {
++    const chat = structuredClone(U20.chat.slice(0, 49));
++    const quest = 'quest.clear_old_crown_catacombs_level_1';
++    const sel = { id: 'sel', kind: 'go', move: 'go', to: 'loc.alderwatch.guild_hall', label: "Hinaus und weiter: Adventurers' Guild hall, Alderwatch" };
++    const text = 'I head out and turn the contract in at the hall.';
++    chat.push({ mes: text, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in', revision: 1, base_revision: actionPrefix(chat), encounter: null, mode: 'hud_free', selection: sel, text, label: 'Reise: x' } } });
++    const plan = { commands: [{ seq: 1, type: 'go', to: sel.to }, { seq: 2, type: 'quest.turn_in', quest, quote: 'turn the contract in at the hall' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } };
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify(plan) }]) });
++    const o = outcome(chat);
++    assert.ok(o, last(chat).action_error);
++    const turnIn = o.conditionals.find((k) => k.kind === 'turn_in');
++    // with the archived roll the trap is avoided; the walk goes on, the turn-in waits for the arrival
++    if (turnIn) {
++        chat.push({ mes: 'He makes it out to the stair and stops to catch his breath.', is_user: false, is_system: false, extra: {} });
++        assert.ok(processReplyAny(chat, chat.length - 1, content, {}).extract);
++        await runExtraction(chat, chat.length - 1, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: false, at: null, with: null } }, deltas: [], memory: null }) }]));
++        const s = foldChat(chat).state;
++        assert.equal(s.quests[quest].status, 'active');
++        assert.ok((last(chat).events || []).some((e) => e.t === 'cmd.expired' && e.d.seq === 2), 'the turn-in expired');
++        assert.ok(!(last(chat).events || []).some((e) => e.t === 'coin.changed'));
++    } else assert.equal(o.resolutions.find((r) => r.type === 'quest.turn_in').reason, 'walk stopped');
++});
++
++test('UI-1 cases 15, 41: the party that follows travels with him; the click changes no party mode and asks no one', async () => {
++    const o = option('s09_party', (x) => x.label === 'Crownheart');
++    assert.ok(o);
++    assert.deepEqual(travelOptions(foldChat(SC.s09_party.chat).state, content).party.follow.map((f) => f.label), ['Dann Weaver', 'Sera']);
++    const modes = (chat) => Object.values(foldChat(chat).state.party.members).map((m) => [m.who, m.mode]);
++    const ways = await threeWays('s09_party', o, { planned: { text: 'We set off for Crownheart.', commands: [{ seq: 1, type: 'go', to: o.to, quote: 'We set off for Crownheart' }] } });
++    same(ways, 'party');
++    assert.deepEqual(gos(ways.typed.chat)[0].with?.sort(), ['npc.npcwiry_adventurer', 'npc.sera'].sort(), 'those who follow go along');
++    assert.deepEqual(modes(ways.typed.chat), modes(SC.s09_party.chat), 'no mode changed by the choice');
++    assert.ok(!ways.typed.calls.includes('party_decision'));
++});
++
++test('UI-1 cases 18, 19: the mixed mode keeps a condition (needs) and refuses a contradiction without booking', () => {
++    const s = foldChat(SC.s01_stadt.chat).state;
++    const o = travelOptions(s, content).options.find((x) => x.label === "Adventurers' Guild hall, Ashbridge");
++    const sel = { id: 'sel', kind: 'go', move: 'go', to: o.to, label: o.label };
++    assert.ok(validateActionSelection(sel, s, content).ok);
++    const input = { selection: sel, text: 'Only if the rain stops, I go to the hall.' };
++    const kept = reconcileHudPlan(input, [{ seq: 1, type: 'activity', kind: 'wait', minutes: 10, until: null, quote: 'Only if the rain stops' }, { seq: 2, type: 'go', to: o.to, needs: 1 }], { id: 'sel', decision: 'use', seqs: [2] });
++    assert.ok(kept.ok, kept.reason);
++    assert.equal(kept.commands.find((c) => c.seq === 2).needs, 1);
++    const conflict = reconcileHudPlan({ selection: sel, text: 'No, not the hall after all.' }, [], { id: 'sel', decision: 'conflict', seqs: [] });
++    assert.equal(conflict.ok, false);
++});
++
++test('UI-1 case 42: after a trap caught him, the stop room offers its ways, "Zum Ausgang" and the way out and on; the sprung trap stops nothing again', async () => {
++    const chat = structuredClone(U20.chat.slice(0, 51));
++    const was = { ...content.rules.checks.difficulty_scores };
++    content.rules.checks.difficulty_scores.moderate = 1e9;
++    try {
++        delete chat[49].extra.avereth;
++        await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(U20.answers['49'])) });
++        delete chat[50].extra.avereth;
++        assert.ok(processReplyAny(chat, 50, content, {}).extract);
++        await runExtraction(chat, 50, content, scripted(structuredClone(U20.answers['50'])));
++    } finally { Object.assign(content.rules.checks.difficulty_scores, was); }
++    const s = foldChat(chat).state;
++    assert.equal(s.scene.at, 'loc.old_crown_catacombs.l1_s2');
++    const t = travelOptions(s, content);
++    assert.ok(t.options.some((o) => o.label.startsWith('Zum Ausgang') && !o.disabled));
++    assert.ok(t.options.some((o) => o.group === 'out' && o.to === 'loc.alderwatch.guild_hall' && !o.disabled));
++    assert.ok(t.options.some((o) => o.group === 'exits' && o.to === 'loc.old_crown_catacombs.l1_s1'));
++    // on: the sprung (now known, disabled) trap does not roll or stop again
++    chat.push({ mes: '#go loc.alderwatch.guild_hall', is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
++    const o = outcome(chat);
++    assert.ok(!o.conditionals.some((k) => k.kind === 'spring'));
++    assert.ok(!o.auth.gos[0].stop);
++});
++
++test('UI-1 case 45 (Z): the trap roll belongs to the player turn: a second reading of the same reply books the same events once; reload folds the same', async () => {
++    const chat = structuredClone(U20.chat.slice(0, 51));
++    delete chat[49].extra.avereth;
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(U20.answers['49'])) });
++    const conditionals = JSON.stringify(outcome(chat.slice(0, 50)).conditionals);
++    const read = async () => {
++        const c = structuredClone(chat);
++        delete c[50].extra.avereth;
++        assert.ok(processReplyAny(c, 50, content, {}).extract);
++        await runExtraction(c, 50, content, scripted(structuredClone(U20.answers['50'])));
++        return c;
++    };
++    const a = await read(), b = await read();
++    assert.equal(JSON.stringify(rec(a[50]).events), JSON.stringify(rec(b[50]).events));
++    assert.equal(JSON.stringify(outcome(a.slice(0, 50)).conditionals), conditionals, 'the roll stays the player turn\'s');
++    const fa = foldChat(a).state, fb = foldChat(JSON.parse(JSON.stringify(b))).state;
++    assert.deepEqual([fa.scene.at, fa.clock.minute, fa.features['feat.1'].status], [fb.scene.at, fb.clock.minute, fb.features['feat.1'].status]);
++    assert.equal((rec(a[50]).events || []).filter((e) => e.t === 'check.recorded').length, 1, 'booked once');
++});
++
++test('UI-1 R1 (model): outside a fight an attackable target makes "Kampf beginnen" available; choosing a target alone books nothing', () => {
++    const s = foldChat(SC.s08_handel.chat).state;
++    assert.ok(!s.encounter);
++    // the trade scene has people but no foe: the combat start exists only where someone is attackable
++    const t = travelOptions(s, content);
++    assert.ok(t.options.length > 0, 'travel is available outside a fight');
++    const fight = foldChat(SC.s07_kampf.chat).state;
++    assert.equal(travelOptions(fight, content).blocked, 'Nicht während eines Kampfes.', 'in a fight travel is closed with its reason');
++    assert.equal(travelById(fight, content, 'loc.alderwatch'), null);
++});
+diff --git a/avereth-engine/tests/ui/ui1_travel.test.js b/avereth-engine/tests/ui/ui1_travel.test.js
+new file mode 100644
+index 00000000..28ce1135
+--- /dev/null
++++ b/avereth-engine/tests/ui/ui1_travel.test.js
+@@ -0,0 +1,368 @@
++// UI-1 (E1, recherche/AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md §8): "Wege & Ziele", #go on the same target set,
++// the typed travel choice, the mixed mode's binding and host rewrite, D9 (traps on the way), GPR1/GPR2 (traps of the
++// actually walked way, the mechanical stop), R3a-c (lines, time, feature identity), on the User20 originals
++// (tests/v4/fixtures/user20_270.json.gz: chat.jsonl of main with the answers of its ST log) and synthetic turns.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { prepareGenerationAsync, processReplyAny, runExtraction } from '../../src/v4/runtime.js';
++import { rec, foldChat } from '../../src/host.js';
++import { travelOptions, travelChoice, travelById, travelCommands, stealthOf, OUT_SHOWN } from '../../src/v4/travel_options.js';
++import { validateActionSelection, reconcileHudPlan, actionPrefix, hudCommands } from '../../src/action_input.js';
++import { trapsOnWay, wayBetween } from '../../src/v4/dungeon.js';
++
++const content = await loadProductContent();
++const FX = JSON.parse(gunzipSync(fs.readFileSync(new URL('../v4/fixtures/user20_270.json.gz', import.meta.url))));
++const S4 = 'loc.old_crown_catacombs.l1_s4', S3 = 'loc.old_crown_catacombs.l1_s3', S2 = 'loc.old_crown_catacombs.l1_s2', S1 = 'loc.old_crown_catacombs.l1_s1';
++const CATA = 'loc.old_crown_catacombs', HALL = 'loc.alderwatch.guild_hall', TOWN = 'loc.alderwatch';
++const QUEST = 'quest.clear_old_crown_catacombs_level_1';
++
++/** The User20 chat up to and including message n (the archived records as .270 stored them). */
++const upTo = (n) => structuredClone(FX.chat.slice(0, n + 1));
++/** For one test: every check of this difficulty is (nearly) sure to succeed or to fail (as tests/v4/patch7.test.js). */
++async function scores(set, fn) {
++    const was = { ...content.rules.checks.difficulty_scores };
++    Object.assign(content.rules.checks.difficulty_scores, set);
++    try { return await fn(); } finally { Object.assign(content.rules.checks.difficulty_scores, was); }
++}
++const NEVER = 1e9;
++/** An llm that answers from a queue of {purpose, content}; any other call fails the test. */
++function scripted(queue, calls = []) {
++    return async ({ purpose }) => {
++        calls.push(purpose);
++        const next = queue.shift();
++        assert.equal(next?.purpose, purpose, `unexpected ${purpose} call`);
++        return next.content;
++    };
++}
++/** Play the player message at index i of the fixture again (its stored record removed) with these answers. */
++async function playerAgain(chat, i, answers, { calls = [] } = {}) {
++    delete chat[i].extra.avereth;
++    return prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(answers), calls) });
++}
++/** Process the reply at index i again with these extractor answers. */
++async function replyAgain(chat, i, answers) {
++    delete chat[i].extra.avereth;
++    assert.ok(processReplyAny(chat, i, content, {}).extract);
++    await runExtraction(chat, i, content, scripted(structuredClone(answers)));
++}
++/** A new player message with a typed selection (hud_roleplay), bound as the composer binds it. */
++async function typed(chat, selection, { text = null, mode = 'hud_roleplay', answers = [], calls = [] } = {}) {
++    const label = text ?? `Reise: ${selection.label || 'x'}`;
++    const base = actionPrefix(chat);
++    chat.push({ mes: label, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: base, encounter: null, mode, selection, text: label, label } } });
++    return prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted(structuredClone(answers), calls) });
++}
++const outcomeOf = (chat, i) => rec(chat[i]).events.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
++const text = (o) => [...(o.actions || []), ...(o.extra || [])].join('\n');
++const evs = (chat, i, t) => (rec(chat[i])?.events || []).filter((e) => e.t === t);
++
++// ------------------------------------------------------------------------------------------------ part C: R3 with D9
++test('UI-1 case 13 (User20 M48–M50, archived answers): the avoided trap no longer stops the walk; no copied trap; arrival, turn-in and 90 cp', async () => {
++    const chat = upTo(50);
++    await playerAgain(chat, 49, FX.answers['49']);
++    const o = outcomeOf(chat, 49);
++    // one roll for the one hidden trap of the way, before the story; no stop on a success (D9)
++    const springs = o.conditionals.filter((k) => k.kind === 'spring');
++    assert.equal(springs.length, 1);
++    assert.deepEqual([springs[0].feature, springs[0].at, springs[0].success, springs[0].passed, springs[0].record.roll], ['feat.1', S2, true, true, 10]);
++    assert.ok(o.auth.gos.every((g) => !g.stop), 'no stop');
++    assert.equal(o.auth.pulse.reason, 'dungeon_leg', 'F1: the combined way out keeps its rule');
++    // R3a: no line that stops next to lines that drive on
++    assert.doesNotMatch(text(o), /walk stops/);
++    assert.match(text(o), /he avoids it, unharmed; the walk goes on/);
++    await replyAgain(chat, 50, FX.answers['50']);
++    const s = foldChat(chat).state;
++    assert.equal(s.scene.at, HALL, 'he arrives at the Guild hall');
++    assert.equal(s.features['feat.1'].status, 'disabled', 'the passed trap is booked on the confirmed passage');
++    assert.equal(s.features['feat.1'].hidden, false);
++    assert.equal(s.features['feat.2'], undefined, 'R3c: no copy of feat.1 in part 3');
++    assert.ok(evs(chat, 50, 'delta.rejected').some((e) => e.d.rule === 'elsewhere'));
++    assert.equal(s.quests[QUEST].status, 'completed');
++    assert.equal(evs(chat, 50, 'coin.changed').reduce((n, e) => n + e.d.delta, 0), 90);
++    // the minutes the reply told are all on the way he actually went (15 + 20 + 60)
++    assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), 95);
++    // reload: the saved chat folds to the same state
++    const again = foldChat(JSON.parse(JSON.stringify(chat))).state;
++    assert.deepEqual([again.scene.at, again.clock.minute, again.quests[QUEST].status], [s.scene.at, s.clock.minute, s.quests[QUEST].status]);
++});
++
++test('UI-1 cases 35, 37, 43 (GPR2): a trap that catches him stops the walk and the message; no turn-in, no minutes beyond the stop, harm on the confirmed arrival there', async () => {
++    await scores({ moderate: NEVER }, async () => {
++        const chat = upTo(50);
++        const before = foldChat(chat.slice(0, 49)).state;
++        await playerAgain(chat, 49, FX.answers['49']);
++        const o = outcomeOf(chat, 49);
++        const go2 = o.auth.gos.find((g) => g.to === HALL);
++        assert.equal(go2.stop, S2, 'the walk stops where the trap caught him');
++        const all = text(o);
++        // R3a: nothing of this message drives on to the hall
++        assert.match(all, /GOES — toward Adventurers' Guild hall, Alderwatch: the walk ends in part 2 of level 1/);
++        assert.match(all, /THE WAY — .*the walk stops in part 2 of level 1/);
++        assert.doesNotMatch(all, /until he arrives/);
++        assert.doesNotMatch(all, /THE ROAD/);
++        assert.doesNotMatch(all, /TURNS IN, when he reaches/);
++        // GPR2: the later step is not done (as after a cut-short pause), nothing waits as a conditional of the hall
++        assert.equal(o.resolutions.find((r) => r.type === 'quest.turn_in').reason, 'walk stopped');
++        assert.ok(!o.conditionals.some((k) => k.kind === 'turn_in'));
++        assert.equal(o.auth.pulse.reason, 'dungeon_leg');
++        await replyAgain(chat, 50, FX.answers['50']);
++        const s = foldChat(chat).state;
++        assert.equal(s.scene.at, S2, 'the arrival told at the hall is the stop');
++        assert.ok(s.entities.pc.sheet.hp < before.entities.pc.sheet.hp, 'the harm, with the confirmed arrival in the trap room');
++        assert.equal(s.quests[QUEST].status, 'active', 'no payout without arrival');
++        assert.equal(evs(chat, 50, 'coin.changed').length, 0);
++        const rejected = evs(chat, 50, 'delta.rejected').map((e) => e.d.rule);
++        assert.ok(rejected.includes('past_stop'), 'R3b: the minutes told beyond the stop');
++        assert.ok(rejected.includes('elsewhere'), 'R3c');
++        // case 37: minutes up to the stop stay, the turn's minimum stays, no time per room
++        assert.equal(evs(chat, 50, 'time.advanced').reduce((n, e) => n + e.d.minutes, 0), 15);
++        assert.equal(s.features['feat.2'], undefined);
++    });
++});
++
++test('UI-1 case 32 (GPR1): a reply that ends before the trap room books nothing of the trap; the next way rolls again', async () => {
++    const chat = upTo(50);
++    await playerAgain(chat, 49, FX.answers['49']);
++    // the reply has him reach part 3 only (no arrival beyond it)
++    chat[50].mes = 'He climbs back through the dark to part 3 of the level and stops to listen.';
++    await replyAgain(chat, 50, [{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: S3, with: null }, 2: { arrived: false, at: null, with: null } },
++        deltas: [{ seq: 1, type: 'arrive', at: S3, with: null, forced_by: null }], memory: null }) }]);
++    let s = foldChat(chat).state;
++    assert.equal(s.scene.at, S3);
++    assert.deepEqual([s.features['feat.1'].hidden, s.features['feat.1'].status], [true, 'active'], 'not passed, not booked');
++    assert.equal(evs(chat, 50, 'check.recorded').length, 0);
++    // next message: the way on rolls the same trap again (a new turn, a new roll)
++    chat.push({ mes: '#go ' + CATA, is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
++    const o = outcomeOf(chat, 51);
++    assert.ok(o.conditionals.some((k) => k.kind === 'spring' && k.feature === 'feat.1'));
++});
++
++test('UI-1 case 33 (GPR1): two traps on one way roll in way order; the first avoided, the second catches him: stop there, the first booked on the passage', async () => {
++    const chat = upTo(48);
++    // a second hidden trap in part 1 (a test event, as the fixture plan asks: Fachplan §8)
++    rec(chat[48]).events.push({ t: 'feature.set', d: { feature: { id: 'feat.9', at: S1, name: 'loose flagstone', kind: 'hazard', hidden: true, status: 'active', trigger: 'enter', stat: 'AGI', difficulty: 'hard', harm: 'hp', on: null, since: { turn: 21, minute: 800 }, found: null, history: [], by: 'test' } } });
++    const s0 = foldChat(chat).state;
++    const w = wayBetween(s0, S4, HALL);
++    assert.deepEqual(trapsOnWay(s0, w.path, w.ways).map((t) => t.feature), ['feat.1', 'feat.9']);
++    await scores({ moderate: 0.0001, hard: NEVER }, async () => {
++        chat.push({ mes: '#go ' + HALL, is_user: true, is_system: false, extra: {} });
++        await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([]) });
++        const o = outcomeOf(chat, 49);
++        const springs = o.conditionals.filter((k) => k.kind === 'spring');
++        assert.deepEqual(springs.map((k) => [k.feature, k.success]), [['feat.1', true], ['feat.9', false]]);
++        assert.equal(o.auth.gos[0].stop, S1);
++        assert.match(text(o), /walk stops in part 1 of level 1/);
++        chat.push({ mes: 'He goes back through part 2, a slab clicks and he slips aside; in part 1 a flagstone gives way under him.', is_user: false, is_system: false, extra: {} });
++        assert.ok(processReplyAny(chat, 50, content, {}).extract);
++        await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: HALL, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: HALL, with: null, forced_by: null }], memory: null }) }]));
++        const s = foldChat(chat).state;
++        assert.equal(s.scene.at, S1, 'stopped at the second trap');
++        assert.equal(s.features['feat.1'].status, 'disabled', 'the first is booked: he passed it on the way to the stop');
++        assert.equal(s.features['feat.9'].status, 'disabled', 'the second caught him there');
++        assert.ok(s.entities.pc.sheet.hp < s0.entities.pc.sheet.hp);
++    });
++    // both avoided: the walk goes on to the end
++    const both = upTo(48);
++    rec(both[48]).events.push(structuredClone(rec(chat[48]).events.at(-1)));
++    await scores({ moderate: 0.0001, hard: 0.0001 }, async () => {
++        both.push({ mes: '#go ' + HALL, is_user: true, is_system: false, extra: {} });
++        await prepareGenerationAsync(both, content, { type: 'normal', llm: scripted([]) });
++        const o = outcomeOf(both, 49);
++        assert.deepEqual(o.conditionals.filter((k) => k.kind === 'spring').map((k) => [k.feature, k.success, !!k.passed]), [['feat.1', true, true], ['feat.9', true, true]]);
++        assert.ok(!o.auth.gos[0].stop);
++    });
++});
++
++test('UI-1 GPR1: a trap an earlier GO of the message rolled is not rolled again by a later one', async () => {
++    const chat = upTo(49);
++    delete chat[49].extra.avereth;
++    // the archived plan: GO part 3, GO the hall (its way passes part 3 again)
++    const plan = JSON.parse(FX.answers['49'][0].content);
++    plan.commands[0] = { seq: 1, type: 'go', to: S2, quote: plan.commands[0].quote };
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify(plan) }]) });
++    const o = outcomeOf(chat, 49);
++    const springs = o.conditionals.filter((k) => k.kind === 'spring');
++    assert.equal(springs.length, 1, 'feat.1 once, for the first GO (its destination)');
++    assert.equal(springs[0].seq, 1);
++    assert.equal(evs(chat, 49, 'check.recorded').length, 0, 'rolled, booked only on arrival');
++});
++
++test('UI-1 case 36 (R3c): a feature named by its id at another place is not copied; a same-named new trap in a room of no trap of this turn may still be told', async () => {
++    const chat = upTo(48);
++    chat.push({ mes: 'I search part 4 for anything I missed.', is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([{ purpose: 'plan', content: JSON.stringify({ commands: [{ seq: 1, type: 'activity', kind: 'search', what: 'anything I missed', minutes: null, until: null, quote: 'I search part 4 for anything I missed' }] }) }]) });
++    chat.push({ mes: 'In a corner of part 4 he finds a swept ring with a chipped stone bowl of its own, a second pressure plate.', is_user: false, is_system: false, extra: {} });
++    assert.ok(processReplyAny(chat, 50, content, {}).extract);
++    await runExtraction(chat, 50, content, scripted([{ purpose: 'extract', content: JSON.stringify({ scene: 'here', expected: { 1: { done: true } }, deltas: [
++        { seq: 1, type: 'feature', feature: 'feat.1', name: 'swept ring with chipped stone bowl', kind: 'hazard', hidden: false, status: 'active', trigger: 'enter', on: null, stat: null, difficulty: null, harm: null },
++        { seq: 2, type: 'feature', feature: 'swept ring with chipped stone bowl', name: 'swept ring with chipped stone bowl', kind: 'hazard', hidden: false, status: 'active', trigger: 'enter', on: null, stat: null, difficulty: null, harm: null },
++    ], memory: null }) }]));
++    const s = foldChat(chat).state;
++    const rejected = evs(chat, 50, 'delta.rejected').map((e) => [e.d.item?.seq, e.d.rule]);
++    assert.deepEqual(rejected.find((r) => r[0] === 1), [1, 'elsewhere'], 'by id: feat.1 of part 2 is never copied');
++    const made = Object.values(s.features).filter((f) => f.at === S4 && /swept ring/.test(f.name));
++    assert.equal(made.length, 1, 'by name in a room of no trap of this turn: a new feature of part 4 (two rooms, two plates)');
++    assert.equal(s.features['feat.1'].at, S2);
++});
++
++// ------------------------------------------------------------------------------------------------ part A: choices
++test('UI-1 cases 22, 39 (D10, GPR3): inside the Dungeon only its ways and the combined way out; never a room as a far destination; four shown, the rest under "Mehr"', () => {
++    const s = foldChat(upTo(48)).state;
++    const t = travelOptions(s, content);
++    assert.equal(t.situation.kind, 'inside');
++    const out = t.options.filter((o) => o.group === 'out');
++    assert.deepEqual(out.map((o) => o.to), [HALL, TOWN], 'the ready contract\'s hall of the town he set out from, then that place');
++    assert.ok(out.every((o) => o.scope === 'destination' && !o.disabled));
++    assert.ok(t.options.every((o) => o.group === 'exits' || o.group === 'out'), 'no far place, no "Weiter nach" before the situation is known');
++    assert.ok(!t.options.some((o) => o.group === 'out' && typeof o.to === 'string' && o.to.startsWith(CATA + '.')));
++    assert.ok(t.options.some((o) => o.label === 'Zum Ausgang: Old Crown Catacombs' && !o.disabled));
++    // GPR3: more destinations of the same sources stay choosable (#go too), only the view folds them
++    const more = structuredClone(s);
++    for (let i = 0; i < 6; i++) {
++        const id = `loc.test_goal_${i}`;
++        more.places[id] = { id, name: `Goal ${i}`, kind: 'site', parent: TOWN, known: 'visited' };
++        more.intents[`intent.t${i}`] = { id: `intent.t${i}`, goal: `reach Goal ${i}`, place: id, status: 'active' };
++    }
++    const m = travelOptions(more, content).options.filter((o) => o.group === 'out');
++    assert.ok(m.length > OUT_SHOWN && m.filter((o) => !o.more).length === OUT_SHOWN);
++    assert.ok(travelById(more, content, 'loc.test_goal_5'), '#go reaches a destination shown only under "Mehr"');
++});
++
++test('UI-1 case 38 (GPR3): a hidden trap or bar on the way changes nothing of what is offered, its order, its text or whether it is open', () => {
++    const s = foldChat(upTo(48)).state;
++    const strip = (x) => JSON.stringify(travelOptions(x, content).options.map(({ key, label, sub, tags, disabled, group, rank, scope, more }) => ({ key, label, sub, tags, disabled, group, rank, scope, more })));
++    const without = structuredClone(s);
++    delete without.features['feat.1'];
++    assert.equal(strip(s), strip(without), 'the hidden trap in part 2');
++    // a hidden bar on the way from part 2 to part 1
++    const barred = structuredClone(s);
++    const link = Object.values(barred.links).find((l) => [l.a, l.b].includes(S1) && [l.a, l.b].includes(S2));
++    barred.features['feat.8'] = { id: 'feat.8', at: S2, name: 'hidden portcullis', kind: 'obstacle', hidden: true, status: 'active' };
++    link.feature = 'feat.8';
++    assert.equal(strip(s), strip(barred), 'a hidden bar is not told');
++    // a known bar: closed with its reason
++    barred.features['feat.8'].hidden = false;
++    const known = travelOptions(barred, content).options.find((o) => o.label.startsWith('Zum Ausgang'));
++    assert.match(known.disabled, /versperrt: hidden portcullis/);
++});
++
++test('UI-1 cases 9, 10, 21 (D4, UI-R2): #go reaches every open choice by its id: from outside the gate, at the gate going in; not a refused or unknown id', () => {
++    const chat = upTo(48);
++    // in the town with the Dungeon known (the M48 world, Alaric put at the hall; the options are a pure function)
++    const town = structuredClone(foldChat(chat).state);
++    town.scene.at = HALL;
++    const gate = travelById(town, content, CATA);
++    assert.equal(gate?.gate, true, 'from outside: its gate first');
++    assert.equal(gate.label, 'Zum Tor: Old Crown Catacombs');
++    assert.equal(travelCommands(gate)[0].gateFirst, true);
++    assert.equal(travelById(town, content, S2), null, 'a room of the Dungeon is no destination from outside');
++    const inside = foldChat(chat).state;
++    assert.equal(travelById(inside, content, HALL)?.group, 'out', 'inside: the combined way out by its id');
++    assert.equal(travelById(inside, content, 'loc.nowhere'), null);
++    // at the gate: going in is the one option with the gate's id
++    const atGate = structuredClone(inside);
++    atGate.scene.at = CATA;
++    const enter = travelById(atGate, content, CATA);
++    assert.equal(enter?.enter, true);
++    assert.match(enter.sub, /Gebühr|Zugang|frei|Pass|erlassen|voll|Gilden/);
++});
++
++test('UI-1 case 16, 40 (D11): one stealth switch; scope action for a step within the Dungeon, destination for the way out and on', () => {
++    const s = foldChat(upTo(48)).state;
++    const t = travelOptions(s, content);
++    const exit = t.options.find((o) => o.to === CATA);
++    const out = t.options.find((o) => o.to === HALL);
++    assert.deepEqual(stealthOf(exit), { label: 'Leise gehen', scope: 'action' });
++    assert.deepEqual(stealthOf(out), { label: 'Leise ankommen', scope: 'destination' });
++    assert.deepEqual(travelCommands(out, { stealth: true })[0].manner, { kind: 'stealth', scope: 'destination' });
++    assert.deepEqual(travelCommands(exit, { stealth: true })[0].manner, { kind: 'stealth', scope: 'action' });
++    const v = validateActionSelection({ id: 'x', kind: 'go', move: 'go', to: HALL, label: out.label, stealth: true }, s, content);
++    assert.ok(v.ok);
++    assert.deepEqual(v.mapped.commands[0].manner, { kind: 'stealth', scope: 'destination' });
++});
++
++test('UI-1 cases 1, 24, 30 (equality): the typed choice in "Text ist nur Rollenspiel" plays the same GO as #go, without a planner call; opening and choosing make nothing', async () => {
++    const base = upTo(48);
++    const before = JSON.stringify(foldChat(base).state);
++    const t = travelOptions(foldChat(base).state, content);
++    const exit = t.options.find((o) => o.to === CATA);
++    assert.ok(validateActionSelection({ id: 'x', kind: 'go', move: 'go', to: CATA, label: exit.label }, foldChat(base).state, content).ok);
++    assert.equal(JSON.stringify(foldChat(base).state), before, 'reading and choosing change nothing');
++    const a = structuredClone(base), b = structuredClone(base);
++    const calls = [];
++    await typed(a, { id: 'sel-1', kind: 'go', move: 'go', to: CATA, label: exit.label }, { calls });
++    assert.deepEqual(calls, [], 'no planner call in hud_roleplay');
++    b.push({ mes: '#go ' + CATA, is_user: true, is_system: false, extra: {} });
++    await prepareGenerationAsync(b, content, { type: 'normal', llm: scripted([]) });
++    const norm = (chat) => rec(chat.at(-1)).events.filter((e) => !['turn.begun', 'cmd.interpreted', 'cmd.resolved', 'outcome.recorded', 'intent.set'].includes(e.t)).map((e) => ({ ...e, d: { ...e.d, quote: undefined, input: undefined } }));
++    assert.deepEqual(norm(a), norm(b), 'the same events apart from the input quotes');
++    const ga = outcomeOf(a, a.length - 1).auth.gos, gb = outcomeOf(b, b.length - 1).auth.gos;
++    assert.deepEqual(ga.map((g) => [g.to, g.mode, g.stop ?? null]), gb.map((g) => [g.to, g.mode, g.stop ?? null]));
++    const ca = outcomeOf(a, a.length - 1).conditionals.map((k) => [k.kind, k.feature, k.success]), cb = outcomeOf(b, b.length - 1).conditionals.map((k) => [k.kind, k.feature, k.success]);
++    assert.deepEqual(ca, cb, 'the same trap roll');
++});
++
++test('UI-1 case 25: a stale choice is refused without a turn or a call', async () => {
++    const chat = upTo(48);
++    const calls = [];
++    const label = 'Reise: x';
++    chat.push({ mes: label, is_user: true, is_system: false, extra: { avereth_action_input: { v: 1, id: 'in-1', revision: 1, base_revision: 'stale', encounter: null, mode: 'hud_roleplay', selection: { id: 's', kind: 'go', move: 'go', to: CATA, label: 'x' }, text: label, label } } });
++    const r = await prepareGenerationAsync(chat, content, { type: 'normal', llm: scripted([], calls) });
++    assert.deepEqual(calls, []);
++    assert.match(rec(chat.at(-1)).action_error || r.notice || '', /Welt hat sich/);
++    assert.equal(rec(chat.at(-1)).events?.length || 0, 0);
++});
++
++test('UI-1 cases 17, 20, 44 (UI-R1): the mixed mode binds a travel step by type and destination; the host puts its own command back; a second GO to the same place is refused, one to another place is a normal further leg', () => {
++    const s = foldChat(upTo(48)).state;
++    const sel = { id: 'sel', kind: 'go', move: 'go', to: HALL, label: 'Hinaus und weiter: Adventurers\' Guild hall, Alderwatch', stealth: true };
++    const input = { selection: sel, text: 'I go home and turn the contract in.' };
++    assert.deepEqual(hudCommands(sel), [{ seq: 1, type: 'go', to: HALL }]);
++    // the planner's bound GO without a quote and without the host's fields is accepted (UI-R1: quote, gateFirst, manner)
++    const ok = reconcileHudPlan({ ...input, selection: { ...sel, stealth: undefined } }, [{ seq: 1, type: 'go', to: HALL }, { seq: 2, type: 'quest.turn_in', quest: QUEST, quote: 'turn the contract in', needs: 1 }], { id: 'sel', decision: 'use', seqs: [1] });
++    assert.ok(ok.ok, ok.reason);
++    // a second GO to the same destination: the choice stands twice in the plan
++    const dup = reconcileHudPlan({ ...input, selection: { ...sel, stealth: undefined } }, [{ seq: 1, type: 'go', to: HALL }, { seq: 2, type: 'go', to: HALL, quote: 'I go home' }], { id: 'sel', decision: 'use', seqs: [1] });
++    assert.equal(dup.ok, false);
++    // a GO to another place first (User20 seq 1): a normal further leg
++    const leg = reconcileHudPlan({ ...input, selection: { ...sel, stealth: undefined } }, [{ seq: 1, type: 'go', to: S3, quote: 'I go home' }, { seq: 2, type: 'go', to: HALL }], { id: 'sel', decision: 'use', seqs: [2] });
++    assert.ok(leg.ok, leg.reason);
++    // with stealth chosen the host keeps the planner's one-leg rule itself
++    const quiet = reconcileHudPlan(input, [{ seq: 1, type: 'go', to: S3, quote: 'I go home' }, { seq: 2, type: 'go', to: HALL }], { id: 'sel', decision: 'use', seqs: [2] });
++    assert.equal(quiet.ok, false);
++    assert.match(quiet.reason, /eine Reiseetappe/);
++    assert.ok(validateActionSelection(sel, s, content).ok);
++});
++
++test('UI-1 case 17 (host rewrite): in the mixed mode the bound planner GO is replaced by the host\'s checked command, seq and needs kept', async () => {
++    const chat = upTo(48);
++    const sel = { id: 'sel', kind: 'go', move: 'go', to: HALL, label: 'Hinaus und weiter: Adventurers\' Guild hall, Alderwatch', stealth: true };
++    const calls = [];
++    const plan = { commands: [{ seq: 1, type: 'go', to: HALL }, { seq: 2, type: 'quest.turn_in', quest: QUEST, quote: 'turn the contract in' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } };
++    await typed(chat, sel, { text: 'I head home and turn the contract in.', mode: 'hud_free', answers: [{ purpose: 'plan', content: JSON.stringify(plan) }], calls });
++    assert.deepEqual(calls, ['plan']);
++    const o = outcomeOf(chat, chat.length - 1);
++    assert.ok(o, rec(chat.at(-1)).action_error);
++    const go = o.auth.gos.find((g) => g.to === HALL);
++    assert.deepEqual(go.manner, { kind: 'stealth', scope: 'destination' }, 'the host\'s stealth scope, not the planner\'s');
++    assert.ok(o.resolutions.some((r) => r.type === 'quest.turn_in'));
++});
++
++test('UI-1: the target source is read only and #go reaches the same option set (no event, no roll, no clock)', () => {
++    for (const n of [12, 24, 36, 48, 52]) {
++        const chat = FX.chat.slice(0, n + 1);
++        const s = foldChat(chat).state;
++        const was = JSON.stringify(s);
++        const t = travelOptions(s, content);
++        assert.equal(JSON.stringify(s), was, `M${n}: options change nothing`);
++        for (const o of t.options.filter((x) => !x.disabled && x.kind === 'go' && typeof x.to === 'string')) {
++            const c = travelChoice(s, content, { to: o.to, gate: !!o.gate, enter: !!o.enter });
++            assert.ok(c, `M${n}: ${o.key} is a valid choice`);
++            assert.ok(travelById(s, content, o.to), `M${n}: #go ${o.to}`);
++        }
++    }
++});
+diff --git a/avereth-engine/tests/v4/fixtures/user20_270.json.gz b/avereth-engine/tests/v4/fixtures/user20_270.json.gz
+new file mode 100644
+index 00000000..c21f0c63
+Binary files /dev/null and b/avereth-engine/tests/v4/fixtures/user20_270.json.gz differ
+diff --git a/avereth-engine/tools/st_live/continuity_revision_smoke.mjs b/avereth-engine/tools/st_live/continuity_revision_smoke.mjs
+index 6c37329b..3dbc18f4 100644
+--- a/avereth-engine/tools/st_live/continuity_revision_smoke.mjs
++++ b/avereth-engine/tools/st_live/continuity_revision_smoke.mjs
+@@ -11,13 +11,12 @@ import { createInstance, writeConfig, seedProfile } from './live/profile.mjs';
+ import { startServer } from './live/server.mjs';
+ import { startStub, STUB_MODEL } from './live/stub_provider.mjs';
+ import { handoverCase, checkHandover } from './live/revision_handover.mjs';
++import { ST_COMMIT } from './sandbox.mjs';
+ 
+ const st = process.env.AVERETH_ST_DIR;
+ assert(st, 'Set AVERETH_ST_DIR to the pinned SillyTavern checkout.');
+-assert.equal(
+-    execFileSync('git', ['-C', st, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+-    '7e8663cd9c184a550b37238218bdd32c6efc68e9'
+-);
++// the accepted pin of tools/st_live/sandbox.mjs (1.19.1 since E0; AVERETH_ST_VERSION=1.19.0 for a comparison run)
++assert.equal(execFileSync('git', ['-C', st, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), ST_COMMIT);
+ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'avereth-revision-check-'));
+ const file = (name) => path.join(dir, name);
+ console.log('Artifacts:', dir);
+diff --git a/avereth-engine/tools/st_live/host_contract_smoke.mjs b/avereth-engine/tools/st_live/host_contract_smoke.mjs
+new file mode 100644
+index 00000000..b705aba3
+--- /dev/null
++++ b/avereth-engine/tools/st_live/host_contract_smoke.mjs
+@@ -0,0 +1,132 @@
++// UI-0 (E0, recherche/AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md §6.1): the SillyTavern host contract this
++// engine relies on, checked in the isolated sandbox with the mock provider. It reports early when a SillyTavern update
++// breaks an assumption: the context members, event names, DOM anchors and native modules the extension uses, the
++// generate interceptor of the manifest, the rendering of extra.display_text, and the order of the host events of one
++// narrated turn and one swipe (recorded in full, so two SillyTavern versions can be compared line by line).
++//
++// It only observes: listeners are added and removed again, the interceptor is wrapped and restored, nothing is saved,
++// no model is called by the probe itself. Start it after character creation, finish it after the base turns.
++
++/** Events the extension listens to today, and the two the turn card of E4 needs. */
++export const CONTRACT_EVENTS = ['CHAT_CHANGED', 'MESSAGE_RECEIVED', 'MESSAGE_SENT', 'MESSAGE_EDITED', 'MESSAGE_SWIPED', 'MESSAGE_DELETED',
++    'MESSAGE_UPDATED', 'GENERATION_STARTED', 'GENERATION_AFTER_COMMANDS', 'GENERATION_ENDED', 'GENERATION_STOPPED',
++    'CHAT_COMPLETION_SETTINGS_READY', 'STREAM_TOKEN_RECEIVED', 'CHARACTER_MESSAGE_RENDERED', 'USER_MESSAGE_RENDERED'];
++/** Context functions and members read or called by index.js, src/ and the composer. */
++export const CONTRACT_FUNCTIONS = ['saveChat', 'reloadCurrentChat', 'generate', 'generateRaw', 'saveSettingsDebounced', 'setExtensionPrompt',
++    'addOneMessage', 'getCurrentChatId', 'getRequestHeaders', 'substituteParams', 'updateMessageBlock', 'selectCharacterById'];
++export const CONTRACT_MEMBERS = ['chat', 'chatMetadata', 'characters', 'characterId', 'extensionSettings', 'eventSource', 'mainApi', 'chatCompletionSettings'];
++/** DOM anchors of the composer, the replies and the background layer. */
++export const CONTRACT_ANCHORS = ['#send_form', '#send_textarea', '#send_but', '#mes_stop', '#chat', '#bg1', '#extensions_settings2'];
++
++export async function hostContractStart({ page }) {
++    return page.evaluate(async ({ events, fns, members, anchors }) => {
++        const c = SillyTavern.getContext();
++        const ev = c.eventTypes || c.event_types || {};
++        const host = await import('/script.js').catch(() => ({}));
++        const sse = await import('/scripts/sse-stream.js').catch(() => ({}));
++        const statics = {
++            eventNames: Object.fromEntries(events.map((k) => [k, typeof ev[k] === 'string'])),
++            functions: Object.fromEntries(fns.map((k) => [k, typeof c[k] === 'function'])),
++            members: Object.fromEntries(members.map((k) => [k, k in c])),
++            makeLast: typeof c.eventSource?.makeLast === 'function' && typeof c.eventSource?.removeListener === 'function',
++            nativeSave: typeof host.cancelDebouncedChatSave === 'function' && 'isChatSaving' in host,
++            messageFormatting: typeof host.messageFormatting === 'function',
++            sseStream: typeof sse.default === 'function',
++            interceptor: typeof globalThis.averethInterceptor === 'function',
++            anchors: Object.fromEntries(anchors.map((sel) => [sel, !!document.querySelector(sel)])),
++            messageText: !!document.querySelector('#chat .mes[mesid] .mes_text'),
++            chatMetadataObject: !!c.chatMetadata && typeof c.chatMetadata === 'object',
++        };
++        // the recorder: every contract event with its first argument, and every interceptor call, in one sequence
++        const log = [];
++        const listeners = [];
++        for (const k of events) {
++            if (typeof ev[k] !== 'string') continue;
++            const f = (a) => log.push({ e: k, a: typeof a === 'number' || typeof a === 'string' ? a : null, n: SillyTavern.getContext().chat.length });
++            c.eventSource.on(ev[k], f);
++            listeners.push([ev[k], f]);
++        }
++        const original = globalThis.averethInterceptor;
++        let intercepted = 0;
++        if (typeof original === 'function') {
++            globalThis.averethInterceptor = async function (...args) {
++                intercepted++;
++                log.push({ e: 'INTERCEPTOR', a: args[3] ?? null, n: SillyTavern.getContext().chat.length, user: !!args[0]?.at?.(-1)?.is_user });
++                return original.apply(this, args);
++            };
++        }
++        window.__averethContract = { statics, log, stop() {
++            for (const [k, f] of listeners) c.eventSource.removeListener(k, f);
++            if (typeof original === 'function') globalThis.averethInterceptor = original;
++            return intercepted;
++        } };
++        return statics;
++    }, { events: CONTRACT_EVENTS, fns: CONTRACT_FUNCTIONS, members: CONTRACT_MEMBERS, anchors: CONTRACT_ANCHORS });
++}
++
++/** Index of the first entry of event e at or after `from` in the log, -1 if none. */
++const at = (log, e, from = 0) => { for (let i = from; i < log.length; i++) if (log[i].e === e) return i; return -1; };
++
++/**
++ * The checks and the recorded sequences. `turn` is the player text of the first narrated base turn, `swiped` the text
++ * of the base turn whose reply is swiped (run_c.mjs: 'world').
++ */
++export async function hostContractFinish({ page, turn, swiped }) {
++    const r = await page.evaluate(({ turn, swiped }) => {
++        const p = window.__averethContract;
++        const intercepted = p.stop();
++        const c = SillyTavern.getContext();
++        const userIndex = (t) => c.chat.findIndex((m) => m.is_user && m.mes === t);
++        // display_text: what the engine stores as the visible text of a reply is what SillyTavern shows
++        const shown = [...document.querySelectorAll('#chat .mes[mesid]')].map((el) => ({ id: Number(el.getAttribute('mesid')), text: el.querySelector('.mes_text')?.innerText || '' }));
++        const withDisplay = c.chat.map((m, i) => ({ i, d: m.extra?.display_text })).filter((x) => typeof x.d === 'string' && x.d.length > 40);
++        const displayRendered = withDisplay.length > 0 && withDisplay.every((x) => {
++            const el = shown.find((s) => s.id === x.i);
++            if (!el) return true; // not in the rendered window
++            const probe = x.d.replace(/[`*_#>|]/g, ' ').split(/\s+/).filter((w) => w.length > 5).slice(0, 4);
++            return probe.every((w) => el.text.includes(w.replace(/[^\w'-]/g, '')) || el.text.includes(w));
++        });
++        return { log: p.log, intercepted, statics: p.statics, userTurn: userIndex(turn), userSwiped: userIndex(swiped), displayRendered,
++            bg: !!document.querySelector('#bg1') && typeof getComputedStyle(document.querySelector('#bg1')).backgroundImage === 'string' };
++    }, { turn, swiped });
++    const { log } = r;
++    // the sequence of the first narrated turn: from the first MESSAGE_SENT of its user message to its MESSAGE_RECEIVED
++    const sent = log.findIndex((x) => x.e === 'MESSAGE_SENT' && x.a === r.userTurn);
++    const startOf = (i) => { let j = i; while (j > 0 && !['GENERATION_STARTED'].includes(log[j].e)) j--; return j; };
++    const s0 = sent >= 0 ? startOf(sent) : -1;
++    const received = sent >= 0 ? log.findIndex((x, i) => i > sent && x.e === 'MESSAGE_RECEIVED' && x.a === r.userTurn + 1) : -1;
++    const rendered = received >= 0 ? log.findIndex((x, i) => i > received && x.e === 'CHARACTER_MESSAGE_RENDERED' && x.a === r.userTurn + 1) : -1;
++    const turnLog = s0 >= 0 && received >= 0 ? log.slice(s0, Math.max(received, rendered) + 1) : [];
++    const swipe = log.findIndex((x) => x.e === 'MESSAGE_SWIPED' && x.a === r.userSwiped + 1);
++    const swipeEnd = swipe >= 0 ? log.findIndex((x, i) => i > swipe && x.e === 'MESSAGE_RECEIVED' && x.a === r.userSwiped + 1) : -1;
++    const swipeLog = swipe >= 0 && swipeEnd >= 0 ? log.slice(swipe, swipeEnd + 2) : [];
++    const ix = (e) => at(turnLog, e);
++    const seq = (a) => a.map((x) => `${x.e}${x.a === null || x.a === undefined ? '' : `(${x.a})`}`);
++    const checks = {
++        eventNames: Object.values(r.statics.eventNames).every(Boolean),
++        contextFunctions: Object.values(r.statics.functions).every(Boolean),
++        contextMembers: Object.values(r.statics.members).every(Boolean),
++        listenerOrdering: r.statics.makeLast,
++        nativeSaveExports: r.statics.nativeSave,
++        sseStreamModule: r.statics.sseStream,
++        messageFormatting: r.statics.messageFormatting,
++        interceptorRegistered: r.statics.interceptor,
++        domAnchors: Object.values(r.statics.anchors).every(Boolean) && r.statics.messageText,
++        chatMetadataReadable: r.statics.chatMetadataObject,
++        // the engine binds the HUD input to the save before MESSAGE_SENT (action_composer) …
++        afterCommandsBeforeSent: ix('GENERATION_AFTER_COMMANDS') >= 0 && ix('MESSAGE_SENT') > ix('GENERATION_AFTER_COMMANDS'),
++        // … builds its block in the interceptor with the user message already in the chat …
++        interceptorSeesUserMessage: ix('INTERCEPTOR') > ix('MESSAGE_SENT') && turnLog[ix('INTERCEPTOR')]?.user === true,
++        // … finds the block in the outgoing request …
++        interceptorBeforeRequest: ix('CHAT_COMPLETION_SETTINGS_READY') > ix('INTERCEPTOR'),
++        // … and renders after the reply is stored (turn card of E4)
++        userRenderedAfterSent: ix('USER_MESSAGE_RENDERED') > ix('MESSAGE_SENT'),
++        characterRenderedAfterReceived: rendered > received && received > sent,
++        generationEnded: ix('GENERATION_ENDED') > ix('GENERATION_STARTED'),
++        swipeRegenerates: swipeLog.length > 0 && at(swipeLog, 'INTERCEPTOR') > 0 && at(swipeLog, 'MESSAGE_RECEIVED') > at(swipeLog, 'INTERCEPTOR'),
++        interceptorCalled: r.intercepted > 0,
++        displayTextRendered: r.displayRendered,
++        backgroundLayer: r.bg,
++    };
++    return { checks, sequences: { turn: seq(turnLog), swipe: seq(swipeLog) }, statics: r.statics };
++}
+diff --git a/avereth-engine/tools/st_live/isolated.mjs b/avereth-engine/tools/st_live/isolated.mjs
+index fca2c503..5833a593 100644
+--- a/avereth-engine/tools/st_live/isolated.mjs
++++ b/avereth-engine/tools/st_live/isolated.mjs
+@@ -4,7 +4,8 @@
+ //   npm run smoke:st:clean               remove the sandbox (only a marked one, never while a run holds it)
+ //   node tools/st_live/isolated.mjs --mode standard|failsoft|base
+ // The sandbox (tools/st_live/sandbox.mjs) is a marked directory of its own (default: <tmp>/avereth-st-sandbox,
+-// AVERETH_ST_SANDBOX for another new or marked one) with SillyTavern 1.19.0 checked out and installed by npm. The
++// AVERETH_ST_SANDBOX for another new or marked one) with the pinned SillyTavern (1.19.1 since E0; AVERETH_ST_VERSION
++// for another accepted pin) checked out and installed by npm. The
+ // smoke itself is the existing tools/st_live/run_c.mjs with its mock provider (no API key); the engine is this checkout.
+ // Nothing outside the sandbox is written, no process but our own is stopped, a busy port stops the run.
+ import fs from 'node:fs';
+@@ -24,9 +25,13 @@ const flag = (f) => args.includes(f);
+ const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
+ 
+ // the module smokes of run_c.mjs: "standard" is all of them, "failsoft" the same with the failsoft probes
+-const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP'];
++const MODULES = ['FINANCE', 'SAVE_RECOVERY', 'FETCH', 'STEALTH', 'UI', 'CONTINUITY', 'BOARD159', 'QOL160', 'UI161', 'PULSE162', 'PULSE164', 'PULSE167', 'NPC169', 'NPC172', 'PILOT01', 'ACTION_HOST', 'ACTION_HUD', 'ACTION_REVIEW', 'USER05', 'NATIVE_WORLD', 'USER07_CAMP', 'HOST_CONTRACT'];
+ const MODES = {
+     party217: {AVERETH_SMOKE_PARTY217:'1'},
++    // UI-0 (E0): the host contract over the base turns (tools/st_live/host_contract_smoke.mjs)
++    host_contract: { AVERETH_SMOKE_HOST_CONTRACT: '1' },
++    // UI-1 (E1, .271): "Wege & Ziele", typed travel, D9, #go, R1 (tools/st_live/travel271_smoke.mjs)
++    travel271: { AVERETH_SMOKE_TRAVEL271: '1' },
+     base: {},
+     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
+     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },
+diff --git a/avereth-engine/tools/st_live/live/user13_surrender_browser.mjs b/avereth-engine/tools/st_live/live/user13_surrender_browser.mjs
+index 3e1d48e7..d0675943 100644
+--- a/avereth-engine/tools/st_live/live/user13_surrender_browser.mjs
++++ b/avereth-engine/tools/st_live/live/user13_surrender_browser.mjs
+@@ -8,9 +8,11 @@ import {createInstance,writeConfig,seedProfile} from './profile.mjs';
+ import {freePort,startServer} from './server.mjs';
+ import {startStub,STUB_MODEL} from './stub_provider.mjs';
+ import {foldChat} from '../../../src/host.js';
++import {ST_PINS} from '../sandbox.mjs';
+ // Arguments: original User13 chat.jsonl and an installed SillyTavern 1.19 tree.
+ const [archive,st]=process.argv.slice(2);
+-assert.equal(JSON.parse(fs.readFileSync(path.join(st,'package.json'))).version,'1.19.0');
++// an accepted SillyTavern pin of tools/st_live/sandbox.mjs (1.19.0 or, since E0, 1.19.1)
++assert.ok(Object.hasOwn(ST_PINS,JSON.parse(fs.readFileSync(path.join(st,'package.json'))).version));
+ const src=fileURLToPath(new URL('../../../',import.meta.url));
+ const original=fs.readFileSync(archive,'utf8').trim().split('\n').slice(1).map(JSON.parse);
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'avereth214-wire-'));
+diff --git a/avereth-engine/tools/st_live/party217_smoke.mjs b/avereth-engine/tools/st_live/party217_smoke.mjs
+index 5cf1f558..d589cf1b 100644
+--- a/avereth-engine/tools/st_live/party217_smoke.mjs
++++ b/avereth-engine/tools/st_live/party217_smoke.mjs
+@@ -36,7 +36,7 @@ export async function partySmoke({page,calls,send,idle,out,onReload}) {
+                 return {theme:getComputedStyle(close).backgroundColor===getComputedStyle(peer).backgroundColor,statusFirst:!!(status.compareDocumentPosition(home)&Node.DOCUMENT_POSITION_FOLLOWING),
+                     single:[...document.querySelectorAll('[data-avereth-party]')].filter(el=>el.checkVisibility()).length===1,
+                     route:document.querySelector('#avereth-rest').classList.contains('avereth-shop') &&
+-                        [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent==='Bekannte Wege')};
++                        [...document.querySelectorAll('.avereth-shop > summary')].some(el=>el.textContent.startsWith('Wege & Ziele'))}; // UI-1: "Bekannte Wege" became "Wege & Ziele"
+             });
+             Object.assign(checks,layout);
+         }
+diff --git a/avereth-engine/tools/st_live/run_c.mjs b/avereth-engine/tools/st_live/run_c.mjs
+index bbf8810b..1dd6fdf4 100644
+--- a/avereth-engine/tools/st_live/run_c.mjs
++++ b/avereth-engine/tools/st_live/run_c.mjs
+@@ -1,4 +1,6 @@
+ import { partySmoke, partyResponse } from './party217_smoke.mjs';
++import { hostContractStart, hostContractFinish } from './host_contract_smoke.mjs';
++import { travelSmoke, travelResponse } from './travel271_smoke.mjs';
+ import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
+ import { hostCostSmoke } from './host_cost_smoke.mjs';
+ import { prefixSmoke } from './prompt_prefix_smoke.mjs';
+@@ -204,7 +206,7 @@ const mock = http.createServer(async (req, res) => {
+         narrated.set(t?.key, n);
+         text = t ? (n > 1 && t.swipe ? t.swipe : t.reply || 'The world waits.') : 'The world waits.';
+     }
+-    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? text;
++    text=partyResponse(purpose,j) ?? user05Response(purpose,j) ?? travelResponse(purpose,j) ?? text;
+     if (process.env.AVERETH_SMOKE_EMPTY_NARRATOR === '1' && purpose === 'narrator' && lastUser.includes(TURNS[0].player) && narrated.get('burrow') === 1) text = '';
+     const probe = probeMode || financeMode || fetchProbeMode || stealthProbeMode;
+     if (probeMode && ((purpose === 'plan' && users.includes('FAILSOFT_PLANNER')) || purpose === 'extract')) text='{bad';
+@@ -504,6 +506,9 @@ try {
+         };
+         fetchProbeMode = false;
+     }
++    // UI-0 (E0): the host contract, observed over the base turns (a narrated turn and a swipe), nothing changed
++    const hostContract = process.env.AVERETH_SMOKE_HOST_CONTRACT === '1';
++    if (hostContract) await hostContractStart({ page });
+     for (const t of TURNS) {
+         await send(t.player);
+         const view = await driver.view();
+@@ -517,6 +522,12 @@ try {
+             steps.swipe = { look: await look(t.player), state: await fold(), plans: calls.filter((c) => c.purpose === 'plan').length };
+         }
+     }
++    let hostContractChecks = null;
++    if (hostContract) {
++        const contractResult = await hostContractFinish({ page, turn: TURNS[0].player, swiped: TURNS.find((t) => t.key === 'world').player });
++        fs.writeFileSync(path.join(HERE, 'host_contract.json'), JSON.stringify(contractResult, null, 1));
++        hostContractChecks = contractResult.checks;
++    }
+     // This probe reuses the base Barkscorpion prefix, before later modules replace the chat with historical fixtures.
+     let nativeWorldChecks=null;
+     if(process.env.AVERETH_SMOKE_NATIVE_WORLD==='1'){stealthProbeMode=true;nativeWorldChecks=await nativeWorldSaveSmoke({page,send,idle,calls,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});stealthProbeMode=false;}
+@@ -582,6 +593,13 @@ try {
+         partyChecks=await partySmoke({page,send,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
+         stealthProbeMode=false;
+     }
++    // UI-1 (E1, .271): "Wege & Ziele", the typed travel draft, D9, #go and R1 in the host (tools/st_live/travel271_smoke.mjs)
++    let travelChecks;
++    if (process.env.AVERETH_SMOKE_TRAVEL271==='1') {
++        stealthProbeMode=true;
++        travelChecks=await travelSmoke({page,idle,calls,out:HERE,onReload:()=>{driver=new Driver(page,{turnTimeoutMs:60000});}});
++        stealthProbeMode=false;
++    }
+     let streamingChecks;
+     if (process.env.AVERETH_SMOKE_NARRATOR_STREAMING === '1') {
+         stealthProbeMode = true;
+@@ -596,7 +614,7 @@ try {
+         stealthProbeMode = false;
+     }
+     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
+-    result = { partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
++    result = { hostContractChecks, travelChecks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+ } catch (error) {
+     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
+         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
+@@ -627,6 +645,8 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
+         emptyReportRecovered: sentEmptyExtraction && S('alias').look.next?.extraction?.status === 'applied' &&
+             S('alias').look.next.extraction.llm.map(c => c.purpose).join() === 'extract,extract_repair',
+     } : {}),
++    ...Object.fromEntries(Object.entries(result.hostContractChecks || {}).map(([k,v]) => [`hostContract_${k}`,v])),
++    ...Object.fromEntries(Object.entries(result.travelChecks || {}).map(([k,v]) => [`travel271_${k}`,v])),
+     ...result.streamingChecks,
+     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
+     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),
+diff --git a/avereth-engine/tools/st_live/sandbox.mjs b/avereth-engine/tools/st_live/sandbox.mjs
+index dad228fa..537eee8b 100644
+--- a/avereth-engine/tools/st_live/sandbox.mjs
++++ b/avereth-engine/tools/st_live/sandbox.mjs
+@@ -8,9 +8,20 @@ import fs from 'node:fs';
+ import os from 'node:os';
+ import path from 'node:path';
+ 
+-/** The SillyTavern the ST smokes were run and accepted with (tag and its commit; ST 1.19.0 asks Node >= 20). */
+-export const ST_VERSION = '1.19.0';
+-export const ST_COMMIT = '7e8663cd9c184a550b37238218bdd32c6efc68e9';
++/**
++ * The SillyTavern versions the ST smokes were run and accepted with (tag → commit; both ask Node >= 20). E0 of the UI
++ * master plan accepted 1.19.1 against the unchanged .270 (recherche/abnahme_271/E0_ST_1191.md); it is the technical
++ * test base since. AVERETH_ST_VERSION picks another accepted pin for a comparison run (only these, never a branch).
++ */
++export const ST_PINS = Object.freeze({ '1.19.0': '7e8663cd9c184a550b37238218bdd32c6efc68e9', '1.19.1': '82b64a45c34facbc98ff4b9f33c067d3ccab6a17' });
++export const ST_DEFAULT_VERSION = '1.19.1';
++export function stPin(requested = process.env.AVERETH_ST_VERSION) {
++    const version = requested || ST_DEFAULT_VERSION;
++    // a plain Error with the preflight stage: this runs while the module loads, before SandboxError is declared
++    if (!Object.hasOwn(ST_PINS, version)) throw Object.assign(new Error(`AVERETH_ST_VERSION=${version} is not an accepted SillyTavern pin (${Object.keys(ST_PINS).join(', ')})`), { stage: 'preflight' });
++    return { version, commit: ST_PINS[version] };
++}
++export const { version: ST_VERSION, commit: ST_COMMIT } = stPin();
+ export const ST_REPO = 'https://github.com/SillyTavern/SillyTavern.git';
+ export const ST_NODE_MAJOR = 20;
+ /** The ports run_c.mjs uses: SillyTavern and the mock provider in front of it. */
+diff --git a/avereth-engine/tools/st_live/travel271_smoke.mjs b/avereth-engine/tools/st_live/travel271_smoke.mjs
+new file mode 100644
+index 00000000..e556ef94
+--- /dev/null
++++ b/avereth-engine/tools/st_live/travel271_smoke.mjs
+@@ -0,0 +1,151 @@
++// UI-1 (E1, build .271): "Wege & Ziele", the typed travel draft, D9 on the way out of a Dungeon, #go and R1 in the
++// real SillyTavern host (cases 23–28 and 45 of the acceptance matrix). The world is User20 M48 from the engine's own
++// fixture (tests/v4/fixtures/user20_270.json.gz, the archived answers of M50 as the mock's reply). Opening, reading,
++// choosing and removing are checked to make no event and no provider call.
++import fs from 'node:fs';
++import path from 'node:path';
++import { gunzipSync } from 'node:zlib';
++
++let replies = null;
++export const travelResponse = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
++
++export async function travelSmoke({ page, idle, calls, onReload, out }) {
++    const base = '/scripts/extensions/third-party/avereth-engine/';
++    const engine = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
++    const fx = JSON.parse(gunzipSync(fs.readFileSync(path.join(engine, 'tests/v4/fixtures/user20_270.json.gz'))));
++    const answer = (i, purpose) => fx.answers[String(i)].find((a) => a.purpose === purpose).content;
++    const checks = {};
++    const shots = [];
++    async function seed(chat) {
++        await page.evaluate(async (chat) => {
++            const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat);
++            delete c.chatMetadata.pending_action_input; await c.saveChat(); await c.reloadCurrentChat();
++        }, chat);
++        onReload(); await idle();
++    }
++    const snap = () => page.evaluate(async (base) => {
++        const c = SillyTavern.getContext(), { foldChat } = await import(base + 'src/host.js'), f = foldChat(c.chat);
++        return { length: c.chat.length, at: f.state.scene.at, errors: f.errors.length, minute: f.state.clock.minute, feat1: f.state.features?.['feat.1'] || null,
++            events: c.chat.reduce((n, m) => n + (m.extra?.avereth?.events?.length || 0), 0) };
++    }, base);
++    const shot = async (name, width = 1180) => {
++        await page.setViewportSize({ width, height: 900 });
++        const file = path.join(out, `travel271_${name}_${width}.png`);
++        await page.screenshot({ path: file, fullPage: false }).catch(() => {});
++        shots.push(path.basename(file));
++    };
++    const quiet = async (label, work) => {
++        const before = await snap(), n = calls.length;
++        const r = await work();
++        const after = await snap();
++        checks[label] = calls.length === n && before.events === after.events && before.length === after.length;
++        return r;
++    };
++    try {
++        await seed(structuredClone(fx.chat.slice(0, 49)));
++        await page.setViewportSize({ width: 1180, height: 900 });
++        // 1. the panel: inside the Dungeon only its ways and the combined way out (D10), no far place (case 22)
++        const panel = await quiet('openReadNoCall', async () => {
++            await page.locator('#avereth-travel > summary').click();
++            await page.waitForSelector('#avereth-travel[open] [data-avereth-travel]');
++            return page.evaluate(() => ({
++                summary: document.querySelector('#avereth-travel > summary')?.textContent || '',
++                cards: [...document.querySelectorAll('#avereth-travel [data-avereth-travel]')].map((b) => ({ key: b.dataset.averethTravel, text: b.innerText, disabled: b.disabled })),
++                old: [...document.querySelectorAll('.avereth-shop > summary')].some((s) => s.textContent === 'Bekannte Wege'),
++            }));
++        });
++        checks.panelRenamed = panel.summary.startsWith('Wege & Ziele') && !panel.old;
++        checks.combinedOffered = panel.cards.some((c) => /Hinaus und weiter: Adventurers' Guild hall, Alderwatch/.test(c.text) && !c.disabled);
++        checks.exitOffered = panel.cards.some((c) => /Zum Ausgang: Old Crown Catacombs/.test(c.text));
++        checks.noFarFromInside = !panel.cards.some((c) => /Crownheart|Zum Tor/.test(c.text));
++        await shot('panel_inside');
++        // 2. choose: a draft with the stealth switch of this step (D11), no call, no event (case 24)
++        await quiet('chooseNoCall', async () => {
++            await page.locator('[data-avereth-travel="go:loc.alderwatch.guild_hall:"]').click();
++            await page.waitForSelector('#avereth-action-chip:not([hidden])');
++        });
++        const chosen = await page.evaluate(() => ({ chip: document.querySelector('#avereth-action-chip span')?.textContent || '',
++            stealth: document.querySelector('#avereth-travel-stealth')?.hidden === false ? document.querySelector('#avereth-travel-stealth span').textContent : null,
++            pressed: document.querySelector('[data-avereth-travel="go:loc.alderwatch.guild_hall:"]')?.getAttribute('aria-pressed'),
++            mode: document.querySelector('#avereth-action-mode')?.value }));
++        checks.draftChip = /^Reise: Hinaus und weiter: Adventurers' Guild hall, Alderwatch$/.test(chosen.chip) && chosen.pressed === 'true';
++        checks.stealthLabelDestination = chosen.stealth === 'Leise ankommen';
++        checks.roleplayDefault = chosen.mode === 'hud_roleplay';
++        await quiet('stealthToggleNoCall', async () => {
++            await page.locator('#avereth-travel-stealth input').check();
++            await page.locator('#avereth-travel-stealth input').uncheck();
++        });
++        await shot('draft');
++        await shot('draft', 820);
++        await page.setViewportSize({ width: 1180, height: 900 });
++        // 3. remove (case 24)
++        await quiet('removeNoCall', async () => {
++            await page.locator('#avereth-action-clear').click();
++        });
++        checks.removed = await page.evaluate(() => document.querySelector('#avereth-action-chip').hidden);
++        // 4. send: one turn without a planner call; the trap avoided, no stop (D9), the hall reached
++        replies = { narrator: fx.chat[50].mes, extract: answer(50, 'extract') };
++        await page.locator('[data-avereth-travel="go:loc.alderwatch.guild_hall:"]').click();
++        const n = calls.length, before = await snap();
++        // case 26: a second click on "Aktion senden" while the first runs books nothing twice
++        await page.locator('#avereth-action-send').click();
++        await page.locator('#avereth-action-send').click({ timeout: 2000 }).catch(() => {});
++        await idle();
++        const turn = calls.slice(n).map((c) => c.purpose);
++        const after = await snap();
++        const record = await page.evaluate(() => {
++            const c = SillyTavern.getContext(), u = c.chat.findLastIndex((m) => m.is_user);
++            const r = c.chat[u].extra?.avereth, input = c.chat[u].extra?.avereth_action_input;
++            const o = r?.events?.findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
++            return { mode: input?.mode, kind: input?.selection?.kind, gos: o?.auth?.gos?.map((g) => ({ to: g.to, stop: g.stop || null })), springs: o?.conditionals?.filter((k) => k.kind === 'spring').map((k) => ({ f: k.feature, ok: k.success, passed: !!k.passed })), users: c.chat.filter((m) => m.is_user).length };
++        });
++        checks.noPlannerForTyped = !turn.includes('plan') && turn.filter((p) => p === 'narrator').length === 1 && turn.includes('extract');
++        checks.typedRecorded = record.mode === 'hud_roleplay' && record.kind === 'go';
++        checks.oneTurnOnly = record.users === fx.chat.slice(0, 49).filter((m) => m.is_user).length + 1;
++        checks.d9NoStop = JSON.stringify(record.gos) === JSON.stringify([{ to: 'loc.alderwatch.guild_hall', stop: null }]) && record.springs?.length === 1 && record.springs[0].passed;
++        checks.arrivedHall = after.at === 'loc.alderwatch.guild_hall' && after.feat1?.status === 'disabled' && after.errors === 0;
++        checks.bookedOnce = after.events > before.events;
++        // 5. swipe: the same player turn and roll, the passage booked once (case 27, 45)
++        const swipeFrom = calls.length;
++        replies = { narrator: fx.chat[50].mes + ' The clerk looks up.', extract: answer(50, 'extract') };
++        await page.locator('#chat .last_mes .swipe_right').click();
++        await idle();
++        const swiped = await snap();
++        checks.swipeSameWorld = swiped.at === after.at && swiped.feat1?.status === 'disabled' && swiped.minute === after.minute;
++        checks.swipeNoPlanner = !calls.slice(swipeFrom).some((c) => c.purpose === 'plan');
++        const sameRecord = await page.evaluate(() => {
++            const c = SillyTavern.getContext(), u = c.chat.findLastIndex((m) => m.is_user);
++            return c.chat[u].extra?.avereth?.events?.filter((e) => e.t === 'outcome.recorded').length === 1;
++        });
++        checks.swipeKeepsRoll = sameRecord;
++        // 6. reload (case 28): the saved chat folds the same; nothing is guessed from a draft
++        await page.evaluate(async () => { const c = SillyTavern.getContext(); await c.saveChat(); await c.reloadCurrentChat(); });
++        onReload(); await idle();
++        const loaded = await snap();
++        checks.reloadSame = loaded.at === swiped.at && loaded.minute === swiped.minute && loaded.errors === 0;
++        // 7. #go from the hall to the Dungeon: its gate, without a planner call (D4)
++        replies = { narrator: 'He walks out to the catacombs and stops at the gate.', extract: JSON.stringify({ scene: 'here', expected: { 1: { arrived: true, at: 'loc.old_crown_catacombs', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.old_crown_catacombs', with: null, forced_by: null }], memory: null }) };
++        const goFrom = calls.length;
++        await page.fill('#send_textarea', '#go loc.old_crown_catacombs');
++        await page.click('#send_but');
++        await idle();
++        const gate = await snap();
++        checks.hashGoGate = gate.at === 'loc.old_crown_catacombs' && !calls.slice(goFrom).some((c) => c.purpose === 'plan');
++        // 8. at the gate: "Eintreten" is its own card with the gate's terms (case 10)
++        await page.locator('#avereth-travel > summary').click().catch(() => {});
++        await page.waitForTimeout(200);
++        const atGate = await page.evaluate(() => [...document.querySelectorAll('#avereth-travel [data-avereth-travel]')].map((b) => b.innerText));
++        checks.enterCard = atGate.some((t) => /^Eintreten: Old Crown Catacombs/.test(t));
++        await shot('gate');
++        // 9. R1: outside a fight there is no "Weitere Aktionen / Ziele"; "Kampf beginnen" only marks (case 23)
++        const r1 = await quiet('combatStartNoCall', async () => page.evaluate(() => {
++            const sums = [...document.querySelectorAll('#avereth-action-choices summary')].map((s) => s.textContent);
++            return { sums, old: sums.includes('Weitere Aktionen / Ziele') };
++        }));
++        checks.noOldCombatLabel = !r1.old;
++    } finally {
++        replies = null;
++        fs.writeFileSync(path.join(out, 'travel271_smoke.json'), JSON.stringify({ checks, shots }, null, 1));
++    }
++    return checks;
++}

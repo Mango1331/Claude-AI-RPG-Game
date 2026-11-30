@@ -1099,6 +1099,19 @@ function asideTurn(ctx, npcId) {
     return { round: enc.round, actor: npcId, kind: 'hold', why: `${who}: keeps out of the fight` };
 }
 
+/**
+ * .279 (K3.2): can this actor strike that foe in this Turn by the product's own legality? The attack it would choose
+ * (npcAttackSkill: its known skills, weapon, ammunition and resources; a creature's natural attack) after at most its
+ * one normal step, checked by attackAction as a dry run on a copy of the line (edge, cover, relation, reach, contact).
+ * No dice, no resource, nothing moved.
+ */
+export function reachesThisTurn(ctx, actorId, targetId) {
+    const me = ctx.enc.combatants[actorId];
+    const sid = me.model === 'creature' ? null : npcAttackSkill(ctx, me, targetId);
+    if (me.model !== 'creature' && !sid) return false;
+    return !attackAction(ctx, actorId, targetId, sid, { autoNormalMove: true, validateOnly: true }).illegal;
+}
+
 function npcTurn(ctx, npcId) {
     const me = ctx.enc.combatants[npcId];
     if (ctx.enc.line && (me.side==='hostile' || ctx.enc.participation[npcId])) {
@@ -1107,7 +1120,7 @@ function npcTurn(ctx, npcId) {
         // Ordinary fauna already have a disposition and a natural attack. Humanoid
         // equipment profiles and creatures without an established bias keep retaliation.
         const instinctive = !!traits && !traits.humanoid && !!me.fixed.temperament && me.fixed.attack?.damage_type === 'physical';
-        const target=lineTarget(ctx.enc,npcId,{instinctive});
+        const target=lineTarget(ctx.enc,npcId,{instinctive,reaches:(id)=>reachesThisTurn(ctx,npcId,id)});
         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
             // The call is shared. This actor's existing commitment and the person they
             // guard still matter when their own initiative slot actually arrives.

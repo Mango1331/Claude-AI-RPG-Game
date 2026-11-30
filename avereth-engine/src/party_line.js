@@ -51,7 +51,15 @@ export function stepLine(enc,actor,dir,target) {
     projectBands(enc);
     return {...step,change:step.from+' → '+step.to};
 }
-export function lineTarget(enc,actor,{instinctive=false}={}) {
+/**
+ * Whom this actor goes for in its Turn: a declared target, the one who struck its charge, its own last attacker, else
+ * the nearest foe. .279 (User22 R5, K3): reaches(id) is the product's own legality of striking that foe in this Turn
+ * (src/combat.js reachesThisTurn: its attack after at most its one normal step; skills, weapon, resources, cover,
+ * relation). A last attacker it cannot reach this Turn gives way to one it can, the latest of its other attackers first,
+ * else the nearest; only when none is in reach does it go after its last attacker (Kampf 3: the Chief left Dole at his
+ * side every round to walk after the mage and never struck). A declared target or charge is kept as declared.
+ */
+export function lineTarget(enc,actor,{instinctive=false,reaches=null}={}) {
     const c=enc.combatants[actor], p=c.current.priority;
     const targets=enc.order.filter(id=>canFight(enc,actor,id) && enc.combatants[id].current.cover!=='full');
     const harm=who=>enc.log?.findLast(r=>targets.includes(r.actor) && r.strikes?.some(k=>k.target===who))?.actor;
@@ -61,6 +69,14 @@ export function lineTarget(enc,actor,{instinctive=false}={}) {
     if (attacker && instinctive && c.model==='creature' && !c.fixed.sapient && c.fixed.attack?.range==='ENGAGED') {
         const engaged=targets.filter(id=>lineBand(enc.line,actor,id)==='ENGAGED');
         if (engaged.length && !engaged.includes(attacker)) return engaged[0];
+    }
+    if (attacker && reaches && !reaches(attacker)) {
+        const inReach=targets.filter(id=>id!==attacker && reaches(id));
+        if (inReach.length) {
+            const struck=id=>enc.log.findLastIndex(r=>r.actor===id && r.strikes?.some(k=>k.target===actor));
+            const near=id=>Math.abs(enc.line.x[id]-enc.line.x[actor]);
+            return inReach.sort((a,b)=>struck(b)-struck(a) || near(a)-near(b))[0];
+        }
     }
     if (attacker) return attacker;
     const ref=p?.kind==='protect' && enc.combatants[p.target] ? p.target : actor;

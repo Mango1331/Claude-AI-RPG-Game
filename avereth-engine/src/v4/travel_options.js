@@ -7,7 +7,7 @@
 // Layers kept apart (GPT review §7.2): existent (state.places) → known (knownPlace) → offered (this module) → reachable
 // and accessible (the GO handler at execution). A known blockade is shown with its reason, never hidden.
 import { knownPlace } from './place_book.js';
-import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom } from './dungeon.js';
+import { exitsFrom, dungeonOf, trueDungeonOf, nearDungeons, roomKnown, dungeonText, wayBetween, isRoom, rankText } from './dungeon.js';
 import { settlementOf, realmOf, childrenOf, hallOfSettlement, placeName, contracts, approachingHere, sameSettlement } from './domain.js';
 import { routePlaces, journeyReady } from './catalog.js';
 import { reportedPlaces } from './known.js';
@@ -118,6 +118,16 @@ export function travelOptions(s, content) {
         options.push({ tags: [], sub: '', rank: options.length, ...o });
         return options.at(-1);
     };
+    // .277 (User21 UI-01/UI-04): the kind of a place as the world has it (Stadt, Hauptstadt, Herrschersitz, Dorf; else
+    // Siedlung) and a true Dungeon as one short line (its Rank as he knows it); the full description is a detail
+    const SETTLEMENT = { city: 'Stadt', capital: 'Hauptstadt', seat: 'Herrschersitz', town: 'Kleinstadt', village: 'Dorf', hamlet: 'Weiler' };
+    const kindOf = (p) => SETTLEMENT[p.sub] || 'Siedlung';
+    const dungeonLine = (id) => {
+        const c = s.places[id]?.dungeon || {};
+        const own = c.real && c.rank && !(c.hidden || []).includes('rank');
+        const rank = own ? c.rank : (c.heard || []).map((h) => h.rank).filter(Boolean).at(-1);
+        return `Dungeon${rank ? ` · Rang ${rankText(rank)}${own ? '' : ' (Gerücht)'}` : ''}`;
+    };
     const add = (group, id, extra = {}) => {
         if (!fits(id)) return null;
         // a room of a Dungeon is reached only by its known way from where he is, never as a far destination
@@ -128,12 +138,13 @@ export function travelOptions(s, content) {
         const gate = extra.gate ?? (root && root !== sit.root ? true : undefined);
         const key = `${extra.kind || 'go'}:${id}:${gate ? 'gate' : ''}`;
         if (seen.has(key)) return null;
-        const sub = [p.kind === 'settlement' ? 'Siedlung' : null, root ? (dungeonText(s, id) || 'Dungeon').replace(/^a Dungeon: /, '') : null,
+        const sub = [p.kind === 'settlement' ? kindOf(p) : null, root ? dungeonLine(id) : null,
             p.known === 'reported' ? 'nur durch Bericht bekannt' : null].filter(Boolean).join(' · ');
+        const detail = root ? (dungeonText(s, id) || '').replace(/^a Dungeon: /, '') : '';
         // D11: the handler's own distinction of a step (its time cap, commands.js go): within this Dungeon or this
         // settlement "leise gehen" (scope action), a journey to another place "leise ankommen" (scope destination)
         const local = !gate && ((!!sit.complex && dungeonOf(s, id) === sit.complex) || sameSettlement(s, id, at));
-        return push({ key, kind: 'go', to: id, label: placeName(s, id), sub, tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
+        return push({ key, kind: 'go', to: id, label: placeName(s, id), sub, ...(detail ? { detail } : {}), tags: tagsOf(id), group, scope: local ? 'action' : 'destination',
             ...(gate ? { gate: true, label: `Zum Tor: ${placeName(s, id)}` } : {}), ...extra, ...(extra.gate === false ? { gate: undefined } : {}) });
     };
 

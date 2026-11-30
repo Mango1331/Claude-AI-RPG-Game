@@ -38,7 +38,7 @@ import { placeKey } from './src/ui/model/background.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, turnCards: true, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, rulesBudget: 800, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, rulesBudget: 800, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -856,6 +856,7 @@ function mountSettings() {
         <option value="off">Off</option>
       </select></label>
       <label class="avereth-row" title="E4: a short card under the last answers: what changed (place, time, resources, items, quests); display only"><input type="checkbox" id="avereth_turncards"> Zugkarte „Was hat sich geändert?“</label>
+      <label class="avereth-row" title=".277 (decision E4): the old character and party HUD in every answer; hidden by default (the status bar, the tabs and the World panel show the same and more); nothing stored changes"><input type="checkbox" id="avereth_legacyhud"> Altes Charakter- und Party-HUD in den Antworten zeigen</label>
       <label class="avereth-row" title="E5: a background image from your own SillyTavern backgrounds folder by place and time of day; a chat background you locked in SillyTavern always wins"><input type="checkbox" id="avereth_scenebg"> Automatische Hintergrundbilder</label>
       <div class="avereth-row avereth-bgmap-head"><span>Eigene Bilder je Ort</span> <div class="menu_button" id="avereth_bg_here" title="the current place of this chat; generated places are stored for this campaign only">Bild für diesen Ort</div></div>
       <div id="avereth_bgmap" class="avereth-bgmap"></div>
@@ -878,6 +879,7 @@ function mountSettings() {
             renderDebug();
             if (key === 'sceneBackground' || key === 'enabled') scheduleBackground(false);
             if (key === 'turnCards' || key === 'enabled') scheduleTurnCards?.();
+            if (key === 'legacyHud') applyLegacyHud();
         });
     };
     bind('avereth_enabled', 'enabled');
@@ -897,10 +899,16 @@ function mountSettings() {
     bind('avereth_debug_toggle', 'showDebug');
     bind('avereth_turncards', 'turnCards');
     bind('avereth_scenebg', 'sceneBackground');
+    bind('avereth_legacyhud', 'legacyHud');
+    applyLegacyHud();
     document.getElementById('avereth_export')?.addEventListener('click', exportLog);
     drawBackgroundMap();
     document.getElementById('avereth_bg_here')?.addEventListener('click', () => addBackgroundHere());
 }
+
+// .277 (decision E4): the old character and party HUD in the answers is shown only on request (a class on <body>; the
+// stored messages and states are never changed)
+function applyLegacyHud() { document.body?.classList.toggle('av-legacy-hud', settings().legacyHud === true); }
 
 // E5 (UI masterplan §6.7, F7): the player's own pictures per place, written only by these explicit settings actions
 function campaignSeed(chat) { return chat?.[0]?.extra?.avereth?.events?.find((e) => e.t === 'campaign.started')?.d?.seed ?? null; }

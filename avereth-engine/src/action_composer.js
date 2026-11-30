@@ -105,9 +105,12 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     function travelCard(o) {
         const tags=(o.tags || []).map(t=>`<span class="av-tag av-tag-${escape(t.toLowerCase())}">${escape(t)}</span>`).join('');
         const d=draft(),pressed=d?.selection.kind==='go' && d.optionKey===o.key;
-        return `<button type="button" class="av-option" data-avereth-travel="${escape(o.key)}" aria-pressed="${pressed}"${o.disabled?' disabled aria-disabled="true"':''}>`
+        // .277 (User21 UI-04): the full description of a Dungeon is a detail beside the button, never part of it
+        const more=o.detail?`<details class="av-option-more"><summary>Details</summary><p class="av-dim">${escape(o.detail)}</p></details>`:'';
+        const card=`<button type="button" class="av-option" data-avereth-travel="${escape(o.key)}" aria-pressed="${pressed}"${o.disabled?' disabled aria-disabled="true"':''}${o.detail?` title="${escape(o.detail)}"`:''}>`
             + `<span class="av-option-title">${escape(o.label)}</span>${o.sub?`<span class="av-option-sub">${escape(o.sub)}</span>`:''}`
             + `${tags?`<span class="av-tags">${tags}</span>`:''}${o.disabled?`<span class="av-why">Gesperrt: ${escape(o.disabled)}</span>`:''}</button>`;
+        return more?`<div class="av-option-wrap">${card}${more}</div>`:card;
     }
     function drawTravel(s) {
         const body=travel.querySelector('.av-travel-body');
@@ -287,11 +290,6 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             take:id=>systemAction('#take '+id,{type:'take',object:id}),
             drop:id=>systemAction('#drop '+id,{type:'drop',object:id}),
             give:(id,to,qty)=>proposeTyped({kind:'give',object:id,to,...(qty?{qty}:{})},`Geben: ${itemName(id)}${qty?` ×${qty}`:''} an ${to && state()?.entities?.[to] ? sceneHandle(state(),content(),to) : to}`,{immediate:true}),
-            // E8: one atomic #assign (system action, confirmed in the pane); the free points are checked again by #assign
-            assign:pairs=>{const s=state(),free=s?.entities?.pc?.sheet?.free_points||0,sum=pairs.reduce((a,[,n])=>a+n,0);
-                if(s?.encounter || s?.pending_combat?.length){tell('Nicht während eines Kampfes.');return false;}
-                if(!sum || sum>free){tell(`Nur ${free} freie Attributpunkte.`);return false;}
-                return sendSystem('#assign '+pairs.map(([k,n])=>`${k} ${n}`).join(' '));},
             accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
             decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
@@ -524,6 +522,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const no=refusal();if(no){e.preventDefault();e.stopImmediatePropagation();tell(no);return;}
         armedUI={origin:origin(),type:'normal',blocked:null};
         const d=draft();if(d && !textarea().value.trim()){textarea().value=d.label;armedUI.generatedLabel=d.label;}
+        // .277 (E3): a system action ("#equip …", "#party …") is no narrated turn: its pane stays open
+        armedUI.system=/^#/.test(textarea().value.trim());
     }
     document.addEventListener('click',intercept,true);document.addEventListener('keydown',intercept,true);
     document.addEventListener('click',event=>{
@@ -562,6 +562,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         if(dryRun || !enabled() || type && type!=='normal')return;
         if(!capture || originKey(capture.origin)!==key()){if(capture)capture.blocked='Ursprungschat hat gewechselt';return;}
         capture.blocked=refusal();if(capture.blocked){tell(capture.blocked);return;}
+        // .277 (decision E3): the narrated turn has started: the open pane closes (not for a system action)
+        if(!capture.system)hub?.closeForTurn?.();
         const d=draft();if(!d)return;
         if(!textarea().value.trim()){textarea().value=d.label;capture.generatedLabel=d.label;}
         const c=context(),text=textarea().value;

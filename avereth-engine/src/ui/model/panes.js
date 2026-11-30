@@ -14,6 +14,7 @@ import { validateActionSelection } from '../../action_input.js';
 import { returnStone } from '../../v4/living.js';
 import { stoneActivation } from '../../v4/growth.js';
 import { characterRows } from '../../hud.js';
+import { skillDetails } from '../../commands.js';
 import { takeBlocked, adminBlocked } from '../../v4/native_actions.js';
 import { formatCoin } from '../../economy.js';
 // the HUD's own reading of awareness (src/hud.js): one of the three the engine records, else unknown
@@ -121,8 +122,19 @@ export function inventoryModel(s, content, { usable = [] } = {}) {
 }
 
 const SHEET_LABEL = { Level: 'Stufe', Resources: 'Ressourcen', Stats: 'Werte', Combat: 'Kampfwerte', Skills: 'Fähigkeiten', Passives: 'Passive', Equipped: 'Ausgerüstet', Carried: 'Mitgeführt', Coin: 'Münzen', Quests: 'Aufträge', Effects: 'Effekte' };
-/** The character sheet as the HUD's own rows, with German labels. */
+// .277 (User21 UI-05, E4): what the status bar, the inventory and the quest pane already show (level, resources, coin,
+// worn and carried things, contracts) is not repeated here; the sheet keeps his stats, combat values, Skills (each one
+// opened on its own), Passives and effects
+const SHEET_KEYS = ['Stats', 'Combat', 'Passives', 'Effects'];
+/** The character sheet as the HUD's own rows, with German labels, and his Skills one by one. */
 export function sheetModel(s, content) {
-    const rows = characterRows(s, content, { showFreePoints: true }).map(([k, v]) => ({ key: k, label: SHEET_LABEL[k] || k, value: v }));
-    return { rows, freePoints: s.entities.pc.sheet.free_points || 0 };
+    const all = characterRows(s, content, { showFreePoints: true });
+    const rows = all.filter(([k]) => SHEET_KEYS.includes(k)).map(([k, v]) => ({ key: k, label: SHEET_LABEL[k] || k, value: v }));
+    const ids = Object.keys(s.entities.pc.sheet.skills || {});
+    const lines = (all.find(([k]) => k === 'Skills')?.[1] || '').split('\n').filter((l) => l && l !== '—');
+    const skills = lines.map((line, i) => {
+        const bits = line.split(' · ');
+        return { title: bits.slice(0, 3).join(' · '), more: bits.slice(3).join(' · '), detail: ids[i] ? skillDetails(s, content, ids[i]) : '' };
+    });
+    return { rows, skills, freePoints: s.entities.pc.sheet.free_points || 0 };
 }

@@ -223,7 +223,7 @@ function groundItems(state) {
     return `<section class="avereth-ground"><b>On the ground</b><ul>${objects.map(o => {
         const duplicate = objects.some(other => other.id !== o.id && normText(other.name) === normText(o.name));
         const ref = duplicate ? ` (object ${o.id})` : '';
-        return `<li class="avereth-ground-item"><span>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''}${duplicate ? ` (${esc(o.id)})` : ''}</span>${draftButton('Take…', `I take "${o.name}"${ref} from the ground.`)}</li>`;
+        return `<li class="avereth-ground-item"><span>${esc(o.name)}${o.qty > 1 ? ` ×${o.qty}` : ''}${o.unit ? ` ${esc(o.unit)}` : ''}${duplicate ? ` (${esc(o.id)})` : ''}</span>${draftButton('✎ Take', `I take "${o.name}"${ref} from the ground.`)}</li>`;
     }).join('')}</ul></section>`;
 }
 

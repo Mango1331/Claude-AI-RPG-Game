@@ -82,7 +82,11 @@ test('E10: the jumps are the existing actions: trade with a trade partner, invit
     assert.ok(scouts.some((c) => c.actions.attack));
     // the present pane shows the cards and keeps ground and features
     const s = foldChat(SC.s07_kampf.chat, 25).state;
-    assert.match(presentHtml(presentModel(s, content), peopleModel(s, content)), /Ansprechen…/);
+    // .277 (User21 UI-03): a draft is marked ✎ and says that nothing is sent; the legend explains ✎ and "…"
+    const present = presentHtml(presentModel(s, content), peopleModel(s, content));
+    assert.match(present, /✎ Ansprechen/);
+    assert.match(present, /title="Entwurf: füllt nur dein Eingabefeld, nichts wird gesendet"/);
+    assert.match(present, /✎ Entwurf: füllt nur das Eingabefeld und sendet nichts/);
 });
 
 test('E10: "Ansprechen" is his own words with the one person named; text he typed stays first', () => {

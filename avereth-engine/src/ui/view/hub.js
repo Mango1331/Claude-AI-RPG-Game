@@ -118,6 +118,10 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
 }
 
 const AWARE = { aware: 'bemerkt ihn', unaware: 'ahnungslos', suspicious: 'misstrauisch' };
+// .277 (User21 UI-03): a draft (✎) only fills his input field; "…" means a choice or a question follows before anything
+// is sent. One legend says it where such buttons are.
+export const DRAFT_TITLE = 'Entwurf: füllt nur dein Eingabefeld, nichts wird gesendet';
+export const DRAFT_LEGEND = '✎ Entwurf: füllt nur das Eingabefeld und sendet nichts · „…“: es folgt eine Auswahl oder Rückfrage.';
 /**
  * E10 (§6.9, F9): a card per person or creature: label, work, distance, awareness, party standing, the open agreements
  * between them and the last shared moments (as Alaric remembers them), and the jumps of the card.
@@ -125,9 +129,9 @@ const AWARE = { aware: 'bemerkt ihn', unaware: 'ahnungslos', suspicious: 'misstr
 export function personCardsHtml(people) {
     if (!people.length) return empty('Außer Alaric ist niemand hier.');
     const act = (x) => [
-        x.actions.talk ? button('Ansprechen…', { kind: 'small', data: { 'av-talk': x.id } }) : '',
+        x.actions.talk ? button('✎ Ansprechen', { kind: 'small', data: { 'av-talk': x.id }, title: DRAFT_TITLE }) : '',
         x.actions.trade ? button('Handel', { kind: 'small', data: { 'av-trade-with': x.id } }) : '',
-        x.actions.give ? button('Geben…', { kind: 'small', data: { 'av-give-to': x.id } }) : '',
+        x.actions.give ? button('Geben…', { kind: 'small', data: { 'av-give-to': x.id }, title: 'wählt Gegenstand und Menge; gesendet wird erst danach' }) : '',
         x.actions.invite ? button('Einladen', { kind: 'small', data: { 'av-invite': x.id }, title: 'eine Anfrage: die Person entscheidet' }) : '',
         x.actions.attack ? button('Angreifen…', { kind: 'small', data: { 'av-attack': x.id }, title: 'markiert das Ziel unter „Kampf beginnen“; greift nicht an' }) : '',
     ].filter(Boolean).join(' ');
@@ -152,10 +156,10 @@ export function presentHtml(m, people = null) {
             : o.why === 'foes' ? '<small class="av-dim">Gegner in der Nähe: im eigenen Text nehmen</small>' : ''}</li>`).join('')}</ul>` : '';
     // E8 (action catalog §3.5): a known obstacle or feature as a draft of his own words (how he tries it is his: the
     // planner reads it); nothing is booked by the button
-    const draft = (label, text) => `<button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="${esc(text)}">${esc(label)}</button>`;
+    const draft = (label, text) => `<button type="button" class="avereth-draft av-btn av-btn-small" data-avereth-draft="${esc(text)}" title="${esc(DRAFT_TITLE)}">${esc(label)}</button>`;
     const features = m.features.length ? heading('Bekannt hier', m.features.length) + `<ul class="av-list">${m.features.map((f) => `<li>${esc(f.name)} <small class="av-dim">${esc(f.status)}</small> `
-        + `${f.kind === 'obstacle' && f.status === 'active' ? draft('Versuchen…', `I try to get past the ${f.name}.`) + ' ' : ''}${draft('Untersuchen…', `I examine the ${f.name}.`)}</li>`).join('')}</ul>` : '';
-    return heading('Personen und Kreaturen', m.people.length) + cards + ground + features;
+        + `${f.kind === 'obstacle' && f.status === 'active' ? draft('✎ Versuchen', `I try to get past the ${f.name}.`) + ' ' : ''}${draft('✎ Untersuchen', `I examine the ${f.name}.`)}</li>`).join('')}</ul>` : '';
+    return heading('Personen und Kreaturen', m.people.length) + cards + ground + features + (m.people.length || m.features.length ? note(DRAFT_LEGEND) : '');
 }
 
 /**
@@ -174,10 +178,10 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
             + ` <span>Geht sofort in ihren Besitz über.</span> ${button('Übergeben', { kind: 'danger', data: { 'av-give-yes': i.id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-cancel': i.id } })}</span>`;
         const acts = [
             i.useAs === 'system' ? button('Benutzen', { kind: 'small', data: { 'av-use-now': i.id }, title: 'sofort, ohne Erzählung' }) : '',
-            i.useAs === 'turn' ? button('Benutzen…', { kind: 'small', data: { 'av-use-turn': i.id }, title: 'als Spielzug mit Erzählung' }) : '',
+            i.useAs === 'turn' ? button('✎ Benutzen', { kind: 'small', data: { 'av-use-turn': i.id }, title: `${DRAFT_TITLE} (ein Spielzug mit Erzählung, erst „Aktion senden“ spielt ihn)` }) : '',
             i.equippable ? button('Ausrüsten', { kind: 'small', data: { 'av-equip': i.id } }) : '',
             i.drop ? button('Fallen lassen', { kind: 'small', data: { [i.quest ? 'av-drop-ask' : 'av-drop']: i.id } }) : '',
-            i.give ? button('Geben…', { kind: 'small', data: { 'av-give': i.id } }) : '',
+            i.give ? button('Geben…', { kind: 'small', data: { 'av-give': i.id }, title: 'wählt Menge und Empfänger; gesendet wird erst danach' }) : '',
         ].filter(Boolean).join(' ');
         return acts;
     };
@@ -185,20 +189,28 @@ export function inventoryHtml(m, { pending = null, to = null, qty = null } = {})
         + ` ${row(i)}${i.compare ? disclosure('Vergleich', `<div class="av-dim">${esc(i.compare)}</div>`) : ''}</li>`).join('')}</ul>`).join('');
     return (toLabel ? note(`Geben an ${toLabel}: einen Gegenstand mit „Geben…“ wählen.`) : '')
         // .276 (review C4): with a foe at hand the silent system path is closed, with its reason
-        + (m.foes ? note('Gegner in der Nähe: Ausrüsten, Ablegen und Fallenlassen jetzt nur im eigenen Text; Heilen und Essen als Spielzug („Benutzen…“).') : '')
+        + (m.foes ? note('Gegner in der Nähe: Ausrüsten, Ablegen und Fallenlassen jetzt nur im eigenen Text; Heilen und Essen als Spielzug („✎ Benutzen“).') : '')
         + heading('Ausgerüstet') + (worn || empty('Nichts ausgerüstet.')) + (groups || empty('Er trägt nichts weiter bei sich.'))
-        + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '');
+        + (m.calm === false ? note('Im Kampf handelt die Kampfsteuerung der letzten Kampfnachricht.') : '')
+        + (m.groups.some((g) => g.items.some((i) => i.useAs === 'turn' || i.give)) ? note(DRAFT_LEGEND) : '');
 }
 
 /**
  * E8 (action catalog §3.6, §3.7): the Charakter pane: the developments offered (accept or decline for good, asked again;
- * with full Passive slots the one he gives up), the free Stat Points (one atomic #assign, asked again), learning with a
- * duration (a turn with its story, as a draft), then the sheet. `ui`: {alloc, confirm, duration} of the hub.
+ * with full Passive slots the one he gives up), the free Stat Points as a hint for #assign (.277), learning with a
+ * duration (a turn with its story, as a draft), then the sheet. `ui`: {confirm, duration} of the hub (.277: no point distribution area, ENT-40).
  */
 export function sheetHtml(m, g = null, ui = {}) {
-    const rows = `<dl class="av-sheet">${m.rows.map((r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.value).replaceAll('\n', '<br>')}</dd>`).join('')}</dl>`;
-    if (!g) return rows + (m.freePoints ? note(`${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '');
-    const c = ui.confirm || null, alloc = ui.alloc || {};
+    // .277 (UI-05, ENT-40): stats and combat values, his Skills each in its own disclosure, Passives, effects; the free
+    // Stat Points as a hint for #assign (the separate distribution area is gone: the player types the command)
+    const row = (r) => `<dt>${esc(r.label)}</dt><dd>${esc(r.value).replaceAll('\n', '<br>')}</dd>`;
+    const top = m.rows.filter((r) => ['Stats', 'Combat'].includes(r.key)), rest = m.rows.filter((r) => !['Stats', 'Combat'].includes(r.key));
+    const skills = (m.skills || []).length ? heading('Fähigkeiten', m.skills.length) + `<div class="av-skills">${m.skills.map((k) => disclosure(k.title,
+        `${k.more ? `<p class="av-dim">${esc(k.more)}</p>` : ''}${k.detail ? `<pre class="av-skill-detail">${esc(k.detail)}</pre>` : ''}`, { cls: 'av-skill' })).join('')}</div>` : '';
+    const points = m.freePoints ? note(`${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '';
+    const rows = `<dl class="av-sheet">${top.map(row).join('')}</dl>${skills}${rest.length ? `<dl class="av-sheet">${rest.map(row).join('')}</dl>` : ''}`;
+    if (!g) return points + rows;
+    const c = ui.confirm || null;
     const ask = (kind, id, text, yes, extra = '') => `<span class="av-confirm" role="group"><span>${esc(text)}</span>${extra} ${button(yes, { kind: 'danger', data: { [`av-${kind}-yes`]: id } })} ${button('Abbrechen', { kind: 'small', data: { 'av-growth-no': id } })}</span>`;
     const offers = g.offers.map((o) => {
         if (o.kind === 'class') return card({ title: o.name, body: `<p class="av-dim">${esc(o.text)}</p>`, badges: [badge('Angebot', 'gold')],
@@ -211,19 +223,15 @@ export function sheetHtml(m, g = null, ui = {}) {
         const decline = c?.kind === 'decline' && c.id === o.id ? ask('decline', o.id, `${o.name} endgültig ablehnen? Das Angebot kommt nicht wieder.`, 'Ja, ablehnen') : button('Ablehnen…', { kind: 'small', data: { 'av-decline': o.id }, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
         return card({ title: o.name, badges: [badge(o.kind === 'passive' ? 'Passiv' : o.evolution ? 'Evolution' : 'Fähigkeit', 'gold')], body: `${o.text ? `<p class="av-dim">${esc(o.text)}</p>` : ''}${o.blocked ? `<p class="av-why">${esc(o.blocked)}</p>` : ''}`, actions: `${accept} ${decline}` });
     }).join('');
-    const spent = Object.values(alloc).reduce((a, n) => a + n, 0), left = g.free - spent;
-    const points = g.free ? heading('Attributpunkte', g.free) + `<div class="av-points">${g.stats.map((x) => `<span class="av-point"><span>${esc(x.label)} <small class="av-dim">${x.value}</small></span> `
-        + `${button('−', { kind: 'small', data: { 'av-pt-minus': x.key }, aria: `${x.label} weniger`, disabled: !alloc[x.key] })}<b class="av-pt-n">${alloc[x.key] ? `+${alloc[x.key]}` : '0'}</b>${button('+', { kind: 'small', data: { 'av-pt-plus': x.key }, aria: `${x.label} mehr`, disabled: left <= 0 || !g.calm })}</span>`).join('')}</div>`
-        + `<div class="av-row"><span class="av-dim">${left} verbleibend</span> ${c?.kind === 'assign' ? ask('assign', 'points', `Endgültig verteilen: ${Object.entries(alloc).filter(([, n]) => n).map(([k, n]) => `${k} +${n}`).join(', ')}?`, 'Ja, verteilen') : button('Verteilen…', { kind: 'small', data: { 'av-assign': 'points' }, disabled: spent ? false : 'Erst Punkte wählen' })}</div>` : '';
     // .276 (review B8): the durations of now ("Bis zum Abend" only before 18:00, with its end and length)
     const L = g.learning, D = g.durations, dur = D.some((d) => d.value === ui.duration) ? ui.duration : D[0].value;
-    const learnBtn = (label, data) => button(label, { kind: 'small', data, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
+    const learnBtn = (label, data, title = null) => button(label, { kind: 'small', data, title, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
     const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${D.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
         + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
         + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
         // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
         // text); a goal already begun with a teacher goes on under "Weiterlernen"
-        + (L.teachers.length ? heading('Lehrer hier', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('Um Unterricht bitten…', { 'av-teach': x.id })}</li>`).join('')}</ul>` : '')
+        + (L.teachers.length ? heading('Lehrer hier', L.teachers.length) + `<ul class="av-list">${L.teachers.map((x) => `<li>${esc(x.label)} ${learnBtn('✎ Um Unterricht bitten', { 'av-teach': x.id }, DRAFT_TITLE)}</li>`).join('')}</ul>` : '')
         + heading('Fähigkeiten üben', L.skills.length) + `<ul class="av-list">${L.skills.map((x) => `<li>${esc(x.name)} ${learnBtn('Üben', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>`
         + heading('Eigenschaften trainieren') + `<div class="av-row">${L.stats.map((x) => learnBtn(x.label, { 'av-learn': `train|learn|${x.key}` })).join(' ')}</div>`
         + note('Lernen ist ein Spielzug mit Erzählung; die Engine bucht Zeit und Fortschritt.'), { cls: 'av-more', open: !!ui.learnOpen, data: { 'av-learn-box': '1' } }) : '';
@@ -310,7 +318,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
     // review of .275: what he chose in an open second step (recipient, amount, the Passive he gives up) survives a redraw
     let rowChoice = {};
     // E8: the Charakter pane's points chosen, its step waiting for confirmation, the learning duration; a payment card's
-    let sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }, payConfirm = null;
+    let sheetUi = { confirm: null, duration: null, learnOpen: false }, payConfirm = null;
     bar.addEventListener('click', (e) => {
         const pay = e.target.closest('[data-av-pay]'), yes = e.target.closest('[data-av-pay-yes]'), no = e.target.closest('[data-av-pay-no]');
         if (pay) { e.preventDefault(); payConfirm = pay.dataset.avPay; refresh(); bar.querySelector('[data-av-pay-no]')?.focus(); }
@@ -372,20 +380,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
         }
         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
         // E8: the Charakter pane
-        const plus = hit('av-pt-plus'), minus = hit('av-pt-minus'), assign = hit('av-assign'), assignYes = hit('av-assign-yes');
         const acc = hit('av-accept'), accYes = hit('av-accept-yes'), dec = hit('av-decline'), decYes = hit('av-decline-yes'), gNo = hit('av-growth-no'), learn = hit('av-learn');
-        if (plus) { e.preventDefault(); const k = plus.dataset.avPtPlus; sheetUi.alloc[k] = (sheetUi.alloc[k] || 0) + 1; drawPane('sheet'); host.querySelector(`[data-av-pt-plus="${k}"]`)?.focus(); }
-        else if (minus) { e.preventDefault(); const k = minus.dataset.avPtMinus; sheetUi.alloc[k] = Math.max(0, (sheetUi.alloc[k] || 0) - 1); drawPane('sheet'); host.querySelector(`[data-av-pt-minus="${k}"]`)?.focus(); }
-        else if (assign) { e.preventDefault(); sheetUi.confirm = { kind: 'assign', id: 'points' }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
-        else if (assignYes) {
-            e.preventDefault();
-            const pairs = Object.entries(sheetUi.alloc).filter(([, n]) => n > 0);
-            // the points stay chosen when the send is refused (review of .275: a refused #assign lost them)
-            sheetUi.confirm = null;
-            if (pairs.length && actions.assign?.(pairs) !== false) sheetUi.alloc = {};
-            drawPane('sheet');
-        }
-        else if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
+        if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (accYes) {
             e.preventDefault();
             const id = accYes.dataset.avAcceptYes, sel = host.querySelector(`[data-av-replace="${CSS.escape(id)}"]`);
@@ -427,9 +423,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
         }
         else if (key === 'sheet') {
             const g = growthModel(s, content());
-            // a point choice beyond the free points (after an assign or a level) starts again; a confirm of an offer gone ends
-            if (Object.values(sheetUi.alloc).reduce((a, n) => a + n, 0) > g.free) sheetUi.alloc = {};
-            if (sheetUi.confirm && sheetUi.confirm.kind !== 'assign' && !g.offers.some((o) => o.id === sheetUi.confirm.id || (o.options || []).some((x) => x.id === sheetUi.confirm.id))) sheetUi.confirm = null;
+            // a confirm of an offer gone ends
+            if (sheetUi.confirm && !g.offers.some((o) => o.id === sheetUi.confirm.id || (o.options || []).some((x) => x.id === sheetUi.confirm.id))) sheetUi.confirm = null;
             body.innerHTML = sheetHtml(sheetModel(s, content()), g, { ...sheetUi, replace: sheetUi.confirm ? rowChoice[`replace:${sheetUi.confirm.id}`] ?? null : null });
         }
         else if (key === 'map') body.innerHTML = dungeonMapHtml(dungeonMapModel(s, content()));
@@ -460,6 +455,14 @@ export function installHub(box, { state, content, generating, panes, counts, act
         if (active) drawPane(active);
         mark();
     }
-    function reset() { active = null; confirming = null; pending = null; giveDefault = null; rowChoice = {}; sheetUi = { alloc: {}, confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
-    return { refresh, reset, select, close, active: () => active };
+    function reset() { active = null; confirming = null; pending = null; giveDefault = null; rowChoice = {}; sheetUi = { confirm: null, duration: null, learnOpen: false }; payConfirm = null; for (const p of host.querySelectorAll('.av-pane')) p.open = false; mark(); }
+    // .277 (decision E3): a narrated turn that has started closes the open pane so the story can be read; a second step
+    // still waiting in it (a confirm row, a give or drop row, a payment, a development) keeps it open, and the focus stays
+    // where it is (the input field)
+    function closeForTurn() {
+        if (!active || confirming || pending || sheetUi.confirm || payConfirm) return false;
+        const k = active; active = null; cancelSteps(); paneOf(k).open = false; mark();
+        return true;
+    }
+    return { refresh, reset, select, close, closeForTurn, active: () => active };
 }

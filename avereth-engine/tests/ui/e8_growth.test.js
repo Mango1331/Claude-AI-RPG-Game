@@ -194,7 +194,7 @@ test('E8 (review of .275): a teacher here is asked in his own words; no typed le
     assert.equal(teachDraft('Ossen', 'npc.ossen', 'Flame Lance, please.'), 'Flame Lance, please. (Target: Ossen, npc.ossen.)');
 });
 
-test('E8: the Stat Points are one atomic #assign; the pane asks again before it', async () => {
+test('E8/.277: the Stat Points are spent by #assign; the pane names them and has no distribution area (ENT-40)', async () => {
     const chat = base(), before = foldChat(chat).state.entities.pc.sheet;
     chat.push({ mes: '#assign INT 2 WIL 1', is_user: true, is_system: false, extra: {} });
     const calls = [];
@@ -207,8 +207,9 @@ test('E8: the Stat Points are one atomic #assign; the pane asks again before it'
     assert.equal(after.free_points, before.free_points - 3);
     const s = foldChat(base()).state, g = growthModel(s, content), m = sheetModel(s, content);
     assert.equal(g.free, 10);
-    assert.match(sheetHtml(m, g, { alloc: { INT: 2 } }), /data-av-assign="points"/);
-    assert.match(sheetHtml(m, g, { alloc: { INT: 2, WIL: 1 }, confirm: { kind: 'assign', id: 'points' } }), /Endgültig verteilen: INT \+2, WIL \+1\?/);
+    // .277 (User21 UI-10, ENT-40): no point distribution area; the free points and the command stay
+    assert.doesNotMatch(sheetHtml(m, g), /data-av-assign|data-av-pt-plus|Endgültig verteilen/);
+    assert.match(sheetHtml(m, g), /10 freie Attributpunkte – verteilen mit #assign \(z\. B\. #assign INT 2 WIL 1\)\./);
     // the offers: final answers asked again; the class choice can be postponed
     const html = sheetHtml(m, g, { confirm: { kind: 'accept', id: EVO } });
     assert.match(html, /Ascendant Flame Lance endgültig annehmen\?/);

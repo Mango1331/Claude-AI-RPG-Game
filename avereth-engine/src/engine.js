@@ -921,7 +921,9 @@ function persistCombat(s, content, emit, enc, records, isNew, { c: cPath = false
             }
         }
         const end = endEncounterEvents(s, content, enc);
-        out.levelups = end.events.filter((e) => e.t === 'level.up').map((e) => `Level ${e.d.level}`);
+        // .277 (User21 UI-09): the fight's card names his own Level-ups; a companion's is booked (its points are spent by
+        // the engine) and shown in the party pane, never as an anonymous #assign line
+        out.levelups = end.events.filter((e) => e.t === 'level.up' && e.d.id === 'pc').map((e) => `Level ${e.d.level}`);
         end.events.forEach(emit);
         // write the survivors' condition back to their persistent profiles/sheets and positions
         for (const c of Object.values(enc.combatants)) {

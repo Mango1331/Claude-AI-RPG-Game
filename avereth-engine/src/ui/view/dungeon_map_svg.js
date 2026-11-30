@@ -4,7 +4,8 @@
 import { esc } from './components.js';
 import { mapLines } from '../model/dungeon_map.js';
 
-const W = 118, H = 64, BOX_W = 100, BOX_H = 34;
+// .277 (User21 UI-08): a little larger boxes, labels of at most two lines that fit, opaque boxes, ways ending at them
+const W = 132, H = 70, BOX_W = 112, BOX_H = 38, LINE = 17;
 
 /** Columns: a part's number in its level; other rooms by their distance from the gate over known ways. */
 function layout(m) {
@@ -27,7 +28,28 @@ function layout(m) {
     }
     return { pos, levels };
 }
-const short = (t, n = 15) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+const short = (t, n = LINE) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+/** A node's label as at most two lines that fit its box: a part of a level is "Teil n" (its row names the level). */
+function labelLines(n) {
+    const name = Number.isInteger(n.section) && !n.gate ? `Teil ${n.section}` : n.name;
+    const words = String(name).split(/\s+/).filter(Boolean);
+    const lines = [''];
+    for (const w of words) {
+        const cur = lines.at(-1);
+        if (!cur || `${cur} ${w}`.length <= LINE) lines[lines.length - 1] = cur ? `${cur} ${w}` : w;
+        else if (lines.length < 2) lines.push(w);
+        else { lines[1] = `${lines[1]} ${w}`; }
+    }
+    const out = lines.map((l) => short(l));
+    return n.gate ? [`⛩ ${out[0]}`.length > LINE + 2 ? short(`⛩ ${out[0]}`, LINE + 2) : `⛩ ${out[0]}`, ...out.slice(1)] : out;
+}
+/** Where the straight way from box a to box b leaves a's border (a way never runs under a label). */
+function borderPoint(a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if (!dx && !dy) return a;
+    const t = Math.min(dx ? (BOX_W / 2 + 2) / Math.abs(dx) : Infinity, dy ? (BOX_H / 2 + 2) / Math.abs(dy) : Infinity);
+    return { x: Math.round((a.x + dx * t) * 10) / 10, y: Math.round((a.y + dy * t) * 10) / 10 };
+}
 
 /** The map as SVG plus its lines (escaped HTML). Nodes with a travel option are buttons (data-av-map-travel). */
 export function dungeonMapHtml(m) {
@@ -45,7 +67,7 @@ export function dungeonMapHtml(m) {
     for (const e of m.edges) {
         const a = pos.get(e.from), b = pos.get(e.to);
         if (!a || !b) continue;
-        const p = mid(a), q = mid(b);
+        const p = borderPoint(mid(a), mid(b)), q = borderPoint(mid(b), mid(a));
         parts.push(`<line class="av-map-way${onBack(e) ? ' av-map-back' : ''}${e.blocked ? ' av-map-blocked' : ''}" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"${e.oneWay ? ' marker-end="url(#av-map-arrow)"' : ''}><title>${esc(e.blocked ? `versperrt: ${e.blocked}` : e.oneWay ? 'nur in eine Richtung' : 'Weg')}</title></line>`);
         if (e.blocked) parts.push(`<text class="av-map-bar" x="${(p.x + q.x) / 2}" y="${(p.y + q.y) / 2 - 4}" text-anchor="middle">⛔</text>`);
     }
@@ -55,7 +77,8 @@ export function dungeonMapHtml(m) {
         const label = `${n.name}${n.here ? ' (hier)' : ''}${n.visited ? '' : ' (gesehen, nicht betreten)'}${n.notes.length ? ` · ${n.notes.map((f) => `${f.name} (${f.status})`).join(', ')}` : ''}${n.danger ? ` · ${n.danger} bekannte Gefahr${n.danger > 1 ? 'en' : ''}` : ''}`;
         const go = n.travel && !n.travel.disabled ? ` role="button" tabindex="0" data-av-map-travel="${esc(n.travel.key)}" aria-label="${esc(`Reise: ${n.name}`)}"` : '';
         parts.push(`<g class="${cls}"${go}><title>${esc(label)}</title><rect x="${p.x}" y="${p.y}" width="${BOX_W}" height="${BOX_H}" rx="7"/>`
-            + `<text x="${p.x + BOX_W / 2}" y="${p.y + BOX_H / 2 + 4}" text-anchor="middle">${esc(short(n.gate ? `⛩ ${n.name}` : n.name))}</text>`
+            + (() => { const ls = labelLines(n), y0 = p.y + BOX_H / 2 + 4 - (ls.length - 1) * 6.5;
+                return `<text x="${p.x + BOX_W / 2}" y="${y0}" text-anchor="middle">${ls.map((l, i) => `<tspan x="${p.x + BOX_W / 2}"${i ? ' dy="13"' : ''}>${esc(l)}</tspan>`).join('')}</text>`; })()
             + `${n.notes.length ? `<text class="av-map-note" x="${p.x + BOX_W - 4}" y="${p.y + 11}" text-anchor="end">!</text>` : ''}${n.danger ? `<text class="av-map-danger" x="${p.x + 5}" y="${p.y + 11}">☠</text>` : ''}</g>`);
     }
     // the next unexplored step: a stub at his own place only

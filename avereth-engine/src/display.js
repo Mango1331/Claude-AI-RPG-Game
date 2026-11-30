@@ -473,7 +473,8 @@ function endLines(state, content, name, e, levelups = [], loot = null, rewardLin
     // Prototype C (4.3.0-c.6.6.5): the automatic loot the fight's end booked (src/v4/loot.js), what came in by this fight
     const got = (loot || []).length ? [sys('LOOT ACQUIRED:'), ...loot.map((l) => sys(`  ${l}`))] : [];
     // Patch 9B-1: the Proficiency Progress of the fight, booked at its end
-    const pp = (e.pp || []).map((p) => sys(progressText({ ...p, name: skillOf(content, p.skill, state)?.name || p.skill }, state, content)));
+    // .277 (User21 UI-09): his own Proficiency Progress; a companion's stays booked and is shown in the party pane
+    const pp = (e.pp || []).filter((p) => !p.id || p.id === 'pc').map((p) => sys(progressText({ ...p, name: skillOf(content, p.skill, state)?.name || p.skill }, state, content)));
     // Patch 9C-1: the Learning Progress the fight gave a learning goal (src/v4/growth.js)
     const lp = (e.lp || []).map((l) => sys(`LEARNING +${l.lp} LP ${l.goal} → ${l.total}/${l.need}${l.total >= l.need ? ' (complete)' : ''}`));
     return [sys(`COMBAT END${fates.length ? ` — ${fates.join(', ')}` : ''}${xp}`), ...got, ...rewardLines.map(sys), ...pp, ...lp, ...levelups.map((lv) => sys(`LEVEL UP → ${lv} (+5 free Stat Points) · spend them with #assign <STAT> <n>, e.g. #assign INT 3 WIL 2`))];

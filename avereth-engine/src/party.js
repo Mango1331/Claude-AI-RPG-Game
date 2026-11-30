@@ -457,7 +457,8 @@ export function partyView(s,content,compact=false,who=null) {
             if(m.request) lines.push('Asked · '+m.request.quote);
             if(m.priority) lines.push('Agreed · '+[m.priority.kind,m.priority.target && (s.entities[m.priority.target]?.name || m.priority.target)].filter(Boolean).join(' '));
             if (!compact) {
-                lines.push('XP '+sheet.xp+' · '+Object.entries(sheet.skills || {}).map(([id,k])=>(content.skills.get(id)?.name || id)+' P'+k.prof).join(', '));
+                // .277 (User21 UI-09): a companion's progress lives here, not in the fight's card
+                lines.push('XP '+sheet.xp+' · '+Object.entries(sheet.skills || {}).map(([id,k])=>(content.skills.get(id)?.name || id)+' P'+k.prof+(k.prof<5 && k.pp ? ' ('+k.pp+' PP)' : '')).join(', '));
                 lines.push(Object.values(sheet.equipment || {}).filter(Boolean).map(g=>g.name || g.id || g).join(', '));
                 const pack=Object.entries(sheet.inventory || {}).filter(([,q])=>q>0).map(([id,q])=>(content.items.get(id)?.name || id)+' ×'+q);
                 if (here) {

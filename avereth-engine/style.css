@@ -267,6 +267,19 @@
 .av-ui .av-actions { display: flex; flex-wrap: wrap; gap: .3em; margin-top: .35em; }
 .av-option-title { font-weight: 600; line-height: 1.25; }
 .av-option-sub { font-size: .8em; color: var(--av-ink-dim); line-height: 1.2; }
+.av-option-wrap { display: flex; flex-direction: column; gap: .15em; min-width: 0; }
+.av-option-wrap > .av-option { width: 100%; }
+.av-option-more { font-size: .8em; padding: 0 .3em; }
+.av-option-more > summary { cursor: pointer; color: var(--av-ink-dim); }
+.av-option-more > p { margin: .2em 0; }
+/* .277 (UI-05): his Skills one by one */
+.av-ui .av-skills { display: flex; flex-direction: column; gap: .2em; margin: .2em 0 .5em; }
+.av-ui .av-skill > summary { cursor: pointer; font-size: .9em; }
+.av-ui .av-skill-detail { white-space: pre-wrap; font-size: .8em; margin: .2em 0 .3em; color: var(--av-ink-dim); }
+/* .277 (User21 UI-07): several people to invite side by side, wrapping on a narrow screen */
+#avereth-party-panel fieldset { display: flex; flex-wrap: wrap; gap: .3em .9em; align-items: center; }
+#avereth-party-panel fieldset > legend { flex-basis: 100%; }
+#avereth-party-panel fieldset > label { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; }
 .av-why { font-size: .78em; color: var(--av-warn); line-height: 1.2; }
 .av-tags { display: flex; flex-wrap: wrap; gap: .2em; margin-top: .12em; }
 .av-tag { font-size: .7em; line-height: 1.3; padding: 0 .4em; border-radius: 99px; border: 1px solid var(--av-line-strong); color: var(--av-ink-dim); }
@@ -328,19 +341,19 @@
 #avereth-action-composer.av-ui .av-option-row { display: flex; flex-wrap: wrap; gap: .3em; align-items: baseline; margin: .15em 0; }
 /* E9: the schematic Dungeon map (a schema of known parts and ways; never a claimed geometry) */
 #avereth-action-composer.av-ui .av-map-scroll { overflow-x: auto; max-width: 100%; padding: .2em 0; }
-#avereth-action-composer.av-ui svg.av-map { display: block; font: 11px var(--av-body, inherit); }
+#avereth-action-composer.av-ui svg.av-map { display: block; font: 10.5px var(--av-body, inherit); }
 .av-map .av-map-level { fill: var(--av-ink-faint); font-size: 10px; letter-spacing: .05em; }
 .av-map .av-map-way { stroke: var(--av-line-strong); stroke-width: 2; }
 .av-map .av-map-back { stroke: var(--av-gold); stroke-width: 3; }
 .av-map .av-map-blocked { stroke: var(--av-bad); stroke-dasharray: 5 4; }
 .av-map marker path { fill: var(--av-line-strong); }
-.av-map .av-map-node rect { fill: rgba(40,32,24,.9); stroke: var(--av-line-strong); stroke-width: 1.2; }
+.av-map .av-map-node rect { fill: #281f17; stroke: var(--av-line-strong); stroke-width: 1.2; }
 .av-map .av-map-node text { fill: var(--av-ink); }
-.av-map .av-map-seen rect { stroke-dasharray: 4 3; fill: rgba(30,25,20,.6); }
+.av-map .av-map-seen rect { stroke-dasharray: 4 3; fill: #1d1813; }
 .av-map .av-map-gate rect { stroke: var(--av-bronze, #b07a46); }
-.av-map .av-map-here rect { stroke: var(--av-gold-hi); stroke-width: 2.5; fill: rgba(120,92,52,.55); }
+.av-map .av-map-here rect { stroke: var(--av-gold-hi); stroke-width: 2.5; fill: #4c3b24; }
 .av-map .av-map-go { cursor: pointer; }
-.av-map .av-map-go:hover rect, .av-map .av-map-go:focus rect { stroke: var(--av-gold); fill: rgba(96,76,50,.75); }
+.av-map .av-map-go:hover rect, .av-map .av-map-go:focus rect { stroke: var(--av-gold); fill: #5a4630; }
 .av-map .av-map-go:focus { outline: none; }
 .av-map .av-map-note { fill: var(--av-warn); font-weight: 700; }
 .av-map .av-map-danger { fill: var(--av-bad); }
@@ -497,3 +510,9 @@
 #avereth-scene-bg.av-bg-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #avereth-scene-bg { transition: none; } }
 .av-bg-pick { display: flex; flex-wrap: wrap; gap: .3em; align-items: center; font-size: .85em; margin: .2em 0; }
+
+/* .277 (decision E4): the old character panel and party line in the answers are hidden unless the player asks for them
+   (setting "Altes Charakter- und Party-HUD"); the character panel is the HUD panel followed by the World panel, in every
+   answer, also those stored before. The World panel, combat panels and system messages stay. */
+body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(+ details[class*="avereth-hud"]:not([class*="combat"])),
+body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }

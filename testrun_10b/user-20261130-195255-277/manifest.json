@@ -5,31 +5,41 @@
   "user_messages": 31,
   "event_records": 56,
   "events": 551,
-  "archive_status": "Originale bytegetreu im lokal erzeugten ZIP verifiziert; noch nicht im Repository. Nachtrag aus ZIP erforderlich, nicht als voll archiviert behandeln.",
+  "archive_status": "Originale aus User22_277_Originalarchiv.zip (SHA-256 a545d5bd541a3cc512bd7bece698a855eb2dacd23b3449878e717bacd64a26cd) am 30.11.2026 archiviert. Alle vier Originale vor der Archivierung gegen sha256/bytes dieses Manifests geprüft: übereinstimmend. chat.jsonl, events.json, feedback.txt bytegleich. st_log_01.txt: Windows-Benutzerordner viermal durch [REDACTED] ersetzt (Nutzerentscheidung wie User19–21), sonst UTF-16LE/BOM/CRLF unverändert; Original- und Archivhash getrennt.",
   "files": [
     {
       "path": "originals/chat.jsonl",
       "original_name": "Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms (1).jsonl",
       "bytes": 1145387,
-      "sha256": "7168e259ca2d25b50c9a8cfb1fd3d4ed5258baf9afe23e7a8429986a50617d00"
+      "sha256": "7168e259ca2d25b50c9a8cfb1fd3d4ed5258baf9afe23e7a8429986a50617d00",
+      "git_blob": "cd0c270db37c0795205f890142942fb7a4c9e9a2",
+      "archived": "bytegleich"
     },
     {
       "path": "originals/events.json",
       "original_name": "avereth-events-[_Avereth Engine Test v4.png_,_Avereth Engine Test v4 - 2026-11-30@19h52m55s684ms_] (1).json",
       "bytes": 360196,
-      "sha256": "1faf05a601e955ff1af69e3532157ff26344be1794c031a31d8db1bb43cf7c53"
+      "sha256": "1faf05a601e955ff1af69e3532157ff26344be1794c031a31d8db1bb43cf7c53",
+      "git_blob": "e686c74b01c9784828ed7acbe98cae535f303f84",
+      "archived": "bytegleich"
     },
     {
       "path": "originals/feedback.txt",
       "original_name": "Userfeedback Spielgefühl(20261130-203019).txt",
       "bytes": 1537,
-      "sha256": "72b58c03b1de5d1dd842f6361be0e2b23a66fed3f97ca0301372018068e00f61"
+      "sha256": "72b58c03b1de5d1dd842f6361be0e2b23a66fed3f97ca0301372018068e00f61",
+      "git_blob": "7cb0028985045811517e10af23c2db7e0fe2a542",
+      "archived": "bytegleich"
     },
     {
       "path": "originals/st_log_01.txt",
       "original_name": "ST_2026-11-30_19-52-40.txt",
       "bytes": 7372336,
-      "sha256": "11ff4d0c096d40283fae6e2f4238937e90b033eb23c1e9ec18672b055827af7b"
+      "sha256": "11ff4d0c096d40283fae6e2f4238937e90b033eb23c1e9ec18672b055827af7b",
+      "redaction": "Windows-Benutzerordner (C:\\Users\\<name>, file:///C:/Users/<name>) viermal durch [REDACTED] ersetzt; sonst unverändert",
+      "archived_bytes": 7372376,
+      "archived_sha256": "073b787a8d0a24316a794a6ffbff20669ee7994d94f29a9ec628a0c9183c799c",
+      "git_blob": "e6629070855f48fc1a1961467047274a95eec540"
     }
   ]
 }

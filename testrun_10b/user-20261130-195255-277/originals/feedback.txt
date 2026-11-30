@@ -1,0 +1,14 @@
+die sixty-forty Angebot hat kein Angebot im einladungs tab erstellt. 
+Gegenangebot von fifty fifty wurde akzeptiert aber als abgelehnt gekenzeichnet. die Party befehl Einladung hat dann geklappt.
+
+Wenn Combat startet kann ich nicht noch Taktik davor anfragen. oder ist das eine engine Nachricht? weil wenn es Narrator ist sollte das mir eine runde klauen oder? aber eigentlich sollte das ja handlungsfreitext extra sein.
+
+Die range von Party Combat müssen wir nochmal prüfen oder vllt als Linien graph jede runde mit zeigen in der UI beim Combat. ist sonst sehr unübersichtlich. auch wundert es mich warum der Goblin und wie der auf mich durch gerannt ist aber Dann da nicht in Reichweite ist gleichzeitig obwohl der ja zwischen mir und den goblins stand.
+
+Was ist die Chance in der Gildenhalle für leute die nach partymembern fragen? macht an sich schon sinn und deswegen wird das bei positiven wurf fast immer genommen von PULSe aber ist gefüllt jeden run auch direkt zu beginn.
+
+Der Goblin boss ist auf jedenfall schwerer und stärker. merkt man auch im vergleich zur queen im anderen dungeon. aber hier ist es wieder das er mich verfolgt statt dole anzugreifen der neben ihm steht während ich weglaufe. macht nicht so sinn
+
+wieder der Namens fehler. das passiert wirklich jeden run das meine Party Mitglieder vergessen das wir die namen schon kennen. krass.
+
+auch als mage angriff plus zurückweichen ist zu stark wenn wir in range beginnen. da müssen wir uns was überlegen damit nahkämpfer eine Chance haben.

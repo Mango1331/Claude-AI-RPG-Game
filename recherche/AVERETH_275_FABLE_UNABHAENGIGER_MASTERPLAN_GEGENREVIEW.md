@@ -16,9 +16,9 @@ Belege, Proben, Rohergebnisse und Bilder liegen in [`gegenreview_275/`](gegenrev
 **Empfehlung: NO-GO für den persönlichen Spieltest mit .275, bis ein kleiner Korrekturstand die acht R2-Befunde B1–B8 behebt; danach GO mit Beobachtungsvorbehalten.** Einen Freigabeblocker R1 gibt es nicht.
 
 **Was trägt:**
-- **Kern unverändert und belastbar.** Alle 157 archivierten Kampagnen falten auf .270 und .275 identisch. Freitext-Prompts sind für 4 183 archivierte Züge bytegleich. Kein Münz- oder Gegenstandsfluss außerhalb von Ereignissen.
+- **Kern unverändert und belastbar.** Alle 157 archivierten Kampagnen falten auf .270 und .275 identisch. Freitext-Prompts sind für 4 183 archivierte Züge bytegleich, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs (User20, Nachricht 49) und die `#help`-Liste. Kein Münz- oder Gegenstandsfluss außerhalb von Ereignissen.
 - **Projektion korrekt.** Sie ist an 2 829 Präfixen bis 843 Nachrichten gleich dem vollen Fold, auch nach 23 Arten von Revisionen; eine veraltete Projektion kann nichts Falsches buchen.
-- **Reise stimmig.** Klick, `#go` und Freitext buchen bei der Reise in 1 495 von 1 495 Vergleichen dasselbe. Der gemischte Modus kann eine Wahl nicht umbiegen.
+- **Reise stimmig.** Klick und `#go` buchen bei der Reise in 1 495 von 1 495 Vergleichen dasselbe, geplanter Freitext ebenso bis auf das gewollte hostseitige Torfeld der „Zum Tor“-Karten. Der gemischte Modus kann eine Wahl nicht umbiegen.
 - **Geheimnisse gewahrt.** In 8 681 differenziellen Vergleichen und auf 3 447 Kartenständen verrät die neue Oberfläche nichts Verborgenes. Das Escaping hält: 9 924 HTML-Stücke mit feindseligen Namen, keine Einschleusung.
 - **Abnahme reproduzierbar.** 3806/3806 Tests, beide Replays, die sechs Etappen-Smokes und der Hostvertrag neu gelaufen. Die Korrekturen des eigenen Reviews des Implementierers sind echt, kein Test wurde geschönt.
 
@@ -28,7 +28,7 @@ Belege, Proben, Rohergebnisse und Bilder liegen in [`gegenreview_275/`](gegenrev
 |---|---|---|
 | B1 | D9: Eine ausgewichene Falle wird nicht gebucht, wenn die bestätigte Ankunft hinter dem Dungeon abseits der Pfadknoten liegt (Stadt statt Halle; Plan „zum Tor + zur Halle + Abgabe“ mit einer Ankunft). | Erzählte Falle bleibt verborgen und scharf; die Nachmeldung wird abgelehnt. |
 | B2 | „Aufheben“ nimmt sofort, was neben einer anwesenden Person liegt, die kein Händler ist. | Fremdes Gut ohne Reaktion der Person, ohne Erzählung. |
-| B3 | Die Zugkarte schweigt zu abgelehnter Ankunft, Abgabe und Kauf (etwa jeder zwölfte Zug). | Die Karte beantwortet „bin ich angekommen, ist abgegeben?“ nicht. |
+| B3 | Die Zugkarte schweigt zu abgelehnter Ankunft, Abgabe und Kauf (etwa jeder sechzehnte Zug). | Die Karte beantwortet „bin ich angekommen, ist abgegeben?“ nicht. |
 | B4 | Die neueste Zugkarte liegt nach jedem Zug unterhalb des sichtbaren Chats. | Die wichtigste neue Rückmeldung wird übersehen. |
 | B5 | Pfeiltasten auf der Tab-Zeile lösen zugleich SillyTaverns Swipe aus. | Bezahlte Neugenerierung der letzten Antwort je Tastendruck; der Smoke meldet trotzdem „kein Aufruf“. |
 | B6 | Ein Doppelklick bestätigt die Rückfrage („Aufgeben…“ 12 von 12). | Auftrag ohne Absicht aufgegeben. |
@@ -36,9 +36,9 @@ Belege, Proben, Rohergebnisse und Bilder liegen in [`gegenreview_275/`](gegenrev
 | B8 | „Bis zum Abend“ (Lernen) bucht ab 18 Uhr bis zum nächsten Abend. | 18–24 Spielstunden in einem Zug, ohne PULSE. |
 
 **Gesamturteil:** Avereth ist mit der neuen Oberfläche ein besser spielbares RPG geworden, ohne freie Narration, Spielerhoheit im Kern oder Zustandsintegrität einzuschränken. Die Mängel liegen in drei Bereichen und sind ohne Umbau zu beheben:
-- die Rückmeldung der Zugkarte;
-- Zeiger- und Tastaturereignisse im Host;
-- zwei Randregeln der Engine.
+- die Rückmeldung der Zugkarte (B3, B4);
+- Zeiger- und Tastaturereignisse im Host (B5–B7);
+- drei Randregeln der Engine (B1, B2, B8).
 
 Dazu kommen 14 R3-Punkte zur Beobachtung, 22 R4-Punkte und eine Reihe widerlegter Verdachtsfälle (§4).
 
@@ -72,6 +72,8 @@ Dazu kommen 14 R3-Punkte zur Beobachtung, 22 R4-Punkte und eine Reihe widerlegte
 | Bedienung und Gestaltung | unabhängige Hostläufe in einer isolierten SillyTavern-1.19.1-Sandbox (fünf Fenstergrößen, acht Szenarien, 910 vermessene Zustände, 1 014 Bildschirmfotos, Interaktionsproben); Escaping, Sendewege, Fehlerisolation und CSS |
 | Abnahme | Soll-Ist-Matrix in drei Teilen mit Skeptikerprüfung; Prüfung der 59 Punkte der eigenen adversarialen Reviews des Implementierers, der geänderten Tests und Werkzeuge und der Smokes |
 
+**Endkontrolle vor der Veröffentlichung:** Zwei weitere Agenten prüften den fertigen Bericht. Der eine öffnete alle 84 Datei:Zeile-Angaben im Produktcode; alle stimmen. Der andere glich Zahlen und Verweise mit den Rohergebnissen ab; seine 15 Hinweise (vor allem zu knapp gefasste Zahlen) sind nach eigener Nachprüfung eingearbeitet (`ergebnisse/endkontrolle.json`).
+
 **Prüfmethoden mit eigener Beweiskraft:**
 - Differenzielle Geheimhaltungsprüfung: alle sichtbaren Ausgaben vor und nach einer Änderung allein des verborgenen Zustands vergleichen (8 681 Vergleiche bei den Ortsflächen, 3 447 Zustände bei den Karten).
 - Archivläufe über bis zu 192 archivierte Chats, darunter der 843-Nachrichten-Chat.
@@ -99,7 +101,7 @@ Die experimentellen Korrekturen in diesem Bericht liefen nur in Scratch-Kopien u
 
 ## 3. Soll-Ist-Matrix
 
-Die vollständige Matrix mit Beleg je Zeile steht im Anhang [`gegenreview_275/SOLL_IST_MATRIX.md`](gegenreview_275/SOLL_IST_MATRIX.md). Sie ist aus drei Matrixteilen und den Korrekturen der Skeptiker erzeugt: 430 Anforderungen, davon 288 vollständig, 32 sinnvolle Abweichung, 93 teilweise, 8 fehlerhaft, 4 nicht umgesetzt, 5 zurückgestellt.
+Die vollständige Matrix mit Beleg je Zeile steht im Anhang [`gegenreview_275/SOLL_IST_MATRIX.md`](gegenreview_275/SOLL_IST_MATRIX.md). Sie ist aus drei Matrixteilen, den Korrekturen der Skeptiker und drei Angleichungen des Leitprüfers an Tabelle 3.1 (D1, D3, F6) erzeugt: 430 Anforderungen, davon 285 vollständig, 32 sinnvolle Abweichung, 96 teilweise, 8 fehlerhaft, 4 nicht umgesetzt, 5 zurückgestellt.
 
 **Bindung und Status.** „Verbindlich“ sind die Entscheidungen D/F/GPR, Kanonregeln und ausdrückliche Abnahmekriterien; „Vorschlag“ sind Planvorschläge wie Dateiaufteilung, Zwischencommits und einzelne Bausteinformen. Bei Vorschlägen ist eine Abweichung kein Fehler. Die meisten „nicht umgesetzt“-Zeilen sind geplante Zwischencommits oder Katalogvorschläge (Suchentwurf, Verkaufsverweis, Registrierungsentwurf). Die acht „fehlerhaft“-Zeilen gehören zu B1, B2, B3, B5 und C1. Der Status sagt, ob eine Planregel erfüllt ist; die Einstufung R1–R4 in Abschnitt 4 bewertet die Wirkung im Spiel.
 
@@ -110,7 +112,7 @@ Die vollständige Matrix mit Beleg je Zeile steht im Anhang [`gegenreview_275/SO
 | D1 Layout A | teilweise | Statusleiste, Tab-Reihe und genau ein Panel sind umgesetzt. „Eine Tab-Reihe“ hält am Standard-Desktop nicht: Bei 1180 px Fensterbreite ist die Chatspalte 590 px breit, und die Tabs brechen in jedem Szenario auf zwei Zeilen um. Nur das Panel ist auf 46 % begrenzt, der gesamte Aktionsbereich nicht. |
 | D2 Designsystem Bronze/Gold | vollständig | Tokens und Bausteine durchgängig. Ausnahme ohne Spielwirkung: Hover-, Fokus- und Auswahlzustände von Knöpfen in Nachrichten folgen noch den Regeln von .161 (N14). |
 | D3 sofort, Entwurf oder Bestätigung | teilweise | Die drei Sendearten sind sauber getrennt, keine Pauschalbestätigung. Ein Doppelklick bestätigt die zweite Stufe (B6). „Später“ bei der Klassenwahl fragt nach, obwohl nichts endgültig ist (N5). |
-| D4 `#go` für alle zulässigen bekannten Ziele | vollständig (Planlücke) | Gemeinsame Zielmenge für Klick, `#go` und Planung; 1 495 Vergleiche gleich. Nach Planwortlaut erfüllt. Die Planlücke: Bekannte Räume sind vom Tor aus kein Ziel mehr, .270 nahm den zuletzt verlassenen Raum an (N1, Entscheidung nötig). |
+| D4 `#go` für alle zulässigen bekannten Ziele | vollständig (Planlücke) | Gemeinsame Zielmenge für Klick, `#go` und Planung; Klick und `#go` in 1 495 von 1 495 Vergleichen gleich. Nach Planwortlaut erfüllt. Die Planlücke: Bekannte Räume sind vom Tor aus kein Ziel mehr, .270 nahm den zuletzt verlassenen Raum an (N1, Entscheidung nötig). |
 | D5 Zugkarte nur bei Änderung oder wichtigem Hinweis | teilweise | Abgelehnte Ankunft, Abgabe und Zahlung fehlen (B3); während des Weltabgleichs falsches „Reise unterbrochen“ (C1); die neueste Karte liegt unterhalb des sichtbaren Bereichs (B4). |
 | D6 Hintergründe mit manuellem Vorrang | teilweise | Automatik, Tageszeit und Sperre wirken. Eine Handwahl mit `.jpeg`, `.gif` oder `.avif` wird nie gezeigt (C10). |
 | D7/D8 erstes Paket mit R1 und R3 in einem Build | vollständig | .271 enthielt Reise-UI, „Kampf beginnen“ und R3a–c. |
@@ -208,7 +210,7 @@ Keiner. Kein Befund beschädigt den Zustand dauerhaft oder bricht eine Regel im 
 - **Stelle:** `src/ui/model/turn_changes.js:57–64` (nicht erreichtes Ziel nur für ein GO mit bekannter Ziel-ID), `:129–139` (abgelehnte Schritte nur bei den drei Haltgründen und bei Systemaktionen), `:145–152` (Zeile 149 fragt nach Meldungstypen `pay/buy/transaction/coin`, die es in V4 nicht gibt); `src/ui/view/turncard.js:13` (Details allein ergeben keine Karte).
 - **Verletzt:** Masterplan §6.5 („Reiseunterbrechung und nicht erreichtes Ziel … gegen die Ablehnungen der Antwort“; „abgelehnte Zahlung, Kauf, Abgabe, Ankunft im Klartext“), D5 („oder wichtige Hinweise“), Etappenblatt E4 Punkt 8. Keine Regression: Die englische Systemzeile steht wie in .270 über der Antwort.
 - **Nachweis (eigener Lauf, 237 Zugpaare der Fixtures):** 12 Züge mit abgelehntem Spielschritt oder abgelehnter Ankunft; die Karte nennt es in 5, schweigt in 7, in 2 erscheint keine Karte. Beispiele: User20 51→52 („*i turn in the contract slip …*“, abgelehnt: `not at a Guild hall`): keine Karte. `s07_kampf` 61→62 (Weg hinab versiegelt): Karte zeigt nur Ort, Zeit, MP. `s01_stadt` 73→74 (erzählte Ankunft im Zimmer abgelehnt): Karte zeigt nur Zeit und Münzen. Der Finder zählt im Archiv 58 abgelehnte Ankünfte, davon 53 ohne Hinweis; der Chip „Zahlung nicht gebucht“ erscheint in 0 von 1 617 Zügen. Skript: `proben/lead/evidence/B_probe_card_refusals.test.js`.
-- **Wirkung im Spiel:** Etwa jeder zwölfte Zug. Die Karte „Was hat sich geändert?“ beantwortet gerade die Fragen nicht, für die sie geplant war („bin ich angekommen?“, „ist abgegeben?“); wer nur die Karte liest, hält den Schritt für geschehen. Kein Zustand ist falsch.
+- **Wirkung im Spiel:** Etwa jeder sechzehnte Zug (im Archiv 99 von 1 617 Zügen, in 92 davon ohne Warnhinweis). Die Karte „Was hat sich geändert?“ beantwortet gerade die Fragen nicht, für die sie geplant war („bin ich angekommen?“, „ist abgegeben?“); wer nur die Karte liest, hält den Schritt für geschehen. Kein Zustand ist falsch.
 - **Korrekturrichtung:** Chip aus der abgelehnten Ankunft der Antwort unabhängig von einem GO mit Ziel-ID („Nicht angekommen: bleibt in …“); abgelehnte spielrelevante Schritte des Planner-Pfads über eine feste deutsche Grundtabelle wie bei Systemaktionen, nie mit den Worten des Handlers; Zeile 149 reparieren oder entfernen; eine solche Ablehnung erzeugt eine Karte.
 - **Gegenprobe:** die drei genannten Züge als Modelltests; Archivzählung „abgelehnt ohne Hinweis“ = 0.
 
@@ -271,7 +273,7 @@ Keiner. Kein Befund beschädigt den Zustand dauerhaft oder bricht eine Regel im 
 - **Verletzt:** Masterplan §4 Regel 4 und §6.4 (Öffnen und Wählen ändern nichts am Spiel), D3.
 - **Nachweis (Browser):**
   - Party-Szenario bei 1180×900: Ein Doppelklick auf „Party“ sendete `#party remove npc.npcwiry_adventurer`; das Systempanel meldete „Dann Weaver left the party.“, mit drei feindlichen Banditen in der Szene. Bildschirmfoto: `bilder/hv02_doppelklick_party.jpg`.
-  - Statische Vermessung von 231 Panelöffnungen: Die alte Tab-Position lag in 229 Fällen im geöffneten Panel, in 30 Fällen auf einem Bedienelement. Davon fielen 21 von 28 auf „Wege & Ziele“ (eine Reisekarte) und 6 von 28 auf „Party“ (immer „Entfernen · …“).
+  - Statische Vermessung von 231 Panelöffnungen: Die alte Tab-Position lag in 229 Fällen im geöffneten Panel, in 30 Fällen auf einem Bedienelement. Davon entfielen 21 auf „Wege & Ziele“ (21 von 28 Öffnungen dieses Tabs; eine Reisekarte oder „Mehr“), 6 auf „Party“ (6 von 28 Öffnungen; immer „Entfernen · …“), 2 auf „Handel“ (gesperrter Bestätigungsknopf) und 1 auf „Aufträge“.
   - Ein Doppelklick auf „Wege & Ziele“ hinterließ in 6 von 7 Fällen einen Reiseentwurf. Ein danach getippter Satz wurde als „Auswahl + Rollenspiel“ gesendet: Alaric reiste, die getippte Frage wurde nicht geplant.
 - **Gegenprüfung (Runde 2):** Party-Entfernen 5 von 6, Reiseentwurf 6 von 6. **Keine Regression:** In .270 lösten die übereinander gestapelten Abschnitte desselben Bereichs dasselbe und mehr aus („Bekannte Wege“ sendete `#go` sofort, 16 von 16; „Rasten“ buchte `#rest`, 16 von 16; „Party“ löste die Party auf, 6 von 8). Die Einstufung R2 beruht auf der Regel des Plans für den neuen Aktionsbereich (Öffnen löst nichts aus) und darauf, dass die Tabs jetzt die Hauptnavigation sind.
 - **Wirkung im Spiel:** Ein Begleiter verlässt die Party (eine erneute Einladung ist dessen Entscheidung), oder ein unbemerkter Reiseentwurf wird mit der nächsten Nachricht ausgeführt.
@@ -347,7 +349,7 @@ Jeder Eintrag ist durch einen Lauf belegt und gegengeprüft. „wie .270“ hei�
 
 | Verdacht | Ergebnis und Beleg |
 |---|---|
-| Die drei Eingabewege der Reise buchen Verschiedenes | Widerlegt: `#go`, getippte Wahl und geplanter Freitext buchen in 1 495 von 1 495 Vergleichen dieselben Ereignisse (132 echte Stände, 4 533 Züge); Unterschied nur im hostseitigen Torfeld der „Zum Tor“-Karten. |
+| Die drei Eingabewege der Reise buchen Verschiedenes | Widerlegt: `#go` und getippte Wahl buchen in 1 495 von 1 495 Vergleichen dieselben Ereignisse (132 echte Stände, 4 533 Züge). Geplanter Freitext mit demselben Befehl ist in 1 427 von 1 519 Vergleichen gleich; die 92 Unterschiede sind gewollt: Nur die „Zum Tor“-Karten tragen das hostseitige Torfeld, das der Planner-Vertrag nicht kennt. |
 | Der Planner kann im gemischten Modus eine gewählte Reise ändern, fallen lassen oder umbinden | Widerlegt: anderes Ziel, fehlende Bindung, Konflikt, anderer Befehlstyp, zweites GO zum selben Ziel: abgelehnt, 0 Ereignisse; Planner-Felder werden vom Host überschrieben. |
 | Ein getippter Weg zahlt eine Torgebühr oder tritt ohne Schritt des Spielers ein | Widerlegt: Gebühr bleibt offen, Münzen unverändert, „Zum Tor“ endet am Tor (Ausnahme N3: Rückweg in einen anderen Dungeon, ohne Gebühr oder Regelbruch). |
 | Veraltete, doppelte oder handgemachte Auswahl wird ausgeführt | Widerlegt: Stempel vor `#status`/`#rest`, nach Edit, Swipe oder `/hide` führt zur Ablehnung „Die Welt hat sich seit der Auswahl geändert“ ohne Ereignis und ohne Aufruf; manipulierte Felder abgelehnt. |
@@ -356,8 +358,8 @@ Jeder Eintrag ist durch einen Lauf belegt und gegengeprüft. „wie .270“ hei�
 | Eine ausgewichene Falle wird ohne Durchgang gebucht; Würfe sind nicht deterministisch | Widerlegt: Buchung nie ohne Start vor und Ankunft auf oder hinter dem Raum; gleiche Würfe bei Swipe und Neuzustellung; ein .270-Record mit altem Halt läuft korrekt weiter. |
 | Die neue Regel `elsewhere` lehnt berechtigte Merkmalsmeldungen ab | Widerlegt bis auf die im Fachplan akzeptierte Engstelle (Regel 3). |
 | Die Projektion liefert veraltete Stände | Widerlegt: gleich dem vollen Fold an 2 829 Präfixen von 17 Chats (bis 843 Nachrichten), nach 23 Revisionsarten und 5 708 Zufallszugriffen; fehlerhafte Präfixe werden nie fortgesetzt; kein Produktcode ändert ein Ereignis an Ort und Stelle (alle Schreibstellen gelesen, tiefgefrorene Records). |
-| Alte Kampagnen oder Prompts ändern sich | Widerlegt: 157 Kampagnen falten auf .270 und .275 identisch; 4 183 Spielerzüge und 3 400 Antworten mit bytegleichen Prompts; auf .275 fortgesetzte Chats falten auf .270 gleich; 302 gespeicherte Auswahlen gültig. |
-| Handel, Geben, Zahlkarte, Einladung oder Anspruchszahlung buchen falsch oder ohne Zustimmung | Widerlegt: 19 Handelsauswahlen gleich auf .270 und .275; Mengen beim Geben korrekt; Zahlkarte genau einmal; Einladung bleibt Entscheidung der Person; Münz- und Gegenstandsbuch in 17 Abläufen ausgeglichen. |
+| Alte Kampagnen oder Prompts ändern sich | Widerlegt: 157 Kampagnen falten auf .270 und .275 identisch; 4 183 Spielerzüge und 3 400 Antworten mit bytegleichen Prompts bis auf die beabsichtigten D9-Zeilen (User20, Nachricht 49) und die `#help`-Liste; auf .275 fortgesetzte Chats falten auf .270 gleich; 302 gespeicherte Auswahlen gültig. |
+| Handel, Geben, Zahlkarte, Einladung oder Anspruchszahlung buchen falsch oder ohne Zustimmung | Widerlegt: 17 Handelsauswahlen gleich auf .270 und .275; Mengen beim Geben korrekt; Zahlkarte genau einmal; Einladung bleibt Entscheidung der Person; Münz- und Gegenstandsbuch in 16 Abläufen ausgeglichen. |
 | Getippte E6–E8-Aktionen buchen anders als geplant | Widerlegt: 1 297 Auswahlen; Vorschau gleich Ausführung in allen Fällen; getippt gleich geplant; kein Planneraufruf im Standardmodus. |
 | Systemaktionen brauchen die Wachstumsverarbeitung | Widerlegt: Fällige Angebote erscheinen beim nächsten erzählten Zug unverändert; kein Fortschritt geht verloren. |
 | `#rest bis Tagesanbruch/Morgen` weicht von der geplanten Rast ab | Widerlegt: 480 Vergleiche (Uhrzeiten um Mitternacht und Tagesanbruch, Dungeon, Reise, Party) gleich. |
@@ -443,15 +445,15 @@ Genau dort liegen die meisten R2-Befunde dieses Reviews.
 
 ## 6. Ist Avereth mit der neuen Oberfläche ein besser spielbares RPG geworden?
 
-**Freie Narration: unverändert.** Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Spielerzüge und 3 400 Antworten bytegleich mit .270. Freitext erreicht weiterhin jede Handlung, auch dort, wo die Oberfläche bewusst nichts anbietet (Hindernisse, Handel mit Bedingungen, Lernen bei Lehrern, Angriffe auf Personen ohne Kampfprofil). Die Oberfläche ergänzt den Freitext, sie ersetzt ihn nicht.
+**Freie Narration: unverändert.** Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Spielerzüge und 3 400 Antworten bytegleich mit .270, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs und die `#help`-Liste. Freitext erreicht weiterhin jede Handlung, auch dort, wo die Oberfläche bewusst nichts anbietet (Hindernisse, Handel mit Bedingungen, Lernen bei Lehrern, Angriffe auf Personen ohne Kampfprofil). Die Oberfläche ergänzt den Freitext, sie ersetzt ihn nicht.
 
-**Zustandsintegrität: belastbar, mit zwei Randregeln.**
+**Zustandsintegrität: belastbar, mit zwei Lücken rund um den Fallenhalt.**
 - Alle 157 archivierten Kampagnen falten auf .270 und .275 identisch.
 - Eine auf .275 fortgesetzte Kampagne faltet auf .270 zum selben Zustand.
 - Die Projektion ist an jedem geprüften Präfix gleich dem vollen Fold.
 - Kein Münz- oder Gegenstandsfluss außerhalb von Ereignissen.
 - Nichts wird hinter einem feststehenden Halt vor der Erzählung gebucht.
-- Die zwei Randregeln: B1 (ausgewichene Falle bleibt nach bestimmten Ankünften verborgen und scharf) und C6a, die zweite Ankunft hinter einem Halt (wie .270).
+- Die zwei Lücken: B1 (ausgewichene Falle bleibt nach bestimmten Ankünften verborgen und scharf) und C6a, die zweite Ankunft hinter einem Halt (wie .270).
 
 **Spielerhoheit: im Kern gewahrt, an der Oberfläche verwundbar.**
 - Der gemischte Modus kann eine gewählte Reise nicht umbinden.
@@ -481,8 +483,8 @@ Die übrigen R2-Befunde (B1, B8) sind eng umrissen und klein zu korrigieren.
 **Was getragen hat:**
 
 - **Eine Wahrheit, eine Sendetür.** Statusleiste, Panels, Zugkarte, Karte und Hintergrund lesen alle eine gemeinsame Projektion. Jede Aktion endet in der einen Sendeprüfung des Composers, und der Zugpfad faltet und prüft selbst. Diese Trennung hat jede Prüfung bestanden: Eine absichtlich veraltete Projektion kann nichts Falsches buchen, und alte Kampagnen falten auf .270 und .275 identisch. Der Implementierer hat meine Gültigkeitsregel verbessert: einen Stempel je Nachricht bei jedem Lesen statt Kopfprobe plus Ereignisliste. Das ist stärker als GPR4 verlangt.
-- **Gemeinsame Zielquelle für Klick, `#go` und Freitext.** In 1 495 Vergleichen buchen die drei Wege dasselbe. Der gemischte Modus kann eine gewählte Reise weder umbinden noch fallen lassen. Tor und Gebühr bleiben Entscheidungen des Spielers.
-- **Freitext bleibt unberührt.** Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Züge bytegleich. Die neue Oberfläche schränkt freie Narration nicht ein.
+- **Gemeinsame Zielquelle für Klick, `#go` und Freitext.** Klick und `#go` buchen in 1 495 von 1 495 Vergleichen dasselbe, der geplante Freitext ebenso bis auf das gewollte hostseitige Torfeld der „Zum Tor“-Karten. Der gemischte Modus kann eine gewählte Reise weder umbinden noch fallen lassen. Tor und Gebühr bleiben Entscheidungen des Spielers.
+- **Freitext bleibt unberührt.** Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Züge bytegleich, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs und die `#help`-Liste. Die neue Oberfläche schränkt freie Narration nicht ein.
 - **Nur Spielerwissen.** Die differenziellen Prüfungen über das Archiv fanden in den neuen Flächen kein Leck. Was dort durchsickert, ist entweder älter (HUD-Zeile „Exits“, `#map`) oder ein seltener Sonderfall.
 
 **Wo mein Plan falsch oder zu ungenau war:**
@@ -501,7 +503,7 @@ Die übrigen R2-Befunde (B1, B8) sind eng umrissen und klein zu korrigieren.
 - Personenkarten sollten im Kampf zeigen, was das HUD zeigt (C2).
 - Die Abnahme sollte am längsten Archivchat messen und in drei Breiten fotografieren.
 
-**Gesamturteil zum Konzept:** Die Architektur trägt. Die Fehler dieser Runde liegen in drei Bereichen: in der Ereignis- und Zeigerphysik des Hosts, in der Zugkarte und in zwei Randregeln der Engine. Sie lassen sich ohne Umbau beheben.
+**Gesamturteil zum Konzept:** Die Architektur trägt. Die Fehler dieser Runde liegen in drei Bereichen: in der Ereignis- und Zeigerphysik des Hosts, in der Zugkarte und in drei Randregeln der Engine (B1, B2, B8). Sie lassen sich ohne Umbau beheben.
 
 ## 8. Empfehlung
 
@@ -516,7 +518,7 @@ Begründung:
   - Ein Klick nimmt fremdes Gut ohne Reaktion (B2).
   - Eine Lerndauer kostet einen Spieltag (B8).
 - Ein Spieltest in diesem Stand würde vor allem diese bekannten Fehler wiederfinden, mit echten Kosten, statt das neue Spielgefühl zu prüfen.
-- Alle Korrekturen sind klein und lokal. Für B1 und B2 liegen erprobte Richtungen vor; B1 ist in einer Scratch-Kopie mit drei Zeilen gezeigt, alle UI-Tests bleiben grün. Kein Umbau ist nötig.
+- Alle Korrekturen sind klein und lokal. Für B1 und B2 liegen konkrete Richtungen vor; B1 ist in einer Scratch-Kopie mit drei Zeilen erprobt, alle UI-Tests bleiben grün. Kein Umbau ist nötig.
 
 **Wer vor der Korrektur spielen will** (ausdrücklich nicht empfohlen):
 - nur mit der Maus und ohne Doppelklick;

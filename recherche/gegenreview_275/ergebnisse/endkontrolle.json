@@ -1,0 +1,132 @@
+{
+ "purpose": "Final check of the finished report before publishing (round 2, after the matrix skeptics). The confirmed fixes are applied in the published report; D1, D3 and F6 of the matrix were aligned by the lead instead of adding a disclaimer.",
+ "code-refs": {
+  "checked": "I took all 84 file:line references out of the report and opened each one in p275/avereth-engine (index.js and style.css at its root). That covers every reference in B1–B8 (§4.2), C1–C14 (table 4.3) and every N row in table 4.4 that has a line number (all except N17/N18). I read each cited range against what the sentence says it contains.\n\n**B1–B8.** All references hold:\n- B1: `passedOn` in world.js 3355–3359 plus its loop at 3360–3364; features.js 175–176 (conditional path/index); commands.js 881–883 (`trapsRolled` skip); `allowedArrival` at movement.js:270.\n- B2: `takeBlocked` at native_actions.js 27–33; `#take` at 63–71; panes.js 76–77; hub.js 147–150; action_composer.js:281.\n- B3: turn_changes.js 57–64, 129–139 and 145–152; line 149 is exactly the pay/buy/transaction/coin check; turncard.js:13.\n- B4: index.js 1056–1067 (100 ms timer, no scroll); turncard.js 35–60.\n- B5: hub.js 284–292 (`preventDefault` at 289, Escape with `stopPropagation` two lines lower at 291). In SillyTavern's RossAscends-mods.js, 959–969 is `isInputElementInFocus` (it does not count a select or a button) and 1107–1135 is the arrow-key swipe. The sandbox is SillyTavern 1.19.1. In hub272_smoke.mjs, lines 77–81 press ArrowRight and then compare the call count immediately.\n- B6: hub.js 106–109, 168–169, 197 and 201–206, and the click handlers at 345–347, 353–354 and 380–387.\n- B7: hub.js:236 (`box.prepend(bar, tabs, reason, host)`); 280–283 (tab click); ui_party.js 39–49 (the `send` call is at line 50, within drift); action_composer.js 142–153 (`proposeTravel`).\n- B8: growth.js 17 and 19 (`until:evening`); hub.js 215 and 389–394; action_composer.js 231–243 and 291. The engine rule (evening = 1080) and `engineMinutes` are identical in p270.\n\n**C1–C14.** All references hold:\n- C1: turn_changes.js 26, 55–64 and 129–131; turncard.js:26 (`turnPairs` does not skip inactive user messages).\n- C2: people.js:36 and panes.js:71 (band from `scene.positions`); hud.js:178 reads the combat band first.\n- C3: people.js:44; action_composer.js 301–303 and 333; party_actions.js 50–58 (invite offered with no hostility check) and 164 (the request carries no hostility).\n- C4: native_actions.js 27–46 and 93–98.\n- C5: native_actions.js 93–94, turn.js:76, catalog.js 421–423.\n- C6: world.js 1275, 1358–1363 (`past_stop`) and 2901–2906 (`viaStop`); commands.js 593–598 (the old stealth line) and 620–668 (`journey.continue`).\n- C7: hub.js 151–155 and ui_actions.js 6–16.\n- C8: runtime.js 388–392.\n- C9: hub.js:102; the `net` preview is at action_input.js:134.\n- C10: background.js 14, 38 and 73–79; index.js 911–917.\n- C11: style.css 434, 445 and 461–473.\n- C12: hub.js:428 and action_composer.js 218–225.\n- C13: dungeon_map_svg.js:30 (`short`, n=15) and style.css:330.\n- C14: action_composer.js 550–553 and 588.\n\n**N rows.** I checked far more than five; all hold: N1–N16 and N19–N22. That includes travel_options.js 125/153–167/187–193, pulse.js 129 and 438, commands.js:2182 (`walk stopped`), growth.js:38, action_input.js 457–468, items.js 48–59, party_actions.js 125–187, hud.js:165, native_pay.js 44–48, host.js 96–145, projection.js 66–81, src/commands.js 475–497, and index.js 396–404, 459/519/526 and 795–796.\n\n**Other spot checks.** The cited lead evidence files and the three-line `L1_experiment_wayrule.diff` exist and match. The B4 screenshot path exists in the repository. \"d9-traps F1\" is the right finding ID for B1.\n\nNo cited range misses its code, and no claim is contradicted by the code. Nothing needs fixing.",
+  "fixes": []
+ },
+ "consistency": {
+  "checked": "I read all 592 lines of the report. Counts that agree everywhere: 3806 = 3702 + 104, 104 UI tests in 13 files, 157 campaigns, 2 829 prefixes, 8 681 comparisons, 3 447 states, 1 617 cards, 5 859 person cards, the matrix totals 430 = 288+93+32+8+4+5 (also checked against SOLL_IST_MATRIX_final.md), 14 R3 and 22 R4 points, the B8 minutes and the 18–24 / 12–18 h ranges, and the smoke results (match host_views.json part1_smokes). The 8 \"fehlerhaft\" matrix rows map to B1, B2, B3, B5 and C1 as stated. Every B/C/N reference in §0, §3.1, §3.2, §5–§9 points to the right finding (C6a–d are the D9 edge cases, N1 is known rooms as travel targets, N5, N13, C13 and the rest match). I checked about 40 numbers against results/*.json: 59 points, 9 924, 480, 1 297, 302, 1 463, 1 886, 2 513, 902/2 446, 49 cards in 22 states, 30 of 46, 5.4 %/51 of 106, 116/178, 58/53, 1 of 83, 2 of 16, 49/12/7 of 91/18, 365 px, 910 states, 1 014 screenshots, the 12/12, 6/6, 5/6, 5/5 and 9/9 browser counts, 21 names, 15 of 24, 604 and 11 tools. All match. I spot-read file:line refs in hub.js, world.js, features.js, commands.js, growth.js, turn_changes.js and index.js, and they say what the report says. I also checked the change size with diff -r on p270/p275: 75 files, 13 test files, 104 tests. Below are the problems that remain.",
+  "fixes": [
+   {
+    "section": "0 Ergebnis in Kürze, Tabelle R2 (B3)",
+    "problem": "The B3 frequency 'about one turn in twelve' has no source. The finder counts one in sixteen. The lead's own run behind the B3 Nachweis gives 12 of 237 turn pairs, about one in twenty.",
+    "evidence": "find_secrecy-cards.json findings[0].natural_impact: 'About one archived turn in sixteen (99 of 1,617) carries a refused arrival or a refused step of these kinds; in 92 of them the card has no warning chip.' The lead probe lead/evidence/B_probe_card_refusals.test.js gives 237 turn pairs and 12 refused (report §4.2 B3 Nachweis). No result JSON or lead note contains 1 in 12.",
+    "old_text": "Abgabe und Kauf (etwa jeder zwölfte Zug)",
+    "new_text": "Abgabe und Kauf (etwa jeder sechzehnte Zug)",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "4.2 B3, Wirkung im Spiel",
+    "problem": "The same unsupported 'about one turn in twelve', in the finding itself. It also contradicts the report's own Nachweis (12 of 237) and the archive count (99 of 1 617).",
+    "evidence": "find_secrecy-cards.json F1 natural_impact: 'About one archived turn in sixteen (99 of 1,617) ... in 92 of them the card has no warning chip'.",
+    "old_text": "- **Wirkung im Spiel:** Etwa jeder zwölfte Zug.",
+    "new_text": "- **Wirkung im Spiel:** Etwa jeder sechzehnte Zug (im Archiv 99 von 1 617 Zügen, in 92 davon ohne Warnhinweis).",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "4.5 Widerlegt, Zeile Handel/Geben/Zahlkarte",
+    "problem": "Two counts are wrong against the cited finder: there were 17 trade selections, not 19, and 16 ledger flows, not 17.",
+    "evidence": "find_trade-consent.json checked_ok[0]: 'Trade regression: 17 scripted selections ... give identical records on .270 and .275'. checked_ok[15]: 'Ledger: in 16 flows on .275 ... every purse moves exactly by its coin.changed events'. findings[12]: '16 flows audited on .275'. No result JSON contains 19 trade selections or 17 flows.",
+    "old_text": "Widerlegt: 19 Handelsauswahlen gleich auf .270 und .275; Mengen beim Geben korrekt; Zahlkarte genau einmal; Einladung bleibt Entscheidung der Person; Münz- und Gegenstandsbuch in 17 Abläufen ausgeglichen.",
+    "new_text": "Widerlegt: 17 Handelsauswahlen gleich auf .270 und .275; Mengen beim Geben korrekt; Zahlkarte genau einmal; Einladung bleibt Entscheidung der Person; Münz- und Gegenstandsbuch in 16 Abläufen ausgeglichen.",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "0 Gesamturteil",
+    "problem": "§0 sorts the R2 defects into three areas, with 'two engine edge rules' as the third. Turn card (B3, B4) plus host events (B5–B7) plus two rules covers only 7 of the 8 R2 findings (R3 points are added separately). §8.1 item 3 'Engine-Randregeln' lists three R2 findings: B1, B2, B8.",
+    "evidence": "§8.1 item 3: 'D9-Buchung ... (B1); Aufheben neben anwesenden Personen sperren (B2) ...; „Bis zum Abend“ ... (B8)'. §0 then says 'Dazu kommen 14 R3-Punkte', so the three areas must hold B1–B8. §6 uses 'zwei Randregeln' for B1 and C6a, a different pair, which adds to the confusion.",
+    "old_text": "- zwei Randregeln der Engine.",
+    "new_text": "- drei Randregeln der Engine (B1, B2, B8).",
+    "severity": "contradiction"
+   },
+   {
+    "section": "7 Gesamturteil zum Konzept",
+    "problem": "Same count problem as §0. The round's defects are said to lie in 'two engine edge rules', but §8.1 files three R2 findings (B1, B2, B8) under Engine-Randregeln.",
+    "evidence": "§8.1 item 3 lists B1, B2 and B8. §0 and §7 say 'zwei'.",
+    "old_text": "in der Zugkarte und in zwei Randregeln der Engine.",
+    "new_text": "in der Zugkarte und in drei Randregeln der Engine (B1, B2, B8).",
+    "severity": "contradiction"
+   },
+   {
+    "section": "4.5 Widerlegt, Zeile Eingabewege der Reise",
+    "problem": "The 1 495/1 495 result covers only #go against the typed choice. Planned free text matched in 1 427 of 1 519 comparisons, and the 92 differences are the host-only gate field. The sentence gives 1 495/1 495 for all three paths and then names a difference, so it contradicts itself.",
+    "evidence": "find_travel-typed.json checked_ok: ''#go <id>' and the typed choice book identical events in 1495 of 1495 comparisons' and 'Equality with planned free text and the same command ...: identical in 1427 of 1519 (the 1495 options with an id and 24 section steps); the 92 differences are only the host-only gateFirst -> way_in/enter.gate of the 'Zum Tor' options'.",
+    "old_text": "Widerlegt: `#go`, getippte Wahl und geplanter Freitext buchen in 1 495 von 1 495 Vergleichen dieselben Ereignisse (132 echte Stände, 4 533 Züge); Unterschied nur im hostseitigen Torfeld der „Zum Tor“-Karten.",
+    "new_text": "Widerlegt: `#go` und getippte Wahl buchen in 1 495 von 1 495 Vergleichen dieselben Ereignisse (132 echte Stände, 4 533 Züge); geplanter Freitext gleich in 1 427 von 1 519 Vergleichen, die 92 Unterschiede liegen nur im hostseitigen Torfeld der „Zum Tor“-Karten.",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "0 Was trägt, Reise stimmig",
+    "problem": "Same misattribution as in §4.5: free text is said to match in 1 495 of 1 495, with no caveat. The JSON gives 1 427 of 1 519 for free text.",
+    "evidence": "find_travel-typed.json: '#go == typed' 1495/1495; 'planned == typed for all kinds except out/gate and town/gate (92), where only commands[0].gateFirst, auth.go(s).way_in and enter.gate differ'.",
+    "old_text": "Klick, `#go` und Freitext buchen bei der Reise in 1 495 von 1 495 Vergleichen dasselbe.",
+    "new_text": "Klick und `#go` buchen bei der Reise in 1 495 von 1 495 Vergleichen dasselbe, geplanter Freitext ebenso bis auf das hostseitige Torfeld der „Zum Tor“-Karten.",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "7 Was getragen hat, gemeinsame Zielquelle",
+    "problem": "Same overstatement: 'the three paths book the same in 1 495 comparisons'. Only #go and the typed choice were compared 1 495 times. Free text matched in 1 427 of 1 519, differing only in the gate field.",
+    "evidence": "find_travel-typed.json, as for the §4.5 fix.",
+    "old_text": "In 1 495 Vergleichen buchen die drei Wege dasselbe.",
+    "new_text": "In 1 495 von 1 495 Vergleichen buchen Klick und `#go` dasselbe, der geplante Freitext ebenso bis auf das hostseitige Torfeld der „Zum Tor“-Karten.",
+    "severity": "wrong_fact"
+   },
+   {
+    "section": "0 Was trägt, Kern unverändert",
+    "problem": "Prompts are not byte-identical for all 4 183 turns. The finder reports three differing turns: the intended D9 lines of User20 message 49 (in two copies) and the #help list.",
+    "evidence": "find_backcompat.json summary: '4,183 recorded player turns and 3,400 replies ... give byte-identical planner requests, narrator blocks and extractor requests (640 MB) except the D9 turn of User20 and the #help list'. findings[8]: 'Three turns differ: User20 message 49 (twice ...) and one '#help''.",
+    "old_text": "Freitext-Prompts sind für 4 183 archivierte Züge bytegleich.",
+    "new_text": "Freitext-Prompts sind für 4 183 archivierte Züge bytegleich, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs (User20, Nachricht 49) und die `#help`-Liste.",
+    "severity": "minor"
+   },
+   {
+    "section": "4.5 Widerlegt, Zeile Alte Kampagnen oder Prompts",
+    "problem": "The same claim of byte-identical prompts for all 4 183 turns and 3 400 replies leaves out the finder's stated exceptions.",
+    "evidence": "find_backcompat.json findings[8] title: 'planner request, narrator block and extractor request are byte-identical on the free-text path; the only differences are the D9 lines and the #help list'.",
+    "old_text": "4 183 Spielerzüge und 3 400 Antworten mit bytegleichen Prompts;",
+    "new_text": "4 183 Spielerzüge und 3 400 Antworten mit bytegleichen Prompts bis auf die beabsichtigten D9-Zeilen (User20, Nachricht 49) und die `#help`-Liste;",
+    "severity": "minor"
+   },
+   {
+    "section": "6 Freie Narration",
+    "problem": "States that planner, narrator and extractor prompts are byte-identical for all 4 183 turns. The User20 M49 narrator block and extractor request differ (the intended D9 lines), and so does #help.",
+    "evidence": "find_backcompat.json findings[8]: 'User20 message 49 (twice, fixture and export: narrator block 10,390 vs 11,056 bytes, extractor request of the fresh record 15,190 vs 15,250 bytes ...) and one '#help''.",
+    "old_text": "Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Spielerzüge und 3 400 Antworten bytegleich mit .270.",
+    "new_text": "Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Spielerzüge und 3 400 Antworten bytegleich mit .270, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs und die `#help`-Liste.",
+    "severity": "minor"
+   },
+   {
+    "section": "7 Was getragen hat, Freitext bleibt unberührt",
+    "problem": "The same unqualified claim of byte-identical prompts for 4 183 turns, contradicted by the finder's three exceptions.",
+    "evidence": "find_backcompat.json summary: '... byte-identical ... except the D9 turn of User20 and the #help list'.",
+    "old_text": "Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Züge bytegleich.",
+    "new_text": "Planner-, Narrator- und Extraktor-Prompts sind für 4 183 archivierte Züge bytegleich, bis auf die beabsichtigten D9-Zeilen eines Fallenzugs und die `#help`-Liste.",
+    "severity": "minor"
+   },
+   {
+    "section": "4.2 B7, Nachweis (statische Vermessung)",
+    "problem": "The text reads as '30 cases on a control, of which 21 of 28 and 6 of 28', so the numbers look inconsistent (30 against 28). In the source, 28 is the number of openings per tab. The 30 controls split into Wege & Ziele 21, Party 6, Handel 2 and Aufträge 1.",
+    "evidence": "host_views.json findings[1].evidence[1]: 'the old tab position lies inside the opened pane in 229; on a control in 30: \"Wege & Ziele\" 21 of 28 (a travel card or \"Mehr\"), \"Party\" 6 of 28 (always \"Entfernen · Dann Weaver\" ...), \"Handel\" 2 (the confirm button, disabled there), \"Aufträge\" 1.'",
+    "old_text": "Davon fielen 21 von 28 auf „Wege & Ziele“ (eine Reisekarte) und 6 von 28 auf „Party“ (immer „Entfernen · …“).",
+    "new_text": "Davon entfielen 21 auf „Wege & Ziele“ (21 von 28 Öffnungen dieses Tabs; eine Reisekarte oder „Mehr“), 6 auf „Party“ (6 von 28 Öffnungen; immer „Entfernen · …“), 2 auf „Handel“ (gesperrter Bestätigungsknopf) und 1 auf „Aufträge“.",
+    "severity": "minor"
+   },
+   {
+    "section": "3 Soll-Ist-Matrix / 3.1 (D1, F6)",
+    "problem": "§3.1 gives D1 and F6 the status 'teilweise'. The appendix matrix, which §3 presents as the full matrix and whose totals (288 vollständig, 93 teilweise) §3 quotes, has both rows as 'vollständig'. Nothing in the report explains the difference. Alternative fix: change the two appendix rows to 'teilweise' and the totals to 286/95.",
+    "evidence": "SOLL_IST_MATRIX_final.md line 62: '| D1 | Layout A only ... | verbindlich | vollständig |'. Line 66: '| F6 | Turn card: plain text ... | verbindlich | vollständig |'. Source sollist_soll-e0-e5.json rows[0] (D1) and rows[7] (F6) have status 'vollstaendig', and no skeptic changed them. §3.1 has 'D1 Layout A | teilweise' and 'F6 Zugkarte Klartext und Zahlen | teilweise'.",
+    "old_text": "Der Status sagt, ob eine Planregel erfüllt ist; die Einstufung R1–R4 in Abschnitt 4 bewertet die Wirkung im Spiel.",
+    "new_text": "Der Status sagt, ob eine Planregel erfüllt ist; die Einstufung R1–R4 in Abschnitt 4 bewertet die Wirkung im Spiel. D1 und F6 stehen in 3.1 nach den Befunden C11 und B3 auf „teilweise“, ihre Matrixzeilen im Anhang noch auf „vollständig“ (dort so mitgezählt).",
+    "severity": "contradiction"
+   },
+   {
+    "section": "8 Empfehlung, Begründung",
+    "problem": "Says tested ('erprobte') fix directions exist for B1 and B2. Only B1's direction was tried, in the scratch-copy diff. For B2 no experiment exists in the report or the evidence: the finder gives only a fix_direction and an un-run counter-probe.",
+    "evidence": "lead/evidence/ holds only L1_experiment_wayrule.diff as an experiment. find_trade-consent.json findings[0] has fix_direction and counter_probe text, but no run of a fix. §4.2 B2 'Korrekturrichtung' names no experiment.",
+    "old_text": "Für B1 und B2 liegen erprobte Richtungen vor; B1 ist in einer Scratch-Kopie mit drei Zeilen gezeigt, alle UI-Tests bleiben grün.",
+    "new_text": "Für B1 und B2 liegen konkrete Richtungen vor; B1 ist in einer Scratch-Kopie mit drei Zeilen erprobt, alle UI-Tests bleiben grün.",
+    "severity": "minor"
+   }
+  ]
+ }
+}

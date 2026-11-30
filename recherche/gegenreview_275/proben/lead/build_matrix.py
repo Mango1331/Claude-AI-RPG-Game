@@ -24,12 +24,18 @@ skeptics = [load(f'{R}/{f}') for f in sorted(os.listdir(R)) if f.startswith('r2_
 skeptics = [s for s in skeptics if s]
 
 out = ['# Soll-Ist-Matrix des UI-Masterplans gegen Build .275 (Anhang zum Gegenreview)', '',
-       'Erzeugt aus den Matrixdateien der Review-Agenten (`sollist_*.json`) und den Korrekturen der Skeptiker (`r2_skeptic_*.json`). '
+       'Erzeugt aus den Matrixdateien der Review-Agenten (`sollist_*.json`), den Korrekturen der Skeptiker (`r2_skeptic_*.json`) und drei Angleichungen des Leitprüfers an die Entscheidungstabelle des Berichts (D1, D3 und F6 im Teil E0/E2–E5, jeweils mit Begründung). '
        'Anforderung, Beleg und Abweichung stehen in der Arbeitssprache der Agenten (Englisch); Status und Bindung sind übersetzt. '
        'Belegangaben beziehen sich auf den Produktstand d853050e (`avereth-engine/`) und die Tests am Branch-Kopf 588de253. '
        '„verbindlich“ = Entscheidung D/F/GPR, Kanonregel oder ausdrückliches Abnahmekriterium; „Vorschlag“ = frei gestaltbarer Planvorschlag.', '']
 total = collections.Counter()
 unmatched = []
+LEAD = {
+    ('soll-e0-e5', 'D1'): ('teilweise', 'teilweise nach Befund C11 des Berichts: Bei 1180 px Fensterbreite (Chatspalte 590 px) bricht die Tab-Reihe in jedem Szenario auf zwei Zeilen um; nur das Panel ist auf 46 % begrenzt, nicht der ganze Aktionsbereich (siehe die Zeile §6.4 „Platz für die Erzählung“).'),
+    ('soll-e0-e5', 'D3'): ('teilweise', 'teilweise nach Befund B6 des Berichts: Ein Doppelklick bestätigt die zweite Stufe („Aufgeben…“ im Browser 12 von 12, „Fallen lassen“ eines Auftragsstücks 6 von 6); „Später“ der Klassenwahl fragt nach, obwohl nichts endgültig ist (N5). Gleichlautend mit der D3-Zeile im Teil E6–E10.'),
+    ('soll-e0-e5', 'F6'): ('teilweise', 'teilweise nach Befund B3 des Berichts: Die Zahlen stimmen, aber abgelehnte Ankunft, Abgabe und Zahlung fehlen im Klartext (siehe die Zeilen §6.5).'),
+}
+used = set()
 for key, title in PARTS:
     m = load(f'{R}/sollist_{key}.json')
     if not m:
@@ -68,16 +74,25 @@ for key, title in PARTS:
             item = a['item']
             if item.lower().startswith(key) or (key in s.get('part', '') and not any(item.lower().startswith(p) for p, _ in PARTS if p != key)):
                 rows.append(dict(a, item=re.sub(rf'^{re.escape(key)}\s*/\s*', '', item, flags=re.I), _src='Skeptiker (neu)'))
+    # alignments by the lead reviewer with the decision table of the report (section 3.1)
+    for r in rows:
+        ov = LEAD.get((key, r['item'].strip()))
+        if ov:
+            r['_old'] = r.get('_old') or r['status']
+            r['status'] = ov[0]
+            r['_src'] = 'Leitprüfer'
+            r['deviation'] = (r.get('deviation') or '') + ' · Leitprüfer: ' + ov[1]
+            used.add((key, r['item'].strip()))
     cnt = collections.Counter(r['status'] for r in rows)
     total.update(cnt)
     out += [f'## {title}', '', f"{len(rows)} Anforderungen: " + ', '.join(f"{DE[k]} {cnt[k]}" for k in ORDER if cnt[k]) + '.', '']
     out += ['| Punkt | Anforderung | Bindung | Status | Beleg | Abweichung / Hinweis |', '|---|---|---|---|---|---|']
     for r in sorted(rows, key=lambda r: ORDER.index(r['status'])):
-        st = DE[r['status']] + (f" (vorher {DE.get(r.get('_old'), r.get('_old'))})" if r.get('_old') and r.get('_old') != r['status'] else '') + (' ⟵ Skeptiker' if r['_src'] != 'Matrix' else '')
+        st = DE[r['status']] + (f" (vorher {DE.get(r.get('_old'), r.get('_old'))})" if r.get('_old') and r.get('_old') != r['status'] else '') + (' ⟵ Leitprüfer' if r['_src'] == 'Leitprüfer' else ' ⟵ Skeptiker' if r['_src'] != 'Matrix' else '')
         dev = r.get('deviation') or r.get('note') or ''
         out.append(f"| {cell(r['item'], 40)} | {cell(r['requirement'], 260)} | {'verbindlich' if r['binding'] == 'verbindlich' else 'Vorschlag'} | {st} | {cell(r['evidence'], 220)} | {cell(dev, 420)} |")
     out += ['', f"**Einschätzung des Matrixprüfers (Konzept):** {cell(m.get('concept_assessment'), 3000)}", '']
 out.insert(4, 'Gesamt: ' + ', '.join(f"{DE[k]} {total[k]}" for k in ORDER if total[k]) + '.\n')
 open(OUT, 'w').write('\n'.join(out) + '\n')
-print('unmatched skeptic rows:', unmatched)
+print('unmatched skeptic rows:', unmatched, '| lead overrides applied:', sorted(used), 'missing:', sorted(set(LEAD) - used))
 print(OUT, sum(total.values()), dict(total))

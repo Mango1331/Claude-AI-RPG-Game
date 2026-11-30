@@ -4,12 +4,13 @@ Dieser Ordner gehört zum Bericht [AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GE
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| [`SOLL_IST_MATRIX.md`](SOLL_IST_MATRIX.md) | Soll-Ist-Matrix aller Planpunkte E0–E10, D1–D11, F1–F12, GPR1–GPR5, Fachplan E1 und Aktionskatalog (430 Anforderungen) mit Beleg je Zeile; aus den Matrixteilen und den Skeptikerkorrekturen erzeugt |
+| [`SOLL_IST_MATRIX.md`](SOLL_IST_MATRIX.md) | Soll-Ist-Matrix aller Planpunkte E0–E10, D1–D11, F1–F12, GPR1–GPR5, Fachplan E1 und Aktionskatalog (430 Anforderungen) mit Beleg je Zeile; aus den Matrixteilen, den Skeptikerkorrekturen und drei begründeten Angleichungen des Leitprüfers (D1, D3, F6) erzeugt |
 | `BRIEFING.md`, `BRIEFING_R2.md` | Gemeinsames Briefing der Prüfagenten: Bezugsstände, Regeln, Entscheidungen in Kurzform, Einstufung R1–R4, Hinweis zur Unabhängigkeit in Runde 2 |
 | `ergebnisse/find_*.json` | Ergebnisse der Finder der Runde 1 (je Prüfdimension) |
 | `ergebnisse/host_views.json` | Hostansichten der Runde 1 (Browser, 910 vermessene Zustände) |
 | `ergebnisse/sollist_*.json` | Matrixteile E0/E2–E5, E1 und E6–E10 |
 | `ergebnisse/r2_*.json` | Runde 2: weitere Finder (`r2_find_*`), Gegenprüfungen (`r2_verify_*`, darunter der Browserlauf `r2_verify_r2-host-verify.json`), Skeptiker der Matrix (`r2_skeptic_*`) |
+| `ergebnisse/endkontrolle.json` | Endkontrolle des fertigen Berichts: Datei:Zeile-Angaben gegen den Produktcode und Konsistenz der Zahlen und Verweise; die bestätigten Hinweise sind eingearbeitet |
 | `proben/<agent>/` | Probeskripte und kleine Ausgaben (bis 100 KB) je Agent |
 | `proben/lead/evidence/` | Die im Bericht genannten Proben des Leitprüfers und das experimentelle Diff zu B1 |
 | `proben/lead/*.py`, `archive.sh` | Werkzeuge, mit denen Bericht, Matrix und dieser Ordner erzeugt wurden |

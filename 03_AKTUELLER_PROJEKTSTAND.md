@@ -11,7 +11,7 @@
   - bekannte offene Punkte.
 - **[Paket für den GPT-Gesamtreview](recherche/AVERETH_275_GPT_GESAMTREVIEW_PAKET.md):** Reihenfolge, Diffs je Meilenstein, Prüffragen und Belege.
 - **[Unabhängiger Gegenreview des Masterplan-Verfassers](recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md)** (30.11.2026; [Soll-Ist-Matrix](recherche/gegenreview_275/SOLL_IST_MATRIX.md), [Belege](recherche/gegenreview_275/README.md)):
-  - Kern belastbar: alte Kampagnen falten identisch, Freitext-Prompts bytegleich, Projektion gleich dem vollen Fold, keine Geheimnislecks der neuen Flächen, Abnahmezahlen reproduziert.
+  - Kern belastbar: alte Kampagnen falten identisch, Freitext-Prompts bis auf die beabsichtigten D9-Zeilen bytegleich, Projektion gleich dem vollen Fold, keine Geheimnislecks der neuen Flächen, Abnahmezahlen reproduziert.
   - Kein R1. Acht R2-Befunde B1–B8: D9-Buchung bei Ankünften abseits der Pfadknoten; „Aufheben“ neben anwesenden Personen; Zugkarte schweigt zu Ablehnungen und liegt nach dem Zug unter dem sichtbaren Bereich; Pfeiltasten der Tab-Zeile lösen SillyTaverns Swipe aus; Doppelklick bestätigt Rückfragen und trifft beim Tab-Öffnen das Panel; „Bis zum Abend“ bucht ab 18 Uhr bis zum nächsten Abend.
   - Empfehlung: NO-GO für den persönlichen Spieltest mit .275, bis ein kleiner Korrekturstand B1–B8 behebt; danach GO mit Beobachtungsvorbehalten. Dazu 14 R3- und 22 R4-Punkte.
 - Meilensteinberichte mit Diffs und Screenshots:

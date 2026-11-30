@@ -1,0 +1,36 @@
+Forschung D – Zielbausteine gegen 4.3.0-c.6.6.276 (Checkout d2a4ba58)
+33 PASS, 0 FAIL
+
+PASS | S1 Jagd = Enginezählung | vor dem Sieg: Engine und Baustein nicht erfüllt
+PASS | S1 Jagd = Enginezählung | nach dem Sieg: Engine READY und Baustein erfüllt (gleiche Semantik)
+PASS | S1 Jagd = Enginezählung | ohne gebuchten Tod zählt keine Behauptung
+PASS | S2 Rettung | Antreffen rastet o1 ein
+PASS | S2 Rettung | Ergebnis offen, Teilstufe verfügbar
+PASS | S2 Rettung | A gemeinsam zurück: voll, 120 cp, eine Tat
+PASS | S2 Rettung | B sie bleibt: kein Erfolg erfunden, weiter offen
+PASS | S2 Rettung | B freiwilliger Abschluss mit Teilergebnis „gefunden“ | {"result":"partial","pay":40}
+PASS | S2 Rettung | C Tod nach dem Fund: volles Ziel unmöglich, Teilstufe bleibt
+PASS | S2 Rettung | D erzählte Rettung ohne Zustand bucht nichts
+PASS | S3 Aufklärung | ein Gerücht (claim) ist keine Erkenntnis
+PASS | S3 Aufklärung | Ankunft und eigene Beobachtung: voll erfüllt
+PASS | S3 Aufklärung | Bericht nutzt vorhandenes knowledge.gained (told:pc), kein Beweisgegenstand
+PASS | S3 Aufklärung | Abschluss voll
+PASS | S4 Überlappung und Doppelgutschrift | zweite Rettung derselben Person wird bei Annahme abgelehnt
+PASS | S4 Überlappung und Doppelgutschrift | zweite gezählte Jagd auf dieselbe Population abgelehnt (wie huntConflict)
+PASS | S4 Überlappung und Doppelgutschrift | zwei Erkundungen desselben Ortes sind erlaubt (nicht exklusiv)
+PASS | S4 Überlappung und Doppelgutschrift | beide Vorhaben zahlen, Tat-XP nur beim ersten
+PASS | S4 Überlappung und Doppelgutschrift | erneuter Abschluss desselben Vorhabens unmöglich
+PASS | S5 Revision (Swipe/Regenerate) | vor der Revision: o2 eingerastet
+PASS | S5 Revision (Swipe/Regenerate) | nach Verwerfen des Zuges: o2 nicht mehr eingerastet
+PASS | S5 Revision (Swipe/Regenerate) | alternative Fortsetzung: kein Rest des verworfenen Erfolgs
+PASS | S5 Revision (Swipe/Regenerate) | Neu-Falten aus serialisierten Events ist identisch
+PASS | S6 Bergung ohne Trophäe | gleichnamige Kopie in der Hand zählt nicht (Identität statt Name)
+PASS | S6 Bergung ohne Trophäe | echtes Siegel in der Hand: erfüllt
+PASS | S6 Bergung ohne Trophäe | nach Weggabe nicht mehr erfüllt (kein Einrasten bei Besitz)
+PASS | S6 Bergung ohne Trophäe | vernichtet: unmöglich, Ergebnis gescheitert
+PASS | S7 Schutz bis zur Frist | anwesend über die Frist: erfüllt
+PASS | S7 Schutz bis zur Frist | BEFUND naive Fristprüfung schreibt späte Rückkehr gut (Grund für Zugkontext) | Ergebnis full
+PASS | S7 Schutz bis zur Frist | Zugkontext: Wache über die Frist erfüllt
+PASS | S7 Schutz bis zur Frist | Zugkontext: späte Rückkehr verfallen statt gutgeschrieben
+PASS | S8 Persönliches Ziel (Stufe 3) | ohne Auftraggeber, Geld oder Abgabe offen
+PASS | S8 Persönliches Ziel (Stufe 3) | Erkenntnis selbst ist der Erfolg; keine Zahlung, keine Pflichtabgabe

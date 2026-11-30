@@ -9,27 +9,43 @@ Den nächsten Schritt nennt ausschließlich der [Projektstand](03_AKTUELLER_PROJ
 | B/A/S | Gesonderte qualitative Entwicklungsbedingungen, Seltenheit und besondere wirtschaftliche Sprünge A/S. |
 | Neue Abenteuerfamilien | Jagd/Dungeon bleiben aktiver Besitzstand; Aufklärung, Schutz, Rettung, Beschaffung sowie Wiederaufnahme Lieferung/Eskorte nur nach Fachentscheidung. |
 | Weltleben, NPC und Party | Natürliche Befunde zu Kontinuität, Ereignissen, Begleitern und Verhandlungen. [Historische Fachpläne](patch_plans_10b/README.md). |
-| HUD und Skalierung | Kleine Komfortverbesserungen bei Bedarf; Inventarfilter zurückgestellt. Kontext-/Speicherumbau erst bei nachgewiesenem Problem. [Messgrundlagen](testrun_10b/durchschnittsmessungen/README.md). |
+| UI und Skalierung | E0–E10 auf .276 umgesetzt/konsolidiert. User21 vor neuen UI-Paketen; E11 optional, [UI-Ideen](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) bleiben erhalten. Kontext-/Speicherumbau erst bei belegtem Nutzen. |
 
 ## Forschungsvorrat A–G (30.11.2026)
+
+Ergänzt um H nach dem .276-Diffreview; A–H bilden einen Ideen- und Forschungsvorrat, keine Produktaufträge. Die Überschrift bleibt als stabiler Archivanker erhalten.
 
 **Ideen für gesondert zu beauftragende Forschung, keine Implementierungsfreigabe und keine aktive Aufgabenliste.** Nutzerwunsch: Die zusätzliche Claude-Ultra-Kapazität bis Dienstag, 01.12.2026, 12:00 Uhr (Europe/Berlin), großzügig für ergebnisoffene Experimente und wiederverwendbare Vorarbeit nutzen. Danach nach Nutzen und Kontingent priorisieren. Auch negative Ergebnisse sind wertvoll.
 
 | ID | Forschungsgebiet | Untersuchungsrahmen |
 |---|---|---|
-| A | UI-Gesamtqualität nach M5 (geplant .275) | Unabhängiger Abgleich mit D1–D11/F1–F12 und GPR1–GPR5; zusammenhängende UI-Spielabläufe, Langzeit-/Revisionsstabilität, Gestaltung, Codequalität und technische Schulden. Erst am gesicherten Endstand. |
+| A | UI-Gesamtqualität | Große Grundprüfung abgeschlossen auf .275, Konsolidierung .276 und GPT-Diffreview abgeschlossen. [Gegenreview](recherche/AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [GPT .276](recherche/AVERETH_276_GPT_DIFFREVIEW.md). Weiter nur zielgerichtet nach User21 (Gestaltung, Bedienung, Langzeitverhalten, Restbefunde), kein erneuter Voll-Audit. |
 | B | Lebendige Welt und PULSE | Ereignisverteilung, Abwechslung nach Ortsart, Reise- und Rückwegfenster (F1), wiederkehrende NPCs, fortlaufende Ereignisse und organische Nebenhandlungen; alternative Ereignisauswahl experimentell vergleichen. |
 | C | NPC-Tiefe und Beziehungen | Persönlichkeit, Erinnerung, Eigeninitiative, Freundschaft, Rivalität, Vertrauen und Begleiterentwicklung; keine künstlichen Beziehungspunkte, NPC-Autonomie erhalten. |
 | D | Neue Abenteuerfamilien | Aufklärung, Erkundung, Rettung, Schutz, Beschaffung/Bergung, Lieferung/Eskorte, mehrstufige Aufträge und organische Abenteuer außerhalb der Gilde. Vorhandene ruhende Pfade und Fachpläne nutzen. |
 | E | Progression F–S und Wirtschaft | Auf E-Fachentscheidungen aufbauen; qualitative Rang- und Klassenentwicklung, Spezialisierungen, Ausrüstung, Seltenheit, Kaufkraft, Monster-/Dungeon-Skalierung und Balance-Simulationen. D+ erst nach E-Erfahrung freigeben. |
 | F | Performance nach UI-Ausbau | Neue Messbasis, Systemaktionen und vermiedene Modellaufrufe, Prompt-/Kontextgröße, Rollenverteilung, Modellkombinationen, lokale Kontextverdichtungsversuche, lange Kampagnen. Bestehende Performanceforschung nutzen. |
 | G | Explorative Spielideen | Besondere Begegnungen, seltene Entdeckungen, Dungeonvarianten, besondere Händler/Lehrer, persönliche Langzeitziele, sinnvolle Verwendung seltener Materialien und Gegenstände. |
+| H | Historische Ideen und Entscheidungen | Alte 33-/141-Punkte-Sammlungen und Fachpläne mit .276 und Kanon abgleichen. Status umgesetzt/teilweise/offen/zurückgestellt/verworfen/ersetzt/ungeklärt mit Quellen; offene Ideen erhalten, Doppellungen auf einen kanonischen Eintrag reduzieren. [Quellen im Ideenkatalog](04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#historische-ideen-und-entscheidungsgedächtnis). Keine historischen Save-Läufe als Pflicht. |
 
-**Reihenfolge als Vorschlag:** laufende UI-Gesamtabnahme abschließen; A (GPT-/Fable-Gegenreview), dann F (UI-Stabilität/Performance), B, D, C, E, G. B–G dürfen nach eigenem Auftrag auch parallel auf festem Checkout untersucht werden; spätere Produktprioritäten entscheidet der Nutzer.
+**Start parallel zu User21 (Vorschlag):** H (Ideen-/Entscheidungsinventur), B (Weltleben/PULSE) und F (Performance und Tokenökonomie, zunächst Offline-Basis) in getrennten Chats; D (Abenteuerfamilien) als nächste unabhängige Untersuchung, C/E/G nach Kapazität. A erst wieder bei neuen UI-Spielbefunden. H darf spätere B–G-Planung informieren, aber parallel laufende Analysen arbeiten mit ihrer fixen Ausgangsbasis. E/D+ bleiben Forschung bis zur E-Spielerfahrung. Die endgültige Priorisierung entscheidet der Nutzer.
 
 **Erwartete Ergebnisse je beauftragtem Thema:** Code- und Originaldatenanalyse, bestehende Fachquellen statt Wiederholung alter Forschung, Alternativen mit Vor-/Nachteilen, bei Nutzen isolierte Offline-Prototypen und Messungen, offene Designentscheidungen, später nutzbarer Fach-/Implementierungsplan mit Abnahmematrix. Berichte und reproduzierbare Belege unter `recherche/` ablegen und im [Forschungsindex](recherche/README.md) verlinken; Status als Forschung, nicht als beschlossener Kanon.
 
-**Arbeitsgrenzen:** Vor jedem Auftrag tatsächlichen Remote-HEAD und Basiscommit festhalten; parallele Forschung nur auf eingefrorenen Checkouts/lokalen Kopien, keine konkurrierenden Produktänderungen, neuen Remote-Branches, Force-Pushes oder kostenpflichtigen Provideranfragen ohne gesonderten Auftrag. Dokumentationspushes mit laufender UI-Arbeit koordinieren. Keine erneute allgemeine Architekturuntersuchung ohne konkreten Erkenntnisgewinn. Bis zum genannten Wochenreset großzügige Denktiefe und Ultracode für sinnvolle Forschung; je Claude-Auftrag Modell, Denktiefe, Ultracode und Schnellmodus separat empfehlen (für große Forschungsaufträge Fable 5.2, Maximum, Ultracode an, Schnellmodus aus). Kein Zwang, das Kontingent auszuschöpfen.
+**Arbeitsgrenzen:** Festen Produktstand .276 (`d2a4ba580d5c4f5113994746bf5f48b801e61443`, Test-HEAD `572fc29714f4f3437ef6abf87d7eed1e41efb639`) verwenden; vor jedem Auftrag tatsächlichen Remote-HEAD dokumentieren. Lokale isolierte Prototypen nur, wenn sie einen Erkenntnisgewinn liefern. Keine konkurrierenden Produktänderungen, neuen Remote-Branches, Force-Pushes, Migrationen oder kostenpflichtigen Provideranfragen ohne gesonderten Auftrag. Keine Wiederholung der großen .275-Audits, 157 Kampagnen oder 430 Soll-Ist-Zeilen. Historische Originale nur gezielt als Evidenz. Dokumentation je Auftrag in eigenem Bericht/Belegordner; vor main-Push zwischenzeitliche fremde Commits integrieren.
+
+**Modell-/Kontingentstrategie:** siehe [01](01_ARBEITSWEISE_GPT_CODEX.md#modelle-und-prüfaufwand-arbeitsstandard-nach-276). Opus 5.5 Extra hoch, Ultracode aus, Schnellmodus aus; Fable für gezielte Analysen Hoch/Extra hoch ohne Ultracode, sobald verfügbar. Bis zum vom Nutzer genannten Reset 01.12.2026, 12 Uhr (Europe/Berlin) verfügbare Claude-Kapazität sinnvoll nutzen; tatsächliches Restkontingent prüft der Nutzer. Keine künstliche Tokenverbrennung oder redundanten Agentenkaskaden. Umfangreiche Forschung in eigenständige abschließbare Berichte teilen; Zwischenbefunde rechtzeitig sichern.
+
+### Startpakete für getrennte Forschungsaufträge
+
+| ID | Erste Untersuchungsrichtung und Ergebnis |
+|---|---|
+| H | Historische Listen und Quellen systematisch klassifizieren, verworfene Entscheidungen und unerledigte Ideen mit Commit/Quelle kennzeichnen; eine kompakte aktuelle Übersicht plus Detailbelege als Bericht. Vorhandene UI-I1–I8 und A–G bewahren. |
+| B | Gegenwärtigen PULSE-/Weltzustand lesen; Ereignisvielfalt und Abwechslung, fortlaufende Konflikte, Gerüchte, Rückkehr von NPCs und Reisefenster untersuchen. Alternativen und kurze Offline-Prototypen nur bei Bedarf. Kein neuer paralleler Encounter-Würfel. |
+| F | .276-Modellpfade, vermiedene Aufrufe, Promptgrößen und UI-/Hostkosten mit bisheriger Performanceforschung abgleichen; Kosten/Token pro brauchbarer Handlung und Messplan für User21. Keine aktuelle natürliche .276-Messung behaupten, bevor Originale vorliegen. Claude-Entwicklungszeit und OpenRouter-Spielkosten getrennt. |
+| D | Vorhandene Questfamilien, ruhende Delivery/Escort, Aufklärung, Schutz/Rettung, Bergung und organische Abenteuer fachlich untersuchen; überprüfbare Ziele und Varianten, keine Doppelbuchung und keine starre Plotfolge. |
+
+Jeder Auftrag bekommt einen eigenen Dateinamen `recherche/AVERETH_276_FORSCHUNG_<ID>_<THEMA>.md` und bei Bedarf einen gleichnamigen Belegordner. H liefert einen Vorschlag für die Ideenkatalogpflege; keine parallelen eigenmächtigen Änderungen an Kanon, Roadmap oder Produkt. Keine automatische neue Spielmechanikfreigabe.
 
 ## Historische Planung
 

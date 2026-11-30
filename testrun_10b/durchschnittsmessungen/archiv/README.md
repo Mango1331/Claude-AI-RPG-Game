@@ -46,4 +46,4 @@ Die Gruppenwerte umfassen die sechs abgeschlossenen Paare. Der vorherige abgebro
 
 ## Nach der .204-Integration
 
-[Historische Messreihen .204–.213](VERGLEICHE_204_BIS_213.md) · [Aktuelle Messungen](../README.md).
+[Historische Messreihen .204–.213](VERGLEICHE_204_BIS_213.md) · [Historische .261–.268](VERGLEICHE_261_BIS_268.md) · [Aktuelle Messungen](../README.md).

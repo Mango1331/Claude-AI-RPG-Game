@@ -1,23 +1,18 @@
 # Avereth – aktuelle Testbasis
 
-**User20 auf .270: Zwischenreview T23/M52, neue Kampagne.** [GPT-Review](user-20261129-173129-270/REVIEW_01_270.md); UI01 separat in Vorbereitung.
+**User21 auf .276: nächste neue persönliche Kampagne.** Technische Abnahme und unabhängiger statischer Diffreview abgeschlossen. Der tatsächliche Spielbeginn und seine Originale/Messwerte werden erst nach Nutzer-Upload dokumentiert.
 
-| Quelle | Status |
+| Quelle | Zweck |
 |---|---|
-| [Usertest 20](user-20261129-173129-270/README.md) | T23/M52, .270; Rückweg mit autorisiertem Fallenhalt, erzählte Gildenankunft nicht gebucht; [Claude-Gegenreview](user-20261129-173129-270/CODEX_GEGENREVIEW.md): drei allgemeine Ursachen (widersprüchliche Anweisungen, Zeit über den Halt hinaus, Kopie einer Falle), Probekorrektur ohne Regression. |
-| [Usertest 19](user-20261129-004725-268/README.md) | Neue Kampagne .268; Zwischenstand T11/M22, GPT-Review und [unabhängiger Gegenreview mit PULSE-Erhebung](user-20261129-004725-268/CODEX_GEGENREVIEW.md); [.269 mit Wiederherstellungsanleitung](../recherche/AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) zur Fortsetzung desselben Chats. Fortsetzung jetzt mit [.270](../recherche/AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md); der Weg ist identisch. |
-| [Natürlicher A/B-Vergleich .266/.268](openrouter-20261128-user18-ab-268/README.md) | 10/11 Züge abgeschlossen; GPT-GO-Empfehlung für User19. Unterschiedliche Spielhandlungen begrenzen den Buildvergleich. |
-| [Usertest 18](user-20261128-163231-265/README.md) | Persönlicher Lauf .265 → .266 bis T36, bewusst beendet; Grundlage für .267. |
-| [.264 Modellserie](openrouter-20261128-ortsidentitaet-264/README.md) | Fünf natürliche Gegenproben der User17-Reise. |
-| [Usertest 17](user-20261128-051828-263/README.md) | Persönlicher Lauf auf .263, Abbruch am Dungeonzugang; Kettenabnahme auf .264. |
-| [.263 E-Rank-Modellserie](openrouter-20261128-e-rank-263/README.md) | Natürliche E-Abnahme, E-Fixture separat ausgewiesen. |
-| [.262 Rangfundament](openrouter-20261128-fundament-262/README.md) | Unmittelbare Vergleichsbasis. |
-| [User16](user-20261126-233937-220/README.md) | Frühere persönliche Dungeon- und Szenengegenprobe. |
+| [Installation .276](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#7-installation-für-eine-neue-persönliche-kampagne-auf-276) | Vollständiger Extensionordner und Narrator-Description; neue Kampagne |
+| [Beobachtungen .276](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#6-verbleibende-beobachtungs--und-komfortpunkte) · [GPT-Diffreview](../recherche/AVERETH_276_GPT_DIFFREVIEW.md) | Natürliches Spiel, neue UI, D9/F1, Save/Reload auf demselben Build |
+| [Neue Mock-Kampagne](../recherche/AVERETH_276_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#44-neu-begonnene-mock-kampagne-auf-276-campaign276) | Berichtete technische Abnahme; kein natürlicher Usertest |
+| [Vergleichsmessungen](durchschnittsmessungen/README.md) | Neue User21-Messung noch offen |
 
-[Abnahme .263](../recherche/AVERETH_263_E_RANK_IMPLEMENTIERUNG_ABNAHME.md) · [Gegenreview](../recherche/AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md) · [Messungen](durchschnittsmessungen/README.md).
+Neue Originale (Chat-JSONL, Eventexport, ST-Log, Feedback, ggf. Screenshots) im eigenen User21-Runordner gemäß [Usertest-Ablauf](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) sichern. Alte Runs nicht fortsetzen müssen; keine automatische Save-Migration oder historische Vollprüfung vor Beta.
 
 ## Historische Tests
 
-Ältere Einzelruns, Batches, persönliche Tests und Modellserien: [Archivregister](archiv/README.md). Replay-Quellpfade und Elternläufe bleiben erhalten. Neue Originale gemäß [Usertest-Ablauf](../01_ARBEITSWEISE_GPT_CODEX.md#persönliche-usertests--verbindlicher-ablauf) unmittelbar im eigenen Runordner archivieren. Fehlende Originale als Lücken dokumentieren.
+Alle bisherigen Usertests 01–20, Modellserien und Batches sind im [Archivregister](archiv/README.md) zusammengeführt. Originalpfade, Prüfsummen und Elternpräfixe bleiben unverändert.
 
-[Vorheriger ausführlicher Runindex](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/testrun_10b/README.md).
+[Vorheriger Runindex](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/37c3cefbfe6528ecbd04af2c41e5068149e68556/testrun_10b/README.md) · [Projektstand](../03_AKTUELLER_PROJEKTSTAND.md).

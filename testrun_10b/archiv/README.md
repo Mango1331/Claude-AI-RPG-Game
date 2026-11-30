@@ -33,7 +33,7 @@ Die 64 bereits physisch hier archivierten Laufordner enthalten die vor User08 ab
 
 ## Spätere abgeschlossene Serien
 
-Weitere 82 historische Laufordner sind hier logisch archiviert. Originalpfade bleiben unverändert, weil Replays, Elternpräfixe, Manifeste, Skripte und Querverweise diese Namen verwenden. Der .263-Korpusimport `tools/replay/build_modern.py` erwartet insbesondere `testrun_10b/openrouter-20261127-*` und die drei exakten User14–16-Elternpfade. Kein Verschieben oder Kopieren dieser Originale. [Gepinnter Vorzustand](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/5138718a53cae6eac92eeb695ebbba660f4cca2a/testrun_10b).
+Weitere historische Laufordner sind hier logisch archiviert. Originalpfade bleiben unverändert, weil Replays, Elternpräfixe, Manifeste, Skripte und Querverweise diese Namen verwenden. Der .263-Korpusimport `tools/replay/build_modern.py` erwartet insbesondere `testrun_10b/openrouter-20261127-*` und die drei exakten User14–16-Elternpfade. Kein Verschieben oder Kopieren dieser Originale. [Gepinnter Vorzustand](https://github.com/Mango1331/Claude-AI-RPG-Game/tree/5138718a53cae6eac92eeb695ebbba660f4cca2a/testrun_10b).
 
 ### Modellserien 24.11. (.208–.211)
 
@@ -126,4 +126,19 @@ Weitere 82 historische Laufordner sind hier logisch archiviert. Originalpfade bl
 - [user-20261126-010332-215](../user-20261126-010332-215/README.md)
 - [user-20261126-085419-218](../user-20261126-085419-218/README.md)
 
-[User16 und die jüngsten .262/.263-Serien](../README.md) bleiben aktuelle Referenz.
+## User16–20 und Modellserien .262–.270
+
+Alle folgenden Quellen sind historische Originale/Fehlerbelege, keine aktuelle Fortsetzungsvorgabe.
+
+| Persönlicher Test | Quelle |
+|---|---|
+| User16 .220 | [Originale und Review](../user-20261126-233937-220/README.md) |
+| User17 .263 | [Originale und Review](../user-20261128-051828-263/README.md) |
+| User18 .265/.266 | [Originale und Review](../user-20261128-163231-265/README.md) |
+| User19 .268 | [Originale und Review](../user-20261129-004725-268/README.md) |
+| User20 .270 | [Originale und Review](../user-20261129-173129-270/README.md) · [Claude-Gegenreview](../user-20261129-173129-270/CODEX_GEGENREVIEW.md) |
+
+Modellserien 28.11.: [Rangfundament .262](../openrouter-20261128-fundament-262/README.md) · [E-Rang .263](../openrouter-20261128-e-rank-263/README.md) · [Ortsidentität .264](../openrouter-20261128-ortsidentitaet-264/README.md) · [Narrator A/B .265](../openrouter-20261128-narrator-ab-265/README.md) · [User18 A/B .266/.268](../openrouter-20261128-user18-ab-268/README.md).
+
+[Historischer Runindex bis User20](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/37c3cefbfe6528ecbd04af2c41e5068149e68556/testrun_10b/README.md) · [Aktuelle Testbasis User21](../README.md). Die Abnahmeläufe des UI-Umbaus (M1–M5 und .276) bleiben im [Forschungsarchiv](../../recherche/archiv/README.md#ui-ausbau-271275) bzw. [Abnahme .276](../../recherche/abnahme_276/README.md), nicht als natürliche Kampagnen.
+

@@ -1,6 +1,6 @@
 # Historisches Forschungsarchiv
 
-95 eigenständige ältere Hauptberichte, Spezialuntersuchungen und Gegenreviews. [Aktueller Index](../README.md) · [Vorheriger ausführlicher Index](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/recherche/README.md) · [Fachpläne](../../patch_plans_10b/README.md).
+Historische Hauptberichte, Spezialuntersuchungen und Gegenreviews (laufend ergänzt). [Aktueller Index](../README.md) · [Vorheriger ausführlicher Index](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/5138718a53cae6eac92eeb695ebbba660f4cca2a/recherche/README.md) · [Fachpläne](../../patch_plans_10b/README.md).
 
 Die historischen Quellen sind logisch archiviert, nicht inhaltlich kopiert oder physisch verschoben: bestehende Links, Skripte und gepinnte Produktreferenzen benötigen stabile Pfade. Berichte und Originaldaten bleiben unverändert.
 
@@ -113,3 +113,33 @@ Die historischen Quellen sind logisch archiviert, nicht inhaltlich kopiert oder 
 - [AVERETH 261 E BIS S BALANCE WELTMODELL CLAUDE](../AVERETH_261_E_BIS_S_BALANCE_WELTMODELL_CLAUDE.md)
 - [AVERETH 261 GESAMTARCHITEKTUR EFFIZIENZ UND BETA REIFE CLAUDE](../AVERETH_261_GESAMTARCHITEKTUR_EFFIZIENZ_UND_BETA_REIFE_CLAUDE.md)
 - [AVERETH 262 RANGFAEHIGES FUNDAMENT ABNAHME](../AVERETH_262_RANGFAEHIGES_FUNDAMENT_ABNAHME.md)
+
+## Rankfundament und E-Rang (.262–.263)
+
+- [E-Fachentscheidungen (weiterhin verbindlich)](../AVERETH_263_E_RANK_FACHENTSCHEIDUNGEN.md) · [E-Abnahme](../AVERETH_263_E_RANK_IMPLEMENTIERUNG_ABNAHME.md) · [Gegenreview](../AVERETH_263_UNABHAENGIGER_GEGENREVIEW.md)
+- [E-Balance-Vertiefung](../AVERETH_262_CLAUDE_E_BALANCE_VERTIEFUNG_UND_ENTSCHEIDUNGSVORLAGE.md) · [GPT-Fachgrundlage E–S](../AVERETH_261_E_BIS_S_SPIELDESIGN_BALANCE_WELT_FACHGRUNDLAGE_GPT.md) · [Claude-Weltmodell E–S](../AVERETH_261_E_BIS_S_BALANCE_WELTMODELL_CLAUDE.md) · [Rangfundament .262](../AVERETH_262_RANGFAEHIGES_FUNDAMENT_ABNAHME.md)
+- [Mess- und Originaldaten .263](../avereth_263_abnahme/) · [Natürliche E-Serie](../../testrun_10b/openrouter-20261128-e-rank-263/README.md)
+
+## Ortsidentität, Spielerhoheit und Weltkontinuität (.264–.270)
+
+- [.264 Abnahme](../AVERETH_264_ORTSIDENTITAET_USER17_KONSOLIDIERUNG_ABNAHME.md) · [User17-Gegenreview](../AVERETH_USER17_263_CLAUDE_GEGENREVIEW_ORTSIDENTITAET.md)
+- [.265 Spielerhoheit/Reise](../AVERETH_265_SPIELERHOHEIT_UND_REISEFLUSS.md) · [Narrator-AB](../AVERETH_265_NARRATOR_CONTRACT_AB_VERGLEICH.md) · [User18-Gegenreview .265](../AVERETH_USER18_265_CLAUDE_GEGENREVIEW.md)
+- [.266 Party/Spielfluss](../AVERETH_266_USER18_PARTY_SPIELFLUSS_ABNAHME.md) · [User18-Gegenreview .266](../AVERETH_USER18_266_CLAUDE_GEGENREVIEW.md)
+- [.267 Konsolidierung](../AVERETH_267_USER18_KONSOLIDIERUNG_ABNAHME.md) · [.268 A/B](../AVERETH_268_NATUERLICHER_AB_VERGLEICH.md) · [GPT .268](../AVERETH_268_GPT_GEGENREVIEW_UND_USER19_BEOBACHTUNG.md)
+- [.269 PULSE/Weltkontinuität](../AVERETH_269_USER19_PULSE_KONTINUITAET_ABNAHME.md) · [.270 G2/G3](../AVERETH_270_G2G3_SZENENAUTORITAET_ABNAHME.md)
+- [G2/G3 Entscheidung](../AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md) · [Phase 1 Planner (G1 weiterhin zurückgestellt)](../AVERETH_PHASE1_PLANNER_RAEUMLICHE_AUTORITAET.md) · [Architekturdiskussion](../DISKUSSION_ORT_REISE_ENGINE_ZUERST_20261129.md)
+
+## UI-Ausbau .271–.275
+
+Abgeschlossene Planungs- und Umsetzungsetappe E0–E10, abgelöst als Teststand durch .276. Die enthaltenen Nutzerentscheidungen bleiben gültig, soweit nicht ausdrücklich korrigiert; E11 ist nur eine spätere Option. Keine erneute Umsetzung oder erneuter Gesamtaudit allein wegen des Archivs.
+
+| Phase | Historische Originalquellen |
+|---|---|
+| Ausgangsanalyse und Prototyp | [ST/HUD/Reisen](../ST_UI_HUD_REISEN_ANALYSE_20261129.md) · [UI-01 Design/Layout A/B](../AVERETH_UI01_DESIGNSYSTEM_UND_BEDIENKONZEPT.md) · [Prototypbelege](../ui01_design/README.md) · [Entscheidung/Abnahmeplan](../AVERETH_UI1_ENTSCHEIDUNG_UND_ABNAHMEPLAN.md) |
+| Masterplan und Fachpläne | [Masterplan E0–E11](../AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md) · [Etappe E1](../AVERETH_UI1_FACHPLAN_ETAPPE1_D8_D11_R1_R3.md) · [Aktionskatalog](../AVERETH_UI3_AKTIONSKATALOG.md) · [F1–F12](../AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md) · [Mess-/Planungsbelege](../ui_masterplan/README.md) |
+| Meilensteine | [E0 ST](../abnahme_271/E0_ST_1191.md) · [M1 .271](../abnahme_271/M1_ABNAHME_271.md) · [M2 .272](../abnahme_272/M2_ABNAHME_272.md) · [M3 .273](../abnahme_273/M3_ABNAHME_273.md) · [M4 .274](../abnahme_274/M4_ABNAHME_274.md) · [M5 .275](../abnahme_275/M5_ABNAHME_275.md) |
+| Abschlussprüfung | [Gesamtabnahme .275](../AVERETH_275_UI_E0_E10_GESAMTABNAHME_UND_INSTALLATION.md) · [damaliges GPT-Reviewpaket](../AVERETH_275_GPT_GESAMTREVIEW_PAKET.md) · [Fable-/Opus-Gegenreview](../AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md) · [Matrix und Belege](../gegenreview_275/README.md) |
+
+Die früheren Installations- und Save-Kompatibilitätshinweise sind historische Aussagen, keine aktuelle Migrationspflicht. [Aktueller Stand .276](../../03_AKTUELLER_PROJEKTSTAND.md).
+
+[Vorheriger vollständiger Forschungsindex bis .276](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/37c3cefbfe6528ecbd04af2c41e5068149e68556/recherche/README.md).

@@ -2,7 +2,7 @@
 
 **Historische Bestandsprüfung 24.11.2026:** **34 Remote-Branches**, **keine offenen Pull Requests**, keiner der gemeldeten Branches geschützt. `main` ist die Dokumentationslinie und hat eine von der Produktlinie `.200` **abgewichene Git-Historie**; die beiden Branches sind nicht austauschbar.
 
-**Stand 27.11.2026 (`git ls-remote`):** 9 Remote-Branches – `main`, die beiden `experiment/211-*`, `.200` (`claude/c-planner-prototype-2026-10-02-gpt-c666`) sowie `Testrun-v1`, `chatgpt/narrator-gm-tools-2026-10-02`, `claude/pulse-package-a`, `experiment/architecture-prototype-201`, `experiment/dynamic-gm-model`. **Auf dem Remote existieren keine Tags.** Die unten vorgesehenen Archiv-Tags für bereits entfernte Branchspitzen sind dort also nicht vorhanden. Ob deren Commits anderweitig gesichert sind, ist hier nicht belegt. Vor weiteren Löschungen gilt unverändert: zuerst Tag sichern und verifizieren.
+**Stand 30.11.2026 (GitHub-Branchliste):** weiterhin 9 Remote-Branches – `main`, die beiden `experiment/211-*`, `.200` (`claude/c-planner-prototype-2026-10-02-gpt-c666`) sowie `Testrun-v1`, `chatgpt/narrator-gm-tools-2026-10-02`, `claude/pulse-package-a`, `experiment/architecture-prototype-201`, `experiment/dynamic-gm-model`. **Historischer Tagbefund vom 27.11.: keine Remote-Tags.** Die unten vorgesehenen Archiv-Tags waren damals nicht vorhanden; aktueller Tagstatus ist nicht erneut verifiziert. Ob deren Commits anderweitig gesichert sind, ist hier nicht belegt. Vor weiteren Löschungen gilt unverändert: zuerst Tag sichern und verifizieren.
 
 ## Drei dauerhaft gewünschte Branches
 
@@ -19,7 +19,7 @@
 - Bereits vorhandene Experimentbranches `.203`–`.210`, historische Nebenalternativen und alte Testbranches sind **keine** laufenden Entwicklungszweige mehr. Einzelne Codevarianten bleiben für die Forschung wichtig.
 - Vor Branchlöschung **jede entfernte Spitze** mit einem eindeutigen, remote gepushten Archiv-Tag (`archive/heads/<alter-branchname>`) bewahren; den `.200`-Stand zusätzlich als `archive/product-200-frozen`. Ohne diesen Nachweis keine Löschung. So bleiben alte Commits und ihre Eltern über Git erreichbar. Tag- und SHA-Nachweise in Git committen; die langen historischen Einzellisten nicht hier wiederholen.
 - `tools/maintenance/prune_remote_branches.ps1` ist ein **Sicherungs-/Aufräumskript für den lokalen Git-Client**. Standardmäßig zeigt es einen **Dry Run**. Erst `-Apply` erstellt/verifiziert Remote-Archivtags und löscht mit SHA-gebundener Lease alle nicht mehr benötigten Remote-Branches; **`.200` bleibt zunächst erhalten** (danach vier Branches). Optional `-Apply -Archive200` sichert/löscht auch den historischen Produktbranch und erreicht das Drei-Branch-Ziel.
-- **Stand dieser Dokumentationsetappe:** Das Skript ist vorbereitet; **Remote-Branches sind dadurch noch nicht gelöscht**. Vor einem produktiven Löschlauf müssen die GitHub-HEADs erneut unverändert bestätigt werden. Falls ein anderer Entwickler einen Branch inzwischen fortgesetzt hat, **abbrechen, nicht erzwingen**.
+- **Stand:** Das Skript ist vorbereitet; die verbliebenen Remote-Branches wurden bei der Dokumentationskonsolidierung .276 nicht verändert. Vor einem produktiven Löschlauf müssen die GitHub-HEADs erneut unverändert bestätigt werden. Falls ein anderer Entwickler einen Branch inzwischen fortgesetzt hat, **abbrechen, nicht erzwingen**.
 - Keine Test-Originale, binären Archive, Forschungsberichte oder alten Produktcommits löschen. Kürzungen betreffen die **Übersichten**, nicht Quellenbelege.
 
 ## Zukünftiges Arbeiten

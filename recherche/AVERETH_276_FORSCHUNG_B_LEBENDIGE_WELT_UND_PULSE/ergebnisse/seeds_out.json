@@ -1,0 +1,189 @@
+{
+ "windows": 18,
+ "withOpenMatter": 7,
+ "withKnownPerson": 1,
+ "withAnySeed": 8,
+ "meanTokensWhenSeeded": 47,
+ "cases": [
+  {
+   "run": "user-20261122-161817-205/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "trace",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261122-161817-205/originals",
+   "turn": 18,
+   "frame": "dungeon",
+   "kind": "strange",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261122-161817-205/originals",
+   "turn": 26,
+   "frame": "inside",
+   "kind": "meeting",
+   "threads": 1,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (mystery): Drag-marks end at the sealed slab door behind the pillar; the tolling has gone beyond hearing; else something new.",
+   "tokens": 43
+  },
+  {
+   "run": "user-20261123-042623-207/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "obstacle",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261124-014928-208/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "meeting",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261125-212154-213/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "danger",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261126-010332-215/originals",
+   "turn": 7,
+   "frame": "inside",
+   "kind": "meeting",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261126-085419-218/originals",
+   "turn": 25,
+   "frame": "dungeon",
+   "kind": "trace",
+   "threads": 1,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (sign): Faint high quick chattering voices sound from somewhere inside the hill, too far down to count — goblins within the warrens; else something new.",
+   "tokens": 49
+  },
+  {
+   "run": "user-20261126-085419-218/originals",
+   "turn": 26,
+   "frame": "dungeon",
+   "kind": "strange",
+   "threads": 2,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (sign): Fresh tracks by the passage mouth, more than the fighting left, all pointing down: remaining goblins have pulled back or been called to Leve; else something new.",
+   "tokens": 53
+  },
+  {
+   "run": "user-20261126-085419-218/originals",
+   "turn": 35,
+   "frame": "travel",
+   "kind": "meeting",
+   "threads": 0,
+   "people": 1,
+   "line": "If a person fits, it may be someone he has met: innkeeper (last known at The Copper Kettle); only if the story shows them here.",
+   "tokens": 30
+  },
+  {
+   "run": "user-20261126-085419-218/originals",
+   "turn": 37,
+   "frame": "travel",
+   "kind": "trace",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261126-085419-218/originals",
+   "turn": 38,
+   "frame": "wild",
+   "kind": "danger",
+   "threads": 1,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (sign): Fresh wolf tracks and drag marks lead from the ruined eel-baskets down the side path toward the flat water and the reed beds on the north ba; else something new.",
+   "tokens": 53
+  },
+  {
+   "run": "user-20261126-233937-220/originals",
+   "turn": 9,
+   "frame": "travel",
+   "kind": "meeting",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261126-233937-220/originals",
+   "turn": 11,
+   "frame": "wild",
+   "kind": "danger",
+   "threads": 2,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (sign): Thin, greasy smoke rises from somewhere behind the shoulder of the moss-grown hill — the Warrens are occupied; else something new.",
+   "tokens": 46
+  },
+  {
+   "run": "user-20261126-233937-220/originals",
+   "turn": 15,
+   "frame": "wild",
+   "kind": "strange",
+   "threads": 2,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (mystery): A ragged human boy, young, has been living with or around the goblins on the hill this past month; Dammar saw him twice on the slope gatheri; else something new.",
+   "tokens": 54
+  },
+  {
+   "run": "user-20261128-051828-263/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "trace",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261129-004725-268/originals",
+   "turn": 8,
+   "frame": "travel",
+   "kind": "meeting",
+   "threads": 0,
+   "people": 0,
+   "line": "",
+   "tokens": 0
+  },
+  {
+   "run": "user-20261129-173129-270/originals",
+   "turn": 13,
+   "frame": "dungeon",
+   "kind": "trace",
+   "threads": 1,
+   "people": 0,
+   "line": "If it fits, this can grow from an open matter he knows of (threat): The warden says three of the dead were walking last he heard, up near the landing; they don't come up the stair but wait there; else something new.",
+   "tokens": 50
+  }
+ ]
+}

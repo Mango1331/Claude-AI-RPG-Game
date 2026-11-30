@@ -1,0 +1,74 @@
+[
+ {
+  "label": "street quiet",
+  "kind": null,
+  "open": false,
+  "lineTokens": 0,
+  "cueTokens": 0,
+  "envelopeTokens": 47,
+  "sample": null
+ },
+ {
+  "label": "street open life",
+  "kind": null,
+  "open": null,
+  "lineTokens": 0,
+  "cueTokens": 0,
+  "envelopeTokens": 47,
+  "sample": null
+ },
+ {
+  "label": "street open trouble",
+  "kind": "trouble",
+  "open": true,
+  "lineTokens": 92,
+  "cueTokens": 0,
+  "envelopeTokens": 47,
+  "sample": "PULSE (the engine's; day, indoors) — ONE concrete thing happens around him that he notices: TROUBLE: tension close to him (a quarrel, a demand, an attempted the"
+ },
+ {
+  "label": "travel quiet",
+  "kind": null,
+  "open": false,
+  "lineTokens": 68,
+  "cueTokens": 0,
+  "envelopeTokens": 47,
+  "sample": "THE ROAD — this leg toward Old Crown Catacombs is uneventful: no ambush, attack or obstacle meets him on it. Scenery, weather, far-off animals and harmless trav"
+ },
+ {
+  "label": "wild open trace",
+  "kind": "trace",
+  "open": true,
+  "lineTokens": 95,
+  "cueTokens": 47,
+  "envelopeTokens": 47,
+  "sample": "PULSE (the engine's; day, out in the land) — ONE concrete thing happens around him that he notices: a TRACE or FIND: tracks, remains, a sign of something nearby"
+ },
+ {
+  "label": "wild open danger",
+  "kind": "danger",
+  "open": true,
+  "lineTokens": 107,
+  "cueTokens": 48,
+  "envelopeTokens": 57,
+  "sample": "PULSE (the engine's; day, out in the land) — ONE concrete thing happens around him that he notices: DANGER: ONE group of this land's people or creatures turns o"
+ },
+ {
+  "label": "travel open meeting",
+  "kind": "meeting",
+  "open": true,
+  "lineTokens": 110,
+  "cueTokens": 0,
+  "envelopeTokens": 47,
+  "sample": "THE ROAD — PULSE (the engine's; day): on this leg toward Adventurers' Guild hall, Alderwatch ONE concrete thing happens: a MEETING: people or creatures of this "
+ },
+ {
+  "label": "rest exposed cut (danger)",
+  "kind": "danger",
+  "open": true,
+  "lineTokens": 104,
+  "cueTokens": 48,
+  "envelopeTokens": 57,
+  "sample": "REST INTERRUPTED (the engine's; day, out in the land) — at Day 1, 11:22 (morning), after 82 of the 120 min he chose for his rest (booked: 82 min, recovery for t"
+ }
+]

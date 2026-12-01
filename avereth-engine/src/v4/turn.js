@@ -32,6 +32,8 @@ function serializableAuth(auth) {
         // .281 Etappe 5 (B15, ENT-358): the units a TAKE step of more than one takes (commands.js take), only when there are
         ...(auth.takeQty ? { takeQty: auth.takeQty } : {}), gather: auth.gather,
         rest: auth.rest, timeCap: auth.timeCap, ...(auth.journey ? { journey: auth.journey } : {}), ...(auth.road ? { road: auth.road } : {}), ...(auth.pulse ? { pulse: auth.pulse } : {}),
+        // .281 Etappe 10 (Fachplan B §2.2, 2F): the turn's one hint {src, type, key, id}; the fold's lock reads it (state.js)
+        ...(auth.hint ? { hint: auth.hint } : {}),
         // Prototype C (src/v4/planner.js): the engine's own time and recovery this turn
         ...(auth.c ? { c: true, booked_min: auth.booked_min || 0, recovered: !!auth.recovered } : {}),
     };
@@ -64,7 +66,7 @@ export function playerTurnV4(...args) {
     return storySequence(...args).next().value;
 }
 
-export function* storySequence(state, content, text, { msg = null, commands = [], dropped = [], interp = {}, board = null, c = false, skipPulse = false, invitations = false } = {}) {
+export function* storySequence(state, content, text, { msg = null, commands = [], dropped = [], interp = {}, board = null, c = false, skipPulse = false, invitations = false, hintSlot = true } = {}) {
     if (!state.meta.started) throw new Error('campaign not started');
     const s = clone(state);
     const dice = Dice.from(s);
@@ -86,7 +88,7 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const freeLook = c && !interp.failed && !commands.length && !dropped.length && /^\s*\*?(?:I (?:look|inspect|survey|examine|search)|what (?:is|lies))\b/i.test(input)
         && !/["“”]|\b(?:and|then)\b/i.test(input) && campInspection(s, input);
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
-    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations });
+    const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot });
     if (c) syncEvents(s, content, emit);
     const clarify = ctx.resolutions.find((r) => r.status === 'clarify');
     // Patch 3 (live 18.10.2026: "I settle on the ring of stones for my camp this night and go looking for animals to
@@ -117,6 +119,8 @@ export function* storySequence(state, content, text, { msg = null, commands = []
         search_checks: ctx.searchChecks, check_die: null, interp_failed: !!interp.failed,
         dropped: dropped.map((x) => ({ type: x.command?.type, rule: x.rule, quote: x.command?.quote ?? null })),
         ...(ctx.engineLines.length ? { engine_lines: ctx.engineLines } : {}),
+        // .281 Etappe 10 (ENT-324): the optional occasion lines of this turn for the narrator ({kind, line}; the hint slot's)
+        ...(ctx.occasions?.length ? { occasions: ctx.occasions } : {}),
         // NPC E2-A: the people offered per GO step and the Guild desk steps (only when there are any)
         ...(Object.keys(ctx.knownAt || {}).length ? { known_at: ctx.knownAt } : {}),
         ...(Object.keys(ctx.desk || {}).length ? { desk: ctx.desk } : {}),

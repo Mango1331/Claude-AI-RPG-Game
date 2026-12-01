@@ -383,6 +383,10 @@ export function stateHints(state) {
  * surrender, loot or party work; in its message no clear of the instance it belonged to); a level's instance is drawn
  * once (dungeon.established, dungeon.reset: "l<n>c<cycle>") and cleared once; a contract is completed once (ENT-350).
  * .281 Etappe 5 (trade): behind a real halt of a walk no purchase, sale or payment is agreed in advance either.
+ * .281 Etappe 10 (Fachplan B §2.4, §10; ENT-142, ENT-324): at most one PULSE window per message; the hint slot's hint
+ * never with a halt, a world (B) hint only with an open window, and an occasion never offered again unchanged (the same
+ * key as the last one offered for its identity, however many other hints came between); at most two optional occasion
+ * lines in a turn.
  */
 export const LOG_KEYS = {
     'quest.created': (d) => d.quest?.id && [`quest:${d.quest.id}`, `contract ${d.quest.id} created twice`],
@@ -405,12 +409,13 @@ export const LOG_KEYS = {
 export function createLogScan() {
     const first = new Map();
     const problems = [];
+    const offered = new Map(); // .281 Etappe 10: per occasion identity the key last offered, and where
     let turn = null;
     return {
         problems,
         /** The events of one active message, as the fold reads them. */
         events(events, where) {
-            let outcomes = 0, points = 0;
+            let outcomes = 0, points = 0, windows = 0;
             const once = (key) => {
                 if (first.has(key[0])) problems.push(`${where}: ${key[1]} (first at ${first.get(key[0])})`);
                 else first.set(key[0], where);
@@ -436,6 +441,7 @@ export function createLogScan() {
                 }
                 if (e?.t === 'time.advanced' && !(d.minutes >= 0)) problems.push(`${where}: time runs backwards (${d.minutes} minutes)`);
                 if (e?.t === 'party.claim' && !(isInt(d.paid) && isInt(d.amount) && d.paid >= 0 && d.paid <= d.amount)) problems.push(`${where}: party claim ${d.id} paid ${d.paid} of ${d.amount} cp`);
+                if (e?.t === 'pulse.rolled') windows++;
                 if (e?.t === 'pulse.outcome') {
                     outcomes++;
                     if (d.stop != null && d.passing_point != null) problems.push(`${where}: the window was a halt at ${d.stop} and a passing event at ${d.passing_point}`);
@@ -445,6 +451,17 @@ export function createLogScan() {
                 // caught him, a Dungeon section that holds an encounter): no trap behind it rolled, no later step done
                 if (e?.t === 'outcome.recorded') {
                     const o = d.outcome || {};
+                    // .281 Etappe 10 (2F): the turn's one hint: no halt, a B hint with an open window, never an unchanged repeat;
+                    // at most two optional occasion lines in a turn (ENT-324: the hint and the motif memory, 2C)
+                    if ((o.occasions || []).length > 2) problems.push(`${where}: ${o.occasions.length} optional occasion lines in one turn`);
+                    const h = o.auth?.hint;
+                    if (h?.key) {
+                        if (o.auth.pulse?.halt === true) problems.push(`${where}: hint ${h.key} offered with a halt`);
+                        if (h.src === 'B' && !o.auth.pulse?.open) problems.push(`${where}: world hint ${h.key} without an open window`);
+                        const id = String(h.key).split('@')[0];
+                        if (offered.get(id)?.key === h.key) problems.push(`${where}: hint ${h.key} offered again unchanged (first at ${offered.get(id).where})`);
+                        offered.set(id, { key: h.key, where });
+                    }
                     for (const g of o.auth?.gos || []) {
                         if (!g?.stop) continue;
                         for (const k of o.conditionals || []) {
@@ -462,6 +479,7 @@ export function createLogScan() {
             for (const k of cleared) if (expired.has(k)) problems.push(`${where}: level instance ${k} cleared in the message its individuals expired`);
             for (const g of halts) for (const x of trades) if (x.seq > (g.seq ?? 0)) problems.push(`${where}: the ${x.kind} of step ${x.seq} was agreed behind the halt of step ${g.seq} in ${g.stop}`);
             if (outcomes > 1) problems.push(`${where}: ${outcomes} PULSE outcomes in one message`);
+            if (windows > 1) problems.push(`${where}: ${windows} PULSE windows in one message`);
             if (points > 1) problems.push(`${where}: ${points} points on the way booked in one message (one leg, one window)`);
         },
         /**

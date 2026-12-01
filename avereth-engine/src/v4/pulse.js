@@ -31,13 +31,14 @@
 import { hash32, normText, formatClock } from '../util.js';
 import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
 import { rulesetOf } from '../content.js';
-import { dayPart, townExposure, headNoun } from './settlement.js';
+import { dayPart, townExposure, headNoun, settlementSize } from './settlement.js';
 import { trueDungeonOf } from './dungeon.js';
 import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
 import { sceneHandle } from './scene_handles.js';
 import { featuresAt } from './features.js';
 import { following } from '../party.js';
 import { detectionScore, resolveCheck } from '../checks.js';
+import { anchorFor } from './hint_slot.js';
 
 export const PULSE_VERSION = 2; // 2 (.269): additive chance with region counts (rules.pulse.additive); 1: one shared multiplied streak
 const PHASES = ['day', 'evening', 'night'];
@@ -238,7 +239,7 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
         d.cue = (d.forced_cue && PAUSE_OBSTACLE.find((o) => o.cue === d.forced_cue)?.cue) || PAUSE_OBSTACLE[Math.round(d.roll * 100) % PAUSE_OBSTACLE.length].cue;
         if (d.safety === 'sheltered' && d.cue === 'weather') d.sheltered = shelterOf(s, content, s.scene.at, c)?.what || true;
     }
-    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind) || d.sheltered) { if (d) d.halt = false; emitDecision(s, emit, P.claim); return null; }
+    if (!d?.open || !INTERRUPTS[d.safety]?.has(d.kind) || d.sheltered) { if (d) d.halt = false; emitDecision(s, content, emit, P.claim); return null; }
     const R = content.rules.pulse.pause || {};
     const least = R.interrupt_min ?? 30;
     const edge = Math.min(R.edge_min ?? 15, Math.floor(least / 2));
@@ -267,7 +268,7 @@ export function pulseClaimPause(s, content, ctx, emit, c, minutes, ordered, dice
     d.halt = true;
     P.interruptedAt = exposure.seq;
     // the decision and its cut go into the record before the pause's time and recovery
-    emitDecision(s, emit, P.claim);
+    emitDecision(s, content, emit, P.claim);
     return cut;
 }
 
@@ -295,7 +296,7 @@ export function pulseClaimLeg(s, content, ctx, emit, c, go, ordered) {
     if (d?.halt) {
         P.haltedAt = exposure.seq;
         go.halt = 'road';
-        emitDecision(s, emit, P.claim);
+        emitDecision(s, content, emit, P.claim);
     }
     return { halt: !!d?.halt, d };
 }
@@ -508,19 +509,94 @@ const OBSTACLE_HALTS = [
 ];
 /** The obstacle cue of an open travel window: the same pick as its narrator cue (eventCue), no second die. */
 export const travelObstacle = (d) => (d.forced_cue && OBSTACLE_HALTS.find((o) => o.key === d.forced_cue)) || OBSTACLE_HALTS[Math.round(d.roll * 100) % OBSTACLE_HALTS.length];
-export const eventCue = d => {
+
+// .281 Etappe 10 (Fachplan B 2B, §4.2; WELT-20, ENT-68, ENT-148): the play kinds (rules.pulse.cues) of the kinds whose cue
+// only shapes the event; obstacle keeps the three cues above (their order decides a leg's halt) and danger its rule
+const PLAY_KINDS = new Set(['meeting', 'life', 'trouble', 'trace', 'strange']);
+// 2E (§4.5, U5, ENT-61): the kinds an ongoing conversation keeps at the edge of the scene; a danger may interrupt it
+const TALK_KINDS = PLAY_KINDS;
+const roll100 = (d) => Math.round(Number(d?.roll || 0) * 100);
+
+/**
+ * 2B: the play kind of an open window, chosen with the window's own roll (roll x 100 mod n over the entries whose frames
+ * fit, the pattern of the cues above; no second die, no deck memory): about one trace or strange window in rare_cue.every
+ * out in the wild and in a Dungeon is the rare one (a place, a wonder or a sign; never a valuable thing, ENT-148).
+ * Returns the rules entry {key, text} or null (another kind, or content without play kinds).
+ */
+export function playOf(content, d) {
+    const R = content?.rules?.pulse;
+    if (!d?.open || !PLAY_KINDS.has(d.kind) || !R?.cues?.[d.kind]) return null;
+    const r = roll100(d);
+    const rare = R.rare_cue;
+    if (rare && rare.kinds?.includes(d.kind) && rare.frames?.includes(d.frame) && r % rare.every === 0) return rare;
+    const list = R.cues[d.kind].filter((x) => !x.frames || x.frames.includes(d.frame));
+    return list.length ? list[r % list.length] : null;
+}
+
+/**
+ * 2B: the motif of the place an open window happens at (rules.pulse.place_motifs), its key or null. In this order: for a
+ * leg the place he goes to, else the window's place and the places it lies in (never the realm): the head noun of the
+ * name (settlement.js headNoun) against the motif's words; then a village, for a place in a settlement of that size; then,
+ * for a leg with an end in a settlement, the road near the town. Inside a Dungeon none (its own text). Only a line for the
+ * narrator: no decision of the engine rests on it.
+ */
+export function placeMotif(s, content, d, exposure = null) {
+    const M = content?.rules?.pulse?.place_motifs;
+    if (!M?.length || !d?.open || d.frame === 'dungeon') return null;
+    const up = (id) => lineage(s, id).filter((x) => s.places[x].kind !== 'realm');
+    const named = (ids) => {
+        for (const id of ids) {
+            const h = headNoun(s.places[id]?.name);
+            const m = h && M.find((x) => x.words?.some((w) => h === w || h === `${w}s`));
+            if (m) return m;
+        }
+        return null;
+    };
+    const village = (id) => (id && settlementOf(s, id) && settlementSize(s, content, id) === 'village' ? M.find((x) => x.size === 'village') : null);
+    if (d.exposure === 'travel') {
+        const to = typeof exposure?.leg?.go?.to === 'string' ? exposure.leg.go.to : null;
+        const m = (to && named(up(to))) || ([d.at, to].some((id) => id && settlementOf(s, id)) ? M.find((x) => x.leg) : null);
+        return m?.key || null;
+    }
+    return (d.at && (named(up(d.at)) || village(d.at)))?.key || null;
+}
+
+/** The rules entry of a recorded play kind (or the rare one), else the pick of the window's roll (an older record). */
+function playText(content, d) {
+    const R = content.rules.pulse;
+    const own = d.cue && [...(R.cues[d.kind] || []), ...(R.rare_cue ? [R.rare_cue] : [])].find((x) => x.key === d.cue);
+    return (own || playOf(content, d))?.text || null;
+}
+
+/**
+ * The cue line of an open window beside its PULSE line (PLAYER ACTIONS; the booked fact's own line, ENT-324): the play
+ * kind with the motif of its place and his stance (2B: ignore, watch or follow up), and in a conversation the soft
+ * protection (2E). opts: {content: the rules' play kinds and motifs (without them the cues above), talk: a person here
+ * he is talking with (context.js, interlocutorScores >= 50; only a scene window, no threat here)}.
+ */
+export const eventCue = (d, { content = null, talk = false } = {}) => {
     if (!d?.open) return '';
     if (d.kind === 'danger') return 'Show visible numbers, weapons, bearing and signs of danger early enough for a choice between dealing, avoiding or fighting. Convey an evident advantage through what he sees; keep exact levels and HP hidden.';
     // .278 B1 (1D): an obstacle of a pause is its own cause (weather or the ground), not a cue of the road
     if (d.kind === 'obstacle' && d.exposure === 'pause') return '';
-    const cues = CUES[d.kind];
-    if (!cues) return '';
-    const cue = cues[Math.round(d.roll * 100) % cues.length].toLowerCase();
+    // .281 Etappe 10: a pause the window cut short has the engine's cause as its line (lineFor); no play kind beside it
+    // (until .281 only trace and obstacle had cues, and neither ever cuts a pause short)
+    if (d.interrupt) return '';
+    let cue;
+    if (d.kind === 'obstacle' || !content?.rules?.pulse?.cues?.[d.kind]) {
+        const cues = CUES[d.kind];
+        if (!cues) return '';
+        cue = cues[roll100(d) % cues.length].toLowerCase();
+    } else cue = playText(content, d);
+    if (!cue) return '';
+    const motif = d.place_motif && content?.rules?.pulse?.place_motifs?.find((x) => x.key === d.place_motif);
+    const at = motif ? ` (in keeping with the place: ${motif.text})` : '';
     // a passing event of a leg is noticed on the way and passed by (THE ROAD says how: once); .280 (Fable V5) a halt's
     // obstacle blocks the way on: the choice is his, never an arrival past it
-    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident.`;
+    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}${at}. Avoid repeating a recent incident. He may ignore or watch it; following it up is his own later choice.`;
     if (d.exposure === 'travel' && d.halt) return `Consider ${cue}. Avoid repeating a recent incident. The way on is blocked here: give the player a concrete choice (a detour, another way, turning back) without reaching the target in this reply.`;
-    return `Consider ${cue}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.`;
+    const conversation = talk && d.exposure === 'scene' && TALK_KINDS.has(d.kind) ? ' Keep the conversation first: this happens at the edge of the scene or is noticed in passing; it does not take the conversation over.' : '';
+    return `Consider ${cue}${at}. Avoid repeating a recent incident. He may ignore it, watch it or follow it up: give the player a concrete choice and allow ignoring a clue when the route is clear.${conversation}`;
 };
 const FRAME_TEXT = { wild: 'out in the land', street: 'in the street', inside: 'indoors' };
 // package B: the kinds inside a Dungeon (danger is its wandering minion, a meeting one of the companies inside)
@@ -663,13 +739,26 @@ function settle(s, content, ctx, emit, ordered, exposure, early = false) {
     }
     // early: the event goes out once a pause's cut is known (pulseClaimPause adds d.interrupt)
     const out = { exposure, reason, held, d, emitted: false };
-    if (!early) emitDecision(s, emit, out);
+    if (!early) emitDecision(s, content, emit, out);
     return out;
 }
 
-function emitDecision(s, emit, out) {
+function emitDecision(s, content, emit, out) {
     if (out.emitted) return;
     out.emitted = true;
+    // .281 Etappe 10 (Fachplan B 2A, §2.2, 1E): the world evidence of an open window that is no halt, decided once with the
+    // window (its own roll, no second die; hint_slot.js anchorFor): diagnosis in pulse.rolled and auth.pulse, and the
+    // occasion the hint slot may offer. A halt's event dominates: none; a window with no free evidence carries none
+    if (out.d?.open && !out.d.halt) {
+        const anchor = anchorFor(s, out.d, out.exposure);
+        if (anchor) out.d.anchor = anchor;
+        // 2B (§2.2: pulse.rolled.cue, the play kind's key): its play kind and the motif of its place, from the same roll;
+        // the obstacle of a leg keeps the cue that decided its halt (settle), every halt its own cause
+        const play = playOf(content, out.d);
+        if (play && !out.d.cue) out.d.cue = play.key;
+        const motif = placeMotif(s, content, out.d, out.exposure);
+        if (motif) out.d.place_motif = motif;
+    }
     if (out.d) emit({ t: 'pulse.rolled', d: out.d });
     // package B: the wandering minion's reservation, the turn's one encounter reference (living.js slotForNew reads it)
     const w = out.d?.wander;
@@ -694,7 +783,7 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
             : ordered.length && !ctx.resolutions.some((r) => !['refused', 'clarify'].includes(r.status)) ? 'invalid' : null;
         if (late) out = { exposure: out.exposure, reason: late, held: [], d: null, emitted: false };
         if (late && P.dungeon) P.governs = false;
-        emitDecision(s, emit, out);
+        emitDecision(s, content, emit, out);
     }
     if (!out) {
         const firsts = [...P.legs.map((leg) => ({ type: 'travel', seq: leg.seq, leg })), ...P.pauses.map((pause) => ({ type: 'pause', seq: pause.seq, pause }))]
@@ -712,7 +801,10 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
             ...(d.safety ? { safety: d.safety } : {}), ...(d.interrupt ? { interrupt: d.interrupt } : {}),
             // .278 B1 (1E): halt or passing event, the cue that decided it, a shelter that kept the weather off, the watch
             ...(typeof d.halt === 'boolean' ? { halt: d.halt } : {}), ...(typeof d.passing === 'boolean' ? { passing: d.passing } : {}),
-            ...(d.cue ? { cue: d.cue } : {}), ...(d.sheltered ? { sheltered: d.sheltered } : {}), ...(d.watch ? { watch: d.watch } : {}) });
+            ...(d.cue ? { cue: d.cue } : {}), ...(d.sheltered ? { sheltered: d.sheltered } : {}), ...(d.watch ? { watch: d.watch } : {}),
+            // .281 Etappe 10 (2A): the window's world evidence (diagnosis; the hint slot reads it: hint_slot.js); 2B: the
+            // motif of its place (its play kind is cue above)
+            ...(d.anchor ? { anchor: d.anchor } : {}), ...(d.place_motif ? { place_motif: d.place_motif } : {}) });
     } else {
         Object.assign(auth, { eligible: false, reason });
         if (reason === 'held') auth.held = held;
@@ -723,6 +815,9 @@ export function pulseFinish(s, content, ctx, emit, ordered) {
     const line = lineFor(s, content, d, exposure, reason === 'held' ? held : [], later);
     if (line) ctx.extra.push(line);
     ctx.auth.pulse = auth;
+    // .281 Etappe 10 (2D): where the window happened, and for a leg the place he goes to, for the hint slot's sources
+    // (hint_slot.js hintFinish, right after this; ctx.pulse goes with the turn)
+    P.window = { at: d?.at ?? s.scene.at ?? null, to: exposure.type === 'travel' && typeof exposure.leg?.go?.to === 'string' ? exposure.leg.go.to : null };
 }
 
 /**
@@ -738,4 +833,31 @@ export function restCutFacts(events) {
             ? `REST ENDED BY AN EVENT (the engine's, last turn): his ${x.of_min} min ${x.kind} ran in full; at ${formatClock(x.minute)}, as it ended, ${short}.${stopped}`
             : `REST CUT SHORT (the engine's, last turn): at ${formatClock(x.minute)}, after ${x.after_min} of ${x.of_min} min of his ${x.kind}, ${short}; time${x.kind === 'wait' ? '' : ' and recovery'} as booked (${x.after_min} min).${stopped}`;
     });
+}
+
+/**
+ * .281 Etappe 10 (Fachplan B §2.2, 1E; ENT-68): the motif of an open window's reply, at most 80 characters: the first
+ * thread it booked, else the first place, else the first feature, else the first person or creature it brought in (their
+ * description as the record holds it). Diagnosis of pulse.outcome and the projection s.pulse.recent[].motif (domain.js),
+ * which the motif memory (2C) reads; null where the reply booked none of these. No reading of the prose.
+ * Returns {text, ref}: ref names what the incident was (thread:<id>, place:<id>, feature:<id>, person:<id>, and for a
+ * creature its population population:<place> or creature:<id>), so 2C can tell a related repetition (the same thread or
+ * population) from an unrelated one.
+ */
+export function motifOf(s, events) {
+    const ev = events || [];
+    const clip = (t) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x ? (x.length > 80 ? `${x.slice(0, 79)}…` : x) : null; };
+    const of = (text, ref) => { const t = clip(text); return t ? { text: t, ref } : null; };
+    const thread = ev.find((e) => e.t === 'thread.set' && e.d?.thread?.text);
+    if (thread) return of(thread.d.thread.text, `thread:${thread.d.thread.id}`);
+    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name);
+    if (place) return of(place.d.place.name, `place:${place.d.place.id}`);
+    const feature = ev.find((e) => e.t === 'feature.set' && e.d?.feature?.name);
+    if (feature) return of(feature.d.feature.name, `feature:${feature.d.feature.id}`);
+    const who = ev.find((e) => e.t === 'entity.created' && ['npc', 'creature'].includes(e.d?.entity?.kind))?.d.entity;
+    if (!who) return null;
+    if (who.kind !== 'creature') return of(who.descriptors?.[0] || who.role || who.name, `person:${who.id}`);
+    // a creature's population is set right after its creation (world.js), so the state holds it
+    const pop = who.population_at ?? s?.entities?.[who.id]?.population_at ?? null;
+    return of(who.species || who.descriptors?.[0] || who.name, pop ? `population:${pop}` : `creature:${who.id}`);
 }

@@ -103,6 +103,9 @@ export const MANDATORY_FIELDS = Object.freeze({
  *              counterparty, his limits (price limit, lowest price), the price contract; never a closed offer or a
  *              bought-up position
  *   possession always: what he carries (objects, the ammunition he holds, each unit once; what a manual or stone teaches)
+ *   pulse      .281 Etappe 10 (ENT-324, F-P6 A): a turn whose PULSE window was drawn: the booked PULSE fact of this turn
+ *              (its window line in PLAYER ACTIONS: the road, the pause, the scene; the engine's cue) is mandatory; every
+ *              optional occasion line of the turn (the hint slot) is continuity (source 'occasions', class K)
  * `source` is the register source; `mark` a text the field shows when present (for M-P/M-Sem checks).
  */
 export const SITUATIONAL_FIELDS = Object.freeze({
@@ -114,6 +117,7 @@ export const SITUATIONAL_FIELDS = Object.freeze({
     trade: [{ id: 'trade_position', source: 'trade_open', mark: 'TRADE HERE NOW' }, { id: 'rest_stock', source: 'trade_open' }, { id: 'counterparty', source: 'trade_open' },
         { id: 'price_limit', source: 'trade_open', mark: 'HIS OPEN TRADE DECISIONS HERE' }, { id: 'price_contract', source: 'price_contract', mark: 'PRICES —' }],
     possession: [{ id: 'carried', source: 'pc' }, { id: 'ammunition', source: 'pc', mark: 'Arrows ' }, { id: 'learning_source', source: 'pc' }],
+    pulse: [{ id: 'pulse_fact', source: 'resolved' }],
 });
 /** The mandatory fields of a turn: every turn's, its profile's and those of the situations its state is in. */
 export const mandatoryFields = (profile, situations = []) => [...MANDATORY_FIELDS.all, ...(MANDATORY_FIELDS[profile] || []),
@@ -178,6 +182,11 @@ export const SOURCES = Object.freeze([
     { id: 'corrections', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 520, entries: 4 }, wachstum: 'Korrekturen (≤ 4)', rolle: 'CORRECTIONS' },
     { id: 'chronicle', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'fest', rolle: 'combat chronicle' },
     { id: 'resolved', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 1000 }, wachstum: 'Befehle dieses Zugs', rolle: 'PLAYER ACTIONS / RESOLVED' },
+    // .281 Etappe 10 (Fachplan B 2F, 2C, §2.4/§2.6; ENT-324): the optional occasion lines of the turn, right after the
+    // booked PULSE fact of 'resolved' (class P there, with its cue: 2B play kind and place motif, 2E): continuity, never
+    // mandatory, at most two per turn (the hint slot's one hint first, then the motif memory). Their perspective is the
+    // narrator's: an optional prompt, never presence or Alaric's knowledge
+    { id: 'occasions', klasse: 'K', perspektive: 'erzaehler', kappe: { tokens: 140, entries: 2 }, wachstum: 'Anlasszeilen dieses Zugs (Hinweisplatz ≤ 1, Motivzeile ≤ 1; höchstens 2)', situationen: w({ default: 3, combat: 0, system: 0 }), rolle: 'optional occasion lines (the hint slot of B/C, the motif memory)' },
     { id: 'report', klasse: 'P', perspektive: 'welt', kappe: { tokens: 900 }, wachstum: 'fest', rolle: 'OUTPUT line (V4) / FACT REPORT (V3)' },
 ].map(Object.freeze));
 

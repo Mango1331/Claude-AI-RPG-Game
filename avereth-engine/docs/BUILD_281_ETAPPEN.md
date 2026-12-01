@@ -20,9 +20,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 7 | Lernen, Attributverteilung | abgeschlossen | `e2de7f9d` |
 | 8 | F5a Kontextarchitektur | abgeschlossen | `65286c80` |
 | 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | `091d9cf9` |
-| GR1 | Gegenreview 1 | abgeschlossen | dieser Commit |
-| 10 | B Paket 2, Hinweisplatz | offen (nächste) | |
-| 11 | C-1, C-2, C-3 (3.1–3.3) | offen | |
+| GR1 | Gegenreview 1 | abgeschlossen | `3fc13988` |
+| 10 | B Paket 2, Hinweisplatz | abgeschlossen | dieser Commit |
+| 11 | C-1, C-2, C-3 (3.1–3.3) | offen (nächste) | |
 | 12 | Ankerkern G-M0, D1a, I-P0 | offen | |
 | 13 | Siedlungseigenart G-K2/I-P3 | offen | |
 | GR2 | Gegenreview 2 | offen | |
@@ -45,12 +45,13 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 |---|---|---|---|
 | Kontextplan v2 (`contextPlan`) | 8 | an | F5a-Packverfahren (Register, Pflichtfelder, Regelkontingent `rulesBudget` 800, flexibles Budget `contextBudget` 2.400); aus = Packverfahren .280 (Budget 1.400) ohne Verlust mechanisch notwendiger Angaben |
 | Verzeichniskappen (`catalogCaps`) | 9 | an | gestufte P/X-Verzeichnisse (PLACES 24, ANCESTRY 24, OBJECTS 16, QUESTS 6, PRESENT 12; GEAR MARKET voll nur bei Handel); aus = Verzeichnisse .280 (bytegleich geprüft) |
+| Hinweisplatz (`hintSlot`) | 10 | an | gemeinsamer Hinweisplatz (B-Quellen, ab Etappe 11 C-Quellen) und Motivzeile; aus = keine optionalen Anlasszeilen, keine Hinweiswahl; PULSE-Fenster, Wurf, Art, PULSE-Zeile, Anwesenheit und Buchungen unverändert |
 
 ## Reviewtore
 
 | Tor | Status |
 |---|---|
-| Gegenreview 1 (nach Etappe 9) | abgearbeitet: 3 lesende Reviewer, 15 Befunde, alle bestätigt und korrigiert (dieser Commit) |
+| Gegenreview 1 (nach Etappe 9) | abgearbeitet: 3 lesende Reviewer, 15 Befunde, alle bestätigt und korrigiert (`3fc13988`) |
 | Gegenreview 2 (nach Etappe 13) | offen |
 
 ---
@@ -934,4 +935,79 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 - Gruppe 1/2: Einzelpunkte laut Teilberichten (Decision-Ownership-Testprüfung, HUD-Teilverkauf und ENT-347 per Name nur statisch geprüft).
 - `replay:check`, voller Korpus, modern-Replay und `npm test` folgen in Etappe 14.
 
-**Nächste offene Etappe:** 10.
+---
+
+## Etappe 10 – B Paket 2: lebendigere Ereignisse und gemeinsamer Hinweisplatz
+
+**Umfang:** Fachplan B §2.2, §2.4–§2.6, §4 (2A–2F), §10, §12 und Ergänzung 01.12.2026; ENT-60/61/68/134/135/142/148/324.
+- **Teil A:**
+  - 2F: ein gemeinsamer Hinweisplatz (`src/v4/hint_slot.js`) mit Sperre nach Belegversion. Die Sperre ist eine Projektion `hint_recent` aus `outcome.recorded`.
+  - 2A: der Weltbeleg als erste B-Quelle.
+  - Nachgezogene Diagnosefelder: Weltbeleg, Motiv, genutzter Hinweis.
+  - Register nach ENT-324: PULSE-Tatsache P, Quelle `occasions` K (≤ 2, Kappe 140).
+  - Schalter und Log-Invarianten.
+- **Teil B:**
+  - **2B:** `rules.json` `pulse.cues` (7–8 Spielarten für meeting, life, trouble, trace, strange), `rare_cue` (≈ 1/20, trace/strange in Wildnis und Dungeon, nie etwas Wertvolles) und `place_motifs`. Wahl aus dem Fensterwurf; `pulse.rolled.cue` und `place_motif`; Cue mit Haltung ignore/watch/follow up.
+  - **2C:** Motivzeile aus `s.pulse.recent[].motif` plus `motif_ref`; entfällt bei gleichem Thread oder gleicher Population.
+  - **2D:** zwei B-Quellen. Thread: gleiches Gebiet, Art passt, Verblassen beachtet, promise/debt nur sozial mit Partei. Person: abwesend, nicht in der Party, nicht tot oder in Gewahrsam, zuletzt im Gebiet bzw. am Etappenziel, gemeinsame Erinnerung, NOT YET SHOWN.
+  - **2E:** Zusatzsatz zum Cue bei Gesprächspartner (interlocutorScores ≥ 50), Szenenfenster, keine Bedrohung; danger unverändert.
+- **Grenzen:** kein zweiter Würfel. Chance, Artenverteilung und Dungeonformel unverändert; obstacle und danger behalten ihre Cues. Keine Modellaufrufe, keine Save-Migration, keine neue Wortliste über Prosa (Ortsmotive nur über headNoun des Ortsnamens und Ortsdaten).
+
+**Befunde:**
+- Umgesetzt: 2A–2F wie oben.
+- Begründete Abweichung: Der Hinweis steht in `auth.pulse.hint`/`auth.hint`, nicht in `pulse.rolled`, weil er erst nach allen Handlern gewählt wird.
+- Begründete Einordnung: Spielart, Ortsmotiv und 2E stehen in der vorhandenen Cue-Zeile (P). Sie ersetzen den .280-Cue (§2.6); 2E ist ein Zeilenzusatz (§4.5). Neue K-Zeilen sind nur Hinweis und Motivzeile, so bleiben es ≤ 2.
+- Bestätigt und behoben: `#rest` lief ohne den Schalter (Integrationslücke aus Teil A).
+
+**Rot/Grün:**
+- Neue Mechaniken, an base280 strukturell rot (`r281_b2` dort: ERR_MODULE_NOT_FOUND).
+- Grün: `r281_hint_slot` 8/8, `r281_b2` 7/7.
+
+**Abnahme §10 (D-Spalte):**
+
+| Zeile | Beleg |
+|---|---|
+| alle | ein `pulse.rolled` je Zug; gleiche p/roll/open/kind mit und ohne Spielarten bzw. Population; Swipe/Regenerate/Edit gleicher Record; Fold = live; `validateState` und `scanChat` leer |
+| 2A | `r281_hint_slot` 1/2/7 |
+| 2B/2C | `r281_b2` 1/4 und Abnahme |
+| 2D | `r281_b2` 2/3 |
+| 2E | `r281_b2` 5 |
+| 2F | `r281_hint_slot` 1–5/8, `r281_b2` 7 |
+
+H und N nicht ausgeführt. Würfelstrom nur statisch geprüft (keine Ziehung in den neuen Funktionen).
+
+**Ausgeführt:**
+- Betroffene Dateien gemeinsam: 427/427.
+- Unit content/rules/context: 34/34.
+
+**Kosten (offline, `docs/build281/e10_b2/MESSBLATT_E10.md`):**
+- Auf den 1.070 Zügen von Etappe 8 genau 1 Zug geändert (+54). Der Korpus hat fast keine PULSE-Fenster. Mittel 2.318 unverändert, keine Verdrängung.
+- Cue-Zeile je offenem Fenster: trace +9 (+24 mit Ortsmotiv); meeting, life, trouble, strange neu 52–70; 2E +31.
+- Hinweis 47–68, Motivzeile 25–60 (nur neue Records).
+
+**Neue Tests:** `tests/v4/r281_hint_slot.test.js` (8), `tests/v4/r281_b2.test.js` (7).
+
+**Schalter:** „Hinweisplatz“ (`settings.hintSlot`), Standard an.
+- Aus: kein Hinweis und keine Motivzeile, weder gewählt noch angezeigt; gilt auch für `#rest`.
+- Fenster, Cue, Weltbeleg, Anwesenheit und Buchungen bleiben.
+
+**Vertragsversionen:** unverändert (extract-5.31, delta-1.20, cmd-1.10, board-5.5, plan-c0.3). Narratorvertrag unverändert.
+
+**Optionale Vertragssätze für Etappe 11:**
+- IF-IT-FITS-Zeilen sind optional.
+- NOT YET SHOWN heißt erst anwesend bei erzählter Ankunft.
+- „Recent incidents“: kein unabhängiges Motiv wiederholen.
+
+**Entscheidungsbedarf:** reisende Rollen (Fuhrmann/Händler) bei der Wiederbegegnung auf Reisen. Nur per Wortliste über occupation-Freitext möglich, was ENT-309 ausschließt. Gebaut ist nur das Reiseziel.
+
+**Offen:**
+- Host- und Natürlich-Kosten.
+- 2D: Gefangenschaft nur als Gewahrsam erfasst; keine typisierte Verletzung außerhalb des Kampfes.
+- 2C sieht die vier jüngsten offenen Fenster.
+- Personen nur in sozialen Fenstern außerhalb von Dungeons.
+- cHints in Etappe 11.
+- Kanon §8 (Doku Etappe 14).
+- Kampfstelle 2A nur statisch geprüft.
+- Replay und `npm test` in Etappe 14.
+
+**Nächste offene Etappe:** 11.

@@ -1,6 +1,7 @@
 import { partySummary } from './party.js';
 import {negotiationPrompt} from './v4/surrender.js';
 import { eventCue } from './v4/pulse.js';
+import { occasionLines } from './v4/hint_slot.js';
 import { ordinaryChoice } from './v4/travel_continuation.js';
 import { privateQuestsOf, questVisible, starterPool } from './content.js';
 import { chronicleLine } from './v4/combat_truth.js';
@@ -456,11 +457,15 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
 /** Runtime V4: the narrator writes only prose; the engine reads the reply afterwards (src/v4/extract.js). */
 export const V4_OUTPUT_LINE = 'OUTPUT: write only the story. No <avereth> block, no fact report, no tags, no tracker, sheet or status block: the engine reads the reply afterwards. Threats, demands and raised weapons leave negotiation open. Real NPC attacks and ambushes remain possible: stop at their immediate commitment, without inventing damage.';
 
-/** The engine's instructions to the narrator for a V4 story turn. Search/combat checks are engine-owned; ordinary fiction is narrated plausibly and then stored. */
-export function playerActionsBlock(outcome, { carded = null } = {}) {
+/**
+ * The engine's instructions to the narrator for a V4 story turn. Search/combat checks are engine-owned; ordinary fiction is narrated plausibly and then stored.
+ * .281 Etappe 10 (Fachplan B 2B, 2E): content gives the window's cue its play kind and place motif (rules.pulse.cues,
+ * place_motifs); talk: he is in a conversation here (buildContext), so the window's event keeps to the edge of the scene.
+ */
+export function playerActionsBlock(outcome, { carded = null, content = null, talk = false } = {}) {
     const lines = ['PLAYER ACTIONS (resolved choices in order; routine details here allowed, no extra decisions or mechanics):', ...(outcome.actions || [])];
     for (const x of outcome.extra || []) lines.push(carded ? knownAtUncarded(x, carded) : x);
-    const cue = eventCue(outcome.auth?.pulse);
+    const cue = eventCue(outcome.auth?.pulse, { content, talk });
     if (cue) lines.push(cue);
     if ((outcome.resolutions || []).some((r) => (r.type === 'buy' || r.type === 'pay') && r.status === 'pending')) {
         lines.push('PENDING TRADE IS A HARD STOP: state the seller\'s actual price and stop BEFORE any payment, delivery, drinking, eating or other action that depends on the unaccepted purchase. A later player turn can explicitly accept the offer, at which point the engine debits coin and grants the goods/service. An unrelated independent action is unaffected.');
@@ -538,9 +543,9 @@ function knownAtUncarded(line, { name, ids }) {
     return `${line.slice(0, at)}${rest.length ? rest.join(' · ') : 'the people carded under ARRIVING AT'}`;
 }
 
-function outcomeLines(state, content, outcome, { v4 = false, carded = null, hudSpeech = false } = {}) {
+function outcomeLines(state, content, outcome, { v4 = false, carded = null, hudSpeech = false, talk = false } = {}) {
     if (!outcome) return '';
-    if (outcome.kind === 'v4') return playerActionsBlock(outcome, { carded });
+    if (outcome.kind === 'v4') return playerActionsBlock(outcome, { carded, content, talk });
     const lines = [];
     const report = (text) => (v4 ? '' : text); // V4 campaigns: no fact report, the extractor reads the reply
     if (outcome.kind === 'combat') {
@@ -920,7 +925,7 @@ function tradeHere(state, content) {
 
 /**
  * Build the per-turn engine block.
- * opts: {input, outcome, corrections: string[], budget, flexBudget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan}
+ * opts: {input, outcome, corrections: string[], budget, flexBudget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan, hintSlot}
  * .281 Etappe 8 (F5a, Fachplan F §3.3): contextPlan (default on) packs a V4 campaign's block by the source register
  * (src/context_sources.js): mandatory fields never displaced, rule texts in the rules allowance, scene core and
  * continuity in the flexible budget (budget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
@@ -1250,7 +1255,20 @@ export function buildContext(state, content, opts = {}) {
     } else if (state.meta?.runtime === 'v4') {
         // Runtime V4: PLAYER ACTIONS (a story turn) or the V3 resolution (combat, stealth), then prose only
         const o = opts.outcome;
-        add('resolved', [o ? (o.kind === 'v4' ? outcomeBlock(state, content, o, { carded: arrivalIds.length ? { name: arrival.name, ids: arrivalIds } : null }) : `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, o, { v4: true, hudSpeech:opts.hudSpeech })}`) : '', ...access].filter(Boolean).join('\n'), 0);
+        // .281 Etappe 10 (Fachplan B 2E, §4.5; U5, ENT-61): an ordinary event of this turn's scene window keeps to the edge
+        // of a conversation: a scene window (no leg, no pause), nobody threatening here, and someone here he is talking
+        // with (interlocutorScores >= 50: named in his message, acting with him, or named in the last reply). A soft
+        // addition to the window's cue line only: no exclusion of PULSE, no other chance, no conversation state; a danger
+        // may interrupt (its line stays as it is)
+        const pw = o?.kind === 'v4' ? o.auth?.pulse : null;
+        const talk = !!pw?.open && pw.exposure === 'scene' && !state.encounter && !(state.scene.threats || []).length
+            && !state.scene.present.some((id) => state.entities[id]?.kind === 'creature' && state.entities[id].status !== 'dead' && state.entities[id].threat !== false)
+            && scored.some((x) => x.score >= 50);
+        add('resolved', [o ? (o.kind === 'v4' ? outcomeBlock(state, content, o, { carded: arrivalIds.length ? { name: arrival.name, ids: arrivalIds } : null, talk }) : `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, o, { v4: true, hudSpeech:opts.hudSpeech })}`) : '', ...access].filter(Boolean).join('\n'), 0);
+        // .281 Etappe 10 (Fachplan B 2F; ENT-324): the turn's optional occasion lines (the hint slot), continuity after the
+        // booked PULSE fact above; switch settings.hintSlot off: no hint line (src/v4/hint_slot.js occasionLines)
+        const occasions = o?.kind === 'v4' ? occasionLines(o, { on: opts.hintSlot !== false }) : [];
+        if (occasions.length) add('occasions', occasions.join('\n'), 1, false, { entries: occasions, sep: '\n' });
         if (state.mode !== 'creation') add('report', V4_OUTPUT_LINE, 0, true);
     } else {
         add('resolved', opts.outcome ? `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, opts.outcome, {hudSpeech:opts.hudSpeech})}` : '', 0);

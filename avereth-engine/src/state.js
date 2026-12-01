@@ -454,10 +454,16 @@ export function applyEvent(state, e) {
             }
             break;
         // ------------------------------------------------------------------ audit only
-        case 'outcome.recorded':
+        case 'outcome.recorded': {
             state.last.outcome = clone(d.outcome);
             state.last.situations = (d.situations || []).slice();
+            // .281 Etappe 10 (Fachplan B §2.2/§2.4, 2F; ENT-142, C-F7-B): the hint slot's lock, a projection of the recorded
+            // outcomes (no second database): per occasion identity the key last offered (src/v4/hint_slot.js hintLocked).
+            // A revision that removes the turn removes its entry with it; a campaign without a hint has none
+            const h = d.outcome?.auth?.hint;
+            if (h?.key) (state.hint_recent ||= {})[String(h.key).split('@')[0]] = { key: h.key, src: h.src ?? null, type: h.type ?? null, turn: state.turn, minute: state.clock.minute };
             break;
+        }
         case 'delta.rejected':
             state.last.rejected.push(clone(d));
             break;

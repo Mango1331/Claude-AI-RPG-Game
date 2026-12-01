@@ -311,6 +311,8 @@ export function turnBlock(chat, u, content, settings = {}) {
         systemQuery: r?.command?.llm ? r.command.llm.question || 'help' : null,
         lore: settings.engineLore !== false,
         envelope: settings.engineEnvelope !== false,
+        // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch; off, no optional hint line in the block
+        hintSlot: settings.hintSlot !== false,
     });
     return { state, errors, failures, context };
 }

@@ -58,6 +58,7 @@ import { classOffer, classSelection, acceptClass } from './class_growth.js';
 import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
+import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
@@ -2444,6 +2445,9 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
     if (envx.c) for (const d of (s.decisions || []).filter((x) => x.kind === 'payment' && x.state === 'needs_confirmation' && (x.turn < s.turn || x.at !== s.scene.at)))
         emit({ t: 'decision.closed', d: { id: d.id, status: 'expired' } });
     pulseFinish(s, content, ctx, emit, ordered);
+    // .281 Etappe 10 (Fachplan B 2F): the turn's one optional hint, after every handler and the window (the planner path;
+    // switch settings.hintSlot, on unless false: off, no hint is chosen)
+    if (envx.c) hintFinish(s, content, ctx, { on: envx.hintSlot !== false });
     delete ctx.pulse;
     delete ctx.env;
     return ctx;

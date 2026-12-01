@@ -526,7 +526,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         ...guarded.dropped.map((x) => ({ act: x.command?.type ?? null, seq: x.command?.seq ?? null, quote: x.command?.quote ?? null, source: 'planner', dropped: x.rule })),
     ].map(({ type, ...a }) => a);
     const irRec = { v: IR_VERSION, route: m.route === 'v4' ? 'v4' : 'v3', reason: 'planner', links: ir.links, acts };
-    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent});
+    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false});
     if (organisation && !turn.action_error) {
         turn.events=[...organisation.events,...turn.events];
         const outcome=turn.events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
@@ -552,7 +552,7 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
     return {events,party_calls:calls,command:{panels:['[SYSTEM // PARTY]\n'+lines.join('\n')],llm:null}};
 }
 
-async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true}) {
+async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
     if (m.refused) return actionRefused(inputHash,m.panel,{plan,interp});
     if (m.route === 'panel') return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, events: [], command: { panels: [m.panel], llm: null } };
@@ -582,8 +582,9 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     }
     const need = boardFor(before, content, m.commands, { c: true });
     const board = need ? await generateBoard(llm, before, content, need) : null;
+    // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch (settings.hintSlot, on unless false; the caller's)
     const sequence = storySequence(before, content, msg.mes, {
-        invitations:true, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true,
+        invitations:true, msg: u, commands: m.commands, dropped: guarded.dropped.filter((x) => !MECH_TYPES.includes(x.command?.type)), board, c: true, hintSlot,
         interp: { travel_frame:plan?.travel_frame, version: PLANNER_VERSION, ms: pl.ms, source: pl.repaired ? 'json_repaired' : 'json', failed: false, error: null },
     });
     const calls = [];
@@ -923,7 +924,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             ? await nativePartyControl(before,content,{act:management[1].toLowerCase(),ref:management[2]?.trim(),source:msg.mes,revision:actionPrefix(chat,u)},
                 messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}),current)
             : !actionInput && ir.intent?.kind === 'command' && before.mode === 'story' && isC && rulesetOf(before) >= 2
-            ? nativeAction(before,content,msg.mes,u) : null;
+            ? nativeAction(before,content,msg.mes,u,{hintSlot:settings.hintSlot !== false}) : null;
         const dest = !actionInput && isC && before.mode==='story' && rulesetOf(before)>=2 && /^#go\s+(\S+)$/i.exec(msg.mes.trim());
         if (dest) {
             // D4 (UI-1): every allowed known destination of "Wege & Ziele" by its id, also one the panel folds under
@@ -931,7 +932,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // decides everything else exactly as for the panel or the planner
             const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
             r = choice
-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir)})
+                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.
@@ -944,7 +945,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
         } else if(actionInput?.mode==='hud_roleplay') {
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
-            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,
+            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,hintSlot:settings.hintSlot !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
         } else
         if (isC && !control) {

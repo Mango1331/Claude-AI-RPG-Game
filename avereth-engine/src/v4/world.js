@@ -39,7 +39,8 @@ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
 import { mayOpenFight, mayTake, attackCommitted } from './envelope.js';
-import { soughtMatch, CAUSE_SHORT } from './pulse.js';
+import { soughtMatch, CAUSE_SHORT, motifOf } from './pulse.js';
+import { hintUsed } from './hint_slot.js';
 import {
     PLACE_PARENTS, HALL_NAME, lineage, guildDestination, hallOf, hallOfSettlement, settlementOf, sameSettlement, placeName, contracts, heldBy, openOffers, membership, isLooseCoin, today, namesKind, SERVICE_ROLE, collectivePerson,
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
@@ -2708,8 +2709,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 : pulse.watch ? { watch: { who: pulse.watch } } : {}),
             ...(!pulse.interrupt?.watch && unseenGroup ? { unseen: unseenGroup } : {}),
         };
+        // .281 Etappe 10 (Fachplan B §2.2, 1E, 2C/2F): the motif of an open window's reply (the projection
+        // s.pulse.recent[].motif) and the turn's hint with whether the reply booked something of it (a heuristic, like
+        // `narrated`; diagnosis only, no authority)
+        const motif = pulse.open ? motifOf(s, events) : null;
+        const hint = auth.hint?.key ? { hint: auth.hint.key, hint_used: hintUsed(auth.hint, events, s) } : {};
         emit({ t: 'pulse.outcome', d: { v: 2, turn: s.turn, rolled: !!pulse.rolled, open: !!pulse.open, kind: pulse.kind ?? null,
-            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted, ...b1 } });
+            narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted, ...b1, ...(motif ? { motif: motif.text, motif_ref: motif.ref } : {}), ...hint } });
         // package C (plan §6 C 5, §12.4 c): a pause the engine cut short for someone (danger, trouble) whom the reply did
         // not bring in: the next reply makes that cause plain, from the engine's event; no new attacker, no fight for it
         const x = pulse.interrupt;

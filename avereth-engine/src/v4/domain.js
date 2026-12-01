@@ -127,7 +127,14 @@ export function applyDomainEvent(state, e) {
             } else st.pause = { at: d.at, turn: d.turn };
             break;
         }
-        case 'pulse.outcome': break; // the reply's diagnosis (src/v4/world.js); no state
+        // the reply's diagnosis (src/v4/world.js). .281 Etappe 10 (Fachplan B §2.2): its motif (and what it was: motif_ref)
+        // joins the open window of its turn in s.pulse.recent (a projection of the stored events, read by the motif memory
+        // 2C, hint_slot.js motifLine); nothing else is state
+        case 'pulse.outcome': {
+            const r = d.motif && state.pulse?.recent?.findLast((x) => x.turn === d.turn);
+            if (r) Object.assign(r, { motif: d.motif }, d.motif_ref ? { motif_ref: d.motif_ref } : {});
+            break;
+        }
         case 'place.created':
             if (state.places[d.place.id]) throw new Error(`place exists: ${d.place.id}`);
             state.places[d.place.id] = clone(d.place);

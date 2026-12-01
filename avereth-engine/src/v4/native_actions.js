@@ -53,7 +53,7 @@ export function takeBlocked(state, o) {
 }
 
 /** Direct controls reuse the story action handler and its ordinary event log. */
-export function nativeAction(state, content, text, msg) {
+export function nativeAction(state, content, text, msg, { hintSlot = true } = {}) {
     const input = /^#(equip|unequip|take|drop|use|rest)\b([^#]*)$/i.exec(text.trim());
     if (!input) return null;
     const name = input[1].toLowerCase();
@@ -114,8 +114,9 @@ export function nativeAction(state, content, text, msg) {
         else if (!minutes || minutes > 1440) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / #rest until morning.');
         else action = {type:'activity',kind:'rest',minutes};
     }
+    // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated)
     const turn = playerTurnV4(state,content,text,{msg,commands:[{seq:1,quote:text,...action}],
-        interp:{source:'native'},c:true,skipPulse:ADMIN.has(name)});
+        interp:{source:'native'},c:true,skipPulse:ADMIN.has(name),hintSlot});
     if (!turn.command && !turn.outcome?.auth?.pulse?.open) {
         const lines = [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
         turn.command = panel(lines.join('\n')).command;

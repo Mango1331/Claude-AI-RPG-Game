@@ -623,6 +623,70 @@
     },
     "dungeon_note": "package B (plan §6 B): inside a true Living Dungeon, no day part; danger only as a free minion slot of his level and cycle (living.js wanderSlot), meeting only with a company inside on his level, else that share falls away; a DUNGEON AHEAD turn and a leg out draw nothing; in a Dungeon rest only danger cuts it short",
     "kinds_note": "weights day/evening/night of the coarse kind of an open window; the last open kind weighs 0, the three before it half; danger weighs half where no population or area levels back it; a pause in a safe lodging (any room of a settlement) never draws danger, obstacle or trouble, a pause in a street no danger or obstacle (package C)",
+    "cues_src": ".281 Etappe 10 (Fachplan B 2B, §4.2; WELT-20, ENT-68, ENT-148): the play kinds (Spielarten) of an open window that is no halt, for the kinds whose cue only shapes the event (meeting, life, trouble, trace, strange). pulse.js picks one with the window's own roll (roll x 100 mod n over the entries whose frames fit; no second die, no deck memory) and records its key as pulse.rolled.cue; the narrator gets it with his stance (ignore, observe, follow up) in the window's cue line. frames: only these frames (none: every frame of the kind). obstacle keeps its three cues in pulse.js (their order decides which obstacle of a leg halts: no balance change); danger keeps its visibility rule",
+    "cues": {
+      "meeting": [
+        { "key": "request", "text": "someone who asks him for a small favour, a hand or the way" },
+        { "key": "warning", "text": "someone who warns him of something ahead or close by" },
+        { "key": "offer", "text": "someone who offers a service or a small trade (nothing changes hands unless he agrees)" },
+        { "key": "mistake", "text": "someone who takes him for somebody else or mistakes what he is about" },
+        { "key": "lost", "text": "someone lost, or looking for someone" },
+        { "key": "travellers", "text": "travellers passing through with news from elsewhere", "frames": ["travel", "wild", "street", "inside"] },
+        { "key": "craft", "text": "someone at their work or craft who looks up as he passes", "frames": ["travel", "wild", "street", "inside"] },
+        { "key": "animal", "text": "an animal of this land, curious or wary, that does not attack", "frames": ["travel", "wild"] }
+      ],
+      "life": [
+        { "key": "crier", "text": "a crier or a posted notice with news of the town" },
+        { "key": "market", "text": "market bustle: a vendor's call, a bargain, a spilled cart" },
+        { "key": "procession", "text": "a procession, a funeral or a wedding party going by" },
+        { "key": "dispute", "text": "two traders loudly disputing a price or a stall (he can stay out of it)" },
+        { "key": "feast", "text": "preparations for a feast, a fair or a holiday" },
+        { "key": "work", "text": "the town at work: builders, a well being cleaned, a cart being unloaded" },
+        { "key": "children", "text": "children at play, a game or a chase through the street" },
+        { "key": "gossip", "text": "people talking over a local matter within his earshot" }
+      ],
+      "trouble": [
+        { "key": "pickpocket", "text": "a hand near a purse, noticed in time" },
+        { "key": "shove", "text": "a quarrel about to turn into a shove" },
+        { "key": "demand", "text": "someone demanding something of him, loudly but without striking" },
+        { "key": "hothead", "text": "a drunk or a hothead picking an argument" },
+        { "key": "questioning", "text": "guards questioning someone nearby, or him, about a matter of the town" },
+        { "key": "collector", "text": "a debt collector pressing someone close by" },
+        { "key": "accusation", "text": "an accusation of cheating or theft between people nearby" }
+      ],
+      "trace": [
+        { "key": "change", "text": "a recent change with a concrete implication for a person or route" },
+        { "key": "landmark", "text": "a visible abandoned object or landmark with an immediate useful choice" },
+        { "key": "aftermath", "text": "a sign of an event that can be understood from here and freely passed by" },
+        { "key": "tracks", "text": "tracks or a trail, fresh or old", "frames": ["travel", "wild", "dungeon"] },
+        { "key": "remains", "text": "the remains of a camp, a meal or a struggle" },
+        { "key": "marker", "text": "a marker, a carving or a sign people left for others" },
+        { "key": "dropped", "text": "something someone dropped or lost, of little worth (it is not his unless he takes it)" },
+        { "key": "weathered", "text": "the work of weather or water: a fallen tree, a washed-out bank, fresh mud", "frames": ["travel", "wild"] }
+      ],
+      "strange": [
+        { "key": "light", "text": "an odd light: a glow, a flicker, a light where none should be" },
+        { "key": "sound", "text": "an odd sound: music, a voice, a toll from nowhere" },
+        { "key": "sign", "text": "a strange sign or symbol, freshly made" },
+        { "key": "chill", "text": "an uncanny smell or a sudden chill" },
+        { "key": "animals", "text": "animals behaving oddly: a sudden silence, a flight, a staring bird", "frames": ["travel", "wild"] },
+        { "key": "watched", "text": "the feeling of being watched, a fleeting shape at the edge of sight" },
+        { "key": "old_magic", "text": "a trace of old magic: a humming stone, frost out of season" }
+      ]
+    },
+    "rare_cue": { "key": "remarkable", "kinds": ["trace", "strange"], "frames": ["wild", "dungeon"], "every": 20, "text": "something remarkable: a place, a wonder or a sign worth remembering (a story to tell, nothing of value to take or use)" },
+    "rare_note": "2B: about one open trace or strange window in 20 out in the wild and in a Dungeon (roll x 100 mod every = 0, the window's own roll) is the rare play kind instead: a place, a wonder or a sign, never loot (ENT-148: PULSE gives narrative play kinds, never a valuable thing; Forschung G, WELT-07)",
+    "place_motifs_src": ".281 Etappe 10 (Fachplan B 2B, §4.2): the motif of the place a window happens at, in the cue line beside the play kind (no decision of the engine rests on it). pulse.js reads, in this order: for a leg the place he goes to, else the place of the window and the places it lies in up to its area: the head noun of the name (settlement.js headNoun, the .280 rule: 'the alley behind the tavern' is an alley) against words; then a village (a settlement of size village) for a place in one; then, for a leg with an end in a settlement, the road near the town. Inside a Dungeon none (its own text)",
+    "place_motifs": [
+      { "key": "water", "words": ["ford", "river", "stream", "brook", "creek", "bank", "riverbank", "shore", "lake", "pond", "marsh", "fen", "bog", "mere", "weir", "falls", "spring", "reeds", "reedbed", "flats"], "text": "water: the river, the ford, the reeds" },
+      { "key": "forest", "words": ["wood", "woods", "forest", "grove", "copse", "thicket", "glade", "wildwood", "woodland", "clearing", "pines"], "text": "trees: the wood and its undergrowth" },
+      { "key": "hill", "words": ["hill", "hills", "ridge", "slope", "knoll", "tor", "crag", "rise", "downs", "cliff", "cliffs", "pass", "heights", "bluff"], "text": "high ground: slopes, rock and wind" },
+      { "key": "ruin", "words": ["ruin", "ruins", "rubble", "barrow", "cairn"], "text": "old stones: ruins and what is left of the past" },
+      { "key": "harbour", "words": ["harbour", "harbor", "quay", "dock", "docks", "wharf", "pier", "jetty", "port"], "text": "the harbour: boats, nets and cargo" },
+      { "key": "market", "words": ["market", "marketplace", "bazaar", "stall", "stalls", "fair"], "text": "the market: stalls, haggling and goods" },
+      { "key": "village", "size": "village", "text": "village life: fields, livestock and neighbours" },
+      { "key": "town_road", "leg": true, "text": "the road near the town: carts, travellers and milestones" }
+    ],
     "pause": {
       "interrupt_min": 30, "edge_min": 15,
       "roofed_words": ["house", "home", "homestead", "farmstead", "cottage", "cabin", "hut", "shack", "lodge", "inn", "tavern", "alehouse", "hall", "mill", "chapel", "temple", "barn", "stable", "loft", "room", "chamber", "kitchen", "hearth", "cellar", "tower", "keep", "manor", "croft"],

@@ -1,0 +1,86 @@
+{
+ "meeting/street/scene": {
+  "before": 0,
+  "after": 54.4,
+  "withMotif": 69.6,
+  "talkSentence": 31
+ },
+ "meeting/wild/scene": {
+  "before": 0,
+  "after": 54.5,
+  "withMotif": 69.6,
+  "talkSentence": 31
+ },
+ "meeting/travel/travel": {
+  "before": 0,
+  "after": 40.5,
+  "withMotif": 55.5,
+  "talkSentence": null
+ },
+ "life/street/scene": {
+  "before": 0,
+  "after": 53.9,
+  "withMotif": 69.3,
+  "talkSentence": 30.9
+ },
+ "life/inside/scene": {
+  "before": 0,
+  "after": 53.9,
+  "withMotif": 69.3,
+  "talkSentence": 30.9
+ },
+ "trouble/street/scene": {
+  "before": 0,
+  "after": 52.3,
+  "withMotif": 67.3,
+  "talkSentence": 31
+ },
+ "trouble/inside/scene": {
+  "before": 0,
+  "after": 52.3,
+  "withMotif": 67.3,
+  "talkSentence": 31
+ },
+ "trace/wild/scene": {
+  "before": 46.7,
+  "after": 56,
+  "withMotif": 71,
+  "talkSentence": 31
+ },
+ "trace/travel/travel": {
+  "before": 27,
+  "after": 41.3,
+  "withMotif": 56.3,
+  "talkSentence": null
+ },
+ "trace/street/scene": {
+  "before": 46.7,
+  "after": 56,
+  "withMotif": 71,
+  "talkSentence": 31
+ },
+ "trace/dungeon/scene": {
+  "before": 46.7,
+  "after": 55.5,
+  "withMotif": 70.6,
+  "talkSentence": 31
+ },
+ "strange/wild/scene": {
+  "before": 0,
+  "after": 54,
+  "withMotif": 69.2,
+  "talkSentence": 30.9
+ },
+ "strange/travel/travel": {
+  "before": 0,
+  "after": 39.1,
+  "withMotif": 54.1,
+  "talkSentence": null
+ },
+ "strange/dungeon/scene": {
+  "before": 0,
+  "after": 53.5,
+  "withMotif": 68.7,
+  "talkSentence": 30.9
+ }
+}

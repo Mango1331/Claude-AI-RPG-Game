@@ -51,8 +51,11 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     for (const m of code.matchAll(/source: '([a-z_]+)'/g)) written.add(m[1]);
     for (const id of written) assert.ok(REGISTER.has(id), `${id}: written by context.js, not registered`);
     for (const id of REGISTER.keys()) assert.ok(written.has(id), `${id}: registered, never written`);
-    // the old packing's order, now derived from the register (no second list): unchanged
-    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report']);
+    // the old packing's order, now derived from the register (no second list): unchanged.
+    // .281 Etappe 10 (Fachplan B 2F, ENT-324): one new source, 'occasions' (the hint slot's optional occasion lines, class K),
+    // right after 'resolved' (the booked PULSE fact). It belongs to the hint slot, not to the packing, so the old packing
+    // writes it too; a turn without a hint has no such section, and the byte digests of the old packing below stay as they were
+    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'occasions', 'report']);
     // budgets of F-P4 A+ and the provider assumption of ENT-343 (unverified, no request made)
     assert.deepEqual([BASE_FLEX_BUDGET, DEFAULT_FLEX_BUDGET, HIGH_FLEX_BUDGET, MANDATORY_GUIDE], [1400, 2400, 3200, 900]);
     assert.deepEqual({ ...PROVIDER }, { assumedWindow: 32768, narratorOutputCap: 4096, inputGuide: 24000, verified: false });

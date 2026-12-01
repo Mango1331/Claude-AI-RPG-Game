@@ -48,6 +48,11 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // GEAR MARKET in full only in a trade, else one line. The rules and the answer format are unchanged.
 // Note extended in .281 Gegenreview 1 (ENT-334): a known place his message or the last reply names by a word of its own
 // name that no other known place carries is protected in PLACES too (before, only by its whole name).
+// Note extended in .281 Etappe 12 Teil C (D1a; ENT-120 O4-C): the command list carries quest.turn_in's typed field partial
+// (cmd-1.10, content/commands.json): his explicit choice to settle a contract's partial tier; the rules are unchanged.
+// Note extended in .281 Etappe 12 Teil D (I-P0; Fachplan I Beleg 02 §4.2, ENT-227): the hand-over example goes "to the
+// healer" (before, a person's name, Sister Maren, that {"new": "<who>"} could carry into a person), and the shared
+// examples of src/v4/interpret.js sell "smoked fish" (before, smoked eel, ENT-202); form and rules are unchanged.
 export const PLANNER_VERSION = 'plan-c0.3';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
@@ -145,7 +150,7 @@ export const HANDOVER_RULES = [
     '- Use stored quantities and units. A shared meal that uses one whole food portion now is one USE, with the participants in the quote; do not GIVE and USE the same final unit. Do not allocate persistent fractional lots. For material he actually fits or spends, activity craft may cite material: its held resource ID, qty: the number of stored units he uses. Tools, borrowed gear and mere plans are not spent.',
     '- No give when he only shows, looks at or examines it, keeps it ("but I don\'t hand it over"), only asks whether they need it, or produces a different thing than the one asked for (then the story lets them answer).',
     '- Saying why he came ("I\'m here to deliver this crate", "I have your delivery") is words, no give: the thing changes hands when he hands it over, holds it out or sets it down for them, or when they reach for it and he lets them.',
-    '- He goes to someone in order to hand them a thing himself, now ("I go to Sister Maren and hand her the basket", "I\'ll follow you up to hand it over myself"): go, then give {object, to} with "needs" the go; to is their id, or {"new": "<who>"} when they are not in the catalog. Going somewhere only to ask whether they want it, carrying it along, or handing it over another day is no give.',
+    '- He goes to someone in order to hand them a thing himself, now ("I go to the healer and hand her the basket", "I\'ll follow you up to hand it over myself"): go, then give {object, to} with "needs" the go; to is their id, or {"new": "<who>"} when they are not in the catalog. Going somewhere only to ask whether they want it, carrying it along, or handing it over another day is no give.',
     'Examples (another town): RECENT: …"I need the ferry permit before I can let you aboard," the ferryman says, holding out his hand. · OBJECTS: obj.t3.ferry_permit (ferry permit, held by Alaric), obj.slip.ferry_job (Guild contract slip: Ferry Job, held by Alaric) · PRESENT: npc.ferryman',
     '- "you mean this? *i hold out the ferry permit*" → {"commands":[{"seq":1,"type":"give","object":"obj.t3.ferry_permit","to":"npc.ferryman","quote":"i hold out the ferry permit"}]}',
     '- "*i show him the permit but keep hold of it*" → {"commands":[]}',

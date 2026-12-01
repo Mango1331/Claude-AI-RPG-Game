@@ -307,6 +307,12 @@ export function firewall(deltas, ctx = {}) {
                     no(d, 'guild_completion', 'a Guild contract is completed only when Alaric explicitly turns it in at a Guild hall; payout, XP and contract credit are engine-owned', q.status === 'active' && !booked.turnIns.includes(q.id) ? `"${q.title}" is still active until Alaric turns it in at a Guild hall.` : null);
                     continue;
                 }
+                // .281 Etappe 12 Teil C (D1a; Fachplan D §8.4 N12): a contract v2 fails only where the engine finds its goal
+                // impossible (quest.impossible: its thing gone for good, its place a false report), never by the story's word
+                if (q?.terms_v === 2 && d.status === 'failed') {
+                    no(d, 'guild_failure', 'a Guild contract v2 fails only where the engine finds its goal can no longer be met; the story does not close it', q.status === 'active' ? `"${q.title}" is still active: only the engine finds its goal impossible.` : null);
+                    continue;
+                }
                 break;
             }
             case 'quest.progress': {

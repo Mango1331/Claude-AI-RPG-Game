@@ -63,6 +63,12 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // Note extended in .281 Etappe 11 (Fachplan C stage C-3, §4.8 step 3.3; ENT-97): the CATALOG line PEOPLE WITH HISTORY also
 // names the existing fact agenda (a goal one of them now pursues or gives up; o none ends it), only in such a turn. No
 // field, schema, rule or answer format changed.
+// Note extended in .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3; ENT-118): the CATALOG line ANCHORS HERE names the
+// things of his active contracts that may be found here (not found yet) by their reserved id, only where there are any;
+// object.new carries the nullable field anchor of the delta vocabulary (delta-1.20 note) for the very thing the reply
+// shows him finding. The answer format is unchanged; a missing anchor is null (normalizeSoftFields).
+// Note extended in .281 Etappe 12 Teil D (I-P0; Fachplan I Beleg 02 §4.1 row 2, ENT-227): the system prompt changes once
+// by the delta vocabulary's example of quest.ready alternative (delta-1.20 note: no strider, no flats); nothing else.
 export const EXTRACTOR_VERSION = 'extract-5.31';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];

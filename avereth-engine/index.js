@@ -39,7 +39,7 @@ import { placeKey } from './src/ui/model/background.js';
 const MODULE = 'avereth';
 const PROMPT_KEY = 'avereth_engine';
 const LORE_KEY = 'avereth_lore_keys';
-const DEFAULTS = { enabled: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
+const DEFAULTS = { enabled: true, turnCards: true, legacyHud: false, sceneBackground: true, backgroundMap: {}, compactOutput: false, budget: 1400, contextPlan: true, contextBudget: 2400, rulesBudget: 800, catalogCaps: true, hintSlot: true, boardVariable: true, recentTurns: 4, depth: 0, showDebug: false, loreSource: 'auto', wordSwaps: 'ledger=register', hud: 'closed', historyTurns: 4, stripTrackers: true, recoverReports: true, runtime: 'v4', planner: true, settingsRev: SETTINGS_REV };
 const REPORT_WAIT_MS = 60000; // the next turn waits this long at most for a report still being asked for
 const LLM_TIMEOUT_MS = 120000;
 
@@ -846,6 +846,7 @@ function mountSettings() {
       <label class="avereth-row" title="V4-C, the product path (V4 campaigns): one planner call reads every free-text message, in fights too (skill aliases, free target references, skills on things, several actions); a validator checks it and the engine resolves it. Off: the historical V4-A path (regex in fights, interpreter in the story). Applies to campaigns started from now on; a running campaign keeps its path.">Semantic planner (V4-C) for new campaigns <input type="checkbox" id="avereth_planner"></label>
       <label class="avereth-row" title=".281 F5a: the engine block packed by its source register: mandatory fields never displaced, rule texts in the rules allowance, scene and continuity in the flexible budget by the situation of the turn. Off: the old packing with the context budget below."><input type="checkbox" id="avereth_contextplan"> Context plan v2</label>
       <label class="avereth-row" title=".281 F5b: the planner's and the extractor's catalogs show their directories in tiers: what the turn refers to or needs, and the known names of the message and the last reply, always in full; places, objects, contracts and people beyond the starting caps short or by name (every id stays valid); the gear market in full only in a trade. Off: the full directories of .280."><input type="checkbox" id="avereth_catalogcaps"> Directory caps (planner/extractor)</label>
+      <label class="avereth-row" title=".281 D1a: a NEW Guild board has one variable slot beside its hunts and its Dungeon clearance: a contract to reach a named place or to recover a client's thing there (contract v2), else the fallback hunt of the same answer; no second generator call. Off: new boards as in .280 (hunts and clearance only). Contracts already posted or taken keep their terms and are turned in and paid as before."><input type="checkbox" id="avereth_boardvariable"> Variable board slot (new Guild boards)</label>
       <label class="avereth-row" title=".281 B 2F/2C: at most one optional engine hint per turn for the narrator (world evidence of a PULSE window, an open matter he knows of, a person he knows who may come by; later the people present), never offered twice unchanged, and a soft line with the last two actual incidents. Off: no optional occasion lines; the PULSE window itself, its booked event and cue, presence and every booking stay the same."><input type="checkbox" id="avereth_hintslot"> Hint slot (optional occasion lines)</label>
       <label class="avereth-row" title="Context plan v2: flexible budget for scene and continuity (mandatory fields and rules are outside it). 2400 is the first candidate, 1400 the old comparison base.">Flexible context budget, plan v2 (tokens) <input type="number" id="avereth_contextbudget" min="400" max="6000" step="100"></label>
       <label class="avereth-row" title="the old packing (context plan v2 off): one budget for everything but the rules and a few own allowances">Context budget, old packing (tokens) <input type="number" id="avereth_budget" min="400" max="6000" step="100"></label>
@@ -900,6 +901,7 @@ function mountSettings() {
     bind('avereth_contextplan', 'contextPlan');
     bind('avereth_catalogcaps', 'catalogCaps');
     bind('avereth_hintslot', 'hintSlot');
+    bind('avereth_boardvariable', 'boardVariable');
     bind('avereth_contextbudget', 'contextBudget', Number);
     bind('avereth_budget', 'budget', Number);
     bind('avereth_rules', 'rulesBudget', Number);

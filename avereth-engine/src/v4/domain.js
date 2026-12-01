@@ -21,8 +21,10 @@
 //   credits    [{id, cp, at, day, turn, from, for, offer, quest, gift?}] last six receipts; derived from transactions
 //   features   id -> an obstacle or hazard of a place (Patch 6, src/v4/features.js)
 //   links      id -> a way between two rooms of a dungeon (Patch 7, src/v4/dungeon.js)
+//   anchors    id -> an anchor of the world or of a Guild contract, made with the first one (.281 Etappe 12, src/v4/anchors.js)
 import { clone, normText, hash32 } from '../util.js';
-import { applyLivingEvent } from './living.js';
+import { applyLivingEvent, clearTarget } from './living.js';
+import { applyAnchorEvent } from './anchors.js';
 
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 /** Which parent a place may have (plan §6.1). */
@@ -59,6 +61,9 @@ export const V4_EVENTS = new Set([
     'object.created', 'object.moved', 'object.marked', 'object.consumed', 'object.added',
     'offer.created', 'offer.closed', 'transaction.completed', 'service.granted', 'service.fulfilled',
     'quest.delivered', 'quest.created', 'quest.status', 'quest.detailed', 'quest.progressed', 'quest.ready', 'quest.journey', 'proof.checked',
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §3.5, §8.1): an objective of a contract v2 latched in event order (src/v4/objectives.js)
+    // Teil C (§3.5, §8.4 N12): the engine's finding that a contract v2's full goal can no longer be met (guild.js impossibleEvents)
+    'quest.objective', 'quest.impossible',
     'board.refreshed', 'board.failed', 'board.shown',
     'guild.registered', 'guild.promoted',
     'decision.opened', 'decision.closed',
@@ -68,7 +73,29 @@ export const V4_EVENTS = new Set([
     'dungeon.established', 'dungeon.ahead', 'dungeon.slot', 'dungeon.part', 'dungeon.cleared', 'dungeon.reset', 'dungeon.party', 'dungeon.booked', 'dungeon.pass', 'dungeon.resource',
     // PULSE package A (src/v4/pulse.js): the one window of a turn, a pause block going on, the diagnosis of a reply
     'pulse.rolled', 'pulse.pause', 'pulse.outcome',
+    // .281 Etappe 12 (G-M0): the one anchor stock of D and G (src/v4/anchors.js ANCHOR_EVENTS; named here, not imported:
+    // the two modules import each other and this set is built while the module loads)
+    'anchor.established', 'anchor.bound', 'anchor.found',
 ]);
+
+/**
+ * .281 Etappe 12 (Dungeonreview R2; Fachplan D §9.4, Ergänzung 01.12.2026): the statuses a quest may go to from its
+ * status, checked in the reducer (until .280 quest.status set any status; only its callers guarded). A Guild contract is
+ * taken from its listing, leaves its board for a reason (guild.js listingsGone), and ends only from active: completed
+ * (turned in), failed (the world made it impossible), abandoned (given up). Private work keeps the steps it always had
+ * (world.js quest.close: its giver may close an offered job). Every other status is an end.
+ */
+export const QUEST_STEPS = {
+    guild_contract: { listed: ['active', 'expired', 'taken_by_other', 'withdrawn'], active: ['completed', 'failed', 'abandoned'] },
+    private: { offered: ['active', 'completed', 'failed'], active: ['completed', 'failed', 'abandoned'] },
+};
+/** 'ok' (a step it may take), 'same' (the status it has: a repetition, nothing to do) or 'refused'. */
+export function questStep(q, to) {
+    if (!q) return 'refused';
+    if (q.status === to) return 'same';
+    const steps = QUEST_STEPS[q.kind === 'guild_contract' ? 'guild_contract' : 'private'];
+    return (steps[q.status] || []).includes(to) ? 'ok' : 'refused';
+}
 
 /** The V4 part of an empty state (state.js emptyState). */
 /**
@@ -263,13 +290,36 @@ export function applyDomainEvent(state, e) {
             state.quests[d.quest.id] = clone(d.quest);
             if (prior) state.quests[d.quest.id].audit = [...(d.quest.audit || []),
                 `quest.created repeated at turn ${state.turn}: replaced the ${prior.status} contract of the same id`].slice(-5);
+            // .281 Etappe 12 (Dungeonreview V3, ENT-353): the level a contract is to clear is a booked field (guild.js
+            // bookBoard since Patch 8.1); every reader at run time reads only q.clear (living.js clearOf). A contract booked
+            // without it (an older campaign's, a board of the older path) gets it here, once, from its own words at its
+            // booking, as the run-time readers took it until .280 (no migration: the stored event is read as it is)
+            const q = state.quests[d.quest.id];
+            if (q.kind === 'guild_contract' && !q.clear) {
+                const clear = clearTarget(state, q);
+                if (clear) q.clear = clear;
+            }
             break;
         }
         case 'quest.status': {
             const q = state.quests[d.id];
             if (!q) throw new Error(`unknown quest ${d.id}`);
+            // .281 Etappe 12 (R2, Fachplan D §9.4): only a step of QUEST_STEPS changes a status. The same status again is a
+            // repetition and changes nothing (no second history entry); any other step is refused here too, noted in the
+            // quest's audit (the Prüfer, tools/replay/mechanical_invariants.mjs, refuses it in a record)
+            const step = questStep(q, d.to);
+            if (step === 'same') break;
+            if (step === 'refused') {
+                q.audit = [...(q.audit || []), `quest.status ${q.status} → ${d.to} refused at turn ${state.turn}`].slice(-5);
+                break;
+            }
             q.status = d.to;
             if (d.taker !== undefined) q.taker = d.taker;
+            // .281 Etappe 12 Teil B (D1a; Fachplan D §3.5, §9.3): a contract v2 ends with its result (full, or partial for its
+            // partial tier T1, Teil C), the tier it was settled by and the performance keys of the goal it was paid for (O7-A)
+            if (d.result) q.result = d.result;
+            if (d.tier) q.tier = d.tier;
+            if (Array.isArray(d.perf)) q.perf = [...d.perf];
             q.history = [...(q.history || []), { turn: state.turn, minute: state.clock.minute, status: d.to, ...(d.at ? { at: d.at } : {}), ...(d.step ? { step: d.step } : {}), ...(d.by ? { by: d.by } : {}) }];
             // 4.3.0-c.6.6.5: a Guild contract turned in is filed at the desk with its slip; the slip leaves his pack (also
             // for contracts completed before this build: their stored completion files them on replay, nothing else
@@ -281,6 +331,36 @@ export function applyDomainEvent(state, e) {
                     mirror(state, slip.id);
                 }
             }
+            break;
+        }
+        case 'quest.objective': {
+            // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, §9.4): an objective of his active contract v2 latched at the event
+            // that showed it (REACH: his arrival), once per (contract, objective). Never before he took it, never one that
+            // is not the contract's own: such a record changes nothing here (noted in its audit) and the Prüfer refuses it
+            const q = state.quests[d.id];
+            if (!q) throw new Error(`unknown quest ${d.id}`);
+            const o = (q.objectives || []).find((x) => x.id === d.objective);
+            if (q.latched?.[d.objective]) break;
+            if (!o || q.status !== 'active' || d.state !== 'met') {
+                q.audit = [...(q.audit || []), `quest.objective ${d.objective} refused at turn ${state.turn} (${q.status})`].slice(-5);
+                break;
+            }
+            q.latched = { ...(q.latched || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: state.clock.minute, seq: d.seq ?? null, at: d.at ?? null, by: d.by ?? null, perf: d.perf ?? null } };
+            break;
+        }
+        case 'quest.impossible': {
+            // .281 Etappe 12 Teil C (D1a; Fachplan D §3.5, §8.4 N12, §9.4): an objective of his active contract v2 that can no
+            // longer be met, with its cause (an event of the world), once per (contract, objective). It pays nothing and
+            // ends nothing by itself (the engine's quest.status failed follows where no partial tier is reached). Of a
+            // contract that is not active, or of no objective of it, it changes nothing (audit; the Prüfer refuses it)
+            const q = state.quests[d.id];
+            if (!q) throw new Error(`unknown quest ${d.id}`);
+            if (q.impossible?.[d.objective]) break;
+            if (!(q.objectives || []).some((x) => x.id === d.objective) || q.status !== 'active') {
+                q.audit = [...(q.audit || []), `quest.impossible ${d.objective} refused at turn ${state.turn} (${q.status})`].slice(-5);
+                break;
+            }
+            q.impossible = { ...(q.impossible || {}), [d.objective]: { turn: d.turn ?? state.turn, minute: state.clock.minute, cause: d.cause ?? null, why: d.why ?? null } };
             break;
         }
         case 'quest.detailed': {
@@ -382,10 +462,19 @@ export function applyDomainEvent(state, e) {
             }].slice(-6);
             break;
         }
+        // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): a listing he has read. A board booked for a hall he has not
+        // reached yet (host.js generates it before the turn, guild.js bookBoard books it) is the world's and the Guild's,
+        // not his knowledge: what he knows of the board is what a confirmed reading showed him (here, in event order;
+        // known.js boardPlaceEvents makes its places known the same way). Read by the catalog and the narrator's context
+        case 'board.shown':
+            for (const id of d.listings || []) {
+                const q = state.quests[id];
+                if (q && !q.shown) q.shown = { turn: state.turn, minute: state.clock.minute };
+            }
+            break;
         // audit only: the record of what was interpreted, resolved, applied or refused
         case 'proof.checked':
         case 'board.failed':
-        case 'board.shown':
         case 'cmd.interpreted':
         case 'cmd.resolved':
         case 'cmd.completed':
@@ -406,6 +495,7 @@ export function applyDomainEvent(state, e) {
             break;
         default:
             if (e.t.startsWith('dungeon.')) { applyLivingEvent(state, e); break; }
+            if (e.t.startsWith('anchor.')) { applyAnchorEvent(state, e); break; }
             throw new Error(`unknown V4 event type: ${e.t}`);
     }
 }

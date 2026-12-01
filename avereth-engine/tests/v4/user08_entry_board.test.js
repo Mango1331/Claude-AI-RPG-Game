@@ -132,7 +132,11 @@ test('User08 first board answer books the original five contracts and ten events
     // number goes into its audit. The original .205 answer booked the clearance at the generator's level 3. Every other
     // event and contract of the board call is the original's, unchanged
     const w3a = (q) => (q.clear ? { ...q, level: 5, qtype: 'standard', audit: [...(q.audit || []), `quest level ${q.level} ${q.qtype} set to the level's clearance reference 5 standard`] } : q);
-    const expected = boardEvents(original).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: w3a(e.d.quest) } } : e));
+    // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): a hunting ground the board books is the world's from its
+    // publication, unknown to him until a confirmed reading or a legitimate report (guild.js bookBoard, known.js
+    // boardPlaceEvents); the original .205 booking made it "reported" at once. Everything else of it is the original's
+    const r1 = (e) => (e.t === 'place.created' && e.d.place.by === 'guild' && e.d.place.known === 'reported' ? { ...e, d: { ...e.d, place: { ...e.d.place, known: 'unknown' } } } : e);
+    const expected = boardEvents(original).map(r1).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: w3a(e.d.quest) } } : e));
     assert.equal(expected.filter((e) => e.t === 'quest.created' && e.d.quest.clear).length, 1, 'one clearance on the board');
     assert.deepEqual(boardEvents(replay.chat), expected);
     assert.equal(Object.keys(folded(replay.chat).quests).length, 5);

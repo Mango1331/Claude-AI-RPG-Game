@@ -9,7 +9,7 @@ import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from 
 import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
-import { setFactEvents, perceivers, knows, truth, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
+import { setFactEvents, perceivers, knows, truth, currentFacts, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
 import { settleQuest } from '../party_rewards.js';
 import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf } from './population.js';
@@ -18,12 +18,35 @@ import { slug, normText, hash32 } from '../util.js';
 import { itemProfile } from './items.js';
 import { placeLabel } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies } from './domain.js';
+import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict } from './contract_terms.js';
+import { goalState, perfBase } from './objectives.js';
+import { SITE, anchorsHere } from './anchors.js';
+import { KNOWN } from './known.js';
 
 export const REGISTRATION_OFFER = 'offer.registration';
 export const PLATE_ID = 'obj.guild_plate';
-export const BOARD_VERSION = 'board-5.5';
+// board-5.6 (.281 Etappe 12 Teil B, D1a; Fachplan D §5, ENT-117 O1-B, Fachplan E §D2): the profile count_hunt_clear_v
+// (settings.boardVariable, on unless false; only for new boards) asks for the board's hunts and its Dungeon clearance
+// as before with one hunt fewer, plus ONE variable contract v2 in "variable" (family reach: arrive at a named place;
+// recover: a client's thing in the search area of a named place, optionally with the REACH of that place; anchors
+// {key, kind site|object, name, parent, desc, scope}, objectives {id, block REACH|RECOVER, anchor}, partial null or
+// {name, needs}) and ONE "fallback_hunt" in the hunt schema, both in the same answer: an invalid variable slot takes the
+// fallback hunt, an invalid fallback leaves a board of four (.208), never a second call. The generator writes no ids, XP,
+// partial amount or location or state of a thing; the PLACES OF THIS LAND line gives the known places a site may lie in.
+// Payout: the hunt guidance of the level band times the family's orientation (content rules.guild.board.variable,
+// calibration values [X]). Under count_hunt_clear (switch off) the rules are board-5.5's. Teil D (I-P0; Fachplan I §3,
+// Beleg 02 §4.1 rows 1 and 3; ENT-227, ENT-287) changed only example texts under this version, in every profile and in
+// the A and C prompts alike: the task and desired_end_state examples carry placeholders (<creature>, <place>, <what the
+// client needs>) instead of one live board's bog striders at the eel-weirs of the Reed Flats, and the delivery examples
+// <name>, <role>, <exact place> instead of Fenwick, the toll clerk, Quarry Gate Toll Station, Gretha at Thornhollow and
+// the Receiving Shed; the form words (task, desired_end_state, delivery:{v:1,mode:"give",…}, "<role> at <place>",
+// "deposit at") and every rule are unchanged.
+export const BOARD_VERSION = 'board-5.6';
 export const HUNT_BOARD_PROFILE = 'hunt_clear'; // cached historical board answers
 export const COUNT_BOARD_PROFILE = 'count_hunt_clear';
+export { VARIABLE_BOARD_PROFILE };
+/** The count profile and its variable form (.281 D1a): the same hunts and clearance, counted by the engine. */
+const counted = (profile) => profile === COUNT_BOARD_PROFILE || profile === VARIABLE_BOARD_PROFILE;
 const QTYPES = ['minor', 'standard', 'dangerous', 'major'];
 const VERBS = ['GO', 'FIND', 'TALK', 'GET', 'GATHER', 'GIVE', 'DELIVER', 'USE', 'REPAIR', 'DEFEND', 'ESCORT', 'ATTACK', 'DEFEAT'];
 
@@ -104,15 +127,29 @@ function deskStaff(s) {
 // ------------------------------------------------------------------------------------------------ contracts
 const slipId = (q) => `obj.slip.${q.id.replace(/^quest\./, '')}`;
 
-/** One active PC clearance per canonical Dungeon/floor. Existing active contracts are never revoked. */
+/**
+ * .281 Etappe 12 (Fachplan D §3.3, §9.1; Ergänzung 01.12.2026 zum Dungeon-/Quest-Gegenreview): the stable exclusive key of
+ * a contract to clear a level, "clear:<dungeon>:<floor>", from its booked field only (q.clear). It is the contract's own
+ * and never changes with the level's renewal; the proof of HIS clear is a different thing (clearCreditKey: the level
+ * instance that was cleared and the place of that clear in the log, .281 Etappe 3 q.clear_credit). No global cycle
+ * number is either of them. Null for a contract that clears no level.
+ */
+export function clearKey(q) {
+    const c = q?.clear;
+    return c?.dungeon && Number.isInteger(Number(c.floor)) ? `clear:${c.dungeon}:${Number(c.floor)}` : null;
+}
+/** The performance key of the clear he was credited with (Fachplan D §3.3 CLEAR: its instance), or null. */
+export function clearCreditKey(q) {
+    const c = q?.clear_credit;
+    return c?.dungeon && c.instance ? `clear:${c.dungeon}:${Number(c.floor)}:${c.instance}` : null;
+}
+
+/** One active PC clearance per canonical Dungeon/floor (its stable key). Existing active contracts are never revoked. */
 export function activeClearConflict(s, q) {
     if (deliveryRuleset(s) < 2 || q.kind !== 'guild_contract') return null;
-    const target = clearOf(s, q);
-    return target && Object.values(s.quests).find(other => {
-        if (other.id === q.id || other.kind !== 'guild_contract' || other.status !== 'active' || (other.taker || 'pc') !== 'pc') return false;
-        const c = clearOf(s, other);
-        return c?.dungeon === target.dungeon && Number(c.floor) === Number(target.floor);
-    });
+    const key = clearKey(q);
+    return key && Object.values(s.quests).find(other => other.id !== q.id && other.kind === 'guild_contract' && other.status === 'active'
+        && (other.taker || 'pc') === 'pc' && clearKey(other) === key);
 }
 
 /** Existing mechanical targets, not notice titles, define duplicate hunts. No per-kill allocation. */
@@ -131,7 +168,10 @@ function huntTargets(s, content, q, branch = q.source?.branch) {
         if (objectives.some(o => cullKind(content, o, { species: sl.species, anchor: sl.anchor, role: sl.role, title: sl.name })))
             targets.add(`slot:${q.dungeon}:${own.instance}:${sl.id}`);
         return false;
-    }, { levels: Number.isInteger(q.floor) ? [q.floor] : levelsNamed(objectives.map(o => o.where || '').join('\n')) });
+    // .281 Etappe 12 (V3): a booked contract by the level booked with it (q.floor), else the whole Dungeon, as its count
+    // reads it (areaOf); its words were read where it was booked (bookBoard), never again here. A listing still being
+    // read from the generator's answer (no status yet) by the levels its words name, as before
+    }, { levels: Number.isInteger(q.floor) ? [q.floor] : typeof q.status === 'string' ? null : levelsNamed(objectives.map(o => o.where || '').join('\n')) });
     return targets;
 }
 
@@ -152,6 +192,9 @@ export function acceptContract(s, content, q, emit, { step } = {}) {
     if (conflict) return { ok: false, reason: `he already holds the active contract ${conflict.id} for this Dungeon and level` };
     const hunt = activeHuntConflict(s, content, q);
     if (hunt) return { ok: false, reason: `he already holds the active hunt ${hunt.id} for these counted targets` };
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §9.1): one active contract of his per thing to recover (its exclusive key)
+    const same = activeObjectiveConflict(s, q);
+    if (same) return { ok: false, reason: `he already holds the active contract ${same.id} for the same thing` };
     emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'active', taker: 'pc', at: s.scene.at, step } });
     const b = s.guild.boards[boardKey(q.source?.branch, q.rank)];
     if (b?.listings?.includes(q.id)) emit({ t: 'board.refreshed', d: { key: boardKey(q.source.branch, q.rank), branch: q.source.branch, rank: q.rank, day: b.day, listings: b.listings.filter((x) => x !== q.id) } });
@@ -310,6 +353,15 @@ export function huntDangerText(s, q) {
  * state once taken. Empty for other work.
  */
 export function goalText(s, content, q, { board = false, danger = false } = {}) {
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §8.2): a contract v2 by its objectives, each with its state once taken
+    if (isV2(q)) {
+        const g = q.status === 'active' && !board ? goalState(s, content, q) : null;
+        const st = g?.objectives || null;
+        const taken = q.status === 'listed' && activeObjectiveConflict(s, q) ? ' — ALREADY ACTIVE under another contract for the same thing; cannot take a second one' : '';
+        // .281 Teil C (§8.2): once taken, the partial tier says whether it is reached and what settling it pays (his choice)
+        const part = q.tiers?.partial ? ` (part: ${q.tiers.partial.name}${g?.partial && !g.ready ? ` ✓ reached — settles for ${q.settle?.partial?.pay_cp ?? 0} cp if he chooses` : ''})` : '';
+        return ` — ${(q.objectives || []).map((o) => `${objectiveLine(o)}${st ? `: ${st[o.id]?.met ? 'done ✓' : st[o.id]?.impossible ? 'no longer possible' : 'open'}` : ''}`).join('; ')}${part}${taken}`;
+    }
     const clear = clearOf(s, q);
     if (clear) {
         const name = s.places[clear.dungeon]?.name || clear.dungeon;
@@ -358,6 +410,14 @@ const NOT_READY_COUNT = 'NOT READY FOR TURN-IN: fewer defeated than named and no
  * 4.1.2) shows as not ready.
  */
 export function readyText(s, content, q, { c = false } = {}) {
+    // .281 Etappe 12 Teil B (D1a): a contract v2 by its goal's state; the story's quest.ready is only a reminder there
+    if (isV2(q)) {
+        if (q.status !== 'active') return null;
+        const g = goalState(s, content, q);
+        if (g.ready) return 'READY FOR TURN-IN: its goal is met (the engine\'s check)';
+        if (g.impossible) return `NOT READY FOR TURN-IN: the goal can no longer be met (${Object.values(g.objectives).find((x) => x.impossible)?.why})`;
+        return `NOT READY FOR TURN-IN: ${Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).join('; ')}`;
+    }
     const r = contractReady(s, content, q, { c });
     if (r.ok) return `READY FOR TURN-IN: ${r.mode === 'dungeon_clear' ? 'he cleared the level' : r.mode === 'story_outcome' ? q.ready_note || 'desired outcome achieved' : r.mode === 'goods' ? `the goods are in his hands (${goodsText(q)})` : `the listed proof is in hand (${proofText(q)})`}`;
     // Prototype C (4.3.0-c.6): the story's readiness that the goods do not bear out (not in his hands, not handed over)
@@ -410,9 +470,12 @@ export function amountText(o) {
 }
 
 /** Canonical objectives in compact narrator-facing prose (the Board generator owns their structure). */
+/** .281 D1a: an objective v2 as prose ("REACH the old tally hut", "RECOVER brass survey seal (search: the old tally hut)"). */
+const objectiveLine = (o) => `${o.block} ${o.what || 'the objective'}${o.where ? ` (search: ${o.where})` : ''}`;
 export function objectiveText(q) {
     const objectives = q?.objectives || [];
     if (!objectives.length) return 'the stated objective';
+    if (isV2(q)) return objectives.map(objectiveLine).join('; ');
     return objectives.map((o) => {
         const where = o.where ? ` at ${o.where}` : '';
         return `${String(o.verb || 'DO').toUpperCase()} ${amountText(o)}${where}`.replace(/\s+/g, ' ').trim();
@@ -463,6 +526,8 @@ export const owedObjects = (s, q) => [...new Map(deliveriesOf(q).flatMap((o) => 
 const goodsText = (q) => goodsOf(q).map((o) => `${o.qty ?? 1}${o.unit ? ` ${o.unit}` : ''} ${o.what}`).join(', ');
 /** The ACCEPTS line's word on proof (Prototype C). */
 export function proofTerms(q, content) {
+    // .281 D1a: a contract v2 is proven by the engine's own check of its goal, shown by the slip's seal
+    if (isV2(q)) return ` Proof: the contract slip itself; its Guild seal shows READY once the engine has established the goal (${objectiveText(q)}). Nothing else is required; a thing to recover is handed over at the turn-in.`;
     if (goodsOf(q).length) return ` The goods are the work: ${goodsText(q)} in his hands at a Guild hall; the Guild takes them at the turn-in.`;
     if (deliveriesOf(q).length) return ' A delivery is done where the goods are handed over, not while he still carries them.';
     if (isHunt(q, content)) return ' Proof: the contract slip itself; its Guild seal shows READY once the world has established the outcome (the engine marks it). No trophies or body parts are required or handed over; what he takes from his kills is his own loot.';
@@ -470,12 +535,64 @@ export function proofTerms(q, content) {
 }
 /** The TURNS IN line's word on what changes hands (Prototype C). */
 export function handoverTerms(q, content) {
+    if (isV2(q)) {
+        const things = (q.objectives || []).filter((o) => o.block === 'RECOVER').map((o) => o.what);
+        return things.length ? ` He hands over ${things.join(', ')}; the Guild takes it for its client.` : ' The slip\'s READY seal is the proof.';
+    }
     if (goodsOf(q).length) return ` He hands over ${goodsText(q)}; the Guild keeps them.`;
     if (isHunt(q, content)) return ' The slip\'s READY seal is the proof: no trophies are handed over; his hunting loot stays his.';
     return '';
 }
+// ------------------------------------------------------------------------------------------------ D1a: the narrator's lines
+/**
+ * .281 Etappe 12 Teil C (D1a; Fachplan D §7.2, §8.2): what the engine holds of one objective of a contract v2 now, for the
+ * narrator and the player: REACH reached or not yet; RECOVER not yet found, found (where it is, in his pack, with someone
+ * else, with the Guild) or gone for good. Read from the state only.
+ */
+function progressText(s, content, q, o, st) {
+    if (o.block === 'REACH') return st?.met ? 'reached' : st?.impossible ? `no longer possible (${st.why})` : 'not yet reached since he took the contract';
+    if (o.block !== 'RECOVER') return st?.met ? 'done' : 'open';
+    const ref = s.anchors?.[q.anchors?.[o.anchor]]?.bound?.self?.ref;
+    const x = ref ? s.objects?.[ref] : null;
+    if (!x) return 'not yet found';
+    if (x.holder?.consumed) return x.holder.consumed === 'guild' ? 'with the Guild' : `gone for good (${x.holder.consumed})`;
+    if (x.holder?.entity === 'pc') return 'found, in his pack';
+    if (x.holder?.entity) return `found, now held by ${s.entities[x.holder.entity]?.name || x.holder.entity}`;
+    return `found, lying at ${placeName(s, x.holder?.loc) || 'its place'}`;
+}
+/**
+ * The short line of an active contract v2 (the mandatory contract data: status, each objective's state, the partial tier
+ * and the amounts fixed at publication; Fachplan D §7.2 "CONTRACT … (ACTIVE): RECOVER the brass survey seal (not yet
+ * found) — partial tier: none").
+ */
+export function contractShortLine(s, content, q) {
+    const g = goalState(s, content, q);
+    const part = q.tiers?.partial;
+    const goal = (q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'} (${progressText(s, content, q, o, g.objectives[o.id])})`).join('; ');
+    const mark = g.ready ? ' | READY for turn-in' : g.impossible ? ` | UNFULFILLABLE: ${Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met'}` : '';
+    return `- CONTRACT "${q.title}" (ACTIVE): ${goal} — partial tier: ${part ? `${part.name}${g.partial ? ' (reached)' : ''}` : 'none'} | payout ${q.settle?.full?.pay_cp ?? 0} cp for the full goal${part ? `, ${q.settle?.partial?.pay_cp ?? 0} cp for its partial tier only at his explicit choice or with the full goal impossible` : ''}; paid only by the Guild at his turn-in${mark}`;
+}
+/**
+ * The data of a contract v2 the scene pursues (Fachplan D §7.2): the outcome its client wants, the objectives' progress,
+ * and, where Alaric is in the search area of a thing of it not found yet, that it may be found here: where and in what
+ * state is open (anchors.js anchorsHere, the narrator's view: only in its search area, only once he took the contract).
+ */
+export function contractSceneLines(s, content, q) {
+    const g = goalState(s, content, q);
+    const lines = [`CONTRACT "${q.title}" (ACTIVE, pursued in this scene): its client wants: ${String(q.desired_end_state || objectiveText(q)).replace(/[.\s]+$/, '')}. ${(q.objectives || []).map((o) => `${o.block} ${o.what || 'the objective'}${o.where ? ` (search area: ${o.where})` : ''}: ${progressText(s, content, q, o, g.objectives[o.id])}`).join('; ')}.${q.tiers?.partial ? ` Partial tier "${q.tiers.partial.name}": ${g.partial ? 'reached' : 'not reached'}.` : ''}`];
+    const mine = new Set(Object.values(q.anchors || {}));
+    for (const a of anchorsHere(s, s.scene.at, { audience: 'narrator' }).filter((x) => mine.has(x.id) && x.kind === 'object' && !x.bound)) {
+        const desc = s.anchors[a.id]?.spec?.desc;
+        lines.push(`SEARCH AREA here: ${a.name}${desc ? ` (${desc})` : ''} of this contract may be found here; where and in what state is open.`);
+    }
+    return lines;
+}
+/** The rules of contracts v2 for the narrator, once per turn (the rules allowance; Fachplan D §7.2 "Verbote"). */
+export const CONTRACT_V2_RULES = 'CONTRACTS (engine): a contract\'s thing is not found until Alaric\'s own search or actions find it: never place it in plain sight unasked or let it appear without his action. A contract brings no monsters of its own. Never call a contract fulfilled, settled or paid without the engine\'s line; never invent a reward, a partial payment or an item: only the Guild\'s settlement at his turn-in pays, a partial tier only at his explicit choice.';
+
 /** What the quest memory and the catalog say about proof (Prototype C), instead of the verification examples. */
 export function proofMemory(s, content, q) {
+    if (isV2(q)) return `goal: ${goalText(s, content, q).replace(/^ — /, '')}; proof: the contract slip, its Guild seal showing READY once the engine established the goal`;
     if (goodsOf(q).length) return `goods to hand over at the turn-in: ${goodsText(q)}`;
     if (isHunt(q, content)) {
         const ready = (s.objects[slipId(q)]?.marks || []).some((m) => m.by === 'guild' && m.text === SLIP_READY);
@@ -489,11 +606,24 @@ export const SLIP_DONE = 'COMPLETED — paid out by the Guild';
  * Prototype C (4.3.0-c.6): a Guild contract slip shows its contract's state, as the engine has it: READY when the Guild
  * would accept it now (contractReady), COMPLETED once it is paid. The slip decides nothing; it is read from the state.
  */
+export const SLIP_PARTIAL = (name) => `PARTIAL TIER REACHED — ${name}`;
+export const SLIP_UNFULFILLABLE = (why) => `UNFULFILLABLE — ${why}`;
+// .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2 settled by its partial tier (T1)
+export const SLIP_SETTLED_PARTIAL = 'SETTLED PARTIAL — the Guild paid its partial tier';
+/** Why a failed contract v2 could no longer be fulfilled: the first impossibility booked on it (quest.impossible). */
+const impossibleWhy = (q) => Object.values(q.impossible || {})[0]?.why || 'the goal can no longer be met';
 export function slipMarks(s, content, emit) {
     for (const q of contracts(s)) {
         const slip = s.objects[slipId(q)];
         if (!slip) continue;
-        const want = q.status === 'completed' ? SLIP_DONE : q.status === 'active' && contractReady(s, content, q, { c: true }).ok ? SLIP_READY : null;
+        // .281 Etappe 12 Teil B (D1a; Fachplan D §8.2): a contract v2's seal reads its goal: READY (a full tier met), the
+        // partial tier reached while the full goal is still open, the goal no longer to be met (and why)
+        // Teil C: settled by its partial tier (SETTLED PARTIAL); failed for an impossible goal, the slip keeps its reason
+        const g = q.status === 'active' && isV2(q) ? goalState(s, content, q) : null;
+        const want = q.status === 'completed' ? (isV2(q) && q.result === 'partial' ? SLIP_SETTLED_PARTIAL : SLIP_DONE)
+            : q.status === 'failed' && isV2(q) ? SLIP_UNFULFILLABLE(impossibleWhy(q))
+            : g ? (g.ready ? SLIP_READY : g.impossible ? SLIP_UNFULFILLABLE(Object.values(g.objectives).find((x) => x.impossible)?.why || 'the goal can no longer be met') : g.partial ? SLIP_PARTIAL(q.tiers.partial.name) : null)
+                : q.status === 'active' && contractReady(s, content, q, { c: true }).ok ? SLIP_READY : null;
         if (want && !(slip.marks || []).some((m) => m.by === 'guild' && m.text === want)) emit({ t: 'object.marked', d: { id: slip.id, mark: want, by: 'guild', turn: s.turn } });
     }
 }
@@ -508,6 +638,15 @@ export function slipMarks(s, content, emit) {
  * @returns {{ok: boolean, mode: 'story_outcome'|'legacy_verification'|'not_ready'|'count_short', reason: string|null, consume: object[]}}
  */
 export function contractReady(s, content, q, { c = false } = {}) {
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §3.3, §8.3): a contract v2 by its objectives (objectives.js goalState): a full
+    // tier met; the thing to recover is taken by the Guild at the turn-in. Neither the story's quest.ready nor a proof
+    // nor a note decides it. READY is the full goal only; the partial tier T1 is settled at a turn-in by contractSettlement
+    if (isV2(q)) {
+        const g = goalState(s, content, q);
+        if (!g.ready) return { ok: false, mode: g.impossible ? 'v2_impossible' : 'v2_open', reason: Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).join('; ') || 'the goal is not met', consume: [] };
+        const consume = (q.objectives || []).filter((o) => o.block === 'RECOVER').map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
+        return { ok: true, mode: 'v2_full', reason: null, consume, perf: g.perf };
+    }
     // Patch 8: a contract to clear a level of a Dungeon is done when he cleared it (the engine's level state, his credit)
     const clear = c ? clearDone(s, q) : null;
     // .281 (ENT-350): from the credit folded on the contract (living.js clearDone), the same for the seal, every turn-in
@@ -558,36 +697,125 @@ export function contractReady(s, content, q, { c = false } = {}) {
     return { ok: true, mode, reason: null, consume: mode === 'legacy_verification' && !(c && isHunt(q, content)) ? legacy.consume : [] };
 }
 
+/**
+ * .281 Etappe 12 Teil C (D1a; Fachplan D §2.4 P1, §3.4, §8.3, §8.4; ENT-120 O4-C, ENT-124 O8-A, ENT-125 O9-C): what the
+ * desk settles of a contract v2 at his turn-in.
+ *   a full tier met                          the full settlement (settle.full); a choice of the partial tier is ignored
+ *   the partial tier reached, full possible  only on his explicit choice (partial: the typed field of quest.turn_in);
+ *                                            without it nothing is settled and the desk names the tier and its amount
+ *                                            as his option (option)
+ *   the partial tier reached, full impossible his turn-in is the authorized hand-over of the tier: T1 (N3)
+ *   nothing reached                          refused
+ * The amounts are the ones fixed at publication (settle.partial: floor 50 %, T1), never computed again; no item at a
+ * partial settlement (O8-A). A world event alone never settles anything: quest.impossible pays nothing (impossibleEvents).
+ * consume: the things of the settled tier's RECOVER objectives (the client's: the Guild takes them).
+ */
+export function contractSettlement(s, content, q, { partial = false } = {}) {
+    const g = goalState(s, content, q);
+    const tier = q.tiers?.partial || null;
+    const taken = (ids) => (q.objectives || []).filter((o) => o.block === 'RECOVER' && ids.includes(o.id))
+        .map((o) => g.objectives[o.id]?.evidence?.ref).filter(Boolean).map((id) => ({ id, qty: 1 }));
+    if (g.ready) {
+        const alt = (q.tiers?.full || []).find((a) => a.length && a.every((id) => g.objectives[id]?.met)) || [];
+        return { ok: true, mode: 'v2_full', result: 'full', tier: 'full', amounts: q.settle?.full || { pay_cp: 0, xp: 0 }, consume: taken(alt), perf: g.perf, reason: null };
+    }
+    const reason = Object.values(g.objectives).filter((x) => !x.met).map((x) => x.why).filter(Boolean).join('; ') || 'the goal is not met';
+    if (g.partial && tier && (partial || g.impossible))
+        return { ok: true, mode: 'v2_partial', result: 'partial', tier: tier.name, amounts: q.settle?.partial || { pay_cp: 0, xp: 0 }, consume: taken(tier.needs), perf: g.perf, reason: null, chosen: !!partial };
+    const option = g.partial && tier ? { name: tier.name, pay_cp: q.settle?.partial?.pay_cp ?? 0, xp: q.settle?.partial?.xp ?? 0 } : null;
+    return { ok: false, mode: g.impossible ? 'v2_impossible' : 'v2_open', result: null, reason, option, consume: [] };
+}
+
+/**
+ * N4 (Fachplan D §8.5, T13): his turn-in of a contract v2 is his report. The people at the counter who notice him learn
+ * from him (told:pc) what he knows (stance knows) of the contract's anchors: the live facts whose subject or object is a
+ * site of the contract or a thing bound to one of its anchors, none of them secret or private. No rumour (a claim is no
+ * fact), no memory of another, nothing without a bearing on the contract; no document, no extra turn. (D1a's sites are
+ * the Guild's own places, published by it: no new place record of the Guild arises from a report here.)
+ */
+function reportEvents(s, q) {
+    const about = new Set();
+    for (const id of Object.values(q.anchors || {})) {
+        const a = s.anchors?.[id];
+        if (a?.kind === SITE && a.place) about.add(a.place);
+        for (const b of Object.values(a?.bound || {})) if (b?.ref) about.add(b.ref);
+    }
+    if (!about.size) return [];
+    const facts = currentFacts(s, (f) => (about.has(f.s) || about.has(f.o)) && !['secret', 'private'].includes(f.visibility || 'public')
+        && s.knowledge?.pc?.[f.id]?.stance === 'knows').slice(-6);
+    const out = [];
+    for (const who of perceivers(s)) {
+        if (who === 'pc' || s.entities[who]?.kind !== 'npc' || s.scene.awareness[who] === 'unaware') continue;
+        for (const f of facts) if (!knows(s, who, f.id)) out.push({ t: 'knowledge.gained', d: { who, about: f.id, stance: 'knows', source: 'told:pc', turn: s.turn, minute: s.clock.minute } });
+    }
+    return out;
+}
+
 /** Turn a contract in at a Guild hall: its readiness (contractReady), then deterministic payout/XP/count. */
-export function completeContract(s, content, q, emit, { step, c = false } = {}) {
+export function completeContract(s, content, q, emit, { step, c = false, partial = false } = {}) {
     if (q.status !== 'active') return {ok:false, reason:'This contract is already closed.'};
-    const check = contractReady(s, content, q, { c });
+    // .281 Etappe 12 Teil C (D1a): a contract v2 by its settlement (full, or its partial tier T1 as contractSettlement decides)
+    const v2 = isV2(q);
+    const check = v2 ? contractSettlement(s, content, q, { partial }) : contractReady(s, content, q, { c });
     emit({ t: 'proof.checked', d: { quest: q.id, ok: check.ok, reason: check.reason, mode: check.mode } });
-    if (!check.ok) return { ok: false, reason: check.reason };
+    if (!check.ok) return { ok: false, reason: check.reason, mode: check.mode, option: check.option || null };
     // Exact generated proof is only a backwards-compatible path. When story-readiness exists, items/marks are
     // continuity evidence, not mandatory tokens and are not auto-consumed by string matching.
     for (const x of check.consume) emit({ t: 'object.consumed', d: { id: typeof x === 'string' ? x : x.id, by: 'guild', ...(typeof x === 'object' ? { qty: x.qty } : {}) } });
     const sheet = s.entities.pc.sheet;
-    const pay = q.payout_cp || 0;
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §3.4, §9.3; ENT-123 O7-A): a contract v2 pays the amounts fixed at its
+    // publication (settle.full; Teil C: settle.partial for its partial tier); its Quest XP only for a performance no
+    // completed contract was paid for already (the same arrival or the same thing again is no new performance: two
+    // clients may both pay for it, the XP comes once)
+    const pay = v2 ? check.amounts.pay_cp ?? 0 : q.payout_cp || 0;
     if (pay) {
         emit({ t: 'coin.changed', d: { id: 'pc', value: sheet.coin_cp + pay, delta: pay, why: `Guild payout: ${q.title}` } });
         // the engine's credit, by place: the payout the clerk counts out on the counter is this coin (src/v4/world.js)
         emit({ t: 'transaction.completed', d: { to: 'pc', from: 'guild', cp: pay, for: q.title, quest: q.id, at: s.scene.at } });
     }
-    const xp = q.level ? questXp(q.level, q.qtype || 'standard', content) : 0;
+    const paidBefore = v2 ? new Set(Object.values(s.quests).filter((x) => x.id !== q.id && x.status === 'completed').flatMap((x) => x.perf || []).map(perfBase)) : null;
+    const fresh = v2 ? (check.perf || []).filter((k) => !paidBefore.has(perfBase(k))) : null;
+    const xp = v2 ? ((check.perf || []).length && !fresh.length ? 0 : check.amounts.xp ?? 0) : q.level ? questXp(q.level, q.qtype || 'standard', content) : 0;
     const participants = q.party_work ? Object.values(q.party_work).flat().filter(id =>
         s.entities[id]?.sheet && s.entities[id].status !== 'dead') : ['pc'];
     for (const [id, amount] of Object.entries(splitPool(xp,participants))) if (amount)
         awardXp(s.entities[id].sheet, amount, content, `Quest XP: ${q.title}`, id).forEach(e =>
             emit(e.t === 'xp.changed' ? { ...e, d: { ...e.d, quest: q.id } } : e));
     const transfers = [];
+    // Teil C (Fachplan D §10.2, ENT-121 O5-C): the pool shared out is what the Guild actually paid (a half agreement
+    // takes half of it; a fixed fee stays as agreed), for a contract v2's partial tier its partial amount
     if (s.party) settleQuest(s, e => {
         emit(e);
         if (e.t === 'transaction.completed') transfers.push(e.d);
-    }, q);
-    emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step } });
+    }, q, ...(v2 ? [pay] : []));
+    emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'completed', at: s.scene.at, step, ...(v2 ? { result: check.result, tier: check.tier, perf: check.perf || [] } : {}) } });
     recordFact(s, emit, { p: 'completed_contract', o: q.title, id: `f.pc.completed.${q.id}` });
-    return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null };
+    // Teil C (N4, §8.5): the turn-in of a contract v2 is his report to the people at the counter
+    if (v2) reportEvents(s, q).forEach(emit);
+    return { ok: true, pay, xp, transfers, ready: !!q.ready, verification: q.ready_note || null, ...(v2 ? { result: check.result, tier: check.tier } : {}) };
+}
+
+/**
+ * .281 Etappe 12 Teil C (D1a; Fachplan D §8.4 N12, T12): the engine finds a contract v2's full goal impossible (its thing
+ * gone for good: used up, destroyed, burnt, never the Guild's own taking and never a sale, GPT-D-02; its place proved a
+ * false report) and books quest.impossible once per (contract, objective), with its cause. Without the partial tier
+ * reached the contract fails at once (quest.status failed: no payment, no penalty, its slip stays as a reminder); with it
+ * reached the contract stays active until he settles the tier at a Guild hall (his turn-in, contractSettlement). Nothing here
+ * pays: an impossibility alone never settles anything (ENT-120 O4-C).
+ */
+export function impossibleEvents(s, content, emit) {
+    for (const q of contracts(s)) {
+        if (!isV2(q) || q.status !== 'active' || (q.taker || 'pc') !== 'pc') continue;
+        const g = goalState(s, content, q);
+        if (!g.impossible) continue;
+        for (const [objective, st] of Object.entries(g.objectives)) {
+            if (!st.impossible || q.impossible?.[objective]) continue;
+            const ev = st.evidence || {};
+            const cause = ev.consumed ? { t: 'object.consumed', id: ev.ref, by: ev.consumed } : ev.place ? { t: 'place.updated', id: ev.place, known: 'false' } : null;
+            emit({ t: 'quest.impossible', d: { id: q.id, objective, cause, why: st.why, turn: s.turn } });
+        }
+        if (!g.partial) emit({ t: 'quest.status', d: { id: q.id, from: 'active', to: 'failed', at: s.scene.at, by: 'impossible' } });
+    }
 }
 
 // ------------------------------------------------------------------------------------------------ board
@@ -625,7 +853,7 @@ export function listingSchema(content) {
 }
 
 const progressive = (content, need) => need.c && need.progression && !!content.rules.guild.outdoor_boards[need.rank];
-const openDifficulty = (content, need) => progressive(content, need) && need.profile === COUNT_BOARD_PROFILE;
+const openDifficulty = (content, need) => progressive(content, need) && counted(need.profile);
 
 /** Identity is local to the branch's land; an ambiguous or already incompatible place is never overwritten. */
 /**
@@ -657,14 +885,14 @@ export function boardRepairGuidance(answer, content, need, slotOnly = false, ref
     if (!need.c || !need.progression || need.rank !== 'Novice') return '';
     const { value } = extractJsonObject(answer);
     const candidates = (Array.isArray(value?.listings) ? value.listings : []).filter(l => l?.level === 1 &&
-        (need.profile !== COUNT_BOARD_PROFILE || refused.some(r => r.title === l.title && r.why.startsWith('introductory habitat'))));
+        (!counted(need.profile) || refused.some(r => r.title === l.title && r.why.startsWith('introductory habitat'))));
     if (!candidates.length) return '';
     const current = candidates.map(l => {
         const anchor = content.anchors.get(l.habitat?.anchor);
         const objective = Array.isArray(l.objectives) ? l.objectives.find(o => o?.verb === 'DEFEAT') : null;
         return `${l.title}: anchor ${l.habitat?.anchor}, HP ${anchor?.hp ?? 'unknown'}, ATK ${anchor?.atk ?? 'unknown'}, qty ${objective?.qty ?? 'unknown'}, qtype ${l.qtype}, window ${l.habitat?.min_level}-${l.habitat?.max_level}`;
     });
-    const requirement = need.profile === COUNT_BOARD_PROFILE ? 'If the replacement is a level-1 single-foe minor hunt, use' : 'Include one';
+    const requirement = counted(need.profile) ? 'If the replacement is a level-1 single-foe minor hunt, use' : 'Include one';
     return `INTRO REPAIR: ${requirement} qty 1, level 1, qtype minor hunt with habitat min_level=max_level=1 and an ordinary anchor HP <=35, ATK <=10. Eligible anchor IDs: ${introAnchors(content).join(', ')}. Current level-1 candidates: ${current.join('; ')}. Choose a species that really fits an eligible anchor; never relabel an incompatible species or weaken its fixed stats. ${slotOnly ? 'Return only the requested replacement.' : 'Preserve valid other notices and return the complete requested board.'}`;
 }
 
@@ -724,13 +952,17 @@ function boardProfile(s, content, need) {
     if (!need.c || deliveryRuleset(s) < 2) return null;
     const dungeons = nearDungeons(s, need.branch, s.places[need.branch]?.realm, { guild: true })
         .filter(id => { const ns = fittingLevels(s, content, need.rank, id); return ns === null || ns.length > 0; });
-    const noDelivery = need.rank === 'Proven' || [HUNT_BOARD_PROFILE, COUNT_BOARD_PROFILE].includes(need.profile);
+    const noDelivery = need.rank === 'Proven' || [HUNT_BOARD_PROFILE, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE].includes(need.profile);
     // Already published deliveries count during a refill, but are never newly generated in this profile.
     const delivery = noDelivery ? retainedListings(s, need).filter(l => boardFamily(s, content, l) === 'delivery').length : 2;
-    return { dungeons, hunt: (content.rules.guild.board?.size ?? 5) - delivery - (dungeons.length ? 1 : 0), delivery, dungeon: dungeons.length ? 1 : 0, noDelivery, countOnly: need.profile === COUNT_BOARD_PROFILE };
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, N1): the variable profile keeps one slot of the hunts for a contract
+    // v2 of the families of this build (3 hunts + 1 clearance + 1 variable, or 4 hunts + 1 variable)
+    const variable = need.profile === VARIABLE_BOARD_PROFILE ? 1 : 0;
+    return { dungeons, hunt: (content.rules.guild.board?.size ?? 5) - delivery - (dungeons.length ? 1 : 0) - variable, delivery, dungeon: dungeons.length ? 1 : 0, variable, families: variable ? Object.keys(FAMILIES) : [], noDelivery, countOnly: counted(need.profile) };
 }
 
 function boardFamily(s, content, l) {
+    if (isV2(l)) return 'variable';
     if (clearTarget(s, { objectives: huntObjectives(l, content) })) return 'dungeon';
     if (l.objectives.some(o => o.verb === 'DELIVER')) return 'delivery';
     return 'hunt';
@@ -786,6 +1018,27 @@ function retainedListings(s, need) {
         && q.source?.branch === need.branch && (need.have || []).includes(q.title));
 }
 
+// .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2, §5.4, §13.1, §13.4; Fachplan E §D2): the variable contract's shape
+const VARIABLE_SHAPE = '{"family": "reach"|"recover", "title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "minor"|"standard"|"dangerous", "payout_cp": 0, "task": "...", "desired_end_state": "...", "anchors": [{"key": "a1", "kind": "site", "name": "...", "parent": "<an id of PLACES OF THIS LAND>"|null, "desc": null, "scope": null}, {"key": "a2", "kind": "object", "name": "...", "desc": "...", "parent": null, "scope": ["a1"]}], "objectives": [{"id": "o1", "block": "REACH"|"RECOVER", "anchor": "a1"}], "partial": null|{"name": "...", "needs": ["o1"]}} or null';
+/** The known places of the branch's land a variable contract's site may be or lie in (no Dungeon, not the land itself). */
+function landPlaces(s, need) {
+    const realm = realmOf(s, need.branch);
+    return Object.values(s.places || {}).filter((p) => p.id !== realm && realmOf(s, p.id) === realm && ![KNOWN.unknown, KNOWN.false].includes(p.known)
+        && ['region', 'wilderness', 'settlement', 'district', 'site'].includes(p.kind) && !trueDungeonOf(s, p.id)).slice(-16);
+}
+function variableRules(content, need) {
+    const f = content.rules.guild.board?.variable?.families || {};
+    const band = (fam) => (f[fam]?.payout_factor ? `${f[fam].payout_factor[0]}–${f[fam].payout_factor[1]}` : '1');
+    return [
+        '- THE VARIABLE CONTRACT ("variable") is work beyond killing, of one of two families. reach: someone needs a named place visited (is the boundary stone still standing, has anyone been at the charcoal-burner\'s hut since the storm); arriving there fulfils it, whatever is found; it promises no investigation. recover: a client\'s own thing lost or left at a named place is to be found there and brought back to the Guild (a survey seal in a collapsed hut, an heirloom at a ruin). What happened and in what state things are is not predetermined and emerges in play.',
+        '- Its anchors name what the contract is about, no more: a site {key, kind:"site", name, parent, desc:null, scope:null} is a place: a place of PLACES OF THIS LAND by its exact name, or a new small site (a hut, a ford, a stone) whose parent is one of their ids (null: in the land itself); never a Dungeon, never this town or its hall. A thing {key, kind:"object", name, desc (what it looks like), parent:null, scope:[the key of the site it may be found at]} is the client\'s thing; never where exactly it lies, in what state, or who has it. No creature, no person, no monster, nothing anyone sees before it is found.',
+        '- Its objectives are {id:"o1", block, anchor}: reach has exactly one REACH of its site; recover has exactly one RECOVER of its thing and at most one REACH of the site. partial is null unless a part of the goal is valuable on its own (the place reached although the thing cannot be recovered): {name, needs:[the ids of that part]}; never a mere first leg. Write no ids of the world, no XP, no partial amount: the engine fixes the amounts at publication.',
+        `- Its level lies in the established danger of the place (a population there or above it, its area's levels); without one, in this board's range, and qtype at most standard. payout_cp follows the hunt payout guidance of its level band × ${band('reach')} for reach and × ${band('recover')} for recover (guidelines, no limits; no extra pay per objective).`,
+        '- "fallback_hunt" is one more hunt as the other hunts of this board (one numeric DEFEAT objective, its habitat): the Guild posts it in the variable slot only when the variable contract is not valid. It must not duplicate the other notices\' targets.',
+        '- If no plausible variable contract fits this branch today, write "variable": null; the fallback hunt takes its slot.',
+    ];
+}
+
 export function boardRequest(s, content, need, repair = null) {
     const outdoorBoard = content.rules.guild.outdoor_boards[need.rank];
     const [lo, hi] = content.rules.guild.rank_levels[need.rank];
@@ -812,7 +1065,7 @@ export function boardRequest(s, content, need, repair = null) {
         'Rules:',
         '- A contract is a concrete request to change a current situation in the world. Build it from: cause (why now), stakeholder/client, current problem, desired end state, 1–4 useful objective memories, and reward. Verification is optional story guidance, not a mandatory token.',
         ...(need.c && deliveryRuleset(s) >= 2 ? ['- No duplicate counted hunts: do not offer targets already assigned to an ACTIVE HUNT or another retained/new notice. A different title, client, quantity, day or Guild branch does not make the same population new work. Mechanically distinct targets (such as regular Dungeon foes and its named boss) remain independent; a Dungeon clearance is separate.'] : []),
-        '- task is what the notice asks the adventurer to do, one imperative sentence the board shows ("Hunt and cull the bog strider colony at the eel-weirs of the Reed Flats so the eel boats can launch safely again."). desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached ("The bog strider colony is culled and the eel boats launch again."). Keep the two apart.',
+        '- task is what the notice asks the adventurer to do, one imperative sentence the board shows ("Hunt the <creature> at <place> so <what the client needs> can go on again."). desired_end_state is the COMPLETE outcome the Guild recognizes when it is reached ("The <creature> are culled and <what the client needs> goes on again."). Keep the two apart.',
         '- desired_end_state is the single semantic completion gate and MUST cover every substantive result the contract actually requires. Never leave required work only in objectives. Objectives may remember useful route/work detail, but may not secretly add required results.',
         hunt,
         ...(need.c && deliveryRuleset(s) >= 2 ? ['- DELIVER/GIVE objectives name physical cargo (a parcel, ledger, written letter), never spoken news, warnings or abstract services. Use TALK for a spoken message or warning; do not invent a cargo object for it.'] : []),
@@ -834,10 +1087,11 @@ export function boardRequest(s, content, need, repair = null) {
             `- Established populations below are binding. New sites and species names are welcome, but never rename, move or upscale a known population. Do not locate several incompatible populations at the same small site. Clearly warn of stronger groups and high-${content.rules.guild.rank_power[need.rank]} work; availability never means safe for the reader.`,
         ] : []),
         ...(profile ? [
-            `- FIXED BOARD: ${profile.hunt} monster hunts, ${profile.delivery} deliveries, ${profile.dungeon} Dungeon clearance. Escort is not generated on this board. When no suitable known Dungeon exists, its slot is another hunt; never invent a Dungeon to fill the quota. Existing notices count towards these totals on a partial refill.`,
+            `- FIXED BOARD: ${profile.hunt} monster hunts, ${profile.delivery} deliveries, ${profile.dungeon} Dungeon clearance${profile.variable ? ' in "listings", plus the variable contract in "variable" and one fallback hunt in "fallback_hunt" (below)' : ''}. Escort is not generated on this board. When no suitable known Dungeon exists, its slot is another hunt; never invent a Dungeon to fill the quota. Existing notices count towards these totals on a partial refill.`,
+            ...(profile.variable ? variableRules(content, need) : []),
             ...(profile.noDelivery ? ['- New deliveries are suspended: generate only hunts or the separate Dungeon clearance, never delivery, GIVE, escort or mixed replacement work. Existing delivery notices count in a refill and stay valid; do not create another.'] : [
-                '- Each delivery objective MUST include delivery:{v:1,mode:"give",recipient_kind:"name" or "role",recipient:"Fenwick" or "toll clerk",place:"Quarry Gate Toll Station"}. For an expressly permitted drop: mode:"drop", recipient_kind:null, recipient:null. Other objectives use delivery:null. Keep place a precise destination label, with no route directions appended. Name means only that person, role means an appropriate present holder of that role. Unknown destinations and people are permitted; they are encountered naturally.',
-                '- Each delivery has exactly one DELIVER objective, concrete physical cargo, integer qty and a specific receiver and exact destination: where "Healer at Quarry Camp Infirmary" or "Gretha at Thornhollow", or "deposit at Receiving Shed". Name a person or a recognizable job role (healer, quartermaster, clerk), never "Recipient", "someone", "staff" or other placeholder. Place must name the ACTUAL destination, not only its parent settlement. A previously unknown interior must be visited before delivery can be confirmed. No GET/GIVE/ESCORT or other objective, signature, return trip, returned container, deadline or additional duty. proof is []. The engine renders task and desired_end_state from this objective; keep its title and client consistent. Travel and obtaining the cargo happen naturally in play; no mandatory ambush.',
+                '- Each delivery objective MUST include delivery:{v:1,mode:"give",recipient_kind:"name" or "role",recipient:"<name>" or "<role>",place:"<exact place>"}. For an expressly permitted drop: mode:"drop", recipient_kind:null, recipient:null. Other objectives use delivery:null. Keep place a precise destination label, with no route directions appended. Name means only that person, role means an appropriate present holder of that role. Unknown destinations and people are permitted; they are encountered naturally.',
+                '- Each delivery has exactly one DELIVER objective, concrete physical cargo, integer qty and a specific receiver and exact destination: where "<role> at <place>" or "<name> at <place>", or "deposit at <place>". Name a person or a recognizable job role (healer, quartermaster, clerk), never "Recipient", "someone", "staff" or other placeholder. Place must name the ACTUAL destination, not only its parent settlement. A previously unknown interior must be visited before delivery can be confirmed. No GET/GIVE/ESCORT or other objective, signature, return trip, returned container, deadline or additional duty. proof is []. The engine renders task and desired_end_state from this objective; keep its title and client consistent. Travel and obtaining the cargo happen naturally in play; no mandatory ambush.',
             ]),
             '- Hunts have one DEFEAT objective with an exact quantity and a clear location, plus only optional FIND/GO guidance. proof is []. The target must be an animal or Monster, not people; distinguish living hostile plants from ordinary gardening.',
             ...(outdoorBoard?.introduction && !openDifficulty(content, need) ? [outdoorBoard.introduction] : []),
@@ -853,7 +1107,7 @@ export function boardRequest(s, content, need, repair = null) {
         '- client is who posted the work (a person, a trade, a hamlet); titles differ from the listings already on the board.',
         ...(profile?.countOnly ? ['- Each numbered hunt has EXACTLY ONE DEFEAT objective with integer qty and destination in where, delivery:null. No GO/FIND objectives or additional duties. Engine-recorded kills of that population count; flight and narrative alternatives do not. Task and end state are generated from this objective.'] : profile?.noDelivery ? ['- Only GO/FIND guidance and one DEFEAT objective; delivery:null on these objectives. No delivery, retrieval, repair, escort or service duties.'] : []),
         '',
-        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_cp": 0, "task": "...", "desired_end_state": "...", "objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : ']}'}. Every field is required; null where a field allows it and does not apply.`,
+        `Return only one JSON object, no prose before or after it, no code fences: ${repair ? '{"slot":' + repair.slot + ',"listing":' : '{"listings": ['}{"title": "...", "client": "...", "rank": "...", "level": 1, "qtype": "...", "payout_cp": 0, "task": "...", "desired_end_state": "...", "objectives": [...], "proof": [...], "habitat": null}${repair ? '}' : profile?.variable && !repair ? `], "variable": ${VARIABLE_SHAPE}, "fallback_hunt": {one hunt listing with the same fields as a listing}}` : ']}'}. Every field is required; null where a field allows it and does not apply.`,
     ].join('\n');
     // review of Patch 7: the known Dungeons near this branch, by their names (the same places on every board); work
     // there is clearance of a part whose Rank this board's work fits (a Novice board: the F-Rank part), one listing
@@ -872,12 +1126,14 @@ export function boardRequest(s, content, need, repair = null) {
         ...(need.c && deliveryRuleset(s) >= 2 ? [`ACTIVE HUNTS (already assigned counted targets): ${Object.values(s.quests).filter(q => q.status === 'active' && (q.taker || 'pc') === 'pc' && huntTargets(s, content, q).size).map(q => `${q.id}: ${(q.objectives || []).filter(o => KILL_WORK.has(o.verb)).map(o => `${o.what} at ${q.hunt?.at ? placeName(s, q.hunt.at) : o.where}`).join('; ')}`).join(' · ') || 'none'}`] : []),
         ...(progressive(content, need) ? [`ESTABLISHED HUNTING SITES: ${Object.values(s.places).filter(p => p.population && realmOf(s, p.id) === realmOf(s, need.branch)).slice(-20).map(p => `${p.name}: ${p.population.species}, anchor ${p.population.anchor}, levels ${p.population.levels.join('-')}`).join(' | ') || 'none yet; new sites may be established by these contracts'}`] : []),
         ...(dungeons.length ? [`KNOWN DUNGEONS NEAR THIS BRANCH (the Guild's records): ${dungeons.join(' · ')}. ${up ? (profile ? 'A Dungeon clearance is already listed: add no second clearance; numbered hunts in suitable parts remain allowed.' : 'A Dungeon job is on the board already: write no other work in them.') : `At most one listing may be clearance work in one of them, and only in a part whose danger Rank is ${fits.join(' or ')} (this board's work; ${order.filter((r) => !fits.includes(r)).length ? 'deeper or stronger parts are not this board\'s' : 'any part'}): name the Dungeon exactly as written, the part (a level, a gallery) and its concrete outcome; ${profile ? 'this is the separate Dungeon slot, and numbered hunts there do not consume it' : 'it counts as one of the culling jobs'}.${levelRule}`}`] : []),
+        // .281 D1a (board-5.6): the known places of this land a site of the variable contract may be or lie in
+        ...(profile?.variable ? [`PLACES OF THIS LAND (a site of the variable contract is one of these by its exact name, or a new site whose parent is one of these ids): ${landPlaces(s, need).map((p) => `${p.id}: ${p.name}`).join(' · ') || 'none known yet; parent null puts a new site in the land itself'}`] : []),
         `RANK: ${need.rank} · DAY ${need.day}`,
         `ON THE BOARD ALREADY: ${need.have.length ? need.have.join(' | ') : 'nothing'}`,
         repair ? [
             'The quotas apply to the whole board. Keep these notices fixed: ' + JSON.stringify(repair.retained),
             `Replace only slot ${repair.slot} ("${repair.title}"). ${repair.why}. ${repair.guidance}`,
-        ].join('\n') : `WRITE: ${need.missing} new listing${need.missing > 1 ? 's' : ''}.`,
+        ].join('\n') : profile?.variable ? `WRITE: ${need.missing - 1} new listing${need.missing > 2 ? 's' : ''}, the variable contract and the fallback hunt.` : `WRITE: ${need.missing} new listing${need.missing > 1 ? 's' : ''}.`,
     ].join('\n');
     return { system, user, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] };
 }
@@ -942,36 +1198,47 @@ function noCullWhy(s, content, need, at, l, text) {
     return o ? `${s.places[at].name} holds no "${o.what}" among its renewing foes (a guardian or boss only by its own name): no cull there` : null;
 }
 
-/** Read the generator's answer: the listings that pass the hard checks, the rest refused with a reason. */
-export function parseBoard(answer, content, need, s = null) {
-    const { value, error } = extractJsonObject(answer);
-    if (!value) return { listings: null, errors: [error || 'no JSON object'] };
+/** A listing's missing nullable fields as null (the generator may leave them out), in place. */
+function normalizeListing(l) {
+    if (!l || typeof l !== 'object') return;
     // a listing without its board text is still a listing: the board then shows the desired end state (as before 4.1.2)
-    for (const l of Array.isArray(value.listings) ? value.listings : []) if (l && typeof l === 'object' && l.task === undefined) l.task = null;
-    for (const l of Array.isArray(value.listings) ? value.listings : []) if (l && typeof l === 'object' && l.habitat === undefined) l.habitat = null;
+    if (l.task === undefined) l.task = null;
+    if (l.habitat === undefined) l.habitat = null;
     // Package C (.132): a hunt's age, stated by the generator; none stated is a hunt of the grown animals
-    for (const l of Array.isArray(value.listings) ? value.listings : []) {
-        const h = l?.habitat;
-        if (!h || typeof h !== 'object' || Array.isArray(h)) continue;
+    const h = l.habitat;
+    if (h && typeof h === 'object' && !Array.isArray(h)) {
         if (h.life_stage === undefined) h.life_stage = null;
         const hunts = Array.isArray(l.objectives) ? l.objectives.filter(o => o?.verb === 'DEFEAT') : [];
         if (hunts.length === 1 && typeof h.place === 'string' && h.place.trim() && h.place.trim() === hunts[0].where) delete h.place;
     }
-    for (const l of Array.isArray(value.listings) ? value.listings : [])
-        for (const o of Array.isArray(l?.objectives) ? l.objectives : [])
-            if (o && typeof o === 'object' && o.delivery === undefined) o.delivery = null;
-    const errors = validate(value, listingSchema(content));
+    for (const o of Array.isArray(l.objectives) ? l.objectives : []) if (o && typeof o === 'object' && o.delivery === undefined) o.delivery = null;
+}
+
+/** Read the generator's answer: the listings that pass the hard checks, the rest refused with a reason. */
+export function parseBoard(answer, content, need, s = null) {
+    const { value, error } = extractJsonObject(answer);
+    if (!value) return { listings: null, errors: [error || 'no JSON object'] };
+    // .281 Etappe 12 Teil B (board-5.6, D1a; Fachplan D §5.2): the variable slot and its fallback hunt are fields of the
+    // same answer beside the listings; the listings keep their schema
+    const { variable: slotAnswer, fallback_hunt: fallbackAnswer, ...board } = value;
+    for (const l of Array.isArray(board.listings) ? board.listings : []) normalizeListing(l);
+    const errors = validate(board, listingSchema(content));
     if (errors.length) return { listings: null, errors: errors.slice(0, 8) };
-    for (const l of value.listings) for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
+    for (const l of board.listings) for (const o of l.objectives) if (o.delivery === null) delete o.delivery;
     const [lo, hi] = content.rules.guild.rank_levels[need.rank];
     const ok = [];
     const refused = [];
     // final review of Patch 7: at most one Dungeon job on a board, the one already up counted (a refill adds none)
     const near = s ? nearDungeons(s, need.branch, s.places[need.branch]?.realm, { guild: true }) : [];
-    const profile = boardProfile(s, content, need);
+    let profile = boardProfile(s, content, need);
+    // .281 D1a: an answer without the variable slot's fields (an answer of the count profile's shape) has no variable
+    // contract: its slot is the hunt it would be without the slot (the fallback hunt of the same answer, O1-B)
+    if (profile?.variable && slotAnswer === undefined && fallbackAnswer === undefined) profile = { ...profile, hunt: profile.hunt + 1, variable: 0, families: [] };
+    const standard = need.missing - (profile?.variable || 0);
     let inDungeon = profile ? retainedListings(s, need).some(l => boardFamily(s, content, l) === 'dungeon')
         : (need.have || []).some(t => dungeonNamed(s, near, t));
-    for (const l of value.listings) {
+    /** The checks of one listing against this board (the listings taken so far, the board's profile). */
+    const check = (l) => {
         const text = [l.title, l.task, l.desired_end_state, ...l.objectives.map((o) => `${o.what} ${o.where || ''}`)].join(' \n ').toLowerCase();
         // Structured hunt/clearance contracts name their actual location in DEFEAT.where.
         // A warning in task is not a second destination. Legacy listings retain their old interpretation.
@@ -997,19 +1264,23 @@ export function parseBoard(answer, content, need, s = null) {
         // Patch 8.4.1 (live 22.10.2026 05:43: "Cull the Burial Gallery Skeletons", a clearance of level 1 with no number):
         // a clearance's title says clearing; a cull's verb would promise a count the contract does not have
         if (at && clearanceListing(l, text)) l.title = l.title.replace(CULL_VERB, 'Clear');
+        return { why, limited };
+    };
+    for (const l of board.listings) {
+        const { why, limited } = check(l);
         if (why) refused.push({ title: l.title, why });
         else {
             ok.push(l);
-            if (limited && ok.length <= need.missing) inDungeon = true;
+            if (limited && ok.length <= standard) inDungeon = true;
         }
     }
     if (need.minimum === 4) {
-        const titles = value.listings.map(l => slug(l.title));
-        if (titles.length > need.missing || new Set(titles).size !== titles.length)
+        const titles = board.listings.map(l => slug(l.title));
+        if (titles.length > standard || new Set(titles).size !== titles.length)
             return { listings: null, refused, errors: ['ambiguous or oversized board'] };
-        if (ok.length === 4) {
+        if (ok.length === standard - 1) {
             // Pairwise conflicts are order-dependent: neither member gets priority on a partial board.
-            const excluded = value.listings.find(l => !ok.includes(l));
+            const excluded = board.listings.find(l => !ok.includes(l));
             if (excluded) {
                 const wireListing = {...excluded};
                 delete wireListing.dungeon; // derived above; not a generator field
@@ -1021,20 +1292,40 @@ export function parseBoard(answer, content, need, s = null) {
                 return { listings:null, refused, errors:['partial board exceeds its family quota'] };
         }
     }
-    const listings = ok.slice(0, need.missing);
-    if (profile && listings.length === need.missing
+    const listings = ok.slice(0, standard);
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1–§5.3, ENT-117 O1-B, T01): the variable slot. A valid contract v2 takes it;
+    // an invalid one gives it to the fallback hunt of the same answer (the checks of every hunt of this board); an invalid
+    // fallback leaves the board with its other notices (.208: four valid offers). Never a second call for the slot
+    let slot = null;
+    let quota = profile;
+    if (profile?.variable) {
+        const v = normalizeVariable(slotAnswer && typeof slotAnswer === 'object' ? structuredClone(slotAnswer) : null);
+        const r = v ? variableListingWhy(s, content, need, v, profile) : { why: 'no variable contract offered' };
+        if (!r.why) slot = { ...v, terms_v: 2 };
+        else {
+            refused.push({ title: v?.title || 'variable', why: r.why, slot: 'variable' });
+            const fb = fallbackAnswer && typeof fallbackAnswer === 'object' && !Array.isArray(fallbackAnswer) ? structuredClone(fallbackAnswer) : null;
+            if (fb) normalizeListing(fb);
+            const fbErrors = fb ? validate({ listings: [fb] }, listingSchema(content)) : ['no fallback hunt offered'];
+            if (fb && !fbErrors.length) for (const o of fb.objectives) if (o.delivery === null) delete o.delivery;
+            const fbWhy = fbErrors.length ? fbErrors.slice(0, 3).join('; ') : boardFamily(s, content, fb) !== 'hunt' ? 'the fallback is a hunt' : check(fb).why;
+            if (!fbWhy) { slot = fb; quota = { ...profile, hunt: profile.hunt + 1, variable: 0 }; }
+            else refused.push({ title: fb?.title || 'fallback_hunt', why: fbWhy, slot: 'fallback_hunt' });
+        }
+    }
+    const all = slot ? [...listings, slot] : listings;
+    if (profile && all.length === need.missing
         && need.missing + (need.have || []).length === (content.rules.guild.board?.size ?? 5)) {
         const retained = retainedListings(s, need);
-        const all = [...retained, ...listings];
-        const error = boardQuotaError(s, content, need, profile, all);
+        const error = boardQuotaError(s, content, need, quota, [...retained, ...all]);
         if (error) return { listings: null, refused, errors: [error] };
     }
-    return { listings, refused, errors: [] };
+    return { listings: all, refused, errors: [] };
 }
 
 function boardQuotaError(s, content, need, profile, all) {
     const count = kind => all.filter(l => boardFamily(s, content, l) === kind).length;
-    if (['hunt', 'delivery', 'dungeon'].some(kind => count(kind) !== profile[kind])) return `board requires ${profile.hunt} hunts, ${profile.delivery} deliveries and ${profile.dungeon} suitable Dungeon clearance; include existing notices`;
+    if (['hunt', 'delivery', 'dungeon'].some(kind => count(kind) !== profile[kind]) || count('variable') !== (profile.variable || 0)) return `board requires ${profile.hunt} hunts, ${profile.delivery} deliveries and ${profile.dungeon} suitable Dungeon clearance${profile.variable ? ' and the variable contract' : ''}; include existing notices`;
     if (openDifficulty(content, need)) return null;
     if (need.rank === 'Novice' && !all.some(l => introHunt(s, content, l))) return 'Novice board needs an introductory single-foe hunt (qty 1, level 1, qtype minor)';
     if (progressive(content, need) && content.rules.guild.outdoor_boards[need.rank].legacy_required_levels.some(([lo, hi]) =>
@@ -1255,6 +1546,31 @@ function cullTask(s, content, q) {
     return `Cull ${kills.map((o) => `${o.qty} ${o.what}`).join(' and ')} on ${Number.isInteger(q.floor) ? `level ${q.floor} of ${name}` : name}.`;
 }
 
+/**
+ * .281 Etappe 12 Teil B (D1a; Fachplan D §3.1, §4, §5.4): book the variable slot's contract v2 on the existing contract
+ * object: checked again against the state it is booked in (variableListingWhy), its sites and anchors established or
+ * reused (contract_terms.js bookTerms: place.created, anchor.established before the contract that refers to them), its
+ * level and type by the established danger (noted in its audit), its amounts fixed (settle). Returns whether it was booked.
+ */
+function bookVariable(s, content, need, listing, id, emit, guide) {
+    // the generator's slot as it was checked (parseBoard marks it terms_v 2; a fixture may carry an id)
+    const { terms_v: _v, id: _id, ...l } = listing;
+    const r = variableListingWhy(s, content, need, l, boardProfile(s, content, need));
+    if (r.why) { emit({ t: 'board.failed', d: { branch: need.branch, rank: need.rank, error: `variable contract "${String(l.title).slice(0, 60)}" not booked: ${r.why}` } }); return false; }
+    const terms = bookTerms(s, content, need, l, r.plan, id, emit);
+    const audit = [...r.plan.audit, ...(guide && (l.payout_cp < guide[0] || l.payout_cp > guide[1]) ? [`payout ${l.payout_cp} cp outside the guide ${guide[0]}–${guide[1]} cp`] : [])];
+    const quest = {
+        id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
+        rank: need.rank, level: r.plan.level, qtype: r.plan.qtype, payout_cp: l.payout_cp, reward: `${l.payout_cp} cp`,
+        task: l.task ? String(l.task).slice(0, 240) : null, desired_end_state: String(l.desired_end_state).slice(0, 240), ...terms, proof: [],
+        source: { board: hallOfSettlement(s, need.branch) || `${need.branch}.guild_hall`, branch: need.branch, listed: { turn: s.turn, minute: s.clock.minute, day: need.day }, profile: VARIABLE_BOARD_PROFILE },
+        schedule: { starts_at: null, deadline: null }, status: 'listed', taker: null, history: [{ turn: s.turn, minute: s.clock.minute, status: 'listed' }],
+        details: [], notes: [], ...(audit.length ? { audit } : {}),
+    };
+    emit({ t: 'quest.created', d: { quest } });
+    return true;
+}
+
 /** Book validated listings: quest.created (listed) for each, and the board. The payout is fixed from here on. */
 export function bookBoard(s, content, need, listings, emit) {
     const ids = [];
@@ -1263,6 +1579,10 @@ export function bookBoard(s, content, need, listings, emit) {
         // the generator never names ids (its schema has none); a fixture's own id (tests) is kept when it is free
         let id = typeof l.id === 'string' && /^quest\.[a-z0-9_]+$/.test(l.id) && !s.quests[l.id] ? l.id : `quest.${slug(l.title) || 'contract'}`;
         for (let n = 2; s.quests[id] || ids.includes(id); n++) id = `quest.${slug(l.title) || 'contract'}_${n}`;
+        if (isV2(l)) {
+            if (bookVariable(s, content, need, l, id, emit, guide)) ids.push(id);
+            continue;
+        }
         const quest = {
             id, title: String(l.title).slice(0, 80), kind: 'guild_contract', client: String(l.client || '').slice(0, 80) || null, giver: null,
             rank: need.rank, level: l.level, qtype: l.qtype, payout_cp: l.payout_cp, reward: `${l.payout_cp} cp`,
@@ -1286,7 +1606,12 @@ export function bookBoard(s, content, need, listings, emit) {
                 const parent = town ? need.branch : realmOf(s, need.branch) || need.branch;
                 let pid = `${parent}.${slug(town ? town.site : where)}`;
                 for (let i = 2; s.places[pid]; i++) pid = `${parent}.${slug(where)}_${i}`;
-                p = { id: pid, name: where, kind: 'site', parent, realm: realmOf(s, need.branch), tags: [], known: 'reported', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute }, population };
+                // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): the hunting ground is the world's from its
+                // publication, not his knowledge: it becomes known by the Guild's written notice when a reading is confirmed
+                // (board.shown with known.js boardPlaceEvents, in event order; a board read on arriving at its hall only if
+                // the reply reaches the hall), or by a legitimate report. Until .280 it was "reported" from its booking,
+                // also when the reply never reached the hall
+                p = { id: pid, name: where, kind: 'site', parent, realm: realmOf(s, need.branch), tags: [], known: 'unknown', reports: [], by: 'guild', created: { turn: s.turn, minute: s.clock.minute }, population };
                 emit({ t: 'place.created', d: { place: p } });
             } else if (!p.population) emit({ t: 'place.updated', d: { id: p.id, set: { population } } });
             // Package C (.132): the age the hunt allows, fixed at publication as the generator stated it (habitatWhy checked
@@ -1317,7 +1642,7 @@ export function bookBoard(s, content, need, listings, emit) {
             quest.desired_end_state = cullEndState(s, content, quest);
             quest.task = cullTask(s, content, quest);
         }
-        if (need.profile === COUNT_BOARD_PROFILE && !clear && quest.objectives.length === 1
+        if (counted(need.profile) && !clear && quest.objectives.length === 1
             && quest.objectives[0].verb === 'DEFEAT' && Number.isInteger(quest.objectives[0].qty)) {
             quest.count_rule = 'killed';
             quest.source.profile = COUNT_BOARD_PROFILE;
@@ -1386,7 +1711,9 @@ export function promotion(s, content) {
     const next = ranks[ranks.indexOf(m.rank) + 1];
     if (!next) return { eligible: false, reason: `${m.rank} is the highest rank` };
     const need = content.rules.guild.promotion_contracts ?? 5;
-    const done = contracts(s).filter((q) => q.status === 'completed' && q.rank === m.rank).length;
+    // .281 Etappe 12 Teil C (D1a; Fachplan D §8.7 N14, T11): only a full result counts; a partial settlement (T1) is no
+    // contract for promotion; contracts without a result (before contract v2) count as before
+    const done = contracts(s).filter((q) => q.status === 'completed' && (q.result ?? 'full') === 'full' && q.rank === m.rank).length;
     const power = rankOf(s.entities.pc.sheet.level, content);
     const min = content.rules.guild.rank_power?.[next];
     const powerOk = !min || rankIndex(power, content) >= rankIndex(min, content);

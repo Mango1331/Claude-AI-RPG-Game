@@ -5,6 +5,8 @@
 import { contracts, placeName, hallOf, hallOfSettlement, settlementOf } from '../../v4/domain.js';
 import { questVisible } from '../../content.js';
 import { contractReady, readyText, goalText } from '../../v4/guild.js';
+import { isV2 } from '../../v4/contract_terms.js';
+import { goalState } from '../../v4/objectives.js';
 import { sceneHandle, sideOf } from '../../v4/scene_handles.js';
 import { statusOf, truth } from '../../knowledge.js';
 import { groundAccess, featuresAt } from '../../v4/features.js';
@@ -35,7 +37,12 @@ export function questsModel(s, content) {
         const target = q.hunt?.at || q.clear?.dungeon || null;
         const town = settlementOf(s, s.scene?.at);
         const hall = guild && active && ready?.ok && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
-        out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok,
+        // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines, each objective with ✓ once met, and its
+        // partial tier (reached or not, the amount fixed on its notice; settled only at his explicit choice)
+        const g = guild && active && isV2(q) ? goalState(s, content, q) : null;
+        const goals = g ? (q.objectives || []).map((o) => ({ text: `${o.block === 'REACH' ? 'Aufsuchen' : o.block === 'RECOVER' ? 'Bergen' : o.block}: ${o.what || o.id}${o.where ? ` (Suchgebiet: ${o.where})` : ''}`, done: !!g.objectives[o.id]?.met, impossible: !!g.objectives[o.id]?.impossible })) : null;
+        const partial = g && q.tiers?.partial ? { name: q.tiers.partial.name, reached: g.partial, pay: q.settle?.partial?.pay_cp ?? 0 } : null;
+        out.push({ id: q.id, title: q.title, status: q.status, rank: q.rank || null, guild, ready: !!ready?.ok, ...(goals ? { goals, partial } : {}),
             readyText: guild && active ? readyText(s, content, q, { c: true }) : null,
             goal: guild ? goalText(s, content, q, { danger: true }).replace(/^ — /, '') : (q.desired_end_state || ''),
             reward: Number.isInteger(q.payout_cp) ? q.payout_cp : null, target: target && s.places[target] ? target : null,

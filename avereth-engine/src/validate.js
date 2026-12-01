@@ -1,4 +1,6 @@
-import { validEncounterLevels, validPopulationLevels } from './v4/domain.js';
+import { validEncounterLevels, validPopulationLevels, questStep } from './v4/domain.js';
+import { anchorProblems } from './v4/anchors.js';
+import { termsProblems } from './v4/contract_terms.js';
 import { classDefErrors, classOffer } from './v4/class_growth.js';
 // Validation layer.
 //  * validateState: invariants the engine guarantees after every fold (used by tests, #audit tooling and the ST
@@ -329,6 +331,21 @@ export const STATE_REGIONS = {
             if (q.status === 'active' && (slip?.marks || []).some((m) => m.by === 'guild' && /^READY\b/.test(m.text))) p.push(`quest ${q.id} shows READY without the credit of its clear`);
         }
     },
+    // .281 Etappe 12 (G-M0; Fachplan G §2.5 validation, D §3.6; ENT-174): the one anchor stock (src/v4/anchors.js
+    // anchorProblems): each record valid for its owner and kind (sites and things in this build), a contract's anchor of a
+    // contract there is; a real thing bound to one anchor only and existing; a reserved identity a thing of the world only
+    // by its binding; finds of the known stages, never by a report. (A contract's status steps are no state to check
+    // here: the reducer takes only those of QUEST_STEPS, src/v4/domain.js questStep, and the Prüfer refuses the others)
+    anchors(state, content, p) {
+        p.push(...anchorProblems(state));
+    },
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §3.6): a contract v2's terms (src/v4/contract_terms.js termsProblems): its
+    // objectives of the closed list on anchors of the stock of the right kind, its tiers of its own objectives, its amounts
+    // by the formula (T1 floor, fixed at publication), an objective latched only once he had taken it, a partial result
+    // only with a partial tier
+    contracts(state, content, p) {
+        p.push(...termsProblems(state));
+    },
     // S7: an offer's lines and a bid are whole, positive quantities at prices of zero or more (or no price yet).
     // .281 Etappe 5 (Wirtschaftsreview B5, B16, S4; ENT-354, ENT-360): each position is open (lines) or settled with a
     // status of its own, never both and never named twice; an open offer has an open position; what was bought of an
@@ -404,7 +421,19 @@ export const LOG_KEYS = {
     // contract is turned in once (with its payout above)
     'dungeon.cleared': (d) => d.instance != null && [`cleared:${d.id}/${d.instance}`, `level instance ${d.instance} of ${d.id} cleared twice`],
     'quest.status': (d) => d.to === 'completed' && d.id && [`completed:${d.id}`, `contract ${d.id} completed twice`],
+    // .281 Etappe 12 (G-M0; Fachplan G §2.5, D §9.4): an anchor is established once, bound once per key and found once
+    // per stage (the fold reads a repetition as nothing; in two active messages it is a second booking)
+    'anchor.established': (d) => d.anchor?.id && [`anchor:${d.anchor.id}`, `anchor ${d.anchor.id} established twice`],
+    'anchor.bound': (d) => d.id && [`bound:${d.id}/${d.key || 'self'}`, `anchor ${d.id} bound twice`],
+    'anchor.found': (d) => d.id && d.stage && [`found:${d.id}/${d.stage}${d.key ? `:${d.key}` : ''}`, `anchor ${d.id} found ${d.stage} twice`],
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §9.4): an objective of a contract latches once
+    'quest.objective': (d) => d.id && d.objective && [`latched:${d.id}/${d.objective}`, `objective ${d.objective} of ${d.id} latched twice`],
+    // Teil C (§9.4): an objective of a contract is found impossible once
+    'quest.impossible': (d) => d.id && d.objective && [`impossible:${d.id}/${d.objective}`, `objective ${d.objective} of ${d.id} found impossible twice`],
 };
+
+/** .281 Etappe 12 (R2): may a quest of this state take this status step? (src/v4/domain.js QUEST_STEPS; the Prüfer's check) */
+export const questStepAllowed = (q, to) => questStep(q, to) === 'ok';
 
 export function createLogScan() {
     const first = new Map();

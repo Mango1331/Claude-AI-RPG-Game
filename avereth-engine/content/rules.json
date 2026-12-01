@@ -469,7 +469,7 @@
     "busy_words": ["square", "market", "marketplace", "gate", "bridge", "quay", "dock", "harbour", "harbor", "wharf", "ferry", "crossroads", "street", "lane", "row", "stall", "plaza", "landing"],
     "deserted_words": ["abandoned", "deserted", "derelict", "disused", "empty", "ruined", "burnt", "burned", "forsaken"],
     "crowd": {
-      "city": { "day": "crowded: residents and stallholders, customers haggling, carts and porters, a draught animal or a herd driven through, craftsmen at open fronts, now and then folk of other peoples", "evening": "thinning: the last customers and stallholders packing up, lamplighters, people heading home or to the taverns", "night": "near empty: a watch patrol, a late drinker, shuttered fronts" },
+      "city": { "day": "crowded: residents and stallholders, customers haggling, carts and porters, a draught animal or a herd driven through, craftsmen at open fronts, now and then travellers from other realms in their own dress", "evening": "thinning: the last customers and stallholders packing up, lamplighters, people heading home or to the taverns", "night": "near empty: a watch patrol, a late drinker, shuttered fronts" },
       "town": { "day": "busy: townsfolk at their errands, a few stalls and carts, craftsmen at work", "evening": "quiet: people heading home, a tavern's noise", "night": "empty but for a watchman" },
       "village": { "day": "a few villagers at their work, children and animals", "evening": "quiet doorsteps and a lit window or two", "night": "dark and still" }
     },
@@ -555,7 +555,7 @@
     "promotion_contracts": 5,
     "drive_off": { "_doc": "Prototype C (4.3.0-c.6.6.6): a contract whose desired outcome or title allows the targets to be driven off (one of the verbs with off/away/out after it, or one of the words alone) counts each one the engine saw flee a fight with Alaric (escaped) as driven off; one the story only lets walk out of the scene is not (src/v4/guild.js defeatTally).", "verbs": "drive|driven|drove|driving|chase|chased|chasing|scare|scared|frighten|frightened|run|ran|send|sent", "after": "off|away|out", "alone": "clear|cleared|clearing|rout|routed|disperse|dispersed|banish|banished" },
     "supported_ranks": { "_status": "proposed (plan D10): runtime defaults for branches without their own list", "city": ["Novice", "Proven", "Veteran"], "capital": ["Novice", "Proven", "Veteran", "Elite"] },
-    "board": { "_status": "proposed (plan §6.4, D9, D11)", "size": 5, "taken_by_others_pct_per_day": 0, "payout_guide_cp": { "Novice": [30, 600], "Proven": [100, 800], "Veteran": [300, 1500], "Elite": [800, 4000] } }
+    "board": { "_status": "proposed (plan §6.4, D9, D11)", "size": 5, "taken_by_others_pct_per_day": 0, "payout_guide_cp": { "Novice": [30, 600], "Proven": [100, 800], "Veteran": [300, 1500], "Elite": [800, 4000] }, "variable": {"_status": ".281 Etappe 12 (D1a): calibration values [X] of Fachplan E §D2 (R-A, E-B1-A): the orientation of a variable contract's payout, the hunt payout guidance of its level band times this factor; a guideline in the board prompt, no validation limit, no extra pay per objective", "families": {"reach": {"payout_factor": [0.6, 0.8]}, "recover": {"payout_factor": [0.7, 1.0]}}} }
   },
   "time": {
     "src": "Runtime V4 time caps per reply (docs/RUNTIME_V4_PLAN.md §6.7); runtime defaults, no world law",

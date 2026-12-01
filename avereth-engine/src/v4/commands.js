@@ -61,12 +61,15 @@ import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, puls
 import { hintFinish } from './hint_slot.js';
 import { bookStealth } from '../checks.js';
 import { groundAccess, attemptEvents, wayTrap, searchedBefore, searchFinds, featureEvent, featureNamed, keyOf, placeState, featuresAt } from './features.js';
+import { anchorsHere, bindableNow, bindAnchorEvents } from './anchors.js';
+import { isV2 } from './contract_terms.js';
 import { dungeonOf, trueDungeonOf, isRoom, roomKnown, wayBetween, knownRoomNamed, hiddenWayFinds, linkEvent, otherEnd, linksAt, blockerOf, goesFrom, trapsOnWay } from './dungeon.js';
 import { livingOf, establishEvents, gateCheck, entryGroup, entryCompany, gateOfferEvents, gateOfferId, gateCard, namesGate, aheadEvents, insideOf, returnStone, sealRefusal, floorAt, gatherEvents, openEncountersAt, encounterOnWay } from './living.js';
 import {
     REGISTRATION_OFFER, feeOf, openRegistration, registerEvents, rankCanon, acceptContract, completeContract, abandonContract, contractReady, objectiveText,
-    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals,
+    promotion, takenByOthers, listingsGone, bookBoard, isHunt, trophyText, proofTerms, handoverTerms, goalText, openGuildManuals, contractSettlement,
 } from './guild.js';
+import { goalState } from './objectives.js';
 
 const VERBS = { rest: 'RESTS', sleep: 'SLEEPS', wait: 'WAITS', work: 'WORKS', train: 'TRAINS', study: 'STUDIES', craft: 'CRAFTS', search: 'SEARCHES', gather: 'GATHERS', errand: 'RUNS ERRANDS' };
 const UNTIL = { done: 'until it is done', noon: 'until noon', evening: 'until evening', end_of_day: 'until the end of the day', night: 'until nightfall', dawn: 'until dawn', morning: 'until morning' };
@@ -333,23 +336,43 @@ function pickQuest(s, ref, statuses, kind = null) {
  */
 const hallAhead = (ctx, c, candidate = false) => ctx.auth.gos.filter((g) => (g.hall || (candidate && g.guild_candidate)) && g.seq < c.seq).at(-1) || null;
 
+/** .281 Etappe 12 Teil C (D1a; Fachplan D §8.3): the desk's words for a reached partial tier he has not chosen to settle. */
+const partialOption = (o, content) => `The clerk names his option: its partial tier "${o.name}" is reached; settled at his explicit choice it pays ${cpText(o.pay_cp, content)} and ${o.xp} Quest XP and ends the contract as partially fulfilled (no full payout, no item, no promotion credit).`;
+/** What he hands over at the settlement of a contract v2: the things of the tier it is settled by (Teil C: also its partial tier). */
+function settledHandover(s, content, q, partial) {
+    const st = contractSettlement(s, content, q, { partial });
+    if (!st.ok || st.mode === 'v2_full') return handoverTerms(q, content);
+    const names = st.consume.map((x) => s.objects[x.id]?.name).filter(Boolean);
+    return names.length ? ` He hands over ${names.join(', ')}; the Guild takes it for its client.` : ' The slip shows the partial tier reached; nothing is handed over.';
+}
+
 /** Prototype C: giving up a Guild contract (quest.abandon on the planner path). No payout, Quest XP or completion. */
 function abandonGuild(s, content, q, c, ctx, emit) {
     const slip = Object.values(s.objects).find((o) => (o.for_quests || []).includes(q.id) && o.holder?.entity === 'pc' && o.kind === 'document');
     const desk = !!hallOf(s, s.scene.at);
     // the slip of a contract no longer active goes back with give (src/v4/planner.js CONTRACT_RULES), never a quest command
     if (q.status !== 'active') return { status: 'refused', reason: `the contract is ${q.status}`, line: `NOTHING TO DO — ${questLine(q)} is ${q.status}.` };
+    // .281 Etappe 12 Teil C (D1a; Fachplan D §8.3, ENT-120 O4-C): giving up settles nothing, also with a partial tier
+    // reached; the line names that tier and its amount, which only his explicit choice to settle it would have paid
+    const tier = isV2(q) && q.tiers?.partial && goalState(s, content, q).partial
+        ? ` Its partial tier "${q.tiers.partial.name}" was reached but is not settled: giving up pays nothing (settling the tier, ${cpText(q.settle?.partial?.pay_cp ?? 0, content)}, would have been his explicit choice at a Guild desk).` : '';
+    // ENT-120 O4-C: a clearly stated combined wish in one message (settle the partial tier and be done with the contract):
+    // the settlement he chose (quest.turn_in with its typed field partial) ends the contract; the giving up is part of it
+    // and books nothing of its own, where the tier can be settled now (else he gives it up as asked, unpaid)
+    if (isV2(q) && (ctx.env?.commands || []).some((k) => k !== c && k.type === 'quest.turn_in' && k.partial === true && k.quest === q.id)
+        && contractSettlement(s, content, q, { partial: true }).ok)
+        return { status: 'resolved', line: `GIVES UP — ${questLine(q)}: part of settling its partial tier in this message; nothing is given up on its own.` };
     if (desk) {
         abandonContract(s, q, emit, { step: c.seq, desk: true });
-        return { status: 'resolved', line: `GIVES UP — ${questLine(q)} at the Guild desk: the clerk strikes it from the ledger${slip ? ' and takes back its contract slip' : ''}. No payout, no Quest XP, not completed.` };
+        return { status: 'resolved', line: `GIVES UP — ${questLine(q)} at the Guild desk: the clerk strikes it from the ledger${slip ? ' and takes back its contract slip' : ''}. No payout, no Quest XP, not completed.${tier}` };
     }
     const go = hallAhead(ctx, c);
     if (go) {
         ctx.conditionals.push({ seq: c.seq, kind: 'abandon', quest: q.id, condition: 'arrive_guild_hall', hall: go.to });
-        return { status: 'conditional', condition: 'arrive_guild_hall', line: `GIVES UP, when he reaches the Guild hall — ${questLine(q)}: the clerk strikes it from the ledger${slip ? ' and takes back its contract slip' : ''}. No payout, no Quest XP, not completed. If the reply does not reach the hall, nothing is given up.` };
+        return { status: 'conditional', condition: 'arrive_guild_hall', line: `GIVES UP, when he reaches the Guild hall — ${questLine(q)}: the clerk strikes it from the ledger${slip ? ' and takes back its contract slip' : ''}. No payout, no Quest XP, not completed.${tier} If the reply does not reach the hall, nothing is given up.` };
     }
     abandonContract(s, q, emit, { step: c.seq, desk: false });
-    return { status: 'resolved', line: `GIVES UP — ${questLine(q)}. No payout, no Quest XP.${slip ? ' Its contract slip stays with him until he hands it back at a Guild hall.' : ''}` };
+    return { status: 'resolved', line: `GIVES UP — ${questLine(q)}. No payout, no Quest XP.${tier}${slip ? ' Its contract slip stays with him until he hands it back at a Guild hall.' : ''}` };
 }
 
 // ------------------------------------------------------------------------------------------------ the road (Patch 5)
@@ -808,6 +831,16 @@ export function useItem(s, content, o, { qty = null, seq = null, ctx = null, emi
         return { status: 'resolved', line: `EATS — ${unitsOf(n, o.unit || 'portion')} of ${o.name}; ${left > 0 ? `${unitsOf(left, o.unit || 'portion')} left, still his` : 'none left'}.${off} No other meal is eaten or used up.` };
     }
     return { status: 'resolved', line: `USES — ${o.name}${n > 1 ? ` (${n})` : ''}; ${left > 0 ? `used up: ${n}, ${left} left` : 'it is used up'}.` };
+}
+
+/**
+ * .281 Etappe 12 Teil B (D1a): the things of his active contracts v2 that may be found at this place and are not found
+ * yet (object anchors whose search area holds it), with the contract that names each: [{id, name, contract}].
+ */
+function searchAnchors(s, place) {
+    return anchorsHere(s, place, { audience: 'engine' }).filter((a) => a.kind === 'object' && !a.bound && bindableNow(s, s.anchors[a.id]))
+        .map((a) => ({ id: a.id, name: a.name, contract: Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(a.id)) }))
+        .filter((x) => x.contract);
 }
 
 const HANDLERS = {
@@ -1350,8 +1383,20 @@ const HANDLERS = {
             // Patch 7: or a hidden way from here (src/v4/dungeon.js): the one his search names first
             const hiddenWay = envx.c && check.success ? hiddenWayFinds(s, place, keyOf(focus)) : null;
             const wayFirst = !!hiddenWay && (!pick || (hiddenWay.named && !keyOf(`${pick.name} ${pick.kind}`).some((w) => keyOf(focus).includes(w))));
-            const found = wayFirst ? null : pick;
-            const way = wayFirst ? hiddenWay.link : null;
+            // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3 4.): or the thing of a contract of his active that may be found in
+            // this place's area and is not found yet (an object anchor): the one his search names first (the same rule as
+            // the hidden features: what the focus names, else what is there), never behind a halt; bound by the shared
+            // check (anchors.js bindAnchorEvents, how 'search'), it lies here from now on, his to take
+            const things = envx.c && check.success ? searchAnchors(s, place) : [];
+            const named = (x) => keyOf(x).some((w) => keyOf(focus).includes(w));
+            const thing = things.find((x) => named(x.name)) && !(pick && named(`${pick.name} ${pick.kind}`)) && !(hiddenWay?.named)
+                ? things.find((x) => named(x.name)) : !pick && !hiddenWay ? things[0] || null : null;
+            const bound = thing ? bindAnchorEvents(s, thing.id, { how: 'search', at: place, turn: s.turn, seq: c.seq ?? null, evidence: focus, contract: thing.contract,
+                halted: ctx.pulse?.haltedAt != null && ctx.pulse.haltedAt <= (c.seq ?? 0) }) : null;
+            const anchored = bound && !bound.error && bound.events.length ? { ...thing, ref: bound.ref } : null;
+            if (anchored) bound.events.forEach(emit);
+            const found = anchored ? null : wayFirst ? null : pick;
+            const way = anchored ? null : wayFirst ? hiddenWay.link : null;
             if (way) emit(linkEvent({ ...way, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' } }));
             // what it found is found before the search is remembered: the place as this search left it (placeState)
             if (found) emit(featureEvent({ ...found, hidden: false, found: { turn: s.turn, minute: s.clock.minute, how: 'search' }, history: [...(found.history || []), { turn: s.turn, minute: s.clock.minute, what: 'found by his search' }] }));
@@ -1359,13 +1404,15 @@ const HANDLERS = {
                 what: String(c.what || 'search the area').slice(0, 80), stat: 'PER', actor: check.actor_score,
                 opposition: check.opposition, chance: check.chance, roll: check.roll, success: check.success,
                 claimed: check.success, by: 'engine', seq: c.seq,
-                ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || null, sig: placeState(s, place) } : {}),
+                ...(envx.c ? { search: true, at: place, focus: keyOf(focus), found: found?.id || way?.id || anchored?.ref || null, sig: placeState(s, place) } : {}),
             };
             emit({ t: 'check.recorded', d: record });
             ctx.searchChecks.push(record);
             // §5.8: only a search the engine resolved with success seeks a population or a contract's target
             if (check.success && ctx.pulse) for (const x of searchSought(s, content, focus)) pulseSought(ctx, x);
-            const result = way
+            const result = anchored
+                ? `SUCCESS — he finds ${anchored.name} (${anchored.ref}), the thing of the contract "${anchored.contract.title}": tell plainly what it is and where it lies here; he knows it now (taking it is his own decision)`
+                : way
                 ? `SUCCESS — he finds ${way.name || 'a hidden way'} (${way.id}), leading to ${placeName(s, otherEnd(way, place))}: tell plainly where it is and where it leads as far as he can see; he knows it now (going through it is his own decision)`
                 : found
                 ? `SUCCESS — he finds ${found.name} (${found.id}, a ${found.kind}${found.trigger ? ` that springs on ${found.trigger}` : ''}): tell plainly what it is and where; he knows it now`
@@ -1904,9 +1951,19 @@ const HANDLERS = {
         if (q.kind !== 'guild_contract') return { status: 'refused', reason: 'private work', line: `NOTHING TO TURN IN — ${questLine(q)} is private work; its giver settles it.` };
         if (q.status !== 'active') return { status: 'refused', reason: `the contract is ${q.status}`, line: `CANNOT TURN IN — ${questLine(q)} is ${q.status}.` };
         const cc = !!envx?.c;
-        const hands = cc ? handoverTerms(q, content) : '';
-        if (hallOf(s, s.scene.at)) {
-            const r = completeContract(s, content, q, emit, { step: c.seq, c: cc });
+        // .281 Etappe 12 Teil C (D1a; Fachplan D §7.1, §8.3; ENT-120 O4-C): his explicit choice to settle a contract v2's
+        // partial tier is the typed field partial of quest.turn_in (cmd-1.10), never a reading of his words here
+        const partial = cc && isV2(q) && c.partial === true;
+        const hands = cc ? (isV2(q) ? settledHandover(s, content, q, partial) : handoverTerms(q, content)) : '';
+        // .281 Etappe 12 Teil B (D1a; GPT-D-01): a contract v2 whose message first takes him away from this hall and back
+        // to a hall is turned in where he gets back, after what the way showed (its arrivals latch in event order, no
+        // extra turn); a turn-in at the desk he stands at stays immediate
+        const roundTrip = cc && isV2(q) && ctx.auth.gos.some((g) => g.seq < c.seq && !g.hall) && !!hallAhead(ctx, c);
+        if (hallOf(s, s.scene.at) && !roundTrip) {
+            const r = completeContract(s, content, q, emit, { step: c.seq, c: cc, partial });
+            // Teil C (§8.3): the partial tier reached while the full goal is still open: nothing is settled without his
+            // choice; the desk names the tier and its amount as his option
+            if (!r.ok && r.option) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk does not settle it, ${r.reason}. ${partialOption(r.option, content)} Nothing is settled now; the contract stays his and active.` };
             if (!r.ok) return { status: 'refused', reason: r.reason, line: `TURNS IN — ${questLine(q)}: the desk refuses it, ${r.reason}.` };
             ctx.booked.turnIns.push(q.id);
             deskStep(s, c, ctx, envx, q, 'turn_in');
@@ -1915,18 +1972,19 @@ const HANDLERS = {
             const net = r.pay - r.transfers.reduce((sum,t)=>sum+t.cp,0);
             const retained = net < 0 ? `Alaric contributes ${cpText(-net,content)} from his own funds` : `Alaric retains ${cpText(net,content)} from the payout`;
             const split = shared.length || unpaid.length ? ` Paid now: ${shared.join(', ') || 'no transfers'}. ${retained}; wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}. ${unpaid.length ? 'Outstanding: '+unpaid.map(a=>who(s,a.who)+' '+cpText(a.amount-a.paid,content)+(s.entities[a.who]?.status==='dead'?' (payment blocked: deceased)':'')).join(', ')+'.'  : 'No outstanding shares.'}` : ` Wallet ${cpText(s.entities.pc.sheet.coin_cp,content)}.`;
+            if (r.result === 'partial') return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the Guild settles its partial tier "${r.tier}" (${partial ? 'his explicit choice' : 'the full goal can no longer be met; his turn-in hands in what was reached'}) and pays ${cpText(r.pay,content)}, the amount fixed on its notice; the contract ends here as partially fulfilled: no full payout, no item, no promotion credit.${split}${hands}` };
             return { status: 'resolved', line: `TURNS IN — ${questLine(q)}: the world has established the contract outcome; the Guild accepts the turn-in and pays ${cpText(r.pay,content)}.${split}${hands}` };
         }
         const go = hallAhead(ctx, c, !!envx?.c && rulesetOf(s) >= 2);
         if (go) {
-            // the same check the desk makes on arrival (guild.js contractReady)
-            const ready = contractReady(s, content, q, { c: cc });
-            ctx.conditionals.push({ seq: c.seq, kind: 'turn_in', quest: q.id, condition: 'arrive_guild_hall', hall: go.guild_candidate ? null : go.to, ...(go.guild_candidate ? { guild_candidate: true, go_seq: go.seq } : {}) });
+            // the same check the desk makes on arrival (guild.js contractReady; a contract v2 by contractSettlement, Teil C)
+            const ready = isV2(q) && cc ? contractSettlement(s, content, q, { partial }) : contractReady(s, content, q, { c: cc });
+            ctx.conditionals.push({ seq: c.seq, kind: 'turn_in', quest: q.id, condition: 'arrive_guild_hall', hall: go.guild_candidate ? null : go.to, ...(go.guild_candidate ? { guild_candidate: true, go_seq: go.seq } : {}), ...(partial ? { partial: true } : {}) });
             ctx.booked.turnIns.push(q.id);
             deskStep(s, c, ctx, envx, q, 'turn_in');
             return {
                 status: 'conditional', condition: 'arrive_guild_hall',
-                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok ? `the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays ${cpText(q.payout_cp,content)}` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
+                line: `TURNS IN, when he reaches the Guild hall — ${questLine(q)}: ${ready.ok && ready.mode === 'v2_partial' ? `its partial tier "${ready.tier}" is ready for settlement (${partial ? 'his explicit choice' : 'the full goal can no longer be met'}); on actual arrival the Guild pays ${cpText(ready.amounts.pay_cp,content)} and the contract ends as partially fulfilled` : ready.ok ? `the achieved outcome is ready for desk acceptance; on actual arrival the Guild pays ${cpText(q.payout_cp,content)}` : roundTrip && ready.mode === 'v2_open' ? `the desk checks it on his arrival there (now: ${ready.reason}); what this message's way shows before that counts, and the Guild pays ${cpText(q.payout_cp,content)} only if the goal is met then${partial ? ` (or its partial tier "${q.tiers?.partial?.name}" for ${cpText(q.settle?.partial?.pay_cp ?? 0,content)}, his choice, if only that is reached then)` : ''}` : ready.option ? `the desk will not settle it: ${ready.reason}. ${partialOption(ready.option, content)}` : ready.mode === 'count_short' || (cc && ready.mode !== 'not_ready') ? `the desk will refuse it: ${ready.reason}` : 'the story has not yet established the contract outcome as achieved'}.${ready.ok ? hands : ''} If the reply does not reach the hall, nothing is turned in.${go.guild_candidate ? " This destination is not yet a recognized branch: only a narrated operating, staffed Guild desk can establish it. A sign or rumor cannot. Do not add further proof or payment requirements." : ""}`,
             };
         }
         return { status: 'refused', reason: 'not at a Guild hall', line: `CANNOT TURN IN — ${questLine(q)}: contracts are turned in at a Guild hall.` };
@@ -1991,6 +2049,9 @@ const HANDLERS = {
             ctx.boardShown = { branch, rank, failed: true };
             return { status: 'resolved', reason: 'generator_failed', line: `READS the board${when} — BOARD RESULT UNCONFIRMED (technical generation failure): no official notices were established by this read. This is not an empty board, closure, delivery schedule or waiting requirement in the world; invent none. The player may retry reading immediately, without waiting in-game.` };
         }
+        // .281 Etappe 12 (R1, ENT-351): notices he has not read yet (a board posted for this hall while a reply never reached
+        // it) are new to him at this reading, whether the generator ran now or earlier today
+        const unread = listed.some((q) => !q.shown);
         if (!ahead) {
             emit({ t: 'board.shown', d: { branch, rank, listings: listed.map((q) => q.id) } });
             for (const e of boardPlaceEvents(s, listed.map((q) => q.id))) emit(e); // .277 (E1-B): its places are known now
@@ -2001,7 +2062,7 @@ const HANDLERS = {
         const rows = listed.map((q) => `**${q.title}**${envx?.c ? goalText(s, content, q, { board: true, danger: true }) : ''} — client: ${q.client || 'unspecified'} · reward: ${q.payout_cp} cp · ${q.task || q.desired_end_state || objectiveText(q)}`).join('\n');
         // Prototype C (4.3.0-c.6.2): only the reading that posts the day's board shows new notices; a later reading that
         // day shows the same ones again, not as new
-        const fresh = !envx.c || !!gen?.listings?.length;
+        const fresh = !envx.c || !!gen?.listings?.length || unread;
         const presentation = envx.c
             ? 'System cards display the official catalogue once this read is confirmed. Tell the reading briefly, atmosphere and NPC reactions; do not reproduce the catalogue or repeat every title, objective, reward and risk line. Discussing an individual contract or answering requested details is allowed. Invent no other official contract; '
             : 'show exactly these, invent no other official contract; present the notices in the existing title-first readable format; ';

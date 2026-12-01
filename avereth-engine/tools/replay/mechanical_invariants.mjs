@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 
 /** What one record must hold as a whole: each priced purchase, sale and Guild receipt has its own booked change. */
 function recordContext(events, id) {
-    const closures = new Set(events.filter(e => e.t === 'quest.status' && e.d.to === 'completed').map(e => e.d.id));
+    // the contracts this record completes, each with its completion (a contract v2 names the tier it is settled by)
+    const closures = new Map(events.filter(e => e.t === 'quest.status' && e.d.to === 'completed').map(e => [e.d.id, e.d]));
     // Match each priced purchase, sale and guild receipt to its own booked change.
     // Other legitimate changes (e.g. an involuntary loss) have their own product paths.
     const booked = events.filter(e => e.t === 'coin.changed' && e.d.id === 'pc').map(e => e.d.delta);
@@ -44,7 +45,10 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     if(e.t==='xp.changed')assert.equal(d.xp,sheet.xp+d.amount,id+' XP');
     if(e.t === 'transaction.completed' && d.from === 'guild' && d.quest) {
         assert.ok(closures.has(d.quest) && !guildPaid.has(d.quest), id+' guild settlement');
-        assert.equal(d.cp, s.quests[d.quest]?.payout_cp, id+' amount of guild payout');
+        // .281 Etappe 12 Teil C (D1a; Fachplan D §3.4): a contract v2 pays the amount of the tier it is settled by, fixed at
+        // its publication (the full one is the notice's payout; the partial one T1); every other contract its payout
+        const q = s.quests[d.quest], tier = closures.get(d.quest)?.result || 'full';
+        assert.equal(d.cp, q?.terms_v === 2 ? q.settle?.[tier]?.pay_cp : q?.payout_cp, id+' amount of guild payout');
         guildPaid.add(d.quest);
     }
     if(e.t === 'xp.changed' && d.quest) {
@@ -57,6 +61,46 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     const holder = e.t === 'object.moved' ? d.to : e.t === 'object.created' ? d.object.holder : null;
     if (holder) assert.ok(!(holder.entity && holder.loc), id+' conflicting holders');
     if (e.t === 'quest.status' && d.from) assert.equal(s.quests[d.id]?.status,d.from,id+' prior quest status');
+    // .281 Etappe 12 (Dungeonreview R2; Fachplan D §9.4): a status goes only a step the reducer takes (src/v4/domain.js
+    // QUEST_STEPS: a contract ends only from active; the same status again is a repetition the fold ignores)
+    if (e.t === 'quest.status' && E.validate.questStepAllowed) assert.ok(E.validate.questStepAllowed(s.quests[d.id], d.to), id+' quest status step '+s.quests[d.id]?.status+' → '+d.to);
+    // .281 Etappe 12 (G-M0; Fachplan G §2.5, D §9.4): an anchor is established once; bound once per key, to a thing of the
+    // world no other anchor holds; found once per stage, never by a report (the fold reads a repetition as nothing)
+    if (e.t === 'anchor.established') assert.ok(!s.anchors?.[d.anchor?.id], id+' anchor established twice');
+    if (e.t === 'anchor.bound') {
+        const a = s.anchors?.[d.id];
+        assert.ok(a && !a.bound?.[d.key || 'self'], id+' anchor bound twice or never established');
+        assert.ok(s.objects?.[d.ref] && !Object.values(s.anchors).some((x) => x.id !== d.id && Object.values(x.bound || {}).some((b) => b.ref === d.ref)), id+' anchor bound to no thing or to another anchor\'s');
+    }
+    if (e.t === 'anchor.found') assert.ok(s.anchors?.[d.id] && !s.anchors[d.id].found?.[d.key ? `${d.stage}:${d.key}` : d.stage] && d.how !== 'report', id+' anchor found twice, never established, or by a report');
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, §9.4): an objective of a contract v2 latches once, only an objective that
+    // latches (REACH), only while the contract is his active one, at an arrival at its place or under it
+    if (e.t === 'quest.objective') {
+        const q = s.quests?.[d.id];
+        const o = (q?.objectives || []).find((x) => x.id === d.objective);
+        assert.ok(q?.terms_v === 2 && q.status === 'active' && (q.taker || 'pc') === 'pc' && o?.block === 'REACH' && !q.latched?.[d.objective], id+' objective latched twice, of no active contract v2, or of no objective that latches');
+        const place = s.anchors?.[q.anchors?.[o.anchor]]?.place;
+        const up = []; for (let x = d.at, i = 0; x && s.places?.[x] && i < 16; x = s.places[x].parent, i++) up.push(x);
+        assert.ok(place && up.includes(place), id+' objective latched away from its place');
+    }
+    // .281 Etappe 12 Teil C (D1a; Fachplan D §8.3, §8.4, §9.4; ENT-120 O4-C): an impossibility is booked once per objective,
+    // of an active contract v2 of his, only where that objective cannot be met (the engine's reading of the state); a
+    // contract v2 fails only once its goal was found impossible; it is settled partially only with its partial tier, by
+    // the amounts fixed at publication, and never paid more than its tier
+    if (e.t === 'quest.impossible') {
+        const q = s.quests?.[d.id];
+        assert.ok(q?.terms_v === 2 && q.status === 'active' && (q.taker || 'pc') === 'pc' && (q.objectives || []).some((x) => x.id === d.objective) && !q.impossible?.[d.objective], id+' impossibility twice, of no active contract v2 or of no objective of it');
+        // its cause is in the state right before it: the thing used up by anything but the Guild's taking, the place false
+        const c = d.cause || {};
+        const real = c.t === 'object.consumed' ? !!s.objects?.[c.id]?.holder?.consumed && s.objects[c.id].holder.consumed !== 'guild'
+            : c.t === 'place.updated' ? s.places?.[c.id]?.known === 'false' : false;
+        assert.ok(real, id+' impossibility without its cause in the world');
+    }
+    if (e.t === 'quest.status' && d.to === 'failed' && s.quests?.[d.id]?.terms_v === 2) assert.ok(Object.keys(s.quests[d.id].impossible || {}).length, id+' contract v2 failed without an impossibility');
+    if (e.t === 'quest.status' && d.to === 'completed' && s.quests?.[d.id]?.terms_v === 2) {
+        const q = s.quests[d.id];
+        assert.ok(['full', 'partial'].includes(d.result) && (d.result === 'full' ? d.tier === 'full' : !!q.tiers?.partial && d.tier === q.tiers.partial.name), id+' contract v2 settled by no tier of its own');
+    }
     // .281 F0 (ENT-340): a contract is created once; the fold reads a stored repetition as before (with an audit note
     // on the contract, src/v4/domain.js), the checker refuses it
     if (e.t === 'quest.created') assert.ok(!s.quests[d.quest?.id], id+' contract created twice');

@@ -15,17 +15,20 @@ export function commandVocabFor(vocab, privateQuests = true) {
         ? { ...c, summary: 'Alaric explicitly accepts an official Guild listing; NPC help is ordinary world interaction, never formal acceptance.' } : c) };
 }
 
+// Note (.281 Etappe 12 Teil D, I-P0; Fachplan I Beleg 02 §4.2 row 6, ENT-202, ENT-227): the ferryman's second line is
+// "smoked fish" and its example message "Six of the fish" (before, smoked eel: a weak eel motif in every prompt); the
+// number of examples, their commands and every form are unchanged, so the version stays.
 export const INTERPRETER_VERSION = 'interp-4.6';
 
 // Contrastive examples from another town, so they never name a catalog id of the current scene. They follow the error
 // clusters of P0/S1 (docs/P0_BERICHT.md §5) without repeating any case of the evaluation corpora: a test checks that no
 // example message equals a corpus message.
 const EXAMPLES = `Examples (another town, not the current scene):
-CATALOG: PRESENT: npc.ferryman (ferryman) · OFFERS: offer.ferry (ferryman: l1 crossing 2 cp, l2 smoked eel 3 for 2 cp)
+CATALOG: PRESENT: npc.ferryman (ferryman) · OFFERS: offer.ferry (ferryman: l1 crossing 2 cp, l2 smoked fish 3 for 2 cp)
 MESSAGE: *i paid the ferryman and crossed to the far bank* nice weather today
 → {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.ferry","lines":["l1"],"qty":null,"quote":"i paid the ferryman"},{"seq":2,"type":"go","to":{"new":"the far bank"},"quote":"crossed to the far bank"}]}
-MESSAGE: Six of the eels, please.
-→ {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.ferry","lines":["l2"],"qty":6,"quote":"Six of the eels, please."}]}
+MESSAGE: Six of the fish, please.
+→ {"commands":[{"seq":1,"type":"offer.accept","offer":"offer.ferry","lines":["l2"],"qty":6,"quote":"Six of the fish, please."}]}
 MESSAGE: Would the smith buy my old boots? Maybe I'll ask him tomorrow.
 → {"commands":[]}
 MESSAGE: *I turn toward the cracking branches, ready my sword, and walk in the direction of the sound.*

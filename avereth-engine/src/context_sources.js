@@ -177,6 +177,10 @@ export const SOURCES = Object.freeze([
     { id: 'dungeons_near', name: 'dungeon', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 420 }, wachstum: 'Dungeons der Siedlung', situationen: w({ default: 1, guild: 2, explore: 2 }), rolle: 'KNOWN DUNGEONS NEAR' },
     { id: 'quests_aside', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'aktive Verträge des Umwegs', rolle: 'ACTIVE QUEST, NOT PURSUED' },
     { id: 'quests', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 560, entries: 6 }, wachstum: 'aktive Verträge', rolle: 'ACTIVE QUEST MEMORY (status, payout, memory)' },
+    // .281 Etappe 12 Teil C (D1a; Fachplan D §7.2): the data of the contract v2 this scene pursues (its client's outcome,
+    // the objectives' progress, the partial tier, SEARCH AREA here for a thing not found yet) as scene core; every other
+    // active contract keeps its short line in 'quests'; the rules of contracts v2 once in 'quest_rules'
+    { id: 'contract_scene', klasse: 'S', perspektive: 'spieler', kappe: { tokens: 300, entries: 2 }, wachstum: 'verfolgte Verträge v2 (≤ 2)', situationen: w({ default: 2, guild: 3, explore: 3, travel: 3, combat: 0, system: 0 }), rolle: 'CONTRACT pursued in this scene (contract v2): goal progress, partial tier, search area here' },
     { id: 'quest_rules', v2: true, klasse: 'R', perspektive: 'welt', kappe: { tokens: 380 }, wachstum: 'fest', situationen: w({ default: 2, guild: 3, explore: 3, trade: 1, combat: 1 }), rolle: 'quest memory rules, QUEST PLAY' },
     { id: 'goals', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 160 }, wachstum: 'Ziele (≤ Kappe intents)', situationen: w({ default: 1, rest: 3 }), rolle: "ALARIC'S GOALS" },
     { id: 'private_recall', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 215 }, wachstum: 'Fäden mit Ortsbezug (≤ 3)', situationen: w({ default: 2, talk: 3, rest: 3, combat: 0, system: 0 }), rolle: 'private recall' },
@@ -269,6 +273,9 @@ export const CATALOG_HEADS = Object.freeze([
     { head: 'LATER ENCOUNTER', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende, die ihm vor diesem Besuch begegnet sind' }, wachstum: 'Szenengröße' },
     // .281 Etappe 11 (C-1): the form of a regard note, only in a turn with such people present
     { head: 'PEOPLE WITH HISTORY', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende mit einer gemeinsamen Erinnerung mit ihm' }, wachstum: 'Szenengröße' },
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here (not
+    // found yet), by their reserved id, for the extractor's typed field object.new anchor; only in their search area
+    { head: 'ANCHORS HERE', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'ungebundene Gegenstandsanker aktiver Verträge v2 mit diesem Ort im Suchbereich' }, wachstum: 'aktive Verträge v2' },
     { head: 'PLACE ANCESTRY', directory: 'ancestry' },
     { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
     { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },

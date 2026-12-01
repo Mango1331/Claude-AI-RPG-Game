@@ -41,6 +41,9 @@ export const STATE_KINDS = {
     time: { owner: 'clock', engine: false, about: 'story time' },
     // Patch 8: a Living Dungeon's levels, encounters, cycle and companies: the engine's alone (src/v4/living.js)
     dungeons: { owner: 'dungeon', engine: true, about: "a Living Dungeon's structure, its encounters' slots, cycle, companies and gate" },
+    // .281 Etappe 12 (G-M0; Fachplan G §2.5, D §3.6): the one anchor stock of D and G, the engine's alone (src/v4/anchors.js):
+    // no extractor delta writes it; a binding reaches it only through the engine's check (bindAnchorEvents)
+    anchors: { owner: 'world.anchor', engine: true, about: 'anchors of the world and of Guild contracts: their records, bindings and finds' },
     audit: { owner: 'audit', engine: false, about: 'records of the turn (no game state)' },
 };
 
@@ -98,6 +101,10 @@ export function eventKind(e, s = null) {
         case 'decision.opened': case 'decision.closed':
             return 'trade';
         case 'quest.delivered': return 'quest.delivery';
+        // .281 Etappe 12 Teil B (D1a; Fachplan D §3.6): an objective of a contract v2 latched by the engine, the Guild's
+        case 'quest.objective': return 'quest.status';
+        // Teil C (§3.6): the engine's finding that a contract v2's goal is impossible, the Guild's as its status
+        case 'quest.impossible': return 'quest.status';
         case 'quest.status': return s?.quests?.[d.id]?.kind === 'guild_contract' ? 'quest.status' : 'quests';
         case 'quest.party_work': case 'quest.created': return d.quest?.kind === 'guild_contract' ? 'guild.board' : 'quests';
         case 'quest.set': case 'quest.detailed': case 'quest.progressed': case 'quest.ready': case 'quest.journey': case 'proof.checked':
@@ -108,6 +115,7 @@ export function eventKind(e, s = null) {
         case 'dungeon.established': case 'dungeon.ahead': case 'dungeon.slot': case 'dungeon.part': case 'dungeon.cleared': case 'dungeon.reset':
         case 'dungeon.party': case 'dungeon.booked': case 'dungeon.pass': case 'dungeon.resource':
             return 'dungeons';
+        case 'anchor.established': case 'anchor.bound': case 'anchor.found': return 'anchors';
         default:
             return AUDIT_EVENTS.has(e.t) ? 'audit' : null;
     }
@@ -193,6 +201,7 @@ export function stateRegions(s) {
         intents: j(s.intents),
         objects: j(worldObjects),
         dungeons: j(s.dungeons),
+        anchors: j(s.anchors),
     };
 }
 
@@ -249,7 +258,9 @@ export const DELTA_WRITES = {
     dungeon: { writes: ['places'] },
     area: { writes: ['places'] },
     recover: { writes: ['entities','trade'], gates: { 'pc.vitals': 'player.rest' } },
-    'object.new': { writes: ['objects'], gates: { 'pc.inventory': 'player.take' } },
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3, §7.3): a thing the reply brings into the story as an anchor's (its
+    // field anchor) is bound only through the engine's binding check (anchors.js bindAnchorEvents: 'anchor.bind')
+    'object.new': { writes: ['objects'], gates: { 'pc.inventory': 'player.take', anchors: 'anchor.bind' } },
     // a thing handed to him (a gift), or taken from where it lies by his own take
     'object.move': { writes: ['objects','quests'], gates: { 'pc.inventory': ['envelope.give', 'player.take', 'player.give'], 'quest.delivery': 'player.give',party:'player.give' } },
     'object.mark': { writes: ['objects'] },

@@ -46,7 +46,10 @@ import {
     progressKey, sameKinds, kindOf, populationAt, validEncounterLevels, realmOf, encounterArea,
 } from './domain.js';
 import { creatureContract } from './population.js';
-import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone } from './guild.js';
+import { completeContract, contractReady, owedObjects, abandonContract, acceptContract, REGISTRATION_OFFER, countShort, tallyText, isHunt, statusCorrection, slipMarks, listingsGone, impossibleEvents } from './guild.js';
+import { latchEvents, isHalt } from './objectives.js';
+import { bindAnchorEvents, anchorName } from './anchors.js';
+import { isV2 } from './contract_terms.js';
 import { paidWorkLine, tradeObject, pickLines, bookPurchase, bookSale, saleUnits, unitsText, offerAdvice, purchaseLines, samePurchaseRequest, saleOfferLines, offerAvailability, rateUnits, displayedWare, wareOnSale, shortfallText, bidAnchor, closeLines } from './trade.js';
 import { commercialAnchor, findQuote, priceEvidence, openConditionNear, moneyLiteral, clauseOf } from './finance_evidence.js';
 import { reportPlace, knownByName, reportedTarget, visitEvents, boardPlaceEvents } from './known.js';
@@ -131,7 +134,8 @@ export function firewallContext(s, content, chronicle = null, excludedFoes = [])
         boardFailed: o.board?.failed === true,
         isGuildPlace: ref => typeof ref === 'string' && !!s.places[ref] && !!hallOf(s, ref),
         establishedBoardFact: d => truth(s, d.s, normPredicate(d.p)).some(f=>normText(String(f.o)) === normText(String(d.o))),
-        contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_cp: q.payout_cp ?? null, client: q.client || null, status: q.status })),
+        // .281 Etappe 12 Teil C (D1a): a contract v2 is known as such (the firewall leaves its failure to the engine, N12)
+        contracts: contracts(s).map((q) => ({ id: q.id, title: q.title, payout_cp: q.payout_cp ?? null, client: q.client || null, status: q.status, ...(q.terms_v ? { terms_v: q.terms_v } : {}) })),
         booked: o.booked || { registration: false, grants: [], turnIns: [], accepted: [] },
         auth: { go: !!(auth.gos || []).length || !!auth.go, roam: !!auth.roam, take: !!(auth.take || []).length, gather: !!auth.gather, forced: false },
         heldByPc: (ref) => s.objects?.[ref]?.holder?.entity === 'pc' || (typeof ref === 'string' && ref.startsWith('item.') && !!s.entities.pc.sheet.inventory[ref.slice(5)]),
@@ -474,6 +478,23 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let localDetail = null;
     let stopAlias = null; // .270 (G2): the reply's reference of the place the engine's road stop became
     let leg = null; // .281 (GPT-280-01): the one leg of this reply, derived once below (before the reply's steps)
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, GPT-D-01): where in this reply's events a halt was booked (the stop of a
+    // halted leg); the latch of the contracts' objectives reads this reply's events in order up to it (objectives.js),
+    // run before every step that depends on it (the turn-in on arriving at a hall, the deferred turn-in, the slip marks)
+    let haltIndex = null;
+    const haltedNow = () => haltIndex !== null || events.some(isHalt);
+    const latch = () => {
+        const prev = step;
+        step = { kind: 'engine' };
+        for (const e of latchEvents(s, events, { haltAt: haltIndex })) {
+            emit(e);
+            // .281 Etappe 12 Teil C (D1a; Fachplan D §10.1): a latched objective is work of Alaric and of the members of
+            // his party actually with him (following, present, alive), its source its performance key (party_rewards.js)
+            const q = s.quests[e.d.id];
+            if (s.party && q?.latched?.[e.d.objective]) recordWork(s, emit, q, e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
+        }
+        step = prev;
+    };
     const sceneMatches = ref => ref === 'here' || gateAlias(state, ref) === s.scene.at
         || (stopAlias && stopAlias.id === s.scene.at && JSON.stringify(ref) === stopAlias.key)
         || (localDetail?.at === s.scene.at && samePlace(s,ref,localDetail.ref,content))
@@ -1336,6 +1357,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (s.encounter) { leg.pending[kind] = false; return; }
         if (s.scene.at !== leg.start) return;
         leg.pending[kind] = false;
+        if (kind === 'stop' && haltIndex === null) haltIndex = events.length; // .281 D1a: nothing latches at or after the halt
         const previousStep = step;
         step = { kind: 'engine' };
         const party = companions(leg.with, { seq: leg.seq, type: 'expected' }, [leg.go]);
@@ -2691,12 +2713,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (r.mode === 'not_delivered' && !corrections.includes(correction)) corrections.push(correction);
     }
 
+    latch(); // .281 D1a (GPT-D-01): before the deferred turn-in
     step = { kind: 'conditional' };
     // Deferred READY/proof checks now settled: retry only the player's still-current desk handover.
     for (const k of conditionals.filter(x => !x.done && x.kind === 'turn_in' && hallOf(s, s.scene.at) && (
         x.guild_candidate ? arrivals.has(s.scene.at) && candidateHallReached(x) : hallOf(s, s.scene.at) === x.hall))) {
         const q = s.quests[k.quest];
-        const r = q?.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath }) : { ok: false, reason: 'the contract is no longer active' };
+        const r = q?.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
         k.done = true;
         if (r.ok) deskVisits.set(String(k.seq),sceneEpoch);
         emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
@@ -2722,6 +2745,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // Prototype C (4.3.0-c.6): his contract slips show what the engine holds of their contracts (READY, COMPLETED)
     // Patch 8: what the reply's arrivals and deaths bring about in a Living Dungeon (a level cleared, its contracts)
     if (cPath) syncEvents(s, content, emit, { touch: [trueDungeonOf(s, s.scene.at)] });
+    latch(); // .281 D1a: what this reply's arrivals achieved, before the slip shows it
+    // .281 Etappe 12 Teil C (D1a; Fachplan D §8.4 N12): a contract v2 whose goal this reply made impossible; no payment
+    if (cPath) impossibleEvents(s, content, emit);
     if (cPath) slipMarks(s, content, emit);
     // Arrival resets visibility as always. Only now, after this room's complete population (including
     // the Living Dungeon fallback), can the existing opposed Stealth check resolve this one GO.
@@ -3784,6 +3810,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const hall = hallOf(s, id);
         if (hall) {
             arrivedHall = hall;
+            latch(); // .281 D1a (GPT-D-01): an arrival at a contract's place earlier in this reply counts for the turn-in here
             for (const k of conditionals.filter((x) => !x.done && x.condition === 'arrive_guild_hall')) {
                 // Prototype C (4.3.0-c.5): a contract taken or a board read at its own hall waits for that hall
                 if (k.guild_candidate || (k.hall && k.hall !== hall)) continue;
@@ -3817,7 +3844,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     emit({ t: 'cmd.completed', d: { seq: k.seq, ok, reason: ok ? null : 'the contract is no longer active' } });
                     continue;
                 }
-                const r = q && q.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath }) : { ok: false, reason: 'the contract is no longer active' };
+                const r = q && q.status === 'active' ? completeContract(s, content, q, emit, { step: k.seq, c: cPath, partial: k.partial === true }) : { ok: false, reason: 'the contract is no longer active' };
                 if (r.ok) deskVisits.set(String(k.seq),sceneEpoch);
                 emit({ t: 'cmd.completed', d: { seq: k.seq, ok: r.ok, reason: r.reason ?? null } });
                 if (!r.ok) system.push(`TURN-IN REFUSED — ${q?.title || k.quest}: ${r.reason}`);
@@ -3875,6 +3902,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (camp && holder.entity === 'pc' && !(camp.gather || []).some(n => sameGoods(n, d.name))) {
             reject(d, 'pc_inventory', 'a look cannot take an item from the camp'); return;
         }
+        // .281 Etappe 12 Teil B (D1a; Fachplan D §6.3, §7.3; ENT-118 O2-B): a thing the reply brings into the story as a
+        // contract's thing (its typed field anchor: the reserved id the CATALOG's ANCHORS HERE names) is bound only by the
+        // shared check (anchors.js bindAnchorEvents): a contract of his active, in its search area where he is, this world
+        // event, no halt before it in this reply, one identity. Refused, it stays an ordinary thing of the story and the
+        // narrator hears why; a thing of the same name without the field is never the contract's thing
+        if (cPath && rulesetOf(s) >= 2 && typeof d.anchor === 'string' && d.anchor.trim() && !settling && bindReported(d, holder)) return;
         // A named source can distinguish another item from an NPC's or PC's possession.
         // Two articles at the same source still need their own physical receipt.
         const sourceKey = ref => ref && (wayFeature(ref, s.scene.at) || normText(ref));
@@ -3944,6 +3977,49 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (campAt() && holder.loc === s.scene.at && !d.in) newlySeen.push(id);
         const key = normText(d.name);
         objectsNew.set(key, objectsNew.has(key) ? null : id); // duplicate labels are ambiguous, never last-wins
+    }
+
+    /** The anchor an extractor's field names: its id, its reserved identity, or a key of the one active contract v2 that has it. */
+    function anchorRefOf(ref) {
+        const x = String(ref).trim();
+        if (s.anchors?.[x]) return x;
+        const reserved = Object.values(s.anchors || {}).find((a) => a.reserved === x);
+        if (reserved) return reserved.id;
+        const keyed = [...new Set(Object.values(s.quests).filter((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && q.anchors?.[x]).map((q) => q.anchors[x]))];
+        return keyed.length === 1 ? keyed[0] : null;
+    }
+    /** .281 D1a: bind the thing an object.new reports as an anchor's; true when handled (bound, or that thing already). */
+    function bindReported(d, holder) {
+        const id = anchorRefOf(d.anchor);
+        const a = id ? s.anchors[id] : null;
+        const label = String(d.name || '').slice(0, 60);
+        if (!a || a.kind !== 'object') {
+            const fix = `"${label}" is no contract's thing (${String(d.anchor).slice(0, 60)} names none): it stays an ordinary thing of the story.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+            return false;
+        }
+        if (a.bound?.self) {
+            // the thing was found before: this report is that thing, never a second one
+            const key = normText(d.name);
+            objectsNew.set(key, objectsNew.has(key) ? null : a.bound.self.ref);
+            reject(d, 'object_identity', `${anchorName(s, a)} was found before (${a.bound.self.ref}); report its actual move by ID`);
+            return true;
+        }
+        const takes = holder.entity === 'pc' && ((auth.take || []).length || auth.gather);
+        const where = holder.entity === 'pc' && !takes ? { loc: s.scene.at } : holder;
+        const contract = Object.values(s.quests).find((q) => isV2(q) && q.status === 'active' && (q.taker || 'pc') === 'pc' && Object.values(q.anchors || {}).includes(id)) || null;
+        const r = bindAnchorEvents(s, id, { how: 'object.new', at: s.scene.at, turn: s.turn, seq: events.length, evidence: d.name, halted: haltedNow(), holder: where, contract });
+        if (r.error) {
+            const fix = `"${label}" is not ${anchorName(s, a)} of the contract (${r.error}): it stays an ordinary thing of the story.`;
+            if (!corrections.includes(fix)) corrections.push(fix);
+            return false;
+        }
+        if (takes) grant('player.take');
+        grant('anchor.bind');
+        r.events.forEach(emit);
+        const key = normText(d.name);
+        objectsNew.set(key, objectsNew.has(key) ? null : r.ref);
+        return true;
     }
 
     function objectMove(d, settling = false) {

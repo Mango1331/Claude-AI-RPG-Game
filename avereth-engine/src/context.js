@@ -32,7 +32,8 @@ import { travelTargetLines } from './v4/movement.js';
 import { contextLines as livingLines, thresholdSlot, encounterRoster, guardianAccessLines, floorAt as livingFloorAt } from './v4/living.js';
 import { settlementOf, realmOf, hallOf, listedToday, lineage, placeName, approachingHere } from './v4/domain.js';
 import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } from './util.js';
-import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory } from './v4/guild.js';
+import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory, contractShortLine, contractSceneLines, CONTRACT_V2_RULES } from './v4/guild.js';
+import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidLodging, ammoStacks, offerLocationWhy, purchaseQuantityLimit, linePrice } from './v4/trade.js';
@@ -949,6 +950,17 @@ function tradeHere(state, content) {
  * continuity in the flexible budget (budget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
  * contextPlan === false (and every V3 campaign) keeps the old packing byte for byte (budget default 1.400).
  */
+/**
+ * .281 Etappe 12 Teil C (D1a): whether this turn's scene pursues a contract v2, from booked facts only: he is at one of
+ * its sites or under it, a GO of this turn leads there, this turn accepts or turns it in, or his message names it.
+ */
+function pursuedHere(state, q, outcome, scan) {
+    const places = Object.values(q.anchors || {}).map((id) => state.anchors?.[id]?.place).filter(Boolean);
+    const under = (at) => typeof at === 'string' && lineage(state, at).some((x) => places.includes(x));
+    return under(state.scene.at) || (outcome?.auth?.gos || []).some((g) => under(g.to))
+        || !!outcome?.booked?.accepted?.includes(q.id) || !!outcome?.booked?.turnIns?.includes(q.id) || mentioned(q.title, scan);
+}
+
 export function buildContext(state, content, opts = {}) {
     const plan2 = opts.contextPlan !== false && state.meta?.runtime === 'v4';
     // .281 Gegenreview 1: flexBudget is v2's flexible budget (host.js: settings.contextBudget); the old packing (switch
@@ -1074,8 +1086,12 @@ export function buildContext(state, content, opts = {}) {
         const branch = settlementOf(state, state.scene.at);
         const register = state.guild?.membership;
         if (register?.registered_name && register.branch === branch && hallOf(state, state.scene.at)) add('branch_register', 'Local Guild register: ' + register.registered_name + ' (available at this desk).', 0);
-        const official = [...known.filter(q => q.status === 'active' || (listedToday(state, q) && q.source?.branch === branch)),
-            ...known.filter(q => ['completed','expired','abandoned'].includes(q.status) && (hallOf(state, state.scene.at) || mentioned(q.title, normText(input)))).slice(-3)];
+        // .281 Etappe 12 (R1, ENT-351): a listing only once a confirmed reading showed it to him (q.shown, board.shown), or the
+        // one this turn's reading shows when the reply brings him to the hall (its conditional: arrival and reading in one
+        // reply, no extra turn; the reading line says he sees none of it if the reply does not reach the hall)
+        const reading = new Set((opts.outcome?.conditionals || []).filter((k) => k?.kind === 'board').flatMap((k) => k.listings || []));
+        const official = [...known.filter(q => q.status === 'active' || ((q.shown || reading.has(q.id)) && listedToday(state, q) && q.source?.branch === branch)),
+            ...known.filter(q => ['completed','expired','abandoned'].includes(q.status) && (q.status !== 'expired' || q.shown) && (hallOf(state, state.scene.at) || mentioned(q.title, normText(input)))).slice(-3)];
         if (hallOf(state,state.scene.at) || QUEST_RE.test(input) || known.some(q => mentioned(q.title,normText(input))) ||
             opts.outcome?.resolutions?.some(r => /^(?:quest|guild|board)\./.test(r.type))) {
             const guildRule = "OFFICIAL GUILD OFFERS — ENGINE AUTHORITY: Only [listed] contracts are selectable. Active, completed and expired offers are unavailable. Any [listed] contract stays available when an NPC takes the paper copy. With no listings invite a board reading; invent none. Private NPC jobs and rumours remain possible, clearly separate from official listings. A [listed] contract becomes Alaric's only by an ACCEPTS line of the engine; until then nobody stamps, logs or hands it to him, and nobody calls it his or active, also when he asks whether it is. Novice and Floor One are rank/depth labels, not promises of solo safety; describe only established risks, otherwise uncertainty.";
@@ -1169,6 +1185,9 @@ export function buildContext(state, content, opts = {}) {
     else if (activeQuests.length > aside.length) {
         const questHead = `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}`;
         const questLines = activeQuests.filter((q) => !aside.includes(q)).map((q) => {
+            // .281 Etappe 12 Teil C (D1a; Fachplan D §7.2): a contract v2 by its short line (status, objectives' state,
+            // partial tier, amounts); the data of the one the scene pursues follow as scene core (contract_scene)
+            if (q.kind === 'guild_contract' && isV2(q)) return contractShortLine(state, content, q);
             const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
             const req = q.kind === 'guild_contract'
                 ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_cp ?? 0} cp (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
@@ -1178,12 +1197,23 @@ export function buildContext(state, content, opts = {}) {
             return `- ${q.title}${req}${route}`;
         });
         const questPlay = `QUEST PLAY: only when the current scene/action is actually pursuing a nontrivial active Quest, let that Quest develop at least one causal, meaningful complication or active situation before ordinary resolution. Do not inject Quest complications into unrelated scenes merely because a Quest is active. Combat is not required.${dungeonWork(state, activeQuests)} Once the desired outcome is genuinely achieved, let the extractor store quest.ready; do not manufacture extra bureaucracy merely to satisfy a generated proof phrase.`;
+        // .281 Etappe 12 Teil C (D1a; Fachplan D §7.2; Auftrag Etappe 12 "Kontextzeilen im Register"): the rules of contracts
+        // v2 once per turn, only while one is active
+        const v2Rules = activeQuests.some((q) => q.kind === 'guild_contract' && isV2(q)) ? `\n${CONTRACT_V2_RULES}` : '';
         // .281 F5a (§3.3.2): the memory's rule texts (how to use it, QUEST PLAY) once in the rules allowance; the
         // contracts themselves (status, payout, READY, memory) are mandatory data
         if (plan2) {
             add('quests', `ACTIVE QUEST MEMORY (engine):\n${questLines.join('\n')}`, 0);
-            add('quest_rules', `${questHead.replace(/:$/, '.')}\n${questPlay}`, 0);
-        } else add('quests', `${questHead}\n${questLines.join('\n')}\n${questPlay}`, 0);
+            add('quest_rules', `${questHead.replace(/:$/, '.')}\n${questPlay}${v2Rules}`, 0);
+        } else add('quests', `${questHead}\n${questLines.join('\n')}\n${questPlay}${v2Rules}`, 0);
+        // the scene core: only the data of the contracts v2 this scene pursues (at or under one of its sites, a GO of this
+        // turn there, this turn's acceptance or turn-in of it, or his message naming it), at most two; every other active
+        // contract keeps its short line above
+        const pursued = activeQuests.filter((q) => q.kind === 'guild_contract' && isV2(q) && !aside.includes(q) && pursuedHere(state, q, opts.outcome, scan)).slice(0, 2);
+        if (pursued.length) {
+            const entries = pursued.map((q) => contractSceneLines(state, content, q).join('\n'));
+            add('contract_scene', entries.join('\n'), 1, false, { head: '', sep: '\n', entries, entryIds: pursued.map((q) => q.id) });
+        }
     }
 
     // Patch 2: Alaric's own goals (src/v4/intents.js): a few short lines, so the story knows where he is headed

@@ -8,6 +8,9 @@
 // The host (src/host.js) makes the LLM calls and stores the results on the messages; this module is pure: the same
 // state and answers give the same events, so swipes, regenerations and the fold never re-decide anything.
 import { Dice } from '../rng.js';
+import { latchEvents } from './objectives.js';
+import { recordWork } from '../party_rewards.js';
+import { following } from '../party.js';
 import { applyEvent } from '../state.js';
 import { clone, hash32 } from '../util.js';
 import { readTurn } from '../ir.js';
@@ -90,6 +93,13 @@ export function* storySequence(state, content, text, { msg = null, commands = []
     const steps = freeLook ? [{seq:1, type:'activity', kind:'search', quote:input, what:input}] : commands;
     const ctx = yield* commandSequence(s, content, steps, emit, { msg, dice, board, c, dropped, text, skipPulse, invitations, hintSlot });
     if (c) syncEvents(s, content, emit);
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1): an arrival the engine booked in this phase (a return stone) latches a
+    // contract's REACH in event order, never behind a halt (objectives.js); the reply's own arrivals latch in world.js
+    // Teil C (§10.1): a latched objective is work of Alaric and of the members actually with him (world.js latch the same)
+    if (c) for (const e of latchEvents(s, events)) {
+        emit(e);
+        if (s.party && s.quests[e.d.id]?.latched?.[e.d.objective]) recordWork(s, emit, s.quests[e.d.id], e.d.perf, ['pc', ...following(s).map((m) => m.who)]);
+    }
     const clarify = ctx.resolutions.find((r) => r.status === 'clarify');
     // Patch 3 (live 18.10.2026: "I settle on the ring of stones for my camp this night and go looking for animals to
     // hunt": the camp's length was a question, and the hunt was lost with it): a question about one step stops that

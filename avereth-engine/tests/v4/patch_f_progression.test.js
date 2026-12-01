@@ -19,6 +19,7 @@ import { validateState } from '../../src/validate.js';
 import { scaleCreature } from '../../src/npcgen.js';
 import { runCommands } from '../../src/commands.js';
 import { campaign, say, inject, outcomeOf } from './patch8_lib.js';
+import { boardPlaceEvents } from '../../src/v4/known.js';
 
 const c = await loadProductContent();
 const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url)));
@@ -64,13 +65,22 @@ test('F progression (B1 .130): world progression is the current rule, no campaig
     }
 });
 test('F progression: live board requests select world progression without changing the 5-notice family', () => {
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, ENT-117): a new board's profile is the variable one by the switch
+    // (settings.boardVariable, on unless false); switched off it is count_hunt_clear as before. Both keep world progression
+    // and the board's five places (the variable slot is one of them) and never read the PC level
     const s = state(), n = boardFor(s, c, [{ seq: 1, type: 'board.read', rank: 'Novice' }], { c: true });
-    assert.equal(n.profile, 'count_hunt_clear'); assert.equal(n.progression, true);
-    const r = boardRequest(s, c, n);
-    assert.match(r.system, /habitat/); assert.match(r.system, /12.{0,8}14/);
-    const before = r.messages;
-    s.entities.pc.sheet.level = 14;
-    assert.deepEqual(boardRequest(s, c, n).messages, before, 'world offers never use the PC level');
+    assert.equal(n.profile, 'count_hunt_clear_v'); assert.equal(n.progression, true); assert.equal(n.missing, 5);
+    const off = boardFor(s, c, [{ seq: 1, type: 'board.read', rank: 'Novice' }], { c: true, variable: false });
+    assert.equal(off.profile, 'count_hunt_clear'); assert.equal(off.progression, true); assert.equal(off.missing, 5);
+    const level = s.entities.pc.sheet.level;
+    for (const x of [n, off]) {
+        const r = boardRequest(s, c, x);
+        assert.match(r.system, /habitat/); assert.match(r.system, /12.{0,8}14/);
+        const before = r.messages;
+        s.entities.pc.sheet.level = 14;
+        assert.deepEqual(boardRequest(s, c, x).messages, before, 'world offers never use the PC level');
+        s.entities.pc.sheet.level = level;
+    }
 });
 test('current Novice board accepts five low or five high hunts, while each contract must fit its habitat and rank', () => {
     const s = state();
@@ -106,9 +116,15 @@ test('F progression: booking fixes a reported world population without spawning 
     assert.deepEqual(s.scene, base.scene);
     assert.deepEqual(Object.keys(s.entities), Object.keys(base.entities));
     const p = s.places[quests[2].hunt.at];
-    assert.equal(p.name, 'Mire Pasture 2'); assert.equal(p.known, 'reported');
+    // .281 Etappe 12 (Dungeonreview R1; ENT-351, GPT-DQ-06): booking makes the hunting ground the world's ('unknown'), not
+    // his knowledge; the confirmed reading of the board makes it known by the Guild's notice (board.shown with
+    // boardPlaceEvents, in event order). Until .280 it was 'reported' from the booking on
+    assert.equal(p.name, 'Mire Pasture 2'); assert.equal(p.known, 'unknown');
     assert.deepEqual(p.population.levels, [8, 11]);
     assert.ok(events.some(e => e.t === 'place.created'));
+    for (const e of boardPlaceEvents(s, quests.map((q) => q.id))) applyEvent(s, e);
+    assert.equal(s.places[quests[2].hunt.at].known, 'reported');
+    assert.match(s.places[quests[2].hunt.at].reports.at(-1).where, /^the Guild's notice: /);
 });
 test('F progression: matching creatures use their local population and stay fixed after PC level changes', () => {
     const { s, emit, quests } = booked();

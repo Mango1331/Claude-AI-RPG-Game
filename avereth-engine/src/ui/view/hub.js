@@ -112,7 +112,8 @@ export function questsHtml(list, { travelTo = () => null, board = false, confirm
     return head + `<div class="av-cards">${list.map((q) => card({ title: q.title, cls: q.ready ? 'av-card-ready' : '',
         badges: [q.ready ? badge('bereit', 'gold') : badge(q.status === 'active' ? 'aktiv' : 'angeboten', q.status === 'active' ? 'good' : 'dim')],
         meta: [q.rank, Number.isInteger(q.reward) ? `${q.reward} cp` : null].filter(Boolean).join(' · '),
-        body: `${q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
+        // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines with ✓ and its partial tier
+        body: `${q.goals ? `<ul class="av-goals">${q.goals.map((x) => `<li>${x.done ? '✓' : x.impossible ? '✗' : '○'} ${esc(x.text)}</li>`).join('')}</ul>${q.partial ? `<p class="av-dim">Teilstufe: ${esc(q.partial.name)} — ${q.partial.reached ? `erreicht; auf ausdrücklichen Wunsch abrechenbar (${q.partial.pay} cp)` : 'nicht erreicht'}</p>` : ''}` : q.goal ? `<p>${esc(q.goal)}</p>` : ''}${q.readyText ? `<p class="av-dim">${esc(q.readyText)}</p>` : ''}${q.turnIn && !q.turnIn.ok ? `<p class="av-why">${esc(q.turnIn.reason)}</p>` : ''}`,
         actions: actions(q) })).join('')}</div>`
         + note('Abgeben und Aufgeben sind Spielzüge mit Erzählung; die Engine prüft Nachweis und Ort beim Senden erneut.');
 }

@@ -45,7 +45,7 @@ import { buildCatalog, extractorCatalog, guardContext } from './catalog.js';
 import { interpreterRequest, parseInterpretation, INTERPRETER_VERSION } from './interpret.js';
 import { guardCommands } from './agency.js';
 import { COMPACT, extractorRequest, parseExtraction, EXTRACTOR_VERSION } from './extract.js';
-import { boardRequest, parseBoard, bookBoard, BOARD_VERSION, COUNT_BOARD_PROFILE } from './guild.js';
+import { boardRequest, parseBoard, bookBoard, BOARD_VERSION, COUNT_BOARD_PROFILE, VARIABLE_BOARD_PROFILE } from './guild.js';
 import { extractionFailedEvents } from './world.js';
 import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
@@ -526,7 +526,7 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
         ...guarded.dropped.map((x) => ({ act: x.command?.type ?? null, seq: x.command?.seq ?? null, quote: x.command?.quote ?? null, source: 'planner', dropped: x.rule })),
     ].map(({ type, ...a }) => a);
     const irRec = { v: IR_VERSION, route: m.route === 'v4' ? 'v4' : 'v3', reason: 'planner', links: ir.links, acts };
-    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false});
+    const turn=await executeMappedTurn(chat,content,{u,before,m,guarded,inputHash,llm,previous,plan,interp,irRec,typed:!!actionInput,isCurrent,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false});
     if (organisation && !turn.action_error) {
         turn.events=[...organisation.events,...turn.events];
         const outcome=turn.events.findLast(e=>e.t==='outcome.recorded')?.d.outcome;
@@ -552,7 +552,7 @@ async function nativePartyControl(before,content,input,ask,isCurrent) {
     return {events,party_calls:calls,command:{panels:['[SYSTEM // PARTY]\n'+lines.join('\n')],llm:null}};
 }
 
-async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true}) {
+async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},inputHash,llm,previous,plan,interp,irRec,typed=false,isCurrent=()=>true,hintSlot=true,boardVariable=true}) {
     const msg=chat[u],pl={ms:interp?.ms || 0,repaired:interp?.repaired};
     if (m.refused) return actionRefused(inputHash,m.panel,{plan,interp});
     if (m.route === 'panel') return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, events: [], command: { panels: [m.panel], llm: null } };
@@ -580,7 +580,8 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
         const growth = await withGrowth(t, content, llm, previous);
         return { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRec, plan, interp, ...(ownPhaseRefused ? {own_phase_refused:true} : {}), ...growth, ...(m.intent.kind === 'ambiguous_target' ? {target_question:m.intent.candidates} : {}), events: [...(crowd && t.events.length ? crowd.events : []), ...growth.events], command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
     }
-    const need = boardFor(before, content, m.commands, { c: true });
+    // .281 Etappe 12 Teil B (D1a): the board profile switch (settings.boardVariable, on unless false; the caller's)
+    const need = boardFor(before, content, m.commands, { c: true, variable: boardVariable });
     const board = need ? await generateBoard(llm, before, content, need) : null;
     // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch (settings.hintSlot, on unless false; the caller's)
     const sequence = storySequence(before, content, msg.mes, {
@@ -761,7 +762,12 @@ function implicitBoardRead(state, commands, input = '') {
     return { seq: inquiry?.seq ?? 1, type: 'board.read', rank: null, quote: inquiry?.quote || input };
 }
 
-export function boardFor(state, content, commands, { c = false } = {}) {
+/**
+ * .281 Etappe 12 Teil B (D1a; Fachplan D §5.1; Auftrag §1 Rückfallschalter): `variable` (settings.boardVariable, on unless
+ * false) chooses the profile of a NEW board only: count_hunt_clear_v with its variable slot, else count_hunt_clear as
+ * .280. Contracts published or taken before keep their own terms and are turned in and paid by the same handlers.
+ */
+export function boardFor(state, content, commands, { c = false, variable = true } = {}) {
     const read = commands.find((c) => c.type === 'board.read') || (c ? implicitBoardRead(state, commands) : null);
     if (!read) return null;
     let hall = hallOf(state, state.scene.at);
@@ -779,7 +785,7 @@ export function boardFor(state, content, commands, { c = false } = {}) {
     const size = content.rules.guild.board?.size ?? 5;
     // Prototype C (4.3.0-c.6): a new day's board is a new board: five notices, none of yesterday's (src/v4/commands.js
     // board.read retires those), booked whole or not at all (generateBoard)
-    if (c) return { branch, rank, missing: size, day: today(state), have: [], c: true, ...(rulesetOf(state) >= 2 ? { profile: COUNT_BOARD_PROFILE, ...(content.rules.guild.outdoor_boards[rank] ? { progression: true, minimum: 4 } : {}) } : {}) };
+    if (c) return { branch, rank, missing: size, day: today(state), have: [], c: true, ...(rulesetOf(state) >= 2 ? { profile: variable ? VARIABLE_BOARD_PROFILE : COUNT_BOARD_PROFILE, ...(content.rules.guild.outdoor_boards[rank] ? { progression: true, minimum: 4 } : {}) } : {}) };
     const have = listingsOf(state, branch, rank);
     const missing = size - have.length;
     return missing > 0 ? { branch, rank, missing, day: today(state), have: have.map((q) => q.title) } : null;
@@ -932,7 +938,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             // decides everything else exactly as for the panel or the planner
             const choice = before.entities.pc?.status!=='dead' ? travelById(before, content, dest[1]) : null;
             r = choice
-                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false})
+                ? await executeMappedTurn(chat,content,{u,before,m:{route:'v4',commands:travelCommands(choice,{quote:msg.mes})},inputHash,llm,previous:null,typed:true,irRec:irRecord(ir),hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false})
                 : actionRefused(inputHash,'Dieses Ziel ist von hier aus nicht verfügbar.');
         } else if (native?.combatRequest) {
             // A standalone coordination request already uses the PC's hold in battle.
@@ -945,7 +951,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             r = {v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),events:native.events,command:native.command,...(native.party_call?{party_call:native.party_call}:{}),...(native.party_calls?{party_calls:native.party_calls}:{})};
         } else if(actionInput?.mode==='hud_roleplay') {
             const m=validateActionSelection(actionInput.selection,before,content).mapped;
-            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,hintSlot:settings.hintSlot !== false,
+            r=await executeMappedTurn(chat,content,{u,before,m,inputHash,llm,previous:null,typed:true,hintSlot:settings.hintSlot !== false,boardVariable:settings.boardVariable !== false,
                 irRec:{v:IR_VERSION,route:m.route,reason:'hud',links:[],acts:[{...actionInput.selection,source:'hud'}]}});
         } else
         if (isC && !control) {

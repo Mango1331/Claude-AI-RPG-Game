@@ -42,6 +42,7 @@ import { trueDungeonOf, dungeonOf, rankText, guildRecord, floorRefusal, roomKnow
 import { placeName, settlementOf, realmOf, approachingHere } from './domain.js';
 // sections.js reads this module's livingOf/floorAt/trackPace; both only at call time (no use at load), so the cycle is safe
 import { slotSection, sectionsOf } from './sections.js';
+import { boundRefs } from './anchors.js';
 
 const DAY = 1440;
 const roll = (key) => parseInt(hash32(String(key)), 16);
@@ -918,9 +919,15 @@ function expiryEvents(s) {
  */
 function decayEvents(s, root, floors) {
     const out = [];
+    // .281 Etappe 12 (Dungeonreview R5; ENT-351/353, Fachplan G §3.4, D Ergänzung 01.12.2026): a contract's things (for_quests)
+    // and a thing bound to an anchor are no leftovers of a level: the generic reset never clears them away (until .280 it
+    // consumed every thing he never held). A real loss stays a loss: what is used up, destroyed or taken is booked by its
+    // own event, and nothing here makes it again
+    const anchored = boundRefs(s);
     for (const o of Object.values(s.objects || {})) {
         const at = o.holder?.loc;
         if (!at || at === s.scene.at || o.had_pc || trueDungeonOf(s, at) !== root || !floors.includes(floorAt(s, at)) || at === root) continue;
+        if ((o.for_quests || []).length || anchored.has(o.id)) continue;
         out.push({ t: 'object.consumed', d: { id: o.id, by: 'dungeon_reset' } });
     }
     return out;
@@ -1070,8 +1077,12 @@ export function clearTarget(s, q) {
     }
     return null;
 }
-/** The level a contract is to clear: booked with it, else read from its objectives (a contract of an older campaign). */
-export const clearOf = (s, q) => q?.clear || (q?.kind === 'guild_contract' ? clearTarget(s, q) : null);
+/**
+ * The level a contract is to clear: the field booked with it, only (.281 Etappe 12, Dungeonreview V3, ENT-353). Its words
+ * are read once, where it is booked (guild.js bookBoard; for a contract booked without the field, an older campaign's,
+ * the fold of its quest.created in src/v4/domain.js); until .280 every reader here read them again at run time.
+ */
+export const clearOf = (s, q) => q?.clear || null;
 /**
  * .281 Etappe 6 (E1-W3, variant W3-a; ENT-169; Fachplan E §D1, Dungeonreview R3): the quest reference of a contract to
  * clear a level, {level, qtype}, or null (no such level). The level is a point: the lower bound of the level's fixed boss

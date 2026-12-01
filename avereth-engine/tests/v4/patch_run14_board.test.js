@@ -19,7 +19,9 @@ const parse=(s,ls,n=need(s))=>parseBoard(JSON.stringify({listings:ls}),c,n,s);
 
 test('Run14 board: live V4-C requests select the new profile, while A/Ruleset1 remain legacy',()=>{
  const s=state(),cmds=[{seq:1,type:'board.read',rank:'Novice'}];
- assert.equal(boardFor(s,c,cmds,{c:true}).profile,'count_hunt_clear');
+ // .281 Etappe 12 Teil B (D1a; Fachplan D §5.1, ENT-117): the variable profile by the switch (on unless false); off, the count profile as before
+ assert.equal(boardFor(s,c,cmds,{c:true}).profile,'count_hunt_clear_v');
+ assert.equal(boardFor(s,c,cmds,{c:true,variable:false}).profile,'count_hunt_clear');
  assert.equal(boardFor(s,c,cmds,{c:false}).profile,undefined);
  s.meta.ruleset=1;assert.equal(boardFor(s,c,cmds,{c:true}).profile,undefined);
 });
@@ -55,7 +57,9 @@ test('Run14 board: generator and one repair obey the same profile',async()=>{
   task:`Cull ${i?2:1} feral wolves at Mire Pasture ${i}.`,desired_end_state:`The ${i?2:1} feral wolves at Mire Pasture ${i} are defeated.`,
   objectives:[{verb:'DEFEAT',what:'feral wolves',qty:i?2:1,unit:null,where:`Mire Pasture ${i}`}],proof:[],habitat:{species:'feral wolf',anchor:'wolf',min_level:min,max_level:max}}));
  const r=await generateBoard(async req=>{calls.push(req);return calls.length===1?'invalid':JSON.stringify({listings:repair});},s,c,n);
- assert.equal(calls.length,2);assert.equal(r.listings.length,5);assert.equal(r.profile,'count_hunt_clear');
+ // .281 Etappe 12 Teil B (D1a): the board's profile is the variable one (switch on); an answer without the slot's fields
+ // is the count board of five, as before
+ assert.equal(calls.length,2);assert.equal(r.listings.length,5);assert.equal(r.profile,'count_hunt_clear_v');
  assert.match(calls[1].messages.at(-1).content,/not valid/);
  let count=0;const failed=await generateBoard(async()=>{count++;return JSON.stringify({listings:old()});},s,c,n);
  assert.equal(count,2);assert.equal(failed.listings.length,0);assert.ok(failed.failed);

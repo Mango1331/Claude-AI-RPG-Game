@@ -70,7 +70,11 @@ export function boardPlaceEvents(s, listings) {
     const out = [], seen = new Set();
     for (const id of listings || []) {
         const q = s.quests?.[id];
-        for (const at of [q?.hunt?.at, q?.clear?.dungeon, q?.dungeon]) {
+        // .281 Etappe 12 Teil B (D1a; Fachplan D §6.2): and the sites a contract v2 discloses by name (anchor_terms
+        // disclose 'name'); a thing's notice is its text, no event; a site disclosed only as an area (D1b) stays unknown
+        const sites = q?.terms_v === 2 ? Object.entries(q.anchor_terms || {}).filter(([, x]) => x?.disclose === 'name')
+            .map(([k]) => s.anchors?.[q.anchors?.[k]]).filter((a) => a?.kind === 'site').map((a) => a.place) : [];
+        for (const at of [q?.hunt?.at, q?.clear?.dungeon, q?.dungeon, ...sites]) {
             const p = at && s.places?.[at];
             if (!p || seen.has(at) || p.known !== KNOWN.unknown) continue;
             seen.add(at);

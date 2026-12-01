@@ -5,8 +5,13 @@ export function workAgreement(s,who,quest) {
     const current=s.party?.agreements[m?.agreement];
     return current?.terms.quest===quest ? current : s.party?.agreements[m?.quest_agreements?.[quest]];
 }
-export function questFee(quest, terms) {
-    return terms.half ? Math.floor((quest?.payout_cp || 0)/2) : terms.cp || 0;
+/**
+ * The fee an agreement for this quest names. `pool`: the Guild's actual payout of this settlement (.281 Etappe 12 Teil C,
+ * D1a; Fachplan D §10.2, ENT-121 O5-C: a half share is half of what was actually paid, also of a partial settlement T1);
+ * the notice's payout where no settlement is meant (an agreement's terms, its display).
+ */
+export function questFee(quest, terms, pool = quest?.payout_cp || 0) {
+    return terms.half ? Math.floor((pool || 0)/2) : terms.cp || 0;
 }
 /**
  * .277 (User21 R2-01, canon "Dauerhafte Party"): the one classification of a worker's coin for this quest. Only an
@@ -32,13 +37,13 @@ export function recordWork(s, emit, quest, source, members) {
     }
 }
 
-export function vestQuest(s, emit, quest) {
+export function vestQuest(s, emit, quest, pool = quest?.payout_cp || 0) {
     if (!quest?.party_work) return;
     const worked = new Set(Object.values(quest.party_work).flat());
     for (const m of Object.values(s.party?.members || {})) {
         const a = feeAgreement(s,m.who,quest.id);
         if (!worked.has(m.who) || m.mode === 'left' || !a) continue;
-        const amount = questFee(quest,a.terms);
+        const amount = questFee(quest,a.terms,pool);
         if (amount) claim(s, emit, a, quest.id, amount);
     }
 }
@@ -96,8 +101,13 @@ export function payClaim(s, emit, row, cp) {
     return true;
 }
 
-export function settleQuest(s, emit, q) {
-    vestQuest(s, emit, q);
+/**
+ * The Guild's payout of a quest shared out (K1.1): special claims first, the rest in ordinary shares. `pool`: what the
+ * Guild actually paid (.281 Etappe 12 Teil C, D1a; Fachplan D §3.4, §10.2: a partial settlement T1 shares its partial
+ * amount, never the notice's full payout; a fixed fee stays as agreed, ENT-121 O5-C); the notice's payout by default.
+ */
+export function settleQuest(s, emit, q, pool = q.payout_cp || 0) {
+    vestQuest(s, emit, q, pool);
     const rows=Object.values(s.party?.claims || {}).filter(r=>r.source===q.id);
     const reserved=new Set(rows.filter(r=>r.agreement).map(r=>r.who));
     const earned=[...reserved].reduce((n,id)=>n+questEntitlement(rows.filter(r=>r.who===id)),0);
@@ -109,7 +119,7 @@ export function settleQuest(s, emit, q) {
     // was earned only where it vested (the contract ready when they left), never in full for a condition not met
     const leftEarly=(id)=>s.party?.members[id]?.mode==='left';
     const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && (!feeAgreement(s,id,q.id) || leftEarly(id)));
-    const shares=splitPool(Math.max(0,(q.payout_cp || 0)-earned),['pc',...ordinary]);
+    const shares=splitPool(Math.max(0,(pool || 0)-earned),['pc',...ordinary]);
     for(const who of ordinary) {
         const id=q.id+'/'+who;
         if(shares[who] && !s.party.claims[id]) emit({t:'party.claim',d:{id,who,source:q.id,

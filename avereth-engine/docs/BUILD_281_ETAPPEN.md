@@ -22,9 +22,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | `091d9cf9` |
 | GR1 | Gegenreview 1 | abgeschlossen | `3fc13988` |
 | 10 | B Paket 2, Hinweisplatz | abgeschlossen | `1f8f09d6` |
-| 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | dieser Commit |
-| 12 | Ankerkern G-M0, D1a, I-P0 | offen (nächste) | |
-| 13 | Siedlungseigenart G-K2/I-P3 | offen | |
+| 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | `5cfdca91` |
+| 12 | Ankerkern G-M0, D1a, I-P0 | abgeschlossen | dieser Commit |
+| 13 | Siedlungseigenart G-K2/I-P3 | offen (nächste) | |
 | GR2 | Gegenreview 2 | offen | |
 | 14 | Abschluss | offen | |
 
@@ -35,7 +35,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Extractor | extract-5.30 | extract-5.31 | Etappe 9 (gestufte Verzeichnisse, GEAR MARKET kompakt) |
 | Delta | delta-1.19 | delta-1.20 | Etappe 5 (object.new.qty min 1) |
 | Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter); Notiz erweitert Etappe 5 (offer.accept lines) |
-| Brett | board-5.5 | board-5.5 | – |
+| Brett | board-5.5 | board-5.6 | Etappe 12 (variabler Platz mit Ersatzjagd; I-P0-Beispieltexte unter derselben Version) |
 | Planner | plan-c0.2 | plan-c0.3 | Etappe 4 (Beispiele watch/shelter) |
 | Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | Inhalt geändert (ein Absatz NPC CONTINUITY, v4); Revisionszeile folgt in Etappe 14 | 11 |
 
@@ -46,6 +46,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Kontextplan v2 (`contextPlan`) | 8 | an | F5a-Packverfahren (Register, Pflichtfelder, Regelkontingent `rulesBudget` 800, flexibles Budget `contextBudget` 2.400); aus = Packverfahren .280 (Budget 1.400) ohne Verlust mechanisch notwendiger Angaben |
 | Verzeichniskappen (`catalogCaps`) | 9 | an | gestufte P/X-Verzeichnisse (PLACES 24, ANCESTRY 24, OBJECTS 16, QUESTS 6, PRESENT 12; GEAR MARKET voll nur bei Handel); aus = Verzeichnisse .280 (bytegleich geprüft) |
 | Hinweisplatz (`hintSlot`) | 10 | an | gemeinsamer Hinweisplatz (B-Quellen, ab Etappe 11 C-Quellen) und Motivzeile; aus = keine optionalen Anlasszeilen, keine Hinweiswahl; PULSE-Fenster, Wurf, Art, PULSE-Zeile, Anwesenheit und Buchungen unverändert |
+| Variabler Brettplatz (`boardVariable`) | 12 | an | neue Gildenbretter im Profil count_hunt_clear_v (board-5.6: variabler Platz, Ersatzjagd aus derselben Antwort); aus = Zählprofil count_hunt_clear wie .280 mit I-P0-Beispieltexten; wirkt nur auf die Erzeugung neuer Angebote, veröffentlichte/angenommene Verträge laufen über dieselben Handler weiter |
 
 ## Reviewtore
 
@@ -1141,4 +1142,132 @@ Messung Extractor-Systemprompt: 12.942 (Etappe 10) → 13.108 (+166, Teile A/B).
 - Bei contextPlan aus kann ein agenda doppelt erscheinen.
 - Begründete Abweichungen aus Teil B: quote über said, resolution als Freitext.
 
-**Nächste offene Etappe:** 12.
+---
+
+## Etappe 12 – Ankerkern G-M0, D1a (Vertrag v2: Aufsuchen und Bergung), I-P0
+
+**Umfang.** Vier Teile, zusammen abgenommen.
+- **A – Voraussetzungen und Ankerkern:** R1 (ENT-351), R2, R5, V3 und der stabile exklusive Vertragsschlüssel (`clearKey`, getrennt vom Räumungsbeleg `clearCreditKey` aus Etappe 3). Dazu der Ankerkern G-M0 (`src/v4/anchors.js`, ein gefalteter Bestand `s.anchors` für D und G: Etablierung, Bindung, Fund, Sichtbarkeit je Publikum, Ownership, Validierung) und die gemischte Auswahl G-K4 (`rng.js mixed*`).
+- **B – Vertrag und Brett:** D1a-Vertrag v2 am bestehenden Vertragsobjekt (`contract_terms.js`). Bausteine REACH und RECOVER mit den Adaptern DEFEAT und CLEAR (`objectives.js`). Variabler Brettplatz mit Ersatzjagd aus derselben Antwort. Objektbindung über Suche oder `object.new.anchor`. Einrastprüfer in Eventreihenfolge, nie hinter einem Halt. Scheinmarken, volle Abgabe, Validierung, Logschlüssel, Prüfer und Brettprofil-Schalter.
+- **C – Abrechnung und Kontext:** Teilabrechnung T1 nur bei ausdrücklicher Wahl oder durch autorisierte Abgabe bei unmöglichem Vollziel. Unmöglichkeit N12 ohne Zahlung, Aufgabe ohne Abrechnung, Bericht N4 (teilweise), Beförderung nur bei vollem Ergebnis. Partyarbeit beim Einrasten und Pool auf den gezahlten Betrag. Kontextzeilen im Register (`contract_scene`), Zielzeilen in Questbereich und HUD, T17-Messung.
+- **D – Prompthygiene und Abnahme:** I-P0 und die Abnahme der ganzen Etappe.
+
+Nicht gebaut: Personenanker, Lieferung, Eskorte, Taten, Folgeaufträge, Gegenstandsbelohnung, Fundstätten, Meister, Händler. Keine Balanceänderung, keine Save-Migration, kein Zusatzaufruf, keine Wortliste über Prosa. Narratorvertrag unverändert.
+
+**Festlegungen.**
+- Typbezeichnung der Ortsanker: **`site`** (`anchors.js SITE`; geschlossene Liste nach Fachplan G §2.2).
+- Brettversion: **`board-5.6`**.
+- Lohnorientierung R-A als [X]-Inhaltswerte: `rules.guild.board.variable`, reach 0,6–0,8, recover 0,7–1,0.
+
+**Befunde und Rot/Grün.**
+
+| Befund | Status | Test |
+|---|---|---|
+| R1/ENT-351 Brettwissen | bestätigt, behoben | `r281_anchor_core` T1, rot an 502b4c76 (4 Teilursachen) |
+| R2 Statusübergänge | bestätigt, behoben | `r281_anchor_core` T2, rot |
+| R5 Reset-Objekte | bestätigt, behoben | `r281_anchor_core` T3, rot |
+| V3 Laufzeitleser, stabiler Schlüssel | bestätigt, behoben | `r281_anchor_core` T6, rot |
+| G-M0, G-K4 | neu | `r281_anchor_core` T4 (TG01–TG03), T5 |
+| D1a Vertrag v2, Brett, Einrasten, Bindung, Marken, Abgabe, Schalter | neu | `r281_contract_v2` T1–T6 |
+| D1a T1, N12, O4-C, N4, N14, §10, Register, Zielzeilen, T17 | neu; K1.1 Halbabrede bestätigt (Doran 25 statt 12), behoben | `r281_contract_settle` T1–T6 |
+| I-P0 | bestätigt, behoben | `r281_prompt_hygiene`, rot an base280 |
+| Gemeinsame Abnahme T16 | neu | `r281_d1a_acceptance` |
+
+**I-P0** (Fachplan I §3, Beleg 02; ENT-227/286/287/202).
+
+Pflichtstellen:
+- `guild.js`, Beispiele zu task und desired_end_state: jetzt Platzhalter `<creature>`, `<place>`, `<what the client needs>`; gilt in allen Profilen und in den A- und C-Prompts.
+- Lieferbeispiele: `<name>`, `<role>`, `<exact place>`, `"<role> at <place>"`, `"deposit at <place>"` (ENT-287).
+- `deltas.json`, Beispiel bei quest.ready alternative: „the last of them fled for good“.
+- `rules.json`, Stadt bei Tag: „travellers from other realms in their own dress“ (ENT-286 A).
+
+Wahlstellen:
+- Planner: „I go to the healer and hand her the basket“.
+- Interpreter: „smoked fish“ und „Six of the fish, please.“
+
+Am Ausgangsstand standen die Motivwörter in Brett A, C und Zählprofil, im Extractor, im Planner, im Interpreter und im Stadttext; jetzt in keinem davon. Die Formwörter, die Regel gegen Platzhalter-Empfänger, die 15 Interpreterbeispiele und der A/C-Unterschied von genau 2 Regeln bleiben. Kein Test band die alten Texte. Die Wirkung auf die Promptlänge ist klein: Brett-System −35 Zeichen (mit Lieferzeilen −76), Extractor −10, Planner −2, Interpreter +1, Stadttext +26 (dynamisch, kein Cache-Präfix).
+
+**T17-Messung** (estimateTokens, in Klammern Zeichen/4; Stand nach I-P0):
+
+| Messgröße | variabel | Zählprofil | Grenze |
+|---|---|---|---|
+| Brett-System | 3.071 (3.301) | 2.357 (2.533) | Zuwachs +714 (+768) ≤ 800 |
+| Nutzerteil | 346 | 251 | ≤ 600 |
+| Antwort kompakt | 606 | 439 | ≤ 1.000 |
+| Antwort lang | 1.458 | – | ≤ 1.600 |
+
+- Aufrufkappe des Bretts: 3.000.
+- Abnahmeprobe: genau ein Brettaufruf; Planner einmal je Nachricht, Extractor einmal je Antwort; keine weitere Anfrageart.
+- Die echte Generatorantwort ist ohne Provider nicht gemessen.
+
+**Abnahme (Prüfraster, A3).**
+
+| Fall | Beleg |
+|---|---|
+| T01 | v2 T1, Abnahme §1 |
+| T02 | statisch: variables Profil = Zählprofil .280 (offene Schwierigkeit, Einstiegsjagd als Leitlinie) |
+| T03 | v2 T2, Abnahme §1 |
+| T04 | D1b; in D1a ist die Sache vor der Bindung unsichtbar, nur der Ort ist nach dem Lesen `reported` |
+| T05 | `quest.detailed` hängt nur eine Notiz an; Abnahme §2 |
+| T06 | v2 T3/T4, Abnahme §3 |
+| T07 | v2 T3/T5, Abnahme §4 (ohne Eigentümerfeld, siehe offen) |
+| T08 | v2 T3/T5 |
+| T09–T11 | settle T1, Abnahme §5 |
+| T12 | settle T2 |
+| T13 | settle T1 |
+| T14 | settle T4/T4b |
+| T15 | settle T1, v2 T3, Abnahme §3/§6 |
+| T16 | Abnahme |
+| T17 | settle T6, Abnahme §8 |
+| D/G-Gegenfälle | anchor_core T1/T3/T4, v2 T2–T5, settle T1/T2 |
+| TG01–TG03 | anchor_core T4, v2 T2 |
+| Ergänzung 1 | anchor_core T1–T3/T6; Fremdräumung und deferred Reset in Etappe 3 (`r281_dungeon_lifecycle`) |
+| Ergänzung 2 | v2 T4/T5, anchor_core T4, `r281_use_ammo` T1/T4, `r281_trade`; Übergabe an die richtige Person ist D2 |
+| Revision und Reload | `whole()` in allen Hostläufen |
+
+`r281_d1a_acceptance` spielt Folgendes in einer neuen Kampagne durch:
+- Brett mit geskripteter Antwort, Anker, Annahme, Ankunft mit Einrastung.
+- Swipe und Regenerate der Ankunft.
+- Fund über das Ankerfeld, Teilabrechnung nur auf Wahl.
+- Regenerate der Abrechnung und Rücknahme der Nachricht.
+- Speichern, Laden, Fortsetzen.
+- Prüfer, Validierung und Fold.
+
+**Neue Tests:** `r281_anchor_core` (6), `r281_contract_v2` (6), `r281_contract_settle` (7), `r281_prompt_hygiene` (1), `r281_d1a_acceptance` (1).
+
+**Angepasst mit Begründungskommentar:** `patch841`, `patch_f_progression`, `patch_run14_board`, `user08_entry_board`, `gen35_ownership`, `r281_context_register`. Grund sind ENT-117/351 bzw. die neue Quelle `contract_scene`; die Byte-Digests der alten Packung sind unverändert.
+
+**Ausgeführt:**
+- Etappentests und Schutztests (`user09_10_daily`, `r281_context_*`, `r281_hint_slot`, `r281_c1–c3`): 81/81 grün.
+- Guild/Board/Quest/Dungeon/Party/Kontext per Namens- und Importgrep: 60 und 74 Dateien grün.
+- An die geänderten Prompttexte gebundene Tests (`v4_agency`, `planner_c*`, `c66x`, `regressions_0928`, `fixes_4_1_5` u. a.): grün.
+- Nicht ausgeführt: Replay und gesamte Suite (Etappe 14), Präfix-Smoke (braucht ST-Live).
+
+**Schalter:** „Variable board slot (new Guild boards)“ (`boardVariable`, Standard an). Er wirkt nur auf neue Bretter. Ist er aus, gilt `count_hunt_clear` mit den Regeln von board-5.5 und den I-P0-Beispieltexten. Laufende Verträge v2 laufen über dieselben Handler weiter.
+
+**Vertragsversionen:**
+- board-5.5 → **board-5.6**, einmal; I-P0 ohne weitere Anhebung.
+- Nur Notiz erweitert:
+  - delta-1.20 (B: `object.new.anchor`; D: I-P0-Beispiel);
+  - extract-5.31 (B, D);
+  - cmd-1.10 (C: `quest.turn_in.partial`);
+  - plan-c0.3 (C, D).
+- interp-4.6 unverändert, nur ein Kommentar.
+- Narratorvertrag, ENGINE_VERSION, Manifest und package.json unverändert.
+
+**Entscheidungsbedarf:**
+- GPT-D-04: XP-Aufteilung bei teilweise überlappenden Mehrzielverträgen.
+- Etagenbindung von Ankerorten in Dungeons; derzeit werden sie abgelehnt.
+- §8.5: „Status gebundener Anker“ als eigenes Thekenwissen (es fehlt eine Faktform).
+
+**Offen:**
+- T07 „Eigentümer Auftraggeber“ ist nicht als Objektfeld gebaut: Objekte haben keinen Eigentumsbegriff, und ein solches Feld hätte keinen Leser.
+- T02 ist wörtlich nur im nicht offenen Profil eine Pflichtprüfung.
+- UI-Knopf für die Teilabrechnung (P3) fehlt.
+- Die quest.close-Beschreibung in `deltas.json` ist unverändert; die Firewall lehnt failed bei Verträgen v2 ab.
+- Statisch, nicht ausgeführt: Reihenfolge Teilabrechnung vor Aufgabe in einer Nachricht; Fold-Ergänzung von `q.clear`; READY-Marke nach Besitzverlust.
+- Echo-Beobachtung der neuen Weltbeispiele aus Teil B und der alten I-P0-Motive in den nächsten Läufen.
+- Etappe 14: Replay-Fingerabdrücke und Prompts (board-5.6, I-P0) in `accepted_r281.json` einordnen.
+- G-K4 hat noch keinen Nutzer.
+
+**Nächste offene Etappe:** 13.

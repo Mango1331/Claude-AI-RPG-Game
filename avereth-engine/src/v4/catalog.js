@@ -24,6 +24,7 @@ import { knownNote, reportedPlaces } from './known.js';
 import { spoiled, profileOf, sourceText, gearText, gearMarketText, gearMarketHint } from './items.js';
 import { continueOptions, goalLines } from './intents.js';
 import { featuresAt, featureText } from './features.js';
+import { anchorsHere } from './anchors.js';
 import { dungeonOf, trueDungeonOf, roomKnown, exitsFrom, exitText, dungeonText, nearDungeons } from './dungeon.js';
 import { sectionExits } from './sections.js';
 import { catalogLines as livingLines, useJourneyCompanion } from './living.js';
@@ -465,10 +466,12 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     // for a message that names one; whether he can take one, and where, the engine decides
     // (4.3.0-c.6) and yesterday's notices that came down with their day, by id for a message that names one: known, not
     // to be taken
-    const seen = known ? contracts(state).filter((q) => (c ? listedToday(state, q) : q.status === 'listed') && !board.some((b) => b.id === q.id))
+    // .281 Etappe 12 (R1, ENT-351): only notices a confirmed reading showed him (q.shown, the fold of board.shown); a board
+    // booked for a hall the reply never reached is no knowledge of his
+    const seen = known ? contracts(state).filter((q) => q.shown && (c ? listedToday(state, q) : q.status === 'listed') && !board.some((b) => b.id === q.id))
         .map((q) => ({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · ${q.payout_cp} cp · on the board of ${placeName(state, q.source?.board)}` })) : [];
     if (known && c) {
-        for (const q of contracts(state).filter((x) => (x.status === 'expired' || (x.status === 'listed' && !listedToday(state, x))) && (x.source?.listed?.day ?? 0) >= today(state) - 1)) {
+        for (const q of contracts(state).filter((x) => x.shown && (x.status === 'expired' || (x.status === 'listed' && !listedToday(state, x))) && (x.source?.listed?.day ?? 0) >= today(state) - 1)) {
             seen.push({ id: q.id, title: q.title, info: `Guild contract · ${q.rank} · no longer on the board (posted on day ${q.source?.listed?.day}; the Guild renews its board every day)` });
         }
     }
@@ -601,9 +604,14 @@ export function extractorCatalog(state, content, opts = {}) {
     const history = opts.c && rulesetOf(state) >= 2 ? (state.scene.present || []).filter((id) => state.entities[id]?.kind === 'npc'
         && statusOf(state, id) !== 'dead' && state.scene.awareness?.[id] !== 'unaware' && lived(id)) : [];
     const historyText = history.length ? `\nPEOPLE WITH HISTORY (present): ${history.map((id) => `${id} [${sceneHandle(state, content, id)}]`).join(' · ')}. If the reply SHOWS one regarding Alaric anew in own words or deeds: memory regard {holder, facet (${REGARD_FACETS.join('|')}), note (their view, ≤80 chars, no numbers), evidence (reply's words)}. Not politeness, a mood or Alaric's view. A goal one now pursues or gives up: fact p agenda (o none ends it).` : '';
+    // .281 Etappe 12 Teil B (D1a; Fachplan D §6.4, §7.3): the things of his active contracts that may be found here and are
+    // not found yet, by their reserved identity (the extractor's alone; a reserved identity is nobody's knowledge): only
+    // what the reply shows him finding is reported with it (object.new anchor), the engine binds it by its own check
+    const things = opts.c && rulesetOf(state) >= 2 ? anchorsHere(state, state.scene.at, { audience: 'extractor' }).filter((a) => a.kind === 'object' && !a.bound && a.reserved) : [];
+    const anchorText = things.length ? `\nANCHORS HERE (a contract's thing that may be found here, not found yet): ${things.map((a) => `${a.reserved} = ${a.name}`).join(' · ')}. Only when the reply shows Alaric finding this very thing here: object.new with anchor:<that id>; a thing merely like it is an ordinary thing (anchor:null).` : '';
     const deadText = dead.length ? `\nRECENT DEAD (here, killed in the engine's fights; never a creature.new, never alive, never fleeing): ${dead.map((id) => `${id} [${sceneHandle(state, content, id)}] (${personLabel(state, content, id)})`).join(' · ')}` : '';
     return {
-        text: catalogText(c) + laterText + historyText + `\nPLACE ANCESTRY: ${(c.directory ? ancestryIds(state, c, opts.extraPlaces || []) : [c.here, ...c.places].map((x) => x.id)).map(id => state.places[id]).filter(Boolean).map(p => `${p.id} [${p.kind}, parent:${p.parent || 'none'}${p.encounter_levels ? `, area levels ${p.encounter_levels.join('–')}` : ''}${p.population ? `, population:${JSON.stringify(p.id)}, species:${p.population.species}, body-plan:${p.population.anchor}, levels ${p.population.levels.join('-')}` : ''}]`).join(' · ')}` + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.cp} cp, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
+        text: catalogText(c) + laterText + historyText + anchorText + `\nPLACE ANCESTRY: ${(c.directory ? ancestryIds(state, c, opts.extraPlaces || []) : [c.here, ...c.places].map((x) => x.id)).map(id => state.places[id]).filter(Boolean).map(p => `${p.id} [${p.kind}, parent:${p.parent || 'none'}${p.encounter_levels ? `, area levels ${p.encounter_levels.join('–')}` : ''}${p.population ? `, population:${JSON.stringify(p.id)}, species:${p.population.species}, body-plan:${p.population.anchor}, levels ${p.population.levels.join('-')}` : ''}]`).join(' · ')}` + deadText + threadText + `\nKNOWN PERSON CONTINUITY (not present; use enter for an actual return, person.named for a fuller name):\n${npcContinuity(state, opts.input || '').map(x => x.text).join('\n') || 'none relevant'}` + (!privateQuestsOf(state) ? `\nFREE HELP: only Guild contracts are formal quests. NPC help, agreements and thanks are ordinary world interactions.\nRECENT COIN HANDOVERS (sales/payouts/gifts already credited; use repeat_of for recounts):\n${(state.credits || []).map(x => `${x.id || x.gift?.id || 'historical credit'}: ${x.from || x.gift?.from || 'engine'}, ${x.cp} cp, ${x.gift?.why || x.for || x.quest || 'engine payment'}${x.gift?.said ? `; ${x.gift.said}` : ''}`).join('\n') || 'none'}` : ''),
         // .190 (place book): every place Alaric knows is a valid reference (the CATALOG above only ranks what is shown);
         // a visited hunting site of a completed contract the QUESTS line names stays valid (.188 Rogue #80)
         places: [...new Set([c.here.id, ...c.places.map((p) => p.id), ...(c.valid_places || [])].filter(Boolean))],

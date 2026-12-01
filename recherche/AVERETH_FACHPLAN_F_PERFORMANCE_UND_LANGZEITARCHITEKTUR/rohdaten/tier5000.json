@@ -1,0 +1,1 @@
+{"chat":"mixed_101/chat_5000.jsonl","messages":5001,"events":34064,"foldMs":444,"foldFailures":0,"linearRecordPassMs":66037,"records":4961,"recordFails":0,"validateEveryUserTurn":{"states":2507,"problems":0,"validateMs":1275,"totalMs":1526},"logScanMs":17,"logDup":0}

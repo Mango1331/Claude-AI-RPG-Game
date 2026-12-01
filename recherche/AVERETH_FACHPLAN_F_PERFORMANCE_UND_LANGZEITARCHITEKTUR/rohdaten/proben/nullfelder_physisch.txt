@@ -1,0 +1,2 @@
+{"calls": "u22_calls.json", "answers": 24, "chars": 18720, "null_chars": 711, "null_share_pct": 3.8, "scene_null": 0}
+{"calls": "u21_calls.json", "answers": 30, "chars": 27301, "null_chars": 1123, "null_share_pct": 4.1, "scene_null": 0}

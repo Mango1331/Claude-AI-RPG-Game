@@ -1,0 +1,1 @@
+{"chat":"npc_103/chat_2500.jsonl","messages":2500,"events":15838,"foldMs":101,"foldFailures":0,"linearRecordPassMs":14461,"records":2483,"recordFails":0,"validateEveryUserTurn":{"states":1255,"problems":0,"validateMs":387,"totalMs":472},"logScanMs":16,"logDup":0}

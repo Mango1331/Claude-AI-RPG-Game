@@ -1,0 +1,18 @@
+memory who:null imp 8                              valid true complete true rejected 0 
+memory who missing imp 8                           valid true complete true rejected 0 
+offer line minimal + service:null                  valid true complete true rejected 0 
+offer line minimal, service missing                valid true complete true rejected 1 $.deltas[0] (offer): .lines[0]: missing required "service"
+bid pricing/said/phase/condition missing           valid true complete true rejected 0 
+person.new at new w/o parent                       valid true complete true rejected 1 $.deltas[0] (person.new): .at: matches none of anyOf
+person.new at new parent:null                      valid true complete true rejected 0 
+place.reported new w/o parent                      valid true complete true rejected 1 $.deltas[0] (place.reported): .place: matches none of anyOf
+arrive with:null                                   valid true complete true rejected 0 
+arrive with missing                                valid true complete true rejected 0 
+arrive nested parent new w/o parent                valid true complete true rejected 1 $.deltas[0] (arrive): .at: matches none of anyOf
+go met:[{who}] malformed                           valid true complete true rejected 0 
+party all nullables omitted                        valid true complete true rejected 0 
+hostile scope/evidence omitted                     valid true complete true rejected 0 
+position cover/cluster/scope/evidence omitted      valid true complete true rejected 0 
+offer line teaches {source} only                   valid true complete true rejected 0 
+offer line pricing {basis:total, quote} only       valid true complete true rejected 0 
+offer line pricing {basis:unit}                    valid true complete true rejected 0 

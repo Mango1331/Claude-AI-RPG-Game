@@ -3,6 +3,15 @@
 **Stand 30.11.2026 · Produktbasis .277 (`cd5a9536642524b8cb8e47140aae1e6258445928`) · Forschung, keine Produktimplementierung.**
 Keine Kanon- oder Produktänderung, keine kostenpflichtigen Providerrequests, keine neuen Remote-Branches. **Nach GPT-Gegenreview: Nutzerentscheidungen und Registerübernahme bestätigt (§9.6/9.8).** Die parallel entstandene Version .278 (technisch abgenommen am 30.11., [Abnahme](AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md)) und der [Claude-Gegenreview User22](../testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md) wurden nicht verändert und nur zum Abgleich gelesen.
 
+> **Korrekturhinweis 01.12.2026:** [Fachplan F](AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md) (§2, §5.3, §6.1) korrigiert auf .279 mit Gegenproben fünf Aussagen dieses Berichts:
+> 1. Je erzähltem Zug laufen mindestens **fünf** verifizierte Speicherungen, nicht drei. SillyTavern speichert zweimal selbst, und die Erweiterung leitet diese Speicherungen durch ihren verifizierten Pfad. Die hochgerechnete Hostzeit je Zug steigt damit auf ≈ 9–16 s (1.000 Nachrichten), ≈ 29–36 s (2.500) und ≈ 56 s (5.000).
+> 2. Rekonstruierbare Anzeigen machen samt ihrer Swipe-Kopien **50–62 %** der Chatdatei aus, nicht 25–30 %.
+> 3. Die physischen Nullfelder der Extractor-Antworten liegen bei **3,8–4,1 %** (≈ 0,4 s je Aufruf). Die hier genannten 11,7–15,4 % (≈ 1,5–2 s) wurden am vom Parser normalisierten `extraction.raw` gemessen. Fehlt ein verschachteltes Nullfeld, verwirft der Parser das ganze Delta.
+> 4. Der „Begleiterblock“ ist seit .278 (C-0) geteilt: Die Mechanik (`companions`) wird nie verdrängt. Verdrängt werden PARTY AGREEMENTS und die Personenkontinuität.
+> 5. Bei Verträgen mit `count_rule` lehnt die Engine `alternative` ab. Dort ist es kein schützenswertes Signal.
+>
+> Einzelkorrekturen zu Codestellen stehen in [Beleg 01 des Fachplans](AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR/belege/01_F1_REVISIONSMATRIX.md) (letzter Abschnitt). Der übrige Text dieses Berichts bleibt unverändert.
+
 [Belege, Werkzeuge und Rohdaten](AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR/README.md) · [Roadmap F](../07_ROADMAP_NACH_10B_ENTWURF.md#forschungsvorrat-ag-30112026) · [Register TECH/PLAN](../ideenregister/REGISTER.md)
 
 ---

@@ -1,0 +1,238 @@
+{
+ "chat": "npc_103/chat_1000.jsonl",
+ "known": 52,
+ "listed": 19,
+ "unlisted": 33,
+ "probes": 12,
+ "resolved": 12,
+ "duplicates": 0,
+ "rows": [
+  {
+   "target": "realm.duskreach.the_heather_moor_near_ashbridge",
+   "name": "the heather moor near Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.fallowhill_village",
+   "name": "Fallowhill village",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "realm.duskreach.the_beech_mast_wood_near_ashbridge",
+   "name": "the beech mast wood near Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.millwick_village",
+   "name": "Millwick village",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "realm.duskreach.the_stubble_fields_near_ashbridge",
+   "name": "the stubble fields near Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.elderwick",
+   "name": "Elderwick",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "realm.duskreach.the_tannery_drains_near_ashbridge",
+   "name": "the tannery drains near Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.millwick",
+   "name": "Millwick",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_shrine_of_the_road",
+   "name": "the shrine of the road",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.eldermere",
+   "name": "Eldermere",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_coopers_yard",
+   "name": "the cooper's yard",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.eldercombe",
+   "name": "Eldercombe",
+   "kind": "settlement",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.ashbridge.guild_hall",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "pulse.rolled",
+    "intent.set",
+    "cmd.resolved",
+    "outcome.recorded"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "chat": "user-20261130-195255-277/originals/chat.jsonl",
+ "checked": 24,
+ "panel_equal_pct": 100,
+ "hud_equal_pct": 100,
+ "hud_modes": {
+  "closed": 24
+ },
+ "display_text_from_parts_pct": 100,
+ "bytes": {
+  "panel": 14647,
+  "hud": 96405,
+  "display_text": 149920
+ },
+ "mismatches": [],
+ "errors": 0,
+ "rows": [
+  {
+   "msg": 6,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 74,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3449,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5198,
+   "err": null
+  },
+  {
+   "msg": 8,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 262,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3449,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 4763,
+   "err": null
+  },
+  {
+   "msg": 10,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 244,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3451,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5103,
+   "err": null
+  },
+  {
+   "msg": 12,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 141,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3500,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 4408,
+   "err": null
+  },
+  {
+   "msg": 14,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 2263,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 6384,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 8450,
+   "err": null
+  },
+  {
+   "msg": 16,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 771,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3770,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6157,
+   "err": null
+  },
+  {
+   "msg": 18,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 83,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3956,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5073,
+   "err": null
+  },
+  {
+   "msg": 22,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 365,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4318,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6399,
+   "err": null
+  },
+  {
+   "msg": 24,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 443,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4510,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6593,
+   "err": null
+  },
+  {
+   "msg": 26,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 1475,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3012,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6680,
+   "err": null
+  },
+  {
+   "msg": 28,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 762,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 2532,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 4525,
+   "err": null
+  },
+  {
+   "msg": 30,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 723,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4603,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 7717,
+   "err": null
+  },
+  {
+   "msg": 34,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 537,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4669,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 7054,
+   "err": null
+  },
+  {
+   "msg": 36,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 1166,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4634,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 8382,
+   "err": null
+  },
+  {
+   "msg": 40,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 244,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 5238,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 7187,
+   "err": null
+  },
+  {
+   "msg": 42,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 348,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4690,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6917,
+   "err": null
+  },
+  {
+   "msg": 44,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 958,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 2524,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5767,
+   "err": null
+  },
+  {
+   "msg": 46,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 587,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 2524,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 4675,
+   "err": null
+  },
+  {
+   "msg": 48,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 1149,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4726,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 8519,
+   "err": null
+  },
+  {
+   "msg": 50,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 110,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4711,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5941,
+   "err": null
+  },
+  {
+   "msg": 52,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 896,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 4095,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 7013,
+   "err": null
+  },
+  {
+   "msg": 54,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 945,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3896,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 6836,
+   "err": null
+  },
+  {
+   "msg": 60,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 0,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3882,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5197,
+   "err": null
+  },
+  {
+   "msg": 62,
+   "status": "applied",
+   "panel_equal": true,
+   "panel_bytes": 101,
+   "hud_mode_matched": "closed",
+   "hud_bytes": 3882,
+   "display_text_from_stored_parts_equal": true,
+   "display_text_bytes": 5366,
+   "err": null
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+Datei | Datei MB | display_text | hud | panel | Swipe-Kopien (gesamt) | davon Anzeigen in Swipe-Kopien | Anteil rekonstruierbarer Anzeigen inkl. Kopien
+user-20261130-195255-277/originals/chat.jsonl | 1.15 | 177 KB | 98 KB | 15 KB | 429 KB | 287 KB | 50 %
+runs/kampf_102/chat_500.jsonl | 7.82 | 1305 KB | 1052 KB | 65 KB | 3208 KB | 2422 KB | 62 %
+runs/mixed_101/chat_1000.jsonl | 16.68 | 2799 KB | 2278 KB | 53 KB | 7136 KB | 5130 KB | 62 %
+runs/mixed_101/chat_5000.jsonl | 88.90 | 15062 KB | 12432 KB | 265 KB | 38334 KB | 27759 KB | 62 %

@@ -1,0 +1,97 @@
+{
+ "chat": "mixed_101/chat_5000.jsonl",
+ "messages": 5001,
+ "cost_ms": {
+  "historyKey_full": 160.22,
+  "actionPrefix_full": 690.57,
+  "service_first_build_both": 824.57,
+  "service_query_unchanged": 5.28,
+  "service_after_append": 4.59,
+  "verify_sweep": 722.91
+ },
+ "mutations": [
+  {
+   "fall": "Text einer alten Antwort geändert (Edit)",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": true,
+   "dienst_full_erkennt": true,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Record über Schreibstelle ersetzt (setRec-artig, neues Objekt)",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": true,
+   "dienst_full_erkennt": true,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Record in place geändert, Zähler erhöht",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": true,
+   "dienst_full_erkennt": true,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Record in place geändert, OHNE Zähler (fremder Schreiber)",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": false,
+   "dienst_full_erkennt": false,
+   "verify_findet_veraltete": 1,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Anzeigefeld in place geändert, OHNE Zähler (nur full-Umfang)",
+   "historyKey_erkennt": false,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": false,
+   "dienst_full_erkennt": false,
+   "verify_findet_veraltete": 1,
+   "nach_verify_mech": false,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Swipe-Wechsel (ST ersetzt mes und extra)",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": true,
+   "dienst_full_erkennt": true,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Nachricht gelöscht",
+   "historyKey_erkennt": true,
+   "actionPrefix_erkennt": true,
+   "dienst_mech_erkennt": true,
+   "dienst_full_erkennt": true,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": true,
+   "nach_verify_full": true
+  },
+  {
+   "fall": "Chat gewechselt (andere Objekte, gleicher Inhalt)",
+   "historyKey_erkennt": false,
+   "actionPrefix_erkennt": false,
+   "dienst_mech_erkennt": false,
+   "dienst_full_erkennt": false,
+   "verify_findet_veraltete": 0,
+   "nach_verify_mech": false,
+   "nach_verify_full": false
+  }
+ ],
+ "recomputed_first": 5001,
+ "recomputed_unchanged": 0,
+ "recomputed_after_append": 2
+}

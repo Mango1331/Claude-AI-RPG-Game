@@ -1,0 +1,27 @@
+npc_103 turns with KNOWN PEOPLE candidates 28, none kept 25, of them with >=120 tokens left unused after packing 0
+u984 used 1376 left 24 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:622
+u986 used 1293 left 107 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:677
+u988 used 1396 left 4 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:938
+u990 used 1294 left 106 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:894
+u992 used 1325 left 75 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:901
+u994 used 1323 left 77 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:956
+u996 used 1399 left 1 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:930,party:157
+u998 used 1365 left 35 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:1027
+quest_107 turns with KNOWN PEOPLE candidates 25, none kept 21, of them with >=120 tokens left unused after packing 0
+u985 used 1616 left -216 overflow 216 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u987 used 1502 left -102 overflow 102 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u989 used 1605 left -205 overflow 205 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u991 used 1604 left -204 overflow 204 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u993 used 1636 left -236 overflow 236 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u995 used 1736 left -336 overflow 336 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+u997 used 1735 left -335 overflow 335 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,goals:40
+u999 used 2161 left -761 overflow 761 allowance 0 kept 0 dropped 3 | dropped prio1 party:108,settlement:34
+npc_103 turns with KNOWN PEOPLE candidates 19, none kept 19, of them with >=120 tokens left unused after packing 1
+u2464 used 1251 left 149 overflow 0 allowance 0 kept 0 dropped 2 | dropped prio1 present:404,party:158,settlement:187
+u2478 used 1388 left 12 overflow 0 allowance 0 kept 0 dropped 1 | dropped prio1 present:169,party:158,settlement:125
+u2480 used 1321 left 79 overflow 0 allowance 0 kept 0 dropped 3 | dropped prio1 present:295,settlement:125
+u2482 used 1375 left 25 overflow 0 allowance 0 kept 0 dropped 1 | dropped prio1 present:275,party:158
+u2486 used 1392 left 8 overflow 0 allowance 0 kept 0 dropped 1 | dropped prio1 present:231,settlement:125
+u2494 used 1382 left 18 overflow 0 allowance 0 kept 0 dropped 2 | dropped prio1 present:337,settlement:125
+u2496 used 1283 left 117 overflow 0 allowance 0 kept 0 dropped 2 | dropped prio1 present:330,party:158,settlement:125
+u2498 used 1370 left 30 overflow 0 allowance 0 kept 0 dropped 1 | dropped prio1 present:336,party:158,settlement:125

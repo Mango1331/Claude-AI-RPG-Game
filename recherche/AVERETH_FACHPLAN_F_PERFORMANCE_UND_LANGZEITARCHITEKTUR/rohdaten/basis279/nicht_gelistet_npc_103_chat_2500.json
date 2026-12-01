@@ -1,0 +1,239 @@
+{
+ "chat": "npc_103/chat_2500.jsonl",
+ "known": 82,
+ "listed": 56,
+ "unlisted": 26,
+ "probes": 12,
+ "resolved": 12,
+ "duplicates": 0,
+ "rows": [
+  {
+   "target": "loc.ashbridge.guild_hall",
+   "name": "Adventurers' Guild hall",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.verge",
+   "name": "public roadside verge outside Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_shrine_of_the_road",
+   "name": "the shrine of the road",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_coopers_yard",
+   "name": "the cooper's yard",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_granary",
+   "name": "the granary",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_chapel",
+   "name": "the chapel",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_tannery_yard",
+   "name": "the tannery yard",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_hunting_lodge",
+   "name": "the hunting lodge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.stoneford_village.the_toll_house",
+   "name": "the toll house",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_old_quarry",
+   "name": "the old quarry",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_river_landing",
+   "name": "the river landing",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_stables",
+   "name": "the stables",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "loc.millbrook_village",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  }
+ ]
+}

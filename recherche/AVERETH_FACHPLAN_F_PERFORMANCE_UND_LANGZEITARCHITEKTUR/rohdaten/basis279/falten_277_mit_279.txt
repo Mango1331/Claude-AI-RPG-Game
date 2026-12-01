@@ -1,0 +1,94 @@
+# Fold der .277-Momentaufnahmen mit der .279-Engine (8ccd337b), 01.12.2026, werkzeuge/falten_pruefen.mjs
+# Spalten: Chat · Nachrichten · Foldfehler · erste Fehler · Dauer eines Vollfolds (ms, einzelner Lauf, CPU dieses Rechners) · Entitäten
+# Natürliche Archive (Repository, testrun_10b):
+testrun_10b/user-20261130-195255-277 (User22, .277) msgs 63 failures 0 [] ms 18 entities 9
+testrun_10b/user-20261130-143042-276 (User21, .276) msgs 49 failures 0 [] ms 10 entities 14
+# Alle 41 synthetischen Momentaufnahmen der Kampagnenregie aus Forschung F (Profile mit Seed, Checkpoints 100–5.000):
+erinnerung_109/chat_100.jsonl msgs 101 failures 0 [] ms 11 entities 7
+erinnerung_109/chat_300.jsonl msgs 301 failures 0 [] ms 19 entities 22
+erinnerung_109/chat_500.jsonl msgs 501 failures 0 [] ms 14 entities 35
+erinnerung_109/chat_1000.jsonl msgs 1001 failures 0 [] ms 33 entities 76
+gegenstaende_108/chat_100.jsonl msgs 101 failures 0 [] ms 7 entities 14
+gegenstaende_108/chat_300.jsonl msgs 301 failures 0 [] ms 28 entities 40
+gegenstaende_108/chat_500.jsonl msgs 501 failures 0 [] ms 35 entities 73
+gegenstaende_108/chat_1000.jsonl msgs 1001 failures 0 [] ms 42 entities 145
+handel_106/chat_100.jsonl msgs 100 failures 0 [] ms 3 entities 14
+handel_106/chat_300.jsonl msgs 301 failures 0 [] ms 13 entities 43
+handel_106/chat_500.jsonl msgs 500 failures 0 [] ms 38 entities 74
+handel_106/chat_1000.jsonl msgs 1001 failures 0 [] ms 56 entities 151
+kampf_102/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 16
+kampf_102/chat_300.jsonl msgs 300 failures 0 [] ms 15 entities 62
+kampf_102/chat_500.jsonl msgs 500 failures 0 [] ms 15 entities 103
+kampf_102/chat_1000.jsonl msgs 1000 failures 0 [] ms 54 entities 223
+kampf_102/chat_2500.jsonl msgs 2501 failures 0 [] ms 177 entities 565
+mixed_101/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 14
+mixed_101/chat_300.jsonl msgs 300 failures 0 [] ms 12 entities 37
+mixed_101/chat_500.jsonl msgs 501 failures 0 [] ms 18 entities 58
+mixed_101/chat_1000.jsonl msgs 1000 failures 0 [] ms 48 entities 125
+mixed_101/chat_2500.jsonl msgs 2500 failures 0 [] ms 75 entities 312
+mixed_101/chat_5000.jsonl msgs 5001 failures 0 [] ms 243 entities 656
+npc_103/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 14
+npc_103/chat_300.jsonl msgs 301 failures 0 [] ms 13 entities 36
+npc_103/chat_500.jsonl msgs 501 failures 0 [] ms 20 entities 52
+npc_103/chat_1000.jsonl msgs 1000 failures 0 [] ms 29 entities 108
+npc_103/chat_2500.jsonl msgs 2500 failures 0 [] ms 72 entities 310
+party_105/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 14
+party_105/chat_300.jsonl msgs 301 failures 0 [] ms 15 entities 44
+party_105/chat_500.jsonl msgs 501 failures 0 [] ms 19 entities 74
+party_105/chat_1000.jsonl msgs 1001 failures 0 [] ms 52 entities 160
+quest_107/chat_100.jsonl msgs 101 failures 0 [] ms 2 entities 12
+quest_107/chat_300.jsonl msgs 301 failures 0 [] ms 12 entities 36
+quest_107/chat_500.jsonl msgs 501 failures 0 [] ms 29 entities 58
+quest_107/chat_1000.jsonl msgs 1001 failures 0 [] ms 53 entities 112
+reisen_104/chat_100.jsonl msgs 101 failures 0 [] ms 2 entities 8
+reisen_104/chat_300.jsonl msgs 301 failures 0 [] ms 9 entities 19
+reisen_104/chat_500.jsonl msgs 500 failures 0 [] ms 14 entities 39
+reisen_104/chat_1000.jsonl msgs 1001 failures 0 [] ms 55 entities 84
+reisen_104/chat_2500.jsonl msgs 2500 failures 0 [] ms 94 entities 211
+# Summe: 43 Chats, 0 Foldfehler
+
+# Gegenprobe mit dem finalen Produkt .279 eddeb001 (GPT-279-01–06), 01.12.2026: dieselben 43 Chats
+erinnerung_109/chat_100.jsonl msgs 101 failures 0 [] ms 11 entities 7
+erinnerung_109/chat_300.jsonl msgs 301 failures 0 [] ms 13 entities 22
+erinnerung_109/chat_500.jsonl msgs 501 failures 0 [] ms 14 entities 35
+erinnerung_109/chat_1000.jsonl msgs 1001 failures 0 [] ms 37 entities 76
+gegenstaende_108/chat_100.jsonl msgs 101 failures 0 [] ms 9 entities 14
+gegenstaende_108/chat_300.jsonl msgs 301 failures 0 [] ms 19 entities 40
+gegenstaende_108/chat_500.jsonl msgs 501 failures 0 [] ms 31 entities 73
+gegenstaende_108/chat_1000.jsonl msgs 1001 failures 0 [] ms 49 entities 145
+handel_106/chat_100.jsonl msgs 100 failures 0 [] ms 10 entities 14
+handel_106/chat_300.jsonl msgs 301 failures 0 [] ms 14 entities 43
+handel_106/chat_500.jsonl msgs 500 failures 0 [] ms 28 entities 74
+handel_106/chat_1000.jsonl msgs 1001 failures 0 [] ms 71 entities 151
+kampf_102/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 16
+kampf_102/chat_300.jsonl msgs 300 failures 0 [] ms 11 entities 62
+kampf_102/chat_500.jsonl msgs 500 failures 0 [] ms 13 entities 103
+kampf_102/chat_1000.jsonl msgs 1000 failures 0 [] ms 48 entities 223
+kampf_102/chat_2500.jsonl msgs 2501 failures 0 [] ms 198 entities 565
+mixed_101/chat_100.jsonl msgs 101 failures 0 [] ms 4 entities 14
+mixed_101/chat_300.jsonl msgs 300 failures 0 [] ms 14 entities 37
+mixed_101/chat_500.jsonl msgs 501 failures 0 [] ms 23 entities 58
+mixed_101/chat_1000.jsonl msgs 1000 failures 0 [] ms 33 entities 125
+mixed_101/chat_2500.jsonl msgs 2500 failures 0 [] ms 83 entities 312
+mixed_101/chat_5000.jsonl msgs 5001 failures 0 [] ms 252 entities 656
+npc_103/chat_100.jsonl msgs 101 failures 0 [] ms 4 entities 14
+npc_103/chat_300.jsonl msgs 301 failures 0 [] ms 12 entities 36
+npc_103/chat_500.jsonl msgs 501 failures 0 [] ms 18 entities 52
+npc_103/chat_1000.jsonl msgs 1000 failures 0 [] ms 32 entities 108
+npc_103/chat_2500.jsonl msgs 2500 failures 0 [] ms 62 entities 310
+party_105/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 14
+party_105/chat_300.jsonl msgs 301 failures 0 [] ms 16 entities 44
+party_105/chat_500.jsonl msgs 501 failures 0 [] ms 30 entities 74
+party_105/chat_1000.jsonl msgs 1001 failures 0 [] ms 37 entities 160
+quest_107/chat_100.jsonl msgs 101 failures 0 [] ms 7 entities 12
+quest_107/chat_300.jsonl msgs 301 failures 0 [] ms 13 entities 36
+quest_107/chat_500.jsonl msgs 501 failures 0 [] ms 30 entities 58
+quest_107/chat_1000.jsonl msgs 1001 failures 0 [] ms 57 entities 112
+reisen_104/chat_100.jsonl msgs 101 failures 0 [] ms 3 entities 8
+reisen_104/chat_300.jsonl msgs 301 failures 0 [] ms 11 entities 19
+reisen_104/chat_500.jsonl msgs 500 failures 0 [] ms 15 entities 39
+reisen_104/chat_1000.jsonl msgs 1001 failures 0 [] ms 35 entities 84
+reisen_104/chat_2500.jsonl msgs 2500 failures 0 [] ms 75 entities 211
+testrun_10b/user-20261130-195255-277 (User22, .277) msgs 63 failures 0 [] ms 10 entities 9
+testrun_10b/user-20261130-143042-276 (User21, .276) msgs 49 failures 0 [] ms 8 entities 14
+# Summe eddeb001: 43 Chats, 0 Foldfehler

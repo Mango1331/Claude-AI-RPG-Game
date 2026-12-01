@@ -1,0 +1,5 @@
+# python3 -I ideenregister/register.py · 01.12.2026 · Veröffentlichungsstand: main 3724ab2c plus Fachplan F · volle Historie (kein flacher Klon) · Exitcode 0
+Register: 181 Einträge, 318 Entscheidungen, 409 historische Kennungen, 362 Aliase
+Umsetzung: umgesetzt 33, nicht umgesetzt 103, teilweise 44, ungeklärt 1
+Entscheidung: beschlossen 97, zurückgestellt 34, vorgeschlagen 35, gewünscht 11, zur Entscheidung 4
+OK

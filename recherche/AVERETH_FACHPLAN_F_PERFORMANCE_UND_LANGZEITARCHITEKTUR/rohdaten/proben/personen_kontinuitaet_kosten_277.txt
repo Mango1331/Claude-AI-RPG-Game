@@ -1,0 +1,3 @@
+{"chat":"npc_103/chat_1000.jsonl","messages":1000,"named_absent":88,"memories":972,"no_query":{"ms":12,"hits":3},"with_name":{"ms":11.2,"hits":3}}
+{"chat":"npc_103/chat_2500.jsonl","messages":2500,"named_absent":279,"memories":2460,"no_query":{"ms":102.1,"hits":0},"with_name":{"ms":115,"hits":2}}
+{"chat":"mixed_101/chat_5000.jsonl","messages":5001,"named_absent":402,"memories":4016,"no_query":{"ms":201.7,"hits":3},"with_name":{"ms":190.4,"hits":3}}

@@ -1,0 +1,239 @@
+{
+ "chat": "mixed_101/chat_5000.jsonl",
+ "known": 152,
+ "listed": 132,
+ "unlisted": 20,
+ "probes": 12,
+ "resolved": 12,
+ "duplicates": 0,
+ "rows": [
+  {
+   "target": "loc.ashbridge.verge",
+   "name": "public roadside verge outside Ashbridge",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_market_square",
+   "name": "the market square",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_crossroads_shrine",
+   "name": "the crossroads shrine",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_old_quarry",
+   "name": "the old quarry",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_north_gate",
+   "name": "the north gate",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.hollowbrook_village.the_smithy",
+   "name": "the smithy",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_well_square",
+   "name": "the well square",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_coopers_yard",
+   "name": "the cooper's yard",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_herb_garden",
+   "name": "the herb garden",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_tannery_yard",
+   "name": "the tannery yard",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_ruined_tower",
+   "name": "the ruined tower",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  },
+  {
+   "target": "loc.ashbridge.the_woodcutters_camp",
+   "name": "the woodcutters' camp",
+   "kind": "site",
+   "action": "context",
+   "err": null,
+   "resolved_to_existing": true,
+   "new_places": [],
+   "duplicate_by_name": false,
+   "scene_at_after": "realm.duskreach.the_orchard_edge_near_ashbridge",
+   "event_types": [
+    "turn.begun",
+    "cmd.interpreted",
+    "intent.set",
+    "cmd.resolved",
+    "pulse.rolled",
+    "outcome.recorded"
+   ]
+  }
+ ]
+}

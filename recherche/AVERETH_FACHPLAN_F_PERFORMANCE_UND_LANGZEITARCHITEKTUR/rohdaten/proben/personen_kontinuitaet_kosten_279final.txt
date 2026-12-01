@@ -1,0 +1,5 @@
+{"chat":"npc_103/chat_1000.jsonl","messages":1000,"named_absent":88,"memories":972,"no_query":{"ms":25.6,"hits":3},"with_name":{"ms":28.1,"hits":3}}
+{"chat":"npc_103/chat_2500.jsonl","messages":2500,"named_absent":279,"memories":2460,"no_query":{"ms":232.8,"hits":0},"with_name":{"ms":245.9,"hits":2}}
+{"chat":"mixed_101/chat_2500.jsonl","messages":2500,"named_absent":189,"memories":1984,"no_query":{"ms":99.2,"hits":3},"with_name":{"ms":100.7,"hits":3}}
+{"chat":"mixed_101/chat_5000.jsonl","messages":5001,"named_absent":402,"memories":4016,"no_query":{"ms":590.9,"hits":3},"with_name":{"ms":554.4,"hits":3}}
+{"chat":"erinnerung_109/chat_1000.jsonl","messages":1001,"named_absent":56,"memories":916,"no_query":{"ms":17.2,"hits":0},"with_name":{"ms":18.2,"hits":1}}

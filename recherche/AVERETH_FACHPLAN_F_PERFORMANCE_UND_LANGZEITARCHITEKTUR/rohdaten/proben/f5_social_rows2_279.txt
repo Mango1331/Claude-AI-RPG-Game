@@ -1,0 +1,3 @@
+npc_103 KNOWN PEOPLE leer in 25 Zuegen; davon present verworfen 20; davon mit gelieferten named/relevant/lore/dungeon 9 (Summe 1108 Tokens)
+quest_107 KNOWN PEOPLE leer in 21 Zuegen; davon present verworfen 6; davon mit gelieferten named/relevant/lore/dungeon 0 (Summe 0 Tokens)
+npc_103 KNOWN PEOPLE leer in 19 Zuegen; davon present verworfen 16; davon mit gelieferten named/relevant/lore/dungeon 3 (Summe 261 Tokens)

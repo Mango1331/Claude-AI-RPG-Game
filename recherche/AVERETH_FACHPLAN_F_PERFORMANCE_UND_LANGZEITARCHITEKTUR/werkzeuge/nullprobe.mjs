@@ -1,0 +1,72 @@
+// Read-only probe: imports the frozen .279 engine, never writes to it. Checks missing-key vs null handling in parseExtraction.
+//   node nullprobe.mjs <checkout>/avereth-engine   (Fachplan F · F3: fehlender Schlüssel gegen null je Deltatyp)
+import fs from 'node:fs';
+import path from 'node:path';
+const ENGINE = process.argv[2];
+const imp = (p) => import(path.join(ENGINE, p));
+const { parseExtraction, extractorSystem, extractorUser, worldVocab, deltaVocabularyText } = await imp('src/v4/extract.js');
+const { loadContentPack } = await imp('src/content.js');
+const content = await loadContentPack(async (name) => JSON.parse(fs.readFileSync(path.join(ENGINE, 'content', name), 'utf8')));
+const vocab = content.deltaVocab;
+const ids = { places: ['loc.a', 'loc.b'], quests: ['quest.x'], objects: ['obj.knife'] };
+const run = (label, answer, expectedKeys = {}) => {
+  const r = parseExtraction(JSON.stringify(answer), vocab, ids, expectedKeys, {});
+  console.log(label.padEnd(48), 'valid', r.valid, 'complete', r.complete, 'rejected', r.rejected.length, (r.errors || []).slice(0, 2).join(' | ').slice(0, 220));
+};
+const line = { what: 'bread', kind: 'goods', service: null, qty: 1, price_cp: 2, said: 'two copper', phase: 'firm', condition: null, pricing: { basis: 'total', quote: 'two copper' } };
+const { service, ...lineNoService } = line;
+run('offer line service:null', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.x', lines: [line] }] });
+run('offer line service missing', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.x', lines: [lineNoService] }] });
+run('offer line pricing missing', { expected: {}, deltas: [{ seq: 1, type: 'offer', seller: 'npc.x', lines: [{ ...line, pricing: undefined }] }] });
+const arriveNew = (at) => ({ expected: {}, deltas: [{ seq: 1, type: 'arrive', at }] });
+run('arrive new place parent:null', arriveNew({ new: { name: 'Mill', kind: 'site', parent: null } }));
+run('arrive new place parent missing', arriveNew({ new: { name: 'Mill', kind: 'site' } }));
+run('expected approach standpoint:null', { expected: { 1: { standpoint: null } }, deltas: [] }, { 1: 'approach' });
+run('expected approach standpoint missing', { expected: { 1: {} }, deltas: [] }, { 1: 'approach' });
+run('expected sell price_cp:null', { expected: { 1: { sold: false, price_cp: null } }, deltas: [] }, { 1: 'sell' });
+run('expected sell price_cp missing', { expected: { 1: { sold: false } }, deltas: [] }, { 1: 'sell' });
+run('expected desk handled_by missing', { expected: { 1: {} }, deltas: [] }, { 1: 'desk' });
+run('expected go at missing', { expected: { 1: { arrived: false } }, deltas: [] }, { 1: 'go' });
+run('expected go at:null', { expected: { 1: { arrived: false, at: null } }, deltas: [] }, { 1: 'go' });
+const cr = { seq: 1, type: 'creature.new', ref: 'wolf', species: 'wolf', anchor: 'wolf', desc: ['grey'], count: 1, present: true };
+run('creature.new full (nullables omitted)', { expected: {}, deltas: [cr] });
+run('creature.new count:null', { expected: {}, deltas: [{ ...cr, count: null }] });
+run('creature.new count missing', { expected: {}, deltas: [(({ count, ...x }) => x)(cr)] });
+run('creature.new anchor:null', { expected: {}, deltas: [{ ...cr, anchor: null }] });
+run('creature.new anchor missing', { expected: {}, deltas: [(({ anchor, ...x }) => x)(cr)] });
+run('creature.new desc:null', { expected: {}, deltas: [{ ...cr, desc: null }] });
+run('creature.new desc missing', { expected: {}, deltas: [(({ desc, ...x }) => x)(cr)] });
+const pn = { seq: 1, type: 'person.new', ref: 'clerk', role: 'clerk', desc: [], present: true };
+run('person.new nullables omitted', { expected: {}, deltas: [pn] });
+run('person.new who:null (K1.2 readAsMeant)', { expected: {}, deltas: [{ ...pn, who: null }] });
+run('person.new who:"x" (other)', { expected: {}, deltas: [{ ...pn, who: 'x' }] });
+run('memory who:null', { expected: {}, deltas: [{ seq: 1, type: 'memory', text: 't', who: null, imp: 1 }] });
+run('memory who missing', { expected: {}, deltas: [{ seq: 1, type: 'memory', text: 't', imp: 1 }] });
+const on = { seq: 1, type: 'object.new', name: 'Primer', kind: 'document', qty: 1, holder: 'npc.x', teaches: { source: 'manual' } };
+run('object.new teaches w/o fn/tags/aspects', { expected: {}, deltas: [on] });
+run('object.new teaches:{} (source missing)', { expected: {}, deltas: [{ ...on, teaches: {} }] });
+const cg = { seq: 1, type: 'coin.gift', from: 'npc.x', cp: 5, why: 'thanks', money: { quote: 'five copper' } };
+run('coin.gift money w/o currency_quote', { expected: {}, deltas: [cg] });
+run('top-level scene missing', { expected: {}, deltas: [] });
+run('top-level scene null', { scene: null, expected: {}, deltas: [] });
+run('top-level expected missing', { deltas: [] });
+run('delta scene missing (fact)', { expected: {}, deltas: [{ seq: 1, type: 'fact', s: 'a', p: 'b', o: 'c' }] });
+run('learn s:"name" p missing (K1.2)', { expected: {}, deltas: [{ seq: 1, type: 'learn', who: 'npc.x', s: 'name', o: 'Alaric', how: 'told' }] });
+const th = { seq: 1, type: 'thread', text: 't', kind: 'rumor', status: 'open' };
+run('thread nullables omitted', { expected: {}, deltas: [th] });
+const qr = { seq: 1, type: 'quest.ready', quest: 'quest.x', note: 'done' };
+run('quest.ready alternative omitted', { expected: {}, deltas: [qr] });
+// sizes
+const v = worldVocab(vocab, { meta: {}, quests: {} });
+const sys = extractorSystem(v);
+console.log('\nsystem chars', sys.length, 'rules section ends at', sys.indexOf('FORMAT RULES'), 'deltas section at', sys.indexOf('\nDeltas:\n'));
+for (const t of ['party', 'position', 'hostile', 'offer', 'coin.gift', 'quest.ready', 'aware', 'intent', 'overreach']) {
+  const at = sys.indexOf(`\n- ${t} {`);
+  const end = sys.indexOf('\n- ', at + 3);
+  console.log(`delta ${t}`.padEnd(20), 'offset', at, 'line chars', (end > 0 ? end : sys.length) - at, 'share of system', ((at / sys.length) * 100).toFixed(1) + '%');
+}
+const r30 = sys.indexOf('For every active Guild contract in the CATALOG');
+console.log('rule 30 offset', r30, 'len', 574);
+const u = extractorUser({ catalog: 'CATALOG: –', actions: 'none', expectedKeys: {}, vocab: v, reply: 'x' });
+console.log('QUEST OUTCOME CHECK chars', u.length - u.indexOf('QUEST OUTCOME CHECK'));
+console.log('vocab deltas', v.deltas.length, 'vocab text chars', deltaVocabularyText(v).length);

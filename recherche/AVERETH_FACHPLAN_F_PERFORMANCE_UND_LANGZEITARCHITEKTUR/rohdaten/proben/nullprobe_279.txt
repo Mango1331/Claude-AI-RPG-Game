@@ -1,0 +1,48 @@
+offer line service:null                          valid true complete true rejected 0 
+offer line service missing                       valid true complete true rejected 1 $.deltas[0] (offer): .lines[0]: missing required "service"
+offer line pricing missing                       valid true complete true rejected 0 
+arrive new place parent:null                     valid true complete true rejected 0 
+arrive new place parent missing                  valid true complete true rejected 1 $.deltas[0] (arrive): .at: matches none of anyOf
+expected approach standpoint:null                valid true complete true rejected 0 
+expected approach standpoint missing             valid true complete false rejected 0 $.expected.1: missing required "standpoint" | expected key "1" not answered or invalid
+expected sell price_cp:null                      valid true complete true rejected 0 
+expected sell price_cp missing                   valid true complete false rejected 0 $.expected.1: missing required "price_cp" | expected key "1" not answered or invalid
+expected desk handled_by missing                 valid true complete true rejected 0 
+expected go at missing                           valid true complete true rejected 0 
+expected go at:null                              valid true complete true rejected 0 
+creature.new full (nullables omitted)            valid true complete true rejected 0 
+creature.new count:null                          valid true complete true rejected 1 $.deltas[0] (creature.new): .count: expected integer, got null
+creature.new count missing                       valid true complete true rejected 0 
+creature.new anchor:null                         valid true complete true rejected 1 $.deltas[0] (creature.new): .anchor: expected string, got null
+creature.new anchor missing                      valid true complete true rejected 1 $.deltas[0] (creature.new): : missing required "anchor"
+creature.new desc:null                           valid true complete true rejected 0 
+creature.new desc missing                        valid true complete true rejected 0 
+person.new nullables omitted                     valid true complete true rejected 0 
+person.new who:null (K1.2 readAsMeant)           valid true complete true rejected 0 
+person.new who:"x" (other)                       valid true complete true rejected 1 $.deltas[0] (person.new): : unexpected property "who"
+memory who:null                                  valid true complete true rejected 1 $.deltas[0] (memory): .imp: 1 < 6
+memory who missing                               valid true complete true rejected 1 $.deltas[0] (memory): .imp: 1 < 6
+object.new teaches w/o fn/tags/aspects           valid true complete true rejected 0 
+object.new teaches:{} (source missing)           valid true complete true rejected 1 $.deltas[0] (object.new): .teaches: missing required "source"
+coin.gift money w/o currency_quote               valid true complete true rejected 0 
+top-level scene missing                          valid true complete true rejected 0 
+top-level scene null                             valid true complete true rejected 0 
+top-level expected missing                       valid true complete true rejected 0 
+delta scene missing (fact)                       valid true complete true rejected 0 
+learn s:"name" p missing (K1.2)                  valid true complete true rejected 1 $.deltas[0] (learn): : missing required "p"
+thread nullables omitted                         valid true complete true rejected 0 
+quest.ready alternative omitted                  valid true complete true rejected 0 
+
+system chars 55385 rules section ends at 21153 deltas section at 29485
+delta party          offset 29493 line chars 1901 share of system 53.3%
+delta position       offset 46238 line chars 620 share of system 83.5%
+delta hostile        offset 45831 line chars 407 share of system 82.7%
+delta offer          offset 40746 line chars 843 share of system 73.6%
+delta coin.gift      offset 42543 line chars 1265 share of system 76.8%
+delta quest.ready    offset 44711 line chars 501 share of system 80.7%
+delta aware          offset 46858 line chars 184 share of system 84.6%
+delta intent         offset 47042 line chars 431 share of system 84.9%
+delta overreach      offset 53573 line chars 280 share of system 96.7%
+rule 30 offset 13603 len 574
+QUEST OUTCOME CHECK chars 318
+vocab deltas 38 vocab text chars 25639

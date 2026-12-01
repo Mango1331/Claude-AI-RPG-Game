@@ -2659,10 +2659,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen."
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen."
   },
   {
    "id": "WELT-03",
@@ -4301,10 +4305,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen."
   },
   {
    "id": "NPC-03",
@@ -5382,10 +5390,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen."
   },
   {
    "id": "PARTY-02",
@@ -10170,10 +10182,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
+     "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen."
   },
   {
    "id": "UI-02",

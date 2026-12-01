@@ -1,0 +1,581 @@
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index 2d151e7c..3a6c5c4c 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -406,8 +406,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         drawTacticAsk(s,!!d);
+         updateStatus();
+     }
+-    // .279 (K4.1, variant C): the chosen target and the reach of the chosen attack in the combat line, and under each
+-    // band to Alaric the band to that target; all from the panel's own data (lineBand), no distance measured here
++    // .279 (K4.1, variant C; GPT-279-06): the chosen target's marker and the reach of the chosen attack in the passive
++    // combat line, and under each band to Alaric the band to that target; all from the panel's own data (lineBand), no
++    // distance measured here. The line has no buttons: choosing stays with the table and the skill row.
+     function markLine(){
+         const line=activePanel?.querySelector('[data-line-bands]');
+         if(!line)return;
+@@ -418,6 +419,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         const of=choice.target?bands[choice.target] || {}:{};
+         const name=choice.target?[...activePanel.querySelectorAll('[data-avereth-select-target]')].find(b=>b.dataset.averethSelectTarget===choice.target)?.firstChild?.textContent?.trim():'';
+         activePanel.querySelectorAll('[data-line-of]').forEach(el=>{const b=of[el.dataset.lineOf];el.textContent=b && name?`to ${name}: ${b}`:'';});
++        line.querySelectorAll('[data-line-id]').forEach(el=>el.toggleAttribute('data-line-chosen',!!choice.target && el.dataset.lineId===choice.target));
+     }
+     // .279 (K4.2): "Taktik anfragen" in the action draft: the party tab's request (same options, same command)
+     let tacticStamp=null;
+diff --git a/avereth-engine/src/hud.js b/avereth-engine/src/hud.js
+index ec597da7..73b5dccd 100644
+--- a/avereth-engine/src/hud.js
++++ b/avereth-engine/src/hud.js
+@@ -262,32 +262,28 @@ function effectShort(skill) {
+ }
+ 
+ /**
+- * .279 (K4.1, User22 R5/U4): the combat line. Wide: the line itself (variant B), each point with its band to Alaric,
+- * figures stacked where they stand, a dashed mark where one stood before it moved since his last action. Narrow: the
+- * line folds away and the target table below is the list (variant D). The chosen target and the reach of the chosen
+- * attack are marked by the action composer (variant C) from these data: the figure buttons are the table's own target
+- * buttons, data-line-reach is each point's band to Alaric, data-line-bands the band between every two figures. All
++ * .279 (K4.1, User22 R5/U4; GPT-279-06): the combat line, a passive position overview. A thin track with its seven
++ * points (each with its band to Alaric), a small marker per figure in its side's colour and shape with its name under
++ * the point, several figures on one point side by side, a faint hollow ring where one stood before it moved since his
++ * last action. No buttons and no HP: choosing stays with the table and the skill row; the action composer only
++ * highlights the chosen target's marker (data-line-id) and shades the points the chosen attack reaches
++ * (data-line-reach, data-line-range), and writes the band to the chosen target into the table (data-line-bands). All
+  * values come from src/ui/model/combat_line.js (enc.line.x, lineBand); nothing here measures a distance.
+  */
+ function combatLineHtml(line) {
+     const attr = (v) => esc(v).replace(/"/g, '&quot;');
+     const side = (f) => (f.side === 'pc' ? 'pc' : f.side === 'hostile' ? 'hostile' : f.side === 'ally' ? 'ally' : 'other');
+-    const hp = (f) => (f.hp === null ? '' : ` <small class="avereth-line-hp">${f.hp}/${f.max}</small>`);
+-    const fig = (f) => {
+-        const tip = f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`;
+-        const cls = `avereth-line-fig avereth-line-${side(f)}${f.moveOnly ? ' avereth-line-moveonly' : ''}`;
+-        return f.side === 'pc'
+-            ? `<span class="${cls}" title="${attr(tip)}">Alaric${hp(f)}</span>`
+-            : `<button type="button" class="${cls}" data-avereth-select-target="${esc(f.id)}" title="${attr(tip)}">${esc(f.label)}${hp(f)}</button>`;
+-    };
+-    const ghost = (f) => `<span class="avereth-line-fig avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}">${esc(f.label)} <small>before</small></span>`;
+-    const cells = line.cells.map((c) => {
++    const tip = (f) => (f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`);
++    const dot = (f) => `<span class="avereth-line-dot avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}"></span>`;
++    const ghost = (f) => `<span class="avereth-line-dot avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}"></span>`;
++    const name = (f) => `<span class="avereth-line-name avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}">${esc(f.label)}</span>`;
++    const points = line.cells.map((c) => {
+         const here = line.figures.filter((f) => f.x === c.x);
+         const was = line.figures.filter((f) => f.before === c.x);
+-        return `<div class="avereth-line-cell${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}"><span class="avereth-line-band" title="${attr(`${c.band} from Alaric`)}">${esc(c.band)}</span>${here.map(fig).join('')}${was.map(ghost).join('')}</div>`;
++        return `<div class="avereth-line-point${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}" title="${attr(`${c.band} from Alaric`)}"><span class="avereth-line-band">${esc(c.band)}</span><span class="avereth-line-dots">${here.map(dot).join('')}${was.map(ghost).join('')}</span>${here.length ? `<span class="avereth-line-names">${here.map(name).join('')}</span>` : ''}</div>`;
+     }).join('');
+-    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <strong class="avereth-line-moveonly-note">moved, no attack</strong>' : ''}`).join(' · ');
+-    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · bands from Alaric · same field = ENGAGED</div><div class="avereth-line-grid">${cells}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
++    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <span class="avereth-line-moveonly-note">(moved, no attack)</span>' : ''}`).join(' · ');
++    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · same point = ENGAGED</div><div class="avereth-line-track">${points}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
+ }
+ 
+ function combatHud(state, content) {
+diff --git a/avereth-engine/src/knowledge.js b/avereth-engine/src/knowledge.js
+index 9f3dd565..a7318c6d 100644
+--- a/avereth-engine/src/knowledge.js
++++ b/avereth-engine/src/knowledge.js
+@@ -9,6 +9,8 @@
+ // NPCs never read world truth directly: the context builder only shows them their own knowledge rows.
+ import { normText, hash32, formatClock } from './util.js';
+ import { sceneHandle } from './v4/scene_handles.js';
++import { SPEECH_TAG } from './v4/finance_evidence.js';
++import { narratedEvent } from './v4/narration_evidence.js';
+ 
+ // Predicates are normalised so that "state"/"condition" and "status" are the same slot. FUNCTIONAL predicates hold
+ // one current value per subject (a new value ends the old one); all other predicates may hold several values.
+@@ -235,41 +237,81 @@ function mentionsIn(state, ids, text, skip = new Set()) {
+     return out.sort((a, b) => a.at - b.at);
+ }
+ const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.full) || (spoken(text, parts.given) && spoken(text, parts.surname)) : spoken(text, parts[part]));
++// .279 (GPT-279-02..04): one reading of the reply's evidence, for who says a name, who reads a document and who leaves
++// after saying what: the quotes of a paragraph with their speaker by the tag at the quote (the shared speech verbs and
++// passages of finance_evidence.js), a reading sentence as a narrated event (narration_evidence.js: not negated, planned,
++// remembered or hearsay), a document by what its own record carries.
++const lastSentence = (text) => String(text).split(/(?<=[.!?…])\s+/).at(-1) || '';
++const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPEECH_TAG}\\b`, 'i');
+ /**
+- * Who speaks this quote: the person its own sentence attributes it to (the first one named after it, "… ," the clerk
+- * says; else the last one named before it, The clerk said, "…"; a pronoun there is the last person named before it in
+- * the paragraph), or null.
++ * The quotes of one paragraph and who speaks each: a tag before it (the sentence names its speaker and leads into the
++ * quote with a comma or colon: Maren whispered, "…"); a tag after a quote left open ("…," Dole said; "…!" Dole
++ * whispered; "…," she said); else the same speaker going on when nobody else is named since their quote, or the one
++ * person named in the sentence right before it (Dole grinned. "…"). A name in the sentence after a closed quote is no
++ * tag ("Alaric." Dole looked startled.).
+  */
+-function speakerOf(state, people, para, at, end) {
+-    const after = para.slice(end).split(/(?<=[.!?…])\s/)[0];
+-    const before = para.slice(0, at);
+-    // a tag led by a pronoun ('," she said, and pushed one stack across to Dole') is the person told of before it, not
+-    // the next name in the sentence
+-    const tagged = PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, ''));
+-    const firstAfter = tagged ? null : mentionsIn(state, people, after)[0];
+-    if (firstAfter) return firstAfter.id;
+-    const sentence = before.slice(Math.max(before.lastIndexOf('. '), before.lastIndexOf('! '), before.lastIndexOf('? '), before.lastIndexOf('\u201d '), -1) + 1);
+-    const lastBefore = mentionsIn(state, people, sentence).at(-1);
+-    if (lastBefore) return lastBefore.id;
+-    if (PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, '')) || PRONOUN.test(sentence.trim())) return mentionsIn(state, people, before).at(-1)?.id || null;
+-    return null;
++function quotesIn(state, people, para) {
++    const plain = para.replace(QUOTES, (m) => ' '.repeat(m.length));
++    const out = [];
++    let prev = null;
++    for (const q of para.matchAll(QUOTES)) {
++        const at = q.index, end = at + q[0].length, text = q[1].trim();
++        const clause = lastSentence(plain.slice(0, at));
++        const lastNamed = (upto) => mentionsIn(state, people, plain.slice(0, upto)).at(-1)?.id || null;
++        let by = null;
++        if (/[,:]\s*$/.test(clause)) {
++            const m = mentionsIn(state, people, clause)[0];
++            by = m ? m.id : PRONOUN.test(clause) ? lastNamed(at - clause.length) : null;
++        }
++        if (!by && /[,?!—–…-]$/.test(text)) {
++            const tag = /^\s*([^.!?;:]*)/.exec(plain.slice(end))[1];
++            const words = tag.trim().split(/\s+/).filter(Boolean);
++            if (words.length && (text.endsWith(',') || SPOKEN_AFTER.test(tag) || words.length <= 2)) {
++                const m = mentionsIn(state, people, tag)[0];
++                if (m && tag.slice(0, m.at).trim().split(/\s+/).filter(Boolean).length <= 1) by = m.id;
++                else if (!m && PRONOUN.test(tag)) by = lastNamed(at);
++            }
++        }
++        if (!by) {
++            const since = plain.slice(prev ? prev.end : 0, at);
++            const named = new Set(mentionsIn(state, people, since).map((m) => m.id));
++            if (prev?.by && !named.size) by = prev.by;
++            else {
++                const beat = new Set(mentionsIn(state, people, clause.trim() ? clause : lastSentence(since.trim())).map((m) => m.id));
++                if (beat.size === 1) by = [...beat][0];
++            }
++        }
++        out.push({ at, end, text, by });
++        prev = out.at(-1);
++    }
++    return out;
+ }
+ /**
+  * Does this person say the name in their own direct speech in this reply? With a reported speaker (explicit), a quote
+- * no sentence attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph
+- * just before it ("Alaric. Two of you." after the keeper took his plate).
++ * no tag attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph just before
++ * it ("Alaric. Two of you." after the keeper took his plate).
+  */
+ function speaksName(state, id, part, prose, people, { explicit = false } = {}) {
+     const parts = pcNameParts(state);
+     const paras = paragraphs(prose);
+-    return paras.some((para, i) => [...para.matchAll(QUOTES)].some((q) => {
+-        if (!namedIn(q[1], parts, part)) return false;
+-        const by = speakerOf(state, people, para, q.index, q.index + q[0].length);
+-        if (by) return by === id;
++    return paras.some((para, i) => quotesIn(state, people, para).some((q) => {
++        if (!namedIn(q.text, parts, part)) return false;
++        if (q.by) return q.by === id;
+         if (!explicit || mentionsIn(state, people, para.replace(QUOTES, ' ')).length) return false;
+         return mentionsIn(state, people, paras[i - 1] || '').at(-1)?.id === id;
+     }));
+ }
++/**
++ * .279 (GPT-279-02): does this document of his carry this value? The Guild plate is his registration and carries his
++ * names; any other document carries only what its own record names (its name, its marks). No other store of documents.
++ */
++export function documentCarries(state, doc, value) {
++    const flat = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
++    const v = flat(value);
++    if (!doc || !v) return false;
++    if (doc.id === 'obj.guild_plate' && Object.values(pcNameParts(state)).some((n) => n && flat(n) === v)) return true;
++    return ` ${flat([doc.name, ...(doc.marks || []).map((m) => m.text), doc.desc, doc.text].filter(Boolean).join(' '))} `.includes(` ${v} `);
++}
+ /** Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence? */
+ function readsDocument(state, id, doc, prose, people) {
+     const label = normText(String(doc.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+@@ -283,6 +325,10 @@ function readsDocument(state, id, doc, prose, people) {
+             seen += ` ${sentence}`;
+             const t = ` ${normText(sentence).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
+             if (!t.includes(` ${label} `) || !READING.test(sentence)) return false;
++            // a reading the reply tells as happening: the reader's own clause up to the document (not "did not read", not
++            // planned or remembered); the document's own words (a letter, a message) are what is read, no hearsay
++            const head = sentence.slice(0, Math.max(0, normText(sentence).indexOf(label.split(' ')[0]))).replace(QUOTES, ' ').trim();
++            if (!narratedEvent(prose, head.split(/\s+/).length >= 2 ? head : sentence, { minWords: 2 }).ok) return false;
+             const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
+             // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
+             // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
+@@ -296,18 +342,23 @@ function readsDocument(state, id, doc, prose, people) {
+ // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
+ const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
+ /**
+- * Does this reply have this person say something in their own direct speech before it tells them leaving? A speaker who
+- * goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing his
+- * leave first); being here at the start is no licence for anything later. Without a sentence of leaving, their speech is
+- * enough.
++ * Did this person say the reported statement in their own direct speech before the reply tells them leaving? A speaker
++ * who goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing
++ * his leave first). .279 (GPT-279-04): the statement the report gives (a thread's text) is matched to their own quote by
++ * its words; another remark before the leaving is no licence, and nothing said after it counts. Being here at the start
++ * licenses nothing. Without a sentence of leaving, their saying it is enough.
+  */
+-export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || []) {
++export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null) {
+     const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
++    const stem = (w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '') : w);
++    const words = (t) => new Set(sig(t).map(stem));
++    const told = statement ? words(statement) : null;
++    const means = (text) => !told || [...words(text)].filter((w) => told.has(w)).length >= 2;
+     let offset = 0, said = null, left = null;
+     for (const para of paragraphs(prose)) {
+         const at = String(prose).indexOf(para, offset);
+         offset = at + para.length;
+-        for (const q of para.matchAll(QUOTES)) if (said === null && speakerOf(state, people, para, q.index, q.index + q[0].length) === id) said = at + q.index;
++        for (const q of quotesIn(state, people, para)) if (said === null && q.by === id && means(q.text)) said = at + q.at;
+         if (left === null && mentionsIn(state, people, para).some((m) => m.id === id)) {
+             const outside = para.replace(QUOTES, (m) => ' '.repeat(m.length));
+             const d = DEPARTURE.exec(outside);
+@@ -341,15 +392,21 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
+     // a legacy V3 campaign keeps no such things and takes the reply's word for a thing read, as before
+     if (from && !doc && !state.entities[from] && state.meta?.runtime !== 'v4') return { source: 'witnessed' };
+     if (from && !doc) return { why: `"${String(from).slice(0, 40)}" is no person here and no document of his he holds` };
++    if (doc && !documentCarries(state, doc, parts[part])) return { why: `his ${doc.name} does not carry this name` };
+     if (doc) return readsDocument(state, who, doc, prose, people) ? { source: `read:${doc.id}` } : { why: `the reply does not show ${who} reading or being shown his ${doc.name}` };
+     // no source reported: what the reply itself shows (his own words; a knower saying it; a document of his read)
+     if (said) return { source: 'told:pc' };
+     const teller = [...here].find((id) => knower(id) && speaksName(state, id, part, prose, people));
+     if (teller) return { source: `told:${teller}` };
+-    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && readsDocument(state, who, o, prose, people));
++    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && documentCarries(state, o, parts[part]) && readsDocument(state, who, o, prose, people));
+     if (read) return { source: `read:${read.id}` };
+     return { why: 'not said by him this turn, not said by someone here who knows it, not read on a document of his' };
+ }
++/** .279 (GPT-279-02): a reading as a source of any other fact: the document carries the value, the reply shows it read. */
++export function documentReading(state, who, doc, value, prose, present = state.scene?.present || []) {
++    const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities?.[id]);
++    return documentCarries(state, doc, value) && readsDocument(state, who, doc, prose, people);
++}
+ /** The source string of pcNameSourceCheck, or null. */
+ export function pcNameSource(state, who, part, opts = {}) {
+     return pcNameSourceCheck(state, who, part, opts).source || null;
+diff --git a/avereth-engine/src/party.js b/avereth-engine/src/party.js
+index 25250834..f1719817 100644
+--- a/avereth-engine/src/party.js
++++ b/avereth-engine/src/party.js
+@@ -51,14 +51,30 @@ export function unsupportedShare(words) {
+     const m = UNSUPPORTED_SHARE.exec(String(words || ''));
+     return m ? m[0] : null;
+ }
+-const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
++export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
+ // .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
+ const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\b/i;
++/**
++ * .279 (GPT-279-01): the share his own words of this invitation name, whatever the planner called the step: { odd } for
++ * one the engine cannot book (60:40, a percentage: talk), { equal: true } for the ordinary equal share, else null. His
++ * quote of the step decides; the whole message only when the quote names no share ("Sixty-forty? No. Fifty-fifty and we
++ * team up" with the quote "Fifty-fifty and we team up" is the equal share).
++ */
++export function invitationShare(quote, message) {
++    for (const words of [quote, message].map((w) => String(w || '')).filter(Boolean)) {
++        const odd = unsupportedShare(words), equal = EQUAL_SPLIT.test(words);
++        if (odd && !equal) return { odd };
++        if (equal && !odd) return { equal: true };
++        if (odd && equal) return null;
++    }
++    return null;
++}
+ /** Is this the ordinary equal share of a party he and this one partner would form (nothing else named)? */
+-export function ordinaryEqualSplit(s, words, who) {
++export function ordinaryEqualSplit(s, words, who, quote = null) {
+     const others = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left' && m.who !== who).length;
+-    return others === 0 && EQUAL_SPLIT.test(String(words || '')) && !unsupportedShare(words)
+-        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(String(words || ''));
++    const own = quote && EQUAL_SPLIT.test(String(quote)) ? String(quote) : String(words || '');
++    return others === 0 && !!invitationShare(quote, words)?.equal
++        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(own);
+ }
+ 
+ // A quote belongs to one paragraph of dialogue. A named tag or the speaker's
+diff --git a/avereth-engine/src/v4/party_actions.js b/avereth-engine/src/v4/party_actions.js
+index a0564c3c..5b5c84b9 100644
+--- a/avereth-engine/src/v4/party_actions.js
++++ b/avereth-engine/src/v4/party_actions.js
+@@ -2,7 +2,7 @@ import { materialise } from '../engine.js';
+ import { applyEvent } from '../state.js';
+ import { truth } from '../knowledge.js';
+ import { Dice } from '../rng.js';
+-import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment } from '../party.js';
++import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk } from '../party.js';
+ import { payClaim, vestQuest } from '../party_rewards.js';
+ import { contractReady } from './guild.js';
+ import {canFight} from '../party_line.js';
+@@ -72,7 +72,7 @@ export function partyControls(s, content = null) {
+     return actions;
+ }
+ 
+-export async function partyControl(before,content,{act,ref='',source,revision,proposal},ask) {
++export async function partyControl(before,content,{act,ref='',source,revision,proposal,quote=null},ask) {
+     const s=structuredClone(before),events=[],dice=Dice.from(s);
+     const emit=e=>{applyEvent(s,e);events.push(e);};
+     let call;
+@@ -151,6 +151,10 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
+         ...(proposal?[proposal.quest,proposal.amount,proposal.share,proposal.due,proposal.goods]:[])]);
+     if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && a.situation===situation))
+         return result(person.name+' has already declined this invitation.');
++    // .279 (GPT-279-01): a share the engine cannot book in his own words of this invitation is talk, however the planner
++    // named the step (invite or offer): told as such before any partner decision, nothing booked
++    const odd=invitationShare(proposal?.quote ?? quote, source)?.odd;
++    if(odd) return result(shareTalk(odd));
+     let offered;
+     if(proposal){
+         const checked=partyDecision(s,content,{...proposal,act:'offer'},source,'pc',e=>{
+diff --git a/avereth-engine/src/v4/runtime.js b/avereth-engine/src/v4/runtime.js
+index 3ea8e749..39f05f4c 100644
+--- a/avereth-engine/src/v4/runtime.js
++++ b/avereth-engine/src/v4/runtime.js
+@@ -457,10 +457,10 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
+     const recruitment=pc?.type==='party' && (pc.act==='invite' || pc.act==='offer' && !pc.agreement &&
+         (!before.party?.members[pc.who] || before.party.members[pc.who].mode==='left'));
+     if(pc?.type==='party' && (!recruitment || rest.every(c=>c.seq>pc.seq)) && pc.needs==null && rest.every(c=>['go','other'].includes(c.type)) && (recruitment || pc.act === 'disband' || ['wait','follow','leave'].includes(pc.act) && before.party?.members[pc.who] && before.party.members[pc.who].mode!=='left')){
+-        const local=await partyControl(before,content,{act:recruitment?'invite':pc.act==='leave'?'remove':pc.act,ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),
++        const local=await partyControl(before,content,{act:recruitment?'invite':pc.act==='leave'?'remove':pc.act,ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote,
+             // .279 (K2.2): the ordinary equal share with one partner ("split fifty-fifty and we can team up") is the
+-            // ordinary invitation, no special term
+-            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc) && !ordinaryEqualSplit(before,msg.mes,pc.who)) ? pc : null},
++            // ordinary invitation, no special term; GPT-279-01: judged on his own quote of the step first
++            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc) && !ordinaryEqualSplit(before,msg.mes,pc.who,pc.quote)) ? pc : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         const receipt={v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
+         if (!rest.length) return receipt;
+@@ -584,8 +584,8 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
+     while (!step.done) {
+         if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
+         const {state,command} = step.value;
+-        const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,
+-            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) && !ordinaryEqualSplit(state,msg.mes,command.who) ? command : null},
++        const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,quote:command.quote,
++            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) && !ordinaryEqualSplit(state,msg.mes,command.who,command.quote) ? command : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         if (receipt.party_call) calls.push(receipt.party_call);
+         step = sequence.next(receipt);
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 151b6688..8cb9fa38 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -33,7 +33,7 @@ import { travelManaEvent } from './commands.js';
+ import { deriveCharacter } from '../derived.js';
+ import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
+ import { sceneHandle } from './scene_handles.js';
+-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving } from '../knowledge.js';
++import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading } from '../knowledge.js';
+ // .279 (K1.2): the predicates of a name
+ const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
+ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
+@@ -300,20 +300,39 @@ function noRoleWords(answer) {
+ const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
+ const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
+ const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
+-function toldOnTheWay(prose, d) {
++/**
++ * .279 (GPT-278-02, GPT-279-05): where the reply's order puts a newcomer with no place of its own, read from the sentence
++ * that first names it: whether that sentence tells the road, whether the reply told him on the way before it or tells it
++ * after it, and whether it had him arrive before it. The newcomer's own words ("a road guard") are no cue.
++ */
++function newcomerChronology(prose, d) {
+     const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
+-    const words = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string')
+-        .flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w));
+-    if (!words.length) return false;
+-    const sentences = text.split(/(?<=[.!?…])\s+|\n+/);
+-    const names = (t) => { const low = normText(t); return words.some((w) => new RegExp(`(?:^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(low)); };
+-    const at = sentences.findIndex(names);
+-    if (at < 0) return false;
+-    if (ON_THE_WAY.test(sentences[at])) return true;
+-    const before = sentences.slice(0, at).join(' ');
+-    const road = ON_THE_WAY.exec(before);
+-    return !!road && !ARRIVING.test(before.slice(road.index));
++    const phrases = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string' && x.trim());
++    // it is found by its own words that are no word of the way ("guard" of "road guard"; "road" is the road's)
++    const words = [...new Set(phrases.flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w) && !ON_THE_WAY.test(w) && !ARRIVING.test(w)))];
++    if (!words.length) return null;
++    const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++    const own = new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.map(esc).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
++    const first = text.search(own);
++    if (first < 0) return null;
++    // its whole phrases and its own words are no cue ("a road guard greets him": no road told)
++    const phrase = new RegExp(`(?<![\\p{L}\\p{N}])(?:${phrases.map((x) => esc(normText(x).replace(/\s+/g, ' ').trim()).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
++    const plain = text.replace(phrase, (m) => ' '.repeat(m.length)).replace(own, (m) => ' '.repeat(m.length));
++    const from = Math.max(...['.', '!', '?', '…', '\n'].map((c) => text.lastIndexOf(c, first))) + 1;
++    const stop = /[.!?…\n]/.exec(text.slice(first));
++    const to = stop ? first + stop.index + 1 : text.length;
++    const road = (a, b) => ON_THE_WAY.test(plain.slice(a, b));
++    return { inSentence: road(from, to), before: road(0, from), after: road(to, text.length), arrivedBefore: ARRIVING.test(plain.slice(0, first)) };
+ }
++/** On the way: the sentence naming it tells the road, or the reply had him on the way before it and not yet arrived. */
++function toldOnTheWay(prose, d) {
++    const c = newcomerChronology(prose, d);
++    return !!c && !c.arrivedBefore && (c.inSentence || c.before);
++}
++/** At the start: named before the reply has him set out (the road comes only after it). */
++const toldBeforeSettingOut = (prose, d) => { const c = newcomerChronology(prose, d); return !!c && !c.inSentence && !c.before && c.after; };
++/** At the end of the way: named only after the reply has him arrive. */
++const toldAfterArrival = (prose, d) => !!newcomerChronology(prose, d)?.arrivedBefore;
+ 
+ export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
+     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
+@@ -410,6 +429,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     };
+     const expected = answer.expected || {};
+     const steps = sceneSteps(answer.deltas, s.scene.at, s, content, explicitTravel);
++    // .279 (GPT-279-05): a newcomer with no place the reply names only after it has him arrive ("Alaric reaches Blackgate.
++    // A road guard greets him at the gate") is met where he arrived, whatever order the report lists it in: its step
++    // follows that arrival (as sceneSteps orders one told at the arrival's place)
++    if (cPath && explicitTravel) {
++        const moved = new Set();
++        for (let i = 0; i < steps.length; i++) {
++            const d = steps[i].d;
++            if (moved.has(d) || !['person.new', 'creature.new'].includes(d.type) || d.present === false || (d.type === 'person.new' && d.at != null) || (d.scene != null && d.scene !== 'here')) continue;
++            const j = steps.findIndex((x, k) => k > i && x.d.type === 'arrive');
++            if (j < 0 || !toldAfterArrival(prose, d)) continue;
++            moved.add(d);
++            steps.splice(j, 0, steps.splice(i, 1)[0]);
++            i -= 1;
++        }
++    }
+     const finalArrival = steps.findLast(x => x.d.type === 'arrive')?.d.seq ?? -Infinity;
+     const sceneOf = d => cPath && rulesetOf(s) >= 2
+         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? answer.scene : null) : null;
+@@ -1318,7 +1352,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         const nextScene = d.scene ?? answer.scene;
+         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
+         // sighting told with another place names none)
+-        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
++        // .279 (GPT-279-05): a newcomer the reply names before it has him set out is still at the start, halt or not
++        const before = ['person.new', 'creature.new'].includes(d.type) && (sceneOf(d) == null || sceneOf(d) === 'here') && toldBeforeSettingOut(prose, d);
++        if (roadStop && localSceneDelta(d) && !atStart(d) && !before) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+         else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
+             const next = implicitArrivals[0];
+@@ -1908,6 +1944,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                     reject(d,'knowledge_source','A direct report needs its speaker and listener here; a reading names a document of his that he holds.'); break;
+                 }
+                 if (document && (!s.scene.present.includes(who) || !['witnessed', 'told'].includes(d.how))) { reject(d, 'knowledge_source', 'A reading needs the reader here.'); break; }
++                // .279 (GPT-279-02): a document is the source only of what it carries, read in this reply (his names: the
++                // source model's own check, knowledge.js pcNameSourceCheck)
++                if (document && !part && !documentReading(s, who, document, d.o, prose)) { reject(d, 'knowledge_source', `The reply shows no reading of his ${document.name} that carries this.`); break; }
+                 const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: document ? 'witnessed' : d.how, from: document ? document.id : from }] }, d);
+                 const observer = who==='pc' ? from : from==='pc' ? who : null;
+                 if (!learned.rejected.length && observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
+@@ -1995,7 +2034,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
+                 // has them say before going, whatever order the report lists it in; nothing they say after it, and no
+                 // later presence is assumed
+-                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose);
++                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text);
+                 if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
+                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
+                 }
+diff --git a/avereth-engine/style.css b/avereth-engine/style.css
+index b9338518..46131f3c 100644
+--- a/avereth-engine/style.css
++++ b/avereth-engine/style.css
+@@ -518,39 +518,43 @@
+ body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(~ details[class*="avereth-hud"]:not([class*="combat"])),
+ body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }
+ 
+-/* .279 (K4.1, User22 R5/U4): the combat line. Wide: the line (B) with the chosen target and the reach of the chosen
+-   attack marked (C); narrow: the line folds away, the target table below with its band to the chosen target is the list
+-   (D). Positions and bands come from the engine (enc.line.x, lineBand); the CSS only places them. */
+-.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .45em 0 .35em; font-family: inherit; }
+-.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .82em; color: var(--av-ink-dim); margin: 0 0 .25em; }
+-.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .03em; }
+-.mes_text :is(.avereth-line-grid, .custom-avereth-line-grid) {
+-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px;
+-  border: 1px solid var(--av-line); border-radius: var(--av-radius-s); background: rgba(33, 27, 21, .55);
+-}
+-.mes_text :is(.avereth-line-cell, .custom-avereth-line-cell) {
+-  display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 3.4em; padding: 3px;
+-  border-radius: 4px; background: rgba(0, 0, 0, .22); border: 1px solid transparent;
+-}
+-.mes_text :is(.avereth-line-stack, .custom-avereth-line-stack) { border-color: var(--av-line); }
+-.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .66em; letter-spacing: .05em; text-align: center; color: var(--av-ink-faint); }
+-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) {
+-  display: block; width: 100%; box-sizing: border-box; margin: 0; text-align: left; font: inherit; font-size: .78em; line-height: 1.2;
+-  padding: .16em .3em; border-radius: 4px; border: 1px solid var(--av-line-strong); border-left-width: 3px;
+-  background: var(--av-panel-2); color: var(--av-ink); overflow-wrap: anywhere; cursor: default;
+-}
+-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig) { cursor: pointer; }
+-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig):disabled { cursor: default; opacity: .85; }
+-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) small { display: block; font-size: .86em; color: var(--av-ink-dim); font-variant-numeric: tabular-nums; }
+-.mes_text :is(.avereth-line-pc, .custom-avereth-line-pc) { border-color: var(--av-gold); }
+-.mes_text :is(.avereth-line-ally, .custom-avereth-line-ally) { border-left-color: var(--av-good); }
+-.mes_text :is(.avereth-line-hostile, .custom-avereth-line-hostile) { border-left-color: var(--av-bad); }
+-.mes_text :is(.avereth-line-other, .custom-avereth-line-other) { border-left-color: var(--av-ink-faint); }
+-.mes_text :is(.avereth-line-ghost, .custom-avereth-line-ghost) { border-style: dashed; background: transparent; color: var(--av-ink-faint); opacity: .75; }
+-.mes_text :is(.avereth-line-moveonly, .custom-avereth-line-moveonly):not(:is(.avereth-line-ghost, .custom-avereth-line-ghost)) { box-shadow: inset 0 -2px 0 rgba(224, 122, 106, .55); }
+-.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); font-weight: 600; }
+-.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .8em; color: var(--av-ink-dim); margin-top: .25em; overflow-wrap: anywhere; }
+-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig)[aria-pressed="true"] { outline: 2px solid var(--av-gold-hi); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(240, 215, 158, .18); }
++/* .279 (K4.1, User22 R5/U4; GPT-279-06): the combat line, a passive position overview: a thin track with its points
++   (band to Alaric), a small marker per figure (colour and shape by side: Alaric a gold diamond, a companion a green
++   circle, a foe a red square, anyone else a grey circle) with its name under the point, a faint hollow ring where one
++   stood before it moved. No buttons, no HP. The composer highlights the chosen target (data-line-chosen) and shades the
++   points the chosen attack reaches (data-line-range). Positions and bands come from the engine (enc.line.x, lineBand);
++   the CSS only places them. */
++.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .35em 0 .3em; font-family: inherit; }
++.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .74em; color: var(--av-ink-faint); margin: 0 0 .1em; }
++.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-ink-dim); letter-spacing: .03em; }
++.mes_text :is(.avereth-line-track, .custom-avereth-line-track) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; max-width: 36em; }
++.mes_text :is(.avereth-line-point, .custom-avereth-line-point) { display: flex; flex-direction: column; align-items: center; min-width: 0; }
++.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .56em; letter-spacing: .04em; line-height: 1.3; color: var(--av-ink-faint); opacity: .8; }
++.mes_text :is(.avereth-line-dots, .custom-avereth-line-dots) {
++  display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 14px;
++  background: linear-gradient(var(--av-line-strong), var(--av-line-strong)) center / 100% 2px no-repeat;
++}
++.mes_text :is(.avereth-line-point, .custom-avereth-line-point):first-child :is(.avereth-line-dots, .custom-avereth-line-dots) { background-size: 50% 2px; background-position: right center; }
++.mes_text :is(.avereth-line-point, .custom-avereth-line-point):last-child :is(.avereth-line-dots, .custom-avereth-line-dots) { background-size: 50% 2px; background-position: left center; }
++.mes_text :is(.avereth-line-dots, .custom-avereth-line-dots):empty::after { content: ""; width: 2px; height: 7px; background: var(--av-line-strong); }
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot) {
++  display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%;
++  border: 1px solid rgba(0, 0, 0, .55); background: var(--av-ink-faint);
++}
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-pc, .custom-avereth-line-pc) { background: var(--av-gold-hi); border-radius: 1px; transform: rotate(45deg); width: 8px; height: 8px; }
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-ally, .custom-avereth-line-ally) { background: var(--av-good); }
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-hostile, .custom-avereth-line-hostile) { background: var(--av-bad); border-radius: 2px; }
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-ghost, .custom-avereth-line-ghost) { background: transparent; border: 1px dashed var(--av-ink-faint); opacity: .6; }
++.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot)[data-line-chosen] { outline: 2px solid var(--av-gold-hi); outline-offset: 2px; }
++.mes_text :is(.avereth-line-names, .custom-avereth-line-names) { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin-top: 1px; }
++.mes_text :is(.avereth-line-name, .custom-avereth-line-name) { font-size: .7em; line-height: 1.15; text-align: center; max-width: 100%; overflow-wrap: anywhere; padding: 0 1px; border-radius: 3px; color: var(--av-ink-dim); }
++.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-pc, .custom-avereth-line-pc) { color: var(--av-gold-hi); }
++.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-ally, .custom-avereth-line-ally) { color: var(--av-good); }
++.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-hostile, .custom-avereth-line-hostile) { color: var(--av-bad); }
++.mes_text :is(.avereth-line-name, .custom-avereth-line-name)[data-line-chosen] { color: var(--av-gold-hi); background: rgba(240, 215, 158, .14); text-decoration: underline; text-underline-offset: 2px; }
++.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .72em; color: var(--av-ink-faint); margin-top: .2em; overflow-wrap: anywhere; }
++.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); opacity: .85; }
++/* the points the chosen attack reaches: the track there in gold */
+ .mes_text [data-line-range="0"] [data-line-reach="0"],
+ .mes_text [data-line-range="1"] [data-line-reach="0"],
+ .mes_text [data-line-range="1"] [data-line-reach="1"],
+@@ -560,21 +564,13 @@ body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none;
+ .mes_text [data-line-range="3"] [data-line-reach="0"],
+ .mes_text [data-line-range="3"] [data-line-reach="1"],
+ .mes_text [data-line-range="3"] [data-line-reach="2"],
+-.mes_text [data-line-range="3"] [data-line-reach="3"] { background: rgba(212, 174, 104, .16); border-color: rgba(212, 174, 104, .35); }
++.mes_text [data-line-range="3"] [data-line-reach="3"] { --av-line-strong: rgba(212, 174, 104, .85); }
+ .mes_text :is(.avereth-line-to, .custom-avereth-line-to) { display: block; font-size: .76em; color: var(--av-gold); margin-top: .15em; }
+ .mes_text :is(.avereth-line-to, .custom-avereth-line-to):empty { display: none; }
+-/* the figures are the panel's own target buttons: same handles and behaviour, the line's own compact look */
+-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target] {
+-  width: 100%; text-align: left; font-size: .78em; line-height: 1.2; padding: .16em .3em; border-radius: 4px;
+-  background: var(--av-panel-2); border: 1px solid var(--av-line-strong); border-left-width: 3px;
+-}
+-.mes_text button:is(.avereth-line-ally, .custom-avereth-line-ally)[data-avereth-select-target] { border-left-color: var(--av-good); }
+-.mes_text button:is(.avereth-line-hostile, .custom-avereth-line-hostile)[data-avereth-select-target] { border-left-color: var(--av-bad); }
+-.mes_text button:is(.avereth-line-other, .custom-avereth-line-other)[data-avereth-select-target] { border-left-color: var(--av-ink-faint); }
+-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target][aria-pressed="true"] { background: var(--av-btn-on); }
++/* narrow: the same line in smaller type; the names wrap under their point, nothing scrolls sideways */
+ @container avereth-combat (max-width: 440px) {
+-  .mes_text :is(.avereth-line-grid, .custom-avereth-line-grid),
+-  .mes_text :is(.avereth-line-title, .custom-avereth-line-title) { display: none; }
++  .mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .5em; letter-spacing: 0; }
++  .mes_text :is(.avereth-line-name, .custom-avereth-line-name) { font-size: .64em; }
+ }
+ /* .279 (K4.2): "Taktik anfragen" in the action draft */
+ #avereth-tactic-ask { margin-top: .35em; font-family: inherit; }

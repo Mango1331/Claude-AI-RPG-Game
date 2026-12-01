@@ -71,13 +71,17 @@ export function developmentFeats(s, content, events) {
         const context = `development:${(k.tags || []).slice().sort().join(',')}:${k.complexity}`;
         return [{ t: 'career.recorded', d: { source, stats: {}, style: {}, feats: [{ key: `development:${hash32(context)}`, kind: 'development', title: FEAT_TITLES.development, context, source, turn: s.turn, minute: s.clock.minute, facts: { skill: k.id, complexity: k.complexity } }] } }];
     });
-    for (const e of events.filter((e) => e.t === 'growth.session' && e.d.minutes > 0)) {
+    // .281 Etappe 7 (Wirtschaftsreview B9): a learning session books its minutes per game day (growth.js dayParts:
+    // parts [{day, minutes}]); each actual part counts once for its goal and day, by the goal's disciplines, as before
+    for (const e of events.filter((e) => e.t === 'growth.session' && e.d.goal)) {
         const goal = s.growth?.goals?.[e.d.goal];
         if (!goal) continue;
-        const source = `training:${e.d.goal}:${e.d.day}`;
-        if (careerOf(s).seen?.[source] || out.some((x) => x.d.source === source)) continue;
-        const style = Object.fromEntries((goal.target.tags || []).map((tag) => [tag,1]));
-        if (Object.keys(style).length) out.push({ t:'career.recorded', d:{source,stats:{},feats:[],style} });
+        for (const p of (e.d.parts || []).filter((x) => Number.isInteger(x?.day) && x.minutes > 0)) {
+            const source = `training:${e.d.goal}:${p.day}`;
+            if (careerOf(s).seen?.[source] || out.some((x) => x.d.source === source)) continue;
+            const style = Object.fromEntries((goal.target.tags || []).map((tag) => [tag,1]));
+            if (Object.keys(style).length) out.push({ t:'career.recorded', d:{source,stats:{},feats:[],style} });
+        }
     }
     return out;
 }

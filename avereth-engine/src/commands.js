@@ -3,7 +3,7 @@ import { questVisible, starterPool } from './content.js';
 // no combat Turn advance. Only #assign changes state (an explicitly defined state-changing command, System #1).
 // #system <question> is the one natural-language query; it is passed to the narrator in System-only mode.
 import { deriveCharacter, rawPowerText, itemOf, actionsOf, weaponAttackOf } from './derived.js';
-import { goalLines } from './v4/growth.js';
+import { goalLines, abandonGoal, inFight } from './v4/growth.js';
 import { skillOfferLines, lineageText } from './v4/skill_growth.js';
 import { classLines, className } from './v4/class_growth.js';
 import { featLines } from './v4/feats.js';
@@ -36,7 +36,7 @@ const HELP = [
     ['#equip <item>', 'equip an item from the bag'], ['#unequip <slot or item>', 'take off worn gear (into the bag)'],
     ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
     ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
-    ['#assign <STAT> <n>', 'spend free Stat Points (state-changing)'], ['#pay <card id>', 'pay exactly that payment card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
+    ['#assign <STAT> <n>', 'spend free Stat Points outside a fight (state-changing)'], ['#abandon <learning id>', 'give up a learning goal for good; its place is free (state-changing)'], ['#pay <card id>', 'pay exactly that payment card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
     ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn; integrity of the campaign record'], ['#help', 'this list'],
 ];
 
@@ -162,7 +162,7 @@ function skills(state, content) {
     if (w) lines.push(`${w.skill.name} | weapon attack of the equipped ${w.weapon.name} (not a learned Skill) | Cost ${skillCost(w.skill, 1, content, s, true)}${w.skill.ammo ? ` + ${w.skill.ammo.qty} arrow` : ''}`);
     // Patch 9C-1: the techniques he is learning, with their source and Learning Progress (src/v4/growth.js)
     const goals = goalLines(state);
-    if (goals.length) lines.push('LEARNING:', ...goals);
+    if (goals.length) lines.push('LEARNING:', ...goals, '  (to give a goal up for good: #abandon <id>)');
     // 9C completion (src/v4/skill_growth.js): the Skills offered to him, and the Skills his own evolved from
     const offered = rulesetOf(state) >= 2 ? skillOfferLines(state, content) : [];
     if (offered.length) lines.push(...offered);
@@ -497,8 +497,14 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
             case 'assign': {
                 // "#assign INT 3" or "#assign INT 3 WIL 1 AGI 1": the whole command is checked first and applied whole
                 // or not at all (no partial assignment); a stat named twice is refused, not added up
-                const parsed = parseAssign(arg, content);
                 const free = pcSheet(s).free_points;
+                // .281 Etappe 7 (Wirtschaftsreview B12, ENT-357): no distribution while a fight runs or is about to begin
+                // (its combatants fight with the values they began it with): nothing is assigned, said plainly
+                if (inFight(s)) {
+                    panels.push(`[SYSTEM // ASSIGN]\nNOT APPLIED — not during a fight. Stat Points are assigned once the fight is over, with #assign as usual. Nothing was assigned; his stats and his ${free} Free Stat Point${free === 1 ? '' : 's'} stay as they are.`);
+                    break;
+                }
+                const parsed = parseAssign(arg, content);
                 const total = parsed.pairs.reduce((a, p) => a + p.amount, 0);
                 const error = parsed.error || (total > free ? `${total} points asked, only ${free} free Stat Point${free === 1 ? '' : 's'} available` : null);
                 if (error) {
@@ -515,6 +521,15 @@ export function runCommands(state, content, text, { auditLog = null } = {}) {
                 }
                 lines.push(`Free Stat Points left: ${pcSheet(s).free_points} (current HP/MP/STA are not refilled)`);
                 panels.push(lines.join('\n'));
+                break;
+            }
+            // .281 Etappe 7 (Wirtschaftsreview B10, ENT-356): he gives up a learning goal for good (src/v4/growth.js abandonGoal)
+            case 'abandon': {
+                const r = abandonGoal(s, content, arg);
+                if (r.refuse) { panels.push(`[SYSTEM // LEARNING]\nNOT GIVEN UP — ${r.refuse}. Nothing changed.\nUsage: #abandon <learning id>, e.g. #abandon learn.1`); break; }
+                if (s === state) s = clone(state);
+                for (const e of r.events) { applyEvent(s, e); events.push(e); }
+                panels.push(`[SYSTEM // LEARNING]\n${r.line}`);
                 break;
             }
             case 'pay': {
@@ -554,8 +569,9 @@ export function spendsStatPoints(text, content) {
     return POINTS.test(t) || pair.test(t);
 }
 /** What the player is told when words spend Stat Points (the engine's refusal reason, the planner's note). */
-export function assignHint(free) {
-    return `Stat Points are spent only with the command #assign <STAT> <n>, e.g. #assign WIL 2 INT 2 VIT 1; Free Stat Points: ${free}`;
+export function assignHint(free, fight = false) {
+    // .281 Etappe 7 (ENT-357): in a fight the command waits too, and the player is told so
+    return `Stat Points are spent only with the command #assign <STAT> <n>${fight ? ', and only once the fight is over (not during it)' : ''}, e.g. #assign WIL 2 INT 2 VIT 1; Free Stat Points: ${free}`;
 }
 
 /**

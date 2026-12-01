@@ -301,6 +301,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             accept:(offer,replace)=>proposeTyped({kind:'development.accept',offer,...(replace?{replace}:{})},`Annehmen: ${offerName(offer)}`,{immediate:true}),
             decline:offer=>proposeTyped({kind:'development.decline',offer},`Ablehnen: ${offerName(offer)}`,{immediate:true}),
             learn:(selection,what,duration)=>proposeTyped(selection,`Lernen: ${what}${duration?` (${duration})`:''}`),
+            // .281 Etappe 7 (ENT-356): giving up a learning goal is the System command, confirmed in the pane
+            abandonGoal:id=>sendSystem('#abandon '+id),
             pay:id=>{const d=(state()?.decisions||[]).find(x=>x.id===id);if(!d){tell('Diese Zahlungskarte gilt nicht mehr.');return;}sendSystem('#pay '+id);},
             // E10 (§6.9): the jumps of a person card; nothing here is sent but the party's invitation (a request)
             talk:id=>wordsWith(id,talkDraft),

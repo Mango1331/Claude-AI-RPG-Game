@@ -49,7 +49,7 @@ import { stepFields, GATE_WORDS } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
 import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
-import { learningActivity, stoneActivation } from './growth.js';
+import { learningActivity, stoneActivation, openGoals, inFight } from './growth.js';
 import { effectiveStats } from '../passives.js';
 import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
@@ -1256,7 +1256,10 @@ const HANDLERS = {
         // Patch 9C-1 (ruleset 2, the planner path): training or study with a learning target. The engine decides what
         // it is (a Skill he knows, a learning goal, a new technique), checks its teacher and books time, the session and
         // its progress, or nothing at all (a question, a refusal)
-        if (envx?.c && LEARNING.has(c.kind) && rulesetOf(s) >= 2 && (c.learn || c.teacher || c.material)) {
+        // .281 Etappe 7 (Wirtschaftsreview B11, ENT-356): a train or study that names no target while learning goals are
+        // open goes the same way: the one open goal goes on (growth.js learningActivity), several are a question before
+        // any time passes; with none open it stays the ordinary activity below
+        if (envx?.c && LEARNING.has(c.kind) && rulesetOf(s) >= 2 && (c.learn || c.teacher || c.material || openGoals(s).length)) {
             const minutes = engineMinutes(content, s, c);
             const r = learningActivity(s, content, c, minutes, s.clock.minute);
             if (r.status !== 'resolved') return { status: r.status, reason: r.reason, line: r.line };
@@ -2148,7 +2151,9 @@ function otherStep(s, content, c) {
     // Patch 8.4.1 (live 22.10.2026 05:43, turn 19): words that spend his Stat Points change nothing; #assign does
     if (spendsStatPoints(`${c.what || ''} ${c.quote || ''}`, content)) {
         const free = s.entities.pc?.sheet?.free_points ?? 0;
-        return { status: 'refused', reason: assignHint(free), line: `NOT DONE — ${what}: his Free Stat Points are spent only by the System command #assign, never by words; nothing is assigned, his stats and his ${free} Free Stat Point${free === 1 ? '' : 's'} stay as they are. Tell no change in him from it (no new strength, mana, toughness or focus).` };
+        // .281 Etappe 7 (ENT-357): in a fight not even by #assign; the player is told it comes after the fight
+        const fight = inFight(s);
+        return { status: 'refused', reason: assignHint(free, fight), line: `NOT DONE — ${what}: his Free Stat Points are spent only by the System command #assign, never by words${fight ? ', and not during a fight (after it, as usual)' : ''}; nothing is assigned, his stats and his ${free} Free Stat Point${free === 1 ? '' : 's'} stay as they are. Tell no change in him from it (no new strength, mana, toughness or focus).` };
     }
     return { status: 'resolved', line: `DOES — ${what}: his own action; tell it as it happens. It books nothing: no HP, MP, STA, stats or Stat Points, Skills, coin or possessions change by it.` };
 }

@@ -159,12 +159,15 @@ test('E8 mixed mode (review of .275): the chosen training restated, or the same 
     await mixed(lesson, { kind: 'train', learn: 'bolt', teacher: 'npc.mira', minutes: 60 }, { commands: [bound, { ...bound, seq: 2, teacher: null, quote: 'Then I go over the bolt once more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, text);
     assert.match(rec(lesson.at(-1)).action_error || '', /steht nochmals im Plan/);
     assert.deepEqual(booked(lesson), []);
-    // a further training that names no goal is no duplicate: it is time spent and learns nothing; the chosen one learns once
-    // (second review of .275: the turn was refused as a whole)
+    // a further training that names no goal is no duplicate (second review of .275: the turn was refused as a whole).
+    // .281 Etappe 7 (Wirtschaftsreview B11, ENT-356; expected behaviour changed by the confirmed decision): with the one
+    // goal the chosen training opened, "I train some more" goes on with that goal, within the day's claim (until .280 the
+    // further hour was spent and learned nothing)
     const unnamed = base();
     await mixed(unnamed, { kind: 'train', learn: 'STR', minutes: 60 }, { commands: [host, { ...host, seq: 2, learn: null, quote: 'Then I train some more' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I train by the fire. Then I train some more.');
     assert.ok(!/steht nochmals im Plan/.test(rec(unnamed.at(-1)).action_error || ''), rec(unnamed.at(-1)).action_error);
-    assert.equal(booked(unnamed).filter((e) => e.t === 'growth.progress').length, 1, 'the chosen training learns once');
+    assert.equal(booked(unnamed).filter((e) => e.t === 'growth.opened').length, 1, 'the chosen training opens its goal once');
+    assert.deepEqual(booked(unnamed).filter((e) => e.t === 'growth.progress').map((e) => [e.d.goal, e.d.lp, e.d.total]), [['learn.2', 10, 10], ['learn.2', 10, 20]], 'the chosen training, then the further hour on the same goal');
     assert.deepEqual(booked(unnamed).filter((e) => e.t === 'time.advanced').map((e) => e.d.minutes), [60, 60], 'and the further hour is spent');
     const answers = base();
     await mixed(answers, { kind: 'development.accept', offer: EVO }, { commands: [{ seq: 1, type: 'development.accept', offer: EVO, replace: null, quote: 'I accept' }, { seq: 2, type: 'development.accept', offer: EVO, replace: null, quote: 'yes, I accept' }], hud_binding: { id: 'sel', decision: 'use', seqs: [1] } }, 'I accept. Yes, I accept.');

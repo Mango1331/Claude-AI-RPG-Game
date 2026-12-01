@@ -208,7 +208,8 @@ export function sheetHtml(m, g = null, ui = {}) {
     const top = m.rows.filter((r) => ['Stats', 'Combat'].includes(r.key)), rest = m.rows.filter((r) => !['Stats', 'Combat'].includes(r.key));
     const skills = (m.skills || []).length ? heading('Fähigkeiten', m.skills.length) + `<div class="av-skills">${m.skills.map((k) => disclosure(k.title,
         `${k.more ? `<p class="av-dim">${esc(k.more)}</p>` : ''}${k.detail ? `<pre class="av-skill-detail">${esc(k.detail)}</pre>` : ''}`, { cls: 'av-skill' })).join('')}</div>` : '';
-    const points = m.freePoints ? note(`${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '';
+    // .281 Etappe 7 (ENT-357): in a fight #assign waits; the hint says when it works again
+    const points = m.freePoints ? note(g && g.calm === false ? `${m.freePoints} freie Attributpunkte – nach dem Kampf verteilen mit #assign (im Kampf wird nichts verteilt).` : `${m.freePoints} freie Attributpunkte – verteilen mit #assign (z. B. #assign INT 2 WIL 1).`) : '';
     const rows = `<dl class="av-sheet">${top.map(row).join('')}</dl>${skills}${rest.length ? `<dl class="av-sheet">${rest.map(row).join('')}</dl>` : ''}`;
     if (!g) return points + rows;
     const c = ui.confirm || null;
@@ -228,7 +229,10 @@ export function sheetHtml(m, g = null, ui = {}) {
     const L = g.learning, D = g.durations, dur = D.some((d) => d.value === ui.duration) ? ui.duration : D[0].value;
     const learnBtn = (label, data, title = null) => button(label, { kind: 'small', data, title, disabled: g.calm ? false : 'Nicht während eines Kampfes' });
     const learning = g.calm ? disclosure('Lernen und Üben', `<label class="av-row">Dauer <select data-av-learn-duration>${D.map((d) => `<option value="${esc(d.value)}"${d.value === dur ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}</select></label>`
-        + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })}</li>`).join('')}</ul>` : '')
+        // .281 Etappe 7 (ENT-356): a goal can be given up for good (confirmed; the System command #abandon <id>)
+        + (L.goals.length ? heading('Lernziele', L.goals.length) + `<ul class="av-list">${L.goals.map((x) => `<li>${esc(x.label)} ${learnBtn('Weiterlernen', { 'av-learn': `train|learn|${x.id}` })} ${c?.kind === 'goal-abandon' && c.id === x.id
+            ? ask('goal-abandon', x.id, `Lernziel ${x.label} endgültig aufgeben? Der Fortschritt verfällt, der Platz wird frei.`, 'Ja, aufgeben')
+            : button('Aufgeben…', { kind: 'small', data: { 'av-goal-abandon': x.id } })}</li>`).join('')}</ul>` : '')
         + (L.manuals.length ? heading('Handbücher', L.manuals.length) + `<ul class="av-list">${L.manuals.map((x) => `<li>${esc(x.name)} ${learnBtn('Studieren', { 'av-learn': `study|material|${x.id}` })}</li>`).join('')}</ul>` : '')
         // review of .275: a lesson needs what to learn, which only his words name (catalog §3.7: asking and agreeing is free
         // text); a goal already begun with a teacher goes on under "Weiterlernen"
@@ -382,6 +386,7 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (cancel) { e.preventDefault(); const id = cancel.dataset.avCancel; pending = null; drawPane('inventory'); host.querySelector(`[data-av-drop-ask="${CSS.escape(id)}"], [data-av-give="${CSS.escape(id)}"]`)?.focus(); }
         // E8: the Charakter pane
         const acc = hit('av-accept'), accYes = hit('av-accept-yes'), dec = hit('av-decline'), decYes = hit('av-decline-yes'), gNo = hit('av-growth-no'), learn = hit('av-learn');
+        const gab = hit('av-goal-abandon'), gabYes = hit('av-goal-abandon-yes');
         if (acc) { e.preventDefault(); sheetUi.confirm = { kind: 'accept', id: acc.dataset.avAccept }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (accYes) {
             e.preventDefault();
@@ -391,6 +396,8 @@ export function installHub(box, { state, content, generating, panes, counts, act
         else if (dec) { e.preventDefault(); sheetUi.confirm = { kind: 'decline', id: dec.dataset.avDecline }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
         else if (decYes) { e.preventDefault(); const id = decYes.dataset.avDeclineYes; sheetUi.confirm = null; drawPane('sheet'); actions.decline?.(id); }
         else if (gNo) { e.preventDefault(); sheetUi.confirm = null; drawPane('sheet'); }
+        else if (gab) { e.preventDefault(); sheetUi.confirm = { kind: 'goal-abandon', id: gab.dataset.avGoalAbandon }; drawPane('sheet'); host.querySelector('[data-av-growth-no]')?.focus(); }
+        else if (gabYes) { e.preventDefault(); const id = gabYes.dataset.avGoalAbandonYes; sheetUi.confirm = null; drawPane('sheet'); actions.abandonGoal?.(id); }
         else if (learn) {
             e.preventDefault();
             const [kind, field, value] = learn.dataset.avLearn.split('|');

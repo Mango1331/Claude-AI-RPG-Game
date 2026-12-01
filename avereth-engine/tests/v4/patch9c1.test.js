@@ -95,7 +95,10 @@ test('9C-1 A: a competent teacher who sold him lessons, two days of booked lesso
     const def = g.state().skill_defs['dyn.ember_bolt'];
     assert.deepEqual([def.category, def.rank, def.complexity, def.tags, def.aspects, def.cost, def.attack.base, def.attack.scaling.map((x) => [x.stat, x.coef]), def.range.band, def.origin.kind], ['Offensive', 'F', 1, ['Arcane'], ['Fire'], { resource: 'mp', amount: 7 }, 10, [['INT', 1.5]], 'MEDIUM', 'teacher']);
     const types = lastUser(g).events.map((e) => e.t);
-    assert.deepEqual(types.slice(types.indexOf('skill.defined')), ['skill.defined', 'skill.learned', 'growth.closed', 'outcome.recorded'], 'in the record, before the outcome that names it');
+    // .281 Etappe 7 (Wirtschaftsreview B9; expected record changed by the confirmed decision): the lesson of this day also
+    // counts for his style, once for the goal and day (feats.js developmentFeats), booked with the finalization
+    assert.deepEqual(types.slice(types.indexOf('skill.defined')), ['skill.defined', 'skill.learned', 'growth.closed', 'career.recorded', 'outcome.recorded'], 'in the record, before the outcome that names it');
+    assert.deepEqual(lastUser(g).events.find((e) => e.t === 'career.recorded').d, { source: 'training:learn.1:1', stats: {}, feats: [], style: { Arcane: 1 } });
     assert.match(r.context.text, /NEW SKILL — booked by the engine in this turn: Alaric now knows Ember Bolt/);
     assert.match(String(turnPanel(g.state(), content)), /NEW SKILL — Ember Bolt \(Offensive · 7 MP\) · learned from Mira/);
     assert.deepEqual(g.state().growth.done.map((d) => [d.id, d.skill]), [['learn.1', 'dyn.ember_bolt']]);

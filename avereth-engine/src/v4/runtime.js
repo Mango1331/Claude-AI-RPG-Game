@@ -49,7 +49,7 @@ import { boardRequest, parseBoard, bookBoard, BOARD_VERSION, COUNT_BOARD_PROFILE
 import { extractionFailedEvents } from './world.js';
 import { hallOf, settlementOf, membership, boardKey, today, listingsOf, supportedRanks, placeName, approachingHere } from './domain.js';
 import { trueDungeonOf } from './dungeon.js';
-import { finalizeGrowth, growthDrafts, activationsOf } from './growth.js';
+import { finalizeGrowth, growthDrafts, activationsOf, after } from './growth.js';
 import { FORGE_VERSION, forgeRequest, parseForge, passiveForgeRequest, parsePassiveForge } from './forge.js';
 import { passiveDrafts, offerPassives, deedEvidence } from './passive_growth.js';
 import { skillDrafts, offerSkills, skillEvidence } from './skill_growth.js';
@@ -610,12 +610,6 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
     };
 }
 
-/** Apply events to a private copy (the state a finalization leaves, for what this same step offers next). */
-function after(state, events) {
-    const s = clone(state);
-    for (const e of events) applyEvent(s, e);
-    return s;
-}
 
 /**
  * Patch 9C-1: the shared finalization of a regular planned turn (both routes): every learning goal that is ready in the
@@ -1023,7 +1017,8 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
         if (r.command.posted) return { action: 'abort', dirty };
         r.command.posted = true;
         setRec(msg, r);
-        const updateHud = r.events.some(e => ['stat.assigned','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
+        // .281 Etappe 7 (ENT-356): a learning goal given up by #abandon leaves the Charakter pane at once
+        const updateHud = r.events.some(e => ['stat.assigned','growth.closed','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
         return { action: 'panels', panels: r.command.panels, index: u, dirty: true,
             ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
     }

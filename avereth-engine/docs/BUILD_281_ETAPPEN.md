@@ -16,9 +16,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | `8ac9d9df` |
 | 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | `a98e8fcc` |
 | 5 | Handel, Besitz, Benutzen | abgeschlossen | `ddd544fd` |
-| 6 | Ausrüstungsprofil, E1 | abgeschlossen | dieser Commit |
-| 7 | Lernen, Attributverteilung | offen (nächste) | |
-| 8 | F5a Kontextarchitektur | offen | |
+| 6 | Ausrüstungsprofil, E1 | abgeschlossen | `a0982660` |
+| 7 | Lernen, Attributverteilung | abgeschlossen | dieser Commit |
+| 8 | F5a Kontextarchitektur | offen (nächste) | |
 | 9 | F5b Auflösung, gestufte Verzeichnisse | offen | |
 | GR1 | Gegenreview 1 | offen | |
 | 10 | B Paket 2, Hinweisplatz | offen | |
@@ -615,4 +615,79 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 - **Altbestände aus Teil A:** Begleiterobjekte ohne Rang; 'proceeds' wird bei objektgebundener Beute nicht vermerkt.
 - **npm test:** einmal in Etappe 14.
 
-**Nächste offene Etappe:** 7.
+---
+
+## Etappe 7 – Lernen und Attributverteilung
+
+**Umfang.** Wirtschaftsreview B9, B10, B11 und B12, dazu S8 nur an angefassten Stellen. Grundlage: ENT-356, ENT-357, Fachplan E/G (Ergänzungen 01.12.2026), Kanon §5/§8.
+- Nicht vorhanden: Schalter, Balanceänderung, Save-Migration, Wortliste, Zusatzzug.
+- Unverändert: Speicherform, Speichervorgänge, Revisionsdienst. Additiv sind nur das Ereignis `growth.bound` und die Felder `abandoned`/`former`.
+
+**Behoben.**
+- **B9** (`feats.js developmentFeats`): Trainingsabschnitte zählen für die Spielweise. Gelesen wird jeder Abschnitt aus `parts[]`, Quelle `training:<Ziel>:<Tag>`. Wie bisher einmalig, Gewichtung 1 je Disziplin.
+- **B11** (Weiche `v4/commands.js`, Rückfall `growth.js`): train/study ohne Ziel läuft bei offenen Lernzielen über den Lernpfad.
+  - Ein offenes Ziel wird fortgesetzt.
+  - Bei mehreren Zielen kommt CLARIFY, ohne dass Zeit vergeht.
+  - Ohne offenes Ziel bleibt es die gewöhnliche Tätigkeit.
+- **B10/ENT-356, gleichwertige Quelle** (`growth.js grantSource`/`equalManual`, Ereignis `growth.bound`):
+  - Ein gehaltenes Handbuch mit gleicher techniqueSignature (Funktion, Rang, Disziplinen, Aspekte; nie der Name) ersetzt die Bindung, im Studium und beim Abschluss.
+  - Sonst ersetzt sie beim Abschluss ein Lehrer mit gebuchter Lektion dieses Ziels (`goal.teachers`).
+  - Name, Anwesenheit oder Zusage allein genügen nicht.
+  - Die frühere Quelle bleibt in `goal.former`. Tagesanspruch, Bedarf, Rang und drei Ziele bleiben.
+  - Bindung und Abschluss sind ein Schritt mit alles oder nichts; die Forge-Entwürfe nutzen dieselbe Quelle.
+- **B10/ENT-356, Aufgabe:** System-Befehl `#abandon <id>` (`abandonGoal`) für aktive und bereite Ziele, mit `growth.closed {abandoned}`.
+  - Der Platz wird frei; der done-Eintrag behält lp/need.
+  - Kein Skill; ein bezahlter Unterricht bleibt verbraucht; dieselbe Technik beginnt neu bei 0.
+  - Hinweise in #help, #skills und der Ablehnung „zu viele Ziele“. HUD-Knopf „Aufgeben…“ mit Rückfrage. HUD-Aktualisierung bei `growth.closed`.
+- **B12/ENT-357:**
+  - `#assign` bei `encounter` oder `pending_combat`: Antwort „NOT APPLIED — not during a fight …“; keine Events, Punkte und Werte unverändert.
+  - Der Freitext-Hinweis (Planner-Kampfnotiz, `otherStep`) und der HUD-Hinweis sagen „nach dem Kampf“.
+- **S8:** `inFight` und `after` sind je ein Export aus `growth.js`, genutzt in `growth.js`, `src/commands.js`, `v4/commands.js`, `planner.js` (isFight entfernt) und `runtime.js` (eigene after entfernt).
+
+**Invarianten.**
+- `validate.js`: Ein aufgegebenes Ziel hat weder Skill noch Evidenz, LP höchstens bis zum Bedarf.
+- Prüfer: `growth.bound` nur, solange das gebundene Handbuch nicht seins ist, und nur an eine vorhandene gleichwertige Quelle. Kein `stat.assigned` des PC im Kampf.
+- Korpus ohne Verstoß.
+
+**Rot/Grün.**
+- `tests/v4/r281_learning.test.js` (6 Tests): an 502b4c76 0/6, jetzt 6/6. Rot jeweils an der Kernassertion:
+  - kein Trainingsstil;
+  - keine Fortsetzung;
+  - kein `growth.bound` für Handbuch bzw. Lehrer;
+  - `#abandon` unbekannt;
+  - Assign mitten im Kampf gebucht.
+- Fable-Proben: p02, p03 und p08 an base280 rot, am Arbeitsbaum grün. Die Gegenproben p07 und p09 sind bytegleich.
+- Repräsentative Revision: Regenerate bucht nichts doppelt; der Fold vor der Neubindung bzw. ohne `#abandon` hat den alten Stand; Prüfer `checkChat` über alle Chats.
+
+**Mit Begründung angepasst.**
+- `patch9c1` „9C-1 A“: Der Datensatz trägt jetzt `career.recorded` (B9). Die Quelle wird zusätzlich geprüft.
+- `e8_growth` „E8 mixed mode“: „I train some more“ setzt das eine Ziel fort (B11). Geprüft werden beide Fortschritte desselben Ziels.
+
+**Schutz grün.**
+- 83 Dateien per grep 800/800 (u. a. patch9c1, 9c2a/b/c mit host/live/review, 9c_completion, design149_growth, stat_growth195, patch841, Planner, UI, r281_*).
+- 36 Dateien mit #assign-Fixtures 525/525.
+- Replay-Nebentests 55/55.
+- `replay.test.js` wie an HEAD 31/33. Neu verändert ist nur die Ausgabe von b19-mage#175: das Primer-Studium mit `career.recorded`.
+
+**Neue Tests:** `r281_learning`. **Schalter:** keiner.
+
+**Vertragsversionen:** unverändert (extract-5.30, delta-1.20, cmd-1.10, board-5.5, plan-c0.3). Narratorvertrag, ENGINE_VERSION, Manifest und package.json sind unverändert. Geändert ist nur der Kontexttext der LEARNING-Zeile (gleichwertiges Exemplar).
+
+**Entscheidungsbedarf.**
+- Aufgabe im Freitext: Gebaut sind nur der System-Befehl und der HUD-Knopf. Ein Planner-Kommando bräuchte Agency-Verben, also eine neue Wortliste.
+- Training, das bei offenen Zielen kein Lernen sein soll: Es geht nur als andere Tätigkeit. Eine Planner-Regel „work“ ist nicht ergänzt (PULSE-Folge).
+- Lehrerersatz: Jede gebuchte Lektion genügt, auch wenn der Lehrer später fehlt.
+- `#abandon` ist auch im Kampf zulässig.
+- Bei mehreren gleichwertigen Handbüchern wird das erste nach Id gebunden.
+
+**Offen.**
+- Replay in Etappe 14 (b19-mage#175).
+- HUD-Klickpfad ohne DOM-Test.
+- S8-Rest: skill_growth, passive_growth, class_growth, rankOfLevel/rankBar, ROMAN/freeName.
+- Passive Ziele ergeben keinen Stil.
+- `#abandon` nur per Id.
+- npm test in Etappe 14.
+
+**Schnittpunkt nach Etappe 7 (Auftrag §1):** Mit diesem Commit liegt der reine Stabilisierungsstand vor (Etappen 0–7). Er ist eine Sicherung, keine installierbare Freigabe; die reguläre Node-Suite und die Replay-Abnahmeliste laufen erst in Etappe 14. Bekannt: `tests/replay/replay.test.js` zeigt am Stand nach Etappe 6 zwei abweichende Fälle (Fingerabdrücke geänderter Mechanik), Einordnung in `accepted_r281.json` in Etappe 14.
+
+**Nächste offene Etappe:** 8.

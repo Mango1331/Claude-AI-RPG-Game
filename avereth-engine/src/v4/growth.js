@@ -20,6 +20,11 @@
 //                 cap, at the own rate, no fight, no affinity); complete, it becomes evidence for an offer
 //                 (src/v4/passive_growth.js), never the Passive itself. growth.evidence, growth.offered, growth.decided
 //
+//   .281 Etappe 7 (Wirtschaftsreview B10/B11, ENT-356)   an open goal is given up by the System's #abandon (growth.closed,
+//                 abandoned: no Skill, its progress kept in his history only); an actually equal source takes the place
+//                 of a bound manual he no longer holds (growth.bound: an equal manual he holds, or a teacher of booked
+//                 lessons of the goal); a train/study that names no target goes on with the one open goal.
+//
 // Pure functions of the state; nothing here calls an LLM, and nothing is booked in a legacy campaign.
 import { rulesetOf, skillOf, npcTemplate } from '../content.js';
 import { calibration, affinityFor, defineSkill, learnSkill, fightQualifies, practiceProgress, skillDefErrors, disciplineTags } from '../skills.js';
@@ -37,12 +42,20 @@ const DAY = 1440;
 const KEEP_DAYS = 2;
 const KEEP_FIGHTS = 6;
 const KEEP_DONE = 20;
+// .281 Etappe 7: the sources a goal was bound to before an equal one took their place (the last few)
+const KEEP_FORMER = 4;
 // 9C completion: the qualifying fights a Skill's patterns are kept for (rules.json growth.development.keep_fights is the
 // content's copy of it; a reducer reads no content)
 const KEEP_NOTED = 8;
 
 const R = (content) => content.rules.growth;
 const dayOf = (minute) => Math.floor(minute / DAY);
+
+/**
+ * A fight runs or is about to begin (an encounter, or the commitments a reply reported, resolved next turn). .281
+ * Etappe 7 (Wirtschaftsreview S8): the one reading of it for the learning path and the System's #assign (ENT-357).
+ */
+export const inFight = (s) => !!s?.encounter || (s?.pending_combat || []).length > 0;
 
 /** The campaign's learning state (state.growth, created by its first event). */
 export function growthOf(state) {
@@ -62,7 +75,7 @@ export function knownTechnique(state, target, content = null) {
     if (target.passive) return null;
     const key = techniqueSignature(target);
     const sheet = state.entities?.pc?.sheet;
-    const ids = new Set([...Object.keys(sheet?.skills || {}), ...growthOf(state).done.map((g) => g.skill)]);
+    const ids = new Set([...Object.keys(sheet?.skills || {}), ...growthOf(state).done.map((g) => g.skill).filter(Boolean)]);
     const exact = [...ids].find((id) => {
         const def = state.skill_defs?.[id];
         const t = acquiredTechnique(def) || (def?.origin?.kind === 'evolution' ? techniqueOf(def) : null);
@@ -102,7 +115,8 @@ export function dayParts(start, minutes) {
 const PC_WORDS = /\b(?:alaric|pc|him|me)\b/;
 // New purchase lines have a stable id; old records retain exactly the key their goals already reference.
 const serviceKey = (x) => x.id || `svc:${x.turn}:${x.minute}:${x.by}`;
-const goalSources = (g) => [g.source, ...Object.values(g.teachers || {})].filter(Boolean);
+// .281 Etappe 7 (ENT-356): a goal rebound to an equal source keeps the sources it had before (`former`)
+const goalSources = (g) => [g.source, ...Object.values(g.teachers || {}), ...(g.former || [])].filter(Boolean);
 
 // Keep consumed service keys only while the short services view can still offer them. This survives completed-goal
 // compaction without keeping an unbounded history of purchases. Old events acquire the same index when folded.
@@ -209,8 +223,11 @@ function dayClaim(content, cls, goal, day, state) {
     return Math.floor(raw * (goal.target.passive ? 1 : affinityFor(content, cls, { tags: goal.target.tags })));
 }
 
-/** Apply events to a private copy and give the copy (each step is checked against the state after the ones before). */
-function after(state, events) {
+/**
+ * Apply events to a private copy and give the copy (each step is checked against the state after the ones before).
+ * .281 Etappe 7 (Wirtschaftsreview S8): also the finalization's copy in src/v4/runtime.js withGrowth.
+ */
+export function after(state, events) {
     const s = clone(state);
     for (const e of events) applyEvent(s, e);
     return s;
@@ -237,7 +254,7 @@ const STAT_WORDS = { STR: 'strength', VIT: 'toughness', AGI: 'agility', INT: 'mi
 const techniqueText = (t) => (t.passive ? `an Ordinary Passive of his ${STAT_WORDS[t.stat]} (${t.stat})` : `${t.aspects?.length ? `${t.aspects.join('/')} ` : ''}${t.fn} (${t.tags.join(', ')})`);
 
 /** A learning goal in a few words (the planner's LEARNING, #skills): what, from what, how far. */
-export const goalText = (g) => `Learning ${techniqueText(g.target)} from ${g.source.name}, ${g.lp}/${g.need} LP; continue actual study/training with this source — another manual does not add LP`;
+export const goalText = (g) => `Learning ${techniqueText(g.target)} from ${g.source.name}, ${g.lp}/${g.need} LP; continue actual study/training with this source or an equal copy of it — another manual does not add LP`;
 
 /** Patch 9C-2c: the Ordinary Passive his training of this core stat would make (its budget, rules.json passive_design). */
 const ordinaryProbe = (content, stat) => ({ id: 'dyn.passive_probe', scope: 'always', effects: [{ kind: 'core_stat_bonus', stat, value: qualityBudget(content, 'ordinary')?.per.core_stat_bonus ?? 2 }] });
@@ -280,7 +297,7 @@ function heldManual(s, content, fn) {
 export function stoneActivation(s, content, o) {
     const p = profileOf(content, o);
     if (rulesetOf(s) < 2 || p?.kind !== 'skill_source' || p.source !== 'stone') return null;
-    if (s.encounter || (s.pending_combat || []).length) return { refuse: 'not in a fight: a Skill Stone is learned from in a quiet moment' };
+    if (inFight(s)) return { refuse: 'not in a fight: a Skill Stone is learned from in a quiet moment' };
     if (!holds(o)) return { refuse: 'he does not hold it' };
     const own = rankRefusal(content, s.entities.pc.sheet.level, p);
     if (own) return { refuse: own };
@@ -291,12 +308,55 @@ export function stoneActivation(s, content, o) {
 }
 
 /**
- * Review of 9C-2b (R2): a goal studied from a manual is granted only while he holds that manual (the source of what he
- * learns); without it the goal stays ready with its progress. null when its source allows the grant.
+ * .281 Etappe 7 (Wirtschaftsreview B10, ENT-356): a manual he holds that is an equal source of this technique: the same
+ * technique by its fixed profile (function, Rank, disciplines, aspects: techniqueSignature), never by its name.
  */
-function sourceMissing(s, g) {
-    if (g.source?.kind !== 'material' || holds(s.objects?.[g.source.object])) return null;
-    return `he needs ${g.source.name} in hand to finish learning it`;
+function equalManual(content, o, target) {
+    const p = holds(o) ? manualOf(content, o) : null;
+    const t = p ? sourceTarget(content, p) : null;
+    return !!t?.target && techniqueSignature(t.target) === techniqueSignature(target);
+}
+/** The equal manuals he holds, by id (one is as good as another: the first one is taken). */
+const equalManuals = (s, content, target) => Object.values(s.objects || {}).filter((o) => equalManual(content, o, target)).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+const materialSource = (s, o, minute) => ({ kind: 'material', object: o.id, name: o.name, basis: 'material', key: `mat:${o.id}`, turn: s.turn, minute });
+
+/**
+ * Review of 9C-2b (R2): a goal studied from a manual is granted only while he holds that manual (the source of what he
+ * learns); without it the goal stays ready with its progress.
+ * .281 Etappe 7 (B10, ENT-356): an actually equal source takes the bound one's place: a manual he holds that teaches the
+ * same technique (equalManual), else a teacher who gave him booked lessons of this very goal (bound to it by a session:
+ * present, qualified for this technique and committed to teach him when the lesson was booked). A name, a presence or a
+ * promise alone is none. {source} (the bound one serves), {rebind, why} (the equal one; booked as growth.bound) or
+ * {missing}.
+ */
+function grantSource(s, content, g) {
+    if (g.source?.kind !== 'material' || holds(s.objects?.[g.source.object])) return { source: g.source };
+    const copy = equalManuals(s, content, g.target)[0];
+    if (copy) return { rebind: materialSource(s, copy, s.clock.minute), why: 'equal manual' };
+    const taught = Object.values(g.teachers || {}).sort((a, b) => (a.turn ?? 0) - (b.turn ?? 0) || (a.minute ?? 0) - (b.minute ?? 0))[0];
+    if (taught) return { rebind: clone(taught), why: 'booked lessons' };
+    return { missing: `he needs ${g.source.name} in hand to finish learning it (or an equal copy of it, or lessons of it booked with a teacher)` };
+}
+
+/**
+ * .281 Etappe 7 (Wirtschaftsreview B10/B11, ENT-356): he gives up an open learning goal, active or ready, by the
+ * System's command (#abandon <id>, src/commands.js), never by words read from prose. Its place is free; its sessions and
+ * progress stay in the record and the closed goal in his history (growth.done, abandoned); no Skill or evidence comes of
+ * it; its Learning Progress counts for nothing else (the same technique begun again starts at 0) and a paid lesson it
+ * used stays used (teachingCommitment reads the closed goal's keys). {events, line} | {refuse}.
+ */
+export function abandonGoal(s, content, ref) {
+    if (rulesetOf(s) < 2) return { refuse: 'there are no learning goals under these rules' };
+    if (s.entities?.pc?.status === 'dead') return { refuse: 'Alaric is dead; nothing changes' };
+    const goals = openGoals(s);
+    const id = String(ref ?? '').trim().toLowerCase();
+    const g = growthOf(s).goals[id];
+    const open = goals.length ? `his learning goals: ${goals.map((x) => `${x.id} ${techniqueText(x.target)}`).join('; ')}` : 'he has no learning goal open';
+    if (!g) return { refuse: `${id ? `"${id.slice(0, 40)}" is none of his learning goals` : 'name the learning goal by its id'} (${open})` };
+    return {
+        events: [{ t: 'growth.closed', d: { goal: g.id, abandoned: true, name: techniqueText(g.target) } }],
+        line: `GIVEN UP — ${g.id}: ${techniqueText(g.target)} from ${g.source.name} at ${g.lp}/${g.need} LP. Its place among his ${R(content).max_active} learning goals is free; the work done stays in his history, no Skill or Passive comes of it, and its Learning Progress counts for nothing else (the same technique begun again starts at 0).`,
+    };
 }
 
 /** A Skill Stone activation as the transient goal finalization books (opened and closed in one step). */
@@ -404,10 +464,23 @@ export function learningActivity(s, content, c, minutes, start) {
         return { status: 'refused', reason: 'no source', line: `NOT LEARNING — a new technique needs a source: a teacher here who has agreed to teach him, or a manual he holds that teaches it (a Skill Stone is used, not studied); nothing is booked.` };
     } else if (source?.kind === 'material') {
         const bound = s.objects?.[source.object];
-        if (!bound || bound.holder?.entity !== 'pc') return { status: 'refused', reason: 'no material', line: `NOT LEARNING — he studies ${techniqueText(target)} from ${source.name}, and he does not hold it now; nothing is booked, no time passes for it.` };
+        if (!bound || bound.holder?.entity !== 'pc') {
+            // .281 Etappe 7 (B10, ENT-356): an equal manual he holds takes the place of the one he no longer holds: the one
+            // he names (it must be equal), else the first equal one he holds; the new binding is booked (growth.bound)
+            const other = material?.object && material.object.id !== source.object ? material.object : null;
+            if (other && !equalManual(content, other, target)) {
+                const m = sourceTarget(content, material.profile);
+                const what = (t) => `the ${t.rank || 'F'}-Rank technique ${techniqueText(t)}`;
+                return { status: 'refused', reason: 'not this material', line: `NOT LEARNING — ${other.name} is no equal copy of ${source.name}: it ${m.target ? `teaches ${what(m.target)}` : 'teaches no technique he can learn'}, his goal is ${what(target)}; nothing is booked, no time passes for it.` };
+            }
+            const copy = other || equalManuals(s, content, target)[0];
+            if (!copy) return { status: 'refused', reason: 'no material', line: `NOT LEARNING — he studies ${techniqueText(target)} from ${source.name}, and he does not hold it now; nothing is booked, no time passes for it. An equal copy of it in his hands, or a teacher of it, can take its place.` };
+            source = materialSource(s, copy, start);
+            events.push({ t: 'growth.bound', d: { goal: goal.id, source, why: 'equal manual' } });
+        }
     }
     if (!goal) {
-        if (goals.length >= R(content).max_active) return { status: 'refused', reason: 'too many goals', line: `NOT LEARNING — he already works on ${goals.length} techniques (${goals.map((x) => techniqueText(x.target)).join('; ')}); finish one first. Nothing is booked.` };
+        if (goals.length >= R(content).max_active) return { status: 'refused', reason: 'too many goals', line: `NOT LEARNING — he already works on ${goals.length} techniques (${goals.map((x) => techniqueText(x.target)).join('; ')}); finish one first or give one up (the System command #abandon <id>). Nothing is booked.` };
         const n = (g.n || 0) + 1;
         goal = { id: `learn.${n}`, n, status: 'active', target, source, lp: 0, need: content.rules.proficiency.learning_progress['1'], opened: { turn: s.turn, minute: start }, days: {}, fights: [] };
         events.push({ t: 'growth.opened', d: { goal } });
@@ -425,7 +498,7 @@ export function learningActivity(s, content, c, minutes, start) {
     const total = last ? last.d.total : goal.lp;
     const gained = events.filter((e) => e.t === 'growth.progress').reduce((a, e) => a + e.d.lp, 0);
     const ready = total >= goal.need;
-    const by = kind === 'teacher' ? ` with ${entityLabel(s, who)}` : goal.source?.kind === 'material' ? ` from ${goal.source.name}` : ' on his own';
+    const by = kind === 'teacher' ? ` with ${entityLabel(s, who)}` : source?.kind === 'material' ? ` from ${source.name}` : ' on his own';
     return {
         status: 'resolved', events, open: events[0].t === 'growth.opened',
         engine: `LEARNING — ${techniqueText(target)}${by}: ${span}, +${gained} LP → ${total}/${goal.need}${ready ? ' (complete: the engine books the Skill now)' : ''}${gained ? '' : ' (today\'s learning is used up)'}`,
@@ -452,7 +525,7 @@ function passiveActivity(s, content, c, minutes, start, goal, focus) {
         const promised = passivesOf(sheet).length + goals.filter((x) => x.target.passive).length + (s.decisions || []).filter((d) => d.kind === 'passive' && d.quality === 'ordinary').length;
         if (promised >= slots) return { status: 'refused', reason: 'no passive slot', line: `NOT TRAINING — all ${slots} of his Passive slots are held or awaited (${passivesOf(sheet).length} held); an Ordinary Passive never takes another's place, so nothing comes of training toward one now. Nothing is booked, no time passes for it.` };
         if (!passiveTraining(s, content, stat)) return { status: 'refused', reason: 'stat at its cap', line: `NOT TRAINING — his Passives raise his ${STAT_WORDS[stat]} (${stat}) as far as they can; nothing is booked, no time passes for it.` };
-        if (goals.length >= R(content).max_active) return { status: 'refused', reason: 'too many goals', line: `NOT TRAINING — he already works on ${goals.length} goals (${goals.map((x) => techniqueText(x.target)).join('; ')}); finish one first. Nothing is booked.` };
+        if (goals.length >= R(content).max_active) return { status: 'refused', reason: 'too many goals', line: `NOT TRAINING — he already works on ${goals.length} goals (${goals.map((x) => techniqueText(x.target)).join('; ')}); finish one first or give one up (the System command #abandon <id>). Nothing is booked.` };
         const n = (g.n || 0) + 1;
         goal = { id: `learn.${n}`, n, status: 'active', target: { passive: 'ordinary', stat }, source: { kind: 'practice', name: 'his own practice', basis: 'self', key: `practice:learn.${n}`, turn: s.turn, minute: start }, lp: 0, need: R(content).passive?.ordinary_need ?? 200, opened: { turn: s.turn, minute: start }, days: {}, fights: [] };
         events.push({ t: 'growth.opened', d: { goal } });
@@ -493,7 +566,7 @@ export function fightGrowth(state, content, enc) {
 }
 
 // ------------------------------------------------------------------------------------------------ finalization
-const canFinalize = (state) => rulesetOf(state) >= 2 && !state.encounter && !(state.pending_combat || []).length && state.entities?.pc?.status !== 'dead';
+const canFinalize = (state) => rulesetOf(state) >= 2 && !inFight(state) && state.entities?.pc?.status !== 'dead';
 // Patch 9C-2b: how a Skill names its source (the composer's engine description and its origin note)
 const sourceNote = (src) => (src.kind === 'stone' ? `drawn from a Skill Stone (${src.name})` : src.kind === 'material' ? `studied from ${src.name}` : `taught by ${src.name}`);
 const composeGoal = (state, content, g) => composeSkill(state, content, { ...g.target, origin: { kind: g.source.kind, note: sourceNote(g.source) }, source: sourceNote(g.source) });
@@ -513,7 +586,11 @@ export function growthDrafts(state, content, activations = []) {
         const c = composeGoal(state, content, g);
         if (!c.errors.length) drafts.push({ key, hash: hash32(JSON.stringify(c.def)), def: c.def });
     };
-    for (const g of openGoals(state).filter((x) => x.status === 'ready' && !x.target.passive && !sourceMissing(state, x))) add(g.id, g);
+    // .281 Etappe 7 (ENT-356): composed from the source the grant will name (an equal one in the bound one's place)
+    for (const g of openGoals(state).filter((x) => x.status === 'ready' && !x.target.passive)) {
+        const src = grantSource(state, content, g);
+        if (!src.missing) add(g.id, src.rebind ? { ...g, source: src.rebind } : g);
+    }
     for (const a of activations) {
         const o = state.objects?.[a.object];
         const chk = o ? stoneActivation(state, content, o) : null;
@@ -576,14 +653,19 @@ export function finalizeGrowth(state, content, names = {}, activations = []) {
             out.events.push(close, evidence);
             continue;
         }
-        const missing = sourceMissing(s, g);
-        if (missing) { out.failed.push({ goal: g.id, source: 'material', name: g.source.name, technique: techniqueText(g.target), lp: g.lp, need: g.need, errors: [missing] }); continue; }
+        // .281 Etappe 7 (B10, ENT-356): the bound manual, else an equal source in its place (booked as growth.bound in
+        // the same all-or-nothing step: a grant that fails books the new binding neither)
+        const src = grantSource(s, content, g);
+        if (src.missing) { out.failed.push({ goal: g.id, source: 'material', name: g.source.name, technique: techniqueText(g.target), lp: g.lp, need: g.need, errors: [src.missing] }); continue; }
         try {
-            const r = grant(s, content, g, names[g.id]);
+            const bound = src.rebind ? [{ t: 'growth.bound', d: { goal: g.id, source: src.rebind, why: src.why } }] : [];
+            const s1 = bound.length ? after(s, bound) : s;
+            const goal = growthOf(s1).goals[g.id];
+            const r = grant(s1, content, goal, names[g.id]);
             if (r.errors) { out.failed.push({ goal: g.id, errors: r.errors }); continue; }
             s = r.state;
-            out.events.push(...r.events);
-            learned(g.id, g, r.skill);
+            out.events.push(...bound, ...r.events);
+            learned(g.id, goal, r.skill);
         } catch (err) {
             out.failed.push({ goal: g.id, errors: [String(err?.message || err)] });
         }
@@ -652,11 +734,24 @@ export function applyGrowthEvent(state, e) {
             if (goal.lp >= goal.need) goal.status = 'ready';
             break;
         }
+        // .281 Etappe 7 (B10, ENT-356): an equal source takes the place of the one the goal was bound to (abandonGoal's
+        // sibling: a new copy of its manual he studies, or at the grant an equal manual or the teacher of booked lessons);
+        // the former source is kept with the goal, its progress unchanged
+        case 'growth.bound': {
+            const goal = g.goals[d.goal];
+            if (!goal) throw new Error(`binding of an unknown learning goal ${d.goal}`);
+            goal.former = [...(goal.former || []), goal.source].slice(-KEEP_FORMER);
+            goal.source = clone(d.source);
+            rememberService(state, d.source);
+            break;
+        }
         case 'growth.closed': {
             const goal = g.goals[d.goal];
             if (!goal) throw new Error(`close of an unknown learning goal ${d.goal}`);
             delete g.goals[d.goal];
-            g.done = [...g.done, { id: d.goal, ...(d.evidence ? { evidence: d.evidence } : { skill: d.skill }), name: d.name, fn: goal.target.fn ?? null, who: goal.source.who, key: goal.source.key, keys: goalSources(goal).map((s) => s.key), turn: state.turn, minute: state.clock.minute }].slice(-KEEP_DONE);
+            // .281 Etappe 7 (ENT-356): a goal he gave up stays in his history with the progress it had, no Skill
+            const end = d.abandoned ? { abandoned: true, lp: goal.lp, need: goal.need } : d.evidence ? { evidence: d.evidence } : { skill: d.skill };
+            g.done = [...g.done, { id: d.goal, ...end, name: d.name, fn: goal.target.fn ?? null, who: goal.source.who, key: goal.source.key, keys: goalSources(goal).map((s) => s.key), turn: state.turn, minute: state.clock.minute }].slice(-KEEP_DONE);
             break;
         }
         // 9C completion (src/v4/skill_growth.js): the patterns his Skills showed in a qualifying fight, and the Skills he used

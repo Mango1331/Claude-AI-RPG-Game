@@ -379,7 +379,8 @@ export function applyEvent(state, e) {
             break;
         }
         // Patch 9C-1: his learning goals and training (src/v4/growth.js): opened, a session, progress, closed
-        case 'growth.opened': case 'growth.session': case 'growth.progress': case 'growth.closed':
+        // .281 Etappe 7 (ENT-356): bound to an equal source in place of the one it had
+        case 'growth.opened': case 'growth.session': case 'growth.progress': case 'growth.closed': case 'growth.bound':
         case 'growth.evidence': case 'growth.offered': case 'growth.decided': case 'growth.noted':
             applyGrowthEvent(state, e);
             break;

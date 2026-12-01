@@ -81,7 +81,12 @@ export function validateState(state, content) {
         if ((g.status === 'ready') !== (g.lp >= g.need)) p.push(`learning goal ${g.id}: ${g.status} at ${g.lp}/${g.need}`);
     }
     // 9C completion: or it evolved into another of his
-    for (const d of state.growth?.done || []) if (!d.evidence && !pc.sheet.skills[d.skill] && !(pc.sheet.skill_history || []).some((h) => h.id === d.skill)) p.push(`the Skill ${d.skill} of learning goal ${d.id} is not his`);
+    // .281 Etappe 7 (ENT-356): a goal he gave up has no Skill and no evidence, and kept the progress it had
+    for (const d of state.growth?.done || []) {
+        if (d.abandoned) {
+            if (d.skill || d.evidence || !isInt(d.lp) || d.lp < 0 || d.lp > d.need) p.push(`learning goal ${d.id} given up with ${d.skill || d.evidence || `LP ${d.lp}/${d.need}`}`);
+        } else if (!d.evidence && !pc.sheet.skills[d.skill] && !(pc.sheet.skill_history || []).some((h) => h.id === d.skill)) p.push(`the Skill ${d.skill} of learning goal ${d.id} is not his`);
+    }
     // Patch 9C-2c: every open Passive offer rests on its evidence, offered; an accepted evidence's Passive was his
     // 9C completion: and every open Skill offer, the same way; an accepted Skill evidence's Skill is defined
     for (const d of (state.decisions || []).filter((x) => x.kind === 'passive' || x.kind === 'skill')) {

@@ -86,6 +86,15 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     if(e.t==='entity.updated' && d.set?.looted)assert.ok(s.entities[d.id] && !s.entities[d.id].looted,id+' looted twice');
     if(e.t==='encounter.ended')assert.ok(s.encounter && s.encounter.id===d.id,id+' encounter ended twice or not running');
     if(e.t==='career.recorded')assert.ok(!s.career?.seen?.[d.source],id+' career source recorded twice');
+    // .281 Etappe 7 (ENT-356): a learning goal is bound anew only while its bound manual is not his, and only to an equal
+    // source that is there (a manual he holds; a teacher of lessons booked for the goal). ENT-357: his Stat Points are
+    // not assigned while a fight runs or is about to begin
+    if(e.t==='growth.bound'){
+        const goal=s.growth?.goals?.[d.goal], held=o=>o?.holder?.entity==='pc' && (o.qty??1)>=1;
+        assert.ok(goal?.source?.kind==='material' && !held(s.objects?.[goal.source.object]),id+' a goal bound anew while its manual is his');
+        assert.ok(d.source?.kind==='material' ? held(s.objects?.[d.source.object]) : d.source?.kind==='teacher' && !!goal?.teachers?.[d.source.who],id+' a goal bound to a source that is not there');
+    }
+    if(e.t==='stat.assigned' && d.id==='pc')assert.ok(!s.encounter && !(s.pending_combat||[]).length,id+' Stat Points assigned in a fight');
     if(e.t==='scene.moved' && d.at)assert.ok(s.places[d.at],id+' destination');
     // .281 Etappe 3 (ENT-347): an individual expires once, while it is up and apart from him, when its level instance no
     // longer stands; afterwards it never dies, is looted or enters a scene again (an expiry is no end of a fight)

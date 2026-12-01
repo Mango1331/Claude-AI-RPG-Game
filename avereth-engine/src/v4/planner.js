@@ -36,7 +36,7 @@ import { validate } from './schema.js';
 import { interpreterSystem, vocabularyText, catalogText, interpreterSchema, PLAIN_FORMAT, amountErrors, softMoney, financeHints } from './interpret.js';
 import { travelFrame } from './travel_continuation.js';
 import { anchorQuote } from './agency.js';
-import { openGoals, goalText } from './growth.js';
+import { openGoals, goalText, inFight } from './growth.js';
 import { composerFunctions } from '../skill_composer.js';
 import { disciplineTags, skillAspects, DEFENSE } from '../skills.js';
 import { CORE_STATS } from '../passives.js';
@@ -301,14 +301,14 @@ function hpWord(hp, max) {
     return hp * 2 >= max ? 'wounded' : 'badly wounded';
 }
 
-const isFight = (state) => !!state.encounter || (state.pending_combat || []).length > 0;
 
 /**
  * What the planner sees besides the interpreter's catalog: Alaric's skills, the opponents (in a running fight with
  * their fight labels, before it with their scene handles), the last round's engine facts.
  */
 export function planContext(state, content, catalog) {
-    const fight = isFight(state);
+    // .281 Etappe 7 (Wirtschaftsreview S8): the one reading of a running or beginning fight (src/v4/growth.js inFight)
+    const fight = inFight(state);
     const sheet = state.entities.pc?.sheet || {};
     // Patch 9A: his learned Skills and the plain attack of the weapon he holds (src/derived.js actionsOf)
     const known = Object.keys(actionsOf(sheet, content, rulesetOf(state), state));
@@ -963,7 +963,8 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         notTaken(c, 'not possible during a fight');
     }
     // Patch 8.4.1: words that spend Stat Points are no deed of the fight either; the player is pointed to #assign
-    if (fight) for (const c of mech.filter((x) => x.type === 'other')) notTaken(c, spendsStatPoints(`${c.what || ''} ${c.quote || ''}`, content) ? assignHint(state?.entities?.pc?.sheet?.free_points ?? 0) : 'not resolved by the engine');
+    // .281 Etappe 7 (ENT-357): and #assign itself waits for the fight's end, which the note says
+    if (fight) for (const c of mech.filter((x) => x.type === 'other')) notTaken(c, spendsStatPoints(`${c.what || ''} ${c.quote || ''}`, content) ? assignHint(state?.entities?.pc?.sheet?.free_points ?? 0, true) : 'not resolved by the engine');
     if (fight) for (const c of mech.filter((x) => x.type === 'attempt')) notTaken(c, 'not possible during a fight');
 
     // the first main action is taken; a second one waits for its own turn (one main action per turn, Core #12/#24)

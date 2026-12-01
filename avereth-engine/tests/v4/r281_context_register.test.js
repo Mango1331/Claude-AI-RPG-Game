@@ -12,13 +12,15 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { loadProductContent, loadContent, Game } from '../helpers.js';
-import { turnBlock } from '../../src/host.js';
+import { turnBlock, foldChat } from '../../src/host.js';
+import { buildCatalog, extractorCatalog } from '../../src/v4/catalog.js';
+import { catalogText } from '../../src/v4/interpret.js';
 import { buildContext, DEFAULT_BUDGET } from '../../src/context.js';
 import { loadRun } from '../../tools/replay/replay.mjs';
 import { estimateTokens } from '../../src/util.js';
 import {
     SOURCES, REGISTER, LEGACY_ORDER, PROFILES, PROVIDER, MANDATORY_FIELDS, DEFAULT_FLEX_BUDGET, BASE_FLEX_BUDGET, HIGH_FLEX_BUDGET,
-    MANDATORY_GUIDE, packPlan, situationProfile, klasseOf, capOf, mandatoryFields,
+    MANDATORY_GUIDE, packPlan, situationProfile, klasseOf, capOf, mandatoryFields, CATALOG_HEADS, catalogHead,
 } from '../../src/context_sources.js';
 
 const content = await loadProductContent();
@@ -85,6 +87,45 @@ test('F5a register: on representative turns of every profile no section is unreg
     }
     // the corpus turns reach the core of the register (the rest are situational: system query, learning sources, ...)
     for (const id of ['header', 'where', 'pc', 'resolved', 'report', 'quests', 'quest_rules', 'guild_authority', 'guild_rules', 'help', 'help_gifts', 'gear_market', 'dungeon', 'present', 'relevant', 'lore', 'npc_continuity']) assert.ok(seen.has(id), id);
+});
+
+// .281 Gegenreview 1 (Fachplan F §3.3.1: the register holds the P/X catalog heads too; §3.7; ENT-334): until then only the
+// six directories were registered, and a new head line of the planner's or the extractor's CATALOG could grow without a
+// cap and without a test noticing (red on 091d9cf9: CATALOG_HEADS does not exist there)
+test('F5 register (GR1): every head line of the planner\'s and the extractor\'s CATALOG is registered with role, class, perspective, cap and growth', () => {
+    for (const h of CATALOG_HEADS) {
+        const e = catalogHead(h.head);
+        assert.ok(e, h.head);
+        assert.ok(e.roles?.length && e.roles.every((r) => ['P', 'X'].includes(r)), `${h.head}: roles`);
+        assert.ok(['P', 'R', 'S', 'K', 'V'].includes(e.klasse), `${h.head}: class`);
+        const views = typeof e.perspektive === 'string' ? [e.perspektive] : Object.values(e.perspektive || {});
+        assert.ok(views.length && views.every((v) => ['spieler', 'erzaehler', 'welt'].includes(v)), `${h.head}: perspective`);
+        const k = e.kappe || {};
+        assert.ok([k.entries, k.lines, k.tokens].some((n) => Number.isFinite(n) && n > 0) || (typeof k.regel === 'string' && !!k.regel.trim()), `${h.head}: a cap`);
+        assert.ok(e.wachstum, `${h.head}: growth`);
+    }
+    // the code: every head catalogText and extractorCatalog can write (also on paths no turn below reaches) is registered,
+    // and every registered head is written (GEAR MARKET comes as the market's own text, checked on the turns)
+    const body = (file, fn) => { const src = fs.readFileSync(new URL(file, import.meta.url), 'utf8'); const i = src.indexOf(`export function ${fn}(`); assert.ok(i >= 0, fn); return src.slice(i, src.indexOf('\n}\n', i)); };
+    const heads = (code) => [...code.matchAll(/(?:L\.push\(\s*['"`]|\[\s*'|\\n)([A-Z][A-Z]+(?: [A-Z]+)*)/g)].map((m) => m[1]);
+    const written = new Set([...heads(body('../../src/v4/interpret.js', 'catalogText')), ...heads(body('../../src/v4/catalog.js', 'extractorCatalog'))]);
+    assert.ok(written.size >= 30, [...written].join());
+    for (const h of written) assert.ok(catalogHead(h), `${h}: written by a catalog, not registered`);
+    for (const h of CATALOG_HEADS) assert.ok(written.has(h.head) || h.head === 'GEAR MARKET', `${h.head}: registered, never written`);
+    // the text: every head line of the planner's and the extractor's catalog on representative turns is registered
+    const seen = new Set();
+    for (const [label, u] of TURNS) {
+        const state = foldChat(chatOf(label), u).state;
+        for (const text of [catalogText(buildCatalog(state, content, { known: true, c: true })), extractorCatalog(state, content, { known: true, c: true, input: '' }).text]) {
+            for (const line of text.split('\n')) {
+                const head = line.match(/^([A-Z][A-Z]+(?: [A-Z]+)*)(?=[:( —]|$)/)?.[1];
+                if (!head) continue;
+                assert.ok(catalogHead(head), `${label}#${u}: ${head} is not registered`);
+                seen.add(head);
+            }
+        }
+    }
+    for (const h of ['CATALOG', 'HERE', 'PRESENT', 'ALARIC', 'PLACES', 'GEAR MARKET', 'PLACE ANCESTRY', 'KNOWN PERSON CONTINUITY']) assert.ok(seen.has(h), h);
 });
 
 test('F5a register: a section of an unregistered source is never silently lost: it is kept as mandatory and diagnosed', () => {

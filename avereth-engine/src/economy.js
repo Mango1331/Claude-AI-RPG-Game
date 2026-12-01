@@ -97,6 +97,9 @@ function rational(words) {
 // silver", "a tenth of a gold") needs its "of". A result that is no whole Copper ("three quarters of a silver" = 7.5)
 // is incomplete; nothing is rounded, and no fraction is dropped from its money.
 const HALVES = new Set(['half', 'halves']);
+// Build .107: the words after which a coin phrase is over ("one silver five for the pelt", "… a night", "… each"); .281
+// GR1: the same end of the phrase decides whether a trailing "and a half" is the coin's
+const PHRASE_END = /^(?:for|each|yes|done|please|a|an|per|apiece)$/;
 const QUARTERS = new Set(['quarter', 'quarters']);
 function denominator(w, of) {
     if (HALVES.has(w)) return 2;
@@ -202,13 +205,14 @@ export function coinEvidence(text, content) {
             }
         }
         let end = tokens[i].end;
-        // Build .281: a fraction after the coin: "a silver and a half" (15). A half joined to the next word ("a silver and
-        // a half-loaf") is that thing's, not the coin's; a half before another coin ("… and a half silver") is that coin's.
+        // Build .281: a fraction after the coin: "a silver and a half" (15). .281 GR1 (ENT-359): only where the half ends
+        // the coin's phrase (the text's end, a mark, or a word that ends a coin phrase, PHRASE_END); a half the next word
+        // goes on from is that word's, not the coin's: "a half-loaf", "a half loaf of bread", "a half dozen eggs", and a
+        // half before another coin ("… and a half silver") is that coin's.
         if (!fraction && tokens[i + 1]?.word === 'and' && fractionWord(tokens[i + 3]) && tight(i, i + 1) && tight(i + 1, i + 2) && tight(i + 2, i + 3)) {
             const num = numberOf([tokens[i + 2].word]);
             const after = tokens[i + 4];
-            const joined = /^-[a-z]/i.test(String(text ?? '').slice(map[tokens[i + 3].end - 1] + 1));
-            if (num !== null && !joined && !(after && COIN.test(after.word) && tight(i + 3, i + 4))) {
+            if (num !== null && (!after || !tight(i + 3, i + 4) || PHRASE_END.test(after.word))) {
                 const den = HALVES.has(tokens[i + 3].word) ? 2 : 4;
                 value = [value[0] * den + num * value[1], value[1] * den]; fraction = true; end = tokens[i + 3].end;
             }
@@ -223,7 +227,7 @@ export function coinEvidence(text, content) {
         if (!fraction && small(next) && !/^(?:gold|golds|silver|silvers|copper|coppers|cp|c|s|g)$/.test(after?.word || '')) {
             const lower = numberOf([next.word]);
             // Build .107: "one silver five a night" is the same shorthand before a rate
-            const boundary = !after || /[,;.!?]/.test(clean.slice(next.end, after.start)) || /^(?:for|each|yes|done|please|a|an|per|apiece)$/.test(after.word);
+            const boundary = !after || /[,;.!?]/.test(clean.slice(next.end, after.start)) || PHRASE_END.test(after.word);
             if (unit !== 's' || lower === null || lower >= currency.copper_per_silver || !boundary || amount === null)
                 return { cp: null, mentions: amount === null ? [] : [amount], compound: false, complete, sums: [] };
             amount += lower; end = next.end;

@@ -31,7 +31,7 @@ import { coinFromWords, coinMentions, numbersIn } from '../economy.js';
 import { trainingOfferWhy } from './growth.js';
 import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
-import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
+import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
 import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
@@ -507,6 +507,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const bought = cPath ? (outcome.booked?.goods || []).map((g) => ({ ...g, left: g.units })) : [];
     const refusedDuplicateTake = new Set();
     const takenByStep = new Map(); // .281 Etappe 5 (B15): a TAKE step's fallback object of a bare confirmation
+    // .281 GR1 (ENT-358): what a purchase booked in this reply handed him (bookPurchase, the one booking boundary) came
+    // to him by that purchase, never by a TAKE: no USE waiting for a TAKE uses it, and it is no arrival of his TAKE
+    const boughtIds = new Set();
+    const buyEmit = (e) => {
+        if (e.t === 'object.moved' && e.d.to?.entity === 'pc') boughtIds.add(e.d.split || e.d.id);
+        if (e.t === 'object.created' && e.d.object.holder?.entity === 'pc') boughtIds.add(e.d.object.id);
+        emit(e);
+    };
     const boughtNames = new Set(); // a refused object.new's name: its object.move {new: name} goes with it
     const deferred = []; // the hand-overs waiting for the offer of this answer that his purchase decision may take
     const purchaseOf = (name, from, units) => bought.find((g) => g.left > 0 && g.seller === from && g.left === units && sameGoods(name, g.what)) || null;
@@ -615,7 +623,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     let freshPart = null; // Patch 8: the new part of a Living Dungeon this reply brought him into
     const conditionals = (outcome.conditionals || []).map((c) => ({ ...c, done: false }));
-    const idOf = (ref) => {
+    const idOf = (ref, { returning = false, callName = true } = {}) => {
         if (ref === null || ref === undefined || typeof ref !== 'string') return null;
         const k = normText(ref);
         if (refs.has(k)) return refs.get(k);
@@ -640,9 +648,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .281 Etappe 9 (F5b Teil A; Fachplan F §3.4 1., ENT-323): the call name or surname of the one person Alaric has
         // met who bears it, also while they are elsewhere (an actual return is enter "Dole" for Dole Merrow); several:
         // no one. Identity only, never a name he learns (identity.js resolvePersonRef)
+        // .281 Gegenreview 1 (ENT-323): only with a reference beyond the equal word (here, of his party, the name he knows
+        // her by, her call name at the place the world has her, or a typed return: returning, enter); callName false: no
+        // such binding at all (person.named's test)
         const own = ownNamed(ref);
-        if (own || !cPath || rulesetOf(s) < 2) return own;
-        const met = resolvePersonRef(s, ref);
+        if (own || !callName || !cPath || rulesetOf(s) < 2) return own;
+        const met = resolvePersonRef(s, ref, { returning });
         return met.short ? met.existing : null;
     };
     // 4.3.0-c.6.6.48 (live 23.10.2026: the shopkeeper met without a name, stored by the story's handle
@@ -657,7 +668,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const named = Object.values(s.entities).filter((e) => e.kind === 'npc' && e.status !== 'dead' && s.scene.present.includes(e.id) && own(e).includes(word));
         return named.length === 1 ? named[0].id : null;
     };
-    const mapRef = (ref) => (typeof ref === 'string' ? idOf(ref) || ref : ref);
+    const mapRef = (ref, o) => (typeof ref === 'string' ? idOf(ref, o) || ref : ref);
     // Concrete entity handles must resolve to real entities; ordinary narrative
     // phrases remain free text. A rejected person.named must not leave a ghost fact.
     const missingEntityRef = ref => typeof ref === 'string' && (/^(?:npc|mon)\./i.test(ref) ? !s.entities[ref]
@@ -1218,7 +1229,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const outOnLand = (g, i) => !['local', 'within'].includes(g.mode) && !(dungeonOf(s, startOf(i)) && dungeonOf(s, startOf(i)) === g.enter?.dungeon);
     leg = (() => {
         const halted = goSteps.findIndex((g) => g.halt === 'road');
-        const index = halted >= 0 ? halted : goSteps.findIndex(outOnLand);
+        // .281 GR1 (ENT-311): the step whose window PULSE decided (auth.pulse.leg); a record without it (before .281) keeps
+        // the first step out on the land. Until then a step before it that claimed no window (wild place to wild place)
+        // was taken for the leg: its point on the way, its target and its group instead of those of the leg PULSE decided
+        const decided = pulse?.exposure === 'travel' && Number.isInteger(pulse.leg) ? (auth.gos || []).findIndex((g) => (g.seq ?? 0) === pulse.leg) : -1;
+        const index = halted >= 0 ? halted : decided >= 0 ? decided : goSteps.findIndex(outOnLand);
         const go = index >= 0 ? auth.gos[index] : null;
         const start = index >= 0 ? startOf(index) : startAt;
         // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a
@@ -1730,7 +1745,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             case 'person.named': {
                 // a person known without a name whom the story now names (live 30.09.2026: the anonymous wool cart
                 // driver became a second person "Dren"): the same entity, now with its name
-                const id = idOf(d.who);
+                const bound = idOf(d.who, { callName: false });
+                const id = bound || idOf(d.who);
                 const e = id && id !== 'pc' ? s.entities[id] : null;
                 const name = String(d.name || '').trim().slice(0, 60);
                 if (!e || e.kind !== 'npc' || !name) { reject(d, 'world_rule', 'person.named: no such known person'); break; }
@@ -1738,7 +1754,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(d, 'world_rule', `${id} is already named ${e.name}`);
                     break;
                 }
-                if (normText(e.name || '') !== normText(name)) emit({ t: 'entity.updated', d: { id, set: { name, known_name: name, descriptors: [name.toLowerCase()] } } });
+                // .281 Gegenreview 1 (ENT-323, Kanon §2 Namenswissen): a person found by a call name or surname (identity.js
+                // resolvePersonRef) is identity only, never a source of her name: the name Alaric knows of her grows by the
+                // source model alone (the words of it he knew or this reply and his message say: delta.js heardNamePart);
+                // until then he "knew" the reported fuller name, also when the reply said none of it
+                const knownName = bound ? name : heardNamePart(name, e.known_name == null ? e.name : e.known_name, `${prose}\n${s.last?.input || ''}`);
+                if (normText(e.name || '') !== normText(name)) emit({ t: 'entity.updated', d: { id, set: { name, known_name: knownName, descriptors: [name.toLowerCase()] } } });
                 refs.set(normText(name), id);
                 break;
             }
@@ -1780,7 +1801,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 break;
             }
             case 'enter': {
-                const who = mapRef(d.who);
+                // .281 Gegenreview 1 (ENT-323): enter is the typed return of a known person; her call name or surname binds
+                const who = mapRef(d.who, { returning: true });
                 if (explicitTravel && s.entities[who]?.kind === 'npc') admitPresence(who, d);
                 else enterKnown(who, d);
                 break;
@@ -2362,7 +2384,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             const m = Math.min(e.minutes, Math.max(0, cap - timeUsed));
             if (m > 0) { emit({ t: 'time.advanced', d: { minutes: m, why: 'activity' } }); timeUsed += m; }
         }
-        if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc') && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc')) {
+        // .281 GR1 (ENT-358): a purchase of other goods is no arrival of this TAKE and does not stand in for its object
+        // (a purchase of these very goods still does: no second piece of them is made)
+        const takeArrival = (id) => !boughtIds.has(id) || (!!auth.takeNames?.[k] && !!s.objects[id] && sameWant(auth.takeNames[k], s.objects[id].name));
+        if (!camp && type === 'take' && e.taken === true && !events.some((x) => x.t === 'object.created' && x.d.object.holder?.entity === 'pc' && takeArrival(x.d.object.id)) && !events.some((x) => x.t === 'object.moved' && x.d.to?.entity === 'pc' && takeArrival(x.d.split || x.d.id))) {
             const name = (auth.takeNames || {})[k];
             // A bare confirmation cannot override a refused duplicate declaration. A genuinely new find
             // with no catalog conflict still uses the established fallback (e.g. the boards from the woodpile).
@@ -2486,7 +2511,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (from?.loc || (from?.entity && from.entity !== 'pc' && statusOf(s, from.entity) === 'dead')) ids.push(e.d.split || e.d.id);
             }
         }
-        return [...new Set(ids)].filter((id) => s.objects[id]?.holder?.entity === 'pc');
+        // .281 GR1: a displayed ware (holder loc) he bought came by that purchase (boughtIds), not by his TAKE
+        return [...new Set(ids)].filter((id) => s.objects[id]?.holder?.entity === 'pc' && !boughtIds.has(id));
     };
     for (const k of conditionals.filter((x) => !x.done && x.kind === 'use')) {
         const own = String(k.take);
@@ -3787,7 +3813,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // Another piece of the name stays possible from another source (in: as for his TAKE above, a named source sets
         // it apart from what a person holds), at another holder, for a quest the known thing is not bound to, from this
         // reply itself, or as his own TAKE of a new thing (U5, above)
-        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity))) {
+        // .281 Gegenreview 1 (ENT-333, Auftrag Etappe 9 "ein legitimes zweites gleichnamiges Stück bleibt möglich"): at a
+        // person, the report means the piece that person holds only when this reply hands the thing of that name on
+        // (an object.move of {new: name}: Wren hands him her satchel, the one she holds; ENT-358 the actual possession,
+        // never a copy); a report that only shows another piece at that person (Hob sets a second skinning knife beside
+        // the first) is another piece. Until then the same name at the same person alone refused it
+        const handedOn = (answer.deltas || []).some((x) => x && x !== d && x.type === 'object.move' && typeof x.object?.new === 'string' && normText(x.object.new) === normText(d.name));
+        if (cPath && rulesetOf(s) >= 2 && holder.entity !== 'pc' && (holder.loc ? holder.loc === s.scene.at : s.scene.present.includes(holder.entity) && handedOn)) {
             const label = normText(d.name);
             const from = sourceKey(d.in) || null;
             const known = Object.values(s.objects).filter((o) => state.objects[o.id] && !o.holder?.consumed && normText(o.name) === label
@@ -3966,7 +3998,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 const pick = match && !why ? pickLines(match.o, match.lines.map(l => l.id), dec.qty ?? null) : null;
                 if (pick) why = pick.error || (pick.clarify ? 'the quantity or goods need clarification' : null);
                 if (pick && !why) {
-                    why = bookPurchase(s, emit, { offer: match.o, picks: pick.picks, cp: pick.cp, content, consent: dec,
+                    why = bookPurchase(s, buyEmit, { offer: match.o, picks: pick.picks, cp: pick.cp, content, consent: dec,
                         objectId: name => uniqueObjectId(s, tag, name) }).error || null;
                     if (why === 'not enough coin') why = shortfallText(pick.cp, s.entities.pc.sheet.coin_cp, content);
                     if (!why) {
@@ -4190,7 +4222,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             if ((!dec.any_price && !Number.isInteger(dec.max_cp)) || (Number.isInteger(dec.max_cp) && price > dec.max_cp)) { system.push(`NOT BOUGHT — ${what}: ${price} cp is above his limit of ${dec.max_cp} cp`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'too_expensive' } }); continue; }
             if (coin < price) { system.push(`NOT BOUGHT — ${what}: ${shortfallText(price, coin, content)}`); emit({ t: 'decision.closed', d: { id: dec.id, status: 'no_coin' } }); continue; }
             grant('player.buy');
-            const booked = bookPurchase(s, emit, { offer: o, picks: pick.picks, cp: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec });
+            const booked = bookPurchase(s, buyEmit, { offer: o, picks: pick.picks, cp: price, objectId: (name) => uniqueObjectId(s, tag, name), content, consent: dec });
             if (booked.error) {
                 system.push(`NOT BOUGHT — ${booked.error === 'not enough coin' ? `${what}: ${shortfallText(price, s.entities.pc.sheet.coin_cp, content)}` : booked.error}`);
                 if (booked.clarify && !corrections.includes(`NOT BOUGHT — ${booked.error}.`)) corrections.push(`NOT BOUGHT — ${booked.error}.`);

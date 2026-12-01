@@ -55,7 +55,7 @@ import { jobAction, jobOf } from './private_jobs.js';
 import { acceptPassive, declinePassive } from './passive_growth.js';
 import { acceptSkill, declineSkill, developmentOffers, skillOffers } from './skill_growth.js';
 import { classOffer, classSelection, acceptClass } from './class_growth.js';
-import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText } from './trade.js';
+import { paidWorkLine, tradeObject as objectOf, pickLines, pricePositions, bookPurchase, picksText, saleUnits, unitsText, bookSale, bidSale, bidText, acceptanceWhy, rateUnits, offerLocationWhy, tradeTermsWhy, purchaseLines, samePurchaseRequest, purchaseDecisionMatches, wareOnSale, shortfallText, closeLines } from './trade.js';
 import { approachedBy, sceneHandle } from './scene_handles.js';
 import { pulseBegin, pulseFinish, pulseLeg, pulseClaimPause, pulseClaimLeg, pulseReleaseLeg, pulseSought, goSought, searchSought, aheadReserved } from './pulse.js';
 import { bookStealth } from '../checks.js';
@@ -497,7 +497,9 @@ function acceptBid(s, content, c, ctx, emit, o) {
     ctx.soldInBid = new Set([...(ctx.soldInBid || []), ...sale.lines.map((l) => l.object)]);
     // the buyer paid him exactly the price: coin from her in the reply is this coin, never a gift (world.js coin.gift)
     ctx.booked.sellers.push(o.seller);
-    emit({ t: 'offer.closed', d: { id: o.id, status: 'accepted' } });
+    // .281 GR1 (ENT-354): the status belongs to each position of a bid as of an offer (trade.js closeLines): the lines he
+    // sold are settled, a position priced on its own that he did not sell stays open; the whole lot closes the bid
+    closeLines(s, emit, o.id, sale.lines.map((l) => l.id), 'accepted');
     for (const d of s.decisions.filter((x) => x.kind === 'sale' && sale.lines.some((l) => l.object === x.object))) emit({ t: 'decision.closed', d: { id: d.id, status: 'sold' } });
     return { status: 'resolved', line: `SELLS — ${what} to ${who(s, o.seller)} for ${cpText(sale.cp, content)}: the coin is his now, the things are ${who(s, o.seller)}'s (the engine booked both).` };
 }
@@ -1258,8 +1260,10 @@ const HANDLERS = {
         // its progress, or nothing at all (a question, a refusal)
         // .281 Etappe 7 (Wirtschaftsreview B11, ENT-356): a train or study that names no target while learning goals are
         // open goes the same way: the one open goal goes on (growth.js learningActivity), several are a question before
-        // any time passes; with none open it stays the ordinary activity below
-        if (envx?.c && LEARNING.has(c.kind) && rulesetOf(s) >= 2 && (c.learn || c.teacher || c.material || openGoals(s).length)) {
+        // any time passes; with none open it stays the ordinary activity below. .281 GR1: only a bare "I keep training"
+        // goes on (typed fields: no learn, teacher, material and no thing of its own, what); an activity with a thing of
+        // its own ("I study the old map") is the ordinary activity, never progress of a goal it does not name
+        if (envx?.c && LEARNING.has(c.kind) && rulesetOf(s) >= 2 && (c.learn || c.teacher || c.material || (!c.what && openGoals(s).length))) {
             const minutes = engineMinutes(content, s, c);
             const r = learningActivity(s, content, c, minutes, s.clock.minute);
             if (r.status !== 'resolved') return { status: r.status, reason: r.reason, line: r.line };
@@ -1687,7 +1691,11 @@ const HANDLERS = {
     'offer.accept'(s, content, c, ctx, emit) {
         const o = s.offers[c.offer];
         if (!o || o.status !== 'open') {
-            if (o?.bid && o.status === 'accepted' && ctx.soldInBid?.size) return { status: 'resolved', done: true, line: 'SOLD — with the lot above.' };
+            // .281 GR1 (ENT-354): only positions this message's sale actually booked went "with the lot above"
+            const rows = [...(o?.lines || []), ...(o?.settled || [])];
+            const asked = Array.isArray(c.lines) && c.lines.length ? c.lines : rows.map((l) => l.id);
+            if (o?.bid && o.status === 'accepted' && ctx.soldInBid?.size && asked.every((id) => ctx.soldInBid.has(rows.find((l) => l.id === id)?.object)))
+                return { status: 'resolved', done: true, line: 'SOLD — with the lot above.' };
             return { status: 'refused', reason: 'no open offer', line: 'CANNOT ACCEPT — there is no such open offer.' };
         }
         if (c.hudTrade) {
@@ -2378,8 +2386,14 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         let destinationBuy = null;
         if (!cutShort && !halted && afterTravel && !unmet && c.type === 'buy') {
             const go = ctx.auth.gos.at(-1);
+            // .281 GR1 (ENT-360/361): his limit binds his consent in advance at the destination as in the buy handler: a
+            // price per unit is no total (unitOnly), and a limit his own words do not carry (provenNumber) is no consent
+            // and never "any price"; nothing is agreed in advance and no decision is opened
+            const proven = provenNumber(c, 'max_cp', content, ctx, c.qty || 1);
+            if (unitOnly(c, 'max_cp', content, ctx, c.qty || 1)) destinationBuy = unitAsk('BOUGHT', c.qty > 1 ? `${c.qty} ${c.what}` : c.what, c.price_evidence.quote);
+            else if (proven.unproven) destinationBuy = limitAsk('After a confirmed arrival, let the seller name the price, then stop.', c.what, c.max_cp);
             // Existing destination or its explicit new name, never a portable unlimited permission.
-            if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || c.any_price)) {
+            else if ((go.to || go.newName) && (Number.isInteger(c.max_cp) || c.any_price)) {
                 emit({ t: 'decision.opened', d: { decision: { id: `dec.t${s.turn}.${c.seq}`, kind: 'purchase', what: c.what,
                     seller: c.from || null, at: go.to || null, destination: { to: go.to || null, name: go.newName || null },
                     turn: s.turn, max_cp: c.max_cp ?? null, any_price: !!c.any_price, qty: c.qty || null, seq: c.seq } } });

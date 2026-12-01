@@ -309,6 +309,29 @@ export const slotMet = sl => !!sl.at || sl.met_turn != null;
 /** .281 (ENT-347): an individual whose level instance was renewed (entity.expired): no current encounter of any kind. */
 export const expiredOf = (s, id) => !!s.entities?.[id]?.expired;
 /**
+ * .281 GR1 (ENT-350): was this individual resolved while this contract was his active one? In the order of the log: the
+ * turn and minute it went active last (quest.status) against those of the individual's end in his fight (the hard
+ * status fact its death books; its flight); the same turn at no earlier minute counts. Without either mark (an older
+ * record) it counts, as before. Returns (q, id) => boolean; the deaths are read once, when first asked.
+ */
+function sinceTaken(s) {
+    let deaths = null;
+    const endOf = (id) => {
+        const e = s.entities[id];
+        if (e?.status === 'dead') {
+            deaths ||= new Map(Object.values(s.facts || {}).filter((f) => f.p === 'status' && f.o === 'dead' && !f.until && f.since).map((f) => [f.s, f.since]));
+            if (deaths.has(id)) return deaths.get(id);
+        }
+        return e?.fled ? { turn: e.fled.turn, minute: e.left?.turn === e.fled.turn ? e.left.minute : null } : null;
+    };
+    const before = (a, b) => a.turn < b.turn || (a.turn === b.turn && a.minute != null && b.minute != null && a.minute < b.minute);
+    return (q, id) => {
+        const taken = (q.history || []).findLast((h) => h.status === 'active');
+        const end = taken ? endOf(id) : null;
+        return !end || end.turn == null || !before(end, taken);
+    };
+}
+/**
  * .281 (ENT-346, DQ-B1/V5): where an individual of an encounter stands now: with him, else where he left it (or it got
  * away from him: entity.left), else where its encounter was met (slot.at: the room of its section, or the place a
  * wandering minion came to him). Never the fixed section of its slot by itself.
@@ -964,9 +987,14 @@ function partyEvents(s, content, emit, root, to) {
  * (guild.js listingsGone); until .280 the active contract failed ("others_cleared") and the listed offer was taken
  * off without its board. The credit a clear with his credit earns is folded on his active contracts with the event
  * (creditContracts), and their party members' special claims vest now.
+ * .281 GR1 (ENT-350): the party work of a resolved encounter counts for a contract only as far as it was done while the
+ * contract was his active one, as its credit: an individual resolved before he took the contract (sinceTaken) adds
+ * nobody's work to it; until then the work of every encounter of the level that stood resolved was booked on a contract
+ * taken afterwards (a member's share and the contract's XP for work done before it).
  */
 function clearEvents(s, content, emit, root) {
     const x = s.dungeons[root];
+    const since = sinceTaken(s);
     for (const [n, f] of Object.entries(x.run.floors)) {
         const contracts = s.party ? Object.values(s.quests).filter(q => {
             const goal = clearOf(s,q);
@@ -976,8 +1004,12 @@ function clearEvents(s, content, emit, root) {
         // cycle was stamped on it, and a later instance of the same level then had the same key: its work was dropped)
         const own = instanceOf(x, n);
         for (const sl of f.slots.filter(sl => byPc(s,sl))) {
-            const work = sl.entities.flatMap(id => s.entities[id]?.party_resolution?.members || []);
-            for (const q of contracts) recordWork(s,emit,q,[root,own.cycle,n,sl.id].join('/'),work);
+            const key = [root,own.cycle,n,sl.id].join('/');
+            for (const q of contracts) {
+                if (q.party_work?.[key]) continue;
+                const work = sl.entities.filter(id => since(q, id)).flatMap(id => s.entities[id]?.party_resolution?.members || []);
+                recordWork(s,emit,q,key,work);
+            }
         }
         if (f.cleared || !f.slots.length || !f.slots.every((sl) => resolved(s, sl))) continue;
         const pc = f.slots.filter((sl) => byPc(s, sl)).length;

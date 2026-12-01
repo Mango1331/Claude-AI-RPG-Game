@@ -367,6 +367,15 @@ export function companionPurse(s, id) {
     return id && id !== 'pc' && s.party?.members?.[id] && Number.isSafeInteger(s.entities?.[id]?.sheet?.coin_cp) ? s.entities[id].sheet.coin_cp : null;
 }
 /**
+ * .281 GR1 (ENT-355): a companion whose purse is not booked (a member without a sheet of their own, e.g. one who joined
+ * without a fight role): no trade with them is booked, never the trader's path (his coin gone to no one, goods made up
+ * from a line's words, coin made from nothing). Null for anyone else and for a companion with a purse.
+ */
+function unbookedCompanion(s, id) {
+    return id && id !== 'pc' && s.party?.members?.[id] && companionPurse(s, id) === null
+        ? `${s.entities?.[id]?.name || id} has no purse of their own on record` : null;
+}
+/**
  * .281 Etappe 5 (I2; ENT-355): the template of a companion's own sheet that an offered line of theirs is (its exact
  * name or id), with at least these units; null when they carry no such thing. What a companion sells is what they
  * carry: a shown object of theirs (line.object) or this; never goods made up from a line's words.
@@ -529,6 +538,8 @@ export function bookPurchase(s, emit, { offer, picks, cp, objectId, content = nu
     }
     // .281 Etappe 5 (I2; ENT-355): a companion sells what they carry, and the coin is theirs: their purse gains it
     const purse = companionPurse(s, offer.seller);
+    const unbooked = unbookedCompanion(s, offer.seller);
+    if (unbooked) return { error: unbooked };
     const carried = new Map();
     if (purse !== null) for (const p of picks.filter((x) => x.line.kind === 'goods' && !x.line.object)) {
         const template = companionTemplate(s, content, offer.seller, p.line, p.units);
@@ -697,6 +708,8 @@ export function bookSale(s, emit, { items = null, ref, units, buyer, cp, what, s
     if (Number.isInteger(floor) && cp < floor) return { error: 'below his price limit' };
     // .281 Etappe 5 (I2; ENT-355): a companion pays from their own purse, never beyond it
     const purse = companionPurse(s, buyer);
+    const unbooked = unbookedCompanion(s, buyer);
+    if (unbooked) return { error: unbooked };
     if (purse !== null && purse < cp) return { error: `${s.entities[buyer]?.name || buyer} has only ${purse} cp, not the ${cp} cp of the price` };
     const lot = (items || [{ ref, units, splitId }]).map(it => ({ ...it, ref: objectRef(s, it.ref) }));
     if (!lot.length || new Set(lot.map(it => it.ref)).size !== lot.length) return { error: 'empty or duplicate sale lines' };
@@ -770,7 +783,9 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
         if (!Array.isArray(positions) || !positions.length || positions.some(p => !p) || new Set(positions.map(p => p.id)).size !== positions.length)
             return { error: 'invalid bid selection' };
         const lines = [];
-        let whole = positions.length === all.length;
+        // .281 GR1 (ENT-354): the price of the whole lot is for the whole lot; once a position of it is settled (sold on
+        // its own) the rest is priced by its own positions
+        let whole = positions.length === all.length && !(offer.settled || []).length;
         for (const {id, units} of positions) {
             const l = all.find(line => line.id === id);
             if (!l || !Number.isSafeInteger(units) || units <= 0 || units > l.qty) return { error: 'outside the bid quantity' };
@@ -787,11 +802,13 @@ export function bidSale(s, offer, lineIds = null, positions = null) {
     if (!lines.length) return { error: 'the bid has no such thing' };
     const priced = lines.every((l) => Number.isInteger(l.price_cp));
     if (lines.length < all.length && !priced) return { error: `the ${offer.price_cp} cp are for the whole lot (${all.map((l) => unitsText(l.what, l.qty)).join(', ')}); for part of it the buyer has named no price` };
+    // .281 GR1 (ENT-354): what is left of a bid once a position of it is settled is sold only at prices of its own
+    if ((offer.settled || []).length && !priced) return { error: `for ${lines.filter((l) => !Number.isInteger(l.price_cp)).map((l) => unitsText(l.what, l.qty)).join(', ')} the buyer has named no price of its own` };
     for (const l of lines) {
         const held = heldUnits(s, l.object);
         if (held < l.qty) return { error: `he ${held ? `holds only ${held}` : 'no longer holds any'} of ${l.what} (the bid was for ${l.qty})`, stale: true };
     }
-    const cp = lines.length === all.length && Number.isInteger(offer.price_cp) ? offer.price_cp : lines.reduce((n, l) => n + (l.price_cp || 0), 0);
+    const cp = lines.length === all.length && !(offer.settled || []).length && Number.isInteger(offer.price_cp) ? offer.price_cp : lines.reduce((n, l) => n + (l.price_cp || 0), 0);
     return { lines, cp };
 }
 

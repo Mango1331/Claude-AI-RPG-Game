@@ -46,6 +46,8 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // .281 Etappe 9 Teil B (F5b, within plan-c0.3): the CATALOG's directories are tiered (switch "Verzeichniskappen": PLACES
 // with a note of the known places not listed, OBJECTS and QUESTS beyond their caps short, PRESENT beyond twelve short);
 // GEAR MARKET in full only in a trade, else one line. The rules and the answer format are unchanged.
+// Note extended in .281 Gegenreview 1 (ENT-334): a known place his message or the last reply names by a word of its own
+// name that no other known place carries is protected in PLACES too (before, only by its whole name).
 export const PLANNER_VERSION = 'plan-c0.3';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];

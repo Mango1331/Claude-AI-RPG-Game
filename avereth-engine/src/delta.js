@@ -183,6 +183,20 @@ function uniqueId(state, prefix, base, taken) {
     return id;
 }
 
+/**
+ * The part of a person's name the player has read or said (the source model of the names Alaric knows; Kanon §2): the
+ * words of `name` he knew before (`before`, his known name of them) or that `told` (this reply and his message) says,
+ * as written; null when that is all of it. Shared by the report's own pass below and the world applier's person.named
+ * (src/v4/world.js; .281 Gegenreview 1: a binding by a call name is no source of the fuller name).
+ */
+export function heardNamePart(name, before = '', told = '') {
+    const said = (w) => new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(w)}($|[^\\p{L}\\p{N}])`, /^\p{Lu}/u.test(w) ? 'u' : 'iu').test(told);
+    const had = new Set(String(before).split(' '));
+    const words = String(name).split(/\s+/).filter(Boolean);
+    const part = words.filter((w) => had.has(w) || said(w));
+    return part.length === words.length ? null : part.join(' '); // null: all of it
+}
+
 function escapeRe(s) {
     return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -264,13 +278,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     const pcName = state.entities.pc?.name || 'Alaric';
     // the part of a person's name the player has read or said (in this reply or his message, as written, or before)
     const told = `${prose}\n${state.last?.input || ''}`;
-    const said = (w) => new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(w)}($|[^\\p{L}\\p{N}])`, /^\p{Lu}/u.test(w) ? 'u' : 'iu').test(told);
-    const namePart = (name, before = '') => {
-        const had = new Set(String(before).split(' '));
-        const words = String(name).split(/\s+/).filter(Boolean);
-        const part = words.filter((w) => had.has(w) || said(w));
-        return part.length === words.length ? null : part.join(' '); // null: all of it
-    };
+    const namePart = (name, before = '') => heardNamePart(name, before, told);
     const inCombat = (id) => !!(state.encounter && state.encounter.combatants[id]);
     const ent = (id) => (id ? state.entities[id] || created.get(id) : undefined);
     const entityName = (id) => ent(id)?.name || (ent(id)?.descriptors?.[0] ? `the ${ent(id).descriptors[0]}` : id);
@@ -462,6 +470,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     // someone known who is not in the scene yet: a report that places them here (enter, position, aware) brings them in
     const bringIn = (id, item, band, cover) => {
         if (ent(id)?.status === 'dead') { reject(item, `${id} is dead and cannot enter`); return false; }
+        // .281 GR1 (ENT-347): an individual of a Dungeon level instance renewed since (entity.expired) is in no current
+        // scene: no report brings it back, by its id or its name (until then enter/position/aware did, with its old HP)
+        if (ent(id)?.expired) { reject(item, `${id} is of a Dungeon level that has renewed since (expired): it is not here; what the level holds now is its current encounter`); return false; }
         events.push({ t: 'scene.entered', d: { id, band, cover } }); present.add(id); accepted.push(`enter ${id}`);
         return true;
     };

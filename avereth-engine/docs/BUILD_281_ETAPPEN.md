@@ -19,9 +19,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 6 | Ausrüstungsprofil, E1 | abgeschlossen | `a0982660` |
 | 7 | Lernen, Attributverteilung | abgeschlossen | `e2de7f9d` |
 | 8 | F5a Kontextarchitektur | abgeschlossen | `65286c80` |
-| 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | dieser Commit |
-| GR1 | Gegenreview 1 | offen (nächste) | |
-| 10 | B Paket 2, Hinweisplatz | offen | |
+| 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | `091d9cf9` |
+| GR1 | Gegenreview 1 | abgeschlossen | dieser Commit |
+| 10 | B Paket 2, Hinweisplatz | offen (nächste) | |
 | 11 | C-1, C-2, C-3 (3.1–3.3) | offen | |
 | 12 | Ankerkern G-M0, D1a, I-P0 | offen | |
 | 13 | Siedlungseigenart G-K2/I-P3 | offen | |
@@ -50,7 +50,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 
 | Tor | Status |
 |---|---|
-| Gegenreview 1 (nach Etappe 9) | offen |
+| Gegenreview 1 (nach Etappe 9) | abgearbeitet: 3 lesende Reviewer, 15 Befunde, alle bestätigt und korrigiert (dieser Commit) |
 | Gegenreview 2 (nach Etappe 13) | offen |
 
 ---
@@ -864,4 +864,74 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 
 **Schnittpunkt nach Etappe 9 (Auftrag §1):** Stabilisierung plus Kontextarchitektur liegen vor. Als Nächstes folgt Gegenreview 1.
 
-**Nächste offene Etappe:** Gegenreview 1.
+---
+
+## Gegenreview 1 – Befunde und Korrekturen
+
+**Verfahren:** Drei unabhängige, ausschließlich lesende Reviewer mit frischem Kontext auf dem Diff `502b4c76..091d9cf9`, ohne Zusammenfassung des Implementierers. Schwerpunkte: (1) Zustand/Events/Reise/Dungeon, (2) Geld/Besitz/Autorität/Lernen, (3) Kontext/Wissensgrenzen/Identität.
+
+**Ergebnis:** 15 Befunde, alle mit der kleinsten Gegenprobe bestätigt (Reviewerprobe wiederverwendet) und mit der kleinsten Korrektur behoben. Unbestätigt blieb keiner; Teilaspekte ohne Eingriff stehen unter „Offen“.
+- Rot ist je Ursache an einer `git archive`-Kopie von `091d9cf9` nachgewiesen.
+- Unverändert: Balance, Narratorvertrag, Speicherform, Revisionsdienst.
+- Keine Wortliste, kein Zusatzzug, kein Modellaufruf, keine Save-Migration, kein neuer Schalter.
+
+### Gruppe 1 – Zustand, Events, Reise, Dungeon
+- **ENT-350 Partyarbeit vor der Annahme** (`living.js clearEvents`): gezählt wird nur, wer nach dem letzten Aktiv-Eintrag besiegt wurde (`sinceTaken`). Ohne Marke gilt die alte Regel.
+- **ENT-311 Etappe ≠ PULSE-Fenster** (`pulse.js`, `world.js`): `auth.pulse.leg` = Schritt, über den PULSE entschieden hat. Der Halt geht vor, Altrecords ohne Feld behalten die alte Regel.
+- **ENT-347 Abgelaufene per `enter`** (`delta.js bringIn`): `entity.expired` wird wie „dead“ abgewiesen. `hostile`/`intent` wies HEAD schon ab, dort kein Eingriff.
+- Rot/Grün: `tests/v4/r281_gr1_state.test.js` (3 Tests).
+
+### Gruppe 2 – Geld, Besitz, Autorität, Lernen
+- **ENT-358 USE nach TAKE verbraucht Kaufware** (`world.js`): `buyEmit`/`boughtIds` an `bookPurchase`. Ein Kauf ist keine TAKE-Ankunft. Kauf derselben Ware unterdrückt den Rückfall weiter.
+- **ENT-355 Begleiter ohne Börse** (`trade.js unbookedCompanion`): Fehler vor jedem Event.
+- **ENT-360/361 Kauf am Reiseziel** (`commands.js`): dieselben Prüfungen `unitOnly`/`provenNumber` wie `buy`. Zwei Bestandstests mit Begründung angepasst.
+- **ENT-354 Gebot je Zeile** (`commands.js acceptBid`): `closeLines`. Gesamtpreis nur, solange keine Zeile abgerechnet ist; ein unbepreister Rest wird abgelehnt.
+- **Etappe 7 Lernfortsetzung**: nur bei `learn`/`teacher`/`material` oder ohne `what`.
+- **ENT-359 „and a half <Ware>“** (`economy.js`): Bruch nur am Ende der Münzphrase (bestehende Grenze .107 als `PHRASE_END`).
+- Rot/Grün: `tests/v4/r281_gr1_trade.test.js` (6 Tests).
+
+### Gruppe 3 – Kontext und Wissen
+- **KURZNAME_OHNE_BELEG** (hoch; `identity.js resolvePersonRef`, `world.js idOf`, ENT-323/333): Ein Ruf- oder Nachname bindet eine begegnete Person nur mit Beleg über das gleiche Wort hinaus. Belege:
+  - anwesend oder in der Party (wie bisher);
+  - getippte Rückkehr (`enter`);
+  - der Name, unter dem Alaric sie kennt, oder dessen Rufname;
+  - ihr Rufname, solange die Welt sie an diesem Ort führt (Fachplan F §3.4 1.).
+
+  Ein Nachname allein bindet nicht, das Wort eines unbekannten Namens bei einer Person anderswo ebenso wenig. Sonst entsteht ein neuer Namensvetter: Der Vater „Merrow“ ist jetzt `npc.merrow` statt Ablehnung bzw. Doles Eintritt. Die Rückkehr-Korrektur aus Etappe 9 (User22 Dole, Embla) bleibt grün.
+- **NAMENSWISSEN_AUS_AUFLOESUNG** (hoch; `world.js person.named`, Kanon §2): Kam die Bindung nur über den Kurznamen zustande, setzt `known_name` nur das Quellenmodell. Dafür ist `heardNamePart` aus `delta.js` herausgelöst (reiner Refactor des bisherigen `namePart`). Die Reviewerprobe wird wie .280 abgelehnt.
+- **OBJEKT_ZWEITES_STUECK** (mittel; `world.js objectNew`, U5/ENT-333): Bei einer Person gilt „existiert bereits“ nur, wenn die Antwort das Ding dieses Namens weitergibt (`object.move {new}`). Das zweite Messer beim Schmied ist möglich, Wrens weitergegebene Tasche bleibt ihre eigene. Der Ortsfall ist unverändert.
+- **ORTSERWAEHNUNG_NAMENSWORT** (mittel; `catalog.js namedPlaces`, `place_book.js placeWords`, ENT-334/267): Geschützt wird auch ein bekannter Ort, den Spielertext oder letzte Antwort über ein Namenswort nennen, das nur er trägt (Namenswörter des Ortsbuchs, ≥ 4 Zeichen). Ein gemeinsames Wort („yard“) schützt nichts. Bei 1.000 Orten +0,9 ms je Katalog.
+- **V3_ALTBUDGET** (gering; `host.js`, `context.js`): `budget` und `flexBudget` werden getrennt durchgereicht. V3 und Schalter aus packen mit `settings.budget`, bytegleich.
+- **Katalogkopf-Register** (gering; `context_sources.js CATALOG_HEADS`, Fachplan F §3.3.1):
+  - Alle 34 P/X-Köpfe tragen Rolle, Klasse, Perspektive, Kappe und Wachstum; Verzeichnisse verweisen auf `DIRECTORIES`.
+  - Kappe heißt `entries`, wo der Code kappt (GOALS 3, THREADS 6, KNOWN PERSON CONTINUITY 3, RECENT COIN HANDOVERS 6), sonst die geltende Spielregel. Es gibt keine neue Kappe.
+- Rot/Grün:
+  - `tests/v4/r281_gr1_context.test.js`, 5 Tests. Alle an der HEAD-Kopie rot, jetzt grün.
+  - `r281_context_register` um den Registertest erweitert. Er liest die Kopf-Literale aus `catalogText`/`extractorCatalog` und die Kopfzeilen von 13 Korpuszügen. An HEAD strukturell rot (Export fehlt).
+
+**Ausgeführt:**
+- 133 Dateien per grep (Namen, Personen, `enter`, Katalog, Ortsbuch, Kontextschalter, alle `r281_*`): 1.689/1.689.
+- 80 weitere Dateien (Host, V3, `person.new`/`object.new`): 871/871.
+- `replay.test.js`: 31/33, dieselben zwei roten Tests wie an HEAD.
+- Schnelllauf-Vergleich: Gruppe 3 ändert keinen Record. 21 Records ändern sich nur um `leg` (Gruppe 1), 1 Record `b16-rogue-sale#79` (Gruppe 2).
+
+**Neue Tests:** `r281_gr1_state`, `r281_gr1_trade`, `r281_gr1_context`. `r281_context_register` erweitert.
+
+**Schalter:** keiner neu.
+
+**Vertragsversionen:** keine angehoben (extract-5.31, delta-1.20, cmd-1.10, board-5.5, plan-c0.3). Die Notizen von extract-5.31 und plan-c0.3 sind um die Namensworterwähnung erweitert (Codekommentar). Narratorvertrag unverändert.
+
+**Entscheidungsbedarf:**
+1. ENT-358: Geschenk als `object.new` an pc unter TAKE. Eine Unterscheidung bräuchte ein typisiertes Herkunftsfeld.
+2. ENT-323, Belegbegriff: Gebaut zählen der Rufname am verzeichneten Ort und der bekannte Name als Beleg. Ein Fremder gleichen Namens dort wird nur über `distinct_from` getrennt. Offen ist, ob das genügt.
+3. U5, Ort ohne Behälter: Ein weiteres gleichnamiges Stück an derselben Stelle ohne `in` bleibt abgelehnt. Offen: dieselbe Regel wie bei Personen, oder `in` im Vokabular öffnen?
+
+**Offen:**
+- `person.named` über eine ID schreibt weiter `known_name` ohne Quelle (vorbestehend).
+- Das Ortsbuch ist unverändert: `{new: "the Pewter"}` trotz Listung legt einen neuen Ort an.
+- Planner-Zeilen außerhalb des CATALOG sind nicht registriert.
+- Die Notiz zu delta-1.20 (Etappe 9) beschreibt die Auflösung noch ohne Beleg.
+- Gruppe 1/2: Einzelpunkte laut Teilberichten (Decision-Ownership-Testprüfung, HUD-Teilverkauf und ENT-347 per Name nur statisch geprüft).
+- `replay:check`, voller Korpus, modern-Replay und `npm test` folgen in Etappe 14.
+
+**Nächste offene Etappe:** 10.

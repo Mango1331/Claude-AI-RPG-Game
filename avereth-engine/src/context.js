@@ -920,7 +920,7 @@ function tradeHere(state, content) {
 
 /**
  * Build the per-turn engine block.
- * opts: {input, outcome, corrections: string[], budget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan}
+ * opts: {input, outcome, corrections: string[], budget, flexBudget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan}
  * .281 Etappe 8 (F5a, Fachplan F §3.3): contextPlan (default on) packs a V4 campaign's block by the source register
  * (src/context_sources.js): mandatory fields never displaced, rule texts in the rules allowance, scene core and
  * continuity in the flexible budget (budget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
@@ -928,7 +928,9 @@ function tradeHere(state, content) {
  */
 export function buildContext(state, content, opts = {}) {
     const plan2 = opts.contextPlan !== false && state.meta?.runtime === 'v4';
-    const budget = opts.budget ?? (plan2 ? DEFAULT_FLEX_BUDGET : DEFAULT_BUDGET);
+    // .281 Gegenreview 1: flexBudget is v2's flexible budget (host.js: settings.contextBudget); the old packing (switch
+    // off, every V3 campaign) keeps budget (settings.budget). A caller that gives only budget means it for either
+    const budget = plan2 ? opts.flexBudget ?? opts.budget ?? DEFAULT_FLEX_BUDGET : opts.budget ?? DEFAULT_BUDGET;
     const input = opts.input || '';
     const lastReply = proseOnly(opts.lastReply).slice(-1500);
     const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;

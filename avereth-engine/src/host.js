@@ -300,9 +300,12 @@ export function turnBlock(chat, u, content, settings = {}) {
         chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
         // .281 Etappe 8 (F5a): "Kontextplan v2" (settings.contextPlan, on unless false) packs with its own flexible budget
         // (settings.contextBudget, F-P4 A+ candidate 2.400; without it the given budget); off, the old packing keeps
-        // settings.budget (1.400) byte for byte
+        // settings.budget (1.400) byte for byte. .281 Gegenreview 1: both budgets go on and buildContext takes the one of
+        // the packing it uses, so a V3 campaign (always the old packing) keeps settings.budget also with the plan on
+        // (until then it packed with contextBudget)
         contextPlan: settings.contextPlan !== false,
-        budget: settings.contextPlan === false ? settings.budget : settings.contextBudget ?? settings.budget,
+        budget: settings.budget,
+        flexBudget: settings.contextPlan === false ? undefined : settings.contextBudget ?? settings.budget,
         rulesBudget: settings.rulesBudget,
         recentTurns: settings.recentTurns,
         systemQuery: r?.command?.llm ? r.command.llm.question || 'help' : null,

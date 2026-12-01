@@ -111,13 +111,23 @@ export function resolveRef(s, content, ref, { scope = null, evidence = null, pro
  *          of several, the one here, else none. A name as written (a capital first letter), never a role word.
  * distinctFrom  the existing person the report says this one is not (person.new distinct_from): when it is the only
  *          candidate, the name is a new person of the same name (ENT-323: distinct_from and legitimate namesakes stay).
+ * .281 Gegenreview 1 (ENT-323 "als Kandidaten einer belegten Rückkehr oder Referenz … nicht allein wegen
+ * Namensgleichheit", ENT-333): a short name binds a met person only with a reference beyond the equal word, else it is a
+ * new person of that name (a namesake: her father "Merrow", a second "Tam"):
+ *   - she is here or of his party (the scene's and the party's people, listed to the models by id, as before);
+ *   - returning: the report itself is a typed return of a known person (enter), by her call name or surname;
+ *   - the name is the one Alaric knows her by: his known name of her, or its call name (its first word);
+ *   - her call name (the first word of her name) while the world has her at this very place (entity.at): her return
+ *     to where she is (Fachplan F §3.4 1.: a return is plausible there; elsewhere her person.new stays refused);
+ *   a surname alone of a name he knows in full, or a word of a name he does not know of a person elsewhere, is no such
+ *   reference.
  * Identity only (Kanon §2, ENT-323): nothing here writes a name, a known_name or any knowledge; which name Alaric knows
  * stays the source model's. Pure: reads the state, emits nothing.
  * @param {object} s state
  * @param {string} name the reported name
- * @param {{distinctFrom?: string|null}} [opts]
+ * @param {{distinctFrom?: string|null, returning?: boolean}} [opts]
  */
-export function resolvePersonRef(s, name, { distinctFrom = null } = {}) {
+export function resolvePersonRef(s, name, { distinctFrom = null, returning = false } = {}) {
     const q = normText(String(name ?? '').trim());
     if (!q) return { invalid: 'a person needs a name' };
     const people = Object.values(s.entities || {}).filter((e) => e.kind === 'npc' && e.name);
@@ -130,7 +140,12 @@ export function resolvePersonRef(s, name, { distinctFrom = null } = {}) {
     const exact = people.filter((e) => normText(e.name) === q);
     if (exact.length) return pick(exact);
     if (!/^[a-z][a-z'’-]{2,}$/.test(q) || !/^\p{Lu}/u.test(String(name).trim())) return { new: String(name).trim() };
-    const met = (e) => here(e) || !!s.party?.members?.[e.id] || knows(s, e.id, PC_LOOK_FACT);
-    const short = people.filter((e) => { const w = normText(e.name).split(/[^a-z'’-]+/).filter(Boolean); return w.length > 1 && w.includes(q) && met(e); });
+    const words = (n) => normText(n).split(/[^a-z'’-]+/).filter(Boolean);
+    const party = (e) => !!s.party?.members?.[e.id];
+    const met = (e) => here(e) || party(e) || knows(s, e.id, PC_LOOK_FACT);
+    // the name Alaric knows her by (known_name: '' none yet, absent = all of it; knowledge.js playerLabel)
+    const calledAs = (e) => { const k = e.known_name == null ? e.name : e.known_name; return !!k && (normText(k) === q || words(k)[0] === q); };
+    const usual = (e) => !!e.at && e.at === s.scene?.at && words(e.name)[0] === q;
+    const short = people.filter((e) => { const w = words(e.name); return w.length > 1 && w.includes(q) && met(e) && (here(e) || party(e) || returning || calledAs(e) || usual(e)); });
     return short.length ? pick(short, { short: true }) : { new: String(name).trim() };
 }

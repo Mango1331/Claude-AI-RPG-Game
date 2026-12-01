@@ -214,6 +214,56 @@ export const DIRECTORIES = Object.freeze([
         geschuetzt: 'vollständig bei Handel hier (offenes Angebot, Gebot, eigene Kauf-/Verkaufsentscheidung) oder Ausrüstungshandel dieses Zuges (K3)',
         gereiht: '–', rest: 'P: eine Hinweiszeile; X: Hinweis mit BASES und QUALITY (Pflichtfelder einer Ausrüstungszeile)' },
 ].map(Object.freeze));
+/**
+ * .281 Gegenreview 1 (Fachplan F §3.3.1: the register holds "Erzählerabschnitte, P/X-Katalogköpfe und Zeilen künftiger
+ * Fachpläne"; §3.7; ENT-334): every head line the planner's (P) and the extractor's (X) CATALOG write
+ * (src/v4/interpret.js catalogText, src/v4/catalog.js extractorCatalog), by the head as written, with its roles, class,
+ * perspective, cap and growth driver. A directory of DIRECTORIES above is named by `directory` and takes its entry from
+ * there. kappe: entries (a cap the code holds), lines (a fixed line) or regel (the game rule that bounds the list today;
+ * the catalog itself cuts nothing there, as before: no new cap). A head the catalogs write that is not registered here
+ * fails tests/v4/r281_context_register.test.js. Kept apart from SOURCES: no section of the narrator's block, no packing.
+ */
+export const CATALOG_HEADS = Object.freeze([
+    { head: 'CATALOG', roles: ['P', 'X'], klasse: 'R', perspektive: 'welt', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'FREE HELP', roles: ['P', 'X'], klasse: 'R', perspektive: 'welt', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'GEAR MARKET', directory: 'gear_market' },
+    { head: 'HERE', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'PRESENT', directory: 'present' },
+    { head: 'ALARIC', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'PLACES', directory: 'places' },
+    { head: 'QUESTS', directory: 'quests' },
+    { head: 'GOALS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'eigene Ziele (intents.js goalLines: höchstens 3)' },
+    { head: 'JOURNEY READY', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'Fortsetzungen: aktive eigene Ziele und eine Vertragsreise (continueOptions)' }, wachstum: 'eigene Ziele' },
+    { head: 'COMPLETED TODAY', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'heute abgeschlossene Verträge' }, wachstum: 'Verträge je Tag' },
+    { head: 'BOARD', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'Aushänge des Tages am Brett dieser Halle für seinen Rang' }, wachstum: 'Brett je Tag' },
+    { head: 'KNOWN CONTRACTS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'heute gelistete Aushänge gelesener Bretter, dazu die von gestern abgenommenen' }, wachstum: 'gelesene Bretter je Tag' },
+    { head: 'OFFERS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote Anwesender hier' }, wachstum: 'Handel der Szene' },
+    { head: 'BIDS', roles: ['P', 'X'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Gebote Anwesender hier' }, wachstum: 'Handel der Szene' },
+    { head: 'OBJECTS', directory: 'objects' },
+    { head: 'FEATURES', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Hindernisse und Gefahren dieses Ortes' }, wachstum: 'Merkmale je Ort' },
+    { head: 'EXITS', roles: ['P', 'X'], klasse: 'V', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'Wege von diesem Raum' }, wachstum: 'Wege je Raum' },
+    { head: 'DUNGEON', roles: ['P', 'X'], klasse: 'P', perspektive: { P: 'spieler', X: 'erzaehler' }, kappe: { regel: 'die Ebene des Living Dungeon hier; nie gekappt (GPT-DQ-07)' }, wachstum: 'Ebene, Roster, Etagen' },
+    { head: 'OPEN DECISIONS', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'offene Entscheidungen hier' }, wachstum: 'Entscheidungen der Szene' },
+    { head: 'DUNGEON DESTINATION', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'LOCAL STANDPOINT', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { lines: 1 }, wachstum: 'fest' },
+    { head: 'PAID HERE', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'bezahlte Leistungen hier' }, wachstum: 'Leistungen der Szene' },
+    { head: 'PASSIVES', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'seine Passive-Slots' }, wachstum: 'Passive' },
+    { head: 'POSSIBLE PASSIVE', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote der Engine' }, wachstum: 'Entwicklung' },
+    { head: 'POSSIBLE SKILL', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'offene Angebote der Engine' }, wachstum: 'Entwicklung' },
+    { head: 'CLASS CHOICE', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'eine offene Klassenwahl' }, wachstum: 'Entwicklung' },
+    { head: 'PARTY', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'Mitglieder seiner Party und ihre offenen Forderungen' }, wachstum: 'Partygröße' },
+    { head: 'LATER ENCOUNTER', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende, die ihm vor diesem Besuch begegnet sind' }, wachstum: 'Szenengröße' },
+    { head: 'PLACE ANCESTRY', directory: 'ancestry' },
+    { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
+    { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },
+    { head: 'KNOWN PERSON CONTINUITY', roles: ['X'], klasse: 'V', perspektive: 'spieler', kappe: { entries: 3 }, wachstum: 'bekannte Personen (npcContinuity)' },
+    { head: 'RECENT COIN HANDOVERS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'Gutschriften (state.credits: die letzten 6)' },
+].map(Object.freeze));
+/** A catalog head's register entry (a directory's from DIRECTORIES), or null when the head is not registered. */
+export const catalogHead = (head) => {
+    const h = CATALOG_HEADS.find((x) => x.head === head);
+    return !h ? null : h.directory ? { ...DIRECTORIES.find((d) => d.id === h.directory), head } : h;
+};
 /** The starting caps of the directories (entries), by directory id. */
 export const DIRECTORY_CAPS = Object.freeze(Object.fromEntries(DIRECTORIES.filter((d) => d.kappe.entries).map((d) => [d.id, d.kappe.entries])));
 /** The person sources (Fachplan F §3.2 K6) the shared person selection of Teil B (§3.3.4) fills, one level each. */

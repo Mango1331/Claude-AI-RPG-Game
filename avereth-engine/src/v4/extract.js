@@ -42,6 +42,8 @@ export function worldVocab(vocab, state) {
 // (found by their names), PLACE ANCESTRY with the chain of here and this turn's destinations and the places with a
 // population, OBJECTS of his beyond the cap as a short line, QUESTS beyond six as a short line; GEAR MARKET in full in a
 // trade, else a compact line with BASES and QUALITY. The answer format, the schema and the rules are unchanged.
+// Note extended in .281 Gegenreview 1 (ENT-334): a known place the reply or his message names by a word of its own name
+// that no other known place carries is protected in PLACES too (before, only by its whole name); nothing else changed.
 export const EXTRACTOR_VERSION = 'extract-5.31';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];

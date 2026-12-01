@@ -1,6 +1,6 @@
 import { partySummary } from '../party.js';
 import { offerAvailability, paidLodging } from './trade.js';
-import { knownPlace, knownPlaceIds } from './place_book.js';
+import { knownPlace, knownPlaceIds, placeWords } from './place_book.js';
 import { privateQuestsOf, questVisible } from '../content.js';
 // Runtime V4: the CATALOG (docs/RUNTIME_V4_PLAN.md §4.2) the interpreter and the extractor read, built from the state:
 // where Alaric is, who is present, the places, quests, Guild board, offers and objects he may refer to, the open
@@ -205,6 +205,23 @@ const named = (name, scan) => {
     const l = normText(name || '').replace(/^(?:the|a|an) /, '').trim();
     return !!scan && l.length >= 4 && mentioned(l, scan);
 };
+
+/**
+ * .281 Gegenreview 1 (ENT-334, ENT-267; Auftrag Etappe 9: "bekannte Namen aus Spielertext und letzter Antwort kommen immer
+ * in die geschützte Stufe"): the known places (ids: his known places) his message or the last reply names, for the
+ * protected tier: by the whole name, or by a word of the name that no other known place's name carries (the place book's
+ * own comparison of names: placeWords; at least four letters, as a whole name: "the Pewter" for Pewter Yard among forty
+ * yards; "yard" names none of them). Until then only the whole name: a place beyond the cap he named by such a word was
+ * in no list, and a model that could not see it named it {new} (the place book made a second place of it).
+ */
+function namedPlaces(state, ids, scan, at) {
+    if (!scan) return [];
+    const words = new Map(ids.map((id) => [id, [...new Set(placeWords(state.places[id]?.name))].filter((w) => w.length >= 4)]));
+    const count = new Map();
+    for (const ws of words.values()) for (const w of ws) count.set(w, (count.get(w) || 0) + 1);
+    const said = (w) => count.get(w) === 1 && scan.includes(w) && mentioned(w, scan);
+    return ids.filter((id) => id !== at && (named(state.places[id]?.name, scan) || words.get(id).some(said)));
+}
 
 /**
  * .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5, §3.5, §3.7; ENT-267, ENT-325, ENT-333, ENT-334): the tiered directories of
@@ -422,7 +439,7 @@ export function buildCatalog(state, content, { extraPlaces = [], known = false, 
     const tiered = !!c && caps !== false;
     const validPlaces = c ? knownPlaceIds(state) : null;
     const scan = tiered ? normText(mentions || '') : '';
-    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: validPlaces.filter((id) => id !== at && named(state.places[id]?.name, scan)) }) : null;
+    const placeTiers = tiered ? placeCandidates(state, extraPlaces, { hidden: hiddenFeatures, mentions: namedPlaces(state, validPlaces, scan, at) }) : null;
     const present = state.scene.present.filter((id) => id !== 'pc' && state.entities[id] && statusOf(state, id) !== 'dead')
         .map((id) => ({ id, handle: sceneHandle(state, content, id), label: personLabel(state, content, id) }));
     const activeRaw = Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active' || q.status === 'offered'

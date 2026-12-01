@@ -10,7 +10,7 @@ const content = await loadProductContent();
 const f = JSON.parse(fs.readFileSync(new URL('./fixtures/run22_prebatch.json', import.meta.url)));
 const base = () => { const s = applyWorld(structuredClone(f.purchase.state), content, structuredClone(f.purchase.answers[0]), { msg: f.purchase.i, prose: f.purchase.prose }).state; s.offers = {}; return s; };
 const buyer = 'npc.npclodging_clerk', object = 'obj.loot.bog_strider.chitin.f';
-const turn = (s, commands) => playerTurnV4(s, content, 'I sell this chitin for at least five copper.', { c: true, msg: 500, commands }).state;
+const turn = (s, commands, text = 'I sell this chitin for at least five copper.') => playerTurnV4(s, content, text, { c: true, msg: 500, commands }).state;
 // Build .142 (cmd-1.8 §4.1): his lowest price is consent in advance only with the words that carry it
 const sell = { seq: 1, type: 'sell', object, qty: 1, to: buyer, min_cp: 5, quote: 'I sell this chitin for at least five copper.', price_evidence: { basis: 'total', quote: 'five copper', currency_quote: null } };
 const bid = (cp, at) => ({ seq: 1, type: 'bid', buyer, lines: [{ object, qty: 1 }], price_cp: cp, said: `I will pay ${cp} copper for this plate.`, scene: at });
@@ -47,7 +47,12 @@ test('101 trade consent: a previous-turn room limit cannot buy a new offer', () 
 function destinationTrade({ price = 6, arrive = true, ambiguous = false } = {}) {
     const s = base(), at = 'loc.alderwatch.test_inn';
     s.places[at] = { id: at, name: 'Test Inn', kind: 'site', parent: 'loc.alderwatch', realm: 'realm.valedorn_crown', tags: [] };
-    const t = turn(s, [{ seq: 1, type: 'go', to: at }, { seq: 2, type: 'buy', what: 'a corner room', from: ambiguous ? null : buyer, max_cp: 10 }]);
+    // .281 GR1 (ENT-360/361): his consent in advance at the destination binds as in the buy handler: the limit of 10 cp
+    // must be carried by his own words (price_evidence); before this correction a bare max_cp of the plan, under a message about
+    // selling chitin, was taken as his limit here. The case itself (a limit his words carry) is unchanged.
+    const t = turn(s, [{ seq: 1, type: 'go', to: at, quote: 'I go to the Test Inn' },
+        { seq: 2, type: 'buy', what: 'a corner room', from: ambiguous ? null : buyer, max_cp: 10, quote: 'take a corner room for at most ten copper', price_evidence: { basis: 'total', quote: 'ten copper', currency_quote: null } }],
+    'I go to the Test Inn and take a corner room for at most ten copper.');
     const offer = (seller, seq) => ({ seq, type: 'offer', seller, scene: at, lines: [{ what: 'a corner room', kind: 'service', service: 'lodging', qty: 1, price_cp: price, said: `The innkeeper offers a corner room for ${price} copper.`, equipment: false }] });
     const deltas = arrive ? [{ seq: 1, type: 'arrive', at, with: [], forced_by: null }, { seq: 2, type: 'enter', who: buyer, scene: at }, offer(buyer, 3)] : [offer(buyer, 3)];
     if (ambiguous) deltas.push({ seq: 4, type: 'person.new', ref: 'second_clerk', name: 'Nella', role: 'innkeeper', desc: [], at, present: true, relevant: true, scene: at }, offer('second_clerk', 5));

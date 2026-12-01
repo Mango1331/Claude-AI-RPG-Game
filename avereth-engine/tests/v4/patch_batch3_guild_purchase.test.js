@@ -101,6 +101,11 @@ test('Batch3 T196: legacy active duplicates remain payable once, with quest-spec
 
 function manual(enter = true) {
     const x = structuredClone(f.manual);
+    // .281 GR1 (ENT-360/361): a purchase at the destination of his GO is consent in advance only as far as his own words
+    // carry the limit, as in the buy handler (.142, cmd-1.8 price_evidence). This recorded plan predates the field; his
+    // words ("for 120 cp") carry the limit, so the case gets the evidence the current contract asks for. Before GR1 the
+    // destination path took the bare max_cp of the plan.
+    x.commands.find((c) => c.type === 'buy').price_evidence = { basis: 'total', quote: '120 cp', currency_quote: null };
     if (enter) {
         const stock = Object.values(x.state.offers).find(o => o.stock === 'manuals' && o.at === HALL && o.status === 'open');
         assert.ok(stock);
@@ -134,7 +139,12 @@ for (const why of ['no arrival', 'wrong scene', 'too expensive', 'no funds', 'cl
     const x = manual();
     if (why === 'no arrival') { x.answer.deltas = x.answer.deltas.filter(d => d.type !== 'arrive'); x.answer.expected[1].arrived = false; }
     if (why === 'wrong scene') x.answer.deltas.find(d => d.type === 'enter').scene = x.state.scene.at;
-    if (why === 'too expensive') x.commands.find(c => c.type === 'buy').max_cp = 119;
+    // .281 GR1: his words carry the lower limit too (otherwise it is no consent at all, ENT-361)
+    if (why === 'too expensive') {
+        const buy = x.commands.find(c => c.type === 'buy');
+        Object.assign(buy, { max_cp: 119, quote: 'buy the Primer of Mend for 119 cp', price_evidence: { basis: 'total', quote: '119 cp', currency_quote: null } });
+        x.player = x.player.replace('for 120 cp', 'for 119 cp');
+    }
     if (why === 'no funds') x.state.entities.pc.sheet.coin_cp = 119;
     if (why === 'closed offer') Object.values(x.state.offers).filter(o => o.stock === 'manuals').forEach(o => { o.status = 'closed'; });
     const r = finish(x);

@@ -18,6 +18,8 @@ const label = (t) => normText(t || '').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s
 /** .281 F4a: the one comparison form of a place name (validateState S1 reads the same names the resolver reads). */
 export const placeLabel = label;
 const significant = (l) => l.split(' ').filter((w) => w.length > 2 && !['the', 'and', 'old'].includes(w));
+/** .281 Gegenreview 1: the significant words of a place's name, as this book compares names (label, significant). */
+export const placeWords = (name) => significant(label(name));
 
 /** May a model name this place, may Alaric choose it: it exists and he knows it (a room only once he knows that room). */
 export function knownPlace(s, id) {

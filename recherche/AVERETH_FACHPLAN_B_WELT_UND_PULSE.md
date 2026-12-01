@@ -634,3 +634,15 @@ Direkte belegte Berichte und plausibel verbreitete öffentliche Ereignisse der e
 - **Pflegeempfehlung:** Bei der nächsten Registerpflege jeweils `siehe` auf diesen Fachplan setzen. Der Umsetzungsstand bleibt „nicht umgesetzt“.
 - **Neue Ideen:** Dieser Plan führt keine neuen Ideen ein. Die Detailfragen D1–D7 gehören nach ihrer Entscheidung als Präzisierung zu den bestehenden Einträgen.
 - **Register:** D1–D7 und GPT-Präzisierungen sind nach Nutzerbestätigung in den oben verlinkten ENT-Einträgen erfasst. Umsetzungsstatus unverändert.
+
+---
+
+<a name="dungeon-quest-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Dungeon-/Quest-Gegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353). Die folgenden Anforderungen sind für die spätere Umsetzung dieses Plans verbindliche Präzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit nach Nutzerangabe zuerst an ihrem tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle.
+
+**Paket 1 / laufender Reise-Restauftrag (ENT-311):** B1–B3 und GPT-DQ-04 gehören an die Schnittstelle der autoritativen GO-Etappe, nicht an einen neuen PULSE-Wurf. Auf bekannten Dungeonwegen den ersten tatsächlichen Halt (Begegnung am belegten Abschnitt oder auslösende Falle) in Wegreihenfolge ermitteln. Kein Reservieren, Würfeln, Ankommen oder Ausführen späterer Schritte hinter dem Halt. Vorherige sichere Abschnitte kompakt durchlaufen, Ausweichen an Falle erlaubt Fortsetzung; Eintritt/Tor/Siegel, legitime Heimlichkeit und wandernde Minions erhalten. Die konkrete Etageninstanz und Rückkehr bestehender Individuen sind Dungeon-Grundlage (B1–B3/B5/R8), siehe Fachplan D und E. Die offene Reise-/PULSE-Korrektur .280 nicht um einen konkurrierenden eigenen Reisehandler erweitern; falls bereits abgeschlossen, fokussierten Folgeauftrag vor Dungeontest vorsehen.
+
+**Abnahme:** Hin- und Rückweg mit erneuerter Begegnung und Falle davor/dahinter, erfolgreiche Fallenprobe, echter Halt und nachfolgender Befehl, kombinierte Überland-/Dungeonreise; keine neue Chance, keine zusätzliche Pflichtnachricht, keine ungefragte Attacke. R9/Verteilung weiter beobachten.

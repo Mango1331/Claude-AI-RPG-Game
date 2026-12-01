@@ -3,6 +3,7 @@
 **01.12.2026 · Build 4.3.0-c.6.6.279 · Korrekturen aus User22 und dem GPT-Diffreview .278 umgesetzt und technisch abgenommen; abschließendes Korrekturpaket nach dem GPT-Diffreview .279 (GPT-279-01–06) im finalen Produkt [`eddeb001`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/eddeb00179a233d5210861b2849f98423e79a076).**
 - GPT-Diffreview .279 abgearbeitet: alle sechs Befunde bestätigt (GPT-279-05 Fall 2 teilweise) und korrigiert ([§9](recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279)). Ein Diffreview des Korrekturpakets steht aus; die Reviews .277 und .278 ebenfalls.
 - Unabhängiger [Fable-Code-Review .276–.279](recherche/AVERETH_279_FABLE_CODE_REVIEW.md) mit bestätigten Entscheidungen ENT-305–ENT-318; Restbefunde sind einem gemeinsamen Restauftrag zugeordnet.
+- Neuer [Fable-Review Dungeon/Quest/Ereignisse](recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review): DQ1-B/DQ2-A und GPT-DQ-01–08 bestätigt (ENT-344–353); Ergänzungen in Fachplänen B/D/E/F/G/I. .280 laut Nutzer bereits in Bearbeitung; keine Behebung aus Git abgeleitet, gemeinsamen Restauftrag vor weiterer Implementierung am tatsächlichen Stand abgleichen. Dungeon-Lebenszyklus vor nächstem persönlichem Dungeontest abnehmen.
 - .279 ist keine persönliche Spielfreigabe. Nächster persönlicher Test ist User23 auf .279 mit neuer Kampagne, nach Freigabe.
 - User22 auf .277 bleibt unberührt; .276 bleibt der letzte freigegebene Teststand.
 - Keine Beta, kein Produktmerge.

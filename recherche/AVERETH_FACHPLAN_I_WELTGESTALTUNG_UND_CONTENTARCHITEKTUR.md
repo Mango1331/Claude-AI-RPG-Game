@@ -709,3 +709,17 @@ Nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister) über
 ## 17. Veröffentlichung
 
 Veröffentlicht wird ausschließlich diese Dokumentation mit Belegordner und einer Sammelzeile im [Forschungsindex](README.md). Der Remote-HEAD von `main` wurde unmittelbar vor dem Commit geprüft; parallele Arbeiten (Fachplan F und sonstige Dokumentation) bleiben erhalten.
+
+---
+
+<a name="dungeon-quest-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Dungeon-/Quest-Gegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353). Die folgenden Anforderungen sind für die spätere Umsetzung dieses Plans verbindliche Präzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit nach Nutzerangabe zuerst an ihrem tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle.
+
+**I-P7 / obere F-Dungeons:** Vor der Contentimplementierung den bestehenden Lebenszyklus B1–B3/B5/R8 auf dem tatsächlich freigegebenen Produkt abnehmen (gemeinsamer E2/G-M6-Schutz). Identität von festem Raum/Slot und tatsächlicher Etageninstanz unterscheiden; Begegnungen beim Rückweg/Wiederbetreten korrekt verorten, wandernde Gegner nach realer Position, keine neuen Individuen aus bloßer Rückkehr. Reise- und Fallenreihenfolge gemäß B/ENT-311, keine neue Abzweig-, Reset- oder Teleportmechanik. DQ1-B: fremde Abenteurer dürfen die Welt verändern, gewöhnliche Clear-Verträge bleiben bestehen; DQ2-A persönliche Return Stones. Beispielregionen und Dungeonkandidaten bleiben Fachplanung, keine Freigabe oder neue Werte.
+
+**I-P4/P5 und I-P6/P10:** bestätigte Ortskenntnis von existierendem Weltbestand und bloßer Angebotsvorbereitung trennen (R1/D1a, GPT-DQ-06). Fundstätten/Legenden und besondere Ankerobjekte vor generischem Resetablauf schützen (R5; gemeinsam D/G); echte Zerstörung bleibt möglich. I-P7-Gründungsmerkmal nutzt G-M6-Einmaligkeitsbeleg statt begrenzter Historie. Kein paralleler Anker-, Reise- oder Räumungszustand. F5-Schnittstelle liefert notwendige aktuelle Referenzen und respektiert Perspektive; keine Spoiler, keine Kataloginflation.
+
+**Abnahme:** E2/G-M6-Mechaniktests wiederverwenden; neue Inhalte gegen Etageninstanz, tatsächlichen Abschnitt, Rangwarnung, individuelle Gegner, klare Fremd-/Eigenleistung, Ankerreset und Revision prüfen. Keine pauschale Wiederholung großer Balance- oder Hostserien ohne geänderte Mechanik.

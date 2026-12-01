@@ -732,3 +732,19 @@ Maßgeblich für die spätere Abnahme: [V2-Bericht §16](AVERETH_277_FACHPLAN_E_
 ## Anhang · Reproduktion und Dateien
 
 Belegordner [AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT/](AVERETH_FACHPLAN_E_PROGRESSION_UND_WIRTSCHAFT/README.md): Simulator (`sim/simplanlib.mjs`), Experimente (`run_grid.mjs` Raster K, `run_plan.mjs` Kandidatenmatrix mit allen Spielerprofilen und Vorprobe), Beispieletagen (`sim/beispieletagen.json`), Auswertung (`sim/analyze_plan.py`), Rohdaten und alle Tabellen (`daten/TABELLEN_FACHPLAN_E.md`).
+
+---
+
+<a name="dungeon-quest-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Dungeon-/Quest-Gegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353). Die folgenden Anforderungen sind für die spätere Umsetzung dieses Plans verbindliche Präzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit nach Nutzerangabe zuerst an ihrem tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle.
+
+**E1/W3-a (R3):** feste Questlevelreferenz der Etage und plausible flexible Vergütung gemäß bisherigen Nutzerentscheidungen; Jagdlohn und tatsächliche Schwierigkeit gesondert prüfen, keine neue harte allgemeine Preis- oder XP-Kappe. DQ1-B erhält gewöhnliche Clear-Verträge über Erneuerung, fremde Räumung liefert keine Spielerleistung.
+
+**Vor E2 / neuen oberen F-/E-Etagen:** B1–B3/B5/R8 sind Bestandsvoraussetzungen. Fester Abschnitt/Slotdefinition und tatsächlich gültige Etageninstanz getrennt. Wiederbegegnung der überlebenden individuellen Gegner am tatsächlichen Ort einschließlich Rückweg und wandernder Minions, HP/Status unverändert; Reset beendet abgelaufene aktive Bindung, kein Kill, Loot, XP oder künstlicher Clear. Die bestehende Regel `resolved`/Credit, Boss-/Guardianrollen, Fremdgruppen, Tor, Siegel und PULSE behalten ihren fachlichen Umfang. Gemischte Gruppen/Gefolge müssen individuelle Auflösungsbedingungen korrekt berücksichtigen; keine pauschale neue Balance oder Resetdauer. E2/V2-Kalibrierung erst auf abgenommenem Lebenszyklus, Kandidatenwerte und bereits bestätigte Dungeondesignentscheidungen bleiben unberührt.
+
+**E4/Taten und besondere Belohnungen (B4/B5/R6):** konkrete Instanz-/Leistungsbelege, Partyarbeit und dauerhaftes Erstmerkmal je Dungeon/Etage/Rolle getrennt von Anzeigehistorie. Keine automatische Klassenwirkung, keine doppelte Erst-/Abenteuerbelohnung. R4 (Beute tatsächlich besiegter Gegner vor verhandeltem Ende) und R9 (zyklusübergreifende Jagd) als Beobachtung, nicht als neue Regel.
+
+**Abnahme:** Gefolge/Mehrfachgegner mit Teilverlust, Flucht, Rückkehr, verzögertem und erzwungenem Reset; keine Doppelbeute oder Scheinsiege, kein neuer Credit durch Ablauf. Erst- und Wiederholungsbelohnung nach Revision/Reload konsistent. V2 nur bei geänderter kalibrierungsrelevanter Mechanik gezielt erneut messen.

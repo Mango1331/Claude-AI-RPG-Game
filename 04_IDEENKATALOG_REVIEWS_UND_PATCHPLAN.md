@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 343 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 353 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -592,6 +592,16 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-341](ideenregister/REGISTER.md#ent-341) | Risikoangemessene Host- und Kontextmessung | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
 | [ENT-342](ideenregister/REGISTER.md#ent-342) | Kleine A/B-Messung und absoluter Foldnutzen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
 | [ENT-343](ideenregister/REGISTER.md#ent-343) | Provider-Gesamtfenster und Engine-Teilbudget trennen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-344](ideenregister/REGISTER.md#ent-344) | Stabile Räumungsaufträge trotz fremder Räumung | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-345](ideenregister/REGISTER.md#ent-345) | Return Stone bleibt persönlich | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-346](ideenregister/REGISTER.md#ent-346) | Bestehende Dungeonbegegnung erneut erreichbar halten | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-347](ideenregister/REGISTER.md#ent-347) | Abgelaufene Dungeonbegegnungen von Siegen trennen | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-348](ideenregister/REGISTER.md#ent-348) | Stabile Identität der tatsächlich gültigen Etageninstanz | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-349](ideenregister/REGISTER.md#ent-349) | Dungeonreise in tatsächlicher Wegreihenfolge | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-350](ideenregister/REGISTER.md#ent-350) | Dauerhafte verdiente Räumungsgutschrift | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-351](ideenregister/REGISTER.md#ent-351) | Weltbestand, Questveröffentlichung und Spielerwissen trennen | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-352](ideenregister/REGISTER.md#ent-352) | Mechanisch notwendige Begegnungsreferenzen in F5 schützen | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
+| [ENT-353](ideenregister/REGISTER.md#ent-353) | Mechanische Historie bewahren und Wartung bündeln | festgelegt | Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026) | gilt |
 
 ## Historische Quellen
 

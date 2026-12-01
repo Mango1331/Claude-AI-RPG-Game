@@ -978,3 +978,17 @@ Feste Inhaltshabitate bevorzugen und übrige Einträge deterministisch geeignete
 - Größenangaben sind Schätzungen.
 - Werte [X] sind Ausgangswerte vor E-Kalibrierung.
 - Keine Aussage zu D+.
+
+---
+
+<a name="dungeon-quest-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Dungeon-/Quest-Gegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353). Die folgenden Anforderungen sind für die spätere Umsetzung dieses Plans verbindliche Präzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit nach Nutzerangabe zuerst an ihrem tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle.
+
+**Gemeinsame D/G-Ankergrundlage (G §2/§3.4, D1a/G-M1):** Resetbereinigung darf Anker- und auftragsgebundene Gegenstände nicht pauschal als verbraucht buchen (R5). Einmaligkeit, bestehende Bindung, tatsächliche Zerstörung und Wissen getrennt; Weltbestand/Publikation/Spielerwissen nach GPT-DQ-06 trennen. Kein Neu-Würfeln durch Weggehen, Reset oder erneutes Boardlesen.
+
+**G-M6 / neue entdeckbare Dungeons (§4.3):** vor Produktumsetzung B1–B3/B5/R8 abnehmen (gemeinsame Grundlage mit E2/I-P7). Tatsächlich gültige Etageninstanz statt globalem Kalenderzyklus für Clear und individuelle Begegnung; wandernde Gegner am gebuchten Ort, keine Scheinsiege beim Ablauf. Gründungsmerkmal bzw. einmalige Erstbelohnung aus dauerhaftem konkretem Beleg je vorgesehenem Geltungsbereich; nicht aus gekürztem `clears`-Log und nicht allein aus noch aktiven Entitäten. R6/F12: historische Belege erhalten. DQ1-B lässt fremde Gruppen real handeln, ohne gewöhnliche Clear-Aufträge zu entziehen; ihr Erfolg bleibt ihr eigener. DQ2-A keine automatische Partyteleportation.
+
+**Spätere Zyklusmerkmale/G-L4 und Taten (§4.4/§8.3):** konkrete Instanzidentität, einmaliger Merkmal-/Fundclaim und tatsächlich erworbene individuelle Leistung trennen; keine Änderung an bestätigten G-Entscheidungen, kein zweiter PULSE-Wurf, kein Farmnerf, keine neue Klassenwirkung. R4/R9 beobachten. Schutzfälle: zurückgestellter/erzwungener Reset, Ankerobjekt vor/nach Erneuerung, eigene und fremde Räumung, Einmaligkeit nach Reload/Revision; normale nicht verankerte Dungeonfunde behalten ihre Resetregel.

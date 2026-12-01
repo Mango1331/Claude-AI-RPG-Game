@@ -465,3 +465,9 @@ AVERETH_ENGINE=/pfad/zum/checkout/avereth-engine node probe_share.mjs
 ```
 
 Die Proben ändern nichts am Checkout. Vergleichsläufe gegen .277 (`cd5a9536`) und .278 (`208b9b1d`) verwenden dieselben Dateien mit einem anderen `AVERETH_ENGINE`.
+
+---
+
+## Nachtrag 01.12.2026: Dungeon-/Quest-Grundlage
+
+Der Nutzer hat den später auf .279 final veröffentlichten [Fable-Dungeon-/Quest-Review mit GPT-Gegenreview und Paketzuordnung](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) bestätigt ([ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353)). .280 ist laut Nutzer bereits in Arbeit; den gemeinsamen Restauftrag nicht parallel duplizieren. B1–B3/B5/R8 und DQ1/DQ2 mit tatsächlichem .280-Diff abgleichen, verbleibende Grundlagen vor persönlichem Dungeontest in derselben Sitzung oder einem gezielten Folgepaket abnehmen. Spätere D/E/F/G/I-Anforderungen stehen direkt in den jeweiligen Fachplänen; dieser Nachtrag ändert keine bereits bestätigte .280-Abnahme oder Freigabe.

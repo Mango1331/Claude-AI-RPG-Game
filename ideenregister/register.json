@@ -2620,7 +2620,8 @@
     "ENT-57",
     "ENT-58",
     "ENT-311",
-    "ENT-309"
+    "ENT-309",
+    "ENT-349"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2663,10 +2664,14 @@
     [
      "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen."
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten."
   },
   {
    "id": "WELT-03",
@@ -4003,7 +4008,7 @@
    },
    "besitzstand": "",
    "rest": "Stabile, nicht beliebig neu erzeugbare Weltidentitäten tragen seltene Fundstätten und Besonderheiten, unabhängig von angenommenem Gildenauftrag; gemeinsame D-Ankergrundlage, keine zweite Datenbank. Inhalt bei Entstehung fest aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon). Hinweise durch Gerüchte, Karten, Spuren und NPCs; sichtbare Funde direkt, verborgene mit belegter Erkundung/Suche; einmalig. Langfristig wenige feste Legendenanker.",
-   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker. Fachplan I: gewöhnliche organische Orte und Funde bleiben möglich; besondere Fundstätten und einzigartige Belohnungen über D/G-Anker.",
+   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker. Fachplan I: gewöhnliche organische Orte und Funde bleiben möglich; besondere Fundstätten und einzigartige Belohnungen über D/G-Anker. D/G-Ankerobjekte und besondere Fundstätten vor generischer Resetbereinigung schützen; explizite tatsächliche Zerstörung bleibt möglich. R5 vor D1a/G-M6 abnehmen; Gründungsbelohnung dauerhaft einmalig.",
    "bedingung": "Nach .277 (K3) und Fachplan D D1a (Anker Weltbestand/Spielerwissen/Begegnung, searchFinds-Erweiterung); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.",
    "einwaende": [],
@@ -4032,7 +4037,8 @@
     "ENT-159",
     "ENT-223",
     "ENT-224",
-    "ENT-303"
+    "ENT-303",
+    "ENT-351"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4069,6 +4075,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": ""
@@ -5349,7 +5359,10 @@
     "ENT-306",
     "ENT-309",
     "ENT-313",
-    "ENT-315"
+    "ENT-315",
+    "ENT-345",
+    "ENT-348",
+    "ENT-350"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5400,10 +5413,14 @@
     [
      "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen."
   },
   {
    "id": "PARTY-02",
@@ -6809,7 +6826,9 @@
    "forschung": "–",
    "codebelege": [],
    "siehe": [
-    "MON-06"
+    "MON-06",
+    "ENT-348",
+    "ENT-353"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6831,10 +6850,14 @@
     [
      "Bericht D §3 (MON-02)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "Bossloot V1, U1–U11",
-   "beobachtung": ""
+   "beobachtung": "R4/R6: Verlust von Loot bei verhandeltem Ende nur beobachten/gezielt prüfen; Erstbelohnungsbeleg je Dungeon/Etage/Rolle unabhängig von aktiven Gegnern und begrenzter Historie erhalten, kein zusätzlicher Erstsieg durch Reset."
   },
   {
    "id": "MON-03",
@@ -6854,7 +6877,9 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-347"
+   ],
    "klassifikation": "REG „teilweise“ (Blockebene), INV „umgesetzt“. Entschieden: umgesetzt (Qualitätsstufen, Autoloot, Gebotsverkauf mehrerer Teile im Handels-HUD .207).",
    "kennungen": [
     "141.PRG.11",
@@ -6874,10 +6899,14 @@
     [
      "Bericht D §3 (MON-03)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "141#71–87",
-   "beobachtung": ""
+   "beobachtung": "Reset erzeugt keinen Tod, keine Lootberechtigung und keine XP. Historische Beute- und Kampfbelege erhalten; R4 (vor Waffenstillstand tatsächlich besiegte Gegner) weiter beobachten."
   },
   {
    "id": "MON-04",
@@ -7658,7 +7687,10 @@
     "ENT-161",
     "ENT-157",
     "ENT-237",
-    "ENT-251"
+    "ENT-251",
+    "ENT-348",
+    "ENT-350",
+    "ENT-353"
    ],
    "klassifikation": "REG „offen“, INV „teilweise“. #feats existiert seit 9D → teilweise.",
    "kennungen": [
@@ -7728,10 +7760,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "U04 Z13, 07 (292a4372), Bossloot-Plan",
-   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte"
+   "beobachtung": "Forschung G: Tatenkandidaten: Erstlokalisierung eines Weltankers, freiwillige Erschwernis ohne Bonus, Meisterprüfung (G-13/G-27). Forschung J: Modelle T-0–T-F für O-B1; T-B (Zugangsbeleg) und T-C (Lehrbedingung) als spätere Option, keine Punkte B4/B5/R6: Taten und echte Erst-/Räumungsleistung aus dauerhaften konkreten Belegen und stabiler Etageninstanz, keine doppelte Tat/Quest-XP und keine automatische Klassenwirkung."
   },
   {
    "id": "PROG-09",
@@ -7943,10 +7979,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte. Fachplan I §8/P1b: Zyklusalternation ist ein E2-Kalibrierfaktor. Gemischte Lesart für neue Dungeons beschlossen; Startermechanik unverändert."
+   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte. Fachplan I §8/P1b: Zyklusalternation ist ein E2-Kalibrierfaktor. Gemischte Lesart für neue Dungeons beschlossen; Startermechanik unverändert. E2/obere F-/E-Dungeons erst nach Lebenszyklus-Schutz B1–B3/B5/R8. Gefolge und gemischte Gegner individuell, wirkliche Auflösungsbedingungen statt neuer Balanceänderung."
   },
   {
    "id": "PROG-12",
@@ -8406,7 +8446,8 @@
     "QUEST-09",
     "QUEST-13",
     "PARTY-01",
-    "WELT-02"
+    "WELT-02",
+    "ENT-353"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8451,10 +8492,14 @@
     [
      "Forschung D Beleg 06 (Registervorschlag)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "Q7",
-   "beobachtung": ""
+   "beobachtung": "V1: ENT-80 und ENT-128 bleiben bindend. Altpfade erst nach D2a-Bewährung gesondert stilllegen; gemeinsam genutzte Mechanismen erhalten."
   },
   {
    "id": "QUEST-03",
@@ -8480,7 +8525,9 @@
     "QUEST-09",
     "PROG-08",
     "ENT-113",
-    "QUEST-01"
+    "QUEST-01",
+    "ENT-348",
+    "ENT-350"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8539,10 +8586,14 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E-B1",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b1"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "Q8",
-   "beobachtung": "Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit. R-A verändert N7 nicht: Kampf-XP separat, identische tatsächliche Abenteuerleistung höchstens einmal Abenteuer-XP und Tatenbuch."
+   "beobachtung": "Prototyp S9 zeigt Grundrichtung, subtrahiert aber bisher anhand Populationszugehörigkeit statt vollständiger Anrechenbarkeit. R-A verändert N7 nicht: Kampf-XP separat, identische tatsächliche Abenteuerleistung höchstens einmal Abenteuer-XP und Tatenbuch. B5: Exklusivziel (Dungeon/Etage bzw. stabile Jagdzielbindung) von Leistung einer konkreten Etageninstanz trennen; D2 prüft zykluswechselnde slot.ref und Reihenfolge Annahme/Leistung/Ende."
   },
   {
    "id": "QUEST-04",
@@ -8572,7 +8623,8 @@
     "QUEST-14",
     "WELT-24",
     "TECH-18",
-    "ENT-151"
+    "ENT-151",
+    "ENT-346"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8651,10 +8703,14 @@
     [
      "Bestätigte Forschung-G-Entscheidung",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g4"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "Q9, 141#14–28",
-   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar)."
+   "beobachtung": "User21-Nutzerziel: starker F-Rank soll solo mit Rast/Verbrauchsmitteln bewältigen, geeignete Gruppe aus 3–4 vergleichsweise leicht; mehr über Abschnitte verteilte Begegnungen als mögliche Richtung. Fünfergruppe im natürlichen Run bewältigte sechs Gegner in drei Kämpfen ohne Rast. Kein Balancebeschluss für .277. SIM M1 zeigt zusätzliche Abnutzung, aber auch zusätzliche XP/Beute. Hohe Gruppenräumquote ist keine Unverwundbarkeit. Empfohlenes oberes Profil mit einem Gefolgsmann nicht direkt getestet; Rogue-Ambush und K4 beeinflussen Kalibrierung. Forschung G: Gründungsmerkmal je Dungeon zuerst, neue Dungeons aus Weltankern, Zyklusmerkmal später (G04: kein natürlicher Reset im persönlichen Korpus; fest je Seed+Dungeon+Zyklus, nicht farmbar). Vor neuen Dungeonprofilen E2/G-M6/I-P7 vorhandene Lebenszyklusfehler B1–B3/B5 und R8 abnehmen; Wanderbegegnungen behalten ihren tatsächlich gebuchten Ort."
   },
   {
    "id": "QUEST-05",
@@ -8677,7 +8733,9 @@
    "siehe": [
     "QUEST-08",
     "ENT-73",
-    "QUEST-01"
+    "QUEST-01",
+    "ENT-344",
+    "ENT-351"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8703,10 +8761,14 @@
     [
      "Forschung D Beleg 06 (Registervorschlag)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "K08, U07 Z25–29",
-   "beobachtung": ""
+   "beobachtung": "D1a: Tagesablauf unverändert; stabile Auswahl auch bei fremder Räumung. Vorbereitete Angebote/Orte von tatsächlicher Anzeige und Wissen trennen."
   },
   {
    "id": "QUEST-06",
@@ -8731,7 +8793,8 @@
    "siehe": [
     "QUEST-10",
     "WELT-05",
-    "ENT-82"
+    "ENT-82",
+    "ENT-351"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8762,10 +8825,14 @@
     [
      "Forschung D Beleg 06 (Registervorschlag)",
      "recherche/AVERETH_276_FORSCHUNG_D_ABENTEUERFAMILIEN_UND_QUESTARCHITEKTUR/06_REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "04 „Gildenboard“, U18 Z11",
-   "beobachtung": ""
+   "beobachtung": "R1: tatsächliches Spielerwissen erst mit bestätigtem Lesen oder legitimer Quelle; vorherige Weltbestandsanlage ist nicht dasselbe wie Kenntnis. Keine allgemeine Vorverlagerung der Boarderzeugung beschlossen."
   },
   {
    "id": "QUEST-07",
@@ -8787,7 +8854,10 @@
    "codebelege": [
     "src/v4/guild.js:128"
    ],
-   "siehe": [],
+   "siehe": [
+    "ENT-346",
+    "ENT-347"
+   ],
    "klassifikation": "",
    "kennungen": [
     "K20.K03"
@@ -8799,10 +8869,14 @@
     [
      "Bericht D §3 (QUEST-07)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#34-quests-handel-planung"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "K03",
-   "beobachtung": ""
+   "beobachtung": "Resetablauf nicht als Kill/Flucht/Credit zählen; Jagdmengen über Zyklen R9 beobachten, keine pauschale Mengenänderung."
   },
   {
    "id": "QUEST-08",
@@ -8828,7 +8902,10 @@
     "ENT-111",
     "ENT-114",
     "QUEST-14",
-    "ENT-340"
+    "ENT-340",
+    "ENT-344",
+    "ENT-350",
+    "ENT-351"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8879,9 +8956,13 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
-   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel."
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel. Dungeon B4/B6/R1/R2: stabile gewöhnliche Clear-Aufträge, dauerhafter Credit statt gekürztem clears-Log, konsistentes READY, Veröffentlichung/Wissen und Statusübergänge in D1a; B6 bei Umsetzung unmittelbar mit Gutschrift-Schutz. Kein Statuswechsel durch Dokumentation."
   },
   {
    "id": "QUEST-09",
@@ -8916,7 +8997,10 @@
     "QUEST-13",
     "ENT-113",
     "ENT-114",
-    "ENT-115"
+    "ENT-115",
+    "ENT-348",
+    "ENT-350",
+    "ENT-351"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9005,9 +9089,13 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E-B3",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b3"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "D1a: CLEAR-Beleg auf tatsächliche Etageninstanz und Eventposition beziehen, dauerhafte Gutschrift, Statusübergänge/Idempotenz, R1 und R5. D2: zyklusübergreifende Jagdkonflikte (stabile Zielbindung statt wechselnder slot.ref) fachlich präzisieren; Überlappungsregeln nicht ändern. DQ1: normale Verträge nicht wegen fremder Räumung unerfüllbar."
   },
   {
    "id": "QUEST-10",
@@ -9091,7 +9179,16 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-344",
+    "ENT-345",
+    "ENT-346",
+    "ENT-347",
+    "ENT-348",
+    "ENT-349",
+    "ENT-352",
+    "ENT-353"
+   ],
    "klassifikation": "",
    "kennungen": [
     "141.DUN.01",
@@ -9123,9 +9220,13 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
-   "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2."
+   "beobachtung": "User21 zeigt 1 statt 5; tatsächlicher Eintritt zulässig, Gegenprobe zeigt falsches OPEN bei Fremdbelegung 2. Fable Dungeon B1–B3/B5/R8 auf eddeb001 statisch gegengeprüft; Nutzer bestätigt ENT-346–ENT-349: erneute Begegnung mit vorhandenen Gegnern, Ablauf ohne Scheinsieg, konkrete Etageninstanz, Wegreihenfolge. DQ1/DQ2 (ENT-344/ENT-345): Fremdräumung lässt gewöhnliche Verträge bestehen, Return Stone persönlich mit sichtbarer Trennung. Vor persönlichem Dungeontest gezielt abnehmen; .280 läuft bereits laut Nutzer, Umfang erst mit deren tatsächlichem Stand abgleichen. Keine bestätigte Behebung."
   },
   {
    "id": "QUEST-12",
@@ -9211,7 +9312,8 @@
     "ENT-86",
     "ENT-113",
     "ENT-114",
-    "PARTY-01"
+    "PARTY-01",
+    "ENT-344"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -9252,10 +9354,14 @@
     [
      "Forschung E Beleg 5",
      "recherche/AVERETH_276_FORSCHUNG_E_PROGRESSION_WIRTSCHAFT_UND_BALANCE/05_WIRTSCHAFT_UND_BELOHNUNGEN.md"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": ""
+   "beobachtung": "Fremde Räumung allein ist bei gewöhnlichem Clear-Vertrag keine endgültige Unmöglichkeit; keine automatische Teilabrechnung. Wirklich unerfüllbare andere Vertragsziele bleiben nach N12 maßgeblich."
   },
   {
    "id": "QUEST-14",
@@ -9311,10 +9417,14 @@
     [
      "GPT-Präzisierungen und Abnahmegrenzen",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#gegenreview"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Natürliche F1-Räumungsaufträge 50–180 cp und stark variierende XP; keine kontrollierte Vergleichbarkeit."
+   "beobachtung": "Natürliche F1-Räumungsaufträge 50–180 cp und stark variierende XP; keine kontrollierte Vergleichbarkeit. Fable R3: E1/W3-a feste Etagenreferenz und plausible flexible Vergütung; Jagden getrennt kalibrieren, keine starre allgemeine Lohnkappe beschlossen."
   },
   {
    "id": "HANDEL-01",
@@ -13029,7 +13139,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -13056,7 +13166,8 @@
     "ENT-336",
     "ENT-338",
     "ENT-339",
-    "ENT-341"
+    "ENT-341",
+    "ENT-353"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13077,6 +13188,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ]
   },
@@ -13139,7 +13254,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a. F4a: passende Invarianten für tatsächliche Etageninstanz, aktive vs. abgelaufene Roster, eindeutige Räumungs-/Arbeitsbelege, keine Scheinsiege und keine Creditverluste; gezielte Schutzfälle, keine pauschale historische Vollprüfung.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -13158,7 +13273,9 @@
     "ENT-332",
     "ENT-336",
     "ENT-340",
-    "ENT-341"
+    "ENT-341",
+    "ENT-347",
+    "ENT-353"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13183,6 +13300,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ]
   },
@@ -13198,7 +13319,7 @@
    },
    "besitzstand": "",
    "rest": "Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.",
-   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen. Fachplan F: Pflichtsockel 1.466–1.675 Tokens, Personenkontinuität nur 0–16 % der Züge mit Kandidaten, Begleitermechanik seit C-0 vollständig. npcContinuity auf .279 final ca. 0,55–0,59 s je Aufruf bei 5.000 Nachrichten. Quellenregister, Relevanz vor Textbau, legitime Identitätsauflösung vor Katalogkappen. Nach Featherless-Recherche F-P4 A+: 1.400 als Vergleich, 2.400 als erster flexibler Budgetkandidat, 3.200 bei belegtem Bedarf und gemessenem Gesamtkontext. Kein starres Sparbudget oder Profilwechsel.",
+   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen. Fachplan F: Pflichtsockel 1.466–1.675 Tokens, Personenkontinuität nur 0–16 % der Züge mit Kandidaten, Begleitermechanik seit C-0 vollständig. npcContinuity auf .279 final ca. 0,55–0,59 s je Aufruf bei 5.000 Nachrichten. Quellenregister, Relevanz vor Textbau, legitime Identitätsauflösung vor Katalogkappen. Nach Featherless-Recherche F-P4 A+: 1.400 als Vergleich, 2.400 als erster flexibler Budgetkandidat, 3.200 bei belegtem Bedarf und gemessenem Gesamtkontext. Kein starres Sparbudget oder Profilwechsel. F5a/F5b: aktuell benötigtes Roster und legitime Encounter-/Ortsreferenzen als geschützte mechanische Information, keine Katalogkappe darf ihre Verwendung verhindern; keine Spoiler oder alten aktiven Gegner aus Archiv.",
    "bedingung": "Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.",
    "leitplanke": "Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.",
    "einwaende": [],
@@ -13230,7 +13351,9 @@
     "ENT-333",
     "ENT-334",
     "ENT-341",
-    "ENT-343"
+    "ENT-343",
+    "ENT-346",
+    "ENT-352"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13255,6 +13378,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ]
   },
@@ -22156,6 +22283,253 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-344",
+   "titel": "Stabile Räumungsaufträge trotz fremder Räumung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "DQ1-B: Gelistete Tagesangebote bleiben bis zum regulären Tagesablauf verfügbar, angenommene gewöhnliche Räumungsaufträge über Resets hinweg aktiv. Fremde Gruppen räumen weiterhin tatsächlich, öffnen gegebenenfalls Siegel und erhalten ihren eigenen Credit; Alaric bekommt keinen fremden Sieg. Bei fremder Räumung verständlicher Zustand und Möglichkeit eigener Räumung nach Erneuerung. Keine künstliche Reservierung für Alaric, kein automatisches Scheitern oder Entfernen wegen fremder Räumung; bereits erworbene Gutschrift bleibt. Explizit zyklusgebundene Sonderverträge erst nach gesonderter Entscheidung. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-08",
+    "QUEST-11",
+    "QUEST-13",
+    "QUEST-05"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-345",
+   "titel": "Return Stone bleibt persönlich",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "DQ2-A: Ein Return Stone transportiert nur den Anwender Alaric; keine automatische Teleportation der Party. Vor der Verwendung muss verständlich sein, dass Begleiter zurückbleiben. Zurückbleibende Begleiter behalten Identität, tatsächlichen Ort, korrekten Anwesenheits-/Partystatus und Kapazitätswirkung. Keine stillschweigende Auflösung, keine ungefragte Mitreise, keine neue Gruppenökonomie. Gemeinsame Nutzung mehrerer Stones bleibt spätere Idee, keine Freigabe. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-11",
+    "PARTY-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-346",
+   "titel": "Bestehende Dungeonbegegnung erneut erreichbar halten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-01: Nach eigener Flucht oder sonstiger Trennung die bestehende unaufgelöste Begegnung am tatsächlichen Ort mit denselben Individuen, verbleibenden HP und Status wieder zugänglich machen; bekannte Referenzen in DUNGEON AHEAD und Extractor bedarfsgerecht bereitstellen. Rückkehr in denselben Raum, Rückweg und wandernde Minions schützen. Keine Artgleichheits-Neuerzeugung, keine Wiederbelebung, kein zusätzlicher XP-/Lootcredit. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-11",
+    "QUEST-04",
+    "QUEST-07",
+    "TECH-24"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-347",
+   "titel": "Abgelaufene Dungeonbegegnungen von Siegen trennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-02: Reset beendet ausschließlich die erneuerten Etageninstanzen und ihre alten aktiven Encounterbezüge; historische Individuen und Belege bleiben. Ablauf nicht als Tod, Flucht, Kapitulation, Sieg, Loot oder Questcredit ausgeben. Alte Gegner nicht mehr als aktuelle Gefahr, Gegnerreferenz oder aktive Szene behandeln; erzwungenen Reset bei Anwesenheit und wartende Begleiter als Schutzfälle prüfen. Keine Änderung von Resetdauer oder Kampf-/XP-Regeln. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-11",
+    "QUEST-07",
+    "MON-03",
+    "TECH-23"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-348",
+   "titel": "Stabile Identität der tatsächlich gültigen Etageninstanz",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-03: Globalen Resetkalender, feste Etage/Slotdefinition und konkrete Etageninstanz unterscheiden. Eine zurückgestellte Etage behält ihre Instanz bis zum tatsächlichen Reset. Begegnungs-, Räumungs-, Sonderbelohnungs-, Questarbeits- und spätere Leistungsschlüssel konsistent auf tatsächliche Instanz bzw. konkretes Belegevent beziehen; Erstbelohnungsschlüssel nach Dungeon/Etage/Rolle bleibt ein davon getrennter einmaliger Anspruch. Keine doppelten Credits bei wiederholter Auswertung; strukturelle Grundlage mit B1–B3/B5, D/E/G-Ausbau später. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-11",
+    "QUEST-03",
+    "QUEST-09",
+    "PARTY-01",
+    "PROG-08",
+    "MON-02"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-349",
+   "titel": "Dungeonreise in tatsächlicher Wegreihenfolge",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-04: Eine autorisierte Etappe verarbeitet bekannte Abschnitte, tatsächliche Hindernisse, Begegnungen und Fallen in ihrer Wegreihenfolge. Der erste reale Halt begrenzt Ankunft, Zeit, Folgeaktionen und weitere Würfe/Reservierungen. Sichere Abschnitte kompakt durchlaufen; keine Pflichtnachricht je Raum, keine automatische Attacke oder Preisgabe verborgener Gegner. Bestehende Wanderbegegnung, Heimlichkeit, Tor, Siegel und PULSE-Schutz erhalten; gemeinsame autoritative Etappe nach ENT-311 nutzen. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-11",
+    "WELT-02",
+    "ENT-311"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-350",
+   "titel": "Dauerhafte verdiente Räumungsgutschrift",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-05: Erworbene Gutschrift unabhängig von gekürzter Anzeigehistorie und späterer Fremdräumung aus konkreten Events bzw. auftragsbezogenem Fold-Zustand erhalten. READY-Siegel, Abgabeberechtigung, Partyarbeit und Auszahlung konsistent; nur tatsächliche Leistung seit Annahme in Eventreihenfolge. Keine doppelte Zahlung, XP oder Tat. Revision entfernt die jeweilige Leistung. B4 spätestens D1a, bei B6-Änderung den Schutz bereits erworbener Ansprüche unmittelbar nachweisen. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-08",
+    "QUEST-09",
+    "QUEST-03",
+    "PARTY-01",
+    "PROG-08",
+    "ENT-123"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-351",
+   "titel": "Weltbestand, Questveröffentlichung und Spielerwissen trennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-06: D1a: vorbereitete oder im Weltbestand existierende Angebote und Jagdorte verleihen kein Spielerwissen vor bestätigtem Lesen/legitimem Bericht; Ankunft, Publikation/Anzeige und Offenlegung in Eventreihenfolge. Kombinierte Ankunft und Lesen ohne Zusatzpflichtzug; kein Board-/Wissensverlust durch ausbleibende Ankunft, kein zweiter Generatoraufruf als Selbstzweck. Gemeinsame D/G-Anker und organisches Ortswissen schützen. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "QUEST-05",
+    "QUEST-06",
+    "QUEST-08",
+    "QUEST-09",
+    "WELT-24"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-352",
+   "titel": "Mechanisch notwendige Begegnungsreferenzen in F5 schützen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-07: F5a/F5b: tatsächlich relevante aktuelle Begegnungs-, Etagen-, Weg- und Gegnerreferenzen einschließlich verbliebener Individuen vor optionaler Katalogkürzung schützen. Perspektivfilter und wirkliche Erreichbarkeit berücksichtigen; unbekannte Gegner und verdeckte Merkmale nicht als Spielerwissen ausgeben. Historische/abgelaufene Roster nicht in aktive Pflichtdaten aufnehmen; keine zusätzlichen Modellaufrufe und keine pauschale Budgetanhebung. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "QUEST-11",
+    "ENT-331",
+    "ENT-334"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-353",
+   "titel": "Mechanische Historie bewahren und Wartung bündeln",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Dungeon-/Quest-Gegenreview, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-DQ-08: Historische Kampf-, Loot-, Questarbeits- und Tatenbelege nicht ungeprüft entfernen, insbesondere bei Reset und F-Persistenz/Fold. Eindeutige Altpfade nur mit passendem Paket bereinigen; ENT-80/128 (Delivery/Escort erst nach D2a-Bewährung und gesonderter Entscheidung) sowie gemeinsame Mechanismen und sinnvolle Regressionen erhalten. V2/V5 mit Dungeonfix, V3/V4 mit zuständigem Questpaket; keine flächendeckende Legacy-Bereinigung. Fable-R4/R9 und Balance weiter beobachten; keine neue Mechanik-/Budget-/Spielfreigabe. Bestätigte Zielrichtung; keine zusätzliche Produktimplementierung durch GPT, kein automatischer Erweiterungsauftrag für die laufende .280-Arbeit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Dungeon-/Quest-Gegenreview)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-21",
+    "TECH-23",
+    "QUEST-02",
+    "QUEST-11",
+    "MON-02",
+    "PROG-08",
+    "ENT-80",
+    "ENT-128",
+    "ENT-318"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
     ]
    ]
   }

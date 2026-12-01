@@ -1190,3 +1190,17 @@ Nutzer übernimmt die GPT-Empfehlungen und beauftragt ausdrücklich ihre Anpassu
 - Korrekturhinweis in Forschung F
 
 Keine Produkt- oder Kanonänderung. Registerpflege der bestätigten Entscheidungen gemäß §11.
+
+---
+
+<a name="dungeon-quest-gegenreview-schnittstelle"></a>
+
+## Ergänzung 01.12.2026 – bestätigter Dungeon-/Quest-Gegenreview
+
+[Maßgeblicher Gegenreview und Nutzerentscheidungen](AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review) · [ENT-344](../ideenregister/REGISTER.md#ent-344)–[ENT-353](../ideenregister/REGISTER.md#ent-353). Die folgenden Anforderungen sind für die spätere Umsetzung dieses Plans verbindliche Präzisierungen, keine zusätzliche Produktfreigabe. Die laufende .280-Arbeit nach Nutzerangabe zuerst an ihrem tatsächlichen Stand abgleichen; keine parallelen Produktwrites, keine Wiederholung bereits behobener Fälle.
+
+**F5a/F5b (GPT-DQ-01/07):** Das Kontextquellenregister behandelt aktuell mechanisch erforderliche DUNGEON-AHEAD-/Roster-, Etageninstanz-, Weg- und Gegnerreferenzen als geschützte situationsbezogene Pflichtinformationen. Der Extractor muss bei legitimer Rückkehr die vorhandene Identität, den tatsächlichen Ort und verbleibende Individuen auflösen können, nicht nur den gerade neu reservierten Slot. Kein Leak unbekannter Gegner, keine Ausgabe abgelaufener Roster als aktuelle Gefahren; Perspektive vor Auswahl. F-P4 A+, GPT-FF-01/02/04 und Featherless-Teilbudgetregeln unverändert, kein neuer Aufruf und keine pauschale Vergrößerung. Abnahme an tatsächlicher Rückkehr, Wanderbegegnung und zurückgestellter Etage, einschließlich kleiner/realistisch voller Kontexte.
+
+**F0/F4a (GPT-DQ-02–05/08):** F0-Doppelanlage und D1a-Statusübergänge aufeinander abstimmen. F4a gezielte Invarianten/Schutzproben: aktive Roster gehören zu tatsächlicher Etageninstanz; Ablauf erzeugt weder Tod noch Flucht, Clear, Loot oder XP; stabile eindeutige Leistungs-/Partyarbeitsschlüssel; erworbene Gutschrift bleibt bei Kürzung der Anzeigehistorie; keine Buchung hinter realem Halt. Nur reproduzierbare und zuständige Invarianten, legitime Wiederverwendung und idempotente Fälle zulassen; optionale Audits und paketbezogene Langläufe nach ENT-328/340/341 statt Zwang pro Zug.
+
+**F12/F6 (GPT-DQ-08):** Historische Kampf-, Loot-, Erstsieg-, Questarbeits- und Leistungsbelege sind mechanische Historie, nicht abgeleitete Anzeigen. Kein Archivieren/Pruning als Nebenfolge der Speicheroptimierung ohne gleichwertigen Nachweis und gesonderte Entscheidung. Fold/Cache müssen nach Swipe/Edit/Regenerate und Reload denselben aktuellen Roster, Credit und Einmaligkeitsbeleg liefern. Kein zweiter autoritativer Speicher, keine Save-Migration vor Beta. Reihenfolge F-P1 bleibt: nach .280 und natürlicher Abnahme F-M0/F0/F4a, dann F5a/F5b; F12/F6 nach tatsächlichem Bedarf.

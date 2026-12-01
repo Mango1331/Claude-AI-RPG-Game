@@ -1,0 +1,12 @@
+import { atHall, say, rej, ROOT, content } from './lib.mjs';
+const { g, clerk } = await atHall();
+let s = g.state();
+const realm = s.places[s.scene.at].realm;
+const target = Object.values(s.places).find((p) => p.known === 'unknown' && p.kind === 'settlement' && p.realm === realm);
+console.log('target', JSON.stringify(target));
+await say(g, 'I ask the clerk where a beginner should go.', { type: 'other', what: 'ask', quote: 'I ask the clerk where a beginner should go.' });
+const x = await g.reply(`"${target.name}," the clerk says. "Three days north."`, { expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: { new: { name: target.name, kind: 'settlement', parent: realm } }, by: null, how: 'told', where: 'three days north', false: null }] });
+s = g.state();
+console.log('rejected:', rej(x));
+console.log('events:', x.record.events.filter((e) => e.t === 'place.updated').map((e) => JSON.stringify(e.d)).join('\n        '));
+console.log(target.id, 'known =', s.places[target.id].known, '| reports:', s.places[target.id].reports?.length);

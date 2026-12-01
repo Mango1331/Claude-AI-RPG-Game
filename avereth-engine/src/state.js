@@ -51,6 +51,48 @@ export function emptyState() {
     };
 }
 
+// .281 Etappe 11 (C-1, Fachplan C §4.4; ENT-89, ENT-136, Kanon §3 NPC E3 D3/D13): the social encounter span of each
+// person, a fold index (no event of its own, old chats fold it the same way): state.social.since[id] is the turn their
+// current span with Alaric began. A presence (scene.since) begins anew with every room or place; a social span only
+// with a real separation and meeting again, or for one who stays with him long, a later shared stretch. The minutes
+// below are the plan's initial technical orientations, no rule of the game and never a trait's proof by themselves:
+// apart for 120 minutes, or a rest or night apart; together for six hours with a rest or night shared. Going on
+// together (a move with him, a room of a Dungeon), a short absence or time alone begins nothing.
+export const SOCIAL_APART_MIN = 120;
+export const SOCIAL_TOGETHER_MIN = 360;
+const SOCIAL_REST = new Set(['rest', 'sleep']);
+const social = (state) => (state.social ||= { since: {}, from: {}, apart: {} });
+/** A person comes into his scene: the first meeting, or a meeting again after a real separation, begins a span. */
+function socialMet(state, id) {
+    const so = social(state);
+    const gap = so.apart[id];
+    if (so.since[id] == null || (gap && (gap.rest || state.clock.minute - gap.minute >= SOCIAL_APART_MIN))) {
+        so.since[id] = state.turn;
+        so.from[id] = state.clock.minute;
+    }
+    delete so.apart[id];
+}
+/** A person leaves his scene (or he leaves theirs): apart from now on, until they meet again. */
+function socialParted(state, id) {
+    const so = state.social;
+    if (!so || id === 'pc' || so.since[id] == null || so.apart[id]) return;
+    so.apart[id] = { minute: state.clock.minute, rest: false };
+}
+/**
+ * He rests or sleeps (minutes: this rest): for those apart a night between; for those with him for six hours before it,
+ * a later shared stretch begins with it.
+ */
+function socialRest(state, minutes) {
+    const so = state.social;
+    for (const a of Object.values(so.apart)) a.rest = true;
+    const before = state.clock.minute - (Number(minutes) || 0);
+    for (const id of state.scene.present) {
+        if (id === 'pc' || so.since[id] == null || so.apart[id] || before - (so.from[id] ?? before) < SOCIAL_TOGETHER_MIN) continue;
+        so.since[id] = state.turn;
+        so.from[id] = state.clock.minute;
+    }
+}
+
 /** Fold events onto a base state (the base is cloned once; events are applied in place for speed). */
 export function negotiationRevision(s) {
     const sheet=s.entities.pc.sheet;
@@ -172,6 +214,8 @@ export function applyEvent(state, e) {
                 if (goal && state.dungeons?.[goal] && d.at !== goal && !d.at?.startsWith(goal + '.')) { state.scene.approaching = goal; state.scene.approaching_at = d.at; }
             }
             if (d.reset_present && state.party) for (const id of state.scene.present) rememberMember(state,id,from);
+            // .281 Etappe 11 (C-1): everyone here parts from him with the move; who goes with him is back in the same minute
+            if (d.reset_present && state.meta?.runtime === 'v4') for (const id of state.scene.present) socialParted(state, id);
             if (d.track_history && d.at !== undefined && d.at !== from && from) state.scene.history = [...(state.scene.history || []), from].slice(-16);
             state.scene.location = d.location ?? state.scene.location;
             state.scene.place = d.place ?? state.scene.place;
@@ -195,13 +239,14 @@ export function applyEvent(state, e) {
                 state.scene.present.push(d.id);
                 // NPC E3 (R10): the turn this person's current presence began, derived from the events (no event of its
                 // own; old saves get it by folding); Runtime V4 only, the V3 path keeps its keys
-                if (state.meta?.runtime === 'v4' && d.id !== 'pc') (state.scene.since ||= {})[d.id] = state.turn;
+                if (state.meta?.runtime === 'v4' && d.id !== 'pc') { (state.scene.since ||= {})[d.id] = state.turn; socialMet(state, d.id); }
             }
             if (d.band) state.scene.positions[d.id] = { band: d.band, cover: d.cover || 'none' };
             if (state.entities[d.id]) state.entities[d.id].location = state.scene.location;
             break;
         case 'scene.left':
             rememberMember(state,d.id,state.scene.at);
+            if (state.scene.present.includes(d.id)) socialParted(state, d.id);
             state.scene.present = state.scene.present.filter((x) => x !== d.id);
             if (state.scene.since) delete state.scene.since[d.id];
             if (state.scene.relevant) state.scene.relevant = state.scene.relevant.filter((x) => x !== d.id);
@@ -236,6 +281,7 @@ export function applyEvent(state, e) {
             break;
         case 'time.advanced':
             state.clock.minute += d.minutes;
+            if (state.social && SOCIAL_REST.has(d.why)) socialRest(state, d.minutes);
             break;
         case 'turn.begun': {
             // carry: the player's messages whose replies had no fact report; the next report may still record what
@@ -431,7 +477,8 @@ export function applyEvent(state, e) {
             const r = state.relations[d.id];
             if (!r) throw new Error(`unknown relation ${d.id}`);
             r.value = d.value;
-            r.history.push({ turn: d.turn, minute: d.minute, delta: d.delta, why: d.why });
+            // .281 Etappe 11 (C-1): a fight stance keeps its kind and the reply's words that showed it
+            r.history.push({ turn: d.turn, minute: d.minute, delta: d.delta, why: d.why, ...(d.kind ? { kind: d.kind, evidence: d.evidence } : {}) });
             break;
         }
         case 'quest.set':

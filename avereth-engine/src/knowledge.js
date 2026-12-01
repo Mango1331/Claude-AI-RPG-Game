@@ -9,7 +9,7 @@
 // NPCs never read world truth directly: the context builder only shows them their own knowledge rows.
 import { normText, hash32, formatClock } from './util.js';
 import { sceneHandle } from './v4/scene_handles.js';
-import { SPEECH_TAG } from './v4/finance_evidence.js';
+import { SPEECH_TAG, findQuote } from './v4/finance_evidence.js';
 import { narratedEvent } from './v4/narration_evidence.js';
 
 // Predicates are normalised so that "state"/"condition" and "status" are the same slot. FUNCTIONAL predicates hold
@@ -28,13 +28,25 @@ const ANCHOR_SYNONYMS = {
     interests: 'interest', hobby: 'interest', cares_about: 'interest', passion: 'interest',
 };
 /**
- * NPC E3 (R10): has this person shared a moment with Alaric before their current presence began (scene.since)? Only
- * then is what they show now a later encounter, the one a lasting trait is kept from (src/v4/world.js anchorRefusal).
+ * .281 Etappe 11 (C-1, Fachplan C §4.4; ENT-89, ENT-136): the turn this present person's social encounter span with Alaric
+ * began (state.js socialMet: a meeting again after a real separation, or a later shared stretch of one who stays with
+ * him long), or null for someone not here. A room or a place he walks on to with them begins nothing; a state folded
+ * before this index (a test's state, the V3 path) has their presence's turn, as before.
+ */
+export function socialSince(state, id) {
+    const presence = state.scene?.since?.[id];
+    return presence == null ? null : state.social?.since?.[id] ?? presence;
+}
+/**
+ * NPC E3 (R10): has this person shared a moment with Alaric before their current encounter began? Only then is what they
+ * show now a later encounter, the one a lasting trait is kept from (src/v4/world.js anchorRefusal).
  * Build .183 (E3-V-1): the same test marks them for the extractor (src/v4/catalog.js extractorCatalog); it grants
  * nothing by itself. Presence is checked by the caller.
+ * .281 Etappe 11 (C-1): the encounter is the social span (socialSince), no longer each new presence (a room change with
+ * a companion was a "later encounter" until .280).
  */
 export function sharedBefore(state, id) {
-    const since = state.scene.since?.[id];
+    const since = socialSince(state, id);
     const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
     return since != null && (state.memories || []).some((m) => (m.turn ?? Infinity) < since && shares(m, id) && shares(m, 'pc'));
 }
@@ -519,6 +531,68 @@ export function spokeBeforeLeaving(state, id, prose, present = state.scene?.pres
     return said !== null && (left === null || said < left);
 }
 
+// .281 Etappe 11 (C-1, Fachplan C §4.1, §4.3; ENT-309, ENT-314): who of the people of a text is named where – the NPCs by
+// their own words (mentionsIn), Alaric by his names (his own are never one of theirs: personWords leaves "alaric" out)
+function namedIn281(state, people, text) {
+    const n = pcNameParts(state);
+    const names = [...new Set([n.full, n.given, n.surname, 'Alaric'].filter((x) => x && x.length > 2))];
+    const pc = names.length ? [...String(text).matchAll(new RegExp(`(?<![\\p{L}\\p{N}])(?:${names.map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'giu'))].map((m) => ({ id: 'pc', at: m.index })) : [];
+    return [...mentionsIn(state, people, text), ...pc].sort((a, b) => a.at - b.at);
+}
+/**
+ * A pronoun (he, they) right after a sentence that names Alaric may be his: then the words are nobody's for sure. "she"
+ * and "her" are never his (the narration speaks of him as he). A tag that names someone is read by its name instead.
+ */
+function pcRightBefore(state, people, before, pronounText) {
+    if (/^\W*(?:she|her)\b/i.test(pronounText)) return false;
+    const sentence = lastSentence(String(before).trimEnd()) || '';
+    return namedIn281(state, people, sentence).some((x) => x.id === 'pc');
+}
+/**
+ * .281 Etappe 11 (C-1, Fachplan C §4.1, §4.3; ENT-309, ENT-314): does this reply show this person themself in the quoted
+ * words – in their own direct speech (the shared speaker reading of quotesIn, and Alaric is never taken for them: a
+ * quote his name leads into or tags is his) or in a narrated clause they act in (narratedEvent: not spoken, negated,
+ * planned, remembered or hearsay; the quote names them before anyone else, or opens with a pronoun for the person named
+ * last before it)? At least three of the reply's own words. Identity and source only, never what the words mean: that
+ * is the report's own typed field.
+ * @returns {{ok: true, how: 'said'|'did'} | {ok: false, why: string}}
+ */
+export function shownBy(state, id, prose, quote, present = state.scene?.present || []) {
+    const words = flatWords(quote);
+    if (typeof quote !== 'string' || words.split(' ').filter(Boolean).length < 3) return { ok: false, why: 'it copies no words of the reply' };
+    if (!` ${flatWords(prose)} `.includes(` ${words} `)) return { ok: false, why: 'its words are not in the reply' };
+    const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
+    let offset = 0;
+    for (const para of paragraphs(prose)) {
+        const start = String(prose).indexOf(para, offset);
+        offset = start + para.length;
+        const plain = para.replace(QUOTES, (m) => ' '.repeat(m.length));
+        for (const q of quotesIn(state, people, para)) {
+            if (!` ${flatWords(q.text)} `.includes(` ${words} `)) continue;
+            // the tag of this quote (the clause leading into it, the words after it) or, without one, the person named last
+            // before it: Alaric there is the speaker, whatever the reading of the NPCs alone says
+            const lead = /[,:]\s*$/.test(lastSentence(plain.slice(0, q.at))) ? lastSentence(plain.slice(0, q.at)) : '';
+            const tag = /^\s*([^.!?;:]*)/.exec(plain.slice(q.end))[1];
+            const tagged = namedIn281(state, people, `${lead} ${tag}`);
+            if (tagged[0]?.id === 'pc') return { ok: false, why: 'Alaric says it, not they' };
+            if (!tagged.length && pcRightBefore(state, people, String(prose).slice(0, start).replace(QUOTES, (m) => ' '.repeat(m.length)) + plain.slice(0, q.at), tag))
+                return { ok: false, why: 'whose words they are is not told: Alaric is named right before them' };
+            return q.by === id ? { ok: true, how: 'said' } : { ok: false, why: q.by ? `${entityLabel(state, q.by)} says it, not ${entityLabel(state, id)}` : `nobody the reply names says it` };
+        }
+    }
+    const ev = narratedEvent(prose, quote);
+    if (!ev.ok) return ev;
+    const at = findQuote(prose, quote);
+    const where = at.state === 'found' ? at : at.hits?.[0];
+    if (!where) return { ok: false, why: 'its words are not in the reply' };
+    const own = namedIn281(state, people, String(prose).slice(where.start, where.end));
+    const quoted = String(prose).slice(where.start, where.end);
+    const prefix = String(prose).slice(0, where.start).replace(QUOTES, (m) => ' '.repeat(m.length));
+    if (!own.length && PRONOUN.test(quoted) && pcRightBefore(state, people, prefix, quoted)) return { ok: false, why: 'who acts is not told: Alaric is named right before it' };
+    const actor = own[0]?.id ?? (PRONOUN.test(quoted) ? namedIn281(state, people, prefix).filter((x) => x.id !== 'pc' || !/^\W*(?:she|her)\b/i.test(quoted)).at(-1)?.id : null);
+    return actor === id ? { ok: true, how: 'did' } : { ok: false, why: actor ? `it shows ${actor === 'pc' ? 'Alaric' : entityLabel(state, actor)} acting, not ${entityLabel(state, id)}` : `it does not name ${entityLabel(state, id)} acting` };
+}
+
 /**
  * .279 (K1.1): where this person has this name of Alaric's from in this turn: { source } (told:pc, told:<id>,
  * read:<document>, known) or { why } when the reply shows no such source. from is what the report named: 'pc', a person,
@@ -729,10 +803,102 @@ export function historyText(state, id, h = sharedHistory(state, id), { form = 'c
     return line.length > max ? `${line.slice(0, max - 1)}…` : line;
 }
 
+// ------------------------------------------------------------------------------------------------ .281 C-1 regard
+/** .281 Etappe 11 (C-1, Fachplan C §4.3; ENT-88): the closed facets of a regard note – a technical sorting, never a value. */
+export const REGARD_FACETS = Object.freeze(['trust', 'distrust', 'respect', 'contempt', 'gratitude', 'resentment', 'warmth', 'coolness', 'attraction', 'rivalry', 'fear', 'obligation']);
+const OPPOSITE_FACET = { trust: 'distrust', distrust: 'trust', respect: 'contempt', contempt: 'respect', gratitude: 'resentment', resentment: 'gratitude', warmth: 'coolness', coolness: 'warmth' };
+/**
+ * .281 Etappe 11 (C-1, Fachplan C §4.3; ENT-88, ENT-95, ENT-145, ENT-147): how this person regards Alaric, from the
+ * notes on the memories of the moments that showed it (memory.regard: theirs alone, never another's), newest first: at
+ * most two of different facets as they stand now (ambivalence stays: respect beside resentment); a newer note of the
+ * opposite facet makes the older one history (earlier); an older note of the same facet is what the newer one says
+ * again. Time alone changes nothing. Never a sum, a score or a number. A projection: a revision that takes the memory
+ * away takes its note with it.
+ * @returns {{now: Array<{facet: string, note: string, minute: number, memory: object}>, earlier: object|null}}
+ */
+export function regardOf(state, holder) {
+    const notes = (state.memories || []).filter((m) => m.regard?.holder === holder && (m.regard.toward ?? 'pc') === 'pc')
+        .map((m, i) => ({ facet: m.regard.facet, note: m.regard.note, minute: m.minute ?? 0, turn: m.turn ?? 0, i, memory: m }))
+        .sort((a, b) => b.minute - a.minute || b.turn - a.turn || b.i - a.i);
+    const now = [];
+    let earlier = null;
+    for (const n of notes) {
+        if (now.some((x) => x.facet === n.facet) || (earlier && earlier.facet === n.facet)) continue;
+        if (now.some((x) => OPPOSITE_FACET[x.facet] === n.facet)) { earlier ||= n; continue; }
+        if (now.length < 2) now.push(n);
+    }
+    return { now, earlier };
+}
+/**
+ * The regard notes one by one, from the holder's side (his name only as they know it): the current ones, then the overcome
+ * one as earlier. .281 Etappe 11 (C-3): the invitation's regard reads them as they are (party_actions.js).
+ */
+export function regardLines(state, holder, r = regardOf(state, holder)) {
+    const one = (n) => `${n.facet} – ${memoryText(state, { text: n.note, seen: n.memory.seen }, holder)} (${dayOf(n.minute)})`;
+    return [...r.now.map(one), ...(r.earlier ? [`earlier: ${one(r.earlier)}`] : [])];
+}
+/** The regard notes as the card's one line, from the holder's side (his name only as they know it), or ''. */
+export function regardText(state, holder, r = regardOf(state, holder)) {
+    return regardLines(state, holder, r).join('; ');
+}
+// ------------------------------------------------------------------------------------------------ .281 C-3 companions
+/**
+ * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.2; ENT-146, GPT-C-05): this person's latest shown change of mind about
+ * Alaric – the memory id of the newest note whose facet overcame the opposite facet that stood (resentment, then
+ * gratitude: regardOf keeps the older one as earlier), or null. A note of a new facet (ambivalence adds) or of the same
+ * one (it says it again) is no change of mind; time alone is none either. Read by the invitation's situation key only.
+ */
+export function regardTurn(state, holder) {
+    const notes = (state.memories || []).map((m, i) => ({ m, i })).filter(({ m }) => m.regard?.holder === holder && (m.regard.toward ?? 'pc') === 'pc')
+        .sort((a, b) => (a.m.minute ?? 0) - (b.m.minute ?? 0) || (a.m.turn ?? 0) - (b.m.turn ?? 0) || a.i - b.i);
+    const stands = new Set();
+    let turn = null;
+    for (const { m } of notes) {
+        const against = OPPOSITE_FACET[m.regard.facet];
+        if (against && stands.has(against)) { stands.delete(against); turn = m.id ?? `${m.turn ?? 0}:${m.minute ?? 0}`; }
+        stands.add(m.regard.facet);
+    }
+    return turn;
+}
+/**
+ * .281 Etappe 11 (C-3, Fachplan C §4.8; ENT-97, ENT-147): a person's own concern – their current agenda fact as the story
+ * established it, never a secret one and never one that ended (o "none"), or null. A goal of theirs: never a task, private
+ * quest, reward, errand or authority to trade, spend or learn for Alaric (nothing mechanical reads it). Read by the card
+ * line "own concern", the companion block, the hint slot's agenda source and the invitation.
+ */
+export function ownConcern(state, id) {
+    return truth(state, id, 'agenda').filter((f) => f.visibility !== 'secret' && String(f.o ?? '').trim() && normText(f.o) !== 'none').at(-1) || null;
+}
+
+// ------------------------------------------------------------------------------------------------ .281 C-2 plans
+const PLAN_RANK = { concrete: 0, habit: 1, possibility: 2 };
+/**
+ * .281 Etappe 11 (C-2, Fachplan C §4.6, §8.1; ENT-91, ENT-139): the open plans (thread kind plan) for this place at this
+ * minute – a plan for the place or for a place it lies in (the Two Stools' plan is there for its back room; a town's for
+ * every place of it) whose window holds the minute, or that has none (a habit, a possibility without a time); a plan whose
+ * time is over is history and none of them. Each with its people who are alive (the order its report gave them). What
+ * it gives is a preference for who may be met there, never presence, movement or a schedule: the story shows them, or it
+ * does not. Firmest first (concrete, habit, possibility), then the newest, then the id.
+ * @returns {Array<{id: string, thread: object, who: string[], mode: string, window: object|null}>}
+ */
+export function plansAt(state, place, minute = state.clock?.minute ?? 0) {
+    if (!place || !state.places?.[place]) return [];
+    const up = new Set();
+    for (let cur = place, i = 0; cur && state.places[cur] && i < 12; i += 1) { up.add(cur); cur = state.places[cur].parent; }
+    return Object.values(state.threads || {}).filter((t) => t.kind === 'plan' && t.status === 'open' && up.has(t.recall_at)
+        && (!t.window || (t.window.from <= minute && minute < t.window.to)))
+        .map((t) => ({ id: t.id, thread: t, who: (t.who || []).filter((x) => x !== 'pc' && state.entities?.[x]?.kind === 'npc' && statusOf(state, x) !== 'dead'), mode: t.mode || 'possibility', window: t.window || null }))
+        .filter((p) => p.who.length)
+        .sort((a, b) => (PLAN_RANK[a.mode] ?? 3) - (PLAN_RANK[b.mode] ?? 3) || (b.thread.updated?.turn ?? 0) - (a.thread.updated?.turn ?? 0) || String(a.id).localeCompare(String(b.id)));
+}
+/** .281 Etappe 11 (C-2): when a plan holds, in a card's words ("Day 2, evening"; "habit"; "possibility"). */
+export const planWhen = (t) => (t.window ? `Day ${t.window.day}, ${t.window.part}${t.mode === 'concrete' ? '' : `; ${t.mode || 'possibility'}`}` : t.mode === 'habit' ? 'habit, no set time' : 'possibility, no set time');
+
 /**
  * .278 C-0 (Fachplan C §4.5, C7-A): how much this person matters for picking context, a level and nothing else (no
  * score, nothing shown, never a reason for a hint): 4 a companion now, 3 important (once in his party, a turning point,
  * an open agreement), 2 known (his name for them, an anchor, a personal moment), 1 met, 0 background.
+ * .281 Etappe 11 (C-1, §4.5 level 3): a regard note of theirs makes them important as well.
  */
 export function salience(state, id, index = null) {
     const member = state.party?.members?.[id];
@@ -740,7 +906,7 @@ export function salience(state, id, index = null) {
     // .281 Etappe 8 (F5a Teil B, Fable V6): the person selection reads the same features from one pass for everyone
     // (personIndex); alone, they are read for this person as before
     const f = index ? index.of(id) : salienceFeatures(state, id);
-    if (member || f.turning || f.agreement) return 3;
+    if (member || f.turning || f.agreement || f.regard) return 3;
     const e = state.entities[id];
     if ((e?.known_name ?? e?.name) || ['voice', 'manner', 'interest'].some((p) => truth(state, id, p).length) || f.personal) return 2;
     return f.met ? 1 : 0;
@@ -753,6 +919,7 @@ function salienceFeatures(state, id) {
         turning: mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat'),
         personal: mems.some((m) => personalMoment(m, id)),
         agreement: Object.values(state.threads || {}).some((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id)),
+        regard: (state.memories || []).some((m) => m.regard?.holder === id),
     };
 }
 
@@ -763,8 +930,9 @@ function salienceFeatures(state, id) {
  */
 export function personIndex(state) {
     const history = new Map(), feats = new Map();
-    const feat = (id) => feats.get(id) || feats.set(id, { met: false, turning: false, personal: false, agreement: false }).get(id);
+    const feat = (id) => feats.get(id) || feats.set(id, { met: false, turning: false, personal: false, agreement: false, regard: false }).get(id);
     for (const m of state.memories || []) {
+        if (m.regard?.holder) feat(m.regard.holder).regard = true;
         if ((m.witnesses || m.seen || m.who || []).includes('pc')) {
             for (const id of new Set([...(m.who || []), ...(m.about || []), ...(m.witnesses || [])])) (history.get(id) || history.set(id, []).get(id)).push(m);
         }
@@ -781,7 +949,7 @@ export function personIndex(state) {
         if (!['promise', 'debt'].includes(t.kind) || t.status !== 'open' || !(t.who || []).includes('pc')) continue;
         for (const id of t.who) feat(id).agreement = true;
     }
-    const none = Object.freeze({ met: false, turning: false, personal: false, agreement: false });
+    const none = Object.freeze({ met: false, turning: false, personal: false, agreement: false, regard: false });
     return { history: (id) => history.get(id) || [], of: (id) => feats.get(id) || none };
 }
 

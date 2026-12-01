@@ -88,9 +88,27 @@ export function threadHere(state, t) {
     return !!state.places?.[t.at] && areaOf(state, t.at) === areaOf(state, here);
 }
 
+// .281 Etappe 11 (C-2, Fachplan C §4.6; ENT-91, ENT-139): a plan's window. The parts of a day are the clock's own words
+// (util.js formatClock: early morning and morning are one morning here); night runs on to five in the morning after it
+export const PLAN_PARTS = Object.freeze(['morning', 'midday', 'afternoon', 'evening', 'night']);
+const PART_MIN = { morning: [5 * 60, 12 * 60], midday: [12 * 60, 14 * 60], afternoon: [14 * 60, 18 * 60], evening: [18 * 60, 21 * 60], night: [21 * 60, 29 * 60] };
+/**
+ * The window {day, part} a plan's people named, in the record's minutes: {day: the calendar day (Day 1 = the first), part,
+ * from, to}, counted from the day of `minute` (the reply's clock), or null when it is no window.
+ */
+export function planWindow(w, minute) {
+    if (!w || typeof w !== 'object' || !Number.isInteger(w.day) || w.day < 0 || !PART_MIN[w.part]) return null;
+    const day = Math.floor((minute ?? 0) / 1440) + w.day;
+    return { day: day + 1, part: w.part, from: day * 1440 + PART_MIN[w.part][0], to: day * 1440 + PART_MIN[w.part][1] };
+}
+/** Is this plan's time over (a window that has ended)? A plan without a window (a habit) never runs out by time. */
+export const planPast = (state, t) => t.kind === 'plan' && !!t.window && Number.isFinite(t.window.to) && (state.clock?.minute ?? 0) >= t.window.to;
+
 /** An open thread that still matters now: every lasting one; a local one here, or recent. */
 export function threadCurrent(state, t) {
     if (t.status !== 'open') return false;
+    // .281 Etappe 11 (C-2, ENT-91): a plan whose time is over is history; nothing follows from it (no event: a view)
+    if (planPast(state, t)) return false;
     if (!LOCAL_KINDS.has(t.kind)) return true;
     const age = state.clock.minute - (t.updated?.minute ?? t.since?.minute ?? 0);
     if (age >= FADE_ANY_MIN) return false;
@@ -114,9 +132,10 @@ export function threadById(state, id) {
 }
 
 const AGREEMENTS = new Set(['promise', 'debt']);
-// .278 C-0: the kinds whose words an update keeps (an intention of C-2 will join them), and the words of a real change
-const KEEPS = new Set(['request']);
-const CHANGE = /\b(?:instead|rather than|no longer|not (?:tonight|today|tomorrow|there|then|at|by)|changed?|moved|move[sd]? (?:it|the meeting)|now (?:at|on|by|in|tomorrow|tonight)|postponed?|put off|cancel(?:s|led|ed)?|call(?:s|ed)? (?:it )?off|withdr[ae]w\w*)\b/i;
+// .278 C-0: the kinds whose words an update keeps; .281 Etappe 11 (C-2): a plan joins them. What changes them is the
+// report's typed changed (Fable .279 F12, ENT-309): until .280 a list of words in the update decided it ("has not moved
+// from the Guild hall" replaced the meeting point, "wants to meet at the mill at midnight" did not)
+const KEEPS = new Set(['request', 'plan']);
 /**
  * Does the text name this person? Their name or known name does; their role word (first descriptor) only when it is
  * theirs alone: no other living person of the record has it, and the text names no other person by name (.178, GPT
@@ -195,19 +214,25 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
         }
     }
     if (cur && cur.status === 'resolved' && status === 'resolved') return { events: [] };
+    // .281 Etappe 11 (C-2; Fable .279 F12, ENT-309): a change of a request's or a plan's place, time or terms is the report's
+    // typed changed, which the world applier has checked (a party of the matter, or its reporter, says it in this reply:
+    // src/v4/world.js), never a reading of the update's words. A changed plan is settled as changed and its new place and
+    // time are a plan of their own (Fachplan C §4.6, P-06); a request changes where it stands
+    const changed = !!cur && KEEPS.has(cur.kind) && cur.status === 'open' && th.changed === true && th.status !== 'resolved';
+    if (changed && cur.kind === 'plan') return planChanged(state, cur, th, { at, src, place });
     const id = cur?.id || newThreadId(state);
     // a resolution keeps the matter's words and adds how it ended; an update may say it better, an agreement's never
     // (D1: its words are what was agreed; a later report's wording is not taken over)
     // .278 C-0 (Fachplan C §4.6, C5-B, ENT-139): a request keeps what was asked, as an agreement keeps what was agreed: its
     // words (the place, the time and the conditions in them) and its place to recall; a later wording without a change
-    // the story shows is kept beside it as the latest update. Only a change the update itself says (instead, no longer,
-    // moved, now at, called off …) replaces the words and, when it names one, the place
-    const kept = !!cur && KEEPS.has(cur.kind) && status === 'open' && !reported && normText(String(th.text)) !== normText(cur.text);
-    const changed = kept && CHANGE.test(String(th.text));
-    const update = kept && !changed ? { text: String(th.text), by: th.reporter || null, at, source: src, kind: 'update' } : null;
-    const report = update || (reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report);
+    // the story shows is kept beside it as the latest update (.281: so does a plan). Only a typed change replaces the words
+    // and, when it names them, the place and the time
+    const kept = !!cur && KEEPS.has(cur.kind) && status === 'open' && !reported && !changed && normText(String(th.text)) !== normText(cur.text);
+    const update = kept ? { text: String(th.text), by: th.reporter || null, at, source: src, kind: 'update' } : null;
+    const report = changed && reported ? { text: String(th.text), by: th.reporter, at, source: src, kind: 'change' }
+        : update || (reported && (cur || th.reporter) ? {text:String(th.resolution || th.text), by:th.reporter || null, at, source:src} : cur?.report);
     if (cur?.status==='resolved' && reported) return {events:[]};
-    const text = (status === 'resolved' || agreement || reported || (kept && !changed)) && cur ? cur.text : String(th.text);
+    const text = !changed && (status === 'resolved' || agreement || reported || kept) && cur ? cur.text : String(th.text);
     // NPC E2-B (R7): the parties of an agreement stay with it: an update adds parties, never drops one; a resolution
     // keeps them; a thread without parties gets them by its id or its exact words only (matchThread)
     const parties = !(reported && cur) && Array.isArray(th.who) && th.who.length ? th.who : null;
@@ -216,10 +241,34 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
         id, text, kind: cur?.kind || th.kind || 'mystery', status, since: cur?.since || at, updated: at, source: cur?.source || src,
         at: cur?.at ?? place ?? null,
         ...(cur?.recall_at || th.recall_at ? { recall_at: changed && th.recall_at ? th.recall_at : cur?.recall_at || th.recall_at } : {}),
+        // .281 Etappe 11 (C-2): the time a request or plan names (in minutes: planWindow), how firm a plan is and its people's
+        // words stay with it as its place does
+        ...(cur?.window || th.window ? { window: changed && th.window ? th.window : cur?.window || th.window } : {}),
+        ...((cur?.kind || th.kind) === 'plan' ? { mode: cur?.mode || th.mode || 'possibility', ...(cur?.quote || th.quote ? { quote: cur?.quote || th.quote } : {}) } : {}),
         ...(cur?.player_words || th.player_words ? { player_words: cur?.player_words || th.player_words } : {}),
         ...(status === 'resolved' ? { resolution: String(th.resolution || th.text) } : {}),
         ...(who ? { who } : {}),
         ...(report ? { report } : {}),
     };
     return { events: [{ t: 'thread.set', d: { thread } }], accepted: `thread ${status}: ${text}` };
+}
+
+/**
+ * .281 Etappe 11 (C-2, Fachplan C §4.6, P-06): a plan its people (or the one passing it on) change: the plan as it was is
+ * settled as changed (its history stays), and what they now intend is a plan of its own, of the same people, with the place
+ * and the time the change names (what it does not name stays as it was) and the reporter it came through. Neither is
+ * presence or movement of anyone.
+ */
+function planChanged(state, cur, th, { at, src, place }) {
+    const by = th.reporter || null;
+    const old = { ...cur, status: 'resolved', updated: at, resolution: `changed: ${String(th.text)}`, report: { text: String(th.text), by, at, source: src, kind: 'change' } };
+    const id = newThreadId({ ...state, threads: { ...state.threads, [cur.id]: old } });
+    const window = th.window || cur.window || null;
+    const next = {
+        id, text: String(th.text), kind: 'plan', status: 'open', since: at, updated: at, source: src, at: place ?? null,
+        recall_at: th.recall_at || cur.recall_at, ...(window ? { window } : {}), mode: th.mode || cur.mode || 'possibility',
+        ...(th.quote ? { quote: th.quote } : {}), ...(cur.who ? { who: cur.who } : {}), changed_from: cur.id,
+        ...(by ? { report: { text: String(th.text), by, at, source: src } } : {}),
+    };
+    return { events: [{ t: 'thread.set', d: { thread: old } }, { t: 'thread.set', d: { thread: next } }], accepted: `thread changed: ${cur.text} → ${next.text}` };
 }

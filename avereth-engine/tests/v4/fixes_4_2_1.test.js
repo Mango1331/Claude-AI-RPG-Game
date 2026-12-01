@@ -100,11 +100,15 @@ test('a cause comes first: an attitude the reply lowers after the attack legitim
     s.entities['npc.bren'].template = 'commoner';
     s.scene.present.push('npc.bren');
     s.scene.positions['npc.bren'] = { band: 'SHORT', cover: 'none' };
-    const later = world(s, [{ seq: 1, type: 'hostile', by: ['npc.bren'] }, { seq: 2, type: 'attitude', who: 'npc.bren', delta: -40, why: 'Alaric insulted him' }]);
+    // .281 Etappe 11 (C-1, ENT-88/ENT-143, Fachplan C §4.1): the stance moves only with its kind and his own shown conduct
+    // (until .280 a number for the insult itself); what this case keeps is the order of the steps
+    const PROSE = 'Alaric insulted him. Bren came over the bar with his cudgel raised. Bren attacks Alaric.';
+    const stance = { type: 'attitude', who: 'npc.bren', kind: 'hostile', why: 'Alaric insulted him', evidence: 'Bren came over the bar with his cudgel raised' };
+    const later = applyWorld(after(s), content, { expected: {}, deltas: [{ seq: 1, type: 'hostile', by: ['npc.bren'] }, { seq: 2, ...stance }] }, { msg: 9, prose: PROSE });
     assert.ok(rules(later).includes('envelope'));
     assert.ok(!later.events.some((e) => e.t === 'combat.pending'));
-    // the insult told first: the story gave the cause (a reaction constraint, deliberately, docs/ARCHITECTURE_GEN35.md §2.3)
-    const first = world(s, [{ seq: 1, type: 'attitude', who: 'npc.bren', delta: -40, why: 'Alaric insulted him' }, { seq: 2, type: 'hostile', by: ['npc.bren'] }]);
+    // the cause told first: the story gave it (a reaction constraint, deliberately, docs/ARCHITECTURE_GEN35.md §2.3)
+    const first = applyWorld(after(s), content, { expected: {}, deltas: [{ seq: 1, ...stance }, { seq: 2, type: 'hostile', by: ['npc.bren'] }] }, { msg: 9, prose: PROSE });
     assert.ok(first.events.some((e) => e.t === 'combat.pending'));
 });
 

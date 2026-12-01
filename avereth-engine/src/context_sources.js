@@ -141,8 +141,13 @@ export const SOURCES = Object.freeze([
     { id: 'where', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 260 }, wachstum: 'Reisezug, Schwelle, genannte Abwesende (≤ 3)', rolle: 'WHERE, travel this turn' },
     { id: 'pc', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 320 }, wachstum: 'Inventar, Fertigkeiten', rolle: "Alaric's resources" },
     { id: 'creation', klasse: 'P', perspektive: 'spieler', kappe: { tokens: 200 }, wachstum: 'fest', rolle: 'character creation state' },
+    // .281 Etappe 11 (C-1–C-3): a compact card keeps ≤ 5 rows; regard, a plan row (arrival) and own concern compete for its
+    // three recall rows in the plan's order (own concern last, only where room is left)
     { id: 'npc_compact', klasse: 'S', kanal: 'person', stufe: 'compact', perspektive: 'erzaehler', kappe: { tokens: 450, entries: 2 }, wachstum: 'Karte je Angesprochenem (≤ 2)', situationen: ALWAYS, rolle: 'cards of the addressed and acting people' },
-    { id: 'companions', klasse: 'P', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 320, entries: 6 }, wachstum: 'Begleiter', rolle: 'companion mechanics, AWAY' },
+    // .281 Etappe 11 (C-1/C-3, Fachplan C §4.9, §4.8): a companion without a card of their own carries their own short
+    // social part (anchor, their own note, their own concern, turning point, short history; ≤ 80 characters together):
+    // the person's own record, the narrator's view; the mechanics stay the player's
+    { id: 'companions', klasse: 'P', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 320, entries: 6 }, wachstum: 'Begleiter', rolle: 'companion mechanics, their own short social part (≤ 80 characters), AWAY' },
     { id: 'roster', klasse: 'S', kanal: 'person', stufe: 'short', perspektive: 'spieler', kappe: { tokens: 250, entries: 12 }, wachstum: 'Szenengröße', situationen: ALWAYS, rolle: 'HERE NOW handles, bands, awareness' },
     { id: 'npc_arrival', klasse: 'S', kanal: 'person', stufe: 'compact', perspektive: 'erzaehler', kappe: { tokens: 450, entries: 2 }, wachstum: 'Ankunftskarten (≤ 2)', situationen: ALWAYS, rolle: 'people known at the destination' },
     { id: 'present', klasse: 'S', kanal: 'person', stufe: 'card', perspektive: 'erzaehler', kappe: { tokens: 1300, entries: 12 }, wachstum: 'Szenengröße', situationen: w({ default: 2 }), rolle: 'ACTIVE SCENE cards' },
@@ -262,6 +267,8 @@ export const CATALOG_HEADS = Object.freeze([
     { head: 'CLASS CHOICE', roles: ['P'], klasse: 'V', perspektive: 'spieler', kappe: { regel: 'eine offene Klassenwahl' }, wachstum: 'Entwicklung' },
     { head: 'PARTY', roles: ['P', 'X'], klasse: 'P', perspektive: 'spieler', kappe: { regel: 'Mitglieder seiner Party und ihre offenen Forderungen' }, wachstum: 'Partygröße' },
     { head: 'LATER ENCOUNTER', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende, die ihm vor diesem Besuch begegnet sind' }, wachstum: 'Szenengröße' },
+    // .281 Etappe 11 (C-1): the form of a regard note, only in a turn with such people present
+    { head: 'PEOPLE WITH HISTORY', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Anwesende mit einer gemeinsamen Erinnerung mit ihm' }, wachstum: 'Szenengröße' },
     { head: 'PLACE ANCESTRY', directory: 'ancestry' },
     { head: 'RECENT DEAD', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { regel: 'Tote hier aus den letzten drei Zügen' }, wachstum: 'Kämpfe hier' },
     { head: 'THREADS', roles: ['X'], klasse: 'V', perspektive: 'welt', kappe: { entries: 6 }, wachstum: 'offene Fäden' },

@@ -16,7 +16,7 @@ import { buildContext } from '../../src/context.js';
 import { applyEvent } from '../../src/state.js';
 import { truth } from '../../src/knowledge.js';
 import { sideOf } from '../../src/v4/scene_handles.js';
-import { campaign, say, GO } from './patch8_lib.js';
+import { campaign, say, GO, inject } from './patch8_lib.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
 
 const content = await loadProductContent();
@@ -84,10 +84,15 @@ test('E3 C4: one value per trait and reply; a second value in the same presence 
     const same = reply(s, [fact(BRENNA, 'temperament', 'brisk and impatient with idlers')], u1[68].mes, 68);
     assert.deepEqual(rules(same), ['anchor_scope'], 'temperament is manner; the same presence');
     // she leaves; a later turn she is back: a new presence span
+    // .281 Etappe 11 (C-1, ENT-89/ENT-136, Fachplan C §4.4): a later encounter is a real social separation, no longer every
+    // new presence; a short absence begins none. She is away for two and a half hours here (the plan's initial
+    // orientation is 120 minutes apart); the case of a short absence is tests/v4/r281_c1.test.js (A-04)
     s = reply(next(same.state, 69), [{ scene: null, seq: 1, type: 'leave', who: BRENNA }], 'Brenna went into the back office.', 70).state;
     assert.ok(!s.scene.present.includes(BRENNA) && s.scene.since[BRENNA] === undefined);
+    applyEvent(s, { t: 'time.advanced', d: { minutes: 150, why: 'wait' } });
     s = reply(next(s, 71), [{ scene: null, seq: 1, type: 'enter', who: BRENNA, evidence: 'Brenna came back to the counter' }], 'Brenna came back to the counter.', 72).state;
     assert.equal(s.scene.since[BRENNA], s.turn);
+    assert.equal(s.social.since[BRENNA], s.turn, 'a new social encounter after the real separation');
     const old = truth(s, BRENNA, 'manner')[0];
     const later = reply(s, [fact(BRENNA, 'temperament', 'brisk and impatient with idlers')], 'Brenna came back to the counter and waved two idlers off, brisk as ever.', 72);
     const [f] = asserted(later);
@@ -130,6 +135,16 @@ test('E3 C5 host: a companion begins a new presence where they arrive; the ancho
     await g.reply('He walked back out to the verge, the clerk at his side.', { scene: start, expected: { 1: { arrived: true, at: start, with: [id], met: null } }, deltas: [{ seq: 1, type: 'arrive', at: start, forced_by: null, with: [id] }] });
     assert.ok(g.state().scene.present.includes(id), 'she came with him');
     assert.ok(g.state().scene.since[id] > met, 'a companion begins a new presence at the destination');
+    // .281 Etappe 11 (C-1, ENT-89/ENT-136, Fachplan C §4.4 A-01): walking on together is no new social encounter, so a
+    // trait she shows now is not yet kept; she goes off for a while and comes back: that meeting again is the later
+    // encounter the anchor below is kept from (before .281 the walk itself was)
+    assert.equal(g.state().social.since[id], met, 'the same social encounter after the walk');
+    await say(g, '*I let the clerk go about her errand*');
+    await g.reply('The clerk went off down the road on an errand.', { scene: start, expected: {}, deltas: [{ seq: 1, type: 'leave', who: id }] });
+    inject(g, [{ t: 'time.advanced', d: { minutes: 150, why: 'wait' } }]);
+    await say(g, '*I wait for the clerk*');
+    await g.reply('The clerk came back up the road and stopped beside him at the verge.', { scene: start, expected: {}, deltas: [{ seq: 1, type: 'enter', who: id, evidence: 'The clerk came back up the road' }] });
+    assert.ok(g.state().social.since[id] > met, 'meeting again after the separation is a later encounter');
     await say(g, '*I listen to the clerk*');
     const answer = { scene: start, expected: {}, deltas: [{ seq: 1, type: 'fact', s: id, p: 'interest', o: 'old marching tunes' }] };
     const PROSE = 'The clerk hummed an old marching tune again as they stood at the verge, tapping the rhythm on her ledger.';

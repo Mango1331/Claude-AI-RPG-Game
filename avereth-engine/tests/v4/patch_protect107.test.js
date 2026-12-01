@@ -117,10 +117,12 @@ test('protect107: a known actor can enter explicitly after an unsuccessful reint
     const prose = 'The gate guard from Ashbridge pushed through the crowd and stopped beside him.';
     const ok = world([reintroduce, enter('The gate guard from Ashbridge pushed through the crowd', 2), fond], prose);
     assert.deepEqual(entered(ok), [GUARD]);
-    assert.deepEqual(rules(ok), ['1:npc_continuity']);
+    // .281 Etappe 11 (C-1, ENT-88/ENT-143): a liking reported as attitude is no fight stance and is refused as such
+    // (attitude_social); that the entered guard's own claim is not blocked as npc_continuity is what this case keeps
+    assert.deepEqual(rules(ok), ['1:npc_continuity', '3:attitude_social']);
     const bypass = world([reintroduce, enter(null, 2), fond], 'Corr set the pen down and priced the tooth.');
     assert.deepEqual(entered(bypass), [GUARD]);
-    assert.deepEqual(rules(bypass), ['1:npc_continuity']);
+    assert.deepEqual(rules(bypass), ['1:npc_continuity', '3:attitude_social']);
 });
 
 // ------------------------------------------------------------------------------------------------ 3. identity
@@ -132,7 +134,9 @@ test('protect107: a refused name expansion of a present person blocks only the n
         { seq: 3, type: 'memory', text: 'Corr re-priced the tooth and hide item by item for Alaric', who: ['npc.corr'], imp: 6 },
         { seq: 4, type: 'attitude', who: 'Corr Hallam', delta: 1, why: 'claimed by the refused name' },
     ], 'Corr set the pen down and priced the tooth, item by item.');
-    assert.deepEqual(rules(r), ['1:npc_identity', '4:npc_continuity']);
+    // .281 Etappe 11 (C-1, ENT-88/ENT-143): the present person's liking (seq 2) is no fight stance (attitude_social), not
+    // blocked by the refused name; the refused name's own claim (seq 4) still is
+    assert.deepEqual(rules(r), ['1:npc_identity', '2:attitude_social', '4:npc_continuity']);
     assert.ok(r.events.some((e) => e.t === 'memory.recorded'), 'the present person keeps the memory of this reply');
 });
 

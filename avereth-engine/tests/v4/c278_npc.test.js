@@ -256,7 +256,12 @@ test('C-0 K-05 (C5-B, ENT-139): a request keeps the place and the time it was as
     assert.equal(t.text, 'Mira asked Alaric to meet her at the Two Stools by evening to hear about the courier job');
     assert.equal(t.recall_at, 'loc.two_stools');
     assert.deepEqual([t.report.kind, t.report.text], ['update', 'Dann heard that Alaric is supposed to see Mira about some job']);
-    const moved = threadEvents(state, { id: 't20.1', text: 'Mira moved the meeting to the mill instead, at midnight', kind: 'request', status: 'open', recall_at: 'loc.mill' }, { at, src: { kind: 'narration' } }).events[0].d.thread;
+    // .281 Etappe 11 (Fable .279 F12, ENT-309; Fachplan C §4.6): a change is the report's typed changed (the world applier
+    // checks that a party of it says it), no longer the words of the update: the same words without it stand beside the
+    // request, its place stays; with it they replace words and place as before
+    const worded = threadEvents(state, { id: 't20.1', text: 'Mira moved the meeting to the mill instead, at midnight', kind: 'request', status: 'open', recall_at: 'loc.mill' }, { at, src: { kind: 'narration' } }).events[0].d.thread;
+    assert.deepEqual([worded.text, worded.recall_at, worded.report.kind], ['Mira asked Alaric to meet her at the Two Stools by evening to hear about the courier job', 'loc.two_stools', 'update']);
+    const moved = threadEvents(state, { id: 't20.1', text: 'Mira moved the meeting to the mill instead, at midnight', kind: 'request', status: 'open', recall_at: 'loc.mill', changed: true }, { at, src: { kind: 'narration' } }).events[0].d.thread;
     assert.equal(moved.text, 'Mira moved the meeting to the mill instead, at midnight');
     assert.equal(moved.recall_at, 'loc.mill');
 });

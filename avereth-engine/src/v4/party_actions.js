@@ -1,8 +1,8 @@
 import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
-import { truth } from '../knowledge.js';
+import { truth, sharedHistory, historyText, regardLines, ownConcern } from '../knowledge.js';
 import { Dice } from '../rng.js';
-import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk } from '../party.js';
+import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk, invitationSituation } from '../party.js';
 import { payClaim, vestOnLeave } from '../party_rewards.js';
 import { contractReady } from './guild.js';
 import {canFight, lineBand} from '../party_line.js';
@@ -56,6 +56,34 @@ export function tacticText(s, content, kind, target = null) {
 export const tacticRequest = (revision, ref) => 'tactic.' + hash32(revision + '|' + ref);
 /** .280 (FV2, ENT-306): the member's accepted agreement gives Alaric the tactical lead (terms.tactics). */
 export const tacticalLead = (s, who) => { const a = s.party?.agreements[s.party?.members[who]?.agreement]; return a?.phase === 'accepted' && !!a.terms?.tactics; };
+
+/**
+ * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.1; ENT-98, ENT-97, ENT-147): what the invitation call knows of this person
+ * besides their record – only what is there, from their own side: history (what they lived through with him, knowledge.js
+ * sharedHistory/historyText as their card has it), regard (their own notes: current, an overcome one as earlier), anchors
+ * (voice, manner, interest as play established them), concern (their own, never a secret one) and last_invitation (how they
+ * answered his last one). Nothing of another person's knowledge, no counts beyond the history line, no vote of the party.
+ */
+export function invitationContext(s, who, terms = null) {
+    const out = {};
+    // caps: history ≤ 200 (the card's form), a note ≤ 80 (its own form), an anchor ≤ 80, concern and old terms ≤ 120
+    const cap = (t, n) => (String(t).length > n ? `${String(t).slice(0, n - 1)}…` : String(t));
+    const history = historyText(s, who, sharedHistory(s, who), { form: 'card' });
+    if (history) out.history = history;
+    const regard = regardLines(s, who);
+    if (regard.length) out.regard = regard;
+    const anchors = Object.fromEntries(['voice', 'manner', 'interest'].map((p) => [p, truth(s, who, p).find((f) => f.visibility !== 'secret' && normText(f.o) !== 'none')?.o]).filter(([, o]) => o).map(([p, o]) => [p, cap(o, 80)]));
+    if (Object.keys(anchors).length) out.anchors = anchors;
+    const concern = ownConcern(s, who);
+    if (concern) out.concern = cap(concern.o, 120);
+    // their own last answer to a proposal of his (answer.actor: the person; an offer of theirs he answered is not theirs)
+    const last = agreementsOf(s).filter((a) => a.who === who && a.answer?.actor === who && ['accepted', 'declined'].includes(a.phase))
+        .sort((a, b) => (a.answer.turn ?? a.source?.turn ?? 0) - (b.answer.turn ?? b.source?.turn ?? 0)).at(-1);
+    // where it was, and its terms (the same as now, or what they were)
+    const was = last?.terms?.text && last.terms.text === (terms?.text ?? terms) ? 'the same terms' : last?.terms?.text && cap(last.terms.text, 120);
+    if (last) out.last_invitation = { answer: last.phase, situation: [s.places?.[last.answer.at ?? last.source?.at]?.name, was].filter(Boolean).join(': '), turn: last.answer.turn ?? last.source?.turn ?? null };
+    return out;
+}
 
 function readDecision(answer) {
     const text=String(answer.content || '').trim();
@@ -175,9 +203,9 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     if(act!=='invite' || member) return result('No available party action.');
     if(open.length) return result('An offer is already pending: '+open.map(a=>a.terms.text).join(' / '));
-    const situation=JSON.stringify([s.scene.at,person.status,person.sheet?.level,
-        Object.values(s.quests).filter(q=>q.status==='active').map(q=>q.id).sort(),
-        ...(proposal?[proposal.quest,proposal.amount,proposal.share,proposal.due,proposal.goods]:[])]);
+    // .281 Etappe 11 (C-3, ENT-146): the situation key is party.js invitationSituation (the .280 key, and the person's own
+    // relevant change of mind or concern); an identical invitation after a decline asks nobody
+    const situation=invitationSituation(s,who,proposal);
     if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && a.situation===situation))
         return result(person.name+' has already declined this invitation.');
     // .279 (GPT-279-01): a share the engine cannot book in his own words of this invitation is talk, however the planner
@@ -195,8 +223,11 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     const id=offered?.id || 'party.'+who+'.'+hash32(revision+'|'+source);
     const quests=Object.values(s.quests).filter(q=>q.status==='active' && q.payout_cp>0).map(q=>({id:q.id,title:q.title,cp:q.payout_cp}));
-    const messages=[{role:'system',content:'Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and cp (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any condition outside the supplied terms, decline. The choice of whether to join is always yours.'},
-        {role:'user',content:JSON.stringify({invitation:id,who,name:person.name,traits:person.descriptors,occupation:truth(s,who,'occupation').map(f=>f.o),role:person.sheet?.class || person.role,temperament:person.sheet?.generated?.temperament,place:s.places[s.scene.at]?.name,terms:offered?.terms || standard,source,quests})}];
+    // .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.1; ENT-98): the same one call knows what this person lived through with
+    // him, how they regard him, their anchors, their own concern and how they answered his last invitation (theirs alone,
+    // nothing of a third person); it may weigh either way and forces no answer. Terms, counter, pay, XP, gear unchanged
+    const messages=[{role:'system',content:'Decide for the named NPC alone, using the supplied situation. Return one JSON object with invitation, who, decision (accept, decline or counter). Accept means exactly the supplied terms and ordinary party membership. For a counter only, add quest (one listed ID) and cp (positive fixed fee from that quest reward). Never promise equipment or act for another speaker. If the invitation depends on any condition outside the supplied terms, decline. The choice of whether to join is always yours. Past experience with him may weigh either way; it never forces an answer.'},
+        {role:'user',content:JSON.stringify({invitation:id,who,name:person.name,traits:person.descriptors,occupation:truth(s,who,'occupation').map(f=>f.o),role:person.sheet?.class || person.role,temperament:person.sheet?.generated?.temperament,place:s.places[s.scene.at]?.name,terms:offered?.terms || standard,source,quests,...invitationContext(s,who,offered?.terms || standard)})}];
     const answer=await ask(messages);call=answer.call;
     const d=readDecision(answer);
     if(!d || d.invitation!==id || d.who!==who || !['accept','decline','counter'].includes(d.decision) ||

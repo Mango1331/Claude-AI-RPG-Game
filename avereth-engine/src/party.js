@@ -2,7 +2,8 @@ import { allyAssets, decisionOf } from './v4/surrender.js';
 import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
 import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee } from './party_rewards.js';
 import { deriveCharacter, fullMana } from './derived.js';
-import { hash32 } from './util.js';
+import { hash32, normText } from './util.js';
+import { regardTurn, ownConcern } from './knowledge.js';
 import { coinEvidence, numberRuns } from './economy.js';
 import { narratedEvent } from './v4/narration_evidence.js';
 import { findQuote, moneyLiteral, sentenceOf, speechPassages, SPEECH_TAG } from './v4/finance_evidence.js';
@@ -18,6 +19,24 @@ export const following = s => membersOf(s).filter(m => m.mode === 'follow' && s.
 export const fighters = s => following(s).filter(m => m.combat && s.entities[m.who].sheet);
 export const agreementsOf = s => Object.values(s.party?.agreements || {});
 export const claimsOf = s => Object.values(s.party?.claims || {});
+/**
+ * The situation an invitation of this person is answered in (party.agreement.situation): an identical invitation in the
+ * same situation after a decline is not asked again (party_actions.js). Until .280 (and still): where it is asked, the
+ * person's status and level, his active contracts (a goal they would share) and the terms he proposes.
+ * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.2; ENT-146, ENT-98, GPT-C-05): besides, the person's own relevant change –
+ * a shown change of mind about him (knowledge.js regardTurn: a note that overcame its opposite) and their own concern as
+ * it stands (ownConcern). A further fight, a new note beside the old ones, a repeated note or a count (fights at his side,
+ * days, shares) is none of these and unlocks nothing. Only when there is such a change of their own is it part of the
+ * key, so a decline booked before .281 keeps its lock (no migration).
+ */
+export function invitationSituation(s, who, proposal = null) {
+    const person = s.entities[who];
+    const key = [s.scene.at, person?.status, person?.sheet?.level,
+        Object.values(s.quests || {}).filter(q => q.status === 'active').map(q => q.id).sort(),
+        ...(proposal ? [proposal.quest, proposal.amount, proposal.share, proposal.due, proposal.goods] : [])];
+    const turned = regardTurn(s, who), concern = ownConcern(s, who);
+    return JSON.stringify(turned || concern ? [...key, { turned, concern: concern ? normText(concern.o) : null }] : key);
+}
 const yes = /^(?:and\s+)?(?:yes|sure|agreed|deal|all right|okay|i accept|i agree|count me in|i(?:'ll| will) (?:come|join|help|go with))\b/i;
 const no = /\b(?:no deal|no thanks|i (?:refuse|decline|won't|will not|cannot|can't)|not (?:coming|going|joining)|instead|but only|on condition)\b/i;
 const qualified = /\b(?:unless|if|except|provided that|instead|on condition|only if)\b/i;

@@ -142,11 +142,13 @@ test('C2: the story naming the anonymous driver names that driver (person.new of
     assert.equal(named.state.entities['npc.wool_driver'].name, 'Dren');
     const again = applyWorld(after(named.state), content, { expected: {}, deltas: [
         { seq: 1, type: 'person.new', ref: 'person.dren', name: 'Dren', role: 'wool cart driver', desc: [], present: true, at: null, band: 'SHORT' },
-        { seq: 2, type: 'attitude', who: 'person.aldsa_corren', delta: 10, why: 'he walked up to the wolf' },
+        // .281 Etappe 11 (C-1, ENT-88/ENT-143): a liking is no fight stance any more (attitude_social); the reference this
+        // case checks reaches Aldsa through the memory of the moment instead
+        { seq: 2, type: 'memory', text: 'Aldsa watched him walk up to the wolf', who: ['person.aldsa_corren'], imp: 6 },
     ] }, { msg: 105 });
     assert.deepEqual(again.rejected, []);
     assert.equal(Object.values(again.state.entities).filter((e) => e.kind === 'npc' && e.name === 'Dren').length, 1, 'one Dren');
-    assert.ok(again.events.some((e) => e.t === 'relation.set' && e.d.rel.a === 'npc.wool_factor' && e.d.rel.type === 'attitude'), 'the attitude reaches Aldsa');
+    assert.ok(again.events.some((e) => e.t === 'memory.recorded' && e.d.memory.who.includes('npc.wool_factor')), 'the reference reaches Aldsa');
     // a person already named otherwise is not renamed
     const rename = applyWorld(after(named.state), content, { expected: {}, deltas: [{ seq: 1, type: 'person.named', who: 'npc.wool_driver', name: 'Piet' }] }, { msg: 107 });
     assert.deepEqual(rules(rename), ['world_rule']);

@@ -21,9 +21,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 8 | F5a Kontextarchitektur | abgeschlossen | `65286c80` |
 | 9 | F5b Auflösung, gestufte Verzeichnisse | abgeschlossen | `091d9cf9` |
 | GR1 | Gegenreview 1 | abgeschlossen | `3fc13988` |
-| 10 | B Paket 2, Hinweisplatz | abgeschlossen | dieser Commit |
-| 11 | C-1, C-2, C-3 (3.1–3.3) | offen (nächste) | |
-| 12 | Ankerkern G-M0, D1a, I-P0 | offen | |
+| 10 | B Paket 2, Hinweisplatz | abgeschlossen | `1f8f09d6` |
+| 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | dieser Commit |
+| 12 | Ankerkern G-M0, D1a, I-P0 | offen (nächste) | |
 | 13 | Siedlungseigenart G-K2/I-P3 | offen | |
 | GR2 | Gegenreview 2 | offen | |
 | 14 | Abschluss | offen | |
@@ -37,7 +37,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter); Notiz erweitert Etappe 5 (offer.accept lines) |
 | Brett | board-5.5 | board-5.5 | – |
 | Planner | plan-c0.2 | plan-c0.3 | Etappe 4 (Beispiele watch/shelter) |
-| Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | unverändert | – |
+| Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | Inhalt geändert (ein Absatz NPC CONTINUITY, v4); Revisionszeile folgt in Etappe 14 | 11 |
 
 ## Schalter (Standard an)
 
@@ -1010,4 +1010,135 @@ H und N nicht ausgeführt. Würfelstrom nur statisch geprüft (keine Ziehung in 
 - Kampfstelle 2A nur statisch geprüft.
 - Replay und `npm test` in Etappe 14.
 
-**Nächste offene Etappe:** 11.
+---
+
+## Etappe 11 – C-1, C-2, C-3 (3.1–3.3): soziale Schicht, Absichten, Begleiter
+
+**Umfang.** Fachplan C §4.1–§4.9, §5, §6, §8, §9.2–§9.4 (3.1–3.3), §10, §11, §13 und Ergänzung 01.12.2026; ENT-88/89/91/92/95/97/98/136–147, ENT-309/314; Fable .279 F12.
+
+Unverändert:
+- kein neuer Schalter, keine Versionsanhebung, keine Balanceänderung;
+- keine Save-Migration, kein zusätzlicher Modellaufruf, keine neue Wortliste;
+- Speicherform, Speichervorgänge und Revisionsdienst gleich.
+
+Nicht gebaut: C-3 Schritt 3.4 und C-4.
+
+**Teil A – C-1, soziale Entwicklungsschicht**
+- **Gewaltgrenze (ENT-143).** Bestätigt und behoben. Der einzige Schreiber (`delta.js` report.attitude) bucht nur noch mit `kind` (hostile/ally/stand_down) und Beleg. Ohne beides gilt `attitude_social`; Wert, `sideOf` und `opensViolence` bleiben.
+  - An 502b4c76 rot: Groll −30 gab den Angriff frei, Dank +25 machte die Person zu „ally“.
+  - Kampfhaltung genau auf ±20 bzw. 0. Das ist der kleinste Wert, der die Schwelle erreicht, weil `relStrength`/`engineStance` −20 und −40 unterscheiden.
+- **Haltungsnotizen.** `memory.regard` (Variante R1) mit `regard_*`-Prüfung. Projektion `regardOf` ohne Summe, eine überwundene Notiz als „earlier“.
+- **Soziale Spanne.** Fold-Index `state.social`; ein Raumwechsel ist keine Begegnung (A-01 an 502b4c76 rot).
+- **Extractor.** Zeile PEOPLE WITH HISTORY nur bei Bedarf.
+
+**Teil B – C-2 und F12**
+- **F12 (bestätigt und behoben).** Eine Treffpunktänderung kommt als typisiertes `changed`. Die Prüfung ist deterministisch (Identität, Chronologie, Legalität, Autorität). Die Wortliste CHANGE ist entfernt. An 502b4c76 rot.
+- **Absichten.** Thread-Art `plan` (window, mode, said), `plansAt`, Ankunftskarte mit Absicht.
+- **Hinweise.** C-Quellen agreement → intent → person → regard → agenda am gemeinsamen Hinweisplatz, mit einer Sperre.
+- **X-02.** Präferenz für eine Person.
+- **warned** ist nicht gebaut.
+
+**Teil C – C-3 (3.1–3.3)**
+- **3.1 Einladung (ENT-98).** `party_actions.js` `invitationContext` ergänzt den einen Aufruf um Felder aus Sicht der Person, jeweils nur wenn vorhanden:
+  - `history` (Kartenform)
+  - `regard` (eigene Notizen)
+  - `anchors`
+  - `concern` (nie geheim)
+  - `last_invitation` (die eigene letzte Antwort; „the same terms“ oder die alten Bedingungen)
+
+  Dazu kommt der Systemsatz „Past experience with him may weigh either way; it never forces an answer.“ Bedingungen, Gegenangebot, Vergütung, XP und Besitz sind unverändert, nichts von Dritten.
+- **3.2 Wiederholungssperre (ENT-146).** `party.js` `invitationSituation` nimmt den .280-Schlüssel (Ort, Status, Stufe, aktive Verträge, Bedingungen). Nur bei eigener Änderung kommt hinzu:
+  - `regardTurn`: belegter Meinungswechsel, eine Notiz überwindet ihre Gegenfacette;
+  - `ownConcern`.
+
+  Kampf, Notiz daneben, wiederholte Notiz und Zähler lösen nichts. Ohne eigene Änderung ist der Schlüssel bytegleich mit .280; alte Ablehnungen bleiben gesperrt.
+- **3.3 Eigenes Anliegen (ENT-97).** Bleibt der bestehende Fakt `agenda`. `knowledge.js` `ownConcern` ist die eine Lesart (nicht geheim, nicht none). Sie wird gelesen von:
+  - Kompaktkarte: „own concern:“ nur bei Platz; die agenda-Zeile wird nicht wiederholt;
+  - Begleiterblock nach §4.9: Anker, eigene Notiz (eine), Anliegen, Wendepunkt, Geschichte, zusammen ≤ 80 Zeichen; damit trägt der Block jetzt auch die Notiz;
+  - Hinweisquelle agenda;
+  - Einladung.
+
+  Die Extractor-Klausel in PEOPLE WITH HISTORY lautet: „A goal one now pursues or gives up: fact p agenda (o none ends it).“ Kein Handels-, Lern-, Quest- oder Münzpfad liest das Anliegen (grep).
+- **Kontextregister.** Die neuen Zeilen liegen in den registrierten Quellen `npc_compact` (≤ 5 Zeilen, Zeile ≤ 170 Zeichen) und `companions` (sozialer Teil ≤ 80 Zeichen). Die Rollentexte sind ergänzt.
+- **Invariante.** `mechanical_invariants.mjs`: keine Einladungsantwort unter neuer Vereinbarung mit derselben `situation` wie eine bestehende Ablehnung.
+
+**Narratorvertrag – die eine inhaltliche Änderung in .281.** Neuer Absatz in `Avereth_Narrator_Contract_v4.txt`, NPC CONTINUITY, nach der Zeile zum Namenswissen:
+
+> A regard line is that person's own view of Alaric since a moment the story showed, not a score or a side in a fight: play it in what they say and do, never announce it. A plan line is only what someone said they would do: they, like anyone marked NOT YET SHOWN, are here only once the story shows them arrive. An IF IT FITS line is optional, ignoring it is fine, and it brings nothing and nobody; it, a plan or an own concern is never a task, reward or decision for Alaric.
+
+- Aufgenommen: die Sätze C-1 und C-2 sowie die E10-Punkte 1 (IF IT FITS optional) und 2 (NOT YET SHOWN).
+- Weggelassen: E10-Punkt 3 „Recent incidents“. Die Zeile erklärt sich selbst, eine verwandte Fortsetzung bleibt nach ihrem Wortlaut erlaubt, und ein Satz kostet in jedem Zug.
+- Weggelassen: der Satz zu abgelaufenen Absichten. Abgelaufene plans werden nicht gezeigt.
+- Kosten: +111 Tokens (estimateTokens).
+- Revisionszeile unverändert (Etappe 14), v3-Vertrag unberührt.
+
+**Abnahme Fachplan C §11**
+- M-01/04/05: r281_c1 T1 und r281_c3 Abnahme; M-02: c1 T2; M-03: c1 T1/T3
+- H-01–H-06: c1 T3/T4; H-07: c1 T6
+- A-01–A-05: c1 T5
+- S-01/S-03: c1 T3/T4; S-02: c1 T4 und c3 T3
+- P-01–P-04, P-06: c2 T2; P-05: c2 T6
+- I-01–I-04, I-07: c2 T4 und c3 Abnahme; I-05 statisch (keine warned-Quelle); I-06 statisch (hintSlot rein lesend)
+- X-01: c2 T4; X-02: c2 T5; X-03 unverändert seit C-0
+- B-01: c3 T1; B-02/B-03: c3 T2; B-04: c3 T3
+- R-01: c1 T6, c2 T7; für C-3 statisch (reine Projektionen)
+- T-01 nicht natürlich gemessen; T-02 überschritten (siehe Entscheidungsbedarf); T-03: ein Aufruf (c3 T1); T-04: Diagnose regard/concern/plan
+
+**Rot/Grün**
+
+| Ursache | Testdatei | Rot an 502b4c76 |
+|---|---|---|
+| Gewaltgrenze | r281_c1 T1 | ja |
+| soziale Spanne A-01 | r281_c1 T5 | ja |
+| F12 | r281_c2 T1 (Probekopie) | ja |
+| Einladung und Sperre | r281_c3 T1/T2 | Rotprobe an base280 (danach gelöscht): Payload ohne history/concern; nach geändertem Anliegen 0 Aufrufe |
+
+B-02 (identisch gesperrt) war schon am Ausgangsstand grün und ist nur geschützt. Die übrigen neuen Mechaniken haben einen Sollnachweis.
+
+**Neue Tests**
+- `tests/v4/r281_c1.test.js` (8)
+- `tests/v4/r281_c2.test.js` (9)
+- `tests/v4/r281_c3.test.js` (5)
+
+Mit Begründungskommentar angepasst:
+- Teil A (Haltungsentscheidung): fixes_4_2_1, gen35_envelope, livetest_0930_patch, npc_e3, patch_protect107, planner_c4, npc_pulse_cards, npc_pulse_runner.
+- Teil B: c278_npc K-05, r281_hint_slot.
+- Teil C: r281_c1 T7, Hinweisgrenze 90 → 105 Tokens, weil der Plan §4.8 die agenda-Klausel anfügt.
+
+**Ausgeführt (Teil C), alle grün**
+- Party/C: 64/64
+- Kontext/Hinweis/Invarianten: 117/117
+- Vertragstests: 132/132
+- Replay/UI: 20/20
+- weitere Kontexttests: 35/35
+- Teil-A-Anpassungen: 58/58
+
+Messung Extractor-Systemprompt: 12.942 (Etappe 10) → 13.108 (+166, Teile A/B).
+
+**Schalter.** Kein neuer. Der Schalter hintSlot nimmt die C-Hinweise mit.
+
+**Vertragsversionen.** Keine angehoben: extract-5.31, delta-1.20, cmd-1.10, board-5.5, plan-c0.3. Notizen erweitert:
+- delta-1.20 in den Teilen A und B;
+- extract-5.31 in A, B und C (Katalogklausel agenda).
+
+**Entscheidungsbedarf**
+1. Dauerfeindschaft nur in Worten.
+2. Gewohnheitsbeleg ohne Rast.
+3. Kampfhaltung von Partymitgliedern.
+4. Stärke von X-02.
+5. warned.
+6. Ort und Stufe im Einladungsschlüssel. Seit .280 lösen ein Raumwechsel und ein Levelaufstieg die Sperre, gegen ENT-136 und ENT-146.
+7. T-02: +166 Tokens Extractor-System statt ≤ +80.
+
+**Offen**
+- Sprechermodell: Namen mit höchstens 3 Buchstaben und Zitate ohne Sprechverb-Tag.
+- Salienz „≥ 2 Spannen“ nicht gebaut.
+- T-01 nicht natürlich gemessen.
+- Fingerprints für Etappe 14 begründen: Engineblock, Extractor, party_decision in der modern-Baseline.
+- Edit nicht eigens geprüft.
+- Host-Smoke, replay:check, modern-Replay und npm test folgen in Etappe 14.
+- Spieleransicht des ausgesprochenen Anliegens nicht gebaut (ENT-147 erlaubt sie).
+- Bei contextPlan aus kann ein agenda doppelt erscheinen.
+- Begründete Abweichungen aus Teil B: quote über said, resolution als Freitext.
+
+**Nächste offene Etappe:** 12.

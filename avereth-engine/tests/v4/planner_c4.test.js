@@ -286,7 +286,10 @@ test('6. a peaceful sapient NPC keeps its rule on the planner path: violent only
         assert.ok(r.corrections.some((c) => /^Bren did not turn on Alaric in the last reply .*Only a cause the story establishes first \(an insult, a threat, harm\) turns them against him\./.test(c)), r.corrections.join(' | '));
         assert.deepEqual(refused(world(s, [{ seq: 1, type: 'intent', who: 'npc.bren', intent: 'attack' }], way)).map((x) => x[0]), ['envelope']);
         // the cause first, in the same reply: then he may
-        const provoked = world(s, [{ seq: 1, type: 'attitude', who: 'npc.bren', delta: -40, why: 'Alaric spat in his ale' }, { seq: 2, type: 'hostile', by: ['npc.bren'] }], way);
+        // .281 Etappe 11 (C-1, ENT-88/ENT-143, Fachplan C §4.1): his stance moves only with its kind and his own shown
+        // conduct (until .280 a number for the insult itself)
+        const provoked = applyWorld(after(s, way), content, { expected: {}, deltas: [{ seq: 1, type: 'attitude', who: 'npc.bren', kind: 'hostile', why: 'Alaric spat in his ale', evidence: 'Bren came over the bar with his cudgel raised' }, { seq: 2, type: 'hostile', by: ['npc.bren'] }] },
+            { msg: 9, prose: 'Alaric spat in his ale. Bren came over the bar with his cudgel raised. Bren attacks Alaric.' });
         assert.deepEqual(refused(provoked), []);
         assert.equal(provoked.opened?.kind, 'started');
     }

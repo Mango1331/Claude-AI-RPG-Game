@@ -113,6 +113,25 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         assert.ok(s.entities[d.who],id+' party identity');
         if(d.mode==='wait')assert.ok(s.places[d.at],id+' waiting place');
     }
+    // .281 Etappe 11 (C-1, ENT-143): a fight stance is booked at the engine's threshold and no further (hostile at most
+    // -20, ally at least +20, stand_down back to 0: src/delta.js, src/policy.js STANCE); a regard note is held by one of
+    // the people of its memory, toward Alaric
+    const stance=e.t==='relation.set' ? {h:d.rel?.history?.at(-1),v:d.rel?.value,prev:0} : e.t==='relation.changed' ? {h:d,v:d.value,prev:s.relations?.[d.id]?.value??0} : null;
+    if(stance?.h?.kind)assert.equal(stance.v,stance.h.kind==='hostile' ? Math.min(stance.prev,-20) : stance.h.kind==='ally' ? Math.max(stance.prev,20) : 0,id+' fight stance beyond its threshold');
+    if(e.t==='memory.recorded' && d.memory?.regard)assert.ok((d.memory.who||[]).includes(d.memory.regard.holder) && d.memory.regard.toward==='pc',id+' regard note of someone not in its moment');
+    // .281 Etappe 11 (C-2, ENT-91, ENT-139): a plan is an intention of people of the record (never Alaric) at a known place,
+    // its window a span of minutes; a hint about the people here (C) is about a person here: neither is presence
+    if(e.t==='thread.set' && d.thread?.kind==='plan'){
+        const t=d.thread;
+        assert.ok(s.places?.[t.recall_at] && (t.who||[]).length && !(t.who||[]).includes('pc') && t.who.every(x=>s.entities[x]),id+' plan without its place or people');
+        if(t.window)assert.ok(Number.isFinite(t.window.from) && t.window.from<t.window.to,id+' plan window');
+    }
+    const hint=e.t==='outcome.recorded' ? d.outcome?.auth?.hint : null;
+    if(hint?.src==='C' && ['person','regard','agenda'].includes(hint.type))assert.ok(s.scene.present.includes(hint.id),id+' C hint about someone not here');
+    // .281 Etappe 11 (C-3, ENT-146): an invitation the person declined is not answered again in the same situation (the
+    // situation key of party.js invitationSituation): a new answer under another agreement needs a relevant change
+    if(e.t==='party.agreement' && d.situation && d.answer)
+        assert.ok(!Object.values(s.party?.agreements||{}).some(a=>a.id!==d.id && a.who===d.who && a.phase==='declined' && a.situation===d.situation),id+' invitation asked again unchanged after a decline');
 }
 
 /** .281 F4a: one record against the running state s – each event checked, then applied to s (no copy). */

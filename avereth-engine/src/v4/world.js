@@ -34,7 +34,7 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
@@ -61,6 +61,7 @@ import { entranceOf, sealRefusal, gateCheck, gateState, entryGroup, gateOfferId,
 import { refusedCreatureInThread, unbookedDungeonThreat } from './run9_evidence.js';
 import { jobOf, paymentJob, recordJobWork } from './private_jobs.js';
 import { forcedRelocation, visualDetail, narratedEvent, narratedSummary } from './narration_evidence.js';
+import { threadById, planWindow } from '../threads.js';
 
 // Decision Ownership as an assertion (tests/helpers.js switches it on for the whole suite): every event of an extractor
 // delta must be a kind its type may write (src/v4/ownership.js DELTA_WRITES); off in the product
@@ -266,8 +267,9 @@ function locationOf(s, id) {
  */
 /**
  * NPC E3 (R10, decisions D2/D3/D13): why a reported voice, manner or interest of a person is no lasting anchor, or null.
- * Only of someone here now, whom Alaric met before this presence began (a shared memory of a turn before
- * scene.since[id]: the first sighting suffices; a name, an importance or an agreement does not); a short trait (at most
+ * Only of someone here now, whom Alaric met before this encounter began (a shared memory of a turn before their social
+ * span, knowledge.js socialSince – .281 C-1: a real separation, not each presence; the first sighting suffices; a name,
+ * an importance or an agreement does not); a short trait (at most
  * 80 characters) not about Alaric and owning nothing of the engine's; never a mood without a habit word ("furious
  * tonight", "angry"; "always short with drunks" is a trait); one value per trait and reply, and a set anchor changes at
  * most once in each later presence span. The same value again changes nothing and is never refused.
@@ -277,22 +279,30 @@ const ANCHOR_SITUATION = /\b(?:right now|for now|now|today|tonight|this (?:morni
 const ANCHOR_HABIT = /\b(?:always|usually|habitually|tends? to|never|every time|as ever)\b/i;
 const ANCHOR_STATES = new Set(['angry', 'furious', 'upset', 'scared', 'afraid', 'tired', 'exhausted', 'drunk', 'grieving', 'crying', 'wounded', 'relieved', 'nervous']);
 const ANCHOR_FILLER = new Set(['very', 'quite', 'a', 'bit', 'little', 'visibly', 'clearly', 'obviously', 'still', 'so', 'rather', 'and', 'or', 'but', 'somewhat', 'deeply', 'badly', 'slightly', 'really', 'too', 'extremely']);
+const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+/** A passing mood, not a lasting stance (the E3 rule: a situation word without a habit word, or a state word alone). */
+function moodOnly(value) {
+    const v = String(value).trim();
+    const words = normText(v).split(/[^a-z0-9']+/).filter(Boolean);
+    const pureState = words.length > 0 && words.every((w) => ANCHOR_STATES.has(w) || ANCHOR_FILLER.has(w)) && words.some((w) => ANCHOR_STATES.has(w));
+    return !ANCHOR_HABIT.test(v) && (ANCHOR_SITUATION.test(v) || pureState);
+}
 function anchorRefusal(s, id, p, value, anchored) {
     const v = String(value).trim();
     const current = truth(s, id, p)[0] || null;
     if (current && normText(current.o) === normText(v)) return null;
     if (!s.scene.present.includes(id)) return { rule: 'anchor_absent', why: `${p} of ${id}: a lasting trait is shown only by someone here` };
-    const since = s.scene.since?.[id];
+    // .281 Etappe 11 (C-1, ENT-89/136): the later encounter is the social span, not each room or place walked on to together
+    const since = socialSince(s, id);
     if (!sharedBefore(s, id))
-        return { rule: 'anchor_first_contact', why: `${p} of ${id}: a lasting trait only from a later encounter (nothing shared with Alaric before this presence began)` };
+        return { rule: 'anchor_first_contact', why: `${p} of ${id}: a lasting trait only from a later encounter (nothing shared with Alaric before this encounter began; walking on together or a short absence is the same encounter)` };
     const pcWords = String(s.entities.pc?.name || 'Alaric').split(/\s+/).filter((w) => w.length >= 3).map((w) => w.toLowerCase());
     const words = normText(v).split(/[^a-z0-9']+/).filter(Boolean);
     if (v.length > 80 || /\{pc\}|\bpc\b/i.test(v) || words.some((w) => pcWords.includes(w) || w === 'alaric') || stripOwned(v, { store: 'note' }).owned.length)
         return { rule: 'anchor_value', why: `${p} of ${id}: a short trait of the person (at most 80 characters, not about Alaric, nothing of the engine's)` };
-    const pureState = words.length > 0 && words.every((w) => ANCHOR_STATES.has(w) || ANCHOR_FILLER.has(w)) && words.some((w) => ANCHOR_STATES.has(w));
-    if (!ANCHOR_HABIT.test(v) && (ANCHOR_SITUATION.test(v) || pureState)) return { rule: 'anchor_mood', why: `${p} of ${id}: "${v}" is this moment's mood, not a lasting trait` };
+    if (moodOnly(v)) return { rule: 'anchor_mood', why: `${p} of ${id}: "${v}" is this moment's mood, not a lasting trait` };
     if (anchored.has(`${id}|${p}`)) return { rule: 'anchor_scope', why: `${p} of ${id}: one value per trait and reply` };
-    if (current && (current.since?.turn ?? -1) >= since) return { rule: 'anchor_scope', why: `${p} of ${id}: already set in this presence; it changes at most once in a later one` };
+    if (current && (current.since?.turn ?? -1) >= since) return { rule: 'anchor_scope', why: `${p} of ${id}: already set in this encounter; it changes at most once in a later one` };
     return null;
 }
 
@@ -389,6 +399,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // (story-made rooms and ways; an existing campaign's regenerated reply is read as it was planned)
     const oldSteps = (auth.gos || []).length > 0 && !(auth.gos || []).some((g) => g.mode);
     const anchored = new Set(); // NPC E3: the anchors this answer set (one per person and trait)
+    const regarded = new Set(); // .281 Etappe 11 (C-1): the holders of a regard note in this answer (one each)
     const place = (ref) => resolvePlace(s, ref, emit, 0, { c: cPath });
     // Patch 8 (13A): an arrival at a Dungeon's gate by any of its names (the ruined chapel above the Old Crown Catacombs)
     // is at the Dungeon itself, its way in: never a room of it, never a new place beside it
@@ -764,6 +775,38 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const correction = `${label} did not turn on Alaric in the last reply (${v.why}); no fight started. ${v.rule === 'provoked_only' ? 'Only a cause the story establishes first (an insult, a threat, harm) turns them against him.' : 'An animal like this one attacks only when cornered or within reach.'}`;
         if (!corrections.includes(correction)) corrections.push(correction);
         return false;
+    };
+    // .281 Etappe 11 (C-1; ENT-309, ENT-314): what of a reported fight stance or regard note the reply really shows: the
+    // person (a living person here who has noticed him), their own conduct or words in the reply (knowledge.js shownBy),
+    // never the player's; the meaning is the report's typed field (kind, facet), no reading of the story
+    const playerWords = () => ` ${flatWords([...(s.last?.carry || []), s.last?.input || ''].join(' '))} `;
+    const personHere = (id) => typeof id === 'string' && s.entities[id]?.kind === 'npc' && statusOf(s, id) !== 'dead'
+        && s.scene.present.includes(id) && s.scene.awareness[id] !== 'unaware';
+    const stanceRefusal = (who, d) => {
+        if (!['hostile', 'ally', 'stand_down'].includes(d.kind) || typeof d.evidence !== 'string' || !d.evidence.trim())
+            return 'only a fight stance moves the engine\'s attitude (kind hostile, ally or stand_down, with the reply\'s words that show it); how someone regards Alaric – gratitude, trust, liking, offence, a grudge – is regard on the memory of that moment';
+        if (!personHere(who)) return `${entityLabel(s, who)}: a fight stance is shown by a person here who has noticed him`;
+        if (d.kind === 'ally' && s.party?.members?.[who] && s.party.members[who].mode !== 'left') return `${entityLabel(s, who)} is in his party: the party decides their side`;
+        const shown = shownBy(s, who, prose, d.evidence);
+        if (!shown.ok) return `${entityLabel(s, who)}: the evidence does not show their own stance (${shown.why})`;
+        // ENT-143: a threat, a vow or a curse in words is no enmity that may open violence; the reply must show it in
+        // what they do (the attack itself stays the hostile delta's)
+        if (d.kind === 'hostile' && shown.how !== 'did') return `${entityLabel(s, who)}: words alone (a threat, a vow of revenge) are no enmity that may open violence; only what the reply shows them do`;
+        return null;
+    };
+    const regardRefusal = (holder, r, who) => {
+        if (!r || typeof r !== 'object') return { rule: 'regard_value', why: 'regard is {holder, facet, note, evidence}' };
+        if (r.toward != null && mapRef(r.toward) !== 'pc') return { rule: 'regard_target', why: 'a regard note is how someone regards Alaric' };
+        if (!personHere(holder) || !who.includes(holder)) return { rule: 'regard_holder', why: `${typeof holder === 'string' ? entityLabel(s, holder) : 'the holder'}: a regard note is held by a living person of the memory who is here and has noticed him` };
+        const note = typeof r.note === 'string' ? r.note.trim() : '';
+        if (!REGARD_FACETS.includes(r.facet) || !note || note.length > 80 || /\d/.test(note) || stripOwned(note, { store: 'note' }).owned.length)
+            return { rule: 'regard_value', why: `a facet of ${REGARD_FACETS.join(', ')} and a note of at most 80 characters, without numbers or the engine's state` };
+        if (moodOnly(note)) return { rule: 'regard_mood', why: `"${note}" is this moment's mood, not how they regard him since` };
+        if (typeof r.evidence === 'string' && flatWords(r.evidence) && playerWords().includes(` ${flatWords(r.evidence)} `)) return { rule: 'regard_player', why: 'the player\'s words are no person\'s regard' };
+        const shown = shownBy(s, holder, prose, r.evidence);
+        if (!shown.ok) return { rule: 'regard_evidence', why: `${entityLabel(s, holder)}: the evidence does not show their own words or conduct (${shown.why})` };
+        if (regarded.has(holder)) return { rule: 'regard_scope', why: `${entityLabel(s, holder)}: one regard note per person and reply` };
+        return null;
     };
     let calls = 0;
     const v3 = (report, d) => {
@@ -1981,9 +2024,18 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     emit({t:'scene.awareness',d:{id:observer,level:'aware'}});
                 break;
             }
-            case 'attitude':
-                v3({ attitude: [{ who: mapRef(d.who), delta: d.delta, why: d.why }] }, d);
+            case 'attitude': {
+                // .281 Etappe 11 (C-1, Fachplan C §4.1; ENT-88, ENT-143): the value is the engine's fight stance and nothing
+                // else (scene_handles.js sideOf from +20, policy.js opensViolence from -20: the envelope, npcDecide, the
+                // card's ENGINE STANCE). It moves only with a kind and the person's own conduct or words in this reply;
+                // how someone likes, thanks, distrusts or resents him is regard on the memory of the moment (case memory).
+                // The attack itself stays the hostile delta's, with its own commitment (attack_commitment).
+                const who = mapRef(d.who);
+                const why = stanceRefusal(who, d);
+                if (why) { reject(d, 'attitude_social', why); break; }
+                v3({ attitude: [{ who, kind: d.kind, why: d.why, evidence: d.evidence }] }, d);
                 break;
+            }
             case 'memory': {
                 // a memory keeps the moment, never the engine's state as a second truth (Decision Ownership): a clause
                 // that states a contract's status, a payout, Quest XP, Guild rank or membership goes; the rest stays
@@ -2002,7 +2054,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (!corrections.includes(correction)) corrections.push(correction);
                 }
                 if (!cut.kept.length) { reject(d, acts.length ? 'pc_decision' : 'engine_owned_memory', acts.length ? `a memory of his own act he did not choose (${acts.join(', ')})` : `a memory keeps the moment; ${cut.kinds.join(', ')} is the engine's state, recorded by the engine`); break; }
-                v3({ memory: [{ text: cut.owned.length || cut.other.length || deaths.refused.length ? cut.kept.join(' ') : d.text, who: (d.who || []).map(mapRef), imp: d.imp }] }, d);
+                // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1): how one of its people regards Alaric since this moment,
+                // a note of the memory; a note that fails a check falls, the memory stays
+                const who = (d.who || []).map(mapRef);
+                let regard = null;
+                if (d.regard != null) {
+                    const holder = typeof d.regard === 'object' ? mapRef(d.regard.holder) : null;
+                    const refused = regardRefusal(holder, d.regard, who);
+                    if (refused) reject({ seq: d.seq, type: 'memory.regard', ...(typeof d.regard === 'object' ? d.regard : {}) }, refused.rule, refused.why);
+                    else { regarded.add(holder); regard = { holder, facet: d.regard.facet, note: String(d.regard.note).trim(), evidence: d.regard.evidence }; }
+                }
+                v3({ memory: [{ text: cut.owned.length || cut.other.length || deaths.refused.length ? cut.kept.join(' ') : d.text, who, imp: d.imp, ...(regard ? { regard } : {}) }] }, d);
                 break;
             }
             case 'party': {
@@ -2066,7 +2128,39 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
                 }
-                v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(who ? { who } : {}) }] }, d);
+                // .281 Etappe 11 (C-2, Fachplan C §4.6; ENT-91, ENT-139, ENT-309, ENT-314): who may say a plan or a change –
+                // a person of the matter here at the start of the reply or now, or the reporter passing it on – and whether
+                // the reply has them say (or do) it in the words reported (knowledge.js shownBy: identity and source only;
+                // what the words mean is the report's typed field)
+                const speaks = (ids) => typeof d.said === 'string' && ids.some((x) => (x === reporter || state.scene.present.includes(x) || s.scene.present.includes(x)) && shownBy(s, x, prose, d.said).ok);
+                const target = d.id ? threadById(s, d.id) : null;
+                let planned = null;
+                if (d.kind === 'plan' && !target && d.status !== 'resolved') {
+                    // a new plan: its people (living people of the record, never Alaric), a known place, their words; its
+                    // time in the record's minutes (a habit has none) and how firm it is (said without it: a possibility)
+                    const people = [...new Set((Array.isArray(d.who) ? d.who : []).filter((x) => x !== 'pc').map(mapRef))]
+                        .filter((x) => s.entities[x]?.kind === 'npc' && statusOf(s, x) !== 'dead').slice(0, 3);
+                    if (!occasion) { reject(d, 'plan_place', 'a plan is an intention at a known place (recall_at, a PLACES id); without one it is no plan'); break; }
+                    if (!people.length) { reject(d, 'plan_people', 'a plan names the living people who intend it (who), never Alaric'); break; }
+                    if (!speaks([...people, ...(reporter ? [reporter] : [])])) { reject(d, 'plan_evidence', 'a plan rests on the words of one of its people here, or of the one passing it on (said, copied from the reply)'); break; }
+                    const mode = ['concrete', 'habit', 'possibility'].includes(d.mode) ? d.mode : 'possibility';
+                    planned = { who: people, mode, ...(mode !== 'habit' && planWindow(d.window, s.clock.minute) ? { window: planWindow(d.window, s.clock.minute) } : {}), quote: d.said };
+                }
+                // Fable .279 F12 (ENT-309): a change of a listed request's or plan's place, time or terms is the typed changed
+                // of the report, said by one of its people or passed on by the reporter; a change that is not shown so is an
+                // update beside the matter (its place and time stay), never a reading of the update's words
+                let change = null;
+                if (d.changed === true) {
+                    const parties = (target?.who || []).filter((x) => x !== 'pc' && s.entities[x]);
+                    const why = !target || !['request', 'plan'].includes(target.kind) || target.status !== 'open' ? 'only a listed open request or plan changes (by its id)'
+                        : d.status === 'resolved' ? 'a settled matter does not change; it ends'
+                        : typeof d.recall_at === 'string' && !occasion ? 'its new place is no known place (recall_at, a PLACES id)'
+                        : !speaks([...parties, ...(reporter ? [reporter] : [])]) ? 'a change is said by one of its people here, or passed on by the reporter, in the words reported (said)' : null;
+                    if (why) reject({ seq: d.seq, type: 'thread.change', id: d.id ?? null }, 'thread_change', why);
+                    else change = { changed: true, ...(planWindow(d.window, s.clock.minute) ? { window: planWindow(d.window, s.clock.minute) } : {}), ...(d.mode && target.kind === 'plan' ? { mode: d.mode } : {}), ...(typeof d.said === 'string' ? { quote: d.said } : {}) };
+                }
+                v3({ threads: [{ ...(reporter?{reporter}:{}), id: d.id || null, text: text.text, kind: d.kind, status: d.status, resolution: resolution.text || null, ...(occasion ? {recall_at:occasion} : {}), ...(terms ? {player_words:playerInput} : {}), ...(planned ? { who: planned.who } : who ? { who } : {}),
+                    ...(planned ? { mode: planned.mode, ...(planned.window ? { window: planned.window } : {}), quote: planned.quote } : {}), ...(change || {}) }] }, d);
                 break;
             }
             case 'guild.branch': {

@@ -9,6 +9,13 @@
  *   legacy paths only (V3, V4-A); the planner path (4.3.0-c.6.6.24) passes none and hostileRole instead
  * @returns {{ok: boolean, rule?: string, why: string}}
  */
+// .281 Etappe 11 (C-1, Fachplan C §4.1; ENT-143): the one threshold of the engine's fight stance (relations
+// rel.<id>.attitude.pc): from -STANCE a person may open violence against Alaric (below), from +STANCE they stand on his
+// side in a fight (scene_handles.js sideOf). A stance booking (delta.js, kind hostile/ally) sets exactly this value and
+// no more: no consumer reads -20 and -40 alike (the retrieval weight reads the size, context.js relStrength), so the
+// proposed ±40 of the plan would have been a second, stronger change (GPT-C-02).
+export const STANCE = 20;
+
 export function opensViolence({ sapient, temperament = null, attitude = 0, harmed = false, band = null, hostileRole = false }) {
     const temper = temperament || (sapient ? 'cautious' : 'aggressive');
     if (sapient) {
@@ -16,7 +23,7 @@ export function opensViolence({ sapient, temperament = null, attitude = 0, harme
         // violence unless it is aggressive by temperament (npcDecide: it seeks cover or stays put instead)
         if (temper === 'aggressive') return { ok: true, why: 'aggressive by temperament' };
         if (harmed) return { ok: true, why: 'hurt or attacked by Alaric' };
-        if (attitude <= -20) return { ok: true, why: 'hostile toward Alaric' };
+        if (attitude <= -STANCE) return { ok: true, why: 'hostile toward Alaric' };
         // 4.3.0-c.6.6.24 (planner path, no temperament): an outlaw by trade (a bandit, a robber) is hostile by role
         if (hostileRole) return { ok: true, why: 'an outlaw who preys on travellers by trade' };
         return { ok: false, rule: 'provoked_only', why: 'not hostile toward Alaric and not harmed by him' };

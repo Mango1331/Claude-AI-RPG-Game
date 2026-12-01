@@ -11,7 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadProductContent } from '../helpers.js';
-import { campaign, say, GO } from '../v4/patch8_lib.js';
+import { campaign, say, GO, inject } from '../v4/patch8_lib.js';
 import { rec } from '../../src/host.js';
 import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { SCENARIOS, NPC_SCENARIOS, scenarioGuide } from '../../tools/st_live/live/scenarios.mjs';
@@ -144,6 +144,9 @@ async function career() {
     await replyWith(g, 'He walked back out to the verge, Hessa at his side.', { scene: start, expected: { 1: { arrived: true, at: start, with: [id], met: null } }, deltas: [arrive(start, { with: [id] })] }, r);
     r = await turn('*I say goodbye to Hessa and walk back to the Guild hall alone*', GO(HALL, 'I walk back to the Guild hall alone'));
     await replyWith(g, 'Hessa took the road home. He walked back to the Guild hall alone.', { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null, met: null } }, deltas: [arrive(HALL)] }, r);
+    // .281 Etappe 11 (C-1, ENT-136, Fachplan C §4.4): her return is a later encounter only after a real separation; she is
+    // away for the afternoon (150 minutes; the plan's initial orientation is 120 apart). Before .281 the walk was one
+    inject(g, [{ t: 'time.advanced', d: { minutes: 150, why: 'wait' } }]);
     r = await turn('*I wait at the counter*');
     await replyWith(g, 'Hessa came back through the side door, brisk with the idlers and patient with him.', { scene: HALL, expected: {}, deltas: [{ seq: 1, type: 'enter', who: id, evidence: 'Hessa came back through the side door' }, { seq: 2, type: 'fact', s: id, p: 'manner', o: 'brisk with idlers, patient with newcomers' }] }, r);
     r = await turn('*I ask Hessa about the map*');

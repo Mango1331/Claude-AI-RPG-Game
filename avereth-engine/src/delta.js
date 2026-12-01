@@ -13,6 +13,7 @@ import { authorization, takesQuest, turnsInQuest, namesQuest, titleWords } from 
 import { clamp, normText, slug, uniq } from './util.js';
 import { threadEvents } from './threads.js';
 import { effectiveStats } from './passives.js';
+import { STANCE } from './policy.js';
 
 const TAG_RE = /<avereth>\s*([\s\S]*?)\s*<\/avereth>/gi;
 const ENGINE_OWNED = new Set(['hp', 'mp', 'sta', 'xp', 'level', 'stats', 'skills', 'damage', 'roll', 'rolls', 'init', 'initiative', 'atk', 'def', 'mdef', 'rank', 'defeat_xp']);
@@ -675,17 +676,30 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const who = resolve(a && a.who);
         const toward = resolve((a && a.toward) || 'pc');
         if (!ent(who) || !ent(toward)) { reject(a, 'attitude: unknown entity'); continue; }
-        let delta = Number(a.delta);
-        if (!Number.isFinite(delta)) { reject(a, 'attitude.delta must be a number'); continue; }
-        delta = clamp(Math.round(delta), -50, 50);
-        if (delta === 0) continue; // no change is no event: attitudes never drift without a reported cause
         const rid = `rel.${who}.attitude.${toward}`;
         const cur = relNow.get(rid) || state.relations[rid];
         const why = String(a.why || '').slice(0, 160);
-        relNow.set(rid, { value: clamp((cur?.value ?? 0) + delta, -100, 100) });
-        if (!cur) events.push({ t: 'relation.set', d: { rel: { id: rid, a: who, type: 'attitude', b: toward, value: clamp(delta, -100, 100), since: at, history: [{ ...at, delta, why }] } } });
-        else events.push({ t: 'relation.changed', d: { id: rid, value: clamp(cur.value + delta, -100, 100), delta, why, ...at } });
-        accepted.push(`${who} attitude toward ${toward} ${delta >= 0 ? '+' : ''}${delta}`);
+        // .281 Etappe 11 (C-1, Fachplan C §4.1; ENT-88, ENT-143): a fight stance of Runtime V4 (kind and evidence, checked by
+        // the world applier, src/v4/world.js) sets the value to the engine's own threshold and never beyond it (policy.js
+        // STANCE): hostile at most -20, ally at least +20, stand_down back to 0 from either. The kind and its evidence stay
+        // in the history. Without a kind (the V3 narrator's report) the number moves as it always has.
+        let value, delta, stance = null;
+        if (a.kind) {
+            const v = cur?.value ?? 0;
+            value = a.kind === 'hostile' ? Math.min(v, -STANCE) : a.kind === 'ally' ? Math.max(v, STANCE) : v <= -STANCE || v >= STANCE ? 0 : v;
+            delta = value - v;
+            stance = { kind: a.kind, evidence: String(a.evidence || '').slice(0, 240) };
+        } else {
+            delta = Number(a.delta);
+            if (!Number.isFinite(delta)) { reject(a, 'attitude.delta must be a number'); continue; }
+            delta = clamp(Math.round(delta), -50, 50);
+            value = clamp((cur?.value ?? 0) + delta, -100, 100);
+        }
+        if (delta === 0) continue; // no change is no event: attitudes never drift without a reported cause
+        relNow.set(rid, { value });
+        if (!cur) events.push({ t: 'relation.set', d: { rel: { id: rid, a: who, type: 'attitude', b: toward, value, since: at, history: [{ ...at, delta, why, ...stance }] } } });
+        else events.push({ t: 'relation.changed', d: { id: rid, value, delta, why, ...stance, ...at } });
+        accepted.push(`${who} attitude toward ${toward} ${stance ? `${stance.kind} (${value})` : `${delta >= 0 ? '+' : ''}${delta}`}`);
     }
     // episodic memory. Being present is not perceiving: witnesses are the participants ("who"), those the narrator
     // names as having seen/heard it ("witnesses"), or with "public" everyone present who is not unaware of the scene.
@@ -701,9 +715,14 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         // as the name they know, and no surname is left behind in the text for one who knows only "Alaric"
         const { full: pcFull, surname: pcSurname } = pcNameParts(state);
         const fullForms = [pcFull, pcSurname && pcName ? `${pcSurname}, ${pcName}` : null].filter(Boolean);
-        const text = fullForms.reduce((t, f) => t.replace(new RegExp(`\\b${escapeRe(f)}\\b`, 'g'), '{pc}'), String(m.text).slice(0, 300))
+        const asPc = (t) => fullForms.reduce((x, f) => x.replace(new RegExp(`\\b${escapeRe(f)}\\b`, 'g'), '{pc}'), t)
             .replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
-        events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg } } });
+        const text = asPc(String(m.text).slice(0, 300));
+        // .281 Etappe 11 (C-1, Fachplan C §4.3, variant R1; ENT-88): how one of its people regards Alaric since this moment,
+        // as the world applier checked it (src/v4/world.js): a note of the memory, his names in it read like the text's
+        const regard = m.regard && typeof m.regard === 'object' ? { holder: m.regard.holder, toward: 'pc', facet: m.regard.facet,
+            note: asPc(String(m.regard.note || '').trim().slice(0, 80)), evidence: String(m.regard.evidence || '').slice(0, 240) } : null;
+        events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg, ...(regard ? { regard } : {}) } } });
         accepted.push(`memory: ${String(m.text).slice(0, 60)}`);
     }
     // items and coin (Core #20: only real hand-overs; Core #22: exact whole-Copper arithmetic)

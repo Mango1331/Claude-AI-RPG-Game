@@ -4,6 +4,7 @@ import { lineBand,projectedStep,canFight } from '../party_line.js';
 // A/B/C handle across scene changes and when another peer leaves; named actors use the name the story established.
 import { truth, lookOf } from '../knowledge.js';
 import { normText } from '../util.js';
+import { STANCE } from '../policy.js';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 /** A strike needs a living local actor, or a still active combatant of the current encounter. */
@@ -194,7 +195,7 @@ export function sideOf(state, id) {
     if(!state.encounter?.combatants?.[id] && state.party?.members?.[id]?.mode==='follow' && state.scene?.present?.includes(id)) return 'ally';
     if (state.encounter?.combatants?.[id]) return state.encounter.combatants[id].side;
     if (tacticalHere(state, { friendly: false }).includes(id)) return 'hostile';
-    return (state.relations?.[`rel.${id}.attitude.pc`]?.value ?? 0) >= 20 ? 'ally' : 'neutral';
+    return (state.relations?.[`rel.${id}.attitude.pc`]?.value ?? 0) >= STANCE ? 'ally' : 'neutral';
 }
 
 /** Ordinary skill areas target the opposing side or explicitly attacked actors, never incidental bystanders.

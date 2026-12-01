@@ -185,7 +185,9 @@ test('2F slot: B before C with a window (its roll picks), C alone by its rank wi
     assert.equal(hintSlot(s, content, { window: { ...open, halt: true } }, { B: [B], C: [C] }), null);
     assert.equal(hintSlot(s, content, { window: open, on: false }, { B: [B], C: [C] }), null, 'switch off');
     assert.equal(hintSlot({}, content, { window: { open: false, roll: 50 } }, { B: [B], C: [none] }), null, 'a closed window has no B hint');
-    assert.equal(HINT_SOURCES.C.length, 0, 'C sources follow in Etappe 11, at this slot');
+    // .281 Etappe 11 (C-2, Fachplan C §4.7): the C sources are attached at this slot, in the plan's rank (warned has no typed
+    // source and is not offered); until Etappe 10 the list was empty
+    assert.deepEqual(HINT_SOURCES.C.map((f) => f.name), ['agreementHints', 'intentHints', 'personHintsC', 'regardHints', 'agendaHints'], 'C sources at this slot');
 });
 
 // ------------------------------------------------------------------------------------------------ host path

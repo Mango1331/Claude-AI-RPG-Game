@@ -451,7 +451,8 @@ function journal(state, content) {
     for (const t of current) L.push(`  (${t.kind}) ${t.text}${threadHere(state, t) ? ' [here]' : ''}`);
     const faded = all.filter((t) => t.status === 'open' && !current.includes(t));
     if (faded.length) {
-        L.push('NO LONGER CURRENT (signs and dangers of places he has left):');
+        // .281 Etappe 11 (C-2): an intention whose time is over is history here too
+        L.push(`NO LONGER CURRENT (signs and dangers of places he has left${faded.some((t) => t.kind === 'plan') ? '; intentions whose time is over' : ''}):`);
         for (const t of faded.slice(-10)) L.push(`  (${t.kind}) ${t.text} — ${day(t.updated?.minute)}`);
     }
     const settled = all.filter((t) => t.status === 'resolved');

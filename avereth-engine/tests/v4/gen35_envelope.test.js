@@ -163,8 +163,11 @@ test('the same envelope checks the reply: the barkeep does not turn on him unpro
     assert.deepEqual(rules(r), ['envelope']);
     assert.equal(committed(r), false);
     assert.ok(r.corrections.some((c) => /^Bren did not turn on Alaric in the last reply \(not hostile toward Alaric and not harmed by him\); no fight started\./.test(c)), r.corrections.join(' | '));
-    // a cause the reply establishes first is a cause: the insult lowers his attitude, then he attacks
-    const provoked = world(s, [{ seq: 1, type: 'attitude', who: 'npc.bren', delta: -40, why: 'Alaric spat in his ale' }, { seq: 2, type: 'hostile', by: ['npc.bren'] }]);
+    // a cause the reply establishes first is a cause: his enmity the reply shows him act on, then he attacks
+    // .281 Etappe 11 (C-1, ENT-88/ENT-143, Fachplan C §4.1): the stance moves only with its kind and his own shown conduct
+    // (until .280 a number for the insult itself, which any grudge could send); the step order is unchanged
+    const PROVOKED = 'Alaric spat in his ale. Bren came over the bar with his cudgel raised. Bren attacks Alaric.';
+    const provoked = applyWorld(after(s), content, { expected: {}, deltas: [{ seq: 1, type: 'attitude', who: 'npc.bren', kind: 'hostile', why: 'Alaric spat in his ale', evidence: 'Bren came over the bar with his cudgel raised' }, { seq: 2, type: 'hostile', by: ['npc.bren'] }] }, { msg: 9, prose: PROVOKED });
     assert.deepEqual(rules(provoked), []);
     assert.equal(committed(provoked), true);
     // an aggressive animal needs no cause

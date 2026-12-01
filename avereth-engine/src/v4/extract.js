@@ -4,7 +4,8 @@ import { thresholdSlot } from './living.js';
 import { placeKey } from './place_refs.js';
 import { journeySection, newPlaceScope, reportedEndpoints, reportsEndpoint } from './movement.js';
 import { privateQuestsOf } from '../content.js';
-import { pcNamePart } from '../knowledge.js';
+import { pcNamePart, REGARD_FACETS } from '../knowledge.js';
+import { PLAN_PARTS } from '../threads.js';
 // Runtime V4: the world-delta extractor (docs/RUNTIME_V4_PLAN.md §5, D2 = A). After every story reply a separate call
 // reads the reply and reports, as typed deltas in story order, what it established in the world; the engine answers
 // its own questions through `expected`. The narrator writes prose only.
@@ -37,6 +38,12 @@ export function worldVocab(vocab, state) {
     };
 }
 
+// .281 Etappe 11 (C-1, Fachplan C §4.3): a memory's regard note, the form only; who holds it, whether the reply shows it
+// and what it may say the world applier checks (src/v4/world.js regardRefusal)
+const REGARD = O({ holder: S(), facet: E(REGARD_FACETS), note: S(), evidence: S() });
+// .281 Etappe 11 (C-2, Fachplan C §4.6): when a plan's people say they will be there – the day from today and the part of
+// that day (the clock's own words, util.js formatClock); the engine turns it into minutes (src/threads.js planWindow)
+const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // .281 Etappe 9 Teil B (F5b; Fachplan F §3.3.5, F-P7/ENT-325, ENT-334): extract-5.31 – the CATALOG's directories are
 // tiered (switch "Verzeichniskappen"): PLACES with the protected and the first ranked places and a note of the others
 // (found by their names), PLACE ANCESTRY with the chain of here and this turn's destinations and the places with a
@@ -44,6 +51,18 @@ export function worldVocab(vocab, state) {
 // trade, else a compact line with BASES and QUALITY. The answer format, the schema and the rules are unchanged.
 // Note extended in .281 Gegenreview 1 (ENT-334): a known place the reply or his message names by a word of its own name
 // that no other known place carries is protected in PLACES too (before, only by its whole name); nothing else changed.
+// Note extended in .281 Etappe 11 (Fachplan C stage C-1, §4.1, §4.3; ENT-88, ENT-143): the delta vocabulary's attitude
+// (kind and evidence, no number) and memory regard (delta-1.20 note) reach the prompt with the form of regard among the
+// FORMAT RULES; the CATALOG names PEOPLE WITH HISTORY present (catalog.js extractorCatalog) only when there are any; a
+// regard that is not in its form is no note (normalizeSoftFields: the memory stays), the number of an attitude of the
+// old vocabulary is dropped (the world applier refuses an attitude without kind: attitude_social).
+// Note extended in .281 Etappe 11 (Fachplan C stage C-2, §4.6; ENT-91, ENT-139, ENT-309; Fable .279 F12): thread kind plan
+// with window (its form in the field list) and mode, and the typed changed of a request or plan (delta-1.20 note);
+// a window, mode or changed out of its form is null (normalizeSoftFields: the thread stays, no repair). The answer format
+// is unchanged.
+// Note extended in .281 Etappe 11 (Fachplan C stage C-3, §4.8 step 3.3; ENT-97): the CATALOG line PEOPLE WITH HISTORY also
+// names the existing fact agenda (a goal one of them now pursues or gives up; o none ends it), only in such a turn. No
+// field, schema, rule or answer format changed.
 export const EXTRACTOR_VERSION = 'extract-5.31';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
@@ -88,6 +107,8 @@ function fieldSchema(spec, refs) {
     else if (spec.object === 'teaches') s = TEACHES;
     else if (spec.object === 'pricing') s = PRICING;
     else if (spec.object === 'money') s = MONEY_WORDS;
+    else if (spec.object === 'regard') s = REGARD;
+    else if (spec.object === 'window') s = WINDOW;
     else if (spec.array === 'bid_line') s = bidLine(refs);
     else if (spec.array) s = A(S());
     else if (spec.type === 'integer') s = I(spec.min, spec.max);
@@ -144,6 +165,8 @@ function fieldType(spec) {
     if (spec.object === 'teaches') return 'teaches';
     if (spec.object === 'pricing') return 'pricing';
     if (spec.object === 'money') return 'money';
+    if (spec.object === 'regard') return 'regard';
+    if (spec.object === 'window') return `{day:integer>=0,part:${PLAN_PARTS.join('|')}}`;
     if (spec.array === 'bid_line') return 'bid_line[]';
     if (spec.array) return 'string[]';
     if (spec.type === 'integer') {
@@ -180,6 +203,7 @@ const FORMAT_RULES = [
     'teaches is {"source":"stone"|"manual","fn":"strike"|"bolt"|"guard"|"ward"|"mend"|null,"tags":string[]|null,"aspects":string[]|null} or null: only for a Skill Stone, or a manual, primer or treatise, that the reply establishes as teaching a technique. fn: strike (a close weapon or body technique), bolt (a ranged spell), guard (a defensive stance), ward (a magical barrier), mend (a healing); tags (Martial, Precision, Mobility, Defense, Arcane, Control) and aspects (Fire, Ice, Lightning, Water, Earth, Wind, Shadow, Light, Poison, Nature, Blood, Sound) only as the reply states them; null for anything the reply does not say. Never for an ordinary stone, a return stone, a storybook or a letter.',
     'A mechanical training service requires an established qualified teacher. A Skill Stone/manual is goods, never silently included in a training service: report separately priced goods and lessons only when the reply actually supplies those separate prices. An indivisible bundle with no split price remains information, not an executable training offer. Ordinary nonmechanical lessons may be service other; none grant automatic skills or progress.',
     'bid_line is {"object":object-ref (an exact OBJECTS id of a thing held by Alaric),"qty":integer>=1}.',
+    'regard is {"holder","facet","note","evidence"} as PEOPLE WITH HISTORY says, else null.',
     'expected must contain exactly the keys requested below, no other keys.',
 ];
 
@@ -390,6 +414,17 @@ function normalizeSoftFields(value, vocab) {
             if (x.count === undefined) x.count = 1;
         }
         if (d.type === 'memory' && x.who === undefined) x.who = [];
+        // .281 Etappe 11 (C-1): a regard note out of its form is no note; the memory stays (the world applier refuses a
+        // note of the form it cannot show); one toward anyone but Alaric is none either
+        if (d.type === 'memory' && x.regard !== undefined) x.regard = softRegard(x.regard);
+        // .281 Etappe 11 (C-2): a plan's window, mode or a change out of their form are none (the thread stays; no repair)
+        if (d.type === 'thread') {
+            if (x.window != null) x.window = softWindow(x.window);
+            if (x.mode != null && !['concrete', 'habit', 'possibility'].includes(x.mode)) x.mode = null;
+            if (x.changed != null && typeof x.changed !== 'boolean') x.changed = null;
+        }
+        // the number of an attitude of the old vocabulary books nothing now: without its kind the world applier refuses it
+        if (d.type === 'attitude' && !Object.hasOwn(spec.fields || {}, 'delta')) delete x.delta;
         // Build .142: a left-out currency_quote of pricing/money is null; an offer line's phase, condition and pricing
         // left out are null (unclear/unknown – never firm)
         if (x.pricing && typeof x.pricing === 'object') x.pricing = totalOnly(softWords(x.pricing), d.type === 'bid' && (d.lines || []).length === 1 && d.lines[0]?.qty === 1, x);
@@ -410,6 +445,21 @@ function normalizeSoftFields(value, vocab) {
     }) : value.deltas;
     if (Array.isArray(deltas)) softSeq(deltas);
     return { scene: null, ...value, expected: value.expected && typeof value.expected === 'object' ? value.expected : {}, deltas };
+}
+
+/** .281 Etappe 11 (C-2): a plan's window {day, part} in its form, or null. */
+function softWindow(w) {
+    if (!w || typeof w !== 'object' || Array.isArray(w) || !Number.isInteger(w.day) || w.day < 0 || !PLAN_PARTS.includes(w.part)) return null;
+    return { day: w.day, part: w.part };
+}
+
+/** .281 Etappe 11 (C-1): a memory's regard in its form, or null (the memory is kept without it). */
+function softRegard(r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+    if (r.toward != null && r.toward !== 'pc') return null;
+    const { holder, facet, note, evidence } = r;
+    if (![holder, note, evidence].every((v) => typeof v === 'string' && v.trim()) || !REGARD_FACETS.includes(facet)) return null;
+    return { holder, facet, note, evidence };
 }
 
 /**
@@ -740,6 +790,8 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
     if (!errors.length) for (const d of value.deltas) if (d.type === 'thread') {
         if (d.recall_at === null) delete d.recall_at;
         if (d.player_words === null) delete d.player_words;
+        // .281 Etappe 11 (C-2): a thread without a plan's fields or a change is the thread it was before
+        for (const k of ['window', 'mode', 'changed']) if (d[k] === null) delete d[k];
     }
     if (!errors.length) for (const d of value.deltas) {
         if (d.type === 'creature.new' && d.across === null) delete d.across;

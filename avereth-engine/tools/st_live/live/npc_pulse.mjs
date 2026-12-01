@@ -17,6 +17,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { foldChat, rec } from '../../../src/host.js';
 import { normText } from '../../../src/util.js';
+import { socialSince } from '../../../src/knowledge.js';
 import { readChatJsonl } from './export.mjs';
 
 export const NPC_PULSE_VERSION = 2; // 2: card deliveries measured per current engine block (full/partial/none/unknown)
@@ -198,7 +199,9 @@ export function npcPulseAnalysis(chat, { calls = [] } = {}) {
         // anchors (E3 R10)
         for (const e of ev.filter((x) => x.t === 'fact.asserted' && ANCHORS.has(x.d.fact?.p) && after.entities?.[x.d.fact.s]?.kind === 'npc')) {
             const f = e.d.fact;
-            const since = after.scene?.since?.[f.s];
+            // .281 Etappe 11 (C-1, ENT-136): the engine's later encounter is the social span (knowledge.js socialSince: a room
+            // or a place walked on to together begins none); a record folded without it reads its presence as before
+            const since = socialSince(after, f.s);
             if (e3) {
                 const earlier = since != null && (after.memories || []).some((mm) => (mm.turn ?? Infinity) < since && shares(mm, f.s) && shares(mm, 'pc'));
                 if (!earlier) violations.push({ kind: 'anchor_without_earlier_encounter', msg: i, turn, why: `${f.s} ${f.p}: "${f.o}" stored without a shared moment before this presence`, passage: excerpt(prose, nameOf(after, f.s)) });

@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadProductContent } from '../helpers.js';
-import { campaign, say, GO } from '../v4/patch8_lib.js';
+import { campaign, say, GO, inject } from '../v4/patch8_lib.js';
 import { rec } from '../../src/host.js';
 import { processReplyAny, runExtraction } from '../../src/v4/runtime.js';
 import { npcPulseAnalysis, npcPulseMarkdown } from '../../tools/st_live/live/npc_pulse.mjs';
@@ -45,6 +45,9 @@ async function hessa() {
     const id = Object.values(g.state().entities).find((e) => e.name === 'Hessa').id;
     r = await turn('*I walk back out to the verge*', GO(start, 'I walk back out to the verge'));
     await replyWith(g, 'He walked back out to the verge.', { scene: start, expected: { 1: { arrived: true, at: start, with: null, met: null } }, deltas: [arrive(start)] }, r);
+    // .281 Etappe 11 (C-1, ENT-136, Fachplan C §4.4): a later encounter is a real separation; he spends the afternoon at
+    // the verge (150 minutes; the plan's initial orientation is 120 apart). Before .281 the short walk itself was one
+    inject(g, [{ t: 'time.advanced', d: { minutes: 150, why: 'wait' } }]);
     r = await turn('*I go back to the Guild hall*', GO(HALL, 'I go back to the Guild hall'));
     await replyWith(g, 'He went back to the Guild hall. Hessa stood behind the counter and waved, humming an old marching tune over her maps.',
         { scene: HALL, expected: { 1: { arrived: true, at: HALL, with: null, met: [{ who: id, evidence: 'Hessa stood behind the counter and waved' }] } },

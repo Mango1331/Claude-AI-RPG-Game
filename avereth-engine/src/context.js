@@ -19,7 +19,8 @@ import { className, classText, classOffer } from './v4/class_growth.js';
 import {
     knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
-    sharedHistory, historyText, salience, personalMoment, normPredicate, mentioned, PARTY_WORDS, knownLabel, selectPeople, witnessed,
+    sharedHistory, historyText, salience, personalMoment, normPredicate, mentioned, PARTY_WORDS, knownLabel, selectPeople, witnessed, regardText,
+    plansAt, planWhen, regardOf, ownConcern,
 } from './knowledge.js';
 import { rank, pack, Bm25 } from './retrieval.js';
 import { threadCurrent } from './threads.js';
@@ -264,6 +265,10 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         const between = v4 ? agreementsWith(state, id) : { open: [], settled: null, resolved: [] };
         if (between.open.length) lines.push(`  open between you: ${between.open.map((t) => t.text).join('; ')}`);
         if (between.settled) lines.push(`  settled between you: ${agreementText({ open: [], settled: between.settled }).replace(/^settled — /, '')}`);
+        // .281 Etappe 11 (C-1, Fachplan C §4.3, §4.5 field 3; ENT-88, ENT-145): how this person regards Alaric – their own
+        // notes alone, at most two as they stand and an overcome one as earlier; no number, no sum
+        const regard = v4 ? regardText(state, id) : '';
+        if (regard) lines.push(`  regard: ${regard}`);
         // the mark stands in the date, where no cap of the line can cut it
         const since = (m) => (settledSince(state, id, m, between.resolved) ? '; settled since' : '');
         const moments = sharedMoments(state, id);
@@ -329,12 +334,22 @@ function companionLines(state, content, memberIds, focusNpcIds, scan, awayIds = 
             fields[id].push('identity');
         }
         // the person's own: an anchor, a turning point, the short history; one with a card of their own carries it there
+        // .281 Etappe 11 (C-1/C-3, Fachplan C §4.9, §4.8): in the plan's order anchor, their own note (one: the newest as it
+        // stands), their own concern, turning point, short history; ≤ 80 characters together, the first ones kept
         if (!state.encounter && !focusNpcIds.includes(id)) {
             const anchor = ['voice', 'manner', 'interest'].map((p) => truth(state, id, p)[0]?.o).find(Boolean);
+            const note = regardOf(state, id).now[0];
+            const concern = ownConcern(state, id);
             const h = sharedHistory(state, id);
             const turning = h.turningPoints.at(-1);
-            const own = [anchor ? `${anchor}` : '', turning ? memoryText(state, turning, id) : '', historyText(state, id, h, { form: 'short' })].filter(Boolean).join('; ');
-            if (own) { parts.push(own.length > 80 ? `${own.slice(0, 79)}…` : own); fields[id].push(...[anchor && 'anchor', turning && 'turning_point', 'history'].filter(Boolean)); }
+            const history = historyText(state, id, h, { form: 'short' });
+            const pieces = [['anchor', anchor ? `${anchor}` : ''], ['regard', note ? `${note.facet}: ${memoryText(state, { text: note.note, seen: note.memory.seen }, id)}` : ''],
+                ['concern', concern ? `own concern: ${concern.o}` : ''], ['turning_point', turning ? memoryText(state, turning, id) : ''], ['history', history]].filter(([, t]) => t);
+            const own = pieces.map(([, t]) => t).join('; ');
+            // the diagnosis names what the cap left in the line (a piece that begins after it is not delivered)
+            let from = 0;
+            const kept = pieces.filter(([, t]) => { const shown = from < 79; from += t.length + 2; return shown; }).map(([k]) => k);
+            if (own) { parts.push(own.length > 80 ? `${own.slice(0, 79)}…` : own); fields[id].push(...kept); }
         }
         return parts.join(' · ');
     });
@@ -351,7 +366,7 @@ function companionLines(state, content, memberIds, focusNpcIds, scan, awayIds = 
     return { text: `${lines.length ? `COMPANIONS HERE (his party; their own records):\n${lines.join('\n')}` : 'COMPANIONS (his party):'}${away.length ? `\n${away.join('\n')}` : ''}`, fields };
 }
 /** .278 C-0: the social rows of a compact card (diagnosis). */
-const socialRows = (text) => [['ENGINE STANCE', 'stance'], ['shared with Alaric:', 'history'], ['last personal:', 'last_personal'], ['last meaningful:', 'last_meaningful'], ['between you:', 'agreement'], ['knows:', 'knows'], ['also remembers:', 'also_remembers']]
+const socialRows = (text) => [['ENGINE STANCE', 'stance'], ['regard:', 'regard'], ['shared with Alaric:', 'history'], ['last personal:', 'last_personal'], ['last meaningful:', 'last_meaningful'], ['between you:', 'agreement'], ['knows:', 'knows'], ['also remembers:', 'also_remembers'], ['own concern:', 'concern']]
     .filter(([k]) => String(text).includes(k)).map(([, v]) => v);
 const playerSafeName = (state, id) => state.entities[id]?.known_name ?? state.entities[id]?.name ?? entityLabel(state, id);
 
@@ -667,8 +682,11 @@ function retrievalItems(state, content, pinnedIds, recentTurns) {
         const place = t.at && (isLocationId(state, content, t.at) || state.places?.[t.at]) ? t.at : null;
         // NPC E2-B: an agreement is about its parties (retrieval by person)
         const parties = (t.who || []).filter((x) => x !== 'pc');
-        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `Open thread (${t.kind}): ${t.text}${t.report && t.text!==t.report.text ? `; later ${t.report.kind === 'update' ? 'wording (the matter as first asked stands)' : `report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'})`}: ${t.report.text}` : ''}` });
-        else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
+        // .281 Etappe 11 (C-2, ENT-91): a plan is what its people said they intend, with its time; never their presence. One
+        // whose time is over is history, and nothing follows from it
+        const head = t.kind === 'plan' ? `Said intention (plan; ${planWhen(t)}; not presence)` : `Open thread (${t.kind})`;
+        if (threadCurrent(state, t)) items.push({ kind: 'thread', text: t.text, entities: parties, location: place, turn: t.updated?.turn ?? 0, importance: 0.7, label: `${head}: ${t.text}${t.report && t.text!==t.report.text ? `; later ${t.report.kind === 'update' ? 'wording (the matter as first asked stands)' : `report (${t.report.by ? sceneHandle(state,content,t.report.by) : 'hearsay'})`}: ${t.report.text}` : ''}` });
+        else items.push({ kind: 'thread', text: `${t.text} ${t.resolution || ''}`, entities: parties, location: null, turn: t.updated?.turn ?? 0, importance: 0.2, label: t.status === 'resolved' ? `Resolved thread (${t.kind}): ${t.text} — ${t.resolution || 'settled'}` : t.kind === 'plan' ? `Past intention (plan; its time is over, nothing follows from it): ${t.text}` : `Earlier sign (${t.kind}, no longer current): ${t.text}` });
     }
     return mergeIdentical(items);
 }
@@ -999,6 +1017,8 @@ export function buildContext(state, content, opts = {}) {
         arrivalIds = arrival.ids.slice(0, 2 - keep.length);
         if (arrivalIds.length) focusNpcIds = [...keep, ...scored.map((x) => x.id).filter((id) => !keep.includes(id))].slice(0, 2 - arrivalIds.length);
     }
+    // .281 Etappe 11 (C-2): the arrival cards that carry a plan (diagnosis, T-04)
+    const arrivalPlans = arrivalIds.filter((id) => arrival?.plans?.[id]);
     // The signed line and its resolved actions already identify the party. Reserve social dossiers for dialogue.
     if (groupResolution) focusNpcIds = [];
     // .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6/W14): "Kontextplan v2" takes every person from ONE
@@ -1009,7 +1029,7 @@ export function buildContext(state, content, opts = {}) {
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
-    if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true })).join('\n')}`, 0);
+    if (arrivalIds.length) add('npc_arrival', `ARRIVING AT ${arrival.name} — people known there (names Alaric knows: ${knownNames(arrivalIds)}); NOT YET SHOWN: present only if the story shows them there\n${arrivalIds.map((id) => compactNpcCard(state, content, id, focusWords, { arriving: true, plan: arrival.plans?.[id] || null })).join('\n')}`, 0);
     // .278 C-0 (Fachplan C §4.9, C-F5-C, C11/C12): one line per companion here with what the engine needs of them (class,
     // weapon, mode, readiness, distance, awareness) and, for one without a card of their own, a short line of their own
     // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
@@ -1030,7 +1050,8 @@ export function buildContext(state, content, opts = {}) {
     const detailOf = (people ? people.order : others).map(id => {
         const card = npcCard(state, content, id, focusWords);
         if (!focusNpcIds.includes(id)) return [id, card];
-        const rows = card.split('\n').filter(row => /agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) ||
+        // .281 Etappe 11 (C-3): an agenda the compact card names as their own concern is not repeated here
+        const rows = card.split('\n').filter(row => (/agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) && !(/^ {2}agenda:/.test(row) && compactCards.get(id).includes('\n  own concern: '))) ||
             (/^ {2}(?:open|settled) between you:/.test(row) && !compactCards.get(id).includes('; between you: ')));
         return [id, rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : ''];
     }).filter(([, card]) => card);
@@ -1279,7 +1300,7 @@ export function buildContext(state, content, opts = {}) {
     // state, the interlocutor score >= 400 of an addressed or acting person); a Guild command makes it a Guild turn, the
     // hall alone only when nobody is addressed
     if (plan2) return packV2(state, content, sections, {
-        budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, people,
+        budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans, people,
         profile: situationProfile({
             systemQuery: !!opts.systemQuery,
             combat: !!state.encounter,
@@ -1334,7 +1355,7 @@ export function buildContext(state, content, opts = {}) {
     return { text, sections: final.map(({ name, tokens }) => ({ name, tokens })), dropped: sections.filter((s) => !kept.has(s)).map((s) => s.name), tokens: estimateTokens(text),
         diagnostics: { v: 1, budget, rulesBudget: rulesCap, tokens: estimateTokens(text), budgetedTokens: used,
             overflow: Math.max(0, used - budget), separateTokens: final.filter(x => x.own).reduce((n,x) => n+x.tokens,0), focusNpcIds,
-            ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}),
+            ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}), ...(arrivalPlans.length ? { arrivalPlans } : {}),
             // .278 C-0 (Fachplan C §9.1 0.10): what of each person the narrator got (their card's social rows, the
             // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
             ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
@@ -1349,7 +1370,7 @@ const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local prese
  * (KNOWN PEOPLE, his private recall) is an ordinary continuity source here: the profile's quota protects it from
  * starvation (§3.8: the social share gives way to the quotas). Every section or entry left out is named with its reason.
  */
-function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, people, profile }) {
+function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans = [], people, profile }) {
     const add = (name, text, priority, extra = null) => text && sections.push({ name, text, priority, own: false, tokens: estimateTokens(text), source: name, ...(extra || {}) });
     if (state.mode !== 'creation' && !state.encounter && !opts.systemQuery) add('private_recall', privateRecall(state, opts.outcome, Math.min(215, Math.floor(budget * 0.16))), 0.5);
     // .281 Teil B: the shared selection gave KNOWN PEOPLE only people with no other representation (a companion away has
@@ -1381,7 +1402,7 @@ function packV2(state, content, sections, { budget, rulesCap, opts, continuity, 
             overflow: Math.max(0, packed.diag.flexible - budget), separateTokens: packed.diag.mandatory.tokens + packed.diag.rules.tokens,
             mandatory: packed.diag.mandatory, rules: packed.diag.rules, scene: packed.diag.scene, continuity: packed.diag.continuity,
             provider: PROVIDER, ...(packed.diag.overCap.length ? { overCap: packed.diag.overCap } : {}), ...(packed.diag.unregistered.length ? { unregistered: packed.diag.unregistered } : {}),
-            focusNpcIds, ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}),
+            focusNpcIds, ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}), ...(arrivalPlans.length ? { arrivalPlans } : {}),
             // .281 Teil B (Fachplan F §3.3.4): the one person selection: each person's level and source, and why (ids only)
             ...(people ? { people: people.people } : {}),
             social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, t]) => [id, socialRows(t)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) },
@@ -1460,25 +1481,36 @@ function interlocutorScores(state, input, lastReply, outcome) {
  * named in his message > open agreement with Alaric > meaningful shared memory > latest meeting, ties by id.
  */
 export function arrivalPeople(state, outcome, input = '') {
-    if (outcome?.kind !== 'v4' || !outcome.known_at) return null;
+    if (outcome?.kind !== 'v4') return null;
     const last = (outcome.resolutions || []).filter((r) => r.type === 'go').at(-1);
     const gos = outcome.auth?.gos || [];
     // .278 B1 (K-4): no arrival card where a halt on the road stops him short (a passing event keeps it)
     if (!last || last.status !== 'authorized' || gos.some((g) => g.stop || g.halt) || outcome.auth?.pulse?.halt) return null;
     const step = gos.find((g) => g.seq === last.seq);
-    const offered = outcome.known_at[String(last.seq)] || [];
-    if (!step?.name || !offered.length) return null;
+    const offered = outcome.known_at?.[String(last.seq)] || [];
+    // .281 Etappe 11 (C-2, Fachplan C §4.6, §8.2; ENT-91): the people who said they would be at the destination now
+    // (knowledge.js plansAt, at the clock of this turn: the reply books the time of the way): a plan prefers ONE of its
+    // people – the first of them who is not here and not of his party – and never makes anyone present (NOT YET SHOWN)
+    const party = new Set(Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => m.who));
+    const planned = new Map();
+    for (const p of step?.to ? plansAt(state, step.to, state.clock?.minute ?? 0) : []) {
+        const one = p.who.find((x) => !state.scene.present.includes(x) && !party.has(x) && !planned.has(x));
+        if (one) planned.set(one, p.thread);
+    }
+    if (!step?.name || (!offered.length && !planned.size)) return null;
     const words = normText(input);
     const rank = (id) => {
         const e = state.entities[id];
         const met = memoriesOf(state, id).filter((m) => (m.who || []).includes('pc') || (m.witnesses || []).includes('pc'));
         // .278 C-0 (C7-A): after a name of his message and an open agreement, how much the person matters (salience)
-        return [mentioned(e.name || '', words) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, salience(state, id), sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
+        // .281 C-2: a plan for this place now comes right after a name of his message
+        return [mentioned(e.name || '', words) ? 1 : 0, planned.has(id) ? 1 : 0, agreementsWith(state, id).open.length ? 1 : 0, salience(state, id), sharedMoments(state, id).length ? 1 : 0, met.at(-1)?.minute ?? -1];
     };
-    const ids = offered.filter((id) => state.entities[id]?.kind === 'npc' && statusOf(state, id) !== 'dead' && !state.scene.present.includes(id))
+    const ids = [...new Set([...offered, ...planned.keys()])].filter((id) => state.entities[id]?.kind === 'npc' && statusOf(state, id) !== 'dead' && !state.scene.present.includes(id))
         .map((id) => ({ id, r: rank(id) }))
         .sort((a, b) => a.r.reduce((d, x, i) => d || b.r[i] - x, 0) || a.id.localeCompare(b.id)).map((x) => x.id);
-    return ids.length ? { place: step.to, name: step.name, ids } : null;
+    const plans = Object.fromEntries(ids.filter((id) => planned.has(id)).map((id) => [id, planned.get(id)]));
+    return ids.length ? { place: step.to, name: step.name, ids, ...(Object.keys(plans).length ? { plans } : {}) } : null;
 }
 /** .200 (B1): only a compact head selects whole E3 fields; detail cards keep their complete, original order. */
 function compactNpcHead(identity, fields, tail, focusWords, arriving) {
@@ -1501,7 +1533,7 @@ function compactNpcHead(identity, fields, tail, focusWords, arriving) {
     return (head.length === limit ? head : cap(head + tail)) + suffix;
 }
 
-function compactNpcCard(state, content, id, focusWords, { arriving = false } = {}) {
+function compactNpcCard(state, content, id, focusWords, { arriving = false, plan = null } = {}) {
     const rows=npcCard(state,content,id,focusWords,{ absent: arriving, compact: true }).split('\n');
     // Whole fields are selected before shortening: identity and shared memory cannot be displaced by appearance.
     const cap=(text,n)=>text.length>n?text.slice(0,n-1)+'…':text;
@@ -1515,7 +1547,12 @@ function compactNpcCard(state, content, id, focusWords, { arriving = false } = {
     if (agreed && room >= 40) toward = `${toward}; between you: ${cap(agreed, room)}`;
     // .278 C-0 (Fachplan C §4.5, §5.1): at most five lines: the head, toward Alaric, then three of what they lived through
     // together (its own longer cap), the latest personal moment, what the person knows, what else this turn's words recall
-    const recall = ['shared with Alaric:', 'last personal:', 'last meaningful:', 'knows:', 'also remembers:'].map(find).filter(Boolean).slice(0, 3);
+    // .281 Etappe 11 (C-1, §4.5): the person's regard comes first of the three (field 3 of the plan's order)
+    // .281 Etappe 11 (C-2, §4.6): an arrival card names the plan that brings them to mind first, its time ahead of its words
+    const said = plan ? `  plan (${planWhen(plan)}): ${plan.text}` : null;
+    // .281 Etappe 11 (C-3, §4.8, §4.5 field 7): their own concern (never a secret one) only where room is left
+    const concern = state.entities[id]?.kind === 'npc' ? ownConcern(state, id) : null;
+    const recall = [said, ...['regard:', 'shared with Alaric:', 'last personal:', 'last meaningful:', 'knows:', 'also remembers:'].map(find), concern ? `  own concern: ${concern.o}` : null].filter(Boolean).slice(0, 3);
     return [head, ...[toward, ...recall].filter(Boolean).map((r) => cap(r, r.trimStart().startsWith('shared with Alaric:') ? 214 : 170))].join('\n');
 }
 

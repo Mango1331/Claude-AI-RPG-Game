@@ -37,7 +37,8 @@ import { trueDungeonOf } from './dungeon.js';
 import { livingOf, wanderSlot, instanceOf } from './living.js';
 import { featuresAt } from './features.js';
 import { areaOf, threadCurrent, LOCAL_KINDS } from '../threads.js';
-import { memoriesOf, isMeaningful, statusOf, truth } from '../knowledge.js';
+import { memoriesOf, isMeaningful, statusOf, truth, sharedBefore, personalMoment, sharedHistory, historyText, regardOf, memoryText, mentioned, plansAt, planWhen, ownConcern } from '../knowledge.js';
+import { normText } from '../util.js';
 
 /** The identity of an occasion key ("thread:t1@4" -> "thread:t1"; a key without a version is its own identity). */
 export const hintIdentity = (key) => String(key).split('@')[0];
@@ -207,7 +208,8 @@ function knownAs(s, content, e) {
  * waiting), not in anyone's custody; last known in this area (where Alaric left them, else a residence fact naming a
  * place of it); on a leg only at the place he goes to; with a meaningful moment shared with him. NOT YET SHOWN: never
  * presence; the story shows them, or it does not. Key person:<id>@<turn of the last shared moment>: a new shared moment is
- * a new occasion; a change of room or time is not. (C5 intentions, Etappe 11, will prefer, never place, a person.)
+ * a new occasion; a change of room or time is not. .281 Etappe 11 (C-2): a concrete plan for the place and the window
+ * prefers one of its people (below), never places them.
  */
 function personHints(s, content, q) {
     const w = q.window;
@@ -222,13 +224,140 @@ function personHints(s, content, q) {
         if ((s.scene.present || []).includes(e.id) || q.presentIds.includes(e.id)) continue;
         const where = whereabouts(s, e);
         if (!where || areaOf(s, where) !== area) continue;
-        const shared = memoriesOf(s, e.id).filter((m) => isMeaningful(m) && ((m.who || []).includes('pc') || (m.witnesses || []).includes('pc')));
-        const as = shared.length ? knownAs(s, content, e) : null;
+        const as = lastShared(s, e.id) ? knownAs(s, content, e) : null;
         if (!as) continue;
-        out.push({ src: 'B', type: 'person', key: `person:${e.id}@${shared.at(-1).turn ?? 0}`, id: e.id,
+        out.push({ src: 'B', type: 'person', key: personKey(s, e.id), id: e.id,
             line: `${IF_FITS} NOT YET SHOWN — if a person fits, it may be ${as}, last known at ${placeName(s, where)}; only if the story shows them here. Someone new is as welcome.` });
     }
+    // .281 Etappe 11 (C-2, Fachplan C §4.6 (2), §8.3 Nr. 4, X-02; ENT-91): a concrete plan for this place and this window
+    // prefers ONE of its people among the persons who may come by (the first of them who is one of these candidates): the
+    // other persons give way to them, and their line says what they said. Never presence: NOT YET SHOWN stays, and the
+    // window's roll still picks among all B candidates
+    const ids = new Set(out.map((h) => h.id));
+    for (const p of plansAt(s, at, q.minute ?? s.clock?.minute ?? 0).filter((x) => x.mode === 'concrete' && x.window)) {
+        const one = p.who.find((x) => ids.has(x));
+        if (!one) continue;
+        const h = out.find((x) => x.id === one);
+        return [{ ...h, line: h.line.replace('; only if the story shows them here.', `; they said: ${clip(p.thread.text, 100)} (${planWhen(p.thread)}); only if the story shows them here.`) }];
+    }
     return out;
+}
+
+/** The last meaningful moment this person shared with Alaric (the version of a person's occasion), or null. */
+function lastShared(s, id) {
+    return memoriesOf(s, id).filter((m) => isMeaningful(m) && ((m.who || []).includes('pc') || (m.witnesses || []).includes('pc'))).at(-1) || null;
+}
+/** person:<id>@<turn of the last shared moment>: one identity for B (who may come by) and C (who is here again). */
+const personKey = (s, id) => `person:${id}@${lastShared(s, id)?.turn ?? 0}`;
+
+// ------------------------------------------------------------------------------------------------ C sources (Etappe 11)
+// .281 Etappe 11 (C-2; Fachplan C §4.7, §8.1, §8.3; ENT-92, ENT-135, ENT-142, ENT-147): what the people HERE bring with
+// them, from booked state only (no reading of the story's words): an open agreement of theirs with Alaric, a plan they
+// came by as they said, a later meeting with a moment of their own, a note of gratitude or obligation, their own concern.
+// Each source gives its candidates newest evidence first, then by id; the slot's order of sources is the plan's rank
+// (agreement → intent → person → regard → agenda). Only the people here who have noticed him; in a conversation
+// (q.interlocutor: whom his message names or acts with) only theirs. A hint is never presence, a task, a reward or a
+// reason to act; ignoring it is fine. A warning with a booked consequence ("warned") has no typed source in the record and
+// is not offered.
+const IF_FITS_C = 'IF IT FITS (optional engine hint; ignoring it is fine):';
+const NOT_A_TASK = 'It is no task and changes nothing.';
+/** The people here a C hint may be about: alive, a person, noticed him; in a conversation only its partners. */
+function hereFor(s, q) {
+    if (s.encounter) return [];
+    const talk = Array.isArray(q.interlocutor) ? q.interlocutor : q.interlocutor ? [q.interlocutor] : null;
+    return (q.presentIds || []).filter((id) => s.entities?.[id]?.kind === 'npc' && statusOf(s, id) !== 'dead' && s.scene?.awareness?.[id] !== 'unaware'
+        && (!talk?.length || talk.includes(id))).sort();
+}
+const newestFirst = (a, b) => b.v - a.v || String(a.id).localeCompare(String(b.id));
+const strip = (list) => list.sort(newestFirst).map(({ v, ...h }) => h);
+const handle = (s, content, id) => `${knownAs(s, content, s.entities[id]) || 'someone here'} [${id}]`;
+
+/** agreement: an open promise or debt between Alaric and a person here (key agreement:<thread>@<status>). */
+function agreementHints(s, content, q) {
+    const here = hereFor(s, q);
+    const out = [];
+    for (const t of Object.values(s.threads || {})) {
+        if (!AGREEMENT.has(t.kind) || t.status !== 'open' || !(t.who || []).includes('pc')) continue;
+        const party = (t.who || []).find((x) => here.includes(x));
+        if (!party) continue;
+        out.push({ src: 'C', type: 'agreement', key: `agreement:${t.id}@${t.status}`, id: t.id, v: t.updated?.turn ?? 0,
+            line: `${IF_FITS_C} open between Alaric and ${handle(s, content, party)}: ${clip(t.text, 110)}. ${NOT_A_TASK}` });
+    }
+    return strip(out);
+}
+
+/** intent: a person here at the place of their plan within its window: they came as they said (key intent:<thread>@<turn>). */
+function intentHints(s, content, q) {
+    const here = hereFor(s, q);
+    const out = [];
+    for (const p of plansAt(s, s.scene?.at, q.minute ?? s.clock?.minute ?? 0).filter((x) => x.window)) {
+        const one = p.who.find((x) => here.includes(x));
+        if (!one) continue;
+        out.push({ src: 'C', type: 'intent', key: `intent:${p.id}@${p.thread.updated?.turn ?? 0}`, id: p.id, v: p.thread.updated?.turn ?? 0,
+            line: `${IF_FITS_C} ${handle(s, content, one)} is here as they said (${planWhen(p.thread)}): ${clip(p.thread.text, 80)}. ${NOT_A_TASK}` });
+    }
+    return strip(out);
+}
+
+/**
+ * person: a person here again in a later social span (knowledge.js sharedBefore: a moment shared before this span began;
+ * a room change is none) who has a moment of their own with him (personalMoment). The key is B's: the last shared moment.
+ */
+function personHintsC(s, content, q) {
+    const out = [];
+    for (const id of hereFor(s, q)) {
+        if (!sharedBefore(s, id) || !(s.memories || []).some((m) => personalMoment(m, id))) continue;
+        const last = lastShared(s, id);
+        const together = historyText(s, id, sharedHistory(s, id), { form: 'short' }) || (last ? memoryText(s, last, id) : '');
+        if (!together) continue;
+        out.push({ src: 'C', type: 'person', key: personKey(s, id), id, v: last?.turn ?? 0,
+            line: `${IF_FITS_C} ${handle(s, content, id)} — last together: ${clip(together, 110)}. ${NOT_A_TASK}` });
+    }
+    return strip(out);
+}
+
+/** regard: a current note of gratitude or obligation of a person here (key regard:<holder>@<turn of its memory>). */
+function regardHints(s, content, q) {
+    const out = [];
+    for (const id of hereFor(s, q)) {
+        const n = regardOf(s, id).now.find((x) => ['gratitude', 'obligation'].includes(x.facet));
+        if (!n) continue;
+        out.push({ src: 'C', type: 'regard', key: `regard:${id}@${n.memory.turn ?? 0}`, id, v: n.memory.turn ?? 0,
+            line: `${IF_FITS_C} ${handle(s, content, id)} — ${n.facet}: ${clip(memoryText(s, { text: n.note, seen: n.memory.seen }, id), 90)}. ${NOT_A_TASK}` });
+    }
+    return strip(out);
+}
+
+/** agenda: the own concern of a person here (fact agenda, never a secret one; key agenda:<id>@<turn of the fact>). */
+function agendaHints(s, content, q) {
+    const out = [];
+    for (const id of hereFor(s, q)) {
+        // .281 Etappe 11 (C-3): the one reading of an own concern (knowledge.js ownConcern), as the cards have it
+        const f = ownConcern(s, id);
+        if (!f) continue;
+        out.push({ src: 'C', type: 'agenda', key: `agenda:${id}@${f.since?.turn ?? 0}`, id, v: f.since?.turn ?? 0,
+            line: `${IF_FITS_C} ${handle(s, content, id)} — own concern: ${clip(f.o, 90)}. It is no task, reward or errand for Alaric.` });
+    }
+    return strip(out);
+}
+
+/**
+ * Whom Alaric is talking with in this turn (Fachplan B §4.5 as context.js interlocutorScores >= 50 has it, without the
+ * last reply, which a turn does not keep): the people here his message names by name, and those his booked actions are
+ * with. Null when nobody.
+ */
+export function talkingWith(s, ctx, presentIds) {
+    const acting = new Set();
+    const scan = (v, depth = 0) => {
+        if (depth > 5 || v == null) return;
+        if (typeof v === 'string') { if (presentIds.includes(v) && s.entities?.[v]?.kind === 'npc') acting.add(v); } else if (typeof v === 'object') Object.values(v).forEach((x) => scan(x, depth + 1));
+    };
+    scan(ctx?.auth);
+    scan(ctx?.resolutions);
+    const words = normText(s.last?.input || '');
+    const named = presentIds.filter((id) => s.entities?.[id]?.kind === 'npc' && mentioned(s.entities[id].name || '', words));
+    const ids = [...new Set([...named, ...acting])].sort();
+    return ids.length ? ids : null;
 }
 
 /**
@@ -240,7 +369,7 @@ function personHints(s, content, q) {
  * of them). C: the people present (Etappe 11, Fachplan C §4.7 cHints: agreement → intent → person → regard → warned →
  * agenda, then the latest evidence, then the id) – attached here, never as a slot or lock of its own.
  */
-export const HINT_SOURCES = Object.freeze({ B: Object.freeze([anchorHints, threadHints, personHints]), C: Object.freeze([]) });
+export const HINT_SOURCES = Object.freeze({ B: Object.freeze([anchorHints, threadHints, personHints]), C: Object.freeze([agreementHints, intentHints, personHintsC, regardHints, agendaHints]) });
 
 /**
  * The one hint of a turn (Fachplan B §2.4), or null.
@@ -272,7 +401,8 @@ export function hintFinish(s, content, ctx, { on = true } = {}) {
     const w = ctx.auth.pulse?.rolled ? ctx.auth.pulse : null;
     const presentIds = (s.scene.present || []).filter((id) => id !== 'pc' && s.entities[id]?.status !== 'dead');
     const at = ctx.pulse?.window || {};
-    const h = hintSlot(s, content, { window: w, exposure: ctx.auth.pulse?.exposure || 'scene', presentIds, place: at.at ?? null, to: at.to ?? null, on });
+    // .281 Etappe 11 (C-2): in a conversation the C sources give only its partners' occasions
+    const h = hintSlot(s, content, { window: w, exposure: ctx.auth.pulse?.exposure || 'scene', presentIds, place: at.at ?? null, to: at.to ?? null, interlocutor: on ? talkingWith(s, ctx, presentIds) : null, on });
     if (h) {
         ctx.auth.hint = { src: h.src, type: h.type, key: h.key, id: h.id ?? null };
         if (w) w.hint = { src: h.src, type: h.type, key: h.key };
@@ -331,6 +461,9 @@ export function hintUsed(hint, events, s = null) {
         return ev.some((e) => (e.t === 'feature.set' && e.d?.feature?.id === hint.id) || (e.t === 'check.recorded' && e.d?.feature === hint.id));
     }
     if (key.startsWith('thread:')) return ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id);
+    // .281 Etappe 11 (C-2): an occasion of the people here: what the reply booked of their agreement or plan; a meeting
+    // again, a note or a concern no booking shows
+    if (hint.src === 'C') return (key.startsWith('agreement:') || key.startsWith('intent:')) && hint.id ? ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id) : null;
     if (key.startsWith('person:') || key.startsWith('intent:') || key.startsWith('agreement:')) return hint.id ? ev.some((e) => e.t === 'scene.entered' && e.d?.id === hint.id) : null;
     return null;
 }

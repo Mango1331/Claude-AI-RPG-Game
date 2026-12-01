@@ -164,7 +164,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     const equip=()=>{
         materialise(s,content,dice,emit,who);
-        bindPartyEquipment(s,who,emit);
+        bindPartyEquipment(s,content,who,emit);
         if(events.length && dice.n!==before.rng.n)events.at(-1).rng_to=dice.n;
     };
     if(act==='accept'){

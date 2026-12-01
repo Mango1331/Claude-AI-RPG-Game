@@ -17,8 +17,8 @@ import { anchorFor, templateFor, locationByName, weaponFamily, startPlace, itemE
 import { checkProgress, restoration, defineSkill } from './skills.js';
 import { signatureSkill } from './skill_composer.js';
 import { skillCostAmount, passiveTotals, effectiveStats } from './passives.js';
-import { rankRefusal, itemProfile } from './v4/items.js';
-import { deriveCharacter, fullMana, actionsOf } from './derived.js';
+import { rankRefusal, itemProfile, starterPiece } from './v4/items.js';
+import { deriveCharacter, fullMana, actionsOf, rankOf } from './derived.js';
 import { selectClass, selectSkills } from './creation.js';
 import { scaleCreature, chooseCreatureLevel, humanSheet } from './npcgen.js';
 import { allyAssets, allyReceiptEvents, checkTerms, describeTerms, negotiators, surrenderAssets } from './v4/surrender.js';
@@ -531,6 +531,26 @@ function rulesetTwoPerson(s, content, e, words) {
         const a = kit.find((i) => i.slot === 'armor');
         overrides.weapon = { name: w.name, family: w.family, atk: w.atk || 0, matk: w.matk || 0 };
         overrides.armor = a ? { name: a.name, def: a.def || 0, mdef: a.mdef || 0 } : null;
+        // .281 Etappe 6 (E1-N1; ENT-107, ENT-170 O-D2-A; Fachplan E §B4): an actively fighting adventurer of a Rank above
+        // F (their own Level, never Alaric's) gets the weapon and armor of their class at that Rank, each of a quality
+        // drawn from hash32(seed|person|gear|slot) by the confirmed weights (gear.json npc_starter_quality; E 10/60/25/5/0),
+        // built through the one profile path (src/v4/items.js starterPiece: the piece carries its whole snapshot, and a
+        // loot, gift, sale or party binding makes it the object it is). Only here, when the sheet is first set: a later
+        // meeting, a reload, a revision, joining his party, a return or a Level gained reads the sheet and builds no
+        // second set. Actively fighting: the role the story established for them (their occupation fact, the typed role
+        // of person.new) is no other template's than the adventurer's (src/content.js templateFor, the existing table);
+        // an innkeeper, a smith or a guard of E experience keeps the F kit. The weapon they are shown holding (their armed
+        // fact) still comes first (heldWeapon below), as it is. Whether a former or destitute adventurer is told apart
+        // has no typed source yet (no word list over prose): not built
+        const level = overrides.level || tpl.level?.default || 1;
+        const rank = rankOf(level, content);
+        const occupied = role ? templateFor(content, role, 2) : null;
+        if (rank !== 'F' && (!occupied || occupied.gear_from_starter_kit)) {
+            const ew = starterPiece(content, w, rank, `${key}|gear|weapon`);
+            const ea = a ? starterPiece(content, a, rank, `${key}|gear|armor`) : null;
+            if (ew) overrides.weapon = ew;
+            if (ea) overrides.armor = ea;
+        }
     }
     // Patch 9A.1: the weapon the story shows them holding ready (their armed fact: person.new armed, a later fact),
     // with the values of its kind (src/v4/items.js itemProfile: gear references, its quality words), in place of the

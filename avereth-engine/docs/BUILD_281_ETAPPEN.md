@@ -15,9 +15,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 2 | Reise: eine autoritative Etappe | abgeschlossen | `508e6a3d` |
 | 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | `8ac9d9df` |
 | 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | `a98e8fcc` |
-| 5 | Handel, Besitz, Benutzen | abgeschlossen | dieser Commit |
-| 6 | Ausrüstungsprofil, E1 | offen (nächste) | |
-| 7 | Lernen, Attributverteilung | offen | |
+| 5 | Handel, Besitz, Benutzen | abgeschlossen | `ddd544fd` |
+| 6 | Ausrüstungsprofil, E1 | abgeschlossen | dieser Commit |
+| 7 | Lernen, Attributverteilung | offen (nächste) | |
 | 8 | F5a Kontextarchitektur | offen | |
 | 9 | F5b Auflösung, gestufte Verzeichnisse | offen | |
 | GR1 | Gegenreview 1 | offen | |
@@ -521,4 +521,98 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 - Stone im selben Zug, pcLine-Pfeile (A).
 - npm test und replay:check in Etappe 14.
 
-**Nächste offene Etappe:** 6.
+---
+
+## Etappe 6 – Ausrüstungsprofil und E1
+
+**Umfang.**
+- **Teil A, Profilpfad:** Wirtschaftsreview S3, B7, I3 und I5; I1 nur protokolliert. Grundlage: ENT-364, ENT-316, Fachplan E §B4 mit Ergänzung vom 01.12.2026. Fachplan G §5.2 ist vorbereitet, G-K1 ist nicht gebaut.
+- **Teil B, E1:**
+  - E1-N1: ENT-107, ENT-170, Fachplan E §B4.
+  - E1-W3/W3-a: ENT-169, Fachplan E §D1, Dungeonreview R3/DQ-R3.
+- **Prüfraster:** Fachplan E §4, Zeilen E1.
+- **Unverändert:**
+  - Verträge, Narratorvertrag, Speicherform, Speichervorgänge und Revisionsdienst.
+  - Balance, abgesehen von den bestätigten Werten (Gewichte 10/60/25/5/0, W3-a).
+- **Nicht vorhanden:** Schalter, Save-Migration, Wortliste über Prosa, zusätzlicher Modellaufruf.
+
+**Teil A – ein Profilpfad (`src/v4/items.js`).**
+- Bausteine sind templateProfile, gearProfile, wornPiece, pieceObject und pieceReturn; profileOf läuft über gearProfile.
+- Alle sechs Stellen nutzen den Pfad:
+  - commands.js: equip, unequip und der Wechsel beim Ausrüsten;
+  - party.js: bindPartyEquipment, Party-equip und Party-give ohne Objekt;
+  - surrender.js: allyReceiptEvents;
+  - loot.js.
+- **S3:** Das getragene Stück trägt den vollständigen Schnappschuss (`profile`). Ein objektgebundenes Stück wechselt den Besitz und wird nicht kopiert.
+- **B7:** Beute hat den Rang des Stücks (gespeichert, sonst aus dem Namen, sonst F), nie den des Trägers. Das gilt auch für Kreaturwaffen.
+- **I3:** Typisierte Felder gehen vor Namenswörtern.
+- **I5:** Ein gemeinsamer Anzeigename wird explizit über die Weltkits aufgelöst; Vorlagen werden per ID aufgelöst.
+- **I1:** nur protokolliert.
+- Neue Zustandsinvariante: `STATE_REGIONS.equipment`.
+
+**Teil B – E1-N1, rangpassende Erstausrüstung.**
+- **Wer sie bekommt** (`engine.js rulesetTwoPerson`):
+  - eine Person mit Starterkit-Vorlage und eigenem Level im E-Band;
+  - ihre etablierte Rolle (typisierte `role` von person.new) gehört zu keiner anderen Vorlage als adventurer (vorhandene Tabelle `templateFor`).
+  - Schmied, Wache oder Wirt mit E-Erfahrung behalten das F-Kit.
+- **Was sie bekommt:** Waffe und Rüstung ihrer Klasse als E-Stücke.
+  - Qualität je Slot aus `hash32(seed|person|gear|slot)` mit `gear.json instances.npc_starter_quality.E` = 10/60/25/5/0 (`items.js starterQuality`).
+  - Werte wie bei einem E-Angebot: Waffe nach e_weapon_values, Rüstung nach der Referenzkurve (`starterPiece`).
+  - Jedes Stück trägt einen Profil-Schnappschuss (`wornPiece`); `npcgen.js` übernimmt es unverändert.
+  - D und höher haben keine Gewichte und bleiben gesperrt.
+- **Vorrang:** Die gezeigte Waffe (armed-Fakt) ersetzt die Waffe wie bisher; die Rüstung ist trotzdem E.
+- **Nur einmal:** Die Ausrüstung entsteht nur beim ersten `entity.sheet_set`. Kein zweiter Satz und kein Aufwerten bei späterer Begegnung, Reload, Revision, Levelaufstieg, Partybeitritt oder Rückkehr. Bei Tod und Beute wechseln die Objekte den Besitz; jedes Stück wird einmal erbeutet.
+- **Kein PC-Scaling:** Es zählt das Level der Person.
+- **Neue Prüferregel** (`tools/replay/mechanical_invariants.mjs`): `entity.sheet_set` nur für eine Person ohne Blatt. Der Korpus von 44 Chats läuft ohne Verstoß.
+
+**Teil B – E1-W3 (W3-a).**
+- **Referenz** (`living.js clearReference`): untere Grenze der festen Bossspanne der Ebene. Wächter- oder Dienerspanne gilt nur, wenn keine Bossspanne existiert.
+- **Typ:** `floors[n].reference.qtype`, sonst standard.
+- **Quelle der Spannen:** `dungeon.established`. Für einen noch nicht etablierten Dungeon gilt dieselbe Ableitung wie in establishEvents; der gemeinsame Helfer `levelRank` hält establishEvents bytegleich.
+- **Buchung** (`guild.js bookBoard`): Neue Räumungsverträge bekommen dieses Level und diesen Typ; die Generatorzahl kommt ins `audit` (Ds Klemmregel).
+- **Ergebnis auf einer F-Ebene:** 5/standard, also gleiche Quest-XP für dieselbe Ebene.
+- **Unverändert:** Lohn (wie bisher frei im Richtwert, Audit wie bisher), Jagden, gebuchte Verträge und der Brettprompt.
+
+| Befund | Status | Rot/Grün |
+|---|---|---|
+| WP-S3 | behoben (statisch, Kurzprobe) | r281_profile_path T1 |
+| WP-B7 | behoben (Probe) | r281_profile_path T2 |
+| WP-I3 | teilweise behoben, Rest offen | r281_profile_path T3 |
+| WP-I5 | behoben (Probe) | r281_profile_path T1, T3 |
+| WP-I1 | nur protokolliert | Schutzassertion T3 |
+| E1-N1 | gebaut (bestätigter Teil) | r281_e1 T1–T3 (Sollnachweis) |
+| E1-W3 / DQ-R3 | Räumungen behoben, Jagden offen | r281_e1 T4 |
+
+**Rot/Grün.**
+- `tests/v4/r281_profile_path.test.js` (3 Tests): rot an 502b4c76, jetzt grün.
+- `tests/v4/r281_e1.test.js` (4 Tests): an 502b4c76 0/4, jetzt 4/4. Gründe am Ausgangsstand: keine Ziehung; „Starter Longsword“ ATK 6; Räumung mit 1 minor.
+- Mit Begründung angepasst:
+  - r281_profile_path Test 2, nur die Prämisse: Harl hat die Rolle caravan guard und trägt deshalb weiter das F-Kit. Alle Assertions sind unverändert.
+  - user08_entry_board „first board answer“: Die Räumung bucht 5/standard mit Audit statt 3. Alle übrigen Events sind gleich.
+- Betroffene Dateien (197, per grep): 2189/2191 grün. Rot sind nur die zwei seit HEAD roten Fälle in `tests/replay/replay.test.js`.
+  - A1/C nennt durch W3-a zusätzlich 4 akzeptierte Records (b16-rogue-sale#5, b18-mage#7, b19-mage#13, b19-rogue#13: quest.created der Räumung).
+  - Gegenprobe ohne Teil B: E1-N1 fügt keinen Record hinzu.
+
+**Neue Tests:** r281_profile_path, r281_e1. **Schalter:** keiner.
+
+**Vertragsversionen:** unverändert (extract-5.30, delta-1.20, cmd-1.10, board-5.5, plan-c0.3). Narratorvertrag, ENGINE_VERSION, Manifest und package.json sind unverändert.
+
+**Entscheidungsbedarf.**
+- **E1-N1, ehemalig/arm:** Ein „former adventurer“ oder „retired sellsword“ mit Abenteurerrolle oder ohne Rolle bekommt E-Ausrüstung. Es fehlt eine typisierte Quelle; eine Wortliste ist nicht erlaubt.
+- **E1-N1, gezeigte Waffe:** Eine Waffe ohne Rang bleibt F (I1, ATK 8) und ist damit schwächer als die gezogene E-Waffe. Offen ist, ob sie bei E-Abenteurern E sein soll.
+- **E1-W3, Bossprofil (klein):** Gebaut ist die Formel aus §D1. Eine Ebene ohne Bossslot hat trotzdem eine Bossspanne und bekommt deshalb die Bossgrenze (F: 5), nicht die Wächtergrenze (F: 4).
+- **Aus Teil A:**
+  - I3-Rest: equipment null mit Waffenwort im Namen.
+  - Bestätigung des Kreaturwaffenrangs F.
+  - I1 Balance.
+
+**Offen.**
+- **Replay** (Etappe 14): erwartete Abweichungen bei W3-a-Räumungen, E-Abenteurer-Blättern und den Folgen aus Teil A.
+- **Schnappschüsse:** heldWeapon und F-Kits haben weiter keinen.
+- **Etablierte Ausrüstung:** Gehaltene Objekte beim Materialisieren zählen nicht; nur der armed-Fakt hat Vorrang.
+- **`floors[n].reference`:** Das E2-Feld fehlt in Content und establishEvents, daher ist qtype immer standard.
+- **Jagden:** Spannenregel und Lohnkappe in Dungeons nicht gebaut, wie beauftragt.
+- **Altbestände aus Teil A:** Begleiterobjekte ohne Rang; 'proceeds' wird bei objektgebundener Beute nicht vermerkt.
+- **npm test:** einmal in Etappe 14.
+
+**Nächste offene Etappe:** 7.

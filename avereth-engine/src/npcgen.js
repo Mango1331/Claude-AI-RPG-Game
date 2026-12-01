@@ -127,8 +127,12 @@ function rulesetTwoSheet(template, overrides, content) {
     const weapon = overrides.weapon || template.weapon || null;
     const armor = overrides.armor === undefined ? template.armor : overrides.armor;
     const equipment = {};
-    if (weapon) equipment.weapon = { id: `npc_weapon`, name: weapon.name, slot: 'weapon', family: weapon.family || weaponFamily(content, weapon.name) || 'melee', atk: weapon.atk || 0, matk: weapon.matk || 0 };
-    if (armor) equipment.armor = { id: 'npc_armor', name: armor.name || 'Armor', slot: 'armor', def: armor.def || 0, mdef: armor.mdef || 0 };
+    // .281 Etappe 6 (E1-N1): a piece built through the one profile path (src/v4/items.js starterPiece, wornPiece) is worn
+    // as it is, with its snapshot; the pieces of a template or a kit as before
+    if (weapon?.profile) equipment.weapon = { ...weapon, id: 'npc_weapon' };
+    else if (weapon) equipment.weapon = { id: `npc_weapon`, name: weapon.name, slot: 'weapon', family: weapon.family || weaponFamily(content, weapon.name) || 'melee', atk: weapon.atk || 0, matk: weapon.matk || 0 };
+    if (armor?.profile) equipment.armor = { ...armor, id: 'npc_armor' };
+    else if (armor) equipment.armor = { id: 'npc_armor', name: armor.name || 'Armor', slot: 'armor', def: armor.def || 0, mdef: armor.mdef || 0 };
     const trained = template.training === 'trained' && !!cls;
     const roles = template.starter_roles || template.starter_roles_by_class?.[cls?.id] || ['attack', 'defense'];
     const starters = trained ? chooseStarters(cls, roles, overrides.key || template.id, content) : [];

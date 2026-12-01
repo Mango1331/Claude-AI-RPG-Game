@@ -83,6 +83,8 @@ function bandOf(content, rank) {
     const hi = bands.find((b) => b.rank === rank?.max) || lo;
     return [lo.min, hi.max];
 }
+/** The Rank of a level of a Dungeon by its classification: its own, else the Dungeon's, else its first level's, else F. */
+const levelRank = (c, n) => c?.levels?.[n] || c?.rank || c?.levels?.[1] || { min: 'F', max: 'F' };
 /** The level window of each encounter role on a level of this Rank (rules.living.role_spans): inside the band, always. */
 export function spansFor(content, rank) {
     const [lo, hi] = bandOf(content, rank);
@@ -194,7 +196,7 @@ export function establishEvents(s, content, root) {
     const rootRank = c.rank || c.levels?.[levels[0]] || { min: 'F', max: 'F' };
     const floors = {};
     for (const n of levels) {
-        const rank = c.levels?.[n] || c.rank || rootRank;
+        const rank = levelRank(c, n);
         const own = spec.floors?.[n];
         const last = n === levels.at(-1);
         floors[n] = {
@@ -1038,6 +1040,22 @@ export function clearTarget(s, q) {
 }
 /** The level a contract is to clear: booked with it, else read from its objectives (a contract of an older campaign). */
 export const clearOf = (s, q) => q?.clear || (q?.kind === 'guild_contract' ? clearTarget(s, q) : null);
+/**
+ * .281 Etappe 6 (E1-W3, variant W3-a; ENT-169; Fachplan E §D1, Dungeonreview R3): the quest reference of a contract to
+ * clear a level, {level, qtype}, or null (no such level). The level is a point: the lower bound of the level's fixed boss
+ * span; its guard's, else its minions' only on a level that has no boss span. The type is fixed: the level's own
+ * published reference (Fachplan E §A2 floors[n].reference, which no level has yet), else standard. Never the boss level
+ * drawn for a cycle, never Alaric's level, no slot or foe of the level. The spans are the ones dungeon.established fixed;
+ * for a Dungeon not established yet the ones its establishment fixes (spansFor the level's Rank, as establishEvents).
+ * The Guild books it with a new contract (guild.js bookBoard); a booked contract keeps its own.
+ */
+export function clearReference(s, content, clear) {
+    const floor = livingOf(s, clear?.dungeon)?.floors?.[clear.floor];
+    const c = s.places?.[clear?.dungeon]?.dungeon;
+    const spans = floor?.spans || (c?.real && Number.isInteger(clear.floor) ? spansFor(content, levelRank(c, clear.floor)) : null);
+    const span = spans?.boss || spans?.guard || spans?.minion;
+    return span ? { level: span[0], qtype: floor?.reference?.qtype || 'standard' } : null;
+}
 /**
  * Whether he has cleared the level a contract names while it was his: .281 (ENT-350, Dungeonreview B4) the credit
  * folded on the contract by the clear that earned it (creditContracts; any instance, in event order), never the record

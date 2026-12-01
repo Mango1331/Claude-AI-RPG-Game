@@ -225,6 +225,25 @@ export const STATE_REGIONS = {
             for (const [item, q] of Object.entries(e?.sheet?.inventory || {}))
                 if (!(isInt(q) && q >= 1)) p.push(`${e.id} carries ${item} ×${q}`);
     },
+    // .281 Etappe 6 (Wirtschaftsreview S3, B7; ENT-364; the inventory mirror of what is worn): a piece worn that names an
+    // object names one that is there, held by the one who wears it (Alaric's as consumed 'equipped'), worn once; a piece
+    // that carries its profile shows that profile's Rank, slot and values (the one profile path, src/v4/items.js)
+    equipment(state, content, p) {
+        const worn = new Map();
+        for (const e of Object.values(state.entities || {})) for (const [slot, piece] of Object.entries(e?.sheet?.equipment || {})) {
+            if (!piece || typeof piece !== 'object') continue;
+            const where = `${e.id} ${slot}`;
+            if (piece.object) {
+                const o = state.objects?.[piece.object];
+                if (!o) p.push(`${where} wears ${piece.object}, which is no object`);
+                else if (!(o.holder?.entity === e.id || (e.id === 'pc' && o.holder?.consumed === 'equipped'))) p.push(`${where} wears ${piece.object}, held ${JSON.stringify(o.holder)}`);
+                if (worn.has(piece.object)) p.push(`${piece.object} is worn twice: ${worn.get(piece.object)} and ${where}`);
+                worn.set(piece.object, where);
+            }
+            const q = piece.profile;
+            if (q?.kind === 'gear' && ['rank', 'slot', 'atk', 'matk', 'def', 'mdef'].some((k) => (piece[k] ?? 0) !== (q[k] ?? 0))) p.push(`${where}: its values are not its profile's`);
+        }
+    },
     // S3 (identity; the separation itself is a hint, stateHints) and S4: a member of his party is a person of the world,
     // never at two places at once (waiting elsewhere and present here); a party claim is paid at most what it is owed
     party(state, content, p) {

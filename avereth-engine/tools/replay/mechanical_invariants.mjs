@@ -60,6 +60,9 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     // .281 F0 (ENT-340): a contract is created once; the fold reads a stored repetition as before (with an audit note
     // on the contract, src/v4/domain.js), the checker refuses it
     if (e.t === 'quest.created') assert.ok(!s.quests[d.quest?.id], id+' contract created twice');
+    // .281 Etappe 6 (E1-N1; ENT-107, ENT-170): a person's sheet, and with it their starter gear, is set once, when they
+    // are first materialised; a later meeting, a return, a Level gained or a reload never sets a second one
+    if (e.t === 'entity.sheet_set') assert.ok(!s.entities[d.id]?.sheet, id+' second sheet');
     if(e.t === 'object.moved' && d.split) assert.ok(!s.objects[d.split], id+' existing split object');
     if(e.t==='level.up'){
         assert.equal(d.level,sheet.level+1,id+' level');

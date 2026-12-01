@@ -11,9 +11,7 @@
 // - never: a foe that fled, surrendered or survived, a fight Alaric fled or died in, a foe already looted, equipping
 import { splitPool } from '../progression.js';
 import { hash32, slug, normText } from '../util.js';
-import { rankOf } from '../derived.js';
-import { weaponFamily } from '../content.js';
-import { valueOf as itemValue } from './items.js';
+import { gearProfile } from './items.js';
 import { specialReward } from './special_rewards.js';
 
 const ORDER = ['F', 'E', 'D', 'C', 'B', 'A', 'S'];
@@ -39,6 +37,14 @@ export function speciesName(e, anchor) {
     return titled(words.slice(-3).join(' '));
 }
 const valueOf = (base, rank, factor) => Math.max(1, Math.round((base || 1) * factor ** Math.max(0, ORDER.indexOf(rank))));
+/**
+ * Patch 7.1 / .281 Etappe 6: a looted piece of gear keeps the values it was fought with: its profile through the one
+ * profile path (its own Rank, never its carrier's), named "<its Rank>-Rank <its name>", or null when it is no gear.
+ */
+function piece(content, label, worn, from) {
+    const profile = gearProfile(content, worn);
+    return profile ? { name: `${profile.rank}-Rank ${label}`, profile, from } : null;
+}
 
 /**
  * The events that credit Alaric the loot of this ended encounter (empty when nothing is his to take).
@@ -112,21 +118,37 @@ export function lootEvents(s, content, enc) {
                 // Monster A2 (.186, plan §2.3, K6/D5): a profile fixed with its weapon (profile.gear) leaves that weapon when it
                 // is still worth taking (salvage, D4), else a broken one and no object; whether it was used does not matter.
                 // A profile fixed before A2 (no gear) keeps the old chance of its anchor's gear table
+                // .281 Etappe 6 (B7; ENT-364): the piece's own Rank (gearProfile: stated with it, else F, the values of
+                // its anchor's table), never the Rank of the creature that carried it
                 if (prof.gear) {
                     const w = prof.gear.weapon;
-                    if (w && chance(`${seed}|gear|salvage`, spec.loadout?.salvage ?? 1)) items.push({ name: `${rank}-Rank ${w.item}`, rank, slot: w.slot || 'weapon', atk: w.atk || 0, matk: w.matk || 0, def: 0, family: w.family, from: c.id });
+                    if (w && chance(`${seed}|gear|salvage`, spec.loadout?.salvage ?? 1)) items.push(...[piece(content, w.item, { name: w.item, slot: w.slot || 'weapon', family: w.family, atk: w.atk || 0, matk: w.matk || 0 }, c.id)].filter(Boolean));
                     else if (w) lines.push(`${w.item} — broken, nothing worth taking`);
                 } else for (const g of spec.gear || []) {
                     if (!chance(`${seed}|gear|${g.name}`, g.chance ?? 1)) continue;
-                    items.push({ name: `${rank}-Rank ${g.name.replace('{species}', species)}`, rank, slot: g.slot, atk: g.atk || 0, def: g.def || 0, from: c.id });
+                    const name = g.name.replace('{species}', species);
+                    items.push(...[piece(content, name, { name, slot: g.slot, atk: g.atk || 0, def: g.def || 0 }, c.id)].filter(Boolean));
                 }
             }
         } else if (e.kind === 'npc' && e.sheet) {
-            const rank = e.sheet.generated?.rank || rankOf(e.sheet.level || 1, content);
+            // .281 Etappe 6 (Wirtschaftsreview B7, S3; ENT-364): what a person wore is looted as the piece it is, through
+            // the one profile path (src/v4/items.js gearProfile): its own snapshot, Rank, quality and values, never the
+            // Rank of the one who wore it (until .280: generated.rank, an F starter sword of a Level 16 person "E-Rank",
+            // 200 cp). A piece an object stands behind is that object: it changes hands, it is not copied.
             for (const slot of ['weapon', 'armor']) {
                 const g = e.sheet.equipment?.[slot];
-                if (!g || /improvised|unarmed|fists?/i.test(g.name || '')) continue;
-                items.push({ name: `${rank}-Rank ${titled(g.name)}`, rank, slot, atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0, from: c.id });
+                const name = typeof g === 'string' ? content.items.get(g)?.name : g?.name;
+                if (!g || /improvised|unarmed|fists?/i.test(name || '')) continue;
+                const own = typeof g === 'object' && g.object ? s.objects?.[g.object] : null;
+                if (own) {
+                    if (own.holder?.entity !== c.id) continue;
+                    events.push({ t: 'item.equipped', d: { id: c.id, slot, item: null } });
+                    events.push({ t: 'object.moved', d: { id: own.id, to: { entity: carrier } } });
+                    lines.push(own.name);
+                    continue;
+                }
+                const p = piece(content, titled(name), g, c.id);
+                if (p) items.push(p);
             }
             for (const [item, qty] of Object.entries(e.sheet.inventory || {})) {
                 if (qty > 0 && content.items.get(item)) events.push({ t: 'item.changed', d: { id: carrier, item, qty, why: `loot: ${e.name || 'the fallen'}` } });
@@ -170,10 +192,11 @@ export function lootEvents(s, content, enc) {
     for (const [i, g] of items.entries()) {
         const id = `obj.loot.${slug(enc.id.replace(/\./g, '_'))}.${slug(g.from.replace(/\./g, '_'))}.${i + 1}`;
         if (s.objects?.[id]) continue;
+        const p = g.profile;
         events.push({ t: 'object.created', d: { object: { id, name: g.name, kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: carrier }, marks: [], for_quests: [], source: { turn: s.turn, how: 'loot', encounter: enc.id },
-            rank: g.rank, gear: { slot: g.slot, atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0 },
+            rank: p.rank, gear: { slot: p.slot, atk: p.atk || 0, matk: p.matk || 0, def: p.def || 0, mdef: p.mdef || 0 },
             // Patch 7.1: the piece's own values as its profile (what it is worth, what it needs), fixed now
-            ...gearTraits(content, g) } } });
+            use: 'equipment', profile: p } } });
         lines.push(g.name);
     }
     if (coin > 0) {
@@ -207,21 +230,22 @@ export function lootEvents(s, content, enc) {
                     source:{how:'loot',item,encounter:enc.id,proceeds:a.id}}};
                 lines.push(e.d.object.name+' ×'+qty);
             }
+        } else if (e.t === 'object.moved' && e.d.to?.entity === carrier) {
+            // .281 Etappe 6: a worn piece an object stands behind goes where an agreement on that item gives it
+            const a = allocated(s.objects[e.d.id].name);
+            if (a?.terms.loot.kind === 'item') {
+                e.d.to = {entity:a.who};
+                lines.push(s.objects[e.d.id].name+' → '+s.entities[a.who].name);
+            }
         }
     }
     for (const e of events.filter((x) => x.t === 'item.changed')) lines.push(`${content.items.get(e.d.item)?.name || e.d.item} ×${e.d.qty}`);
     // Names come from actual inventory writes, never headers, comparisons, broken gear or coin text.
     const grantNames = [...new Set(events.flatMap(e => e.t === 'object.created' ? [e.d.object.name]
-        : e.t === 'object.added' ? [s.objects[e.d.id].name]
+        : e.t === 'object.added' || e.t === 'object.moved' ? [s.objects[e.d.id].name]
         : e.t === 'item.changed' ? [content.items.get(e.d.item)?.name || e.d.item] : []))];
     if (carrier!=='pc' && lines.length) lines.unshift('Collected by '+s.entities[carrier].name);
     return { events, lines, grantNames, rewards, rewardLines };
-}
-
-/** Patch 7.1: a looted piece of gear keeps the values it was fought with: its profile, its use as equipment. */
-function gearTraits(content, g) {
-    const p = { kind: 'gear', base: null, title: null, rank: g.rank || 'F', quality: 'common', slot: g.slot, family: g.slot === 'weapon' ? g.family || weaponFamily(content, g.name) || 'melee' : null, atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0 };
-    return { use: 'equipment', profile: { ...p, value_cp: itemValue(content, p) } };
 }
 
 /** "loot the beast", "search the bodies", "skin the wolf": what the engine already credited at the fight's end. */

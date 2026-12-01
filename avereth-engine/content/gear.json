@@ -688,6 +688,10 @@
       "fine": 140,
       "superior": 260,
       "exceptional": 480
-    } }
+    } },
+    "npc_starter_quality": {
+      "_note": ".281 Etappe 6 (E1-N1; ENT-107, ENT-170 O-D2-A; Fachplan E §B4): the quality weights of the starter weapon and armor a newly materialised, actively fighting adventurer of a Rank above F gets in place of the F starter kit (src/engine.js rulesetTwoPerson, src/v4/items.js starterPiece): the kit's bases at that Rank's values (E: e_weapon_values, armor by the reference curve), the quality drawn once from hash32(seed|person|gear|slot). A first calibratable starting value (confirmed 10/60/25/5/0), fixed on the sheet when it is first set; never a second set, never an upgrade with a later Level, never by Alaric's Level. A Rank without weights here keeps the F kit (D and above are not released).",
+      "E": { "crude": 10, "common": 60, "fine": 25, "superior": 5, "exceptional": 0 }
+    }
   }
 }

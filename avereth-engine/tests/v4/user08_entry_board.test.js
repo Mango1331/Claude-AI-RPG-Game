@@ -127,9 +127,16 @@ test('User08 first board answer books the original five contracts and ten events
     assert.deepEqual(replay.calls, ['plan','board']);
     const original = f.chat.slice(0,12);
     assert.equal(boardEvents(original).length, 10);
-    assert.deepEqual(boardEvents(replay.chat), boardEvents(original));
+    // .281 Etappe 6 (E1-W3, W3-a; ENT-169, Fachplan E §D1): a new contract to clear a level is booked with the level's
+    // reference, the lower bound of its fixed boss span (an F level: 5) and the fixed type standard; the generator's
+    // number goes into its audit. The original .205 answer booked the clearance at the generator's level 3. Every other
+    // event and contract of the board call is the original's, unchanged
+    const w3a = (q) => (q.clear ? { ...q, level: 5, qtype: 'standard', audit: [...(q.audit || []), `quest level ${q.level} ${q.qtype} set to the level's clearance reference 5 standard`] } : q);
+    const expected = boardEvents(original).map((e) => (e.t === 'quest.created' ? { ...e, d: { ...e.d, quest: w3a(e.d.quest) } } : e));
+    assert.equal(expected.filter((e) => e.t === 'quest.created' && e.d.quest.clear).length, 1, 'one clearance on the board');
+    assert.deepEqual(boardEvents(replay.chat), expected);
     assert.equal(Object.keys(folded(replay.chat).quests).length, 5);
-    assert.deepEqual(folded(replay.chat).quests, folded(original).quests);
+    assert.deepEqual(folded(replay.chat).quests, Object.fromEntries(Object.entries(folded(original).quests).map(([id, q]) => [id, w3a(q)])));
 });
 
 test('an ambiguous species is never auto-corrected; publish only independently valid notices', async () => {

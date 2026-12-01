@@ -3,6 +3,7 @@ import { coinEvidence, numbersIn } from '../economy.js';
 import { findQuote, speechPassages, SPEECH_TAG } from './finance_evidence.js';
 import { narratedEvent } from './narration_evidence.js';
 import { heldUnits, tradeObject } from './trade.js';
+import { pieceObject } from './items.js';
 
 export const negotiators = state => state.meta?.runtime!=='v4' ? [] : Object.values(state.encounter?.combatants || {}).filter(c =>
     c.side === 'hostile' && c.fixed.sapient && state.entities[c.id]?.kind === 'npc' &&
@@ -382,7 +383,10 @@ export function allyReceiptEvents(s,content,reply) {
             else {
                 if(a.template) events.push({t:'item.changed',d:{id:m.id,item:a.template,qty:-p.qty}});
                 const id='obj.'+s.encounter.negotiation.id+'.'+m.id+'.'+p.object;
-                events.push({t:'object.created',d:{object:{id,kind:'item',name:a.name,qty:p.qty,holder:recipient,...a.gear?{profile:{...a.gear,kind:'gear'}}:{},source:{how:'given',from:m.id,template:a.template || a.wornTemplate || a.gear?.id}}}});
+                // .281 Etappe 6 (S3, I5; ENT-364): a piece or template no object stands behind becomes one of its own
+                // profile (src/v4/items.js pieceObject): a template by its id, a person's gear by its own values and Rank
+                events.push({t:'object.created',d:{object:pieceObject(content,a.wornTemplate || a.gear || a.template,
+                    {id,holder:recipient,qty:p.qty,source:{how:'given',from:m.id,template:a.template || a.wornTemplate || a.gear?.id}})}});
             }
         }
         const physical=events.at(-1);

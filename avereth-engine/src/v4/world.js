@@ -2621,7 +2621,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     if (ep) emit({ t: 'memory.recorded', d: { memory: ep } });
     for (const member of following(s)) if (member.combat && !s.entities[member.who].sheet) {
         materialise(s,content,dice,emit,member.who);
-        bindPartyEquipment(s,member.who,emit);
+        bindPartyEquipment(s,content,member.who,emit);
     }
     const fightFrom = events.length;
     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });

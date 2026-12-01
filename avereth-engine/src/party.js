@@ -1,5 +1,5 @@
 import { allyAssets, decisionOf } from './v4/surrender.js';
-import { profileOf, restoreOf, restoreEffect, rankRefusal, freeObjectId } from './v4/items.js';
+import { restoreOf, restoreEffect, rankRefusal, freeObjectId, gearProfile, wornPiece, pieceObject, pieceReturn } from './v4/items.js';
 import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee } from './party_rewards.js';
 import { deriveCharacter, fullMana } from './derived.js';
 import { hash32 } from './util.js';
@@ -323,14 +323,16 @@ function termsFrom(s, content, c, words, actor) {
 }
 
 // Name the already worn individual instance once. Its original stats and training stay on the sheet.
-export function bindPartyEquipment(s,who,emit) {
+// .281 Etappe 6 (S3, B7; ENT-364): through the one profile path (src/v4/items.js): the object gets the piece's own
+// profile (its Rank, never the wearer's), and the piece worn names that object and carries the same snapshot.
+export function bindPartyEquipment(s,content,who,emit) {
     const sheet=s.entities[who]?.sheet;
     for(const [slot,gear] of Object.entries(sheet?.equipment || {})) {
         if (!gear || typeof gear!=='object' || gear.object) continue;
         const id=freeObjectId(s,'obj.'+who+'.'+slot);
-        emit({t:'object.created',d:{object:{id,kind:'item',name:gear.name,qty:1,holder:{entity:who},
-            profile:{...gear,kind:'gear'},source:{how:'equipped',from:who}}}});
-        emit({t:'item.equipped',d:{id:who,slot,item:{...gear,object:id}}});
+        const object=pieceObject(content,gear,{id,holder:{entity:who},source:{how:'equipped',from:who}});
+        emit({t:'object.created',d:{object}});
+        emit({t:'item.equipped',d:{id:who,slot,item:object.profile ? wornPiece(object.profile,{id:gear.id,object:id,name:gear.name}) : {...gear,object:id}}});
     }
 }
 
@@ -406,7 +408,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
             const standardJoin=agreement.standard || (!agreement.terms.quest && !agreement.terms.loot && !member);
             const keep=prior?.phase==='accepted' && prior.terms.quest && prior.terms.quest!==agreement.terms.quest;
             memberEvent(member?.mode==='wait'?'wait':'follow',{...(keep?{quest_agreements:{...member.quest_agreements,[prior.terms.quest]:prior.id}}:{}),agreement:agreement.id,combat:standardJoin || member?.standard || agreement.terms.combat,...(standardJoin?{standard:true}:{})});
-            if (agreement.terms.combat) bindPartyEquipment(s,who,emit);
+            if (agreement.terms.combat) bindPartyEquipment(s,content,who,emit);
             if (agreement.amends && claimsOf(s).some(r=>r.who===who && r.source===agreement.terms.quest)) {
                 const amount=questFee(s.quests[agreement.terms.quest],agreement.terms);
                 if (amount!=null) claim(s,emit,agreement,agreement.terms.quest,amount,{amend:true});
@@ -427,24 +429,20 @@ export function partyDecision(s, content, command, source, actor, emit, contract
             !deed.toLowerCase().includes(asset.name.toLowerCase())) return failure('Quote the actual use of a held item.');
         const bag=asset.ref ? s.objects[asset.ref] : content.items.get(asset.template);
         if (c.act==='equip') {
-            const p=bag && (profileOf(content,bag) || bag);
+            // .281 Etappe 6 (S3, I5; ENT-364): the one profile path: the object's own snapshot, a template by its id
+            const p=bag ? gearProfile(content,asset.ref ? bag : asset.template) : null;
             if (!['armor','weapon'].includes(p?.slot) ||
                 rankRefusal(content,person.sheet.level,p) || qty!==1) return failure('No usable equipment choice.');
             const old=person.sheet.equipment[p.slot];
             if (asset.slot || asset.ref && old?.object===asset.ref) return failure('Already equipped.');
             if (asset.template) emit({t:'item.changed',d:{id:who,item:asset.template,qty:-1,why:'equipped'}});
-            if (typeof old==='string') emit({t:'item.changed',d:{id:who,item:old,qty:1,why:'unequipped'}});
-            else if (old && !old.object) {
-                const gear=old;
-                if (gear) emit({t:'object.created',d:{object:{id:freeObjectId(s,'obj.'+who+'.'+p.slot),kind:'item',name:gear.name,
-                    qty:1,holder:{entity:who},profile:{...gear,kind:'gear'},source:{how:'unequipped',from:who}}}});
-            }
+            for (const e of pieceReturn(s,content,who,p.slot,old)) emit(e);
             let equippedRef=asset.ref;
             if (asset.ref && asset.qty>1) {
                 equippedRef=freeObjectId(s,asset.ref+'.equipped');
                 emit({t:'object.moved',d:{id:asset.ref,qty:1,split:equippedRef,to:{entity:who}}});
             }
-            emit({t:'item.equipped',d:{id:who,slot:p.slot,item:equippedRef ? {...p,id:equippedRef,object:equippedRef,name:bag.name}:asset.template}});
+            emit({t:'item.equipped',d:{id:who,slot:p.slot,item:equippedRef ? wornPiece(p,{id:equippedRef,object:equippedRef,name:bag.name}):asset.template}});
         } else if (c.act==='use') {
             if (qty!==1 || asset.slot) return failure('Quote one actual use.');
             const sh=person.sheet,d=deriveCharacter(sh,content),effect=restoreOf(content,bag);
@@ -465,9 +463,10 @@ export function partyDecision(s, content, command, source, actor, emit, contract
                 if (asset.template) emit({t:'item.changed',d:{id:who,item:asset.template,qty:-qty}});
                 emit({t:'item.changed',d:{id:recipient,item:asset.template || asset.wornTemplate,qty}});
             } else {
+                // .281 Etappe 6 (S3, I5): a piece or template no object stands behind becomes one of its own profile
                 if (asset.template) emit({t:'item.changed',d:{id:who,item:asset.template,qty:-qty}});
-                emit({t:'object.created',d:{object:{id:freeObjectId(s,'obj.'+who+'.given'),kind:'item',name:asset.name,qty,
-                    holder:{entity:recipient},...(asset.gear?{profile:{...asset.gear,kind:'gear'}}:{}),source:{how:'given',from:who}}}});
+                emit({t:'object.created',d:{object:pieceObject(content,asset.wornTemplate || asset.gear || asset.template,
+                    {id:freeObjectId(s,'obj.'+who+'.given'),holder:{entity:recipient},qty,source:{how:'given',from:who}})}});
             }
         }
     } else if (c.act === 'pay') {

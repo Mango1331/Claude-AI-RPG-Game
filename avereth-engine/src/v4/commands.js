@@ -47,7 +47,7 @@ import { knownByName, boardPlaceEvents } from './known.js';
 import { resolvePlaceRef } from './place_book.js';
 import { stepFields, GATE_WORDS } from './movement.js';
 import { sectionStep, positionOf, ENTER, sectionsOf, afterPreview } from './sections.js';
-import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison } from './items.js';
+import { freeObjectId, useOf, spoiled, unitsOf, profileOf, rankRefusal, itemProfile, restoreOf, restoreEffect, namedSource, equipmentSlotKnown, offerCard, equipmentComparison, gearOf, wornPiece, pieceReturn } from './items.js';
 import { itemEffectOf, rulesetOf } from '../content.js';
 import { learningActivity, stoneActivation } from './growth.js';
 import { effectiveStats } from '../passives.js';
@@ -2018,11 +2018,14 @@ const HANDLERS = {
         if (o.profile === null) return { status: 'refused', reason: 'ordinary merchandise', line: `CANNOT EQUIP — ${o.name} has no combat equipment values.` };
         // Patch 7.1: a piece of his own (bought, looted, found) is worn with its own values, never those of a template of
         // the same name; a template item of the sheet as before
+        // .281 Etappe 6 (S3, I3, I5; ENT-364): the one profile path (src/v4/items.js): the piece worn carries the thing's
+        // whole snapshot; a template by its id (source.item), by a name only as items.js gearOf resolves it explicitly
         let own = !o.template ? profileOf(content, o) : null;
-        const tpl = own ? null : o.template || (content.items.has(o.source?.item) ? o.source.item : null) || [...content.items.entries()].find(([, i]) => normText(i.name) === normText(o.name))?.[0];
-        // a thing established before snapshots (an "iron sword" of the story): its values as its name gives them now
-        if (!own && !tpl) own = itemProfile(content, o);
-        const item = own?.kind === 'gear' ? { id: o.id, object: o.id, name: o.name, rank: own.rank, slot: own.slot, family: own.family, atk: own.atk, matk: own.matk, def: own.def, mdef: own.mdef, ...(own.requires_rank ? { requires_rank: own.requires_rank } : {}) } : tpl && content.items.get(tpl);
+        const tpl = own ? null : o.template || (content.items.has(o.source?.item) ? o.source.item : null) || gearOf(content, o.name)?.id;
+        // a thing established before snapshots (an "iron sword" of the story): its values as its name gives them now,
+        // unless it is typed as no equipment (I3: its use decides before a word of its name)
+        if (!own && !tpl && (!o.use || o.use === 'equipment')) own = itemProfile(content, o);
+        const item = own?.kind === 'gear' ? wornPiece(own, { id: o.id, object: o.id, name: o.name }) : tpl && content.items.get(tpl);
         if (!item?.slot || ['ammo', 'container'].includes(item.slot)) return { status: 'refused', reason: 'no gear values', line: `CANNOT EQUIP — the engine knows no gear values for ${o.name}.` };
         // Patch 7.1: ranked gear only up to his own Power-Rank (or the Rank the piece itself names)
         const compare = equipmentComparison(s, content, own || item);
@@ -2041,10 +2044,7 @@ const HANDLERS = {
             if (own) Object.assign(item, { id, object: id });
         }
         else emit({ t: 'object.consumed', d: { id: o.id, by: 'equipped' } });
-        if (current) {
-            if (typeof current === 'string') emit({ t: 'item.changed', d: { id: 'pc', item: current, qty: 1, why: 'unequipped' } });
-            else if (current.object && s.objects[current.object]) emit({ t: 'object.moved', d: { id: current.object, to: { entity: 'pc' } } });
-        }
+        for (const e of pieceReturn(s, content, 'pc', slot, current)) emit(e);
         emit({ t: 'item.equipped', d: { id: 'pc', slot, item: own ? item : tpl } });
         const vals = ['atk', 'matk', 'def', 'mdef'].filter((k) => item[k]).map((k) => `${k.toUpperCase()} ${item[k]}`).join(', ');
         return { status: 'resolved', line: `EQUIPS — ${item.name} (${slot}${vals ? `; ${vals}` : ''}). ${compare}` };
@@ -2065,9 +2065,8 @@ const HANDLERS = {
         if (!slot) return { status: 'refused', reason: 'not equipped', line: 'NOTHING TO DO — he has nothing like that equipped.' };
         const cur = eq[slot];
         emit({ t: 'item.equipped', d: { id: 'pc', slot, item: null } });
-        if (typeof cur === 'string') emit({ t: 'item.changed', d: { id: 'pc', item: cur, qty: 1, why: 'unequipped' } });
-        // Patch 7.1: a piece of his own goes back to his pack with its own values
-        else if (cur?.object && s.objects[cur.object]) emit({ t: 'object.moved', d: { id: cur.object, to: { entity: 'pc' } } });
+        // Patch 7.1: a piece of his own goes back to his pack with its own values (.281 Etappe 6: the one return path)
+        for (const e of pieceReturn(s, content, 'pc', slot, cur)) emit(e);
         return { status: 'resolved', line: `UNEQUIPS — ${typeof cur === 'string' ? content.items.get(cur)?.name || cur : cur.name}.` };
     },
 };

@@ -6,7 +6,7 @@
 import { rulesetOf as deliveryRuleset, speciesAnchor, speciesMatches } from '../content.js';
 import { deliveryStatus, confirmsOnly, nonphysicalDelivery, deliveryWhere, genericRecipient } from './delivery.js';
 import { nearDungeons, dungeonText, rankText, guildRecord, trueDungeonOf } from './dungeon.js';
-import { clearOf, clearDone, clearTarget, cullPopulation, slotNameOf, floorAt } from './living.js';
+import { clearOf, clearDone, clearTarget, clearReference, cullPopulation, slotNameOf, floorAt } from './living.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
 import { extractJsonObject } from './json.js';
 import { setFactEvents, perceivers, knows, truth, PC_FULL_NAME_FACT, PC_NAME_FACT } from '../knowledge.js';
@@ -1295,7 +1295,19 @@ export function bookBoard(s, content, need, listings, emit) {
         }
         // Patch 8: a level of a Dungeon to clear, booked with the contract (src/v4/living.js)
         const clear = need.c ? clearTarget(s, quest) : null;
-        if (clear) quest.clear = clear;
+        if (clear) {
+            quest.clear = clear;
+            // .281 Etappe 6 (E1-W3, W3-a; ENT-169; Fachplan E §D1 with Fachplan D §5.4's rule): the quest level of a new
+            // contract to clear a level is the level's reference, a point (the lower bound of its fixed boss span), with
+            // its fixed type; a number of the generator's outside it is set to it and noted in the audit, so the same
+            // level gives the same quest XP. The payout stays the generator's within the guide (audit as before); a hunt
+            // and a contract already booked keep their own
+            const ref = clearReference(s, content, clear);
+            if (ref && (ref.level !== quest.level || ref.qtype !== quest.qtype)) {
+                quest.audit = [...(quest.audit || []), `quest level ${quest.level} ${quest.qtype} set to the level's clearance reference ${ref.level} ${ref.qtype}`];
+                Object.assign(quest, { level: ref.level, qtype: ref.qtype });
+            }
+        }
         // Patch 8.1 (§3): the Dungeon its work lies in, a stable reference (its gate's waiver and its count read it)
         const where = need.c ? clear?.dungeon || l.dungeon || null : null;
         if (where) {

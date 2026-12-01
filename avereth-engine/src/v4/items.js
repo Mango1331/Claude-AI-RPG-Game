@@ -10,7 +10,7 @@
 //
 // The words of a thing's name decide (content/rules.json items), once, when the thing comes into his hands: the object
 // keeps its `use` and, for food, `fresh_until`. A document or a trophy is kept, never used up.
-import { normText, slug } from '../util.js';
+import { normText, slug, hash32 } from '../util.js';
 import { itemTemplateOf, restoreTemplateOf, weaponFamily } from '../content.js';
 import { rankOf, rankIndex } from '../derived.js';
 import { composerFunctions, composeTags, composeAspects } from '../skill_composer.js';
@@ -27,11 +27,23 @@ function patterns(content) {
 
 const words = (name) => ` ${normText(String(name || '')).replace(/[^a-z0-9]+/g, ' ').trim()} `;
 
-/** The content gear a name or template is (the staff, the robes, the clothes), or null. */
+/**
+ * The content gear a name or template is (the staff, the robes, the clothes), or null. A template id is its identity.
+ * .281 Etappe 6 (Wirtschaftsreview I5, ENT-364): a display name several templates share is resolved explicitly, never
+ * by their order in the file. Starter Longsword, Starter Arcane Staff and Starter Dagger each name two templates: the
+ * world's (starter_longsword ATK 6, a kit of content gear.json starter_kits, which the people of the world carry) and
+ * the creation kit of ruleset 2 (starter_longsword_r2 ATK 10, ruleset_kits only, Alaric's by its id). The name alone
+ * means the world's one; a sharing that no kit decides stays unresolved (null). A thing whose template or profile is
+ * known is resolved by that (templateProfile, gearProfile), never by its name.
+ */
 export function gearOf(content, ref) {
     if (typeof ref === 'string' && content.items.has(ref)) return content.items.get(ref);
     const n = normText(String(ref || ''));
-    return [...content.items.values()].find((i) => normText(i.name) === n) || null;
+    const named = [...content.items.values()].filter((i) => normText(i.name) === n);
+    if (named.length <= 1) return named[0] || null;
+    const world = new Set(Object.values(content.kits || {}).flat());
+    const own = named.filter((i) => world.has(i.id));
+    return own.length === 1 ? own[0] : null;
 }
 
 // The first receipt keeps its historical ID; separate partial transfers never overwrite an earlier split.
@@ -47,10 +59,15 @@ export function freeObjectId(state, base) {
  */
 export function useOf(content, o) {
     if (o?.use) return o.use;
-    const gear = gearOf(content, o?.template || o?.name);
+    // .281 Etappe 6 (I3, ENT-364): what the thing is typed as decides before a word of its name: its own profile (gear
+    // is equipment; an explicit null is an ordinary thing, whatever template shares its name), its template by id, and a
+    // creature's body material (loot.js object.material) is a material, never food by its species' name (a hare's pelt)
+    if (o?.profile?.kind === 'gear') return 'equipment';
+    const gear = o?.profile === null && !o?.template ? null : gearOf(content, o?.template || o?.name);
     if (gear?.slot && !['ammo', 'container'].includes(gear.slot)) return 'equipment';
     if (gear?.slot === 'ammo') return 'consumable';
     if (o?.kind === 'document' || o?.kind === 'trophy') return 'tool';
+    if (o?.kind === 'resource' && o?.material) return 'consumable';
     const p = patterns(content);
     const w = words(o?.name);
     if (p.food?.test(w)) return 'food';
@@ -269,11 +286,8 @@ export function itemProfile(content, { name, kind = 'item', effect = null, teach
         };
         return { ...p, value_cp: valueOf(content, p) };
     }
-    const tpl = gearOf(content, name);
-    if (tpl?.slot && !['ammo', 'container', 'quiver', 'clothing'].includes(tpl.slot)) {
-        const p = { kind: 'gear', base: tpl.id, title: tpl.name, rank: tpl.rank || 'F', quality: 'common', slot: tpl.slot, family: tpl.family || null, atk: tpl.atk || 0, matk: tpl.matk || 0, def: tpl.def || 0, mdef: tpl.mdef || 0 };
-        return { ...p, value_cp: valueOf(content, p) };
-    }
+    const tpl = templateProfile(content, gearOf(content, name)?.id);
+    if (tpl) return tpl;
     const g = gearKindOf(content, name);
     if (!g) return null;
     const r = rank || 'F';
@@ -282,6 +296,12 @@ export function itemProfile(content, { name, kind = 'item', effect = null, teach
         const [lo, hi] = ref[key] || [0, 0];
         return Math.max(1, Math.round((lo + q.at * (hi - lo)) * rankFactor(content, r)));
     };
+    // .281 Etappe 6 (Wirtschaftsreview I1, ENT-364; only recorded, not aligned): an F weapon has two value tables. With
+    // balance (market, find, reward, special loot) f_weapon_values 6/10/14/18/22 and the quality factor of its guide
+    // price; without it (the weapon a person is shown holding, src/engine.js heldWeapon; a thing established before
+    // snapshots, src/v4/commands.js equip) the reference curve ("fine sword" ATK 14 / 140 cp against ATK 8 / 64 cp).
+    // Whether a person's weapon follows the market table is an open balance question; the profile a piece got keeps
+    // its values on every path (gearProfile, wornPiece), whichever table set them.
     const vals = Object.fromEntries(Object.entries(g.values).map(([k, key]) => [k,
         r === 'E' && g.slot === 'weapon' ? (content.gear.instances.e_weapon_values?.[q.tier] ?? stat(key))
             : balance && r === 'F' && g.slot === 'weapon' ? (content.gear.instances.f_weapon_values?.[q.tier] ?? stat(key)) : stat(key)]));
@@ -336,13 +356,113 @@ export function priceAudit(content, p, price_cp, qty = 1) {
 }
 
 /**
- * The profile of a thing as it stands: its own snapshot; a loot piece of c.6.6.4 by its stored rank and gear values;
- * else null (an ordinary thing, or one established before snapshots: its kind's standard profile, src/content.js).
+ * The profile of a thing as it stands: its own snapshot; a loot piece of c.6.6.4 by its stored rank and gear values
+ * (the one profile path, gearProfile); else null (an ordinary thing, or one established before snapshots: its kind's
+ * standard profile, src/content.js).
  */
 export function profileOf(content, o) {
     if (o?.profile?.kind) return o.profile;
-    if (o?.gear?.slot) return { kind: 'gear', base: null, title: null, rank: o.rank || 'F', quality: 'common', slot: o.gear.slot, family: o.gear.family || (o.gear.slot === 'weapon' ? weaponFamily(content, o.name) || 'melee' : null), atk: o.gear.atk || 0, matk: o.gear.matk || 0, def: o.gear.def || 0, mdef: o.gear.mdef || 0 };
-    return null;
+    return o?.gear?.slot ? gearProfile(content, o) : null;
+}
+
+// ------------------------------------------------------------------------------------------------ .281 Etappe 6
+// The one profile path of a piece of equipment (Wirtschaftsreview S3, B7, I5; ENT-364, ENT-316; Fachplan E §B4 and its
+// supplement of 01.12.2026; Fachplan G §5.2): object or template → the piece worn → back to a concrete thing. The piece
+// worn carries the complete profile snapshot of what it was made from (`profile`): Rank, quality, values, base and
+// title, guide value and whatever a later profile holds (a trait of Fachplan G §5.1) go along without a change of code.
+// The flat values beside it are what the fight, the sheet and the cards read (src/derived.js), the same numbers. The
+// identity and the origin stay with the object behind the piece (`object`: held as consumed 'equipped' by Alaric, held
+// by the person who wears it), so it goes back, is given, sold, surrendered or looted as that object; only a piece no
+// object stands behind (a person's gear from their sheet, a template) becomes a new object, from its own profile. The
+// Rank of the one who wears or wore it is never the piece's (B7).
+
+const NO_PROFILE_SLOTS = ['ammo', 'container', 'quiver', 'clothing'];
+
+/** A content gear template's profile by its id, the template's identity (I5: two templates may share a name). */
+export function templateProfile(content, id) {
+    const tpl = typeof id === 'string' ? content.items.get(id) : null;
+    if (!tpl?.slot || NO_PROFILE_SLOTS.includes(tpl.slot)) return null;
+    const p = { kind: 'gear', base: tpl.id, title: tpl.name, rank: tpl.rank || 'F', quality: 'common', slot: tpl.slot, family: tpl.family || null, atk: tpl.atk || 0, matk: tpl.matk || 0, def: tpl.def || 0, mdef: tpl.mdef || 0 };
+    return { ...p, value_cp: valueOf(content, p) };
+}
+
+/**
+ * Object, template or piece worn → its gear profile, or null (no gear). A template by its id; a thing or piece with a
+ * snapshot by that snapshot (an explicit null: no gear); a thing or piece without one by its own stored values, its own
+ * Rank (stored, else stated in its name, else F: the values of a piece without a Rank are F values) and quality
+ * (stored, else common): a person's gear from their sheet, a creature's weapon, a loot piece of c.6.6.4.
+ */
+export function gearProfile(content, thing) {
+    if (typeof thing === 'string') return templateProfile(content, thing);
+    if (!thing || typeof thing !== 'object') return null;
+    if (thing.profile !== undefined) return thing.profile?.kind === 'gear' ? thing.profile : null;
+    if (thing.template) return templateProfile(content, thing.template);
+    if (typeof thing.id === 'string' && content.items.get(thing.id) === thing) return templateProfile(content, thing.id);
+    const g = thing.gear?.slot ? thing.gear : thing.slot ? thing : null;
+    if (!g || NO_PROFILE_SLOTS.includes(g.slot)) return null;
+    const p = { kind: 'gear', base: thing.base ?? null, title: thing.title ?? null, rank: thing.rank || rankInName(thing.name) || 'F', quality: thing.quality || 'common',
+        slot: g.slot, family: g.family || (g.slot === 'weapon' ? weaponFamily(content, thing.name) || 'melee' : null),
+        atk: g.atk || 0, matk: g.matk || 0, def: g.def || 0, mdef: g.mdef || 0, ...(thing.requires_rank ? { requires_rank: thing.requires_rank } : {}) };
+    return { ...p, value_cp: valueOf(content, p) };
+}
+
+/** Profile → the piece worn (sheet.equipment[slot]): its flat values and the whole snapshot. */
+export function wornPiece(profile, { id, object = null, name }) {
+    return { id, ...(object ? { object } : {}), name, rank: profile.rank, slot: profile.slot, family: profile.family ?? null,
+        atk: profile.atk || 0, matk: profile.matk || 0, def: profile.def || 0, mdef: profile.mdef || 0,
+        ...(profile.requires_rank ? { requires_rank: profile.requires_rank } : {}), profile };
+}
+
+/** A piece worn or a template → the concrete thing (object.created) when no object stands behind it, from its profile. */
+export function pieceObject(content, piece, { id, holder, qty = 1, source }) {
+    const profile = gearProfile(content, piece);
+    const name = typeof piece === 'string' ? content.items.get(piece)?.name || piece : piece.name;
+    return { id, kind: 'item', name, qty, holder, ...(profile ? { use: 'equipment', profile } : {}), source };
+}
+
+/**
+ * The piece leaving `who`'s slot → back into their possession, as it is: a template to their sheet; the object behind
+ * it to them (Alaric's from consumed 'equipped'; a person's object stays theirs); a piece no object stands behind as a
+ * new object of its own profile. Never lost, never doubled.
+ */
+export function pieceReturn(s, content, who, slot, piece) {
+    if (!piece) return [];
+    if (typeof piece === 'string') return [{ t: 'item.changed', d: { id: who, item: piece, qty: 1, why: 'unequipped' } }];
+    const o = piece.object ? s.objects?.[piece.object] : null;
+    if (o) return o.holder?.consumed === 'equipped' ? [{ t: 'object.moved', d: { id: o.id, to: { entity: who } } }] : [];
+    return [{ t: 'object.created', d: { object: pieceObject(content, piece, { id: freeObjectId(s, `obj.${who}.${slot}`), holder: { entity: who }, source: { how: 'unequipped', from: who } }) } }];
+}
+
+/**
+ * .281 Etappe 6 (E1-N1; ENT-107, ENT-170; Fachplan E §B4): the quality tier drawn by the weights of a Rank's starter gear
+ * (gear.json instances.npc_starter_quality[rank]) from key, deterministically (hash32, never the dice; the tiers in the
+ * order of the quality table, so the order of the weights in the file decides nothing), or null (no weights: F keeps its
+ * kit, D and above are not released).
+ */
+export function starterQuality(content, rank, key) {
+    const weights = content.gear?.instances?.npc_starter_quality?.[rank];
+    const tiers = weights ? (content.gear.instances.quality || []).map((q) => [q.tier, weights[q.tier] || 0]).filter(([, w]) => w > 0) : [];
+    const total = tiers.reduce((n, [, w]) => n + w, 0);
+    if (!total) return null;
+    let r = parseInt(hash32(String(key)), 16) % total;
+    return tiers.find(([, w]) => (r -= w) < 0)[0];
+}
+
+/**
+ * .281 Etappe 6 (E1-N1): a kit item of a person's class (a content template) as the piece of a Rank above F, through the
+ * one profile path: the kit item's base (the content gear base its name names, the longest), that Rank's values as an
+ * offer of it has them (gearOfferProfile: E weapons e_weapon_values, armor the reference curve) and the quality drawn
+ * from key (starterQuality). The piece worn carries the whole snapshot; its name is its quality and base ("Fine
+ * Longsword"), its Rank is the profile's. null when the Rank has no weights or the kit item no base (the F kit stays).
+ */
+export function starterPiece(content, kitItem, rank, key) {
+    const quality = kitItem ? starterQuality(content, rank, key) : null;
+    const w = quality ? words(kitItem.name) : '';
+    const base = quality ? gearBases(content).filter((b) => w.includes(words(b.name))).sort((a, b) => b.name.length - a.name.length)[0] : null;
+    const profile = base ? gearOfferProfile(content, { base: base.id, quality, what: `${rank}-Rank` }) : null;
+    if (profile?.kind !== 'gear' || profile.rank !== rank || profile.slot !== kitItem.slot) return null;
+    const title = (t) => t.replace(/\b[a-z]/g, (c) => c.toUpperCase());
+    return wornPiece(profile, { id: kitItem.slot === 'weapon' ? 'npc_weapon' : 'npc_armor', name: title(`${quality === 'common' ? '' : `${quality} `}${base.name}`) });
 }
 
 /**

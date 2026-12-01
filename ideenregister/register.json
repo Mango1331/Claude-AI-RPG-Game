@@ -4239,7 +4239,9 @@
     "NPC-14",
     "ENT-276",
     "ENT-309",
-    "ENT-314"
+    "ENT-314",
+    "ENT-323",
+    "ENT-333"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4309,10 +4311,14 @@
     [
      "Abnahme .279 §9 (Korrekturpaket GPT-279, eddeb001)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#gpt-279"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt."
   },
   {
    "id": "NPC-03",
@@ -8821,7 +8827,8 @@
     "QUEST-13",
     "ENT-111",
     "ENT-114",
-    "QUEST-14"
+    "QUEST-14",
+    "ENT-340"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -8868,9 +8875,13 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung E-B2",
      "recherche/AVERETH_276_FORSCHUNG_E_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#e-b2"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
-   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg)."
+   "beobachtung": "N14-B: bestehende volle Gildenbeförderung unverändert; spätere Teilstufen zählen nicht zur Beförderung (QUEST-13), keine Änderung am aktuellen Produkt. E-W3 beschließt spätere Ableitung stabilen Etagen-Questlevels; Boardbesitzstand bleibt bis gesonderter Umsetzung. E-B2 wahrt N14 (kein Gildencredit für Teilerfolg). Fachplan F F0: quest.created überschreibt vorhandene ID im Reducer; Anlage vor Buchung absichern, tatsächliche widersprüchliche Doppelanlage abweisen; legitime Wiederverwendung und Idempotenz schützen. Kein Statuswechsel."
   },
   {
    "id": "QUEST-09",
@@ -10418,7 +10429,9 @@
     "ENT-71",
     "ENT-306",
     "ENT-308",
-    "ENT-310"
+    "ENT-310",
+    "ENT-330",
+    "ENT-340"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10469,10 +10482,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
-   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten."
+   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe."
   },
   {
    "id": "UI-08",
@@ -11362,7 +11379,11 @@
    "siehe": [
     "ENT-256",
     "ENT-257",
-    "ENT-263"
+    "ENT-263",
+    "ENT-319",
+    "ENT-321",
+    "ENT-341",
+    "ENT-343"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11395,10 +11416,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
    "quellen_d": "T1, K19, 141#102–117, U05/U07",
-   "beobachtung": "Forschung F: echte Modelllatenz und geschätzte Offline-Hostkosten getrennt; reale Speicheranzahl und sichere Folgeeingabe noch messen."
+   "beobachtung": "Forschung F: echte Modelllatenz und geschätzte Offline-Hostkosten getrennt; reale Speicheranzahl und sichere Folgeeingabe noch messen. Fachplan F: fünf statt drei Speicherungen je Zug im Code, ca. 56 s bei 5.000 Nachrichten hochgerechnet, keine Hostmessung. User22 durchschnittlich P 13.442/N 11.394/X 15.148 Eingabetokens. 32K als konservative Tarifannahme; Gesamtkontext pro Rolle und Reserven messen."
   },
   {
    "id": "TECH-02",
@@ -11605,7 +11630,11 @@
     "ENT-267",
     "ENT-282",
     "ENT-287",
-    "ENT-302"
+    "ENT-302",
+    "ENT-322",
+    "ENT-325",
+    "ENT-341",
+    "ENT-343"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11663,10 +11692,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
-   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen. Fachplan I: tatsächliches Reed-Flats-Board-Echo, Lieferbeispiele derzeit unerreichbar; I-P0 neutralisiert gezielt. Lore Bridge und branch_register als technische Beobachtung für spätere Kontextpflege."
+   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen. Fachplan I: tatsächliches Reed-Flats-Board-Echo, Lieferbeispiele derzeit unerreichbar; I-P0 neutralisiert gezielt. Lore Bridge und branch_register als technische Beobachtung für spätere Kontextpflege. Fachplan F: flexibles Enginebudget getrennt vom Providerfenster; Qualität und Relevanz vor pauschaler Tokenkürzung, World Info und Gesamtprompt messen. GEAR MARKET situationsbezogen; F5 konkretisiert Umsetzung."
   },
   {
    "id": "TECH-06",
@@ -11751,7 +11784,9 @@
    "codebelege": [],
    "siehe": [
     "ENT-257",
-    "ENT-272"
+    "ENT-272",
+    "ENT-343",
+    "ENT-342"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11768,10 +11803,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ],
    "quellen_d": "141#102–117, P5",
-   "beobachtung": "Ergebnis in Forschung F weiterführen Forschung F: Präfixstabilität ca. 81–84 % geschätzt, keine gemeldeten Cache-Treffer in User21/22; Route/Tarifvergleich separat freigeben."
+   "beobachtung": "Ergebnis in Forschung F weiterführen Forschung F: Präfixstabilität ca. 81–84 % geschätzt, keine gemeldeten Cache-Treffer in User21/22; Route/Tarifvergleich separat freigeben. Featherless Chat öffentlich 32K Gesamtfenster, /v1/plan-Dokumentationsbeispiel 49.152; tatsächliche Kontogrenze ungeprüft. Developer-Modellgrenze nicht mit Chat-Tarif verwechseln. Kein automatischer Providerwechsel; ENT-257 getrennt budgetiert."
   },
   {
    "id": "TECH-08",
@@ -12940,7 +12979,7 @@
    },
    "besitzstand": "",
    "rest": "Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.",
-   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline).",
+   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen.",
    "bedingung": "Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen.",
    "leitplanke": "Keine schwächere Integritätsprüfung, kein Vertrauen allein in Revisionszähler oder Länge.",
    "einwaende": [],
@@ -12953,7 +12992,12 @@
     "TECH-21",
     "TECH-25",
     "ENT-262",
-    "ENT-264"
+    "ENT-264",
+    "ENT-321",
+    "ENT-329",
+    "ENT-337",
+    "ENT-338",
+    "ENT-339"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12966,6 +13010,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   },
@@ -12981,7 +13029,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -12999,7 +13047,16 @@
     "ENT-265",
     "ENT-271",
     "ENT-310",
-    "ENT-318"
+    "ENT-318",
+    "ENT-320",
+    "ENT-321",
+    "ENT-329",
+    "ENT-330",
+    "ENT-335",
+    "ENT-336",
+    "ENT-338",
+    "ENT-339",
+    "ENT-341"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13016,6 +13073,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   },
@@ -13031,7 +13092,7 @@
    },
    "besitzstand": "",
    "rest": "Räumungs-quest.ready gezielt vermeiden; Zählverträge mit alternative und erzählte Ziele schützen. Nullfelder und situative Vokabulare separat prüfen; keine pauschale Streichung historisch abgelehnter Deltas.",
-   "beobachtung": "User22-Offline-Gegenprobe: 24/24 weltgleich; 20/24 vollständig gleich nach Vergleichsnormalisierung, vier Unterschiede in Ablehnungsdaten; 22/24 Originalreplay, Modellverhalten offen.",
+   "beobachtung": "User22-Offline-Gegenprobe: 24/24 weltgleich; 20/24 vollständig gleich nach Vergleichsnormalisierung, vier Unterschiede in Ablehnungsdaten; 22/24 Originalreplay, Modellverhalten offen. Fachplan F korrigiert physische Nullfelder auf 3,8–4,1 % (vorher normalisierte Records), theoretisch ca. 0,4 s. Verschachtelte Nullfelder nur schemakonform auffüllen (F0); bezahlte F3A-Formatprobe zurückgestellt, später klein und separat freigeben; quest.ready mit D1a abstimmen.",
    "bedingung": "Gegenprobe auf aktuellem Produktstand, bezahlter semantischer A/B erst mit gesonderter Budgetfreigabe; Party- und Namenskorrekturen berücksichtigen.",
    "leitplanke": "Firewall und Weltfolgen unverändert, kein Extractor-Skip für erzählte Züge, keine Modellzusammenlegung.",
    "einwaende": [],
@@ -13043,7 +13104,10 @@
     "TECH-11",
     "ENT-260",
     "ENT-268",
-    "ENT-272"
+    "ENT-272",
+    "ENT-326",
+    "ENT-340",
+    "ENT-342"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13056,6 +13120,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   },
@@ -13071,7 +13139,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -13084,7 +13152,13 @@
     "ENT-269",
     "ENT-270",
     "ENT-304",
-    "ENT-318"
+    "ENT-318",
+    "ENT-319",
+    "ENT-328",
+    "ENT-332",
+    "ENT-336",
+    "ENT-340",
+    "ENT-341"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13105,6 +13179,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   },
@@ -13120,7 +13198,7 @@
    },
    "besitzstand": "",
    "rest": "Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.",
-   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen.",
+   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen. Fachplan F: Pflichtsockel 1.466–1.675 Tokens, Personenkontinuität nur 0–16 % der Züge mit Kandidaten, Begleitermechanik seit C-0 vollständig. npcContinuity auf .279 final ca. 0,55–0,59 s je Aufruf bei 5.000 Nachrichten. Quellenregister, Relevanz vor Textbau, legitime Identitätsauflösung vor Katalogkappen. Nach Featherless-Recherche F-P4 A+: 1.400 als Vergleich, 2.400 als erster flexibler Budgetkandidat, 3.200 bei belegtem Bedarf und gemessenem Gesamtkontext. Kein starres Sparbudget oder Profilwechsel.",
    "bedingung": "Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.",
    "leitplanke": "Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.",
    "einwaende": [],
@@ -13141,7 +13219,18 @@
     "ENT-302",
     "ENT-304",
     "ENT-316",
-    "ENT-318"
+    "ENT-318",
+    "ENT-319",
+    "ENT-322",
+    "ENT-323",
+    "ENT-324",
+    "ENT-325",
+    "ENT-331",
+    "ENT-332",
+    "ENT-333",
+    "ENT-334",
+    "ENT-341",
+    "ENT-343"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13162,6 +13251,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   },
@@ -13177,7 +13270,7 @@
    },
    "besitzstand": "",
    "rest": "Autoritativen Pfad aus geprüften, abgeleiteten Stützpunkten fortsetzen; bei Zweifel vollständiger Fold. Keine persistente zweite Wahrheit.",
-   "beobachtung": "Offline 66–94 % kürzere Foldzeit bei 1.000–5.000 Nachrichten, bytegleich an 600 geprüften Grenzen; bei 5.000 nur ca. 1,1 s geschätzte Ersparnis je Zug.",
+   "beobachtung": "Offline 66–94 % kürzere Foldzeit bei 1.000–5.000 Nachrichten, bytegleich an 600 geprüften Grenzen; bei 5.000 nur ca. 1,1 s geschätzte Ersparnis je Zug. Fachplan F: F6 erst nach F12 und tatsächlichem absolutem/relativem Hostnutzen. 25 % Engineanteil bei 2.500 Nachrichten nur Orientierung; sichere Revision und Voll-Fold-Rückfall.",
    "bedingung": "Nach F1, verlässlicher Invalidierung und Messung verbleibenden Nutzens; M2/Verify gegen Voll-Fold, periodische Vollprüfung, Reload/Swipe/Edit/Regenerate.",
    "leitplanke": "Nicht vor Revisionssicherheit; kein Rewrite; gesonderter Implementierungsauftrag.",
    "einwaende": [],
@@ -13191,7 +13284,10 @@
     "ENT-258",
     "ENT-262",
     "ENT-264",
-    "ENT-271"
+    "ENT-271",
+    "ENT-327",
+    "ENT-337",
+    "ENT-342"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -13204,6 +13300,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   }
@@ -21471,6 +21571,591 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-319",
+   "titel": "Kontextarchitektur vor großer Persistenzoptimierung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P1: A – Nach .280 und natürlicher Abnahme F-M0, F0 und geeignete F4a-Prüfungen, dann F5a/F5b; F12 modular anschließend, Priorität nach tatsächlicher Hostmessung. Unabhängige kleine Contentpflege nicht künstlich blockieren. Keine zusätzliche Produktfreigabe. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-21",
+    "TECH-23",
+    "TECH-24"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-320",
+   "titel": "Historische Anzeigen nach Bedarf rekonstruieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P2: A – Letzte 20 Antworten mit gespeicherten Anzeigen als Ausgangswert, ältere abgeleitete Anzeigen bei Bedarf rekonstruieren. Diagnose- und Originaldaten, Events, Revisions- und Swipe-Records zunächst erhalten; keine ungeprüfte Kürzung älterer Telemetrie/Modellantworten. Messung mit tatsächlich gewähltem K; Forschungsprobe behielt 20 Nachrichten, nicht 20 Antworten. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-21",
+    "ENT-259"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-321",
+   "titel": "Speicheranzahl nur mit gleichwertigem Integritätsnachweis senken",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P3: A – 5 auf 3 Speicherungen als Prüfziel, nicht garantierter Wert. Native Snapshots nur bei nachweislich identischem aktuellem Plattenstand quittieren, mit gleichwertigem Schutz vor fremden und parallelen Schreibern; Weltjob an verlässliches Host-Ende koppeln, sichere Folgeeingabe und Fehlerfortsetzung erhalten. Bei fehlendem Beweis bisheriger Speicherpfad. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-21",
+    "ENT-264"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-322",
+   "titel": "Kontextarchitektur mit messbarem zusätzlichem Budgetspielraum",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P4: A+ – Pflichtfelder und Regelkontingent vom flexiblen Budget trennen; Pflichtfelder nie abschneiden. 1.400 flexible Tokens als Vergleichsbasis, 2.400 als erster F5a-Planungskandidat, 3.200 bei belegtem Relevanzbedarf und ausreichender Gesamtkapazität. Keine pauschale Maximalauslastung des Providers und keine künstliche Kürzung nur zum Erhalt der alten 1.400. Tatsächliche Gesamtprompts je Rolle, Ausgabelimit, Reasoning, World Info und Reserve berücksichtigen; siehe Fachplan §11a. Persönliches ST-Profil unverändert. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "TECH-05",
+    "ENT-261",
+    "ENT-266"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-323",
+   "titel": "Bekannte Personen mit legitimer Identitätsbindung auflösen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P5: A mit GPT-FF-03 – Eindeutige Kurz-/Rufnamen als Kandidaten einer belegten Rückkehr oder Referenz auflösen; nicht allein wegen Namensgleichheit verbinden. Mehrdeutigkeit angemessen klären, distinct_from und legitime neue gleichnamige Individuen erhalten. Keine Namenskenntnis allein aus Identitätsauflösung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "NPC-02",
+    "ENT-276",
+    "ENT-314"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-324",
+   "titel": "Anlass- und Hinweiszeilen situativ priorisieren",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P6: A – Gebuchte PULSE-Tatsache dieses Zuges Pflichtinformation, sonst relevante Kontinuität; G-Anlasszeilen Kontinuität. Höchstens zwei optionale Anlasszeilen als anfänglicher Richtwert, keine Kürzung zwingender Fakten. Relevanz vor bloßer Menge. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "WELT-01",
+    "NPC-16",
+    "ENT-261"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-325",
+   "titel": "Ausrüstungsmarkt situationsabhängig statt pauschal",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P7: A – Vollständigen GEAR MARKET bei Handel oder tatsächlichem Bezug einblenden (auch Kaufabsicht, Ausrüstungsauskunft und mehrteilige Handlung); sonst kompakter Hinweis. Vorab Referenzauflösung und Schutzfälle prüfen. Bei ausreichender Kapazität notwendige Daten nicht nur zur Tokenersparnis entfernen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "TECH-05",
+    "ENT-267"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-326",
+   "titel": "Bezahlten Extractor-A/B-Vergleich zurückstellen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P8: B – Nach korrigiertem physischem Nullfeldanteil (3,8–4,1 %) und theoretisch ca. 0,4 s Ersparnis reine Formatoptimierung zurückstellen. Wenn später sinnvoll, zunächst kleiner repräsentativer A/B, nur bei aussichtsreichem Ergebnis erweitern; keine Freigabe der 160 Aufrufe. F0-Parserrobustheit unabhängig. ENT-260 bleibt als bedingte spätere Möglichkeit gültig. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-22",
+    "TECH-11",
+    "ENT-260"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-327",
+   "titel": "Fold-Optimierung erst nach gemessenem Restbedarf",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P9: A mit GPT-FF-12 – Nach F12 absolute und relative verbleibende Zeitersparnis im Host messen. Vorgeschlagene 25-%-Schwelle Engineanteil bei 2.500 Nachrichten Orientierung, kein Automatismus. F6 nur bei tatsächlich lohnendem Nutzen und separater Umsetzung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-25",
+    "TECH-20",
+    "ENT-271"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-328",
+   "titel": "Optionaler Audit und gestaffelte Regressionen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P10: A – Optionales #audit mit validateState und Logscan; keine automatische Langzeitprüfung pro Spielzug, keine obligatorische neue CI. Schnelle Regressionen und gezielte paketbezogene Schutzprüfungen, Langläufe nach Risiko und Meilenstein. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-23",
+    "ENT-269",
+    "ENT-304"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-329",
+   "titel": "Mechanischen actionPrefix mit Speicherform abstimmen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P11: A – An neuer Buildgrenze Anzeige- und reine Telemetriefelder aus actionPrefix ausnehmen, bereits mit F12-1 koordinieren. Eingabe- und Autoritätsbindung, Identitäts-/ID-Saat sowie Swipe/Edit/Regenerate und laufende Entwürfe im Build schützen; keine Migrationspflicht über Builds. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-21",
+    "ENT-264"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-330",
+   "titel": "Geeignete Fallbacks ohne sicheren Browserkontext",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "F-P12: A – ID-Erzeugung mit geeignetem Fallback für HTTP-LAN; transparent machen, dass Web Locks HTTPS/localhost benötigen. Fallback darf keinen gleichwertigen tabübergreifenden Speicherschutz vortäuschen; ohne sicheren Nachweis konfliktträchtige Schreibvorgänge absichern oder verweigern. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-21",
+    "UI-07",
+    "TECH-14"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-331",
+   "titel": "Pflichtbudget ist Richtwert, kein Kürzungslimit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-01: Pflichtfelder dürfen auch bei Budgetüberschreitung nicht entfallen. Pflichtbudget ist Richtwert und Diagnose, keine harte Kürzungsgrenze. Provider-Gesamtlimit bleibt eine reale Grenze; bei drohendem Überlauf zunächst optionale Daten verdichten, niemals Autoritätsfakten still auslassen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "ENT-266"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-332",
+   "titel": "Semantisch relevante Kontextinhalte prüfen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-02: Kontextabnahme prüft tatsächlich benötigte Fakten, Personen und Erinnerungen, nicht bloß das Vorhandensein eines Abschnitts. Relevante Perspektive, Aktualität und Zuordnung prüfen; keine bloße Trefferquote irgendeiner Erinnerung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "TECH-23",
+    "ENT-270"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-333",
+   "titel": "Identität statt Namensgleichheit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-03: Personen- und Gegenstandsauflösung benötigt legitime Identitätsbindung. Namensgleichheit allein genügt nicht; verschiedene gleichnamige Personen und Gegenstände bleiben möglich. Perspektivfilter vor Auswahl. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "NPC-02",
+    "ENT-267"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-334",
+   "titel": "Erreichbarkeit und Wachstum aller Katalogstufen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-04: Katalogkappen dürfen referenzierte, erreichbare und mechanisch benötigte Inhalte nicht unzugänglich machen. Auch Kurzlisten und geschützte Stufen auf Wachstum prüfen. Dynamische Kappen sind Relevanzwerkzeuge, keine unnötigen mechanischen Grenzen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "ENT-267",
+    "ENT-296"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-335",
+   "titel": "Diagnose- und Originaldaten zunächst erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-05: Historische abgeleitete Anzeigen dürfen entfallen, notwendige Diagnose- und Originaldaten bleiben zunächst erhalten. Keine ungeprüfte Löschung älterer Telemetrie, Kontextkopien oder Modellantworten; gesonderte Entscheidung bei tatsächlich relevantem Größenbedarf. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-21",
+    "ENT-259",
+    "ENT-265"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-336",
+   "titel": "Historische Rekonstruktion im aktuellen Build absichern",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-06: Rekonstruktionsabnahme berücksichtigt aktuelle Renderer, historische Zustände, Swipe-Alternativen und Edit-Archive. Sichere Wiederherstellung innerhalb eines Builds bleibt verpflichtend; die 143/143 .277-Proben allein sind kein Nachweis für .279+-Kampflinie und alle Revisionen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-21",
+    "TECH-23",
+    "ENT-265"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-337",
+   "titel": "Aktualitätsnachweis vor autoritativer Buchung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-07: Inkrementelle Revisionscaches dürfen keine veralteten autoritativen Buchungen ermöglichen. Verlässlicher Aktualitätsnachweis vor dem Commit; Vollabgleich, solange fremde In-place-Änderungen nicht zuverlässig erkannt werden. Cache für unverbindliche UI-Abfragen zulässig, Schattenmodus zum Nachweis. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-25",
+    "ENT-264"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-338",
+   "titel": "Gleichwertiger vollständiger Persistenzbeweis",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-08: Vollständiger Persistenzbeweis bleibt dem bisherigen Integritätsniveau gleichwertig. Keine bloße Quittierung oder schwächere Prüfung anhand von Revision, Größe oder ungeprüftem Cache. 53-/64-Bit-Digest allein ist kein kollisionsfreier Ersatz des vollständigen Inhaltsvergleichs; geeignetes überprüfbares Verfahren und Rückfall vorsehen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-21",
+    "ENT-264"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-339",
+   "titel": "Speicherform und actionPrefix gemeinsam planen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-09: Verengung von actionPrefix und neue Speicherform gemeinsam abstimmen. Entfallene Anzeigen dürfen keine mechanischen Revisionen, Identitäten oder laufenden HUD-Eingaben verfälschen; Änderung schon mit F12-1 an Buildgrenze, nicht erst am Ende von F12-3. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-20",
+    "TECH-21"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-340",
+   "titel": "Kleine Bestandskorrekturen ohne Schutzabschwächung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-10: F0 korrigiert nur tatsächlich erlaubte Nullfeld-Auslassungen; doppelte Vertragsanlagen möglichst vor der Buchung verhindern. Bestehende idempotente Schutzmechanismen erhalten, unerwartete Wiederholung diagnostizieren statt jeden wirkungslosen Fall zur Fold-Sperre zu machen. branch_register und UUID-Fallback gezielt. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-22",
+    "TECH-23",
+    "QUEST-08",
+    "UI-07"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-341",
+   "titel": "Risikoangemessene Host- und Kontextmessung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-11: Hostmessung anhand vorhandener Zustände und weniger repräsentativer Züge. Umfangreiche Wiederholungen nur bei Sicherheitsfragen oder unklaren Ergebnissen. Pro Rolle tatsächliche Gesamttokens inklusive World Info, Geschichte, Output-/Reasoningreserve und p95 erfassen; keine unbelegten Maximalwerte aus Mittelwerten ableiten. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-01",
+    "TECH-21",
+    "TECH-23",
+    "TECH-24",
+    "ENT-263",
+    "ENT-302"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-342",
+   "titel": "Kleine A/B-Messung und absoluter Foldnutzen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-12: Extractor-A/B zunächst klein und ergebnisabhängig gestalten. Bezahlte Messungen weiterhin gesondert freigeben. F6 nach absolutem und relativem gemessenem Nutzen beurteilen. Persönliches Featherless Chat-Abo ist für menschlich gesteuertes Rollenspiel, automatisierte Messungen offline oder gesondert freigegebene geeignete Route. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-22",
+    "TECH-25",
+    "TECH-11",
+    "ENT-260",
+    "ENT-272"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-343",
+   "titel": "Provider-Gesamtfenster und Engine-Teilbudget trennen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless)",
+   "gueltig": "gilt",
+   "grund": "GPT-FF-13: Ergänzung nach Nutzerauftrag zur Featherless-Recherche: reguläres Chat-Fenster konservativ 32.768 als Planungsannahme, tatsächliches Kontolimit über /v1/plan und Modellgrenze separat verifizieren (offizielles Beispiel 49.152 widerspricht allgemeiner 32K-Angabe). Bei bisheriger Narrator-Ausgabekappe 4.096 als vorsichtiger erster Richtwert Gesamteingabe ca. 24.000 Tokens; tatsächliche Ausgabe-/Reasoningreserve und jeweilige Rolle berücksichtigen. Keine Provider- oder Profiländerung, keine automatische kostenpflichtige Route; 1.400/2.400/3.200 sind flexible Engine-Teilbudgets, nicht Providerlimits. Persönliche Route ist nicht tokenbepreist; Qualität vor marginaler Tokenersparnis, Geschwindigkeit und reale Kontextgrenze weiterhin messen. Keine künstliche Aufblähung des Verlaufs oder Pflichtfelderverlust. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan F)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-24",
+    "TECH-05",
+    "TECH-07",
+    "TECH-01",
+    "ENT-257",
+    "ENT-261"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
+     "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
     ]
    ]
   }

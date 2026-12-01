@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 318 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 343 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -567,6 +567,31 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-316](ideenregister/REGISTER.md#ent-316) | Gute Produktpfade erhalten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 | [ENT-317](ideenregister/REGISTER.md#ent-317) | Geometrieentscheidung getrennt von UI-Projektion | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 | [ENT-318](ideenregister/REGISTER.md#ent-318) | Strukturelle Fehler vor Content-Ausbau, Wartung gebündelt | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-319](ideenregister/REGISTER.md#ent-319) | Kontextarchitektur vor großer Persistenzoptimierung | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-320](ideenregister/REGISTER.md#ent-320) | Historische Anzeigen nach Bedarf rekonstruieren | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-321](ideenregister/REGISTER.md#ent-321) | Speicheranzahl nur mit gleichwertigem Integritätsnachweis senken | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-322](ideenregister/REGISTER.md#ent-322) | Kontextarchitektur mit messbarem zusätzlichem Budgetspielraum | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-323](ideenregister/REGISTER.md#ent-323) | Bekannte Personen mit legitimer Identitätsbindung auflösen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-324](ideenregister/REGISTER.md#ent-324) | Anlass- und Hinweiszeilen situativ priorisieren | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-325](ideenregister/REGISTER.md#ent-325) | Ausrüstungsmarkt situationsabhängig statt pauschal | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-326](ideenregister/REGISTER.md#ent-326) | Bezahlten Extractor-A/B-Vergleich zurückstellen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-327](ideenregister/REGISTER.md#ent-327) | Fold-Optimierung erst nach gemessenem Restbedarf | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-328](ideenregister/REGISTER.md#ent-328) | Optionaler Audit und gestaffelte Regressionen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-329](ideenregister/REGISTER.md#ent-329) | Mechanischen actionPrefix mit Speicherform abstimmen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-330](ideenregister/REGISTER.md#ent-330) | Geeignete Fallbacks ohne sicheren Browserkontext | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-331](ideenregister/REGISTER.md#ent-331) | Pflichtbudget ist Richtwert, kein Kürzungslimit | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-332](ideenregister/REGISTER.md#ent-332) | Semantisch relevante Kontextinhalte prüfen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-333](ideenregister/REGISTER.md#ent-333) | Identität statt Namensgleichheit | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-334](ideenregister/REGISTER.md#ent-334) | Erreichbarkeit und Wachstum aller Katalogstufen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-335](ideenregister/REGISTER.md#ent-335) | Diagnose- und Originaldaten zunächst erhalten | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-336](ideenregister/REGISTER.md#ent-336) | Historische Rekonstruktion im aktuellen Build absichern | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-337](ideenregister/REGISTER.md#ent-337) | Aktualitätsnachweis vor autoritativer Buchung | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-338](ideenregister/REGISTER.md#ent-338) | Gleichwertiger vollständiger Persistenzbeweis | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-339](ideenregister/REGISTER.md#ent-339) | Speicherform und actionPrefix gemeinsam planen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-340](ideenregister/REGISTER.md#ent-340) | Kleine Bestandskorrekturen ohne Schutzabschwächung | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-341](ideenregister/REGISTER.md#ent-341) | Risikoangemessene Host- und Kontextmessung | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-342](ideenregister/REGISTER.md#ent-342) | Kleine A/B-Messung und absoluter Foldnutzen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
+| [ENT-343](ideenregister/REGISTER.md#ent-343) | Provider-Gesamtfenster und Engine-Teilbudget trennen | festgelegt | Nutzer (Fachplan F, 01.12.2026; Empfehlungen einschließlich Anpassung an Featherless) | gilt |
 
 ## Historische Quellen
 

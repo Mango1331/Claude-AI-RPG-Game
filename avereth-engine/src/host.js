@@ -106,8 +106,48 @@ export function absoluteMismatch(state, e) {
     // took a fight in story mode
     if (e?.t === 'encounter.updated' && d?.encounter?.id && state.encounter?.id !== d.encounter.id)
         return `fight ${d.encounter.id} is not running${state.encounter ? ` (${state.encounter.id} is)` : ''}: an earlier booking is missing`;
+    // .282 K1 (GPT-281-E1-03, E7-04/05, Etappe 1 T6-Grenze): the remaining prior states a booking depends on, read only
+    // from the state before it, never a new judgement of what the player did. Each holds for every whole history (its
+    // producer checked the same state when it booked); records without the field (older forms) are read as before.
+    // the end of a fight belongs to the fight that runs
+    if (e?.t === 'encounter.ended' && typeof d?.id === 'string' && state.encounter?.id !== d.id)
+        return `fight ${d.id} is not running${state.encounter ? ` (${state.encounter.id} is)` : ''}: an earlier booking is missing`;
+    // a contract's step starts from the status it had when it was booked (a repetition of the same status stays harmless)
+    if (e?.t === 'quest.status' && typeof d?.from === 'string') {
+        const q = state.quests?.[d.id];
+        if (q && q.status !== d.from && q.status !== d.to)
+            return `${d.id} is ${q.status}, not ${d.from}: an earlier booking is missing`;
+    }
+    // a promotion from the rank he holds, on the contracts that earned it (need: recorded since .282)
+    if (e?.t === 'guild.promoted') {
+        const m = state.guild?.membership;
+        if (!m) return 'promotion without a Guild membership: an earlier booking is missing';
+        if (typeof d?.from === 'string' && m.rank !== d.from) return `promotion from ${d.from}, but he is ${m.rank}: an earlier booking is missing`;
+        if (Number.isInteger(d?.need)) {
+            const done = Object.values(state.quests || {}).filter((q) => q.kind === 'guild_contract' && q.status === 'completed' && (q.result ?? 'full') === 'full' && q.rank === m.rank).length;
+            if (done < d.need) return `promotion on ${done}/${d.need} ${m.rank} contracts: an earlier booking is missing`;
+        }
+    }
+    // a learning goal bound to a manual, or granted from one, needs that manual in his hands at that moment (growth.js
+    // grantSource checked it); a manual an earlier edit took from him leaves the grant without its source
+    if (e?.t === 'growth.bound' && d?.source?.kind === 'material' && !heldByPc(state, d.source.object))
+        return `${d.goal} bound to ${d.source.name || d.source.object}, which he does not hold: an earlier booking is missing`;
+    if (e?.t === 'skill.learned' && typeof d?.goal === 'string') {
+        const g = state.growth?.goals?.[d.goal];
+        if (!g) return `${d.skill} learned from goal ${d.goal}, which is not open: an earlier booking is missing`;
+        if (['material', 'stone'].includes(g.source?.kind) && !heldByPc(state, g.source.object))
+            return `${d.skill} learned from ${g.source.name || g.source.object}, which he does not hold: an earlier booking is missing`;
+    }
     const sheet = d && typeof d.id === 'string' ? state.entities?.[d.id]?.sheet : null;
     if (!sheet) return null;
+    // his free Stat Points are never spent while a fight runs or is about to begin (#assign refuses it, ENT-357)
+    if (e.t === 'stat.assigned' && d.id === 'pc' && (state.encounter || state.pending_combat?.length))
+        return 'Stat Points assigned during a fight: an earlier booking is missing';
+    // a level-up follows the level before it and its threshold (need: recorded since .282)
+    if (e.t === 'level.up' && Number.isInteger(d.need) && Number.isInteger(sheet.level) && d.level !== sheet.level + 1)
+        return `level ${d.level} after level ${sheet.level}: an earlier booking is missing`;
+    if (e.t === 'level.up' && Number.isInteger(d.need) && Number.isInteger(sheet.xp) && (sheet.xp < d.need || sheet.xp - d.need !== d.xp_after))
+        return `level ${d.level} needs ${d.need} XP, he has ${sheet.xp}: an earlier booking is missing`;
     // .281 F4a (M6, as above): an assignment spends points the sheet has (its level-up deleted, the points went negative)
     if (e.t === 'stat.assigned' && Number.isInteger(d.amount) && Number.isInteger(sheet.free_points) && d.amount > sheet.free_points)
         return `${d.amount} points assigned of ${sheet.free_points} free: an earlier booking is missing`;
@@ -119,6 +159,7 @@ export function absoluteMismatch(state, e) {
         return `XP ${sheet.xp} + ${d.amount} is not the recorded ${d.xp}: an earlier booking is missing`;
     return null;
 }
+const heldByPc = (state, id) => { const o = state.objects?.[id]; return !!o && o.holder?.entity === 'pc' && (o.qty ?? 1) >= 1; };
 function applyFolded(state, e) {
     const mismatch = absoluteMismatch(state, e);
     if (mismatch) throw new Error(mismatch);

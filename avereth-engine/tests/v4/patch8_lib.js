@@ -117,11 +117,18 @@ export async function delve(g, name, { root = CATA, parent = root, text = '*I go
 }
 /** Alaric strong enough for an F/E Dungeon (a test's precondition, not play). */
 export function hero(g, level = 40) {
+    // .282 K1 (ENT-357): Stat Points are never assigned in a running or beginning fight, in the fold too; a test that
+    // makes him strong mid-fight sets the sheet the same points would give (a precondition, not play)
+    const s = g.state();
+    const fight = !!s.encounter || (s.pending_combat || []).length > 0;
+    const sheet = fight ? structuredClone(s.entities.pc.sheet) : null;
+    if (sheet) Object.assign(sheet, { level, xp: 0, stats: { ...sheet.stats, INT: sheet.stats.INT + 60, VIT: sheet.stats.VIT + 40, WIL: sheet.stats.WIL + 20 } });
     inject(g, [
-        { t: 'level.up', d: { id: 'pc', level, free_points: 120, favored: [], xp_after: 0 } },
-        { t: 'stat.assigned', d: { id: 'pc', stat: 'INT', amount: 60 } },
-        { t: 'stat.assigned', d: { id: 'pc', stat: 'VIT', amount: 40 } },
-        { t: 'stat.assigned', d: { id: 'pc', stat: 'WIL', amount: 20 } },
+        ...(fight ? [{ t: 'entity.updated', d: { id: 'pc', set: { sheet } } }] : [
+            { t: 'level.up', d: { id: 'pc', level, free_points: 120, favored: [], xp_after: 0 } },
+            { t: 'stat.assigned', d: { id: 'pc', stat: 'INT', amount: 60 } },
+            { t: 'stat.assigned', d: { id: 'pc', stat: 'VIT', amount: 40 } },
+            { t: 'stat.assigned', d: { id: 'pc', stat: 'WIL', amount: 20 } }]),
         { t: 'resource.changed', d: { id: 'pc', resource: 'hp', value: 400 } },
         { t: 'resource.changed', d: { id: 'pc', resource: 'mp', value: 300 } },
     ]);

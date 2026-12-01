@@ -42,6 +42,15 @@ const ENTER = { type: 'go', to: { new: 'into the dungeon' }, quote: 'walk into t
 const into = (name = 'First Gallery of Glimmerdeep') => ({ 1: { arrived: true, at: { new: { name, kind: 'interior', parent: GROTTO } }, with: null } });
 
 // ------------------------------------------------------------------------------------------------ A. the gate (§1-3)
+
+/**
+ * A test's precondition: the contract as it would have been booked (its own quest.created in the record is amended).
+ * .282 K1 (GPT-281-E1-01): a second quest.created no longer replaces a contract, so the booking itself carries it.
+ */
+function amendContract(g, id, patch) {
+    for (const m of g.chat) for (const e of m.extra?.avereth?.events || []) if (e.t === 'quest.created' && e.d.quest.id === id) Object.assign(e.d.quest, structuredClone(patch));
+}
+
 test('8.1 gate 1: at the gate the gate\'s own fee is on offer at once (before he tries to enter), in the catalog as the gate\'s, once', async () => {
     const g = live(17);
     assert.equal(g.state().scene.at, GROTTO);
@@ -148,7 +157,7 @@ test('8.1 gate 6 (§3): a Guild contract for work in this Dungeon (its q.dungeon
     await g.reply('The watchman names the toll.', { expected: {}, deltas: [] });
     assert.equal(g.state().offers[GATE_OFFER].status, 'open');
     // a contract booked under 8.1 carries its Dungeon (bookBoard); the live one predates it
-    inject(g, [{ t: 'quest.created', d: { quest: { ...g.state().quests[QUEST], dungeon: GROTTO, floor: 1 } } }]);
+    amendContract(g, QUEST, { dungeon: GROTTO, floor: 1 });
     assert.equal(waiverOf(g.state(), content, GROTTO)?.id, QUEST);
     assert.match(gateCard(g.state(), content, GROTTO).join('\n'), /Fee: Waived — authorized contract \("Cull the Crystal Beetles of Glimmerdeep's Outer Grottos"\)/);
     const before = coin(g);
@@ -510,7 +519,7 @@ test('8.1 board 4 (§12, live #12): "wool cart notice — taken" while the board
 
 test('8.1 board 5: the contract\'s memory says its goal, count, payout and status are its whole terms; its HUD count is the booked number', async () => {
     const g = live(17);
-    inject(g, [{ t: 'quest.created', d: { quest: { ...g.state().quests[QUEST], dungeon: GROTTO, objectives: g.state().quests[QUEST].objectives.map((o) => (o.verb === 'DEFEAT' ? { ...o, qty: 2 } : o)) } } }]);
+    amendContract(g, QUEST, { dungeon: GROTTO, objectives: g.state().quests[QUEST].objectives.map((o) => (o.verb === 'DEFEAT' ? { ...o, qty: 2 } : o)) });
     await say(g, '*i look around*');
     const u = g.chat.findLastIndex((m) => m.is_user);
     assert.match(turnBlock(g.chat, u, content, {}).context.text, /payout: 60 cp \(paid only by the Guild on explicit accepted turn-in\) \| these are its whole terms: no clause the story adds binds it/);

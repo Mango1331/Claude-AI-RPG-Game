@@ -114,6 +114,19 @@ function ensureKnowledge(state, who) {
     return state.knowledge[who];
 }
 
+/**
+ * .282 K1 (GPT-281-E3-05/C.1): the order of the log for the events whose order a later right depends on: a contract
+ * going active (domain.js quest.status) and an individual's end in a fight (death, flight, surrender). A fold index
+ * (no event of its own, the same for every fold of the same history): one counter, its value stamped where it is read.
+ */
+export function orderMark(state) {
+    state.marks = (state.marks || 0) + 1;
+    return state.marks;
+}
+function endMark(state, id) {
+    (state.end_marks ||= {})[id] = orderMark(state);
+}
+
 function nextId(state, prefix) {
     state.seq += 1;
     return `${prefix}${state.seq}`;
@@ -186,6 +199,8 @@ export function applyEvent(state, e) {
                 if (k === 'descriptors') ent.descriptors = uniq([...(ent.descriptors || []), ...v]);
                 else ent[k] = clone(v);
             }
+            // .282 K1: a flight or a surrender ends an individual's part in a fight, in the order of the log (endMark)
+            if (d.set?.fled || d.set?.surrendered_to) endMark(state, d.id);
             break;
         }
         case 'quest.party_work': {
@@ -434,6 +449,7 @@ export function applyEvent(state, e) {
             break;
         case 'entity.status':
             state.entities[d.id].status = d.status;
+            if (d.status === 'dead') endMark(state, d.id);
             if (d.status === 'dead' && state.entities[d.id].sheet) state.entities[d.id].sheet.hp = 0;
             break;
         // ------------------------------------------------------------------ encounter

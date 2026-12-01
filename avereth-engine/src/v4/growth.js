@@ -611,8 +611,10 @@ function grant(s, content, g, chosen) {
     const def = defineSkill(s, content, comp.def);
     if (def.errors.length) return { errors: def.errors };
     const s1 = after(s, def.events);
-    const learn = learnSkill(s1, content, 'pc', def.skill.id, `learned ${sourceNote(g.source)} (${g.id})`);
-    if (learn.errors.length) return { errors: learn.errors };
+    const learned = learnSkill(s1, content, 'pc', def.skill.id, `learned ${sourceNote(g.source)} (${g.id})`);
+    if (learned.errors.length) return { errors: learned.errors };
+    // .282 K1 (GPT-281-E7-04): the goal it was learned from, so the fold can hold the grant to its source
+    const learn = { ...learned, events: learned.events.map((e) => e.t === 'skill.learned' ? { ...e, d: { ...e.d, goal: g.id } } : e) };
     const close = { t: 'growth.closed', d: { goal: g.id, skill: def.skill.id, name: def.skill.name } };
     return { events: [...def.events, ...learn.events, close], state: after(s1, [...learn.events, close]), skill: def.skill };
 }

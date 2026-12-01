@@ -69,7 +69,10 @@ test('F0 (2): a contract created again in a stored history neither stops the fol
     inject(g, [again]);
     const fold = foldChat(g.chat);
     assert.equal(foldBlock(fold), null, 'no fold stop: a whole stored history folds as it always did');
-    assert.match((fold.state.quests[quest.id].audit || []).join('\n'), /quest\.created repeated at turn \d+: replaced the active contract of the same id/, 'until .280: replaced silently');
+    // .282 K1 (GPT-281-E1-01): the repetition no longer replaces the contract it meets (until .281 it did, with an audit line)
+    assert.match((fold.state.quests[quest.id].audit || []).join('\n'), /quest\.created repeated at turn \d+: kept the active contract of the same id/, 'until .280: replaced silently');
+    assert.equal(fold.state.quests[quest.id].title, 'Twice', 'until .281: the other terms replaced the active contract');
+    assert.equal(fold.state.quests[quest.id].status, 'active');
     assert.throws(() => checkEvents({ state: State, content }, prior, [again], 'r281'), /contract created twice/, 'until .280: the Prüfer let it pass');
     // the producer picks a free id before it books: a board read again on the same day lists new ids beside the old ones
     const s = structuredClone(JSON.parse(fs.readFileSync(new URL('./fixtures/run13_boards.json', import.meta.url))).states[8]);

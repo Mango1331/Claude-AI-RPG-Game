@@ -78,7 +78,11 @@ for (const status of ['completed', 'abandoned']) test(`Batch3 a ${status} Clear 
     assert.notEqual(commit(s, q).result?.ok, false);
     assert.equal(clearDone(s, q).ok, false);
     const dungeon = s.dungeons[q.clear.dungeon];
-    applyEvent(s, { t: 'dungeon.cleared', d: { id: dungeon.id, cycle: dungeon.cycle + 1, floor: 1, credit: 'pc', pc: 3, others: 0, total: 3, turn: s.turn + 1, minute: s.clock.minute } });
+    // .282 K1 (GPT-281-E3-01): a new clear is the clear of the renewed level (only the first clear of the instance that
+    // stands credits a contract; until .281 this test booked a clear of cycle+1 on the old, cleared instance)
+    dungeon.cycle += 1;
+    dungeon.run.floors[1] = { ...dungeon.run.floors[1], cycle: dungeon.cycle, instance: `l1c${dungeon.cycle}`, cleared: null };
+    applyEvent(s, { t: 'dungeon.cleared', d: { id: dungeon.id, cycle: dungeon.cycle, instance: `l1c${dungeon.cycle}`, floor: 1, credit: 'pc', pc: 3, others: 0, total: 3, turn: s.turn + 1, minute: s.clock.minute } });
     assert.equal(clearDone(s, q).ok, true);
 });
 

@@ -104,7 +104,10 @@ test('157 old own clear does not fulfill newer contract or become credited to ot
  x.run.floors[1].cleared.credit='others';assert.match(clearDone(s,q).text,/^cleared by another company; the contract stays his/);
  x.clears.push({floor:1,credit:'pc',turn:12});assert.equal(clearDone(s,q).ok,false,'the record of clears grants nothing');
  Object.assign(q,{id:'quest.t157',status:'active',taker:'pc'});s.quests[q.id]=q;
- applyEvent(s,{t:'dungeon.cleared',d:{id:root,cycle:x.cycle+1,floor:1,credit:'pc',pc:3,others:0,total:3,turn:12,minute:0}});
+ // .282 K1 (GPT-281-E3-01): only the first clear of the instance that stands credits a contract; his new clear is the
+ // one of the renewed level (until .281 this test booked a clear of cycle+1 on the old, already cleared instance)
+ x.cycle+=1;x.run.floors[1]={...x.run.floors[1],cycle:x.cycle,instance:`l1c${x.cycle}`,cleared:null};
+ applyEvent(s,{t:'dungeon.cleared',d:{id:root,cycle:x.cycle,instance:`l1c${x.cycle}`,floor:1,credit:'pc',pc:3,others:0,total:3,turn:12,minute:0}});
  assert.equal(clearDone(s,q).ok,true,'the clear he made while it was his credits it');
 });
 test('157 tactical display has one target snapshot and preserves action/refusal log',()=>{

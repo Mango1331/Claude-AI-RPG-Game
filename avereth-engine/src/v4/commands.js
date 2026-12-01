@@ -2019,7 +2019,7 @@ const HANDLERS = {
         if (!hallOf(s, s.scene.at)) return { status: 'refused', reason: 'not at a Guild hall', line: 'CANNOT ASK FOR PROMOTION — only at a Guild hall.' };
         const p = promotion(s, content);
         if (!p.eligible) return { status: 'refused', reason: p.reason, line: `NOT ELIGIBLE — ${p.text || p.reason}.` };
-        emit({ t: 'guild.promoted', d: { rank: p.next, from: membership(s).rank } });
+        emit({ t: 'guild.promoted', d: { rank: p.next, from: membership(s).rank, need: content.rules.guild.promotion_contracts ?? 5 } });
         setFactEvents(s, { s: 'pc', p: 'guild_rank', o: p.next, source: { kind: 'engine' }, importance: 0.7 }).forEach(emit);
         return { status: 'resolved', line: `PROMOTION — the desk confirms: ${p.text}; he is examined and rises to ${p.next}.` };
     },

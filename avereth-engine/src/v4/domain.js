@@ -286,10 +286,15 @@ export function applyDomainEvent(state, e) {
             // is read as the fold always read it (no fold stop, the same state for every whole history), but no longer
             // silently: the contract it replaced is named in the new one's audit, and the Prüfer
             // (tools/replay/mechanical_invariants.mjs) refuses it.
+            // .282 K1 (GPT-281-E1-01): a repetition no longer replaces the contract it meets: the contract stays as it
+            // stands (terms, progress, anchor, clear credit) and the repetition is only noted in its audit. The Prüfer
+            // still refuses it in a record; the fold does not stop (ENT-340)
             const prior = state.quests[d.quest.id];
+            if (prior) {
+                prior.audit = [...(prior.audit || []), `quest.created repeated at turn ${state.turn}: kept the ${prior.status} contract of the same id`].slice(-5);
+                break;
+            }
             state.quests[d.quest.id] = clone(d.quest);
-            if (prior) state.quests[d.quest.id].audit = [...(d.quest.audit || []),
-                `quest.created repeated at turn ${state.turn}: replaced the ${prior.status} contract of the same id`].slice(-5);
             // .281 Etappe 12 (Dungeonreview V3, ENT-353): the level a contract is to clear is a booked field (guild.js
             // bookBoard since Patch 8.1); every reader at run time reads only q.clear (living.js clearOf). A contract booked
             // without it (an older campaign's, a board of the older path) gets it here, once, from its own words at its
@@ -320,7 +325,9 @@ export function applyDomainEvent(state, e) {
             if (d.result) q.result = d.result;
             if (d.tier) q.tier = d.tier;
             if (Array.isArray(d.perf)) q.perf = [...d.perf];
-            q.history = [...(q.history || []), { turn: state.turn, minute: state.clock.minute, status: d.to, ...(d.at ? { at: d.at } : {}), ...(d.step ? { step: d.step } : {}), ...(d.by ? { by: d.by } : {}) }];
+            // .282 K1: going active is stamped with the order of the log (state.js orderMark; living.js sinceTaken)
+            const mark = d.to === 'active' ? (state.marks = (state.marks || 0) + 1) : null;
+            q.history = [...(q.history || []), { turn: state.turn, minute: state.clock.minute, status: d.to, ...(d.at ? { at: d.at } : {}), ...(d.step ? { step: d.step } : {}), ...(d.by ? { by: d.by } : {}), ...(mark ? { mark } : {}) }];
             // 4.3.0-c.6.6.5: a Guild contract turned in is filed at the desk with its slip; the slip leaves his pack (also
             // for contracts completed before this build: their stored completion files them on replay, nothing else
             // changes). Accepted, READY or refused contracts keep theirs; so does the Guild plate

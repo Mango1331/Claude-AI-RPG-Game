@@ -40,11 +40,13 @@ export function awardXp(sheet, amount, content, reason, who = 'pc') {
     const cls = sheet.class ? content.classes.get(sheet.class) : null;
     events.push({ t: 'xp.changed', d: { id: who, xp, amount, reason } });
     while (xp >= level * content.rules.progression.xp_to_next_per_level) {
-        xp -= level * content.rules.progression.xp_to_next_per_level;
+        // .282 K1: the threshold it took is recorded beside it (host.js absoluteMismatch reads it in the fold)
+        const need = level * content.rules.progression.xp_to_next_per_level;
+        xp -= need;
         level += 1;
         events.push({
             t: 'level.up', d: {
-                id: who, level, xp_after: xp, free_points: content.rules.progression.free_points_per_level,
+                id: who, level, xp_after: xp, need, free_points: content.rules.progression.free_points_per_level,
                 favored: content.rules.progression.favored_growth_per_level > 0 && cls ? cls.favored : [], rank: rankOf(level, content),
             },
         });

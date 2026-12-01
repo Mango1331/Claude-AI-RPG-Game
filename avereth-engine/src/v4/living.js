@@ -251,12 +251,17 @@ export function applyLivingEvent(state, e) {
         case 'dungeon.ahead': x.ahead = d.ahead ? clone(d.ahead) : null; break;
         case 'dungeon.slot': { const sl = slotOf(); if (sl && current()) Object.assign(sl, clone(d.set)); break; }
         case 'dungeon.part': if (current()) x.run.floors[d.floor].parts += 1; break;
-        case 'dungeon.cleared':
-            if (current()) x.run.floors[d.floor].cleared = { turn: d.turn, minute: d.minute, credit: d.credit };
+        case 'dungeon.cleared': {
+            // .282 K1 (GPT-281-E3-01): only the first valid clear of the instance that stands earns anything. A clear of a
+            // renewed instance (its event belongs to another) or of one already cleared credits no contract; a credit once
+            // earned stays (creditContracts keeps the first)
+            const first = current() && !x.run.floors[d.floor].cleared;
+            if (first) x.run.floors[d.floor].cleared = { turn: d.turn, minute: d.minute, credit: d.credit };
             // the record of clears is a display (the last 24); no right is read from it
             x.clears = [...(x.clears || []), clone(d)].slice(-24);
-            if (d.credit === 'pc') creditContracts(state, d);
+            if (d.credit === 'pc' && first) creditContracts(state, d);
             break;
+        }
         case 'dungeon.reset':
             x.cycle = d.cycle;
             x.cycle_start = d.cycle_start;
@@ -315,7 +320,7 @@ export const expiredOf = (s, id) => !!s.entities?.[id]?.expired;
  * status fact its death books; its flight); the same turn at no earlier minute counts. Without either mark (an older
  * record) it counts, as before. Returns (q, id) => boolean; the deaths are read once, when first asked.
  */
-function sinceTaken(s) {
+export function sinceTaken(s) {
     let deaths = null;
     const endOf = (id) => {
         const e = s.entities[id];
@@ -328,6 +333,13 @@ function sinceTaken(s) {
     const before = (a, b) => a.turn < b.turn || (a.turn === b.turn && a.minute != null && b.minute != null && a.minute < b.minute);
     return (q, id) => {
         const taken = (q.history || []).findLast((h) => h.status === 'active');
+        // .282 K1 (GPT-281-E3-05/C.1): the order of the log itself: an end (death, flight, surrender) after the contract
+        // went active counts; an end before it, at the same turn and minute too, does not, and an end without its mark
+        // does not count either. A contract whose going active has no mark is read as before
+        if (taken?.mark != null) {
+            const end = s.end_marks?.[id];
+            return end != null && end > taken.mark;
+        }
         const end = taken ? endOf(id) : null;
         return !end || end.turn == null || !before(end, taken);
     };

@@ -1,0 +1,149 @@
+[
+ {
+  "engine": "engine277/avereth-engine",
+  "version": "4.3.0-c.6.6.277",
+  "planner_system": {
+   "chars": 47717,
+   "tokens": 11097
+  },
+  "planner_system_fight": {
+   "chars": 18539,
+   "tokens": 4312
+  },
+  "planner_system_private_quests": {
+   "chars": 48280,
+   "tokens": 11228
+  },
+  "extractor_system": {
+   "chars": 54062,
+   "tokens": 12573
+  },
+  "narrator_contract_v4": {
+   "chars": 38054,
+   "tokens": 8850
+  },
+  "narrator_situational_rules": {
+   "count": 4,
+   "chars": 904,
+   "tokens": 211,
+   "max": [
+    "loot",
+    268
+   ]
+  },
+  "narrator_output_line": {
+   "chars": 317,
+   "tokens": 74
+  },
+  "board": {
+   "at_message": 7,
+   "rank": "Novice",
+   "system": {
+    "chars": 7295,
+    "tokens": 1697
+   },
+   "user": {
+    "chars": 957,
+    "tokens": 223
+   }
+  }
+ },
+ {
+  "engine": "engine279f/avereth-engine",
+  "version": "4.3.0-c.6.6.279",
+  "planner_system": {
+   "chars": 48065,
+   "tokens": 11178
+  },
+  "planner_system_fight": {
+   "chars": 18887,
+   "tokens": 4393
+  },
+  "planner_system_private_quests": {
+   "chars": 48628,
+   "tokens": 11309
+  },
+  "extractor_system": {
+   "chars": 55110,
+   "tokens": 12817
+  },
+  "narrator_contract_v4": {
+   "chars": 38528,
+   "tokens": 8960
+  },
+  "narrator_situational_rules": {
+   "count": 4,
+   "chars": 904,
+   "tokens": 211,
+   "max": [
+    "loot",
+    268
+   ]
+  },
+  "narrator_output_line": {
+   "chars": 317,
+   "tokens": 74
+  },
+  "board": {
+   "at_message": 7,
+   "rank": "Novice",
+   "system": {
+    "chars": 7295,
+    "tokens": 1697
+   },
+   "user": {
+    "chars": 957,
+    "tokens": 223
+   }
+  }
+ },
+ {
+  "engine": "/home/user/base280/avereth-engine",
+  "version": "4.3.0-c.6.6.280",
+  "planner_system": {
+   "chars": 48065,
+   "tokens": 11178
+  },
+  "planner_system_fight": {
+   "chars": 18887,
+   "tokens": 4393
+  },
+  "planner_system_private_quests": {
+   "chars": 48628,
+   "tokens": 11309
+  },
+  "extractor_system": {
+   "chars": 55523,
+   "tokens": 12913
+  },
+  "narrator_contract_v4": {
+   "chars": 38528,
+   "tokens": 8960
+  },
+  "narrator_situational_rules": {
+   "count": 4,
+   "chars": 904,
+   "tokens": 211,
+   "max": [
+    "loot",
+    268
+   ]
+  },
+  "narrator_output_line": {
+   "chars": 317,
+   "tokens": 74
+  },
+  "board": {
+   "at_message": 7,
+   "rank": "Novice",
+   "system": {
+    "chars": 7295,
+    "tokens": 1697
+   },
+   "user": {
+    "chars": 957,
+    "tokens": 223
+   }
+  }
+ }
+]

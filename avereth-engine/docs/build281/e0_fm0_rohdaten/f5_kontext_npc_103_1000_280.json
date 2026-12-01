@@ -1,0 +1,91 @@
+[
+ {
+  "chat": "npc_103/chat_1000.jsonl",
+  "engine": "/home/user/base280/avereth-engine",
+  "messages": 1000,
+  "turns": 30,
+  "tokens_median": 1697,
+  "tokens_max": 1911,
+  "overflow_turns": 1,
+  "overflow_turns_small": 1,
+  "dropped": {
+   "named": 12,
+   "relevant": 30,
+   "lore": 29,
+   "present": 20,
+   "dungeon": 23,
+   "party": 6,
+   "settlement": 3
+  },
+  "dropped_with_small_crowd": {
+   "lore": 30,
+   "relevant": 26,
+   "party": 1,
+   "settlement": 1,
+   "dungeon": 14,
+   "named": 3
+  },
+  "delivered": {
+   "header": 30,
+   "where": 30,
+   "pc": 30,
+   "creation": 30,
+   "npc_compact": 30,
+   "companions": 30,
+   "roster": 27,
+   "present": 10,
+   "settlement": 27,
+   "npc_continuity": 3,
+   "party": 24,
+   "help": 30,
+   "envelope": 30,
+   "resolved": 30,
+   "report": 30,
+   "lore": 1,
+   "named": 8,
+   "guild_authority": 26,
+   "price_contract": 25,
+   "dungeon": 2,
+   "corrections": 1
+  },
+  "social": {
+   "turns_with_continuity": 28,
+   "allowance_zero": 23,
+   "entries_kept": 3,
+   "entries_dropped": 75,
+   "turns_all_dropped": 25,
+   "turns_some_dropped": 1,
+   "allowance_sum": 542
+  },
+  "social_small_crowd": {
+   "turns_with_continuity": 30,
+   "allowance_zero": 1,
+   "entries_kept": 58,
+   "entries_dropped": 28,
+   "turns_all_dropped": 3
+  },
+  "tokens_avg_per_turn": {
+   "guild_authority": 229,
+   "npc_compact": 213,
+   "resolved": 154,
+   "party": 126,
+   "companions": 115,
+   "help": 106,
+   "envelope": 101,
+   "price_contract": 100,
+   "header": 87,
+   "present": 78,
+   "pc": 77,
+   "report": 74,
+   "where": 59,
+   "roster": 58,
+   "named": 32,
+   "settlement": 29,
+   "creation": 20,
+   "npc_continuity": 10,
+   "dungeon": 8,
+   "lore": 6,
+   "corrections": 1
+  }
+ }
+]

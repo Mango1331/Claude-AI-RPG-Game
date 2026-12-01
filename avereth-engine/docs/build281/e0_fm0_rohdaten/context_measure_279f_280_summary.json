@@ -1,0 +1,107 @@
+{
+ "old": "4.3.0-c.6.6.279",
+ "now": "4.3.0-c.6.6.280",
+ "budget": 1400,
+ "turns": 1070,
+ "errors": 0,
+ "all": {
+  "n": 1070,
+  "oldMean": 1567,
+  "nowMean": 1567,
+  "deltaMean": 0,
+  "deltaMedian": 0,
+  "deltaP90": 0,
+  "deltaMin": 0,
+  "deltaMax": 0
+ },
+ "byKind": {
+  "fight": {
+   "n": 101,
+   "oldMean": 1535,
+   "nowMean": 1535,
+   "deltaMean": 0,
+   "deltaMedian": 0,
+   "deltaP90": 0,
+   "deltaMin": 0,
+   "deltaMax": 0
+  },
+  "conversation": {
+   "n": 46,
+   "oldMean": 1631,
+   "nowMean": 1631,
+   "deltaMean": 0,
+   "deltaMedian": 0,
+   "deltaP90": 0,
+   "deltaMin": 0,
+   "deltaMax": 0
+  },
+  "companions": {
+   "n": 11,
+   "oldMean": 1978,
+   "nowMean": 1978,
+   "deltaMean": 0,
+   "deltaMedian": 0,
+   "deltaP90": 0,
+   "deltaMin": 0,
+   "deltaMax": 0
+  },
+  "other": {
+   "n": 912,
+   "oldMean": 1562,
+   "nowMean": 1562,
+   "deltaMean": 0,
+   "deltaMedian": 0,
+   "deltaP90": 0,
+   "deltaMin": 0,
+   "deltaMax": 0
+  }
+ },
+ "sectionsAdded": {},
+ "sectionsRemoved": {},
+ "droppedOld": {
+  "lore": 828,
+  "settlement": 201,
+  "dungeon": 125,
+  "relevant": 830,
+  "goals": 111,
+  "present": 186,
+  "learning_sources": 2,
+  "named": 33,
+  "features": 11,
+  "party": 14,
+  "quests": 3
+ },
+ "droppedNow": {
+  "lore": 828,
+  "settlement": 201,
+  "dungeon": 125,
+  "relevant": 830,
+  "goals": 111,
+  "present": 186,
+  "learning_sources": 2,
+  "named": 33,
+  "features": 11,
+  "party": 14,
+  "quests": 3
+ },
+ "newlyDropped": {},
+ "mustDropped": [],
+ "social": {
+  "turns": 1070,
+  "inFight": 0,
+  "allowance": {
+   "conversation": 0,
+   "other": 0
+  },
+  "usedMax": 179,
+  "withEntries": 100,
+  "withDropped": 162,
+  "cardsMean": 0.4,
+  "companionTurns": 11
+ },
+ "extractorSystem": {
+  "old": 12881,
+  "now": 12977,
+  "delta": 96
+ }
+}

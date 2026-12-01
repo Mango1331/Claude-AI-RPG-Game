@@ -1,0 +1,355 @@
+{
+ "rows": [
+  {
+   "id": "GPT-280-01",
+   "titel": "Autoritative Etappe bestimmt, aber nicht überall gelesen",
+   "etappe": "2",
+   "status": "statisch belegt",
+   "ursache": "REISE_ETAPPE",
+   "beleg": "Statische Codeprüfung. Die vorhandenen Tests r280_travel.test.js:38/51/88/94/196/203 decken nur Fälle ab, in denen die gehaltene Etappe zugleich das letzte GO ist; dort ist der Rückgriff auf das letzte GO unschädlich. Keine eigene Probe.",
+   "code": "src/v4/world.js:1194-1199 (legAt/legStart/outsideLeg), 1243-1248 roadParty (expected.with aller GO; followers/solo vom letzten GO), 1249-1262 bookRoadStop (1250 roadStop=false vor der Startprüfung 1251; 1254 auth.gos.at(-1)), 1272 passingEvidence (auth.gos.at(-1).to), 1281-1294 bookPassingPoint (1282/1283/1286), 1472 Korrekturziel auth.gos.at(-1), 2913-2927 companions (2916 along.with aller GO), 3441-3448 arrive (Solofilter nur bei go.to===id); src/v4/commands.js:319-325 companionOf (ohne travelsAlone), 630-679 journey.continue, 813-821 back-GO ohne followers/solo",
+   "kurz": "Fenster, Start und Fortsetzung kommen aus legAt (world.js:2311). Buchung, Gruppe, Durchgangsevidenz und Korrektur lesen dagegen das letzte GO oder alle GOs. Die Markierung roadStop/passPoint fällt außerdem vor der Startortprüfung, sodass ein Halt verloren geht, wenn eine lokale Meldung vor dem arrive des Vorschritts kommt. Korrektur: ein Etappenobjekt je Antwort (GO, Start, Fenster, Ziel, with, followers, solo), das alle genannten Stellen lesen; die Markierung erst nach bestandener Startprüfung zurücksetzen.",
+   "entscheidungsbedarf": "Keiner (ENT-311/313/349). Als Protokollpunkt: Verhalten, wenn der lokale Vorschritt gar nicht erreicht wird (kein Halt ohne begonnene Etappe, keine ungefragte Bewegung)."
+  },
+  {
+   "id": "GPT-280-02",
+   "titel": "Benannter Halt bestätigt auch eine andere Ankunft",
+   "etappe": "2",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "REISE_HALTBESTAETIGUNG",
+   "beleg": "scratchpad e0/gpt_fable279/reise/g02_named_stop.mjs, Fall B: Halt an 'Crooked Ford' (new-Ref über person.new.at), danach arrive am Ziel Warrens. Ergebnis: kein road_halt, keine Korrektur 'did not reach', die Folgeperson (Hausierer am Ziel) wird am Halt anwesend gebucht. Vergleichsfall A (Realm-Halt): road_halt, scene_context und Korrektur. Fall C (Wiederholung derselben Ref): ok.",
+   "code": "src/v4/world.js:1465 onTheStop (nur String-IDs), 1468, 1470-1471 `stopBooked && (stopBooked !== roadWindow || onTheStop(d.at))` → travel ok; Leser von travel.ok: 1357 (scene_context), 2559, 2753-2754 (Escort/Delivery-Bereitschaft); stopAlias 459/461/1238/1676; Test tests/v4/r280_travel.test.js:51-56 (nur Realm-Halt)",
+   "kurz": "Ist ein benannter Punkt gebucht (stopBooked ≠ roadWindow), wird jede gehaltene Ankunft als ok gewertet. Der Standort bleibt am Halt, aber Folgeschritte werden nicht abgelehnt, und der Erzähler erhält keine Korrektur. Korrektur: ok nur, wenn d.at auf das Fenster, den gebuchten Punkt oder dessen Alias (stopAlias.key, da onTheStop nur Strings kennt) auflöst; sonst road_halt mit Korrektur.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "GPT-280-03",
+   "titel": "Empfängerentscheidung im Lernpfad anders als in der Engine",
+   "etappe": "4",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "NAMEN_EMPFAENGER",
+   "beleg": "scratchpad e0/gpt_fable279/namen/g03_g04_evidence.mjs, Teil 2, am User22-Original M54. Eingabe 'I whisper to Maren that my name is Alaric': pcSaysName liefert told=['maren',[npc.maren]], die Engine bucht also nur Maren. pcNameSourceCheck(Tobin, from:pc) liefert dagegen told:pc. Rot.",
+   "code": "src/knowledge.js:214-249 pcSaysName (told 238-246; written 230-231 ohne Leser-, Negations- und Bezugsprüfung), 461-493 pcNameSourceCheck (listener 471, says 472 nur .spoken); src/engine.js:1127-1156 discloseName (vocatives 1137-1142, addressed 1144-1146, toAll 1147); Aufrufer src/delta.js:586, 637",
+   "kurz": "Der Lernpfad wertet nur spoken aus und lässt jeden anwesenden, aufmerksamen Zuhörer zu. Die Engine wertet told, Vokativ und Adressat aus. Korrektur: eine gemeinsame Empfängerfunktion in knowledge.js für beide Pfade; der written-Zweig braucht Leser und Verneinungsprüfung.",
+   "entscheidungsbedarf": "Teilweise: Was als 'tatsächliche Hörbarkeit' gilt, ist offen. Die Engine behandelt jede gezielte Anrede heute exklusiv (auch ohne Flüstern), GPT lehnt pauschale Exklusivität ab. Bauen: gleiche Entscheidung in beiden Pfaden (ENT-314). Protokollieren: die Mithörregel ohne neue Wortliste."
+  },
+  {
+   "id": "GPT-280-04",
+   "titel": "Wörtliches thread.said belegt auch gegenteiligen Inhalt",
+   "etappe": "4",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "EVIDENZ_SAID_INHALT",
+   "beleg": "scratchpad e0/gpt_fable279/namen/g03_g04_evidence.mjs, Teil 1. Prosa '\"I will not join tomorrow,\" Dole said. Dole walked out.' mit Aussage 'Dole will join Alaric tomorrow': mit said (volles oder verkürztes Zitat) → true, also rot (2 von 6 Fällen). Ohne said, als Paraphrase 'Count me in' und bei Aussage nach dem Weggang korrekt.",
+   "code": "src/knowledge.js:421 NEGATIVE, 431-459 spokeBeforeLeaving, 438-441 means (der verbatim-Zweig prüft nur Teilstring, ohne negative()); src/v4/world.js:2011-2015 wentAfterSpeaking → Thread trotz Weggang zugelassen; Test tests/v4/r280_evidence.test.js:96-105",
+   "kurz": "Das said bindet Sprecher und Zeitpunkt, ersetzt aber die Polaritäts- und Inhaltsprüfung. Korrektur: im verbatim-Zweig zusätzlich negative(zitat)===negative(statement) prüfen, nur in diesem Autoritätspfad.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "GPT-280-05",
+   "titel": "Bandwahl beim Einzelangriff ohne Nebenaktion nicht gebunden",
+   "etappe": "4",
+   "status": "statisch belegt",
+   "ursache": "KAMPF_BANDBINDUNG",
+   "beleg": "Statische Codeprüfung. F17-Test r280_party.test.js:157-164 prüft nur die Phase (Angriff plus Schritt).",
+   "code": "src/action_input.js:53 lowerActionSelection(attack) ohne band/aim, 71-97 validatePhase (94-95 expected_band nur in Phase), 363-370 Bandprüfung nur in der Vorschau; src/combat.js:1469 orderedPhase, 1496-1497 expected_band-Prüfung; src/engine.js:195 phase nur bei intent.phase; src/action_composer.js:468-479 (Fallback von byFoe auf altes choice.band), 622-623 (Zielklick setzt choice.band nicht zurück), 487 Label zeigt bei aim=target das Band",
+   "kurz": "Ohne Nebenaktion gehen band und aim verloren. Der Angriff folgt der Identität des Ankergegners, sodass das gewählte Band still wandert. Ist das gewählte Ziel nicht mehr verfügbar, deutet selectChoice es zur Bandwahl um. Korrektur: aim/band im Einzelintent mitführen und dieselbe expected_band-Prüfung anwenden; kein Rückfall vom Ziel auf das Band; Label unterscheidet 'Ziel X' und 'Band Y'.",
+   "entscheidungsbedarf": "Keiner (ENT-308)"
+  },
+  {
+   "id": "GPT-280-06",
+   "titel": "Taktische Führung für alle statt je Begleiter; Entwurfsbindung",
+   "etappe": "4",
+   "status": "statisch belegt",
+   "ursache": "TAKTIK_FUEHRUNG_JE_BEGLEITER",
+   "beleg": "Statische Codeprüfung. V3-Test r280_party.test.js:108-121 und Host line279 (49/49) prüfen nur einen Begleiter. Hostprobe mit zwei Begleitern und gemischter Abrede nötig.",
+   "code": "src/ui/model/tactic_ask.js:26 asked.every(tacticalLead); src/v4/party_actions.js:52 tacticalLead, 113-126 Entscheidung je who; src/action_composer.js:231-239 sendSystem (true bedeutet nur 'abgeschickt'), 533 Entwurf gelöscht bei !ask.lead, 535-536 kept.rebase=true, 554-557 rebaseKept ohne Recordprüfung, 566-567",
+   "kurz": "Bei gemischter Abrede (A mit Führung, B ohne) zeigt die UI für beide den Frage-Modus und löscht den Entwurf auch bei einer Anweisung an A, obwohl die Engine A korrekt ohne Zug bucht. rebaseKept bindet die Basis neu, sobald sich das Präfix ändert und die Auswahl gültig bleibt, ohne den gebuchten Anweisungsrecord zu prüfen. Korrektur: lead je Option; Rebase nur nach einem gebuchten party.member mit source.decision 'lead' und passendem source.request in derselben Chat-/Präfixrevision.",
+   "entscheidungsbedarf": "Keiner (ENT-306)"
+  },
+  {
+   "id": "GPT-280-07",
+   "titel": "Nicht buchbare Quote neben Wettquote oder hinter erstem Treffer übersehen",
+   "etappe": "4",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "ANTEIL_EINORDNUNG",
+   "beleg": "scratchpad e0/gpt_fable279/party/g07_share.mjs: 2 von 8 Fällen rot. 'The odds are good so I offer you 60% of the reward.' → null. 'I'm 100 percent with you and want it sixty-forty.' → null, weil der erste Treffer die Quote verdeckt. partyDecision(offer) öffnet beim Odds-Satz eine Abrede ohne Anteilsbedingung; ohne 'odds' ergibt sich clarify unsupported_share. Annahme und Auszahlung wurden nicht ausgeführt.",
+   "code": "src/party.js:41-49 UNSUPPORTED_SHARE, 53 SHARE_CONTEXT, 54 ODDS, 55-64 unsupportedShare (57 exec nur erster Treffer, 58 ODDS verwirft ganzen Teilsatz), 74-84 invitationShare, 240-278 termsFrom, 307-308 und 330-331 partyDecision; src/v4/party_actions.js:179; src/v4/runtime.js:464, 589",
+   "kurz": "Eine ausdrückliche Quote wird nicht erkannt; die Abrede entsteht ohne Bedingung, eine stille Gleichteilung ist möglich. Korrektur: alle Treffer prüfen (matchAll) und nur den Quoten- bzw. Uhrzeittreffer selbst ausnehmen, nicht den ganzen Teilsatz. Zusammen mit W3 in einer Einordnung.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-V1",
+   "titel": "Wache/Unterstand über Wortmuster (p8_words)",
+   "etappe": "4",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "PROSA_WORTMUSTER_PAUSE",
+   "beleg": "recherche/abnahme_280/proben_502b4c76/reise_p8_words.mjs.txt: 'I sleep under the stars; the tent stays in my pack' und 'I sleep in the open, my tent still rolled up' ergeben shelter gear; 'I wait for Doran to take the watch' ergibt pc watches true; der deutsche Satz ergibt null. Identisch zu eddeb001, nur 'Old Mill ruins' hat sich geändert. Am Ausgangsstand rot, also typisierte Felder bauen.",
+   "code": "src/v4/pulse.js:130-131 NOT_USED/PUTS_UP, 140-156 shelterOf, 158 WATCHING, 166-172 watchersOf, 175 pcWatches (ungenutzt), Aufrufer 126/239/245; content/commands.json:2 (cmd-1.9), activity-args 110-170; src/v4/planner.js (Beispiele); Validator aus dem Vokabular src/v4/interpret.js",
+   "kurz": "Die Engine liest die Spielerworte ein zweites Mal. Korrektur: typisierte Planner-Felder am activity-Befehl (Wache bool; Unterstand als gehaltenes Objekt oder null). Die Engine prüft weiter den Besitz in der Gruppe (pulse.js:154-155); natürliche Deckung über shelter_words am Ort bleibt. cmd-Version genau einmal anheben; Wortmuster entfernen.",
+   "entscheidungsbedarf": "Keiner fachlich (keine neue Wach- oder Rastregel). Feldform protokollieren."
+  },
+  {
+   "id": "FABLE279-W1",
+   "titel": "Zweite Sprecherzuordnung in party.js",
+   "etappe": "4",
+   "status": "statisch belegt",
+   "ursache": "SPRECHER_ZWEIFACH",
+   "beleg": "Statisch. .280 teilt nur SPEECH_TAG (finance_evidence.js). Abnahme .280 §4 führt W1 als offen.",
+   "code": "src/party.js:95-135 evidenceOf (eigene Tag-Verbliste 130); src/knowledge.js:303-354 SPOKEN/quotesIn, 431-459 spokeBeforeLeaving",
+   "kurz": "GPT-280-04 läuft über knowledge.js quotesIn, die Party-Entscheidung über party.js evidenceOf; GPT-280-03 liest die Spielereingabe. Laut Auftrag nur zusammenführen, wo 03/04 denselben Pfad berühren. Das ist hier nicht der Fall, daher protokollieren.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-W3",
+   "titel": "Vier Anteilswortlisten (plus SHARE_CONTEXT/ODDS)",
+   "etappe": "4",
+   "status": "statisch belegt",
+   "ursache": "ANTEIL_EINORDNUNG",
+   "beleg": "Statisch. F14 ist in .280 behoben (proben_502b4c76/probe_share.mjs.txt); die Listen bleiben getrennt.",
+   "code": "src/party.js:25 halfShare, 41-49 UNSUPPORTED_SHARE, 53 SHARE_CONTEXT, 54 ODDS, 67 EQUAL_SPLIT, 182 unchangedAnswer, 234-238 hasPartyTerms, 247-248 termsFrom",
+   "kurz": "Eine Funktion shareOf(text) liefert gleich, halb, nicht buchbar oder keiner. Gemeinsam mit GPT-280-07; keine neue Wortliste, keine Prozentarchitektur.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-W7",
+   "titel": "Haltepunkt und Unterwegs-Punkt: zwei Buchungsfunktionen",
+   "etappe": "2",
+   "status": "statisch belegt",
+   "ursache": "REISE_ETAPPE",
+   "beleg": "Statisch. Abnahme .280 §4 führt W7 als offen.",
+   "code": "src/v4/world.js:1249-1262 bookRoadStop vs 1281-1294 bookPassingPoint; Auslöser 1321-1323, 2305, 2308",
+   "kurz": "Die beiden Funktionen unterscheiden sich nur in roadStop/stopBooked bzw. passPoint/passBooked; beide lesen das letzte GO. Korrektur: eine Funktion mit der Art als Parameter, die den Etappenwert aus GPT-280-01 liest.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-V6",
+   "titel": "npcContinuity baut Text vor der Auswahl",
+   "etappe": "8",
+   "status": "statisch belegt",
+   "ursache": "KONTEXT_PERSONENAUSWAHL",
+   "beleg": "Statisch. Fable-Messung .279: rund 370 ms bei 300 Personen und 4.000 Erinnerungen (synthetisch, nicht nachgemessen).",
+   "code": "src/knowledge.js:784-827 npcContinuity (sharedHistory 821, historyText 822, memoryText 825 je abwesender Person; filter/slice(0,3) 826)",
+   "kurz": "Verlauf, Geschichte und Text werden für jede benannte abwesende Person gebaut, danach bleiben drei übrig. Korrektur: erst bewerten, dann Text bauen; Teil der gemeinsamen Personenauswahl in F5a.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-W14",
+   "titel": "Ungenutzte Felder von sharedHistory",
+   "etappe": "8",
+   "status": "statisch belegt",
+   "ursache": "KONTEXT_PERSONENAUSWAHL",
+   "beleg": "grep: keine Leser von viewer, lastMinute, ownFled oder agreements aus sharedHistory. Die UI nutzt agreementsWith (context.js:172, ui/model/people.js:29).",
+   "code": "src/knowledge.js:580-622 sharedHistory (614 agreements: Suche über alle Threads je Aufruf; 616 viewer; 620 lastMinute/ownFled)",
+   "kurz": "Felder entfernen oder verwenden. Die Thread-Suche je Aufruf fällt weg, was V6 entlastet.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-F12",
+   "titel": "Treffpunktschutz über Wortliste CHANGE",
+   "etappe": "11",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "TREFFPUNKT_WORTLISTE",
+   "beleg": "recherche/abnahme_280/proben_502b4c76/namen_p6_role_request.mjs.txt: 'has not moved', 'has not changed his mind' und 'not at all pleased' ersetzen den Treffpunkt (REPLACED); 'wants to meet at the mill at midnight' bleibt kept.",
+   "code": "src/threads.js:119 CHANGE, 206 changed = kept && CHANGE.test",
+   "kurz": "In C-2 durch eine typisierte Änderungsmeldung des Extractors ersetzen (delta-Version einmal anheben); Wortliste entfernen.",
+   "entscheidungsbedarf": "Keiner (C-2, ENT-309)"
+  },
+  {
+   "id": "FABLE279-FV3",
+   "titel": "Gemeinsame Solo-/Gruppengeometrie",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "GEOMETRIE_OFFEN",
+   "beleg": "Nur Einordnung, keine Probe",
+   "code": "src/combat.js:214-215 Linie nur mit Begleitern (startLine); src/party_line.js:5 startLine (W11)",
+   "kurz": "ENT-307: erst nach fachlicher Klärung von Bewegung und Grenzen. In .281 nicht anfassen; GPT-280-05 ändert keine Geometrie.",
+   "entscheidungsbedarf": "Ja: offene Nutzerentscheidung (ENT-307, Auftrag §2)"
+  },
+  {
+   "id": "FABLE279-U2",
+   "titel": "Zugkarten gegen zurückgelesenes innerHTML verglichen",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "Fable: DOM-Nachbau, nicht im Browser geprüft",
+   "code": "src/ui/view/turncard.js:54; Escaper src/ui/view/components.js:5",
+   "kurz": "Gegen eine gespeicherte Zeichenkette vergleichen. Nur, wenn eine Etappe die Stelle ohnehin anfasst.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-U3",
+   "titel": "Skill-Aufklappung doppelt, Text zerlegt",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "Statisch",
+   "code": "src/ui/model/panes.js:130-140 (134-137 split '\\n' und ' · '); src/commands.js:183ff skillDetails [SYSTEM // SKILL]",
+   "kurz": "Eine strukturierte skillRows() für beide Stellen; später.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-U4",
+   "titel": "Weltpanel wiederholt Status und Anwesende; '✎ Take' neben 'Aufheben'",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "Statisch",
+   "code": "src/hud.js:227 '✎ Take'; src/ui/view/hub.js",
+   "kurz": "Im Weltpanel nur zeigen, was der Aktionsbereich nicht zeigt; später.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-U5",
+   "titel": "Einstellungen hud und legacyHud überschneiden sich",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "Statisch; mit .280 U1 verknüpft hudMode beide Einstellungen",
+   "code": "index.js:42 DEFAULTS, 899/903 bind, 912 applyLegacyHud; src/hud.js:366 hudMode",
+   "kurz": "Zu einer Wahl zusammenführen; später.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-U6",
+   "titel": "Auto-Folgen beim Rollen kann Leser überstimmen",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "Fable: aus dem Code gelesen, nicht im Browser",
+   "code": "index.js:1071-1083 (following, follow)",
+   "kurz": "Beobachten.",
+   "entscheidungsbedarf": "Keiner"
+  },
+  {
+   "id": "FABLE279-W13",
+   "titel": "Ungenutzte UI-Bausteine, drei Escaper",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "BEDIENRESTE",
+   "beleg": "grep: optionCard und confirmRow ohne Aufrufer",
+   "code": "src/ui/view/components.js:23 optionCard, 51 confirmRow, 5 esc; src/hud.js:33 esc; src/action_composer.js:29 escape",
+   "kurz": "Bausteine verwenden oder entfernen; ein Escaper. Nur bei Gelegenheit.",
+   "entscheidungsbedarf": "Keiner"
+  }
+ ],
+ "ursachen": [
+  {
+   "key": "REISE_ETAPPE",
+   "beschreibung": "Der Etappenwert wird einmal bestimmt (legAt), aber Haltbuchung, Gruppe, Durchgangsevidenz, Korrektur, Begleiter und Solofilter lesen das letzte GO oder alle GOs. Die ausstehende Markierung fällt vor der Startprüfung; es gibt zwei fast gleiche Buchungsfunktionen.",
+   "befunde": [
+    "GPT-280-01",
+    "FABLE279-W7"
+   ],
+   "codepfad": "src/v4/world.js:1194-1216, 1243-1294, 1321-1323, 2305-2317, 2913-2927, 3436-3448; src/v4/commands.js:319-325, 630-679, 813-821, 873-886, 901-904"
+  },
+  {
+   "key": "REISE_HALTBESTAETIGUNG",
+   "beschreibung": "Ein gebuchter benannter Haltepunkt schaltet die Ankunftsprüfung kurz: jede gehaltene Ankunft wird travel ok, und die Leser von travel.ok lassen Folgeschritte zu.",
+   "befunde": [
+    "GPT-280-02"
+   ],
+   "codepfad": "src/v4/world.js:1451-1478 (1465, 1471), Leser 1357, 2559, 2753-2754; stopAlias 459/461/1238/1676"
+  },
+  {
+   "key": "NAMEN_EMPFAENGER",
+   "beschreibung": "pcSaysName liefert Empfänger (told), aber nur die Engine (discloseName) wertet sie aus. Der Lernpfad lässt jeden anwesenden Zuhörer zu; der written-Zweig prüft weder Leser noch Verneinung.",
+   "befunde": [
+    "GPT-280-03"
+   ],
+   "codepfad": "src/knowledge.js:214-249, 461-493; src/engine.js:1127-1156; src/delta.js:586, 637"
+  },
+  {
+   "key": "EVIDENZ_SAID_INHALT",
+   "beschreibung": "Ein wörtliches thread.said ersetzt in spokeBeforeLeaving die Polaritäts- und Inhaltsprüfung statt sie zu ergänzen.",
+   "befunde": [
+    "GPT-280-04"
+   ],
+   "codepfad": "src/knowledge.js:421, 431-459 (438-441); src/v4/world.js:2011-2015"
+  },
+  {
+   "key": "SPRECHER_ZWEIFACH",
+   "beschreibung": "Zwei getrennte Sprecherzuordnungen für Zitate (Party und Wissen).",
+   "befunde": [
+    "FABLE279-W1"
+   ],
+   "codepfad": "src/party.js:95-135; src/knowledge.js:303-354"
+  },
+  {
+   "key": "KAMPF_BANDBINDUNG",
+   "beschreibung": "aim/band gehen beim Einzelangriff in lowerActionSelection verloren; expected_band wird nur im Phasenpfad geprüft. Der Composer fällt von der Ziel- auf die Bandwahl zurück, und das Label unterscheidet beides nicht.",
+   "befunde": [
+    "GPT-280-05"
+   ],
+   "codepfad": "src/action_input.js:47-60, 71-97, 363-370; src/combat.js:1469-1497; src/engine.js:195; src/action_composer.js:468-487, 622-623"
+  },
+  {
+   "key": "TAKTIK_FUEHRUNG_JE_BEGLEITER",
+   "beschreibung": "Das UI-Modell entscheidet die Führung für alle (every), die Engine je Begleiter. Die Entwurfsbindung wird ohne Prüfung des gebuchten Anweisungsrecords neu gesetzt.",
+   "befunde": [
+    "GPT-280-06"
+   ],
+   "codepfad": "src/ui/model/tactic_ask.js:15-33; src/v4/party_actions.js:52, 113-126; src/action_composer.js:231-239, 523-537, 554-567"
+  },
+  {
+   "key": "ANTEIL_EINORDNUNG",
+   "beschreibung": "Getrennte Anteilslisten; unsupportedShare prüft nur den ersten Treffer und verwirft ganze Teilsätze mit Wettquotenwort.",
+   "befunde": [
+    "GPT-280-07",
+    "FABLE279-W3"
+   ],
+   "codepfad": "src/party.js:25, 41-91, 179-278, 307-308, 330-331; src/v4/party_actions.js:179; src/v4/runtime.js:464, 589"
+  },
+  {
+   "key": "PROSA_WORTMUSTER_PAUSE",
+   "beschreibung": "Wache und Unterstand werden über Wortmuster aus der Spielernachricht gelesen statt aus typisierten Planner-Feldern.",
+   "befunde": [
+    "FABLE279-V1"
+   ],
+   "codepfad": "src/v4/pulse.js:126-175, 239, 245; content/commands.json:2, 110-170; src/v4/planner.js; src/v4/interpret.js"
+  },
+  {
+   "key": "KONTEXT_PERSONENAUSWAHL",
+   "beschreibung": "Der Kontinuitätstext wird für alle abwesenden Personen gebaut, bevor ausgewählt wird; sharedHistory erzeugt ungenutzte Felder samt Thread-Suche.",
+   "befunde": [
+    "FABLE279-V6",
+    "FABLE279-W14"
+   ],
+   "codepfad": "src/knowledge.js:580-622, 784-827"
+  },
+  {
+   "key": "TREFFPUNKT_WORTLISTE",
+   "beschreibung": "Die Treffpunktänderung wird über die Wortliste CHANGE erkannt statt über eine typisierte Meldung.",
+   "befunde": [
+    "FABLE279-F12"
+   ],
+   "codepfad": "src/threads.js:119, 206"
+  },
+  {
+   "key": "GEOMETRIE_OFFEN",
+   "beschreibung": "Die Linie gibt es nur in Gruppenkämpfen; die Vereinheitlichung hängt an einer offenen Nutzerentscheidung.",
+   "befunde": [
+    "FABLE279-FV3"
+   ],
+   "codepfad": "src/combat.js:214-215; src/party_line.js:5"
+  },
+  {
+   "key": "BEDIENRESTE",
+   "beschreibung": "Komfort- und Wartungsreste ohne Fehlerwirkung, laut Auftrag §2 zurückgestellt.",
+   "befunde": [
+    "FABLE279-U2",
+    "FABLE279-U3",
+    "FABLE279-U4",
+    "FABLE279-U5",
+    "FABLE279-U6",
+    "FABLE279-W13"
+   ],
+   "codepfad": "src/ui/view/turncard.js:54; src/ui/model/panes.js:130-140; src/hud.js:33, 227, 366; index.js:42, 899-912, 1071-1083; src/ui/view/components.js:5, 23, 51; src/action_composer.js:29"
+  }
+ ],
+ "hinweise_fuer_umsetzung": "## Etappe 2 – Reise (Stand 502b4c76, `src/v4/world.js` → `applyWorld`)\n- **Etappenwert heute.** Verteilt auf:\n  - `goSteps/startOf/outOnLand/legAt/legStart/outsideLeg` 1194–1199, `legBefore` 1201;\n  - `roadWindow/usableRoad/haltNew/stopRoad/roadStop/passPoint/passBooked/stopBooked` 1207–1214, `atStart` 1216.\n  - Vorschlag: ein Objekt `leg` (GO = `auth.gos[legAt]`, Start, Fenster, Ziel, with, followers, solo), einmal gebildet.\n- **Noch auf letztem GO oder allen GOs:**\n  - `roadParty` 1243–1248 (expected.with aller GOs; followers/solo von `destination`);\n  - `bookRoadStop` 1249–1262 (1254), `passingEvidence` 1272, `bookPassingPoint` 1281–1294 (1286), Korrekturziel 1472;\n  - `companions` 2913–2927 (2916 along.with aller GOs), `arrive` 3436–3448 (Solofilter nur bei `go.to===id`, am Halt/Unterwegspunkt nicht).\n- **Markierung.** `roadStop=false` (1250) und `passPoint=null` (1282) stehen vor `s.scene.at !== legStart` (1251/1283) → hinter die Startprüfung verschieben. Auslöser 1321–1323, Nachlauf 2305/2308, F2-Ziel 2311–2317 (liest bereits `legAt`).\n- **W7.** `bookRoadStop` und `bookPassingPoint` → eine Funktion mit Art-Parameter.\n- **Haltbestätigung (GPT-280-02).** `case 'arrive'` 1451ff.\n  - `onTheStop` 1465 kennt nur String-IDs; eine new-Ref/Alias läuft über `stopAlias` (459/461/1238/1676).\n  - Kurzschluss `stopBooked !== roadWindow ||` in 1471 entfernen; sonst `road_halt` mit Korrektur (1472–1477).\n  - Leser von `travel[].ok`: 1357 (scene_context), 2384, 2559, 2753–2754 (Escort/Delivery-Bereitschaft).\n- **commands.js:**\n  - `journey.continue` 630–679; das Ziel-GO trägt `companionOf` 319–325 (with/along aller Folgenden, kein `travelsAlone`);\n  - Rück-GO 813–821 (`back:true`, ohne followers/solo, return vor 873);\n  - followers/solo 873–886;\n  - Halt-Claim 901–904 (resumable → Ziel), Fallen-Halt 917–941 (`ctx.halt`, `go.stop`);\n  - `roadLeg` 354–359 → `pulse.js` `pulseClaimLeg` 289ff und `pulseReleaseLeg` 310.\n- **Diagnose.** `pulse.outcome` stop/passing_point in world.js 2625–2626.\n- **Rot/Grün.**\n  - Grundlage: `tests/v4/r280_travel.test.js`; Helfer `fromHall`, `localThenLeg`, `withForce`, `OPEN`. Tests: F1 38/51, F2 59/69, F3 88/94, F7 196/203. Dazu `tests/v4/patch8_lib.js` (`campaign`, `say`, `walk`).\n  - Die Probe `scratchpad/e0/gpt_fable279/reise/g02_named_stop.mjs` ist direkt als Test übernehmbar: B rot, A und C grün.\n  - Fehlende Schutzvarianten:\n    - Halt auf GO1 mit lokalem GO2 dahinter;\n    - Halt auf GO2 bei unbestätigtem lokalem GO1, mit der Unterwegsmeldung vor dessen arrive;\n    - solo auf dem gehaltenen, nicht letzten GO;\n    - falsches expected.with bei solo;\n    - journey.continue „allein“;\n    - back-GO;\n    - legitime Wiederholung des Halts als String-ID und als Alias.\n- **Etappe 3.** Wegreihenfolge und Dungeon-Halt bauen auf denselben Etappenwert (`go.stop`, `ctx.halt`, `viaStop`).\n\n## Etappe 4 – Evidenz, Party, Kampfauswahl\n- **GPT-280-03 (Empfänger).**\n  - `knowledge.js` `pcSaysName` 214–249 (told 238–246; written 230–231 ohne Leser-/Negationsprüfung), `pcNameSourceCheck` 461–493 (listener 471, `says` 472 nur `.spoken`), Aufrufer `delta.js:586/637`.\n  - Engine: `engine.js` `discloseName` 1127–1156 (Vokative 1137–1142, addressed 1144–1146, toAll 1147).\n  - Umsetzung: gemeinsame Empfängerfunktion in knowledge.js; der Lernpfad lehnt Anwesende ab, die eine gezielte leise Anrede ausschließt.\n  - Belege: Probe `namen/g03_g04_evidence.mjs` Teil 2; Schutz `r280_evidence.test.js:38/45` (öffentliche Vorstellung, verborgener PC).\n- **GPT-280-04 (said).**\n  - `spokeBeforeLeaving` 431–459, `means` 440–441, `NEGATIVE` 421; Leser `world.js:2011–2015`.\n  - Umsetzung: im verbatim-Zweig zusätzlich gleiche Polarität verlangen.\n  - Test `r280_evidence.test.js:96–105` um die zwei roten Fälle der Probe (Teil 1) erweitern.\n- **W1.** `party.js` `evidenceOf` 95–135 liegt nicht auf dem Pfad von 03/04 (der läuft über `quotesIn` 315–354) → nur protokollieren.\n- **GPT-280-05 (Band).**\n  - `action_input.js`: `lowerActionSelection` 47–60 (Zeile 53), `validatePhase` 71–97 (94–95), Vorschau 363–370.\n  - `combat.js` `orderedPhase` 1469ff (1496–1497); `engine.js:195` (phase nur bei `intent.phase`).\n  - `action_composer.js`: 468–479 (Fallback auf altes `choice.band`), 622–623, Label 487, ahead-Hinweis 504.\n  - Test `r280_party.test.js:157–164` (Helfer `wave`) um den Einzelangriff ohne Nebenaktion ergänzen.\n- **GPT-280-06 (Führung).**\n  - `ui/model/tactic_ask.js:26` (every); `party_actions.js:52` und 113–126.\n  - `action_composer.js` 523–537, `sendSystem` 231–239 (true heißt nur abgeschickt), `rebaseKept` 554–557, `refusal` 566–567; `actionPrefix` `action_input.js:28`.\n  - Rebase nur nach gebuchtem `party.member` mit `source.decision==='lead'` und `source.request` der gesendeten Anfrage.\n  - Hostprobe mit zwei Begleitern nötig; Modelltests `r280_party.test.js:108/135`.\n- **GPT-280-07 und W3 (Anteile).**\n  - `party.js`: 25 `halfShare`, 41–49 `UNSUPPORTED_SHARE`, 53 `SHARE_CONTEXT`, 54 `ODDS`, 55–64 `unsupportedShare`, 67 `EQUAL_SPLIT`, 74–91 `invitationShare`/`ordinaryEqualSplit`, 182 `unchangedAnswer`, 234–278 `hasPartyTerms`/`termsFrom`.\n  - Aufrufer: 307–308, 330–331, `party_actions.js:179`, `runtime.js:464/589`.\n  - Umsetzung: eine Einordnung über alle Treffer.\n  - Belege: Probe `party/g07_share.mjs`; Tests `r280_party.test.js:30/38/58` (F14, R7) als Schutz.\n- **Wache/Unterstand (V1; p8_words am Ausgangsstand rot).**\n  - `pulse.js` 130–131, 140–156 `shelterOf` (Besitzprüfung 154–155 behalten), 158/166–172 `watchersOf`, 175 `pcWatches` (tot, V7); Aufrufer 126/239/245.\n  - Planner-Felder am `activity`-Befehl in `content/commands.json` (Version Zeile 2: cmd-1.9 → einmal anheben; args 110–170), Beispiele in `planner.js`; die Validierung folgt dem Vokabular (`interpret.js`).\n  - Planner-Vertrag (cmd) nur einmal im Gesamtauftrag ändern.\n  - Rot/Grün: `recherche/AVERETH_279_FABLE_CODE_REVIEW/reise/p8_words.mjs`.\n\n## Allgemein\n- Proben laufen mit `AVERETH_ENGINE=/home/user/base280/avereth-engine node <probe>`. Die Kopie von `reise/lib.mjs` liegt im Scratchpad.\n- In g02 erscheint in allen drei Fällen eine Ablehnung `arrival_evidence`. Sie stammt aus dem Probenaufbau (expected arrived:true) und ist kein Befund.\n- Statisch belegt sind GPT-280-01, -05 und -06 sowie W1, W3, W7, V6 und W14; dafür liegt keine Ausführung vor.",
+ "neue_proben": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/gpt_fable279/reise/g02_named_stop.mjs (Ausgabe g02_named_stop.out.txt; Helfer lib.mjs ist eine Kopie aus recherche/AVERETH_279_FABLE_CODE_REVIEW/reise): Fall A (Realm-Halt, dann Ziel) grün: road_halt, scene_context, Korrektur. Fall B (benannter Halt 'Crooked Ford', dann arrive Warrens) ROT: keine Ablehnung, keine Korrektur, Folgeperson am Halt gebucht → GPT-280-02 bestätigt. Fall C (Wiederholung derselben new-Ref) grün. Die arrival_evidence-Ablehnung in allen Fällen stammt aus dem Probenaufbau.",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/gpt_fable279/namen/g03_g04_evidence.mjs (Ausgabe g03_g04_evidence.out.txt; User22-Original M54): GPT-280-04 2 von 6 rot (said voll und verkürzt bei verneintem Zitat und positiver Aussage → true); ohne said, Paraphrase und 'nach Weggang' korrekt. GPT-280-03 ROT: pcSaysName.told = Maren, aber pcNameSourceCheck(Tobin, from:pc) liefert told:pc.",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/gpt_fable279/party/g07_share.mjs (Ausgabe g07_share.out.txt): 2 von 8 rot (Odds-Teilsatz mit 60%; '100 percent' als erster Treffer verdeckt 'sixty-forty'). partyDecision(offer) öffnet beim Odds-Satz eine Abrede ohne Anteilsbedingung; derselbe Satz ohne 'odds' ergibt clarify unsupported_share. Annahme und Auszahlung nicht ausgeführt."
+ ]
+}

@@ -1,0 +1,9 @@
+world_area outdoor danger texts: 315 chars ~74 tok(/4.3)
+gear_market (narrator, balance): 3376 chars ~786 tok(/4.3)
+GEAR MARKET (catalog): 1817 chars ~423 tok(/4.3)
+situational rule _note 158 chars ~37 tok(/4.3)
+situational rule loot 268 chars ~63 tok(/4.3)
+situational rule trade 259 chars ~61 tok(/4.3)
+situational rule stealth 216 chars ~51 tok(/4.3)
+lore entries 17 avg 904 chars
+V4_OUTPUT_LINE 317 chars ~74 tok(/4.3)

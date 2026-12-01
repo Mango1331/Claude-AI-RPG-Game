@@ -1,0 +1,20 @@
+{
+ "turns": 1070,
+ "now_p50": 1524,
+ "now_p95": 2034,
+ "now_max": 3043,
+ "diff_turns": 0,
+ "quellen": [
+  "b16-rogue-sale",
+  "b17-mage",
+  "b17-rogue",
+  "b17-warrior",
+  "b18-mage",
+  "b18-rogue",
+  "b18-warrior",
+  "b19-mage",
+  "b19-rogue",
+  "b19-warrior",
+  "user21"
+ ]
+}

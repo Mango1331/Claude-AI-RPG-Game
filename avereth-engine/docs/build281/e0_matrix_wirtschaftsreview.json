@@ -1,0 +1,626 @@
+{
+ "rows": [
+  {
+   "id": "WP-B1",
+   "titel": "Nehmen und Benutzen in einer Nachricht verbraucht ohne Wirkung",
+   "etappe": "5",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "TAKE_USE_BINDUNG",
+   "beleg": "p_nehmen_und_trinken.mjs am 502b4c76: eine Nachricht HP 20→20 (object.consumed + cmd.completed ok), zwei Nachrichten HP 20→50; Ausgabe scratchpad/e0/wirtschaft/out/p_nehmen_und_trinken.mjs.txt. Stone-Variante: progression/p05_stone_take_use.mjs (eddeb001, Pfad unverändert)",
+   "code": "src/v4/world.js:2443-2458 (bedingter use, Auswahl per sameWant 2447-2450, nur object.consumed 2453-2456); src/v4/commands.js:1298-1303 (conditional, k.take gesetzt aber ungenutzt), 1310-1383 (direkter Handler: Return Stone 1312-1317, Skill Stone 1321-1328, Restore 1341-1365, Werkzeug 1372)",
+   "kurz": "Der bedingte Pfad kennt nur Verbrauch; Wirkung, Kampfsperre und Wirkungslos-Ablehnung bucht nur der direkte Handler. Korrektur: ein useItem-Handler für beide Pfade, gebunden an das Objekt des konkreten TAKE-Schritts (k.take, bestätigte ID, Menge) statt Namensähnlichkeit über alle Erwerbe.",
+   "entscheidungsbedarf": "keiner (ENT-358); technisch zu klären: Skill-Stone-Finalisierung läuft nur im Spielerzug (src/v4/runtime.js:621-636), Return Stone im Antwortpfad bewegt die Szene nach der Erzählung (ENT-345/349)"
+  },
+  {
+   "id": "WP-B2",
+   "titel": "Bruchteile/Tausender falsch gelesen, Extractor-Betrag überschrieben",
+   "etappe": "5",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "MUENZLESER_MEHRFACH",
+   "beleg": "geld/p01_half_silver.mjs am 502b4c76: half a silver 10, Half a gold 100, 1,200 copper 201, 2.5 silver 50, zusätzlich 'a silver and a half' 10 und 'three quarters of a silver' 10 (alle verified); A/C/D amount.corrected 5→10 bzw. 1200→201; B Gebot 100 statt 50 cp; E Karte nur mit Plannerbetrag 10. Ausgabe out/geld_p01_half_silver.mjs.txt",
+   "code": "src/economy.js:162 (half-Sperre nur für .cp), 167-180 (.sums ohne Sperre), 54-69 numberOf (Zifferngruppen addiert); src/v4/finance_evidence.js:152-218 moneyLiteral (liest sums 167, 185-216); src/v4/world.js:3015 amount.corrected",
+   "kurz": "moneyLiteral/priceEvidence lesen .sums ohne Bruchsperre, Kommagruppen werden addiert. Korrektur: ein gemeinsamer Leser mit exakter Ganzzahlumrechnung (5/50/1200/25 cp), nicht exakt darstellbare Beträge (7,5 cp) incomplete, keine Rundung.",
+   "entscheidungsbedarf": "keiner (ENT-359)"
+  },
+  {
+   "id": "WP-B3",
+   "titel": "Zahlung/Zusage ohne Ware kauft die ganze Preisliste",
+   "etappe": "5",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "geld/p09_pay_whole_offer.mjs am 502b4c76: 'I pay the smith.', 'Good. I pay him.', 'Deal, I'll take it.' je alle 5 Zeilen für 616 cp; Gegenprobe 'for the common longsword' 80 cp. Ausgabe out/geld_p09_pay_whole_offer.mjs.txt",
+   "code": "src/v4/commands.js:1459-1464 (pay → offer.accept lines:null); src/v4/trade.js:196-208 pickLines (198: ohne lineIds alle Zeilen); src/v4/trade.js:91 selectionWhy schweigt ohne genannte Ware",
+   "kurz": "Ohne Zeilenauswahl gilt jede Zeile als gewählt. Korrektur: mehrzeiliges Angebot ohne eindeutige Auswahl → Rückfrage; nur ein als Einheit vereinbartes Paket mit Gesamtpreis atomar.",
+   "entscheidungsbedarf": "keiner (ENT-354); Paketkennzeichen existiert im Offer-Modell nicht, aus vorhandenen Feldern (eine Zeile mit Gesamtpreis, bid.price_cp) ableiten, kein neues Vokabular"
+  },
+  {
+   "id": "WP-B4",
+   "titel": "Fürwort überstimmt ausdrückliche Verkaufsmenge",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "geld/p04_sell_qty.mjs am eddeb001 (14 statt 2 Platten, 56 cp); Pfad in .280 unverändert (commands.js-Diff nur go-Handler)",
+   "code": "src/v4/commands.js:1510 (sell: whole-Muster all|every|the lot|the whole|them), 2124-2125 (gleiches Muster in der Vorbelegung von resolveCommands)",
+   "kurz": "Das Wortmuster gilt auch bei qty. Korrektur: genannte Menge geht vor, Muster nur ohne qty, in der einen Zuordnungsfunktion Verkauf→Gebot.",
+   "entscheidungsbedarf": "keiner (ENT-360)"
+  },
+  {
+   "id": "WP-B5",
+   "titel": "Teilkauf oder Neubepreisung schließt das ganze Angebot",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "geld/p02_partial_offer.mjs, p03_advance_two.mjs, p12_reprice_drops_lines.mjs, p13_hud_partial.mjs (eddeb001); trade.js/world.js-Angebotspfad in .280 unverändert",
+   "code": "src/v4/trade.js:508 (offer.closed accepted nach jedem Kauf); src/v4/world.js:4041-4043 (repriced schließt ganzes Angebot); src/v4/world.js:3854 (Vorabzustimmung: 'named no binding total' bei gruppierter Meldung); src/v4/domain.js:216 (offer.created)",
+   "kurz": "Status steht nur am Angebot, Ergebnis hängt von der Extractor-Gruppierung ab. Korrektur: Status je Zeile (offen/gekauft/ersetzt), Teilkauf und Neubepreisung lassen übrige Zeilen offen.",
+   "entscheidungsbedarf": "keiner (ENT-354, ENT-360)"
+  },
+  {
+   "id": "WP-B6",
+   "titel": "Gekaufte/geschenkte Pfeile sind keine Munition",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ZWEI_GEGENSTANDSMODELLE",
+   "beleg": "gegenstaende/p16_arrows.mjs (eddeb001: 20 Pfeile als Weltobjekt, 'has 0 arrow(s)'); combat.js-Diff .280 nur after_move (Zeile 502)",
+   "code": "src/combat.js:56-59 ammoOf (nur sheet.inventory), Prüfungen 582-586, 774-778, 878, 1025-1028, 1535; src/engine.js:298-302 (Welt-Skillnutzung/Trockenlauf), 310 (Verbrauch), 896 (Kampfende item.changed), 1001 (HUD-Pfeilzahl); src/v4/trade.js:542-549 heldUnits (nur PC)",
+   "kurz": "Alle Leser zählen nur die Vorlage im Blatt, Kauf/Fund erzeugen Objekte (trade.js:496, world.js:3706). Korrektur: eine Abfrage je tatsächlichem Besitzer über Vorlage und Objektstapel, Verbrauch genau einmal in der passenden Darstellung.",
+   "entscheidungsbedarf": "keiner (ENT-362)"
+  },
+  {
+   "id": "WP-B7",
+   "titel": "Erbeutete Ausrüstung erhält den Rang des Trägers",
+   "etappe": "6",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "PROFILPFAD_VERSTREUT",
+   "beleg": "p_loot_rang.mjs, gegenstaende/p09_loot_rank.mjs, progression/p06_npc_growth.mjs (eddeb001); loot.js in .280 unverändert",
+   "code": "src/v4/loot.js:125-129 (rank = generated.rank || rankOf(level)), 222-225 gearTraits (Qualität common); src/v4/items.js:298ff valueOf",
+   "kurz": "Rang und Qualität des Stücks werden aus dem Träger abgeleitet, nicht vom getragenen Stück übernommen. Korrektur über den einen Profilpfad (S3).",
+   "entscheidungsbedarf": "keiner (ENT-364); mit E1-N1 in derselben Etappe"
+  },
+  {
+   "id": "WP-B8",
+   "titel": "Objekt eines getöteten NPC ist per TAKE nicht nehmbar",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ZWEI_GEGENSTANDSMODELLE",
+   "beleg": "gegenstaende/p03_dead_holder.mjs (eddeb001: 'CANNOT TAKE — the bandit holds stolen ledger'; extractor-object.move derselben Leiche wird gebucht)",
+   "code": "src/v4/commands.js:178 present() schließt Tote aus, 1212-1221 (Übergabebitte greift nicht, 1221 lehnt ab), 1222 groundAccess; src/v4/loot.js:123-135 (nur Blattwerte); Gegenpfad src/v4/world.js:3712ff objectMove",
+   "kurz": "Ein toter Halter blockiert TAKE wie ein lebender. Korrektur: Objekte auf einer tatsächlich zugänglichen Leiche am Ort wie Bodenobjekte behandeln (Entfernung, Behälter, Questbindung, looted).",
+   "entscheidungsbedarf": "keiner (ENT-363)"
+  },
+  {
+   "id": "WP-B9",
+   "titel": "Training zählt nie für die Spielweise",
+   "etappe": "7",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "LERNPFAD_FORM_UND_BINDUNG",
+   "beleg": "progression/p03_learning.mjs am 502b4c76: growth.session {parts:[{day:0,minutes:120}]}, developmentFeats(...) → [], career.style null nach study und zwei train. Ausgabe out/progression_p03_learning.mjs.txt",
+   "code": "src/v4/feats.js:74-81 (liest e.d.minutes/e.d.day); src/v4/growth.js:350, 417, 462 (session trägt parts[]); Aufruf src/v4/runtime.js:640-641",
+   "kurz": "Filter und Ereignisform passen nicht zusammen, der Zweig läuft nie. Korrektur: je parts-Abschnitt nach Tag und Ziel einmalig werten.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-B10",
+   "titel": "Lernziel aus Handbuch kann unabschließbar werden, kein Aufgeben",
+   "etappe": "7",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "LERNPFAD_FORM_UND_BINDUNG",
+   "beleg": "progression/p08_stuck_goal.mjs (eddeb001); growth.js in .280 unverändert",
+   "code": "src/v4/growth.js:297-300 sourceMissing, 405-408 (Bindung an Objekt-ID), 410 und 455 (max_active), 516/579 (Finalisierung verweigert), growth.closed nur 539/560/573",
+   "kurz": "Bindung an eine Objekt-ID ohne gleichwertigen Ersatz und ohne Abschlussereignis für Aufgabe. Korrektur: ausdrückliches Aufgeben (Platz frei, Historie bleibt), gleichwertige Quelle ersetzt Bindung.",
+   "entscheidungsbedarf": "keiner (ENT-356)"
+  },
+  {
+   "id": "WP-B11",
+   "titel": "'Ich trainiere weiter' lässt Zeit vergehen ohne Lernen",
+   "etappe": "7",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "LERNPFAD_FORM_UND_BINDUNG",
+   "beleg": "progression/p03_learning.mjs am 502b4c76: train 120 min mit learn:null → nur time.advanced, 20/100, keine Rückfrage; mit learn:'learn.1' 40/100",
+   "code": "src/v4/commands.js:1058 (Weiche verlangt c.learn||c.teacher||c.material); src/v4/growth.js:330-339 (Rückfall auf ein offenes Ziel und Rückfrage, dahinter unerreichbar)",
+   "kurz": "Die Weiche lässt LEARNING-Aktivitäten ohne Ziel am Lernpfad vorbei. Korrektur: Weiche öffnen, eindeutiges eines Ziel fortführen, sonst Rückfrage vor Zeitverbrauch.",
+   "entscheidungsbedarf": "keiner (ENT-356)"
+  },
+  {
+   "id": "WP-B12",
+   "titel": "#assign im Kampf gebucht, ohne Wirkung und ohne Hinweis",
+   "etappe": "7",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ASSIGN_OHNE_KAMPFGRENZE",
+   "beleg": "progression/p02_assign_midfight.mjs (eddeb001); src/commands.js in .280 unverändert",
+   "code": "src/commands.js:478-499 (keine s.encounter/pending_combat-Prüfung); src/combat.js:31-52 (Kampfschnappschuss); Freitext src/v4/commands.js:1990-1993, src/v4/planner.js:960",
+   "kurz": "Verteilung wird gebucht, Kampf rechnet mit altem Schnappschuss. Korrektur laut Entscheidung: im laufenden und anstehenden Kampf ablehnen, Punkte/Werte unverändert, Hinweis auf später.",
+   "entscheidungsbedarf": "keiner (ENT-357)"
+  },
+  {
+   "id": "WP-B13",
+   "titel": "Objekt mit Menge 0 wird gebucht",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "TAKE_USE_BINDUNG",
+   "beleg": "gegenstaende/p05_take_paths.mjs (c), p05b_validate.mjs (eddeb001: Invariante schlägt an)",
+   "code": "content/deltas.json:477-480 (object.new.qty min 0); src/v4/world.js:3706 (qty: d.qty ?? 1); src/validate.js:154-159 (Spiegelinvariante)",
+   "kurz": "Schema und Applier akzeptieren 0. Korrektur: Menge ganzzahlig ≥1 an Schema und Applier, Invariante positive Mengen (Etappe 1).",
+   "entscheidungsbedarf": "keiner (ENT-358)"
+  },
+  {
+   "id": "WP-B14",
+   "titel": "Beutestapel zerfallen nach erstem Besitzwechsel",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "OBJEKTIDENTITAET_STAPEL",
+   "beleg": "gegenstaende/p02_loot_stacks.mjs, p13_split_no_merge.mjs (eddeb001); natürlicher Beleg Batch 26 (×1/×3/×2)",
+   "code": "src/v4/loot.js:156-166 (feste Grundkennung, 160/164); src/v4/domain.js:168-175 (Split ohne Zusammenführung)",
+   "kurz": "Kein Mengenverlust, nur Fragmentierung. Erst Gruppenanzeige, Zusammenführung nur bei mechanischer Gleichwertigkeit.",
+   "entscheidungsbedarf": "keiner (ENT-366)"
+  },
+  {
+   "id": "WP-B15",
+   "titel": "TAKE-Rückfall übernimmt Planner-Freitext und ignoriert Menge",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "TAKE_USE_BINDUNG",
+   "beleg": "gegenstaende/p05_take_paths.mjs (b) (eddeb001: 'three horseshoe nails' ×1)",
+   "code": "src/v4/world.js:2347-2354 (2353: Name aus auth.takeNames, qty 1 fest); src/v4/commands.js:1195-1198 (takeNames ohne Menge)",
+   "kurz": "Der Rückfall kennt nur Name und Bestätigung. Korrektur: Menge und Identität des autorisierten TAKE-Schritts mitführen.",
+   "entscheidungsbedarf": "keiner (ENT-358)"
+  },
+  {
+   "id": "WP-B16",
+   "titel": "Textpfad vervielfacht ein Einzellos ohne Grenze",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "geld/p05_lot_multiple.mjs (eddeb001: HUD max 1, Text qty 10 kauft 10 für 30 cp)",
+   "code": "src/v4/trade.js:182-188 linePrice, 211-228 pricePositions (keine Vorratsgrenze), 336-344 purchaseQuantityLimit (nur src/trade_input.js:84, src/ui_trade.js:94); src/v4/trade.js:442ff bookPurchase",
+   "kurz": "Die Mengengrenze gilt nur im HUD. Korrektur: Vorrat/Losgrenze an der Buchungsgrenze für Text, HUD und Vorabzustimmung.",
+   "entscheidungsbedarf": "keiner (ENT-360)"
+  },
+  {
+   "id": "WP-U1",
+   "titel": "Lohn gilt als Verkaufserlös, wenn Grund ein Gegenstandswort enthält",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "WORTMUSTER_STATT_FELD",
+   "beleg": "geld/p15_wage_vs_loot.mjs (eddeb001)",
+   "code": "src/v4/world.js:3043-3046 (unsold in coinRefusal)",
+   "kurz": "Wortvergleich von why mit gehaltenen Gegenständen entscheidet. Korrektur: typisierte relation plus konkrete Übergabe-/Transaktionsevidenz, kein Namenswortvergleich.",
+   "entscheidungsbedarf": "keiner (ENT-365)"
+  },
+  {
+   "id": "WP-U2",
+   "titel": "Zeitwörter im Satz machen Übergabe zum Versprechen",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "WORTMUSTER_STATT_FELD",
+   "beleg": "geld/p07_overprotect_gift.mjs (eddeb001)",
+   "code": "src/v4/world.js:3008 (giftFree, Regex über d.said); 2163 (gleiches Muster im Altzweig)",
+   "kurz": "Regex über den ganzen said-Text überstimmt phase:transferred. Korrektur: zeitliche Evidenz an der Übergabestelle selbst prüfen, Satzwörter allein lehnen nicht ab.",
+   "entscheidungsbedarf": "keiner (ENT-365, ENT-309/314 erhalten)"
+  },
+  {
+   "id": "WP-U3",
+   "titel": "Anrede und 'for less' in der Zustimmung lehnen ab",
+   "etappe": "5 (nur soweit derselbe Pfad; sonst zurückgestellt)",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "WORTMUSTER_STATT_FELD",
+   "beleg": "geld/p06_overprotect_accept.mjs (eddeb001)",
+   "code": "src/v4/trade.js:101-108 (Anrede-Regex in acceptanceWhy), 122 (discount/'for less')",
+   "kurz": "Wortmuster lesen Anrede als Gegenpartei und Vergleich als Rabattwunsch. Nur mitbehandeln, wenn Etappe 5 acceptanceWhy ohnehin ändert.",
+   "entscheidungsbedarf": "keine neue Rabattsperre (§8); HANDEL-07 zurückgestellt"
+  },
+  {
+   "id": "WP-U4",
+   "titel": "Eigene Preisgrenze entfällt bei wiederholten Worten",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "PREISGRENZE_EVIDENZ",
+   "beleg": "geld/p07_overprotect_gift.mjs, geld/p16_unproven_limit.mjs (eddeb001)",
+   "code": "src/v4/finance_evidence.js:52 (findQuote → ambiguous), 417-420 playerPrice; src/v4/commands.js:110-114 provenNumber (null bei nicht verified), 1481-1483 (buy ohne Grenze), 1521 (sell)",
+   "kurz": "Mehrdeutige Fundstelle wird zu 'keine Grenze'. Korrektur: gesetzte, unbelegte Grenze → klären oder nicht buchen, nie unbeschränkt; max_cp/min_cp neben any_price bindend.",
+   "entscheidungsbedarf": "keiner (ENT-361)"
+  },
+  {
+   "id": "WP-U5",
+   "titel": "Zweites gleichnamiges Ding nicht aufhebbar",
+   "etappe": "9",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "OBJEKTIDENTITAET_STAPEL",
+   "beleg": "gegenstaende/p05_take_paths.mjs (a) (eddeb001; mit Behälterangabe gebucht)",
+   "code": "src/v4/world.js:3668-3681 (objectNew sameName), 4336-4340 namedLocalObjects (zählt Halter in scene.present, auch eigenes Gepäck), 2351 (TAKE-Rückfall)",
+   "kurz": "Eigenes Gepäck zählt als lokale Kollision. Korrektur in der F5-Objektauflösung: legitime zweite Identität zulassen.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-U6",
+   "titel": "Händler kann Ware eines offenen Angebots nicht verschenken; Angebote laufen nie ab",
+   "etappe": "5 (nur Geschenkteil über Zeilenstatus); Ablauf zurückgestellt",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "gegenstaende/p12_gift_of_ware.mjs, geld/p08_offer_expiry.mjs (eddeb001)",
+   "code": "src/v4/world.js:3775-3776 (for_sale-Ablehnung); src/v4/trade.js:376-397 wareOnSale; 282-288 offerAvailability (kein Ablauf)",
+   "kurz": "Offene Zeile bleibt unbegrenzt Ware. Mit Zeilenstatus kann eine übergebene/ersetzte Zeile freigegeben werden; kein Zeitablauf bauen.",
+   "entscheidungsbedarf": "Angebotsablauf nicht beauftragt (§8 'kein beliebiger Zeitablauf'); Wachstum mit T5/F"
+  },
+  {
+   "id": "WP-U7",
+   "titel": "System-Aufheben lehnt bei Fremdperson ab, Textpfad bucht",
+   "etappe": "bleibt (ENT-368)",
+   "status": "zurückgestellt",
+   "ursache": "SYSTEMAKTION_BESCHLOSSEN",
+   "beleg": "gegenstaende/p14_take_hud_vs_planner.mjs (eddeb001); native_actions.js in .280 unverändert",
+   "code": "src/v4/native_actions.js:46-52 takeBlocked, 89-92 (Meldungen); Gegenpfad src/v4/commands.js:1210-1221",
+   "kurz": "Bewusst strengere System-TAKE-Grenze (.276). Keine Lockerung, höchstens klarer Bedienhinweis bei Gelegenheit.",
+   "entscheidungsbedarf": "keiner (ENT-368)"
+  },
+  {
+   "id": "WP-I1",
+   "titel": "F-Waffenwerte hängen vom Aufrufer ab",
+   "etappe": "6 (nur protokollieren)",
+   "status": "bestätigt (kurz nachgeprüft)",
+   "ursache": "PROFILPFAD_VERSTREUT",
+   "beleg": "p_profil_pfade.mjs am 502b4c76: sword 10/80 vs 6/48, fine sword ATK 14/140 cp vs 8/64 cp, superior 18/252 vs 10/80; D-Fortschreibung superior D 25/500 vs E 25/650, exceptional D 29 < E 31. Ausgabe out/p_profil_pfade.mjs.txt",
+   "code": "src/v4/items.js:241 itemProfile(balance), 286-289 (f_weapon_values nur mit balance); src/engine.js:606 (NPC-Waffe ohne balance); src/v4/commands.js:1865 (Altobjekt ohne Schnappschuss)",
+   "kurz": "Derselbe Name ergibt zwei Wertetabellen. Nur sichtbar machen; D-Werte via PROG-13 abgedeckt.",
+   "entscheidungsbedarf": "Balancefrage NPC-Waffentabelle bleibt offen (ENT-364), nicht in .281 angleichen"
+  },
+  {
+   "id": "WP-I2",
+   "titel": "Begleiterbörse gilt beim Geschenk, nicht im Handel",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "BEGLEITERBOERSE",
+   "beleg": "geld/p11_member_trade.mjs (eddeb001: Verkauf an Begleiter +20 cp, Begleiter behält 85; Kauf beim Begleiter: 5 cp verschwinden)",
+   "code": "src/v4/world.js:2151 (coin.gift party_custody); src/v4/trade.js:474-475 bookPurchase (nur pc-Börse), 570-572 und 617-618 bookSale (nur pc-Börse)",
+   "kurz": "Buchungsgrenze kennt nur Alarics Börse. Korrektur: Gegenpartei-Börse und konkreter Besitz des Begleiters mit Deckungsprüfung in derselben Grenze.",
+   "entscheidungsbedarf": "keiner (ENT-355)"
+  },
+  {
+   "id": "WP-I3",
+   "titel": "Alltagsdinge erhalten Kampfwerte aus Namenswörtern",
+   "etappe": "6",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "PROFILPFAD_VERSTREUT",
+   "beleg": "gegenstaende/p10_name_rules.mjs (eddeb001)",
+   "code": "src/v4/items.js:91-96 gearKindOf, 277-292 (Profil aus Name), 48-59 useOf; Schutz nur equipment:false src/v4/world.js:3705, src/v4/trade.js:489-491",
+   "kurz": "Typisierte Eigenschaften gehen nicht vor Namenswörtern. Korrektur im Profilpfad: echtes Profil/typisierte Felder zuerst.",
+   "entscheidungsbedarf": "keiner (ENT-364)"
+  },
+  {
+   "id": "WP-I4",
+   "titel": "Gewachsener Begleiter ohne Signaturtechnik",
+   "etappe": "zurückgestellt (E7)",
+   "status": "zurückgestellt",
+   "ursache": "NPC_WACHSTUM_NUR_BEI_ERZEUGUNG",
+   "beleg": "progression/p06_npc_growth.mjs (eddeb001)",
+   "code": "src/engine.js:466-475 (Signatur nur bei Erzeugung); src/progression.js:51-57",
+   "kurz": "Signatur entsteht nur beim Blattbau. Keine automatische Gewährung beim Aufstieg.",
+   "entscheidungsbedarf": "keiner (mit E7)"
+  },
+  {
+   "id": "WP-I5",
+   "titel": "Zwei Vorlagen mit gleichem Anzeigenamen",
+   "etappe": "6",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "PROFILPFAD_VERSTREUT",
+   "beleg": "gegenstaende/p10_name_rules.mjs (eddeb001)",
+   "code": "content/gear.json:52-55 (starter_longsword ATK 6) und 177-180 (starter_longsword_r2 ATK 10), ebenso Dolch 167/196; src/v4/items.js:31-35 gearOf (erster Namenstreffer)",
+   "kurz": "Namenssuche liefert die alte Vorlage. Korrektur: eindeutige Auflösung über ID/Profil, nicht Anzeigename.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-I6",
+   "titel": "Party-Reiter zeigt Rohkennung der Signaturtechnik",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "UI_ROHKENNUNG",
+   "beleg": "progression/p10_small.mjs (eddeb001)",
+   "code": "src/party.js:544 (content.skills.get(id)?.name || id)",
+   "kurz": "Dynamische Skills fehlen in content.skills. UI-Komfort bei Gelegenheit.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-S1",
+   "titel": "Toter Zweig und abweichender Altpfad in coin.gift",
+   "etappe": "5",
+   "status": "bestätigt (vorhandene Probe)",
+   "ursache": "WORTMUSTER_STATT_FELD",
+   "beleg": "geld/p10_gift_legacy.mjs (eddeb001, Handeingriff meta.private_quests gelöscht: +5,+5, kein transaction.completed); tote Bedingungen statisch",
+   "code": "src/v4/world.js:2152-2153 (frühe Rückkehr giftFree), tote free-Zweige 2155, 2157, 2161-2163, 2176-2177, 2188; 3959 const terms = true",
+   "kurz": "Nach der frühen Rückkehr sind alle free-Bedingungen tot, der Altzweig bucht doppelt. Nur sicher entbehrliche Altzweige entfernen.",
+   "entscheidungsbedarf": "keiner; privaten Questpfad nur entfernen, wenn kein gültiger Mechaniktest ihn braucht (ENT-368)"
+  },
+  {
+   "id": "WP-S2",
+   "titel": "'Eine Einheit benutzen' mehrfach mit verschiedenem Wirkungsumfang",
+   "etappe": "5",
+   "status": "statisch belegt",
+   "ursache": "TAKE_USE_BINDUNG",
+   "beleg": "grep object.consumed am 502b4c76",
+   "code": "src/v4/commands.js:1364, 1378; src/engine.js:824; src/v4/features.js:123; src/v4/living.js:890; src/party.js:409; src/v4/world.js:2455",
+   "kurz": "Sechs Stellen, je eigener Umfang. Mindestens direkter und bedingter Spieler-Use über einen Handler; Begleiter/Werkzeug nur wo berührt.",
+   "entscheidungsbedarf": "keiner (kein Großumbau, ENT-368)"
+  },
+  {
+   "id": "WP-S3",
+   "titel": "Getragenes Stück an sechs Stellen aus Einzelfeldern gebaut",
+   "etappe": "6",
+   "status": "statisch belegt",
+   "ursache": "PROFILPFAD_VERSTREUT",
+   "beleg": "Codelektüre am 502b4c76",
+   "code": "src/v4/commands.js:1861-1866; src/party.js:281-289 (bindPartyEquipment), 390-396, 419-426; src/v4/loot.js:222-225; src/v4/surrender.js:385; src/v4/items.js:342-346 profileOf",
+   "kurz": "Jede Stelle wählt andere Felder, Rang/Qualität/Herkunft gehen verloren. Eine Funktion Profil→getragenes Stück und zurück.",
+   "entscheidungsbedarf": "keiner (ENT-364)"
+  },
+  {
+   "id": "WP-S4",
+   "titel": "Angebot als schließbare Einheit, Zuordnung doppelt",
+   "etappe": "5",
+   "status": "statisch belegt",
+   "ursache": "ANGEBOT_ALS_EINHEIT",
+   "beleg": "Codelektüre am 502b4c76; Proben B3/B5",
+   "code": "src/v4/trade.js:198, 508; src/v4/commands.js:1472-1478 und 2112-2116 (Kauf→Angebot), 1505-1512 und 2117-2127 (Verkauf→Gebot)",
+   "kurz": "Zeilenstatus und eine Zuordnungsfunktion für Handler und Vorbelegung.",
+   "entscheidungsbedarf": "keiner (ENT-354/360)"
+  },
+  {
+   "id": "WP-S5",
+   "titel": "Drei Münzleser und vier Zahlenleser",
+   "etappe": "5",
+   "status": "statisch belegt",
+   "ursache": "MUENZLESER_MEHRFACH",
+   "beleg": "Codelektüre; Rerun p01 zeigt divergierende Leser (coinFromWords null vs sums 10)",
+   "code": "src/economy.js:22 parseCoin, 102 coinEvidence, 194 numbersIn, 208 numberRuns, 222 trailingNumber; src/delta.js:1043 postedCoin; src/v4/finance_evidence.js:143 NUMBER_WORD (ohne thirteen/fourteen/sixty)",
+   "kurz": "Ein Tokenizer/Wortschatz, die anderen als Sichten.",
+   "entscheidungsbedarf": "keiner (ENT-359)"
+  },
+  {
+   "id": "WP-S6",
+   "titel": "Typisierte Felder durch Wortmuster nachgeprüft",
+   "etappe": "5",
+   "status": "statisch belegt",
+   "ursache": "WORTMUSTER_STATT_FELD",
+   "beleg": "Codelektüre; Proben U1/U2",
+   "code": "src/v4/world.js:3000-3008 (phase/relation, danach Regex), 3043-3046",
+   "kurz": "Felder entscheiden zusammen mit konkreter Übergabeevidenz; Feld allein ist kein Zahlungsbeleg.",
+   "entscheidungsbedarf": "keiner (ENT-365, ENT-309/314)"
+  },
+  {
+   "id": "WP-S7",
+   "titel": "freeObjectId mehrfach von Hand nachgebaut",
+   "etappe": "zurückgestellt",
+   "status": "zurückgestellt",
+   "ursache": "OBJEKTIDENTITAET_STAPEL",
+   "beleg": "gegenstaende/p07_legacy_split.mjs (nur Altpfad, eddeb001)",
+   "code": "src/v4/items.js:38; src/v4/trade.js:482, 495; src/v4/commands.js:187, 1880; src/v4/delivery.js:261-262; ungeprüft src/v4/commands.js:1258, 1285",
+   "kurz": "Nur Altpfad betroffen. Beim Berühren (Etappe 5: trade.js/commands.js) auf freeObjectId umstellen.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-S8",
+   "titel": "Progressionshelfer mehrfach",
+   "etappe": "7",
+   "status": "statisch belegt",
+   "ursache": "LERNPFAD_FORM_UND_BINDUNG",
+   "beleg": "grep am 502b4c76",
+   "code": "after(): src/v4/growth.js:213, src/v4/skill_growth.js:41, src/v4/passive_growth.js:29, src/v4/runtime.js:611; src/skills.js:69 rankOfLevel, 79 rankBar; src/skill_composer.js:11 ROMAN, 59 freeName; src/v4/passive_growth.js:25, 155",
+   "kurz": "Je ein Export, soweit Etappe 7 die Stellen anfasst.",
+   "entscheidungsbedarf": "keiner (kein Großumbau)"
+  },
+  {
+   "id": "WP-T5",
+   "titel": "Angebote, pp_keys und career.seen wachsen unbegrenzt",
+   "etappe": "zurückgestellt (F §3.7)",
+   "status": "zurückgestellt",
+   "ursache": "WACHSTUM_STRUKTUR",
+   "beleg": "Bericht §5 (15 pp_keys nach drei Gruppenkämpfen)",
+   "code": "src/v4/domain.js:216 (offer.created, kein Ablauf); src/state.js:378 pp_keys; src/v4/feats.js:88-89 career.seen",
+   "kurz": "Wachstumsschutz nach gemessenem Bedarf mit F, mechanische Historie erhalten.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-T6",
+   "titel": "Absolutwerte ohne Gegenprobe im Fold",
+   "etappe": "1",
+   "status": "statisch belegt",
+   "ursache": "FOLD_ABSOLUTWERT",
+   "beleg": "geld/p17_absolute_value_fold.mjs (Fixture user22_277, eddeb001: nach Löschen Börse 116 cp, Mitgliedschaft weg) nur Hinweis; Host-Revisionsprobe am aktuellen Build fehlt",
+   "code": "src/state.js:287-288 (coin.changed faltet nur value); src/host.js:97 foldChat; index.js:1016 (MESSAGE_DELETED/SWIPED)",
+   "kurz": "Fold prüft value nicht gegen Summe der delta. Erst echte Host-Revisionsgegenprobe mit abhängigen Buchungen, dann ggf. enger Integritätsschutz, kein blindes Umstellen auf delta.",
+   "entscheidungsbedarf": "Schutzform erst nach bestätigter Hostgegenprobe (ENT-367)"
+  },
+  {
+   "id": "WP-T7",
+   "titel": "Handel im natürlichen Spiel dünn belegt",
+   "etappe": "zurückgestellt (Beobachtung)",
+   "status": "zurückgestellt",
+   "ursache": "NATUERLICHE_BELEGE",
+   "beleg": "natur/ablehnungen.py über testrun_10b (323 Antworten; 20 offer, 7 bid, 7 coin.gift)",
+   "code": "Ablehnungsstellen: src/v4/world.js:3008-3009 (coin_evidence), 3854 (NOT BOUGHT … no binding total), 3043-3046 (engine_booked)",
+   "kurz": "In User23ff abgelehnte offer/bid/coin.gift und NOT AGREED/NOT BOUGHT beobachten.",
+   "entscheidungsbedarf": "keiner"
+  },
+  {
+   "id": "WP-T8",
+   "titel": "Handelslogik als Closures in applyWorld",
+   "etappe": "zurückgestellt (F §7.3)",
+   "status": "zurückgestellt",
+   "ursache": "WACHSTUM_STRUKTUR",
+   "beleg": "Codelektüre",
+   "code": "src/v4/world.js:309 applyWorld; Closures giftFree 2982, coinRefusal 3023, objectNew 3662, objectMove 3712, offer 3876, offerLines 3893, bid 4166",
+   "kurz": "Nur über den ganzen Weltschritt testbar; Teilen von world.js nicht in .281.",
+   "entscheidungsbedarf": "keiner"
+  }
+ ],
+ "ursachen": [
+  {
+   "key": "TAKE_USE_BINDUNG",
+   "beschreibung": "Benutzen hat zwei Pfade: der direkte Handler bucht Wirkung und Verbrauch, der bedingte Pfad nach der Antwort nur Verbrauch und wählt das Objekt per Namensähnlichkeit statt über den autorisierten TAKE-Schritt; TAKE-Rückfall und object.new tragen Menge/Identität nicht sauber.",
+   "befunde": [
+    "WP-B1",
+    "WP-B13",
+    "WP-B15",
+    "WP-S2"
+   ],
+   "codepfad": "src/v4/commands.js:1176-1243 take, 1288-1383 use; src/v4/world.js:2347-2354, 2443-2458, 3706; content/deltas.json:477-480"
+  },
+  {
+   "key": "MUENZLESER_MEHRFACH",
+   "beschreibung": "Mehrere Münz-/Zahlenleser mit verschiedenem Wortschatz; die Bruchwortsperre gilt nur für coinEvidence().cp, nicht für .sums, die moneyLiteral/priceEvidence lesen; Zifferngruppen mit Komma werden addiert.",
+   "befunde": [
+    "WP-B2",
+    "WP-S5"
+   ],
+   "codepfad": "src/economy.js:22, 54-69, 102-183, 194-226; src/v4/finance_evidence.js:143, 152-218, 243ff; src/delta.js:1043"
+  },
+  {
+   "key": "ANGEBOT_ALS_EINHEIT",
+   "beschreibung": "Ein Angebot ist zugleich Preisliste und Paket und nur als Ganzes schließbar; Zuordnung Kauf→Angebot und Verkauf→Gebot steht doppelt mit Wortmuster für 'alles'; Mengen-/Vorratsgrenze nur im HUD.",
+   "befunde": [
+    "WP-B3",
+    "WP-B4",
+    "WP-B5",
+    "WP-B16",
+    "WP-S4",
+    "WP-U6"
+   ],
+   "codepfad": "src/v4/trade.js:48-94, 182-228, 336-344, 442-512, 570-633; src/v4/commands.js:1459-1464, 1472-1478, 1505-1512, 1532-1593, 2110-2127; src/v4/world.js:3854, 4041-4043"
+  },
+  {
+   "key": "PREISGRENZE_EVIDENZ",
+   "beschreibung": "Eine gesetzte Preisgrenze, deren Zitat mehrdeutig ist, wird zu 'keine Grenze' statt zu einer Rückfrage.",
+   "befunde": [
+    "WP-U4"
+   ],
+   "codepfad": "src/v4/finance_evidence.js:37-55, 417-420; src/v4/commands.js:110-114, 1481-1483, 1521"
+  },
+  {
+   "key": "ZWEI_GEGENSTANDSMODELLE",
+   "beschreibung": "Vorlagen im Blatt und Weltobjekte; Leser für Munition und Leichen kennen nur eine Seite bzw. behandeln tote Halter wie lebende.",
+   "befunde": [
+    "WP-B6",
+    "WP-B8"
+   ],
+   "codepfad": "src/combat.js:56-59, 582-586, 774-778, 878, 1025-1028, 1535; src/engine.js:298-310, 896, 1001; src/v4/trade.js:542-549; src/v4/commands.js:178, 1212-1222; src/v4/loot.js:123-135"
+  },
+  {
+   "key": "WORTMUSTER_STATT_FELD",
+   "beschreibung": "Typisierte Extractor-Felder (phase, relation) werden durch Wortmuster über Text erneut entschieden; dazu ein toter Altzweig in coin.gift; Anrede/Rabatt-Muster in der Zustimmung.",
+   "befunde": [
+    "WP-U1",
+    "WP-U2",
+    "WP-U3",
+    "WP-S1",
+    "WP-S6"
+   ],
+   "codepfad": "src/v4/world.js:2149-2189, 2982-3021, 3023-3046, 3959; src/v4/trade.js:101-108, 122"
+  },
+  {
+   "key": "BEGLEITERBOERSE",
+   "beschreibung": "Die Buchungsgrenze bucht nur Alarics Börse; Begleiterbörse wird beim Geschenk geschützt, im Handel ignoriert.",
+   "befunde": [
+    "WP-I2"
+   ],
+   "codepfad": "src/v4/world.js:2151; src/v4/trade.js:442-512, 570-618"
+  },
+  {
+   "key": "PROFILPFAD_VERSTREUT",
+   "beschreibung": "Das getragene Stück wird an sechs Stellen aus Einzelfeldern gebaut; Rang kommt vom Träger, Werte vom Namen oder vom balance-Schalter, gleichnamige Vorlagen werden per Anzeigename aufgelöst.",
+   "befunde": [
+    "WP-B7",
+    "WP-I1",
+    "WP-I3",
+    "WP-I5",
+    "WP-S3"
+   ],
+   "codepfad": "src/v4/commands.js:1861-1866; src/party.js:281-289, 390-396, 419-426; src/v4/loot.js:125-129, 222-225; src/v4/surrender.js:385; src/v4/items.js:31-35, 48-59, 91-96, 241-292, 342-346; src/engine.js:606; content/gear.json:52-55, 177-180"
+  },
+  {
+   "key": "NPC_WACHSTUM_NUR_BEI_ERZEUGUNG",
+   "beschreibung": "Signatur und generated.rank entstehen nur beim Blattbau, nicht beim Aufstieg.",
+   "befunde": [
+    "WP-I4"
+   ],
+   "codepfad": "src/engine.js:460-476; src/progression.js:51-57"
+  },
+  {
+   "key": "LERNPFAD_FORM_UND_BINDUNG",
+   "beschreibung": "Lernpfad: Feat-Filter liest falsche Ereignisform, Weiche lässt zielloses Training vorbei, Handbuchbindung ohne gleichwertigen Ersatz und ohne Aufgabe; Helfer mehrfach.",
+   "befunde": [
+    "WP-B9",
+    "WP-B10",
+    "WP-B11",
+    "WP-S8"
+   ],
+   "codepfad": "src/v4/feats.js:65-83; src/v4/commands.js:1058; src/v4/growth.js:297-300, 330-339, 350, 393-412, 417, 455, 462, 516, 539-579; src/v4/runtime.js:621-641"
+  },
+  {
+   "key": "ASSIGN_OHNE_KAMPFGRENZE",
+   "beschreibung": "#assign prüft weder laufenden noch anstehenden Kampf; der Kampf rechnet mit seinem Schnappschuss.",
+   "befunde": [
+    "WP-B12"
+   ],
+   "codepfad": "src/commands.js:478-499; src/combat.js:31-52"
+  },
+  {
+   "key": "OBJEKTIDENTITAET_STAPEL",
+   "beschreibung": "Gleichnamige Objekte, Stapelgrundkennung und hand-gebaute IDs: lokale Namenskollision zählt eigenes Gepäck, Beutestapel zerfallen, freeObjectId nicht überall genutzt.",
+   "befunde": [
+    "WP-U5",
+    "WP-B14",
+    "WP-S7"
+   ],
+   "codepfad": "src/v4/world.js:2351, 3668-3681, 4336-4340; src/v4/loot.js:156-166; src/v4/domain.js:168-175; src/v4/items.js:38"
+  },
+  {
+   "key": "SYSTEMAKTION_BESCHLOSSEN",
+   "beschreibung": "System-TAKE ist bewusst strenger als der Textpfad (.276, ENT-368).",
+   "befunde": [
+    "WP-U7"
+   ],
+   "codepfad": "src/v4/native_actions.js:46-52, 89-92"
+  },
+  {
+   "key": "FOLD_ABSOLUTWERT",
+   "beschreibung": "coin.changed wird als Absolutwert gefaltet; Löschen einer früheren Buchung bleibt unbemerkt (Hostnachweis offen).",
+   "befunde": [
+    "WP-T6"
+   ],
+   "codepfad": "src/state.js:287-288; src/host.js:97; index.js:1016"
+  },
+  {
+   "key": "WACHSTUM_STRUKTUR",
+   "beschreibung": "Unbegrenzt wachsende Angebote/Schlüssel und Handelslogik als Closures in applyWorld (Fachplan F).",
+   "befunde": [
+    "WP-T5",
+    "WP-T8"
+   ],
+   "codepfad": "src/v4/domain.js:216; src/state.js:378; src/v4/feats.js:88-89; src/v4/world.js:309"
+  },
+  {
+   "key": "NATUERLICHE_BELEGE",
+   "beschreibung": "Natürliche Handelsfälle sind selten; nur Beobachtung.",
+   "befunde": [
+    "WP-T7"
+   ],
+   "codepfad": "src/v4/world.js:3008-3009, 3854"
+  },
+  {
+   "key": "UI_ROHKENNUNG",
+   "beschreibung": "Party-Reiter löst dynamische Skillnamen nicht auf.",
+   "befunde": [
+    "WP-I6"
+   ],
+   "codepfad": "src/party.js:544"
+  }
+ ],
+ "hinweise_fuer_umsetzung": "## Ausgangslage am 502b4c76\n- .280 hat trade.js, economy.js, finance_evidence.js, items.js, loot.js, growth.js, feats.js, native_actions.js, src/commands.js nicht geändert. v4/commands.js nur go-Handler (+9 Zeilen Versatz ab ~900), world.js nur Reise/Rolle/Namen/Concealment (Versatz ggü. Review ca. −10), engine.js nur discloseName (ab 1128), combat.js nur after_move (502), party.js Anteilsregeln (+13…+17). Kein Wirtschaftsbefund ist berührt oder behoben.\n- Die Fable-Proben liefen am Review-Stand eddeb001 (README: 46/46 Exit 0). recherche/abnahme_280/proben_502b4c76/ enthält nur Fable-279-Proben, keine Wirtschaftsproben.\n- 5 Proben am 502b4c76 erneut gelaufen, Ergebnis identisch zum Review (B1, B2, B3, B9/B11, I1). Proben unverändert kopiert; Start aus dem Unterordner mit AVERETH_ENGINE=<checkout>/avereth-engine. Für Grün dieselben Proben gegen den Etappenstand.\n\n## Etappe 5: Handel, Besitz, Benutzen\n**Benutzen (B1/B15/B13/S2)**\n- Direkter Handler src/v4/commands.js:1288-1383: Bindung an TAKE per sameWant 1298-1303, Return Stone 1312-1317 (living.js:880ff), Skill Stone 1321-1328 → ctx.booked.activations → runtime.js:636 finalizeGrowth, Restore 1341-1365 (Kampfsperre 1342, Wirkungslos-Ablehnung 1352), Werkzeug 1372, Verbrauch 1374-1383.\n- Bedingter Pfad src/v4/world.js:2443-2458: k.take (commands.js:1302) ungenutzt, Auswahl über alle Erwerbe, keine Kampf-/Halteprüfung. Rumpf ab commands.js:1310 als useItem extrahieren und hier mit dem Objekt des TAKE-Schritts k.take aufrufen (expected[k.take].taken, genau ein Objekt, sonst kein Use).\n- Fallstrick: Finalisierung nur in runtime.js:621-641 (Spielerzug). Ein im Antwortpfad aktivierter Stone braucht dieselbe Finalisierung oder eine Ablehnung. Return Stone nach der Erzählung → ENT-345/349.\n- B15 world.js:2347-2354 (Name aus auth.takeNames, qty 1). Menge des TAKE in commands.js:1195-1198 mitführen. B13: content/deltas.json:477-480 min 0 → 1; world.js:3706. Invariante validate.js:154-159.\n- Proben: p_nehmen_und_trinken.mjs (rot HP 20→20), progression/p05_stone_take_use.mjs, p04_useof.mjs, gegenstaende/p05_take_paths.mjs (b,c), p05b_validate.mjs. Tests: patch9c2b*.test.js, native_actions_212.\n**Münzleser (B2/S5)**\n- economy.js:102-183 coinEvidence (Sperre nur 162, sums 167-180), numberOf 54-69 (Kommagruppen 61). Leser: finance_evidence.js:152-218 moneyLiteral, 243ff priceEvidence, 346 payArgument; Aufrufer world.js giftFree 2982ff (corrected 3015), offerLines 3893ff, bid 4166ff, pay commands.js:1385ff.\n- Soll: 5/50/1200/25 cp; 'three quarters of a silver' (7,5) und 'a silver and a half' (15, heute 10) dürfen nicht als 10 durchgehen. Probe geld/p01_half_silver.mjs (A–E).\n**Angebotszeilen (B3/B4/B5/B16/S4/U4; U3/U6 nur mit)**\n- Zahlen = Annehmen commands.js:1459-1464; pickLines trade.js:196-208; selectionWhy 48-94 (91).\n- Zuordnung doppelt: Kauf commands.js:1472-1478 und 2112-2116; Verkauf 1505-1512 und 2117-2127; whole-Muster 1510 und 2124-2125 → eine Funktion für Handler und Vorbelegung.\n- Schließen: trade.js:508; Neubepreisung world.js:4041-4043; Vorabzustimmung world.js:3854/3858. Reducer domain.js:216; HUD ui_trade.js:94, trade_input.js:51/84.\n- Buchungsgrenze trade.js:442 bookPurchase (pricePositions 211-228 ohne Vorrat; Objektprüfung 466-471 nur für gezeigte Ware) und 570 bookSale. Aufrufer commands.js:1532→1593, 419-432; world.js:3858, 4081, 4224, 4327. purchaseQuantityLimit 336-344 in die Grenze ziehen.\n- U4: provenNumber commands.js:110-114 dreiwertig machen (belegt/fehlt/unbelegt); 1481-1483, 1521; findQuote ambiguous finance_evidence.js:52.\n- Proben: geld/p09 (B3), p04 (B4), p02/p03/p12/p13 (B5), p05 (B16), p07/p16 (U4), p06 (U3), gegenstaende/p12 + geld/p08 (U6); Gegenprobe p14_accept_plus_pay. Tests fix142/143/144_finance, fix142_trade_host, trade_cart_207, trade_hud_207, patch_run15_trade*.\n**Munition (B6), Leichen (B8)**\n- Leser combat.js:56-59, 582-586, 774-778, 878, 1025-1028, 1535; engine.js:298-302, 310, 896 (Kampfende-Verbrauch nur item.changed), 1001 (HUD). heldUnits trade.js:542-549 nur PC → eine Abfrage je Besitzer über Vorlage + Objekte (holder.entity), Verbrauch object.consumed oder item.changed, nie beides. Objektquellen trade.js:496, world.js:3706.\n- B8: commands.js:178 present() ohne Tote; take 1212-1221; groundAccess 1222; looted loot.js:154. Gegenpfad world.js:3712ff. Proben gegenstaende/p16_arrows.mjs, p03_dead_holder.mjs; Tests bossloot193, patch72_items.\n**Zahlungsevidenz (U1/U2/S6/S1)**: giftFree world.js:2982-3021 (Felder 3000-3007, Regex 3008), coinRefusal 3023-3046 (paidSale 3034-3039 bleibt, unsold 3043-3046). Altzweig 2149-2189 (tot nach 2153), const terms 3959. Proben geld/p15, p07, p10_gift_legacy.\n**Begleiterhandel (I2)**: world.js:2151; trade.js:474-475 und 617-618 buchen nur pc. Gegenpartei-Börse (s.entities[x].sheet.coin_cp) mit Deckung in derselben Grenze. Probe geld/p11_member_trade.mjs.\n\n## Etappe 6: Profilpfad\n- Sechs Stellen: commands.js:1861-1866 (1865 ohne balance), party.js:281-289, 390-396, 419-426, loot.js:222-225 (+125-129 Trägerrang), surrender.js:385, items.js:342-346. NPC-Waffe engine.js:606 (I1 nur protokollieren). generated.rank nur engine.js:460-476.\n- I3 items.js:91-96, 277-292, 48-59 (Schutz world.js:3705, trade.js:489-491); I5 gear.json:52-55/177-180, items.js:31-35.\n- Proben p_loot_rang.mjs, gegenstaende/p09_loot_rank.mjs, p_profil_pfade.mjs, p10_name_rules.mjs; Gegenproben p08_equip_cycle, p17_stack_profile.\n\n## Etappe 7: Lernen und #assign\n- B9 feats.js:74-81 gegen growth.js:350/417/462 (parts[]); Aufruf runtime.js:640-641. B11 Weiche commands.js:1058, Rückfall growth.js:330-339.\n- B10/Aufgabe/gleichwertige Quelle: growth.js:297-300, 393-408 (teacherNow 180, Bindung 405-408), max_active 410/455, Finalisierung 516/579, growth.closed 539/560/573; Reducer state.js:382, Rechte ownership.js:71.\n- B12: src/commands.js:478-499 Kampfprüfung (s.encounter, pending_combat); combat.js:31-52; Freitext commands.js:1990-1993, planner.js:960.\n- S8 nur wo angefasst. Proben progression/p03_learning.mjs, p08_stuck_goal.mjs, p02_assign_midfight.mjs; Gegenproben p07_refute, p09_class. Tests patch9c2b, patch9c2c, design149_growth, stat_growth195.",
+ "neue_proben": [
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/proben/ (unveränderte Kopie der Fable-Proben, keine neue Probe geschrieben)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/out/p_nehmen_und_trinken.mjs.txt: Exit 0, B1 rot bestätigt (eine Nachricht HP 20→20 mit object.consumed; zwei Nachrichten HP 20→50)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/out/geld_p01_half_silver.mjs.txt: Exit 0, B2 rot bestätigt (10/100/201/50 cp; zusätzlich 'a silver and a half' 10, 'three quarters of a silver' 10; Gebot 100 statt 50; Karte nur mit 10)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/out/geld_p09_pay_whole_offer.mjs.txt: Exit 0, B3 rot bestätigt (3 Formulierungen kaufen alle 5 Zeilen für 616 cp; Gegenprobe 80 cp)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/out/p_profil_pfade.mjs.txt: Exit 0, I1 bestätigt (fine sword ATK 14/140 cp vs 8/64 cp)",
+  "/tmp/claude-0/-home-user-Claude-AI-RPG-Game/73db0a12-2466-580b-b2a2-7aab2f85f173/scratchpad/e0/wirtschaft/out/progression_p03_learning.mjs.txt: Exit 0, B9 (developmentFeats → [], career.style null) und B11 (Training ohne learn: 20/100 unverändert, keine Rückfrage) bestätigt"
+ ]
+}

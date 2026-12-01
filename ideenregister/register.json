@@ -2676,10 +2676,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr."
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr. GPT-280-01/02 (.280 502b4c76): autoritative Etappe gewählt, aber Halte-/Passingpfade lesen noch letztes GO und sammeln expected.with aller GO; benannter Nicht-Realm-Halt kann eine nachfolgende falsche Ankunft als ok bestätigen, ohne dass der PC teleportiert wird. Gezielte Gegenproben vor Freigabe, mit ENT-311/313/349 koordinieren. Keine erneute PULSE-Balancearbeit."
   },
   {
    "id": "WELT-03",
@@ -3203,10 +3207,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313)."
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313). GPT-280-01/02: bei mehrteiliger Reise, vorangehender nicht bestätigter Etappe, benanntem Halt, Fortsetzung und ausdrücklich alleingehen dieselbe tatsächliche Etappe für Ziel, Mitreise und Ankunft verwenden. Nur statisch geprüft; Host-/Rot-Grün-Gegenproben ausstehend."
   },
   {
    "id": "WELT-10",
@@ -4353,10 +4361,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung. GPT-280-03: .280 pcSaysName gemeinsam, konkrete Empfängerentscheidung noch verschieden (Engine discloseName berücksichtigt told/Vokativ, Lernpfad nur spoken + Anwesenheit). Eindeutige leise Anrede, legitimes Mithören, schriftliche Quelle und Verbergung gezielt prüfen; kein pauschales Empfänger-/Wortlistenverbot."
   },
   {
    "id": "NPC-03",
@@ -4915,9 +4927,13 @@
     [
      "Nutzerentscheidung und GPT-Präzisierung C10",
      "recherche/AVERETH_276_FORSCHUNG_C_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#c10"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
-   "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund."
+   "beobachtung": "Forschung C: Rollenüberschreibung (`occupation`) und Verlust von Treffpunkt/Zeit bei Thread-Updates als Stufe-0-Punkte in NPC-13 gebündelt. C0-Kartenhygiene, Rollen-/Treffpunktschutz in NPC-13; allgemeine übrige Restbefunde bleiben unverändert zurückgestellt. R2-07 ist separater .277-K4-Befund. GPT-280-03/04: tatsächliche Namenshörer und Aussageinhalt mit ENT-314 vereinheitlichen; thread.said belegt Zitat/Sprecher/Zeitpunkt, bei verbatim wird aber die Prüfung gegenteiliger Zusammenfassung übersprungen (verneinte Zusage vor Abschied). Neue Schutzprobe, keine allgemeine Thread-NLP-Neuarchitektur. F12 wie beschlossen C1/C2."
   },
   {
    "id": "NPC-12",
@@ -5463,10 +5479,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität. .280 (502b4c76): F7, F14, F18, F19, R7 und V3 behoben: Anteile nur im Anteilskontext, gemischt bleibt Gespräch; eine Buchung beim Austritt für Abschied und Entfernen, vor der Abgabebereitschaft der gewöhnliche Anteil (FV1); Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2)."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität. .280 (502b4c76): F7, F14, F18, F19, R7 und V3 behoben: Anteile nur im Anteilskontext, gemischt bleibt Gespräch; eine Buchung beim Austritt für Abschied und Entfernen, vor der Abgabebereitschaft der gewöhnliche Anteil (FV1); Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2). GPT-280-01/06/07: pro tatsächlicher GO-Etappe Mitreise/solo/with; bei gemischten Führungsabreden UI pro gewähltem Begleiter (Engine entscheidet bereits pro Person), Entwurf nur nach tatsächlich gebuchter Anweisung neu binden. Anteilsschutz-Gegenprobe: odds im gleichen Teilsatz überspringt auch eine ausdrücklich benannte 60%-Vergütung; nachgelagerte Annahme prüfen, keine Prozentarchitektur. VestOnLeave und gewöhnlicher Früh-Austrittsanspruch sind .280-Besitzstand laut Abnahme."
   },
   {
    "id": "PARTY-02",
@@ -5914,10 +5934,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
-   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet. .280 (502b4c76): F17 nach FV4 und V3 nach FV2 behoben."
+   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet. .280 (502b4c76): F17 nach FV4 und V3 nach FV2 behoben. GPT-280-05/06: bei einzelner Flächenattacke wird explizites Band nicht bis Ausführung gebunden (expected_band nur phase); Zielwahl nicht still auf anderes Band umdeuten. Gemischte taktische Führung mit erhaltenem Entwurf und eigener Initiative prüfen. ENT-306/308 unverändert; keine Geometrie-/Kiting-/Balanceänderung."
   },
   {
    "id": "KAMPF-02",
@@ -10505,10 +10529,14 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt)."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt). GPT-280-05/06: Ziel- vs. Bandwahl im Entwurfslabel und Ausführung auch ohne Minor, Führungsstatus pro gewählter Person statt asked.every; Entwurf nicht für legitime kostenlose Anweisung verlieren und nur nach nachgewiesener Anweisung neu binden. F16/Altpanel-Grundfix bleibt. Kein neues UI-Großpaket."
   },
   {
    "id": "UI-02",
@@ -13311,7 +13339,7 @@
    },
    "besitzstand": "",
    "rest": "Ein inkrementeller Fingerabdruck je Nachricht, gemeinsamer Dienst für die vier Ganzchat-Pfade, kanonische Berechnung möglichst einmal. Unveränderten Präfix und Änderungen an beliebigen alten Nachrichten, Swipes und Records sicher erkennen.",
-   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen. T6: Revisionsdienst mit aktueller Delete/Edit/Swipe/Regenerate-Gegenprobe, abhängige Geld-/XP-Buchungen prüfen; Cache darf still inkonsistenten Verlauf nicht als gültig erklären.",
+   "beobachtung": "Ganzchat-Fingerabdrücke und wiederholte Voll-Folds als messbarer Engpass; 5.000-Nachrichten actionPrefix 567 ms (offline). Fachplan F: Prototyp 5,3 ms warme Abfrage statt 691 ms actionPrefix bei 5.000 Nachrichten, Vollabgleich 723 ms; fremde In-place-Mutation ohne Revisionswechsel nicht erkannt. Aktualitätsnachweis vor autoritativer Buchung, gleichwertiger Persistenzbeweis; actionPrefix mit F12-1 abstimmen. T6: Revisionsdienst mit aktueller Delete/Edit/Swipe/Regenerate-Gegenprobe, abhängige Geld-/XP-Buchungen prüfen; Cache darf still inkonsistenten Verlauf nicht als gültig erklären. GPT-280-06: rebaseKept auf tatsächlich gebuchten passenden Anweisungsrecord und unveränderte Chat-/Entwurfsrevision beschränken; fremdes Edit/Swipe/fehlgeschlagenen Send als gezielte Host-Schutzprobe, kein nachgewiesener realer Datenverlust. F12/F6 Schutz bleibt.",
    "bedingung": "Verify gegen bisherige Funktionen, In-place-Änderungen, asynchrone Antworten, parallele Schreiber, Hosttests; F1/F2 zusammen planen.",
    "leitplanke": "Keine schwächere Integritätsprüfung, kein Vertrauen allein in Revisionszähler oder Länge.",
    "einwaende": [],
@@ -13351,6 +13379,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ]
   },
@@ -13366,7 +13398,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten. .280 (502b4c76): Fable U1 umgesetzt (Altpanel nicht mehr gespeichert); die Persistenzarbeit von F2 bleibt offen.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten. .280 (502b4c76): Fable U1 umgesetzt (Altpanel nicht mehr gespeichert); die Persistenzarbeit von F2 bleibt offen. GPT-280-Review U1: Altpanel wird bei worldOnly nicht mehr gespeichert/gerendert, characterRows und Vorschau aber noch berechnet. Gemessene Speicherentlastung nicht mit vollständiger CPU-Vermeidung verwechseln; bei F12/F5 bündeln, kein eigener Patch.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -13428,6 +13460,10 @@
     [
      "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
      "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ]
   },
@@ -13490,7 +13526,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a. F4a: passende Invarianten für tatsächliche Etageninstanz, aktive vs. abgelaufene Roster, eindeutige Räumungs-/Arbeitsbelege, keine Scheinsiege und keine Creditverluste; gezielte Schutzfälle, keine pauschale historische Vollprüfung. F0/F4a: positive ganzzahlige Objektmengen, tatsächliche Besitz- und Munitionstransfers, doppelte Zahlung/Bestand, Geldwert- und XP-Abhängigkeit bei aktueller Revision gezielt prüfen. T6 Fixturebefund .277 kein vollständiger aktueller Hostnachweis; kein Großaudit.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen. Fachplan F: schnelle lineare Prüfungen, echte Edit-/Swipe-Handler, paketbezogene Schutzfälle, optional #audit. Idempotente Schutzmechanismen nicht pauschal in Fold-Sperren umwandeln; keine vollständige Wiederholung aller Langläufe. F0 vor F4a. F4a: passende Invarianten für tatsächliche Etageninstanz, aktive vs. abgelaufene Roster, eindeutige Räumungs-/Arbeitsbelege, keine Scheinsiege und keine Creditverluste; gezielte Schutzfälle, keine pauschale historische Vollprüfung. F0/F4a: positive ganzzahlige Objektmengen, tatsächliche Besitz- und Munitionstransfers, doppelte Zahlung/Bestand, Geldwert- und XP-Abhängigkeit bei aktueller Revision gezielt prüfen. T6 Fixturebefund .277 kein vollständiger aktueller Hostnachweis; kein Großaudit. GPT-280-01–07: kurze gezielte Rot/Grün-/Host-Schutzproben auf 502b4c76, keine pauschale Wiederholung der 4008 Bestandstests je Befund; Gesamtprüfung am Ende eines beauftragten Folgepakets. T6 Wirtschaftsreview weiterhin als eigener F0/F4a aktueller Revisionsschutzfall.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -13546,6 +13582,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Unabhängiger GPT-Diffreview .280 und Restabgleich",
+     "recherche/AVERETH_280_GPT_DIFFREVIEW.md"
     ]
    ]
   },

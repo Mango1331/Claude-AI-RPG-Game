@@ -1991,10 +1991,10 @@ Zustimmung zur Korrektur des kombinierten Wunsches abseits der Halle und zum kor
 
 | Etappe | Zustimmung zu Claude / bereits bekannte Punkte | Eigenständige oder verbleibende Ergänzungen |
 |---|---|---|
-| 10 (6 Gruppen) | E10-02 Teil (Nr. 9); E10-03 Teil (Nr. 12); Wirkungsbereich E10-04/06 durch Nr. 10 begrenzt | E10-01/02 Rest → B.1; E10-03 Rest → C.1; E10-04/05/06 → B.2 |
-| 11 (8 Gruppen) | E11-01 Wortlaut/S11 (Nr. 13); E11-02 Teil Hörprüfung (Nr. 16); E11-03 Ankunftszeit (Nr. 17); E11-04 Absprache (Nr. 8); E11-07 S9-Grundlage (Nr. 11) | E11-01 Rest → C.2; E11-02/03 → B.3; E11-04 regard/Version → B.1; E11-05/06/08 → B.4; E11-07 Rest → C.3 |
-| 12 (8 Gruppen) | E12-01 Halter (Nr. 4); E12-02 neues Listing (Nr. 5); E12-06 Teil/Prompt (Nr. 3/20); E12-07 schon in Etappe 12 offen | E12-01/02 Rest → C.4; E12-03 → B.5; E12-04/05 → B.6; E12-06 Rest → C.5; E12-07 → D; E12-08 → B.8 |
-| 13 (3 Gruppen) | Nr. 15 schützt Zeilenanzahl; bekannte Startstadt-/Lorebook-/Contentfragen in D | E13-01/02 → B.7; E13-03 → B.8 |
+| 10 (6 Gruppen) | E10-02 Teil (Nr. 9); E10-03 Teil (Nr. 12); Wirkungsbereich E10-04/06 durch Nr. 10 begrenzt | E10-01/02 Rest → B.1; E10-03 Rest → C.1; E10-04, E10-05, E10-06 → B.2 |
+| 11 (8 Gruppen) | E11-01 Wortlaut/S11 (Nr. 13); E11-02 Teil Hörprüfung (Nr. 16); E11-03 Ankunftszeit (Nr. 17); E11-04 Absprache (Nr. 8); E11-07 S9-Grundlage (Nr. 11) | E11-01 Rest → C.2; E11-02/03 → B.3; E11-04 regard/Version → B.1; E11-05, E11-06, E11-08 → B.4; E11-07 Rest → C.3 |
+| 12 (8 Gruppen) | E12-01 Halter (Nr. 4); E12-02 neues Listing (Nr. 5); E12-06 Teil/Prompt (Nr. 3/20); E12-07 schon in Etappe 12 offen | E12-01/02 Rest → C.4; E12-03 → B.5; E12-04, E12-05 → B.6; E12-06 Rest → C.5; E12-07 → D; E12-08 → B.8 |
+| 13 (3 Gruppen) | Nr. 15 schützt Zeilenanzahl; bekannte Startstadt-/Lorebook-/Contentfragen in D | E13-01, E13-02 → B.7; E13-03 → B.8 |
 
 Damit sind alle 25 GPT-Kennungen berücksichtigt. Claudes 19 unterschiedlichen Ursachen bleiben ausschließlich in seinem Originalabschnitt beschrieben. Die A-Tabelle ist keine zweite Implementierungsliste. **Keine 25 Einzelaufträge.** Die beiden P1-Prüfpunkte C.2 und C.4 sind trotz GR2 auf der isolierten Funktionsgrenze erneut nachweisbar; vor natürlicher Abnahme integrierend priorisieren. Die weiteren P2-Reste entlang der gemeinsam betroffenen Autoritäts-/Chronologie-/Projektionspfade bündeln. P3-Wachstumsschutz und bewusst spätere Schnittstellen nicht automatisch zu einem großen aktuellen Paket machen. Bereits behobene Teilursachen ausschließlich als Regressionsschutz. Grundarchitektur von B/C, gemeinsamer Ankerbestand, D1a-Verträge, deterministische Siedlungsidentität und F5 beibehalten.
 

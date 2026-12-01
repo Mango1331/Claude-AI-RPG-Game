@@ -1,0 +1,66 @@
+{
+ "chats": 9,
+ "stays": 79,
+ "scene_moved_events": 81,
+ "fights": {
+  "encounterOpen": 38,
+  "oneMessage": 10
+ },
+ "distinct_files_chosen": 9,
+ "of_ist_backgrounds": 97,
+ "chosen": {
+  "avereth_old_crown_catacombs_inside.png": 20,
+  "avereth_guild_hall.png": 18,
+  "avereth_street.png": 15,
+  "avereth_wilderness.png": 7,
+  "avereth_old_crown_catacombs_gate.png": 6,
+  "avereth_market.png": 5,
+  "avereth_mossback_warrens_inside.png": 4,
+  "avereth_mossback_warrens_gate.png": 2,
+  "avereth_road.png": 2
+ },
+ "frames": {
+  "dungeon": 24,
+  "inside/inside": 22,
+  "wild": 17,
+  "street/open": 11,
+  "inside/null": 4,
+  "street/street": 1
+ },
+ "frame_to_file": {
+  "dungeon → avereth_old_crown_catacombs_inside.png": 20,
+  "inside/inside → avereth_guild_hall.png": 18,
+  "street/open → avereth_street.png": 11,
+  "wild → avereth_wilderness.png": 7,
+  "wild → avereth_old_crown_catacombs_gate.png": 6,
+  "dungeon → avereth_mossback_warrens_inside.png": 4,
+  "inside/null → avereth_street.png": 4,
+  "inside/inside → avereth_market.png": 4,
+  "wild → avereth_mossback_warrens_gate.png": 2,
+  "wild → avereth_road.png": 2,
+  "street/street → avereth_market.png": 1
+ },
+ "day_parts": {
+  "day": 77,
+  "evening": 2
+ },
+ "place_kinds": {
+  "interior·dungeon": 24,
+  "site·engine": 18,
+  "site·content": 17,
+  "site·reply": 7,
+  "wilderness·reply": 4,
+  "interior·reply": 4,
+  "site·guild": 3,
+  "district·reply": 1,
+  "realm·content": 1
+ },
+ "fixed_city_stays": [
+  "loc.alderwatch → avereth_guild_hall.png",
+  "loc.alderwatch → avereth_market.png",
+  "loc.alderwatch → avereth_street.png",
+  "loc.ashbridge → avereth_guild_hall.png",
+  "loc.ashbridge → avereth_market.png",
+  "loc.ashbridge → avereth_street.png"
+ ]
+}

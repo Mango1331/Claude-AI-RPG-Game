@@ -1,0 +1,845 @@
+{
+ "schema": "avereth-media-1",
+ "status": "ENTWURF aus Planungskatalog v3 (Fachplan IMM §5); kein Produktcode; Medien und Prüfsummen nicht geprüft",
+ "paths": {
+  "background": "backgrounds/",
+  "music": "assets/bgm/",
+  "ambient": "assets/ambient/"
+ },
+ "fade_ms": {
+  "music": 2500,
+  "ambient": 3000,
+  "combat_in": 2000
+ },
+ "families": {
+  "alderwatch": {
+   "cat": "fixed_place",
+   "day": "avereth_alderwatch.png",
+   "evening": "avereth_alderwatch_evening.png",
+   "night": "avereth_alderwatch_night.png",
+   "motif": "alderwatch"
+  },
+  "ashbridge": {
+   "cat": "fixed_place",
+   "day": "avereth_ashbridge.png",
+   "evening": "avereth_ashbridge_evening.png",
+   "night": "avereth_ashbridge_night.png",
+   "motif": "ashbridge"
+  },
+  "glassmere": {
+   "cat": "fixed_place",
+   "day": "avereth_glassmere.png",
+   "evening": "avereth_glassmere_evening.png",
+   "night": "avereth_glassmere_night.png",
+   "motif": "glassmere"
+  },
+  "mossback_warrens_gate": {
+   "cat": "fixed_dungeon_gate",
+   "day": "avereth_mossback_warrens_gate.png",
+   "evening": null,
+   "night": null,
+   "motif": "mossback_warrens_gate"
+  },
+  "mossback_warrens_inside": {
+   "cat": "fixed_dungeon_inside",
+   "day": "avereth_mossback_warrens_inside.png",
+   "evening": null,
+   "night": null,
+   "motif": "mossback_warrens_inside"
+  },
+  "glimmerdeep_grotto_gate": {
+   "cat": "fixed_dungeon_gate",
+   "day": "avereth_glimmerdeep_grotto_gate.png",
+   "evening": null,
+   "night": null,
+   "motif": "glimmerdeep_grotto_gate"
+  },
+  "glimmerdeep_grotto_inside": {
+   "cat": "fixed_dungeon_inside",
+   "day": "avereth_glimmerdeep_grotto_inside.png",
+   "evening": null,
+   "night": null,
+   "motif": "glimmerdeep_grotto_inside"
+  },
+  "old_crown_catacombs_gate": {
+   "cat": "fixed_dungeon_gate",
+   "day": "avereth_old_crown_catacombs_gate.png",
+   "evening": null,
+   "night": null,
+   "motif": "old_crown_catacombs_gate"
+  },
+  "old_crown_catacombs_inside": {
+   "cat": "fixed_dungeon_inside",
+   "day": "avereth_old_crown_catacombs_inside.png",
+   "evening": null,
+   "night": null,
+   "motif": "old_crown_catacombs_inside"
+  },
+  "apothecary_01": {
+   "cat": "apothecary",
+   "day": "avereth_apothecary.png",
+   "evening": null,
+   "night": "avereth_apothecary_night.png",
+   "motif": "apothecary_01"
+  },
+  "arcane_01": {
+   "cat": "arcane",
+   "day": "avereth_arcane.png",
+   "evening": null,
+   "night": "avereth_arcane_night.png",
+   "motif": "arcane_01"
+  },
+  "bookshop_01": {
+   "cat": "bookshop",
+   "day": "avereth_bookshop_01.png",
+   "evening": null,
+   "night": "avereth_bookshop_01_night.png",
+   "motif": "bookshop_01"
+  },
+  "city_01": {
+   "cat": "city",
+   "day": "avereth_city.png",
+   "evening": null,
+   "night": "avereth_city_night.png",
+   "motif": "city_01"
+  },
+  "city_02": {
+   "cat": "city",
+   "day": "avereth_city_02.png",
+   "evening": null,
+   "night": "avereth_city_02_night.png",
+   "motif": "city_02"
+  },
+  "cottage_01": {
+   "cat": "cottage",
+   "day": "avereth_cottage_01.png",
+   "evening": null,
+   "night": "avereth_cottage_01_night.png",
+   "motif": "cottage_01"
+  },
+  "dungeon_inside_01": {
+   "cat": "dungeon_inside",
+   "day": "avereth_dungeon_inside.png",
+   "evening": null,
+   "night": "avereth_dungeon_inside_night.png",
+   "motif": "dungeon_inside_01"
+  },
+  "dungeon_inside_02": {
+   "cat": "dungeon_inside",
+   "day": "avereth_dungeon_inside_02.png",
+   "evening": null,
+   "night": "avereth_dungeon_inside_02_night.png",
+   "motif": "dungeon_inside_02"
+  },
+  "forest_01": {
+   "cat": "forest",
+   "day": "avereth_forest.png",
+   "evening": null,
+   "night": "avereth_forest_night.png",
+   "motif": "forest_01"
+  },
+  "forest_02": {
+   "cat": "forest",
+   "day": "avereth_forest_02.png",
+   "evening": null,
+   "night": "avereth_forest_02_night.png",
+   "motif": "forest_02"
+  },
+  "forest_03": {
+   "cat": "forest",
+   "day": "avereth_forest_03.png",
+   "evening": null,
+   "night": "avereth_forest_03_night.png",
+   "motif": "forest_03"
+  },
+  "general_01": {
+   "cat": "general",
+   "day": "avereth_general.png",
+   "evening": null,
+   "night": "avereth_general_night.png",
+   "motif": "general_01"
+  },
+  "graveyard_01": {
+   "cat": "graveyard",
+   "day": "avereth_graveyard_01.png",
+   "evening": null,
+   "night": "avereth_graveyard_01_night.png",
+   "motif": "graveyard_01"
+  },
+  "guest_room_01": {
+   "cat": "guest_room",
+   "day": "avereth_guest_room_01.png",
+   "evening": null,
+   "night": "avereth_guest_room_01_night.png",
+   "motif": "guest_room_01"
+  },
+  "guest_room_02": {
+   "cat": "guest_room",
+   "day": "avereth_guest_room_02.png",
+   "evening": null,
+   "night": "avereth_guest_room_02_night.png",
+   "motif": "guest_room_02"
+  },
+  "guild_hall_01": {
+   "cat": "guild_hall",
+   "day": "avereth_guild_hall.png",
+   "evening": null,
+   "night": "avereth_guild_hall_night.png",
+   "motif": "guild_hall_01"
+  },
+  "inn_01": {
+   "cat": "inn",
+   "day": "avereth_inn.png",
+   "evening": null,
+   "night": "avereth_inn_night.png",
+   "motif": "inn_01"
+  },
+  "inn_02": {
+   "cat": "inn",
+   "day": "avereth_inn_02.png",
+   "evening": null,
+   "night": "avereth_inn_02_night.png",
+   "motif": "inn_02"
+  },
+  "inn_03": {
+   "cat": "inn",
+   "day": "avereth_inn_03.png",
+   "evening": null,
+   "night": "avereth_inn_03_night.png",
+   "motif": "inn_03"
+  },
+  "interior_01": {
+   "cat": "interior",
+   "day": "avereth_interior.png",
+   "evening": null,
+   "night": "avereth_interior_night.png",
+   "motif": "guest_room_01"
+  },
+  "interior_02": {
+   "cat": "interior",
+   "day": "avereth_interior_02.png",
+   "evening": null,
+   "night": "avereth_interior_02_night.png",
+   "motif": "bookshop_01"
+  },
+  "library_01": {
+   "cat": "library",
+   "day": "avereth_library_01.png",
+   "evening": null,
+   "night": "avereth_library_01_night.png",
+   "motif": "library_01"
+  },
+  "market_01": {
+   "cat": "market",
+   "day": "avereth_market_01.png",
+   "evening": null,
+   "night": "avereth_market_01_night.png",
+   "motif": "market_01"
+  },
+  "market_02": {
+   "cat": "market",
+   "day": "avereth_market.png",
+   "evening": null,
+   "night": "avereth_market_night.png",
+   "motif": "market_02"
+  },
+  "moor_01": {
+   "cat": "moor",
+   "day": "avereth_moor_01.png",
+   "evening": null,
+   "night": "avereth_moor_01_night.png",
+   "motif": "moor_01"
+  },
+  "mountain_01": {
+   "cat": "mountain",
+   "day": "avereth_mountain_01.png",
+   "evening": null,
+   "night": "avereth_mountain_01_night.png",
+   "motif": "mountain_01"
+  },
+  "road_01": {
+   "cat": "road",
+   "day": "avereth_road.png",
+   "evening": null,
+   "night": "avereth_road_night.png",
+   "motif": "forest_03"
+  },
+  "road_02": {
+   "cat": "road",
+   "day": "avereth_road_02.png",
+   "evening": null,
+   "night": "avereth_road_02_night.png",
+   "motif": "road_02"
+  },
+  "road_03": {
+   "cat": "road",
+   "day": "avereth_road_03.png",
+   "evening": null,
+   "night": "avereth_road_03_night.png",
+   "motif": "mountain_01"
+  },
+  "smith_01": {
+   "cat": "smith",
+   "day": "avereth_smith.png",
+   "evening": null,
+   "night": "avereth_smith_night.png",
+   "motif": "smith_01"
+  },
+  "smith_02": {
+   "cat": "smith",
+   "day": "avereth_smith_02.png",
+   "evening": null,
+   "night": "avereth_smith_02_night.png",
+   "motif": "smith_02"
+  },
+  "smith_03": {
+   "cat": "smith",
+   "day": "avereth_smith_03.png",
+   "evening": null,
+   "night": "avereth_smith_03_night.png",
+   "motif": "smith_03"
+  },
+  "street_01": {
+   "cat": "street",
+   "day": "avereth_street.png",
+   "evening": null,
+   "night": "avereth_street_night.png",
+   "motif": "market_02"
+  },
+  "street_02": {
+   "cat": "street",
+   "day": "avereth_street_02.png",
+   "evening": null,
+   "night": "avereth_street_02_night.png",
+   "motif": "street_02"
+  },
+  "street_03": {
+   "cat": "street",
+   "day": "avereth_street_03.png",
+   "evening": null,
+   "night": "avereth_street_03_night.png",
+   "motif": "street_03"
+  },
+  "temple_01": {
+   "cat": "temple",
+   "day": "avereth_temple_01.png",
+   "evening": null,
+   "night": "avereth_temple_01_night.png",
+   "motif": "temple_01"
+  },
+  "temple_02": {
+   "cat": "temple",
+   "day": "avereth_temple_02.png",
+   "evening": null,
+   "night": "avereth_temple_02_night.png",
+   "motif": "temple_02"
+  },
+  "town_01": {
+   "cat": "town",
+   "day": "avereth_town.png",
+   "evening": null,
+   "night": "avereth_town_night.png",
+   "motif": "town_01"
+  },
+  "town_02": {
+   "cat": "town",
+   "day": "avereth_town_02.png",
+   "evening": null,
+   "night": "avereth_town_02_night.png",
+   "motif": "town_02"
+  },
+  "village_01": {
+   "cat": "village",
+   "day": "avereth_village.png",
+   "evening": null,
+   "night": "avereth_village_night.png",
+   "motif": "village_01"
+  }
+ },
+ "pools": {
+  "apothecary": [
+   "apothecary_01"
+  ],
+  "arcane": [
+   "arcane_01"
+  ],
+  "bookshop": [
+   "bookshop_01"
+  ],
+  "city": [
+   "city_01",
+   "city_02"
+  ],
+  "cottage": [
+   "cottage_01"
+  ],
+  "dungeon_inside": [
+   "dungeon_inside_01",
+   "dungeon_inside_02"
+  ],
+  "forest": [
+   "forest_01",
+   "forest_02",
+   "forest_03"
+  ],
+  "general": [
+   "general_01"
+  ],
+  "graveyard": [
+   "graveyard_01"
+  ],
+  "guest_room": [
+   "guest_room_01",
+   "guest_room_02"
+  ],
+  "guild_hall": [
+   "guild_hall_01"
+  ],
+  "inn": [
+   "inn_01",
+   "inn_02",
+   "inn_03"
+  ],
+  "interior": [
+   "interior_01",
+   "interior_02"
+  ],
+  "library": [
+   "library_01"
+  ],
+  "market": [
+   "market_01",
+   "market_02"
+  ],
+  "moor": [
+   "moor_01"
+  ],
+  "mountain": [
+   "mountain_01"
+  ],
+  "road": [
+   "road_01",
+   "road_02",
+   "road_03"
+  ],
+  "smith": [
+   "smith_01",
+   "smith_02",
+   "smith_03"
+  ],
+  "street": [
+   "street_01",
+   "street_02",
+   "street_03"
+  ],
+  "temple": [
+   "temple_01",
+   "temple_02"
+  ],
+  "town": [
+   "town_01",
+   "town_02"
+  ],
+  "village": [
+   "village_01"
+  ]
+ },
+ "fixed_places": {
+  "loc.alderwatch": "alderwatch",
+  "loc.ashbridge": "ashbridge",
+  "loc.glassmere": "glassmere"
+ },
+ "fixed_dungeons": {
+  "loc.mossback_warrens": {
+   "gate": "mossback_warrens_gate",
+   "inside": "mossback_warrens_inside"
+  },
+  "loc.glimmerdeep_grotto": {
+   "gate": "glimmerdeep_grotto_gate",
+   "inside": "glimmerdeep_grotto_inside"
+  },
+  "loc.old_crown_catacombs": {
+   "gate": "old_crown_catacombs_gate",
+   "inside": "old_crown_catacombs_inside"
+  }
+ },
+ "stable_places": {
+  "loc.crownheart": "city",
+  "loc.asterhall": "city",
+  "loc.blackgate": "city",
+  "loc.thornheart": "forest",
+  "loc.cinder_throne": "mountain"
+ },
+ "building_categories": {
+  "temple": {
+   "source": "rules.settlements.building_words",
+   "words": [
+    "temple",
+    "chapel",
+    "shrine"
+   ]
+  },
+  "library": {
+   "source": "rules.settlements.building_words",
+   "words": [
+    "library"
+   ]
+  },
+  "cottage": {
+   "source": "rules.settlements.building_words + rules.pulse.pause.roofed_words",
+   "words": [
+    "cottage",
+    "cabin",
+    "hut",
+    "homestead",
+    "farmstead",
+    "croft"
+   ]
+  },
+  "guest_room": {
+   "source": "rules.settlements.building_words + rules.pulse.pause.roofed_words",
+   "words": [
+    "room",
+    "chamber"
+   ]
+  }
+ },
+ "motif_categories": {
+  "forest": "forest",
+  "hill": "mountain",
+  "market": "market"
+ },
+ "motif_ambient": {
+  "water": [
+   "river",
+   "water"
+  ],
+  "harbour": [
+   "water"
+  ]
+ },
+ "mixed_pools": {
+  "outdoors": [
+   "road",
+   "forest"
+  ],
+  "story_settlement": [
+   "village",
+   "town"
+  ]
+ },
+ "camp_feature_nouns": [
+  "campfire",
+  "fire",
+  "bonfire"
+ ],
+ "rain_weather_words": [
+  "rain",
+  "raining",
+  "rainy",
+  "drizzle",
+  "downpour"
+ ],
+ "tracks": {
+  "avereth_music_boss_determined_pursuit": {
+   "ch": "music",
+   "cat": "boss",
+   "title": "Determined Pursuit",
+   "files": [
+    "avereth_music_boss_determined_pursuit.ogg",
+    "avereth_music_boss_determined_pursuit.wav"
+   ]
+  },
+  "avereth_music_combat_battle_theme_a": {
+   "ch": "music",
+   "cat": "combat",
+   "title": "Battle Theme A",
+   "files": [
+    "avereth_music_combat_battle_theme_a.mp3"
+   ]
+  },
+  "avereth_music_combat_medieval_battle": {
+   "ch": "music",
+   "cat": "combat",
+   "title": "Medieval Battle",
+   "files": [
+    "avereth_music_combat_medieval_battle.mp3"
+   ]
+  },
+  "avereth_music_dungeon_great_labyrinth": {
+   "ch": "music",
+   "cat": "dungeon",
+   "title": "Great Labyrinth",
+   "files": [
+    "avereth_music_dungeon_great_labyrinth.ogg",
+    "avereth_music_dungeon_great_labyrinth.flac"
+   ]
+  },
+  "avereth_music_guild_kings_feast": {
+   "ch": "music",
+   "cat": "guild",
+   "title": "King's Feast",
+   "files": [
+    "avereth_music_guild_kings_feast.ogg",
+    "avereth_music_guild_kings_feast.wav"
+   ]
+  },
+  "avereth_music_market_market_day": {
+   "ch": "music",
+   "cat": "market",
+   "title": "Market Day",
+   "files": [
+    "avereth_music_market_market_day.ogg",
+    "avereth_music_market_market_day.wav"
+   ]
+  },
+  "avereth_music_night_rising_moon": {
+   "ch": "music",
+   "cat": "night",
+   "title": "Rising Moon",
+   "files": [
+    "avereth_music_night_rising_moon.mp3"
+   ]
+  },
+  "avereth_music_road_exploration": {
+   "ch": "music",
+   "cat": "road",
+   "title": "Exploration",
+   "files": [
+    "avereth_music_road_exploration.ogg",
+    "avereth_music_road_exploration.wav"
+   ]
+  },
+  "avereth_music_road_sunset_plains": {
+   "ch": "music",
+   "cat": "road_evening",
+   "title": "Sunset Plains",
+   "files": [
+    "avereth_music_road_sunset_plains.ogg",
+    "avereth_music_road_sunset_plains.wav"
+   ]
+  },
+  "avereth_music_settlement_bards_tale": {
+   "ch": "music",
+   "cat": "settlement",
+   "title": "Bard's Tale",
+   "files": [
+    "avereth_music_settlement_bards_tale.ogg",
+    "avereth_music_settlement_bards_tale.wav"
+   ]
+  },
+  "avereth_music_settlement_town_theme_rpg": {
+   "ch": "music",
+   "cat": "settlement",
+   "title": "Town Theme RPG",
+   "files": [
+    "avereth_music_settlement_town_theme_rpg.mp3"
+   ]
+  },
+  "avereth_music_tavern_minstrel_dance": {
+   "ch": "music",
+   "cat": "inn",
+   "title": "Minstrel Dance",
+   "files": [
+    "avereth_music_tavern_minstrel_dance.ogg",
+    "avereth_music_tavern_minstrel_dance.wav"
+   ]
+  },
+  "avereth_music_tavern_old_tower_inn": {
+   "ch": "music",
+   "cat": "inn",
+   "title": "Old Tower Inn",
+   "files": [
+    "avereth_music_tavern_old_tower_inn.ogg",
+    "avereth_music_tavern_old_tower_inn.wav"
+   ]
+  },
+  "avereth_music_village_harvest_season": {
+   "ch": "music",
+   "cat": "village",
+   "title": "Harvest Season",
+   "files": [
+    "avereth_music_village_harvest_season.ogg",
+    "avereth_music_village_harvest_season.wav"
+   ]
+  },
+  "avereth_music_wilderness_forest_theme": {
+   "ch": "music",
+   "cat": "wilderness",
+   "title": "Forest Theme",
+   "files": [
+    "avereth_music_wilderness_forest_theme.mp3"
+   ]
+  },
+  "avereth_ambient_camp_fire_crackles": {
+   "ch": "ambient",
+   "cat": "camp",
+   "title": "Fire Crackles",
+   "files": [
+    "avereth_ambient_camp_fire_crackles.mp3"
+   ]
+  },
+  "avereth_ambient_dungeon_ambient": {
+   "ch": "ambient",
+   "cat": "dungeon",
+   "title": "Dungeon Ambient",
+   "files": [
+    "avereth_ambient_dungeon_ambient.ogg"
+   ]
+  },
+  "avereth_ambient_dungeon_dark_cavern": {
+   "ch": "ambient",
+   "cat": "dungeon",
+   "title": "Dark Cavern",
+   "files": [
+    "avereth_ambient_dungeon_dark_cavern.ogg"
+   ]
+  },
+  "avereth_ambient_forest_bavarian_forest": {
+   "ch": "ambient",
+   "cat": "forest",
+   "title": "Bavarian Forest",
+   "files": [
+    "avereth_ambient_forest_bavarian_forest.ogg",
+    "avereth_ambient_forest_bavarian_forest.wav"
+   ]
+  },
+  "avereth_ambient_interior_indoor_murmur": {
+   "ch": "ambient",
+   "cat": "interior",
+   "title": "Indoor Murmur",
+   "files": [
+    "avereth_ambient_interior_indoor_murmur.ogg",
+    "avereth_ambient_interior_indoor_murmur.wav"
+   ]
+  },
+  "avereth_ambient_night_crickets": {
+   "ch": "ambient",
+   "cat": "outdoor_night",
+   "title": "Crickets",
+   "files": [
+    "avereth_ambient_night_crickets.ogg",
+    "avereth_ambient_night_crickets.wav"
+   ]
+  },
+  "avereth_ambient_rain_westpark": {
+   "ch": "ambient",
+   "cat": "rain",
+   "title": "Rain",
+   "files": [
+    "avereth_ambient_rain_westpark.ogg",
+    "avereth_ambient_rain_westpark.wav"
+   ]
+  },
+  "avereth_ambient_river_isar_wind": {
+   "ch": "ambient",
+   "cat": "river",
+   "title": "River & Wind",
+   "files": [
+    "avereth_ambient_river_isar_wind.ogg",
+    "avereth_ambient_river_isar_wind.wav"
+   ]
+  },
+  "avereth_ambient_settlement_medieval_village": {
+   "ch": "ambient",
+   "cat": "settlement",
+   "title": "Medieval Village",
+   "files": [
+    "avereth_ambient_settlement_medieval_village.ogg",
+    "avereth_ambient_settlement_medieval_village.wav"
+   ]
+  },
+  "avereth_ambient_smith_blacksmith": {
+   "ch": "ambient",
+   "cat": "smith",
+   "title": "Blacksmith",
+   "files": [
+    "avereth_ambient_smith_blacksmith.ogg",
+    "avereth_ambient_smith_blacksmith.wav"
+   ]
+  },
+  "avereth_ambient_water_ammer": {
+   "ch": "ambient",
+   "cat": "water",
+   "title": "Water",
+   "files": [
+    "avereth_ambient_water_ammer.ogg",
+    "avereth_ambient_water_ammer.wav"
+   ]
+  }
+ },
+ "music_pools": {
+  "boss": [
+   "avereth_music_boss_determined_pursuit"
+  ],
+  "combat": [
+   "avereth_music_combat_battle_theme_a",
+   "avereth_music_combat_medieval_battle"
+  ],
+  "dungeon": [
+   "avereth_music_dungeon_great_labyrinth"
+  ],
+  "guild": [
+   "avereth_music_guild_kings_feast"
+  ],
+  "market": [
+   "avereth_music_market_market_day"
+  ],
+  "night": [
+   "avereth_music_night_rising_moon"
+  ],
+  "road": [
+   "avereth_music_road_exploration"
+  ],
+  "road_evening": [
+   "avereth_music_road_sunset_plains"
+  ],
+  "settlement": [
+   "avereth_music_settlement_bards_tale",
+   "avereth_music_settlement_town_theme_rpg"
+  ],
+  "inn": [
+   "avereth_music_tavern_minstrel_dance",
+   "avereth_music_tavern_old_tower_inn"
+  ],
+  "village": [
+   "avereth_music_village_harvest_season"
+  ],
+  "wilderness": [
+   "avereth_music_wilderness_forest_theme"
+  ]
+ },
+ "ambient_pools": {
+  "camp": [
+   "avereth_ambient_camp_fire_crackles"
+  ],
+  "dungeon": [
+   "avereth_ambient_dungeon_ambient",
+   "avereth_ambient_dungeon_dark_cavern"
+  ],
+  "forest": [
+   "avereth_ambient_forest_bavarian_forest"
+  ],
+  "interior": [
+   "avereth_ambient_interior_indoor_murmur"
+  ],
+  "outdoor_night": [
+   "avereth_ambient_night_crickets"
+  ],
+  "rain": [
+   "avereth_ambient_rain_westpark"
+  ],
+  "river": [
+   "avereth_ambient_river_isar_wind"
+  ],
+  "settlement": [
+   "avereth_ambient_settlement_medieval_village"
+  ],
+  "smith": [
+   "avereth_ambient_smith_blacksmith"
+  ],
+  "water": [
+   "avereth_ambient_water_ammer"
+  ]
+ }
+}

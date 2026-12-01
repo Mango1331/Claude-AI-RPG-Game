@@ -1,0 +1,1934 @@
+{
+  "schema": "avereth-immersion-planning-3",
+  "status": "planning_catalog_actual_inventory_matches_expected",
+  "source": "Avereth_Assetliste_Original.txt und vom Nutzer nach lokaler Bereinigung gelieferte Avereth_Assetliste_IST.txt (01.12.2026); IST stimmt in Pfad und Bytezahl exakt mit dem zuvor abgeleiteten SOLL überein.",
+  "verified_scope": "Alle 123 Pfade und Bytezahlen der Nutzer-IST-Liste mit ursprünglichem Inventar, SOLL und kanonischen Katalogreferenzen abgeglichen. Die 30 vorgesehenen Bildkopien sind in der IST-Liste nicht mehr enthalten; alle übrigen Pfade und Bytezahlen unverändert. SHA256-Werte und Mediendateien wurden nicht übermittelt und können hier nicht unabhängig geprüft werden. Keine Prüfung von Audioinhalt, Laufzeit, Lautheit, Schleifen oder Lizenzen.",
+  "runtime_base": ".281 als belegte Lesebasis; Implementierungsfachplan auf finalen .282-Stand abgleichen; keine parallele Produktänderung",
+  "install_root": "SillyTavern/data/<user-handle>/",
+  "summary": {
+    "files": 123,
+    "bytes": 825607056,
+    "backgrounds": 97,
+    "fixed_background_files": 15,
+    "numbered_background_files": 50,
+    "compatibility_or_unnumbered_background_files": 32,
+    "generic_pool_variants": 40,
+    "generic_pool_categories": 23,
+    "music": 15,
+    "ambience": 11,
+    "candidate_duplicates": 30,
+    "candidate_saving_bytes": 80077290,
+    "removed_from_active_inventory": 30,
+    "saved_active_inventory_bytes": 80077290
+  },
+  "backgrounds": {
+    "fixed_places": {
+      "loc.alderwatch": {
+        "day": "avereth_alderwatch.png",
+        "evening": "avereth_alderwatch_evening.png",
+        "night": "avereth_alderwatch_night.png"
+      },
+      "loc.ashbridge": {
+        "day": "avereth_ashbridge.png",
+        "evening": "avereth_ashbridge_evening.png",
+        "night": "avereth_ashbridge_night.png"
+      },
+      "loc.glassmere": {
+        "day": "avereth_glassmere.png",
+        "evening": "avereth_glassmere_evening.png",
+        "night": "avereth_glassmere_night.png"
+      }
+    },
+    "fixed_dungeons": {
+      "loc.mossback_warrens": {
+        "gate": "avereth_mossback_warrens_gate.png",
+        "inside": "avereth_mossback_warrens_inside.png"
+      },
+      "loc.glimmerdeep_grotto": {
+        "gate": "avereth_glimmerdeep_grotto_gate.png",
+        "inside": "avereth_glimmerdeep_grotto_inside.png"
+      },
+      "loc.old_crown_catacombs": {
+        "gate": "avereth_old_crown_catacombs_gate.png",
+        "inside": "avereth_old_crown_catacombs_inside.png"
+      }
+    },
+    "known_capitals_without_specific_image": [
+      "loc.crownheart",
+      "loc.asterhall",
+      "loc.blackgate"
+    ],
+    "pools": [
+      {
+        "category": "apothecary",
+        "variants": [
+          {
+            "id": "apothecary_01",
+            "day": "avereth_apothecary.png",
+            "night": "avereth_apothecary_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_apothecary_01.png"
+              ],
+              "night": [
+                "avereth_apothecary_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      },
+      {
+        "category": "arcane",
+        "variants": [
+          {
+            "id": "arcane_01",
+            "day": "avereth_arcane.png",
+            "night": "avereth_arcane_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_arcane_01.png"
+              ],
+              "night": [
+                "avereth_arcane_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      },
+      {
+        "category": "bookshop",
+        "variants": [
+          {
+            "id": "bookshop_01",
+            "day": "avereth_bookshop_01.png",
+            "night": "avereth_bookshop_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "city",
+        "variants": [
+          {
+            "id": "city_01",
+            "day": "avereth_city.png",
+            "night": "avereth_city_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_city_01.png"
+              ],
+              "night": [
+                "avereth_city_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "city_02",
+            "day": "avereth_city_02.png",
+            "night": "avereth_city_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "cottage",
+        "variants": [
+          {
+            "id": "cottage_01",
+            "day": "avereth_cottage_01.png",
+            "night": "avereth_cottage_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "dungeon_inside",
+        "variants": [
+          {
+            "id": "dungeon_inside_01",
+            "day": "avereth_dungeon_inside.png",
+            "night": "avereth_dungeon_inside_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_dungeon_inside_01.png"
+              ],
+              "night": [
+                "avereth_dungeon_inside_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "dungeon_inside_02",
+            "day": "avereth_dungeon_inside_02.png",
+            "night": "avereth_dungeon_inside_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "forest",
+        "variants": [
+          {
+            "id": "forest_01",
+            "day": "avereth_forest.png",
+            "night": "avereth_forest_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_forest_01.png"
+              ],
+              "night": [
+                "avereth_forest_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "forest_02",
+            "day": "avereth_forest_02.png",
+            "night": "avereth_forest_02_night.png"
+          },
+          {
+            "id": "forest_03",
+            "day": "avereth_forest_03.png",
+            "night": "avereth_forest_03_night.png"
+          }
+        ]
+      },
+      {
+        "category": "general",
+        "variants": [
+          {
+            "id": "general_01",
+            "day": "avereth_general.png",
+            "night": "avereth_general_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_general_01.png"
+              ],
+              "night": [
+                "avereth_general_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      },
+      {
+        "category": "graveyard",
+        "variants": [
+          {
+            "id": "graveyard_01",
+            "day": "avereth_graveyard_01.png",
+            "night": "avereth_graveyard_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "guest_room",
+        "variants": [
+          {
+            "id": "guest_room_01",
+            "day": "avereth_guest_room_01.png",
+            "night": "avereth_guest_room_01_night.png"
+          },
+          {
+            "id": "guest_room_02",
+            "day": "avereth_guest_room_02.png",
+            "night": "avereth_guest_room_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "guild_hall",
+        "variants": [
+          {
+            "id": "guild_hall_01",
+            "day": "avereth_guild_hall.png",
+            "night": "avereth_guild_hall_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_guild_hall_01.png"
+              ],
+              "night": [
+                "avereth_guild_hall_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      },
+      {
+        "category": "inn",
+        "variants": [
+          {
+            "id": "inn_01",
+            "day": "avereth_inn.png",
+            "night": "avereth_inn_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_inn_01.png"
+              ],
+              "night": [
+                "avereth_inn_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "inn_02",
+            "day": "avereth_inn_02.png",
+            "night": "avereth_inn_02_night.png"
+          },
+          {
+            "id": "inn_03",
+            "day": "avereth_inn_03.png",
+            "night": "avereth_inn_03_night.png"
+          }
+        ]
+      },
+      {
+        "category": "interior",
+        "variants": [
+          {
+            "id": "interior_01",
+            "day": "avereth_interior.png",
+            "night": "avereth_interior_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_interior_01.png"
+              ],
+              "night": [
+                "avereth_interior_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "interior_02",
+            "day": "avereth_interior_02.png",
+            "night": "avereth_interior_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "library",
+        "variants": [
+          {
+            "id": "library_01",
+            "day": "avereth_library_01.png",
+            "night": "avereth_library_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "market",
+        "variants": [
+          {
+            "id": "market_01",
+            "day": "avereth_market_01.png",
+            "night": "avereth_market_01_night.png"
+          },
+          {
+            "id": "market_02",
+            "day": "avereth_market.png",
+            "night": "avereth_market_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_market_02.png"
+              ],
+              "night": [
+                "avereth_market_02_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      },
+      {
+        "category": "moor",
+        "variants": [
+          {
+            "id": "moor_01",
+            "day": "avereth_moor_01.png",
+            "night": "avereth_moor_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "mountain",
+        "variants": [
+          {
+            "id": "mountain_01",
+            "day": "avereth_mountain_01.png",
+            "night": "avereth_mountain_01_night.png"
+          }
+        ]
+      },
+      {
+        "category": "road",
+        "variants": [
+          {
+            "id": "road_01",
+            "day": "avereth_road.png",
+            "night": "avereth_road_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_road_01.png"
+              ],
+              "night": [
+                "avereth_road_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "road_02",
+            "day": "avereth_road_02.png",
+            "night": "avereth_road_02_night.png"
+          },
+          {
+            "id": "road_03",
+            "day": "avereth_road_03.png",
+            "night": "avereth_road_03_night.png"
+          }
+        ]
+      },
+      {
+        "category": "smith",
+        "variants": [
+          {
+            "id": "smith_01",
+            "day": "avereth_smith.png",
+            "night": "avereth_smith_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_smith_01.png"
+              ],
+              "night": [
+                "avereth_smith_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "smith_02",
+            "day": "avereth_smith_02.png",
+            "night": "avereth_smith_02_night.png"
+          },
+          {
+            "id": "smith_03",
+            "day": "avereth_smith_03.png",
+            "night": "avereth_smith_03_night.png"
+          }
+        ]
+      },
+      {
+        "category": "street",
+        "variants": [
+          {
+            "id": "street_01",
+            "day": "avereth_street.png",
+            "night": "avereth_street_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_street_01.png"
+              ],
+              "night": [
+                "avereth_street_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "street_02",
+            "day": "avereth_street_02.png",
+            "night": "avereth_street_02_night.png"
+          },
+          {
+            "id": "street_03",
+            "day": "avereth_street_03.png",
+            "night": "avereth_street_03_night.png"
+          }
+        ]
+      },
+      {
+        "category": "temple",
+        "variants": [
+          {
+            "id": "temple_01",
+            "day": "avereth_temple_01.png",
+            "night": "avereth_temple_01_night.png"
+          },
+          {
+            "id": "temple_02",
+            "day": "avereth_temple_02.png",
+            "night": "avereth_temple_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "town",
+        "variants": [
+          {
+            "id": "town_01",
+            "day": "avereth_town.png",
+            "night": "avereth_town_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_town_01.png"
+              ],
+              "night": [
+                "avereth_town_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          },
+          {
+            "id": "town_02",
+            "day": "avereth_town_02.png",
+            "night": "avereth_town_02_night.png"
+          }
+        ]
+      },
+      {
+        "category": "village",
+        "variants": [
+          {
+            "id": "village_01",
+            "day": "avereth_village.png",
+            "night": "avereth_village_night.png",
+            "compatibility_aliases": {
+              "day": [
+                "avereth_village_01.png"
+              ],
+              "night": [
+                "avereth_village_01_night.png"
+              ]
+            },
+            "alias_status": "historical_optional_not_in_IST"
+          }
+        ]
+      }
+    ],
+    "compatibility_or_unnumbered": [
+      "avereth_apothecary.png",
+      "avereth_apothecary_night.png",
+      "avereth_arcane.png",
+      "avereth_arcane_night.png",
+      "avereth_city.png",
+      "avereth_city_night.png",
+      "avereth_dungeon_inside.png",
+      "avereth_dungeon_inside_night.png",
+      "avereth_forest.png",
+      "avereth_forest_night.png",
+      "avereth_general.png",
+      "avereth_general_night.png",
+      "avereth_guild_hall.png",
+      "avereth_guild_hall_night.png",
+      "avereth_inn.png",
+      "avereth_inn_night.png",
+      "avereth_interior.png",
+      "avereth_interior_night.png",
+      "avereth_market.png",
+      "avereth_market_night.png",
+      "avereth_road.png",
+      "avereth_road_night.png",
+      "avereth_smith.png",
+      "avereth_smith_night.png",
+      "avereth_street.png",
+      "avereth_street_night.png",
+      "avereth_town.png",
+      "avereth_town_night.png",
+      "avereth_village.png",
+      "avereth_village_night.png",
+      "avereth_wilderness.png",
+      "avereth_wilderness_night.png"
+    ],
+    "same_size_candidates_not_hash_verified": [
+      {
+        "bytes": 2071713,
+        "files": [
+          "avereth_guest_room_01_night.png",
+          "avereth_interior_01_night.png",
+          "avereth_interior_night.png"
+        ]
+      },
+      {
+        "bytes": 2163514,
+        "files": [
+          "avereth_smith_01_night.png",
+          "avereth_smith_night.png"
+        ]
+      },
+      {
+        "bytes": 2223272,
+        "files": [
+          "avereth_guest_room_01.png",
+          "avereth_interior.png",
+          "avereth_interior_01.png"
+        ]
+      },
+      {
+        "bytes": 2253546,
+        "files": [
+          "avereth_arcane_01_night.png",
+          "avereth_arcane_night.png"
+        ]
+      },
+      {
+        "bytes": 2261022,
+        "files": [
+          "avereth_smith.png",
+          "avereth_smith_01.png"
+        ]
+      },
+      {
+        "bytes": 2275305,
+        "files": [
+          "avereth_city_01_night.png",
+          "avereth_city_night.png"
+        ]
+      },
+      {
+        "bytes": 2289660,
+        "files": [
+          "avereth_inn_01_night.png",
+          "avereth_inn_night.png"
+        ]
+      },
+      {
+        "bytes": 2344403,
+        "files": [
+          "avereth_inn.png",
+          "avereth_inn_01.png"
+        ]
+      },
+      {
+        "bytes": 2371827,
+        "files": [
+          "avereth_city.png",
+          "avereth_city_01.png"
+        ]
+      },
+      {
+        "bytes": 2417027,
+        "files": [
+          "avereth_arcane.png",
+          "avereth_arcane_01.png"
+        ]
+      },
+      {
+        "bytes": 2427373,
+        "files": [
+          "avereth_mountain_01_night.png",
+          "avereth_road_03_night.png"
+        ]
+      },
+      {
+        "bytes": 2470405,
+        "files": [
+          "avereth_village_01_night.png",
+          "avereth_village_night.png"
+        ]
+      },
+      {
+        "bytes": 2476158,
+        "files": [
+          "avereth_dungeon_inside_01_night.png",
+          "avereth_dungeon_inside_night.png"
+        ]
+      },
+      {
+        "bytes": 2483496,
+        "files": [
+          "avereth_forest_03_night.png",
+          "avereth_road_01_night.png",
+          "avereth_road_night.png"
+        ]
+      },
+      {
+        "bytes": 2497774,
+        "files": [
+          "avereth_market_02_night.png",
+          "avereth_market_night.png",
+          "avereth_street_01_night.png",
+          "avereth_street_night.png"
+        ]
+      },
+      {
+        "bytes": 2516151,
+        "files": [
+          "avereth_market.png",
+          "avereth_market_02.png",
+          "avereth_street.png",
+          "avereth_street_01.png"
+        ]
+      },
+      {
+        "bytes": 2547713,
+        "files": [
+          "avereth_dungeon_inside.png",
+          "avereth_dungeon_inside_01.png"
+        ]
+      },
+      {
+        "bytes": 2649265,
+        "files": [
+          "avereth_mountain_01.png",
+          "avereth_road_03.png"
+        ]
+      },
+      {
+        "bytes": 2653158,
+        "files": [
+          "avereth_bookshop_01_night.png",
+          "avereth_interior_02_night.png"
+        ]
+      },
+      {
+        "bytes": 2671431,
+        "files": [
+          "avereth_village.png",
+          "avereth_village_01.png"
+        ]
+      },
+      {
+        "bytes": 2712468,
+        "files": [
+          "avereth_forest_03.png",
+          "avereth_road.png",
+          "avereth_road_01.png"
+        ]
+      },
+      {
+        "bytes": 2884144,
+        "files": [
+          "avereth_guild_hall_01_night.png",
+          "avereth_guild_hall_night.png"
+        ]
+      },
+      {
+        "bytes": 2899863,
+        "files": [
+          "avereth_forest_01_night.png",
+          "avereth_forest_night.png",
+          "avereth_wilderness_night.png"
+        ]
+      },
+      {
+        "bytes": 2990812,
+        "files": [
+          "avereth_apothecary_01_night.png",
+          "avereth_apothecary_night.png"
+        ]
+      },
+      {
+        "bytes": 3043297,
+        "files": [
+          "avereth_forest.png",
+          "avereth_forest_01.png",
+          "avereth_wilderness.png"
+        ]
+      },
+      {
+        "bytes": 3066563,
+        "files": [
+          "avereth_general_01_night.png",
+          "avereth_general_night.png"
+        ]
+      },
+      {
+        "bytes": 3175549,
+        "files": [
+          "avereth_bookshop_01.png",
+          "avereth_interior_02.png"
+        ]
+      },
+      {
+        "bytes": 3249333,
+        "files": [
+          "avereth_guild_hall.png",
+          "avereth_guild_hall_01.png"
+        ]
+      },
+      {
+        "bytes": 3280637,
+        "files": [
+          "avereth_town_01_night.png",
+          "avereth_town_night.png"
+        ]
+      },
+      {
+        "bytes": 3306951,
+        "files": [
+          "avereth_apothecary.png",
+          "avereth_apothecary_01.png"
+        ]
+      },
+      {
+        "bytes": 3631991,
+        "files": [
+          "avereth_town.png",
+          "avereth_town_01.png"
+        ]
+      },
+      {
+        "bytes": 3662889,
+        "files": [
+          "avereth_general.png",
+          "avereth_general_01.png"
+        ]
+      }
+    ],
+    "duplicate_cleanup": {
+      "status": "actual_inventory_matches_expected_all_30_candidates_absent",
+      "rule": "Nur beide Tag/Nacht-Dateien einer Gruppe gemeinsam aus dem Installationsbestand nehmen, wenn SHA256 je Paar gleich ist. Unnummerierte Dateien erhalten. Keine automatische Löschung zwischen Kategorien. Bei Abweichung beide Dateien und die unterschiedliche Variante erhalten; Katalog nach tatsächlichem Inventar korrigieren. Aliase nicht als zusätzliche Poolvariante zählen.",
+      "groups": [
+        {
+          "category": "apothecary",
+          "variant_id": "apothecary_01",
+          "pairs": [
+            {
+              "keep": "avereth_apothecary.png",
+              "candidate_duplicate": "avereth_apothecary_01.png",
+              "bytes": 3306951
+            },
+            {
+              "keep": "avereth_apothecary_night.png",
+              "candidate_duplicate": "avereth_apothecary_01_night.png",
+              "bytes": 2990812
+            }
+          ]
+        },
+        {
+          "category": "arcane",
+          "variant_id": "arcane_01",
+          "pairs": [
+            {
+              "keep": "avereth_arcane.png",
+              "candidate_duplicate": "avereth_arcane_01.png",
+              "bytes": 2417027
+            },
+            {
+              "keep": "avereth_arcane_night.png",
+              "candidate_duplicate": "avereth_arcane_01_night.png",
+              "bytes": 2253546
+            }
+          ]
+        },
+        {
+          "category": "city",
+          "variant_id": "city_01",
+          "pairs": [
+            {
+              "keep": "avereth_city.png",
+              "candidate_duplicate": "avereth_city_01.png",
+              "bytes": 2371827
+            },
+            {
+              "keep": "avereth_city_night.png",
+              "candidate_duplicate": "avereth_city_01_night.png",
+              "bytes": 2275305
+            }
+          ]
+        },
+        {
+          "category": "dungeon_inside",
+          "variant_id": "dungeon_inside_01",
+          "pairs": [
+            {
+              "keep": "avereth_dungeon_inside.png",
+              "candidate_duplicate": "avereth_dungeon_inside_01.png",
+              "bytes": 2547713
+            },
+            {
+              "keep": "avereth_dungeon_inside_night.png",
+              "candidate_duplicate": "avereth_dungeon_inside_01_night.png",
+              "bytes": 2476158
+            }
+          ]
+        },
+        {
+          "category": "forest",
+          "variant_id": "forest_01",
+          "pairs": [
+            {
+              "keep": "avereth_forest.png",
+              "candidate_duplicate": "avereth_forest_01.png",
+              "bytes": 3043297
+            },
+            {
+              "keep": "avereth_forest_night.png",
+              "candidate_duplicate": "avereth_forest_01_night.png",
+              "bytes": 2899863
+            }
+          ]
+        },
+        {
+          "category": "general",
+          "variant_id": "general_01",
+          "pairs": [
+            {
+              "keep": "avereth_general.png",
+              "candidate_duplicate": "avereth_general_01.png",
+              "bytes": 3662889
+            },
+            {
+              "keep": "avereth_general_night.png",
+              "candidate_duplicate": "avereth_general_01_night.png",
+              "bytes": 3066563
+            }
+          ]
+        },
+        {
+          "category": "guild_hall",
+          "variant_id": "guild_hall_01",
+          "pairs": [
+            {
+              "keep": "avereth_guild_hall.png",
+              "candidate_duplicate": "avereth_guild_hall_01.png",
+              "bytes": 3249333
+            },
+            {
+              "keep": "avereth_guild_hall_night.png",
+              "candidate_duplicate": "avereth_guild_hall_01_night.png",
+              "bytes": 2884144
+            }
+          ]
+        },
+        {
+          "category": "inn",
+          "variant_id": "inn_01",
+          "pairs": [
+            {
+              "keep": "avereth_inn.png",
+              "candidate_duplicate": "avereth_inn_01.png",
+              "bytes": 2344403
+            },
+            {
+              "keep": "avereth_inn_night.png",
+              "candidate_duplicate": "avereth_inn_01_night.png",
+              "bytes": 2289660
+            }
+          ]
+        },
+        {
+          "category": "interior",
+          "variant_id": "interior_01",
+          "pairs": [
+            {
+              "keep": "avereth_interior.png",
+              "candidate_duplicate": "avereth_interior_01.png",
+              "bytes": 2223272
+            },
+            {
+              "keep": "avereth_interior_night.png",
+              "candidate_duplicate": "avereth_interior_01_night.png",
+              "bytes": 2071713
+            }
+          ]
+        },
+        {
+          "category": "market",
+          "variant_id": "market_02",
+          "pairs": [
+            {
+              "keep": "avereth_market.png",
+              "candidate_duplicate": "avereth_market_02.png",
+              "bytes": 2516151
+            },
+            {
+              "keep": "avereth_market_night.png",
+              "candidate_duplicate": "avereth_market_02_night.png",
+              "bytes": 2497774
+            }
+          ]
+        },
+        {
+          "category": "road",
+          "variant_id": "road_01",
+          "pairs": [
+            {
+              "keep": "avereth_road.png",
+              "candidate_duplicate": "avereth_road_01.png",
+              "bytes": 2712468
+            },
+            {
+              "keep": "avereth_road_night.png",
+              "candidate_duplicate": "avereth_road_01_night.png",
+              "bytes": 2483496
+            }
+          ]
+        },
+        {
+          "category": "smith",
+          "variant_id": "smith_01",
+          "pairs": [
+            {
+              "keep": "avereth_smith.png",
+              "candidate_duplicate": "avereth_smith_01.png",
+              "bytes": 2261022
+            },
+            {
+              "keep": "avereth_smith_night.png",
+              "candidate_duplicate": "avereth_smith_01_night.png",
+              "bytes": 2163514
+            }
+          ]
+        },
+        {
+          "category": "street",
+          "variant_id": "street_01",
+          "pairs": [
+            {
+              "keep": "avereth_street.png",
+              "candidate_duplicate": "avereth_street_01.png",
+              "bytes": 2516151
+            },
+            {
+              "keep": "avereth_street_night.png",
+              "candidate_duplicate": "avereth_street_01_night.png",
+              "bytes": 2497774
+            }
+          ]
+        },
+        {
+          "category": "town",
+          "variant_id": "town_01",
+          "pairs": [
+            {
+              "keep": "avereth_town.png",
+              "candidate_duplicate": "avereth_town_01.png",
+              "bytes": 3631991
+            },
+            {
+              "keep": "avereth_town_night.png",
+              "candidate_duplicate": "avereth_town_01_night.png",
+              "bytes": 3280637
+            }
+          ]
+        },
+        {
+          "category": "village",
+          "variant_id": "village_01",
+          "pairs": [
+            {
+              "keep": "avereth_village.png",
+              "candidate_duplicate": "avereth_village_01.png",
+              "bytes": 2671431
+            },
+            {
+              "keep": "avereth_village_night.png",
+              "candidate_duplicate": "avereth_village_01_night.png",
+              "bytes": 2470405
+            }
+          ]
+        }
+      ],
+      "result": "Alle 30 Kandidaten fehlen im aktiven IST-Inventar, alle kanonischen Dateien sind mit unveränderter Bytezahl vorhanden. Das bereitgestellte lokale Skript verschiebt nur SHA256-identische Paare; seine Prüfsummen/Logausgabe liegen hier nicht separat vor. Historische Aliase sind nur alternative Namen, keine weiteren Motive und keine fehlenden Pflichtdateien."
+    },
+    "selection_requirements": {
+      "fixed_places": "Exakte bestätigte Lore-Orts-ID statt Teilstring des Namens; feste Tag/Abend/Nacht-Familie für Ashbridge, Alderwatch, Glassmere. Andere bekannte Hauptorte ohne spezifisches Motiv: je Stadt stabiler Fallback, nicht rotieren; fehlende individuelle Bilder ehrlich ausweisen. Keine falsche Darstellung eines benannten anderen Ortes.",
+      "fixed_dungeons": "Exakte Dungeon-ID und Eintritt/Eingang vs Innenbereich; stabile jeweilige Familie. Kein obligatorischer Tageszeitwechsel unter Tage.",
+      "generic_pools": "Passende Kategorie aus bestätigtem Zustand; bei tatsächlichem Orts-/Szenenwechsel oder neuer bestätigter Begegnung rotieren, nicht bei jeder Nachricht, nicht bei Entwurf/ungültigem Weg. Keine Doppelauswahl durch Kompatibilitätsnamen. Wenn mehrere verschiedene Motive möglich sind, Wiederholung nach Möglichkeit vermeiden. Ein Tag-/Abend-/Nacht-Wechsel verwendet dieselbe ausgewählte Motivfamilie. Revisions-, Reload- und Chatwechsel-Verhalten im Fachplan aus bestehenden autoritativen Daten ableiten, kein zweiter Weltzustand.",
+      "time_fallback": "Vorhandenes dayPart: Tag 06:00 bis vor 19:00, Abend 19:00 bis vor 22:00, Nacht sonst. Fehlender Abend: Tagesmotiv derselben Familie, danach Nachtvariante; fehlt Nacht: vorhandenes Motiv derselben Familie.",
+      "manual": "Manuelle Zuweisung und ST-Hintergrundsperre der bestehenden Funktion erhalten; tatsächliches Verhalten und Reichweite im Fachplan prüfen.",
+      "missing_assets": "Keine fehlenden Dateinamen blind anfordern. Absichtlich fehlende 13 Landschaftsmotive nicht nachproduzieren; auf sinnvolle vorhandene Kategorien zurückfallen. Keine Bilder aus anderen benannten Städten als spezifische Stadt ausgeben."
+    }
+  },
+  "audio": {
+    "music": {
+      "boss": [
+        {
+          "id": "avereth_music_boss_determined_pursuit",
+          "title": "Determined Pursuit",
+          "source": "audio/music/avereth_music_boss_determined_pursuit.wav",
+          "installed_original": "assets/bgm/avereth_music_boss_determined_pursuit.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_boss_determined_pursuit.ogg",
+          "bytes": 19052830
+        }
+      ],
+      "combat": [
+        {
+          "id": "avereth_music_combat_battle_theme_a",
+          "title": "Battle Theme A",
+          "source": "audio/music/avereth_music_combat_battle_theme_a.mp3",
+          "installed_original": "assets/bgm/avereth_music_combat_battle_theme_a.mp3",
+          "suggested_ogg": null,
+          "bytes": 3289143
+        },
+        {
+          "id": "avereth_music_combat_medieval_battle",
+          "title": "Medieval Battle",
+          "source": "audio/music/avereth_music_combat_medieval_battle.mp3",
+          "installed_original": "assets/bgm/avereth_music_combat_medieval_battle.mp3",
+          "suggested_ogg": null,
+          "bytes": 3158907
+        }
+      ],
+      "dungeon": [
+        {
+          "id": "avereth_music_dungeon_great_labyrinth",
+          "title": "Great Labyrinth",
+          "source": "audio/music/avereth_music_dungeon_great_labyrinth.flac",
+          "installed_original": "assets/bgm/avereth_music_dungeon_great_labyrinth.flac",
+          "suggested_ogg": "assets/bgm/avereth_music_dungeon_great_labyrinth.ogg",
+          "bytes": 13385850
+        }
+      ],
+      "guild": [
+        {
+          "id": "avereth_music_guild_kings_feast",
+          "title": "King's Feast",
+          "source": "audio/music/avereth_music_guild_kings_feast.wav",
+          "installed_original": "assets/bgm/avereth_music_guild_kings_feast.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_guild_kings_feast.ogg",
+          "bytes": 14244516
+        }
+      ],
+      "market": [
+        {
+          "id": "avereth_music_market_market_day",
+          "title": "Market Day",
+          "source": "audio/music/avereth_music_market_market_day.wav",
+          "installed_original": "assets/bgm/avereth_music_market_market_day.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_market_market_day.ogg",
+          "bytes": 22884474
+        }
+      ],
+      "night": [
+        {
+          "id": "avereth_music_night_rising_moon",
+          "title": "Rising Moon",
+          "source": "audio/music/avereth_music_night_rising_moon.mp3",
+          "installed_original": "assets/bgm/avereth_music_night_rising_moon.mp3",
+          "suggested_ogg": null,
+          "bytes": 5397782
+        }
+      ],
+      "road": [
+        {
+          "id": "avereth_music_road_exploration",
+          "title": "Exploration",
+          "source": "audio/music/avereth_music_road_exploration.wav",
+          "installed_original": "assets/bgm/avereth_music_road_exploration.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_road_exploration.ogg",
+          "bytes": 62055332
+        }
+      ],
+      "road_evening": [
+        {
+          "id": "avereth_music_road_sunset_plains",
+          "title": "Sunset Plains",
+          "source": "audio/music/avereth_music_road_sunset_plains.wav",
+          "installed_original": "assets/bgm/avereth_music_road_sunset_plains.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_road_sunset_plains.ogg",
+          "bytes": 63298600
+        }
+      ],
+      "settlement": [
+        {
+          "id": "avereth_music_settlement_bards_tale",
+          "title": "Bard's Tale",
+          "source": "audio/music/avereth_music_settlement_bards_tale.wav",
+          "installed_original": "assets/bgm/avereth_music_settlement_bards_tale.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_settlement_bards_tale.ogg",
+          "bytes": 10183830
+        },
+        {
+          "id": "avereth_music_settlement_town_theme_rpg",
+          "title": "Town Theme RPG",
+          "source": "audio/music/avereth_music_settlement_town_theme_rpg.mp3",
+          "installed_original": "assets/bgm/avereth_music_settlement_town_theme_rpg.mp3",
+          "suggested_ogg": null,
+          "bytes": 1316581
+        }
+      ],
+      "inn": [
+        {
+          "id": "avereth_music_tavern_minstrel_dance",
+          "title": "Minstrel Dance",
+          "source": "audio/music/avereth_music_tavern_minstrel_dance.wav",
+          "installed_original": "assets/bgm/avereth_music_tavern_minstrel_dance.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_tavern_minstrel_dance.ogg",
+          "bytes": 19865506
+        },
+        {
+          "id": "avereth_music_tavern_old_tower_inn",
+          "title": "Old Tower Inn",
+          "source": "audio/music/avereth_music_tavern_old_tower_inn.wav",
+          "installed_original": "assets/bgm/avereth_music_tavern_old_tower_inn.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_tavern_old_tower_inn.ogg",
+          "bytes": 8811712
+        }
+      ],
+      "village": [
+        {
+          "id": "avereth_music_village_harvest_season",
+          "title": "Harvest Season",
+          "source": "audio/music/avereth_music_village_harvest_season.wav",
+          "installed_original": "assets/bgm/avereth_music_village_harvest_season.wav",
+          "suggested_ogg": "assets/bgm/avereth_music_village_harvest_season.ogg",
+          "bytes": 37785722
+        }
+      ],
+      "wilderness": [
+        {
+          "id": "avereth_music_wilderness_forest_theme",
+          "title": "Forest Theme",
+          "source": "audio/music/avereth_music_wilderness_forest_theme.mp3",
+          "installed_original": "assets/bgm/avereth_music_wilderness_forest_theme.mp3",
+          "suggested_ogg": null,
+          "bytes": 3767972
+        }
+      ]
+    },
+    "ambience": {
+      "camp": [
+        {
+          "id": "avereth_ambient_camp_fire_crackles",
+          "title": "Fire Crackles",
+          "source": "audio/ambience/avereth_ambient_camp_fire_crackles.mp3",
+          "installed_original": "assets/ambient/avereth_ambient_camp_fire_crackles.mp3",
+          "suggested_ogg": null,
+          "bytes": 2049338
+        }
+      ],
+      "dungeon": [
+        {
+          "id": "avereth_ambient_dungeon_ambient",
+          "title": "Dungeon Ambient",
+          "source": "audio/ambience/avereth_ambient_dungeon_ambient.ogg",
+          "installed_original": "assets/ambient/avereth_ambient_dungeon_ambient.ogg",
+          "suggested_ogg": null,
+          "bytes": 1626352
+        },
+        {
+          "id": "avereth_ambient_dungeon_dark_cavern",
+          "title": "Dark Cavern",
+          "source": "audio/ambience/avereth_ambient_dungeon_dark_cavern.ogg",
+          "installed_original": "assets/ambient/avereth_ambient_dungeon_dark_cavern.ogg",
+          "suggested_ogg": null,
+          "bytes": 1693463
+        }
+      ],
+      "forest": [
+        {
+          "id": "avereth_ambient_forest_bavarian_forest",
+          "title": "Bavarian Forest",
+          "source": "audio/ambience/avereth_ambient_forest_bavarian_forest.wav",
+          "installed_original": "assets/ambient/avereth_ambient_forest_bavarian_forest.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_forest_bavarian_forest.ogg",
+          "bytes": 133738736
+        }
+      ],
+      "interior": [
+        {
+          "id": "avereth_ambient_interior_indoor_murmur",
+          "title": "Indoor Murmur",
+          "source": "audio/ambience/avereth_ambient_interior_indoor_murmur.wav",
+          "installed_original": "assets/ambient/avereth_ambient_interior_indoor_murmur.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_interior_indoor_murmur.ogg",
+          "bytes": 3875424
+        }
+      ],
+      "outdoor_night": [
+        {
+          "id": "avereth_ambient_night_crickets",
+          "title": "Crickets",
+          "source": "audio/ambience/avereth_ambient_night_crickets.wav",
+          "installed_original": "assets/ambient/avereth_ambient_night_crickets.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_night_crickets.ogg",
+          "bytes": 10958926
+        }
+      ],
+      "rain": [
+        {
+          "id": "avereth_ambient_rain_westpark",
+          "title": "Rain",
+          "source": "audio/ambience/avereth_ambient_rain_westpark.wav",
+          "installed_original": "assets/ambient/avereth_ambient_rain_westpark.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_rain_westpark.ogg",
+          "bytes": 33644432
+        }
+      ],
+      "river": [
+        {
+          "id": "avereth_ambient_river_isar_wind",
+          "title": "River & Wind",
+          "source": "audio/ambience/avereth_ambient_river_isar_wind.wav",
+          "installed_original": "assets/ambient/avereth_ambient_river_isar_wind.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_river_isar_wind.ogg",
+          "bytes": 35828156
+        }
+      ],
+      "settlement": [
+        {
+          "id": "avereth_ambient_settlement_medieval_village",
+          "title": "Medieval Village",
+          "source": "audio/ambience/avereth_ambient_settlement_medieval_village.wav",
+          "installed_original": "assets/ambient/avereth_ambient_settlement_medieval_village.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_settlement_medieval_village.ogg",
+          "bytes": 15524876
+        }
+      ],
+      "smith": [
+        {
+          "id": "avereth_ambient_smith_blacksmith",
+          "title": "Blacksmith",
+          "source": "audio/ambience/avereth_ambient_smith_blacksmith.wav",
+          "installed_original": "assets/ambient/avereth_ambient_smith_blacksmith.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_smith_blacksmith.ogg",
+          "bytes": 10514922
+        }
+      ],
+      "water": [
+        {
+          "id": "avereth_ambient_water_ammer",
+          "title": "Water",
+          "source": "audio/ambience/avereth_ambient_water_ammer.wav",
+          "installed_original": "assets/ambient/avereth_ambient_water_ammer.wav",
+          "suggested_ogg": "assets/ambient/avereth_ambient_water_ammer.ogg",
+          "bytes": 7482944
+        }
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "source": "audio/ambience/avereth_ambient_camp_fire_crackles.mp3",
+      "bytes": 2049338,
+      "install_original": "assets/ambient/avereth_ambient_camp_fire_crackles.mp3"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_dungeon_ambient.ogg",
+      "bytes": 1626352,
+      "install_original": "assets/ambient/avereth_ambient_dungeon_ambient.ogg"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_dungeon_dark_cavern.ogg",
+      "bytes": 1693463,
+      "install_original": "assets/ambient/avereth_ambient_dungeon_dark_cavern.ogg"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_forest_bavarian_forest.wav",
+      "bytes": 133738736,
+      "install_original": "assets/ambient/avereth_ambient_forest_bavarian_forest.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_interior_indoor_murmur.wav",
+      "bytes": 3875424,
+      "install_original": "assets/ambient/avereth_ambient_interior_indoor_murmur.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_night_crickets.wav",
+      "bytes": 10958926,
+      "install_original": "assets/ambient/avereth_ambient_night_crickets.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_rain_westpark.wav",
+      "bytes": 33644432,
+      "install_original": "assets/ambient/avereth_ambient_rain_westpark.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_river_isar_wind.wav",
+      "bytes": 35828156,
+      "install_original": "assets/ambient/avereth_ambient_river_isar_wind.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_settlement_medieval_village.wav",
+      "bytes": 15524876,
+      "install_original": "assets/ambient/avereth_ambient_settlement_medieval_village.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_smith_blacksmith.wav",
+      "bytes": 10514922,
+      "install_original": "assets/ambient/avereth_ambient_smith_blacksmith.wav"
+    },
+    {
+      "source": "audio/ambience/avereth_ambient_water_ammer.wav",
+      "bytes": 7482944,
+      "install_original": "assets/ambient/avereth_ambient_water_ammer.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_boss_determined_pursuit.wav",
+      "bytes": 19052830,
+      "install_original": "assets/bgm/avereth_music_boss_determined_pursuit.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_combat_battle_theme_a.mp3",
+      "bytes": 3289143,
+      "install_original": "assets/bgm/avereth_music_combat_battle_theme_a.mp3"
+    },
+    {
+      "source": "audio/music/avereth_music_combat_medieval_battle.mp3",
+      "bytes": 3158907,
+      "install_original": "assets/bgm/avereth_music_combat_medieval_battle.mp3"
+    },
+    {
+      "source": "audio/music/avereth_music_dungeon_great_labyrinth.flac",
+      "bytes": 13385850,
+      "install_original": "assets/bgm/avereth_music_dungeon_great_labyrinth.flac"
+    },
+    {
+      "source": "audio/music/avereth_music_guild_kings_feast.wav",
+      "bytes": 14244516,
+      "install_original": "assets/bgm/avereth_music_guild_kings_feast.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_market_market_day.wav",
+      "bytes": 22884474,
+      "install_original": "assets/bgm/avereth_music_market_market_day.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_night_rising_moon.mp3",
+      "bytes": 5397782,
+      "install_original": "assets/bgm/avereth_music_night_rising_moon.mp3"
+    },
+    {
+      "source": "audio/music/avereth_music_road_exploration.wav",
+      "bytes": 62055332,
+      "install_original": "assets/bgm/avereth_music_road_exploration.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_road_sunset_plains.wav",
+      "bytes": 63298600,
+      "install_original": "assets/bgm/avereth_music_road_sunset_plains.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_settlement_bards_tale.wav",
+      "bytes": 10183830,
+      "install_original": "assets/bgm/avereth_music_settlement_bards_tale.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_settlement_town_theme_rpg.mp3",
+      "bytes": 1316581,
+      "install_original": "assets/bgm/avereth_music_settlement_town_theme_rpg.mp3"
+    },
+    {
+      "source": "audio/music/avereth_music_tavern_minstrel_dance.wav",
+      "bytes": 19865506,
+      "install_original": "assets/bgm/avereth_music_tavern_minstrel_dance.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_tavern_old_tower_inn.wav",
+      "bytes": 8811712,
+      "install_original": "assets/bgm/avereth_music_tavern_old_tower_inn.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_village_harvest_season.wav",
+      "bytes": 37785722,
+      "install_original": "assets/bgm/avereth_music_village_harvest_season.wav"
+    },
+    {
+      "source": "audio/music/avereth_music_wilderness_forest_theme.mp3",
+      "bytes": 3767972,
+      "install_original": "assets/bgm/avereth_music_wilderness_forest_theme.mp3"
+    },
+    {
+      "source": "backgrounds/avereth_alderwatch.png",
+      "bytes": 3159693,
+      "install_original": "backgrounds/avereth_alderwatch.png"
+    },
+    {
+      "source": "backgrounds/avereth_alderwatch_evening.png",
+      "bytes": 3120521,
+      "install_original": "backgrounds/avereth_alderwatch_evening.png"
+    },
+    {
+      "source": "backgrounds/avereth_alderwatch_night.png",
+      "bytes": 2661845,
+      "install_original": "backgrounds/avereth_alderwatch_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_apothecary.png",
+      "bytes": 3306951,
+      "install_original": "backgrounds/avereth_apothecary.png"
+    },
+    {
+      "source": "backgrounds/avereth_apothecary_night.png",
+      "bytes": 2990812,
+      "install_original": "backgrounds/avereth_apothecary_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_arcane.png",
+      "bytes": 2417027,
+      "install_original": "backgrounds/avereth_arcane.png"
+    },
+    {
+      "source": "backgrounds/avereth_arcane_night.png",
+      "bytes": 2253546,
+      "install_original": "backgrounds/avereth_arcane_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_ashbridge.png",
+      "bytes": 3314967,
+      "install_original": "backgrounds/avereth_ashbridge.png"
+    },
+    {
+      "source": "backgrounds/avereth_ashbridge_evening.png",
+      "bytes": 3101120,
+      "install_original": "backgrounds/avereth_ashbridge_evening.png"
+    },
+    {
+      "source": "backgrounds/avereth_ashbridge_night.png",
+      "bytes": 2653640,
+      "install_original": "backgrounds/avereth_ashbridge_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_bookshop_01.png",
+      "bytes": 3175549,
+      "install_original": "backgrounds/avereth_bookshop_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_bookshop_01_night.png",
+      "bytes": 2653158,
+      "install_original": "backgrounds/avereth_bookshop_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_city.png",
+      "bytes": 2371827,
+      "install_original": "backgrounds/avereth_city.png"
+    },
+    {
+      "source": "backgrounds/avereth_city_02.png",
+      "bytes": 3463516,
+      "install_original": "backgrounds/avereth_city_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_city_02_night.png",
+      "bytes": 2864809,
+      "install_original": "backgrounds/avereth_city_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_city_night.png",
+      "bytes": 2275305,
+      "install_original": "backgrounds/avereth_city_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_cottage_01.png",
+      "bytes": 4010353,
+      "install_original": "backgrounds/avereth_cottage_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_cottage_01_night.png",
+      "bytes": 3330450,
+      "install_original": "backgrounds/avereth_cottage_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_dungeon_inside.png",
+      "bytes": 2547713,
+      "install_original": "backgrounds/avereth_dungeon_inside.png"
+    },
+    {
+      "source": "backgrounds/avereth_dungeon_inside_02.png",
+      "bytes": 2528702,
+      "install_original": "backgrounds/avereth_dungeon_inside_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_dungeon_inside_02_night.png",
+      "bytes": 2524265,
+      "install_original": "backgrounds/avereth_dungeon_inside_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_dungeon_inside_night.png",
+      "bytes": 2476158,
+      "install_original": "backgrounds/avereth_dungeon_inside_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest.png",
+      "bytes": 3043297,
+      "install_original": "backgrounds/avereth_forest.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest_02.png",
+      "bytes": 4046197,
+      "install_original": "backgrounds/avereth_forest_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest_02_night.png",
+      "bytes": 3398154,
+      "install_original": "backgrounds/avereth_forest_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest_03.png",
+      "bytes": 2712468,
+      "install_original": "backgrounds/avereth_forest_03.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest_03_night.png",
+      "bytes": 2483496,
+      "install_original": "backgrounds/avereth_forest_03_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_forest_night.png",
+      "bytes": 2899863,
+      "install_original": "backgrounds/avereth_forest_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_general.png",
+      "bytes": 3662889,
+      "install_original": "backgrounds/avereth_general.png"
+    },
+    {
+      "source": "backgrounds/avereth_general_night.png",
+      "bytes": 3066563,
+      "install_original": "backgrounds/avereth_general_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_glassmere.png",
+      "bytes": 3481640,
+      "install_original": "backgrounds/avereth_glassmere.png"
+    },
+    {
+      "source": "backgrounds/avereth_glassmere_evening.png",
+      "bytes": 3249969,
+      "install_original": "backgrounds/avereth_glassmere_evening.png"
+    },
+    {
+      "source": "backgrounds/avereth_glassmere_night.png",
+      "bytes": 3365186,
+      "install_original": "backgrounds/avereth_glassmere_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_glimmerdeep_grotto_gate.png",
+      "bytes": 3504513,
+      "install_original": "backgrounds/avereth_glimmerdeep_grotto_gate.png"
+    },
+    {
+      "source": "backgrounds/avereth_glimmerdeep_grotto_inside.png",
+      "bytes": 2549025,
+      "install_original": "backgrounds/avereth_glimmerdeep_grotto_inside.png"
+    },
+    {
+      "source": "backgrounds/avereth_graveyard_01.png",
+      "bytes": 2680054,
+      "install_original": "backgrounds/avereth_graveyard_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_graveyard_01_night.png",
+      "bytes": 2335381,
+      "install_original": "backgrounds/avereth_graveyard_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_guest_room_01.png",
+      "bytes": 2223272,
+      "install_original": "backgrounds/avereth_guest_room_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_guest_room_01_night.png",
+      "bytes": 2071713,
+      "install_original": "backgrounds/avereth_guest_room_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_guest_room_02.png",
+      "bytes": 3052874,
+      "install_original": "backgrounds/avereth_guest_room_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_guest_room_02_night.png",
+      "bytes": 2583366,
+      "install_original": "backgrounds/avereth_guest_room_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_guild_hall.png",
+      "bytes": 3249333,
+      "install_original": "backgrounds/avereth_guild_hall.png"
+    },
+    {
+      "source": "backgrounds/avereth_guild_hall_night.png",
+      "bytes": 2884144,
+      "install_original": "backgrounds/avereth_guild_hall_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn.png",
+      "bytes": 2344403,
+      "install_original": "backgrounds/avereth_inn.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn_02.png",
+      "bytes": 3258087,
+      "install_original": "backgrounds/avereth_inn_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn_02_night.png",
+      "bytes": 2770323,
+      "install_original": "backgrounds/avereth_inn_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn_03.png",
+      "bytes": 2878210,
+      "install_original": "backgrounds/avereth_inn_03.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn_03_night.png",
+      "bytes": 2546907,
+      "install_original": "backgrounds/avereth_inn_03_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_inn_night.png",
+      "bytes": 2289660,
+      "install_original": "backgrounds/avereth_inn_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_interior.png",
+      "bytes": 2223272,
+      "install_original": "backgrounds/avereth_interior.png"
+    },
+    {
+      "source": "backgrounds/avereth_interior_02.png",
+      "bytes": 3175549,
+      "install_original": "backgrounds/avereth_interior_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_interior_02_night.png",
+      "bytes": 2653158,
+      "install_original": "backgrounds/avereth_interior_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_interior_night.png",
+      "bytes": 2071713,
+      "install_original": "backgrounds/avereth_interior_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_library_01.png",
+      "bytes": 2438537,
+      "install_original": "backgrounds/avereth_library_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_library_01_night.png",
+      "bytes": 2300711,
+      "install_original": "backgrounds/avereth_library_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_market.png",
+      "bytes": 2516151,
+      "install_original": "backgrounds/avereth_market.png"
+    },
+    {
+      "source": "backgrounds/avereth_market_01.png",
+      "bytes": 3783055,
+      "install_original": "backgrounds/avereth_market_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_market_01_night.png",
+      "bytes": 3273915,
+      "install_original": "backgrounds/avereth_market_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_market_night.png",
+      "bytes": 2497774,
+      "install_original": "backgrounds/avereth_market_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_moor_01.png",
+      "bytes": 2590444,
+      "install_original": "backgrounds/avereth_moor_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_moor_01_night.png",
+      "bytes": 2404226,
+      "install_original": "backgrounds/avereth_moor_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_mossback_warrens_gate.png",
+      "bytes": 3395134,
+      "install_original": "backgrounds/avereth_mossback_warrens_gate.png"
+    },
+    {
+      "source": "backgrounds/avereth_mossback_warrens_inside.png",
+      "bytes": 2304495,
+      "install_original": "backgrounds/avereth_mossback_warrens_inside.png"
+    },
+    {
+      "source": "backgrounds/avereth_mountain_01.png",
+      "bytes": 2649265,
+      "install_original": "backgrounds/avereth_mountain_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_mountain_01_night.png",
+      "bytes": 2427373,
+      "install_original": "backgrounds/avereth_mountain_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_old_crown_catacombs_gate.png",
+      "bytes": 3439827,
+      "install_original": "backgrounds/avereth_old_crown_catacombs_gate.png"
+    },
+    {
+      "source": "backgrounds/avereth_old_crown_catacombs_inside.png",
+      "bytes": 1980068,
+      "install_original": "backgrounds/avereth_old_crown_catacombs_inside.png"
+    },
+    {
+      "source": "backgrounds/avereth_road.png",
+      "bytes": 2712468,
+      "install_original": "backgrounds/avereth_road.png"
+    },
+    {
+      "source": "backgrounds/avereth_road_02.png",
+      "bytes": 4177115,
+      "install_original": "backgrounds/avereth_road_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_road_02_night.png",
+      "bytes": 3294495,
+      "install_original": "backgrounds/avereth_road_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_road_03.png",
+      "bytes": 2649265,
+      "install_original": "backgrounds/avereth_road_03.png"
+    },
+    {
+      "source": "backgrounds/avereth_road_03_night.png",
+      "bytes": 2427373,
+      "install_original": "backgrounds/avereth_road_03_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_road_night.png",
+      "bytes": 2483496,
+      "install_original": "backgrounds/avereth_road_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith.png",
+      "bytes": 2261022,
+      "install_original": "backgrounds/avereth_smith.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith_02.png",
+      "bytes": 3649109,
+      "install_original": "backgrounds/avereth_smith_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith_02_night.png",
+      "bytes": 3047308,
+      "install_original": "backgrounds/avereth_smith_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith_03.png",
+      "bytes": 3561228,
+      "install_original": "backgrounds/avereth_smith_03.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith_03_night.png",
+      "bytes": 3058280,
+      "install_original": "backgrounds/avereth_smith_03_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_smith_night.png",
+      "bytes": 2163514,
+      "install_original": "backgrounds/avereth_smith_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_street.png",
+      "bytes": 2516151,
+      "install_original": "backgrounds/avereth_street.png"
+    },
+    {
+      "source": "backgrounds/avereth_street_02.png",
+      "bytes": 3909572,
+      "install_original": "backgrounds/avereth_street_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_street_02_night.png",
+      "bytes": 3375576,
+      "install_original": "backgrounds/avereth_street_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_street_03.png",
+      "bytes": 3578202,
+      "install_original": "backgrounds/avereth_street_03.png"
+    },
+    {
+      "source": "backgrounds/avereth_street_03_night.png",
+      "bytes": 3153653,
+      "install_original": "backgrounds/avereth_street_03_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_street_night.png",
+      "bytes": 2497774,
+      "install_original": "backgrounds/avereth_street_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_temple_01.png",
+      "bytes": 2370004,
+      "install_original": "backgrounds/avereth_temple_01.png"
+    },
+    {
+      "source": "backgrounds/avereth_temple_01_night.png",
+      "bytes": 2380577,
+      "install_original": "backgrounds/avereth_temple_01_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_temple_02.png",
+      "bytes": 3296698,
+      "install_original": "backgrounds/avereth_temple_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_temple_02_night.png",
+      "bytes": 2900841,
+      "install_original": "backgrounds/avereth_temple_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_town.png",
+      "bytes": 3631991,
+      "install_original": "backgrounds/avereth_town.png"
+    },
+    {
+      "source": "backgrounds/avereth_town_02.png",
+      "bytes": 3698506,
+      "install_original": "backgrounds/avereth_town_02.png"
+    },
+    {
+      "source": "backgrounds/avereth_town_02_night.png",
+      "bytes": 3053298,
+      "install_original": "backgrounds/avereth_town_02_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_town_night.png",
+      "bytes": 3280637,
+      "install_original": "backgrounds/avereth_town_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_village.png",
+      "bytes": 2671431,
+      "install_original": "backgrounds/avereth_village.png"
+    },
+    {
+      "source": "backgrounds/avereth_village_night.png",
+      "bytes": 2470405,
+      "install_original": "backgrounds/avereth_village_night.png"
+    },
+    {
+      "source": "backgrounds/avereth_wilderness.png",
+      "bytes": 3043297,
+      "install_original": "backgrounds/avereth_wilderness.png"
+    },
+    {
+      "source": "backgrounds/avereth_wilderness_night.png",
+      "bytes": 2899863,
+      "install_original": "backgrounds/avereth_wilderness_night.png"
+    }
+  ],
+  "source_summary": {
+    "files": 153,
+    "bytes": 905684346,
+    "backgrounds": 127,
+    "fixed_background_files": 15,
+    "numbered_background_files": 80,
+    "compatibility_or_unnumbered_background_files": 32,
+    "music": 15,
+    "ambience": 11
+  },
+  "summary_status": "Bestätigter inventarisierter IST-Stand (Pfad und Bytezahl), keine unabhängige Medien- oder Prüfsummenprüfung.",
+  "audio_requirements": {
+    "channels": [
+      "music",
+      "ambience"
+    ],
+    "manual": "Unabhängige Lautstärke, Stummschaltung, Sperren, Titelwechsel gemäß IMM10-B; kompakte schwarz-goldene Leiste.",
+    "automatic": "Bestätigter Ort, Tageszeit und Kampfzustand; Kampf/Boss ändert nur Musik, Ambient bleibt zum Ort passend; Titelwechsel nur bei passendem Anlass, Crossfade 2–3 s; Boss nur bei tatsächlich belegtem Boss.",
+    "assets": "Vorhandene Dateien unverändert inventarisiert. Vorgeschlagene OGG-Ziele sind noch nicht konvertiert. Kein genereller Zwang zur Konvertierung im Plan, lokale Codec- und Loop-Prüfung. Keine Musik-/Geräuschdateien im Code-Repository."
+  }
+}

@@ -25,8 +25,8 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | `5cfdca91` |
 | 12 | Ankerkern G-M0, D1a, I-P0 | abgeschlossen | `87016676` |
 | 13 | Siedlungseigenart G-K2/I-P3 | abgeschlossen | `fdb3ae4c` |
-| GR2 | Gegenreview 2 | abgeschlossen | dieser Commit |
-| 14 | Abschluss | offen (nächste) | |
+| GR2 | Gegenreview 2 | abgeschlossen | `eb7bf81a` |
+| 14 | Abschluss | abgeschlossen | dieser Commit |
 
 ## Vertragsversionen (je höchstens einmal anheben)
 
@@ -37,7 +37,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter); Notiz erweitert Etappe 5 (offer.accept lines) |
 | Brett | board-5.5 | board-5.6 | Etappe 12 (variabler Platz mit Ersatzjagd; I-P0-Beispieltexte unter derselben Version) |
 | Planner | plan-c0.2 | plan-c0.3 | Etappe 4 (Beispiele watch/shelter) |
-| Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | Inhalt geändert (ein Absatz NPC CONTINUITY, v4); Revisionszeile folgt in Etappe 14 | 11 |
+| Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | Inhalt geändert (ein Absatz NPC CONTINUITY, v4); Revisionszeile 4.3.0-c.6.6.281 | 11 (Inhalt), 14 (Revisionszeile) |
 
 ## Schalter (Standard an)
 
@@ -53,7 +53,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Tor | Status |
 |---|---|
 | Gegenreview 1 (nach Etappe 9) | abgearbeitet: 3 lesende Reviewer, 15 Befunde, alle bestätigt und korrigiert (`3fc13988`) |
-| Gegenreview 2 (nach Etappe 13) | abgearbeitet: 3 lesende Reviewer, 20 Befunde (19 eigenständig; Nr. 2 = Nr. 18). 17 bestätigt und behoben, Nr. 16 teilweise bestätigt (gebauter Teil behoben, Rest Entscheidungsbedarf), Nr. 17 bestätigt, als Grenze dokumentiert (dieser Commit) |
+| Gegenreview 2 (nach Etappe 13) | abgearbeitet: 3 lesende Reviewer, 20 Befunde (19 eigenständig; Nr. 2 = Nr. 18). 17 bestätigt und behoben, Nr. 16 teilweise bestätigt (gebauter Teil behoben, Rest Entscheidungsbedarf), Nr. 17 bestätigt, als Grenze dokumentiert (`eb7bf81a`) |
 
 ---
 
@@ -1648,4 +1648,219 @@ Am Ausgangsstand standen die Motivwörter in Brett A, C und Zählprofil, im Extr
 - Der Plan-Hörtest hängt von der Reihenfolge der Deltas ab.
 - Die Notiz q.ready/„Outcome achieved“ bei der v2-Erinnerung (Etappe 12) ist nicht geprüft.
 
-**Nächste offene Etappe:** 14.
+---
+
+## Etappe 14 – Abschluss
+
+**Version.** 4.3.0-c.6.6.281 in `manifest.json`, `package.json`, `ENGINE_VERSION` (`src/util.js:6`), `NARRATOR_CONTRACT_REVISION` (`src/util.js:9`) und in der Revisionszeile von `content/narrator/Avereth_Narrator_Contract_v4.txt`. Der Vertragstext ist sonst gegenüber Etappe 11 unverändert. Endstand der Verträge: extract-5.31, delta-1.20, cmd-1.10, board-5.6, plan-c0.3, envelope-1. In Etappe 14 wurde keine Vertragsversion angehoben.
+
+**Volle Node-Suite (`npm test`), genau zweimal ausgeführt:**
+- **Erster Lauf** am Stand GR2 plus Versionsanhebung: 4213 Tests, 4211 grün, 2 rot. Beide roten Tests stehen in `tests/replay/replay.test.js` (Fingerabdrücke, siehe unten); sonst war nichts rot. Laufzeit 1:52 min.
+- **Behebung:** neue Replay-Abnahmeliste `accepted_r281.json`, gezielt mit `tests/replay/*.test.js` geprüft (89/89). Keine Produktänderung.
+- **Finaler Lauf** am Stand dieses Commits: **4215/4215 grün**, 0 rot, 0 übersprungen, Laufzeit 1:56 min. Gegenüber dem ersten Lauf kamen zwei Tests hinzu: `r281_campaign` und der neue Listentest in `replay.test.js`.
+
+### Suite (erster Lauf) und Replay
+
+**Erster voller Lauf** am aktuellen Stand mit Versionsanhebung (Orchestrator): 4213 Tests, 4211 grün, 2 rot. Beide roten Tests stehen in `tests/replay/replay.test.js`:
+- „A1/C …“: Fingerabdrücke angenommener Records geändert bzw. Records neu abweichend.
+- „C review …“: `b19-mage#13` hat nicht mehr den .280-Fingerabdruck.
+
+Sonst war nichts rot.
+
+**Ermittlung.** Mit `tools/replay/replay.mjs` lief der Vollkorpus (10 Läufe, 2235 Fälle) je einmal mit der .281-Engine und mit der .280-Engine (Worktree `base280`, 502b4c76). `replay.mjs` und `contract_*` sind seit 502b4c76 unverändert.
+- Das .280-Replay ist fingerabdruckgleich mit der Kette `accepted_r280.json`: 1473/1473 akzeptiert, 0 offen. Es dient damit als Vorstand.
+- .281 gegen die Kette: 1478 Abweichungen zur .126-Baseline, davon 1095 unverändert akzeptiert und **383 offen**. Davon sind 378 geänderte akzeptierte Records und 5 neu abweichende (b17-rogue#16, b17-rogue#20, b17-warrior#110, b17-warrior#212, b19-warrior#70); 0 stale.
+
+**Nachweis für alle 383 Records**, nicht nur je Klasse:
+- 367 Records ergeben nach gezieltem Entfernen genau der benannten Änderung wieder ihren previous-Fingerabdruck.
+- 16 Records wurden pfadweise gegen ihren .280-Record geprüft: Es weicht nur die benannte Ursache ab. 10 davon sind zusätzlich bis zum previous-Fingerabdruck wiederhergestellt.
+- Keine Abweichung ist unerklärt. Kein Produktfehler, keine Produktänderung.
+- (a) und (b) haben keine Produktänderungen gemacht (git diff: unter `src/` nur ENGINE_VERSION und Revision).
+
+| Klasse (.281-Ursache) | Kat. | Records | Stichprobe | was abweicht | Nachweis |
+|---|---|---|---|---|---|
+| Etappe 4 V1, cmd-1.10 activity.watch/shelter | protocol | 149 | b16-rogue-sale#55 | `watch: null`, `shelter: null` im interpretierten Kommando | Entfernen → FP (144; 5 einzeln) |
+| Etappe 12 C, cmd-1.10 `quest.turn_in.partial` | protocol | 58 | b17-mage#53 | `partial: null` | Entfernen → FP (58) |
+| GR1 ENT-311 (Reise-Etappe) | protocol | 115 | b16-rogue-sale#13 | `auth.pulse.leg` | Entfernen → FP (114; 1 einzeln) |
+| delta-1.20-Echo (E11 regard, E12 anchor) | protocol | 13 | b17-rogue#218 | `regard: null` bzw. `anchor: null` im Item abgelehnter memory/object.new | Entfernen → FP (13) |
+| Etappe 3 B1/V5, Dungeoninstanz | protocol | 6 | b17-rogue#178 | `instance` l1c1 (+`cycle`) an established/part/slot/cleared | Entfernen → FP (6) |
+| Etappe 6 A S3, Profil-Schnappschuss | protocol | 11 | b19-rogue#41 | `item.equipped.item.profile` | Entfernen → FP (11) |
+| Etappe 10 2F/2D und Etappe 11 C-2, Hinweisplatz | semantic | 89 | b17-mage#207 | IF-IT-FITS-Zeile `occasions`, `auth.hint`/`auth.pulse.hint` (B 14, C 75) | Entfernen → FP (88; 1 einzeln) |
+| Etappe 10 2A/2B, Weltbeleg/Spielart/Ortsmotiv | semantic | 24 | b17-warrior#193 | `anchor`/`cue`/`place_motif` offener Fenster; p, roll, kind gleich | Entfernen → FP (24) |
+| Etappe 5 U4, unbelegte Grenze (Text) | semantic | 2 | b17-warrior#267 | `no_price` → `limit not proven`, Zeilentext; Status gleich | Pfadvergleich .280 |
+| Etappe 5 B5/S4, Positionen | mechanical | 20 | b17-warrior#75 | `offer.closed.lines`: Rest bleibt offen. Folge in #143: Ablehnung des Rests resolved und `declined` statt „no open offer“ | Entfernen → FP (19); #143 per Pfadvergleich |
+| Etappe 5 B5/B16, Handbuchbestand | mechanical | 2 | b19-mage#171 | kein `offer.closed` des Gilden-Handbuchangebots | Wiedereinsetzen → FP (2) |
+| Etappe 6 E1-W3 (W3-a) | mechanical | 21 | b17-mage#71 | Räumung 5/standard statt Generatorwert, `quest.audit`, Brettzeile „quest level 5“; Lohn gleich | Rückrechnen aus audit → FP (21) |
+| Etappe 12 A R1/ENT-351, Brettwissen | mechanical | 15 | b17-warrior#159 | Jagdort bei Buchung `unknown`; bestätigtes Lesen → `place.updated` reported (Gildenaushang) | Rücksetzen → FP (15) |
+| Etappe 11 C-1 ENT-143, Gewaltgrenze | mechanical | 7 | b17-warrior#212 | Haltung ohne Kampfhaltung → `attitude_social` statt relation.set/changed; ID-Zähler | Wiederherstellen → FP (7) |
+| Etappe 5 U4 und GR1 ENT-360/361, Kauf am Ziel | mechanical | 2 | b16-rogue-sale#79 | pending statt arrive_and_price, kein `decision.opened`, harter Halt ohne PULSE-Wurf | Pfadvergleich .280 |
+| Etappe 7 B9, Trainingsstil | mechanical | 1 | b19-mage#175 | `+career.recorded` (Control +1) | Entfernen → FP |
+| Etappe 9 F5b A und GR1 ENT-323, Namensauflösung | mechanical | 1 | b18-rogue#366 | „Tam“ → `npc_identity`, Fakt → `npc_continuity`; npc.tam samt Folgeevents fehlt | Pfadvergleich; `resolvePersonRef` am Vorzustand = ambiguous [tam_weldon, tam_breech] |
+
+FP = previous-Fingerabdruck. Ein Record kann mehreren Klassen angehören; seine Kategorie ist die stärkste.
+
+Keine Record-Wirkung haben: Versionsanhebung, extract-5.31, F5a-Kontext, board-5.6, I-P0, Etappe 13 und der Absatz im Narratorvertrag.
+
+**accepted_r281.json** (`inherits accepted_r280.json`, engine 4.3.0-c.6.6.281):
+- 383 Records: protocol 233, semantic 93, mechanical 57.
+- Je Record: Ursache(n) mit Art der Abweichung und Prüfvermerk, `fingerprint`, `previous` (bei den 5 neuen ohne).
+- Dazu `purpose` und eine Übersicht `classes`.
+
+**Geänderte Tests**
+- `tests/replay/replay.test.js`:
+  - CURRENT zeigt auf `accepted_r281.json` (.281-Kommentar).
+  - R281 ist in die .277-Vererbungsprüfung aufgenommen, analog R280.
+  - Neuer Test „.281: …“: inherits/Engine, 383 Records, 17 Ursachenmuster mit Anzahl, Kategorien, Prüfvermerk, previous = Kette.
+  - Keine Assertion abgeschwächt. A1/C und C review sind unverändert und prüfen jetzt gegen die neue Liste.
+  - Im ersten Lauf war ein Muster des neuen Tests zu eng (Quest-ID `quest.secure_…`); korrigiert, die Anzahl 21 blieb.
+- `package.json`: `replay:check` nutzt jetzt `accepted_r281.json`.
+
+**Ausgeführt**
+- `node --test tests/replay/*.test.js`: 89/89 grün. Rot/Grün: beide Tests waren mit r280 rot und sind mit r281 grün.
+- `npm run replay:check -- --categories`: Exit 0. 2235 Fälle, 1478 abweichend, alle akzeptiert, 0 nicht akzeptiert, 0 stale. Ergebnis `{"inherited":1095,"semantic":93,"protocol":233,"mechanical":57,"unexplained":0}`.
+- `tests/v4/r281_campaign.test.js` (von (a) angelegt): 1/1 grün.
+- `tests/unit/st_sandbox.test.js` (Schutz der von (b) geänderten st_live-Werkzeuge): 8/8 grün.
+- Nicht ausgeführt: volle Suite (Orchestrator), Modern-Replay.
+
+**Beobachtungen**
+- **Entscheidungsbedarf:** Bei zwei bekannten Namensvettern bleibt ein neuer gleichnamiger Rufname auch mit `distinct_from` auf einen der beiden ambiguous. Die Korrekturzeile rät aber zu `distinct_from`. Nicht geändert, weil es eine Vertrags- bzw. Designfrage ist.
+- Die Hinweiszeile „the npc.npcgatewoman (whose name he does not know)“ ist ein Altkorpus-Artefakt: Der Fakt occupation enthält die Handle-ID. Kein .281-Fehler.
+
+### Offline-Integration (a): Node-Hostkampagne
+
+**Umfang:** Neue Datei `tests/v4/r281_campaign.test.js` mit genau einem Test. Eine neu begonnene Kampagne wird im Node-Hostpfad gespielt, wie index.js ihn aufruft: `prepareGenerationAsync`, `processReplyAny`, `runExtraction`, `onEditedV4`, `onSwipedV4`.
+- Planner, Extractor und Brett sind geskriptet, Seed 7.
+- Keine Providerrequests, kein Netz, keine persönlichen Daten.
+- Wiederverwendet: `patch8_lib` (campaign/walk/say/delve), `harness` Chat4 und das `whole()`-Muster der Etappentests (scanChat, validateState je Spielergrenze, linearer Prüfer, Fold).
+- Die Prosa des Erzählers ist geskriptet, ein Narratoraufruf kommt in Node also nicht vor.
+- Keine Produktänderung. `tools/st_live/` wurde nicht angefasst.
+
+**Abdeckung**
+
+| Mechanik | Schritt/Assertion |
+|---|---|
+| Gildenregistrierung | Am Schalter bezahlt, nicht injiziert: `guild.registered` Novice/F genau einmal, 50 → 30 cp |
+| Brett board-5.6, Schalter `boardVariable` Standard an | Ein Brettaufruf. Der Prompt trägt das variable Profil. 5 Aushänge, davon ein Vertrag v2 (`reach`, Anker a1 = site unter dem Realm) |
+| Anker | Der Ort wird erst durch das Lesen des Aushangs `reported` |
+| Annahme | Vertrag v2 und stabiler Räumungsauftrag in einer Nachricht angenommen, beide `active` |
+| Reise: autoritative Etappe | PULSE-Halt erzwungen (`rules.pulse.force`, Hindernis `crossing`): exposure travel, halt, nicht passing |
+| Reise: Ankunftsbehauptung hinter dem Halt | Die behauptete Ankunft der Antwort wird als `road_halt` abgelehnt, mit Korrekturtext. `pulse.outcome.stop` = Realm, er bleibt unterwegs |
+| REACH hinter dem Halt | Kein REACH-Latch hinter dem Halt |
+| Fortsetzung der Etappe | `journey.continue` „CONTINUES — toward the boundary stone“. Bei Ankunft folgt `quest.objective` in Ereignisreihenfolge nach `scene.moved`, Latch am Ankerort |
+| Abrechnung an der Theke | Ankunft und Abgabe in einer Antwort: `completed`/`full`, +40 cp wie bei Veröffentlichung fixiert, `proof.checked` einmal, Quest-XP einmal |
+| Revision: Regenerate | Löst keinen Modellaufruf aus. Danach sind Zustand und Buchung identisch, nichts doppelt gebucht |
+| Revision: Swipe | Kein Planneraufruf, eine Extraktion des neuen Swipes, Abrechnung einmal. Zurück auf Swipe 0: weiterhin einmal |
+| Handel/Besitz: Teilkauf | 2 von 3 Flaschen eines Loses (9 cp) für 6 cp. Das Los bleibt `open` mit `sold` 2. TRADE HERE NOW zeigt „1 left, 3 cp for them“. Besitz: Objekt beim Spieler und im Inventar des Bogens (2) |
+| Revision: Edit | Kaufnachricht auf „one“ editiert: Der Zustand fällt auf den Stand vor dem Kauf zurück. Genau ein Planneraufruf, danach Swipe der Antwort. −3 cp, 1 Flasche (Inventar 1), `sold` 1, eine `transaction.completed` [[1], 3 cp] |
+| Rest nach dem Edit | Katalog des Planners und des Extractors sowie TRADE HERE NOW zeigen „2 left, 6 cp for them“ |
+| Speichern/Neuladen | JSON-Rundreise mitten in der Kampagne faltet strikt gleich, validateState leer. Danach wird weitergespielt |
+| Dungeon | Instanzen `l1c1`/`l2c1` gezogen. Ein Abschnitt betreten (Begegnung der Instanz `l1c1`), danach zur Kapelle und zur Halle verlassen. Die Begegnung bleibt lebend am Ort (`left.at`), nichts geräumt, Räumungsauftrag `active` und nicht bereit |
+| Ganzer Chat | scanChat leer, validateState an jeder Spielergrenze leer, linearer Prüfer, keine Fold-Fehler, Fold über structuredClone gleich, JSON-Save gleich (siehe Befund) |
+| Modellaufrufe | Je Schritt geprüft: Nachricht = plan, Antwort = extract, Brettlesen = plan + board, Regenerate/Swipe-Vorbereitung = keiner, Edit = ein plan. Summe 16 plan, 18 extract, 1 board, keine Reparatur und kein anderer Zweck |
+
+**Ergebnis (ausgeführt):**
+- `node --test tests/v4/r281_campaign.test.js`: 1/1 grün (ca. 1 s), wiederholt deterministisch.
+- Gezielt mitgeführte Bestandsabsicherung: campaign_212, r281_d1a_acceptance, r281_contract_v2, r281_travel_leg, r281_gr2_catalog, r281_trade und r281_dungeon_instance mit 29/29 grün.
+- Die volle Suite wurde hier nicht ausgeführt. Sie wächst um einen Test.
+
+**Befunde:** Der erste Entwurf war rot. Der Fold des JSON-gespeicherten Chats wich strikt nur in `profile.temperament: undefined` der Dungeon-Kreaturen ab.
+- Ursache: `src/npcgen.js` übernimmt seit 09.2026 (vor .280) das Temperament des Ankers auch dann, wenn es fehlt.
+- Gelesen wird der Wert nur als `|| anchor.temperament`. Im Produkt gibt es keinen strikten Zustandsvergleich.
+- Damit ist der Unterschied JSON-identisch und mechanisch wirkungslos. Er ist **kein Produktfehler**, deshalb keine Korrektur (sie würde die Ereignisnutzlast ändern).
+- Der Test vergleicht den Save am Ende mit dem JSON-normalisierten Live-Zustand, mit Begründungskommentar. Der Save in Schritt 6, vor jeder Kreatur, bleibt strikt gleich.
+- Sonst fand die Kampagne keinen Fehler.
+
+**Bewusst den Etappentests überlassen:**
+- RECOVER mit gebundenem Ding und Teilstufe: r281_d1a_acceptance, r281_contract_settle.
+- Unerfüllbarkeit, Adapter, Schalter-aus-Fälle: r281_contract_v2.
+- Anker-Sichtbarkeit je Publikum: r281_anchor_core, r281_gr2_anchor.
+- Halt mit benanntem Ort, Gefolge auf der Etappe (ENT-313): r281_travel_leg.
+- Preisgrenzen, Begleiterbörse, Positionsstatus: r281_trade.
+- Handbuchvorrat: r281_gr2_catalog.
+- Räumung bis zum Wächter, Gutschrift über 24 Räumungen, Reset und Ablauf, Flucht und Rückkehr: r281_dungeon_lifecycle/_instance/_way.
+- Kampf.
+- Teil (b) ST-Hostlauf: nicht Teil dieses Abschnitts, hier nicht ausgeführt.
+
+### Offline-Integration (b): isolierter ST-Lauf mit Mock-Provider
+
+**Ergebnis:** Lauf 2 im Modus `campaign281` ergab **OK 62/62**, ohne PageErrors und ohne Schlüssel im Browser. Vorher lief `npm run smoke:st:check` grün.
+
+- **Umgebung:** SillyTavern 1.19.1 (`82b64a4`), Node 22.23.5, Chromium 158, Engine 4.3.0-c.6.6.281. Die Sandbox `/tmp/avereth-st-sandbox` wurde neu angelegt.
+- **Modus:** `campaign281`, aufgerufen mit `node tools/st_live/isolated.mjs --mode campaign281`.
+  - Er ist eine knappe Ableitung von `campaign279`; die Datei ist `tools/st_live/campaign281_smoke.mjs`.
+  - `campaign279_smoke.mjs` hat dafür optionale Haken bekommen: `board`, `afterContract`, `afterRevision`, `name`. Ohne sie läuft es wie bei .279.
+  - Registriert ist der Modus wie `campaign279` in `run_c.mjs` und `isolated.mjs`.
+  - Keine neue Infrastruktur, kein weiterer Modus, keine Produktänderung.
+- **Modellaufrufe:** alle an den Mock auf 127.0.0.1:5001 mit Dummy-Schlüssel, kein Providerrequest. Insgesamt 56 je Lauf:
+  - Erzähler 20, Extractor 20, Planner 14, Brett 1, Party-Entscheidung 1.
+  - Je Schritt geprüft: erzählter Zug = Planner, Erzähler, Extractor. HUD- und Brettkartenzug ohne Planner. Swipe und Regenerate nur Erzähler und Extractor. Bearbeitete Eingabe genau einmal Planner, Erzähler und Extractor.
+- **Laufzeit:**
+  - Lauf 1: 141 s gesamt, davon Aufbau etwa 27 s und Smoke 114 s.
+  - Lauf 2: 112 s, ohne Neuaufbau.
+
+**Checks (62/62)**
+
+*Aus `campaign279` (29):* freshCampaign, atGuildHall, k1NameFromHimself, k1NoProxy, narratedTurnThreeCalls, contractTaken, k2SixtyIsTalk, k2TurnNote, k2FiftyIsInvitation, gpt02ApprenticeStaysAtHall, arrivedPastThePassingEvent, travelTurnThreeCalls, enteredWithHer, fightOpened, k4LineInPanel, k4TacticInDraft, hudTurnNoPlan, fightEnded, fightRecorded, playedConsistent, reloadSameState, continuedAfterReload, swipeNewVersion, swipeNoNewPurpose, swipeBackSameState, revisionSavedAndReloaded.
+
+*Neu in `campaign281` (7):*
+- v2OnTheBoard
+- v2OneBoardCall
+- v2TakenByBoardCard
+- v2InContractPane
+- regenerateNewReply/regenerateNoPlannerCall/regenerateSameState
+- editTakesTheMessageBack
+- editedMessagePlayedOnce, editSavedAndReloaded
+
+*Basis-Checks von `run_c.mjs` (26):* Kapazität, Start, Planner/Pfad C, Alias, Tippfehler, Weltnutzung, Swipe, Suche, Flächenangriff, Schlüssel, Statuszeile, noPageErrors.
+
+**Was geprüft wurde**
+- **Neue Kampagne:** Klassenwahl, Halle mit Namen K1, Gildenregistrierung mit Gebühr, Brett, Räumungsvertrag, Partygespräch 60:40 und 50:50 mit Einladung.
+- **Reise:** Reise mit erzwungenem PULSE-Fenster, Ankunft in den Katakomben mit Hild, Kampf über Panel und Aktionsentwurf (Linie, „Taktik an Hild …“) bis zum Ende.
+- **Speichern und Revision:** Speichern und Neuladen mit gleichem mechanischem Zustand, Fortsetzung, Swipe hin und zurück, erneutes Speichern und Neuladen.
+- **Vertrag v2 im Brett und Vertragsbereich (D1a, board-5.6):**
+  - Eine Generatorantwort mit drei Jagden, der Räumung, einem variablen `reach`-Vertrag und einer Ersatzjagd.
+  - Auf dem Brett stehen 5 Karten. Die v2-Karte zeigt „REACH the old boundary stone“.
+  - Angenommen wurde sie per Brettkarte „Annehmen“, also als getippter Entwurf ohne Planner.
+  - Im Bereich „Aufträge“ erscheint sie als „aktiv“ mit der Zielzeile „○ Aufsuchen: the old boundary stone“.
+- **Regenerate** der letzten Antwort: Der Record der Nachricht und der mechanische Zustand bleiben gleich.
+- **Edit** der letzten Spielernachricht im nativen Editor:
+  - Die folgende Antwort wird inaktiv, die Nachricht ungespielt. Der Zustand entspricht dem vor der Nachricht.
+  - Danach wird die Nachricht per Swipe genau einmal neu gespielt (`turn.begun` = 1), gespeichert und mit gleichem Zustand neu geladen.
+
+**Was nicht geprüft wurde**
+- Im Host fehlen REACH-Einrasten, RECOVER, Teilabrechnung und Abgabe eines Vertrags v2. Sie sind belegt in Node und Teil (a).
+- **T6:** Der Hostmechanismus ist nicht eigenständig betroffen, weil es derselbe Fold-Code ist. Indirekt gilt: Fold-Fehler 0 bei Münz- und XP-Buchungen über alle Revisionen.
+- **GPT-280-05/06:** Flächenziel/Band und gemischte Führung wurden im Host nicht eigens geprüft.
+- Nicht gelaufen: die Modi `standard`, `failsoft` und andere, andere ST-Versionen. Natürliches Modellverhalten ist nicht abgedeckt, es gab nur Mock-Antworten.
+- Dies ist keine ST-Abnahme mit echtem Modell.
+
+**Befunde**
+- **ST281-1 (Fehler des Smoke-Skripts, kein Produktfehler):**
+  - Lauf 1 ergab 61/62; nur `gpt02ApprenticeStaysAtHall` schlug fehl.
+  - Der Mock-Extractor von `campaign279` meldete den vor dem Aufbruch an der Halle getroffenen Lehrling mit `person.new.at: null`.
+  - Seit .280 gilt (Fable F5, ENT-309, Extractorregel in `content/deltas.json`): Ein Neuer ohne Ort gehört dem PULSE-Fenster, also dem Weg.
+  - Eine Kurzprobe zeigt dasselbe Verhalten an 502b4c76 und an .281.
+  - Die Mock-Antwort meldet jetzt `at: HALL`, mit Kommentar; der Check ist unverändert. Lauf 2 ergab 62/62.
+- **Beobachtung:** Die Karte eines Vertrags v2 im Auftragsbereich hat keinen Knopf „Zum Ziel“ zu seinem Ankerort. Das ist nicht spezifiziert und als offener Punkt vermerkt.
+
+**Sonstiges**
+- `tests/unit/st_sandbox.test.js` lief gezielt mit 8/8 grün. Einen Test für die Modusliste gibt es nicht.
+- Kopien der Berichte und Notizen beider Läufe liegen im Scratchpad unter `st281/`.
+- Es bleiben keine Prozesse zurück, die Ports sind frei.
+
+### Entscheidungsbedarf und Beobachtungen aus Etappe 14
+- **Entscheidungsbedarf (Namensauflösung, Etappe 9/GR1):** Sind zwei Namensvettern bekannt (Replay `b18-rogue#366`: Tam Weldon, Tam Breech), bleibt ein neuer bloßer „Tam“ auch mit `distinct_from` auf einen der beiden mehrdeutig. Die Korrekturzeile rät aber zu `distinct_from`. Zwei Wege sind denkbar: `distinct_from` als Neulingserklärung gegen alle Treffer gelten lassen oder das Vertragsfeld erweitern. Beides wäre eine Vertrags- bzw. Designfrage und ist daher nicht gebaut.
+- **Beobachtung ST281-B1:** Die Karte eines aktiven Vertrags v2 im Auftragsbereich hat keinen Knopf „Zum Ziel“ zum Ankerort (`questsModel` setzt `target` nur aus Jagdort und Dungeon). Das ist nicht spezifiziert.
+- **Beobachtung I14a-1:** `src/npcgen.js` schreibt `profile.temperament: undefined`, wenn der Anker kein Temperament hat. Das stammt aus der Zeit vor .280. Ein JSON-Save behält den Schlüssel nicht. Mechanisch ist das wirkungslos, weil der Wert nur als `|| anchor.temperament` gelesen wird. Nicht geändert, weil eine Änderung die Ereignisnutzlast verändern würde.
+- **Beobachtung:** Eine Hinweiszeile im Altkorpus nennt die Handle-ID als Beruf („the npc.npcgatewoman …“). Ursache ist ein Fakt aus dem aufgezeichneten Originalbuild, kein .281-Fehler.
+
+### Nicht ausgeführt (bewusst, gemäß Auftrag)
+- Modern-Replay (`npm run replay:modern`) gehört nicht zur Replay-Kette der Suite. Damit sind auch die Prompt-Fingerabdrücke nach Envelope-Wortlaut (GR2 Nr. 13), OFFERS-Rest (GR2 Nr. 19), extract-5.31 und board-5.6/I-P0 nicht verglichen.
+- Weitere ST-Modi (`standard`, `failsoft`, `line279` …) und andere ST-Versionen als 1.19.1 liefen nicht.
+- Natürliches Modellverhalten wurde nicht geprüft: Es gab keine Providerrequests, nur Mock- und Skriptantworten. Persönliche Profile wurden nie verwendet.
+- Im Host nicht eigens geprüft: REACH-Einrasten, RECOVER, Teilabrechnung und Abgabe eines Vertrags v2 (belegt in Node und Teil a); GPT-280-05/06 (Flächenziel/Band, gemischte Führung). T6 ist im Host nicht eigenständig betroffen, weil derselbe Fold-Code läuft.
+
+### Dokumentation auf main
+Abnahme- und Installationsbericht `recherche/AVERETH_281_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md` mit Abdeckungsmatrix, Belegen in `recherche/abnahme_281/` (Diffs .280→.281, Notizen des ST-Laufs), Kanon für die in .281 umgesetzten bestätigten Regeln, Registerstatus über `ideenregister/register.json` mit Generator, 03, 06 und `recherche/README.md`. Der Dokumentationscommit auf main folgt direkt nach diesem Abschlusscommit.
+
+**Abschluss:** Die Etappen 0–14 und beide Gegenreviews liegen als Commits vor. Es gab keine Providerrequests und keine persönliche Spielfreigabe. Es folgen der unabhängige GPT-Diffreview .281, danach der Korrekturpatch mit den bestätigten Entscheidungen S1–S15 und die gesondert freizugebende natürliche Abnahme.

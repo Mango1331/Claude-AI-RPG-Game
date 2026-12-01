@@ -11,6 +11,7 @@ import { campaign277Smoke, campaign277Response } from './campaign277_smoke.mjs';
 import { campaign278Smoke, campaign278Response, CAMPAIGN278_FORCE } from './campaign278_smoke.mjs';
 import { line279Smoke, line279Response } from './line279_smoke.mjs';
 import { campaign279Smoke, campaign279Response, CAMPAIGN279_FORCE } from './campaign279_smoke.mjs';
+import { campaign281Smoke, CAMPAIGN281_FORCE } from './campaign281_smoke.mjs';
 import {campTurns, campSmoke} from './user07_camp_smoke.mjs';
 import { hostCostSmoke } from './host_cost_smoke.mjs';
 import { prefixSmoke } from './prompt_prefix_smoke.mjs';
@@ -138,7 +139,7 @@ for (const d of ['src', 'content', 'regex']) fs.cpSync(path.join(ENGINE, d), pat
     const rules = JSON.parse(fs.readFileSync(rulesFile, 'utf8'));
     // .164 (package C): the camps and the hall night of pulse164_smoke.mjs get a forced DANGER window of their own
     // .278: the windows of the campaign278 mock campaign (its own messages only)
-    rules.pulse.force = [{ open: true, kind: 'danger', when: 'I climb down into the old burrow' }, ...PULSE164_FORCE, ...PULSE167_FORCE, ...CAMPAIGN278_FORCE, ...CAMPAIGN279_FORCE, ...TRAVEL271_FORCE];
+    rules.pulse.force = [{ open: true, kind: 'danger', when: 'I climb down into the old burrow' }, ...PULSE164_FORCE, ...PULSE167_FORCE, ...CAMPAIGN278_FORCE, ...CAMPAIGN279_FORCE, ...CAMPAIGN281_FORCE, ...TRAVEL271_FORCE];
     fs.writeFileSync(rulesFile, JSON.stringify(rules, null, 2));
 }
 const settingsFile = path.join(USER, 'settings.json');
@@ -413,6 +414,14 @@ try {
     if (process.env.AVERETH_SMOKE_CAMPAIGN279 === '1') {
         stealthProbeMode = true;
         campaign279Checks = await campaign279Smoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
+        stealthProbeMode = false;
+    }
+    // .281: campaign279 on this build with the board's contract v2, Regenerate and Edit (tools/st_live/campaign281_smoke.mjs;
+    // its mock answers are campaign279's)
+    let campaign281Checks = null;
+    if (process.env.AVERETH_SMOKE_CAMPAIGN281 === '1') {
+        stealthProbeMode = true;
+        campaign281Checks = await campaign281Smoke({ page, idle, calls, send, out: HERE, getDriver: () => driver, setDriver: () => { driver = new Driver(page, { turnTimeoutMs: 60000 }); } });
         stealthProbeMode = false;
     }
     // .279 (K4): the combat line and "Taktik anfragen" in the action draft on the real User22 fight (tools/st_live/line279_smoke.mjs)
@@ -712,7 +721,7 @@ try {
         stealthProbeMode = false;
     }
     const costChecks=process.env.AVERETH_SMOKE_HOST_COST === '1' ? await hostCostSmoke({page,out:HERE,calls}) : null;
-    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaign279Checks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
+    result = { hostContractChecks, travelChecks, hubChecks, bgChecks, opsChecks, growthChecks, peopleChecks, fixChecks, campaignChecks, campaign277Checks, campaign278Checks, campaign279Checks, campaign281Checks, line279Checks, partyChecks, tradeChecks, campChecks, costChecks, prefixChecks, streamingChecks, nativeWorldChecks, user05Checks, actionReviewChecks, capacity:{peakUnits,activeUnits}, actionHudChecks, actionHostChecks, bossloot193Checks, toggle, greeting, afterCreation, startStatsFive, steps, status, delayedRecoverySave, failsoft, financeChecks, saveRecoveryChecks, fetchChecks, stealthChecks, uiChecks, continuityChecks, board159Checks, qol160Checks, ui161Checks, pulse162Checks, pulse164Checks, pulse167Checks, npc169Checks, npc172Checks, pilot01Checks };
 } catch (error) {
     const screen = await page.evaluate(() => ({ url: location.href, text: document.body.innerText.slice(-8000),
         chat: window.SillyTavern?.getContext?.()?.chat?.map(m => ({ user: m.is_user, system: m.is_system, text: m.mes?.slice(0, 120) })) })).catch(() => null);
@@ -756,6 +765,7 @@ const checks = { capacityAtMostFour:result.capacity.peakUnits<=4,
     ...Object.fromEntries(Object.entries(result.campaign278Checks || {}).map(([k,v]) => [`campaign278_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.line279Checks || {}).map(([k,v]) => [`line279_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.campaign279Checks || {}).map(([k,v]) => [`campaign279_${k}`,v])),
+    ...Object.fromEntries(Object.entries(result.campaign281Checks || {}).map(([k,v]) => [`campaign281_${k}`,v])),
     ...result.streamingChecks,
     ...Object.fromEntries(Object.entries(result.tradeChecks || {}).map(([k,v]) => [`tradeHud_${k}`,v])),
     ...Object.fromEntries(Object.entries(result.actionHudChecks || {}).map(([k,v]) => [`actionHud_${k}`,v])),

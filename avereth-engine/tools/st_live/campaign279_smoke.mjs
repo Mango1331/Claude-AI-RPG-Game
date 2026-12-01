@@ -32,7 +32,10 @@ export const CAMPAIGN279_FORCE = [
 let replies = null;
 export const campaign279Response = (purpose, request) => (typeof replies?.[purpose] === 'function' ? replies[purpose](request) : replies?.[purpose]);
 
-export async function campaign279Smoke({ page, idle, calls, send, getDriver, setDriver, out }) {
+// .281 (Etappe 14, 4b): `ext` lets a later campaign (tools/st_live/campaign281_smoke.mjs) play this very run on its build
+// with its own board answer (board), its own steps after the contract is taken (afterContract) and after the last
+// reload (afterRevision), and its own notes file (name); without it the run is the one of .279.
+export async function campaign279Smoke({ page, idle, calls, send, getDriver, setDriver, out }, ext = {}) {
     const base = '/scripts/extensions/third-party/avereth-engine/';
     const checks = {}, notes = {};
     const look = () => page.evaluate(async (base) => {
@@ -63,6 +66,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         await idle();
     };
     const created = await page.evaluate(() => structuredClone(SillyTavern.getContext().chat));
+    const hooks = (more) => ({ page, base, calls, send, idle, getDriver, setDriver, look, state, same, reply, purposesSince, lastRecord, checks, notes, setReplies: (r) => { replies = r; }, ...more });
     try {
         const start = await look();
         checks.freshCampaign = start.errors === 0 && start.failures === 0;
@@ -87,7 +91,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         checks.k1NameFromHimself = named.clerk?.source === 'told:pc' && named.member === 'Novice';
         checks.k1NoProxy = !named.hild || named.hild.source !== 'witnessed';
         checks.narratedTurnThreeCalls = JSON.stringify(notes.named.calls) === JSON.stringify(['plan', 'narrator', 'extract']);
-        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'I read the board.' }] }), board: BOARD, narrator: 'He reads the notices pinned to the board.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
+        replies = { plan: JSON.stringify({ commands: [{ seq: 1, type: 'board.read', rank: null, quote: 'I read the board.' }] }), board: ext.board ?? BOARD, narrator: 'He reads the notices pinned to the board.', extract: JSON.stringify({ scene: 'here', expected: {}, deltas: [], memory: null }) };
         await send('I read the board.');
         await idle();
         replies = null;
@@ -100,6 +104,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         }
         notes.listed = listed;
         checks.contractTaken = !!listed.quest;
+        if (ext.afterContract) await ext.afterContract(hooks({ hall, listed }));
         // ------------------------------------------------------------------ sixty-forty is talk; fifty-fifty is his invitation (K2)
         const PARTY = { object: null, qty: null, loot: null, goods: null, claim: null, due: null, priority: null, target: null, agreement: null, quest: listed.quest, combat: true, share: null, amount: null, money: null };
         reply([{ seq: 1, type: 'other', what: 'ask Hild to come along', quote: ASK_HILD.replace(/\.$/, '') }],
@@ -124,9 +129,13 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         checks.k2FiftyIsInvitation = joined.mode === 'follow' && !joined.half && joined.cp == null && notes.fifty.calls[0] === 'plan' && notes.fifty.calls.includes('party_decision');
         // ------------------------------------------------------------------ a new clerk before he sets out; a passing event (GPT-278-02, B1 1A)
         n = calls.length;
+        // .281 (Etappe 14): since .280 (Fable F5, extractor rule in content/deltas.json: "On a reply with a GO, give each person
+        // newly met its place ... the place he set out from when met there before he left") the extractor reports the
+        // apprentice met at the door with at: the hall; a newcomer without a place is the PULSE window's, met on the way
+        // (the same at 502b4c76 and .281). The mock answered at: null as before .280; the check below is unchanged.
         reply([{ seq: 1, type: 'go', to: CATA, quote: TO_CATA.replace(/\.$/, '') }],
             'At the door a young apprentice with ink-stained fingers catches his sleeve and asks him to bring back a rubbing of the chapel stones. Then they set off west. On the road fresh cart tracks turn off into the heather; by noon they reach the ruined chapel above the catacombs.',
-            [{ seq: 1, type: 'person.new', ref: 'p.apprentice', name: null, role: 'apprentice', desc: ['young apprentice with ink-stained fingers'], armed: null, present: true, relevant: true, threat: false, at: null, band: 'SHORT', distinct_from: null },
+            [{ seq: 1, type: 'person.new', ref: 'p.apprentice', name: null, role: 'apprentice', desc: ['young apprentice with ink-stained fingers'], armed: null, present: true, relevant: true, threat: false, at: HALL, band: 'SHORT', distinct_from: null },
                 { seq: 2, type: 'arrive', at: CATA, with: null, forced_by: null }], { 1: { arrived: true, at: CATA, with: null } });
         await send(TO_CATA);
         await idle();
@@ -232,12 +241,13 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
         await idle();
         const again = await look();
         checks.revisionSavedAndReloaded = same(backAgain, again) && again.last.swipe === 0 && again.last.swipes === 2 && again.errors === 0 && again.verify === true;
+        if (ext.afterRevision) await ext.afterRevision(hooks({ hall, listed, reloaded, cont, again }));
         notes.purposes = [...new Set(calls.map((c) => c.purpose))];
     } catch (error) {
         checks.error = String(error?.stack || error).slice(0, 600);
     } finally {
         replies = null;
-        fs.writeFileSync(path.join(out, 'campaign279_notes.json'), JSON.stringify({ checks, notes }, null, 2));
+        fs.writeFileSync(path.join(out, `${ext.name || 'campaign279'}_notes.json`), JSON.stringify({ checks, notes }, null, 2));
         await page.evaluate(async (chat) => { const c = SillyTavern.getContext(); c.chat.splice(0, c.chat.length, ...chat); await c.saveChat(); await c.reloadCurrentChat(); }, created).catch(() => {});
         setDriver();
         await idle().catch(() => {});

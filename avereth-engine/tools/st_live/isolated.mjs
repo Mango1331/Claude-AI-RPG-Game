@@ -56,6 +56,8 @@ const MODES = {
     line279: { AVERETH_SMOKE_LINE279: '1' },
     // .279: a new mock campaign through the .279 corrections and the .278 base (tools/st_live/campaign279_smoke.mjs)
     campaign279: { AVERETH_SMOKE_CAMPAIGN279: '1' },
+    // .281: campaign279 on this build with the board's contract v2, Regenerate and Edit (tools/st_live/campaign281_smoke.mjs)
+    campaign281: { AVERETH_SMOKE_CAMPAIGN281: '1' },
     base: {},
     extractor261: { AVERETH_SMOKE_EXTRACTOR261: '1' },
     host_cost: { AVERETH_SMOKE_HOST_COST: '1' },

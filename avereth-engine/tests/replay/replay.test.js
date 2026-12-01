@@ -76,10 +76,13 @@ const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.j
 // and fingerprinted against its .277 output (accepted_r278.json inherits accepted_r277.json)
 // .279 (User22 and GPT-278 corrections): accepted_r279.json inherits accepted_r278.json
 // .280 (technical corrections after the GPT and Fable reviews): accepted_r280.json inherits accepted_r279.json
-const CURRENT = readAccepted(new URL('./accepted_r280.json', import.meta.url).pathname);
+// .281 (consolidated implementation, Etappen 1–13 with Gegenreview 1 and 2): accepted_r281.json inherits
+// accepted_r280.json; every record of the ten runs that differs from its .280 acceptance, by cause, each fingerprinted
+const CURRENT = readAccepted(new URL('./accepted_r281.json', import.meta.url).pathname);
 const R278 = JSON.parse(fs.readFileSync(new URL('./accepted_r278.json', import.meta.url), 'utf8'));
 const R279 = JSON.parse(fs.readFileSync(new URL('./accepted_r279.json', import.meta.url), 'utf8'));
 const R280 = JSON.parse(fs.readFileSync(new URL('./accepted_r280.json', import.meta.url), 'utf8'));
+const R281 = JSON.parse(fs.readFileSync(new URL('./accepted_r281.json', import.meta.url), 'utf8'));
 const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
 const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
 let quick = null; // the four quick runs, replayed once for this file
@@ -569,7 +572,7 @@ test('.277 R2-05/R2-06: the accepted list names every record First Strike and th
         assert.match(c.reason, /^(?:R2-05 \(\.277, user decision: no First Strike|delta-1\.16 \(\.277 R2-06, creature\.new bands\))/, id);
         // .278: a record the .278 list accepts anew (B1, C-0) names this acceptance as its previous one
         const later = R278.cases[id];
-        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
+        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : R281.cases[id] ? R281.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
         if (later) assert.match(later.reason, /^(?:\.278 (?:B1|C-0) |delta-1\.17 \(\.278 B1\))/, id);
     }
     assert.ok(!Object.hasOwn(list.cases, 'b19-warrior#354'), 'K1.2 keeps the Guild clerk\'s reading of the plate as accepted at .270');
@@ -622,4 +625,51 @@ test('.280: the accepted list names every record of the ten runs that differs fr
         assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
         assert.equal(c.previous, prior.cases[id]?.fingerprint, id);
     }
+});
+
+test('.281: the accepted list names every record of the ten runs that differs from .280, by cause, each with its exact output, kind and reason', () => {
+    assert.equal(R281.inherits, 'accepted_r280.json');
+    assert.equal(R281.engine, '4.3.0-c.6.6.281');
+    const prior = readAccepted(new URL('./accepted_r280.json', import.meta.url).pathname);
+    const cases = Object.entries(R281.cases);
+    const by = (re) => cases.filter(([, c]) => re.test(c.reason)).length;
+    assert.equal(cases.length, 383);
+    // protocol: new nullable or diagnosis fields, nothing booked differently
+    assert.equal(by(/\.281 Etappe 4 V1 \(cmd-1\.10, activity\.watch\/shelter\): the interpreted activity command echoes the new nullable fields watch: null and shelter: null/), 149);
+    assert.equal(by(/\.281 Etappe 12 Teil C \(cmd-1\.10 note, D1a T1 partial settlement\): the interpreted quest\.turn_in echoes partial: null/), 58);
+    assert.equal(by(/\.281 Gegenreview 1 ENT-311 \(Reise-Etappe: a leg is no PULSE window of its own\): auth\.pulse\.leg/), 115);
+    assert.equal(by(/\.281 delta-1\.20 \(Etappe 1[12] /), 13);
+    assert.equal(by(/\.281 Etappe 3 \(Dungeonreview B1\/V5, Dungeon lifecycle\): the level's instance l\dc\d/), 6);
+    assert.equal(by(/\.281 Etappe 6 Teil A \(Wirtschaftsreview S3\/WP-S3, one profile path\)/), 11);
+    // semantic: what the narrator is told changes, no booking
+    assert.equal(by(/\.281 Etappe 1[01] (?:2F\/2D|C-2) \([BC] source at the shared hint slot\), settings\.hintSlot on/), 89);
+    assert.equal(by(/\.281 Etappe 10 2A\/2B \(Fachplan B package 2\)/), 24);
+    assert.equal(by(/\.281 Etappe 5 Teil C U4 \(ENT-361, provenNumber three-valued\)/), 2);
+    // mechanical
+    assert.equal(by(/\.281 Etappe 5 Teil C \(Wirtschaftsreview B5\/S4, ENT-354\): the purchase settles only its positions/), 20);
+    assert.equal(by(/\.281 Etappe 5 Teil C \(B5\/B16: the Guild's manual stock is no lot\)/), 2);
+    assert.equal(by(/\.281 Etappe 6 Teil B E1-W3 \(W3-a, ENT-169, Dungeonreview R3\): quest\.\w+: quest level \d+ \w+ set to the level's clearance reference 5 standard/), 21);
+    assert.equal(by(/\.281 Etappe 12 Teil A \(Dungeonreview R1, ENT-351, GPT-DQ-06\): \d+ hunting ground\(s\) the board books are the world's, unknown to him/), 15);
+    assert.equal(by(/\.281 Etappe 11 C-1 \(ENT-143, violence boundary\): \d+ attitude report\(s\) without fight stance .* refused 'attitude_social'/), 7);
+    assert.equal(by(/\.281 Etappe 5 U4 with Gegenreview 1 ENT-360\/361 \(purchase at the destination/), 2);
+    assert.equal(by(/\.281 Etappe 7 B9 \(feats\.js developmentFeats\)/), 1);
+    assert.equal(by(/\.281 Etappe 9 F5b Teil A \(identity\.js resolvePersonRef/), 1);
+    const kinds = {};
+    for (const [id, c] of cases) {
+        kinds[c.category] = (kinds[c.category] || 0) + 1;
+        assert.ok(['protocol', 'semantic', 'mechanical'].includes(c.category), id);
+        assert.match(c.reason, /^\.281 /, id);
+        // each record was checked: with exactly its changes removed it is its previous output again, or (16 records whose
+        // change is more than fields) against its .280 record replayed with the .280 engine: no other difference
+        assert.match(c.reason, /\((?:checked with exactly these changes removed: the previous record exactly|checked against the \.280 record: no other difference)\)$/, id);
+        assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
+        assert.equal(c.previous, prior.cases[id]?.fingerprint, id);
+    }
+    assert.deepEqual(kinds, { protocol: 233, semantic: 93, mechanical: 57 });
+    assert.equal(by(/checked against the \.280 record: no other difference\)$/), 16);
+    // five records differ from the .126 baseline for the first time: three with social attitudes refused, two with a delta-1.20 echo
+    assert.deepEqual(cases.filter(([, c]) => c.previous === undefined).map(([id]) => id).sort(), ['b17-rogue#16', 'b17-rogue#20', 'b17-warrior#110', 'b17-warrior#212', 'b19-warrior#70']);
+    // the buy of one Primer from the Guild's manual stock no longer closes the stock; an unproven limit is no consent
+    assert.match(R281.cases['b16-rogue-sale#71'].reason, /manuals offer stays open \(until \.280 offer\.closed offer\.manuals\.locglassmereguild_hall accepted/);
+    assert.match(R281.cases['b16-rogue-sale#79'].reason, /the limit of 1 cp for "a bed for the night" is not in his own words, so step 4 is pending 'limit not proven'/);
 });

@@ -11,9 +11,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Etappe | Inhalt | Status | Commit |
 |---|---|---|---|
 | 0 | Übernahme, Befundmatrix, F-M0 (offline, Teil) | abgeschlossen | `5f31ed8f` |
-| 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | dieser Commit |
-| 2 | Reise: eine autoritative Etappe | offen (nächste) | |
-| 3 | Dungeon-Lebenszyklus, Räumungsaufträge | offen | |
+| 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | `6a0d62f4` |
+| 2 | Reise: eine autoritative Etappe | abgeschlossen | dieser Commit |
+| 3 | Dungeon-Lebenszyklus, Räumungsaufträge | offen (nächste) | |
 | 4 | Evidenz, Party, Kampfauswahl | offen | |
 | 5 | Handel, Besitz, Benutzen | offen | |
 | 6 | Ausrüstungsprofil, E1 | offen | |
@@ -170,4 +170,91 @@ Kurzproben der Analysen (nicht ins Produkt übernommen): Dungeon `p_flucht_reset
 - T6-Grenze `guild.promoted`.
 - `replay:check` und die volle Suite laufen in Etappe 14.
 
-**Nächste offene Etappe:** 2.
+
+---
+
+## Etappe 2 – Reise: eine autoritative Etappe
+
+**Umfang.**
+- Behoben: GPT-280-01, GPT-280-02, Fable .279 V4/W7, nach ENT-311/313 und Kanon §2 (Ankunft/Reise „Seit .280“, „Halt oder Unterwegs-Ereignis“).
+- Nicht gebaut: zweiter Reisehandler, zusätzliches PULSE-Fenster, Zusatzzug, neue Wortliste.
+- Unverändert: Vertragsversionen, Narratorvertrag, Balance, Speicherform, Speichervorgänge, Revisionsdienst. Kein Schalter, keine Save-Migration.
+
+**Etappenwert (`src/v4/world.js` `leg`).** Wird je Antwort einmal gebildet und enthält:
+- das GO: den gehaltenen Schritt, sonst den ersten Schritt im Land;
+- den Start (wo der Schritt davor endete), das Ziel und den Straßennamen;
+- das `with` des eigenen Schritts;
+- das Fenster (Reichsstraße; Halt oder Unterwegs-Ereignis);
+- `pending` und `booked` je Art.
+
+Ihn lesen:
+- Gruppe am Punkt: `companions(…, [leg.go])`;
+- die gemeinsame Buchung `bookLegPoint(kind)` (W7, ersetzt bookRoadStop, bookPassingPoint und roadParty);
+- Durchgangsevidenz (Ziel der Etappe);
+- Ankunftsprüfung und Korrekturziel;
+- Solo-Filter: `arrive(…, route)`;
+- F2-Ziel und Suchziel bei Ankunft auf der Reichsstraße;
+- `pulse.outcome`.
+
+Außerhalb des Altpfads (ohne C/Ruleset 2) gibt es kein `auth.gos.at(-1)` mehr.
+
+Die ausstehende Markierung fällt erst am Start der Etappe:
+- Steht ein Schritt vor dem bestätigten lokalen Vorschritt, bucht er nichts, und der Halt bleibt erhalten.
+- Wird der Vorschritt nie bestätigt, bewegt sich niemand.
+- Ein Kampf verwirft die Markierung wie bisher.
+
+Der Wert ist für Etappe 3 erweiterbar (weitere Art in `bookLegPoint`). Die Dungeon-Wegreihenfolge ist nicht gebaut.
+
+**Haltbestätigung (GPT-280-02).** Ok gilt nur für die Fensterstraße oder den gebuchten Punkt, per ID oder über genau die Referenz, die ihn erzeugte (`stopAlias`). Der Kurzschluss `stopBooked !== roadWindow` ist entfernt. Folgen:
+- Zielankunft hinter einem benannten Halt: `road_halt` mit Korrektur.
+- lokaler Folgeschritt: `scene_context`.
+- Der Halt wird genau einmal gebucht.
+
+**Mitreise (ENT-313, `src/v4/commands.js` `stepCompany`).**
+- Eine Regel für jeden Schritt: GO, Rückweg (`back`), `journey.continue` (beide Pfade) und Gang zum Dungeontor tragen `followers` und `solo`.
+- `companionOf` nimmt bei ausdrücklichem Alleingehen keine Folgenden mehr auf. Der Schutzbefohlene der Reise geht weiter mit (Bestand).
+- Bei der eigenen Ankunft der Etappe an einem erst benannten Ort findet `arrive` die Etappe über ihren gemeldeten Endpunkt.
+- Alleingehen nutzt weiter die bestehende Zitatprüfung `travelsAlone` (.280), kein neues Muster.
+
+**Befunde.**
+- **GPT-280-01:** per Kurzprobe am Ausgangsstand bestätigt, behoben. Fehler waren:
+  - Halt verloren, wenn die Unterwegsmeldung vor der Ankunft des lokalen Vorschritts steht;
+  - Schritt am Etappenziel als Unterwegs-Punkt gebucht, weil das letzte GO ein anderes Ziel hat;
+  - Gruppe, Alleingehen und Straßenname kamen vom letzten GO;
+  - Alleingehen am Halt oder Unterwegs-Punkt nicht gefiltert, auch bei fehlerhaftem `with`.
+- **Schutzprüfung GPT-280-01/ENT-313:** per Kurzprobe bestätigt, behoben. Fehler waren:
+  - „allein weiter“ nahm Folgende mit;
+  - Rückweg, Torgang und Ankunft an einem neu benannten Ort ließen Folgende zurück.
+- **GPT-280-02:** bestätigt, behoben.
+- **W7:** behoben. V4 ist als ein Wert umgesetzt, ohne Umbau von world.js.
+
+**Reise-Invariante (`src/validate.js` createLogScan).** Je Nachricht gilt:
+- höchstens ein `pulse.outcome`;
+- nie Halt und Unterwegs-Punkt zugleich;
+- höchstens ein von der Engine gebuchter Punkt auf dem Weg.
+
+Der Korpus aus Etappe 1 (44 Chats) läuft ohne Verstoß.
+
+**Rot/Grün.**
+- `tests/v4/r281_travel_leg.test.js` (7 Tests): an 502b4c76 6 rot, 1 grün (Schutz: Wiederholung per Alias, ID oder Straße). Jetzt 7/7 grün.
+- Die Teilfälle der Tests 4–6 sind einzeln per Kurzprobe am Ausgangsstand rot belegt.
+- Betroffene bestehende Tests (Reise, PULSE, Halt, Party; per grep): 146 Dateien, 1.751/1.751 grün.
+- `tests/replay/*`: 88/88 grün.
+- `replay:check`: 0 nicht akzeptiert.
+- modern-Replay (298 Fälle): Ausgabe- und Welthash identisch zu base280.
+- Kein bestehender Test angepasst.
+
+**Neue Tests:** `tests/v4/r281_travel_leg.test.js`.
+**Schalter:** keiner.
+**Vertragsversionen:** unverändert.
+**Entscheidungsbedarf:** keiner.
+
+**Offen.**
+- PULSE hält nicht fest, welcher Schritt das Fenster bekam. Ein GO zu einem noch unbenannten Ort vor einer bekannten Überlandetappe derselben Nachricht würde als `leg` gewählt. Nur statisch gefunden; die Behebung bräuchte ein Outcome-Feld.
+- Die Escort-/Delivery-Bereitschaft liest denselben `travel`-Eintrag. Nur statisch geprüft.
+- Die Torzählung (`entryGroup`) zählt Folgende auch bei Alleingehen (Bestand).
+- Etappe 3: Wegreihenfolge, `go.stop`, `ctx.halt` und `viaStop` auf `leg`.
+
+**Nächste offene Etappe:** 3.
+
+**Nächste offene Etappe:** 3.

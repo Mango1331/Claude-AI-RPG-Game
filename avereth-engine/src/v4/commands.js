@@ -316,10 +316,11 @@ function abandonGuild(s, content, q, c, ctx, emit) {
  */
 const travelsAlone = c => /\b(?:alone|on my own|by myself)\b/i.test(c.quote || '');
 
-function companionOf(s, envx) {
+function companionOf(s, envx, alone = false) {
     if (!envx?.c) return {};
     const ready = journeyReady(s, { c: !!envx?.c });
-    const ids = following(s).map(m => m.who);
+    // .281 (ENT-313): going alone, his followers stay (stepCompany); the journey's charge is no follower and still goes
+    const ids = alone ? [] : following(s).map(m => m.who);
     if (ready?.companion && s.quests[ready.id]?.journey && present(s,ready.companion) && !['wait','left'].includes(s.party?.members[ready.companion]?.mode)) ids.push(ready.companion);
     return ids.length ? { with:[...new Set(ids)], along:true } : {};
 }
@@ -356,6 +357,25 @@ function roadLeg(s, content, c, ctx, go, emit = null) {
     if (ctx.pulse) return emit ? pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env?.commands || []) : (pulseLeg(ctx, c, go, s), null);
     roadLine(s, content, c, ctx, go);
     return null;
+}
+/**
+ * .280 (Fable F7, ENT-313, W12) and .281 (GPT-280-01): one rule for every step he walks, the GO, its way back, a
+ * continued journey and the walk to a Dungeon's gate: who follows him and is here goes with him, unless he goes alone;
+ * who waits, left or is away is not following. Into a Dungeon past its gate, or on within it (.277 K1.4), the group its
+ * gate counts (entryCompany: his companions here who follow him). The step stores it (go.followers, go.solo); the
+ * World reads it at the arrival and at a halt or a passing event on the way (world.js arrive).
+ */
+function stepCompany(s, go, c, envx) {
+    if (!envx?.c || rulesetOf(s) < 2) return;
+    const followers = following(s).filter(m=>m.standard).map(m=>m.who);
+    if ((['local','travel','continue'].includes(go.mode) || (go.mode==='dungeon' && go.enter?.gate)) && followers.length) {
+        go.followers=followers;
+        go.solo=travelsAlone(c);
+    }
+    if (go.mode==='dungeon' && !go.enter?.gate) {
+        const company = entryCompany(s, { c: !!envx?.c });
+        if (company.length) { go.followers = company; go.solo = travelsAlone(c); }
+    }
 }
 const HALTED = (name) => ` On the way something stops him (THE ROAD below): ${name} is not reached in this reply, and nothing of his later steps happens.`;
 
@@ -637,8 +657,10 @@ const HANDLERS = {
             // Patch 5: a goal with no place yet (seek) goes on toward what he set off to find; his first words keep the
             // way he chose (a route is how he travels, never a destination)
             const name = goal.place ? placeName(s, goal.place) : goal.seek;
-            const go = { seq: c.seq, to: goal.place || null, name, hall: !!goal.place && !!hallOf(s, goal.place), newName: goal.place ? null : name, intent: goal.id, ...companionOf(s, envx) };
+            const go = { seq: c.seq, to: goal.place || null, name, hall: !!goal.place && !!hallOf(s, goal.place), newName: goal.place ? null : name, intent: goal.id, ...companionOf(s, envx, travelsAlone(c)) };
             if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
+            // .281 (GPT-280-01, ENT-313): taking his leg up again is a step he walks: his followers go, unless he goes alone
+            stepCompany(s, go, c, envx);
             ctx.auth.go = go;
             ctx.auth.gos.push(go);
             travelManner(c, go, ctx);
@@ -668,6 +690,7 @@ const HANDLERS = {
         // 4.3.0-c.6.6.2: its companion travels with him, also where the road has not reached its end yet (world.js)
         const go = { seq: c.seq, to: null, name: `the established journey for "${ready.label}"`, hall: false, newName: 'the established journey', journey: ready.label, with: ready.companion ? [ready.companion] : [], ...(envx?.c ? { along: true } : {}) };
         if (envx?.c && rulesetOf(s) >= 2) Object.assign(go, stepFields(s, go));
+        stepCompany(s, go, c, envx);
         ctx.auth.go = go;
         ctx.auth.gos.push(go);
         travelManner(c, go, ctx);
@@ -814,6 +837,8 @@ const HANDLERS = {
             const name = placeName(s, c.to);
             const back = { seq: c.seq, to: c.to, name, hall: !!hallOf(s, c.to), newName: null, back: true };
             Object.assign(back, stepFields(s, back));
+            // .281 (GPT-280-01, ENT-313): the way back is a step he walks too; whoever followed him there comes back with him
+            stepCompany(s, back, c, envx);
             ctx.auth.gos.push(back);
             ctx.expectedKeys[String(c.seq)] = 'go';
             ctx.auth.timeCap = Math.max(ctx.auth.timeCap, ctx.auth.gos.some((g) => g.to && !sameSettlement(s, g.to, c.to)) ? content.rules.time.travel_cap_min : content.rules.time.default_cap_min);
@@ -853,7 +878,7 @@ const HANDLERS = {
             : ctx.pulse && known && settlementOf(s, s.scene.at) && !sameSettlement(s, legTo, s.scene.at)
                 && !(trueDungeonOf(s, legTo) && trueDungeonOf(s, legTo) !== legTo) ? 'leg' : null;
         if (startsJourney && ready.companion) go.with = [ready.companion];
-        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx));
+        if (roadKind === 'road' && !ctx.auth.journey && !startsJourney) Object.assign(go, companionOf(s, envx, travelsAlone(c)));
         // .278 B1 (1A/1B, Fachplan B V-a): the window of a leg is decided before anything that depends on the way: on the
         // way out from a town before the Dungeon is entered, its gate checked, its fee asked and its encounter reserved
         // (and before the traps of its way); a leg out of a Dungeon only after the traps of the way out (below)
@@ -870,20 +895,10 @@ const HANDLERS = {
             if (known && s.places[c.to]?.dungeon?.real && (c.gateFirst || (GATE_WORDS.test(`${wordsFor} ${c.quote || ''}`) && !entersThisDungeon(c.quote,placeName(s,c.to))))) go.way_in = true;
             if (section) go.section = section;
             Object.assign(go, stepFields(s, go));
-            const followers = following(s).filter(m=>m.standard).map(m=>m.who);
-            // .280 (Fable F7, ENT-313, W12): one rule for every step he walks: who follows him and is here goes with him
-            // (a leg out of town as a step in it), unless he goes alone; who waits, left or is away is not following
-            if (['local','travel','continue'].includes(go.mode) && followers.length) {
-                go.followers=followers;
-                go.solo=travelsAlone(c);
-            }
-            // .277 (K1.4, User21 R2-04, the arrival): into a Dungeon past its gate, or on within it, the group its gate
-            // counts (entryCompany: his companions here who follow him) goes with him, as on the card and in the entry
-            // check, unless he goes alone; before, they came only where the story's arrival named them ("with")
-            if (go.mode==='dungeon' && !go.enter?.gate) {
-                const company = entryCompany(s, { c: !!envx?.c });
-                if (company.length) { go.followers = company; go.solo = travelsAlone(c); }
-            }
+            // .280 (Fable F7, ENT-313, W12): one rule for every step he walks (stepCompany); .277 (K1.4, User21 R2-04): into
+            // a Dungeon past its gate, or on within it, the group its gate counts, as on the card and in the entry check.
+            // .281 (GPT-280-01): the walk to its gate is a step out on the land like any other (until .280 nobody followed)
+            stepCompany(s, go, c, envx);
         }
         ctx.auth.go = go;
         ctx.auth.gos.push(go);

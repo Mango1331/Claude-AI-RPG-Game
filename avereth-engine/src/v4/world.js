@@ -457,6 +457,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     let sceneUnreached = null; // K6a: the first refused step of a scene not reached (its place then)
     let localDetail = null;
     let stopAlias = null; // .270 (G2): the reply's reference of the place the engine's road stop became
+    let leg = null; // .281 (GPT-280-01): the one leg of this reply, derived once below (before the reply's steps)
     const sceneMatches = ref => ref === 'here' || gateAlias(state, ref) === s.scene.at
         || (stopAlias && stopAlias.id === s.scene.at && JSON.stringify(ref) === stopAlias.key)
         || (localDetail?.at === s.scene.at && samePlace(s,ref,localDetail.ref,content))
@@ -1191,74 +1192,86 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // .280 (Fable F3, V4): the window belongs to its own leg: the step PULSE halted (go.halt), else the first step of the
     // message out on the land; it begins where the step before it ended (a local step into the Guild hall first, then
     // the leg). Window, start, stop and the point on the way are all read from that one leg
+    // .281 (GPT-280-01, Fable V4/W7, ENT-311/313): that leg is one value, derived once for this reply: its step (go), where
+    // it begins (start), its target (to) and the name the road is told by (toward), the extractor's "with" of that step,
+    // and its PULSE window (the realm road; halt or passing event) with what is still to book (pending) and where it was
+    // booked (booked). The group, the halt, the point on the way and its evidence, the arrival at the stop, the
+    // correction, the diagnosis and the goal to go on with read this value, never the message's last step or the
+    // "with" of every step. A later stage adds the way order inside a Dungeon (its sections, encounters and traps, the
+    // first real stop) to this same value.
     const goSteps = (auth.gos || []).length ? stepsOf(s, auth.gos) : [];
     const startOf = (i) => (i > 0 && typeof auth.gos[i - 1]?.to === 'string' && s.places[auth.gos[i - 1].to] ? auth.gos[i - 1].to : startAt);
     const outOnLand = (g, i) => !['local', 'within'].includes(g.mode) && !(dungeonOf(s, startOf(i)) && dungeonOf(s, startOf(i)) === g.enter?.dungeon);
-    const legAt = goSteps.findIndex((g) => g.halt === 'road') >= 0 ? goSteps.findIndex((g) => g.halt === 'road') : goSteps.findIndex(outOnLand);
-    const legStart = legAt >= 0 ? startOf(legAt) : startAt;
-    const outsideLeg = legAt >= 0 && outOnLand(goSteps[legAt], legAt);
+    leg = (() => {
+        const halted = goSteps.findIndex((g) => g.halt === 'road');
+        const index = halted >= 0 ? halted : goSteps.findIndex(outOnLand);
+        const go = index >= 0 ? auth.gos[index] : null;
+        const start = index >= 0 ? startOf(index) : startAt;
+        // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a
+        // blocking obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an
+        // arrival beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way,
+        // booked before the first step the reply tells there, and the arrival at the target stays his to make in the same
+        // reply. A record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival
+        // is reported.
+        const window = index >= 0 && outOnLand(goSteps[index], index) && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true ? realmOf(s, start) : null;
+        const usable = !!window && window !== start && s.places[window]?.kind === 'realm' && !auth.gos.some((g) => g.to === window);
+        const said = go ? expected[String(go.seq)]?.with : null;
+        return {
+            index, go, seq: go?.seq ?? 0, start, to: go?.to ?? null,
+            toward: go ? go.journey || go.name || go.newName || 'the destination' : null,
+            with: Array.isArray(said) ? said : [],
+            halted: go?.halt === 'road', window, usable, halt: !!window && pulse.halt === true,
+            pending: { stop: false, passing: false },
+            booked: { stop: null, passing: null }, // the place the halt stopped him at; the point the passing event happened at
+        };
+    })();
     // an arrival the reply reports at the leg's start, by a step before the leg, is not the leg's arrival
-    const legBefore = (seq) => legAt > 0 && (answer.deltas || []).some((x) => x?.type === 'arrive' && (x.seq ?? 0) === seq && typeof x.at === 'string' && samePlace(s, x.at, legStart, content));
-    // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a blocking
-    // obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an arrival
-    // beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way, booked
-    // before the first step the reply tells there, and the arrival at the target stays his to make in the same reply. A
-    // record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival is reported.
-    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, legStart) : null;
-    const usableRoad = !!roadWindow && roadWindow !== legStart && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
-    const haltNew = !!roadWindow && pulse.halt === true;
-    const stopRoad = roadWindow && (haltNew || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway)) ? roadWindow : null;
-    let roadStop = !!stopRoad && usableRoad;
-    let passPoint = usableRoad && pulse.passing === true ? roadWindow : null;
-    let passBooked = null; // the point on the way the passing event of this reply happened at
-    let stopBooked = null; // the place the halt stopped him at
+    const legBefore = (seq) => leg.index > 0 && (answer.deltas || []).some((x) => x?.type === 'arrive' && (x.seq ?? 0) === seq && typeof x.at === 'string' && samePlace(s, x.at, leg.start, content));
+    leg.pending.stop = !!leg.window && leg.usable && (leg.halt || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway));
+    leg.pending.passing = leg.usable && pulse.passing === true;
     const presentAtStart = new Set(s.scene.present);
-    const atStart = (d) => { const at = (d.type === 'person.new' ? d.at : null) ?? d.scene ?? answer.scene; return at != null && at !== 'here' && (samePlace(s, at, startAt, content) || samePlace(s, at, legStart, content)); };
+    const atStart = (d) => { const at = (d.type === 'person.new' ? d.at : null) ?? d.scene ?? answer.scene; return at != null && at !== 'here' && (samePlace(s, at, startAt, content) || samePlace(s, at, leg.start, content)); };
     // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
     // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
     // place is out on the land of the road: a known place the movement proof (.190 allowedArrival) lets this step end at
     // short of its target, or a new site or wild place in that realm. Created only then; anything else (no place named,
     // a place in a town, a Dungeon or a room, the target itself, an unknown id) keeps .181's stop on the realm road. The
     // reply's later steps told at that reference are at that stop.
-    const stopPlaceFor = (ref, destination) => {
-        if (!cPath || ref == null || ref === 'here') return roadWindow;
-        const dest = destination.to || null;
-        const open = (id) => id && id !== dest && id !== startAt && id !== legStart && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
+    const stopPlaceFor = (ref) => {
+        const road = leg.window;
+        if (!cPath || ref == null || ref === 'here') return road;
+        const open = (id) => id && id !== leg.to && id !== startAt && id !== leg.start && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === road;
         let id = null;
         if (typeof ref === 'string') {
-            id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
+            id = s.places[ref] && open(ref) && !allowedArrival(s, goSteps, ref) ? ref : null;
         } else if (ref?.new && typeof ref.new === 'object' && ['site', 'wilderness'].includes(ref.new.kind)
-            && (ref.new.parent == null ? roadWindow : placeIdentity(s, ref.new.parent, content)) === roadWindow) {
-            const n = { ...ref.new, parent: roadWindow };
+            && (ref.new.parent == null ? road : placeIdentity(s, ref.new.parent, content)) === road) {
+            const n = { ...ref.new, parent: road };
             const known = placeIdentity(s, { new: n }, content);
             if (known) id = open(known) ? known : null;
             else { const p = place({ new: n }); id = !p.error && open(p.id) ? p.id : null; }
         }
-        if (!id) return roadWindow;
+        if (!id) return road;
         stopAlias = { key: JSON.stringify(ref), id };
         return id;
     };
-    // who travels with him to a point on the way: the GO's journey charge and the story's "with" (.181), and since .278
-    // the companions of his step who follow him (go.followers, unless he goes alone)
-    const roadParty = (destination) => {
-        const said = auth.gos.flatMap((g) => (Array.isArray(expected[String(g.seq)]?.with) ? expected[String(g.seq)].with : []));
-        const party = companions(said, { seq: destination.seq ?? 0, type: 'expected' });
-        const followers = destination.followers && !destination.solo ? following(s).filter((m) => destination.followers.includes(m.who)).map((m) => m.who) : [];
-        return [...new Set([...party, ...followers])];
-    };
-    const bookRoadStop = (ref = null) => {
-        roadStop = false;
-        if (s.encounter || s.scene.at !== legStart) return;
+    // Fable W7: the halt and the point of a passing event are booked by one function, from the leg. Who goes with him
+    // there: the charge and the "with" of the leg's own step (.181) and its followers unless he goes alone (.278; arrive
+    // with the leg as its route). The pending mark is spent only where the leg begins: a step told before he got there
+    // (the local step before the leg not confirmed yet) books nothing and keeps the halt for the leg; a fight drops it
+    const bookLegPoint = (kind, ref = null) => {
+        if (s.encounter) { leg.pending[kind] = false; return; }
+        if (s.scene.at !== leg.start) return;
+        leg.pending[kind] = false;
         const previousStep = step;
         step = { kind: 'engine' };
-        const destination = auth.gos.at(-1);
-        const party = roadParty(destination);
+        const party = companions(leg.with, { seq: leg.seq, type: 'expected' }, [leg.go]);
         perceiveAll(s, emit, seeing());
-        const stopAt = stopPlaceFor(ref, destination);
-        arrive(stopAt, party);
-        transit = stopAt;
-        stopBooked = stopAt;
-        emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
+        const at = stopPlaceFor(ref);
+        arrive(at, party, true, leg.go);
+        transit = at;
+        leg.booked[kind] = at;
+        emit({ t: 'scene.moved', d: { place: `On the way to ${leg.toward}` } });
         step = previousStep;
     };
     // .278 B1 (1A, GPT-B-01): what the reply tells of the passing event is on the way only by evidence: a step told at
@@ -1268,8 +1281,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     const passingEvidence = (d) => {
         if (!localSceneDelta(d) || atStart(d)) return false;
         const at = sceneOf(d);
-        // .279 (GPT-278-02): a step told at his target is there, not on the way
-        if (at != null && at !== 'here') return !(typeof at === 'string' && auth.gos.at(-1)?.to && samePlace(s, at, auth.gos.at(-1).to, content));
+        // .279 (GPT-278-02): a step told at his target is there, not on the way (.281: the leg's target, not the last step's)
+        if (at != null && at !== 'here') return !(typeof at === 'string' && leg.to && samePlace(s, at, leg.to, content));
         // .280 (Fable F5, ENT-309): a newcomer is placed by the report, not by words of the way: its own place (at,
         // scene: the start, the target, the road; above) decides; with none it is the window's, met on the way while he
         // has not arrived (its step comes before the leg's arrival: a step told after it is at the target). A clerk he
@@ -1277,21 +1290,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
         if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
         return false;
-    };
-    const bookPassingPoint = (ref = null) => {
-        passPoint = null;
-        if (s.encounter || s.scene.at !== legStart) return;
-        const previousStep = step;
-        step = { kind: 'engine' };
-        const destination = auth.gos.at(-1);
-        const party = roadParty(destination);
-        perceiveAll(s, emit, seeing());
-        const at = stopPlaceFor(ref, destination);
-        arrive(at, party);
-        transit = at;
-        passBooked = at;
-        emit({ t: 'scene.moved', d: { place: `On the way to ${destination.journey || destination.name || destination.newName || 'the destination'}` } });
-        step = previousStep;
     };
 
     const allowed = new Set(fw.accept);
@@ -1319,8 +1317,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
         // .280 (Fable F5): whom the report places at the start (at, scene) is met there before he left, halt or not
-        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
-        else if (passPoint && s.scene.at === legStart && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+        if (leg.pending.stop && localSceneDelta(d) && !atStart(d)) bookLegPoint('stop', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+        else if (leg.pending.passing && s.scene.at === leg.start && passingEvidence(d)) bookLegPoint('passing', ['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
@@ -1456,20 +1454,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // decided): no arrival at its target or beyond, also when he already stood on the road (then no new point
                 // on the way is needed: he stays where it met him). A place an earlier step of the message reached before
                 // it, and a move the story forces on him, stand
-                const haltedGo = (auth.gos || []).find((g) => g.halt === 'road');
-                const reachedBefore = haltedGo && (auth.gos || []).some((g) => (g.seq ?? 0) < (haltedGo.seq ?? 0) && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
+                // .281: the halted step is the leg (it is chosen first); its earlier steps are those before it
+                const reachedBefore = leg.halted && (auth.gos || []).some((g) => (g.seq ?? 0) < leg.seq && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
                 // the road he already stands on is no step beyond the halt
                 const staying = typeof d.at === 'string' && samePlace(s, d.at, s.scene.at, content);
                 // .280 (Fable F1): the halt's own report: the road of the window, or the point on it the halt booked, is
                 // where the halt stopped him (the extractor's rule: "report that actual stop"), no arrival beyond it
-                const onTheStop = (id) => typeof id === 'string' && !!roadWindow && (samePlace(s, id, roadWindow, content) || (!!stopBooked && samePlace(s, id, stopBooked, content)));
-                const halted = ((haltNew && usableRoad) || !!haltedGo) && !staying;
+                // .281 (GPT-280-02): only that: the halt's own place by its id, or by the very reference that made it (its
+                // alias, a new place of this reply); any other place is an arrival beyond the halt, also after a named stop
+                const onTheStop = (ref) => !!leg.window && (typeof ref === 'string'
+                    ? samePlace(s, ref, leg.window, content) || (!!leg.booked.stop && samePlace(s, ref, leg.booked.stop, content))
+                    : !!leg.booked.stop && stopAlias?.id === leg.booked.stop && JSON.stringify(ref) === stopAlias.key);
+                const halted = ((leg.halt && leg.usable) || leg.halted) && !staying;
                 // the stop already booked (someone met there first), reported again: he is there
-                if ((haltNew || haltedGo) && staying && stopBooked && onTheStop(d.at) && !String(d.forced_by || '').trim()) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+                if ((leg.halt || leg.halted) && staying && leg.booked.stop && onTheStop(d.at) && !String(d.forced_by || '').trim()) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
                 if (halted && !reachedBefore && !String(d.forced_by || '').trim()) {
-                    if (roadStop) bookRoadStop(d.at);
-                    if (stopBooked && (stopBooked !== roadWindow || onTheStop(d.at))) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
-                    const dest = auth.gos.at(-1);
+                    if (leg.pending.stop) bookLegPoint('stop', d.at);
+                    if (leg.booked.stop && onTheStop(d.at)) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+                    const dest = leg.go;
                     reject(d, 'road_halt', `the engine's halt on the road (PULSE) stopped him short of ${dest?.name || 'his target'}: no arrival beyond it in this reply`);
                     const fix = `Alaric did not reach ${dest?.name || 'his target'} in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (${placeName(s, s.scene.at)}); what he does next is his decision.`;
                     if (!corrections.includes(fix)) corrections.push(fix);
@@ -1578,7 +1580,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 stealthGo = String(d.forced_by || '').trim() ? null : arrivalManner();
                 stealthAt = stealthGo ? s.scene.at : null;
                 if (explicitTravel && s.places[at.id]?.kind === 'realm') {
-                    const go = auth.gos?.at(-1);
+                    // .281 (GPT-280-01): the step he is out on the road for is the leg, not the message's last step
+                    const go = leg.go;
                     if (go?.newName && !go.to && !go.journey && !go.intent) {
                         const quote = (outcome.resolutions || []).find(r => r.seq === go.seq)?.quote || null;
                         grant('player.goal');
@@ -2302,17 +2305,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     // .181 (P2-2): the engine's road stop of a reply whose every local step was at the place he set out from
-    if (roadStop) bookRoadStop();
+    if (leg.pending.stop) bookLegPoint('stop');
     // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
     // place he left (never at his target: no arrival is made up)
-    if (passPoint && s.scene.at === legStart && !travel.some((t) => t.ok && t.seq !== undefined && !legBefore(t.seq))) bookPassingPoint();
+    if (leg.pending.passing && s.scene.at === leg.start && !travel.some((t) => t.ok && t.seq !== undefined && !legBefore(t.seq))) bookLegPoint('passing');
     // .280 (Fable F2): a passing event and he is still on the way at the end of the reply: the leg's known target stays
     // his goal, to take up again or to leave for anything else (a halt sets it where its window is decided)
-    const legTo = legAt >= 0 ? auth.gos[legAt]?.to : null;
-    if (passBooked && s.scene.at === passBooked && !auth.journey && typeof legTo === 'string' && s.places[legTo] && s.places[legTo].kind !== 'realm') {
+    const legTo = leg.to;
+    if (leg.booked.passing && s.scene.at === leg.booked.passing && !auth.journey && typeof legTo === 'string' && s.places[legTo] && s.places[legTo].kind !== 'realm') {
         const previousStep = step;
         step = { kind: 'engine' };
-        setIntentEvents(s, { goal: `reach ${placeName(s, legTo)}`, place: legTo, quote: auth.gos[legAt].quote || null, why: 'he set off for it' }).events.forEach(emit);
+        setIntentEvents(s, { goal: `reach ${placeName(s, legTo)}`, place: legTo, quote: leg.go.quote || null, why: 'he set off for it' }).events.forEach(emit);
         step = previousStep;
     }
 
@@ -2622,8 +2625,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const b1 = {
             ...(typeof pulse.halt === 'boolean' ? { halt: pulse.halt } : {}),
             // .279 (GPT-278-01): halted where he already stood on the road, that is the stop
-            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: stopBooked ?? ((auth.gos || []).some((g) => g.halt === 'road') && s.places[s.scene.at]?.kind === 'realm' ? s.scene.at : null) } : {}),
-            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: passBooked, arrived_after_passing: !!passBooked && !!arrived && arrived !== passBooked && s.scene.at === arrived } : {}),
+            ...(pulse.exposure === 'travel' && pulse.halt ? { stop: leg.booked.stop ?? (leg.halted && s.places[s.scene.at]?.kind === 'realm' ? s.scene.at : null) } : {}),
+            ...(pulse.exposure === 'travel' && pulse.passing ? { passing_point: leg.booked.passing, arrived_after_passing: !!leg.booked.passing && !!arrived && arrived !== leg.booked.passing && s.scene.at === arrived } : {}),
             ...(pulse.sheltered ? { sheltered: pulse.sheltered } : {}),
             ...(pulse.interrupt?.watch ? { watch: { ...pulse.interrupt.watch, unseen: unseenGroup ? unseenGroup.ids : null, ambush: unseenGroup ? unseenGroup.ambush : null } }
                 : pulse.watch ? { watch: { who: pulse.watch } } : {}),
@@ -2910,10 +2913,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     }
 
     /** The people an arrival brings along (arrive.with, an expected go's with): known, alive, here before the move. */
-    function companions(list, d) {
+    function companions(list, d, gos = auth.gos || []) {
         // Patch 5: the charge of a quest journey he travels on (the GO's with, along: the journey is under way) arrives
         // with him unless the story parted them; a GO that only might start it (still in town) takes no one along
-        const out = (auth.gos || []).filter(g => g.along).flatMap(g => g.with || []).filter(id =>
+        // .281 (GPT-280-01): at a point on the way of the leg, only the leg's own step (gos: [leg.go]) takes its charge along
+        const out = gos.filter(g => g?.along).flatMap(g => g.with || []).filter(id =>
             s.scene.present.includes(id) && statusOf(s,id) !== 'dead' && !['wait','left'].includes(s.party?.members?.[id]?.mode));
         for (const ref of Array.isArray(list) ? list : []) {
             const id = idOf(ref);
@@ -3433,12 +3437,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         if (JSON.stringify(r.next) !== JSON.stringify(s.places[root].dungeon || null)) emit({ t: 'place.updated', d: { id: root, set: { dungeon: r.next } } });
     }
 
-    function arrive(id, party = [], voluntary = true) {
+    function arrive(id, party = [], voluntary = true, route = null) {
         const returning = voluntary && s.scene.history?.at(-1) === id &&
             sameSettlement(s, s.scene.at, id) && !trueDungeonOf(s, id) &&
             !trueDungeonOf(s, s.scene.at);
         // .277 (K1.4): a step into a Dungeon's part names that part as its section (its "to" stays empty)
-        const routes=(auth.gos || []).filter(go=>(go.to===id || go.section?.id===id) && go.followers);
+        // .281 (GPT-280-01, ENT-313): the step whose followers go with him (and stay when he goes alone): at a point on the
+        // way of the leg, the leg itself (route); else the step that goes to this place; else, at the leg's own arrival at a
+        // place its words did not name yet (a new place, a goal, a journey's end: its reported endpoint), the leg
+        const routes=route ? [route].filter(go=>go.followers) : (auth.gos || []).filter(go=>(go.to===id || go.section?.id===id) && go.followers);
+        if (!route && !routes.length && leg?.go?.followers && step?.type==='arrive' && goStepAt(id)===String(leg.seq)) routes.push(leg.go);
         if (continuation?.choice?.approach && step.type==='arrive' && continuation.delta.seq===step.seq && auth.approach?.followers) routes.push(auth.approach);
         if (voluntary && routes.length===1) {
             const route=routes[0];

@@ -278,6 +278,9 @@ export function stateHints(state) {
  * object, place); a career source (src/v4/feats.js). Player turns count upwards and time never runs backwards (L1).
  * Records without dice (gift, party) have only these keys; double dice are the RNG check of the replay Prüfer.
  * A later stage adds its keys to LOG_KEYS (world anchors, deeds). Reads only; nothing here blocks a game.
+ * .281 Etappe 2 (GPT-280-01, ENT-311): one window, one leg per message: at most one PULSE outcome, never a halt and the
+ * point of a passing event at once, and at most one point on the way the engine booked for the leg (world.js
+ * bookLegPoint, its "On the way to" move).
  */
 export const LOG_KEYS = {
     'quest.created': (d) => d.quest?.id && [`quest:${d.quest.id}`, `contract ${d.quest.id} created twice`],
@@ -300,6 +303,7 @@ export function createLogScan() {
         problems,
         /** The events of one active message, as the fold reads them. */
         events(events, where) {
+            let outcomes = 0, points = 0;
             for (const e of events || []) {
                 const d = e?.d || {};
                 const key = LOG_KEYS[e?.t]?.(d);
@@ -313,7 +317,14 @@ export function createLogScan() {
                 }
                 if (e?.t === 'time.advanced' && !(d.minutes >= 0)) problems.push(`${where}: time runs backwards (${d.minutes} minutes)`);
                 if (e?.t === 'party.claim' && !(isInt(d.paid) && isInt(d.amount) && d.paid >= 0 && d.paid <= d.amount)) problems.push(`${where}: party claim ${d.id} paid ${d.paid} of ${d.amount} cp`);
+                if (e?.t === 'pulse.outcome') {
+                    outcomes++;
+                    if (d.stop != null && d.passing_point != null) problems.push(`${where}: the window was a halt at ${d.stop} and a passing event at ${d.passing_point}`);
+                }
+                if (e?.t === 'scene.moved' && d.at === undefined && typeof d.place === 'string' && d.place.startsWith('On the way to ')) points++;
             }
+            if (outcomes > 1) problems.push(`${where}: ${outcomes} PULSE outcomes in one message`);
+            if (points > 1) problems.push(`${where}: ${points} points on the way booked in one message (one leg, one window)`);
         },
         /**
          * S8: a played player message whose record is still folded holds the text it was booked for. An edit made through

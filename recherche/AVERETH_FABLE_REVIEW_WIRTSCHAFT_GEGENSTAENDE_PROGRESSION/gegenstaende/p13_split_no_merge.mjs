@@ -1,0 +1,23 @@
+// A stack split by a partial drop and taken back; a partial gift returned by the story: do the parts rejoin?
+import { fixture, loadProductContent, say, reply, st, resolutions, itemEvents, rejected, validateState } from './lib.mjs';
+const content = await loadProductContent();
+const f = fixture('batch26_gear_alias.json.gz');
+const chat = structuredClone(f.prefix);
+const T = 'obj.loot.barrow_boar.tusk.f';
+const tusks = () => Object.values(st(chat).objects).filter(o => /Boar Tusk/.test(o.name)).map(o => `${o.id}×${o.qty}@${JSON.stringify(o.holder)}`);
+console.log('start:', tusks());
+let a = await say(chat, content, 'I set two tusks down on the bench.', [{ type: 'drop', object: T, qty: 2 }]);
+console.log(resolutions(a.record), itemEvents(a.record)); await reply(chat, content, 'They sit on the bench.');
+const part = Object.values(st(chat).objects).find(o => /Boar Tusk/.test(o.name) && o.holder?.loc);
+a = await say(chat, content, 'I pick the two tusks up again.', [{ type: 'take', object: part.id, qty: null }]);
+console.log(resolutions(a.record), itemEvents(a.record)); await reply(chat, content, 'Back in the pack.');
+console.log('after drop 2 + take back:', tusks());
+a = await say(chat, content, 'I hand the smith three tusks to look at.', [{ type: 'give', object: T, qty: 3, to: 'npc.npcalderwatch_smith' }]);
+console.log(resolutions(a.record));
+const given = Object.values(st(chat).objects).find(o => /Boar Tusk/.test(o.name) && o.holder?.entity === 'npc.npcalderwatch_smith');
+const r = await reply(chat, content, 'The smith turns them over and hands all three back.', { expected: {}, deltas: [{ seq: 1, type: 'object.move', object: given.id, qty: null, to: 'pc' }] });
+console.log(itemEvents(r.record), rejected(r.record));
+console.log('after give 3 + returned:', tusks());
+console.log('invariants:', JSON.stringify(validateState(st(chat), content)));
+const inv = st(chat).entities.pc.sheet.inventory;
+console.log('pack lines for tusks:', Object.entries(inv).filter(([k]) => /tusk/.test(k)).map(([k, q]) => `${k} ×${q}`));

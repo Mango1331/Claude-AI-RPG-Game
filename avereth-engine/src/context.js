@@ -107,6 +107,20 @@ function day(minute) {
     return formatClock(minute).split(' (')[0];
 }
 
+/**
+ * .282 K11 (E8-01): his message names a thing he carries – its whole name, or the head word of its name (four letters
+ * or more: "my primer" for the Primer of Mend, "the healing potion"). Read from his own things, no word list.
+ */
+function namesHeld(state, content, input) {
+    const text = ` ${normText(input || '').replace(/[^a-z0-9' ]+/g, ' ')} `;
+    if (!text.trim()) return false;
+    return Object.keys(state.entities.pc?.sheet?.inventory || {}).some((k) => {
+        const l = normText(itemLabel(state, content, k) || '').replace(/[^a-z0-9' ]+/g, ' ').replace(/^(?:the|a|an) /, '').trim();
+        // the head noun: the last word before "of" ("Primer of Mend"), else the last word ("healing potion")
+        const head = (l.includes(' of ') ? l.split(' of ')[0] : l).split(' ').at(-1) || '';
+        return (l.length >= 3 && text.includes(` ${l} `)) || (head.length >= 4 && (text.includes(` ${head} `) || text.includes(` ${head}s `)));
+    });
+}
 const ITEM_RE = /\b(?:give|gives|hand|hands|show|shows|take|takes|buy|buys|sell|sells|pay|pays|paid|coin|coins|money|purse|pouch|bag|pack|inventory|item|items|carry|carries|drop|drops|pick up|loot|trade|price|cost)\b/i;
 
 /**
@@ -976,6 +990,9 @@ export function buildContext(state, content, opts = {}) {
     const v4 = state.meta?.runtime === 'v4';
     const placeSuffix = !v4 ? (state.scene.place ? ` — ${state.scene.place}` : '') : state.scene.place && normText(state.scene.place) !== normText(loc?.name || '') ? ` — ${state.scene.place}` : '';
     const sections = [];
+    // .282 K11 (E8-01/03/07): mechanically relevant content left out before the packing, with its reason (the packer's own
+    // drops are its diagnosis); diagnosed in both packings
+    const lost = [];
     // extra (v2): the register source when it differs from the section name, and a list source's head and entries (the
     // packer may keep the first entries of a list); the text is the same in both packings
     const add = (name, text, priority, own = false, extra = null) => text && sections.push({ name, text, priority, own, tokens: estimateTokens(text), source: extra?.source || name, ...(extra?.entries ? { head: extra.head ?? '', headSep: extra.headSep ?? extra.sep ?? '\n', sep: extra.sep ?? '\n', entries: extra.entries, ...(extra.entryIds ? { entryIds: extra.entryIds } : {}) } : {}) });
@@ -1006,7 +1023,7 @@ export function buildContext(state, content, opts = {}) {
     const skillNamed = Object.keys(state.entities.pc.sheet?.skills || {}).some((id) => mentioned(skillOf(content, id, state)?.name || id, normText(input)));
     add('pc', pcLine(state, content, {
         combat: !!state.encounter || opts.outcome?.kind === 'combat',
-        items: state.mode === 'creation' || ITEM_RE.test(itemScan) || (opts.situations || []).some((x) => x === 'trade' || x === 'loot'),
+        items: state.mode === 'creation' || ITEM_RE.test(itemScan) || (opts.situations || []).some((x) => x === 'trade' || x === 'loot') || namesHeld(state, content, input),
         skills: state.mode === 'creation' || !!state.encounter || opts.outcome?.kind === 'combat' || skillNamed,
     }), 0);
     if (state.mode === 'creation') add('creation', `CHARACTER CREATION — STEP ${state.creation.step}/2 in progress. Story time is frozen.${state.creation.step === 1 ? ` Base Classes: ${[...content.classes.values()].map((c) => `${c.name} (${c.favored.join('/')})`).join(', ')}.` : ''}`, 0);
@@ -1180,8 +1197,10 @@ export function buildContext(state, content, opts = {}) {
 
     // hard facts about the current place, present people and anything named this turn are always shown (binding)
     const scan = normText(queryText);
-    const pinned = currentFacts(state, (f) => f.hard && f.visibility !== 'secret').filter((f) => f.s === sceneNode || f.s === state.scene.location
-        || state.scene.present.includes(f.s) || mentioned(anyLabel(state, content, f.s), scan)).slice(-6);
+    const hardHere = currentFacts(state, (f) => f.hard && f.visibility !== 'secret').filter((f) => f.s === sceneNode || f.s === state.scene.location
+        || state.scene.present.includes(f.s) || mentioned(anyLabel(state, content, f.s), scan));
+    const pinned = hardHere.slice(-6);
+    if (hardHere.length > pinned.length) lost.push({ source: 'facts', reason: 'cap', cap: 6, dropped: hardHere.slice(0, -6).map((f) => f.id) });
     if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content, (id) => perspectiveLabel(state, content, id))} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
 
     const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active'
@@ -1312,7 +1331,11 @@ export function buildContext(state, content, opts = {}) {
     if (where) add('where', where, 0, true);
     const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;
     const fixes = (opts.corrections || []).filter((c) => !where || !located.test(String(c)));
-    if (fixes.length) add('corrections', `CORRECTIONS (the previous reply conflicted with the engine; keep the engine's version):\n${fixes.slice(0, 4).map((c) => `- ${String(c).slice(0, 400)}`).join('\n')}`, 0, true);
+    // .282 K11 (E8-01): every current correction is mandatory (until .282 the first four, each cut at 400 characters);
+    // a bound of eight lines of 600 characters, what lies beyond it named in the block and the diagnosis
+    const CORRECTION_LINES = 8, CORRECTION_CHARS = 600;
+    if (fixes.length) add('corrections', `CORRECTIONS (the previous reply conflicted with the engine; keep the engine's version):\n${fixes.slice(0, CORRECTION_LINES).map((c) => `- ${String(c).slice(0, CORRECTION_CHARS)}`).join('\n')}${fixes.length > CORRECTION_LINES ? `\n- (${fixes.length - CORRECTION_LINES} further corrections of the same reply not shown)` : ''}`, 0, true);
+    if (fixes.length > CORRECTION_LINES || fixes.some((c) => String(c).length > CORRECTION_CHARS)) lost.push({ source: 'corrections', reason: 'bound', lines: Math.max(0, fixes.length - CORRECTION_LINES), cut: fixes.filter((c) => String(c).length > CORRECTION_CHARS).length });
     if (opts.systemQuery) {
         add('resolved', `SYSTEM QUERY (#system): ${opts.systemQuery}\nAnswer ONLY as the System (neutral, private, computer-like): no narration, no NPC reactions, story time and combat stay frozen. Use the state above, Core rules and player-known content; show formulas and arithmetic when useful; say INSUFFICIENT INFORMATION when data is missing. Never reveal hidden NPC data.`, 0);
     } else if (state.meta?.runtime === 'v4') {
@@ -1343,7 +1366,7 @@ export function buildContext(state, content, opts = {}) {
     // state, the interlocutor score >= 400 of an addressed or acting person); a Guild command makes it a Guild turn, the
     // hall alone only when nobody is addressed
     if (plan2) return packV2(state, content, sections, {
-        budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans, people,
+        budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans, people, lost,
         profile: situationProfile({
             systemQuery: !!opts.systemQuery,
             combat: !!state.encounter,
@@ -1402,7 +1425,7 @@ export function buildContext(state, content, opts = {}) {
             // .278 C-0 (Fachplan C §9.1 0.10): what of each person the narrator got (their card's social rows, the
             // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
             ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
-            delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe) } };
+            delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe), ...(lost.length ? { lost } : {}) } };
 }
 
 const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
@@ -1413,7 +1436,7 @@ const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local prese
  * (KNOWN PEOPLE, his private recall) is an ordinary continuity source here: the profile's quota protects it from
  * starvation (§3.8: the social share gives way to the quotas). Every section or entry left out is named with its reason.
  */
-function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans = [], people, profile }) {
+function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, arrivalPlans = [], people, profile, lost = [] }) {
     const add = (name, text, priority, extra = null) => text && sections.push({ name, text, priority, own: false, tokens: estimateTokens(text), source: name, ...(extra || {}) });
     if (state.mode !== 'creation' && !state.encounter && !opts.systemQuery) add('private_recall', privateRecall(state, opts.outcome, Math.min(215, Math.floor(budget * 0.16))), 0.5);
     // .281 Teil B: the shared selection gave KNOWN PEOPLE only people with no other representation (a companion away has
@@ -1425,7 +1448,20 @@ function packV2(state, content, sections, { budget, rulesCap, opts, continuity, 
     const packed = packPlan(sections, { profile, budget, rulesBudget: rulesCap, estimate: estimateTokens });
     const at = (s) => REGISTER.get(s.source)?.index ?? REGISTER.get('resolved').index - 0.5; // unregistered: kept, diagnosed
     const final = [...packed.kept.keys()].sort((a, b) => at(a) - at(b));
-    const text = final.map((s) => packed.kept.get(s).text).join('\n\n');
+    // .282 K11 (E8-06/E9-04): a person the selection gave a NAMED card that the packing could not deliver (its cap or the
+    // budget) is not lost: a short stand-in with the id, the absence, and what the card carried of learning, possession
+    // and role in one line, outside the flexible budget and diagnosed
+    const namedSec = sections.find((s) => s.source === 'named');
+    const namedKept = namedSec ? (packed.kept.get(namedSec)?.count ?? (packed.kept.has(namedSec) ? (namedSec.entryIds || []).length : 0)) : 0;
+    const standIn = (namedSec?.entryIds || []).slice(namedKept).map((id) => {
+        const e = state.entities[id];
+        const role = truth(state, id, 'occupation').find((f) => (f.visibility || 'public') === 'public')?.o || lookOf(e) || null;
+        // possession only where it is his matter: a thing of an active contract of his that they hold (no hidden inventory)
+        const holds = Object.values(state.objects || {}).filter((o) => o.holder?.entity === id && (o.for_quests || []).some((q) => state.quests?.[q]?.status === 'active')).slice(0, 2).map((o) => o.name);
+        const teaches = Object.values(state.growth?.goals || {}).some((g) => g.source?.who === id) ? 'teaches him' : null;
+        return `- ${knownLabel(e) || role || 'someone he met'} [${id}] — NOT PRESENT (elsewhere; their card did not fit)${[role, teaches, holds.length ? `holds ${holds.join(', ')}` : null].filter(Boolean).length ? `: ${[role, teaches, holds.length ? `holds ${holds.join(', ')}` : null].filter(Boolean).join('; ')}` : ''}`;
+    });
+    const text = [...final.map((s) => packed.kept.get(s).text), ...(standIn.length ? [`NAMED, NOT PRESENT (short):\n${standIn.join('\n')}`] : [])].join('\n\n');
     const klasse = (s) => packed.classOf.get(s);
     const describe = (s, tokens = s.tokens, t = s.text) => ({ name: s.source, tokens, own: ['P', 'R'].includes(klasse(s)), klasse: klasse(s),
         npcIds: Object.values(state.entities).filter(e => e.kind === 'npc' && t.includes(e.id)).map(e => e.id) });
@@ -1450,7 +1486,13 @@ function packV2(state, content, sections, { budget, rulesCap, opts, continuity, 
             ...(people ? { people: people.people } : {}),
             social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, t]) => [id, socialRows(t)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) },
             delivered: final.map((s) => describe(s, packed.kept.get(s).tokens, packed.kept.get(s).text)),
-            dropped: packed.dropped.map((d) => ({ ...describe(d.section), reason: d.reason, ...(d.partial ? { partial: true, entries: d.entries } : {}) })) } };
+            dropped: packed.dropped.map((d) => ({ ...describe(d.section), reason: d.reason, ...(d.partial ? { partial: true, entries: d.entries } : {}) })),
+            // .282 K11 (E8-07): each capped source as a limit (its register cap: entries beyond it are dropped and named
+            // above) or a guide (the social orientation: diagnosed, never a cut); what was lost before the packing
+            caps: [...new Set(sections.map((s) => s.source))].filter((src) => REGISTER.get(src)?.kappe).map((src) => ({ source: src, kind: 'limit', ...REGISTER.get(src).kappe }))
+                .concat([{ source: 'npc_continuity', kind: 'guide', orientation }]),
+            ...(standIn.length ? { standIn: (namedSec.entryIds || []).slice(namedKept) } : {}),
+            ...(lost.length ? { lost } : {}) } };
 }
 
 /**

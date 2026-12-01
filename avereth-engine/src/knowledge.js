@@ -1306,7 +1306,9 @@ export function selectPeople(state, { input = '', lastReply = '', focus = [], ar
     // or his message names them by a word of their name (the NOT HERE rule, which they no longer get besides)
     const party = PARTY_WORDS.test(scan);
     const inInput = ` ${normText(input || '').replace(/[^a-z0-9' ]+/g, ' ')} `;
-    const wordIn = (label) => normText(label).split(' ').filter((w) => w.length >= 4).some((w) => inInput.includes(` ${w} `));
+    // .282 K11 (E8-06): a word of four letters, or the whole known name from three ("Tam")
+    const wordIn = (label) => normText(label).split(' ').filter((w) => w.length >= 4).some((w) => inInput.includes(` ${w} `))
+        || (normText(label).length >= 3 && inInput.includes(` ${normText(label)} `));
     const away = [];
     for (const m of Object.values(state.party?.members || {})) {
         if (m.mode === 'left' || taken.has(m.who) || !state.entities[m.who]) continue;

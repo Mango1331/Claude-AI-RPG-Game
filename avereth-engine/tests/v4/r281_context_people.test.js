@@ -58,7 +58,8 @@ test('KONTEXT_PERSONENAUSWAHL: one selection, one representation per person: nam
     // the card carries what the line added: where Alaric last witnessed him; the guard of location stays mandatory
     const named = blockOf(v2.text, 'NAMED, NOT PRESENT');
     assert.match(named.split('\n• ')[1], /\n {2}last witnessed at Adventurers' Guild hall, Glassmere \(minute \d+, historical\)/);
-    assert.match(lineOf(v2.text, 'NOT HERE — '), /^NOT HERE — Doran: he speaks of them from where he is/);
+    // .282 K11 (E8-06): Tam (three letters, his whole known name) has the NOT HERE guard too (until .282 Doran only)
+    assert.match(lineOf(v2.text, 'NOT HERE — '), /^NOT HERE — Doran, Tam: he speaks of them from where he is/);
     assert.ok(v2.diagnostics.delivered.some((x) => x.name === 'where' && x.klasse === 'P'));
     // the social share of Kanon C-F2-B stays the orientation inside the new budget (diagnosed, never a cut)
     assert.equal(v2.diagnostics.profile, 'guild');

@@ -114,6 +114,10 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
     // its name); whether he now knows it is the caller's (a report, his arrival: src/v4/known.js)
     const world = Object.keys(s.places).filter((id) => s.places[id].known === 'unknown' && inScope(s, id, from) && label(s.places[id].name) === q);
     if (world.length === 1) return { existing: world[0], unknown: true };
+    // .282 K11 (GPT-GR1 C.3 with the .190 G4 protection): a place whose report proved false is no candidate of the
+    // catalog any more; named exactly, it is refused with that reason, never made a second place of that name
+    const refuted = Object.keys(s.places).filter((id) => s.places[id].known === 'false' && inScope(s, id, from) && label(s.places[id].name) === q);
+    if (refuted.length) return { invalid: `${s.places[refuted[0]].name}: the report of it proved false` };
     const gate = dungeonByHeadWord(s, n.name, from);
     if (typeof gate === 'string') return { existing: gate };
     if (gate?.ambiguous) return { ambiguous: gate.ambiguous };
@@ -128,6 +132,13 @@ export function resolvePlaceRef(s, ref, { from = s.scene?.at, kind = null } = {}
             && !pool.some((o) => s.places[o].kind === 'settlement' && label(s.places[o].name) === q && ownSite(s, o, id)));
         if (closer.length === 1) return { existing: closer[0] };
         if (closer.length > 1) return { ambiguous: closer };
+    }
+    // .282 K11 (GR1 "the Pewter", ENT-334): a single word of four letters or more that begins the name of exactly one
+    // place he knows here – the word the catalog protects that place by (catalog.js namedPlaces) – is that place, not a
+    // second one ("the Pewter" for Pewter Yard); any other place carrying it leaves it new
+    if (!q.includes(' ') && q.length >= 4) {
+        const lead = pool.filter((id) => placeWords(s.places[id].name)[0] === q);
+        if (lead.length === 1 && !pool.some((id) => id !== lead[0] && placeWords(s.places[id].name).includes(q))) return { existing: lead[0] };
     }
     return { new: { name: String(n.name).trim(), kind: n.kind || kind || null, scope: from } };
 }

@@ -227,3 +227,32 @@
 **Angepasste Tests (beabsichtigt).** `patch9c1` (die Bolt-Lektion finanziert das Bolt-Ziel; bisher die zuletzt gekaufte Ward-Lektion – genau E7-03), `patch9c2a` (andere führende Disziplin = eigenes Ziel; umgestellte Aspekte weiter dasselbe Ziel), `r281_learning` (Abandon-Beschriftung).
 
 **Grenzen.** Ein bereits gelerntes Arcane/Control-Ziel lässt ein Control/Arcane-Ziel derselben Signatur beim Gewähren weiterhin als Duplikat schließen (Dedup-Signatur bewusst unverändert).
+
+---
+
+## K11 – Kontextschutz und Kataloge (E8-01/03/06/07, E9-04, E9-05 Rest, GPT-GR1 C.3, GR1 „the Pewter“, Tam)
+
+**Ursache.** `packPlan` schützt gebaute P-Abschnitte, aber Inhalte, die schon vor dem Packen entfallen (Korrekturblock auf 4 Zeilen/400 Zeichen, harte Fakten auf 6, Besitzzeile nur bei Handelswörtern), und Karten, die das Packen nach der Personenauswahl verwirft, blieben unerkannt. Verzeichnisschutz verlangte vier Buchstaben (Tam), kannte weder die Quelle eines offenen Lernziels noch aktive Lieferziele, ließ widerlegte Orte als Kandidaten zu, und das Ortsbuch machte aus `{new: "the Pewter"}` trotz Pewter Yard einen zweiten Ort.
+
+**Änderungen.**
+- `context.js` Korrekturblock (E8-01): alle aktuellen Korrekturen (Grenze 8 Zeilen à 600 Zeichen; was darüber liegt, wird im Block genannt und in `diagnostics.lost` geführt).
+- `context.js namesHeld` (E8-01): Die Besitzzeile („Carried“) erscheint auch, wenn seine Nachricht ein mitgeführtes Ding beim ganzen Namen oder seinem Kopfnomen nennt („I study the Primer of Ward“, „Do I still have …“, „my trinkets“) – aus seinen eigenen Dingen gelesen, keine Wortliste.
+- `context.js` harte Fakten: Kappe 6 bleibt, die entfallenen werden in `diagnostics.lost` mit IDs genannt (E8-03).
+- `context.js packV2` (E8-06/E9-04): Eine NAMED-Karte, die Kappe oder Budget nicht liefern, hinterlässt eine kurze Ersatzstufe außerhalb des flexiblen Budgets („Doran [npc.doran] — NOT PRESENT (elsewhere; their card did not fit): Rolle; teaches him; holds <Ding eines aktiven Auftrags>“), diagnostiziert als `standIn`. Besitz nur, wenn er sein Auftragsgegenstand ist (keine verdeckte Inventarwahrheit).
+- `diagnostics.caps` (E8-07): jede gekappte Quelle als `limit` (Registerkappe) bzw. `guide` (soziale Orientierung).
+- `knowledge.js selectPeople` und `catalog.js named` (E8-06/E9-04): ein ganzer bekannter Name ab drei Buchstaben (Tam) schützt NOT HERE und Verzeichniseintrag.
+- `catalog.js` (E8-06, E9-05): das Handbuch eines offenen Lernziels bleibt voller OBJECTS-Eintrag; das Zielort eines aktiven Auftrags (`objective.where`) ist PLACES-Kandidat und behält in PLACE ANCESTRY seine Kette mit Population/Ebenen vor der gekappten Historie.
+- `catalog.js placeCandidates` (GPT-GR1 C.3): widerlegte Orte (`known:false`) sind keine Kandidaten. `place_book.js resolvePlaceRef`: genau benannt, wird ein widerlegter Ort mit Grund abgelehnt (G4-Schutz aus .190: „CANNOT GO — … proved false“, kein zweiter Ort dieses Namens).
+- `place_book.js resolvePlaceRef` (GR1 „the Pewter“): ein einzelnes Wort ab vier Buchstaben, mit dem genau ein bekannter Ort im Bereich beginnt und das kein anderer trägt, ist dieser Ort.
+
+**Befunde erledigt:** GPT-281-E8-01/03/06/07, E9-04, E9-05 (Rest), GPT-GR1 C.3, GR1 „the Pewter“, Tam (≤ 3 Buchstaben, mit K5).
+
+**Rot/Grün.** `tests/v4/r282_k11.test.js` (4 Tests): auf `8d49ec3a` 4/4 rot, jetzt grün. Abgedeckt: Handbuch des Lernziels voll trotz Kappe 16, Old Ferry als Lieferziel mit Kette, widerlegter Ort kein Kandidat, Pewter/Ember → bestehender Ort, „Yard“/„Tannery“ bleiben neu, 6 Korrekturen → 6, Besitzzeile bei Primer/„still have“/Plural, entfallene harte Fakten mit IDs, Tam als NOT HERE, Ersatzstufe für Doran bei Kleinstbudget, keine bei 2.400.
+
+**Offline-Messung.** `tools/context_measure.mjs` .281 gegen Arbeitsstand, beide Kontextplan v2 mit 2.400, 1.070 Züge: Überlaufzüge 0/0, neu entfallene Abschnitte 0, Mittel +2,9 Token (Median 0, Max +124).
+
+**Angepasste Tests.** `r281_context_people` (NOT HERE — Doran, Tam), `review190_negative` (G4: Ablehnung über den Namen statt über eine Katalog-ID; kein zweiter Ort).
+
+**Erhalten.** Budget 2.400, Regelkontingent 800, Kappen PLACES 24 / ANCESTRY 24 / OBJECTS 16 / QUESTS 6 / PRESENT 12, Schalter aus (r281_directories), V3-Budget, keine parallelen Kanäle, kein Aliasregister.
+
+**Grenzen.** „S-roster 405 bei flex 400“ wird über die vorhandene Paketdiagnose (`dropped` mit Grund, jetzt `caps`) sichtbar, ohne eigene Rotprobe. Aktive Questdaten im NPC-Kampf bleiben im bestehenden Kampfprofil (keine neue Pflichtquelle).

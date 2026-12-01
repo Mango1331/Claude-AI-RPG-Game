@@ -157,8 +157,13 @@ test('G4 a place whose report proved false is no known place: no reference, no n
     // advertised as before .190, with its note: a memory, not a place he knows (the GPT review's allowance)
     assert.ok(!buildCatalog(s, content, { c: true }).places.some((p) => p.id === cave) || JSON.stringify(buildCatalog(s, content, { c: true }).places.find((p) => p.id === cave)).includes('proved false'));
     assert.ok(!resolvePlaceRef(s, { new: 'the hermit\'s cave' }, { from: s.scene.at }).existing, 'no name match');
-    await say(g, '*I go to the hermit\'s cave*', GO(cave, 'I go to the hermit\'s cave'));
+    // .282 K11 (GPT-GR1 C.3): no candidate of the catalog any more (no id to name it by); his words name it and are refused
+    // with the reason, never a second place of the name (until .282 the GO named its id from the catalog)
+    assert.ok(!buildCatalog(s, content, { c: true }).places.some((p) => p.id === cave));
+    assert.match(resolvePlaceRef(s, { new: 'the hermit\'s cave' }, { from: s.scene.at }).invalid || '', /proved false/);
+    await say(g, '*I go to the hermit\'s cave*', GO({ new: 'the hermit\'s cave' }, 'I go to the hermit\'s cave'));
     assert.match(linesOf(g), /CANNOT GO — [^\n]*proved false/);
+    assert.equal(Object.values(g.state().places).filter((p) => p.name === 'the hermit\'s cave').length, 1, 'no second place');
 });
 
 test('probe: a GO into a part whose reply is never read leaves no section; the next GO previews the same id (no orphan, stable identity)', async () => {

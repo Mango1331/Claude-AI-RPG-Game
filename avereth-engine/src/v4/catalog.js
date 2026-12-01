@@ -133,7 +133,8 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null } 
     // .277 (E1-B): a place of the world he has not learned of yet is not named to the models as one of his places (it is
     // found by its name when the story or the player names it: src/v4/place_book.js resolvePlaceRef); this turn's own
     // destinations (extra) always are
-    const unknown = (id) => state.places[id]?.known === 'unknown' && !knownPlace(state, id);
+    // .282 K11 (GPT-GR1 C.3): a place whose report proved false (known:false) is no candidate either (it stays a memory)
+    const unknown = (id) => ['unknown', 'false'].includes(state.places[id]?.known) && !knownPlace(state, id);
     const add = (id, own = false, t = 'p') => {
         if (id && state.places[id] && id !== at && !ids.includes(id) && state.places[id].kind !== 'realm' && fits(id) && (own || !unknown(id))) { ids.push(id); tier.set(id, t); }
         // a place met again by a later, nearer rule takes it: protected, or the earlier group of the ranked tier (a new
@@ -148,6 +149,8 @@ function placeCandidates(state, extra = [], { hidden = false, mentions = null } 
     // Active hunting sites are named by id in QUESTS, even after a visit removes them from reportedPlaces.
     // Keep those same ids valid for Planner/Extractor references; add still enforces room visibility.
     for (const q of contracts(state)) if (q.status === 'active' && q.hunt?.at) add(q.hunt.at);
+    // .282 K11 (E9-05): an active delivery's target place too (objective.where a place id), with its chain (PLACE ANCESTRY)
+    for (const q of Object.values(state.quests || {})) if (q.status === 'active') for (const o of q.objectives || []) if (typeof o.where === 'string' && state.places[o.where]) add(o.where);
     const outside = mine && state.places[mine]?.parent;
     if (outside && state.places[outside] && !ids.includes(outside)) { ids.push(outside); tier.set(outside, 'p'); }
     const here = state.places[at];
@@ -204,7 +207,8 @@ function shownPlaces(state, { ids, tier }, cap) {
 /** A known name as a whole word of a normalised text (his message and the last reply; the NOT HERE match). */
 const named = (name, scan) => {
     const l = normText(name || '').replace(/^(?:the|a|an) /, '').trim();
-    return !!scan && l.length >= 4 && mentioned(l, scan);
+    // .282 K11 (E8-06/E9-04): a whole known name binds without a minimum length beyond three letters ("Tam")
+    return !!scan && l.length >= 3 && mentioned(l, scan);
 };
 
 /**
@@ -253,12 +257,14 @@ function directoryOf(state, { places, present, quests, objects, scan, caps = DIR
     // person; then his other things newest first up to the cap; the rest as a short line
     const equipped = JSON.stringify(state.entities.pc?.sheet?.equipment || {});
     const last = JSON.stringify(state.last?.outcome || {});
+    // .282 K11 (E8-06): the manual an open learning goal of his is bound to ("I study my primer") keeps its full entry
+    const learningSources = new Set(Object.values(state.growth?.goals || {}).filter((g) => g.source?.kind === 'material').map((g) => g.source.object));
     const own = (o) => !o.holder;
     const objectKept = new Set();
     for (const o of objects) {
         const x = state.objects?.[o.id];
         if (!own(o) || /^equipped/.test(o.state || '') || equipped.includes(`"${o.id}"`) || last.includes(`"${o.id}"`) || named(o.name, scan)
-            || (x?.for_quests || []).some((q) => state.quests[q]?.status === 'active')) objectKept.add(o.id);
+            || (x?.for_quests || []).some((q) => state.quests[q]?.status === 'active') || learningSources.has(o.id)) objectKept.add(o.id);
     }
     const mineHeld = objects.filter((o) => own(o) && !objectKept.has(o.id));
     const physical = mineHeld.filter((o) => state.objects?.[o.id]).reverse();
@@ -567,7 +573,11 @@ function passiveCatalog(state, content) {
  */
 function ancestryIds(state, c, extra) {
     const known = (id) => id === c.here.id || extra.includes(id) || state.places[id]?.kind === 'realm' || knownPlace(state, id);
-    const kept = [...new Set([c.here.id, ...lineage(state, c.here.id), ...extra.flatMap((id) => [id, ...lineage(state, id)])])].filter((id) => state.places[id] && known(id));
+    // .282 K11 (E9-05): the places of his active contracts (a hunt's site, a delivery's target) keep their chain before
+    // the ranked history: population, geography and area levels of a pursued goal are not capped away
+    const pursued = [...new Set(Object.values(state.quests || {}).filter((q) => q.status === 'active').flatMap((q) => [q.hunt?.at, ...(q.objectives || []).map((o) => o.where)])
+        .filter((id) => typeof id === 'string' && state.places[id] && knownPlace(state, id)))];
+    const kept = [...new Set([c.here.id, ...lineage(state, c.here.id), ...[...extra, ...pursued].flatMap((id) => [id, ...lineage(state, id)])])].filter((id) => state.places[id] && known(id));
     const hunts = new Set(contracts(state).filter((q) => q.status === 'active' && q.hunt?.at).map((q) => q.hunt.at));
     const shown = new Set(c.directory.places.shown);
     const ranked = c.places.map((p) => p.id).filter((id) => shown.has(id) && !kept.includes(id) && (state.places[id]?.population || state.places[id]?.encounter_levels || hunts.has(id)));

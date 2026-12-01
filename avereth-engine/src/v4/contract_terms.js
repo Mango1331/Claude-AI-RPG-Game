@@ -32,7 +32,9 @@ export const FAMILIES = { reach: { blocks: ['REACH'], needs: 'REACH' }, recover:
 export const PARTIAL_SHARE = 50;
 const VARIABLE_QTYPES = ['minor', 'standard', 'dangerous'];
 /** The kind of anchor each block reads. */
-const BLOCK_ANCHOR = { REACH: SITE, RECOVER: 'object' };
+// .282 K13: read when used, never at the module's first evaluation (anchors.js → domain.js → … → this module → anchors.js:
+// a first import of anchors.js met SITE before its initialization); 'site' is anchors.js SITE
+const BLOCK_ANCHOR = { REACH: 'site', RECOVER: 'object' };
 
 export const isV2 = (q) => q?.terms_v === TERMS_V;
 /** The global anchor id an objective of a contract refers to. */

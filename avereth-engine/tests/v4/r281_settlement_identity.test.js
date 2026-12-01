@@ -95,7 +95,10 @@ test('TG25: one line on arrival (first visit full, later the short form, the sta
         return { g, seen, events: JSON.parse(JSON.stringify(g.chat.flatMap((m) => rec(m)?.events || []), (k, v) => (k === 'ms' ? undefined : v))) };
     };
     const { g, seen, events } = await play(content);
-    assert.deepEqual(seen[0], [short('Ashbridge', ash)], 'the start city in the first story turn: the short form, no first visit');
+    // .282 K12c (E3-C, ENT-380): the start city once, compactly (specialty, landmark, custom), no first visit, no purpose,
+    // pressure or view (until .282 the short form only); later arrivals keep the short form
+    assert.deepEqual(seen[0], [`SETTLEMENT — Ashbridge, where his story begins: known for ${ash.specialty}. Landmark: ${ash.landmark}. Custom: ${ash.custom}. Use where the story has not already shown otherwise.`], 'the start city in the first story turn: its compact introduction, no first visit');
+    assert.doesNotMatch(seen[0][0], /first visit|Often pressing|Adventurers are/);
     assert.deepEqual(seen[1], [], 'inside the settlement: no line');
     const before = g.state();
     assert.equal(before.places[BLACKGATE].known, 'reported');

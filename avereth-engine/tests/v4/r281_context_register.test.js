@@ -331,7 +331,7 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // engine books since Etappe 11 C-1 ("harm or hostility in deed", until here "an insult, a threat, harm"), of the same
 // length; with the old words all digests of the list before are met again (checked), so nothing else of a block changed
 const LEGACY = {
-    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': 'e15d14555823dd41', 'b16-rogue-sale#5@600': '71e4851e27ab4902',
+    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': 'f6abd37e3a7cfd5c', 'b16-rogue-sale#5@600': '691d6e52612e7dbf', // .282 K12c (E3-C): the start city's compact introduction (until .282 e15d14555823dd41 / 71e4851e27ab4902, its short form)
     'b16-rogue-sale#7@1400': 'ce2002a5b599351f', 'b16-rogue-sale#7@600': '8d3a94037d9e81c9', 'b16-rogue-sale#9@1400': '4dede04cdf1165e0', 'b16-rogue-sale#9@600': 'a69478166b5219d8',
     'b16-rogue-sale#35@1400': '1a8b953aa34ba7b6', 'b16-rogue-sale#35@600': '2cc0d896a8ac72e2', 'b16-rogue-sale#71@1400': 'b422461972741eec', 'b16-rogue-sale#71@600': 'aeeeffb7265795b1',
     'b17-mage#33@1400': '200c03fcb89ae179', 'b17-mage#33@600': '74df4eba0a6caf03', 'b17-mage#87@1400': '9be368316a3b4f44', 'b17-mage#87@600': 'a288d317eee075fd',

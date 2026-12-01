@@ -543,8 +543,10 @@ function rulesetTwoPerson(s, content, e, words) {
         // second set. Actively fighting: the role the story established for them (their occupation fact, the typed role
         // of person.new) is no other template's than the adventurer's (src/content.js templateFor, the existing table);
         // an innkeeper, a smith or a guard of E experience keeps the F kit. The weapon they are shown holding (their armed
-        // fact) still comes first (heldWeapon below), as it is. Whether a former or destitute adventurer is told apart
-        // has no typed source yet (no word list over prose): not built
+        // fact) still comes first (heldWeapon below): as the whole piece it was shown as (.282 K7, S6), a weapon named only
+        // by its kind ("a sword") as the piece of their Rank (S7), and a weapon or armor object they actually hold as that
+        // object (S8, below). Whether a former or destitute adventurer is told apart has no typed source yet (no word list
+        // over prose): not built
         const level = overrides.level || tpl.level?.default || 1;
         const rank = rankOf(level, content);
         const occupied = role ? templateFor(content, role, 2) : null;

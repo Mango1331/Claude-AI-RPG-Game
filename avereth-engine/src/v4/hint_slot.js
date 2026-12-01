@@ -42,7 +42,13 @@ import { livingOf, wanderSlot, instanceOf } from './living.js';
 import { featuresAt } from './features.js';
 import { areaOf, threadCurrent, LOCAL_KINDS } from '../threads.js';
 import { memoriesOf, isMeaningful, statusOf, truth, sharedBefore, personalMoment, sharedHistory, historyText, regardOf, memoryText, mentioned, plansAt, planWhen, ownConcern, knownLabel, lookOf } from '../knowledge.js';
-import { normText } from '../util.js';
+import { normText, hash32 } from '../util.js';
+/**
+ * .282 K12a (GPT-281-E10-01, E11-04 rest): the version of an occasion is its content, not the turn it was booked in: an
+ * unchanged re-booking of a thread, an identical note or plan stays the occasion already offered (and locked); new words
+ * or new typed terms are a new version. An agreement keeps its own key (its status, Gegenreview 2 Nr. 8).
+ */
+const contentVersion = (...parts) => hash32(JSON.stringify(parts.map((x) => (typeof x === 'string' ? normText(x) : x ?? null)))).toString(36);
 
 /** The identity of an occasion key ("thread:t1@4" -> "thread:t1"; a key without a version is its own identity). */
 export const hintIdentity = (key) => String(key).split('@')[0];
@@ -78,9 +84,14 @@ function populationCandidates(s, d, exposure) {
         // its members the record holds (met or killed): the version of its evidence and whether it is shown harmless
         const members = Object.values(s.entities || {}).filter((e) => e.kind === 'creature' && e.population_at === id);
         const dead = members.filter((e) => e.status === 'dead').length;
-        const harmless = members.length > 0 && members.every((e) => e.threat === false);
-        // meeting: only a population the record shows harmless (it does not attack: the firewall); danger: never one
-        if (d.kind === 'meeting' && !harmless) continue;
+        // .282 K12 (GPT-281-E10-04, A-klein): "harmless" only from living ones the record shows harmless; dead or
+        // historical individuals say nothing of how new ones behave: a neutral motif, no claim that they do not attack
+        const living = members.filter((e) => e.status !== 'dead');
+        const harmless = living.length > 0 && members.every((e) => e.threat === false);
+        const historic = !harmless && members.length > 0 && !living.length && members.every((e) => e.threat === false);
+        // meeting: only a population the record shows harmless (it does not attack: the firewall), or one known only
+        // from such individuals (neutral); danger: never a harmless one
+        if (d.kind === 'meeting' && !harmless && !historic) continue;
         if (d.kind === 'danger' && harmless) continue;
         if (!['trace', 'meeting', 'danger'].includes(d.kind)) continue;
         const where = placeName(s, id);
@@ -157,7 +168,7 @@ const IF_FITS = 'IF IT FITS (optional engine hint for this PULSE window; ignorin
 // 2D (§4.4): which open matter a window's kind can carry on (the table of Forschung B §9.4, proto_seeds.mjs FITS); the
 // social kinds, the only ones for an agreement (promise, debt) and for a person who comes by
 const FITS = { meeting: ['request', 'rumor', 'mystery', 'threat', 'promise', 'debt'], life: ['rumor', 'request', 'mystery'], trouble: ['threat', 'debt', 'request'],
-    trace: ['sign', 'mystery', 'threat'], strange: ['sign', 'mystery'], obstacle: ['threat', 'sign'], danger: ['threat', 'sign'] };
+    trace: ['sign', 'mystery', 'threat'], strange: ['sign', 'mystery'], obstacle: ['threat', 'sign'] }; // .282 K13: no danger entry – a danger window dominates and has no hint (Gegenreview 2 Nr. 10)
 const SOCIAL = new Set(['meeting', 'life', 'trouble']);
 const AGREEMENT = new Set(['promise', 'debt']);
 const byId = (a, b) => String(a.id).localeCompare(String(b.id));
@@ -202,7 +213,7 @@ function threadHints(s, content, q) {
             if (!SOCIAL.has(w.kind) || !parties.some((x) => q.presentIds.includes(x) || inArea(whereabouts(s, s.entities[x])))) continue;
         }
         // Gegenreview 2 (Nr. 8; ENT-142, C-F7-B): an agreement keeps the key of the agreement (C's), one lock for the matter
-        out.push({ src: 'B', type: 'thread', key: AGREEMENT.has(t.kind) ? agreementKey(t) : `thread:${t.id}@${t.updated?.turn ?? t.since?.turn ?? 0}`, id: t.id,
+        out.push({ src: 'B', type: 'thread', key: AGREEMENT.has(t.kind) ? agreementKey(t) : `thread:${t.id}@${contentVersion(t.kind, t.status, t.text)}`, id: t.id,
             line: `${IF_FITS} this can grow from an open matter he knows of (${t.kind}): ${clip(t.text, 120)}; else something new. The hint brings nothing and nobody here.` });
     }
     return out;
@@ -258,7 +269,9 @@ function personHints(s, content, q) {
     // other persons give way to them, and their line says what they said. Never presence: NOT YET SHOWN stays, and the
     // window's roll still picks among all B candidates. .281 Gegenreview 2 (known limit): on a leg its window is read at
     // the minute he sets off (q.minute), the minute he arrives is the reply's (as the arrival card, context.js)
-    const ids = new Set(out.map((h) => h.id));
+    // .282 K12a (GPT-281-E11-05): the plan prefers one of the free candidates only; one whose occasion is locked gives
+    // the others their place (until .282 a locked planned person displaced a free one, and the slot stayed empty)
+    const ids = new Set(out.filter((h) => !hintLocked(s, h.key)).map((h) => h.id));
     for (const p of plansAt(s, at, q.minute ?? s.clock?.minute ?? 0).filter((x) => x.mode === 'concrete' && x.window)) {
         const one = p.who.find((x) => ids.has(x));
         if (!one) continue;
@@ -319,7 +332,7 @@ function intentHints(s, content, q) {
     for (const p of plansAt(s, s.scene?.at, q.minute ?? s.clock?.minute ?? 0).filter((x) => x.window)) {
         const one = p.who.find((x) => here.includes(x));
         if (!one) continue;
-        out.push({ src: 'C', type: 'intent', key: `intent:${p.id}@${p.thread.updated?.turn ?? 0}`, id: p.id, v: p.thread.updated?.turn ?? 0,
+        out.push({ src: 'C', type: 'intent', key: `intent:${p.id}@${contentVersion(p.thread.text, p.thread.window, p.mode, p.who)}`, id: p.id, v: p.thread.updated?.turn ?? 0,
             line: `${IF_FITS_C} ${handle(s, content, one)} is here as they said (${planWhen(p.thread)}): ${clip(p.thread.text, 80)}. ${NOT_A_TASK}` });
     }
     return strip(out);
@@ -348,7 +361,7 @@ function regardHints(s, content, q) {
     for (const id of hereFor(s, q)) {
         const n = regardOf(s, id).now.find((x) => ['gratitude', 'obligation'].includes(x.facet));
         if (!n) continue;
-        out.push({ src: 'C', type: 'regard', key: `regard:${id}@${n.memory.turn ?? 0}`, id, v: n.memory.turn ?? 0,
+        out.push({ src: 'C', type: 'regard', key: `regard:${id}@${contentVersion(n.facet, n.note)}`, id, v: n.memory.turn ?? 0,
             line: `${IF_FITS_C} ${handle(s, content, id)} — ${n.facet}: ${clip(memoryText(s, { text: n.note, seen: n.memory.seen }, id), 90)}. ${NOT_A_TASK}` });
     }
     return strip(out);
@@ -361,7 +374,7 @@ function agendaHints(s, content, q) {
         // .281 Etappe 11 (C-3): the one reading of an own concern (knowledge.js ownConcern), as the cards have it
         const f = ownConcern(s, id);
         if (!f) continue;
-        out.push({ src: 'C', type: 'agenda', key: `agenda:${id}@${f.since?.turn ?? 0}`, id, v: f.since?.turn ?? 0,
+        out.push({ src: 'C', type: 'agenda', key: `agenda:${id}@${contentVersion(f.o)}`, id, v: f.since?.turn ?? 0,
             line: `${IF_FITS_C} ${handle(s, content, id)} — own concern: ${clip(f.o, 90)}. It is no task, reward or errand for Alaric.` });
     }
     return strip(out);
@@ -451,9 +464,12 @@ export function motifLine(s, window, hint = null) {
     if (!window?.open || dominates(window) || window.sheltered) return null;
     const recent = (s.pulse?.recent || []).filter((x) => x.motif && x.turn < s.turn).slice(-2);
     if (!recent.length) return null;
+    // .282 K12 (GPT-281-E10-06): what is offered this turn – the hint actually chosen, else the window's own anchor (a
+    // diagnostic anchor beside another chosen hint is none of it); a recent incident of the same matter is its organic
+    // continuation, never "unrelated"
     const refs = new Set();
-    if (window.anchor?.type === 'population') refs.add(`population:${window.anchor.ref}`);
     if (hint?.type === 'thread') refs.add(`thread:${hint.id}`);
+    else if ((!hint || hint.type === 'anchor') && window.anchor?.type === 'population') refs.add(`population:${window.anchor.ref}`);
     if (recent.some((x) => x.motif_ref && refs.has(x.motif_ref))) return null;
     return `Recent incidents (do not repeat an unrelated motif): ${recent.map((x) => x.motif).join('; ')}.`;
 }

@@ -2905,7 +2905,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // .281 Etappe 10 (Fachplan B §2.2, 1E, 2C/2F): the motif of an open window's reply (the projection
         // s.pulse.recent[].motif) and the turn's hint with whether the reply booked something of it (a heuristic, like
         // `narrated`; diagnosis only, no authority)
-        const motif = pulse.open ? motifOf(s, events) : null;
+        const motif = pulse.open ? motifOf(s, events, state) : null;
         const hint = auth.hint?.key ? { hint: auth.hint.key, hint_used: hintUsed(auth.hint, events, s) } : {};
         emit({ t: 'pulse.outcome', d: { v: 2, turn: s.turn, rolled: !!pulse.rolled, open: !!pulse.open, kind: pulse.kind ?? null,
             narrated: pulse.open ? (any ? 'likely' : 'none') : null, heuristic: true, persisted, ...b1, ...(motif ? { motif: motif.text, motif_ref: motif.ref } : {}), ...hint } });

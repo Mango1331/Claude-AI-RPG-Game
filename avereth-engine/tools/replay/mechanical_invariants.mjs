@@ -182,8 +182,11 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     if(hint?.src==='C' && ['person','regard','agenda'].includes(hint.type))assert.ok(s.scene.present.includes(hint.id),id+' C hint about someone not here');
     // .281 Etappe 11 (C-3, ENT-146): an invitation the person declined is not answered again in the same situation (the
     // situation key of party.js invitationSituation): a new answer under another agreement needs a relevant change
+    // .282 K13: a decline booked under the old array form of the key is read by the product's own comparison
+    // (party.js sameInvitationSituation), not by string equality alone
+    const same=(a,b)=>a===b || !!E.party?.sameInvitationSituation?.(s,d.who,a,b);
     if(e.t==='party.agreement' && d.situation && d.answer)
-        assert.ok(!Object.values(s.party?.agreements||{}).some(a=>a.id!==d.id && a.who===d.who && a.phase==='declined' && a.situation===d.situation),id+' invitation asked again unchanged after a decline');
+        assert.ok(!Object.values(s.party?.agreements||{}).some(a=>a.id!==d.id && a.who===d.who && a.phase==='declined' && same(a.situation,d.situation)),id+' invitation asked again unchanged after a decline');
 }
 
 /** .281 F4a: one record against the running state s – each event checked, then applied to s (no copy). */

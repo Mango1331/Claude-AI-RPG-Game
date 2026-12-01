@@ -313,7 +313,8 @@ export function characterOccasion(state, content, outcome) {
         return { town: dest, first: !settlementVisited(state, dest), why: 'arrival' };
     }
     const firstStory = state.creation?.turn != null && state.turn === state.creation.turn + 1;
-    if (firstStory && here && settlementCharacter(content, here)) return { town: here, first: !settlementVisited(state, here), why: 'start' };
+    // .282 K12c (E3-C, ENT-380): the first story turn introduces the start city once, compactly (start: no first visit)
+    if (firstStory && here && settlementCharacter(content, here)) return { town: here, first: !settlementVisited(state, here), why: 'start', ...(settlementVisited(state, here) ? { intro: true } : {}) };
     return null;
 }
 
@@ -328,11 +329,14 @@ export const CHARACTER_VIEWS = Object.freeze(Object.keys(VIEW_OF_ADVENTURERS));
  * arrival, the start city): landmark and custom, the same bridge every time. What the story has already shown stays
  * (a running campaign is not migrated). '' for a settlement without a character.
  */
-export function characterLine(state, content, { town, first }) {
+export function characterLine(state, content, { town, first, intro = false }) {
     const c = settlementCharacter(content, town);
     if (!c) return '';
     const marks = [c.landmark ? `Landmark: ${c.landmark}.` : '', c.custom ? `Custom: ${c.custom}.` : ''];
     const keep = 'Use where the story has not already shown otherwise.';
+    // .282 K12c (E3-C, ENT-380): the start city once, compactly – specialty, landmark and custom of a place he already
+    // knows (Startwissen): no "first visit", no purpose, pressure or view, no new visit count; later the short form
+    if (intro) return [`SETTLEMENT — ${placeName(state, town)}, where his story begins: known for ${c.specialty}.`, ...marks, keep].filter(Boolean).join(' ');
     if (!first) return [`SETTLEMENT — ${placeName(state, town)}.`, ...marks, keep].filter(Boolean).join(' ');
     const seeds = (c.pressures || []).filter((x) => typeof x === 'string' && x);
     const seed = seeds.length ? seeds[mixedIndex(`${state.rng?.seed ?? 0}:${town}:pressure`, seeds.length)] : null;

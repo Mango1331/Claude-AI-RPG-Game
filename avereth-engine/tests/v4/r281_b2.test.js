@@ -145,20 +145,21 @@ test('2D Anschluss: an open matter only from the same area; a faded local one ne
     };
     s.entities['npc.r281_trapper'] = person('npc.r281_trapper', 'Wulf', TOWN);
     const q = (kind, more = {}) => ({ window: { open: true, kind, frame: 'wild', roll: 1 }, exposure: 'scene', presentIds: [], place: GLADE, to: null, ...more });
-    const keys = (kind, more) => HINT_SOURCES.B[1](s, content, q(kind, more)).map((h) => h.key);
+    // .282 K12a (E10-01): a thread's version is its content (a hash), not its booking turn: read here as "@v"
+    const keys = (kind, more) => HINT_SOURCES.B[1](s, content, q(kind, more)).map((h) => (h.key.startsWith('agreement:') ? h.key : h.key.replace(/@[0-9a-z]+$/, '@v')));
     // trace: the matter of this wood (the bend is in the Hartwood), never the moor's, never the faded sign, never an
     // agreement in a trace window
-    assert.deepEqual(keys('trace'), ['thread:thread.t1.1@1']);
+    assert.deepEqual(keys('trace'), ['thread:thread.t1.1@v']);
     // meeting: the request that matters again here (recall_at); the promise only with its party here or living here.
     // .281 Gegenreview 2 (Nr. 8; ENT-142, C-F7-B, Fachplan B §2.4 "Absprache"): an agreement keeps the agreement's key
     // (agreement:<id>@<status>, the C source's), one lock for the matter in B and C; until then thread:thread.t1.4@1
-    assert.deepEqual(keys('meeting'), ['thread:thread.t1.1@1', 'thread:thread.t1.5@1']);
-    assert.deepEqual(keys('meeting', { presentIds: ['npc.r281_trapper'] }), ['thread:thread.t1.1@1', 'agreement:thread.t1.4@open', 'thread:thread.t1.5@1']);
+    assert.deepEqual(keys('meeting'), ['thread:thread.t1.1@v', 'thread:thread.t1.5@v']);
+    assert.deepEqual(keys('meeting', { presentIds: ['npc.r281_trapper'] }), ['thread:thread.t1.1@v', 'agreement:thread.t1.4@open', 'thread:thread.t1.5@v']);
     s.entities['npc.r281_trapper'].at = BEND;
     assert.ok(keys('meeting').includes('agreement:thread.t1.4@open'), 'a party living in this area');
     s.entities['npc.r281_trapper'].at = TOWN;
     // a leg: the area of its target counts as well (the moor's lights on the way to the ford)
-    assert.ok(keys('trace', { exposure: 'travel', to: FORD }).includes('thread:thread.t1.2@1'));
+    assert.ok(keys('trace', { exposure: 'travel', to: FORD }).includes('thread:thread.t1.2@v'));
     const line = HINT_SOURCES.B[1](s, content, q('trace'))[0].line;
     assert.match(line, /^IF IT FITS \(optional engine hint.*\): this can grow from an open matter he knows of \(mystery\): Snapped snares.*; else something new\. The hint brings nothing and nobody here\.$/);
     // through the turn: offered once (the lock), never presence or a booking; an update of the matter offers it again
@@ -173,7 +174,7 @@ test('2D Anschluss: an open matter only from the same area; a faded local one ne
             assert.ok(!t.events.some((e) => ['thread.set', 'scene.entered', 'entity.created'].includes(e.t)));
             s = t.state;
         }
-        assert.deepEqual(offered, ['thread:thread.t1.1@1']);
+        assert.deepEqual(offered.map(hintIdentity), ['thread:thread.t1.1']);
         applyEvent(s, { t: 'thread.set', d: { thread: { ...s.threads['thread.t1.1'], text: 'Snapped snares along the brook; the trapper was seen heading upstream', updated: at(s.turn, s.clock.minute) } } });
         for (let n = 1; n <= 6; n++) {
             const t = story(s, [LOOK(` again (${n})`)], `*I look around again (${n})*`);

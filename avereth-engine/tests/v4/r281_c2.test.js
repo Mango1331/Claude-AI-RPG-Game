@@ -198,7 +198,7 @@ test('C-2 C-Hinweise am gemeinsamen Platz (I-01–I-04, I-07, X-01; ENT-92, ENT-
         // the intent line: he came as he said, its time with it
         const intent = H.hintSlot(fold(line, first), content, { presentIds: ['npc.dann'] });
         assert.match(intent.line, /Dann, adventurer \[npc\.dann\] is here as they said \(Day 1, evening\): Dann and Sera plan to be at the Two Stools this evening\. It is no task/);
-        assert.match(intent.key, /^intent:thread\.t\d+\.1@\d+$/);
+        assert.match(intent.key, /^intent:thread\.t\d+\.1@[0-9a-z]+$/); // .282 K12a: the content version
     });
     // I-03: an open window with a B candidate: B first (the agreement is also a matter of the area for B)
     const s = stools();

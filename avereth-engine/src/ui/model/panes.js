@@ -39,7 +39,9 @@ export function questsModel(s, content) {
         // tier where the full goal can no longer be met; "bereit" stays the full goal (§8.2)
         const settles = guild && active && isV2(q) ? contractSettlement(s, content, q) : null;
         const can = settles ? settles.ok : !!ready?.ok;
-        const target = q.hunt?.at || q.clear?.dungeon || null;
+        // .282 K13 (ST281-B1): a contract v2 leads "Zum Ziel" to its site anchor's place (Fachplan D §8.2), as a hunt does
+        const site = isV2(q) ? Object.values(q.anchors || {}).map((id) => s.anchors?.[id]).find((a) => a?.kind === 'site' && a.place)?.place : null;
+        const target = q.hunt?.at || q.clear?.dungeon || site || null;
         const town = settlementOf(s, s.scene?.at);
         const hall = guild && active && can && !here ? (town && hallOfSettlement(s, town)) || q.source?.board || (q.source?.branch && hallOfSettlement(s, q.source.branch)) || null : null;
         // .281 Etappe 12 Teil C (D1a; Fachplan D §8.2): a contract v2's goal lines, each objective with ✓ once met, and its

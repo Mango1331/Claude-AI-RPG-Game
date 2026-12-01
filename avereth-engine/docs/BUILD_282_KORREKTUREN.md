@@ -256,3 +256,41 @@
 **Erhalten.** Budget 2.400, Regelkontingent 800, Kappen PLACES 24 / ANCESTRY 24 / OBJECTS 16 / QUESTS 6 / PRESENT 12, Schalter aus (r281_directories), V3-Budget, keine parallelen Kanäle, kein Aliasregister.
 
 **Grenzen.** „S-roster 405 bei flex 400“ wird über die vorhandene Paketdiagnose (`dropped` mit Grund, jetzt `caps`) sichtbar, ohne eigene Rotprobe. Aktive Questdaten im NPC-Kampf bleiben im bestehenden Kampfprofil (keine neue Pflichtquelle).
+
+---
+
+## K12 – Hinweisplatz, PULSE-Motive, Startstadt (A-klein E10-04 und E3-C verpflichtend; übrige Teile B)
+
+**Änderungen.**
+- 12b `v4/hint_slot.js populationCandidates` (E10-04, **A-klein**): „harmless … (they do not attack)“ nur aus lebenden, als harmlos belegten Individuen; eine nur aus toten/historischen Einzelwesen bekannte Population gibt ein neutrales Motiv („the wild boar known around …“), keine Aussage über neue Individuen. Kampfmechanik, Art, PULSE-Verteilung unverändert.
+- 12b `v4/pulse.js motifOf` (E10-05): Nur was die Antwort geschehen lässt, zählt: ein neuer Thread oder neue Worte eines bekannten (eine unveränderte Neubuchung nicht, Vorzustand aus `applyWorld`); Ort und Leute einer gewöhnlichen Ankunft sind die Ankunft selbst, kein Vorfall; bleibt nichts, ist das Motiv unbekannt (`null`). Ein Tier, das unterwegs auftaucht, bleibt Vorfall.
+- 12b `motifLine` (E10-06): tritt nur für den tatsächlich gewählten Hinweis zurück (ein diagnostischer Populationsanker neben einem anderen Hinweis ist es nicht); organische Fortsetzung bleibt.
+- 12a Versionen (E10-01, E11-04 Rest): Thread-, Plan-, Dank- und Anliegen-Schlüssel tragen eine Inhaltsversion (Hash aus Art/Status/Text bzw. Notiz/Fenster) statt des Buchungszugs: unverändertes Update und identische Notiz bleiben gesperrt, neue Worte sind eine neue Version. Absprachen behalten ihren Statusschlüssel (Nr. 8).
+- 12a `personHints` (E11-05): Die Planpräferenz wählt nur unter freien Kandidaten (gesperrte Maren → Dole angeboten).
+- 12c `v4/settlement.js` (E3-C, ENT-380): Im ersten Story-Zug in der Startstadt eine einmalige kompakte Startvorstellung „SETTLEMENT — <Stadt>, where his story begins: known for <specialty>. Landmark … Custom …“ – ohne „first visit“, ohne Zweck/Druck/Haltung, ohne neuen Besuchszähler (nichts gebucht); spätere Ankünfte Kurzform, Erstbesuche anderswo unverändert.
+- Lorebook `Avereth_World_Lore_v0.14.json` #47–49 nur an den direkten Widersprüchen angeglichen („economy/industries/local details open“ → Spezialität, Wahrzeichen, Brauch sind die SETTLEMENT-Zeile der Engine; Rest bleibt offen; #49 „further industries“).
+
+**Befunde erledigt:** GPT-281-E10-04 (A-klein), E10-05, E10-06, E10-01 (Versionsteil), E11-04 Rest, E11-05; E3-C.
+
+**Zurückgestellt (B, dokumentiert).** E10-02 „Sperre nur bei tatsächlich ausgelieferter Gelegenheit“: verlangt die Kopplung der Kontextpackung an den im `outcome.recorded` gefalteten Hinweis an der Requestgrenze – ein Architektureingriff über mehrere Module, keine kleine Korrektur; im Standardprofil 2.400 kein natürlicher Entfall gemessen (Offline-Messung K11: keine Überläufe). E11-06 „I nod“ mit zwei Personen (gemeinsame Gesprächspartnererkennung `interlocutorScores` statt `talkingWith`): nicht umgebaut; Hinweis bleibt im unklaren Fall zurückhaltend (C-Quellen nur der Gesprächspartner).
+
+**Rot/Grün.** `tests/v4/r282_k12.test.js` (6 Tests): auf `8d49ec3a` 6/6 rot, jetzt grün.
+
+**Angepasste Tests.** `r281_b2` (Schlüsselversion als Inhalt, `@v`), `r281_c2` (Intent-Schlüssel), `r281_settlement_identity` (TG25: Startvorstellung statt Kurzform im ersten Story-Zug), `r281_context_register` (Legacy-Digest b16-rogue-sale#5 bei 1.400/600: einzige Abweichung ist die Startvorstellung; Diff geprüft).
+
+**Gesamtlauf nach K12/K13.** 4.283 Tests, 4.280 grün; offen nur die Replay-Abweichungen (Klassifikation in der Gesamtabnahme) und der Legacy-Digest (angepasst).
+
+---
+
+## K13 – Kleine Restpunkte und Dokumentation
+
+**Änderungen.**
+- Importzyklus `anchors.js → domain.js → … → contract_terms.js → anchors.js`: `contract_terms.js` liest `SITE` nicht mehr bei der Modulauswertung (vorher TDZ beim Erstimport von `anchors.js`); alle Module laden einzeln.
+- `FITS.danger` entfernt (unerreichbar: Gefahrenfenster dominieren und tragen keinen Hinweis).
+- Prüfer `tools/replay/mechanical_invariants.mjs`: eine unter dem alten Array-Schlüssel gebuchte Ablehnung wird über `party.js sameInvitationSituation` gelesen (`engineAt` lädt `party.js` mit).
+- `deltas.json` (innerhalb delta-1.21): Notiz delta-1.20 nennt den Beleg der Auflösung; `quest.close` schließt keinen Vertrag v2 als gescheitert.
+- `engine.js` Kommentar zu `heldWeapon` (S6/S7/S8 nach K7).
+- UI `ui/model/panes.js`: „Zum Ziel“ eines Vertrags v2 führt zum Ort seines Ortsankers (ST281-B1).
+- `agenda` doppelt bei `contextPlan` aus: in einer kleinen Probe nicht reproduziert (je 1 Vorkommen) – keine Änderung auf Verdacht.
+
+**Rot/Grün.** `tests/v4/r282_k13.test.js` (3 Tests): auf `8d49ec3a` 3/3 rot, jetzt grün.

@@ -844,17 +844,22 @@ export function restCutFacts(events) {
  * creature its population population:<place> or creature:<id>), so 2C can tell a related repetition (the same thread or
  * population) from an unrelated one.
  */
-export function motifOf(s, events) {
+export function motifOf(s, events, before = null) {
     const ev = events || [];
     const clip = (t) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x ? (x.length > 80 ? `${x.slice(0, 79)}…` : x) : null; };
     const of = (text, ref) => { const t = clip(text); return t ? { text: t, ref } : null; };
-    const thread = ev.find((e) => e.t === 'thread.set' && e.d?.thread?.text);
+    // .282 K12 (GPT-281-E10-05): only what the reply makes happen counts – a new thread or new words of one (an unchanged
+    // re-booking of a known one is none); the places of an arrival and the people met there are the arrival itself, no
+    // incident; where nothing is left, the motif stays unknown (null)
+    const old = (id) => before?.threads?.[id];
+    const thread = ev.find((e) => e.t === 'thread.set' && e.d?.thread?.text && (!old(e.d.thread.id) || old(e.d.thread.id).text !== e.d.thread.text));
     if (thread) return of(thread.d.thread.text, `thread:${thread.d.thread.id}`);
-    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name);
+    const arrivedAt = new Set(ev.filter((e) => e.t === 'scene.moved' && e.d?.at).flatMap((e) => [e.d.at, ...lineage(s, e.d.at)]));
+    const place = ev.find((e) => e.t === 'place.created' && e.d?.place?.name && !arrivedAt.has(e.d.place.id));
     if (place) return of(place.d.place.name, `place:${place.d.place.id}`);
     const feature = ev.find((e) => e.t === 'feature.set' && e.d?.feature?.name);
     if (feature) return of(feature.d.feature.name, `feature:${feature.d.feature.id}`);
-    const who = ev.find((e) => e.t === 'entity.created' && ['npc', 'creature'].includes(e.d?.entity?.kind))?.d.entity;
+    const who = ev.find((e) => e.t === 'entity.created' && ['npc', 'creature'].includes(e.d?.entity?.kind) && !(arrivedAt.size && e.d.entity.kind === 'npc'))?.d.entity;
     if (!who) return null;
     if (who.kind !== 'creature') return of(who.descriptors?.[0] || who.role || who.name, `person:${who.id}`);
     // a creature's population is set right after its creation (world.js), so the state holds it

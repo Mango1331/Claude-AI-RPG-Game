@@ -63,12 +63,12 @@ export function loadRun(label, dir = DEFAULT_CORPUS) {
 
 export async function engineAt(root = ROOT) {
     const url = (p) => pathToFileURL(path.join(root, p)).href;
-    const [host, runtime, contentMod, state, validate, util] = await Promise.all([
+    const [host, runtime, contentMod, state, validate, util, party] = await Promise.all([
         import(url('src/host.js')), import(url('src/v4/runtime.js')), import(url('src/content.js')),
-        import(url('src/state.js')), import(url('src/validate.js')), import(url('src/util.js')),
+        import(url('src/state.js')), import(url('src/validate.js')), import(url('src/util.js')), import(url('src/party.js')).catch(() => null),
     ]);
     const content = await contentMod.loadContentPack(async (n) => JSON.parse(fs.readFileSync(path.join(root, 'content', n), 'utf8')));
-    return { host, runtime, state, validate, util, content, version: util.ENGINE_VERSION };
+    return { host, runtime, state, validate, util, content, party, version: util.ENGINE_VERSION };
 }
 
 /** A scripted model: the recorded answers of one message, in order; a different request is a visible replay error.

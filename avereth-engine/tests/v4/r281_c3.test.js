@@ -153,7 +153,7 @@ test('C-3 Wiederholungssperre (3.2, B-02, B-03; ENT-146, GPT-C-05): identical st
     assert.equal(await asked(goal), true, 'a new shared goal asks again');
     // a shown change of mind (ENT-146 "belegter Meinungswechsel"): a note that overcomes her resentment
     const turned = clone(busy);
-    note(turned, 'npc.brenna', 'gratitude', 'grateful {pc} paid her the difference');
+    note(turned, 'npc.brenna', 'gratitude', 'grateful {pc} gave her the larger cut after all'); // .282 K4 (S9): the same matter
     assert.ok(K.regardTurn(turned, 'npc.brenna'));
     assert.equal(await asked(turned), true, 'her change of mind asks again');
     // her own situation (ENT-146 "wesentlich veränderte persönliche Situation"): her concern changes or ends

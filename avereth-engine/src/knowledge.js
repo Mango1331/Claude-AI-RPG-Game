@@ -50,6 +50,27 @@ export function sharedBefore(state, id) {
     const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
     return since != null && (state.memories || []).some((m) => (m.turn ?? Infinity) < since && shares(m, id) && shares(m, 'pc'));
 }
+/**
+ * .282 K4 (S10, GPT-282-03; ENT-136, ENT-383): a meaningful later experience shared with this person in their current
+ * social span, after something they shared before it – a fight both fought on his side to its end, or a contract
+ * settled that they worked on: the candidates of Patchplan .282 §5.2. It opens a later occasion for a lasting trait
+ * (world.js anchorRefusal, there only with the habit shown), never a trait by itself and never a new encounter of trade
+ * (the social span and with it a trader's encounter stay as they are). null when there is none. {turn, kind}.
+ */
+export function sharedDevelopment(state, id) {
+    const since = socialSince(state, id);
+    if (since == null) return null;
+    const shares = (m, x) => (m.who || []).includes(x) || (m.witnesses || []).includes(x);
+    const sharedBy = (t) => (state.memories || []).some((m) => (m.turn ?? Infinity) < t && shares(m, id) && shares(m, 'pc'));
+    const out = [];
+    for (const m of state.memories || []) if (m.kind === 'combat' && m.fight && (m.fight.allies || []).includes(id) && (m.turn ?? -1) >= since) out.push({ turn: m.turn, kind: 'fight' });
+    for (const q of Object.values(state.quests || {})) {
+        if (q.status !== 'completed' || !Object.values(q.party_work || {}).flat().includes(id)) continue;
+        const done = (q.history || []).findLast((h) => h.status === 'completed');
+        if (done && done.turn >= since) out.push({ turn: done.turn, kind: 'contract' });
+    }
+    return out.filter((x) => sharedBy(x.turn)).sort((a, b) => b.turn - a.turn)[0] || null;
+}
 /** NPC E3: the anchor predicate (voice, manner, interest) a person's reported predicate names, or null. */
 export function anchorPredicate(p) {
     const k = normPredicate(p);
@@ -493,6 +514,8 @@ const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, 
 const NEGATIVE = /\s(?:not|never|no|nobody|nothing|cannot|wont|refuses?|refused|declines?|declined)\s/i;
 /** The one polarity reading of this module: does this text deny or refuse ("I will not join", "won't")? */
 const negated = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
+/** .282 K4: the module's one polarity reading, for the readers of other modules (a denial or refusal in these words). */
+export const deniesOrRefuses = (t) => negated(t);
 // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
 const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
 /**
@@ -514,8 +537,13 @@ export function spokeBeforeLeaving(state, id, prose, present = state.scene?.pres
     const verbatim = typeof ownWords === 'string' && ownWords.trim().length >= 3 ? flatWords(ownWords) : null;
     const holds = (text) => ` ${flatWords(text)} `.includes(` ${verbatim} `);
     const samePolarity = (text) => !statement || negated(text) === negated(statement);
+    // .282 K4 (GPT-281-E4-03): the copy binds speaker and moment; the quote's sentence must still name the statement's
+    // numbers: words of level 1 are none for level 2
+    const numbers = (t) => new Set(String(t || '').match(/\d+/g) || []);
+    // (a paraphrase of the same sense stays, GPT-280-04: only the numbers are read, no word list and no classifier)
+    const matter = (text) => [...numbers(statement)].every((n) => numbers(text).has(n));
     const means = (text) => (verbatim
-        ? holds(text) && samePolarity(String(text).split(/(?<=[.!?;])\s+/).find(holds) || text)
+        ? holds(text) && (() => { const sentence = String(text).split(/(?<=[.!?;])\s+/).find(holds) || text; return samePolarity(sentence) && matter(sentence); })()
         : !told || ([...words(text)].filter((w) => told.has(w)).length >= 2 && samePolarity(text)));
     let offset = 0, said = null, left = null;
     for (const para of paragraphs(prose)) {
@@ -591,6 +619,38 @@ export function shownBy(state, id, prose, quote, present = state.scene?.present 
     if (!own.length && PRONOUN.test(quoted) && pcRightBefore(state, people, prefix, quoted)) return { ok: false, why: 'who acts is not told: Alaric is named right before it' };
     const actor = own[0]?.id ?? (PRONOUN.test(quoted) ? namedIn281(state, people, prefix).filter((x) => x.id !== 'pc' || !/^\W*(?:she|her)\b/i.test(quoted)).at(-1)?.id : null);
     return actor === id ? { ok: true, how: 'did' } : { ok: false, why: actor ? `it shows ${actor === 'pc' ? 'Alaric' : entityLabel(state, actor)} acting, not ${entityLabel(state, id)}` : `it does not name ${entityLabel(state, id)} acting` };
+}
+
+/**
+ * .282 K4 (S11, GPT-281-E11-01/C.2, P1): what a fight stance's evidence must show beyond whose conduct it is (shownBy):
+ * hostile – a deed of theirs as the one who acts (not one done to them: "Maren was struck by Alaric"), aimed at Alaric or
+ * one of his side (named, or him/his; "Maren folded her arms" aims at nobody), and not denied; ally / stand_down – a
+ * pledge or deed of theirs that is not denied ("I will not fight for you" is none). Read from the reported words alone,
+ * by the module's actor, name and polarity readings; unclear stays social (the caller keeps it attitude_social).
+ * @returns {{ok: true} | {ok: false, why: string}}
+ */
+export function stanceShown(state, id, prose, quote, kind, side = []) {
+    const shown = shownBy(state, id, prose, quote);
+    if (!shown.ok) return shown;
+    const text = String(quote);
+    // a standing down may say what they no longer do ("no quarrel left"); a pledge or a deed against him may not be denied
+    if (kind !== 'stand_down' && negated(text)) return { ok: false, why: 'the words deny or refuse it' };
+    if (kind !== 'hostile') return { ok: true, how: shown.how };
+    if (shown.how !== 'did') return { ok: false, why: 'words alone (a threat, a vow of revenge) are no enmity that may open violence; only what the reply shows them do' };
+    const people = [...new Set([...(state.scene?.present || []), id, ...side])].filter((x) => x !== 'pc' && state.entities?.[x]);
+    const named = namedIn281(state, people, text);
+    const own = named.find((x) => x.id === id);
+    // done to them: "<name> was / is / got <deed> by" – the person is the one it befalls
+    if (own && /^\W*(?:\w+\s+){0,1}(?:was|were|is|are|got|gets|has been|had been|is being|was being)\s+(?:\w+ly\s+)?\w+(?:ed|en|wn|ck|uck|t)\b[^.!?]*\bby\b/i.test(text.slice(own.at + entityName(state, id, text, own.at))))
+        return { ok: false, why: 'it tells something done to them, not their own deed' };
+    const aimed = named.some((x) => x.id === 'pc' || (side.includes(x.id) && x.id !== id)) || /\b(?:him|his)\b/i.test(text);
+    if (!aimed) return { ok: false, why: 'it shows no deed aimed at Alaric or his side' };
+    return { ok: true, how: 'did' };
+}
+// the length of the name of this person as the text has it at this position (for the words after it)
+function entityName(state, id, text, at) {
+    const m = /^[\p{L}'-]+(?:\s+[\p{Lu}][\p{L}'-]+)?/u.exec(String(text).slice(at));
+    return m ? m[0].length : 0;
 }
 
 /**
@@ -816,6 +876,19 @@ const OPPOSITE_FACET = { trust: 'distrust', distrust: 'trust', respect: 'contemp
  * away takes its note with it.
  * @returns {{now: Array<{facet: string, note: string, minute: number, memory: object}>, earlier: object|null}}
  */
+/**
+ * .282 K4 (S9, GPT-281-E11-07/C.3): does a newer note of the opposite facet overcome an older one? Only in the same matter:
+ * a newer general note (no matter of its own beyond the facet: "distrusts him", "trusts him now") overcomes any older
+ * opposite; otherwise the two must share a word of their matter ("doubts his honesty" / "trusts his honesty"). Doubts
+ * about his payment and trust in his knowledge of herbs stand side by side. The facet's own words are no matter.
+ */
+const FACET_STEMS = ['trust', 'distrust', 'respect', 'contempt', 'grat', 'resent', 'warm', 'cool', 'attract', 'rival', 'fear', 'oblig', 'doubt'];
+const matterOf = (note) => new Set(sig(note).filter((w) => !STOP.has(w) && !FACET_STEMS.some((f) => w.startsWith(f))).map((w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '') : w)));
+export function overcomes(newer, older) {
+    if (OPPOSITE_FACET[newer?.facet] !== older?.facet) return false;
+    const a = matterOf(newer.note), b = matterOf(older.note);
+    return !a.size || [...a].some((w) => b.has(w));
+}
 export function regardOf(state, holder) {
     const notes = (state.memories || []).filter((m) => m.regard?.holder === holder && (m.regard.toward ?? 'pc') === 'pc')
         .map((m, i) => ({ facet: m.regard.facet, note: m.regard.note, minute: m.minute ?? 0, turn: m.turn ?? 0, i, memory: m }))
@@ -824,7 +897,7 @@ export function regardOf(state, holder) {
     let earlier = null;
     for (const n of notes) {
         if (now.some((x) => x.facet === n.facet) || (earlier && earlier.facet === n.facet)) continue;
-        if (now.some((x) => OPPOSITE_FACET[x.facet] === n.facet)) { earlier ||= n; continue; }
+        if (now.some((x) => overcomes(x, n))) { earlier ||= n; continue; }
         if (now.length < 2) now.push(n);
     }
     return { now, earlier };
@@ -851,12 +924,13 @@ export function regardText(state, holder, r = regardOf(state, holder)) {
 export function regardTurn(state, holder) {
     const notes = (state.memories || []).map((m, i) => ({ m, i })).filter(({ m }) => m.regard?.holder === holder && (m.regard.toward ?? 'pc') === 'pc')
         .sort((a, b) => (a.m.minute ?? 0) - (b.m.minute ?? 0) || (a.m.turn ?? 0) - (b.m.turn ?? 0) || a.i - b.i);
-    const stands = new Set();
+    const stands = [];
     let turn = null;
     for (const { m } of notes) {
-        const against = OPPOSITE_FACET[m.regard.facet];
-        if (against && stands.has(against)) { stands.delete(against); turn = m.id ?? `${m.turn ?? 0}:${m.minute ?? 0}`; }
-        stands.add(m.regard.facet);
+        // .282 K4 (S9): only an opposite note of the same matter is a change of mind (overcomes above)
+        const over = stands.filter((x) => overcomes(m.regard, x));
+        if (over.length) { for (const x of over) stands.splice(stands.indexOf(x), 1); turn = m.id ?? `${m.turn ?? 0}:${m.minute ?? 0}`; }
+        stands.push(m.regard);
     }
     return turn;
 }

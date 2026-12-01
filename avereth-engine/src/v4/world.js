@@ -34,7 +34,7 @@ import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS, heardNamePart } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
 // .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, sharedDevelopment, stanceShown, deniesOrRefuses, socialSince, shownBy, REGARD_FACETS, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
 import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
 import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
@@ -297,9 +297,18 @@ function anchorRefusal(s, id, p, value, anchored) {
     if (current && normText(current.o) === normText(v)) return null;
     if (!s.scene.present.includes(id)) return { rule: 'anchor_absent', why: `${p} of ${id}: a lasting trait is shown only by someone here` };
     // .281 Etappe 11 (C-1, ENT-89/136): the later encounter is the social span, not each room or place walked on to together
-    const since = socialSince(s, id);
-    if (!sharedBefore(s, id))
+    let since = socialSince(s, id);
+    // .282 K4 (S10, GPT-282-03; ENT-136, ENT-383): one who stays with him can show a lasting trait after a meaningful later
+    // experience they shared (knowledge.js sharedDevelopment: a fight both fought to its end, a contract settled with their
+    // work) – only with its habit shown (a routine fight or time alone is no trait); the encounter stays the same one
+    const later = sharedBefore(s, id);
+    const development = later ? null : sharedDevelopment(s, id);
+    if (!later && !development)
         return { rule: 'anchor_first_contact', why: `${p} of ${id}: a lasting trait only from a later encounter (nothing shared with Alaric before this encounter began; walking on together or a short absence is the same encounter)` };
+    if (development) {
+        if (!ANCHOR_HABIT.test(v)) return { rule: 'anchor_development', why: `${p} of ${id}: after a shared ${development.kind} in the same encounter, a lasting trait needs its habit shown (always, usually, every time …), not this moment's conduct` };
+        since = development.turn;
+    }
     const pcWords = String(s.entities.pc?.name || 'Alaric').split(/\s+/).filter((w) => w.length >= 3).map((w) => w.toLowerCase());
     const words = normText(v).split(/[^a-z0-9']+/).filter(Boolean);
     if (v.length > 80 || /\{pc\}|\bpc\b/i.test(v) || words.some((w) => pcWords.includes(w) || w === 'alaric') || stripOwned(v, { store: 'note' }).owned.length)
@@ -346,6 +355,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     // a gate the current delta passed (src/v4/ownership.js): only then may it reach the engine-owned kind behind it
     const grant = (gate) => step.granted?.add(gate);
     const settledAt = []; // .282 K3: the contracts settled on arriving at a hall in this reply (their report, below)
+    // .282 K4: who goes and who comes in this reply as a whole (the plan's hearing reads them, not the delta order)
+    const leavesInReply = new Set((answer?.deltas || []).filter((x) => x?.type === 'leave' && typeof x.who === 'string').map((x) => x.who));
+    const entersInReply = new Set((answer?.deltas || []).filter((x) => (x?.type === 'enter' || (x?.type === 'person.new' && x.present === true)) && typeof (x.who || x.ref) === 'string').map((x) => x.who || x.ref));
     const companyAt = new Map(); // .282 K3: who went with him at each move of this reply (emit below, latch)
     let companyMove = null;
     const emit = (e) => {
@@ -821,11 +833,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
             return 'only a fight stance moves the engine\'s attitude (kind hostile, ally or stand_down, with the reply\'s words that show it); how someone regards Alaric – gratitude, trust, liking, offence, a grudge – is regard on the memory of that moment';
         if (!personHere(who)) return `${entityLabel(s, who)}: a fight stance is shown by a person here who has noticed him`;
         if (d.kind === 'ally' && s.party?.members?.[who] && s.party.members[who].mode !== 'left') return `${entityLabel(s, who)} is in his party: the party decides their side`;
-        const shown = shownBy(s, who, prose, d.evidence);
-        if (!shown.ok) return `${entityLabel(s, who)}: the evidence does not show their own stance (${shown.why})`;
         // ENT-143: a threat, a vow or a curse in words is no enmity that may open violence; the reply must show it in
         // what they do (the attack itself stays the hostile delta's)
-        if (d.kind === 'hostile' && shown.how !== 'did') return `${entityLabel(s, who)}: words alone (a threat, a vow of revenge) are no enmity that may open violence; only what the reply shows them do`;
+        // .282 K4 (S11, GPT-281-E11-01/C.2, P1): and what it shows must be that stance: their own deed aimed at him or his
+        // side for hostile, a pledge or deed not denied for ally/stand_down (knowledge.js stanceShown); otherwise social
+        const side = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => m.who);
+        const shown = stanceShown(s, who, prose, d.evidence, d.kind, side);
+        if (!shown.ok) return `${entityLabel(s, who)}: the evidence does not show their own ${d.kind === 'hostile' ? 'hostile deed' : 'stance'} (${shown.why})`;
         return null;
     };
     const regardRefusal = (holder, r, who) => {
@@ -2172,8 +2186,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // reply has them say before going (knowledge.js spokeBeforeLeaving, the reporter's own check above);
                 // until here their words after they had left his scene (outside, among themselves) were booked and
                 // listed in his journal
-                const heard = (x) => x === reporter || s.scene.present.includes(x)
-                    || (state.scene.present.includes(x) && spokeBeforeLeaving(state, x, prose, state.scene.present, null, d.said));
+                // .282 K4 (GPT-281-E11-02, GR2 open): heard by the reply as a whole, whatever order the report lists its
+                // deltas in: one here at its start who goes in it, by what they said before going; one who stays, or
+                // comes in it, as present
+                const heard = (x) => x === reporter
+                    || (state.scene.present.includes(x) ? (![...leavesInReply].some((r) => r === x || mapRef(r) === x) || spokeBeforeLeaving(state, x, prose, state.scene.present, null, d.said))
+                        : ([...entersInReply].some((r) => r === x || mapRef(r) === x) || s.scene.present.includes(x)));
                 const speaks = (ids) => typeof d.said === 'string' && ids.some((x) => heard(x) && shownBy(s, x, prose, d.said).ok);
                 const target = d.id ? threadById(s, d.id) : null;
                 let planned = null;
@@ -2185,8 +2203,12 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     if (!occasion) { reject(d, 'plan_place', 'a plan is an intention at a known place (recall_at, a PLACES id); without one it is no plan'); break; }
                     if (!people.length) { reject(d, 'plan_people', 'a plan names the living people who intend it (who), never Alaric'); break; }
                     if (!speaks([...people, ...(reporter ? [reporter] : [])])) { reject(d, 'plan_evidence', 'a plan rests on the words of one of its people here, or of the one passing it on (said, copied from the reply)'); break; }
-                    const mode = ['concrete', 'habit', 'possibility'].includes(d.mode) ? d.mode : 'possibility';
-                    planned = { who: people, mode, ...(mode !== 'habit' && planWindow(d.window, s.clock.minute) ? { window: planWindow(d.window, s.clock.minute) } : {}), quote: d.said };
+                    // .282 K4 (GPT-281-E11-02/03): passed on by someone else (hearsay) or without a valid time it is at most a
+                    // possibility, never a firm intention that stands without end
+                    const window = planWindow(d.window, s.clock.minute);
+                    const told = ['concrete', 'habit', 'possibility'].includes(d.mode) ? d.mode : 'possibility';
+                    const mode = told === 'concrete' && (!window || (reporter && !people.includes(reporter))) ? 'possibility' : told;
+                    planned = { who: people, mode, ...(mode !== 'habit' && window ? { window } : {}), quote: d.said };
                 }
                 // Fable .279 F12 (ENT-309): a change of a listed request's or plan's place, time or terms is the typed changed
                 // of the report, said by one of its people or passed on by the reporter; a change that is not shown so is an
@@ -3255,7 +3277,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         // elsewhere in the sentence ("'This will pay for your trouble,' Tam says, and presses five copper …") decides
         // nothing; a handover clause that only promises or recounts ("he will give him five copper") still pays nothing.
         const places = ev.source?.money?.length ? ev.source.money : at ? [at] : [];
-        const notNow = places.some((r) => { const c = clauseOf(prose, r.start, r.end); return PROMISED_OR_PAST.test(prose.slice(c.start, c.end)); });
+        // .282 K4 (GPT-281-E5-06): nor a handover the clause denies ("Tam did not give Alaric five copper"), nor money words
+        // a promise leads into with a colon ("Tam promised: five copper tomorrow")
+        const notNow = places.some((r) => {
+            const c = clauseOf(prose, r.start, r.end);
+            const clause = prose.slice(c.start, c.end);
+            const lead = prose[c.start - 1] === ':' ? prose.slice(clauseOf(prose, c.start - 2, c.start - 2).start, c.start) : '';
+            return PROMISED_OR_PAST.test(clause) || deniesOrRefuses(clause) || /\b(?:promis\w*|swears?|swore|vows?|vowed|pledges?|pledged|offers?|offered)\b/i.test(lead);
+        });
         if (ev.state !== 'verified' || notNow)
             return refuse('coin_evidence', ev.state === 'incomplete' ? 'the handed-over amount is not complete in the reply' : 'a gift needs the exact words of a current handover with its full amount; promises, recounts and invented quotes do not pay', 'the reply does not show this amount handed over now');
         if (from === 'pc') { reject(d, 'coin', 'Alaric does not gift himself coin'); return; }

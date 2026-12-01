@@ -204,7 +204,12 @@ export function threadEvents(state, th, { at, src, place = null, prose = '' }) {
     // and a copy of its parties are no proof). What cannot be told apart deterministically (another matter of the same
     // people) stays the extractor's.
     const agreement = cur && AGREEMENTS.has(cur.kind);
-    if (agreement && th.id && !reported) {
+    // .282 K4 (GPT-281-E11-02): a plan keeps its people as an agreement does: an update, its settlement or a new intention
+    // under its id comes from the same people (or the one who passed it on, reported); a settled plan stays history – a new
+    // intention is a plan of its own (id null)
+    if (cur?.kind === 'plan' && th.id && cur.status === 'resolved' && status === 'open' && !reported)
+        return { events: [], reject: `thread identity: ${cur.id} is a settled plan; a new intention is a plan of its own (id null)` };
+    if ((agreement || cur?.kind === 'plan') && th.id && !reported) {
         const stored = (cur.who || []).filter((x) => x !== 'pc');
         const reported = (Array.isArray(th.who) ? th.who : []).filter((x) => x !== 'pc');
         const others = reported.filter((x) => !stored.includes(x));
@@ -263,10 +268,13 @@ function planChanged(state, cur, th, { at, src, place }) {
     const by = th.reporter || null;
     const old = { ...cur, status: 'resolved', updated: at, resolution: `changed: ${String(th.text)}`, report: { text: String(th.text), by, at, source: src, kind: 'change' } };
     const id = newThreadId({ ...state, threads: { ...state.threads, [cur.id]: old } });
-    const window = th.window || cur.window || null;
+    // .282 K4 (GPT-281-E11-03): a change to a habit inherits no date of the old plan; a firm plan without a time is a possibility
+    const habit = (th.mode || cur.mode) === 'habit';
+    const window = habit ? null : th.window || cur.window || null;
+    const told = th.mode || cur.mode || 'possibility';
     const next = {
         id, text: String(th.text), kind: 'plan', status: 'open', since: at, updated: at, source: src, at: place ?? null,
-        recall_at: th.recall_at || cur.recall_at, ...(window ? { window } : {}), mode: th.mode || cur.mode || 'possibility',
+        recall_at: th.recall_at || cur.recall_at, ...(window ? { window } : {}), mode: told === 'concrete' && !window ? 'possibility' : told,
         ...(th.quote ? { quote: th.quote } : {}), ...(cur.who ? { who: cur.who } : {}), changed_from: cur.id,
         ...(by ? { report: { text: String(th.text), by, at, source: src } } : {}),
     };

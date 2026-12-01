@@ -69,3 +69,24 @@
 **Angepasste Tests (S14, begründet).** `fix159_board` (Doppelfehler: jetzt Brett mit Engine-Einstiegsjagd statt keinem Brett), `user08_entry_board` (Wolfsrudel am Fährweg → einzelner Wolf; Problemfälle 4/5 Aushänge), `user09_10_daily` (5 statt 4 Aushänge), Versionsprüfungen `board-5.7` (`r281_contract_v2`, `r281_campaign`, `patch841`); `r281_hint_slot` „2F switch“: gemessene Interpreterzeit wie im Replay ignoriert (Flake).
 
 **Grenzen.** Findet sich in der Antwort kein Jagdort, an dem ein schwaches Level-1-Individuum alle Prüfungen besteht (etwa nur fest besiedelte Orte anderer Art), bleibt das Brett ohne Einstiegsjagd; das wird als Notiz (`notes`, „S14 limit“) ausgewiesen, nicht als Erfüllung ausgegeben. Bericht bei Abrechnung erreicht Personen, die bis zum Ende der Antwort in der Halle gezeigt werden; nach Verlassen der Halle nicht mehr.
+
+---
+
+## K4 – Soziale und mechanische Autorität (S9, S10, S11, GPT-282-03)
+
+**Ausgangsursache.** Typisierte soziale Meldungen wurden auf „Textstelle stammt von der Person“ geprüft, nicht darauf, ob der Inhalt das gemeldete `kind` belegt (Haltung, Meinungswechsel, Pläne, Zitate, Geldübergabe).
+
+**Änderungen.**
+- `knowledge.js stanceShown` (P1, S11): `hostile` verlangt eine eigene Tat der Person als Handelnde (kein Passiv „was struck by“), gerichtet gegen Alaric oder seine Seite (Name oder him/his), nicht verneint; `ally` eine nicht verneinte Zusage/Tat; `stand_down` darf das Ende verneinend sagen. Über vorhandene Akteurs-, Namens- und Polaritätsleser; unklar bleibt sozial (`attitude_social`). `world.js stanceRefusal` nutzt sie; `attackCommitted`, Drohungsregel (ENT-143) und Parteiregel (§9 Nr. 32) unverändert.
+- `knowledge.js overcomes` (S9, C.3): Gegenfacette überwindet nur im selben Sachbezug (geteiltes Sachwort der Notizen; eine allgemeine neuere Notiz überwindet jede ältere Gegenfacette); `regardOf` und `regardTurn` (Einladungsschlüssel) lesen dieselbe Regel.
+- Pläne (`threads.js`, `world.js`): Aktualisierung/Abschluss unter einer Plan-ID nur durch dieselben Personen oder ihren Übermittler; ein abgeschlossener Plan wird nicht unter seiner ID wiedereröffnet; Hörensagen und „concrete“ ohne gültiges Fenster werden als Möglichkeit gebucht; Wechsel zu `habit` erbt kein Datum; Hörprüfung liest Abgänge/Ankünfte der ganzen Antwort (unabhängig von der Delta-Reihenfolge).
+- S10/GPT-282-03 (`knowledge.js sharedDevelopment`, `world.js anchorRefusal`): Ein bis zum Ende gemeinsam gefochtener Kampf oder eine abgerechnete Vertragsarbeit der Person in der laufenden sozialen Spanne (nach früher Geteiltem) eröffnet einen späteren Anlass für einen Persönlichkeitsanker – nur mit gezeigter Gewohnheit (always/usually …); Augenblicksverhalten nach einem Routinekampf oder Zeit allein genügen nicht. Die soziale Spanne (und damit eine Händlerbegegnung) bleibt unverändert.
+- Zitate und Übergaben: `invitationShare` – ein Anteil nach seiner Quote bedingt sie weiter (beides → Gespräch); vorher genannt und verworfen bleibt dahinter (.280). `spokeBeforeLeaving` – Zahlen der Aussage (Level 2) müssen im Zitat stehen. `giftFree` – verneinte Übergabe oder ein mit Doppelpunkt eingeleitetes Versprechen zahlt nicht.
+
+**Befunde erledigt:** GPT-281-E11-01 (C.2, P1), E11-02, E11-03, E11-07 (C.3), E4-04, E5-06, GR2-offen „Plan-Hörtest Delta-Reihenfolge“; S9, S10, S11 umgesetzt; E4-03 teilweise (Zahlen).
+
+**Rot/Grün.** `tests/v4/r282_k4.test.js` (5 Tests): auf `8d49ec3a` 5/5 rot, jetzt grün.
+
+**Angepasste Tests (S9, begründet).** `r281_c1` Projektion und `r281_c3` Wiederholungssperre: die Dankesnotiz trägt jetzt denselben Sachbezug wie der Groll (geteiltes Sachwort); zusätzlich Gegenprobe „Kräuterwissen vs. Zahlungsehrlichkeit“ (stehen nebeneinander).
+
+**Grenzen.** E4-03 „The weather is fine“ als wörtliche Kopie für ein Führungsangebot ist ohne Klassifikator nicht von einer Paraphrase zu trennen (GPT-280-04 schützt Paraphrasen); umgesetzt ist nur die Zahlenbindung (Beobachtungspunkt). Ein gleichsinniger Meinungswechsel ohne geteiltes Sachwort bleibt konservativ nebeneinander stehen (Einladung bleibt gesperrt, bis eine andere relevante Änderung eintritt). Der PULSE-Halt als dritter S10-Kandidat ist nicht eigens erfasst (Kampf und Vertrag decken die häufigen Fälle).

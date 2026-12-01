@@ -16,7 +16,7 @@ import { sideOf } from '../../src/v4/scene_handles.js';
 import { applyEvent } from '../../src/state.js';
 import { foldChat } from '../../src/host.js';
 import { prepareGenerationAsync } from '../../src/v4/runtime.js';
-import { regardOf, regardText, salience } from '../../src/knowledge.js';
+import { regardOf, regardText, salience, regardTurn } from '../../src/knowledge.js';
 import { buildContext } from '../../src/context.js';
 import { peopleModel } from '../../src/ui/model/people.js';
 import { runCommands } from '../../src/commands.js';
@@ -173,9 +173,10 @@ test('C-1 Projektion (H-04, S-02, S-03; ENT-145, ENT-147): at most two current f
     const r = regardOf(s, 'npc.brenna');
     assert.deepEqual([r.now.map((n) => n.facet), r.earlier], [['resentment', 'respect'], null]);
     assert.equal(regardText(s, 'npc.brenna'), 'resentment – thinks he cheated her of a fair share (D2); respect – thinks he keeps his head in a fight (D1)');
-    // a later note of the opposite facet makes the older one history (GPT-C-04); time alone changes nothing
+    // a later note of the opposite facet in the same matter makes the older one history (GPT-C-04; .282 K4, S9: the same
+    // matter – here her fair share); time alone changes nothing
     at(1440);
-    add([mem(1, note('gratitude', 'grateful he paid her the difference', 'Fair is fair. I owe you for that'), 'Brenna thanked Alaric for the difference')],
+    add([mem(1, note('gratitude', 'grateful he paid her fair share after all', 'Fair is fair. I owe you for that'), 'Brenna thanked Alaric for the difference')],
         'Brenna weighed the coins he gave her. "Fair is fair. I owe you for that," she said.');
     const later = regardOf(s, 'npc.brenna');
     assert.deepEqual([later.now.map((n) => n.facet), later.earlier?.facet], [['gratitude', 'respect'], 'resentment']);
@@ -187,7 +188,7 @@ test('C-1 Projektion (H-04, S-02, S-03; ENT-145, ENT-147): at most two current f
     // the narrator's card: each person carries only the notes of their own (S-03), the regard row first of the recall
     const ctx = buildContext(s, content, { input: 'I talk to Brenna and Doran', outcome: s.last?.outcome, budget: 2600 });
     const card = (id) => { const lines = ctx.text.split('\n'); const i = lines.findIndex((l) => l.startsWith('• ') && l.includes(`[${id}]`)); return lines.slice(i, i + 6).filter((l, k) => k === 0 || l.startsWith('  ')).join('\n'); };
-    assert.match(card('npc.brenna'), /\n {2}regard: gratitude – grateful he paid her the difference \(D3\); respect – thinks he keeps his head in a fight \(D1\); earlier: resentment/);
+    assert.match(card('npc.brenna'), /\n {2}regard: gratitude – grateful he paid her fair share after all \(D3\); respect – thinks he keeps his head in a fight \(D1\); earlier: resentment/);
     assert.ok(!card('npc.brenna').includes('doubts the mage'));
     assert.match(card('npc.doran'), /\n {2}regard: distrust – doubts the mage is worth a share \(D3\)/);
     assert.ok(!card('npc.doran').includes('grateful'));
@@ -197,6 +198,13 @@ test('C-1 Projektion (H-04, S-02, S-03; ENT-145, ENT-147): at most two current f
     // the player's views (S-02, ENT-147): no hidden note, no facet, no stance number
     const shown = JSON.stringify(peopleModel(s, content)) + runCommands(structuredClone(s), content, '#npc Brenna').panels.join('\n') + runCommands(structuredClone(s), content, '#npc Doran').panels.join('\n');
     for (const hidden of ['thinks he keeps his head', 'grateful he paid', 'doubts the mage', 'resentment', 'distrust', 'regard']) assert.ok(!shown.includes(hidden), hidden);
+    // .282 K4 (S9, GPT-281-E11-07/C.3): an opposite note of another matter stands beside the old one, no change of mind
+    const herbs = structuredClone(s);
+    const doubt = world(herbs, [mem(1, note('distrust', 'doubts his honesty about payment', 'You count coin too quickly', 'npc.doran'), 'Doran watched Alaric count the coins', ['npc.doran', 'pc'])], 'Doran frowned. "You count coin too quickly," Doran said.').state;
+    applyEvent(doubt, { t: 'time.advanced', d: { minutes: 60, why: 'wait' } });
+    const trust = world(doubt, [mem(1, note('trust', 'trusts his knowledge of healing herbs', 'You know your herbs, I give you that', 'npc.doran'), 'Doran watched Alaric bind the wound', ['npc.doran', 'pc'])], 'Doran nodded. "You know your herbs, I give you that," Doran said.').state;
+    assert.deepEqual(regardOf(trust, 'npc.doran').now.map((n) => n.facet).sort(), ['distrust', 'trust'], 'until .281: the trust in his herbs made his doubts about payment history');
+    assert.equal(regardTurn(trust, 'npc.doran'), null, 'until .281: a change of mind');
 });
 
 // ------------------------------------------------------------------------------------------- the social span (§4.4)

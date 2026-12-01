@@ -162,6 +162,16 @@ export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the 
  * team up" with the quote "Fifty-fifty and we team up" is the equal share).
  */
 export function invitationShare(quote, message) {
+    // .282 K4 (GPT-281-E4-04): his quote is a part of his message; a share his message names after it still conditions it
+    // ("Fifty-fifty and we team up, but I want 60% of the loot"): both, talk. What he named before the quote and set aside
+    // with it ("Sixty-forty? No. Fifty-fifty") stays behind it, as before
+    const q = String(quote || ''), m = String(message || '');
+    const at = q && m ? m.toLowerCase().indexOf(q.toLowerCase()) : -1;
+    if (at >= 0) {
+        const after = shareOf(m.slice(at + q.length));
+        const own = shareOf(q);
+        if (after.odd && own.equal && !own.odd) return { odd: after.odd, mixed: true };
+    }
     for (const words of [quote, message].map((w) => String(w || '')).filter(Boolean)) {
         const { odd, equal } = shareOf(words);
         if (odd && !equal) return { odd };

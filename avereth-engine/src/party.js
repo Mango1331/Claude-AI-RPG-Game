@@ -51,14 +51,30 @@ export function unsupportedShare(words) {
     const m = UNSUPPORTED_SHARE.exec(String(words || ''));
     return m ? m[0] : null;
 }
-const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
+export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
 // .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
 const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\b/i;
+/**
+ * .279 (GPT-279-01): the share his own words of this invitation name, whatever the planner called the step: { odd } for
+ * one the engine cannot book (60:40, a percentage: talk), { equal: true } for the ordinary equal share, else null. His
+ * quote of the step decides; the whole message only when the quote names no share ("Sixty-forty? No. Fifty-fifty and we
+ * team up" with the quote "Fifty-fifty and we team up" is the equal share).
+ */
+export function invitationShare(quote, message) {
+    for (const words of [quote, message].map((w) => String(w || '')).filter(Boolean)) {
+        const odd = unsupportedShare(words), equal = EQUAL_SPLIT.test(words);
+        if (odd && !equal) return { odd };
+        if (equal && !odd) return { equal: true };
+        if (odd && equal) return null;
+    }
+    return null;
+}
 /** Is this the ordinary equal share of a party he and this one partner would form (nothing else named)? */
-export function ordinaryEqualSplit(s, words, who) {
+export function ordinaryEqualSplit(s, words, who, quote = null) {
     const others = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left' && m.who !== who).length;
-    return others === 0 && EQUAL_SPLIT.test(String(words || '')) && !unsupportedShare(words)
-        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(String(words || ''));
+    const own = quote && EQUAL_SPLIT.test(String(quote)) ? String(quote) : String(words || '');
+    return others === 0 && !!invitationShare(quote, words)?.equal
+        && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(own);
 }
 
 // A quote belongs to one paragraph of dialogue. A named tag or the speaker's

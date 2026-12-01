@@ -9,6 +9,8 @@
 // NPCs never read world truth directly: the context builder only shows them their own knowledge rows.
 import { normText, hash32, formatClock } from './util.js';
 import { sceneHandle } from './v4/scene_handles.js';
+import { SPEECH_TAG } from './v4/finance_evidence.js';
+import { narratedEvent } from './v4/narration_evidence.js';
 
 // Predicates are normalised so that "state"/"condition" and "status" are the same slot. FUNCTIONAL predicates hold
 // one current value per subject (a new value ends the old one); all other predicates may hold several values.
@@ -235,40 +237,80 @@ function mentionsIn(state, ids, text, skip = new Set()) {
     return out.sort((a, b) => a.at - b.at);
 }
 const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.full) || (spoken(text, parts.given) && spoken(text, parts.surname)) : spoken(text, parts[part]));
+// .279 (GPT-279-02..04): one reading of the reply's evidence, for who says a name, who reads a document and who leaves
+// after saying what: the quotes of a paragraph with their speaker by the tag at the quote (the shared speech verbs and
+// passages of finance_evidence.js), a reading sentence as a narrated event (narration_evidence.js: not negated, planned,
+// remembered or hearsay), a document by what its own record carries.
+const lastSentence = (text) => String(text).split(/(?<=[.!?…])\s+/).at(-1) || '';
+const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPEECH_TAG}\\b`, 'i');
 /**
- * Who speaks this quote: the person its own sentence attributes it to (the first one named after it, "… ," the clerk
- * says; else the last one named before it, The clerk said, "…"; a pronoun there is the last person named before it in
- * the paragraph), or null.
+ * The quotes of one paragraph and who speaks each: a tag before it (the sentence names its speaker and leads into the
+ * quote with a comma or colon: Maren whispered, "…"); a tag after a quote left open ("…," Dole said; "…!" Dole
+ * whispered; "…," she said); else the same speaker going on when nobody else is named since their quote, or the one
+ * person named in the sentence right before it (Dole grinned. "…"). A name in the sentence after a closed quote is no
+ * tag ("Alaric." Dole looked startled.).
  */
-function speakerOf(state, people, para, at, end) {
-    const after = para.slice(end).split(/(?<=[.!?…])\s/)[0];
-    const before = para.slice(0, at);
-    // a tag led by a pronoun ('," she said, and pushed one stack across to Dole') is the person told of before it, not
-    // the next name in the sentence
-    const tagged = PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, ''));
-    const firstAfter = tagged ? null : mentionsIn(state, people, after)[0];
-    if (firstAfter) return firstAfter.id;
-    const sentence = before.slice(Math.max(before.lastIndexOf('. '), before.lastIndexOf('! '), before.lastIndexOf('? '), before.lastIndexOf('\u201d '), -1) + 1);
-    const lastBefore = mentionsIn(state, people, sentence).at(-1);
-    if (lastBefore) return lastBefore.id;
-    if (PRONOUN.test(after.replace(/^[\s,.;:!?—–-]+/, '')) || PRONOUN.test(sentence.trim())) return mentionsIn(state, people, before).at(-1)?.id || null;
-    return null;
+function quotesIn(state, people, para) {
+    const plain = para.replace(QUOTES, (m) => ' '.repeat(m.length));
+    const out = [];
+    let prev = null;
+    for (const q of para.matchAll(QUOTES)) {
+        const at = q.index, end = at + q[0].length, text = q[1].trim();
+        const clause = lastSentence(plain.slice(0, at));
+        const lastNamed = (upto) => mentionsIn(state, people, plain.slice(0, upto)).at(-1)?.id || null;
+        let by = null;
+        if (/[,:]\s*$/.test(clause)) {
+            const m = mentionsIn(state, people, clause)[0];
+            by = m ? m.id : PRONOUN.test(clause) ? lastNamed(at - clause.length) : null;
+        }
+        if (!by && /[,?!—–…-]$/.test(text)) {
+            const tag = /^\s*([^.!?;:]*)/.exec(plain.slice(end))[1];
+            const words = tag.trim().split(/\s+/).filter(Boolean);
+            if (words.length && (text.endsWith(',') || SPOKEN_AFTER.test(tag) || words.length <= 2)) {
+                const m = mentionsIn(state, people, tag)[0];
+                if (m && tag.slice(0, m.at).trim().split(/\s+/).filter(Boolean).length <= 1) by = m.id;
+                else if (!m && PRONOUN.test(tag)) by = lastNamed(at);
+            }
+        }
+        if (!by) {
+            const since = plain.slice(prev ? prev.end : 0, at);
+            const named = new Set(mentionsIn(state, people, since).map((m) => m.id));
+            if (prev?.by && !named.size) by = prev.by;
+            else {
+                const beat = new Set(mentionsIn(state, people, clause.trim() ? clause : lastSentence(since.trim())).map((m) => m.id));
+                if (beat.size === 1) by = [...beat][0];
+            }
+        }
+        out.push({ at, end, text, by });
+        prev = out.at(-1);
+    }
+    return out;
 }
 /**
  * Does this person say the name in their own direct speech in this reply? With a reported speaker (explicit), a quote
- * no sentence attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph
- * just before it ("Alaric. Two of you." after the keeper took his plate).
+ * no tag attributes to anyone, in a paragraph that names nobody, continues the speaker named in the paragraph just before
+ * it ("Alaric. Two of you." after the keeper took his plate).
  */
 function speaksName(state, id, part, prose, people, { explicit = false } = {}) {
     const parts = pcNameParts(state);
     const paras = paragraphs(prose);
-    return paras.some((para, i) => [...para.matchAll(QUOTES)].some((q) => {
-        if (!namedIn(q[1], parts, part)) return false;
-        const by = speakerOf(state, people, para, q.index, q.index + q[0].length);
-        if (by) return by === id;
+    return paras.some((para, i) => quotesIn(state, people, para).some((q) => {
+        if (!namedIn(q.text, parts, part)) return false;
+        if (q.by) return q.by === id;
         if (!explicit || mentionsIn(state, people, para.replace(QUOTES, ' ')).length) return false;
         return mentionsIn(state, people, paras[i - 1] || '').at(-1)?.id === id;
     }));
+}
+/**
+ * .279 (GPT-279-02): does this document of his carry this value? The Guild plate is his registration and carries his
+ * names; any other document carries only what its own record names (its name, its marks). No other store of documents.
+ */
+export function documentCarries(state, doc, value) {
+    const flat = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+    const v = flat(value);
+    if (!doc || !v) return false;
+    if (doc.id === 'obj.guild_plate' && Object.values(pcNameParts(state)).some((n) => n && flat(n) === v)) return true;
+    return ` ${flat([doc.name, ...(doc.marks || []).map((m) => m.text), doc.desc, doc.text].filter(Boolean).join(' '))} `.includes(` ${v} `);
 }
 /** Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence? */
 function readsDocument(state, id, doc, prose, people) {
@@ -283,6 +325,10 @@ function readsDocument(state, id, doc, prose, people) {
             seen += ` ${sentence}`;
             const t = ` ${normText(sentence).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
             if (!t.includes(` ${label} `) || !READING.test(sentence)) return false;
+            // a reading the reply tells as happening: the reader's own clause up to the document (not "did not read", not
+            // planned or remembered); the document's own words (a letter, a message) are what is read, no hearsay
+            const head = sentence.slice(0, Math.max(0, normText(sentence).indexOf(label.split(' ')[0]))).replace(QUOTES, ' ').trim();
+            if (!narratedEvent(prose, head.split(/\s+/).length >= 2 ? head : sentence, { minWords: 2 }).ok) return false;
             const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
             // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
             // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
@@ -296,18 +342,23 @@ function readsDocument(state, id, doc, prose, people) {
 // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
 const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
 /**
- * Does this reply have this person say something in their own direct speech before it tells them leaving? A speaker who
- * goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing his
- * leave first); being here at the start is no licence for anything later. Without a sentence of leaving, their speech is
- * enough.
+ * Did this person say the reported statement in their own direct speech before the reply tells them leaving? A speaker
+ * who goes in the same reply keeps what they said before going (User22 M54: Dole's offer at the door, the report listing
+ * his leave first). .279 (GPT-279-04): the statement the report gives (a thread's text) is matched to their own quote by
+ * its words; another remark before the leaving is no licence, and nothing said after it counts. Being here at the start
+ * licenses nothing. Without a sentence of leaving, their saying it is enough.
  */
-export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || []) {
+export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null) {
     const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
+    const stem = (w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '') : w);
+    const words = (t) => new Set(sig(t).map(stem));
+    const told = statement ? words(statement) : null;
+    const means = (text) => !told || [...words(text)].filter((w) => told.has(w)).length >= 2;
     let offset = 0, said = null, left = null;
     for (const para of paragraphs(prose)) {
         const at = String(prose).indexOf(para, offset);
         offset = at + para.length;
-        for (const q of para.matchAll(QUOTES)) if (said === null && speakerOf(state, people, para, q.index, q.index + q[0].length) === id) said = at + q.index;
+        for (const q of quotesIn(state, people, para)) if (said === null && q.by === id && means(q.text)) said = at + q.at;
         if (left === null && mentionsIn(state, people, para).some((m) => m.id === id)) {
             const outside = para.replace(QUOTES, (m) => ' '.repeat(m.length));
             const d = DEPARTURE.exec(outside);
@@ -341,14 +392,20 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
     // a legacy V3 campaign keeps no such things and takes the reply's word for a thing read, as before
     if (from && !doc && !state.entities[from] && state.meta?.runtime !== 'v4') return { source: 'witnessed' };
     if (from && !doc) return { why: `"${String(from).slice(0, 40)}" is no person here and no document of his he holds` };
+    if (doc && !documentCarries(state, doc, parts[part])) return { why: `his ${doc.name} does not carry this name` };
     if (doc) return readsDocument(state, who, doc, prose, people) ? { source: `read:${doc.id}` } : { why: `the reply does not show ${who} reading or being shown his ${doc.name}` };
     // no source reported: what the reply itself shows (his own words; a knower saying it; a document of his read)
     if (said) return { source: 'told:pc' };
     const teller = [...here].find((id) => knower(id) && speaksName(state, id, part, prose, people));
     if (teller) return { source: `told:${teller}` };
-    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && readsDocument(state, who, o, prose, people));
+    const read = Object.values(state.objects || {}).find((o) => o.holder?.entity === 'pc' && o.kind === 'document' && documentCarries(state, o, parts[part]) && readsDocument(state, who, o, prose, people));
     if (read) return { source: `read:${read.id}` };
     return { why: 'not said by him this turn, not said by someone here who knows it, not read on a document of his' };
+}
+/** .279 (GPT-279-02): a reading as a source of any other fact: the document carries the value, the reply shows it read. */
+export function documentReading(state, who, doc, value, prose, present = state.scene?.present || []) {
+    const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities?.[id]);
+    return documentCarries(state, doc, value) && readsDocument(state, who, doc, prose, people);
 }
 /** The source string of pcNameSourceCheck, or null. */
 export function pcNameSource(state, who, part, opts = {}) {

@@ -406,8 +406,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         drawTacticAsk(s,!!d);
         updateStatus();
     }
-    // .279 (K4.1, variant C): the chosen target and the reach of the chosen attack in the combat line, and under each
-    // band to Alaric the band to that target; all from the panel's own data (lineBand), no distance measured here
+    // .279 (K4.1, variant C; GPT-279-06): the chosen target's marker and the reach of the chosen attack in the passive
+    // combat line, and under each band to Alaric the band to that target; all from the panel's own data (lineBand), no
+    // distance measured here. The line has no buttons: choosing stays with the table and the skill row.
     function markLine(){
         const line=activePanel?.querySelector('[data-line-bands]');
         if(!line)return;
@@ -418,6 +419,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const of=choice.target?bands[choice.target] || {}:{};
         const name=choice.target?[...activePanel.querySelectorAll('[data-avereth-select-target]')].find(b=>b.dataset.averethSelectTarget===choice.target)?.firstChild?.textContent?.trim():'';
         activePanel.querySelectorAll('[data-line-of]').forEach(el=>{const b=of[el.dataset.lineOf];el.textContent=b && name?`to ${name}: ${b}`:'';});
+        line.querySelectorAll('[data-line-id]').forEach(el=>el.toggleAttribute('data-line-chosen',!!choice.target && el.dataset.lineId===choice.target));
     }
     // .279 (K4.2): "Taktik anfragen" in the action draft: the party tab's request (same options, same command)
     let tacticStamp=null;

@@ -2,7 +2,7 @@ import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
 import { truth } from '../knowledge.js';
 import { Dice } from '../rng.js';
-import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment } from '../party.js';
+import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk } from '../party.js';
 import { payClaim, vestQuest } from '../party_rewards.js';
 import { contractReady } from './guild.js';
 import {canFight} from '../party_line.js';
@@ -72,7 +72,7 @@ export function partyControls(s, content = null) {
     return actions;
 }
 
-export async function partyControl(before,content,{act,ref='',source,revision,proposal},ask) {
+export async function partyControl(before,content,{act,ref='',source,revision,proposal,quote=null},ask) {
     const s=structuredClone(before),events=[],dice=Dice.from(s);
     const emit=e=>{applyEvent(s,e);events.push(e);};
     let call;
@@ -151,6 +151,10 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         ...(proposal?[proposal.quest,proposal.amount,proposal.share,proposal.due,proposal.goods]:[])]);
     if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && a.situation===situation))
         return result(person.name+' has already declined this invitation.');
+    // .279 (GPT-279-01): a share the engine cannot book in his own words of this invitation is talk, however the planner
+    // named the step (invite or offer): told as such before any partner decision, nothing booked
+    const odd=invitationShare(proposal?.quote ?? quote, source)?.odd;
+    if(odd) return result(shareTalk(odd));
     let offered;
     if(proposal){
         const checked=partyDecision(s,content,{...proposal,act:'offer'},source,'pc',e=>{

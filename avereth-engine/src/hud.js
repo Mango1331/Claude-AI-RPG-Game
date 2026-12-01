@@ -262,32 +262,28 @@ function effectShort(skill) {
 }
 
 /**
- * .279 (K4.1, User22 R5/U4): the combat line. Wide: the line itself (variant B), each point with its band to Alaric,
- * figures stacked where they stand, a dashed mark where one stood before it moved since his last action. Narrow: the
- * line folds away and the target table below is the list (variant D). The chosen target and the reach of the chosen
- * attack are marked by the action composer (variant C) from these data: the figure buttons are the table's own target
- * buttons, data-line-reach is each point's band to Alaric, data-line-bands the band between every two figures. All
+ * .279 (K4.1, User22 R5/U4; GPT-279-06): the combat line, a passive position overview. A thin track with its seven
+ * points (each with its band to Alaric), a small marker per figure in its side's colour and shape with its name under
+ * the point, several figures on one point side by side, a faint hollow ring where one stood before it moved since his
+ * last action. No buttons and no HP: choosing stays with the table and the skill row; the action composer only
+ * highlights the chosen target's marker (data-line-id) and shades the points the chosen attack reaches
+ * (data-line-reach, data-line-range), and writes the band to the chosen target into the table (data-line-bands). All
  * values come from src/ui/model/combat_line.js (enc.line.x, lineBand); nothing here measures a distance.
  */
 function combatLineHtml(line) {
     const attr = (v) => esc(v).replace(/"/g, '&quot;');
     const side = (f) => (f.side === 'pc' ? 'pc' : f.side === 'hostile' ? 'hostile' : f.side === 'ally' ? 'ally' : 'other');
-    const hp = (f) => (f.hp === null ? '' : ` <small class="avereth-line-hp">${f.hp}/${f.max}</small>`);
-    const fig = (f) => {
-        const tip = f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`;
-        const cls = `avereth-line-fig avereth-line-${side(f)}${f.moveOnly ? ' avereth-line-moveonly' : ''}`;
-        return f.side === 'pc'
-            ? `<span class="${cls}" title="${attr(tip)}">Alaric${hp(f)}</span>`
-            : `<button type="button" class="${cls}" data-avereth-select-target="${esc(f.id)}" title="${attr(tip)}">${esc(f.label)}${hp(f)}</button>`;
-    };
-    const ghost = (f) => `<span class="avereth-line-fig avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}">${esc(f.label)} <small>before</small></span>`;
-    const cells = line.cells.map((c) => {
+    const tip = (f) => (f.side === 'pc' ? 'Alaric' : `${f.label} · ${f.toPc} from Alaric${f.moveOnly ? ' · moved without attacking' : ''}`);
+    const dot = (f) => `<span class="avereth-line-dot avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}"></span>`;
+    const ghost = (f) => `<span class="avereth-line-dot avereth-line-ghost avereth-line-${side(f)}" title="${attr(`${f.label} stood here before moving`)}"></span>`;
+    const name = (f) => `<span class="avereth-line-name avereth-line-${side(f)}" data-line-id="${attr(f.id)}" title="${attr(tip(f))}">${esc(f.label)}</span>`;
+    const points = line.cells.map((c) => {
         const here = line.figures.filter((f) => f.x === c.x);
         const was = line.figures.filter((f) => f.before === c.x);
-        return `<div class="avereth-line-cell${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}"><span class="avereth-line-band" title="${attr(`${c.band} from Alaric`)}">${esc(c.band)}</span>${here.map(fig).join('')}${was.map(ghost).join('')}</div>`;
+        return `<div class="avereth-line-point${here.length > 1 ? ' avereth-line-stack' : ''}" data-line-reach="${bandRank(c.band)}" title="${attr(`${c.band} from Alaric`)}"><span class="avereth-line-band">${esc(c.band)}</span><span class="avereth-line-dots">${here.map(dot).join('')}${was.map(ghost).join('')}</span>${here.length ? `<span class="avereth-line-names">${here.map(name).join('')}</span>` : ''}</div>`;
     }).join('');
-    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <strong class="avereth-line-moveonly-note">moved, no attack</strong>' : ''}`).join(' · ');
-    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · bands from Alaric · same field = ENGAGED</div><div class="avereth-line-grid">${cells}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
+    const moves = line.moved.map((m) => `${esc(m.label)} ${esc(m.from)} → ${esc(m.to)}${m.moveOnly ? ' <span class="avereth-line-moveonly-note">(moved, no attack)</span>' : ''}`).join(' · ');
+    return `<div class="avereth-line" data-line-bands="${attr(JSON.stringify(line.bands))}" data-line-range=""><div class="avereth-line-title"><strong>Line</strong> · same point = ENGAGED</div><div class="avereth-line-track">${points}</div>${moves ? `<div class="avereth-line-moves">Since your last action: ${moves}</div>` : ''}</div>`;
 }
 
 function combatHud(state, content) {

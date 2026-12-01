@@ -33,7 +33,7 @@ import { travelManaEvent } from './commands.js';
 import { deriveCharacter } from '../derived.js';
 import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
 import { sceneHandle } from './scene_handles.js';
-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving } from '../knowledge.js';
+import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading } from '../knowledge.js';
 // .279 (K1.2): the predicates of a name
 const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
 import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
@@ -300,20 +300,39 @@ function noRoleWords(answer) {
 const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
 const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
 const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
-function toldOnTheWay(prose, d) {
+/**
+ * .279 (GPT-278-02, GPT-279-05): where the reply's order puts a newcomer with no place of its own, read from the sentence
+ * that first names it: whether that sentence tells the road, whether the reply told him on the way before it or tells it
+ * after it, and whether it had him arrive before it. The newcomer's own words ("a road guard") are no cue.
+ */
+function newcomerChronology(prose, d) {
     const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
-    const words = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string')
-        .flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w));
-    if (!words.length) return false;
-    const sentences = text.split(/(?<=[.!?…])\s+|\n+/);
-    const names = (t) => { const low = normText(t); return words.some((w) => new RegExp(`(?:^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(low)); };
-    const at = sentences.findIndex(names);
-    if (at < 0) return false;
-    if (ON_THE_WAY.test(sentences[at])) return true;
-    const before = sentences.slice(0, at).join(' ');
-    const road = ON_THE_WAY.exec(before);
-    return !!road && !ARRIVING.test(before.slice(road.index));
+    const phrases = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string' && x.trim());
+    // it is found by its own words that are no word of the way ("guard" of "road guard"; "road" is the road's)
+    const words = [...new Set(phrases.flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w) && !ON_THE_WAY.test(w) && !ARRIVING.test(w)))];
+    if (!words.length) return null;
+    const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const own = new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.map(esc).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+    const first = text.search(own);
+    if (first < 0) return null;
+    // its whole phrases and its own words are no cue ("a road guard greets him": no road told)
+    const phrase = new RegExp(`(?<![\\p{L}\\p{N}])(?:${phrases.map((x) => esc(normText(x).replace(/\s+/g, ' ').trim()).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+    const plain = text.replace(phrase, (m) => ' '.repeat(m.length)).replace(own, (m) => ' '.repeat(m.length));
+    const from = Math.max(...['.', '!', '?', '…', '\n'].map((c) => text.lastIndexOf(c, first))) + 1;
+    const stop = /[.!?…\n]/.exec(text.slice(first));
+    const to = stop ? first + stop.index + 1 : text.length;
+    const road = (a, b) => ON_THE_WAY.test(plain.slice(a, b));
+    return { inSentence: road(from, to), before: road(0, from), after: road(to, text.length), arrivedBefore: ARRIVING.test(plain.slice(0, first)) };
 }
+/** On the way: the sentence naming it tells the road, or the reply had him on the way before it and not yet arrived. */
+function toldOnTheWay(prose, d) {
+    const c = newcomerChronology(prose, d);
+    return !!c && !c.arrivedBefore && (c.inSentence || c.before);
+}
+/** At the start: named before the reply has him set out (the road comes only after it). */
+const toldBeforeSettingOut = (prose, d) => { const c = newcomerChronology(prose, d); return !!c && !c.inSentence && !c.before && c.after; };
+/** At the end of the way: named only after the reply has him arrive. */
+const toldAfterArrival = (prose, d) => !!newcomerChronology(prose, d)?.arrivedBefore;
 
 export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
@@ -410,6 +429,21 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
     };
     const expected = answer.expected || {};
     const steps = sceneSteps(answer.deltas, s.scene.at, s, content, explicitTravel);
+    // .279 (GPT-279-05): a newcomer with no place the reply names only after it has him arrive ("Alaric reaches Blackgate.
+    // A road guard greets him at the gate") is met where he arrived, whatever order the report lists it in: its step
+    // follows that arrival (as sceneSteps orders one told at the arrival's place)
+    if (cPath && explicitTravel) {
+        const moved = new Set();
+        for (let i = 0; i < steps.length; i++) {
+            const d = steps[i].d;
+            if (moved.has(d) || !['person.new', 'creature.new'].includes(d.type) || d.present === false || (d.type === 'person.new' && d.at != null) || (d.scene != null && d.scene !== 'here')) continue;
+            const j = steps.findIndex((x, k) => k > i && x.d.type === 'arrive');
+            if (j < 0 || !toldAfterArrival(prose, d)) continue;
+            moved.add(d);
+            steps.splice(j, 0, steps.splice(i, 1)[0]);
+            i -= 1;
+        }
+    }
     const finalArrival = steps.findLast(x => x.d.type === 'arrive')?.d.seq ?? -Infinity;
     const sceneOf = d => cPath && rulesetOf(s) >= 2
         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? answer.scene : null) : null;
@@ -1318,7 +1352,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         const nextScene = d.scene ?? answer.scene;
         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
         // sighting told with another place names none)
-        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+        // .279 (GPT-279-05): a newcomer the reply names before it has him set out is still at the start, halt or not
+        const before = ['person.new', 'creature.new'].includes(d.type) && (sceneOf(d) == null || sceneOf(d) === 'here') && toldBeforeSettingOut(prose, d);
+        if (roadStop && localSceneDelta(d) && !atStart(d) && !before) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
         else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
             const next = implicitArrivals[0];
@@ -1908,6 +1944,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     reject(d,'knowledge_source','A direct report needs its speaker and listener here; a reading names a document of his that he holds.'); break;
                 }
                 if (document && (!s.scene.present.includes(who) || !['witnessed', 'told'].includes(d.how))) { reject(d, 'knowledge_source', 'A reading needs the reader here.'); break; }
+                // .279 (GPT-279-02): a document is the source only of what it carries, read in this reply (his names: the
+                // source model's own check, knowledge.js pcNameSourceCheck)
+                if (document && !part && !documentReading(s, who, document, d.o, prose)) { reject(d, 'knowledge_source', `The reply shows no reading of his ${document.name} that carries this.`); break; }
                 const learned = v3({ learn: [{ who, s: subject, p: d.p, o: typeof d.o === 'string' ? d.o : String(d.o), how: document ? 'witnessed' : d.how, from: document ? document.id : from }] }, d);
                 const observer = who==='pc' ? from : from==='pc' ? who : null;
                 if (!learned.rejected.length && observer && s.entities[observer]?.kind==='npc' && s.scene.awareness[observer]!=='aware')
@@ -1995,7 +2034,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
                 // has them say before going, whatever order the report lists it in; nothing they say after it, and no
                 // later presence is assumed
-                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose);
+                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text);
                 if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
                 }

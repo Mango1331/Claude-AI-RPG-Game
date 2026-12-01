@@ -162,7 +162,7 @@ export async function campaign279Smoke({ page, idle, calls, send, getDriver, set
             const p = [...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')].at(-1);
             const l = p?.querySelector('[data-line-bands]');
             const ask = document.querySelector('#avereth-tactic-ask');
-            return { cells: p?.querySelectorAll('[data-line-reach]').length || 0, figures: [...(p?.querySelectorAll(':is(.avereth-line-grid,.custom-avereth-line-grid) [data-avereth-select-target]') || [])].map((b) => b.textContent.trim()),
+            return { cells: p?.querySelectorAll('[data-line-reach]').length || 0, figures: [...(p?.querySelectorAll(':is(.avereth-line-name,.custom-avereth-line-name)') || [])].map((b) => b.textContent.trim()).filter((t) => t !== 'Alaric'),
                 bands: l ? JSON.parse(l.dataset.lineBands) : null, ask: ask && !ask.hidden ? ask.querySelector('summary')?.textContent : null };
         });
         notes.fight = { opened: opened.encounter, line, calls: purposesSince(n) };

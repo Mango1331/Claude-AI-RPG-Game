@@ -1,7 +1,8 @@
 // .279 K4 – the combat line in the HUD and "Taktik anfragen" in the action draft (User22 R4/R5, counter-review §5/§8, U4).
 // K4.1: positions are enc.line.x, every band the product's lineBand (no second geometry); figures stacked where they
-// stand, a mark where one stood before it moved since Alaric's last action, a foe's move without an attack named; the
-// figures are the table's own target buttons (same handles); attacks carry their reach for the composer's marking.
+// stand, a mark where one stood before it moved since Alaric's last action, a foe's move without an attack named.
+// GPT-279-06: a passive overview, markers and names on a thin track, no buttons and no HP; the same figures and handles
+// as the table, whose buttons stay the only target choice; attacks carry their reach for the composer's marking.
 // K4.2: the tactic request of the party tab (same options, same command), in a fight his turn (hold), never a claim of
 // agreement; protecting a person is no interception.
 // The composer's marking and the dialog in the host are checked by tools/st_live/line279_smoke.mjs.
@@ -48,19 +49,26 @@ test('K4.1 User22 M25: Goblin Lookout B walked off Dole without an attack (the o
     assert.equal(line.bands[B].pc, 'SHORT');
 });
 
-test('K4.1 the HUD: the line between his resources and the table; its figures are the table\'s own target buttons with the same names; attacks carry their reach', () => {
+test('K4.1 / GPT-279-06 the HUD: a passive line between his resources and the table; markers and names, no buttons, no HP; the same figures and names as the table; attacks carry their reach', () => {
     const s = at(44);
     const html = renderHud(s, content, 'closed');
     const [, rest] = html.split('<div class="avereth-combat-resources">');
     const lineHtml = rest.split('<div class="avereth-combat-table">')[0];
     assert.match(lineHtml, /<div class="avereth-line" data-line-bands="\{&quot;pc&quot;:/);
-    assert.equal((lineHtml.match(/class="avereth-line-cell/g) || []).length, 7);
-    const names = (part) => [...part.matchAll(/data-avereth-select-target="([^"]+)"[^>]*>([^<]+)/g)].map((m) => [m[1], m[2].trim()]).sort();
+    assert.equal((lineHtml.match(/class="avereth-line-point/g) || []).length, 7, 'seven points on one track');
+    // passive: no target buttons, no second HP; choosing stays with the table and the skill row
+    assert.doesNotMatch(lineHtml.split('<div class="avereth-line"')[1], /<button|data-avereth-select|\d+\/\d+/);
+    const named = [...lineHtml.matchAll(/class="avereth-line-name [^"]*" data-line-id="([^"]+)"[^>]*>([^<]+)/g)].map((m) => [m[1], m[2].trim()]).filter(([id]) => id !== 'pc').sort();
     const table = rest.split('<div class="avereth-combat-table">')[1].split('Turn order')[0];
-    assert.deepEqual(names(lineHtml), names(table), 'same ids, same handles');
-    assert.match(lineHtml, /class="avereth-line-cell avereth-line-stack" data-line-reach="1">/);
-    assert.match(lineHtml, /avereth-line-ghost avereth-line-hostile" title="Palisade Chief stood here before moving"/);
-    assert.match(lineHtml, /Since your last action: Dole MEDIUM → SHORT · Palisade Chief MEDIUM → SHORT <strong class="avereth-line-moveonly-note">moved, no attack<\/strong>/);
+    const buttons = [...table.matchAll(/data-avereth-select-target="([^"]+)"[^>]*>([^<]+)/g)].map((m) => [m[1], m[2].trim()]).sort();
+    assert.deepEqual(named, buttons, 'the same figures under the same handles as the table');
+    assert.equal((lineHtml.match(/class="avereth-line-dot avereth-line-(?:pc|ally|hostile|other)" data-line-id=/g) || []).length, 3, 'one marker per figure');
+    // Dole and the Chief on one point: two markers side by side, both names under it
+    assert.match(lineHtml, /class="avereth-line-point avereth-line-stack" data-line-reach="1" title="SHORT from Alaric"><span class="avereth-line-band">SHORT<\/span><span class="avereth-line-dots"><span class="avereth-line-dot avereth-line-ally" data-line-id="npc\.dole"[^>]*><\/span><span class="avereth-line-dot avereth-line-hostile" data-line-id="mon\.mossback_warrens_c1_l1_e3"/);
+    assert.match(lineHtml, /<span class="avereth-line-names"><span class="avereth-line-name avereth-line-ally" data-line-id="npc\.dole"[^>]*>Dole<\/span><span class="avereth-line-name avereth-line-hostile" data-line-id="mon\.mossback_warrens_c1_l1_e3"[^>]*>Palisade Chief<\/span><\/span>/);
+    // where one stood before: only a faint ring without a name
+    assert.match(lineHtml, /<span class="avereth-line-dot avereth-line-ghost avereth-line-hostile" title="Palisade Chief stood here before moving"><\/span>/);
+    assert.match(lineHtml, /Since your last action: Dole MEDIUM → SHORT · Palisade Chief MEDIUM → SHORT <span class="avereth-line-moveonly-note">\(moved, no attack\)<\/span>/);
     assert.match(html, /data-avereth-select-skill="mage\.flame_lance" data-avereth-skill-reach="3">Flame Lance/);
     assert.match(html, /data-avereth-select-skill="mage\.basic_attack" data-avereth-skill-reach="2">Basic Attack/);
     assert.match(table, /<small class="avereth-line-to" data-line-of="npc\.dole"><\/small>/, 'the band to a chosen target is filled by the composer');

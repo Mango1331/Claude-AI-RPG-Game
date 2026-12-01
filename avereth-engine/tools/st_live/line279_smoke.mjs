@@ -2,9 +2,10 @@
 // provider), on the real User22 fight with the Palisade Chief (tests/v4/fixtures/user22_277.jsonl.gz: to M42, then his
 // HUD action of M43 played by this build):
 //  - K3 live: the turn of M43 played by this build: round 2 the Chief strikes Dole beside him;
-//  - K4.1: the line in the active combat panel (wide: the line, B; narrow: folded, the table is the list, D); the host's
-//    sanitizer keeps its classes (custom-) and data; a figure is a target button: choosing it marks it in the line and
-//    the table and writes the band to it under every other band (C); choosing an attack marks its reach;
+//  - K4.1 / GPT-279-06: the line in the active combat panel, a passive overview (markers and names on a thin track, no
+//    buttons, no HP), wide and narrow without sideways scrolling; the host's sanitizer keeps its classes (custom-) and
+//    data; choosing a target with the table's own button highlights its marker and name in the line and writes the band
+//    to it under every other band (C); choosing an attack shades its reach;
 //  - K4.2: the dialog in the draft: the party tab's requests; with an attack drafted the request is his turn instead
 //    (the attack is not carried out), the engine books a hold and the companion's own answer (accept and decline),
 //    nothing claims an agreement before it; save and reload keep it.
@@ -52,18 +53,24 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
     const look = () => page.evaluate(() => {
         const p = [...document.querySelectorAll('#chat :is(.avereth-combat-hud,.custom-avereth-combat-hud)')].at(-1);
         const line = p?.querySelector('[data-line-bands]');
-        const grid = p?.querySelector(':is(.avereth-line-grid,.custom-avereth-line-grid)');
+        const track = p?.querySelector(':is(.avereth-line-track,.custom-avereth-line-track)');
         const fig = (id) => [...(p?.querySelectorAll(`[data-avereth-select-target="${id}"]`) || [])];
+        const chosen = (id) => [...(line?.querySelectorAll('[data-line-chosen]') || [])].filter((e) => e.dataset.lineId === id).length;
+        const box = (e) => e?.getBoundingClientRect();
         const ask = document.querySelector('#avereth-tactic-ask');
         let bands = null; try { bands = JSON.parse(line?.dataset.lineBands || 'null'); } catch { bands = 'invalid'; }
         return {
             classes: line?.className || null, cells: p?.querySelectorAll('[data-line-reach]').length || 0,
-            figures: grid?.querySelectorAll('button[data-avereth-select-target]').length || 0, ghosts: grid?.querySelectorAll(':is(.avereth-line-ghost,.custom-avereth-line-ghost)').length || 0,
+            markers: track?.querySelectorAll(':is(.avereth-line-dot,.custom-avereth-line-dot)[data-line-id]').length || 0, ghosts: track?.querySelectorAll(':is(.avereth-line-ghost,.custom-avereth-line-ghost)').length || 0,
+            names: [...(track?.querySelectorAll(':is(.avereth-line-name,.custom-avereth-line-name)') || [])].map((e) => e.textContent.trim()),
+            lineButtons: line?.querySelectorAll('button, [data-avereth-select-target]').length ?? null, lineHp: /\d+\/\d+/.test(line?.innerText || ''),
             moves: p?.querySelector(':is(.avereth-line-moves,.custom-avereth-line-moves)')?.innerText || '', bands,
-            gridShown: !!grid && getComputedStyle(grid).display !== 'none', tableShown: !!p?.querySelector('[class*="avereth-combat-table"]')?.checkVisibility?.(),
+            trackShown: !!track && track.checkVisibility() && box(track).height > 0 && box(track).height < 90, tableShown: !!p?.querySelector('[class*="avereth-combat-table"]')?.checkVisibility?.(),
+            sideways: !!track && (track.scrollWidth > track.clientWidth + 1 || box(track).right > box(p).right + 1),
             range: line?.dataset.lineRange ?? null, pressed: Object.fromEntries(['mon.mossback_warrens_c1_l1_e3', 'npc.dole'].map((id) => [id, fig(id).map((b) => b.getAttribute('aria-pressed'))])),
+            chosen: { chief: chosen('mon.mossback_warrens_c1_l1_e3'), dole: chosen('npc.dole') },
             toDole: p?.querySelector('[data-line-of="npc.dole"]')?.textContent || '', toChief: p?.querySelector('[data-line-of="mon.mossback_warrens_c1_l1_e3"]')?.textContent || '',
-            longCell: (() => { const c = p?.querySelector('[data-line-reach="3"]'); return c ? getComputedStyle(c).backgroundColor : null; })(),
+            longCell: (() => { const c = p?.querySelector('[data-line-reach="3"] :is(.avereth-line-dots,.custom-avereth-line-dots)'); return c ? getComputedStyle(c).backgroundImage : null; })(),
             ask: ask && { hidden: ask.hidden, inPanel: !!p?.contains(ask), summary: ask.querySelector('summary')?.textContent, button: ask.querySelector('#avereth-tactic-send')?.textContent,
                 note: ask.querySelector('#avereth-tactic-note')?.textContent, options: [...ask.querySelectorAll('option')].map((o) => [o.value, o.textContent]) },
             sendRow: !document.querySelector('#avereth-action-send-row')?.hidden, status: document.querySelector('#avereth-action-status')?.textContent || '',
@@ -83,31 +90,47 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
         checks.reachLive = !!fight && fight.r2.some((r) => r.targets.includes(DOLE)) && !fight.r2.some((r) => r.kind === 'move');
         let v = await look();
         notes.seeded = v;
-        // K4.1 B: the line, its seven points, Dole and the Chief stacked as buttons, where Alaric stood before his step
-        checks.lineRendered = v.cells === 7 && v.figures === 2 && v.ghosts >= 1 && v.bands?.[DOLE]?.[CHIEF] === 'ENGAGED' && v.bands?.pc?.[DOLE] === v.bands?.pc?.[CHIEF];
+        // K4.1 / GPT-279-06: the line, its seven points, a marker and a name for Alaric, Dole and the Chief (the two
+        // stacked on one point), a faint ring where they stood before; no button and no HP in it
+        checks.lineRendered = v.cells === 7 && v.markers === 3 && v.ghosts >= 1 && v.names.join('|') === 'Alaric|Dole|Palisade Chief'
+            && v.bands?.[DOLE]?.[CHIEF] === 'ENGAGED' && v.bands?.pc?.[DOLE] === v.bands?.pc?.[CHIEF];
+        checks.linePassive = v.lineButtons === 0 && !v.lineHp;
         checks.sanitizedKept = /(^|\s)(custom-)?avereth-line(\s|$)/.test(v.classes || '');
-        checks.wideShowsLine = v.gridShown && v.tableShown;
-        // C: choose the Chief in the line, then the Flame Lance
+        checks.wideShowsLine = v.trackShown && v.tableShown && !v.sideways;
+        // C: choose the Chief with the table's own target button, then the Flame Lance
         const before = v.longCell;
-        await panel().locator(`:is(.avereth-line-grid,.custom-avereth-line-grid) [data-avereth-select-target="${CHIEF}"]`).click();
+        await panel().locator(`[class*="avereth-combat-table"] [data-avereth-select-target="${CHIEF}"]`).click();
         await panel().locator('[data-avereth-select-skill="mage.flame_lance"]').click();
         await page.waitForTimeout(200);
         v = await look();
         notes.marked = v;
-        checks.targetMarked = v.pressed[CHIEF].length === 2 && v.pressed[CHIEF].every((x) => x === 'true') && v.pressed[DOLE].every((x) => x !== 'true');
+        checks.targetMarked = v.pressed[CHIEF].length === 1 && v.pressed[CHIEF][0] === 'true' && v.pressed[DOLE].every((x) => x !== 'true')
+            && v.chosen.chief === 2 && v.chosen.dole === 0;
         checks.toTarget = v.toDole === 'to Palisade Chief: ENGAGED' && v.toChief === '';
         checks.reachMarked = v.range === '3' && v.longCell !== before;
         checks.draftMade = v.sendRow;
         checks.noCallsForMarking = calls.length === c0 && JSON.stringify(await snap()) === JSON.stringify(seeded);
-        const shoot = async (name, sel) => { const el = panel().locator(sel).first(); await el.evaluate((n) => n.scrollIntoView({ block: 'center' })); await page.waitForTimeout(150); await el.screenshot({ path: path.join(out, name) }); };
-        await shoot('line279_desktop.png', '[data-line-bands]');
-        // D: narrow, the line folds away and the table is the list (with the band to the chosen target)
+        // screenshots at twice the pixel density, of the panel's head: resources, the line, the table
+        const shoot = async (name, width, height) => {
+            const head = panel().locator('[class*="avereth-combat-resources"]').first(), table = panel().locator('[class*="avereth-combat-table"]').first();
+            await head.evaluate((n) => n.scrollIntoView({ block: 'start' })); await page.waitForTimeout(150);
+            const a = await head.boundingBox(), b = await table.boundingBox(), p = await panel().boundingBox();
+            const cdp = await page.context().newCDPSession(page);
+            await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
+            await page.waitForTimeout(250);
+            const shot = await cdp.send('Page.captureScreenshot', { format: 'png', clip: { x: p.x, y: Math.max(0, a.y - 4), width: p.width, height: Math.min(height, b.y + b.height + 4) - Math.max(0, a.y - 4), scale: 1 } });
+            fs.writeFileSync(path.join(out, name), Buffer.from(shot.data, 'base64'));
+            await cdp.send('Emulation.clearDeviceMetricsOverride'); await cdp.detach();
+            await page.setViewportSize({ width, height });
+        };
+        await shoot('line279_desktop.png', 1280, 900);
+        // D: narrow, the same line in smaller type, no sideways scrolling; the table with the band to the chosen target
         await page.setViewportSize({ width: 390, height: 860 });
         await page.waitForTimeout(300);
         v = await look();
         notes.narrow = v;
-        checks.narrowList = !v.gridShown && v.tableShown && v.toDole === 'to Palisade Chief: ENGAGED';
-        await shoot('line279_phone.png', '[class*="avereth-combat-table"]');
+        checks.narrowLine = v.trackShown && !v.sideways && v.tableShown && v.toDole === 'to Palisade Chief: ENGAGED' && v.chosen.chief === 2;
+        await shoot('line279_phone.png', 390, 860);
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.waitForTimeout(200);
         // K4.2: the dialog in the draft, his turn instead of the drafted attack

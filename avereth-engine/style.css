@@ -518,39 +518,43 @@
 body:not(.av-legacy-hud) .mes_text details[class*="avereth-hud"]:not([class*="combat"]):has(~ details[class*="avereth-hud"]:not([class*="combat"])),
 body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; }
 
-/* .279 (K4.1, User22 R5/U4): the combat line. Wide: the line (B) with the chosen target and the reach of the chosen
-   attack marked (C); narrow: the line folds away, the target table below with its band to the chosen target is the list
-   (D). Positions and bands come from the engine (enc.line.x, lineBand); the CSS only places them. */
-.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .45em 0 .35em; font-family: inherit; }
-.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .82em; color: var(--av-ink-dim); margin: 0 0 .25em; }
-.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-gold-hi); letter-spacing: .03em; }
-.mes_text :is(.avereth-line-grid, .custom-avereth-line-grid) {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px;
-  border: 1px solid var(--av-line); border-radius: var(--av-radius-s); background: rgba(33, 27, 21, .55);
+/* .279 (K4.1, User22 R5/U4; GPT-279-06): the combat line, a passive position overview: a thin track with its points
+   (band to Alaric), a small marker per figure (colour and shape by side: Alaric a gold diamond, a companion a green
+   circle, a foe a red square, anyone else a grey circle) with its name under the point, a faint hollow ring where one
+   stood before it moved. No buttons, no HP. The composer highlights the chosen target (data-line-chosen) and shades the
+   points the chosen attack reaches (data-line-range). Positions and bands come from the engine (enc.line.x, lineBand);
+   the CSS only places them. */
+.mes_text :is(.avereth-line, .custom-avereth-line) { margin: .35em 0 .3em; font-family: inherit; }
+.mes_text :is(.avereth-line-title, .custom-avereth-line-title) { font-size: .74em; color: var(--av-ink-faint); margin: 0 0 .1em; }
+.mes_text :is(.avereth-line-title, .custom-avereth-line-title) strong { font-family: var(--av-head); color: var(--av-ink-dim); letter-spacing: .03em; }
+.mes_text :is(.avereth-line-track, .custom-avereth-line-track) { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: start; max-width: 36em; }
+.mes_text :is(.avereth-line-point, .custom-avereth-line-point) { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .56em; letter-spacing: .04em; line-height: 1.3; color: var(--av-ink-faint); opacity: .8; }
+.mes_text :is(.avereth-line-dots, .custom-avereth-line-dots) {
+  display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; height: 14px;
+  background: linear-gradient(var(--av-line-strong), var(--av-line-strong)) center / 100% 2px no-repeat;
 }
-.mes_text :is(.avereth-line-cell, .custom-avereth-line-cell) {
-  display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 3.4em; padding: 3px;
-  border-radius: 4px; background: rgba(0, 0, 0, .22); border: 1px solid transparent;
+.mes_text :is(.avereth-line-point, .custom-avereth-line-point):first-child :is(.avereth-line-dots, .custom-avereth-line-dots) { background-size: 50% 2px; background-position: right center; }
+.mes_text :is(.avereth-line-point, .custom-avereth-line-point):last-child :is(.avereth-line-dots, .custom-avereth-line-dots) { background-size: 50% 2px; background-position: left center; }
+.mes_text :is(.avereth-line-dots, .custom-avereth-line-dots):empty::after { content: ""; width: 2px; height: 7px; background: var(--av-line-strong); }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot) {
+  display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .55); background: var(--av-ink-faint);
 }
-.mes_text :is(.avereth-line-stack, .custom-avereth-line-stack) { border-color: var(--av-line); }
-.mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .66em; letter-spacing: .05em; text-align: center; color: var(--av-ink-faint); }
-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) {
-  display: block; width: 100%; box-sizing: border-box; margin: 0; text-align: left; font: inherit; font-size: .78em; line-height: 1.2;
-  padding: .16em .3em; border-radius: 4px; border: 1px solid var(--av-line-strong); border-left-width: 3px;
-  background: var(--av-panel-2); color: var(--av-ink); overflow-wrap: anywhere; cursor: default;
-}
-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig) { cursor: pointer; }
-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig):disabled { cursor: default; opacity: .85; }
-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig) small { display: block; font-size: .86em; color: var(--av-ink-dim); font-variant-numeric: tabular-nums; }
-.mes_text :is(.avereth-line-pc, .custom-avereth-line-pc) { border-color: var(--av-gold); }
-.mes_text :is(.avereth-line-ally, .custom-avereth-line-ally) { border-left-color: var(--av-good); }
-.mes_text :is(.avereth-line-hostile, .custom-avereth-line-hostile) { border-left-color: var(--av-bad); }
-.mes_text :is(.avereth-line-other, .custom-avereth-line-other) { border-left-color: var(--av-ink-faint); }
-.mes_text :is(.avereth-line-ghost, .custom-avereth-line-ghost) { border-style: dashed; background: transparent; color: var(--av-ink-faint); opacity: .75; }
-.mes_text :is(.avereth-line-moveonly, .custom-avereth-line-moveonly):not(:is(.avereth-line-ghost, .custom-avereth-line-ghost)) { box-shadow: inset 0 -2px 0 rgba(224, 122, 106, .55); }
-.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); font-weight: 600; }
-.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .8em; color: var(--av-ink-dim); margin-top: .25em; overflow-wrap: anywhere; }
-.mes_text :is(.avereth-line-fig, .custom-avereth-line-fig)[aria-pressed="true"] { outline: 2px solid var(--av-gold-hi); outline-offset: 1px; box-shadow: 0 0 0 4px rgba(240, 215, 158, .18); }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-pc, .custom-avereth-line-pc) { background: var(--av-gold-hi); border-radius: 1px; transform: rotate(45deg); width: 8px; height: 8px; }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-ally, .custom-avereth-line-ally) { background: var(--av-good); }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-hostile, .custom-avereth-line-hostile) { background: var(--av-bad); border-radius: 2px; }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot):is(.avereth-line-ghost, .custom-avereth-line-ghost) { background: transparent; border: 1px dashed var(--av-ink-faint); opacity: .6; }
+.mes_text :is(.avereth-line-dot, .custom-avereth-line-dot)[data-line-chosen] { outline: 2px solid var(--av-gold-hi); outline-offset: 2px; }
+.mes_text :is(.avereth-line-names, .custom-avereth-line-names) { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin-top: 1px; }
+.mes_text :is(.avereth-line-name, .custom-avereth-line-name) { font-size: .7em; line-height: 1.15; text-align: center; max-width: 100%; overflow-wrap: anywhere; padding: 0 1px; border-radius: 3px; color: var(--av-ink-dim); }
+.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-pc, .custom-avereth-line-pc) { color: var(--av-gold-hi); }
+.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-ally, .custom-avereth-line-ally) { color: var(--av-good); }
+.mes_text :is(.avereth-line-name, .custom-avereth-line-name):is(.avereth-line-hostile, .custom-avereth-line-hostile) { color: var(--av-bad); }
+.mes_text :is(.avereth-line-name, .custom-avereth-line-name)[data-line-chosen] { color: var(--av-gold-hi); background: rgba(240, 215, 158, .14); text-decoration: underline; text-underline-offset: 2px; }
+.mes_text :is(.avereth-line-moves, .custom-avereth-line-moves) { font-size: .72em; color: var(--av-ink-faint); margin-top: .2em; overflow-wrap: anywhere; }
+.mes_text :is(.avereth-line-moveonly-note, .custom-avereth-line-moveonly-note) { color: var(--av-bad); opacity: .85; }
+/* the points the chosen attack reaches: the track there in gold */
 .mes_text [data-line-range="0"] [data-line-reach="0"],
 .mes_text [data-line-range="1"] [data-line-reach="0"],
 .mes_text [data-line-range="1"] [data-line-reach="1"],
@@ -560,21 +564,13 @@ body:not(.av-legacy-hud) .mes_text div[class*="avereth-party"] { display: none; 
 .mes_text [data-line-range="3"] [data-line-reach="0"],
 .mes_text [data-line-range="3"] [data-line-reach="1"],
 .mes_text [data-line-range="3"] [data-line-reach="2"],
-.mes_text [data-line-range="3"] [data-line-reach="3"] { background: rgba(212, 174, 104, .16); border-color: rgba(212, 174, 104, .35); }
+.mes_text [data-line-range="3"] [data-line-reach="3"] { --av-line-strong: rgba(212, 174, 104, .85); }
 .mes_text :is(.avereth-line-to, .custom-avereth-line-to) { display: block; font-size: .76em; color: var(--av-gold); margin-top: .15em; }
 .mes_text :is(.avereth-line-to, .custom-avereth-line-to):empty { display: none; }
-/* the figures are the panel's own target buttons: same handles and behaviour, the line's own compact look */
-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target] {
-  width: 100%; text-align: left; font-size: .78em; line-height: 1.2; padding: .16em .3em; border-radius: 4px;
-  background: var(--av-panel-2); border: 1px solid var(--av-line-strong); border-left-width: 3px;
-}
-.mes_text button:is(.avereth-line-ally, .custom-avereth-line-ally)[data-avereth-select-target] { border-left-color: var(--av-good); }
-.mes_text button:is(.avereth-line-hostile, .custom-avereth-line-hostile)[data-avereth-select-target] { border-left-color: var(--av-bad); }
-.mes_text button:is(.avereth-line-other, .custom-avereth-line-other)[data-avereth-select-target] { border-left-color: var(--av-ink-faint); }
-.mes_text button:is(.avereth-line-fig, .custom-avereth-line-fig)[data-avereth-select-target][aria-pressed="true"] { background: var(--av-btn-on); }
+/* narrow: the same line in smaller type; the names wrap under their point, nothing scrolls sideways */
 @container avereth-combat (max-width: 440px) {
-  .mes_text :is(.avereth-line-grid, .custom-avereth-line-grid),
-  .mes_text :is(.avereth-line-title, .custom-avereth-line-title) { display: none; }
+  .mes_text :is(.avereth-line-band, .custom-avereth-line-band) { font-size: .5em; letter-spacing: 0; }
+  .mes_text :is(.avereth-line-name, .custom-avereth-line-name) { font-size: .64em; }
 }
 /* .279 (K4.2): "Taktik anfragen" in the action draft */
 #avereth-tactic-ask { margin-top: .35em; font-family: inherit; }

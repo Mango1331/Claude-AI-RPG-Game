@@ -16,7 +16,8 @@ import { Dice } from '../../src/rng.js';
 
 const content = await loadProductContent();
 const REALM = 'realm.valedorn_crown', TOWN = 'loc.alderwatch', HALL = 'loc.alderwatch.guild_hall', VERGE = 'loc.alderwatch.verge';
-const ACT = (kind, minutes, quote = `I ${kind}`) => ({ type: 'activity', kind, what: null, minutes, until: null, quote });
+// .281 (Fable review .279 V1, ENT-309, cmd-1.10): the planner's typed fields of his camp (watch, shelter) beside his words
+const ACT = (kind, minutes, quote = `I ${kind}`, fields = {}) => ({ type: 'activity', kind, what: null, minutes, until: null, quote, ...fields });
 const minutes = (events) => events.filter((e) => e.t === 'time.advanced').reduce((a, e) => a + e.d.minutes, 0);
 async function withForce(force, fn) {
     const was = content.rules.pulse.force;
@@ -165,14 +166,19 @@ test('B1 1D (D3-B): under a rock overhang the weather an obstacle window brings 
     assert.ok(wet.pulse.interrupt);
 });
 
-test('B1 1D (D3-B): a tent shelters only when it is put up or slept under in his own words and his company holds one; holding it alone, or no tent, is no shelter', async () => {
+// .281 (Fable review .279 V1, ENT-309): the use of his tent is the planner's typed field activity.shelter (cmd-1.10), no
+// more a reading of his words; the protections of .278 stay as they were: no tent held, holding it alone, not used.
+// tests/v4/r281_share_watch.test.js has the phrasings of the probe p8_words.
+test('B1 1D (D3-B): a tent shelters only when it is put up or slept under (the planner\'s shelter field) and his company holds one; holding it alone, or no tent, is no shelter', async () => {
     const s = await wild();
     const tent = { id: 'obj.tent', name: 'canvas tent', kind: 'item', stack: false, qty: 1, unit: null, holder: { entity: 'pc' }, marks: [], for_quests: [], source: { how: 'bought' } };
-    const pitch = ACT('sleep', 120, 'I pitch my tent and sleep till dawn');
-    assert.equal(shelterOf(s, content, s.scene.at, pitch), null, 'no tent held: his words alone shelter nothing');
+    const pitch = ACT('sleep', 120, 'I pitch my tent and sleep till dawn', { shelter: 'obj.tent' });
+    assert.equal(shelterOf(s, content, s.scene.at, pitch), null, 'no tent held: the field alone shelters nothing');
     s.objects['obj.tent'] = tent;
-    assert.equal(shelterOf(s, content, s.scene.at, ACT('sleep', 120, 'I sleep by the fire')), null, 'holding it is no use of it');
-    assert.equal(shelterOf(s, content, s.scene.at, ACT('sleep', 120, 'I sleep without my tent tonight')), null, 'not used');
+    assert.equal(shelterOf(s, content, s.scene.at, ACT('sleep', 120, 'I sleep by the fire', { shelter: null })), null, 'holding it is no use of it');
+    assert.equal(shelterOf(s, content, s.scene.at, ACT('sleep', 120, 'I sleep without my tent tonight', { shelter: null })), null, 'not used');
+    // .281: his words without the field (an older answer) are no use of it
+    assert.equal(shelterOf(s, content, s.scene.at, ACT('sleep', 120, 'I pitch my tent and sleep till dawn')), null, 'no field: no shelter of his');
     assert.equal(shelterOf(s, content, s.scene.at, pitch)?.object, 'obj.tent');
     const t = await withForce({ open: true, kind: 'obstacle', cue: 'weather' }, () => turn(s, [pitch]));
     assert.equal(t.pulse.safety, 'sheltered');
@@ -189,7 +195,7 @@ const ATTACK = { type: 'hostile', by: ['wolves'], scope: 'all', evidence: 'rush 
 async function nightCamp({ watch = false, pcWatch = false, alone = false } = {}) {
     const s = await wild('Birch clearing by the stream', { wounded: false });
     const doran = alone ? null : companion(s, 'npc.doran', { watch });
-    return { s, doran, rest: pcWatch ? ACT('wait', 120, 'I keep watch over the camp') : ACT('sleep', 120) };
+    return { s, doran, rest: pcWatch ? ACT('wait', 120, 'I keep watch over the camp', { watch: true }) : ACT('sleep', 120) };
 }
 
 test('B1 1D (D2-A): who keeps watch: a companion whose tactic is watch, Alaric only when he chose to keep watch himself; an ordinary wait is no watch', async () => {
@@ -197,8 +203,12 @@ test('B1 1D (D2-A): who keeps watch: a companion whose tactic is watch, Alaric o
     assert.deepEqual(watchersOf(s, content, ACT('sleep', 120)).map((w) => w.id), ['npc.doran']);
     const plain = await nightCamp();
     assert.deepEqual(watchersOf(plain.s, content, ACT('wait', 120, 'I wait for the dawn')).map((w) => w.id), [], 'waiting alone is no watch');
-    assert.deepEqual(watchersOf(plain.s, content, ACT('wait', 120, 'I keep watch over the camp')).map((w) => w.id), ['pc']);
+    // .281 (Fable review .279 V1, ENT-130/309): his own watch is the planner's typed field activity.watch on his wait
+    // (cmd-1.10); his words without it (an older answer) keep no watch, a sleep marked as a watch is still none
+    assert.deepEqual(watchersOf(plain.s, content, ACT('wait', 120, 'I keep watch over the camp', { watch: true })).map((w) => w.id), ['pc']);
+    assert.deepEqual(watchersOf(plain.s, content, ACT('wait', 120, 'I keep watch over the camp')).map((w) => w.id), [], 'no field: no watch of his');
     assert.deepEqual(watchersOf(plain.s, content, ACT('sleep', 120, 'I sleep while Doran keeps watch')).map((w) => w.id), [], 'his sleep is no watch of his');
+    assert.deepEqual(watchersOf(plain.s, content, ACT('sleep', 120, 'I sleep while Doran keeps watch', { watch: true })).map((w) => w.id), [], 'his sleep is no watch of his, also when marked as one');
 });
 
 test('B1 1D (U6, GPT-B-03): the watch changes neither the chance nor the kind of the window; the watcher gets no rest; a danger meets the watch\'s check before the story', async () => {

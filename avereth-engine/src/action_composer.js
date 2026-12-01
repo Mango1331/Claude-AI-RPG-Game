@@ -17,7 +17,8 @@ import {installTradePanel} from './ui_trade.js';
 import {chatOrigin,originKey} from './v4/action_persistence.js';
 import {guardArea} from './ui/view/guard.js';
 import {randomId} from './util.js';
-import {tacticAsk} from './ui/model/tactic_ask.js';
+import {tacticAsk,leadInstruction,leadBooked} from './ui/model/tactic_ask.js';
+import {areaAim,aimLabel} from './ui/model/area_aim.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
 export function installActionComposer({context,state,content,enabled,settings,blocked,save,retry,status,revision=null}) {
@@ -430,19 +431,28 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         line.querySelectorAll('[data-line-id]').forEach(el=>el.toggleAttribute('data-line-chosen',!!choice.target && el.dataset.lineId===choice.target));
     }
     // .279 (K4.2): "Taktik anfragen" in the action draft: the party tab's request (same options, same command)
-    let tacticStamp=null;
+    let tacticStamp=null,tacticModel=null;
+    // .281 (GPT-280-06): with the lead agreed by one companion and not by another, the note and the button say what the
+    // chosen option is: an instruction (no turn) or a request (his turn)
+    function tacticMode(){
+        const box=controls.querySelector('#avereth-tactic-ask'),ask=tacticModel;if(!ask)return;
+        const o=ask.options.find(o=>o.value===box.querySelector('select').value);
+        box.querySelector('#avereth-tactic-note').textContent=o?.note || ask.note;
+        box.querySelector('#avereth-tactic-send').textContent=o?.button || ask.button;
+    }
+    controls.querySelector('#avereth-tactic-ask select').onchange=tacticMode;
     function drawTacticAsk(s,drafted){
         const box=controls.querySelector('#avereth-tactic-ask'),ask=tacticAsk(s,content(),{draft:drafted});
-        box.hidden=!ask;if(!ask){tacticStamp=null;return;}
+        tacticModel=ask;box.hidden=!ask;if(!ask){tacticStamp=null;return;}
         box.querySelector('summary').textContent=ask.summary;
-        box.querySelector('#avereth-tactic-note').textContent=ask.note;
-        box.querySelector('#avereth-tactic-send').textContent=ask.button;
         const stamp=key()+'|'+stampNow()+'|'+ask.options.map(o=>o.value).join(',');
-        if(stamp===tacticStamp)return;
-        tacticStamp=stamp;
-        const select=box.querySelector('select'),prior=select.value;
-        select.replaceChildren(...ask.options.map(o=>new Option(o.label,o.value)));
-        if(ask.options.some(o=>o.value===prior))select.value=prior;
+        if(stamp!==tacticStamp) {
+            tacticStamp=stamp;
+            const select=box.querySelector('select'),prior=select.value;
+            select.replaceChildren(...ask.options.map(o=>new Option(o.label,o.value)));
+            if(ask.options.some(o=>o.value===prior))select.value=prior;
+        }
+        tacticMode();
     }
     function selectChoice(){
         drafts.delete(key());
@@ -468,16 +478,18 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         }
         if(a.area){
             const available=bands(selection);
-            const byFoe=choice.aim==='target' && choice.target ? available.find(b=>b.targets.includes(choice.target)) : null;
-            const band=byFoe || available.find(b=>b.band===choice.band);
-            if (!band) {
-                const anchor=targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
+            // .280 (FV4): a foe he chose (in the table) stays his target; a band he chose stays his band.
+            // .281 (GPT-280-05): a chosen foe no band reaches is said so, never turned into the band chosen before it
+            const aim=areaAim(available,choice);
+            if (aim.missing) {
+                const anchor=aim.missing==='target' ? targets.find(t=>t.id===choice.target)
+                    : targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
                 const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
                 const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
-                return explain(reason || (available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
+                return explain(reason || (aim.missing==='target'?'Das gewählte Ziel ist mit diesem Angriff nicht erreichbar. Ziel oder Band neu wählen.'
+                    : available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
             }
-            // .280 (FV4): a foe he chose (in the table) stays his target; a band he chose stays his band
-            selection.target=byFoe?choice.target:band.target;selection.band=band.band;selection.aim=byFoe?'target':'band';
+            selection.target=aim.target;selection.band=aim.band;selection.aim=aim.aim;
         }else if(a.needsTarget){if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
         const main=selection;
         selection=compose(main);
@@ -485,7 +497,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const check=validateActionSelection(selection,state(),content());
         if(!check.ok)return explain(check.reason);
         const affected=check.preview?.targets || [];
-        let label=a.label+(main.band?` → ${main.band}`:main.target?` → ${actionLabel(state(),content(),main.target)}`:'')+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
+        // .281 (GPT-280-05): the label says whether he aims at a foe ("Ziel …") or at a band ("Band …")
+        let label=a.label+aimLabel(main,id=>actionLabel(state(),content(),id))+(affected.length>1?` · trifft: ${affected.map(id=>actionLabel(state(),content(),id)).join(', ')}`:'');
         if(a.kind==='surrender'){
             const assets=surrenderAssets(state(),content());
             label+=' · '+(main.terms.map(l=>l.qty+' × '+assets.find(a=>a.object===l.object).name).join(' + ') || 'ohne Gegenleistung');
@@ -527,14 +540,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
         const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
         if(busy){tell(busy);return;}
-        const ask=tacticAsk(state(),content(),{draft:!!draft()});
-        if(!ask?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+        const ask=tacticAsk(state(),content(),{draft:!!draft()}),option=ask?.options.find(o=>o.value===value);
+        if(!option){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
         // .280 (FV2): within an agreed lead the instruction costs no turn: the drafted action stays for his own send (its
-        // base follows the booked instruction once it still holds there: rebase, see refresh)
-        if(draft() && !ask.lead){drafts.delete(key());clearControls();}
+        // base follows the booked instruction once it still holds there: rebase, see refresh). .281 (GPT-280-06, ENT-306):
+        // whether the lead holds is the chosen companion's, not everyone's: a request to one outside it is his turn
+        if(draft() && !option.lead){drafts.delete(key());clearControls();}
         box.open=false;
-        const kept=ask.lead ? draft() : null;
-        if(sendSystem('#party tactic '+value,null,{keepDraft:!!kept}) && kept) kept.rebase=true;
+        const kept=option.lead ? draft() : null,stamp=stampNow();
+        // .281 (GPT-280-06): the instruction it is kept across, sent on the draft's own revision; any other is none
+        if(sendSystem('#party tactic '+value,null,{keepDraft:!!kept}) && kept) kept.rebase=kept.base_revision===stamp ? leadInstruction(stamp,value) : null;
     };
     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
     box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
@@ -552,9 +567,13 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             await context().generate('regenerate');
         }catch(e){tell(e.message);}
     };
+    // .281 (GPT-280-06): only after exactly the instruction it was kept across is booked within the lead, as the last input on
+    // the draft's revision (not after a foreign edit, a swipe, a failed send or a request outside the lead), and only while
+    // the drafted action still holds in the world after it
     function rebaseKept(){
         const kept=draft();
-        if(kept?.rebase && !generating && kept.base_revision!==stampNow() && validateActionSelection(kept.selection,state(),content()).ok){kept.base_revision=stampNow();kept.rebase=false;}
+        if(kept?.rebase && !generating && kept.base_revision!==stampNow() && leadBooked(context().chat,state(),kept.rebase)
+            && validateActionSelection(kept.selection,state(),content()).ok){kept.base_revision=stampNow();kept.rebase=null;}
     }
     function refusal(){
         // a slash command is SillyTavern's (no turn of the engine): the lock of a record that no longer applies lets it
@@ -619,8 +638,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
             if(next!==choice.action){delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
             choice.action=next;choice.band=null;
         }
-        // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at
-        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';}
+        // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at (.281, GPT-280-05: a foe chosen
+        // after a band clears the band, so no band stays marked or is used in the foe's place)
+        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';choice.band=null;}
         if(band){choice.band=band.dataset.averethBand;choice.aim='band';}
         selectChoice();
     });

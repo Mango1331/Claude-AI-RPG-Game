@@ -205,7 +205,8 @@ export const SELECTION_TYPES = {
         fields: ['learn', 'material', 'minutes', 'until'],
         check(s, state, content) { return learnCheck(state, content, s, { kind: 'study', material: s.material ?? null, teacher: null }); },
         bound(s) { return [{ seq: 1, type: 'activity', kind: 'study', learn: s.learn ?? null, material: s.material ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
-        ignored: ['what', 'learn_rank', 'teacher', 'tags', 'aspects'],
+        // .281 (cmd-1.10): the camp's watch and shelter stand in the planner's activity too, never in a study
+        ignored: ['what', 'learn_rank', 'teacher', 'tags', 'aspects', 'watch', 'shelter'],
     },
     train: {
         // review of .275: host-guided, so the planner of the mixed mode cannot add a teacher, a material, a rank, tags or
@@ -214,7 +215,7 @@ export const SELECTION_TYPES = {
         fields: ['learn', 'teacher', 'minutes', 'until'],
         check(s, state, content) { return learnCheck(state, content, s, { kind: 'train', material: null, teacher: s.teacher ?? null }); },
         bound(s) { return [{ seq: 1, type: 'activity', kind: 'train', learn: s.learn ?? null, teacher: s.teacher ?? null, minutes: s.minutes ?? null, until: s.until ?? null }]; },
-        ignored: ['what', 'learn_rank', 'material', 'tags', 'aspects'],
+        ignored: ['what', 'learn_rank', 'material', 'tags', 'aspects', 'watch', 'shelter'],
     },
 };
 /** E8: the handler's answer on a private copy; its refusal is shown as the engine words it (development lines). */
@@ -367,6 +368,9 @@ export function validateActionSelection(selection,state,content,{ordered = false
         const after=step && !step.illegal ? lineBand({...line,x:{...line.x,pc:step.to}},'pc',s.target)
             : s.approach?BANDS[Math.max(0,BANDS.indexOf(band)-1)]:band;
         if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || after!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
+        // .281 (GPT-280-05, ENT-308): a band he chose binds his single attack too, not only one in a combination
+        // (validatePhase); a foe he chose (aim 'target') stays his target and is checked again on his turn
+        if(!ordered && s.kind==='attack' && s.aim!=='target')mapped.intent.expected_band=s.band;
     }
     return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
 }

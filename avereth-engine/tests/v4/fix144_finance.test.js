@@ -124,7 +124,7 @@ test('.144 S1: the planner learns the card by its id, words never confirm it; an
     turn(s, 'I leave five copper on the crate for Tam.', [PAY(TAM, 5, 'I leave five copper on the crate for Tam.', 'five copper')]);
     const id = openCards(s)[0].id;
     assert.match(openDecisionTexts(s).join('\n'), new RegExp(`PAYMENT CARD ${id.replace(/\./g, '\\.')}: .*only the player's own message "#pay ${id.replace(/\./g, '\\.')}" pays it; no command pays or confirms it`));
-    assert.equal(content.commandVocab.version, 'cmd-1.9');
+    assert.equal(content.commandVocab.version, 'cmd-1.10'); // .281: cmd-1.10 adds activity watch/shelter; pay as in cmd-1.9
     assert.equal(content.commandVocab.commands.find((c) => c.type === 'pay').args.confirmation, undefined);
     const ctx = withContentSkills(planContext(next(s), content, buildCatalog(s, content, { known: true, c: true })), content, s);
     const p = parsePlan(JSON.stringify({ commands: [{ seq: 1, type: 'pay', to: TAM, amount_cp: 5, for: null, quote: 'Yes.', money: null, recipient_quote: null, confirmation: id }] }), content.commandVocab, ctx, 'Yes.');

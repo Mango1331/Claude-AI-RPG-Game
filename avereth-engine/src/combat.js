@@ -585,7 +585,8 @@ function resolveAttack(ctx, actorId, targetId, skillId, extra = {}) {
             if (have < skill.ammo.qty) return { illegal: `${actor.name} has ${have} arrow(s); ${skill.name} needs ${skill.ammo.qty}` };
             ammoUsed = skill.ammo.qty;
         }
-        if (extra.validateOnly) return { legal:true, targets:isArea ? plannedAreaTargets : [targetId], cost, band, moved };
+        // .281 (GPT-280-05): the band this attack's area would strike, as the booked record names it (area_band below)
+        if (extra.validateOnly) return { legal:true, targets:isArea ? plannedAreaTargets : [targetId], cost, band, moved, ...(isArea ? { area_band:selectedBand } : {}) };
         // commit movement + costs
         if (groupMove) {
             const change = repositionPc(enc, 'pc', -1, null);
@@ -1438,10 +1439,19 @@ export function combatSlot(act, content, state) {
     return 'major';
 }
 
+// .280 (Fable F17, FV4, ENT-308) and .281 (GPT-280-05): a band he chose for an area attack is his choice; it is never turned
+// to the band its anchor foe stands in once that foe has moved before his turn
+const BAND_LOST = 'Das gewählte Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar.';
 function singlePcAction(ctx, act) {
     const {enc} = ctx;
     let r;
-    if (act.kind === 'attack') r = attackAction(ctx, 'pc', act.target, act.skill, { move: act.move, moveTarget: act.move_target, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd });
+    if (act.kind === 'attack') {
+        const how = { move: act.move, moveTarget: act.move_target, item: act.item, burst: act.burst, field: act.field, crowd: act.crowd };
+        // .281 (GPT-280-05): the chosen band binds a single attack as it binds one in a combination (orderedPhase), checked
+        // before anything is booked; an illegal attack keeps its own reason
+        const held = act.expected_band ? attackAction(ctx, 'pc', act.target, act.skill, { ...how, validateOnly: true }) : null;
+        r = held && !held.illegal && held.area_band !== act.expected_band ? { illegal: BAND_LOST } : attackAction(ctx, 'pc', act.target, act.skill, how);
+    }
     else if (act.kind === 'surrender') r = {round:enc.round,actor:'pc',kind:'surrender_offer',target:act.target,terms:act.terms,...act.group?{group:true}:{}};
     else if (act.kind === 'sidestep') r = sidestep(ctx, 'pc');
     else if (act.kind === 'skill') r = skillAction(ctx, 'pc', act.skill, { dir: act.dir, target: act.target });
@@ -1494,7 +1504,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
             : act.kind==='sidestep' ? sidestep(staged,actor) : skillAction(staged,actor,act.skill,{dir:act.dir,target:act.target});
         if (r.illegal) return {illegal:r.illegal};
         if (act.expected_band && r.area_band !== act.expected_band)
-            return {illegal:'Das gewählte Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar.'};
+            return {illegal:BAND_LOST};
         if (r.reposition) Object.assign(r,{dir:act.dir || 'away',focus:act.target ?? null});
         r.phase_slot = combatSlot(act,ctx.content,ctx.state);
         noteUse(staged,r);
@@ -1598,7 +1608,7 @@ export function runCombat(ctx, pcAction) {
             // (.277: the whole phase, in its order, as he chose it)
             const t = enc.trigger;
             const act = pcAction || (t && t.actor === 'pc' && !enc.trigger_done ? (t.phase?.length ? { phase: t.phase }
-                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd }) : null);
+                : { kind: 'attack', skill: t.skill, target: t.target, move: t.move, move_target: t.move_target, item: t.item, burst: t.burst, field: t.field, crowd: t.crowd, expected_band: t.expected_band }) : null);
             if (enc.trigger && enc.trigger.actor === 'pc') enc.trigger_done = true;
             if (!act) return { enc, records, stopped: 'pc_turn' };
             const result = act.phase ? orderedPhase(ctx, act.phase) : {records:[singlePcAction(ctx, act)]};

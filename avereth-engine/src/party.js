@@ -22,7 +22,6 @@ const yes = /^(?:and\s+)?(?:yes|sure|agreed|deal|all right|okay|i accept|i agree
 const no = /\b(?:no deal|no thanks|i (?:refuse|decline|won't|will not|cannot|can't)|not (?:coming|going|joining)|instead|but only|on condition)\b/i;
 const qualified = /\b(?:unless|if|except|provided that|instead|on condition|only if)\b/i;
 const negated = /\b(?:not|never|no deal|cannot|\w+n['’]t|refuse|decline|reject)\b/i;
-const halfShare = /\b(?:half each|halves|half (?:of|the)|fifty.fifty|split (?:it |the (?:pay|reward|money) )?(?:evenly|equally)|equal shares)\b/i;
 const together = /\b(?:together|join|team up|come with|go with|travel with|fight with|help (?:me|you)|two of us|with (?:me|you)|half each|split|share|partner|companion)\b/i;
 const escapedName = name => String(name || '').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // .279 (K2.3): the narrator calls a person by their given name as well ("Dole said" for Dole Merrow); that word names
@@ -34,37 +33,83 @@ const nameOf = (s, id) => {
         && !s.scene.present.some((x) => x !== id && String(s.entities[x]?.name || '').split(/\s+/)[0].toLowerCase() === given.toLowerCase());
     return full ? (own ? `(?:${escapedName(full)}|${escapedName(given)})` : escapedName(full)) : '';
 };
-// .279 (User22 R3, K2.1): a share the engine cannot book (60:40, sixty-forty, 70 percent, two-thirds, a third): never stored
-// or paid as anything else (until .278 a correctly attributed 60:40 was booked with its text alone and paid out as the
-// ordinary equal share). Fifty-fifty and half are the supported equal and half shares.
+// .281 (GPT-280-07, Fable .279 W3): ONE reading of the share words of a text for every caller: his offer and its
+// acceptance (partyDecision, termsFrom, unchangedAnswer), the invitation (invitationShare, party_actions.js) and the
+// ordinary equal share and the terms of a proposal (ordinaryEqualSplit, hasPartyTerms, runtime.js). The words are the
+// ones of .279/.280, gathered here, not extended; "50:50" is fifty-fifty in digits (the pattern of the odd shares always
+// left it out as the equal share). Every match of a clause counts, not only its first one, and a chance, odds or a bet
+// leaves out only the match it stands next to, never the rest of its clause (until .280 "The odds are good so I offer
+// you 60% of the reward" and "I'm 100 percent with you and want it sixty-forty" named no share at all).
 const WORD_TENS = '(?:ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
-const UNSUPPORTED_SHARE = new RegExp([
-    // a pair of numbers, never fifty-fifty and never a time of day ("at 10:30", "10:30 am")
-    '(?<!\\b(?:at|by|until|till|from)\\s)\\b(?!50\\s*[:/]\\s*50\\b)\\d{1,3}\\s*[:/]\\s*\\d{1,3}\\b(?!\\s*(?:am|pm|a\\.m|p\\.m|o.clock|hours?)\\b)',
-    `\\b(?!fifty[\\s-]fifty\\b)${WORD_TENS}[\\s-]${WORD_TENS}\\b`,
-    '\\b\\d{1,3}\\s*(?:%|percent\\b|per cent\\b)',
-    `\\b${WORD_TENS}(?:[\\s-](?:one|two|three|four|five|six|seven|eight|nine))?\\s+(?:percent|per cent)\\b`,
-    '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
-    '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
-].join('|'), 'i');
-// .280 (Fable F14, W3): a percentage, a fraction or a number pair is a share only where its clause speaks of the share
-// (the pay, the reward, a cut, a split, for me / for you); "I'm 100 percent with you", "a quarter of an hour", "odds
-// are 3:1", "around 6:30" are none. A written ratio ("sixty-forty") or a pair that cannot be a time ("60:40") is one
+const FIFTY_FIFTY = 'fifty.fifty|50\\s*[:/]\\s*50';
+const SHARE_WORDS = {
+    // .279 (K2.2): the ordinary equal share, never a special term with one partner
+    equal: `\\b(?:half each|${FIFTY_FIFTY}|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\\b`,
+    // half of a contract's payout (terms.half)
+    half: `\\b(?:half each|halves|half (?:of|the)|${FIFTY_FIFTY}|split (?:it |the (?:pay|reward|money) )?(?:evenly|equally)|equal shares)\\b`,
+    // .279 (User22 R3, K2.1): a share the engine cannot book (60:40, sixty-forty, 70 percent, two-thirds, a third): never
+    // stored or paid as anything else (until .278 a correctly attributed 60:40 was paid out as the ordinary equal share)
+    odd: [
+        // a pair of numbers, never fifty-fifty and never a time of day ("at 10:30", "10:30 am")
+        '(?<!\\b(?:at|by|until|till|from)\\s)\\b(?!50\\s*[:/]\\s*50\\b)\\d{1,3}\\s*[:/]\\s*\\d{1,3}\\b(?!\\s*(?:am|pm|a\\.m|p\\.m|o.clock|hours?)\\b)',
+        `\\b(?!fifty[\\s-]fifty\\b)${WORD_TENS}[\\s-]${WORD_TENS}\\b`,
+        '\\b\\d{1,3}\\s*(?:%|percent\\b|per cent\\b)',
+        `\\b${WORD_TENS}(?:[\\s-](?:one|two|three|four|five|six|seven|eight|nine))?\\s+(?:percent|per cent)\\b`,
+        '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
+        '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
+    ].join('|'),
+};
+const SHARE_RE = Object.entries(SHARE_WORDS).map(([kind, words]) => [kind, new RegExp(words, 'gi')]);
+// .280 (Fable F14): a percentage, a fraction or a number pair is a share only where its clause speaks of the share (the
+// pay, the reward, a cut, a split, for me / for you); "I'm 100 percent with you", "a quarter of an hour", "around 6:30"
+// are none. A written ratio ("sixty-forty") or a pair that cannot be a time ("60:40") is one. .281: what speaks of the
+// share are these words outside the share words themselves ("Around 10:30 we split the pay equally" is the equal share)
 const SHARE_CONTEXT = /\b(?:shares?|split|cut|take|takings|payout|pay|paid|reward|loot|spoils|purse|coins?|money|gold|silver|copper|proceeds|bounty|for (?:me|you|us)|to (?:me|you)|mine|yours|each|between us)\b/i;
-const ODDS = /\b(?:odds|chances?|against us|bet|likely)\b/i;
-export function unsupportedShare(words) {
-    for (const clause of String(words || '').split(/[.!?;,\n]+|\s[—–]\s/)) {
-        const m = UNSUPPORTED_SHARE.exec(clause);
-        if (!m || ODDS.test(clause)) continue;
-        const pair = /^(\d{1,3})\s*[:/]\s*(\d{1,3})$/.exec(m[0].trim());
-        const ratio = new RegExp(`^${WORD_TENS}[\\s-]${WORD_TENS}$`, 'i').test(m[0].trim()) || (pair && (Number(pair[1]) > 24 || pair[2].length !== 2 || Number(pair[2]) > 59));
-        if (ratio || SHARE_CONTEXT.test(clause.replace(m[0], ' '))) return m[0];
-    }
-    return null;
+const SHARE_CONTEXT_ALL = new RegExp(SHARE_CONTEXT.source, 'gi');
+// a chance, odds or a bet ("odds are 3:1", "3:1 against us", "a 70 percent chance", "a fifty-fifty chance"): the share
+// word it stands next to (no more than two words between, no word of the share nearer, its own words included: "we'd
+// likely split it evenly" is the equal share) is no share
+const ODDS = /\b(?:odds|chances?|against us|bet|likely)\b/gi;
+const CLAUSES = /[.!?;,\n]+|\s[—–]\s/;
+const RATIO_WORDS = new RegExp(`^${WORD_TENS}[\\s-]${WORD_TENS}$`, 'i');
+const spans = (text, re) => [...text.matchAll(re)].map((m) => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
+const earlier = (a, b) => { const i = a.findIndex((x, k) => x !== b[k]); return i >= 0 && a[i] < b[i]; };
+const wordsBetween = (text, a, b) => {
+    const gap = a.end <= b.start ? text.slice(a.end, b.start) : b.end <= a.start ? text.slice(b.end, a.start) : '';
+    return gap.trim() ? gap.trim().split(/\s+/).length : 0;
+};
+/**
+ * The shares a text names: { odd } the first share the engine cannot book (the best-supported one: a ratio or the one
+ * nearest its share words before a pair that could be a time of day), { equal } the ordinary equal share, { half } half of
+ * a contract's payout (fifty-fifty is both). All empty: none.
+ */
+export function shareOf(text) {
+    const out = { odd: null, equal: false, half: false };
+    let best = null;
+    String(text || '').split(CLAUSES).forEach((clause, at) => {
+        const found = SHARE_RE.flatMap(([kind, re]) => spans(clause, re).map((x) => ({ ...x, kind })));
+        if (!found.length) return;
+        const outside = (x) => !found.some((f) => x.start < f.end && x.end > f.start);
+        const odds = spans(clause, ODDS).filter(outside), context = spans(clause, SHARE_CONTEXT_ALL).filter(outside);
+        const nearest = (f, marks) => Math.min(Infinity, ...marks.map((x) => wordsBetween(clause, f, x)));
+        for (const f of found) {
+            const chance = nearest(f, odds), share = SHARE_CONTEXT.test(f.text) ? 0 : nearest(f, context);
+            if (chance <= 2 && chance < share) continue;
+            if (f.kind !== 'odd') { out[f.kind] = true; continue; }
+            const pair = /^(\d{1,3})\s*[:/]\s*(\d{1,3})$/.exec(f.text.trim());
+            const ratio = RATIO_WORDS.test(f.text.trim()) || !!(pair && (Number(pair[1]) > 24 || pair[2].length !== 2 || Number(pair[2]) > 59));
+            if (!ratio && !context.length) continue;
+            // the order of preference: a ratio, then the share nearest its share words, a pair that could be a time last
+            const rank = [pair && !ratio ? 1 : 0, ratio ? 0 : share, at, f.start];
+            if (!best || earlier(rank, best.rank)) best = { text: f.text, rank };
+        }
+    });
+    out.odd = best?.text ?? null;
+    return out;
 }
+/** The share his words name that the engine cannot book (60:40, a percentage, two-thirds), or null (shareOf). */
+export const unsupportedShare = (words) => shareOf(words).odd;
 export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
-// .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
-const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|money|take) )?(?:evenly|equally|down the middle)|equal (?:shares?|split|cut)|even (?:split|shares?)|share (?:it |everything )?(?:equally|evenly))\b/i;
 /**
  * .279 (GPT-279-01): the share his own words of this invitation name, whatever the planner called the step: { odd } for
  * one the engine cannot book (60:40, a percentage: talk), { equal: true } for the ordinary equal share, else null. His
@@ -73,7 +118,7 @@ const EQUAL_SPLIT = /\b(?:half each|fifty.fifty|split (?:it |the (?:pay|reward|m
  */
 export function invitationShare(quote, message) {
     for (const words of [quote, message].map((w) => String(w || '')).filter(Boolean)) {
-        const odd = unsupportedShare(words), equal = EQUAL_SPLIT.test(words);
+        const { odd, equal } = shareOf(words);
         if (odd && !equal) return { odd };
         if (equal && !odd) return { equal: true };
         // .280 (GPT probe after .279): both in his words: an open question of the share, talk, never the ordinary
@@ -85,7 +130,7 @@ export function invitationShare(quote, message) {
 /** Is this the ordinary equal share of a party he and this one partner would form (nothing else named)? */
 export function ordinaryEqualSplit(s, words, who, quote = null) {
     const others = Object.values(s.party?.members || {}).filter((m) => m.mode !== 'left' && m.who !== who).length;
-    const own = quote && EQUAL_SPLIT.test(String(quote)) ? String(quote) : String(words || '');
+    const own = quote && shareOf(quote).equal ? String(quote) : String(words || '');
     return others === 0 && !!invitationShare(quote, words)?.equal
         && !/\b(?:payment|advance|fee|loot|proceeds|wage|copper|silver|gold|coins?)\b/i.test(own);
 }
@@ -179,7 +224,7 @@ function wrongFeeRecipient(s,words,who,actor) {
 function unchangedAnswer(s,content,agreement,words,statement,actor) {
     const terms=agreement.terms;
     statement=withoutAddress(s,statement);
-    const restated = terms.half && halfShare.test(statement) && statement.split(/[.!]/).some(part =>
+    const restated = terms.half && shareOf(statement).half && statement.split(/[.!]/).some(part =>
         /^(?:fair enough|agreed|deal)$/i.test(part.trim()));
     if (!(yes.test(statement) || decisionOf(statement)==='accept' || restated) || statement.includes('?') ||
         words.split(/[.!?;\n]/).some(part=>decisionOf(part)==='refuse') || no.test(words) || negated.test(words) || qualified.test(words)) return false;
@@ -232,7 +277,7 @@ function splitPot(text, sum, payout) {
 }
 // A simple invitation may mention the adventure. The planner cannot import a fee from earlier dialogue.
 export function hasPartyTerms(words,content,command) {
-    return halfShare.test(words) || coinEvidence(words,content).sums.length>0 ||
+    return shareOf(words).half || coinEvidence(words,content).sums.length>0 ||
         (command.goods && words.toLowerCase().includes(command.goods.toLowerCase())) ||
         /\b(?:payment|advance|fee|loot|proceeds)\b/i.test(words);
 }
@@ -244,8 +289,8 @@ function termsFrom(s, content, c, words, actor) {
     const amounts=coinEvidence(words,content);
     const payout=s.quests[c.quest]?.payout_cp;
     const pot=amounts.sums.find(sum=>splitPot(words,sum,payout));
-    const quotedHalf=halfShare.test(c.quote) || coinEvidence(c.quote,content).sums.some(sum=>splitPot(c.quote,sum,payout));
-    const half = halfShare.test(words) || !!pot;
+    const quotedHalf=shareOf(c.quote).half || coinEvidence(c.quote,content).sums.some(sum=>splitPot(c.quote,sum,payout));
+    const half = shareOf(words).half || !!pot;
     if (c.share === 'half' && (!half || !terms.quest)) return null;
     if (half && c.share !== 'half' && !c.loot || c.share==='half' && !quotedHalf) return null;
     const fee=c.share==='half' ? Math.floor(s.quests[c.quest].payout_cp/2) : c.amount;
@@ -304,7 +349,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
     const sourceRef = { actor, quote:['accept','decline'].includes(c.act) ? statement : c.quote, turn:s.turn, at:s.scene.at };
     const memberEvent = (mode, extras={}) => emit({t:'party.member',d:{...member,who,mode,at:s.scene.at,source:sourceRef,previous:member?.revision || 0, ...extras}});
     if (c.act === 'offer') {
-        const odd = unsupportedShare(statement) || unsupportedShare(c.quote);
+        const odd = shareOf(statement).odd || shareOf(c.quote).odd;
         if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
         if ((!together.test(c.quote) && !member) || no.test(statement) || negated.test(statement)) return failure('Quote the specific voluntary offer.');
         let terms = termsFrom(s, content, c, words, actor);
@@ -327,7 +372,7 @@ export function partyDecision(s, content, command, source, actor, emit, contract
         emit({t:'party.agreement',d:{id,who,phase:'open',terms,...(amends?{amends:c.agreement}:{}),...(installmentOn?{installmentOn}:{}),proposer:actor,source:sourceRef,previous:0}});
     } else if (['accept','decline'].includes(c.act)) {
         if (!agreement || agreement.who !== who || agreement.phase !== 'open' || agreement.proposer === actor) return failure('Identify one current offer from the other party.');
-        const odd = c.act === 'accept' && (unsupportedShare(agreement.terms?.text) || unsupportedShare(statement));
+        const odd = c.act === 'accept' && (shareOf(agreement.terms?.text).odd || shareOf(statement).odd);
         if (odd) return { status: 'clarify', code: 'unsupported_share', reason: shareTalk(odd), line: shareTalk(odd) };
         const answer=withoutAddress(s,statement);
         if (c.act === 'accept' ? !nativeAccept && !unchangedAnswer(s,content,agreement,words,statement,actor) :

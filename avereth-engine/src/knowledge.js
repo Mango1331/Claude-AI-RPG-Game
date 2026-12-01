@@ -208,14 +208,19 @@ export const writtenAsName = (value) => String(value || '').split(/[\s,]+/).filt
  * …", "I'm …", "call me …", "they call me …"; for a surname only "my name is", "call me") in his spoken words, or after
  * "I tell/say/whisper/reply/answer [someone] [that]". A thought between * marks, a third-person line ("Alaric waits by
  * the counter"), a refusal ("I refuse to tell you my name is Alaric") or a quotation of someone else says nothing. One
- * reading for the engine's own self-introduction (engine.js) and the reply's learn path (pcNameSourceCheck).
- * @returns {{spoken: boolean, told: [string, string[]]|null, listeners: string[], names: Map<string, string[]>}}
+ * reading for the engine's own self-introduction (engine.js) and the reply's learn path (pcNameSourceCheck); who
+ * receives it is pcNameRecipients.
+ * .281 (GPT-280-03): also how he says it – written (his own hand) or whispered to the one he names (quiet) – and the
+ * listeners of the people here this turn (present: the learn path's people of this report, else the scene's).
+ * @returns {{spoken: boolean, written: boolean, quiet: boolean, told: [string, string[]]|null, listeners: string[], names: Map<string, string[]>}}
  */
-export function pcSaysName(s, input, nameValue, { naming = false } = {}) {
+export function pcSaysName(s, input, nameValue, { naming = false, present = null } = {}) {
     const text = String(input || '').replace(/’/g, "'");
     const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const hidden = s.scene?.concealed?.includes('pc') ? new Set(companionsHere(s)) : null;
-    const listeners = perceivers(s).filter((id) => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
+    // the learn path's people include those this very report brings in (no record yet: a person here all the same)
+    const here = present ? present.filter((id) => id !== 'pc' && s.entities[id]?.status !== 'dead') : perceivers(s);
+    const listeners = here.filter((id) => (s.entities[id]?.kind ?? 'npc') === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
     const names = new Map();
     for (const e of Object.values(s.entities)) {
         if (e.kind !== 'npc') continue;
@@ -223,30 +228,79 @@ export function pcSaysName(s, input, nameValue, { naming = false } = {}) {
         if (!label) continue;
         for (const part of new Set([label, label.split(/\s+/)[0]].map(normText))) names.set(part, [...(names.get(part) || []), e.id]);
     }
-    const none = { spoken: false, told: null, listeners, names };
+    const none = { spoken: false, written: false, quiet: false, told: null, listeners, names };
     if (!nameValue) return none;
     // his own hand: he writes or signs this name where someone can read it ("*I write "Alaric Red" on the form*",
-    // "I sign the ledger as Alaric") – a disclosure as much as saying it; never a thought, never someone else writing it
-    const written = new RegExp("(?:^|[.!?;*\\n]\\s*)i (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\\b[^.!?;*\\n]*?(?<![\\p{L}\\p{N}])" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
-    if (written.test(text)) return { spoken: true, told: null, listeners, names };
+    // "I sign the ledger as Alaric") – a disclosure as much as saying it; never a thought, never someone else writing it.
+    // .281 (GPT-280-03): what his own clause denies between the writing and the name ("I sign the ledger, but not as
+    // Alaric") is no writing of it (the one polarity reading of this module, negated)
+    const written = new RegExp("(?:^|[.!?;*\\n]\\s*)i (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\\b([^.!?;*\\n]*?)(?<![\\p{L}\\p{N}])" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'giu');
+    if ([...text.matchAll(written)].some((m) => !negated(m[1]))) return { spoken: true, written: true, quiet: false, told: null, listeners, names };
     const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
     if (!intro.test(text)) return none;
-    let told = null;
+    let told = null, quiet = false;
+    // "I tell/say/whisper/reply/answer [someone] [that] …" before his introduction, or the same after his quoted words
+    // ("My name is Alaric," I whisper to Maren); a whisper to the one he names is for that one alone (.281, GPT-280-03)
+    const speechTo = (words, tail) => {
+        const speech = (tail ? /^i (tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?$/ : /^i (tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/).exec(words);
+        if (!speech) return false;
+        const recipient = speech[2];
+        if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
+        const role = recipient.replace(/^the /, '');
+        const ids = names.get(recipient) || listeners.filter((id) => (s.entities[id]?.descriptors || []).some((d) => normText(d) === role));
+        if (!ids.length) return false;
+        told = [recipient, ids];
+        quiet = speech[1] === 'whisper';
+        return true;
+    };
     const spokenNow = text.split('*').some((part, index) => part.split(/[.!?;\n]/).some((clause) => {
         const match = intro.exec(clause);
         if (!match) return false;
         const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
-        const speech = /^i (?:tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/.exec(lead);
-        if (speech) {
-            const recipient = speech[1];
-            if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
-            const role = recipient.replace(/^the /, '');
-            const ids = names.get(recipient) || listeners.filter((id) => (s.entities[id].descriptors || []).some((d) => normText(d) === role));
-            if (ids.length) { told = [recipient, ids]; return true; }
-        }
-        return index % 2 === 0 && lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
+        if (speechTo(lead, false)) return true;
+        const spoken = index % 2 === 0 && lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
+        if (spoken) speechTo(normText(clause.slice(match.index + match[0].length)).replace(/^["',:\s]+|["',:\s]+$/g, ''), true);
+        return spoken;
     }));
-    return spokenNow ? { spoken: true, told, listeners, names } : none;
+    return spokenNow ? { spoken: true, written: false, quiet, told, listeners, names } : none;
+}
+
+// a call to the whole company ("everyone", "all of you", "to them"; engine.js until .280)
+const GROUP_RE = /\b(?:everyone|everybody|all of you|you all|the (?:group|room|crowd|table|company)|(?:to|at|toward|towards) them)\b/i;
+/**
+ * .281 (GPT-280-03, ENT-314): who receives a name of his from his own message this turn – one decision for the engine
+ * (engine.js discloseName: whom his words are for) and the learn path (pcNameSourceCheck: whom the report may name).
+ * - recipients: whom his words are for – the one he tells or calls by name (a shared call name selects nobody by
+ *   chance), else the people his message names, else everyone on a call to the group or the only listener. The engine
+ *   books these at turn end.
+ * - hearers: who can have it from him – a legitimate listener (here, aware, not shut out by his hiding). Spoken in the
+ *   open, everyone of them may overhear it (no exclusivity of an address); whispered to the one he names, only that
+ *   one; written, its reader: the recipients, or with the reply (prose, the learn path) one it shows reading it
+ *   (readsDocument: told as happening, not denied, the reader the actor) – writing is not public.
+ * @returns {{spoken: boolean, written: boolean, quiet: boolean, recipients: string[], hearers: string[], listeners: string[]}}
+ */
+export function pcNameRecipients(s, input, nameValue, { naming = false, present = null, prose = null } = {}) {
+    const text = String(input || '').replace(/’/g, "'");
+    const said = pcSaysName(s, text, nameValue, { naming, present });
+    const { spoken, written, quiet, told, listeners, names } = said;
+    if (!spoken) return { spoken, written, quiet, recipients: [], hearers: [], listeners };
+    // a direct address takes precedence over a third person mentioned elsewhere; absent and unaware listeners still
+    // cannot hear
+    const vocatives = new Map(told ? [told] : []);
+    for (const [part, ids] of names) {
+        const word = escapeRe(part);
+        const direct = new RegExp('(?:^|[.!?:"“])\\s*' + word + '\\s*,|,\\s*' + word + '\\s*(?=[,.!?;"”]|$)', 'iu');
+        if (direct.test(text)) vocatives.set(part, ids);
+    }
+    const direct = [...vocatives.values()].filter((ids) => ids.length === 1).flat();
+    const addressed = vocatives.size ? listeners.filter((id) => direct.includes(id)) : listeners.filter((id) => !!s.entities[id] &&
+        [s.entities[id].known_name ?? s.entities[id].name, ...(s.entities[id].descriptors || [])].filter(Boolean)
+            .some((label) => new RegExp('\\b' + escapeRe(label) + '\\b', 'i').test(text)));
+    const toAll = !vocatives.size && (GROUP_RE.test(text) || listeners.length === 1);
+    const recipients = addressed.length ? addressed : toAll ? listeners : [];
+    const people = (present || s.scene.present).filter((id) => id !== 'pc' && s.entities[id]);
+    const readers = written && prose ? listeners.filter((id) => !recipients.includes(id) && readsDocument(s, id, null, prose, people)) : [];
+    return { spoken, written, quiet, recipients, hearers: written ? [...recipients, ...readers] : quiet ? recipients : listeners, listeners };
 }
 
 const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
@@ -378,11 +432,17 @@ export function documentCarries(state, doc, value) {
     if (doc.id === 'obj.guild_plate' && Object.values(pcNameParts(state)).some((n) => n && flat(n) === v)) return true;
     return ` ${flat([doc.name, ...(doc.marks || []).map((m) => m.text), doc.desc, doc.text].filter(Boolean).join(' '))} `.includes(` ${v} `);
 }
-/** Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence? */
+/**
+ * Does the reply show this person reading (or being shown) this document of his, as the actor of that sentence?
+ * .281 (GPT-280-03): doc null is what he wrote this turn (a page of no record of its own): read by the one the reply
+ * shows reading, taking or being shown something, by the same reading as a document's (pcNameRecipients).
+ */
 function readsDocument(state, id, doc, prose, people) {
-    const label = normText(String(doc.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
-    if (!label) return false;
-    const skip = new Set(label.split(' '));
+    const label = doc ? normText(String(doc.name || '').split(':')[0]).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim() : null;
+    if (doc && !label) return false;
+    const skip = new Set(label ? label.split(' ') : []);
+    // where in a sentence (normText) the reading meets the document: its name, else the reading itself
+    const where = (text) => (label ? normText(text).indexOf(label.split(' ')[0]) : (READING.exec(normText(text))?.index ?? -1));
     return paragraphs(prose).some((para) => {
         const sentences = para.split(/(?<=[.!?…])\s+|\s+[—–]\s+/);
         let seen = '';
@@ -390,10 +450,10 @@ function readsDocument(state, id, doc, prose, people) {
             const before = seen;
             seen += ` ${sentence}`;
             const t = ` ${normText(sentence).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ')} `;
-            if (!t.includes(` ${label} `) || !READING.test(sentence)) return false;
+            if ((label && !t.includes(` ${label} `)) || !READING.test(sentence)) return false;
             // a reading the reply tells as happening: the reader's own clause up to the document (not "did not read", not
             // planned or remembered); the document's own words (a letter, a message) are what is read, no hearsay
-            const head = sentence.slice(0, Math.max(0, normText(sentence).indexOf(label.split(' ')[0]))).replace(QUOTES, ' ').trim();
+            const head = sentence.slice(0, Math.max(0, where(sentence))).replace(QUOTES, ' ').trim();
             if (!narratedEvent(prose, head.split(/\s+/).length >= 2 ? head : sentence, { minWords: 2 }).ok) return false;
             // .280 (GPT probe after .279): a reading the sentence denies ("takes the Guild plate without reading it",
             // "does not look at it") is none
@@ -402,7 +462,7 @@ function readsDocument(state, id, doc, prose, people) {
             // the reader is the one of the clause that has the document (Maren looks at Dole | as he reads the Guild
             // plate: Dole reads it): named in it before the document (The clerk glances at …), else its pronoun for the
             // last person named before that clause (She took Alaric's Guild plate …; Her eyes went …)
-            const at = normText(plainSentence).indexOf(label.split(' ')[0]);
+            const at = where(plainSentence);
             const cut = Math.max(-1, ...[...normText(plainSentence).slice(0, Math.max(at, 0)).matchAll(/[,;]|\s(?:as|while|when|whereas|who|which|whom|and|but|then)\s/g)].map((m) => m.index + m[0].length - 1));
             const clauseStart = cut + 1;
             const own = mentionsIn(state, people, plainSentence, skip);
@@ -419,6 +479,8 @@ function readsDocument(state, id, doc, prose, people) {
 
 const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
 const NEGATIVE = /\s(?:not|never|no|nobody|nothing|cannot|wont|refuses?|refused|declines?|declined)\s/i;
+/** The one polarity reading of this module: does this text deny or refuse ("I will not join", "won't")? */
+const negated = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
 // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
 const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
 /**
@@ -435,10 +497,14 @@ export function spokeBeforeLeaving(state, id, prose, present = state.scene?.pres
     const told = statement ? words(statement) : null;
     // .280 (GPT probe after .279, FV5): the report's own copy of the words (thread.said) names the quote; else its
     // words must match and say the same thing, not its opposite ("I will not join tomorrow" is no promise to join)
+    // .281 (GPT-280-04): the copy binds speaker and moment, never the content: the quote's sentence that holds it must
+    // say the statement, not its opposite (a paraphrase of the same sense stays: "Count me in" for agreeing to come)
     const verbatim = typeof ownWords === 'string' && ownWords.trim().length >= 3 ? flatWords(ownWords) : null;
-    const negative = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
-    const means = (text) => (verbatim ? ` ${flatWords(text)} `.includes(` ${verbatim} `)
-        : !told || ([...words(text)].filter((w) => told.has(w)).length >= 2 && negative(text) === negative(statement)));
+    const holds = (text) => ` ${flatWords(text)} `.includes(` ${verbatim} `);
+    const samePolarity = (text) => !statement || negated(text) === negated(statement);
+    const means = (text) => (verbatim
+        ? holds(text) && samePolarity(String(text).split(/(?<=[.!?;])\s+/).find(holds) || text)
+        : !told || ([...words(text)].filter((w) => told.has(w)).length >= 2 && samePolarity(text)));
     let offset = 0, said = null, left = null;
     for (const para of paragraphs(prose)) {
         const at = String(prose).indexOf(para, offset);
@@ -468,10 +534,11 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
     const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities[id]);
     // .280 (Fable F8): his own words are an introduction he speaks, heard by this person (a legitimate listener: here,
     // aware, not shut out by his hiding)
-    const listener = here.has(who) && state.scene?.awareness?.[who] !== 'unaware' && (!state.scene?.concealed?.includes('pc') || companionsHere(state).includes(who));
-    const says = (value, naming) => listener && pcSaysName(state, input, value, { naming }).spoken;
+    // .281 (GPT-280-03, ENT-314): the engine's own decision of who receives it (pcNameRecipients): an open introduction
+    // reaches every legitimate listener, a whisper to the one he names only that one, his writing only its reader
+    const says = (value, naming) => pcNameRecipients(state, input, value, { naming, present: [...here], prose }).hearers.includes(who);
     const said = part === 'full' ? says(parts.full, false) || (says(parts.given, false) && says(parts.surname, true)) : says(parts[part], part === 'surname');
-    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not introduce him by this name to this person' };
+    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not introduce him by this name to this person (a whisper is for the one he names, his writing for its reader)' };
     const knower = (id) => id !== who && id !== 'pc' && here.has(id) && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part];
     if (from && state.entities[from]?.kind === 'npc') {
         if (!knower(from)) return { why: `${from} is not here or does not know this name` };

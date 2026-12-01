@@ -507,9 +507,11 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
             return actionRefused(inputHash,'Die Voraussetzung dieser Kampfauswahl ist noch nicht aufgelöst; Auswahl und Bedingung klären',{plan,interp});
 
         const kept=chosen.route===m.route && (m.route==='v3'
-            ? Object.entries(chosen.intent).filter(([k])=>k!=='target_how').every(([k,v])=>(m.intent[k]??null)===(v??null))
+            ? Object.entries(chosen.intent).filter(([k])=>!['target_how','expected_band'].includes(k)).every(([k,v])=>(m.intent[k]??null)===(v??null))
             : m.commands?.some(c=>hud.bound.includes(c.seq)));
         if(!kept)return actionRefused(inputHash,'Die ausgewählte Aktion oder ihre Bedingung bleibt im Gesamtplan nicht erhalten',{plan,interp});
+        // .281 (GPT-280-05, ENT-308): the planner names no band; the band he chose stays bound in the planned turn too
+        if(m.route==='v3' && chosen.intent.expected_band)m.intent.expected_band=chosen.intent.expected_band;
     }
     plan.dropped = guarded.dropped.map((x) => ({ type: x.command?.type ?? null, rule: x.rule, quote: x.command?.quote ?? null }));
     plan.notes = m.notes;

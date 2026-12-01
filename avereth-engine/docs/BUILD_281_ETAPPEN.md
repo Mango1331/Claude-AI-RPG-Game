@@ -14,8 +14,8 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | `6a0d62f4` |
 | 2 | Reise: eine autoritative Etappe | abgeschlossen | `508e6a3d` |
 | 3 | Dungeon-Lebenszyklus, Räumungsaufträge | abgeschlossen | `8ac9d9df` |
-| 4 | Evidenz, Party, Kampfauswahl | offen (nächste) | |
-| 5 | Handel, Besitz, Benutzen | offen | |
+| 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | dieser Commit |
+| 5 | Handel, Besitz, Benutzen | offen (nächste) | |
 | 6 | Ausrüstungsprofil, E1 | offen | |
 | 7 | Lernen, Attributverteilung | offen | |
 | 8 | F5a Kontextarchitektur | offen | |
@@ -34,9 +34,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 |---|---|---|---|
 | Extractor | extract-5.30 | extract-5.30 | – |
 | Delta | delta-1.19 | delta-1.19 | – |
-| Kommandos | cmd-1.9 | cmd-1.9 | – |
+| Kommandos | cmd-1.9 | cmd-1.10 | Etappe 4 (activity.watch/shelter) |
 | Brett | board-5.5 | board-5.5 | – |
-| Planner | plan-c0.2 | plan-c0.2 | – |
+| Planner | plan-c0.2 | plan-c0.3 | Etappe 4 (Beispiele watch/shelter) |
 | Narrator (inhaltlich genau einmal, Etappe 11) | Revision .280 | unverändert | – |
 
 ## Schalter (Standard an)
@@ -361,4 +361,48 @@ Unverändert: Resetdauer, Kampf, XP, Balance, Inhalte, Vertragsversionen, Narrat
 
 **Nachtrag Orchestrator (Etappe 3, zu Etappe 1):** `tests/v4/user09_10_daily.test.js` Test 1 war seit Etappe 1 rot. Ursache ist die S1-Korrektur `guild.js habitatPlace`: Die aufgezeichnete Brettantwort des zweiten User10-Tags nennt „the old quarry track east of Ashbridge“. Das ist der Jagdort des angenommenen Vertrags vom ersten Tag. Bis .280 entstand daraus ein zweiter gleichnamiger Ort mit eigener „grey wolf“-Population und damit eine fünfte, überlappende Wolfsjagd. Jetzt ist es kanongemäß derselbe Ort (E1-B, Kanon §6 keine zweite gezählte Jagd auf dieselbe Population): Die Zeile wird mit Reparaturhinweis abgelehnt, das Brett hat die vier gültigen Angebote seines Minimums, und es gibt nur einen Quarry-Ort. Der Test wurde mit dieser Begründung angepasst und prüft jetzt zusätzlich Ablehnungsgrund und Ortseinmaligkeit; 6/6 grün. `user10_phase208.test.js` (gleiche Fixture) ist grün.
 
-**Nächste offene Etappe:** 4.
+---
+
+## Etappe 4 – Evidenz, Party, Kampfauswahl
+
+**Umfang.** GPT-280-03 bis -07 sowie Fable .279 V1 und W3; W1 nur protokolliert. Grundlage sind Kanon §2, §5 und §8 sowie ENT-130/131, 305–310, 312, 314 und 315. Kein Schalter, keine Save-Migration, kein zusätzlicher Modellaufruf. Narratorvertrag, Balance, Speicherform, Speichervorgänge und Revisionsdienst sind unverändert.
+
+**Bestätigt und behoben**
+- **GPT-280-03 (Teil A).** Gemeinsame Empfängerfunktion `knowledge.js pcNameRecipients` für Engine (`discloseName`) und Lernpfad (`pcNameSourceCheck`). Leise ist nur das vorhandene Verb whisper mit benanntem Empfänger. Bei Schrift prüft sie Verneinung und Leser.
+- **GPT-280-04 (Teil A).** `spokeBeforeLeaving`: Ein wörtliches said verlangt dieselbe Polarität. Das wirkt nur bei Autoritätskonflikten.
+- **GPT-280-05 (Teil B).** `expected_band` auch beim Einzelangriff, geprüft in `combat.js singlePcAction` vor jeder Buchung. Neues Entwurfsmodell `ui/model/area_aim.js`: kein stiller Zielersatz, Etikett „Ziel“ bzw. „Band“.
+- **GPT-280-06 (Teil B).** Führung je Option (`tactic_ask.js`). Der Entwurf bindet nur nach gebuchter Anweisung derselben Request-ID und Revision neu (`leadBooked`, `party_actions.js tacticRequest`).
+- **GPT-280-07 und W3 (Teil C).** Eine Einordnung `party.js shareOf(text)` → {odd, equal, half} für alle Aufrufer: Angebot und Annahme, `termsFrom`, `unchangedAnswer`, `invitationShare` (party_actions), `ordinaryEqualSplit` und `hasPartyTerms` (runtime). Sie prüft alle Treffer. Wettquote, Chance oder Wette nehmen nur den benachbarten Treffer aus. Der Anteilsbezug zählt außerhalb der Anteilswörter. „50:50“ gilt als fifty-fifty. Am Ausgangsstand belegt: stille Gleichteilung bei „I'm 100 percent with you and want it sixty-forty, so team up“, eine offene Abrede ohne Bedingung bei „The odds are good so I offer you 60% …“, Gespräch statt Einladung bei „60:40? No. 50:50 and we team up“.
+- **V1 (Teil C).** Typisierte Felder `activity.watch` (boolean|null) und `activity.shelter` (OBJECTS-ID|null). `pulse.js shelterOf` prüft Schutzgegenstand, qty>0 und Halter in der folgenden Gruppe. `watchersOf` zählt Alaric nur bei eigenem wait mit watch:true; Begleiter mit Taktik Wache und gewährtes Quartier gelten wie bisher. WATCHING, PUTS_UP, NOT_USED und das tote pcWatches sind entfernt. Ohne Feld gibt es weder Wache noch Zeltschutz. Folgekorrektur: HUD-Auswahl study/train ignoriert beide Felder (`action_input.js`), sonst „Unbekannte Felder“.
+
+**Nur protokolliert.** W1: `party.js evidenceOf` liegt nicht auf dem Pfad von 03/04.
+
+**Rot/Grün.**
+- `tests/v4/r281_evidence.test.js` (3 Tests), `tests/v4/r281_combat_choice.test.js` (5 Tests) und `tests/v4/r281_share_watch.test.js` (5 Tests): jeweils an 502b4c76 rot, jetzt grün.
+- `b278_camp.test.js` ist mit Begründung auf die Felder umgestellt; alle Schutzfälle bleiben erhalten, der Fall ohne Feld ist ergänzt.
+- Schutz grün: r280_party, r277_party_share, k279_party, k279_gpt279, b278_camp, pulse_b/c, r280_travel, Planner- und Vokabulartests, ui e6/e8/ui1. Abschlusslauf 35 Dateien, 441/441 grün.
+
+**Neue Tests.** `r281_evidence`, `r281_combat_choice`, `r281_share_watch`.
+
+**Schalter.** Keiner.
+
+**Vertragsversionen.**
+- Angehoben: **cmd-1.9 → cmd-1.10** (activity watch/shelter, Versionsnotiz in `content/commands.json`) und **plan-c0.2 → plan-c0.3** (Regel 8b mit Beispielen).
+- Unverändert: extract-5.30, delta-1.19, board-5.5, interp-4.6, Narratorvertrag, ENGINE_VERSION, Manifest, package.json.
+- Versionsprüfungen in planner_c, fix144_finance, patch9c_completion und `tools/st_live/run_c.mjs` sind nachgezogen.
+
+**Entscheidungsbedarf (klein).**
+- Weitere leise Sprechformen: nur über ein typisiertes Feld.
+- Schrift bei genau einer weiteren Person: wie bisher als Leser behandelt.
+- Feldform V1: nur protokolliert.
+
+**Offen.**
+- Die breiteren Annahmeschranken in `unchangedAnswer` bleiben bewusst.
+- Chancenbindung: Randfall „likely go fifty-fifty“ ist jetzt kein Anteil; die Folge ist konservativ.
+- Der Validator lehnt watch auf sleep/rest nicht ab; die Engine ignoriert es.
+- Ältere Planner-Antworten ohne Felder ergeben bei Edit oder Regenerate weder Wache noch Zeltschutz.
+- Eval-Korpus unverändert, keine Live-Bewertung.
+- Composer ohne DOM-Test, Hostprobe mit zwei Begleitern ausstehend.
+- Modern-Replay in Etappe 14. Keine neue Invariante.
+
+**Nächste offene Etappe:** 5.

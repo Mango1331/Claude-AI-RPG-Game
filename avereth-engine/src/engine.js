@@ -28,7 +28,7 @@ import { parseIntent } from './intent.js';
 import { runCommands, creationPanel } from './commands.js';
 import { stealthEvents, resolveCheck } from './checks.js';
 import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcSaysName } from './knowledge.js';
+import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcNameRecipients } from './knowledge.js';
 import { buildContext } from './context.js';
 import { targetQuestion } from './display.js';
 import { parseCoin } from './economy.js';
@@ -42,7 +42,6 @@ import { groupJoiners } from './v4/group_combat.js';
 import { tradeObject } from './v4/trade.js';
 import { featureEvent } from './v4/features.js';
 
-const GROUP_RE = /\b(?:everyone|everybody|all of you|you all|the (?:group|room|crowd|table|company)|(?:to|at|toward|towards) them)\b/i;
 const HOLD_RE = /\b(?:i\s+)?(?:wait|hold (?:my )?(?:position|ground|fire)|do nothing|pass (?:my )?turn|end (?:my )?turn|stay put)\b/i;
 const TRADE_RE = /\b(?:buy|buys|bought|sell|sells|sold|pay|pays|paid|price|cost|costs|haggle|coin|coins|copper|silver|gold)\b/i;
 
@@ -226,7 +225,7 @@ function storyTurn(s, content, text, intent, dice, emit, situations, c = false) 
         const committed = uniq([...field, ...caught]);
         const sides = c && areaSkill(content, pcAction.skill, s) ? Object.fromEntries([pcAction.target, ...committed].filter(Boolean).map((id) => [id, sideOf(s, id)])) : null;
         const item = pcAction.item ? { item: pcAction.item, burst: pcAction.burst } : {};
-        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item }, committed, sides, pcAction: null, c }, situations);
+        return combatTurn(s, content, dice, emit, { trigger: { actor: 'pc', target: pcAction.target, skill: pcAction.skill, ...(pcAction.phase ? {phase:pcAction.phase} : {}), move: pcAction.move, move_target: pcAction.move_target, ...(pcAction.crowd ? { field: pcAction.field, crowd: true } : {}), ...item, ...(pcAction.expected_band && !pcAction.phase ? { expected_band: pcAction.expected_band } : {}) }, committed, sides, pcAction: null, c }, situations);
     }
     if (pcAction?.kind === 'engage') return engagementTurn(s, content, dice, emit, pcAction.targets, { c });
     // 3) declared stealth: opposed check (or automatic with nobody around)
@@ -350,7 +349,8 @@ function pcActionOf(s, content, intent, text) {
                 note: `Alaric attacks ${name(intent.target)}, a group the game holds as one creature: nothing was spent or rolled. Show its animals: each one that fights as its own "new" entry, their refs in "combat". Alaric acts on his next Turn.`,
                 notice: `Alaric's attack: ${playerLabel(s, intent.target)} is a group; the story shows its animals first (nothing spent, nothing rolled)`,
             };
-            return { kind: 'attack', skill: intent.skill, target: intent.target, move: intent.move, move_target: intent.move_target, ...(intent.field ? { field: intent.field } : {}), ...(intent.crowd ? { crowd: true } : {}), ...(intent.item ? { item: intent.item } : {}) };
+            // .281 (GPT-280-05, ENT-308): the band he chose for a single area attack stays bound (src/combat.js singlePcAction)
+            return { kind: 'attack', skill: intent.skill, target: intent.target, move: intent.move, move_target: intent.move_target, ...(intent.field ? { field: intent.field } : {}), ...(intent.crowd ? { crowd: true } : {}), ...(intent.item ? { item: intent.item } : {}), ...(intent.expected_band ? { expected_band: intent.expected_band } : {}) };
         case 'skill': return { kind: 'skill', skill: intent.skill, dir: intent.dir, target: intent.target };
         // Patch 7.2: a restorative drunk in a fight, his main action (src/combat.js itemAction)
         case 'item': return s.encounter || (s.pending_combat || []).length ? { kind: 'item', item: intent.item, move: intent.move || null, move_target: intent.move_target ?? null } : { note: 'A potion is drunk outside a fight as a story command; nothing was used up here.', notice: 'Not in a fight (nothing used up)' };
@@ -1125,27 +1125,13 @@ export function selfIntro(s, emit, canonical = s.entities.pc?.full_name) {
 }
 
 function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
-    const input = String(s.last.input || '').replace(/’/g, "'");
-    const escape = name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (!nameFact) return;
     // .280 (Fable F8): one reading of his own introduction (knowledge.js pcSaysName), shared with the learn path; hidden,
     // he is heard only by his own party here (.277, User21 R2-03)
-    const { spoken, told, listeners, names } = pcSaysName(s, input, nameFact, { naming });
-    if (!spoken) return;
-    // A direct address takes precedence over a third person mentioned elsewhere. A shared call
-    // name cannot select one of two people by chance; absent and unaware listeners still cannot hear.
-    const vocatives = new Map(told ? [told] : []);
-    for (const [part, ids] of names) {
-        const word = escape(part);
-        const direct = new RegExp('(?:^|[.!?:"“])\\s*' + word + '\\s*,|,\\s*' + word + '\\s*(?=[,.!?;"”]|$)', 'iu');
-        if (direct.test(input)) vocatives.set(part, ids);
-    }
-    const direct = [...vocatives.values()].filter(ids => ids.length === 1).flat();
-    const addressed = vocatives.size ? listeners.filter(id => direct.includes(id)) : listeners.filter(id =>
-        [s.entities[id].known_name ?? s.entities[id].name, ...(s.entities[id].descriptors || [])].filter(Boolean)
-            .some(label => new RegExp('\\b' + escape(label) + '\\b', 'i').test(input)));
-    const toAll = !vocatives.size && (GROUP_RE.test(input) || listeners.length === 1);
-    for (const id of addressed.length ? addressed : toAll ? listeners : []) {
+    // .281 (GPT-280-03, ENT-314): and one decision of whom it is for (knowledge.js pcNameRecipients): the one he tells or
+    // calls by name, else the people his message names, else all on a call to the group or the only listener
+    const { recipients } = pcNameRecipients(s, s.last.input, nameFact, { naming });
+    for (const id of recipients) {
         if (knows(s, id, factId) || (factId === PC_SURNAME_FACT && pcNamesKnown(s, id).surname)) continue;
         if (!s.facts[factId]) {
             for (const event of setFactEvents(s, { id: factId, s: 'pc', p: factId === PC_SURNAME_FACT ? 'surname' : 'given_full_name', o: nameFact, visibility: 'secret', source: { kind: 'self_introduction' } })) emit(event);

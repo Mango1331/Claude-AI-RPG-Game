@@ -48,6 +48,12 @@ export function tacticText(s, content, kind, target = null) {
     return { target: `focus on ${name}`, protect: `protect ${name} (strike whoever attacks them; no intercepting blows)`, independent: 'fight as they judge best',
         front: 'keep to the front', rear: 'start at the rear', watch: 'keep watch at rest', rest: 'stand down from the watch' }[kind] || kind;
 }
+/**
+ * .281 (GPT-280-06): the id of a tactical request, from the revision it is sent on and its ref (who, kind, target); the
+ * action draft keeps a drafted action across an instruction only once exactly this request is booked
+ * (ui/model/tactic_ask.js leadBooked)
+ */
+export const tacticRequest = (revision, ref) => 'tactic.' + hash32(revision + '|' + ref);
 /** .280 (FV2, ENT-306): the member's accepted agreement gives Alaric the tactical lead (terms.tactics). */
 export const tacticalLead = (s, who) => { const a = s.party?.agreements[s.party?.members[who]?.agreement]; return a?.phase === 'accepted' && !!a.terms?.tactics; };
 
@@ -114,7 +120,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
         const [who,kind,target=null,...extra]=ref.split(/\s+/);
         const option=!extra.length && tacticOptions(s,who,content).find(o=>o.kind===kind && o.target===target);
         if (!option) return result('Select an available companion and tactical request.');
-        const id='tactic.'+hash32(revision+'|'+ref);
+        const id=tacticRequest(revision,ref);
         const person=s.entities[who], member=s.party.members[who];
         const told=tacticText(s,content,kind,target);
         // .280 (FV2, ENT-306, Fable V3): within the tactical lead the companion accepted, an ordinary instruction holds at

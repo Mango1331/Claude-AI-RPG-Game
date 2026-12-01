@@ -127,15 +127,16 @@ export function pauseSafety(s, content, at = s.scene.at, command = null) {
 }
 
 const wordsRe = (words) => (words?.length ? new RegExp(`\\b(?:${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})s?\\b`) : null);
-const NOT_USED = /\b(?:without|no|not|never|instead of|rather than|leave|leaves|left|forgo|skip)\b/;
-const PUTS_UP = /\b(?:pitch\w*|set(?:s|ting)? up|put(?:s|ting)? up|rig(?:s|ged|ging)?|string(?:s|ing)?|strung|stretch\w*|rais\w*|unroll\w*|spread\w*|under|beneath|inside|in (?:my|his|the|our) )\b/;
 
 /**
  * .278 B1 (1D, U6, D3-B): the real shelter of a camp here, or null. A natural or built one of this very place (its name,
  * or a visible feature of it, says overhang, lee, hollow, cave mouth, thicket, lean-to ... : rules.pulse.pause
- * .shelter_words), or a tent or tarp of his company that his own words for this rest have him put up or lie under
- * (holding one is no use of it; putting it up is part of the same rest, no step of its own). A roof keeps its own rule
- * (roofed: safe). Never a guess from his words alone: the gear must be held by him or a companion here.
+ * .shelter_words), or a tent or tarp of his company he puts up or lies under for this rest (holding one is no use of it;
+ * putting it up is part of the same rest, no step of its own). A roof keeps its own rule (roofed: safe).
+ * .281 (Fable review .279 V1, ENT-131/309): his tent or tarp is the planner's typed field activity.shelter (cmd-1.10), the
+ * OBJECTS id of the gear he uses, never a reading of his words (until .280 "I sleep under the stars; the tent stays in my
+ * pack" sheltered him). The engine checks it: shelter gear of the rules (shelter_gear), held by him or a companion with
+ * him. No field (an older answer) or {"new": …}: no shelter of his.
  */
 export function shelterOf(s, content, at = s.scene.at, command = null) {
     const R = content.rules.pulse.pause || {};
@@ -145,34 +146,27 @@ export function shelterOf(s, content, at = s.scene.at, command = null) {
     const feature = natural && featuresAt(s, at).find((f) => f.status !== 'gone' && natural.test(normText(f.name || '')));
     if (feature) return { how: 'feature', what: feature.name, feature: feature.id };
     const gear = wordsRe(R.shelter_gear);
-    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
-    if (!gear || !said || !gear.test(said) || !PUTS_UP.test(said)) return null;
-    // "without my tent", "I leave the tarp packed": his words name it and do not use it
-    const clause = said.split(/[,.;]| and | but /).find((x) => gear.test(x)) || said;
-    if (NOT_USED.test(clause)) return null;
+    const held = typeof command?.shelter === 'string' ? s.objects?.[command.shelter] : null;
+    if (!gear || !held || held.qty <= 0 || !gear.test(normText(held.name || ''))) return null;
     const company = new Set(['pc', ...following(s).map((m) => m.who)]);
-    const held = Object.values(s.objects || {}).find((o) => company.has(o.holder?.entity) && gear.test(normText(o.name || '')) && !(o.qty <= 0));
-    return held ? { how: 'gear', what: held.name, object: held.id } : null;
+    return company.has(held.holder?.entity) ? { how: 'gear', what: held.name, object: held.id } : null;
 }
-
-const WATCHING = /\b(?:keep(?:s|ing)?|kept|stand(?:s|ing)?|stood|tak(?:e|es|ing)|took|hold(?:s|ing)?|held)\s+(?:the\s+|a\s+|first\s+|second\s+|last\s+|night\s+)*(?:watch|guard|lookout)\b|\b(?:on|at)\s+(?:watch|guard|lookout)\b|\bwatch(?:es|ing)?\s+over\b|\bkeep(?:s|ing)?\s+(?:an?\s+)?eye\s+(?:out|on)\b|\bsentry\b/;
 
 /**
  * .278 B1 (1D, U6, D2-A, GPT-B-03): who keeps watch during this pause, decided with its window: Alaric himself only when
- * he chose to stay awake and watch (a wait whose own words say so: waiting alone is no watch), and every companion with
+ * he chose to stay awake and watch (a wait he keeps as a watch: waiting alone is no watch), and every companion with
  * him (follow, alive, here) whose tactic is watch. They give up the recovery of the pause (the activity handler books
  * none for them). Each with the Detection Score of the perception the engine has (Core #8: PER).
+ * .281 (Fable review .279 V1, ENT-130/309): his own watch is the planner's typed field activity.watch (cmd-1.10) on his
+ * wait, never a reading of his words (until .280 "I wait for Doran to take the watch" was his own watch). On a sleep or a
+ * rest it is none (he would recover while watching), and no field (an older answer) is none.
  */
 export function watchersOf(s, content, command) {
     const out = [];
-    const said = normText(`${command?.quote || ''} ${command?.what || ''}`);
-    if (command?.kind === 'wait' && WATCHING.test(said) && !/\b(?:not|never|no one|nobody|without)\b[^.]{0,24}\b(?:watch|guard|lookout)\b/.test(said)) out.push('pc');
+    if (command?.kind === 'wait' && command.watch === true) out.push('pc');
     for (const m of following(s)) if (m.watch && s.entities[m.who]?.status !== 'dead') out.push(m.who);
     return out.map((id) => ({ id, per: detectionScore(s, content, id) }));
 }
-
-/** Does Alaric himself keep watch with this pause (watchersOf), so the pause books no recovery for him? */
-export const pcWatches = (s, content, command) => watchersOf(s, content, command).some((w) => w.id === 'pc');
 
 /** Out in the land, is this place a roof over him (a house, a mill, a hall; a room; a lodging he was granted here)? */
 function roofed(s, content, at) {

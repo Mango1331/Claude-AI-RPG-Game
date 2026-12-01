@@ -124,6 +124,10 @@ export function makeResolver(state, newRefs, content = null, created = null) {
             else if (!exact && local && (e.descriptors || []).map(normText).some((d) => d === bare || d === spaced)) scored.push([e, here ? 2 : 1]);
         }
         scored.sort((a, b) => b[1] - a[1]);
+        // .282 K5 (GPT-281-E9-01/02): two people (persons, not creatures) of the same whole name alike (both here, or both away) are no one by
+        // order: the reference stays open, as resolvePersonRef keeps it (never the first of them)
+        const named = scored.filter(([e]) => e.kind === 'npc' && e.name && [bare, spaced].includes(normText(e.name))); // creatures share their kind's name by design
+        if (named.length > 1 && named[0][1] === named[1][1] && scored[0][0] === named[0][0]) return null;
         if (scored.length) return exact && scored.length > 1 && scored[0][1] === scored[1][1] ? null : scored[0][0].id;
         if (content) {
             if (content.locations.has(ref) || content.factions.has(ref)) return ref;
@@ -376,7 +380,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         const joins = kind === 'creature' && !!state.encounter && committedRefs.has(refKey(n.ref));
         // .281 Etappe 9 (F5b, ENT-323): a newcomer Runtime V4 established as distinct from the known person of this name
         // (person.new distinct_from) is not bound to that one by the name
-        const existing = resolve(n.ref) || (n.name && !joins && !n.newcomer ? resolve(n.name) : null);
+        // .282 K5 (E9-02): nor by a ref that is the name (whole, or written like an id): a person the ref finds who bears
+        // the newcomer's name, or a name it extends, is one Runtime V4 excluded, never this newcomer
+        const byRef = resolve(n.ref);
+        const bearer = byRef && state.entities[byRef]?.name ? normText(state.entities[byRef].name) : null;
+        const namesake = n.newcomer && bearer && n.name && (normText(n.name) === bearer || normText(n.name).startsWith(`${bearer} `));
+        const existing = (namesake ? null : byRef) || (n.name && !joins && !n.newcomer ? resolve(n.name) : null);
         if (existing && existing !== 'pc' && state.entities[existing]) {
             newRefs.set(normText(n.ref), existing);
             placed.add(existing);
@@ -450,6 +459,7 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     // a place's name ("Millbrook" of Millbrook Hamlet) is no person's
     const places = [...content.locations.values(), ...Object.values(state.entities).filter((e) => e.kind === 'location')].map((l) => normText(l.name));
     const placeName = (name) => places.some((l) => l === normText(name) || l.split(' ')[0] === normText(name));
+    const namesakes = new Map();
     const adopt = (ref) => {
         if (typeof ref !== 'string' || !ref.trim()) return null;
         const name = nameFromRef({ ref, desc: [] }, prose);
@@ -458,6 +468,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
         if (!name || normText(name) !== normText(ref.replace(/[_.]+/g, ' ')) || placeName(name)) return null;
         const known = resolve(name);
         if (known) return known;
+        // .282 K5 (E9-01/02): a name several known people bear alike stays their open question, never a third person
+        const bearers = Object.values(state.entities).filter((e) => e.kind === 'npc' && e.name && normText(e.name) === normText(name)).map((e) => e.id);
+        if (bearers.length > 1) { namesakes.set(ref, bearers); return null; }
         const id = uniqueId(state, 'npc', name, taken);
         const entity = { id, kind: 'npc', name, descriptors: [normText(ref)], traits: '', status: 'alive', location: state.scene.location, created: at, source: src, card: {}, template: 'commoner' };
         created.set(id, entity);
@@ -480,6 +493,8 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
     for (const r of arr(report.enter)) {
         const id = who_(typeof r === 'object' && r ? r.ref : r);
         if (id && created.has(id)) continue; // introduced by "new" in this report: already in the scene
+        const ref = typeof r === 'object' && r ? r.ref : r;
+        if (!id && namesakes.has(ref)) { reject(r, `enter: "${ref}" may mean ${namesakes.get(ref).join(' or ')}; name the one meant by id`); continue; }
         if (!person(id) || !state.entities[id]) { reject(r, `enter: ${UNKNOWN}`); continue; }
         if (bringIn(id, r, bandOf(r && r.band), coverOf(r && r.cover))) placed.add(id);
     }

@@ -778,8 +778,9 @@ export function reportEvents(s, q) {
     const facts = currentFacts(s, (f) => (about.has(f.s) || about.has(f.o)) && !['secret', 'private'].includes(f.visibility || 'public')
         && s.knowledge?.pc?.[f.id]?.stance === 'knows').slice(-6);
     const out = [];
-    for (const who of perceivers(s)) {
-        if (who === 'pc' || s.entities[who]?.kind !== 'npc' || s.scene.awareness[who] === 'unaware') continue;
+    // .282 K5 (E12-05, Fachplan D §8.5): his report is for the people at the counter (deskStaff), not for everyone in the
+    // hall; whoever else overhears it learns it by the ordinary ways of knowledge (the reply's report)
+    for (const who of deskStaff(s)) {
         for (const f of facts) if (!knows(s, who, f.id)) out.push({ t: 'knowledge.gained', d: { who, about: f.id, stance: 'knows', source: 'told:pc', turn: s.turn, minute: s.clock.minute } });
     }
     return out;

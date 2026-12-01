@@ -132,10 +132,17 @@ export function resolvePersonRef(s, name, { distinctFrom = null, returning = fal
     if (!q) return { invalid: 'a person needs a name' };
     const people = Object.values(s.entities || {}).filter((e) => e.kind === 'npc' && e.name);
     const here = (e) => (s.scene?.present || []).includes(e.id);
+    // .282 K5 (E1-B, ENT-378): distinct_from may name several known people. A new person of the name only where every
+    // plausible bearer of it is excluded; one left, or several, is no new person (a question with all of them)
+    const excluded = new Set((Array.isArray(distinctFrom) ? distinctFrom : [distinctFrom]).filter(Boolean));
     const pick = (hits, extra = {}) => {
-        if (hits.length === 1) return hits[0].id === distinctFrom ? { new: String(name).trim(), distinct: true } : { existing: hits[0].id, ...extra };
-        const present = hits.filter((e) => here(e) && e.id !== distinctFrom);
-        return present.length === 1 ? { existing: present[0].id, ...extra } : { ambiguous: hits.map((e) => e.id) };
+        const open = hits.filter((e) => !excluded.has(e.id));
+        if (!open.length) return { new: String(name).trim(), distinct: true };
+        if (hits.length === 1) return { existing: hits[0].id, ...extra };
+        const present = open.filter((e) => here(e));
+        if (present.length === 1 && !excluded.size) return { existing: present[0].id, ...extra };
+        if (present.length === 1 && open.length === 1) return { existing: present[0].id, ...extra };
+        return { ambiguous: hits.map((e) => e.id), ...(excluded.size ? { remaining: open.map((e) => e.id) } : {}) };
     };
     const exact = people.filter((e) => normText(e.name) === q);
     if (exact.length) return pick(exact);

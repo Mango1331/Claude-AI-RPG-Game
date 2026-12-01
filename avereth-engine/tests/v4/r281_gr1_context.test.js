@@ -105,10 +105,14 @@ test('NAMENSWISSEN_AUS_AUFLOESUNG (Kanon §2, ENT-323): person.named of a person
     g = await world([['npc.dole', 'Dole Merrow', { at: null }]]);
     r = await turn(g, 'He thought of the herbalist.', [{ seq: 1, type: 'person.named', who: 'Dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
     assert.equal(r.s.entities['npc.dole'].known_name, 'Dole Merrow');
-    // protection: by her id (no call-name binding) person.named stays as before
+    // .282 K5 (GR1 rest, Patchplan K5 item 5): by her id as well, the id finds her and the source model alone gives the
+    // name he knows (until .281 the id path wrote "Dole Merrow Ashby" without a source); her name in the world grows
     g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
     r = await turn(g, 'He thought of the herbalist.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I think about Dole.*');
-    assert.equal(r.s.entities['npc.dole'].known_name, 'Dole Merrow Ashby');
+    assert.deepEqual([r.s.entities['npc.dole'].name, r.s.entities['npc.dole'].known_name], ['Dole Merrow Ashby', 'Dole']);
+    g = await world([['npc.dole', 'Dole Merrow', { known: 'Dole', at: null }]]);
+    r = await turn(g, 'The innkeeper said it plainly: Dole Merrow Ashby.', [{ seq: 1, type: 'person.named', who: 'npc.dole', name: 'Dole Merrow Ashby' }], '*I ask about Dole.*');
+    assert.equal(r.s.entities['npc.dole'].known_name, null, 'said in full: all of it (null)');
 });
 
 // ------------------------------------------------------------------------------------------------ OBJEKT_ZWEITES_STUECK

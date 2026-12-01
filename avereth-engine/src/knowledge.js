@@ -278,7 +278,9 @@ export function pcSaysName(s, input, nameValue, { naming = false, present = null
         const speech = (tail ? /^i (tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?$/ : /^i (tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/).exec(words);
         if (!speech) return false;
         const recipient = speech[2];
-        if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
+        // .282 K5 (E4-01): a whisper keeps its bound when he names the one by a pronoun ("I whisper to her that …"):
+        // for the one his words are for, never for everyone here
+        if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) { quiet = speech[1] === 'whisper'; return true; }
         const role = recipient.replace(/^the /, '');
         const ids = names.get(recipient) || listeners.filter((id) => (s.entities[id]?.descriptors || []).some((d) => normText(d) === role));
         if (!ids.length) return false;
@@ -332,8 +334,28 @@ export function pcNameRecipients(s, input, nameValue, { naming = false, present 
     const toAll = !vocatives.size && (GROUP_RE.test(text) || listeners.length === 1);
     const recipients = addressed.length ? addressed : toAll ? listeners : [];
     const people = (present || s.scene.present).filter((id) => id !== 'pc' && s.entities[id]);
-    const readers = written && prose ? listeners.filter((id) => !recipients.includes(id) && readsDocument(s, id, null, prose, people)) : [];
+    // .282 K5 (E4-02): a reader of what he wrote reads that very writing: where his message names the thing he wrote on
+    // (the slip, the ledger: his own words), the reply's reading names it; a reading of anything else (a menu, a notice)
+    // is none. Where it names none ("I write down Alaric Red - 18"), the reading the reply shows, as until .281
+    const surfaces = written && prose ? writtenOn(text, nameValue) : [];
+    const readers = written && prose ? listeners.filter((id) => !recipients.includes(id) && (surfaces.length
+        ? surfaces.some((w) => readsDocument(s, id, { name: w }, prose, people)) : readsDocument(s, id, null, prose, people))) : [];
     return { spoken, written, quiet, recipients, hearers: written ? [...recipients, ...readers] : quiet ? recipients : listeners, listeners };
+}
+
+/** .282 K5 (E4-02): the words of the thing his own clause writes the name on or into ("on a slip of paper": slip, paper;
+ * "I sign the ledger": ledger), from his message only. */
+function writtenOn(text, nameValue) {
+    const out = new Set();
+    const clauses = String(text || '').split(/[.!?;*\n]/).filter((c) => /\bi (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\b/i.test(c) && normText(c).includes(normText(nameValue)));
+    for (const c of clauses) {
+        const t = normText(c.replace(QUOTES, ' ')).replace(normText(nameValue), ' ');
+        const m = /\b(?:on|in|onto|into|across|upon)\s+(?:the|a|an|his|my|her|their|this|that|a piece of|a scrap of)?\s*([\p{L} -]+)/u.exec(t)
+            || /\b(?:sign|signs|signed|fill in)\s+(?:the|a|an|his|my|her|their|this|that)\s+([\p{L} -]+)/u.exec(t);
+        if (!m) continue;
+        for (const w of m[1].split(/\b(?:and|then|to|for|with|before|after|as|so|but|while|where)\b/)[0].split(/\s+/).filter((x) => x.length > 2 && !STOP.has(x) && !['name', 'and', 'the', 'for', 'with', 'then', 'her', 'him', 'them', 'it'].includes(x)).slice(0, 3)) out.add(w);
+    }
+    return [...out];
 }
 
 const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
@@ -1124,6 +1146,17 @@ export function anyLabel(state, content, id) {
     return id;
 }
 
+/**
+ * .282 K5 (E8-05): the label of the player's perspective in a line the narrator reads as established: a person whose
+ * name the story has not said (or said only in part) by what Alaric knows (playerLabel), everyone else as anyLabel.
+ * The narrator may hold hidden world knowledge, never as a name Alaric knows.
+ */
+export function perspectiveLabel(state, content, id) {
+    const e = state.entities?.[id];
+    if (e && e.kind === 'npc' && e.known_name != null && e.known_name !== e.name) return playerLabel(state, id);
+    return anyLabel(state, content, id);
+}
+
 /** Human-readable proposition "s p o" with entity names. */
 export function propText(state, prop, content = null, label = id => anyLabel(state, content, id)) {
     const s = label(prop.s);
@@ -1208,7 +1241,11 @@ export function witnessed(state, id, index = personIndex(state)) {
     const history = index.history(id);
     const last = history.at(-1) || null;
     const facts = currentFacts(state, (f) => f.s === id && f.visibility !== 'secret' && ['status', 'bindings', 'plans', 'residence'].includes(f.p)).slice(-4);
-    return { history, last, place: `last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}`, facts: facts.map((f) => `${f.p}: ${f.o}`).join('; ') };
+    // .282 K5 (E8-05): a public fact is what the story showed; a private one he has no knowledge of stays the world's,
+    // marked as such (the narrator may hold it, never as something Alaric knows)
+    const hidden = (f) => (f.visibility || 'public') !== 'public' && !state.knowledge?.pc?.[f.id];
+    return { history, last, place: `last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}`,
+        facts: facts.map((f) => `${f.p}: ${f.o}${hidden(f) ? ' (world, not known to Alaric)' : ''}`).join('; ') };
 }
 
 /**

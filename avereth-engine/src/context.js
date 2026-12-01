@@ -17,7 +17,7 @@ import { passiveOffers } from './v4/passive_growth.js';
 import { skillOffers } from './v4/skill_growth.js';
 import { className, classText, classOffer } from './v4/class_growth.js';
 import {
-    knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
+    knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, perspectiveLabel, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
     sharedHistory, historyText, salience, personalMoment, normPredicate, mentioned, PARTY_WORDS, knownLabel, selectPeople, witnessed, regardText,
     plansAt, planWhen, regardOf, ownConcern,
@@ -261,7 +261,7 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
         // .278 C-0: what this person knows of his name comes first, so no cap of the line cuts it; the engine's stance follows
         const stance = v4 ? engineStance(state, id) : '';
         lines.push(`  toward Alaric: ${v4 ? '' : `${legacyAttitude(rel?.value)}${last?.why ? ` (last change: ${last.why})` : ''}; `}${idText}${aware ? `; awareness: ${aware}` : ''}${concealment}${stance ? `; ${stance}` : ''}`);
-        if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content)).join('; ')}`);
+        if (ties.length) lines.push(`  established ties: ${ties.map((f) => propText(state, f, content, (id) => perspectiveLabel(state, content, id))).join('; ')}`);
         // NPC E2-B (R8, D4): what Alaric and this person agreed between them, open or settled
         const between = v4 ? agreementsWith(state, id) : { open: [], settled: null, resolved: [] };
         if (between.open.length) lines.push(`  open between you: ${between.open.map((t) => t.text).join('; ')}`);
@@ -1180,7 +1180,7 @@ export function buildContext(state, content, opts = {}) {
     const scan = normText(queryText);
     const pinned = currentFacts(state, (f) => f.hard && f.visibility !== 'secret').filter((f) => f.s === sceneNode || f.s === state.scene.location
         || state.scene.present.includes(f.s) || mentioned(anyLabel(state, content, f.s), scan)).slice(-6);
-    if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content)} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
+    if (pinned.length) add('facts', `ESTABLISHED FACTS (binding; they change only with an in-world cause):\n${pinned.map((f) => `- ${propText(state, f, content, (id) => perspectiveLabel(state, content, id))} (since ${day(f.since.minute)}${f.source?.because ? `; cause: ${f.source.because}` : ''})`).join('\n')}`, 0);
 
     const activeQuests = v4 ? Object.values(state.quests).filter(q => questVisible(state, q)).filter((q) => q.status === 'active'
         || (rulesetOf(state) >= 2 && q.kind === 'private' && q.status === 'completed' && q.work && q.payout_cp !== 0 && !q.payment)) : [];
@@ -1634,6 +1634,13 @@ function whereLines(state, input, opts, content, notHere = null) {
     const absent = notHere ? notHere.map((id) => ({ ...state.entities[id], name: knownLabel(state.entities[id]) }))
         : Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.name && e.status !== 'dead' && !state.scene.present.includes(e.id)
             && normText(e.name).split(' ').filter((w) => w.length >= 4).some((w) => words.includes(` ${w} `))).slice(0, 3);
+    // .282 K5 (E8-05): where Alaric can place them: the place the record has them at only when it is one he knows of
+    // (where he left them, or one reported to him); never a place of the world he has not learned of. The last place he
+    // witnessed them is their card's (knowledge.js witnessed), not a second line here
+    const lastPlace = (e) => {
+        const p = e.at && state.places?.[e.at];
+        return p && p.known !== 'unknown' ? placeName(state, e.at) : null;
+    };
     const frame = opts.outcome?.auth?.continuation;
     const ordinary = ordinaryChoice(state,input,frame);
     const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`
@@ -1650,6 +1657,6 @@ function whereLines(state, input, opts, content, notHere = null) {
         ...travelTargetLines(state,content,opts.outcome,true),
         `TRAVEL THIS TURN — ${steps.length ? steps.join('; ') : unbooked}.`,
         roster ? 'OBSERVED ACROSS THIS THRESHOLD — '+roster+'. Keep each individual’s current condition.' : '',
-        absent.length ? `NOT HERE — ${absent.map((e) => `${e.name}${e.at && state.places?.[e.at] ? ` (${placeName(state, e.at)})` : ''}`).join(', ')}: he speaks of them from where he is; they answer only if the story brings them here.` : '',
+        absent.length ? `NOT HERE — ${absent.map((e) => `${e.name}${lastPlace(e) ? ` (${lastPlace(e)})` : ''}`).join(', ')}: he speaks of them from where he is; they answer only if the story brings them here.` : '',
     ].filter(Boolean).join('\n');
 }

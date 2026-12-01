@@ -119,6 +119,7 @@ function fieldSchema(spec, refs) {
     else if (spec.object === 'window') s = WINDOW;
     else if (spec.array === 'bid_line') s = bidLine(refs);
     else if (spec.array) s = A(S());
+    else if (spec.many) s = { anyOf: [S(), A(S(), 1)] }; // .282 K5 (delta-1.21): one id or a list of them
     else if (spec.type === 'integer') s = I(spec.min, spec.max);
     else if (spec.type === 'boolean') s = B();
     else s = S();
@@ -177,6 +178,7 @@ function fieldType(spec) {
     if (spec.object === 'window') return `{day:integer>=0,part:${PLAN_PARTS.join('|')}}`;
     if (spec.array === 'bid_line') return 'bid_line[]';
     if (spec.array) return 'string[]';
+    if (spec.many) return 'string|string[]';
     if (spec.type === 'integer') {
         const limits = [spec.min !== undefined ? `>=${spec.min}` : null, spec.max !== undefined ? `<=${spec.max}` : null].filter(Boolean);
         return limits.length ? `integer(${limits.join(',')})` : 'integer';

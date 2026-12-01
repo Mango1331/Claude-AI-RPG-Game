@@ -41,7 +41,7 @@ import { trueDungeonOf } from './dungeon.js';
 import { livingOf, wanderSlot, instanceOf } from './living.js';
 import { featuresAt } from './features.js';
 import { areaOf, threadCurrent, LOCAL_KINDS } from '../threads.js';
-import { memoriesOf, isMeaningful, statusOf, truth, sharedBefore, personalMoment, sharedHistory, historyText, regardOf, memoryText, mentioned, plansAt, planWhen, ownConcern } from '../knowledge.js';
+import { memoriesOf, isMeaningful, statusOf, truth, sharedBefore, personalMoment, sharedHistory, historyText, regardOf, memoryText, mentioned, plansAt, planWhen, ownConcern, knownLabel, lookOf } from '../knowledge.js';
 import { normText } from '../util.js';
 
 /** The identity of an occasion key ("thread:t1@4" -> "thread:t1"; a key without a version is its own identity). */
@@ -213,9 +213,15 @@ function threadHints(s, content, q) {
  * secret occupation (Gegenreview 2 Nr. 12).
  */
 function knownAs(s, content, e) {
-    const name = e.known_name === '' ? null : e.known_name || e.name || null;
+    // .282 K5 (E10-03 Rest, GPT-GR2 C.1): the one player projection of a person (knowledge.js knownLabel, lookOf): the
+    // name he knows, else work he may know or the look; never a descriptor that only spells the name he does not know
+    // ("the maren black (whose name he does not know)"), never a private or secret occupation he has not learned
+    const name = knownLabel(e) || null;
     const tpl = e.template && e.template !== 'commoner' ? content?.templates?.get?.(e.template)?.label?.toLowerCase() || e.template : null;
-    const role = truth(s, e.id, 'occupation').find((f) => f.visibility !== 'secret')?.o || tpl || e.role || e.descriptors?.[0] || null;
+    const job = truth(s, e.id, 'occupation').find((f) => (f.visibility || 'public') === 'public' || s.knowledge?.pc?.[f.id])?.o;
+    const own = new Set(normText(e.name || '').split(' ').filter(Boolean));
+    const notName = (x) => (x && !normText(x).split(' ').every((w) => own.has(w)) ? x : null);
+    const role = notName(job) || tpl || notName(e.role) || lookOf(e) || null;
     if (name) return role ? `${name}, ${role}` : name;
     return role ? `the ${role} (whose name he does not know)` : null;
 }

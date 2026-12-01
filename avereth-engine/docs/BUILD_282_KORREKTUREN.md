@@ -153,3 +153,33 @@
 **Angepasste Tests.** `k279_gpt278` „a forced move stands“: der erzwungene Weg trägt jetzt seinen Beleg aus der Antwort („march him … into“); ein bloß behaupteter bleibt am Halt.
 
 **Grenzen / zurückgestellt.** E3-03 (Dungeon-GO mit Begegnung am Endpunkt als Halt, `viaStop` nach erreichtem Halt) nicht klein reproduziert – als Beobachtungspunkt geführt, kein Umbau. Erzwungene Verlagerungen mit Verben außerhalb des bestehenden Belegleser-Vokabulars werden am Halt abgelehnt (Korrekturzeile; Beobachtungspunkt).
+
+---
+
+## K5 – Personenidentität und Wissensprojektion (E1-B)
+
+**Ursache.** Identitätsbindung und Wissensprojektion liefen über mehrere Lesarten: `makeResolver` (vor `resolvePersonRef` aufgerufen) wählte bei gleichrangigen Namensvettern den ersten Treffer, die V3-Brücke band einen Neuling über `ref` = Name zurück an den ausgeschlossenen Namensvetter, `adopt` legte bei offener Mehrdeutigkeit eine dritte Person an; `distinct_from` konnte nur eine ID tragen. Projektionen lasen Weltwahrheit statt Spielerperspektive (Ersatzhandle aus Namensdeskriptor, aktueller Weltort, privates Weltwissen ohne Kennzeichnung, wahrer Name in harten Fakten).
+
+**Änderungen.**
+- `v4/identity.js resolvePersonRef` (E1-B, ENT-378): `distinctFrom` ist eine Menge. Neuanlage nur, wenn jeder Namensträger ausgeschlossen ist; sonst Mehrdeutigkeit mit allen Kandidaten (`remaining`: noch nicht ausgeschlossene). Einzel-ID bei eindeutigen Fällen unverändert.
+- `v4/world.js person.new`: `distinct_from` als String oder Liste; Korrekturzeile nennt alle Kandidaten und die noch nicht ausgeschlossenen; Namenserweiterung (`extensions`) gilt als abgegrenzt, wenn jede erweiterte Person ausgeschlossen ist.
+- `delta.js makeResolver` (E9-01/02): zwei gleichrangige Personen desselben ganzen Namens (beide hier, beide fort) ergeben keine Bindung; eine anwesende Person bleibt die gemeinte. Kreaturen sind ausgenommen (sie teilen den Artnamen planmäßig und werden über Labels geführt; Schutz testrun_v8 „rat1 bit his calf“).
+- `delta.js` Brücke (E9-02): Ein Neuling wird über einen `ref`, der eine Person gleichen (oder von ihm erweiterten) Namens findet, nicht an diese gebunden. `adopt`: ein Name mehrerer bekannter Träger erzeugt keine dritte Person; `enter` lehnt mit allen Kandidaten ab.
+- `content/deltas.json` **delta-1.21**: `person.new.distinct_from` ist `string|string[]` (Schemafeld `many`, `v4/extract.js`); Summary und PERSON-CONTINUITY-Regel nennen die Liste. Keine andere Feldänderung.
+- `v4/hint_slot.js knownAs` (E10-03 Rest, GPT-GR2 C.1): Spielerprojektion (`knownLabel`, `lookOf`); kein Deskriptor, der nur den unbekannten Namen buchstabiert; Beruf nur öffentlich oder gewusst.
+- `context.js whereLines` (E8-05): NOT HERE nennt den Ort nur, wenn Alaric ihn kennt (`known` ≠ `unknown`); der letzte bezeugte Ort steht weiter auf der Karte (`witnessed`).
+- `knowledge.js witnessed` (E8-05): ein nicht öffentlicher Fakt ohne PC-Wissen ist als „(world, not known to Alaric)“ markiert. Öffentliche (erzählte) Fakten bleiben unmarkiert: die PC-Wissensdatei führt Erzählfakten nicht (User21 M78: 0 von 22), eine Markierung dort wäre falsch.
+- `knowledge.js perspectiveLabel` (E8-05): ESTABLISHED FACTS und „established ties“ nennen Personen mit nicht (vollständig) gesagtem Namen über `playerLabel`.
+- `knowledge.js pcNameRecipients` (E4-01/02): Flüstern „to her/him“ behält die `quiet`-Grenze; geschriebener Name: Nennt die Nachricht die Schreibfläche („on a slip of paper“, „sign the ledger“), zählt nur ein Lesen genau dieser; ohne Flächenwort bleibt das bisherige Lesen (Schutz testrun_v8 M9/M10).
+- `v4/guild.js reportEvents` (E12-05): Bericht nur an `deskStaff`.
+- `v4/world.js person.named` (GR1-Rest): auch per ID nur `heardNamePart` (Quellenmodell).
+
+**Befunde erledigt:** GPT-281-E9-01/02, §9 Nr. 25/28/49 (E1-B), E10-03 Rest/C.1, E8-05, E4-01/02, E12-05, GR1 `person.named` per ID.
+
+**Rot/Grün.** `tests/v4/r282_k5.test.js` (9 Tests): auf `8d49ec3a` 9/9 rot (Test 8 zusätzlich, weil `reportEvents` dort nicht exportiert war; die Verteilung an alle Wahrnehmenden ist dieselbe Ursache), jetzt grün.
+
+**Angepasste Tests.** `r281_gr1_context` (ID-Pfad von `person.named`: bisher ausdrücklich „wie bisher“ geschützt, jetzt Quellenmodell; neuer Positivfall „said in full“); Versionslisten in `fix144_finance`, `fix183_e3_v1`, `r281_use_ammo` um delta-1.21.
+
+**Gesamtlauf nach K5.** 4.258 Tests, 4.251 grün; offen nur die Replay-Abweichungen (A1/C, C-Review: Klassifikation in der Gesamtabnahme), der behobene Rattenfall, die drei Versionslisten (angepasst) und eine Laufzeitgrenze unter Parallellast (`r281_invariants`, einzeln grün).
+
+**Grenzen.** Flüstern per Pronomen bei mehreren Zuhörern erreicht niemanden (kein Pronomenauflöser; konservativ, Beobachtungspunkt). Sprecher ≤ 3 Buchstaben (Etappe 11, Tam-Fall E8-06) wird mit K11 behandelt. Replay `b18-rogue#366` wird in der Gesamtabnahme klassifiziert.

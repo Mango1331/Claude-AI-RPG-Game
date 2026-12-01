@@ -1751,12 +1751,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                     // Merrow became npc.dole_2 on her return): the one person the name means (identity.js resolvePersonRef):
                     // the whole name, or the call name or surname of the one person Alaric has met who bears it; several
                     // and none of them here is no one (a question, never a third person); never name knowledge
-                    const distinctId = typeof d.distinct_from === 'string' ? (s.entities[d.distinct_from] ? d.distinct_from : idOf(d.distinct_from)) : null;
-                    const named = !explicit && name ? resolvePersonRef(s, d.name, { distinctFrom: distinctId }) : null;
+                    // .282 K5 (E1-B, ENT-378, delta-1.21): distinct_from names one person or several
+                    const distinctIds = (Array.isArray(d.distinct_from) ? d.distinct_from : [d.distinct_from]).filter((x) => typeof x === 'string' && x.trim())
+                        .map((x) => (s.entities[x] ? x : idOf(x))).filter(Boolean);
+                    const distinctId = distinctIds[0] ?? null;
+                    const named = !explicit && name ? resolvePersonRef(s, d.name, { distinctFrom: distinctIds }) : null;
                     const known = explicit || (named?.existing ? s.entities[named.existing] : null);
                     const extensions = Object.values(s.entities).filter(e => e.kind === 'npc' && e.name
                         && name.startsWith(`${normText(e.name)} `));
-                    const distinct = extensions.length === 1 && distinctId === extensions[0].id;
+                    const distinct = extensions.length >= 1 && extensions.every((e) => distinctIds.includes(e.id));
                     newcomer = !!named?.distinct || distinct;
                     // Build .107: only the refused reference is blocked, and the known person only while absent (a
                     // refused reintroduction must not make them here); a present person keeps their own claims of this reply
@@ -1767,7 +1770,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                         corrections.push(`${why}. Preserve the known person's recorded history. A fuller name uses person.named; an actual new return uses enter, without requiring Alaric to travel. Do not repeat an already resolved predicament.`);
                     };
                     if (named?.ambiguous) {
-                        refusePerson('npc_identity', `The name ${d.name} may mean ${named.ambiguous.join(' or ')}; name the one meant by id (enter for an actual return), or distinguish a newcomer with distinct_from`, named.ambiguous);
+                        refusePerson('npc_identity', `The name ${d.name} may mean ${named.ambiguous.join(' or ')}; name the one meant by id (enter for an actual return), or distinguish a newcomer from all of them with distinct_from [${named.ambiguous.join(', ')}]${named.remaining?.length ? ` (not yet excluded: ${named.remaining.join(', ')})` : ''}`, named.ambiguous);
                         break;
                     }
                     if (!known && extensions.length && !distinct) {
@@ -1862,7 +1865,8 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // resolvePersonRef) is identity only, never a source of her name: the name Alaric knows of her grows by the
                 // source model alone (the words of it he knew or this reply and his message say: delta.js heardNamePart);
                 // until then he "knew" the reported fuller name, also when the reply said none of it
-                const knownName = bound ? name : heardNamePart(name, e.known_name == null ? e.name : e.known_name, `${prose}\n${s.last?.input || ''}`);
+                // .282 K5 (GR1 rest): bound by id too: the id finds the person, the source model alone gives the name
+                const knownName = heardNamePart(name, (e.known_name == null ? e.name : e.known_name) || '', `${prose}\n${s.last?.input || ''}`);
                 if (normText(e.name || '') !== normText(name)) emit({ t: 'entity.updated', d: { id, set: { name, known_name: knownName, descriptors: [name.toLowerCase()] } } });
                 refs.set(normText(name), id);
                 break;

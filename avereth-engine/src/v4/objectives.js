@@ -5,9 +5,10 @@
 //     REACH    Alaric arrived at the anchor's place or under it after he took the contract: a transient state, read
 //              from its latch (q.latched[o.id], booked by quest.objective in event order); impossible only where the place
 //              proved a false report (known 'false')
-//     RECOVER  the thing bound to the anchor (s.anchors[..].bound.self.ref) is in Alaric's hands, not used up: read at the
-//              turn-in, never latched (a sale or a hand-over is no impossibility, GPT-D-02: he may get it back); impossible
-//              once it is used up, destroyed or gone for good (object.consumed by anything but the Guild's turn-in)
+//     RECOVER  the thing bound to the anchor (s.anchors[..].bound.self.ref) is in Alaric's hands or worn by him, not used
+//              up: read at the turn-in, never latched (a sale or a hand-over is no impossibility, GPT-D-02: he may get it
+//              back; wearing it is having it, Gegenreview 2); impossible once it is used up, destroyed or gone for good
+//              (object.consumed by anything but the Guild's turn-in and his wearing it: anchors.js goneForGood)
 //     DEFEAT   adapter of the existing hunt: the engine's count (guild.js countShort), unchanged
 //     CLEAR    adapter of the existing clearance: his credited clear (living.js clearDone), unchanged
 //
@@ -21,6 +22,7 @@ import { lineage } from './domain.js';
 import { clearDone } from './living.js';
 import { countShort, tallyText, clearCreditKey } from './guild.js';
 import { isV2, objectiveAnchor } from './contract_terms.js';
+import { wornByPc, goneForGood } from './anchors.js';
 
 /** The blocks that latch at the event that shows them (D1a: REACH; FIND, BRING, HANDOVER, GUARD come later). */
 export const LATCHING = new Set(['REACH']);
@@ -53,12 +55,13 @@ export function evaluate(s, content, q, o) {
             const ref = a?.bound?.self?.ref || null;
             const x = ref ? s.objects?.[ref] : null;
             if (!x) return none(`${o.what || 'the thing'} has not been found`);
-            if (x.holder?.consumed) {
-                // the Guild's own taking at a turn-in is the turn-in; anything else is the end of the thing (N12)
-                if (x.holder.consumed === 'guild') return { met: false, impossible: false, why: `${x.name} is with the Guild`, evidence: { ref }, perf: `recover:${ref}` };
-                return { ...none(`${x.name} is gone for good (${x.holder.consumed})`), impossible: true, evidence: { ref, consumed: x.holder.consumed } };
-            }
-            if (x.holder?.entity === 'pc') return { met: true, impossible: false, why: null, evidence: { ref }, perf: `recover:${ref}` };
+            // .281 Gegenreview 2 (§3.3 "in Alarics Besitz", N12, GPT-D-02): in his hands or worn by him (the equip handler
+            // holds it as consumed 'equipped'; taking it off gives it back as it is): his, never gone; the turn-in takes it
+            // off before the Guild takes it (guild.js completeContract)
+            if (x.holder?.entity === 'pc' || wornByPc(x)) return { met: true, impossible: false, why: null, evidence: { ref }, perf: `recover:${ref}` };
+            // the Guild's own taking at a turn-in is the turn-in; any other end of the thing is its end for good (N12)
+            if (x.holder?.consumed === 'guild') return { met: false, impossible: false, why: `${x.name} is with the Guild`, evidence: { ref }, perf: `recover:${ref}` };
+            if (goneForGood(x)) return { ...none(`${x.name} is gone for good (${x.holder.consumed})`), impossible: true, evidence: { ref, consumed: x.holder.consumed } };
             return none(`${x.name} is not in his hands`);
         }
         case 'DEFEAT': {

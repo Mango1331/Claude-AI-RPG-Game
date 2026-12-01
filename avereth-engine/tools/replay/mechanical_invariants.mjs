@@ -71,6 +71,13 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
         const a = s.anchors?.[d.id];
         assert.ok(a && !a.bound?.[d.key || 'self'], id+' anchor bound twice or never established');
         assert.ok(s.objects?.[d.ref] && !Object.values(s.anchors).some((x) => x.id !== d.id && Object.values(x.bound || {}).some((b) => b.ref === d.ref)), id+' anchor bound to no thing or to another anchor\'s');
+        // .281 Gegenreview 2 (Fachplan D §6.3): found where he finds it: with him, with a person here, or lying in its
+        // search area (a thing the Guild names at its publication is bound as it is: how 'existing')
+        if (d.how !== 'existing') {
+            const h = s.objects[d.ref].holder || {};
+            const up = []; for (let x = h.loc, i = 0; x && s.places?.[x] && i < 16; x = s.places[x].parent, i++) up.push(x);
+            assert.ok(h.entity === 'pc' || (!!h.entity && (s.scene?.present || []).includes(h.entity)) || (!!h.loc && up.includes(a.place)), id+' anchor bound to a thing away from its search area or with someone not there');
+        }
     }
     if (e.t === 'anchor.found') assert.ok(s.anchors?.[d.id] && !s.anchors[d.id].found?.[d.key ? `${d.stage}:${d.key}` : d.stage] && d.how !== 'report', id+' anchor found twice, never established, or by a report');
     // .281 Etappe 12 Teil B (D1a; Fachplan D §8.1, §9.4): an objective of a contract v2 latches once, only an objective that
@@ -90,9 +97,10 @@ function checkEvent(E,s,e,id,{closures,guildPaid,awarded}){
     if (e.t === 'quest.impossible') {
         const q = s.quests?.[d.id];
         assert.ok(q?.terms_v === 2 && q.status === 'active' && (q.taker || 'pc') === 'pc' && (q.objectives || []).some((x) => x.id === d.objective) && !q.impossible?.[d.objective], id+' impossibility twice, of no active contract v2 or of no objective of it');
-        // its cause is in the state right before it: the thing used up by anything but the Guild's taking, the place false
+        // its cause is in the state right before it: the thing used up by anything but the Guild's taking and his wearing
+        // it (.281 Gegenreview 2: worn is his, GPT-D-02), the place false
         const c = d.cause || {};
-        const real = c.t === 'object.consumed' ? !!s.objects?.[c.id]?.holder?.consumed && s.objects[c.id].holder.consumed !== 'guild'
+        const real = c.t === 'object.consumed' ? !!s.objects?.[c.id]?.holder?.consumed && !['guild', 'equipped'].includes(s.objects[c.id].holder.consumed)
             : c.t === 'place.updated' ? s.places?.[c.id]?.known === 'false' : false;
         assert.ok(real, id+' impossibility without its cause in the world');
     }

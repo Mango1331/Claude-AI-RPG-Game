@@ -109,7 +109,11 @@ export function reactionEnvelope(state, content, { c = false } = {}) {
 }
 
 const RULE_LINES = {
-    provoked_only: (names) => `Violent only once the story gives them cause first (an insult, a threat, harm): ${names}.`,
+    // .281 Gegenreview 2 (ENT-143, S11): the cause is harm, or hostility shown in deed (theirs: a fight stance shown in
+    // what they do; his: an attack), never in word alone (an insult or a threat gives offence, a regard note, no fight
+    // stance: world.js stanceRefusal); until here the line named an insult and a threat as the cause. The line keeps its
+    // length (no token more in the engine block)
+    provoked_only: (names) => `Violent only once the story gives them cause first (harm or hostility in deed): ${names}.`,
     cornered_only: (names) => `Flee from threats; fight only when cornered (ENGAGED): ${names}.`,
     reach_only: (names) => `Fight only what comes within reach (ENGAGED): ${names}.`,
 };

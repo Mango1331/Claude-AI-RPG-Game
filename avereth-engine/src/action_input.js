@@ -18,7 +18,8 @@ import { isGroupCreature } from './delta.js';
 import { tradeDraft, tradeCommands, boundTradeCommand } from './trade_input.js';
 import { previewQuestAcceptance, previewCommand } from './v4/commands.js';
 import { hallOf } from './v4/domain.js';
-import { contractReady } from './v4/guild.js';
+import { contractReady, contractSettlement } from './v4/guild.js';
+import { isV2 } from './v4/contract_terms.js';
 import { travelChoice, travelCommands, stealthOf } from './v4/travel_options.js';
 import { placeName } from './v4/domain.js';
 
@@ -137,13 +138,16 @@ export const SELECTION_TYPES = {
             const why = storyBlocked(state) || ((!q || q.kind !== 'guild_contract' || q.status !== 'active') && 'Dieser Auftrag ist nicht (mehr) aktiv.')
                 || (!hallOf(state, state.scene.at) && 'Abgeben nur in einer Gildenhalle.');
             if (why) return refusal(why);
-            const ready = contractReady(state, content, q, { c: true });
+            // .281 Gegenreview 2 (Fachplan D §8.3 N3, ENT-120 O4-C; one gate with the desk and the planner path): a contract
+            // v2 by what the desk settles at this turn-in (contractSettlement): its full goal, or its reached partial tier
+            // where the full goal can no longer be met (the authorized hand-over of the tier, T1)
+            const ready = isV2(q) ? contractSettlement(state, content, q) : contractReady(state, content, q, { c: true });
             if (!ready.ok) return refusal(`Noch nicht abgabebereit: ${ready.reason || 'das Ergebnis steht noch aus'}.`);
             // the desk itself on a private copy: what it pays and books (nothing changes)
             const r = previewCommand(state, content, { type: 'quest.turn_in', quest: q.id });
             if (r.status !== 'resolved') return refusal(r.reason || 'Die Gilde nimmt den Auftrag so nicht an.');
             const paid = r.events.filter((e) => e.t === 'coin.changed' && e.d.id === 'pc').reduce((n, e) => n + (e.d.delta || 0), 0);
-            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: q.payout_cp, net: paid } };
+            return { ok: true, mapped: { route: 'v4', commands: [{ seq: 1, type: 'quest.turn_in', quest: q.id }] }, preview: { label: q.title, pay: isV2(q) ? ready.amounts.pay_cp ?? 0 : q.payout_cp, net: paid } };
         },
         bound(s) { return [{ seq: 1, type: 'quest.turn_in', quest: s.quest }]; },
     },

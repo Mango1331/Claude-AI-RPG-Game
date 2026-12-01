@@ -2,7 +2,7 @@ import { materialise } from '../engine.js';
 import { applyEvent } from '../state.js';
 import { truth, sharedHistory, historyText, regardLines, ownConcern } from '../knowledge.js';
 import { Dice } from '../rng.js';
-import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk, invitationSituation } from '../party.js';
+import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk, invitationSituation, sameInvitationSituation } from '../party.js';
 import { payClaim, vestOnLeave } from '../party_rewards.js';
 import { contractReady } from './guild.js';
 import {canFight, lineBand} from '../party_line.js';
@@ -203,10 +203,12 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
     }
     if(act!=='invite' || member) return result('No available party action.');
     if(open.length) return result('An offer is already pending: '+open.map(a=>a.terms.text).join(' / '));
-    // .281 Etappe 11 (C-3, ENT-146): the situation key is party.js invitationSituation (the .280 key, and the person's own
-    // relevant change of mind or concern); an identical invitation after a decline asks nobody
+    // .281 Etappe 11 (C-3, ENT-146): the situation key is party.js invitationSituation (the person's own relevant change
+    // of mind or concern); an identical invitation after a decline asks nobody. .281 Gegenreview 2 (S9): the key holds
+    // only what is relevant to the invitation (no room or place, no level, no contract without them); a decline booked
+    // before is read by the same parts (sameInvitationSituation, no migration)
     const situation=invitationSituation(s,who,proposal);
-    if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && a.situation===situation))
+    if(agreementsOf(s).some(a=>a.who===who && a.phase==='declined' && sameInvitationSituation(s,who,a.situation,situation)))
         return result(person.name+' has already declined this invitation.');
     // .279 (GPT-279-01): a share the engine cannot book in his own words of this invitation is talk, however the planner
     // named the step (invite or offer): told as such before any partner decision, nothing booked

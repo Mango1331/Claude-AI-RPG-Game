@@ -69,6 +69,8 @@ const WINDOW = O({ day: I(0), part: E(PLAN_PARTS) });
 // shows him finding. The answer format is unchanged; a missing anchor is null (normalizeSoftFields).
 // Note extended in .281 Etappe 12 Teil D (I-P0; Fachplan I Beleg 02 §4.1 row 2, ENT-227): the system prompt changes once
 // by the delta vocabulary's example of quest.ready alternative (delta-1.20 note: no strider, no flats); nothing else.
+// Note extended in .281 Gegenreview 2 Nr. 19 (ENT-354/360): in the CATALOG's OFFERS a lot part of which was bought shows
+// what is left and its price ("1 left, 3 cp for them", as TRADE HERE NOW); nothing else changed.
 export const EXTRACTOR_VERSION = 'extract-5.31';
 export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
 const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];

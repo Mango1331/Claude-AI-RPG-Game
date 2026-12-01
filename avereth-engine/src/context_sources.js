@@ -155,8 +155,10 @@ export const SOURCES = Object.freeze([
     // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, §15; Fachplan I §5.4; Beleg 04 §3): the character of the settlement he
     // arrives in (src/v4/settlement.js characterOccasion): the full line on his first visit, the short form on a later
     // arrival from outside and for the start city in the first story turn; one line, only then. An occasion line, no
-    // mandatory section: continuity that gives way before mechanical context (class K); fixed content: the world's
-    { id: 'settlement_character', klasse: 'K', perspektive: 'welt', kappe: { tokens: 160 }, wachstum: 'eine Zeile je Ankunft in einer Siedlung mit Eigenart (Erstbesuch voll, sonst Kurzform)', situationen: w({ default: 2, travel: 3, combat: 0, system: 0 }), rolle: 'SETTLEMENT character line on arrival (G-K2)' },
+    // mandatory section: continuity that gives way before mechanical context (class K); fixed content: the world's.
+    // Gegenreview 2 (Nr. 15; ENT-324, Fachplan F §3.7): one of the turn's at most two optional occasion lines with
+    // 'occasions' (after the hint, before the motif line: the motif line gives way to it)
+    { id: 'settlement_character', klasse: 'K', perspektive: 'welt', kappe: { tokens: 160 }, wachstum: 'eine Zeile je Ankunft in einer Siedlung mit Eigenart (Erstbesuch voll, sonst Kurzform); zählt zu den höchstens 2 Anlasszeilen je Zug (mit occasions)', situationen: w({ default: 2, travel: 3, combat: 0, system: 0 }), rolle: 'SETTLEMENT character line on arrival (G-K2)' },
     { id: 'world_area', klasse: w({ travel: 'S', explore: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest', situationen: w({ default: 1, travel: 3, explore: 3 }), rolle: 'AREA LEVELS' },
     { id: 'world_populations', klasse: w({ travel: 'S', explore: 'S', guild: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 260, entries: 6 }, wachstum: 'Jagdverträge, Ortskette', situationen: w({ default: 1, travel: 3, explore: 3, guild: 3 }), rolle: 'ESTABLISHED WORLD POPULATIONS' },
     // written only where equipment is traded this turn (context.js K3): its own trigger is the situation that requires it
@@ -199,8 +201,9 @@ export const SOURCES = Object.freeze([
     // .281 Etappe 10 (Fachplan B 2F, 2C, §2.4/§2.6; ENT-324): the optional occasion lines of the turn, right after the
     // booked PULSE fact of 'resolved' (class P there, with its cue: 2B play kind and place motif, 2E): continuity, never
     // mandatory, at most two per turn (the hint slot's one hint first, then the motif memory). Their perspective is the
-    // narrator's: an optional prompt, never presence or Alaric's knowledge
-    { id: 'occasions', klasse: 'K', perspektive: 'erzaehler', kappe: { tokens: 140, entries: 2 }, wachstum: 'Anlasszeilen dieses Zugs (Hinweisplatz ≤ 1, Motivzeile ≤ 1; höchstens 2)', situationen: w({ default: 3, combat: 0, system: 0 }), rolle: 'optional occasion lines (the hint slot of B/C, the motif memory)' },
+    // narrator's: an optional prompt, never presence or Alaric's knowledge. Gegenreview 2 (Nr. 15): the two are shared with
+    // 'settlement_character' (B, C and G together, Fachplan F §3.7): with its line one is left (the hint, else the motif)
+    { id: 'occasions', klasse: 'K', perspektive: 'erzaehler', kappe: { tokens: 140, entries: 2 }, wachstum: 'Anlasszeilen dieses Zugs (Hinweisplatz ≤ 1, Motivzeile ≤ 1; höchstens 2 zusammen mit settlement_character, die Motivzeile weicht zuerst)', situationen: w({ default: 3, combat: 0, system: 0 }), rolle: 'optional occasion lines (the hint slot of B/C, the motif memory)' },
     { id: 'report', klasse: 'P', perspektive: 'welt', kappe: { tokens: 900 }, wachstum: 'fest', rolle: 'OUTPUT line (V4) / FACT REPORT (V3)' },
 ].map(Object.freeze));
 

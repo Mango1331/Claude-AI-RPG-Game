@@ -3,7 +3,8 @@
 //   - the invitation's one call knows the person's own history with him, their notes, anchors, own concern and their last
 //     answer; it may weigh either way and forces no answer (no further call; terms, counter, pay unchanged)
 //   - an identical declined invitation stays locked; only a relevant change of the person's own (a shown change of mind,
-//     their own concern) or of the situation (terms, goal, place, status) asks again; a fight, a note or a count does not
+//     their own concern) or of the situation (terms, a shared goal, status) asks again; a fight, a note or a count does
+//     not (.281 Gegenreview 2, S9: nor the next room or place, a level-up or a contract that is no venture of theirs)
 //   - their own concern is the existing fact agenda, a card line and the hint's source: never a task, reward or authority
 //   - one shared probe of the stage: violence boundary, intention, hint and invitation of one person, and the one change of
 //     the narrator contract
@@ -139,10 +140,16 @@ test('C-3 Wiederholungssperre (3.2, B-02, B-03; ENT-146, GPT-C-05): identical st
     note(busy, 'npc.brenna', 'resentment', 'still thinks {pc} kept the larger cut');
     note(busy, 'npc.doran', 'trust', 'trusts the mage after all');
     assert.equal(await asked(busy), false, 'a fight, notes beside the old one and counts unlock nothing');
-    // B-03: a relevant change of the situation as the .280 key has it: a new goal they could share (his active contract);
-    // changed terms (the proposal's quest, fee, share, due, goods) likewise, as tests/v4/k279_*.test.js book them
+    // B-03: a relevant change of the situation: a new goal they share; changed terms (the proposal's quest, fee, share,
+    // due, goods) likewise, as tests/v4/k279_*.test.js book them.
+    // .281 Gegenreview 2 (ENT-146 "neues gemeinsames Ziel", user decision S9 "gemeinsame Unternehmung"; Nr. 11): until
+    // here any active contract of his counted as their shared goal (a contract that is nothing of hers asked again);
+    // now a contract is their shared venture when she gave it to him or worked it at his side – an unrelated new one of
+    // his stays locked (tests/v4/r281_gr2_social.test.js)
     const goal = clone(busy);
     goal.quests['quest.c3.rats'] = { id: 'quest.c3.rats', title: 'Rats in the cellar', status: 'active', kind: 'guild_contract', payout_cp: 30 };
+    assert.equal(await asked(goal), false, 'a contract of his that is no venture of hers unlocks nothing');
+    goal.quests['quest.c3.rats'].giver = 'npc.brenna';
     assert.equal(await asked(goal), true, 'a new shared goal asks again');
     // a shown change of mind (ENT-146 "belegter Meinungswechsel"): a note that overcomes her resentment
     const turned = clone(busy);
@@ -156,16 +163,20 @@ test('C-3 Wiederholungssperre (3.2, B-02, B-03; ENT-146, GPT-C-05): identical st
     // and after the next decline in that new situation, the lock holds again
     const again = (await invite(turned, 'decline')).next;
     assert.equal((await invite(again, 'accept')).calls.length, 0);
-    // a decline booked before .281 (no change of her own in the key) keeps its lock: the key is the .280 key then
+    // a decline booked before .281 (no change of her own in the key) keeps its lock. .281 Gegenreview 2 (Nr. 11): the key
+    // has a new form without the place and the level (until here it was the .280 key then); a decline booked in the
+    // .280 form is read by its relevant parts (party.js sameInvitationSituation, no migration)
     const plain = clone(planned);
     plain.entities['npc.brenna'] = clone(BRENNA);
     plain.scene.present.push('npc.brenna');
     const old = JSON.stringify([plain.scene.at, 'alive', undefined, Object.values(plain.quests).filter((q) => q.status === 'active').map((q) => q.id).sort()]);
-    assert.equal(P.invitationSituation(plain, 'npc.brenna'), old);
+    const key = P.invitationSituation(plain, 'npc.brenna');
+    assert.ok(P.sameInvitationSituation(plain, 'npc.brenna', old, key));
     // a secret agenda is no concern of the key either (nothing secret decides anything visible)
     const secret = clone(plain);
     fact(secret, 'npc.brenna', 'agenda', 'means to rob the hall', 'secret');
-    assert.equal(P.invitationSituation(secret, 'npc.brenna'), old);
+    assert.equal(P.invitationSituation(secret, 'npc.brenna'), key);
+    assert.ok(P.sameInvitationSituation(secret, 'npc.brenna', old, key));
 });
 
 // ------------------------------------------------------------------------------------------------ 3.3 own concern

@@ -233,9 +233,15 @@ test('C-1 soziale Spanne (A-01–A-05; ENT-89, ENT-136; Kanon §3 E3 D3/D13): a 
     keep('always short with drunks');
     // A-05: a second change of the same anchor in the same span is refused (D13)
     assert.deepEqual(anchor('patient even with drunks'), ['anchor_scope']);
-    // a rest apart, however short, is a separation too
+    // a rest apart counts by its weight. .281 Gegenreview 2 (Fachplan C §4.4 "kurze Abwesenheit setzt nichts neu";
+    // ENT-136; Nr. 14): until here a rest apart, however short (30 minutes), was a separation too; now a short rest
+    // apart is a short absence, and a rest or night apart that makes the time apart weighty begins a span
     applyEvent(s, { t: 'scene.left', d: { id: 'npc.bren' } });
     time(30, 'rest'); next(); enter();
+    assert.equal(s.social.since['npc.bren'], turn - 1, 'a short rest apart begins nothing');
+    assert.deepEqual(anchor('patient even with drunks'), ['anchor_scope']);
+    applyEvent(s, { t: 'scene.left', d: { id: 'npc.bren' } });
+    time(150, 'rest'); next(); enter();
     assert.equal(s.social.since['npc.bren'], turn);
     keep('patient even with drunks');
     // A-02: one who stays with him: time alone is no proof, a rest after a short while neither; six hours together and a

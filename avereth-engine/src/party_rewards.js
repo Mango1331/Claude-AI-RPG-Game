@@ -1,4 +1,5 @@
 import { splitPool } from './progression.js';
+import { isV2 } from './v4/contract_terms.js';
 
 export function workAgreement(s,who,quest) {
     const m=s.party?.members[who];
@@ -52,7 +53,9 @@ export function vestQuest(s, emit, quest, pool = quest?.payout_cp || 0) {
  * .280 (Fable F19, FV1, ENT-305/315): the one booking of what is earned when a member leaves, for a narrated leave and
  * the HUD's "remove" alike: every active contract with party work that is ready to turn in vests its special claims
  * now (half, a fixed fee; idempotent, nothing twice), whichever agreement is the member's current one. A contract not
- * ready yet leaves the special condition unfulfilled: settleQuest gives the work done its ordinary share.
+ * ready yet leaves the special condition unfulfilled: settleQuest gives the work done its ordinary share. Of a contract v2
+ * a half vested here (at the notice's payout) is fixed at its settlement to half of what the Guild actually paid
+ * (settleQuest; .281 Gegenreview 2, ENT-121 O5-C).
  */
 export function vestOnLeave(s, content, emit, contractReady) {
     for (const q of Object.values(s.quests || {}).filter((x) => x.status === 'active' && x.party_work))
@@ -107,6 +110,18 @@ export function payClaim(s, emit, row, cp) {
  * amount, never the notice's full payout; a fixed fee stays as agreed, ENT-121 O5-C); the notice's payout by default.
  */
 export function settleQuest(s, emit, q, pool = q.payout_cp || 0) {
+    // .281 Gegenreview 2 (Fachplan D §10.2, ENT-121 O5-C): of a contract v2 a half agreement is half of what the Guild
+    // actually paid, also where it vested before the settlement at the notice's payout (a member who left while its full
+    // goal was met, vestOnLeave; the full goal can be lost again: RECOVER is read at the turn-in). Fixed here once the
+    // amount is known; never below what was paid already. A fixed fee or an installment stays as agreed; a contract v1
+    // as before
+    if (isV2(q)) {
+        for (const who of new Set(Object.values(s.party?.claims || {}).filter((r) => r.source === q.id && r.agreement).map((r) => r.who))) {
+            const row = Object.values(s.party.claims).find((r) => r.source === q.id && r.who === who && r.agreement);
+            const a = s.party.agreements[row.agreement];
+            if (a?.terms.half && a.terms.quest === q.id) claim(s, emit, a, q.id, questFee(q, a.terms, pool), { amend: true });
+        }
+    }
     vestQuest(s, emit, q, pool);
     const rows=Object.values(s.party?.claims || {}).filter(r=>r.source===q.id);
     const reserved=new Set(rows.filter(r=>r.agreement).map(r=>r.who));

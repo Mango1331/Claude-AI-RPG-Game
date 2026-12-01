@@ -359,9 +359,15 @@ function abandonGuild(s, content, q, c, ctx, emit) {
     // ENT-120 O4-C: a clearly stated combined wish in one message (settle the partial tier and be done with the contract):
     // the settlement he chose (quest.turn_in with its typed field partial) ends the contract; the giving up is part of it
     // and books nothing of its own, where the tier can be settled now (else he gives it up as asked, unpaid)
-    if (isV2(q) && (ctx.env?.commands || []).some((k) => k !== c && k.type === 'quest.turn_in' && k.partial === true && k.quest === q.id)
-        && contractSettlement(s, content, q, { partial: true }).ok)
-        return { status: 'resolved', line: `GIVES UP — ${questLine(q)}: part of settling its partial tier in this message; nothing is given up on its own.` };
+    // .281 Gegenreview 2: "now" is where that turn-in of this message can settle it: at the Guild desk he stands at, or on
+    // arriving at the hall an earlier GO of the message leads to (the turn-in's own condition, quest.turn_in below); away
+    // from both the turn-in is refused, and the giving up he asked for is booked as such, unpaid
+    const settling = isV2(q) ? (ctx.env?.commands || []).find((k) => k !== c && k.type === 'quest.turn_in' && k.partial === true && k.quest === q.id) : null;
+    // (the turn-in's own choice: at the desk at once, unless the message first takes him away and back to a hall)
+    const waits = !settling ? false : desk ? ctx.auth.gos.some((g) => g.seq < settling.seq && !g.hall) && !!hallAhead(ctx, settling)
+        : !!hallAhead(ctx, settling, rulesetOf(s) >= 2);
+    if (settling && (desk || waits) && contractSettlement(s, content, q, { partial: true }).ok)
+        return { status: 'resolved', line: `GIVES UP — ${questLine(q)}: part of settling its partial tier in this message; nothing is given up on its own.${waits ? ' Both wait for his arrival at the Guild hall: if the reply does not reach it, nothing is settled and nothing is given up.' : ''}` };
     if (desk) {
         abandonContract(s, q, emit, { step: c.seq, desk: true });
         return { status: 'resolved', line: `GIVES UP — ${questLine(q)} at the Guild desk: the clerk strikes it from the ledger${slip ? ' and takes back its contract slip' : ''}. No payout, no Quest XP, not completed.${tier}` };
@@ -2507,8 +2513,10 @@ export function* commandSequence(s, content, commands, emit, envx = {}) {
         emit({ t: 'decision.closed', d: { id: d.id, status: 'expired' } });
     pulseFinish(s, content, ctx, emit, ordered);
     // .281 Etappe 10 (Fachplan B 2F): the turn's one optional hint, after every handler and the window (the planner path;
-    // switch settings.hintSlot, on unless false: off, no hint is chosen)
-    if (envx.c) hintFinish(s, content, ctx, { on: envx.hintSlot !== false });
+    // switch settings.hintSlot, on unless false: off, no hint is chosen). Gegenreview 2 (Nr. 9; ENT-142, Fachplan B §2.4,
+    // C §4.7): a direct control (native_actions.js, panelUnlessOpen) is narrated only when its window opens, else it ends as
+    // a system panel no narrator reads: no hint is chosen then, so none is recorded or locked as offered
+    if (envx.c && !(envx.panelUnlessOpen && !ctx.auth.pulse?.open)) hintFinish(s, content, ctx, { on: envx.hintSlot !== false });
     delete ctx.pulse;
     delete ctx.env;
     return ctx;

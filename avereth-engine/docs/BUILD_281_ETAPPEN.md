@@ -24,9 +24,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 10 | B Paket 2, Hinweisplatz | abgeschlossen | `1f8f09d6` |
 | 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | `5cfdca91` |
 | 12 | Ankerkern G-M0, D1a, I-P0 | abgeschlossen | `87016676` |
-| 13 | Siedlungseigenart G-K2/I-P3 | abgeschlossen | dieser Commit |
-| GR2 | Gegenreview 2 | offen (nächste) | |
-| 14 | Abschluss | offen | |
+| 13 | Siedlungseigenart G-K2/I-P3 | abgeschlossen | `fdb3ae4c` |
+| GR2 | Gegenreview 2 | abgeschlossen | dieser Commit |
+| 14 | Abschluss | offen (nächste) | |
 
 ## Vertragsversionen (je höchstens einmal anheben)
 
@@ -53,7 +53,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | Tor | Status |
 |---|---|
 | Gegenreview 1 (nach Etappe 9) | abgearbeitet: 3 lesende Reviewer, 15 Befunde, alle bestätigt und korrigiert (`3fc13988`) |
-| Gegenreview 2 (nach Etappe 13) | offen |
+| Gegenreview 2 (nach Etappe 13) | abgearbeitet: 3 lesende Reviewer, 20 Befunde (19 eigenständig; Nr. 2 = Nr. 18). 17 bestätigt und behoben, Nr. 16 teilweise bestätigt (gebauter Teil behoben, Rest Entscheidungsbedarf), Nr. 17 bestätigt, als Grenze dokumentiert (dieser Commit) |
 
 ---
 
@@ -1571,4 +1571,81 @@ Am Ausgangsstand standen die Motivwörter in Brett A, C und Zählprofil, im Extr
 - Bei mehrzügiger Reise steht die Zeile je Zug mit GO dorthin, bis die Ankunft gebucht ist. Nur statisch geprüft.
 - Modern-Replay, `npm test` und `replay:check` in Etappe 14; Gegenreview 2 steht aus.
 
-**Nächste offene Etappe:** GR2.
+---
+
+## Gegenreview 2 – Befunde und Korrekturen
+
+**Verfahren:** Drei unabhängige, ausschließlich lesende Reviewer mit frischem Kontext, ohne Zusammenfassung des Implementierers und ohne Zugriff auf dieses Protokoll, Commitnachrichten oder Fremdreviews. Schwerpunkte und Diffs: (1) Vertrag v2 und Anker, `3fc13988..fdb3ae4c` (7 Befunde); (2) Hinweisplatz und soziale Schicht, `3fc13988..fdb3ae4c` (10 Befunde); (3) Querschnitt über alle Etappen 1–13, `502b4c76..fdb3ae4c` (3 Befunde; einer davon deckt sich mit Nr. 2, daher Nr. 2/18). Die Korrekturen liefen in fünf aufeinanderfolgenden Gruppen im selben Arbeitsbaum. Rot ist je Ursache an einem HEAD-Abzug bzw. einer Vorstand-Kopie nachgewiesen, die danach gelöscht wurden. Gegenprobe des Orchestrators nach der Runde: alle `r281_*` plus Namens-Grep guild/board/quest/dungeon/party/trade/catalog/context/hint/pulse/npc/settlement/travel/items/equip/loot/learning und `user09_10_daily`, 105 Dateien, 868/868 grün.
+
+**Umfang.** 20 Befunde (Nr. 2 und Nr. 18 sind derselbe Fehler), in fünf Gruppen am Arbeitsbaum über fdb3ae4c bearbeitet. Jeder Befund wurde mit einer ausgeführten Probe (Reviewer-Probe oder eigene Probe) geprüft und nur der bestätigte Teil minimal behoben. Rot/Grün gibt es je Ursache in fünf neuen Testdateien. Keine Versionsanhebung, keine Balanceänderung, keine Save-Migration, kein Zusatzaufruf, keine Prosa-Wortliste, kein neuer Schalter. Narratorvertrag und content/* sind unverändert.
+
+| Nr. | Befund | Status | Beleg/Test |
+|---|---|---|---|
+| 1 | quest.ready v2 bucht Partyanspruch; Hälfte vom Ausschreibungslohn | bestätigt, behoben | finishReady v2 nur Erinnerung; settleQuest Hälfte = floor(gezahlt/2); `r281_gr2_settle` |
+| 2/18 | Getragenes RECOVER-Objekt „gone for good“ → failed | bestätigt, behoben | anchors.js wornByPc/goneForGood; Abgabe legt ab; Prüfer; `r281_gr2_anchor` |
+| 3 | „Teilstufe abrechnen und aufgeben“ abseits der Halle | bestätigt, behoben | abandonGuild wartet nur bei abrechenbarem Turn-in; `r281_gr2_settle` |
+| 4 | Ankerbindung prüft Halter nicht | bestätigt, behoben | Halter pc/anwesend/Suchbereich auf Ortslinie (D §6.3); Prüfer; `r281_gr2_anchor` |
+| 5 | Neuausschreibung nutzt abgegebenen/zerstörten Anker | bestätigt, behoben | variableListingWhy → Ersatzjagd (§5.3); `r281_gr2_anchor` |
+| 6 | HUD sperrt T1 bei unmöglichem Vollziel | bestätigt, behoben | contractSettlement in action_input/panes; `r281_gr2_settle` |
+| 7 | Ungelesene Ausschreibung angenommen → Ort unbekannt | bestätigt, behoben | acceptContract bucht board.shown + place.updated; `r281_gr2_anchor` |
+| 8 | Absprache doppelt (B und C) | bestätigt, behoben | ein Schlüssel agreement:&lt;id&gt;@&lt;status&gt;; `r281_gr2_hint` |
+| 9 | Panelzüge buchen Hinweis samt Sperre | bestätigt, behoben | panelUnlessOpen (intern); `r281_gr2_hint` |
+| 10 | Gefahrenfenster der Szene mit Hinweis | bestätigt, behoben | dominates(w); Logscan-Invariante; `r281_gr2_hint` |
+| 11 | Einladungssperre löst sich durch Ort, Stufe, fremden Auftrag | bestätigt, behoben | Schlüssel {status, goals, terms, own}; Altschlüssel ohne Migration; `r281_gr2_social` |
+| 12 | Geheimer Wohnort oder Beruf im Personenhinweis | bestätigt, behoben | visibility !== 'secret'; `r281_gr2_hint` |
+| 13 | Envelope verspricht Feindschaft durch Worte | bestätigt, behoben | Wortlaut „harm or hostility in deed“; `r281_gr2_social` |
+| 14 | Kurze Rast beginnt neue soziale Spanne | bestätigt, behoben | Rast zählt mit Dauer, Nacht immer; `r281_gr2_social` |
+| 15 | Drei optionale Anlasszeilen | bestätigt, behoben | höchstens 2, Motivzeile weicht (F §3.7); `r281_gr2_hint` |
+| 16 | Plan im Journal ohne Gehörtsein | teilweise bestätigt | gehört nur vor dem Gehen (spokeBeforeLeaving); „außer Hörweite“ → Entscheidung; `r281_gr2_social` |
+| 17 | Planfenster zur Abfahrts- statt Ankunftszeit | bestätigt, nicht behoben | Ankunftsminute nicht deterministisch; als Grenze kommentiert; Probe p17 |
+| 19 | Katalog zeigt nach Teilkauf volles Los | bestätigt, behoben | trade.js leftText (aus context.js verschoben) für Katalog und TRADE HERE NOW; Katalogposition mit sold/left; `r281_gr2_catalog` |
+| 20 | CONTRACT_V2_RULES widerspricht Teilabrechnung | bestätigt, behoben | Wortlaut wie cmd-1.10-Notiz; `r281_gr2_settle` |
+
+**Nr. 19 (Gruppe 5) im Einzelnen.** Reviewer-Probe lot.mjs: vorher „3 for 9 cp“, nachher „1 left, 3 cp for them“. Eigene Probe p19_lot.mjs: Die Plannerprüfung (acceptanceWhy auf dem Katalogangebot) lehnte den richtigen Restpreis mit „agreed price 3 cp differs from this offer's 9 cp“ ab, nachher nicht mehr. Fix: Positionen mit line.sold &gt; 0 (nicht beim Manual-Bestand der Gilde) tragen im Katalog sold und left. catalogText zeigt left; der Extractor-Katalog nutzt denselben Aufbau. Los und Preis bleiben die Wahrheit. Eine Menge über den Rest lehnt weiter nur die Buchungsgrenze ab. Rot an einer Vorstand-Kopie (catalog.js und interpret.js aus HEAD), grün am Arbeitsbaum.
+
+**Angepasste bestehende Tests (mit Begründungskommentar).**
+- `r281_b2` (Nr. 8): Ein Versprechen hat jetzt den Schlüssel `agreement:…@open` statt `thread:…@1`, weil eine Sperridentität für B und C gilt (B §2.4, C §4.7).
+- `r281_c3` B-03 (Nr. 11): Ein fremder Auftrag sperrt weiter; ein Auftrag mit giver Brenna fragt erneut. Die Altschlüssel-Prüfung läuft über sameInvitationSituation.
+- `r281_c1` T5 (Nr. 14): Eine 30-Minuten-Rast getrennt beginnt nichts mehr, eine 150-Minuten-Rast schon.
+- `planner_c4` (Nr. 13): Envelope-Zeile und Korrektur-Regex an den neuen Wortlaut angepasst.
+- `r281_context_register` (Nr. 13): 14 Digests der F5a-Altpackung neu erfasst. Gegenprobe: Mit dem alten Wortlaut passen alle.
+
+**Neue Tests.** `r281_gr2_settle` (4), `r281_gr2_anchor` (4), `r281_gr2_hint` (5), `r281_gr2_social` (4), `r281_gr2_catalog` (2), zusammen 19 Tests.
+
+**Ausgeführte Tests (Rundenabschluss).**
+- `r281_gr2_*`: 19/19 grün.
+- Alle `tests/v4/r281_*.test.js` (41 Dateien): 205/205 grün.
+- Breiter Schutzsatz, 185 Dateien und 1969 Tests, alle grün in rund 51 s. Er besteht aus:
+  - allen r281-Dateien,
+  - dem Namens-Grep guild/board/quest/dungeon/party/trade/catalog/context/hint/pulse/npc/settlement/travel/items/equip/loot/learning über alle Testverzeichnisse,
+  - dem Inhalts-Grep nach Katalog- und Handelsfunktionen,
+  - `user09_10_daily`.
+- Volle Suite und Replay sind nicht ausgeführt (Etappe 14).
+
+**Schalter.** Keine. panelUnlessOpen ist ein interner Aufrufparameter.
+
+**Vertragsversionen.** Keine angehoben: extract-5.31, delta-1.20, cmd-1.10, board-5.6, plan-c0.3. Die Notizen von plan-c0.3 und extract-5.31 sind um Nr. 19 erweitert (OFFERS zeigt nach Teilkauf den Rest; Codekommentar). Unverändert: Narratorvertrag, envelope-1, ENGINE_VERSION, Manifest, package.json.
+
+**Entscheidungsbedarf.**
+- (1) Hälfte-Abrede, beim Austritt vestiert, Vertrag endet danach ohne Zahlung: Bleibt der Anspruch als Schuld stehen?
+- (8) Ist eine neu verhandelte offene Absprache eine neue Version (ENT-92)?
+- (16) „Außer Hörweite“ ohne typisierte Quelle: bräuchte ein Extractor-Feld (delta-Vertrag).
+- (14) Mindestdauer einer Rast für eine neue Spanne: bräuchte eine neue Zahl.
+- (17) Ankunftsintervall statt Aufbruchszeit: neue Präferenzregel.
+
+**Offen für Etappe 14.**
+- Suite, Replay und Modern-Replay-Fingerabdrücke (Envelope-Wortlaut Nr. 13, OFFERS-Rest Nr. 19).
+- Nr. 19: Eine Objektzeile, deren gezeigtes Ding ohne vorherigen Teilkauf weg ist, steht im Katalog weiter als volles Los. TRADE HERE NOW lässt sie aus, die Buchung lehnt ab. Nicht Teil des Befunds.
+- Nur statisch nachvollzogen:
+  - Teilabrechnung eines getragenen RECOVER-Objekts,
+  - kombinierter Wunsch mit Gilden-Kandidatenziel,
+  - Panelzug über prepareGenerationAsync,
+  - Geschwisterort bei der Ankerbindung.
+- Hindernisfenster der Szene trägt weiter einen Hinweis (C §8.3).
+- FITS.danger ist unerreichbar.
+- Importzyklus anchors.js → contract_terms.js (TDZ, nur bei Erstimport von anchors.js).
+- Der Prüfer kennt alte Array-Einladungsschlüssel nicht.
+- Der Plan-Hörtest hängt von der Reihenfolge der Deltas ab.
+- Die Notiz q.ready/„Outcome achieved“ bei der v2-Erinnerung (Etappe 12) ist nicht geprüft.
+
+**Nächste offene Etappe:** 14.

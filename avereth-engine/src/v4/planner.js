@@ -53,6 +53,8 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // Note extended in .281 Etappe 12 Teil D (I-P0; Fachplan I Beleg 02 §4.2, ENT-227): the hand-over example goes "to the
 // healer" (before, a person's name, Sister Maren, that {"new": "<who>"} could carry into a person), and the shared
 // examples of src/v4/interpret.js sell "smoked fish" (before, smoked eel, ENT-202); form and rules are unchanged.
+// Note extended in .281 Gegenreview 2 Nr. 19 (ENT-354/360): in the CATALOG's OFFERS a lot part of which was bought shows
+// what is left and its price ("1 left, 3 cp for them", as TRADE HERE NOW); nothing else changed.
 export const PLANNER_VERSION = 'plan-c0.3';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];

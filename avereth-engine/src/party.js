@@ -21,21 +21,47 @@ export const agreementsOf = s => Object.values(s.party?.agreements || {});
 export const claimsOf = s => Object.values(s.party?.claims || {});
 /**
  * The situation an invitation of this person is answered in (party.agreement.situation): an identical invitation in the
- * same situation after a decline is not asked again (party_actions.js). Until .280 (and still): where it is asked, the
- * person's status and level, his active contracts (a goal they would share) and the terms he proposes.
- * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.2; ENT-146, ENT-98, GPT-C-05): besides, the person's own relevant change –
- * a shown change of mind about him (knowledge.js regardTurn: a note that overcame its opposite) and their own concern as
- * it stands (ownConcern). A further fight, a new note beside the old ones, a repeated note or a count (fights at his side,
- * days, shares) is none of these and unlocks nothing. Only when there is such a change of their own is it part of the
- * key, so a decline booked before .281 keeps its lock (no migration).
+ * same situation after a decline is not asked again (party_actions.js, sameInvitationSituation).
+ * .281 Etappe 11 (C-3, Fachplan C §4.9 step 3.2; ENT-146, ENT-98, GPT-C-05): the person's own relevant change – a shown
+ * change of mind about him (knowledge.js regardTurn: a note that overcame its opposite) and their own concern as it
+ * stands (ownConcern). A further fight, a new note beside the old ones, a repeated note or a count (fights at his side,
+ * days, shares) is none of these and unlocks nothing.
+ * .281 Gegenreview 2 (ENT-146, ENT-136, Fachplan C §4.9; user decision S9): only what is relevant to this invitation:
+ * the person's status (as their record has it), the shared ventures with them (an active contract they gave him or
+ * worked at his side, by the contract's typed giver, party_work and standard_workers; another contract of his is no
+ * venture of theirs), the terms he proposes and their own change. Where it is asked (a room, a place: until here
+ * scene.at), their level and his contracts without them are no longer part of it: until here the next room, a level-up
+ * or any new contract asked the declined invitation again.
  */
 export function invitationSituation(s, who, proposal = null) {
     const person = s.entities[who];
-    const key = [s.scene.at, person?.status, person?.sheet?.level,
-        Object.values(s.quests || {}).filter(q => q.status === 'active').map(q => q.id).sort(),
-        ...(proposal ? [proposal.quest, proposal.amount, proposal.share, proposal.due, proposal.goods] : [])];
+    const goals = Object.values(s.quests || {}).filter((q) => q.status === 'active' && sharedVenture(q, who)).map((q) => q.id).sort();
+    return situationKey(person?.status, goals, proposal ? [proposal.quest, proposal.amount, proposal.share, proposal.due, proposal.goods] : null, ownChange(s, who));
+}
+// a contract that is a venture of his with this person: they gave it to him, or worked it at his side
+const sharedVenture = (q, who) => q.giver === who || (q.standard_workers || []).includes(who) || Object.values(q.party_work || {}).some((m) => (m || []).includes(who));
+const ownChange = (s, who) => {
     const turned = regardTurn(s, who), concern = ownConcern(s, who);
-    return JSON.stringify(turned || concern ? [...key, { turned, concern: concern ? normText(concern.o) : null }] : key);
+    return turned || concern ? { turned, concern: concern ? normText(concern.o) : null } : null;
+};
+// the stored form of the key (a JSON object; the keys before were JSON arrays): the same parts give the same string
+const situationKey = (status, goals, terms, own) => JSON.stringify({ status: status ?? null, goals, terms: terms ? JSON.parse(JSON.stringify(terms)) : null, own });
+/**
+ * .281 Gegenreview 2 (no migration): is a booked situation the one an invitation is asked in now? A key of the new form
+ * is compared as it is. A key booked before (.280 and Etappe 11: [place, status, level, his active contracts, the five
+ * terms when he proposed some, their own change when there was one]) is read by its relevant parts in the same way, so
+ * a decline booked then stays locked for the identical invitation, now also in the next room.
+ */
+export function sameInvitationSituation(s, who, booked, now) {
+    if (booked === now) return true;
+    let k;
+    try { k = JSON.parse(booked); } catch { return false; }
+    if (!Array.isArray(k)) return false;
+    const [, status, , quests, ...rest] = k;
+    const terms = rest.length >= 5 ? rest.slice(0, 5) : null;
+    const own = rest.length === 1 || rest.length === 6 ? rest.at(-1) : null;
+    const goals = (Array.isArray(quests) ? quests : []).filter((id) => s.quests?.[id] && sharedVenture(s.quests[id], who)).sort();
+    return situationKey(status, goals, terms, own) === now;
 }
 const yes = /^(?:and\s+)?(?:yes|sure|agreed|deal|all right|okay|i accept|i agree|count me in|i(?:'ll| will) (?:come|join|help|go with))\b/i;
 const no = /\b(?:no deal|no thanks|i (?:refuse|decline|won't|will not|cannot|can't)|not (?:coming|going|joining)|instead|but only|on condition)\b/i;

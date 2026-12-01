@@ -15,13 +15,13 @@ import { awardXp, questXp, splitPool } from '../progression.js';
 import { lifeStageOf } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
-import { itemProfile } from './items.js';
+import { itemProfile, pieceReturn } from './items.js';
 import { placeLabel } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies } from './domain.js';
 import { isV2, VARIABLE_BOARD_PROFILE, FAMILIES, normalizeVariable, variableListingWhy, bookTerms, activeObjectiveConflict } from './contract_terms.js';
 import { goalState, perfBase } from './objectives.js';
-import { SITE, anchorsHere } from './anchors.js';
-import { KNOWN } from './known.js';
+import { SITE, anchorsHere, wornByPc } from './anchors.js';
+import { KNOWN, boardPlaceEvents } from './known.js';
 
 export const REGISTRATION_OFFER = 'offer.registration';
 export const PLATE_ID = 'obj.guild_plate';
@@ -195,6 +195,14 @@ export function acceptContract(s, content, q, emit, { step } = {}) {
     // .281 Etappe 12 Teil B (D1a; Fachplan D §9.1): one active contract of his per thing to recover (its exclusive key)
     const same = activeObjectiveConflict(s, q);
     if (same) return { ok: false, reason: `he already holds the active contract ${same.id} for the same thing` };
+    // .281 Gegenreview 2 (ENT-351 GPT-DQ-06; Fachplan D §4, §6.2): a listing he takes without a reading that showed it (the
+    // reply that was to read the board never reached the hall; he names it at the desk) is the one the clerk hands him in
+    // writing with its slip: read now, in event order before it becomes his, its places known by that written notice
+    // (known.js boardPlaceEvents, as a reading of the board makes them known); a read listing as before
+    if (!q.shown) {
+        emit({ t: 'board.shown', d: { branch: q.source?.branch ?? null, rank: q.rank, listings: [q.id] } });
+        for (const e of boardPlaceEvents(s, [q.id])) emit(e);
+    }
     emit({ t: 'quest.status', d: { id: q.id, from: q.status, to: 'active', taker: 'pc', at: s.scene.at, step } });
     const b = s.guild.boards[boardKey(q.source?.branch, q.rank)];
     if (b?.listings?.includes(q.id)) emit({ t: 'board.refreshed', d: { key: boardKey(q.source.branch, q.rank), branch: q.source.branch, rank: q.rank, day: b.day, listings: b.listings.filter((x) => x !== q.id) } });
@@ -555,6 +563,8 @@ function progressText(s, content, q, o, st) {
     const ref = s.anchors?.[q.anchors?.[o.anchor]]?.bound?.self?.ref;
     const x = ref ? s.objects?.[ref] : null;
     if (!x) return 'not yet found';
+    // .281 Gegenreview 2: worn by him is his (objectives.js RECOVER), never gone
+    if (wornByPc(x)) return 'found, he wears it';
     if (x.holder?.consumed) return x.holder.consumed === 'guild' ? 'with the Guild' : `gone for good (${x.holder.consumed})`;
     if (x.holder?.entity === 'pc') return 'found, in his pack';
     if (x.holder?.entity) return `found, now held by ${s.entities[x.holder.entity]?.name || x.holder.entity}`;
@@ -587,8 +597,13 @@ export function contractSceneLines(s, content, q) {
     }
     return lines;
 }
-/** The rules of contracts v2 for the narrator, once per turn (the rules allowance; Fachplan D §7.2 "Verbote"). */
-export const CONTRACT_V2_RULES = 'CONTRACTS (engine): a contract\'s thing is not found until Alaric\'s own search or actions find it: never place it in plain sight unasked or let it appear without his action. A contract brings no monsters of its own. Never call a contract fulfilled, settled or paid without the engine\'s line; never invent a reward, a partial payment or an item: only the Guild\'s settlement at his turn-in pays, a partial tier only at his explicit choice.';
+/**
+ * The rules of contracts v2 for the narrator, once per turn (the rules allowance; Fachplan D §7.2 "Verbote"). .281
+ * Gegenreview 2 (ENT-120 O4-C, §8.3 N3): the partial tier as the desk settles it (contractSettlement) and as the short line
+ * and quest.turn_in's partial (cmd-1.10) say: at his explicit choice, or at his turn-in where the full goal can no longer
+ * be met.
+ */
+export const CONTRACT_V2_RULES = 'CONTRACTS (engine): a contract\'s thing is not found until Alaric\'s own search or actions find it: never place it in plain sight unasked or let it appear without his action. A contract brings no monsters of its own. Never call a contract fulfilled, settled or paid without the engine\'s line; never invent a reward, a partial payment or an item: only the Guild\'s settlement at his turn-in pays, a partial tier only at his explicit choice or, where the full goal can no longer be met, at his turn-in.';
 
 /** What the quest memory and the catalog say about proof (Prototype C), instead of the verification examples. */
 export function proofMemory(s, content, q) {
@@ -761,7 +776,18 @@ export function completeContract(s, content, q, emit, { step, c = false, partial
     if (!check.ok) return { ok: false, reason: check.reason, mode: check.mode, option: check.option || null };
     // Exact generated proof is only a backwards-compatible path. When story-readiness exists, items/marks are
     // continuity evidence, not mandatory tokens and are not auto-consumed by string matching.
-    for (const x of check.consume) emit({ t: 'object.consumed', d: { id: typeof x === 'string' ? x : x.id, by: 'guild', ...(typeof x === 'object' ? { qty: x.qty } : {}) } });
+    for (const x of check.consume) {
+        const id = typeof x === 'string' ? x : x.id;
+        // .281 Gegenreview 2 (Fachplan D §3.3 RECOVER "in Alarics Besitz"; GPT-D-02): a thing to recover he wears is handed
+        // over too: it comes off first by the one return path (items.js pieceReturn, as the unequip handler, a drop or a
+        // surrender take worn gear off), then the Guild takes it; nothing of it stays worn
+        if (wornByPc(s.objects[id])) for (const [slot, piece] of Object.entries({ ...s.entities.pc.sheet.equipment })) {
+            if (piece?.object !== id) continue;
+            emit({ t: 'item.equipped', d: { id: 'pc', slot, item: null } });
+            for (const e of pieceReturn(s, content, 'pc', slot, piece)) emit(e);
+        }
+        emit({ t: 'object.consumed', d: { id, by: 'guild', ...(typeof x === 'object' ? { qty: x.qty } : {}) } });
+    }
     const sheet = s.entities.pc.sheet;
     // .281 Etappe 12 Teil B (D1a; Fachplan D §3.4, §9.3; ENT-123 O7-A): a contract v2 pays the amounts fixed at its
     // publication (settle.full; Teil C: settle.partial for its partial tier); its Quest XP only for a performance no

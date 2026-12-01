@@ -793,7 +793,11 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         const label = entityLabel(s, id);
         reject(d, 'envelope', `${id} does not turn on Alaric: ${v.why}`);
-        const correction = `${label} did not turn on Alaric in the last reply (${v.why}); no fight started. ${v.rule === 'provoked_only' ? 'Only a cause the story establishes first (an insult, a threat, harm) turns them against him.' : 'An animal like this one attacks only when cornered or within reach.'}`;
+        // .281 Gegenreview 2 (ENT-143, S11; Etappe 11 C-1): what turns a person against him is what the engine books –
+        // harm, or enmity the story shows them act on (attitude kind hostile, shown in deeds: stanceRefusal below); an
+        // insult or a threat in words is no such cause (until here the correction named them, and a reply that followed
+        // it was refused again)
+        const correction = `${label} did not turn on Alaric in the last reply (${v.why}); no fight started. ${v.rule === 'provoked_only' ? 'Only harm, or hostility the story first shows them act on (not words alone), turns them against him.' : 'An animal like this one attacks only when cornered or within reach.'}`;
         if (!corrections.includes(correction)) corrections.push(correction);
         return false;
     };
@@ -2154,7 +2158,14 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
                 // a person of the matter here at the start of the reply or now, or the reporter passing it on – and whether
                 // the reply has them say (or do) it in the words reported (knowledge.js shownBy: identity and source only;
                 // what the words mean is the report's typed field)
-                const speaks = (ids) => typeof d.said === 'string' && ids.some((x) => (x === reporter || state.scene.present.includes(x) || s.scene.present.includes(x)) && shownBy(s, x, prose, d.said).ok);
+                // .281 Gegenreview 2 (Fachplan C §6: a plan is the player's only as heard or learned from a source,
+                // presence alone is not enough; ENT-147): one of them who goes in this reply is heard only in what the
+                // reply has them say before going (knowledge.js spokeBeforeLeaving, the reporter's own check above);
+                // until here their words after they had left his scene (outside, among themselves) were booked and
+                // listed in his journal
+                const heard = (x) => x === reporter || s.scene.present.includes(x)
+                    || (state.scene.present.includes(x) && spokeBeforeLeaving(state, x, prose, state.scene.present, null, d.said));
+                const speaks = (ids) => typeof d.said === 'string' && ids.some((x) => heard(x) && shownBy(s, x, prose, d.said).ok);
                 const target = d.id ? threadById(s, d.id) : null;
                 let planned = null;
                 if (d.kind === 'plan' && !target && d.status !== 'resolved') {
@@ -3005,7 +3016,10 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
         }
         // the alternative is kept with the contract: the turn-in accepts the short count on it (guild.js contractReady)
         emit({ t: 'quest.ready', d: { id: q.id, note: `${claimed}${short.length ? ` — ${alternative}` : ''}`.slice(0, 220), ...(short.length ? { alternative: alternative.slice(0, 200) } : {}) } });
-        if (s.party) {
+        // .281 Gegenreview 2 (Fachplan D §3.6, §10.2; ENT-121 O5-C): of a contract v2 the story's quest.ready is only a
+        // reminder: it vests no party claim (a half agreement is half of what the Guild actually pays at the settlement,
+        // guild.js completeContract -> settleQuest); a contract v1 as before
+        if (s.party && !isV2(q)) {
             grant('quest.earned');
             const escorts = following(s);
             if (escorts.length && q.journey && q.objectives?.some(o => o.verb === 'ESCORT'))

@@ -191,13 +191,15 @@ test('3b. still refused on the planner path: a dead creature, one elsewhere; the
     assert.equal(r2.opened, null);
     // the WORLD ENVELOPE: 4.3.0-c.6.6.24, on the planner path no temperament line for the animals (the story decides);
     // people keep their limit; A's lines as before
+    // .281 Gegenreview 2 (ENT-143, S11; Nr. 13): the cause the line names is what the engine books since Etappe 11 C-1
+    // (harm, or hostility shown in deeds); until here it named an insult and a threat, which open no violence
     const s = scene([BREN, DEER, ADDER]);
     const c = envelopeLines(s, content, { c: true });
     assert.deepEqual(c, [
-        'Violent only once the story gives them cause first (an insult, a threat, harm): Bren.',
+        'Violent only once the story gives them cause first (harm or hostility in deed): Bren.',
     ]);
     assert.deepEqual(envelopeLines(s, content).slice(0, 3), [
-        'Violent only once the story gives them cause first (an insult, a threat, harm): Bren.',
+        'Violent only once the story gives them cause first (harm or hostility in deed): Bren.',
         'Flee from threats; fight only when cornered (ENGAGED): Red Deer A.',
         'Fight only what comes within reach (ENGAGED): Marsh Adder A.',
     ]);
@@ -283,7 +285,8 @@ test('6. a peaceful sapient NPC keeps its rule on the planner path: violent only
         const r = world(s, [{ seq: 1, type: 'hostile', by: ['npc.bren'] }], way);
         assert.deepEqual(refused(r), [['envelope', 'npc.bren does not turn on Alaric: not hostile toward Alaric and not harmed by him']], way);
         assert.equal(r.opened, null);
-        assert.ok(r.corrections.some((c) => /^Bren did not turn on Alaric in the last reply .*Only a cause the story establishes first \(an insult, a threat, harm\) turns them against him\./.test(c)), r.corrections.join(' | '));
+        // .281 Gegenreview 2 (ENT-143, S11; Nr. 13): the correction names what turns him (until here "an insult, a threat")
+        assert.ok(r.corrections.some((c) => /^Bren did not turn on Alaric in the last reply .*Only harm, or hostility the story first shows them act on \(not words alone\), turns them against him\./.test(c)), r.corrections.join(' | '));
         assert.deepEqual(refused(world(s, [{ seq: 1, type: 'intent', who: 'npc.bren', intent: 'attack' }], way)).map((x) => x[0]), ['envelope']);
         // the cause first, in the same reply: then he may
         // .281 Etappe 11 (C-1, ENT-88/ENT-143, Fachplan C §4.1): his stance moves only with its kind and his own shown

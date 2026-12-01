@@ -326,13 +326,17 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // Etappe 13), so the block gains its short character line (settlement_character, +51 tokens at 1400; at 600 it is the
 // one more dropped section of priority 1); everything else of the block is unchanged ('lore' was dropped at 1400 before
 // as well; the digests were 7a1db344a3e1c45f and 5b7660062fd66329 until Etappe 12)
+// .281 Gegenreview 2 (Nr. 13; ENT-143, S11): the turns with a peaceful person in their WORLD ENVELOPE (b16-rogue-sale#7,
+// #9, #71, b17-mage#87, b17-rogue#19, user21#25, #49, both budgets) are captured again: the line names the cause the
+// engine books since Etappe 11 C-1 ("harm or hostility in deed", until here "an insult, a threat, harm"), of the same
+// length; with the old words all digests of the list before are met again (checked), so nothing else of a block changed
 const LEGACY = {
     'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': 'e15d14555823dd41', 'b16-rogue-sale#5@600': '71e4851e27ab4902',
-    'b16-rogue-sale#7@1400': '0e963a23201a32ee', 'b16-rogue-sale#7@600': 'a8d307ea9a9b9a91', 'b16-rogue-sale#9@1400': '8cca62051473176f', 'b16-rogue-sale#9@600': '5617022351a7045f',
-    'b16-rogue-sale#35@1400': '1a8b953aa34ba7b6', 'b16-rogue-sale#35@600': '2cc0d896a8ac72e2', 'b16-rogue-sale#71@1400': '69017b38acb40a2c', 'b16-rogue-sale#71@600': 'e8693eba7658cd32',
-    'b17-mage#33@1400': '200c03fcb89ae179', 'b17-mage#33@600': '74df4eba0a6caf03', 'b17-mage#87@1400': 'c17f43d4f476b652', 'b17-mage#87@600': '973863e39366704a',
-    'b17-mage#109@1400': '9ee521e4d4e7f921', 'b17-mage#109@600': '585a026e22651fac', 'b17-rogue#19@1400': 'c1f4cbe7cc54bac2', 'b17-rogue#19@600': 'b23c5f1ce139015c',
-    'user21#25@1400': '728acadf881922ca', 'user21#25@600': '145868e9da1a1cc5', 'user21#49@1400': 'bf1b233cde0a96a1', 'user21#49@600': '1d2795f9e7275efd',
+    'b16-rogue-sale#7@1400': 'ce2002a5b599351f', 'b16-rogue-sale#7@600': '8d3a94037d9e81c9', 'b16-rogue-sale#9@1400': '4dede04cdf1165e0', 'b16-rogue-sale#9@600': 'a69478166b5219d8',
+    'b16-rogue-sale#35@1400': '1a8b953aa34ba7b6', 'b16-rogue-sale#35@600': '2cc0d896a8ac72e2', 'b16-rogue-sale#71@1400': 'b422461972741eec', 'b16-rogue-sale#71@600': 'aeeeffb7265795b1',
+    'b17-mage#33@1400': '200c03fcb89ae179', 'b17-mage#33@600': '74df4eba0a6caf03', 'b17-mage#87@1400': '9be368316a3b4f44', 'b17-mage#87@600': 'a288d317eee075fd',
+    'b17-mage#109@1400': '9ee521e4d4e7f921', 'b17-mage#109@600': '585a026e22651fac', 'b17-rogue#19@1400': '8cfefc3860dd5b67', 'b17-rogue#19@600': '58c086363aa1b91d',
+    'user21#25@1400': '6b463ad90805945d', 'user21#25@600': '32ed8d25985485a9', 'user21#49@1400': '53ec32f1457dffd1', 'user21#49@600': '38a5b280cc8df4b5',
     'user21#57@1400': '57b8a88e73cf31cb', 'user21#57@600': '2784e87a0d77acfa',
 };
 test('F5a switch off: the old packing, byte for byte the pre-stage block on representative turns of every profile', () => {

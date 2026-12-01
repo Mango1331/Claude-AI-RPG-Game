@@ -58,6 +58,9 @@ export function emptyState() {
 // below are the plan's initial technical orientations, no rule of the game and never a trait's proof by themselves:
 // apart for 120 minutes, or a rest or night apart; together for six hours with a rest or night shared. Going on
 // together (a move with him, a room of a Dungeon), a short absence or time alone begins nothing.
+// .281 Gegenreview 2 (Fachplan C §4.4 "kurze Abwesenheit setzt nichts neu"; ENT-136, ENT-89): a rest or night apart
+// counts by its weight, its minutes with the rest of the time apart (a night apart is always more than the 120); until
+// here any rest booked while apart made the meeting again a later encounter, a rest of five minutes as well.
 export const SOCIAL_APART_MIN = 120;
 export const SOCIAL_TOGETHER_MIN = 360;
 const SOCIAL_REST = new Set(['rest', 'sleep']);
@@ -66,7 +69,7 @@ const social = (state) => (state.social ||= { since: {}, from: {}, apart: {} });
 function socialMet(state, id) {
     const so = social(state);
     const gap = so.apart[id];
-    if (so.since[id] == null || (gap && (gap.rest || state.clock.minute - gap.minute >= SOCIAL_APART_MIN))) {
+    if (so.since[id] == null || (gap && state.clock.minute - gap.minute >= SOCIAL_APART_MIN)) {
         so.since[id] = state.turn;
         so.from[id] = state.clock.minute;
     }
@@ -76,15 +79,14 @@ function socialMet(state, id) {
 function socialParted(state, id) {
     const so = state.social;
     if (!so || id === 'pc' || so.since[id] == null || so.apart[id]) return;
-    so.apart[id] = { minute: state.clock.minute, rest: false };
+    so.apart[id] = { minute: state.clock.minute };
 }
 /**
- * He rests or sleeps (minutes: this rest): for those apart a night between; for those with him for six hours before it,
- * a later shared stretch begins with it.
+ * He rests or sleeps (minutes: this rest): for those with him for six hours before it, a later shared stretch begins
+ * with it. For those apart it is time apart like any other (socialMet).
  */
 function socialRest(state, minutes) {
     const so = state.social;
-    for (const a of Object.values(so.apart)) a.rest = true;
     const before = state.clock.minute - (Number(minutes) || 0);
     for (const id of state.scene.present) {
         if (id === 'pc' || so.since[id] == null || so.apart[id] || before - (so.from[id] ?? before) < SOCIAL_TOGETHER_MIN) continue;

@@ -359,6 +359,24 @@ export function purchaseQuantityLimit(s, offer, line) {
 }
 
 /**
+ * .281 Etappe 8 (F5a Teil B; Wirtschaftsreview U6/B16, ENT-360): what is left of an offered position and its price, or
+ * null when nothing of it is left on offer (a lot bought up, the thing shown gone). Until .280 RECORDED GOODS named the
+ * lot as first offered also after part of it was bought (BUILD_281_ETAPPEN Etappe 5, Offen). .281 Gegenreview 2 Nr. 19
+ * (ENT-354/360): moved here from src/context.js unchanged, the one reading of the narrator's TRADE HERE NOW and of the
+ * planner's and the extractor's CATALOG (src/v4/catalog.js); the stored lot and its price stay the truth (linePrice).
+ */
+export function leftText(state, o, l, noPrice = 'no price named') {
+    const limit = purchaseQuantityLimit(state, o, l);
+    if (limit <= 0) return null;
+    const lot = l.qty ?? 1;
+    const left = o.stock === 'manuals' ? lot : limit;
+    if (!Number.isInteger(l.price_cp)) return left === lot ? (noPrice === null ? `${lot} for ? cp` : noPrice) : `${left} left${noPrice === null ? ', ? cp' : `, ${noPrice}`}`;
+    if (left === lot) return `${lot} for ${l.price_cp} cp`;
+    const p = linePrice(l, left);
+    return p.error ? `${left} left of a lot of ${lot} for ${l.price_cp} cp` : `${left} left, ${p.cp} cp for them`;
+}
+
+/**
  * .281 Etappe 5 (Wirtschaftsreview I2; ENT-355): the purse of a companion (a person of his party: their own coin_cp, the
  * purse a coin gift of theirs is refused for, world.js party_custody), or null for anyone else, whose coin the story
  * keeps. Trade with a companion books both purses at the one boundary of each purchase and sale.

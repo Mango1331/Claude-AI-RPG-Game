@@ -114,9 +114,10 @@ export function nativeAction(state, content, text, msg, { hintSlot = true } = {}
         else if (!minutes || minutes > 1440) return panel('Use #rest <minutes>, e.g. #rest 30 or #rest 2h (up to one day), or #rest until dawn / #rest until morning.');
         else action = {type:'activity',kind:'rest',minutes};
     }
-    // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated)
+    // .281 Etappe 10 (Fachplan B 2F): the hint slot's switch reaches a #rest turn too (an open window is narrated).
+    // Gegenreview 2 (Nr. 9): the turn is a panel below unless its window opens; only a narrated turn gets a hint
     const turn = playerTurnV4(state,content,text,{msg,commands:[{seq:1,quote:text,...action}],
-        interp:{source:'native'},c:true,skipPulse:ADMIN.has(name),hintSlot});
+        interp:{source:'native'},c:true,skipPulse:ADMIN.has(name),hintSlot,panelUnlessOpen:true});
     if (!turn.command && !turn.outcome?.auth?.pulse?.open) {
         const lines = [...turn.outcome.actions,...(turn.outcome.engine_lines || [])];
         turn.command = panel(lines.join('\n')).command;

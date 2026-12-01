@@ -6,21 +6,25 @@
 //   anchorFor    the window's world evidence (2A): at most one per window, chosen with the window's own roll (no second
 //                die), only booked state, atmosphere an equal option. pulse.js stores it in pulse.rolled/auth.pulse
 //                (diagnosis, no authority)
-//   hintSlot     at most ONE optional engine hint per turn (§2.4): a window with a halt: none (the event dominates); any
-//                other open window: a B candidate, else a C candidate, picked with the window's roll; no open window:
-//                only a C candidate, by its deterministic rank. A candidate whose unchanged occasion was offered before
-//                is never offered again (the lock below)
+//   hintSlot     at most ONE optional engine hint per turn (§2.4): a window with a halt or of the kind danger: none
+//                (the event dominates); any other open window: a B candidate, else a C candidate, picked with the
+//                window's roll; no open window: only a C candidate, by its deterministic rank. A candidate whose
+//                unchanged occasion was offered before is never offered again (the lock below). A direct control that
+//                ends as a system panel chooses none (commands.js, panelUnlessOpen)
 //   hintFinish   after the turn's handlers (commands.js, after pulseFinish): the turn's hint into auth.hint (the record of
 //                outcome.recorded), auth.pulse.hint (diagnosis) and its line into ctx.occasions, then the motif memory line
 //   motifLine    2C: the last two actual incidents (s.pulse.recent[].motif) as one soft line, only with an open window
 //                the story shapes, and none where this window's evidence or hint is the same thread or population
 //   occasionLines the optional occasion lines of a recorded outcome for the narrator's block (context.js source
-//                "occasions", class K, at most two per turn: ENT-324; the hint first, then the motif line)
+//                "occasions", class K, at most two per turn together with the settlement character line: ENT-324; the
+//                hint first, then the settlement line, then the motif line)
 //   hintUsed     the heuristic of pulse.outcome.hint_used (diagnosis only)
 //
 // The lock (ENT-142, C-F7-B, GPT-B-04): an occasion has an identity and a version of its evidence, its key
 // "<identity>@<version>" (thread:<id>@<updated.turn>, person:<id>@<turn of the last shared memory>, agreement:<id>@<status>,
-// intent:<id>@<turn>, anchor:<slot|population|place>:<id>[@<version>]). The fold keeps, per identity, the key last offered
+// intent:<id>@<turn>, anchor:<slot|population|place>:<id>[@<version>]). One matter has one key whichever source offers it:
+// a person (B who may come by, C who is here again) and an agreement (a promise or debt: B's open matter, C's agreement of
+// a person here; Gegenreview 2 Nr. 8). The fold keeps, per identity, the key last offered
 // (state.js, outcome.recorded -> state.hint_recent): a projection of the recorded outcomes, no second database, gone with
 // the turn a revision removes. An occasion is offered again only with a new version of its evidence; neither a change of
 // room, scene.since, time passing nor eight other hints in between make one (the eight-key list of §2.2 is superseded).
@@ -46,6 +50,12 @@ export const hintIdentity = (key) => String(key).split('@')[0];
 export const hintLocked = (s, key) => !!key && s.hint_recent?.[hintIdentity(key)]?.key === key;
 
 const roll100 = (w) => Math.round(Number(w?.roll || 0) * 100);
+/**
+ * Does this open window's event dominate the turn (Fachplan B §2.4 Nr. 1, Fachplan C §8.3 Nr. 1): a halt (a leg's danger
+ * or blocking obstacle, a rest cut short), and any danger, a scene's too (Gegenreview 2 Nr. 10): no optional hint and no
+ * motif line beside it. From the booked window alone (its kind and halt), never from words.
+ */
+export const dominates = (w) => !!w?.open && (w.halt === true || w.kind === 'danger');
 const clip = (t, n = 80) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? `${x.slice(0, n - 1)}…` : x; };
 const speciesOf = (sl) => (Array.isArray(sl?.species) ? sl.species[0] : sl?.species) || null;
 
@@ -154,10 +164,13 @@ const byId = (a, b) => String(a.id).localeCompare(String(b.id));
 
 /** The areas (threads.js areaOf: the settlement, else the outermost wild place) a window belongs to: its place, a leg's target. */
 const windowAreas = (s, q) => new Set([q.place, q.to].filter((id) => id && s.places?.[id]).map((id) => areaOf(s, id)));
-/** Where the record last has a person: where Alaric left them (entity.at), else a residence fact naming a place exactly. */
+/**
+ * Where the record last has a person: where Alaric left them (entity.at), else a residence fact naming a place exactly.
+ * Gegenreview 2 (Nr. 12; Fachplan B §2.5, ENT-135, ENT-147): never a secret residence (only what Alaric may know).
+ */
 function whereabouts(s, e) {
     if (e.at && s.places?.[e.at]) return e.at;
-    const home = truth(s, e.id, 'residence')[0]?.o;
+    const home = truth(s, e.id, 'residence').find((f) => f.visibility !== 'secret')?.o;
     if (!home) return null;
     if (s.places?.[home]) return home;
     const t = String(home).trim().toLowerCase();
@@ -170,7 +183,8 @@ function whereabouts(s, e) {
  * kind fits the window's kind (FITS); it lies in the same area (its place or the place it matters again: recall_at),
  * never merely in the same realm; a local kind (sign, threat) only while it is current (threads.js threadCurrent: it
  * fades); an agreement (promise, debt) only in a social window and with one of its parties here or living in this area.
- * Key thread:<id>@<updated.turn>: an update of the matter is a new occasion, nothing else is.
+ * Key thread:<id>@<updated.turn>: an update of the matter is a new occasion, nothing else is. An agreement's key is the
+ * agreement's (agreement:<id>@<status>, as the C source has it: Fachplan B §2.4 "Absprache"), so B and C share its lock.
  */
 function threadHints(s, content, q) {
     const w = q.window;
@@ -187,17 +201,21 @@ function threadHints(s, content, q) {
             const parties = (t.who || []).filter((x) => x !== 'pc' && s.entities?.[x] && statusOf(s, x) !== 'dead');
             if (!SOCIAL.has(w.kind) || !parties.some((x) => q.presentIds.includes(x) || inArea(whereabouts(s, s.entities[x])))) continue;
         }
-        out.push({ src: 'B', type: 'thread', key: `thread:${t.id}@${t.updated?.turn ?? t.since?.turn ?? 0}`, id: t.id,
+        // Gegenreview 2 (Nr. 8; ENT-142, C-F7-B): an agreement keeps the key of the agreement (C's), one lock for the matter
+        out.push({ src: 'B', type: 'thread', key: AGREEMENT.has(t.kind) ? agreementKey(t) : `thread:${t.id}@${t.updated?.turn ?? t.since?.turn ?? 0}`, id: t.id,
             line: `${IF_FITS} this can grow from an open matter he knows of (${t.kind}): ${clip(t.text, 120)}; else something new. The hint brings nothing and nobody here.` });
     }
     return out;
 }
 
-/** How Alaric knows a person: the name he knows (never one the story has not said), else their work or look. */
+/**
+ * How Alaric knows a person: the name he knows (never one the story has not said), else their work or look; never a
+ * secret occupation (Gegenreview 2 Nr. 12).
+ */
 function knownAs(s, content, e) {
     const name = e.known_name === '' ? null : e.known_name || e.name || null;
     const tpl = e.template && e.template !== 'commoner' ? content?.templates?.get?.(e.template)?.label?.toLowerCase() || e.template : null;
-    const role = truth(s, e.id, 'occupation')[0]?.o || tpl || e.role || e.descriptors?.[0] || null;
+    const role = truth(s, e.id, 'occupation').find((f) => f.visibility !== 'secret')?.o || tpl || e.role || e.descriptors?.[0] || null;
     if (name) return role ? `${name}, ${role}` : name;
     return role ? `the ${role} (whose name he does not know)` : null;
 }
@@ -232,7 +250,8 @@ function personHints(s, content, q) {
     // .281 Etappe 11 (C-2, Fachplan C §4.6 (2), §8.3 Nr. 4, X-02; ENT-91): a concrete plan for this place and this window
     // prefers ONE of its people among the persons who may come by (the first of them who is one of these candidates): the
     // other persons give way to them, and their line says what they said. Never presence: NOT YET SHOWN stays, and the
-    // window's roll still picks among all B candidates
+    // window's roll still picks among all B candidates. .281 Gegenreview 2 (known limit): on a leg its window is read at
+    // the minute he sets off (q.minute), the minute he arrives is the reply's (as the arrival card, context.js)
     const ids = new Set(out.map((h) => h.id));
     for (const p of plansAt(s, at, q.minute ?? s.clock?.minute ?? 0).filter((x) => x.mode === 'concrete' && x.window)) {
         const one = p.who.find((x) => ids.has(x));
@@ -273,6 +292,7 @@ const strip = (list) => list.sort(newestFirst).map(({ v, ...h }) => h);
 const handle = (s, content, id) => `${knownAs(s, content, s.entities[id]) || 'someone here'} [${id}]`;
 
 /** agreement: an open promise or debt between Alaric and a person here (key agreement:<thread>@<status>). */
+const agreementKey = (t) => `agreement:${t.id}@${t.status}`;
 function agreementHints(s, content, q) {
     const here = hereFor(s, q);
     const out = [];
@@ -280,7 +300,7 @@ function agreementHints(s, content, q) {
         if (!AGREEMENT.has(t.kind) || t.status !== 'open' || !(t.who || []).includes('pc')) continue;
         const party = (t.who || []).find((x) => here.includes(x));
         if (!party) continue;
-        out.push({ src: 'C', type: 'agreement', key: `agreement:${t.id}@${t.status}`, id: t.id, v: t.updated?.turn ?? 0,
+        out.push({ src: 'C', type: 'agreement', key: agreementKey(t), id: t.id, v: t.updated?.turn ?? 0,
             line: `${IF_FITS_C} open between Alaric and ${handle(s, content, party)}: ${clip(t.text, 110)}. ${NOT_A_TASK}` });
     }
     return strip(out);
@@ -380,7 +400,7 @@ export const HINT_SOURCES = Object.freeze({ B: Object.freeze([anchorHints, threa
 export function hintSlot(s, content, { window = null, exposure = 'scene', presentIds = [], interlocutor = null, place = null, to = null, on = true } = {}, sources = HINT_SOURCES) {
     if (!on) return null;
     const open = !!window?.open;
-    if (open && window.halt === true) return null; // a halt: the event itself dominates
+    if (open && dominates(window)) return null; // a halt or a danger: the event itself dominates
     const q = { window: open ? window : null, exposure, presentIds, place: place ?? s.scene?.at ?? null, to, minute: s.clock?.minute ?? null, interlocutor };
     const of = (list) => list.flatMap((f) => f(s, content, q) || []).filter((h) => h?.key && h.line && !hintLocked(s, h.key));
     if (open) {
@@ -417,12 +437,12 @@ export function hintFinish(s, content, ctx, { on = true } = {}) {
 /**
  * 2C (Fachplan B §4.3; U12, ENT-68, WELT-20): one soft line with the last two actual incidents of earlier open windows
  * (s.pulse.recent[].motif: what their replies booked), or null. Only with an open window whose event the story shapes
- * (no halt, no Dungeon encounter of the engine's, no weather a shelter keeps off), and none at all where this window's
+ * (no halt, no danger: Gegenreview 2 Nr. 10, no weather a shelter keeps off), and none at all where this window's
  * evidence or hint is the same thread or population as one of them: a related repetition is welcome. No hard lock, no
  * reading of any text: what an incident was comes from its booking (motif_ref).
  */
 export function motifLine(s, window, hint = null) {
-    if (!window?.open || window.halt === true || window.sheltered || (window.frame === 'dungeon' && window.kind === 'danger')) return null;
+    if (!window?.open || dominates(window) || window.sheltered) return null;
     const recent = (s.pulse?.recent || []).filter((x) => x.motif && x.turn < s.turn).slice(-2);
     if (!recent.length) return null;
     const refs = new Set();
@@ -436,10 +456,12 @@ export function motifLine(s, window, hint = null) {
 const OPTIONAL = new Set(['hint', 'motif']);
 /**
  * The optional occasion lines of a recorded outcome for the narrator's block (ENT-324): at most two per turn, the hint
- * first, then the motif line. Switch off: none of these.
+ * first, then the motif line. Switch off: none of these. Gegenreview 2 (Nr. 15; Fachplan F §3.7 "höchstens 2 Anlasszeilen
+ * je Zug über B, C und G zusammen", Beleg 04 §3): room is what the turn's other occasion lines leave of the two (context.js:
+ * the settlement character line takes one), so the motif line gives way first, then the hint.
  */
-export function occasionLines(outcome, { on = true } = {}) {
-    return (outcome?.occasions || []).filter((x) => x?.line && (on || !OPTIONAL.has(x.kind))).map((x) => x.line).slice(0, 2);
+export function occasionLines(outcome, { on = true, room = 2 } = {}) {
+    return (outcome?.occasions || []).filter((x) => x?.line && (on || !OPTIONAL.has(x.kind))).map((x) => x.line).slice(0, Math.max(0, room));
 }
 
 /**
@@ -460,10 +482,11 @@ export function hintUsed(hint, events, s = null) {
         if (String(hint.id || '').startsWith('m.')) return null;
         return ev.some((e) => (e.t === 'feature.set' && e.d?.feature?.id === hint.id) || (e.t === 'check.recorded' && e.d?.feature === hint.id));
     }
-    if (key.startsWith('thread:')) return ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id);
+    // a matter or an agreement (B or C, Gegenreview 2 Nr. 8: one key): what the reply booked of its thread
+    if (key.startsWith('thread:') || key.startsWith('agreement:')) return ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id);
     // .281 Etappe 11 (C-2): an occasion of the people here: what the reply booked of their agreement or plan; a meeting
     // again, a note or a concern no booking shows
-    if (hint.src === 'C') return (key.startsWith('agreement:') || key.startsWith('intent:')) && hint.id ? ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id) : null;
-    if (key.startsWith('person:') || key.startsWith('intent:') || key.startsWith('agreement:')) return hint.id ? ev.some((e) => e.t === 'scene.entered' && e.d?.id === hint.id) : null;
+    if (hint.src === 'C') return key.startsWith('intent:') && hint.id ? ev.some((e) => e.t === 'thread.set' && e.d?.thread?.id === hint.id) : null;
+    if (key.startsWith('person:') || key.startsWith('intent:')) return hint.id ? ev.some((e) => e.t === 'scene.entered' && e.d?.id === hint.id) : null;
     return null;
 }

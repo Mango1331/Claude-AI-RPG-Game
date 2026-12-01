@@ -149,11 +149,13 @@ test('2D Anschluss: an open matter only from the same area; a faded local one ne
     // trace: the matter of this wood (the bend is in the Hartwood), never the moor's, never the faded sign, never an
     // agreement in a trace window
     assert.deepEqual(keys('trace'), ['thread:thread.t1.1@1']);
-    // meeting: the request that matters again here (recall_at); the promise only with its party here or living here
+    // meeting: the request that matters again here (recall_at); the promise only with its party here or living here.
+    // .281 Gegenreview 2 (Nr. 8; ENT-142, C-F7-B, Fachplan B §2.4 "Absprache"): an agreement keeps the agreement's key
+    // (agreement:<id>@<status>, the C source's), one lock for the matter in B and C; until then thread:thread.t1.4@1
     assert.deepEqual(keys('meeting'), ['thread:thread.t1.1@1', 'thread:thread.t1.5@1']);
-    assert.deepEqual(keys('meeting', { presentIds: ['npc.r281_trapper'] }), ['thread:thread.t1.1@1', 'thread:thread.t1.4@1', 'thread:thread.t1.5@1']);
+    assert.deepEqual(keys('meeting', { presentIds: ['npc.r281_trapper'] }), ['thread:thread.t1.1@1', 'agreement:thread.t1.4@open', 'thread:thread.t1.5@1']);
     s.entities['npc.r281_trapper'].at = BEND;
-    assert.ok(keys('meeting').includes('thread:thread.t1.4@1'), 'a party living in this area');
+    assert.ok(keys('meeting').includes('agreement:thread.t1.4@open'), 'a party living in this area');
     s.entities['npc.r281_trapper'].at = TOWN;
     // a leg: the area of its target counts as well (the moor's lights on the way to the ford)
     assert.ok(keys('trace', { exposure: 'travel', to: FORD }).includes('thread:thread.t1.2@1'));

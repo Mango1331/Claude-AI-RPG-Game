@@ -483,9 +483,13 @@ export function createLogScan() {
                     // .281 Etappe 10 (2F): the turn's one hint: no halt, a B hint with an open window, never an unchanged repeat;
                     // at most two optional occasion lines in a turn (ENT-324: the hint and the motif memory, 2C)
                     if ((o.occasions || []).length > 2) problems.push(`${where}: ${o.occasions.length} optional occasion lines in one turn`);
+                    // Gegenreview 2 (Nr. 10; Fachplan B §2.4 Nr. 1, C §8.3 Nr. 1): beside a halt or a danger the event dominates:
+                    // no optional occasion line (hint or motif) at all
+                    const pw = o.auth?.pulse;
+                    if (pw?.open && (pw.halt === true || pw.kind === 'danger') && (o.occasions || []).length) problems.push(`${where}: optional occasion line beside a ${pw.halt === true ? 'halt' : 'danger'}`);
                     const h = o.auth?.hint;
                     if (h?.key) {
-                        if (o.auth.pulse?.halt === true) problems.push(`${where}: hint ${h.key} offered with a halt`);
+                        if (o.auth.pulse?.halt === true || (o.auth.pulse?.open && o.auth.pulse.kind === 'danger')) problems.push(`${where}: hint ${h.key} offered with a ${o.auth.pulse.halt === true ? 'halt' : 'danger'}`);
                         if (h.src === 'B' && !o.auth.pulse?.open) problems.push(`${where}: world hint ${h.key} without an open window`);
                         const id = String(h.key).split('@')[0];
                         if (offered.get(id)?.key === h.key) problems.push(`${where}: hint ${h.key} offered again unchanged (first at ${offered.get(id).where})`);

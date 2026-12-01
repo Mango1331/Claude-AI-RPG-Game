@@ -42,6 +42,18 @@ const ID = /^anchor\.(q|w)\.[a-z0-9_]+(?:\.[a-z0-9_]+)+$/;
 const foundKey = (d) => (d.key ? `${d.stage}:${d.key}` : d.stage);
 export const anchorName = (s, a) => (a?.kind === SITE ? s.places?.[a.place]?.name || a.place : a?.spec?.name || a?.id);
 
+/**
+ * .281 Gegenreview 2 (Fachplan D §3.3 RECOVER "in Alarics Besitz", §8.4 N12; GPT-D-02): a thing Alaric wears is his. The
+ * equip handler holds it as consumed 'equipped' (src/v4/commands.js), taking it off gives it back as it is (items.js
+ * pieceReturn): neither used up nor gone, a state he reverses at will.
+ */
+export const wornByPc = (x) => x?.holder?.consumed === 'equipped';
+/**
+ * A thing gone for good (N12: used up, destroyed, burnt): consumed by anything but the Guild's taking at a turn-in (that is
+ * the turn-in) and his wearing it. A sale, a hand-over or a thing lying somewhere is no such end (GPT-D-02).
+ */
+export const goneForGood = (x) => !!x?.holder?.consumed && x.holder.consumed !== 'guild' && !wornByPc(x);
+
 // ------------------------------------------------------------------------------------------------ fold
 /** Apply one anchor.* event in place (src/v4/domain.js applyDomainEvent). s.anchors is made with the first. */
 export function applyAnchorEvent(state, e) {
@@ -224,7 +236,10 @@ export function establishAnchorEvents(s, anchor, { by = 'engine', existing = nul
  * 2. not bound yet, and the real thing bound to no other anchor (one identity each, never made twice): its reserved
  *    identity made now, or a thing of the world the story showed before and now identifies as it (`ref`; the reserved
  *    identity then stays unused);
- * 3. Alaric's place at the event lies in its search area (and in what the contract allows: `contract`);
+ * 3. Alaric's place at the event lies in its search area (and in what the contract allows: `contract`), and the thing is
+ *    where he finds it (.281 Gegenreview 2; §6.3 "Halter dort, wo es gefunden wurde"): in his hands, with a person there
+ *    with him, or lying in its search area where he is (his place, a place it lies in, or one within it); a report of
+ *    it at another place or with someone elsewhere is no find (GPT-FG-01, ENT-118 O2-B);
  * 4. a legitimate world event of the step (how: object.new with the anchor, or a successful search);
  * 5. no halt (a PULSE or trap stop) before it in the same turn.
  * A binding again of what is bound is no error and books nothing (idempotent).
@@ -241,6 +256,14 @@ export function bindAnchorEvents(s, id, { how, ref = null, at = s?.scene?.at, tu
     if (ref && !known) return { events: [], error: `${ref} is no thing of the world` };
     if (!bindableNow(s, a)) return { events: [], error: `${anchorName(s, a)} belongs to a contract that is not his active one` };
     if (!inScope(s, id, at, { contract })) return { events: [], error: `${anchorName(s, a)} is not to be found at ${s.places?.[at]?.name || at}` };
+    // .281 Gegenreview 2 (3.): where the thing is (a thing of the world: where it is now; a new one: the holder the event names)
+    const where = known ? s.objects[known].holder : holder || { loc: at };
+    if (where?.loc) {
+        const here = lineage(s, at);
+        if (!inScope(s, id, where.loc, { contract }) || !(here.includes(where.loc) || lineage(s, where.loc).includes(at)))
+            return { events: [], error: `${anchorName(s, a)} is found where he searches for it, not at ${s.places?.[where.loc]?.name || where.loc}` };
+    } else if (where?.entity !== 'pc' && !(where?.entity && (s.scene?.present || []).includes(where.entity)))
+        return { events: [], error: `${anchorName(s, a)} is found only with him or with someone here with him` };
     const other = known && anchorOfObject(s, known);
     if (other && other !== id) return { events: [], error: `${known} is already ${anchorName(s, s.anchors[other])}` };
     const target = known || a.reserved;

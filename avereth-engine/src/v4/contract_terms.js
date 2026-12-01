@@ -15,7 +15,7 @@
 import { normText, slug } from '../util.js';
 import { lineage, realmOf, hallOfSettlement } from './domain.js';
 import { questXp } from '../progression.js';
-import { SITE, findAnchor, questAnchorId, establishAnchorEvents } from './anchors.js';
+import { SITE, findAnchor, questAnchorId, establishAnchorEvents, goneForGood } from './anchors.js';
 import { placeLabel } from './place_book.js';
 import { trueDungeonOf } from './dungeon.js';
 import { O, S, I, E, A, N, validate } from './schema.js';
@@ -117,7 +117,8 @@ function dangerSpan(s, place) {
  * objectives fit it (N13); every anchor resolves (a site by the place book, a thing by its name, description and the
  * site that bounds its search, no location or state of it: the schema has none); no creature, person or anything present
  * (the schema has no such anchor); a partial tier only as a part of its full goal (O9-C); no second active contract
- * on the same thing (exclusive key); level and type by the established danger of its place (§5.4, E-W3: a level outside
+ * on the same thing (exclusive key), and none on a thing the Guild already took or one gone for good (.281 Gegenreview
+ * 2, §8.4); level and type by the established danger of its place (§5.4, E-W3: a level outside
  * the span is set to its nearest bound and noted; a dangerous type without an established danger is standard).
  * Returns {why} or {why: null, plan} (plan: the resolved sites, level, qtype and audit notes bookTerms books with).
  */
@@ -163,6 +164,13 @@ export function variableListingWhy(s, content, need, v, profile = null) {
         const at = sites[a.scope[0]].place;
         const same = at ? findAnchor(s, { kind: 'object', place: at, name: a.name }) : null;
         if (same && activeKeyHolder(s, `object:${same.id}`)) return { why: `${a.name} is the thing of an active contract of his already` };
+        // .281 Gegenreview 2 (Fachplan D §8.4, §5.3 2./3.; ENT-174 GPT-FG-02, ENT-117): a new notice of the same thing refers
+        // to its anchor and its one identity; a thing the Guild already took at a turn-in, or one gone for good, cannot be
+        // recovered again: no valid offer (the slot takes its fallback hunt), never a contract that cannot be met
+        const ref = same?.bound?.self?.ref;
+        const thing = ref ? s.objects?.[ref] : null;
+        if (ref && (!thing || thing.holder?.consumed === 'guild' || goneForGood(thing)))
+            return { why: `${a.name} ${thing?.holder?.consumed === 'guild' ? 'was handed to the Guild already' : 'is gone for good'}: it cannot be recovered again` };
     }
     if (v.partial) {
         const full = new Set(ids);

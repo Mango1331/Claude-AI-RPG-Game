@@ -36,7 +36,7 @@ import { objectiveText, proofText as guildProofText, defeatTally, tallyText, rea
 import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
-import { paidLodging, ammoStacks, offerLocationWhy, purchaseQuantityLimit, linePrice } from './v4/trade.js';
+import { paidLodging, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
 import { settlementLife, gearTradeTurn, characterOccasion, characterLine } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
@@ -879,21 +879,9 @@ function dungeonWork(state, quests) {
         : '';
 }
 
-/**
- * .281 Etappe 8 (F5a Teil B; Wirtschaftsreview U6/B16, ENT-360): what is left of an offered position and its price, or
- * null when nothing of it is left on offer (a lot bought up, the thing shown gone). Until .280 RECORDED GOODS named the
- * lot as first offered also after part of it was bought (BUILD_281_ETAPPEN Etappe 5, Offen).
- */
-function leftText(state, o, l, noPrice = 'no price named') {
-    const limit = purchaseQuantityLimit(state, o, l);
-    if (limit <= 0) return null;
-    const lot = l.qty ?? 1;
-    const left = o.stock === 'manuals' ? lot : limit;
-    if (!Number.isInteger(l.price_cp)) return left === lot ? (noPrice === null ? `${lot} for ? cp` : noPrice) : `${left} left${noPrice === null ? ', ? cp' : `, ${noPrice}`}`;
-    if (left === lot) return `${lot} for ${l.price_cp} cp`;
-    const p = linePrice(l, left);
-    return p.error ? `${left} left of a lot of ${lot} for ${l.price_cp} cp` : `${left} left, ${p.cp} cp for them`;
-}
+// .281 Etappe 8 (F5a Teil B; Wirtschaftsreview U6/B16, ENT-360): what is left of an offered position and its price is
+// src/v4/trade.js leftText (.281 Gegenreview 2 Nr. 19: the one reading of TRADE HERE NOW and of the planner's and the
+// extractor's CATALOG)
 
 /**
  * .281 Etappe 8 (F5a Teil B; Fachplan F Ergänzung 01.12.2026 Wirtschaft: B1, B15, U4, U5, U6; ENT-354, ENT-360,
@@ -1127,10 +1115,14 @@ export function buildContext(state, content, opts = {}) {
     // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, Fachplan I §5.4, Beleg 04 §3, TG25): the character of the settlement
     // this turn brings him into from outside (his first visit: the full line; any later arrival: the short form) and, in
     // the first story turn, of the start city (visited by start knowledge: the short form); nothing inside a settlement.
-    // An occasion line of continuity (register 'settlement_character', class K): it gives way to the mechanical context
+    // An occasion line of continuity (register 'settlement_character', class K): it gives way to the mechanical context.
+    // Gegenreview 2 (Nr. 15; ENT-324, Fachplan F §3.7 "höchstens 2 Anlasszeilen je Zug über B, C und G zusammen"): it is
+    // one of the turn's at most two optional occasion lines, after the hint and before the motif line (occasions below)
+    let settlementLine = false;
     if (v4 && !state.encounter && state.mode !== 'creation' && !opts.systemQuery && (opts.outcome?.auth?.c || opts.outcome?.c)) {
         const occasion = characterOccasion(state, content, opts.outcome);
-        if (occasion) add('settlement_character', characterLine(state, content, occasion), 1);
+        const line = occasion ? characterLine(state, content, occasion) : '';
+        if (line) { add('settlement_character', line, 1); settlementLine = true; }
     }
 
     if (v4 && !state.encounter) {
@@ -1325,8 +1317,9 @@ export function buildContext(state, content, opts = {}) {
             && scored.some((x) => x.score >= 50);
         add('resolved', [o ? (o.kind === 'v4' ? outcomeBlock(state, content, o, { carded: arrivalIds.length ? { name: arrival.name, ids: arrivalIds } : null, talk }) : `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, o, { v4: true, hudSpeech:opts.hudSpeech })}`) : '', ...access].filter(Boolean).join('\n'), 0);
         // .281 Etappe 10 (Fachplan B 2F; ENT-324): the turn's optional occasion lines (the hint slot), continuity after the
-        // booked PULSE fact above; switch settings.hintSlot off: no hint line (src/v4/hint_slot.js occasionLines)
-        const occasions = o?.kind === 'v4' ? occasionLines(o, { on: opts.hintSlot !== false }) : [];
+        // booked PULSE fact above; switch settings.hintSlot off: no hint line (src/v4/hint_slot.js occasionLines).
+        // Gegenreview 2 (Nr. 15): the settlement character line above takes one of the two; the motif line gives way first
+        const occasions = o?.kind === 'v4' ? occasionLines(o, { on: opts.hintSlot !== false, room: settlementLine ? 1 : 2 }) : [];
         if (occasions.length) add('occasions', occasions.join('\n'), 1, false, { entries: occasions, sep: '\n' });
         if (state.mode !== 'creation') add('report', V4_OUTPUT_LINE, 0, true);
     } else {
@@ -1528,7 +1521,10 @@ export function arrivalPeople(state, outcome, input = '') {
     const offered = outcome.known_at?.[String(last.seq)] || [];
     // .281 Etappe 11 (C-2, Fachplan C §4.6, §8.2; ENT-91): the people who said they would be at the destination now
     // (knowledge.js plansAt, at the clock of this turn: the reply books the time of the way): a plan prefers ONE of its
-    // people – the first of them who is not here and not of his party – and never makes anyone present (NOT YET SHOWN)
+    // people – the first of them who is not here and not of his party – and never makes anyone present (NOT YET SHOWN).
+    // .281 Gegenreview 2 (known limit): the window is read at his setting off, not at his arrival. The minute he arrives
+    // is not known before the reply (the story tells the way's time, the engine books it within its floor and cap,
+    // world.js bookRoadTime): a plan whose window opens on the way is not named, one that closes on the way still is
     const party = new Set(Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left').map((m) => m.who));
     const planned = new Map();
     for (const p of step?.to ? plansAt(state, step.to, state.clock?.minute ?? 0) : []) {

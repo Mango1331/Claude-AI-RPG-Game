@@ -4,6 +4,8 @@
 
 Dieser Bericht gleicht alle bisherigen Befunde aus den beiden internen Claude-Gegenreviews und den beiden konsolidierten GPT-Ergänzungen mit dem finalen Produktstand .281 ab. Er ordnet die Nutzerentscheidungen S1–S15 dem Code zu und bündelt den Rest zu einem Korrekturplan für den voraussichtlichen Build .282. Es ist **kein** dritter vollständiger Code-Gegenreview und **keine** erneute technische Gesamtabnahme. Die Implementierung wird gesondert beauftragt.
 
+**Fortschreibung 01.12.2026 nach unabhängiger GPT-Prüfung des Patchplans:** Der Nutzer hat E1-B, E2-A mit GPT-Präzisierung, E3-C sowie GPT-282-01 bis GPT-282-04 ausdrücklich bestätigt. [§9](#bestaetigte-nutzerentscheidungen-282) ist verbindliche Ergänzung und hat bei Abweichungen Vorrang vor der ursprünglichen Claude-Entscheidungsvorlage und den damaligen statischen Bewertungen. Die ursprüngliche Fassung bleibt unverändert in [Commit aa6f2624](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md) erhalten. Die Nutzerentscheidungen stehen im zentralen Register ENT-378–384. Keine Produktänderung oder Abnahme durch diesen Nachtrag.
+
 **Geprüfte Stände (Remote-HEADs vor Beginn und vor dem Push bestätigt):**
 
 | Zweck | Stand |
@@ -55,7 +57,7 @@ Die übrigen Pfade aus GPT-GR1 wurden bis Etappe 11 (`5cfdca91`) abgeglichen. Ge
 | teilweise erfüllt | S9, S10, S11 |
 | Änderung nötig | S1, S2, S6, S7, S13, S14 |
 
-S2 (Sprint) braucht nach statischer Prüfung **keine** größere Aktions- oder Geometriearchitektur. Er lässt sich auf der vorhandenen Linie (`party_line.js stepLine`) als zwei legale Schritte bauen (§4, K9).
+S2 (Sprint) soll ohne größere Geometriearchitektur umgesetzt werden. **GPT-282-01:** `stepLine` ist nur der Gruppenpfad; der Solokampf nutzt relative Bänder. Beide vorhandenen Geometrien schützen. **GPT-282-02:** `fixed.sapient` allein reicht für S1 nicht (Kreaturen tragen in .281 pauschal `false`). Siehe K9 und §9.
 
 **Patchplan .282** (§4, §7):
 
@@ -64,13 +66,15 @@ S2 (Sprint) braucht nach statischer Prüfung **keine** größere Aktions- oder G
 | A: Pflicht vor der natürlichen Spielabnahme | K1–K11. Die P1-Punkte stecken in K2 und K3 (Gegenstandsautorität bei Questankern) sowie in K4 (mechanische Kampfhaltung). |
 | B: mitnehmbar | K12 und K13 |
 
-Drei Nutzerentscheidungen sind nötig (§5): E1 und E2 für A-Pakete, E3 nur für ein optionales B-Teilpaket. Alle anderen Detailfragen sind innerhalb des Kanons entscheidbar oder ohne Folgen zurückstellbar.
+Die ursprünglich drei nötigen Nutzerentscheidungen (§5) sind jetzt **entschieden: E1-B, E2-A mit GPT-Präzisierung, E3-C**. Hinzu kommen GPT-282-01–04 (§9). Keine erneute Abstimmung dieser Punkte; K12c ist fachlich bestätigt. Andere Detailfragen bleiben gemäß der ursprünglichen Zuordnung erledigt, beobachtet oder zurückgestellt.
 
 **Realistischer Umfang:** etwa so groß wie die Stabilisierungsetappen 1–7 von .281, aber ohne neue Fachfunktionen. Die neuen Spielregeln S1/S2, S6/S7, S13 und S14 sind bestätigt. Es entstehen keine zweite Zustandsarchitektur, keine Wortlisten und keine zusätzlichen Modellaufrufe.
 
 ---
 
 ## 2. Vollständigkeitsmatrix
+
+Historischer statischer Restabgleich am Produkt .281. OD zu E1/E2/E3 bezeichnet die ursprünglich offene Frage; die spätere Nutzerentscheidung in §9 schließt sie fachlich, nicht technisch.
 
 **Statuskürzel:**
 
@@ -371,8 +375,8 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 
 | S | Regel (Kurzform) | Endcode .281 | Bedarf .282 | Paket |
 |---|---|---|---|---|
-| S1 | Intelligente Gegner dürfen gefährliche Fernkämpfer gezielt verfolgen; Tiere bevorzugen Erreichbare | `party_line.js lineTarget`: Ist der letzte Angreifer unerreichbar, weicht **jeder** Gegner auf einen erreichbaren aus (.279 K3). `sapient` wird dort nicht unterschieden. | Ein intelligenter Akteur (`fixed.sapient`) behält einen gefährlichen Fernangreifer als Ziel, auch wenn ein anderes erreichbar ist. Er nähert sich mit S2 an. Die Tierregel (instinktiv, erreichbar) bleibt. Erklärte Ziele und Schutzziele behalten Vorrang. Keine Pflichtverfolgung, kein Aggrowert. | K9 |
-| S2 | Sprint als Ganzzugaktion: zwei legale Bandschritte, sonst nichts | Nicht vorhanden. Es gibt nur einen Bewegungsschritt (`moveAction`/`stepLine`, `autoNormalMove`). | Neue Aktion `sprint` für Spieler (Befehl/HUD), Begleiter (Taktik) und Gegner (Entscheidung) als zwei `stepLine`-Schritte mit derselben Kanten- und Legalitätsprüfung, ohne Angriff. **Keine** neue Geometrie. Betrifft voraussichtlich Kommando- und Planner-Vokabular (cmd-1.11, plan-c0.4). | K9 |
+| S1 | Intelligente Gegner dürfen gefährliche Fernkämpfer gezielt verfolgen; Tiere bevorzugen Erreichbare | `party_line.js lineTarget`: Ist der letzte Angreifer unerreichbar, weicht **jeder** Gegner auf einen erreichbaren aus (.279 K3). `sapient` wird dort nicht unterschieden. | Ein taktisch intelligenter Akteur (bestehende geeignete Profil-/Kampfmerkmale, nicht allein `fixed.sapient`; GPT-282-02) darf einen gefährlichen Fernangreifer als Ziel behalten, auch wenn ein anderes erreichbar ist. Er nähert sich mit S2 an. Die Tierregel (instinktiv, erreichbar) bleibt. Erklärte Ziele und Schutzziele behalten Vorrang. Keine Pflichtverfolgung, kein Aggrowert. | K9 |
+| S2 | Sprint als Ganzzugaktion: zwei legale Bandschritte, sonst nichts | Nicht vorhanden. Es gibt nur einen Bewegungsschritt (`moveAction`/`stepLine`, `autoNormalMove`). | Neue Aktion `sprint` für Spieler (Befehl/HUD), Begleiter (Taktik) und Gegner (Entscheidung) als zwei legale Bandschritte in beiden bestehenden Kampfpfaden (GPT-282-01). Keine Teilbuchung bei unzulässigem zweiten Schritt, keine Flucht, kein Angriff oder weitere Aktion. **Keine** neue Geometrie. Betrifft voraussichtlich Kommando- und Planner-Vokabular (cmd-1.11, plan-c0.4). | K9 |
 | S3 | keine Bindung, kein Abfangen, keine Gelegenheitsangriffe | nicht gebaut | nichts bauen; Sprint löst keine Reaktion aus | RS K9 |
 | S4 | Flucht und Fluchtmalus unverändert | unverändert | Sprint ist keine Flucht und ändert keinen Malus | RS K9 |
 | S5 | außerhalb des Kampfes genügt der gemeinsame Ort für Leichen-TAKE | `commands.js:1486–1495`: Leiche in `scene.present`, sonst abgelehnt; keine Bandgrenze | **erfüllt.** Nur Schutzprobe: im laufenden Kampf weiter über Kampfpfade, kein Autoloot, verschlossener Behälter, ferne Leiche | RS K2 |
@@ -380,11 +384,11 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 | S7 | unspezifizierte Erstwaffe rangpassend | `engine.js:556–558`: der `armed`-Fakt ersetzt die E-Kit-Waffe durch ein ungerangtes F-Profil | Nennt der `armed`-Text nur die Waffenart (kein Rang, keine Qualität, kein Material), entsteht bei der Erstausstattung das rangpassende Stück dieser Art (`starterPiece`). Ausdrücklich etablierte Stücke bleiben. Kein Aufwerten bei Levelaufstieg, Wiederkehr oder Besitzwechsel. | K7 |
 | S8 | ehemalige Abenteurer bekommen rangpassende Erstausstattung | `engine.js:547`: Abenteurer- oder fehlende Rolle → E-Kit; keine Ausschlussregel | **erfüllt (Kern).** Rest: tatsächlich gehaltene Objekte beim Materialisieren zählen nicht als „etabliert“ (Etappe 6 offen). Mit K7 schließen, Kommentar und Kanon nachziehen. | K7 |
 | S9 | erneute Einladung nur bei relevanter Änderung | GR2 Nr. 11: Ort, Stufe und fremder Auftrag gebaut; `ownChange` nutzt `regardTurn`, die Gegenfacette zählt pauschal (C.3) | Meinungswechsel nur bei belegter Überwindung **im selben Sachzusammenhang**; Notizen anderer Themen gelten nebeneinander | K4 |
-| S10 | bedeutsame spätere gemeinsame Erfahrung begründet Anker auch ohne Trennung | `state.js socialRest`: neue Spanne nur nach 6 h gemeinsam plus Rast/Nacht; `anchorRefusal` verlangt eine neue Spanne | Neue soziale Spanne zusätzlich durch ein typisiertes, bereits gebuchtes gemeinsames Ereignis (Standard §5.2). Keine Zwangsrast, kein Zeitablauf allein, D3/D13 bleiben. | K4 |
+| S10 | bedeutsame spätere gemeinsame Erfahrung begründet Anker auch ohne Trennung | `state.js socialRest`: neue Spanne nur nach 6 h gemeinsam plus Rast/Nacht; `anchorRefusal` verlangt eine neue Spanne | Eine belegte bedeutsame spätere gemeinsame Erfahrung ermöglicht einen Anker auch ohne Trennung; Ereignistyp oder Routinekampf allein genügt nicht. Entwicklungsmöglichkeit von Händlerbegegnung trennen (GPT-282-03); keine Zwangsrast, kein Zeitablauf allein, D3/D13 bleiben. | K4 |
 | S11 | soziale Feindschaft ≠ mechanische Kampfhaltung | Wortlaut GR2 Nr. 13 gebaut; `stanceRefusal` nimmt passives Erleiden, beliebiges Handeln und negierte Zusage an (C.2) | Belegautorität des gemeldeten `kind` (P1) | K4 |
 | S12 | `#abandon` auch im Kampf | erlaubt; `#assign` im Kampf gesperrt | **erfüllt**, RS | RS K10 |
-| S13 | Angebote je Begegnung verbindlich; später neuer Preis erlaubt | `world.js:4357–4377`: eine neue Preismeldung schließt offene Zeilen jederzeit als `repriced` (auch im laufenden Gespräch); E5-07 | Innerhalb derselben Begegnung mit dem Händler (soziale Spanne `state.social`, kein neues Zeitlimit) keine einseitige Preiserhöhung offener Positionen. Eine vom Spieler verhandelte Senkung bleibt (§5.2). Unveränderte Positionen behalten Identität und `sold`. Spätere Begegnung: neuer Preis zulässig. Annahmen, Restmengen und Preisgrenzen geschützt. | K6 |
-| S14 | geeigneter Anfängerauftrag nur auf dem Startbrett | `guild.js:1355`: im offenen Schwierigkeitsprofil (Standard `count_hunt_clear_v`, F progressiv) kehrt `boardQuotaError` **vor** der Novice-Intro-Prüfung zurück; T02 offen | Nur das **erste** Brett einer neuen Kampagne verlangt mindestens eine Einstiegsjagd (`introHunt`). Reparatur über die vorhandene Ersatzjagd derselben Antwort, sonst ein bestehender Reparaturpfad ohne neuen Aufruf. Spätere Bretter unverändert, keine PC-Skalierung. | K3 |
+| S13 | Angebote je Begegnung verbindlich; später neuer Preis erlaubt | `world.js:4357–4377`: eine neue Preismeldung schließt offene Zeilen jederzeit als `repriced` (auch im laufenden Gespräch); E5-07 | Innerhalb derselben tatsächlichen Händlerbegegnung keine willkürliche Neubepreisung offener Positionen; neue persönliche Entwicklungsmöglichkeiten/Ankerspannen sind keine neue Begegnung (GPT-282-03), kein neues Zeitlimit. Eine vom Spieler verhandelte Senkung bleibt (§5.2). Unveränderte Positionen behalten Identität und `sold`. Spätere Begegnung: neuer Preis zulässig. Annahmen, Restmengen und Preisgrenzen geschützt. | K6 |
+| S14 | geeigneter Anfängerauftrag nur auf dem Startbrett | `guild.js:1355`: im offenen Schwierigkeitsprofil (Standard `count_hunt_clear_v`, F progressiv) kehrt `boardQuotaError` **vor** der Novice-Intro-Prüfung zurück; T02 offen | Nur das **erste** Brett einer neuen Kampagne verlangt mindestens eine Einstiegsjagd (`introHunt`). Tatsächlich gültigen Einsteigerauftrag auch bei ungeeigneter Antwort und Ersatzjagd absichern, vorhandene regelkonforme Ersatzmöglichkeiten zuerst nutzen; kein zusätzlicher regulärer Aufruf (GPT-282-04). Spätere Bretter unverändert, keine PC-Skalierung. | K3 |
 | S15 | Abandon nur über HUD und `#abandon` | so gebaut | **erfüllt**; Beschriftung E7-06 im bestehenden Pfad | RS K10 |
 
 ---
@@ -451,7 +455,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   - §9 Nr. 26/27 (Frage E2), S5 (RS).
 - **Änderung:** Ein Leser „autorisierter Besitzwechsel dieses Zuges“. Er bindet TAKE-Index und -Name (`auth.take`, `takeNames`), Objekt-ID, Quelle bzw. Halter, Behälterzustand und Menge. Er wird aus den vorhandenen Daten von `commands.js`/`world.js` gebildet, ohne neues Event und ohne zweiten Resolver. Ihn nutzen:
   - `useItem` (aktueller Halter vor Verbrauch, Menge);
-  - `objectNew`/`objectMove` (genannte Quelle; Mehrstück nur mit Beleg nach E2);
+  - `objectNew`/`objectMove` (E2-A: belegte getrennte Quelle/Identität oder tatsächliche Mehrmenge; bloße höhere gemeldete Menge ist kein Bestand; eigenständig belegtes Geschenk auch neben unabhängigem TAKE zulässig, nicht als TAKE-/USE-Autorisierung);
   - `bindReported` (nur der TAKE, der diese Sache meint; geschlossener Behälter verweigert; Fund ≠ Besitz: ohne passenden TAKE bleibt sie gefunden, nicht genommen).
 - **Module:** `v4/commands.js` (`useItem`, TAKE-Handler), `v4/world.js` (`objectNew`, `objectMove`, `bindReported`), `v4/anchors.js` (nur Aufruf).
 - **Zu erhalten:**
@@ -481,7 +485,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   3. `world.js` Partyarbeit: `recordWork` mit den Mitgliedern, die zur Zeit der Zielposition (Latch, `scene.moved`) anwesend, lebend und mitwirkend waren. Spätere Abgabe ändert sie nicht; erworbene Ansprüche bleiben.
   4. `world.js:3827–3863` Abgabe: bei Hallenankunft dieselbe Abrechnungsprüfung wie `contractSettlement` am autorisierten Abgabezeitpunkt. Spätere Leistung legitimiert keine frühere Abgabe; keine automatische Zahlung; O4-C unverändert.
   5. READY-Anzeige (`slipMarks`) aus dem aktuellen Zustand, die Historie bleibt (E12-07).
-  6. S14: `boardQuotaError` verlangt `introHunt` auf dem ersten Brett der Kampagne, auch im offenen Profil. Reparatur über die vorhandene Ersatzjagd bzw. den bestehenden Reparaturaufruf, keine neue Anfrageart. Spätere Bretter unverändert.
+  6. S14/GPT-282-04: `boardQuotaError` verlangt `introHunt` auf dem ersten Brett der Kampagne, auch im offenen Profil. Tatsächlich gültigen Anfängerauftrag über vorhandene geeignete Ersatzmöglichkeiten bzw. einen eng begrenzten regelkonformen Ersatzpfad sicherstellen, auch wenn Generatorantwort und `fallback_hunt` ungeeignet sind. Eine bloße Ablehnung erfüllt die Garantie nicht. Habitat-, Konflikt-, Brett- und Wissensprüfung erhalten, keine zusätzlichen regulären Modellaufrufe, spätere Bretter unverändert. Grenze offenlegen, falls nur ein größerer Umbau die Garantie erreichen würde.
 - **Module:** `v4/guild.js`, `v4/anchors.js`, `v4/objectives.js`, `v4/world.js`, `v4/contract_terms.js`; `party_rewards.js` nur lesend.
 - **Zu erhalten:**
   - ENT-121 (Hälfte vom tatsächlich Gezahlten);
@@ -493,7 +497,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 - **Abhängigkeit:** K1, K2.
 - **Abnahme:**
   - Rot/Grün je Änderung.
-  - Integrierende Hostkampagne (Erweiterung von `r281_campaign` oder `r281_d1a_acceptance`) mit: Annahme nach anderweitiger Abgabe; gleichnamigem Weltanker; Partywechsel zwischen Ziel und Abgabe; Teilabgabe mit weiterem Ortswechsel im selben Record; Verlust nach READY; neuer Kampagne mit offenem Profil → Einstiegsjagd auf dem ersten Brett, nicht auf dem zweiten.
+  - Integrierende Hostkampagne (Erweiterung von `r281_campaign` oder `r281_d1a_acceptance`) mit: Annahme nach anderweitiger Abgabe; gleichnamigem Weltanker; Partywechsel zwischen Ziel und Abgabe; Teilabgabe mit weiterem Ortswechsel im selben Record; Verlust nach READY; neuer Kampagne mit offenem Profil → Einstiegsjagd auf dem ersten Brett auch bei vollständig fehlendem oder ungültigem Einsteigerangebot einschließlich ungeeigneter Ersatzjagd; keine neue L1-Pflicht auf dem zweiten Brett.
 
 ### K4 – Soziale und mechanische Autorität (A · M · P1 C.2; S9, S10, S11)
 
@@ -507,7 +511,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   1. `stanceRefusal` (`world.js:810`): Der Beleg muss eine Handlung der Person **als Handelnde** gegen das Ziel zeigen (hostile) bzw. eine nicht verneinte Zusage oder Handlung (ally/stand_down). Passiv-Konstruktionen, beliebige Handlungen und negierte Aussagen genügen nicht. Gebaut über die vorhandenen Sprecher-, Akteurs- und Polaritätsprüfungen in `knowledge.js shownBy`/`spokeBeforeLeaving` (Polarität aus GPT-280-04), nicht über neue Wörter. Bei Unklarheit bleibt die Meldung sozial (`attitude_social`).
   2. `party.js ownChange`/`knowledge.js regard`: Überwindung nur durch eine Gegenfacette **zum selben Sachbezug** (Gegenstand der Notiz), sonst stehen Notizen nebeneinander; `regardTurn` nur dann (S9).
   3. Pläne: Update, Abschluss und Wiederöffnung verlangen dieselbe zulässige Partei bzw. denselben Übermittler wie die Anlage. Hörensagen ist keine feste Zusage. `concrete` ohne gültiges Fenster wird höchstens als Möglichkeit geführt. Beim Moduswechsel zu `habit` kein geerbtes Datum. Hörtest unabhängig von der Delta-Reihenfolge.
-  4. S10: Eine neue soziale Spanne beginnt auch durch ein bedeutsames gemeinsames Ereignis aus der festen Typenliste in §5.2, nicht durch Zeit allein.
+  4. S10/GPT-282-03: Ein tatsächlich bedeutsames gemeinsames Ereignis kann einen späteren Ankerbeleg ermöglichen (Typenliste §5.2 als Kandidaten, nicht als automatischer ausreichender Gewohnheitsbeleg). Persönlichkeitsentwicklung von echter Begegnung, insbesondere Händlerbegegnung, trennen. Nicht durch Zeit allein, kein neuer Anker allein durch Routinekampf.
   5. `spokeBeforeLeaving`, `invitationShare`, giftFree: sachfremde Zitate und verkürzte Quoten bestätigen nichts; Geldübergabe nur bei vollzogener, nicht verneinter Handlung.
 - **Module:** `v4/world.js`, `knowledge.js`, `party.js`, `threads.js`, `state.js`, `v4/party_actions.js`, `v4/finance_evidence.js`/`economy.js` (nur Übergabeklausel).
 - **Zu erhalten:**
@@ -523,7 +527,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 - **Abnahme:**
   - Integrierend Parser → World → Fold → Envelope/`sideOf` im Folgezug für „Maren folded her arms“ (hostile), „Maren was struck by Alaric“, „I will not fight for you“ (ally): keine Kampfhaltung. Schutz: Maren schlägt zu → hostile.
   - S9: Zweifel an der Bezahlung, danach Vertrauen in Kräuterwissen → gleicher Schlüssel.
-  - S10: Begleiter ohne Trennung, gemeinsamer Kampf → Anker in der Folgespanne möglich; Zeitablauf allein nicht.
+  - S10: Begleiter ohne Trennung, bedeutsamer gemeinsamer Kampf mit belegter Entwicklung → Anker möglich; Routinekampf ohne Gewohnheitsbeleg und Zeitablauf allein nicht. S13: kein Preisreset allein durch Entwicklungsmöglichkeit.
   - Plan: Absage durch falsche Partei abgelehnt.
 
 ### K5 – Personenidentität und Wissensprojektion (A · M; Frage E1)
@@ -536,7 +540,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   - GR1 `person.named` per ID;
   - Sprecher ≤ 3 Buchstaben (Etappe 11, gemeinsam mit K11).
 - **Änderungen:**
-  1. Mehrdeutigkeit bleibt bis zur endgültigen Buchung (Fact, Enter, Leave, Memory). `makeResolver` nutzt dieselbe Entscheidung wie `resolvePersonRef`; `ref` = voller Name wird gegen `distinct_from` geprüft. Keine dritte Person bei Unsicherheit. Namensvettern nach E1.
+  1. Mehrdeutigkeit bleibt bis zur endgültigen Buchung (Fact, Enter, Leave, Memory). `makeResolver` nutzt dieselbe Entscheidung wie `resolvePersonRef`; `ref` = voller Name wird gegen `distinct_from` geprüft. Keine dritte Person bei Unsicherheit. Namensvettern nach E1-B: mehrere explizit ausgeschlossene plausible Kandidaten, nur bei belegter vollständiger Abgrenzung Neuanlage, sonst Mehrdeutigkeit mit allen Kandidaten. Bestehende Einzel-ID für eindeutige Fälle erhalten.
   2. `knownAs`, `whereLines`, `witnessed`, `propText`: nur die kanonische Identitäts- und Wissensprojektion (bekannter Name oder Spielerlabel, letzter belegter Ort statt aktuelle Weltposition, nur gewusste Fakten). Verborgenes Weltwissen bleibt als solches markiert.
   3. `pcNameRecipients`: Pronomen behält die `quiet`-Grenze; ein Dokument nur bei Bezug auf dieselbe Mitteilung.
   4. Gildenbericht nur an `deskStaff` bzw. tatsächliche Empfänger mit sachlichem Bezug.
@@ -570,7 +574,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   1. `tradeTarget` wertet nur Verkäufe derselben Gegenpartei bis zur nächsten Buchungsgrenze bzw. zum nächsten Halt aus. `acceptanceWhy` nimmt mehrere Zeilen-IDs nur bei vom Spieler genannter Auswahl oder einem Paket mit Gesamtpreis an.
   2. Begleiterbestand: Vor dem Eventstapel werden alle Mengen je Halter und Vorlage aggregiert; Überdeckung wird abgelehnt.
   3. `coinEvidence`: Unvollständige oder nicht sichere Beträge (Tausender-Komposita, Vorzeichen, über `MAX_SAFE_INTEGER`) sind „unklar“, nie eine Teilzahl.
-  4. Neubepreisung (`world.js:4357ff`): Unveränderte Positionen behalten ID und `sold`. Innerhalb derselben Begegnung (S13) keine einseitige Erhöhung offener Positionen. Eine spätere Begegnung darf neu bepreisen.
+  4. Neubepreisung (`world.js:4357ff`): Unveränderte Positionen behalten ID und `sold`. Innerhalb derselben tatsächlichen Händlerbegegnung (S13) keine willkürliche Neubepreisung offener Positionen. Eine echte spätere Begegnung darf neu bepreisen; eine neue Anker-/Entwicklungsmöglichkeit allein nicht (GPT-282-03). Wirksam ausgehandelte Preisänderungen bleiben möglich.
   5. Eine Projektion für N/P/X/HUD aus denselben Daten: `max_cp` vor `any_price` (`context.js:922`), Paket nur bei Gesamtgebot, veraltetes Gebot ausgeblendet, `binding:false`/Bedingung sichtbar, verschwundenes Los nicht als volles Los.
 - **Module:** `v4/commands.js` (`tradeTarget`, `bookPurchase`), `v4/trade.js`, `v4/world.js` (Angebote), `economy.js`, `v4/catalog.js`, `v4/interpret.js`, `context.js`.
 - **Zu erhalten:**
@@ -587,7 +591,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   - Pfeile 2+2 bei Bestand 3;
   - „two thousand five hundred copper“;
   - Wasserflasche 3/9 + Brot;
-  - Preiserhöhung im Gespräch abgelehnt, am Folgetag erlaubt;
+  - willkürliche Preiserhöhung im Gespräch abgelehnt, nach echter späterer Begegnung erlaubt, bei fortlaufendem Kontakt kein automatischer Preisreset durch Zeitablauf oder Ankerentwicklung;
   - Katalog, TRADE HERE NOW und HUD gleich.
 
 ### K7 – Ausrüstungsprofile und konkrete Stücke (A · S–M; S6, S7, S8-Rest)
@@ -655,17 +659,17 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   - Halt vor bzw. nach B;
   - je Fall Swipe und Regenerate.
 
-### K9 – Kampf: Zielwahl und Sprint (A · M; S1, S2, S3/S4 als Schutz)
+### K9 – Kampf: Zielwahl und Sprint (A · M; S1, S2, GPT-282-01/02, S3/S4 als Schutz)
 
 - **Ursache:** Ein Kiting-Gegenmittel fehlt. Die Ausweichregel für unerreichbare Angreifer (.279 K3) gilt für alle Akteure gleich.
 - **Befunde:** S1, S2 (User22 U2/U3, KAMPF-09/10); E4-05/B.9 als Schutzprobe.
 - **Änderungen:**
-  1. Neue Aktion `sprint`: zwei `stepLine`-Schritte mit derselben Kanten- und Legalitätsprüfung; kein Angriff, keine weitere Aktion.
+  1. Neue Aktion `sprint`: zwei legale Bandschritte sowohl auf der Partylinie (`stepLine`) als auch in der bestehenden relativen Solokampfgeometrie. Beide Schritte vor dem Commit auf Legalität prüfen; kein Angriff, keine weitere Aktion, keine unbeabsichtigte Flucht oder Teilbuchung bei illegalem Sprint.
      - Spieler: HUD und Befehl; Planner-Vokabular `move` mit Sprint-Kennung oder eigener Art, voraussichtlich cmd-1.11/plan-c0.4.
      - Begleiter: Taktik und Entwurf.
      - Gegner: Entscheidung „verfolgen“, wenn das Ziel mit einem Schritt unerreichbar ist.
-  2. `lineTarget`: Für `sapient` hält ein gefährlicher Fernangreifer (hat mit Fernreichweite getroffen) das Ziel, auch wenn ein anderes erreichbar ist. Instinktive Kreaturen behalten die Erreichbarkeitsregel. Erklärte Ziele und Schutzziele haben weiter Vorrang.
-  3. Statische Vorprüfung: S2 braucht keine Geometrieerweiterung. Zeigt sich bei der Umsetzung doch ein Architekturbedarf (etwa Durchqueren besetzter Positionen), wird der Umfang vor dem Bau vorgelegt, nicht eigenmächtig vereinfacht.
+  2. `lineTarget`: Taktisch intelligente Akteure dürfen einen gefährlichen Fernangreifer gezielt verfolgen, auch wenn ein anderes Ziel erreichbar ist. `fixed.sapient` allein erfasst in .281 keine Kreatur; geeignete bestehende Kampf-/Profilmerkmale nutzen (Goblin Chief als tatsächlicher User22-Fall), ohne die Sapienz-, Lore- oder Gewaltarchitektur zu ändern. Keine Pflichtverfolgung; instinktive Kreaturen behalten die Erreichbarkeitsregel. Erklärte Ziele und Schutzziele haben weiter Vorrang.
+  3. Statische Vorprüfung: beide vorhandenen Geometrien getrennt erhalten (GPT-282-01). Zeigt sich bei der Umsetzung doch größerer Architekturbedarf, wird der konkrete Umfang vor dem Bau vorgelegt, nicht eigenmächtig vereinfacht oder ausgeweitet.
 - **Module:** `combat.js` (`npcTurn`, `moveAction`, `pcAction`), `party_line.js`, `v4/group_combat.js`, `content/commands.json`, `v4/planner.js`, `action_input.js`, `ui/model` (Aktionsentwurf).
 - **Zu erhalten:**
   - S3 (keine Bindung, kein Abfangen, keine Gelegenheitsangriffe);
@@ -677,9 +681,9 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 - **Abhängigkeit:** keine.
 - **Abnahme:**
   - Kleine Kampfgegenproben (keine umfassende Simulation):
-    - Magier auf LONG gegen Banditenführer mit Begleiter in Reichweite → der Führer sprintet zum Magier;
+    - Magier auf LONG gegen Banditenführer und gegen den Goblin Chief (User22) mit Begleiter in Reichweite → gezielte Verfolgung ist taktisch möglich; kein Zwang zur Verfolgung jedes Magiers;
     - Wolf greift den Erreichbaren an;
-    - Spieler-Sprint weg von einem Nahkämpfer: zwei Schritte, kein Angriff;
+    - Spieler-Sprint weg von einem Nahkämpfer in Solo- und Gruppenkampf: zwei legale Schritte, kein Angriff und keine weitere Aktion; keine Teilbuchung bei illegalem zweiten Schritt, kein Verlassen des Kampfes;
     - Sprint an der Kante abgelehnt;
     - Fliehen unverändert.
   - Eine Kiting-Probe (Magier vs. intelligenter Nahkämpfer über drei Runden) ohne dominante Endlosschleife.
@@ -744,7 +748,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
   - Population aus totem oder historischem Einzelwesen → neutrales Motiv statt „harmless … do not attack“.
   - `motifOf` gibt `null`, wenn kein Vorfall eindeutig zuordenbar ist.
   - `motifLine` nur bei maßgeblichem Zusammenhang.
-- **12c, Startstadt (nur nach Frage E3):** einmalige kompakte Startvorstellung, ggf. mit Lorebook #47–49.
+- **12c, Startstadt (E3-C bestätigt):** einmalige kompakte Startvorstellung mit Spezialität, Wahrzeichen und Brauch, ohne Erstbesuchsbehauptung und ohne neuen Besuchszähler; danach Kurzform bei Wiederkehr. Lorebook #47–49 nur bei direkten Widersprüchen angleichen.
 - **Module:** `v4/hint_slot.js`, `threads.js`, `v4/turn.js`, `state.js` (`outcome.recorded`), `v4/pulse.js`, `context.js`, `v4/settlement.js`.
 - **Zu erhalten:** Nr. 8/9/10/12/15; ein Würfel; Chance, Art und PULSE-Verteilung; kein Pflichtsockel; kein Zusatzaufruf; Schalter `hintSlot`.
 - **Abnahme:**
@@ -772,9 +776,11 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 
 ---
 
-## 5. Noch erforderliche Nutzerentscheidungen
+## 5. Ursprüngliche Entscheidungsvorlage (E1–E3 inzwischen entschieden)
 
-### 5.1 Zur Entscheidung vorgelegt
+### 5.1 Zur Entscheidung vorgelegt (historische Varianten)
+
+Die ursprünglichen Varianten bleiben als Entscheidungsbelege erhalten. Verbindlich sind die bestätigten Varianten und Präzisierungen in §9; insbesondere ist die ursprüngliche Geschenk-Einschränkung bei E2-A nicht die endgültige Regel.
 
 **E1 – Neuer gleichnamiger Rufname bei zwei bekannten Namensvettern (`distinct_from`; §9 Nr. 49, Nr. 28; Paket K5).**
 
@@ -826,7 +832,7 @@ Alle 15 Entscheidungen sind bestätigt und im Register dokumentiert (ENT-369–3
 | S1: „gefährlicher Fernkämpfer“ | Hat diesen Akteur in dieser Begegnung aus Fernreichweite getroffen bzw. bedroht ihn mit Fernaktion; „intelligent“ = vorhandenes `sapient` | S1-B, ENT-273 |
 | §9 Nr. 7, 13, 17, 19, 32, 46 | siehe Matrix §2.5 | Kanon bzw. bestehende Entscheidung |
 
-Die Ereignisse für S10 sind:
+Die Ereignisse für S10 sind mögliche Kandidaten für spätere bedeutsame Erfahrungen, keine automatisch ausreichenden Ankerbelege und keine Händlerbegegnungsgrenze (GPT-282-03, §9):
 - ein beendeter Kampf, an dem beide teilgenommen haben;
 - eine Vertragsabrechnung mit Mitwirkung der Person;
 - ein überstandener PULSE-Halt in derselben Gruppe.
@@ -865,15 +871,15 @@ Die Ereignisse für S10 sind:
 | Schritt | Pakete | Begründung |
 |---|---|---|
 | 1 | **K1** Integrität | Grundlage für jede Revisionsprobe der Folgepakete |
-| 2 | **K2** Besitzautorität | gemeinsamer Leser für K3, K6 und K7; Frage E2 vorher beantworten |
+| 2 | **K2** Besitzautorität | gemeinsamer Leser für K3, K6 und K7; E2-A mit GPT-Präzisierung bestätigt |
 | 3 | **K3** Questanker, Abrechnung, Startbrett | P1 C.4 vollständig; S14 vor der neuen Kampagne |
 | 4 | **K4** Soziale/mechanische Autorität | P1 C.2; S9–S11 |
 | 5 | **K6** Handel, **K7** Ausrüstung | nutzen K2; S6/S7/S13 |
 | 6 | **K8** Reise/Dungeon/Ankunftskette | unabhängig von 2–5, aber nach K1 |
-| 7 | **K5** Identität/Wissen | Frage E1 vorher beantworten |
+| 7 | **K5** Identität/Wissen | E1-B bestätigt |
 | 8 | **K9** Kampf S1/S2 | eigenständig; Vertragsanhebung cmd/plan einmal |
 | 9 | **K10** Lernen, **K11** Kontext | K11 zuletzt, weil er die Projektionen von K5–K8 schützt |
-| 10 | B: **K12**, **K13** | nach Kapazität; K12b-Populationsanteil zusammen mit K11 |
+| 10 | B: **K12**, **K13** | nach Kapazität; K12b-Populationsanteil zusammen mit K11, E3-C fachlich bestätigt |
 
 **Prüfregime** (schlanker als .281, bewusst ohne zweite Reviewkaskade):
 - **Rot/Grün je Ursache:** Rot an einer Kopie von `8d49ec3a`, die neue Testdatei `r282_<paket>`.
@@ -887,7 +893,7 @@ Die Ereignisse für S10 sind:
   - `r281_campaign` erweitert um Startbrett, Sprint, Ankerannahme nach Verlust und Teilabgabe;
   - ein ST-Lauf mit Mock-Provider (`campaign281`, erweitert um Sprint und Startbrett).
 - **Keine** Providerrequests, kein Langlauf, keine persönliche Spielfreigabe in diesem Schritt.
-- **Vertragsversionen** je höchstens einmal: voraussichtlich cmd-1.11 und plan-c0.4 (K9), delta-1.21 (nur bei E1-B bzw. E2-B), board-5.7 nur falls K3 den Brettprompt ändert. Narratorvertrag möglichst unverändert; eine Sprint-Zeile nur, falls die Erzählung sie nachweislich braucht.
+- **Vertragsversionen** je höchstens einmal: voraussichtlich cmd-1.11 und plan-c0.4 (K9), delta-1.21 (E1-B bestätigt; E2-A ohne neues Herkunftsfeld), board-5.7 nur falls K3 den Brettprompt ändert. Narratorvertrag möglichst unverändert; eine Sprint-Zeile nur, falls die Erzählung sie nachweislich braucht.
 
 Danach folgt nach gesonderter Budgetfreigabe die natürliche OpenRouter-Abnahme als neue Kampagne mit den Beobachtungspunkten aus §6 C.
 
@@ -911,3 +917,27 @@ Danach folgt nach gesonderter Budgetfreigabe die natürliche OpenRouter-Abnahme 
 - **S2-Einschätzung** (keine Geometrieerweiterung nötig): Sie beruht auf der vorhandenen Linien- und Schrittlogik. Ob Planner und Extractor Sprint zuverlässig liefern, ist erst in der natürlichen Abnahme belegbar.
 - **Kein Ersatz für bestehende Belege:** Claudes 4215/4215 Node-Tests, 383 neu abgenommene Replay-Records und 62/62 Mock-Smokes von .281 werden weder bestritten noch als eigene Ausführung ausgegeben.
 - **Keine Änderungen** an Produktcode, Kanon, Register, Version oder Branches; nur dieser Bericht und der Eintrag im Forschungsindex auf main.
+
+---
+
+<a name="bestaetigte-nutzerentscheidungen-282"></a>
+
+## 9. Bestätigte Nutzerentscheidungen und unabhängige GPT-Präzisierungen zum .282-Patchplan
+
+**01.12.2026 · ausdrücklich bestätigt:** „Meine Entscheidungen: E1-B, E2-A, E3-C. GPT-282-01 bis GPT-282-04 übernehmen.“ Dieser Abschnitt präzisiert den statischen Restabgleich. Er ersetzt keine ursprünglichen Befunde, erklärt keinen Rest als technisch erledigt und hat im beauftragten Umfang Vorrang vor abweichenden Formulierungen in §§1–8. Der frühere Plan ist in [aa6f2624](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md) nachvollziehbar. S1–S15 gelten unverändert, soweit hier lediglich ihre Auslegung und technische Reichweite geklärt werden.
+
+| Entscheidung | Register | Verbindliche Vorgabe |
+|---|---|---|
+| E1-B | [ENT-378](../ideenregister/REGISTER.md#ent-378) | `distinct_from` kann mehrere konkret benannte IDs ausschließen. Neuanlage nur bei belegter Abgrenzung von allen plausiblen gleichnamigen Bekannten, ansonsten Mehrdeutigkeit und Korrektur mit allen Kandidaten. Kein Namenswissen aus Identität, keine pauschale Neulingserklärung. |
+| E2-A mit GPT-Präzisierung | [ENT-379](../ideenregister/REGISTER.md#ent-379) | Vorhandene Herkunfts-, Identitäts-, Mengen- und Besitzdaten nutzen. Eigenständige tatsächliche Quelle oder wirklich zusätzlich belegtes Stück bzw. Mehrmenge nötig; bloße erhöhte Menge, wiederholte Beschreibung oder beliebige Behälterworte genügen nicht. Freiwilliges, eigenständig belegtes Geschenk ist auch im Zug eines anderen TAKE zulässig; nicht als dessen Erwerb oder USE-Ermächtigung zählen. Keine neue Herkunftsvokabel. |
+| E3-C | [ENT-380](../ideenregister/REGISTER.md#ent-380) | Einmalig kompakte Startstadtvorstellung im ersten Story-Zug (Spezialität, Wahrzeichen, Brauch), ohne falsches „first visit“, ohne neuen Besuchszähler; danach Kurzform bei tatsächlicher Wiederkehr. Lorebook #47–49 nur bei direkten Widersprüchen angleichen. Keine weiteren Siedlungen oder Contentpakete. |
+| GPT-282-01 | [ENT-381](../ideenregister/REGISTER.md#ent-381) | Sprint in bestehender Solo- und Gruppenkampfgeometrie. Zwei legale Schritte als Ganzzug, keine Teilbuchung bei Ablehnung, kein Angriff, keine weitere Aktion oder Flucht. Geometrievereinheitlichung bleibt zurückgestellt. |
+| GPT-282-02 | [ENT-382](../ideenregister/REGISTER.md#ent-382) | Taktische Intelligenz auch bei geeigneten Kreaturen (Goblin Chief) aus vorhandenen Kampf-/Profilmerkmalen bestimmen, nicht allein aus `fixed.sapient`. Tiere behalten erreichbare Ziele; intelligente Gegner dürfen gefährliche Fernkämpfer verfolgen, nicht zwangsläufig. Keine Sapienz-/Lore-/Gewaltneuregelung. |
+| GPT-282-03 | [ENT-383](../ideenregister/REGISTER.md#ent-383) | Bedeutsame spätere gemeinsame Erfahrung kann Persönlichkeitsanker ermöglichen, garantiert keinen. D3/D13 erhalten. Keine automatische neue Händlerbegegnung und kein Preisreset wegen persönlicher Entwicklung, Routinekampf oder Zeitablauf. |
+| GPT-282-04 | [ENT-384](../ideenregister/REGISTER.md#ent-384) | Startbrettgarantie tatsächlich erfüllen, auch bei fehlendem/ungültigem Einsteigerangebot einschließlich ungeeigneter Ersatzjagd. Regelkonformer Ersatz unter bestehenden Prüfungen, keine zusätzlichen regulären Aufrufe, keine Änderung späterer Bretter. Ablehnung allein ist keine Erfüllung. |
+
+**Eigene statische GPT-Prüfung des Plans:** `combat.js` legt `enc.line` bei Mitgliedern an (um Zeile 216); `repositionPc` und `moveAction` besitzen separate relative Solo-Pfade (um 797–850). `creatureCombatant` setzt `fixed.sapient: false` (um 90); `npcTurn` benutzt vorhandene Profil-/Humanoidmerkmale (um 1121ff.). `state.js socialRest` (um 88ff.) verwaltet soziale Spannen, die ursprüngliche K6-Planung würde dieselbe Grenze für Angebotspreise verwenden. `v4/guild.js boardQuotaError` (um 1352ff.) und die bisherigen Ersatz-/Reparaturpfade sind kein Nachweis einer Startbrettgarantie in allen Generatorantworten. Keine neue Ausführung von Produktprüfungen durch GPT. Die im Plan genannten isolierten Belege und Claudes Abnahme bleiben eigene Quellen; das Register enthält Entscheidungen, nicht neue Testergebnisse.
+
+**Verbindliche Umsetzungshilfen für die beauftragte Korrektur:** K2/K3 schützen TAKE/USE und tatsächlichen Besitz sowie D1a-Questanker gemeinsam. K4/K6 trennen Ankereignis von realer Begegnung, K5 nutzt E1-B, K9 umfasst beide vorhandenen Kampfpfade und den Goblin-Fall, K3 die tatsächliche Startbrettgarantie, K12c die bestätigte Startvorstellung. Keine zusätzlichen Wiederholungstests vor Beginn. Bei noch nicht erreichbarkeitsbestätigten S/NB-Befunden erst die kleinste sachliche Rotprobe im jeweiligen Implementierungspaket; kein Patch auf bloßen Verdacht. Die vier GPT-Punkte sind Präzisierungen desselben Plans, kein neues Paket K14–K17.
+
+**Auftrags-/Freigabestand:** Die Designfragen E1–E3 sind nicht mehr offen. Die Implementierung von .282 wird mit gesonderter Übergabe des Claude-Auftrags beauftragt; technische Abnahme, unabhängiger Diffreview, natürliche Budgetfreigabe und persönliche Spielfreigabe bleiben getrennt. Keine Beta, kein Produktmerge, kein neues Konto-/Providerbudget.

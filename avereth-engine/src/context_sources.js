@@ -152,6 +152,11 @@ export const SOURCES = Object.freeze([
     { id: 'npc_arrival', klasse: 'S', kanal: 'person', stufe: 'compact', perspektive: 'erzaehler', kappe: { tokens: 450, entries: 2 }, wachstum: 'Ankunftskarten (≤ 2)', situationen: ALWAYS, rolle: 'people known at the destination' },
     { id: 'present', klasse: 'S', kanal: 'person', stufe: 'card', perspektive: 'erzaehler', kappe: { tokens: 1300, entries: 12 }, wachstum: 'Szenengröße', situationen: w({ default: 2 }), rolle: 'ACTIVE SCENE cards' },
     { id: 'settlement', klasse: 'K', perspektive: 'spieler', kappe: { tokens: 220 }, wachstum: 'Siedlungsgröße', situationen: w({ default: 1, scene: 2, travel: 2 }), rolle: 'settlement life' },
+    // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, §15; Fachplan I §5.4; Beleg 04 §3): the character of the settlement he
+    // arrives in (src/v4/settlement.js characterOccasion): the full line on his first visit, the short form on a later
+    // arrival from outside and for the start city in the first story turn; one line, only then. An occasion line, no
+    // mandatory section: continuity that gives way before mechanical context (class K); fixed content: the world's
+    { id: 'settlement_character', klasse: 'K', perspektive: 'welt', kappe: { tokens: 160 }, wachstum: 'eine Zeile je Ankunft in einer Siedlung mit Eigenart (Erstbesuch voll, sonst Kurzform)', situationen: w({ default: 2, travel: 3, combat: 0, system: 0 }), rolle: 'SETTLEMENT character line on arrival (G-K2)' },
     { id: 'world_area', klasse: w({ travel: 'S', explore: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 120 }, wachstum: 'fest', situationen: w({ default: 1, travel: 3, explore: 3 }), rolle: 'AREA LEVELS' },
     { id: 'world_populations', klasse: w({ travel: 'S', explore: 'S', guild: 'S', default: 'K' }), perspektive: 'welt', kappe: { tokens: 260, entries: 6 }, wachstum: 'Jagdverträge, Ortskette', situationen: w({ default: 1, travel: 3, explore: 3, guild: 3 }), rolle: 'ESTABLISHED WORLD POPULATIONS' },
     // written only where equipment is traded this turn (context.js K3): its own trigger is the situation that requires it

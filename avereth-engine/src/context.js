@@ -37,7 +37,7 @@ import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidLodging, ammoStacks, offerLocationWhy, purchaseQuantityLimit, linePrice } from './v4/trade.js';
-import { settlementLife, gearTradeTurn } from './v4/settlement.js';
+import { settlementLife, gearTradeTurn, characterOccasion, characterLine } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 
@@ -1124,6 +1124,14 @@ export function buildContext(state, content, opts = {}) {
 
     // Prototype C (4.3.0-c.6.6.5): the settlement around Alaric lives (crowd by time of day, everyday trades by size)
     if (v4 && !state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)) add('settlement', settlementLife(state, content), 1);
+    // .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, Fachplan I §5.4, Beleg 04 §3, TG25): the character of the settlement
+    // this turn brings him into from outside (his first visit: the full line; any later arrival: the short form) and, in
+    // the first story turn, of the start city (visited by start knowledge: the short form); nothing inside a settlement.
+    // An occasion line of continuity (register 'settlement_character', class K): it gives way to the mechanical context
+    if (v4 && !state.encounter && state.mode !== 'creation' && !opts.systemQuery && (opts.outcome?.auth?.c || opts.outcome?.c)) {
+        const occasion = characterOccasion(state, content, opts.outcome);
+        if (occasion) add('settlement_character', characterLine(state, content, occasion), 1);
+    }
 
     if (v4 && !state.encounter) {
         const area = lineage(state, state.scene.at).map(id => state.places[id]).find(p => p.encounter_levels);

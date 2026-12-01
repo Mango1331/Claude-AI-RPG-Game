@@ -23,9 +23,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | GR1 | Gegenreview 1 | abgeschlossen | `3fc13988` |
 | 10 | B Paket 2, Hinweisplatz | abgeschlossen | `1f8f09d6` |
 | 11 | C-1, C-2, C-3 (3.1–3.3) | abgeschlossen | `5cfdca91` |
-| 12 | Ankerkern G-M0, D1a, I-P0 | abgeschlossen | dieser Commit |
-| 13 | Siedlungseigenart G-K2/I-P3 | offen (nächste) | |
-| GR2 | Gegenreview 2 | offen | |
+| 12 | Ankerkern G-M0, D1a, I-P0 | abgeschlossen | `87016676` |
+| 13 | Siedlungseigenart G-K2/I-P3 | abgeschlossen | dieser Commit |
+| GR2 | Gegenreview 2 | offen (nächste) | |
 | 14 | Abschluss | offen | |
 
 ## Vertragsversionen (je höchstens einmal anheben)
@@ -1474,4 +1474,101 @@ Am Ausgangsstand standen die Motivwörter in Brett A, C und Zählprofil, im Extr
 - Etappe 14: Replay-Fingerabdrücke und Prompts (board-5.6, I-P0) in `accepted_r281.json` einordnen.
 - G-K4 hat noch keinen Nutzer.
 
-**Nächste offene Etappe:** 13.
+---
+
+## Etappe 13 – Siedlungseigenart G-K2 / I-P3 (Startstädte zuerst)
+
+**Umfang.**
+- **Inhalt:** `content/lore.json` `locations[].character` für Ashbridge, Alderwatch und Glassmere (Beleg 04 §4.1–§4.3) sowie für Asterhall und Blackgate (§4.5, §4.6). Alle wörtlich unverändert; ein maschineller Vergleich mit den JSON-Blöcken aus Beleg 04 ergab Gleichheit.
+- **Schema:** `schemas/lore.schema.json` um `character` ergänzt (ENT-304, Beleg 04 §6 Schritt 8):
+  - geschlossene Felder;
+  - Pflicht `specialty` sowie `landmark` oder `custom`;
+  - `trades` nur aus den Engine-Gewerben;
+  - `on_adventurers` aus der geschlossenen Liste.
+  Die Länge ≤ 140 prüft der Test.
+- **Weggelassen (offener Punkt):**
+  - **Crownheart:** Der Brauch „every Restday“ setzt die Wochentagsnamen voraus (ENT-279, I-P1); sie sind nicht im Produkt.
+  - **Cinder Throne:** „kobold trading halls“. Kobold ist im Produkt ein Goblin-Alias; I-P8a und M-S1/M-S2 sind offen.
+  - **Thornheart:** Die Prämisse „keine Gildenhalle, keine Engine-Gewerbe“ gilt im Produkt nicht (`seat` hat die Größe city, SETTLEMENT LIFE nennt alle Stadtgewerbe; trifft auch auf Cinder Throne zu). Die Sapienzdarstellung ist offen.
+- **`src/v4/settlement.js`:**
+  - `settlementCharacter`: einziger Lesepunkt (ENT-221).
+  - `settlementVisited`: abgeleitet. Nur `reported`/`unknown` gelten als unbesucht; Startwissen ohne Status gilt als besucht.
+  - `characterOccasion`: Ankunft = letztes autorisiertes GO ohne Halt in eine andere Siedlung; Start = erster Story-Zug in der Startsiedlung.
+  - `characterLine`: Erstbesuch mit purpose, specialty, landmark, custom, einer Druck-Saat über `mixedIndex(seed:id:pressure)` (ENT-295) und Haltung; Kurzform mit landmark und custom.
+- **`src/context.js`:** Zeile direkt nach SETTLEMENT LIFE; nur C-Pfad, nicht im Kampf, nicht bei #system.
+- **Register:** neue Quelle `settlement_character` (K, welt, Kappe 160; travel 3, default 2, combat/system 0).
+- **Nicht geändert:** keine neuen Events, kein gespeichertes Feld, keine Save-Migration, kein Modellaufruf, kein Pflichtzug, keine Wortliste, keine Balanceänderung. Lorebook, Narratorvertrag und UI unverändert.
+
+**Verhalten (TG25).**
+- **Erstankunft:** volle Zeile in dem Zug, dessen GO hineinführt. Der Block entsteht vor der Ankunftsbuchung.
+- **Wiederkehr von außen:** Kurzform.
+- **Innerhalb der Siedlung:** keine Zeile.
+- **Startstadt:** gilt durch Startwissen als besucht. Erster Story-Zug und jede Rückkehr bekommen die Kurzform, nie eine Erstbesuchszeile.
+- **Ältere Kampagnen** (Welt von Beginn bekannt): alle Inhaltssiedlungen bekommen die Kurzform; Laden und Weiterspielen ohne Migration.
+- **Revision:**
+  - Regenerate und Swipe liefern dieselbe Zeile.
+  - Eine zurückgenommene Ankunft nimmt den Besuch mit.
+  - Reload ist zustandsgleich.
+  - Die Ankunft wird 1× gebucht (bestehendes `visitEvents`).
+
+**Rot/Grün.**
+- Neue Mechanik, daher Sollnachweis: `r281_settlement_identity` 3/3.
+- An base280 ausgeführt: strukturell rot (ERR_MODULE_NOT_FOUND); die Datei ist dort wieder entfernt.
+- `r281_context_register` mit Begründung angepasst:
+  - `LEGACY_ORDER` um `settlement_character` ergänzt;
+  - Digests b16-rogue-sale#5@1400/@600 neu. Das ist der erste Story-Zug in Glassmere: +51 Tokens Kurzform, sonst unverändert; `lore` fiel schon vorher weg.
+
+**Messung (`estimateTokens`).**
+
+| Siedlung | voll | kurz |
+|---|---|---|
+| Alderwatch | 130 | 67 |
+| Glassmere | 111 | 51 |
+| Ashbridge | 120 | 50 |
+| Asterhall | 98 | 49 |
+| Blackgate | 95 | 46 |
+
+- Planwerte waren 25–45 (voll) und 12–18 (kurz). Allein die unveränderten Inhaltsfelder umfassen 60–100 Tokens.
+- Ankunftszug Blackgate: v2 2.400 (travel) 1.031 → 1.125, alt 1.400 1.030 → 1.125. Nichts anderes wird verdrängt.
+- Bei Flex-Budget 0 weicht die Zeile; alle P-Abschnitte bleiben.
+- Korpus (b16-rogue-sale, b17-mage, b17-rogue, User21; 327 Züge): 21 Züge mit Zeile, alle Kurzform; im Mittel +3,25 Tokens je Zug.
+
+**Neue Tests.** `tests/v4/r281_settlement_identity.test.js` mit 3 Tests:
+- Inhalt und Schema mit Ablehnungsprobe;
+- TG25 als gemeinsame Projektions- und Revisionsprobe, dazu der Vergleich der Welt ohne Eigenart (gleiche Events, gleicher Zustand);
+- Kontextmessung.
+
+**Ausgeführt.**
+- `r281_settlement_identity` 3/3.
+- `r281_context_register` 13/13.
+- 52 betroffene Dateien 523/523: per grep, dazu r281_context_*, hint_slot, b2, prompt_hygiene, d1a_acceptance, invariants, mutations, b278_camp, c665, location190_*, unit/content, unit/lorebook u. a.
+
+**Fingerabdruckwirkung für Etappe 14.**
+- Kein neues Event und kein Zustandsfeld. Replay-Record-Fingerabdrücke sowie Welt- und Ausgabe-Hashes des Modern-Replays bleiben unverändert; im Test belegt.
+- Erzähler-Prompt-Hashes ändern sich in zwei Fällen:
+  - im ersten Story-Zug von C-Pfad-Kampagnen in Ashbridge, Alderwatch oder Glassmere;
+  - in Zügen mit autorisiertem GO von außen in eine der fünf Siedlungen.
+- Modern-Replay nicht ausgeführt.
+- `content/lore.json` geändert; Manifest und Content-Version folgen in Etappe 14.
+
+**Schalter.** Keiner.
+
+**Vertragsversionen.** Unverändert: extract-5.31, delta-1.20, cmd-1.10, board-5.6, plan-c0.3. Narratorvertrag unverändert.
+
+**Entscheidungsbedarf.**
+1. **Startstadt beim Kampagnenstart:**
+   - Gebaut ist die Kurzform (Auftrag „gilt als besucht“).
+   - Folge: specialty, purpose, Druck-Saat und Haltung der Startstädte erreichen den Erzähler nie. Das betrifft auch das Aal-Gegengewicht aus ENT-202.
+   - Alternative: die volle Zeile im ersten Story-Zug; dafür genügt eine einzige Bedingung.
+2. **Lorebook #47–#49:** Beleg 04 verlangt die gleichzeitige Anpassung, der Auftrag schließt sie aus. Mit der Kurzform ist der Widerspruch klein (Wahrzeichen und Brauch gegen „local details remain open“). Mit voller Startzeile wäre er direkt.
+3. **Crownheart, Cinder Throne, Thornheart:** nach I-P1 bzw. nach einer Regel für Monstersitze (Gewerbe, M-S) übernehmen, oder die Entwürfe anpassen.
+4. **Zeilenlänge (~3× Planwert):** Kürzen wäre eine Entscheidung, etwa beim Erstbesuch nur landmark oder custom (Beleg 04 §3, Tabelle) oder ein kürzerer Schlusssatz.
+
+**Offen.**
+- Organischer Katalog (O-G12-A): laut Auftrag ausgeschlossen.
+- UI Orts- und Journaleintrag: nicht im Auftrag.
+- `institutions`, `site` und `trades` sind nur Inhalt und werden noch nicht gelesen.
+- Bei mehrzügiger Reise steht die Zeile je Zug mit GO dorthin, bis die Ankunft gebucht ist. Nur statisch geprüft.
+- Modern-Replay, `npm test` und `replay:check` in Etappe 14; Gegenreview 2 steht aus.
+
+**Nächste offene Etappe:** GR2.

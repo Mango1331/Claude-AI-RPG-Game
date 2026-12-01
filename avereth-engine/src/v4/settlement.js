@@ -12,6 +12,7 @@ import { normText, slug, formatClock } from '../util.js';
 import { settlementOf, placeName } from './domain.js';
 import { truth } from '../knowledge.js';
 import { rulesetOf } from '../content.js';
+import { mixedIndex } from '../rng.js';
 
 const cfg = (content) => content.rules.settlements || null;
 
@@ -240,6 +241,87 @@ export function settlementLife(state, content) {
         lines.push(`Everyday trades a ${size} has (no search needed to find them by day; Alaric chooses where he goes): ${trades.map((tr) => tr.name.split(' (')[0]).join(', ')}.`);
     } else lines.push('Inside: the town goes on outside; people come and go as the place would have them.');
     return lines.join('\n');
+}
+
+// ------------------------------------------------------------------------------------------------ character (G-K2)
+/**
+ * .281 Etappe 13 (G-K2 / I-P3; Fachplan G §7.1, Fachplan I §5, Beleg 04 §2–§4; ENT-155, ENT-200, ENT-221, ENT-290): the
+ * established character of a content settlement, content/lore.json locations[].character (purpose, specialty, landmark,
+ * custom, trades, institutions, site, pressures: seeds of what often presses there, never its current state, and its
+ * view of adventurers). Stable: content, the same in every campaign and every telling; what presses there NOW is the
+ * campaign's (the story, threads, rumours). Null for a settlement without one (a settlement the story made: its
+ * catalogue, O-G12-A, is a later step). The one place a settlement's character is read (ENT-221: no second database).
+ */
+export function settlementCharacter(content, town) {
+    const c = town ? content.locations?.get(town)?.character : null;
+    return c && typeof c.specialty === 'string' && c.specialty ? c : null;
+}
+
+/**
+ * Has Alaric been in this settlement, for its character line (Beleg 04 §3)? A place of the world he knows only by report
+ * or has not learned of yet (known 'reported' or 'unknown') is not visited until he arrives there (known.js visitEvents
+ * books 'visited' then). Every other status counts as visited: 'visited'; his start knowledge (no status: the start city
+ * of a campaign with its verge, Guild hall and realm, Kanon E1-B, and every place of an older campaign that knew the
+ * world from its start; Auftrag .281 Etappe 13 "Die Startstadt gilt auch bei Startwissen als besucht", Fachplan I §5.4);
+ * and a report proved false (no arrival turns it into 'visited', so its first visit could never end). Derived from the
+ * booked state alone: no event and nothing stored, the same after swipe and reload; a revision that takes back the
+ * arrival takes the visit with it.
+ */
+export function settlementVisited(state, town) {
+    const p = state.places?.[town];
+    return !!p && p.known !== 'reported' && p.known !== 'unknown';
+}
+
+/**
+ * The settlement whose character line this turn's narrator block carries, and its form (Beleg 04 §3, Fachplan G TG25):
+ *   arrival  the turn's last GO, authorized and not stopped short (no stop or halt of a GO of the turn, no PULSE halt: the
+ *            rule of the arrival cards, context.js arrivalPeople), goes to a known place of a settlement other than the
+ *            one he is in now (the block is written before the reply books the arrival): the full line on his first
+ *            visit, the short form on any later arrival from outside
+ *   start    the first story turn of the campaign (the one after character creation) in the settlement he starts in,
+ *            unless the turn takes him to a known place outside it: the start city counts as visited (Startwissen), so
+ *            its short form, no first-visit line
+ *   null     anything else: inside the settlement nothing is repeated, its quarters and places get no line of their own
+ * Only a settlement with a content character. Booked facts only (the outcome and the state), never prose.
+ * @returns {{town: string, first: boolean, why: 'arrival'|'start'} | null}
+ */
+export function characterOccasion(state, content, outcome) {
+    const here = settlementOf(state, state.scene?.at);
+    const gos = outcome?.auth?.gos || [];
+    const last = (outcome?.resolutions || []).filter((r) => r.type === 'go').at(-1);
+    const step = last?.status === 'authorized' ? gos.find((g) => g.seq === last.seq) : null;
+    const to = step?.to && state.places?.[step.to] ? step.to : null;
+    const dest = to ? settlementOf(state, to) : null;
+    if (to && dest !== here) {
+        if (!dest || gos.some((g) => g.stop || g.halt) || outcome?.auth?.pulse?.halt || !settlementCharacter(content, dest)) return null;
+        return { town: dest, first: !settlementVisited(state, dest), why: 'arrival' };
+    }
+    const firstStory = state.creation?.turn != null && state.turn === state.creation.turn + 1;
+    if (firstStory && here && settlementCharacter(content, here)) return { town: here, first: !settlementVisited(state, here), why: 'start' };
+    return null;
+}
+
+// the closed list of Beleg 04 §2.1 (on_adventurers), as the line says it
+const VIEW_OF_ADVENTURERS = Object.freeze({ needed: 'Adventurers are needed here.', useful: 'Adventurers are useful here.', tolerated: 'Adventurers are tolerated here.', wary: 'Adventurers are viewed warily here.' });
+export const CHARACTER_VIEWS = Object.freeze(Object.keys(VIEW_OF_ADVENTURERS));
+
+/**
+ * The character line (Beleg 04 §3). First visit: purpose, specialty, landmark and custom, ONE of its pressures (a seed,
+ * chosen by the campaign seed and the settlement's id with the shared mixed reading, rng.js mixedIndex, ENT-295: the
+ * same over swipe, reload and revision, never a roll of the dice) and its view of adventurers. Short form (a later
+ * arrival, the start city): landmark and custom, the same bridge every time. What the story has already shown stays
+ * (a running campaign is not migrated). '' for a settlement without a character.
+ */
+export function characterLine(state, content, { town, first }) {
+    const c = settlementCharacter(content, town);
+    if (!c) return '';
+    const marks = [c.landmark ? `Landmark: ${c.landmark}.` : '', c.custom ? `Custom: ${c.custom}.` : ''];
+    const keep = 'Use where the story has not already shown otherwise.';
+    if (!first) return [`SETTLEMENT — ${placeName(state, town)}.`, ...marks, keep].filter(Boolean).join(' ');
+    const seeds = (c.pressures || []).filter((x) => typeof x === 'string' && x);
+    const seed = seeds.length ? seeds[mixedIndex(`${state.rng?.seed ?? 0}:${town}:pressure`, seeds.length)] : null;
+    return [`SETTLEMENT — ${placeName(state, town)}, first visit:${c.purpose ? ` ${c.purpose}.` : ''} Known for ${c.specialty}.`, ...marks,
+        seed ? `Often pressing here: ${seed}.` : '', VIEW_OF_ADVENTURERS[c.on_adventurers] || '', keep].filter(Boolean).join(' ');
 }
 
 const PERSON = /\b(?:man|woman|men|women|boy|girl|child|kid|person|people|someone|somebody|passer-?by|passers-?by|stranger|bystanders?|onlookers?|crowd|folk|citizens?|townsfolk|villagers?|peasants?|farmers?|merchants?|traders?|vendors?|stallholders?|shopkeepers?|[a-z]+mongers?|bakers?|butchers?|porters?|carters?|drivers?|guards?|watchm[ae]n|beggars?|pickpockets?|thie(?:f|ves)|urchins?|sailors?|dockers?|labou?rers?|workers?|smiths?|apprentices?|priests?|monks?|nobles?|ladies|lady|lords?|gentlem[ae]n|old (?:man|woman)|drunks?|maids?|servants?|cooks?|innkeepers?|barkeeps?|minstrels?|bards?|elves|elf|dwarfs?|dwarves|orcs?|halflings?|gnomes?)\b/i;

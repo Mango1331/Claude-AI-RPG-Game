@@ -323,7 +323,30 @@
       "source": "First Message v0.4 (start location pick list)",
       "facts": [
         "Alderwatch is a walled city in Valedorn Crown; the campaign may start on the public roadside verge outside it."
-      ]
+      ],
+      "character": {
+        "purpose": "a walled market city of the alder vale, where the King's road meets the river",
+        "specialty": "alder-wood joinery for mill wheels and river piles, and cloth dyed dark with alder bark",
+        "landmark": "the old west watchtower, older than the walls, facing the road to the ruined chapel",
+        "custom": "at dusk the temple wardens ring the west gate shut; latecomers name their business at the wardens' lodge",
+        "trades": [
+          "leather",
+          "apothecary",
+          "smith"
+        ],
+        "institutions": [
+          "the temple wardens' lodge, whose wardens wear grey",
+          "the Crown road office",
+          "the Crown orchards beyond the east gate"
+        ],
+        "site": "on a river among alder marshes and mill villages",
+        "pressures": [
+          "tithes owed to the temple against dues owed to the lord",
+          "wolves in the alder marshes",
+          "pilgrims and their quarrels"
+        ],
+        "on_adventurers": "useful"
+      }
     },
     {
       "id": "loc.glassmere",
@@ -333,7 +356,30 @@
       "source": "First Message v0.4 (start location pick list)",
       "facts": [
         "Glassmere is a walled city in Caelreth; the campaign may start on the public roadside verge outside it."
-      ]
+      ],
+      "character": {
+        "purpose": "a walled lake city of cutters and students, close to the academy's crystal cleft",
+        "specialty": "crystal cutting and lens grinding for the academies",
+        "landmark": "the observatory dome above the mere",
+        "custom": "lanterns are set on the water the night after a full moon for those the mere has taken",
+        "trades": [
+          "arcane",
+          "apothecary",
+          "leather"
+        ],
+        "institutions": [
+          "the academy, whose people wear blue",
+          "the cutters' halls by the shore",
+          "the Guild hall"
+        ],
+        "site": "on the shore of a clear mere, hills with springs to the north",
+        "pressures": [
+          "students digging where they have no right",
+          "academy fees and debts",
+          "who may cut crystal and who may only carry it"
+        ],
+        "on_adventurers": "useful"
+      }
     },
     {
       "id": "loc.ashbridge",
@@ -343,7 +389,30 @@
       "source": "First Message v0.4 (start location pick list)",
       "facts": [
         "Ashbridge is a walled city in Duskreach; the campaign may start on the public roadside verge outside it."
-      ]
+      ],
+      "character": {
+        "purpose": "a walled river city at the old stone crossing, built from the stone of the quarry hills east of it",
+        "specialty": "tanning monster hides and boiling bone glue for the realm's armourers",
+        "landmark": "the stone bridge with a blackened old beam set into its parapet",
+        "custom": "returning hunters touch the blackened beam for luck",
+        "trades": [
+          "monster_parts",
+          "leather",
+          "smith"
+        ],
+        "institutions": [
+          "the Guild hall that keeps the warrens' ledger",
+          "the Crown toll at the bridge",
+          "the tanners' yards downstream"
+        ],
+        "site": "on a slow grey river where the quarry track leaves for the hills",
+        "pressures": [
+          "tannery stink and quarrels over river rights downstream",
+          "goblin raids on the quarry track",
+          "hired blades between contracts"
+        ],
+        "on_adventurers": "needed"
+      }
     },
     {
       "id": "loc.crownheart",
@@ -357,14 +426,60 @@
       "name": "Asterhall",
       "kind": "capital",
       "realm": "realm.caelreth",
-      "source": "Lore v0.8 realm entry"
+      "source": "Lore v0.8 realm entry",
+      "character": {
+        "purpose": "the capital of colleges, archives and old mage houses",
+        "specialty": "the great archives and the Skill-Stone exchange",
+        "landmark": "the star-roofed college hall",
+        "custom": "a scholar's first treatise is nailed to the hall door for a month of public dispute",
+        "trades": [
+          "arcane",
+          "apothecary",
+          "leather",
+          "smith"
+        ],
+        "institutions": [
+          "the Council of Seals",
+          "the Skill-Stone exchange",
+          "the archives"
+        ],
+        "pressures": [
+          "colleges against the old houses",
+          "a stolen or disputed technique",
+          "students without patrons"
+        ],
+        "on_adventurers": "useful"
+      }
     },
     {
       "id": "loc.blackgate",
       "name": "Blackgate",
       "kind": "capital",
       "realm": "realm.duskreach",
-      "source": "Lore v0.8 realm entry"
+      "source": "Lore v0.8 realm entry",
+      "character": {
+        "purpose": "the garrison capital of the marches, facing east",
+        "specialty": "armouries and the court that judges mercenary contracts",
+        "landmark": "the black-iron gate in the eastern wall",
+        "custom": "the black gate is closed only when the eastern beacons burn",
+        "trades": [
+          "smith",
+          "monster_parts",
+          "leather",
+          "apothecary"
+        ],
+        "institutions": [
+          "the contract court",
+          "the war council",
+          "the Guild hall that serves as a second garrison"
+        ],
+        "pressures": [
+          "mercenary companies between wars",
+          "news from the eastern forts",
+          "the realm's missing S-rank"
+        ],
+        "on_adventurers": "needed"
+      }
     },
     {
       "id": "loc.cinder_throne",

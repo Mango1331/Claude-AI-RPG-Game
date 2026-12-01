@@ -90,6 +90,88 @@
           "realm": {
             "type": "string",
             "pattern": "^realm\\.[a-z_]+$"
+          },
+          "character": {
+            "description": ".281 Etappe 13 (G-K2 / I-P3; Fachplan I Beleg 04 §2, §6 step 8): a content settlement's stable character. Closed fields (no person, ware, price or specialist: ENT-221; specialists come with G-M3); specialty and a landmark or a custom are required; trades are the engine's everyday trades (rules.json settlements.trades); on_adventurers is the closed list of Beleg 04 §2.1. Field length <= 140 characters: tests/v4/r281_settlement_identity.test.js.",
+            "type": "object",
+            "required": [
+              "specialty",
+              "on_adventurers"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "landmark"
+                ]
+              },
+              {
+                "required": [
+                  "custom"
+                ]
+              }
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "specialty": {
+                "type": "string",
+                "minLength": 1
+              },
+              "landmark": {
+                "type": "string",
+                "minLength": 1
+              },
+              "custom": {
+                "type": "string",
+                "minLength": 1
+              },
+              "site": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trades": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "monster_parts",
+                    "smith",
+                    "general",
+                    "apothecary",
+                    "arcane",
+                    "leather",
+                    "inn",
+                    "stables",
+                    "market"
+                  ]
+                }
+              },
+              "institutions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "pressures": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "on_adventurers": {
+                "enum": [
+                  "needed",
+                  "useful",
+                  "tolerated",
+                  "wary"
+                ]
+              }
+            }
           }
         }
       }

@@ -59,7 +59,11 @@ test('F5a register: every source has role, class, perspective, cap, growth and s
     // 'contract_scene' (the data of the contract v2 the scene pursues, class S), right after 'quests'. A contract v2 needs
     // it in either packing, so the old packing writes it too; a turn without a contract v2 has no such section, and the
     // byte digests of the old packing below stay as they were
-    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'contract_scene', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'occasions', 'report']);
+    // .281 Etappe 13 (G-K2 / I-P3; Fachplan I §5.4, Beleg 04 §3; Auftrag Etappe 13 "im Register als Kontinuität"): one new
+    // source, 'settlement_character' (the character line of the settlement he arrives in, class K), right after
+    // 'settlement' (SETTLEMENT LIFE: Beleg 04 §3 places the line there). It is content, not packing, so the old packing
+    // writes it too; only a turn with such an occasion has the section (one corpus turn below: b16-rogue-sale#5)
+    assert.deepEqual(LEGACY_ORDER, ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'settlement_character', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'contract_scene', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'occasions', 'report']);
     // budgets of F-P4 A+ and the provider assumption of ENT-343 (unverified, no request made)
     assert.deepEqual([BASE_FLEX_BUDGET, DEFAULT_FLEX_BUDGET, HIGH_FLEX_BUDGET, MANDATORY_GUIDE], [1400, 2400, 3200, 900]);
     assert.deepEqual({ ...PROVIDER }, { assumedWindow: 32768, narratorOutputCap: 4096, inputGuide: 24000, verified: false });
@@ -317,8 +321,13 @@ test('F5a switch: "Kontextplan v2" on by default with 2.400 flexible tokens; con
 // The old packing (switch off), byte for byte the whole block object (text, sections, dropped, diagnostics) of the build
 // before this stage (e2de7f9d) for the same call; on 502b4c76 the same except user21#49, where .281 Etappe 1 (F0) writes
 // the local register line. A later stage that changes a section's content on purpose captures these again, with reason.
+// .281 Etappe 13 (G-K2 / I-P3): b16-rogue-sale#5 is the campaign's first story turn, on the verge of its start city
+// Glassmere (a GO to its Guild hall, inside the town). The start city counts as visited by start knowledge (Auftrag
+// Etappe 13), so the block gains its short character line (settlement_character, +51 tokens at 1400; at 600 it is the
+// one more dropped section of priority 1); everything else of the block is unchanged ('lore' was dropped at 1400 before
+// as well; the digests were 7a1db344a3e1c45f and 5b7660062fd66329 until Etappe 12)
 const LEGACY = {
-    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': '7a1db344a3e1c45f', 'b16-rogue-sale#5@600': '5b7660062fd66329',
+    'b16-rogue-sale#1@1400': '4c53f364b95b81e3', 'b16-rogue-sale#1@600': 'ae9d923440feb4fa', 'b16-rogue-sale#5@1400': 'e15d14555823dd41', 'b16-rogue-sale#5@600': '71e4851e27ab4902',
     'b16-rogue-sale#7@1400': '0e963a23201a32ee', 'b16-rogue-sale#7@600': 'a8d307ea9a9b9a91', 'b16-rogue-sale#9@1400': '8cca62051473176f', 'b16-rogue-sale#9@600': '5617022351a7045f',
     'b16-rogue-sale#35@1400': '1a8b953aa34ba7b6', 'b16-rogue-sale#35@600': '2cc0d896a8ac72e2', 'b16-rogue-sale#71@1400': '69017b38acb40a2c', 'b16-rogue-sale#71@600': 'e8693eba7658cd32',
     'b17-mage#33@1400': '200c03fcb89ae179', 'b17-mage#33@600': '74df4eba0a6caf03', 'b17-mage#87@1400': 'c17f43d4f476b652', 'b17-mage#87@600': '973863e39366704a',

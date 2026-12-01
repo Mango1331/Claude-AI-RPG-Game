@@ -1,0 +1,3 @@
+Hilfsmodell gefragt: 1 | taktische Führung vereinbart: true
+Felder der Anfrage: invitation, who, name, request, role, traits, place, priority, formation
+Zeile für den Erzählerblock: Dole agreed: Person schützen · Alaric (greift an, wer diese Person trifft; fängt keine Angriffe ab)

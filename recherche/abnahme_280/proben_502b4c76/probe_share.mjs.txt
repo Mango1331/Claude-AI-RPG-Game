@@ -1,0 +1,15 @@
+--- unsupportedShare(text) ---
+null <= I'm 100 percent with you. Half the pay and I fight with you
+null <= Give me a quarter of an hour to fetch my gear, then half the pay and I fight with you
+null <= Ten copper and I fight with you; odds are 3:1 against us
+null <= Meet me around 6:30 at the gate
+null <= A quarter of the Warrens is flooded. Ten copper and I fight with you
+--- Produktpfad applyWorld (Stand User22 M16) ---
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"Half the pay and I fight with you,","half":true}] | abgelehnt: [] | Korrektur: []
+   <= Half the pay and I fight with you,
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"I'm 100 percent with you. Half the pay and I fight with you,","half":true}] | abgelehnt: [] | Korrektur: []
+   <= I'm 100 percent with you. Half the pay and I fight with you,
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"Ten copper and I fight with you,","cp":10}] | abgelehnt: [] | Korrektur: []
+   <= Ten copper and I fight with you,
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"Give me a quarter of an hour to fetch my gear. Ten copper and I fight with you,","cp":10}] | abgelehnt: [] | Korrektur: []
+   <= Give me a quarter of an hour to fetch my gear. Ten copper and I fight with you,

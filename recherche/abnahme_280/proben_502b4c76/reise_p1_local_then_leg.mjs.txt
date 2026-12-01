@@ -1,0 +1,33 @@
+
+== halt-no-arrive-at-target
+resolutions 1:authorized 2:authorized
+pulse {"exposure":"travel","open":true,"kind":"danger","halt":true,"passing":false}
+gos 1:loc.ashbridge.guild_hall:local: 2:loc.mossback_warrens:dungeon:road
+scene.at = realm.duskreach | moves loc.ashbridge.guild_hall -> realm.duskreach
+bandit npc.leader at undefined present true
+rejected []
+corrections []
+pulse.outcome {"v":2,"turn":3,"rolled":true,"open":true,"kind":"danger","narrated":"likely","heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"features":0,"objects":0,"places":0,"fight":false,"rejected_pulse":0},"halt":true,"stop":"realm.duskreach"}
+
+== halt-arrive-target-too
+resolutions 1:authorized 2:authorized
+pulse {"exposure":"travel","open":true,"kind":"danger","halt":true,"passing":false}
+gos 1:loc.ashbridge.guild_hall:local: 2:loc.mossback_warrens:dungeon:road
+scene.at = realm.duskreach | moves loc.ashbridge.guild_hall -> realm.duskreach
+bandit npc.leader at undefined present true
+rejected [ 'road_halt: undefined', 'arrival_evidence: undefined' ]
+corrections [
+  "Alaric did not reach Mossback Warrens in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (Duskreach); what he does next is his decision.",
+  'An arrival was reported without its arrive event. Use the confirmed location; no implicit travel was booked.'
+]
+pulse.outcome {"v":2,"turn":3,"rolled":true,"open":true,"kind":"danger","narrated":"likely","heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"features":0,"objects":0,"places":0,"fight":false,"rejected_pulse":0},"halt":true,"stop":"realm.duskreach"}
+
+== passing
+resolutions 1:authorized 2:authorized
+pulse {"exposure":"travel","open":true,"kind":"meeting","halt":false,"passing":true}
+gos 1:loc.ashbridge.guild_hall:local: 2:loc.mossback_warrens:dungeon:
+scene.at = loc.mossback_warrens | moves loc.ashbridge.guild_hall -> realm.duskreach -> loc.mossback_warrens
+bandit npc.leader at realm.duskreach present false
+rejected []
+corrections []
+pulse.outcome {"v":2,"turn":3,"rolled":true,"open":true,"kind":"meeting","narrated":"likely","heuristic":true,"persisted":{"threads":0,"npc_reentries":0,"persons":1,"creatures":0,"features":0,"objects":0,"places":0,"fight":false,"rejected_pulse":0},"halt":false,"passing_point":"realm.duskreach","arrived_after_passing":true}

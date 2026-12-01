@@ -1,0 +1,6 @@
+T1 interrupt {"seq":1,"kind":"sleep","after_min":72,"of_min":120,"at_end":false,"cause":"danger","minute":1392,"later":0}
+T1 after reply: wolves [ 'mon.wolves_1', 'mon.wolves_2' ] concealed [] rejected []
+T2: concealed [] encounter false
+T3: concealed [] encounter false
+T4: concealed [] encounter false
+T5 attack: encounter true ambush = false rejected []

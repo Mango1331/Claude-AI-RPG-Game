@@ -1,0 +1,12 @@
+
+== quiet: go mode=travel with=undefined along=undefined followers=undefined halt=undefined | pulse exposure=travel open=false halt=false
+scene.at loc.test_ford moves loc.test_ford | Bren present: false Bren.at: loc.ashbridge.guild_hall | rejected []
+
+== passing: go mode=travel with=undefined along=undefined followers=undefined halt=undefined | pulse exposure=travel open=true halt=false
+scene.at realm.duskreach moves realm.duskreach | Bren present: false Bren.at: loc.ashbridge.guild_hall | rejected []
+
+== halt: go mode=travel with=undefined along=undefined followers=undefined halt=road | pulse exposure=travel open=true halt=true
+scene.at realm.duskreach moves realm.duskreach | Bren present: false Bren.at: loc.ashbridge.guild_hall | rejected []
+
+== halt to Blackgate (road): go mode=continue with=["npc.bren"] along=true followers=undefined halt=road | pulse exposure=travel open=true halt=true
+scene.at realm.duskreach moves realm.duskreach | Bren present: true Bren.at: loc.ashbridge.guild_hall | rejected []

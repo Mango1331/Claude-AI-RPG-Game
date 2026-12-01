@@ -1,0 +1,12 @@
+
+== arrive-first: scene.at=realm.duskreach moves=realm.duskreach
+rejected []
+corrections []
+
+== person-first: scene.at=realm.duskreach moves=realm.duskreach
+rejected []
+corrections []
+
+== detail arrive-first
+npcs present: [ 'pc', 'npc.leader' ] created: [ 'npc.leader' ]
+answer sent (wire): [["arrive",null],["person.new",null]]

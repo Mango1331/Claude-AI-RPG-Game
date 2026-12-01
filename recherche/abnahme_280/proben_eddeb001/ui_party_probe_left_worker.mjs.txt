@@ -1,0 +1,15 @@
+baseline (all ordinary)                        ok true | owed 10,10,10,10 | paid 10,10,10,10 | pc keeps 10 | payout 50 | owedTotal+pcShare 40
+ordinary Doran LEFT before turn-in             ok true | owed 10,10,10,10 | paid 0,10,10,10 | pc keeps 20 | payout 50 | owedTotal+pcShare 40
+fee(half) Doran present                        ok true | owed 25,6,6,6 | paid 25,6,6,6 | pc keeps 7 | payout 50 | owedTotal+pcShare 43
+fee(half) Doran LEFT before turn-in            ok true | owed 0,13,12,12 | paid 0,13,12,12 | pc keeps 13 | payout 50 | owedTotal+pcShare 37
+fee(cp 10) Doran LEFT before turn-in           ok true | owed 0,13,12,12 | paid 0,13,12,12 | pc keeps 13 | payout 50 | owedTotal+pcShare 37
+ordinary Doran DEAD                            ok true | owed 10,10,10,10 | paid 0,10,10,10 | pc keeps 20 | payout 50 | owedTotal+pcShare 40
+payout 51 ordinary x4                          ok true | owed 10,10,10,10 | paid 10,10,10,10 | pc keeps 11 | payout 51 | owedTotal+pcShare 40
+payout 53 ordinary x4                          ok true | owed 10,11,11,10 | paid 10,11,11,10 | pc keeps 11 | payout 53 | owedTotal+pcShare 42
+payout 3 ordinary x4                           ok true | owed 0,1,1,0 | paid 0,1,1,0 | pc keeps 1 | payout 3 | owedTotal+pcShare 2
+payout 51 half Doran                           ok true | owed 25,7,6,6 | paid 25,7,6,6 | pc keeps 7 | payout 51 | owedTotal+pcShare 44
+  brenna agreement {"combat":true,"quest":null,"text":"Travel and fight together; equal shares of shared quest work. Personal gear stays personal."} accepted member {"who":"npc.brenna","mode":"follow","at":"loc.glassmere.guild_hall","request":null,"previous":0,"source":{"actor":"pc","quote":"#party invite npc.brenna,npc.sera,npc.tam","turn":8,"at":"loc.glassmere.
+two halves (Doran, Brenna) payout 51           ok true | owed 25,7,6,6 | paid 25,7,6,6 | pc keeps 7 | payout 51 | owedTotal+pcShare 44
+members [["npc.doran","follow","party.npc.doran.7.3ad10252",null],["npc.brenna","follow","party.npc.brenna.090d61c4",true],["npc.sera","follow","party.npc.sera.090d61c4",true],["npc.tam","follow","party.npc.tam.090d61c4",true]]
+agreements [["party.npc.doran.7.3ad10252","npc.doran","accepted","quest.clear_glimmerdeep_grotto_level_1",null,null,null],["party.npc.brenna.090d61c4","npc.brenna","accepted",null,null,null,true],["party.npc.sera.090d61c4","npc.sera","accepted",null,null,null,true],["party.npc.tam.090d61c4","npc.tam","accepted",null,null,null,true]]
+standard_workers ["npc.brenna","npc.sera","npc.tam"] party_work {"loc.glimmerdeep_grotto/1/1/beetles":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"],"loc.glimmerdeep_grotto/1/1/slimes":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"],"loc.glimmerdeep_grotto/1/1/queen":["pc","npc.brenna","npc.doran","npc.sera","npc.tam"]}

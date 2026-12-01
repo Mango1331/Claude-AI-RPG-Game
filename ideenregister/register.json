@@ -2588,10 +2588,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19",
-   "beobachtung": "Fable F4 und V5: temporäre unseen-Verborgenheit kann über Fenster hinaus wirken; Halt- und Unterwegs-Anweisungen konsolidieren."
+   "beobachtung": "Fable F4 und V5: temporäre unseen-Verborgenheit kann über Fenster hinaus wirken; Halt- und Unterwegs-Anweisungen konsolidieren. .280 (502b4c76): F4 behoben (das unseen des Fensters gilt nur in seiner Antwort, ENT-312); V5 behoben (Haltanweisung ohne Ankunft, kein doppelter Unterwegs-Hinweis). Die dreifache Nennung des Halts bleibt."
   },
   {
    "id": "WELT-02",
@@ -2668,10 +2672,14 @@
     [
      "Dungeon-/Quest-Gegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_DUNGEONS_QUESTS_EREIGNISARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-dungeon-quest-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten."
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-05 behoben. Ein vor dem Aufbruch erzählter Neuer bleibt trotz Halt am Ausgangsort; die Bezeichnung des Neuen („road guard“) ist kein Wegwort; nach dem Satz der Ankunft Erzählte stehen am Ziel. F5 damit abgedeckt, Fables Probe noch nicht wiederholt; F1–F4 und F6 offen. Dungeon B3: tatsächliche Etappe und erster Halt einschließlich Encounter/Falle an dieselbe autoritative Reisegrundlage anbinden; bereits laufende .280 nicht doppelt bearbeiten. .280 (502b4c76): F1–F3 und F5 behoben: eine Etappe bestimmt Fenster, Start, Halt und Fortsetzung (V4); die Meldung des Halts ist der Halt; das bekannte Ziel bleibt nach Halt oder Unterwegs-Ereignis; der Ort eines Neuen kommt aus der Meldung (Extractorregel 44), keine Wegwörter mehr."
   },
   {
    "id": "WELT-03",
@@ -2730,10 +2738,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "W7, 6a, U02/U04/U08",
-   "beobachtung": "Fable F6: offene Ortsnamen ohne explizites open können als Gebäude gelten. Schutz/Sicherheit aus echten Ortsmerkmalen, gemeinsamer Fallback mit Ortsklassifikation."
+   "beobachtung": "Fable F6: offene Ortsnamen ohne explizites open können als Gebäude gelten. Schutz/Sicherheit aus echten Ortsmerkmalen, gemeinsamer Fallback mit Ortsklassifikation. .280 (502b4c76): F6 behoben: das Kopfnomen des Namens entscheidet, gemeinsam mit dem Dach einer Pause draußen."
   },
   {
    "id": "WELT-04",
@@ -3187,10 +3199,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt."
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt. .280 (502b4c76): F2, F3 und F7 behoben (Fortsetzung, Etappe nach lokalem Schritt, folgende Begleiter gehen auf jedem Schritt mit, ENT-313)."
   },
   {
    "id": "WELT-10",
@@ -3294,10 +3310,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "AIR Z. 64",
-   "beobachtung": "watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens. Fable F4/F6 und V1/W8: temporäres unseen von echter Verborgenheit trennen, Ortsmerkmale statt Namensunterstrings; falsche Wach-/Schutzdeutung als Befund, typisierte Evidenz später gezielt. Wach-Gegenwert unverändert."
+   "beobachtung": "watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens. Fable F4/F6 und V1/W8: temporäres unseen von echter Verborgenheit trennen, Ortsmerkmale statt Namensunterstrings; falsche Wach-/Schutzdeutung als Befund, typisierte Evidenz später gezielt. Wach-Gegenwert unverändert. .280 (502b4c76): F4 und F6 behoben; V1 (Wach- und Unterstandswörter, typisierte Felder) bleibt offen."
   },
   {
    "id": "WELT-12",
@@ -3991,10 +4011,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Auf .276 zeigt Weiter weg bereits Asterhall und Glimmerdeep, obwohl die Begrüßung nur Glassmere und Caelreth nennt. Fable F13: Erstmeldung eines unbekannten Orts doppelt gebucht (reportPlace); kleiner Idempotenzfix offen."
+   "beobachtung": "Auf .276 zeigt Weiter weg bereits Asterhall und Glimmerdeep, obwohl die Begrüßung nur Glassmere und Caelreth nennt. Fable F13: Erstmeldung eines unbekannten Orts doppelt gebucht (reportPlace); kleiner Idempotenzfix offen. .280 (502b4c76): F13 behoben: die erste Ortsmeldung einmal."
   },
   {
    "id": "WELT-24",
@@ -4325,10 +4349,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten. Korrekturpaket GPT-279 (eddeb001): GPT-279-02–04 behoben. Ein Dokument trägt nur, was sein Datensatz nennt, und muss als geschehen gelesen erzählt sein, auch im allgemeinen Lernpfad. Zitate gehören dem Sprecher ihres Begleitsatzes. Die gemeldete Aussage selbst muss vor dem Abschied liegen. F8–F11 offen. Fachplan F: 2/2 Kurznamen-Rückkehrproben erzeugen Doppelperson; voller Name kann Rückkehr blockieren. F-P5-A mit legitimer Identitätsbindung, gleichnamige neue Personen und distinct_from erhalten; Namenswissen getrennt. .280 (502b4c76): F8–F11 und die GPT-Gegenproben behoben: eine Selbstvorstellung (pcSaysName) für Engine und Lernpfad, eine Liste der Namensprädikate, Leser und Sprecher aus dem eigenen Satzteil bzw. Begleitsatz mit Sprechverb, Aussage vor Abschied im Sinn (thread.said), voller Name als ein Platzhalter. V2 (übersehene Quellen) bleibt Beobachtung."
   },
   {
    "id": "NPC-03",
@@ -4966,7 +4994,7 @@
    },
    "besitzstand": ".278 C-0 (C1-B, C3-A, C5-B, C7-A, C10-B): keine leere Haltung, Engine-Haltung ab ±20 nach dem Namenswissen; last personal vor Kampfbericht, Kreaturtod nur bei Fokuswort; Begleiterblock je anwesendem Mitglied; Gleichstand nach Salienz und persönlichem Moment; Rollenschutz (experience/doing, Berufswechsel ersetzt); Request-Erhalt (Update als report)",
    "rest": "",
-   "beobachtung": "User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“). Fable F11/F12: doing-Fakten bleiben dauerhaft, gemischte Berufsangaben falsch gelesen; Treffpunktänderung durch Wortliste fehlerhaft. Tätigkeitsspeicherung gezielt korrigieren, typisierte Änderung mit C1/C2 planen.",
+   "beobachtung": "User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“). Fable F11/F12: doing-Fakten bleiben dauerhaft, gemischte Berufsangaben falsch gelesen; Treffpunktänderung durch Wortliste fehlerhaft. Tätigkeitsspeicherung gezielt korrigieren, typisierte Änderung mit C1/C2 planen. .280 (502b4c76): F11 behoben (Tätigkeit mit der Szene, Rollenteil einer gemischten Beschreibung); F12 bleibt C1/C2.",
    "bedingung": "C Stufe 0 nach .277-Abnahme und User22; gemeinsamer späterer Fachplan mit NPC-14. Keine feste Buildnummer oder Zahl zusätzlicher Usertests beschlossen.",
    "leitplanke": "D2/D3/D13, Wissensgrenzen, tatsächliche Namensetiketten und sichtbarer Spielerbesitzstand wahren. Keine neuen Modellaufrufe, keine zweite Datenbank, keine pauschale Budgeterhöhung; +79/+94 Tokens im Prototyp sind Schätzung, tatsächliche Gesamtpromptkosten und verdrängte Felder messen. Mechanisch notwendige Abschnitte nicht verdrängen.",
    "einwaende": [],
@@ -5055,6 +5083,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ]
   },
@@ -5268,7 +5300,7 @@
    },
    "besitzstand": "",
    "rest": "Eigene konkret ausgesprochene Absicht mit belegtem Ort, gegebenenfalls Zeitfenster und Quelle; Gewohnheit und unverbindliche Möglichkeit separat behandeln, kein Terminversprechen erfinden. Absichtsänderung/Widerruf möglich, Ablauf nur Historie. Optional ein Initiative-Anlass aus Absprache, belegtem Wiedersehen, Dankbarkeit, Absicht oder tatsächlich eingetretener Lage; gemeinsamer Hinweisplatz mit WELT-06. Sperre an stabile Anlass-ID und tatsächliche soziale Begegnung statt scene.since oder Raumwechsel binden.",
-   "beobachtung": "Korpus: `agenda` 2-mal gebucht; 17 von 81 NPCs persönlicher Läufe mehrfach anwesend; Prototyp Experiment 05: 0–3 Hinweise je persönlicher Kampagne, 8/37 Züge im sozialen Langlauf; User18: Treffabsicht ging verloren. Fable F12/V1: ausdrückliche belegte Änderung eines Treffpunkts statt CHANGE-Wortliste mit C-Paketen abstimmen.",
+   "beobachtung": "Korpus: `agenda` 2-mal gebucht; 17 von 81 NPCs persönlicher Läufe mehrfach anwesend; Prototyp Experiment 05: 0–3 Hinweise je persönlicher Kampagne, 8/37 Züge im sozialen Langlauf; User18: Treffabsicht ging verloren. Fable F12/V1: ausdrückliche belegte Änderung eines Treffpunkts statt CHANGE-Wortliste mit C-Paketen abstimmen. .280 (502b4c76): F12 in .280 nicht bearbeitet (C1/C2 zugeordnet).",
    "bedingung": "C Stufe 2 mit B2 (U4/U5/U12) und nach sinnvoller C0/C1-Grundlage; abgeleitete Weiterentwicklung erst mit WELT-22.",
    "leitplanke": "Keine automatische Anwesenheit, Teleport, Quote, Tick, Tagesplan oder neuer PULSE-Wurf. Kein Pflichtgespräch oder Spielerauftrag. Narrator frei, Hinweis zu ignorieren; anwesende NPCs dürfen unabhängig von PULSE natürlich reden/handeln. Keine Wortlisten als alleiniger Nachweis für Warnung oder Dankbarkeit; tatsächliche Wahrnehmung, Quelle, Zeit und Ort beachten.",
    "einwaende": [],
@@ -5331,6 +5363,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ]
   },
@@ -5423,10 +5459,14 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität."
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen. Korrekturpaket GPT-279 (eddeb001): GPT-279-01 behoben. Ein nicht buchbarer Anteil bleibt Gespräch, gleich ob der Planner invite oder offer meldet; sein Gegenvorschlag zählt nach seinem eigenen Zitat. F7, F18/F19 und V3 offen. Dungeon B5/R7: Partyarbeitsschlüssel aus tatsächlicher Etageninstanz; Return Stone versetzt nur Alaric, tatsächliche Trennung vorab transparent und konsistent buchen. Wirtschaftsreview I2: Begleiterhandel aus tatsächlich persönlicher Börse und konkretem Besitz beider Parteien, kein Münzerzeugen/-verlust. WP2-A kurzfristig, kein autonomes Shopping oder neue E7-Freigabe. B6 Munition pro Besitzer; B7 echte Ausrüstungsidentität. .280 (502b4c76): F7, F14, F18, F19, R7 und V3 behoben: Anteile nur im Anteilskontext, gemischt bleibt Gespräch; eine Buchung beim Austritt für Abschied und Entfernen, vor der Abgabebereitschaft der gewöhnliche Anteil (FV1); Anweisung innerhalb vereinbarter Führung ohne Modellaufruf und Zug (FV2)."
   },
   {
    "id": "PARTY-02",
@@ -5870,10 +5910,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
-   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet."
+   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet. .280 (502b4c76): F17 nach FV4 und V3 nach FV2 behoben."
   },
   {
    "id": "KAMPF-02",
@@ -6156,10 +6200,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "K7, U01 Z4/Z14, U05B",
-   "beobachtung": "Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“ Fable W11: gemeinsame Geometrie später nach fachlicher Klärung; aktuell Solo und Gruppe mechanisch unverändert. FV4 explizites räumliches Band vs Gegnerziel."
+   "beobachtung": "Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“ Fable W11: gemeinsame Geometrie später nach fachlicher Klärung; aktuell Solo und Gruppe mechanisch unverändert. FV4 explizites räumliches Band vs Gegnerziel. .280 (502b4c76): FV4 für die Kampferöffnung umgesetzt (gewählter Gegner folgt, gewähltes Band bleibt)."
   },
   {
    "id": "KAMPF-07",
@@ -6374,10 +6422,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
-   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert. Fable G1/G2 bestätigt einheitliche Linienrechnung und Angriffs-Trockenlauf; R3 Begleiterlast und R4 Deckung nach Zielwechsel beobachten. Keine Sprint-/Bindungs-/Abfangänderung; FV3/FV4."
+   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert. Fable G1/G2 bestätigt einheitliche Linienrechnung und Angriffs-Trockenlauf; R3 Begleiterlast und R4 Deckung nach Zielwechsel beobachten. Keine Sprint-/Bindungs-/Abfangänderung; FV3/FV4. .280 (502b4c76): FV4 umgesetzt; FV3 (gemeinsame Geometrie) bleibt späterer Arbeit."
   },
   {
    "id": "KAMPF-10",
@@ -6557,10 +6609,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
-   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf."
+   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf. .280 (502b4c76): F17 behoben; die Vorschau nennt Gegner, die vorher handeln können."
   },
   {
    "id": "KAMPF-13",
@@ -10445,10 +10501,14 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten. Korrekturpaket GPT-279 (eddeb001): ENT-310 umgesetzt. Die Kampflinie ist eine passive Übersicht (Marken und Namen, keine Knöpfe, keine HP); die Auswahl in der Tabelle hebt die Marke hervor. F16 offen. WP4-A im HUD/Befehl konsistent anzeigen; U7 System-TAKE .276 bleibt bewusst strenger, I6 Skillname statt Roh-ID als kleiner Komfortpunkt. .280 (502b4c76): F16 behoben (erste gebuchte Position); U1 behoben (Altpanel nur mit seiner Einstellung erzeugt)."
   },
   {
    "id": "UI-02",
@@ -10734,10 +10794,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview und Featherless-Recherche",
      "recherche/AVERETH_FACHPLAN_F_PERFORMANCE_UND_LANGZEITARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-f"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
-   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe."
+   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten. Fachplan F F0: randomUUID ohne Fallback bei nicht sicherem LAN-Kontext; geeignete ID-Erzeugung und ehrliche Einschränkung tabübergreifender Locks. Keine zusätzliche Produktfreigabe. .280 (502b4c76): F15, F17 und V3 behoben: Taktikanfrage im Entwurf nur im Kampf, „Anweisen“ bei vereinbarter Führung mit behaltenem Entwurf, englische Erzählerzeile."
   },
   {
    "id": "UI-08",
@@ -13302,7 +13366,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen. Fachplan F: 143/143 historische Anzeigen auf .277 rekonstruierbar, 50–62 % Anzeigen inkl. Swipes; Offline-Entlastung −43 % Speicherzeit. Fünf Speicherungen je Zug aus Code abgeleitet; Hostwartezeit nicht gemessen. 20 Antworten als Richtwert; Diagnose-/Originaldaten erhalten, aktueller Renderer/Revisionspfad prüfen; weniger Saves nur mit Beweis. HTTP-Fallback ohne falsches Lock-Versprechen. Dungeon-Historie, Leistungs-/Erstsiegbelege und Revisionen sind mechanische Daten, keine kürzbaren alten Anzeigen; F12/F6 nicht zur Entfernung solcher Belege nutzen. T5/T6: alte Angebote/PP-Schlüssel/career.seen mechanisch relevante Historie nicht blind kürzen; Revisionsbeweis/gleichwertige Einmaligkeit erhalten. .280 (502b4c76): Fable U1 umgesetzt (Altpanel nicht mehr gespeichert); die Persistenzarbeit von F2 bleibt offen.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -13360,6 +13424,10 @@
     [
      "Wirtschafts-/Gegenstands-/Progressionsgegenreview: bestätigte Entscheidungen und Paketzuordnung",
      "recherche/AVERETH_FABLE_REVIEW_WIRTSCHAFT_GEGENSTAENDE_PROGRESSION.md#bestaetigte-nutzerentscheidungen-wirtschaft-gegenstaende-progression"
+    ],
+    [
+     "Abnahme .280 (technische Restkorrekturen, 502b4c76)",
+     "recherche/AVERETH_280_TECHNISCHE_RESTKORREKTUREN_ABNAHME_UND_INSTALLATION.md#2-abdeckungsmatrix"
     ]
    ]
   },

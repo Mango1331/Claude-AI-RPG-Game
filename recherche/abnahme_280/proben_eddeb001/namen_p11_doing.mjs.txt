@@ -1,0 +1,9 @@
+woodcutter occupation: [ 'woodcutter' ] | current "doing" facts: [
+  'carrying crates to the wharf',
+  'sweeping the hall floor',
+  'counting coin for the evening tally'
+]
+clerk occupation: [ 'Guild clerk' ] | experience: [ 'Guild scribe, once a soldier' ]
+- the woodcutter doing sweeping the hall floor
+- the woodcutter doing carrying crates to the wharf
+- the woodcutter doing counting coin for the evening tally

@@ -1,0 +1,21 @@
+Bishop's Square                          exposure=inside  frame=inside  pause=safe    crowd=0
+Temple Square                            exposure=inside  frame=inside  pause=safe    crowd=0
+Chapel Street                            exposure=inside  frame=inside  pause=safe    crowd=0
+Mill Lane                                exposure=inside  frame=inside  pause=safe    crowd=0
+Tower Bridge                             exposure=inside  frame=inside  pause=safe    crowd=0
+Mushroom Green                           exposure=inside  frame=inside  pause=safe    crowd=0
+Marshall's Yard                          exposure=inside  frame=inside  pause=safe    crowd=0
+Whitehall Street                         exposure=inside  frame=inside  pause=safe    crowd=0
+Guildhall Square                         exposure=inside  frame=inside  pause=safe    crowd=0
+Market Hall Steps                        exposure=inside  frame=inside  pause=safe    crowd=0
+Keep Gate                                exposure=inside  frame=inside  pause=safe    crowd=0
+Fish Market                              exposure=open    frame=street  pause=street  crowd=3
+the weapon shop on the market square     exposure=inside  frame=inside  pause=safe    crowd=0
+Maren's millhouse                        exposure=inside  frame=inside  pause=safe    crowd=0
+Old Well                                 exposure=null    frame=inside  pause=street  crowd=0
+Riverside Wharf                          exposure=open    frame=street  pause=street  crowd=3
+the Tannery Rows                         exposure=inside  frame=inside  pause=safe    crowd=0
+Stable Yard                              exposure=inside  frame=inside  pause=safe    crowd=0
+Inn Yard of the Gilded Carp              exposure=inside  frame=inside  pause=safe    crowd=0
+the alley behind the tavern              exposure=inside  frame=inside  pause=safe    crowd=0
+Fountain Court                           exposure=null    frame=inside  pause=street  crowd=0

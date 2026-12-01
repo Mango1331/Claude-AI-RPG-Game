@@ -1,0 +1,545 @@
+{
+  "checks": {
+    "playedLive": true,
+    "reachLive": true,
+    "lineRendered": true,
+    "linePassive": true,
+    "sanitizedKept": true,
+    "wideShowsLine": true,
+    "targetMarked": true,
+    "toTarget": true,
+    "reachMarked": true,
+    "draftMade": true,
+    "noCallsForMarking": true,
+    "narrowLine": true,
+    "askShown": true,
+    "noClaimBefore": true,
+    "askedAsTurn": true,
+    "ownDecision": true,
+    "draftGone": true,
+    "declineBooksNothing": true,
+    "reload": true,
+    "leadOffered": true,
+    "leadNoCallNoTurn": true,
+    "leadKeepsDraft": true,
+    "leadThenOwnAction": true
+  },
+  "notes": {
+    "played": {
+      "purposes": [
+        "narrator",
+        "extract"
+      ],
+      "records": [
+        {
+          "actor": "mon.mossback_warrens_c1_l1_e3",
+          "kind": "move"
+        },
+        {
+          "actor": "mon.mossback_warrens_c1_l1_e3",
+          "kind": "attack"
+        },
+        {
+          "actor": "npc.dole",
+          "kind": "attack"
+        },
+        {
+          "actor": "pc",
+          "kind": "attack"
+        },
+        {
+          "actor": "pc",
+          "kind": "move"
+        },
+        {
+          "actor": "mon.mossback_warrens_c1_l1_e3",
+          "kind": "attack"
+        },
+        {
+          "actor": "npc.dole",
+          "kind": "attack"
+        }
+      ]
+    },
+    "fight": {
+      "x": {
+        "pc": -1,
+        "npc.dole": 1,
+        "mon.mossback_warrens_c1_l1_e3": 1
+      },
+      "r2": [
+        {
+          "kind": "attack",
+          "targets": [
+            "npc.dole"
+          ]
+        }
+      ]
+    },
+    "seeded": {
+      "classes": "custom-avereth-line",
+      "cells": 7,
+      "markers": 3,
+      "ghosts": 1,
+      "names": [
+        "Alaric",
+        "Dole",
+        "Palisade Chief"
+      ],
+      "lineButtons": 0,
+      "lineHp": false,
+      "moves": "",
+      "bands": {
+        "pc": {
+          "npc.dole": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "MEDIUM"
+        },
+        "npc.dole": {
+          "pc": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "ENGAGED"
+        },
+        "mon.mossback_warrens_c1_l1_e3": {
+          "pc": "MEDIUM",
+          "npc.dole": "ENGAGED"
+        }
+      },
+      "trackShown": true,
+      "tableShown": true,
+      "sideways": false,
+      "range": "",
+      "pressed": {
+        "mon.mossback_warrens_c1_l1_e3": [
+          "false"
+        ],
+        "npc.dole": [
+          "false"
+        ]
+      },
+      "chosen": {
+        "chief": 0,
+        "dole": 0
+      },
+      "toDole": "",
+      "toChief": "",
+      "longCell": "linear-gradient(rgba(204, 166, 98, 0.5), rgba(204, 166, 98, 0.5))",
+      "ask": {
+        "hidden": false,
+        "inPanel": true,
+        "summary": "Taktik an Dole …",
+        "button": "Fragen und Zug abwarten",
+        "note": "Fragen ist Alarics Zug: Er wartet ab. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht. „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.",
+        "options": [
+          [
+            "npc.dole target mon.mossback_warrens_c1_l1_e3",
+            "Ziel bevorzugen · Palisade Chief"
+          ],
+          [
+            "npc.dole protect pc",
+            "Person schützen · Alaric"
+          ],
+          [
+            "npc.dole independent",
+            "Ohne Ziel- oder Schutzpriorität"
+          ]
+        ]
+      },
+      "sendRow": false,
+      "status": "Gespeichert"
+    },
+    "marked": {
+      "classes": "custom-avereth-line",
+      "cells": 7,
+      "markers": 3,
+      "ghosts": 1,
+      "names": [
+        "Alaric",
+        "Dole",
+        "Palisade Chief"
+      ],
+      "lineButtons": 0,
+      "lineHp": false,
+      "moves": "",
+      "bands": {
+        "pc": {
+          "npc.dole": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "MEDIUM"
+        },
+        "npc.dole": {
+          "pc": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "ENGAGED"
+        },
+        "mon.mossback_warrens_c1_l1_e3": {
+          "pc": "MEDIUM",
+          "npc.dole": "ENGAGED"
+        }
+      },
+      "trackShown": true,
+      "tableShown": true,
+      "sideways": false,
+      "range": "3",
+      "pressed": {
+        "mon.mossback_warrens_c1_l1_e3": [
+          "true"
+        ],
+        "npc.dole": [
+          "false"
+        ]
+      },
+      "chosen": {
+        "chief": 2,
+        "dole": 0
+      },
+      "toDole": "to Palisade Chief: ENGAGED",
+      "toChief": "",
+      "longCell": "linear-gradient(rgba(212, 174, 104, 0.85), rgba(212, 174, 104, 0.85))",
+      "ask": {
+        "hidden": false,
+        "inPanel": true,
+        "summary": "Taktik an Dole …",
+        "button": "Statt der Aktion fragen",
+        "note": "Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht. „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.",
+        "options": [
+          [
+            "npc.dole target mon.mossback_warrens_c1_l1_e3",
+            "Ziel bevorzugen · Palisade Chief"
+          ],
+          [
+            "npc.dole protect pc",
+            "Person schützen · Alaric"
+          ],
+          [
+            "npc.dole independent",
+            "Ohne Ziel- oder Schutzpriorität"
+          ]
+        ]
+      },
+      "sendRow": true,
+      "status": "Gespeichert"
+    },
+    "narrow": {
+      "classes": "custom-avereth-line",
+      "cells": 7,
+      "markers": 3,
+      "ghosts": 1,
+      "names": [
+        "Alaric",
+        "Dole",
+        "Palisade Chief"
+      ],
+      "lineButtons": 0,
+      "lineHp": false,
+      "moves": "",
+      "bands": {
+        "pc": {
+          "npc.dole": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "MEDIUM"
+        },
+        "npc.dole": {
+          "pc": "MEDIUM",
+          "mon.mossback_warrens_c1_l1_e3": "ENGAGED"
+        },
+        "mon.mossback_warrens_c1_l1_e3": {
+          "pc": "MEDIUM",
+          "npc.dole": "ENGAGED"
+        }
+      },
+      "trackShown": true,
+      "tableShown": true,
+      "sideways": false,
+      "range": "3",
+      "pressed": {
+        "mon.mossback_warrens_c1_l1_e3": [
+          "true"
+        ],
+        "npc.dole": [
+          "false"
+        ]
+      },
+      "chosen": {
+        "chief": 2,
+        "dole": 0
+      },
+      "toDole": "to Palisade Chief: ENGAGED",
+      "toChief": "",
+      "longCell": "linear-gradient(rgba(212, 174, 104, 0.85), rgba(212, 174, 104, 0.85))",
+      "ask": {
+        "hidden": false,
+        "inPanel": true,
+        "summary": "Taktik an Dole …",
+        "button": "Statt der Aktion fragen",
+        "note": "Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht. „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.",
+        "options": [
+          [
+            "npc.dole target mon.mossback_warrens_c1_l1_e3",
+            "Ziel bevorzugen · Palisade Chief"
+          ],
+          [
+            "npc.dole protect pc",
+            "Person schützen · Alaric"
+          ],
+          [
+            "npc.dole independent",
+            "Ohne Ziel- oder Schutzpriorität"
+          ]
+        ]
+      },
+      "sendRow": true,
+      "status": "Gespeichert"
+    },
+    "asked": {
+      "length": 47,
+      "errors": 0,
+      "failures": 0,
+      "member": {
+        "who": "npc.dole",
+        "mode": "follow",
+        "at": "loc.mossback_warrens.l1_s4",
+        "request": null,
+        "previous": 1,
+        "source": {
+          "actor": "npc.dole",
+          "decision": "accept",
+          "request": "tactic.7b25ff88",
+          "quote": "#party tactic npc.dole protect pc",
+          "at": "loc.mossback_warrens.l1_s4",
+          "turn": 20
+        },
+        "agreement": "party.npc.dole.289152c8",
+        "standard": true,
+        "combat": true,
+        "priority": {
+          "kind": "protect",
+          "target": "pc"
+        },
+        "watch": false,
+        "formation": null,
+        "revision": 2,
+        "lastSeen": {
+          "turn": 19,
+          "minute": 880,
+          "at": "loc.mossback_warrens.l1_s3",
+          "sheet": {
+            "level": 3,
+            "class": null,
+            "training": "untrained",
+            "stats": {
+              "STR": 10,
+              "VIT": 10,
+              "AGI": 7,
+              "INT": 5,
+              "PER": 5,
+              "WIL": 5
+            },
+            "skills": {},
+            "equipment": {
+              "weapon": {
+                "id": "npc_weapon",
+                "name": "S axe",
+                "slot": "weapon",
+                "family": "melee",
+                "atk": 6,
+                "matk": 0,
+                "object": "obj.npc.dole.weapon"
+              }
+            },
+            "inventory": {},
+            "coin_cp": 4,
+            "xp": 62,
+            "free_points": 0,
+            "hp": 74,
+            "mp": 60,
+            "sta": 100,
+            "template": "laborer",
+            "generated": {
+              "from": "npc_templates.json ruleset_2",
+              "status": "proposed",
+              "ruleset": 2,
+              "training": "untrained",
+              "starters": [],
+              "class_basis": "none",
+              "stat_basis": [
+                "STR",
+                "VIT"
+              ],
+              "weapon_family": "melee",
+              "rank": "F",
+              "temperament": "cautious",
+              "weapon": "established"
+            }
+          },
+          "status": "alive"
+        },
+        "spans": [
+          {
+            "from": {
+              "turn": 9,
+              "minute": 570,
+              "at": "loc.ashbridge.guild_hall"
+            }
+          }
+        ]
+      },
+      "round": 3,
+      "lastUser": "#party tactic npc.dole protect pc",
+      "outcome": {
+        "party_answer": "Dole agreed to protect Alaric (strike whoever attacks them; no intercepting blows)",
+        "records": [
+          {
+            "actor": "pc",
+            "kind": "hold"
+          },
+          {
+            "actor": "mon.mossback_warrens_c1_l1_e3",
+            "kind": "attack"
+          }
+        ]
+      },
+      "purposes": [
+        "party_decision",
+        "narrator",
+        "extract"
+      ]
+    },
+    "lead": {
+      "ask": {
+        "hidden": false,
+        "inPanel": true,
+        "summary": "Anweisung an Dole …",
+        "button": "Anweisen",
+        "note": "Führung vereinbart: Die Anweisung gilt sofort und kostet keinen Zug; die gewählte Aktion bleibt und wird danach gesendet. Dole handelt in der eigenen Initiative. „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.",
+        "options": [
+          [
+            "npc.dole target mon.mossback_warrens_c1_l1_e3",
+            "Ziel bevorzugen · Palisade Chief"
+          ],
+          [
+            "npc.dole protect pc",
+            "Person schützen · Alaric"
+          ],
+          [
+            "npc.dole independent",
+            "Ohne Ziel- oder Schutzpriorität"
+          ]
+        ]
+      },
+      "sendRow": true,
+      "after": {
+        "purposes": [],
+        "member": {
+          "who": "npc.dole",
+          "mode": "follow",
+          "at": "loc.mossback_warrens.l1_s4",
+          "request": null,
+          "previous": 1,
+          "source": {
+            "actor": "pc",
+            "decision": "lead",
+            "request": "tactic.4125a704",
+            "quote": "#party tactic npc.dole protect pc",
+            "at": "loc.mossback_warrens.l1_s4",
+            "turn": 20
+          },
+          "agreement": "party.npc.dole.289152c8",
+          "standard": true,
+          "combat": true,
+          "priority": {
+            "kind": "protect",
+            "target": "pc"
+          },
+          "watch": false,
+          "formation": null,
+          "revision": 2,
+          "lastSeen": {
+            "turn": 19,
+            "minute": 880,
+            "at": "loc.mossback_warrens.l1_s3",
+            "sheet": {
+              "level": 3,
+              "class": null,
+              "training": "untrained",
+              "stats": {
+                "STR": 10,
+                "VIT": 10,
+                "AGI": 7,
+                "INT": 5,
+                "PER": 5,
+                "WIL": 5
+              },
+              "skills": {},
+              "equipment": {
+                "weapon": {
+                  "id": "npc_weapon",
+                  "name": "S axe",
+                  "slot": "weapon",
+                  "family": "melee",
+                  "atk": 6,
+                  "matk": 0,
+                  "object": "obj.npc.dole.weapon"
+                }
+              },
+              "inventory": {},
+              "coin_cp": 4,
+              "xp": 62,
+              "free_points": 0,
+              "hp": 74,
+              "mp": 60,
+              "sta": 100,
+              "template": "laborer",
+              "generated": {
+                "from": "npc_templates.json ruleset_2",
+                "status": "proposed",
+                "ruleset": 2,
+                "training": "untrained",
+                "starters": [],
+                "class_basis": "none",
+                "stat_basis": [
+                  "STR",
+                  "VIT"
+                ],
+                "weapon_family": "melee",
+                "rank": "F",
+                "temperament": "cautious",
+                "weapon": "established"
+              }
+            },
+            "status": "alive"
+          },
+          "spans": [
+            {
+              "from": {
+                "turn": 9,
+                "minute": 570,
+                "at": "loc.ashbridge.guild_hall"
+              }
+            }
+          ]
+        },
+        "lastUser": "#party tactic npc.dole protect pc",
+        "round": 2,
+        "roundBefore": 2,
+        "sendRow": true
+      },
+      "status": "Gespeichert",
+      "sent": {
+        "purposes": [
+          "narrator",
+          "extract"
+        ],
+        "records": [
+          {
+            "actor": "pc",
+            "kind": "attack"
+          },
+          {
+            "actor": "mon.mossback_warrens_c1_l1_e3",
+            "kind": "attack"
+          }
+        ],
+        "member": {
+          "kind": "protect",
+          "target": "pc"
+        }
+      }
+    }
+  }
+}

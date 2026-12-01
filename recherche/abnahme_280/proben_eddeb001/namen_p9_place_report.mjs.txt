@@ -1,0 +1,5 @@
+target {"id":"loc.crownheart","name":"Crownheart","kind":"settlement","sub":"capital","parent":"realm.valedorn_crown","realm":"realm.valedorn_crown","tags":[],"by":"content","known":"unknown"}
+rejected: []
+events: {"id":"loc.crownheart","set":{"known":"reported"},"report":{"by":null,"how":"told","where":"three days north","turn":5,"minute":555}}
+        {"id":"loc.crownheart","set":{},"report":{"by":null,"how":"told","where":"three days north","turn":5,"minute":555}}
+loc.crownheart known = reported | reports: 2

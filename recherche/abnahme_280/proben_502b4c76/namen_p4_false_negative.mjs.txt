@@ -1,0 +1,6 @@
+indirect speech, teller reported => null world_rule: nobody here gave npc.pwood the name "Alaric": the reply does not have npc.pclerk say the name in their own words
+single-quote dialogue => null world_rule: nobody here gave npc.pwood the name "Alaric": the reply does not have npc.pclerk say the name in their own words
+clerk calls the name across the hall => null world_rule: nobody here gave npc.pwood the name "Alaric": the reply does not have npc.pclerk say the name in their own words
+plate read, called "tag" => null world_rule: nobody here gave npc.pwood the name "Alaric": the reply does not show npc.pwood reading or being shown his Guild plate
+PC speaks in the reply (narrator wrote his line) => null world_rule: nobody here gave npc.pwood the name "Alaric": his own message does not introduce him by this name to this person
+quote then action beat naming a knower (false positive?) => null world_rule: nobody here gave npc.pwood the name "Alaric": not said by him this turn, not said by someone here who knows it, not read on a document of his

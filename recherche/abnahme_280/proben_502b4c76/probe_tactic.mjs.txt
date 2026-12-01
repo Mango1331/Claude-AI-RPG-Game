@@ -1,0 +1,10 @@
+Hilfsmodell gefragt: 0 | taktische Führung vereinbart: true
+file://recherche/AVERETH_279_FABLE_CODE_REVIEW/probe_tactic.mjs:19
+console.log('Felder der Anfrage:', Object.keys(payload).join(', '));
+                                          ^
+
+TypeError: Cannot convert undefined or null to object
+    at Function.keys (<anonymous>)
+    at file://recherche/AVERETH_279_FABLE_CODE_REVIEW/probe_tactic.mjs:19:43
+
+Node.js v22.23.5

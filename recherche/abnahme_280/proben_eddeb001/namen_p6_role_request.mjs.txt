@@ -1,0 +1,18 @@
+occupation  | Guild clerk
+doing       | Guild clerk on the night desk tonight
+experience  | blacksmith, once a soldier
+experience  | former soldier, innkeeper of the Two Stools
+experience  | retired ferryman
+experience  | ferryman who has worked the weir for twenty years
+doing       | gate sergeant on this watch
+doing       | selling charms at the market
+occupation  | healer for the Guild
+occupation  | works the ferry now
+occupation  | is the new ferryman
+occupation  | quartermaster since the old one was appointed captain
+experience  | hunter who has seen the wolves
+REPLACED | recall_at loc.guild_hall | Mira still waits for Alaric at the Two Stools; he has not moved from the Guild hall
+REPLACED | recall_at loc.two_stools | Mira is now at the Two Stools waiting for Alaric
+REPLACED | recall_at loc.guild_hall | Alaric has not changed his mind: he will meet Mira this evening
+REPLACED | recall_at loc.market | Mira reminded Alaric of the courier job, not at all pleased he is late
+kept     | recall_at loc.two_stools | Mira wants to meet at the mill at midnight

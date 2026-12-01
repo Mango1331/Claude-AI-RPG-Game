@@ -1,0 +1,18 @@
+
+== arrive-first: scene.at=realm.duskreach moves=realm.duskreach
+rejected [ 'road_halt: undefined', 'scene_context: undefined' ]
+corrections [
+  "Alaric did not reach Mossback Warrens in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (Duskreach); what he does next is his decision."
+]
+
+== person-first: scene.at=realm.duskreach moves=realm.duskreach
+rejected [ 'road_halt: undefined' ]
+corrections [
+  "Alaric did not reach Mossback Warrens in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (Duskreach); what he does next is his decision."
+]
+
+== detail arrive-first
+{"item":{"scene":null,"seq":1,"type":"arrive","at":"realm.duskreach","with":null,"forced_by":null,"open":null},"rule":"road_halt","reason":"the engine's halt on the road (PULSE) stopped him short of Mossback Warrens: no arrival beyond it in this reply"}
+{"item":{"scene":null,"seq":2,"type":"person.new","ref":"leader","name":null,"role":"bandit leader","desc":["armed man with a notched axe"],"present":true,"relevant":true,"threat":true,"at":null,"band":"SHORT","armed":null,"distinct_from":null,"unseen":null},"rule":"scene_context","reason":"ambiguous local scene after an unconfirmed arrival"}
+npcs present: [ 'pc' ] created: []
+answer sent (wire): [["arrive",null],["person.new",null]]

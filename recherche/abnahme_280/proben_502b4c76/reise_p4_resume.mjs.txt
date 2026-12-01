@@ -1,0 +1,6 @@
+
+== halt (danger): scene.at=realm.duskreach; active intents=["reach Mossback Warrens"]
+journey.continue -> authorized | 1. CONTINUES — toward Mossback Warrens, his own goal "reach Mossback Warrens" (the story decides how far he gets and whether he arrives; it does not move him further than this message does). He set of
+
+== passing (trace), no arrival: scene.at=realm.duskreach; active intents=["reach Mossback Warrens"]
+journey.continue -> authorized | 1. CONTINUES — toward Mossback Warrens, his own goal "reach Mossback Warrens" (the story decides how far he gets and whether he arrives; it does not move him further than this message does).

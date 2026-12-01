@@ -1,0 +1,15 @@
+--- unsupportedShare(text) ---
+"100 percent" <= I'm 100 percent with you. Half the pay and I fight with you
+"a quarter of" <= Give me a quarter of an hour to fetch my gear, then half the pay and I fight with you
+"3:1" <= Ten copper and I fight with you; odds are 3:1 against us
+"6:30" <= Meet me around 6:30 at the gate
+"A quarter of" <= A quarter of the Warrens is flooded. Ten copper and I fight with you
+--- Produktpfad applyWorld (Stand User22 M16) ---
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"Half the pay and I fight with you,","half":true}] | abgelehnt: [] | Korrektur: []
+   <= Half the pay and I fight with you,
+gebucht: [] | abgelehnt: ["party_share"] | Korrektur: ["PARTY DISCUSSION — \"100 percent\" is a share the engine cannot book (on"]
+   <= I'm 100 percent with you. Half the pay and I fight with you,
+gebucht: [{"quest":"quest.clear_mossback_warrens_level_1","combat":true,"text":"Ten copper and I fight with you,","cp":10}] | abgelehnt: [] | Korrektur: []
+   <= Ten copper and I fight with you,
+gebucht: [] | abgelehnt: ["party_share"] | Korrektur: ["PARTY DISCUSSION — \"a quarter of\" is a share the engine cannot book (o"]
+   <= Give me a quarter of an hour to fetch my gear. Ten copper and I fight with you,

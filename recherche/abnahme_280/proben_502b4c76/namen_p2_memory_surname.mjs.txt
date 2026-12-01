@@ -1,0 +1,9 @@
+after registration: clerk {"f.pc.name":"told:pc","f.pc.surname":null,"f.pc.given_full_name":null} wood {"f.pc.name":null,"f.pc.surname":null,"f.pc.given_full_name":null} registered_name: Alaric
+rejected: []
+stored memory text: Adventurers' Guild hall, Alderwatch: {pc}: "I wait by the counter." | who [ 'pc' ] | wit [ 'pc' ]
+wood knows names: {"given":false,"surname":false,"full":false} | identity: {"level":"seen","label":"the stranger"}
+memoryText as woodcutter: Adventurers' Guild hall, Alderwatch: someone unseen: "I wait by the counter."
+  toward Alaric: knows him by name
+  last personal: [Day 1, 09:15] Alaric argued loudly with the clerk about the mud on the counter
+  toward Alaric: has seen him, does NOT know his name
+  last personal: [Day 1, 09:15] the stranger argued loudly with the clerk about the mud on the counter

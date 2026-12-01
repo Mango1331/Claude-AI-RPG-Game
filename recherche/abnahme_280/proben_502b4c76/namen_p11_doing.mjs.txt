@@ -1,0 +1,3 @@
+woodcutter occupation: [ 'woodcutter' ] | current "doing" facts: [ 'counting coin for the evening tally' ]
+clerk occupation: [ 'Guild clerk' ] | experience: [ 'Guild scribe, once a soldier' ]
+

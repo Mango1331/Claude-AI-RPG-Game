@@ -1,0 +1,9 @@
+full input {"v":1,"id":"8ad7d468-d005-47f3-bc40-ed625c853029","revision":1,"origin":{"avatar_url":"Avereth Engine Test v4.png","file_name":"Avereth Engine Test v4 - 2026-11-30@14h30m42s822ms","ch_name":"Avereth Engine Test v4","campaign":2636968305},"base_revision":"64cd6053","encounter":null,"mode":"hud_roleplay","selection":{"id":"2502fb3a-de45-435b-98e9-497e57c98245","kind":"phase","steps":[{"id":"2502fb3a-de45-435b-98e9-497e57c98245","kind":"attack","skill":"mage.flame_lance","approach":false,"target":"mon.creaturegrave_ghoul_1"},{"kind":"move","id":"9f9219f7-26e3-4016-822c-1d217daa6cdc","dir":"away","target":null}]},"text":"Flame Lance → Grave Ghoul A → Zurückweichen · 16 MP","label":"Flame Lance → Grave Ghoul A → Zurückweichen · 16 MP"}
+HUD check of the selection before sending: true  {"targets":["mon.creaturegrave_ghoul_1"],"band":"MEDIUM","costs":[{"resource":"mp","amount":14,"before":59,"after":45}],"ahead":["mon.creaturegrave_ghoul_1"]} expected_band MEDIUM
+HUD bands for the wave: [{"band":"MEDIUM","target":"mon.creaturegrave_ghoul_1","targets":["mon.creaturegrave_ghoul_1"]}]
+action context  calls []
+events turn.begun,encounter.started,scene.awareness,outcome.recorded
+illegal: Das gewählte Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar. | next: Alaric's Turn (Round 1) | started: {"reason":"target awareness: unknown -> no Ambush; the trigger action waits for Alaric's Turn","order":"Grave Ghoul A > Alaric","ambush":false}
+    1 mon.creaturegrave_ghoul_1 move  MEDIUM -> SHORT 
+after: encounter true round 1 current pc pc mp 59 before 59 A band SHORT
+CONTEXT excerpt: 

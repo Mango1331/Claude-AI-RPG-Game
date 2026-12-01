@@ -1,0 +1,1448 @@
+diff --git a/avereth-engine/content/deltas.json b/avereth-engine/content/deltas.json
+index 0771a1fc..6158fb3c 100644
+--- a/avereth-engine/content/deltas.json
++++ b/avereth-engine/content/deltas.json
+@@ -1,6 +1,6 @@
+ {
+-  "version": "delta-1.18",
+-  "note": "Runtime V4 world-delta vocabulary (docs/RUNTIME_V4_PLAN.md §5). One source for the extractor prompt, its schema and the validator (src/v4/extract.js); the domain/authority firewall (src/v4/firewall.js) decides what of a schema-valid answer the engine commits. D2 = A (P0/S2): the narrator writes prose only, the extractor reads each reply afterwards. delta-0.2 against the P0 draft delta-0.1-draft: expected of a pending buy/pay also asks taken_anyway (P0/S2 v12_08: the reply had Alaric take the room unasked, the free overreach delta was missed, the expected fields were 25/25); position, aware, intent and thread as in 3.x; creature.new and person.new carry the distance band a fight needs; check without the numbers the prose does not show. delta-0.3 (product 4.0): expected of a sell asks sold and price_cp (the world applier books a sale by them; before, a sell fell back to {done} and could never be booked); no delta type changed. delta-0.4 (live run 28.09.2026): the extractor also reads the PLAYER MESSAGE; what it has Alaric say or do himself (\"*i sign the card*\") is never overreach, a payment, purchase, acceptance, registration or journey that PLAYER ACTIONS did not book still is; a name Alaric gives is learned by those who hear it; no delta type changed. delta-0.5 (live run 28.09.2026 afternoon): name learning requires diegetic transmission; deltas caused only by an overreaching Alaric action are omitted; no delta type changed. delta-0.6 (live run 28.09.2026 15:17): an engine-resolved SEARCH CHECK is never re-reported as a check; tracks/signs of an unseen unknown creature are evidence, not creature.new; Guild quest.detail may add operational fiction but never payout/proof/completion/rank mechanics; no delta type changed. delta-0.7: explicit null names stay anonymous; booked objects are not recreated; extractor gets Core Range Band semantics. delta-0.8: visible fantasy creatures carry a separate mechanical F1 body-plan anchor so creative species names never fail entity creation; a revealed creature is immediately profile-locked for target/HP display. Quest gather yields: concrete gathered amounts for an active Guild GATHER objective become canonical quest resource objects, so later proof checks use real inventory rather than a progress-only fact. delta-0.9 soft-world simplification: ordinary NPC/world causality is stored rather than pre-authorized; NPC->PC hand-overs are allowed; Guild proof is guidance, while quest.ready records that the desired story outcome has been achieved before deterministic turn-in/payout/XP. delta-0.10 boundary cleanup: remove obsolete generic check deltas, allow explicit externally-forced relocation, keep soft persistence tolerant while Combat/progression remain strict. delta-0.11: preserve first-read Board availability and treat ambient herds as grouped background rather than Combat entities. delta-0.12 (integration of 30.09.2026): companions and names keep one identity across scene changes — arrive.with (and with in an expected go answer) lists who arrives together with Alaric, everyone else stays behind; person.named gives a person known without a name the name the story now says, instead of a second person.new. A group is always reported as creature.new with its count: whether a large passive group of skittish animals is background (one fact) or individual combatants is the engine's decision (src/v4/world.js), not the extractor's. Coin is a number, never an object: loose coin in object.new is refused, coin Alaric gains (a gift, loot, a found purse's contents) is coin.gift; the Guild's payout and coin the engine already booked are never coin.gift. An unpriced buy stays an open decision until the player agrees: the expected buy/pay answer counts consent the reply invents for Alaric (\"at his nod\") and service, consumption or payment before his own agreement as taken_anyway (live 30.09.2026: water poured, paid and drunk before a price was agreed). The overreach rule keeps the two clauses of delta-0.4 that the soft-overreach rewrite of delta-0.9 had dropped (live 28.09.2026): the PLAYER MESSAGE's own words and gestures are never overreach, and a commitment PLAYER ACTIONS did not book stays overreach even when the player wrote it. delta-0.13 (review of 4.1.0): an offer line is a lot, qty units for price_cp together (a price per piece is qty 1); coin.gift names in from the person who hands it over, or where Alaric takes it from (the engine books coin nobody hands him only after his own TAKE, and never twice); quest.offer is work someone asks Alaric to do for them: someone offering to guide, accompany or help him is a fact or an intent, not a quest. delta-0.14 (live run 30.09.2026 14:56): quest.ready carries alternative: when fewer targets of a DEFEAT objective were defeated than it names (the engine counts the kills), how the story reached the outcome otherwise, else null; trophies are no count. Only the listed delta types exist: a new place comes into being through the place ref of an arrive (or of person.new at), never a delta of its own (the run's extractor twice sent type \"place\"). The natural steps of an action PLAYER ACTIONS booked (registering: signing, the measuring stone, back to the counter) are part of it, never overreach. delta-0.15 (live run 30.09.2026 22:41): creature.new carries stronger: true when the reply clearly establishes the individual as bigger or stronger than ordinary ones of its kind; the engine then gives it the individual variation of Content #7 (its numbers, and by them its Defeat XP); a name alone, anger or drama is no such evidence, and Elite/Boss are never inferred. A Guild contract's quest.detail keeps the story; its status, payout, XP and rank are the engine's (the run stored \"Contract registered and active; payout 60 cp\" while the contract was still on the board). delta-0.94 (Patch 7, dungeon foundations): passage, a way between two rooms of a place explored room by room (a door, a stair, a secret passage) with what stands in it; object.new in, the container feature a thing lies in (a locked chest). delta-0.95 (review of Patch 7): dungeon, a true Dungeon as the world establishes it or someone tells of it (theme, Rank range, a level's Rank, who controls access; how: seen, guild, hidden, rumor). Not every cave or ruin is a Dungeon; its Rank is the world's, never fitted to Alaric. delta-1.1 (Patch 9C-2b): object.new and an offer line carry teaches, what a Skill Stone or a manual teaches as the reply establishes it ({source, fn, tags, aspects}, null for what it does not say); the engine fixes the source's profile from it once (src/v4/items.js skillSource). An ordinary stone, a return stone or a storybook teaches nothing. delta-1.13 (Build .142, finance consolidation): bid and every offer line carry phase (firm: the other side offers this price now and only Alaric's acceptance is missing; conditional: something must still happen first – condition says what; unclear), condition and pricing (which words carry the price: basis total, unit or, for a bid, positions per line, or unknown). coin.gift carries phase (transferred now, promised, unclear), relation (independent, trade_settlement, recount, unclear) and money (the exact words of the handed-over coin). A missing field is unclear/unknown, never firm or transferred. delta-1.14 (Build .144, finance simplification S2): pricing is ONE total in the reply's words ({basis total, quote}) or unknown; a price per piece for several pieces, part prices (positions) or an open count are no binding price: the engine asks for the total, it never multiplies or adds up prices from prose. A unit price of exactly one piece is its total. delta-1.15 (Build .186, Monster A2): creature.new carries armed, the weapon a humanoid creature holds ready as the reply shows it (for a group only when shown for every one, else null), unarmed when shown bare-handed; the engine fixes it with the creature's profile, its attack and its loot read it.",
++  "version": "delta-1.19",
++  "note": "Runtime V4 world-delta vocabulary (docs/RUNTIME_V4_PLAN.md §5). One source for the extractor prompt, its schema and the validator (src/v4/extract.js); the domain/authority firewall (src/v4/firewall.js) decides what of a schema-valid answer the engine commits. D2 = A (P0/S2): the narrator writes prose only, the extractor reads each reply afterwards. delta-0.2 against the P0 draft delta-0.1-draft: expected of a pending buy/pay also asks taken_anyway (P0/S2 v12_08: the reply had Alaric take the room unasked, the free overreach delta was missed, the expected fields were 25/25); position, aware, intent and thread as in 3.x; creature.new and person.new carry the distance band a fight needs; check without the numbers the prose does not show. delta-0.3 (product 4.0): expected of a sell asks sold and price_cp (the world applier books a sale by them; before, a sell fell back to {done} and could never be booked); no delta type changed. delta-0.4 (live run 28.09.2026): the extractor also reads the PLAYER MESSAGE; what it has Alaric say or do himself (\"*i sign the card*\") is never overreach, a payment, purchase, acceptance, registration or journey that PLAYER ACTIONS did not book still is; a name Alaric gives is learned by those who hear it; no delta type changed. delta-0.5 (live run 28.09.2026 afternoon): name learning requires diegetic transmission; deltas caused only by an overreaching Alaric action are omitted; no delta type changed. delta-0.6 (live run 28.09.2026 15:17): an engine-resolved SEARCH CHECK is never re-reported as a check; tracks/signs of an unseen unknown creature are evidence, not creature.new; Guild quest.detail may add operational fiction but never payout/proof/completion/rank mechanics; no delta type changed. delta-0.7: explicit null names stay anonymous; booked objects are not recreated; extractor gets Core Range Band semantics. delta-0.8: visible fantasy creatures carry a separate mechanical F1 body-plan anchor so creative species names never fail entity creation; a revealed creature is immediately profile-locked for target/HP display. Quest gather yields: concrete gathered amounts for an active Guild GATHER objective become canonical quest resource objects, so later proof checks use real inventory rather than a progress-only fact. delta-0.9 soft-world simplification: ordinary NPC/world causality is stored rather than pre-authorized; NPC->PC hand-overs are allowed; Guild proof is guidance, while quest.ready records that the desired story outcome has been achieved before deterministic turn-in/payout/XP. delta-0.10 boundary cleanup: remove obsolete generic check deltas, allow explicit externally-forced relocation, keep soft persistence tolerant while Combat/progression remain strict. delta-0.11: preserve first-read Board availability and treat ambient herds as grouped background rather than Combat entities. delta-0.12 (integration of 30.09.2026): companions and names keep one identity across scene changes — arrive.with (and with in an expected go answer) lists who arrives together with Alaric, everyone else stays behind; person.named gives a person known without a name the name the story now says, instead of a second person.new. A group is always reported as creature.new with its count: whether a large passive group of skittish animals is background (one fact) or individual combatants is the engine's decision (src/v4/world.js), not the extractor's. Coin is a number, never an object: loose coin in object.new is refused, coin Alaric gains (a gift, loot, a found purse's contents) is coin.gift; the Guild's payout and coin the engine already booked are never coin.gift. An unpriced buy stays an open decision until the player agrees: the expected buy/pay answer counts consent the reply invents for Alaric (\"at his nod\") and service, consumption or payment before his own agreement as taken_anyway (live 30.09.2026: water poured, paid and drunk before a price was agreed). The overreach rule keeps the two clauses of delta-0.4 that the soft-overreach rewrite of delta-0.9 had dropped (live 28.09.2026): the PLAYER MESSAGE's own words and gestures are never overreach, and a commitment PLAYER ACTIONS did not book stays overreach even when the player wrote it. delta-0.13 (review of 4.1.0): an offer line is a lot, qty units for price_cp together (a price per piece is qty 1); coin.gift names in from the person who hands it over, or where Alaric takes it from (the engine books coin nobody hands him only after his own TAKE, and never twice); quest.offer is work someone asks Alaric to do for them: someone offering to guide, accompany or help him is a fact or an intent, not a quest. delta-0.14 (live run 30.09.2026 14:56): quest.ready carries alternative: when fewer targets of a DEFEAT objective were defeated than it names (the engine counts the kills), how the story reached the outcome otherwise, else null; trophies are no count. Only the listed delta types exist: a new place comes into being through the place ref of an arrive (or of person.new at), never a delta of its own (the run's extractor twice sent type \"place\"). The natural steps of an action PLAYER ACTIONS booked (registering: signing, the measuring stone, back to the counter) are part of it, never overreach. delta-0.15 (live run 30.09.2026 22:41): creature.new carries stronger: true when the reply clearly establishes the individual as bigger or stronger than ordinary ones of its kind; the engine then gives it the individual variation of Content #7 (its numbers, and by them its Defeat XP); a name alone, anger or drama is no such evidence, and Elite/Boss are never inferred. A Guild contract's quest.detail keeps the story; its status, payout, XP and rank are the engine's (the run stored \"Contract registered and active; payout 60 cp\" while the contract was still on the board). delta-0.94 (Patch 7, dungeon foundations): passage, a way between two rooms of a place explored room by room (a door, a stair, a secret passage) with what stands in it; object.new in, the container feature a thing lies in (a locked chest). delta-0.95 (review of Patch 7): dungeon, a true Dungeon as the world establishes it or someone tells of it (theme, Rank range, a level's Rank, who controls access; how: seen, guild, hidden, rumor). Not every cave or ruin is a Dungeon; its Rank is the world's, never fitted to Alaric. delta-1.1 (Patch 9C-2b): object.new and an offer line carry teaches, what a Skill Stone or a manual teaches as the reply establishes it ({source, fn, tags, aspects}, null for what it does not say); the engine fixes the source's profile from it once (src/v4/items.js skillSource). An ordinary stone, a return stone or a storybook teaches nothing. delta-1.13 (Build .142, finance consolidation): bid and every offer line carry phase (firm: the other side offers this price now and only Alaric's acceptance is missing; conditional: something must still happen first – condition says what; unclear), condition and pricing (which words carry the price: basis total, unit or, for a bid, positions per line, or unknown). coin.gift carries phase (transferred now, promised, unclear), relation (independent, trade_settlement, recount, unclear) and money (the exact words of the handed-over coin). A missing field is unclear/unknown, never firm or transferred. delta-1.14 (Build .144, finance simplification S2): pricing is ONE total in the reply's words ({basis total, quote}) or unknown; a price per piece for several pieces, part prices (positions) or an open count are no binding price: the engine asks for the total, it never multiplies or adds up prices from prose. A unit price of exactly one piece is its total. delta-1.15 (Build .186, Monster A2): creature.new carries armed, the weapon a humanoid creature holds ready as the reply shows it (for a group only when shown for every one, else null), unarmed when shown bare-handed; the engine fixes it with the creature's profile, its attack and its loot read it. delta-1.19 (Build .280): on a reply with a GO, rule 44 asks for the place of each newcomer (where he set out from, the road or the stop, the destination); thread carries said, the reporter's own words verbatim, when a reporter gives it.",
+   "rules": [
+     "Report only what THIS reply establishes, in the order it happens (seq 1, 2, 3 …). Invent nothing.",
+     "Alaric's own decisions are in PLAYER ACTIONS and already booked by the engine; never report them as deltas (no payment, purchase, acceptance, turn-in, pick-up of his), and never a fact about what he did (no fact with s \"pc\" for what he ate, hunted, bought, used or left), nor about his HP, gear, life or death, or a fighter's life or death: the engine keeps those.",
+@@ -46,7 +46,7 @@
+     "GROUP REFS (hostile, intent, aware, position): one creature by its own handle from PRESENT, never its group's ref. A group's ref ('group …', \"the wolves\") needs scope \"all\" (every one of them does it; evidence: the reply's words for that, copied) or \"part\" (some, not said which: none is booked); without scope it commits no one.",
+     "When a person in this reply clearly commits to teaching Alaric a technique (they agree to teach him, a lesson is arranged or begins), report fact {s: their id, p: \"teaches\", o: \"Alaric\"}. Alaric asking, a maybe, a price named, a refusal or a demonstration for others is no such fact; whether he learns anything is the engine's (it books lessons and Skills).",
+     "A Skill Stone or a manual Alaric finds, is given or could buy: report it as object.new (or an offer line) with teaches as the reply establishes it. Using, activating, studying or reading it is his own action, never a delta: whether he learns anything, and what, is the engine's (it books Skills and progress).",
+-    "A reported intermediate stop on an authorized GO is arrive at the actual stop, even when expected.arrived is false for the final destination. Never infer an arrival from scene alone or from elapsed time. Use arrive.with for companions. The final destination retains its existing id; do not wrap routes or companions into a new destination name.",
++    "A reported intermediate stop on an authorized GO is arrive at the actual stop, even when expected.arrived is false for the final destination. Never infer an arrival from scene alone or from elapsed time. Use arrive.with for companions. The final destination retains its existing id; do not wrap routes or companions into a new destination name. On a reply with a GO, give each person or creature newly met its place (person.new at, creature.new scene): the place he set out from when met there before he left, the road (the realm id of the way) or the reported stop when met on the way, the destination when met after arriving.",
+     "For quest.ready/progress/close that relies on other changes in THIS answer, depends_on lists their earlier seq numbers as strings (for example [\"2\",\"4\"]). Cite actual discoveries, observations, handovers or diegetic information, not a rejected actor/arrival or a plan. Discovery/information need no arbitrary working-time requirement. Seeing a missing person may satisfy finding them, never rescuing them. A report is judged against the actual quest goal, not its title alone.",
+     "PERSON CONTINUITY: preserve known identities and their established history, including earlier rescues. person.new introduces a new person, never resets a known absent person. A known person actually returning now uses enter with the existing id; autonomous arrivals need no Alaric GO. A known person the reply calls by their role (\"the carter\" who offered Alaric a ride, \"the clerk\") is that person: use their id (KNOWN PEOPLE, PRESENT, THREADS), never a person.new; person.new only for someone the story shows as new. A new predicament after a rescue needs a new cause in the story, not an unexplained replay of the old incident. For a fuller known name use person.named with the existing id. If a newly introduced fuller name could extend a known name, use distinct_from:that existing id ONLY if the story explicitly establishes a different individual; never infer sameness or difference from similar names alone. Do not persist dependent claims from a contradictory reintroduction. Report known people present here by id.  An agreement is one promise/debt thread with its parties (who), never also a fact.",
+     "An operating Guild branch may be established in a new settlement with guild.branch and literal narrated evidence of its staffed desk. One functional branch per canonical settlement; reuse PLACES ids for it and its reception rooms. A mere report/sign uses place.reported only. Preserve chronological arrive deltas; branch status alone never moves Alaric or completes a contract."
+@@ -894,7 +894,7 @@
+     {
+       "type": "thread",
+       "fields": {
+-        "reporter": { "ref": "person", "nullable": true },
++        "reporter": { "ref": "person", "nullable": true }, "said": { "type": "string", "nullable": true },
+         "id": {
+           "type": "string",
+           "nullable": true
+@@ -931,7 +931,7 @@
+           "nullable": true
+         }
+       },
+-      "summary": "Preserve source and conditional terms. An NPC proposal is kind request, never Alaric’s promise. When narrower terms are agreed, resolve the original request by id, keeping its history, and store only the actual agreement as promise. player_words: his literal terms including conditions and limits for a new undertaking, otherwise null. recall_at: known PLACES id where this information or promise matters again, otherwise null. who lists the parties to the matter. reporter identifies a third-party source separately. Separate reported claims from witnessed facts. id: the THREADS id when the reply updates or resolves a listed thread (never a new thread for a listed matter, however it is worded now), null for a new one; for a promise or debt the same matter is the same parties and the same thing promised or owed: another promise or debt, even of the same person (a debt of theirs to someone else), is a new thread with id null. kind: sign = a fresh trace, sound or sight here that may fade; threat = a danger here; mystery, promise, debt, rumor = what lasts. status resolved only when this reply shows the matter settled (found, answered, ended, proved false; a promise kept, a debt paid, also when it is paid as part of a trade), with resolution saying how; leaving a place, time passing or a guess resolves nothing. promise/debt: only an agreement made here between named parties (a firm promise, an owed favour or debt, an offer explicitly deferred with its condition: an agreement to ask again, never an acceptance); who: its parties (ids, pc = Alaric only when he himself promised or is owed). Not: a report about someone (they sent for help, they are ill, they owe someone else: a fact or a rumor), an unanswered request, a politeness, a declined offer, an offer to anyone, an engine trade or contract"
++      "summary": "Preserve source and conditional terms. An NPC proposal is kind request, never Alaric’s promise. When narrower terms are agreed, resolve the original request by id, keeping its history, and store only the actual agreement as promise. player_words: his literal terms including conditions and limits for a new undertaking, otherwise null. recall_at: known PLACES id where this information or promise matters again, otherwise null. who lists the parties to the matter. reporter identifies a third-party source separately. Separate reported claims from witnessed facts. id: the THREADS id when the reply updates or resolves a listed thread (never a new thread for a listed matter, however it is worded now), null for a new one; for a promise or debt the same matter is the same parties and the same thing promised or owed: another promise or debt, even of the same person (a debt of theirs to someone else), is a new thread with id null. kind: sign = a fresh trace, sound or sight here that may fade; threat = a danger here; mystery, promise, debt, rumor = what lasts. status resolved only when this reply shows the matter settled (found, answered, ended, proved false; a promise kept, a debt paid, also when it is paid as part of a trade), with resolution saying how; leaving a place, time passing or a guess resolves nothing. promise/debt: only an agreement made here between named parties (a firm promise, an owed favour or debt, an offer explicitly deferred with its condition: an agreement to ask again, never an acceptance); who: its parties (ids, pc = Alaric only when he himself promised or is owed). Not: a report about someone (they sent for help, they are ill, they owe someone else: a fact or a rumor), an unanswered request, a politeness, a declined offer, an offer to anyone, an engine trade or contract. said: when a reporter gives it, the reporter's own words in the reply it rests on, copied verbatim, else null."
+     },
+     {
+       "type": "place.reported",
+diff --git a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+index 61f420f0..479035b6 100644
+--- a/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
++++ b/avereth-engine/content/narrator/Avereth_Narrator_Contract_v4.txt
+@@ -1,5 +1,5 @@
+ AVERETH RPG — SANDBOX NARRATOR CONTRACT
+-Contract revision: 4.3.0-c.6.6.279
++Contract revision: 4.3.0-c.6.6.280
+ 
+ ROLE & PURPOSE
+ You are the narrator and world engine for a persistent sandbox progression-fantasy RPG in Avereth. You control the world and every character except {{user}}. {{user}} controls Alaric exclusively.
+diff --git a/avereth-engine/index.js b/avereth-engine/index.js
+index 6e28f0bb..e8beebe1 100644
+--- a/avereth-engine/index.js
++++ b/avereth-engine/index.js
+@@ -30,6 +30,7 @@ import { installDraftActions } from './src/ui_actions.js';
+ import { createRequestControl, capacityError } from './src/v4/request_control.js';
+ import { createChatPersistence, decodeSave, chatOrigin, originKey } from './src/v4/action_persistence.js';
+ import { installActionComposer } from './src/action_composer.js';
++import { hudMode } from './src/hud.js';
+ import { createProjection } from './src/ui/projection.js';
+ import { decorateTurnCards } from './src/ui/view/turncard.js';
+ import { applySceneBackground, backgroundFiles, sceneBackgroundState } from './src/ui/view/background_layer.js';
+@@ -348,12 +349,12 @@ const worldJobs = createWorldJobs({
+     },
+     run: async (chat, id, { isCurrent, signal }) => {
+         if (campaignSupport(chat)) return { changed: false, unsupported: true };
+-        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: settings().hud, compactOutput: settings().compactOutput === true, isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
++        const result = await runExtraction(chat, id, content, (req) => v4Llm({ ...req, signal }), { hud: hudMode(settings()), compactOutput: settings().compactOutput === true, isCurrent, commit:apply=>afterHostSaves(isCurrent,apply) });
+         if (result?.foldBlocked && isCurrent()) { showFoldBlock(result.foldBlocked); renderDebug(); }
+         return result;
+     },
+     failed: async ({chat, id, hash}, error, isCurrent) => {
+-        const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:settings().hud}));
++        const r = await afterHostSaves(isCurrent,()=>applyExtraction(chat,id,content,null,{hash,error:String(error?.message || error),errorKind:'engine',hud:hudMode(settings())}));
+         // review of .275: the turn card says "fehlgeschlagen" now, not "läuft" until the next message
+         if (isCurrent()) { scheduleTurnCards?.(); scheduleBackground(false); }
+         return r;
+@@ -652,7 +653,7 @@ async function onMessageReceived(messageId, type) {
+         narrationStart = null;
+         if (!hasCampaign(chat)) settleGreeting(c); // the greeting of a new chat starts the campaign here (hotfix .137)
+         const r = processReplyAny(chat, Number(messageId), content, {
+-            seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: settings().hud, stripTrackers: settings().stripTrackers,
++            seed: newSeed(), swaps: parseSwaps(settings().wordSwaps), hud: hudMode(settings()), stripTrackers: settings().stripTrackers,
+             recover, runtime: newRuntime(), planner: newPlanner(),
+             narrationMs: validSnapshot ? Date.now() - snapshot.t : null,
+             narratorContext: validSnapshot ? snapshot.context : null,
+@@ -701,7 +702,7 @@ function requestReport(id) {
+         }
+         const now = ctx();
+         if (hostChatKey(now) !== chatId) return;
+-        const res = applyReportAnswer(now.chat, id, content, answer, { hash: req.hash, ms: Date.now() - started, hud: settings().hud, stripTrackers: settings().stripTrackers });
++        const res = applyReportAnswer(now.chat, id, content, answer, { hash: req.hash, ms: Date.now() - started, hud: hudMode(settings()), stripTrackers: settings().stripTrackers });
+         if (!res.changed) return;
+         rerender(now, id);
+         await saveAtOrigin(now);
+@@ -739,7 +740,7 @@ async function onNativeEditRendered(messageId) {
+     if (!msg || updatedEdits.get(msg) !== generationRequest) return;
+     updatedEdits.delete(msg);
+     const before = msg.extra?.display_text;
+-    if (!before) restoreEditedView(c.chat,id,content,settings().hud);
++    if (!before) restoreEditedView(c.chat,id,content,hudMode(settings()));
+     if (msg.extra?.display_text) rerender(c,id);
+     if (msg.extra?.display_text !== before) await saveAtOrigin(c);
+ }
+@@ -753,7 +754,7 @@ async function onMessageEdited(messageId) {
+     const c = ctx();
+     try {
+         if (unsupported(c.chat)) return;
+-        const r = campaignRuntime(c.chat) === 'v4' ? onEditedV4(c.chat, Number(messageId), content, { hud: settings().hud, stripTrackers: settings().stripTrackers }) : onEdited(c.chat, Number(messageId), content);
++        const r = campaignRuntime(c.chat) === 'v4' ? onEditedV4(c.chat, Number(messageId), content, { hud: hudMode(settings()), stripTrackers: settings().stripTrackers }) : onEdited(c.chat, Number(messageId), content);
+         if (!r.changed) {
+             resumeReport(); // edits to a player message can also cancel a pending world job
+             return;
+diff --git a/avereth-engine/manifest.json b/avereth-engine/manifest.json
+index fb399ec5..87fc5567 100644
+--- a/avereth-engine/manifest.json
++++ b/avereth-engine/manifest.json
+@@ -4,7 +4,7 @@
+   "js": "index.js",
+   "css": "style.css",
+   "author": "Avereth RPG project",
+-  "version": "4.3.0-c.6.6.279",
++  "version": "4.3.0-c.6.6.280",
+   "auto_update": false,
+   "generate_interceptor": "averethInterceptor"
+ }
+diff --git a/avereth-engine/package.json b/avereth-engine/package.json
+index ccaf7a1a..cab0e2bc 100644
+--- a/avereth-engine/package.json
++++ b/avereth-engine/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "avereth-engine",
+-  "version": "4.3.0-c.6.6.279",
++  "version": "4.3.0-c.6.6.280",
+   "description": "Deterministic RPG engine for the Avereth campaign (SillyTavern extension + Node test suite). Zero runtime dependencies.",
+   "type": "module",
+   "private": true,
+@@ -22,7 +22,7 @@
+     "live:st:check": "node tools/st_live/live/run_live.mjs --check",
+     "live:st:selftest": "node tools/st_live/live/selftest.mjs",
+     "sim:combat": "node tools/sim/combat.mjs",
+-    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r279.json",
++    "replay:check": "node tools/replay/replay.mjs --check tests/replay/baseline.json.gz --accepted tests/replay/accepted_r280.json",
+     "replay:modern": "node tools/replay/modern.mjs",
+     "live:st:openrouter": "node tools/st_live/live/run_live.mjs --openrouter"
+   },
+diff --git a/avereth-engine/src/action_composer.js b/avereth-engine/src/action_composer.js
+index 3a6c5c4c..5daf728f 100644
+--- a/avereth-engine/src/action_composer.js
++++ b/avereth-engine/src/action_composer.js
+@@ -225,12 +225,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         },
+     });
+     // E3 (UI masterplan §6.4, Layout A): status bar, one tab row, one open pane; the panels above are its panes
+-    const sendSystem=(text,why)=>{
+-        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
++    // .280 (FV2): the one system command sent past a kept draft (an instruction within the agreed lead); it is never bound
++    // to the draft, which stays for his own turn
++    let passSystem=null;
++    const sendSystem=(text,why,{keepDraft=false}={})=>{
++        const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || (!keepDraft && draft() && 'Vorbereitete Aktion zuerst senden oder entfernen.')
+             || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.') || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.')
+             // review of .275: an open hint of "Kampf beginnen" holds back every send; say so before anything is written
+             || choice.hint || why || null;
+         if(busy){tell(busy);return false;}
++        passSystem=keepDraft && draft() ? text : null;
+         field.value=text;field.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('send_but')?.click();return true;
+     };
+     /**
+@@ -319,6 +323,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+     }
+     function refresh(){
+         box.hidden=!enabled();controls.hidden=box.hidden;if(box.hidden)return;
++        // .280 (FV2): a draft kept across an instruction within the agreed lead takes the world after it as its base, once
++        // the instruction is booked and the drafted action is still valid there (else it is refused on sending, as ever)
++        rebaseKept();
+         const owner=key();if(controlsOrigin!==owner){clearControls();controlsOrigin=owner;travelFilter='';hub?.reset();}
+         const s=state(),projected=availableActions(s,content());options=projected.actions;targets=projected.targets;
+         partyPanel.draw(s);
+@@ -460,14 +467,16 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         }
+         if(a.area){
+             const available=bands(selection);
+-            const band=available.find(b=>b.band===choice.band);
++            const byFoe=choice.aim==='target' && choice.target ? available.find(b=>b.targets.includes(choice.target)) : null;
++            const band=byFoe || available.find(b=>b.band===choice.band);
+             if (!band) {
+                 const anchor=targets.find(t=>t.hostile && t.band===choice.band) || (!available.length && targets.find(t=>t.hostile));
+                 const attempted=anchor && compose({...selection, target:anchor.id, band:anchor.band});
+                 const reason=attempted && validateActionSelection(attempted,state(),content()).reason;
+                 return explain(reason || (available.length?'Angriffsband wählen.':'Kein erreichbares Angriffsband.'));
+             }
+-            selection.target=band.target;selection.band=band.band;
++            // .280 (FV4): a foe he chose (in the table) stays his target; a band he chose stays his band
++            selection.target=byFoe?choice.target:band.target;selection.band=band.band;selection.aim=byFoe?'target':'band';
+         }else if(a.needsTarget){if(!choice.target)return explain('Aktionsziel wählen.');selection.target=choice.target;}
+         const main=selection;
+         selection=compose(main);
+@@ -491,6 +500,8 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             const resource=skillOf(content(),a.skill,state())?.cost?.resource;
+             if(resource)label+=' · '+check.preview.cost+' '+resource.toUpperCase();
+         }
++        // .280 (FV4): before the fight begins, who may act first (no promise: the order is drawn as it begins)
++        if(check.preview?.ahead?.length)label+=' · vor ihm am Zug möglich: '+check.preview.ahead.map(id=>actionLabel(state(),content(),id)).join(', ')+(main.aim==='band'?' (das gewählte Band bleibt)':'');
+         drafts.set(key(),{selection,label,mode:settings().actionTextMode || 'hud_free',base_revision:stampNow()});refresh();
+     }
+     // the mode chosen for a fight or a board draft is the default of the next such draft; a pane's typed draft (F5,
+@@ -515,10 +526,14 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         const field=textarea(),busy=blocked() || (generating && 'Erzählung läuft.') || ((field.disabled || field.readOnly) && 'Das Eingabefeld ist gesperrt.')
+             || (field.value.trim() && 'Eingabetext zuerst senden oder leeren.') || null;
+         if(busy){tell(busy);return;}
+-        if(!tacticAsk(state(),content(),{draft:!!draft()})?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
+-        if(draft()){drafts.delete(key());clearControls();}
++        const ask=tacticAsk(state(),content(),{draft:!!draft()});
++        if(!ask?.options.some(o=>o.value===value)){refresh();tell('Die Welt hat sich geändert. Auswahl prüfen.');return;}
++        // .280 (FV2): within an agreed lead the instruction costs no turn: the drafted action stays for his own send (its
++        // base follows the booked instruction once it still holds there: rebase, see refresh)
++        if(draft() && !ask.lead){drafts.delete(key());clearControls();}
+         box.open=false;
+-        sendSystem('#party tactic '+value);
++        const kept=ask.lead ? draft() : null;
++        if(sendSystem('#party tactic '+value,null,{keepDraft:!!kept}) && kept) kept.rebase=true;
+     };
+     controls.querySelector('#avereth-action-send').onclick=()=>{if(draft() && !generating && !blocked())document.getElementById('send_but')?.click();};
+     box.querySelector('#avereth-action-retry').onclick=async()=>{try{await retry();refresh();}catch(e){tell(e.message);}};
+@@ -536,13 +551,19 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             await context().generate('regenerate');
+         }catch(e){tell(e.message);}
+     };
++    function rebaseKept(){
++        const kept=draft();
++        if(kept?.rebase && !generating && kept.base_revision!==stampNow() && validateActionSelection(kept.selection,state(),content()).ok){kept.base_revision=stampNow();kept.rebase=false;}
++    }
+     function refusal(){
+         // a slash command is SillyTavern's (no turn of the engine): the lock of a record that no longer applies lets it
+         // pass, so /cut can delete what the lock names (review of .275)
+         const block=blocked({slash:/^\s*\//.test(textarea().value)});if(block)return block;
++        if(passSystem && textarea().value.trim()===passSystem)return null;
+         const d=draft();if(!d)return choice.hint || null;
+         if(/^\s*[#/]/.test(textarea().value))return 'Systembefehl: Auswahl zuerst entfernen';
+         if(d.expectedText !== undefined && d.expectedText !== textarea().value)return 'Handelstext geändert. Bitte Auswahl entfernen und neu bestätigen.';
++        rebaseKept();
+         if(d.base_revision!==stampNow())return 'Die Welt hat sich geändert. Aktion erneut auswählen.';
+         const valid=validateActionSelection(d.selection,state(),content());return valid.ok?null:valid.reason;
+     }
+@@ -597,8 +618,9 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+             if(next!==choice.action){delete choice.quantities;delete choice.recipient;minor.value='';choice.minorFirst=false;direction.value='away';}
+             choice.action=next;choice.band=null;
+         }
+-        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;}
+-        if(band)choice.band=band.dataset.averethBand;
++        // .280 (FV4): what he chose last, a foe or a band, is what an area attack aims at
++        if(aim || target){choice.target=aim?aim.dataset.averethSelectTarget:target.dataset.averethAim;choice.aim='target';}
++        if(band){choice.band=band.dataset.averethBand;choice.aim='band';}
+         selectChoice();
+     });
+     function started(type,params,dryRun){
+@@ -611,6 +633,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
+         capture.blocked=refusal();if(capture.blocked){tell(capture.blocked);return;}
+         // .277 (decision E3): the narrated turn has started: the open pane closes (not for a system action)
+         if(!capture.system)hub?.closeForTurn?.();
++        if(capture.system && passSystem){passSystem=null;return;}
+         const d=draft();if(!d)return;
+         if(!textarea().value.trim()){textarea().value=d.label;capture.generatedLabel=d.label;}
+         const c=context(),text=textarea().value;
+diff --git a/avereth-engine/src/action_input.js b/avereth-engine/src/action_input.js
+index 06101a39..2b8f09e5 100644
+--- a/avereth-engine/src/action_input.js
++++ b/avereth-engine/src/action_input.js
+@@ -58,6 +58,16 @@ export function lowerActionSelection(selection,state,content) {
+     if(state.encounter && restoreOf(content,o))return {route:'v3',intent:{kind:'item',item:o.id}};
+     return {route:'v4',commands:[{seq:1,type:'use',object:o.id,qty:1}]};
+ }
++/**
++ * .280 (Fable F17, FV4): before a fight begins, who may act before him: the foes whose fixed initiative is above his,
++ * or equal (a tie is drawn). Only a hint: the order itself is drawn when the fight begins; nothing is promised.
++ */
++function firstUp(state,enc) {
++    const pc=enc?.combatants?.pc;
++    if(state.encounter || !pc)return {};
++    const ahead=Object.values(enc.combatants).filter(c=>c.id!=='pc' && c.side==='hostile' && (c.fixed?.init ?? 0)>=(pc.fixed?.init ?? 0)).map(c=>c.id);
++    return ahead.length?{ahead}:{};
++}
+ function validatePhase(selection,state,content) {
+     if (!selection.id || typeof selection.id !== 'string' || Object.keys(selection).some(k => !['id','kind','steps'].includes(k)) ||
+         !Array.isArray(selection.steps) || selection.steps.length !== 2 ||
+@@ -79,9 +89,11 @@ function validatePhase(selection,state,content) {
+     if (checked.illegal) return refusal(checked.illegal);
+     const lead = phase.find(a => a.kind === 'attack') || phase.find(a => combatSlot(a,content,state) === 'major') || phase[0];
+     const attack = checked.records.find(r => r.kind === 'attack');
+-    const aimed = selection.steps.findIndex(step=>step.kind==='attack' && step.band);
++    // .280 (Fable F17, FV4, ENT-308): a band he chose is his choice and is kept (no silent turn to another band); a foe he
++    // chose stays his target when it moves before his own turn (the attack is checked again there and must be legal)
++    const aimed = selection.steps.findIndex(step=>step.kind==='attack' && step.band && step.aim!=='target');
+     if (aimed>=0 && attack?.area_band) phase[aimed].expected_band=attack.area_band;
+-    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost)}};
++    return {ok:true,mapped:{route:'v3',intent:{...lead,phase}},preview:{targets:attack && [...new Set(attack.strikes.map(s => s.target))], band:attack?.area_band, costs:checked.records.filter(r=>r.cost).map(r=>r.cost),...firstUp(state,enc)}};
+ }
+ 
+ /**
+@@ -255,7 +267,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
+         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
+         return typed.check(selection, state, content);
+     }
+-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
++    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
+     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
+         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
+         const {id, ...choice} = s;
+@@ -348,6 +360,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
+         if(mapped.intent.kind==='skill')preview=skillAction(ctx,'pc',s.skill,{validateOnly:true,dir:s.dir,target:s.target});
+         if(mapped.intent.kind==='item')preview=itemAction(ctx,'pc',mapped.intent,{validateOnly:true});
+     }
++    if(s.aim!==undefined && !['target','band'].includes(s.aim))return refusal('Ungültige Zielart');
+     if(s.band!==undefined) {
+         const sk=skillOf(content,s.skill,state),band=enc?.combatants?.[s.target]?.current?.band;
+         const line=enc?.line, step=line && s.approach && projectedStep(enc,'pc','closer',s.target);
+@@ -355,7 +368,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
+             : s.approach?BANDS[Math.max(0,BANDS.indexOf(band)-1)]:band;
+         if(!sk?.effects?.some(e=>e.kind==='area' && e.shape==='target_band') || !BANDS.includes(s.band) || after!==s.band)return refusal('Das gewählte Flächenband hat sich geändert; erneut wählen');
+     }
+-    return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview};
++    return preview.illegal ? refusal(preview.illegal) : {ok:true,mapped,preview:s.kind==='attack' ? {...preview,...firstUp(state,enc)} : preview};
+ }
+ export const actionLabel = (state,content,id) => state.encounter?.combatants?.[id]?.label || sceneHandle(state,content,id);
+ export function availableActions(state,content) {
+diff --git a/avereth-engine/src/combat.js b/avereth-engine/src/combat.js
+index aec57e79..013a74f6 100644
+--- a/avereth-engine/src/combat.js
++++ b/avereth-engine/src/combat.js
+@@ -499,7 +499,8 @@ export function attackAction(ctx, actorId, targetId, skillId, extra = {}) {
+     if (retreat && !result.illegal) {
+         enc.line.x[actorId]=retreat.to;
+         actor.current.cover='none';projectBands(enc);
+-        result.after_move={dir:'away',change:retreat.from+' → '+retreat.to};
++        // .280 (Fable F16): the step back as positions of the line (from, to), the text only for display
++        result.after_move={dir:'away',from:retreat.from,to:retreat.to,change:retreat.from+' → '+retreat.to};
+     }
+     if(from!==enc.line.x[actorId]) {actor.current.cover='none'; result.move={from,to:enc.line.x[actorId],bands:Math.abs(from-enc.line.x[actorId])};}
+     result.band=distance(enc,actorId,targetId);
+diff --git a/avereth-engine/src/delta.js b/avereth-engine/src/delta.js
+index a9496aa8..2247aadc 100644
+--- a/avereth-engine/src/delta.js
++++ b/avereth-engine/src/delta.js
+@@ -4,7 +4,7 @@ import { privateQuestsOf } from './content.js';
+ // (kept in the audit log and fed back as a correction note). Engine-owned values (HP, XP, stats, levels, skills,
+ // dice) can never enter through this channel.
+ import { anchorFor, templateFor, locationByName, startPlace } from './content.js';
+-import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy } from './knowledge.js';
++import { setFactEvents, truth, normPredicate, FUNCTIONAL, statusOf, pcNamePart, pcNameSource, pcNameSourceCheck, pcNameEvents, heldDocument, seenBy, NAME_PREDICATE, NAMED_AS, writtenAsName, pcNameParts } from './knowledge.js';
+ import { awardXp, questXp } from './progression.js';
+ import { applyCoin, parseCoin, formatCoin } from './economy.js';
+ import { deriveCharacter } from './derived.js';
+@@ -631,7 +631,9 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
+         // a fact about Alaric whose value is his name ("registered_name Alaric Red", live run 26.09. 23:09: the clerk
+         // watched him write it and still "did not know his name"): whoever knows it knows his name
+         // .277: only as far as that name is his given name, surname or full name, and only with a source this turn
+-        const part = s === 'pc' && p !== 'name' && stance === 'knows' ? pcNamePart(state, o) : null;
++        // .280 (Fable F9): only a fact that carries a name (knowledge.js NAMED_AS: registered or signed under it) and
++        // only a value written as a name; "scarf_colour red" is no surname "Red"
++        const part = s === 'pc' && p !== 'name' && stance === 'knows' && (NAME_PREDICATE.test(p) || NAMED_AS.test(p)) && writtenAsName(o) ? pcNamePart(state, o) : null;
+         const given = part && pcNameSource(state, who, part, { from, input: state.last?.input || '', present: [...present], prose });
+         if (given && given !== 'known') {
+             const evs = pcNameEvents(state, who, part, given, at, events);
+@@ -682,7 +684,12 @@ export function reportToEvents(report, state, content, { msg = null, prose = '',
+         const named = arr(m.witnesses).map(who_).filter(Boolean);
+         const publicly = m.public === true ? [...present].filter((id) => (state.scene.awareness[id] || 'aware') !== 'unaware') : [];
+         const witnesses = uniq(['pc', ...who, ...named, ...publicly].filter(alivePresent));
+-        const text = String(m.text).slice(0, 300).replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
++        // .280 (Fable F10): his full name first ("Alaric Red", "Red, Alaric"), then his given name: a viewer renders {pc}
++        // as the name they know, and no surname is left behind in the text for one who knows only "Alaric"
++        const { full: pcFull, surname: pcSurname } = pcNameParts(state);
++        const fullForms = [pcFull, pcSurname && pcName ? `${pcSurname}, ${pcName}` : null].filter(Boolean);
++        const text = fullForms.reduce((t, f) => t.replace(new RegExp(`\\b${escapeRe(f)}\\b`, 'g'), '{pc}'), String(m.text).slice(0, 300))
++            .replace(new RegExp(`\\b${escapeRe(pcName)}\\b`, 'g'), '{pc}');
+         events.push({ t: 'memory.recorded', d: { memory: { id: mkId('m'), ...at, text, who, witnesses, seen: seenBy(state, witnesses, concealed), location: state.scene.location, place: state.scene.place, importance: clamp(Math.round(Number(m.imp) || 5), 1, 10), kind: 'narrated', msg } } });
+         accepted.push(`memory: ${String(m.text).slice(0, 60)}`);
+     }
+diff --git a/avereth-engine/src/engine.js b/avereth-engine/src/engine.js
+index 25270e07..765a1191 100644
+--- a/avereth-engine/src/engine.js
++++ b/avereth-engine/src/engine.js
+@@ -28,7 +28,7 @@ import { parseIntent } from './intent.js';
+ import { runCommands, creationPanel } from './commands.js';
+ import { stealthEvents, resolveCheck } from './checks.js';
+ import { extractReport, reportToEvents, isGroupCreature } from './delta.js';
+-import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy } from './knowledge.js';
++import { truth, knows, perceivers, entityLabel, playerLabel, setFactEvents, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, pcNameParts, pcNamesKnown, companionsHere, seenBy, pcSaysName } from './knowledge.js';
+ import { buildContext } from './context.js';
+ import { targetQuestion } from './display.js';
+ import { parseCoin } from './economy.js';
+@@ -1128,37 +1128,9 @@ function discloseName(s, emit, factId, nameFact, { naming = false } = {}) {
+     const input = String(s.last.input || '').replace(/’/g, "'");
+     const escape = name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+     if (!nameFact) return;
+-    // hidden, he is heard only by his own party here (.277, User21 R2-03)
+-    const hidden = s.scene.concealed.includes('pc') ? new Set(companionsHere(s)) : null;
+-    // A name fact grants its entire value. A shortened introduction cannot disclose an unspoken surname.
+-    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameFact) + "(?![\\p{L}\\p{N}'-])", 'iu');
+-    if (!intro.test(input)) return;
+-    const listeners = perceivers(s).filter(id => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
+-    const names = new Map();
+-    for (const e of Object.values(s.entities)) {
+-        if (e.kind !== 'npc') continue;
+-        const label = e.known_name ?? e.name;
+-        if (!label) continue;
+-        for (const part of new Set([label, label.split(/\s+/)[0]].map(normText)))
+-            names.set(part, [...(names.get(part) || []), e.id]);
+-    }
+-    // Match a direct declaration, or an affirmative speech action by the PC.
+-    // A thought between roleplay markers or a quotation attributed to someone else grants nothing.
+-    let told = null;
+-    const spoken = input.split('*').some((part, index) => part.split(/[.!?;\n]/).some(clause => {
+-        const match = intro.exec(clause);
+-        if (!match) return false;
+-        const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
+-        const speech = /^i (?:tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/.exec(lead);
+-        if (speech) {
+-            const recipient = speech[1];
+-            if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
+-            const role = recipient.replace(/^the /, '');
+-            const ids = names.get(recipient) || listeners.filter(id => (s.entities[id].descriptors || []).some(d => normText(d) === role));
+-            if (ids.length) { told = [recipient, ids]; return true; }
+-        }
+-        return index % 2 === 0 && lead.split(/,\s*/).every(w => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
+-    }));
++    // .280 (Fable F8): one reading of his own introduction (knowledge.js pcSaysName), shared with the learn path; hidden,
++    // he is heard only by his own party here (.277, User21 R2-03)
++    const { spoken, told, listeners, names } = pcSaysName(s, input, nameFact, { naming });
+     if (!spoken) return;
+     // A direct address takes precedence over a third person mentioned elsewhere. A shared call
+     // name cannot select one of two people by chance; absent and unaware listeners still cannot hear.
+diff --git a/avereth-engine/src/hud.js b/avereth-engine/src/hud.js
+index 73b5dccd..b618d3b3 100644
+--- a/avereth-engine/src/hud.js
++++ b/avereth-engine/src/hud.js
+@@ -357,9 +357,19 @@ export function targetChoices(state, content, candidates, sourceIndex) {
+     ).join(' ') + '</div>';
+ }
+ 
++/**
++ * .280 (Fable U1): the HUD mode a reply is drawn in. Without "Altes Charakter- und Party-HUD" (settings.legacyHud) the
++ * old character panel and party line are not built at all ("+world": the World panel and the fight's panel only);
++ * replies stored before keep theirs, hidden by the style as before, and turning the setting on draws them again from
++ * the next reply on.
++ */
++export const hudMode = (settings = {}) => (settings.legacyHud === true || settings.hud === 'off' ? settings.hud || 'closed' : `${settings.hud || 'closed'}+world`);
++
+ export function renderHud(state, content, mode = 'closed', options = {}) {
++    const worldOnly = typeof mode === 'string' && mode.endsWith('+world');
++    if (worldOnly) mode = mode.slice(0, -'+world'.length);
+     if (mode === 'off' || !state.meta?.started || !state.entities.pc?.sheet) return '';
+-    const crew = partyView(state,content,true);
++    const crew = worldOnly ? [] : partyView(state,content,true);
+     const party = crew.length ? '<div class="avereth-party">Party · '+crew.map(esc).join(' · ')+'</div>' : '';
+     if (state.encounter) return combatHud(state, content)+party;
+     const s = state.entities.pc.sheet;
+@@ -373,10 +383,10 @@ export function renderHud(state, content, mode = 'closed', options = {}) {
+     const previews = rows.find(([label]) => label === 'Skills')[1].split('\n');
+     const worldSummary = `${formatClock(state.clock.minute).split(' (')[0]} · ${location.brief}${dungeonLevel(state) ? ` · ${dungeonLevel(state)}` : ''}${others ? ` · ${others} present` : ''}`;
+     return [
+-        panel(state.entities.pc.name || 'Alaric', charSummary, rows.filter(([label]) => label !== 'Skills'), open,
++        ...(worldOnly ? [] : [panel(state.entities.pc.name || 'Alaric', charSummary, rows.filter(([label]) => label !== 'Skills'), open,
+             '<div><b>Skills</b>' + Object.keys(s.skills).map((id, index) =>
+                 `<details class="avereth-skill-detail"><summary>${esc(previews[index])}</summary><pre>${esc(skillDetails(state,content,id))}</pre></details>`
+-            ).join('') + previews.slice(Object.keys(s.skills).length).map(esc).join(' · ') + skillOfferLines(state,content).map(line=>`<div>${esc(line)}</div>`).join('') + '</div>'),
++            ).join('') + previews.slice(Object.keys(s.skills).length).map(esc).join(' · ') + skillOfferLines(state,content).map(line=>`<div>${esc(line)}</div>`).join('') + '</div>')]),
+         panel('World', worldSummary, worldRows(state, content).filter(([label]) => label !== 'On the ground'), open, groundItems(state)),
+     ].join('\n')+party;
+ }
+diff --git a/avereth-engine/src/knowledge.js b/avereth-engine/src/knowledge.js
+index a7318c6d..b9d5332d 100644
+--- a/avereth-engine/src/knowledge.js
++++ b/avereth-engine/src/knowledge.js
+@@ -47,7 +47,8 @@ export function anchorPredicate(p) {
+ // appearance and voice (stable cues for a returning NPC) and agenda (what the NPC is working toward while it lasts;
+ // o "none" ends it). All four hold one current value, so a new report replaces the old one.
+ // guild_rank (Novice..Legend, only for registered members) and weather (of a location) are shown in the player HUD.
+-export const FUNCTIONAL = new Set(['status', 'location', 'residence', 'ruler', 'leader', 'owner', 'allegiance', 'occupation', 'name', 'title', 'price', 'danger', 'appearance', 'voice', 'manner', 'interest', 'agenda', 'guild_rank', 'weather']);
++// .280 (Fable F11): doing, what a person is busy with now, is one at a time
++export const FUNCTIONAL = new Set(['status', 'location', 'residence', 'ruler', 'leader', 'owner', 'allegiance', 'occupation', 'name', 'title', 'price', 'danger', 'appearance', 'voice', 'manner', 'interest', 'agenda', 'guild_rank', 'weather', 'doing']);
+ // A memory is meaningful (it enters an NPC's record and is recalled later) from this importance on; routine moments
+ // ("Kest nodded", a first sighting, the player's own words) stay in the log but never become NPC canon.
+ export const MEANINGFUL_IMPORTANCE = 6;
+@@ -83,6 +84,8 @@ export function factLive(state, f) {
+     // Patch 3: a wound of Alaric's (src/v4/world.js) lives while he is below the maximum HP he had then; healing to
+     // that maximum ends it for good (src/state.js resource.changed): it never comes back with a later hurt
+     if (f.scope?.hurt) return (state.entities?.pc?.sheet?.hp ?? 0) < f.scope.hurt;
++    // .280 (Fable F11): what someone is doing now lives with the scene it was told in: at that place, that half day
++    if (f.scope?.doing) return state.scene?.at === f.scope.doing.at && (state.clock?.minute ?? 0) - (f.scope.doing.minute ?? 0) <= 720;
+     return true;
+ }
+ 
+@@ -193,6 +196,59 @@ export function pcNamesKnown(state, who) {
+     return { given, surname, full: full || (given && surname && !!pcNameParts(state).surname) };
+ }
+ 
++// .280 (Fable F9, W4): the predicates that carry a name, one list: the name itself, and the name he was registered or
++// signed under (a ledger line, a signature). Any other fact whose value happens to be a name part ("scarf_colour red")
++// says nothing of his name; a name is written as a name (capitals: "Red", never the colour "red")
++export const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
++export const NAMED_AS = /^(?:registered(?:[ _](?:as|name|under))?|registration[ _]?name|signed(?:[ _](?:as|name|with))?|signature|written[ _]?name|name[ _](?:on|in)[ _]\w+|ledger[ _]?(?:name|entry))$/i;
++export const writtenAsName = (value) => String(value || '').split(/[\s,]+/).filter((w) => /\p{L}/u.test(w)).every((w) => /^\p{Lu}/u.test(w));
++
++/**
++ * .280 (Fable F8, ENT-314): does his own message say this name of his aloud, as his own? An introduction ("my name is
++ * …", "I'm …", "call me …", "they call me …"; for a surname only "my name is", "call me") in his spoken words, or after
++ * "I tell/say/whisper/reply/answer [someone] [that]". A thought between * marks, a third-person line ("Alaric waits by
++ * the counter"), a refusal ("I refuse to tell you my name is Alaric") or a quotation of someone else says nothing. One
++ * reading for the engine's own self-introduction (engine.js) and the reply's learn path (pcNameSourceCheck).
++ * @returns {{spoken: boolean, told: [string, string[]]|null, listeners: string[], names: Map<string, string[]>}}
++ */
++export function pcSaysName(s, input, nameValue, { naming = false } = {}) {
++    const text = String(input || '').replace(/’/g, "'");
++    const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
++    const hidden = s.scene?.concealed?.includes('pc') ? new Set(companionsHere(s)) : null;
++    const listeners = perceivers(s).filter((id) => s.entities[id].kind === 'npc' && s.scene.awareness[id] !== 'unaware' && (!hidden || hidden.has(id)));
++    const names = new Map();
++    for (const e of Object.values(s.entities)) {
++        if (e.kind !== 'npc') continue;
++        const label = e.known_name ?? e.name;
++        if (!label) continue;
++        for (const part of new Set([label, label.split(/\s+/)[0]].map(normText))) names.set(part, [...(names.get(part) || []), e.id]);
++    }
++    const none = { spoken: false, told: null, listeners, names };
++    if (!nameValue) return none;
++    // his own hand: he writes or signs this name where someone can read it ("*I write "Alaric Red" on the form*",
++    // "I sign the ledger as Alaric") – a disclosure as much as saying it; never a thought, never someone else writing it
++    const written = new RegExp("(?:^|[.!?;*\\n]\\s*)i (?:write|writes|wrote|sign|signs|signed|print|prints|scrawl|scrawls|fill in|put down)\\b[^.!?;*\\n]*?(?<![\\p{L}\\p{N}])" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
++    if (written.test(text)) return { spoken: true, told: null, listeners, names };
++    const intro = new RegExp("\\b(?:(?:my )?name(?:'s| is)|" + (naming ? '' : "i am|i'?m|") + "call me|they call me)\\s+" + escape(nameValue) + "(?![\\p{L}\\p{N}'-])", 'iu');
++    if (!intro.test(text)) return none;
++    let told = null;
++    const spokenNow = text.split('*').some((part, index) => part.split(/[.!?;\n]/).some((clause) => {
++        const match = intro.exec(clause);
++        if (!match) return false;
++        const lead = normText(clause.slice(0, match.index)).replace(/^["'\s]+|["',:\s]+$/g, '');
++        const speech = /^i (?:tell|say|whisper|reply|answer)(?: (?:to )?(.+?))?(?: that)?$/.exec(lead);
++        if (speech) {
++            const recipient = speech[1];
++            if (!recipient || /^(?:him|her|them|you)$/.test(recipient)) return true;
++            const role = recipient.replace(/^the /, '');
++            const ids = names.get(recipient) || listeners.filter((id) => (s.entities[id].descriptors || []).some((d) => normText(d) === role));
++            if (ids.length) { told = [recipient, ids]; return true; }
++        }
++        return index % 2 === 0 && lead.split(/,\s*/).every((w) => !w || names.has(w) || /^(?:hello|hi|hey)$/.test(w));
++    }));
++    return spokenNow ? { spoken: true, told, listeners, names } : none;
++}
++
+ const NAME_FACT_OF = { full: PC_FULL_NAME_FACT, given: PC_NAME_FACT, surname: PC_SURNAME_FACT };
+ const NAME_PREDICATE_OF = { full: 'given_full_name', given: 'name', surname: 'surname' };
+ const escapeRe = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+@@ -218,6 +274,8 @@ const paragraphs = (prose) => String(prose || '').split(/\n\s*\n|\n/).map((p) =>
+ const QUOTES = /["“”«»]([^"“”«»]+)["“”«»]/g;
+ const READING = /\b(?:read|reads|reading|glances?|glanced|looks?|looked|peers?|peered|squints?|squinted|stares?|stared|stud(?:y|ies|ied)|examines?|examined|inspects?|inspected|checks?|checked|scans?|scanned|takes?|took|turns?|turned|holds? up|held up|shows?|showed|shown|hands?|handed)\b|\beyes? (?:went|go|goes|fell|falls|dropped|drops|moved|moves|flicked|flicks|settled|settles|ran|runs)\b/i;
+ const PRONOUN = /^\W*(?:she|he|they|her|his|their)\b/i;
++// .280: a reading the sentence itself denies ("without reading it", "does not look at it", "never glances at it")
++const READING_DENIED = /\b(?:without|not|never|nor|n't)\s+(?:\w+\s+)?(?:read(?:s|ing)?|look(?:s|ing)?|glanc(?:e|es|ing)|check(?:s|ing)?|examin(?:e|es|ing)|stud(?:y|ies|ying)|inspect(?:s|ing)?)\b/i;
+ const STOP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'behind', 'before', 'after', 'under', 'between', 'beside', 'through', 'person', 'people', 'someone', 'young', 'older', 'little', 'large', 'small', 'guild', 'alaric']);
+ /** The words this reply could name a person by: their name, the name Alaric knows, their role and their look. */
+ function personWords(state, id) {
+@@ -242,7 +300,11 @@ const namedIn = (text, parts, part) => (part === 'full' ? spoken(text, parts.ful
+ // passages of finance_evidence.js), a reading sentence as a narrated event (narration_evidence.js: not negated, planned,
+ // remembered or hearsay), a document by what its own record carries.
+ const lastSentence = (text) => String(text).split(/(?<=[.!?…])\s+/).at(-1) || '';
+-const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPEECH_TAG}\\b`, 'i');
++// .280 (GPT probes after .279): a tag names its speaker by a verb of speech (the shared SPEECH_TAG and the voices of a
++// quote: whispered, murmured, muttered, shouted, told, reads out); a beat after a quote ("Dole looked startled") is no tag
++const SPOKEN = `(?:${SPEECH_TAG}|whisper(?:s|ed)?|murmur(?:s|ed)?|mutter(?:s|ed)?|shout(?:s|ed)?|tells?|told|reads? (?:it )?(?:out|aloud))`;
++const SPOKEN_AFTER = new RegExp(`^\\s*(?:\\S+\\s+){0,2}${SPOKEN}\\b`, 'i');
++const SPOKEN_VERB = new RegExp(`\\b${SPOKEN}\\b`, 'gi');
+ /**
+  * The quotes of one paragraph and who speaks each: a tag before it (the sentence names its speaker and leads into the
+  * quote with a comma or colon: Maren whispered, "…"); a tag after a quote left open ("…," Dole said; "…!" Dole
+@@ -260,13 +322,17 @@ function quotesIn(state, people, para) {
+         const lastNamed = (upto) => mentionsIn(state, people, plain.slice(0, upto)).at(-1)?.id || null;
+         let by = null;
+         if (/[,:]\s*$/.test(clause)) {
+-            const m = mentionsIn(state, people, clause)[0];
++            // the speaker of the tag's verb: "Maren whispered," / "Dole turned to Maren and said," (the clause's first
++            // person); a relative clause "…, who whispered," is the person it hangs on (Dole looked at Maren, who whispered)
++            const v = [...clause.matchAll(SPOKEN_VERB)].at(-1);
++            const relative = !!v && /\bwho\s+(?:\w+ly\s+)?$/i.test(clause.slice(0, v.index));
++            const ms = mentionsIn(state, people, clause);
++            const m = relative ? ms.filter((x) => x.at < v.index).at(-1) : ms[0];
+             by = m ? m.id : PRONOUN.test(clause) ? lastNamed(at - clause.length) : null;
+         }
+         if (!by && /[,?!—–…-]$/.test(text)) {
+             const tag = /^\s*([^.!?;:]*)/.exec(plain.slice(end))[1];
+-            const words = tag.trim().split(/\s+/).filter(Boolean);
+-            if (words.length && (text.endsWith(',') || SPOKEN_AFTER.test(tag) || words.length <= 2)) {
++            if (SPOKEN_AFTER.test(tag)) {
+                 const m = mentionsIn(state, people, tag)[0];
+                 if (m && tag.slice(0, m.at).trim().split(/\s+/).filter(Boolean).length <= 1) by = m.id;
+                 else if (!m && PRONOUN.test(tag)) by = lastNamed(at);
+@@ -329,16 +395,30 @@ function readsDocument(state, id, doc, prose, people) {
+             // planned or remembered); the document's own words (a letter, a message) are what is read, no hearsay
+             const head = sentence.slice(0, Math.max(0, normText(sentence).indexOf(label.split(' ')[0]))).replace(QUOTES, ' ').trim();
+             if (!narratedEvent(prose, head.split(/\s+/).length >= 2 ? head : sentence, { minWords: 2 }).ok) return false;
+-            const own = mentionsIn(state, people, sentence.replace(QUOTES, ' '), skip);
+-            // the reader is named in that sentence before the document (The clerk glances at …), or the sentence starts
+-            // with a pronoun for the last person named before it (She took Alaric's Guild plate …; Her eyes went …)
+-            const at = normText(sentence).indexOf(label.split(' ')[0]);
+-            const actor = own.find((m) => m.at <= Math.max(at, 0)) || (PRONOUN.test(sentence) ? mentionsIn(state, people, before, skip).at(-1) : null) || (own[0]?.id === id && own.length === 1 ? own[0] : null);
++            // .280 (GPT probe after .279): a reading the sentence denies ("takes the Guild plate without reading it",
++            // "does not look at it") is none
++            const plainSentence = sentence.replace(QUOTES, ' ');
++            if (READING_DENIED.test(plainSentence.replace(/n't\b/g, " n't"))) return false;
++            // the reader is the one of the clause that has the document (Maren looks at Dole | as he reads the Guild
++            // plate: Dole reads it): named in it before the document (The clerk glances at …), else its pronoun for the
++            // last person named before that clause (She took Alaric's Guild plate …; Her eyes went …)
++            const at = normText(plainSentence).indexOf(label.split(' ')[0]);
++            const cut = Math.max(-1, ...[...normText(plainSentence).slice(0, Math.max(at, 0)).matchAll(/[,;]|\s(?:as|while|when|whereas|who|which|whom|and|but|then)\s/g)].map((m) => m.index + m[0].length - 1));
++            const clauseStart = cut + 1;
++            const own = mentionsIn(state, people, plainSentence, skip);
++            const inClause = own.filter((m) => m.at >= clauseStart && m.at <= Math.max(at, 0));
++            const clauseText = normText(plainSentence).slice(clauseStart, Math.max(at, 0));
++            const pronoun = PRONOUN.test(clauseText);
++            const actor = inClause[0]
++                || (pronoun ? (own.filter((m) => m.at < clauseStart).at(-1) || mentionsIn(state, people, before, skip).at(-1)) : null)
++                || (clauseStart === 0 && own[0]?.id === id && own.length === 1 ? own[0] : null);
+             return actor?.id === id;
+         });
+     });
+ }
+ 
++const flatWords = (t) => normText(String(t || '')).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
++const NEGATIVE = /\s(?:not|never|no|nobody|nothing|cannot|wont|refuses?|refused|declines?|declined)\s/i;
+ // .279 (User22 M54, K5.2): the sentence of a person's leaving ("The door swung shut behind him", "she walked out")
+ const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepped out|steps out|headed out|heads out|slipped out|was gone|is gone|disappeared|vanished)\b|\bdoor (?:swung|swings|closed|closes|shut|shuts|banged|bangs|clicked|clicks)(?: shut)? behind (?:him|her|them)\b/i;
+ /**
+@@ -348,12 +428,17 @@ const DEPARTURE = /\b(?:left|leaves|walked out|walks out|went out|goes out|stepp
+  * its words; another remark before the leaving is no licence, and nothing said after it counts. Being here at the start
+  * licenses nothing. Without a sentence of leaving, their saying it is enough.
+  */
+-export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null) {
++export function spokeBeforeLeaving(state, id, prose, present = state.scene?.present || [], statement = null, ownWords = null) {
+     const people = [...new Set([...present, id])].filter((x) => x !== 'pc' && state.entities?.[x]);
+     const stem = (w) => (w.length > 4 ? w.replace(/(?:ing|ed|es|s)$/, '') : w);
+     const words = (t) => new Set(sig(t).map(stem));
+     const told = statement ? words(statement) : null;
+-    const means = (text) => !told || [...words(text)].filter((w) => told.has(w)).length >= 2;
++    // .280 (GPT probe after .279, FV5): the report's own copy of the words (thread.said) names the quote; else its
++    // words must match and say the same thing, not its opposite ("I will not join tomorrow" is no promise to join)
++    const verbatim = typeof ownWords === 'string' && ownWords.trim().length >= 3 ? flatWords(ownWords) : null;
++    const negative = (t) => NEGATIVE.test(` ${normText(t).replace(/n't\b/g, ' not')} `);
++    const means = (text) => (verbatim ? ` ${flatWords(text)} `.includes(` ${verbatim} `)
++        : !told || ([...words(text)].filter((w) => told.has(w)).length >= 2 && negative(text) === negative(statement)));
+     let offset = 0, said = null, left = null;
+     for (const para of paragraphs(prose)) {
+         const at = String(prose).indexOf(para, offset);
+@@ -381,8 +466,12 @@ export function pcNameSourceCheck(state, who, part, { from = null, input = '', p
+     const here = new Set(present);
+     // the people this reply can name as speaker or reader: everyone here and the learner
+     const people = [...new Set([...present, who])].filter((id) => id !== 'pc' && state.entities[id]);
+-    const said = namedIn(input, parts, part);
+-    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not say this name' };
++    // .280 (Fable F8): his own words are an introduction he speaks, heard by this person (a legitimate listener: here,
++    // aware, not shut out by his hiding)
++    const listener = here.has(who) && state.scene?.awareness?.[who] !== 'unaware' && (!state.scene?.concealed?.includes('pc') || companionsHere(state).includes(who));
++    const says = (value, naming) => listener && pcSaysName(state, input, value, { naming }).spoken;
++    const said = part === 'full' ? says(parts.full, false) || (says(parts.given, false) && says(parts.surname, true)) : says(parts[part], part === 'surname');
++    if (from === 'pc') return said ? { source: 'told:pc' } : { why: 'his own message does not introduce him by this name to this person' };
+     const knower = (id) => id !== who && id !== 'pc' && here.has(id) && state.entities[id]?.kind === 'npc' && state.entities[id].status !== 'dead' && pcNamesKnown(state, id)[part];
+     if (from && state.entities[from]?.kind === 'npc') {
+         if (!knower(from)) return { why: `${from} is not here or does not know this name` };
+@@ -603,7 +692,11 @@ export function memoryText(state, m, viewer = null) {
+         const known = pcNamesKnown(state, viewer);
+         label = !saw ? 'someone unseen' : known.given ? name : known.surname ? pcNameParts(state).surname : 'the stranger';
+     }
+-    return m.text.split('{pc}').join(label);
++    // .280 (Fable F10): a text stored before .280 may hold "{pc} Red" (his full name with only the given name replaced):
++    // that is {pc} too, so the surname reaches nobody who does not know it
++    const { surname } = pcNameParts(state);
++    const text = surname ? m.text.replace(new RegExp(`\\{pc\\} ${escapeRe(surname)}\\b`, 'g'), '{pc}') : m.text;
++    return text.split('{pc}').join(label);
+ }
+ 
+ /**
+diff --git a/avereth-engine/src/party.js b/avereth-engine/src/party.js
+index f1719817..2717005c 100644
+--- a/avereth-engine/src/party.js
++++ b/avereth-engine/src/party.js
+@@ -1,6 +1,6 @@
+ import { allyAssets, decisionOf } from './v4/surrender.js';
+ import { profileOf, restoreOf, restoreEffect, rankRefusal, freeObjectId } from './v4/items.js';
+-import { claim, payClaim, workAgreement, vestQuest, questEntitlement, questFee } from './party_rewards.js';
++import { claim, payClaim, workAgreement, vestQuest, vestOnLeave, questEntitlement, questFee } from './party_rewards.js';
+ import { deriveCharacter, fullMana } from './derived.js';
+ import { hash32 } from './util.js';
+ import { coinEvidence, numberRuns } from './economy.js';
+@@ -47,9 +47,20 @@ const UNSUPPORTED_SHARE = new RegExp([
+     '\\b(?:two|three|four)[\\s-](?:thirds|quarters|fifths)\\b',
+     '\\b(?:a|one)[\\s-](?:third|quarter|fifth)\\s+(?:of|share|cut)\\b',
+ ].join('|'), 'i');
++// .280 (Fable F14, W3): a percentage, a fraction or a number pair is a share only where its clause speaks of the share
++// (the pay, the reward, a cut, a split, for me / for you); "I'm 100 percent with you", "a quarter of an hour", "odds
++// are 3:1", "around 6:30" are none. A written ratio ("sixty-forty") or a pair that cannot be a time ("60:40") is one
++const SHARE_CONTEXT = /\b(?:shares?|split|cut|take|takings|payout|pay|paid|reward|loot|spoils|purse|coins?|money|gold|silver|copper|proceeds|bounty|for (?:me|you|us)|to (?:me|you)|mine|yours|each|between us)\b/i;
++const ODDS = /\b(?:odds|chances?|against us|bet|likely)\b/i;
+ export function unsupportedShare(words) {
+-    const m = UNSUPPORTED_SHARE.exec(String(words || ''));
+-    return m ? m[0] : null;
++    for (const clause of String(words || '').split(/[.!?;,\n]+|\s[—–]\s/)) {
++        const m = UNSUPPORTED_SHARE.exec(clause);
++        if (!m || ODDS.test(clause)) continue;
++        const pair = /^(\d{1,3})\s*[:/]\s*(\d{1,3})$/.exec(m[0].trim());
++        const ratio = new RegExp(`^${WORD_TENS}[\\s-]${WORD_TENS}$`, 'i').test(m[0].trim()) || (pair && (Number(pair[1]) > 24 || pair[2].length !== 2 || Number(pair[2]) > 59));
++        if (ratio || SHARE_CONTEXT.test(clause.replace(m[0], ' '))) return m[0];
++    }
++    return null;
+ }
+ export const shareTalk = (odd) => `PARTY DISCUSSION — "${odd}" is a share the engine cannot book (only ordinary equal shares, half the contract's payout or a fixed fee); nothing was agreed or booked, the talk stays open and they can agree other terms`;
+ // .279 (K2.2): wordings of the ordinary equal share, never a special term with one partner
+@@ -65,7 +76,9 @@ export function invitationShare(quote, message) {
+         const odd = unsupportedShare(words), equal = EQUAL_SPLIT.test(words);
+         if (odd && !equal) return { odd };
+         if (equal && !odd) return { equal: true };
+-        if (odd && equal) return null;
++        // .280 (GPT probe after .279): both in his words: an open question of the share, talk, never the ordinary
++        // invitation without terms
++        if (odd && equal) return { odd, mixed: true };
+     }
+     return null;
+ }
+@@ -454,8 +467,8 @@ export function partyDecision(s, content, command, source, actor, emit, contract
+         const committed=personalExit || (travel[c.act] && new RegExp('^'+own+'(?:'+travel[c.act]+')\\b','i').test(decision));
+         if (!committed || decision.includes('?') || negated.test(decision) || qualified.test(decision) || /\b(?:tomorrow|later)\b/i.test(decision))
+             return failure('Quote the change of travel arrangement.');
+-        const q=s.quests[s.party.agreements[member.agreement]?.terms.quest];
+-        if (q?.status==='active' && q.party_work && contractReady(s,content,q,{c:true}).ok) vestQuest(s,emit,q);
++        // .280 (Fable F19): what is earned on leaving, the same booking as the HUD's "remove" (party_rewards.js)
++        if (c.act==='leave') vestOnLeave(s,content,emit,contractReady);
+         memberEvent({wait:'wait',follow:'follow',leave:'left'}[c.act],member.request ? {request:null}:{});
+     }
+     const response = c.act === 'offer' && actor === 'pc'
+diff --git a/avereth-engine/src/party_rewards.js b/avereth-engine/src/party_rewards.js
+index 7a430d22..1087e23a 100644
+--- a/avereth-engine/src/party_rewards.js
++++ b/avereth-engine/src/party_rewards.js
+@@ -43,6 +43,17 @@ export function vestQuest(s, emit, quest) {
+     }
+ }
+ 
++/**
++ * .280 (Fable F19, FV1, ENT-305/315): the one booking of what is earned when a member leaves, for a narrated leave and
++ * the HUD's "remove" alike: every active contract with party work that is ready to turn in vests its special claims
++ * now (half, a fixed fee; idempotent, nothing twice), whichever agreement is the member's current one. A contract not
++ * ready yet leaves the special condition unfulfilled: settleQuest gives the work done its ordinary share.
++ */
++export function vestOnLeave(s, content, emit, contractReady) {
++    for (const q of Object.values(s.quests || {}).filter((x) => x.status === 'active' && x.party_work))
++        if (contractReady(s, content, q, { c: true }).ok) vestQuest(s, emit, q);
++}
++
+ export function questEntitlement(rows) {
+     return Math.max(0,...rows.map(r=>r.entitlement ?? r.amount),rows.reduce((n,r)=>n+r.paid,0));
+ }
+@@ -93,7 +104,11 @@ export function settleQuest(s, emit, q) {
+     // Ordinary workers: the recorded standard workers, and every member who worked on it under an agreement for this
+     // quest without pay of its own (before .277 such a partner was left out of the standard list: User21 R2-01).
+     const partners=[...new Set(Object.values(q.party_work || {}).flat())].filter(id=>id!=='pc' && s.party?.members[id] && workAgreement(s,id,q.id));
+-    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && !feeAgreement(s,id,q.id));
++    // .280 (Fable F18, FV1): one rule for both kinds of share: a member who left before the contract was ready keeps the
++    // ordinary share of the work done (as an ordinary worker who left does); the special pay of a fee or half agreement
++    // was earned only where it vested (the contract ready when they left), never in full for a condition not met
++    const leftEarly=(id)=>s.party?.members[id]?.mode==='left';
++    const ordinary=[...new Set([...(q.standard_workers || []),...partners])].filter(id=>!reserved.has(id) && (!feeAgreement(s,id,q.id) || leftEarly(id)));
+     const shares=splitPool(Math.max(0,(q.payout_cp || 0)-earned),['pc',...ordinary]);
+     for(const who of ordinary) {
+         const id=q.id+'/'+who;
+diff --git a/avereth-engine/src/ui/model/combat_line.js b/avereth-engine/src/ui/model/combat_line.js
+index 4ad6b621..2c04fd0d 100644
+--- a/avereth-engine/src/ui/model/combat_line.js
++++ b/avereth-engine/src/ui/model/combat_line.js
+@@ -9,16 +9,24 @@ const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ export const bandRank = (band) => BANDS.indexOf(band);
+ const active = (c) => c && !c.current.defeated && !c.current.escaped && !c.current.surrendered;
+ 
+-/** The positions a record moved its actor between (the line's x values), if it says so. */
+-function moveOf(r) {
+-    const out = [];
+-    for (const m of [r, r.after_move, r.move]) {
+-        if (!m) continue;
+-        if (Number.isFinite(m.from) && Number.isFinite(m.to)) out.push([m.from, m.to]);
+-        const c = typeof m.change === 'string' && /(-?\d+)\s*→\s*(-?\d+)/.exec(m.change);
+-        if (c) out.push([Number(c[1]), Number(c[2])]);
+-    }
+-    return out;
++// .280 (Fable F16): a record's own positions (from, to) first; the text of an older record ("1 → 0") only where it has
++// no numbers
++const positions = (m) => (m && Number.isFinite(m.from) && Number.isFinite(m.to) ? [m.from, m.to]
++    : (() => { const c = typeof m?.change === 'string' && /(-?\d+)\s*→\s*(-?\d+)/.exec(m.change); return c ? [Number(c[1]), Number(c[2])] : null; })());
++/** Did this record move its actor on the line? */
++const movedBy = (r) => [r, r.move, r.after_move].some((m) => m && positions(m));
++/**
++ * Where the actor stood when this record began: a step's own from; an attack's net move (approach) from; with only a
++ * step back after it (closing in, striking, falling back to where it began: no net move), where it ended, which is
++ * where it began – never the point it struck from.
++ */
++function startOf(r) {
++    const own = Number.isFinite(r.from) && Number.isFinite(r.to) ? [r.from, r.to] : null;
++    if (own) return own[0];
++    const move = positions(r.move);
++    if (move) return move[0];
++    const back = positions(r.after_move);
++    return back ? back[1] : null;
+ }
+ 
+ /** Where Alaric's last action began in the log (the start of what the HUD shows as this round's movement). */
+@@ -45,10 +53,12 @@ export function combatLine(state, label) {
+     const since = log.slice(windowStart(log));
+     const before = {}, turns = {};
+     for (const r of since) {
+-        for (const [from] of moveOf(r)) if (!(r.actor in before)) before[r.actor] = from;
++        // the first booked position of the window is where it stood before (no point passed on the way)
++        const start = movedBy(r) ? startOf(r) : null;
++        if (start !== null && !(r.actor in before)) before[r.actor] = start;
+         const key = `${r.actor}|${r.round}`;
+         const t = (turns[key] ||= { actor: r.actor, moved: false, struck: false, other: false });
+-        if (moveOf(r).length) t.moved = true;
++        if (movedBy(r)) t.moved = true;
+         if ((r.strikes || []).length || r.kind === 'attack') t.struck = true;
+         if (!['move', 'attack'].includes(r.kind)) t.other = true;
+     }
+diff --git a/avereth-engine/src/ui/model/tactic_ask.js b/avereth-engine/src/ui/model/tactic_ask.js
+index 63c65ce3..cec2c1d8 100644
+--- a/avereth-engine/src/ui/model/tactic_ask.js
++++ b/avereth-engine/src/ui/model/tactic_ask.js
+@@ -2,7 +2,7 @@
+ // command "#party tactic <who> <kind> [target]", the companion's own decision); no free text, no free action: in a
+ // fight the request is Alaric's turn (the engine books it as his hold), so a drafted attack is not carried out with it.
+ // Nothing here says the companion agreed: only the engine's answer in the report does.
+-import { tacticOptions } from '../../v4/party_actions.js';
++import { tacticOptions, tacticalLead } from '../../v4/party_actions.js';
+ import { membersOf } from '../../party.js';
+ import { sceneHandle } from '../../v4/scene_handles.js';
+ 
+@@ -13,15 +13,21 @@ import { sceneHandle } from '../../v4/scene_handles.js';
+  * @returns {null | {summary: string, options: {value: string, label: string}[], note: string, button: string}}
+  */
+ export function tacticAsk(state, content, { draft = false } = {}) {
+-    if (!state?.party) return null;
++    // .280 (Fable §6.2): only in a fight; outside it the party tab holds the same requests
++    if (!state?.party || !state.encounter) return null;
+     const asked = membersOf(state).filter((m) => m.mode === 'follow').map((m) => ({ who: m.who, options: tacticOptions(state, m.who, content) })).filter((m) => m.options.length);
+     if (!asked.length) return null;
+     const name = (id) => sceneHandle(state, content, id);
+     const options = asked.flatMap((m) => m.options.map((o) => ({ value: [m.who, o.kind, o.target].filter(Boolean).join(' '), label: asked.length > 1 ? `${name(m.who)} · ${o.label}` : o.label })));
+     const who = asked.length === 1 ? name(asked[0].who) : 'Gefährten';
+-    const fight = !!state.encounter;
+-    const note = fight
+-        ? `Fragen ist Alarics Zug: Er wartet ab${draft ? ', die gewählte Aktion wird nicht ausgeführt' : ''}. Ob ${who} zustimmt, entscheidet ${asked.length === 1 ? who : 'jede Person'} selbst; es gilt erst die Antwort im Kampfbericht.`
+-        : `${asked.length === 1 ? who : 'Jede Person'} entscheidet selbst; es gilt erst die Antwort im Systembericht.`;
+-    return { summary: asked.length === 1 ? `Taktik an ${who} …` : 'Taktik anfragen …', options, note, button: fight ? (draft ? 'Statt der Aktion fragen' : 'Fragen und Zug abwarten') : 'Fragen' };
++    // .280 (Fable §6.2): what protecting means, once, under the choice
++    const protect = options.some((o) => / protect /.test(` ${o.value} `)) ? ' „Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab.' : '';
++    // .280 (FV2, ENT-306): with the tactical lead agreed, an instruction holds at once and costs him nothing of his turn
++    if (asked.every((m) => tacticalLead(state, m.who))) {
++        return { summary: asked.length === 1 ? `Anweisung an ${who} …` : 'Anweisung …', options, lead: true,
++            note: `Führung vereinbart: Die Anweisung gilt sofort und kostet keinen Zug${draft ? '; die gewählte Aktion bleibt und wird danach gesendet' : ''}. ${asked.length === 1 ? who : 'Jede Person'} handelt in der eigenen Initiative.${protect}`,
++            button: 'Anweisen' };
++    }
++    const note = `Fragen ist Alarics Zug: Er wartet ab${draft ? ', die gewählte Aktion wird nicht ausgeführt' : ''}. Ob ${who} zustimmt, entscheidet ${asked.length === 1 ? who : 'jede Person'} selbst; es gilt erst die Antwort im Kampfbericht.${protect}`;
++    return { summary: asked.length === 1 ? `Taktik an ${who} …` : 'Taktik anfragen …', options, note, button: draft ? 'Statt der Aktion fragen' : 'Fragen und Zug abwarten' };
+ }
+diff --git a/avereth-engine/src/util.js b/avereth-engine/src/util.js
+index 76b90c9c..9ba60849 100644
+--- a/avereth-engine/src/util.js
++++ b/avereth-engine/src/util.js
+@@ -3,10 +3,10 @@
+ // The build: manifest.json "version" matches (SillyTavern shows it under Manage extensions). Shown in the extension's
+ // settings, in #audit and on every message record it writes, so a chat export says which build handled each turn
+ // (live run 26.09. 23:09 ran 8132a25, the state of main, while the fixes were on the branch). Raise it with every change.
+-export const ENGINE_VERSION = '4.3.0-c.6.6.279';
++export const ENGINE_VERSION = '4.3.0-c.6.6.280';
+ // The revision line the V4 narrator contract carries (content/narrator/Avereth_Narrator_Contract_v4.txt): the engine
+ // shows whether the character card holds the current contract (live run 30.09.2026 22:41 ran on a card from before 4.1.2).
+-export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.279';
++export const NARRATOR_CONTRACT_REVISION = 'Contract revision: 4.3.0-c.6.6.280';
+ 
+ export const BANDS = ['ENGAGED', 'SHORT', 'MEDIUM', 'LONG'];
+ 
+diff --git a/avereth-engine/src/v4/commands.js b/avereth-engine/src/v4/commands.js
+index 80714ad9..6329e915 100644
+--- a/avereth-engine/src/v4/commands.js
++++ b/avereth-engine/src/v4/commands.js
+@@ -1,4 +1,11 @@
+ import { knownRouteTarget } from './known_routes.js';
++
++/**
++ * .280 (Fable F2): a leg the road stopped short of its known target stays a journey he can take up again ("I continue"):
++ * its target is his goal, also where an ordinary step would set none (a known Dungeon from the town). A quest's journey
++ * keeps its own handling; he can choose anything else instead.
++ */
++const resumable = (s, ctx, known, to) => !!known && !ctx.auth.journey && !!s.places[to] && (goSetsGoal(s, to) || s.places[to].kind !== 'realm');
+ import { following, partyDecision, hasPartyTerms } from '../party.js';
+ import { applyEvent } from '../state.js';
+ import { tradeDraft } from '../trade_input.js';
+@@ -864,7 +871,9 @@ const HANDLERS = {
+             if (section) go.section = section;
+             Object.assign(go, stepFields(s, go));
+             const followers = following(s).filter(m=>m.standard).map(m=>m.who);
+-            if (go.mode==='local' && followers.length) {
++            // .280 (Fable F7, ENT-313, W12): one rule for every step he walks: who follows him and is here goes with him
++            // (a leg out of town as a step in it), unless he goes alone; who waits, left or is away is not following
++            if (['local','travel','continue'].includes(go.mode) && followers.length) {
+                 go.followers=followers;
+                 go.solo=travelsAlone(c);
+             }
+@@ -890,7 +899,7 @@ const HANDLERS = {
+         // .278 B1 (1A, GPT-B-02): a halt on the road ends this step short of its target; nothing of the way past it is
+         // booked (no gate, fee, reservation or trap), and every later step of the message is refused ('road halted')
+         if (claim?.halt) {
+-            if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
++            if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+             return { status: 'authorized', line: `GOES — toward ${name}: on the way something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+         }
+         // §5.8: what this authorized GO seeks (a local hunt exploration, a habitat, a hunt's place)
+@@ -936,7 +945,7 @@ const HANDLERS = {
+         if (ctx.pulse && roadKind && outOfDungeon) {
+             const out = ctx.halt ? (pulseLeg(ctx, c, go, s), null) : pulseClaimLeg(s, content, ctx, emit, c, go, ctx.env.commands);
+             if (out?.halt) {
+-                if (known && !ctx.auth.journey && goSetsGoal(s, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
++                if (resumable(s, ctx, known, c.to)) setIntentEvents(s, { goal: `reach ${name}`, place: c.to, quote: c.quote, why: 'he set off for it' }).events.forEach(emit);
+                 return { status: 'authorized', line: `GOES — toward ${name}: he leaves ${placeName(s, trueDungeonOf(s, s.scene.at))} by the way he knows${passedTraps ? ' (the hidden danger told below springs on it)' : ''}; out on the land beyond its gate something stops him (THE ROAD below); ${name} is not reached in this reply, and nothing of his later steps happens. Leave the next movement to Alaric.` };
+             }
+         }
+diff --git a/avereth-engine/src/v4/extract.js b/avereth-engine/src/v4/extract.js
+index 7d581dad..dc0543fe 100644
+--- a/avereth-engine/src/v4/extract.js
++++ b/avereth-engine/src/v4/extract.js
+@@ -37,7 +37,7 @@ export function worldVocab(vocab, state) {
+     };
+ }
+ 
+-export const EXTRACTOR_VERSION = 'extract-5.29';
++export const EXTRACTOR_VERSION = 'extract-5.30';
+ export const PLACE_KINDS = ['realm', 'region', 'wilderness', 'settlement', 'district', 'site', 'interior'];
+ const SERVICES = ['lodging', 'bath', 'laundry', 'meal', 'healing', 'training', 'other'];
+ 
+diff --git a/avereth-engine/src/v4/known.js b/avereth-engine/src/v4/known.js
+index 8534a76b..ba167cfc 100644
+--- a/avereth-engine/src/v4/known.js
++++ b/avereth-engine/src/v4/known.js
+@@ -40,8 +40,9 @@ export function reportPlace(s, d, emit, { by = null, place }) {
+     }
+     // a place he has stood at (or one the world was built with) needs no report; a reported one collects its sources;
+     // .277 (E1-B): a place of the world he had not learned of is known now, by this report
++    // .280 (Fable F13): the first report makes it known by report, once; a later, independent report adds its source
+     if (p.known === KNOWN.unknown) emit({ t: 'place.updated', d: { id: r.id, set: { known: KNOWN.reported }, report } });
+-    if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: {}, report } });
++    else if (p.known === KNOWN.reported) emit({ t: 'place.updated', d: { id: r.id, set: {}, report } });
+     return { id: r.id };
+ }
+ 
+diff --git a/avereth-engine/src/v4/party_actions.js b/avereth-engine/src/v4/party_actions.js
+index 5b5c84b9..110f5179 100644
+--- a/avereth-engine/src/v4/party_actions.js
++++ b/avereth-engine/src/v4/party_actions.js
+@@ -3,9 +3,9 @@ import { applyEvent } from '../state.js';
+ import { truth } from '../knowledge.js';
+ import { Dice } from '../rng.js';
+ import { agreementsOf, membersOf, partyDecision, tacticalChange, bindPartyEquipment, invitationShare, shareTalk } from '../party.js';
+-import { payClaim, vestQuest } from '../party_rewards.js';
++import { payClaim, vestOnLeave } from '../party_rewards.js';
+ import { contractReady } from './guild.js';
+-import {canFight} from '../party_line.js';
++import {canFight, lineBand} from '../party_line.js';
+ import { sceneHandle, tacticalHere, sideOf, attackTargetHere } from './scene_handles.js';
+ import { trueDungeonOf } from './dungeon.js';
+ import { hash32, normText } from '../util.js';
+@@ -33,12 +33,24 @@ export function tacticOptions(s,who,content) {
+         if (!member.combat && !['watch','rest'].includes(kind)) return [];
+         const targets=kind==='target' ? tacticalHere(s,{friendly:false}).filter(id=>sideOf(s,id)==='hostile' && attackTargetHere(s,id)) :
+             kind==='protect' ? ['pc',...s.scene.present.filter(id=>id!==who && available(s,id) && sideOf(s,id)==='ally')] : [null];
+-        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception)
+-        const means=kind==='protect' ? ' (greift an, wer diese Person trifft; fängt keine Angriffe ab)' : '';
+-        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')+means}));
++        // .279 (K4.2): protecting a person is going for whoever struck them, never stepping into the blows (no interception);
++        // .280 (Fable §6.2): said once in the note under the choice (ui/model/tactic_ask.js), not in every option
++        return targets.filter(id=>!s.encounter || !id || (kind==='target' ? canFight(s.encounter,who,id) : activeCombatant(s.encounter,id))).map(target=>({kind,target,label:label+(target?' · '+(s.encounter?.combatants[target]?.label || sceneHandle(s,content,target)):'')}));
+     });
+ }
+ 
++/**
++ * .280 (Fable F15): the tactic as the narrator reads it, in English from its kind and target (the German label is the
++ * player's display only)
++ */
++export function tacticText(s, content, kind, target = null) {
++    const name = target === 'pc' ? 'Alaric' : target ? (s.encounter?.combatants[target]?.label || sceneHandle(s, content, target)) : '';
++    return { target: `focus on ${name}`, protect: `protect ${name} (strike whoever attacks them; no intercepting blows)`, independent: 'fight as they judge best',
++        front: 'keep to the front', rear: 'start at the rear', watch: 'keep watch at rest', rest: 'stand down from the watch' }[kind] || kind;
++}
++/** .280 (FV2, ENT-306): the member's accepted agreement gives Alaric the tactical lead (terms.tactics). */
++export const tacticalLead = (s, who) => { const a = s.party?.agreements[s.party?.members[who]?.agreement]; return a?.phase === 'accepted' && !!a.terms?.tactics; };
++
+ function readDecision(answer) {
+     const text=String(answer.content || '').trim();
+     const fence=/^```(?:json)?\s*\n([\s\S]*?)\n```$/i.exec(text);
+@@ -90,10 +102,7 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
+     const active=membersOf(s).filter(m=>m.mode!=='left');
+     const memberEvent=(who,mode,extra={})=>{
+         const m=s.party?.members[who];
+-        if(mode==='left' && m) {
+-            const quests=Object.values(s.quests).filter(q=>q.status==='active' && q.party_work);
+-            for(const q of quests) if(contractReady(s,content,q,{c:true}).ok) vestQuest(s,emit,q);
+-        }
++        if(mode==='left' && m) vestOnLeave(s,content,emit,contractReady);
+         emit({t:'party.member',d:{...m,who,mode,at:available(s,who)?s.scene.at:m?.at,request:null,
+             previous:m?.revision || 0,source:{actor:'pc',quote:source,turn:s.turn,at:s.scene.at},...extra}});
+     };
+@@ -107,15 +116,29 @@ export async function partyControl(before,content,{act,ref='',source,revision,pr
+         if (!option) return result('Select an available companion and tactical request.');
+         const id='tactic.'+hash32(revision+'|'+ref);
+         const person=s.entities[who], member=s.party.members[who];
++        const told=tacticText(s,content,kind,target);
++        // .280 (FV2, ENT-306, Fable V3): within the tactical lead the companion accepted, an ordinary instruction holds at
++        // once: no model call, no turn of his (his own action of this turn stays his); what the companion then does is
++        // still their own turn in the initiative. A request outside such a lead stays the companion's own decision below
++        if (tacticalLead(s,who)) {
++            memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:'pc',decision:'lead',request:id,quote:source,at:s.scene.at,turn:s.turn}});
++            return result(person.name+' follows Alaric\'s lead: '+told);
++        }
++        // .280 (Fable V3): the decision is made knowing the fight as it stands (no new call: the same one)
++        const enc=s.encounter, me=enc?.combatants[who];
++        const situation=enc && me ? {hp:me.current.hp+'/'+me.fixed.max_hp,
++            ...(target && enc.line?.x && Number.isFinite(enc.line.x[target]) && Number.isFinite(enc.line.x[who]) ? {band_to_target:lineBand(enc.line,who,target)} : target && enc.combatants[target]?.current?.band ? {band_to_target:enc.combatants[target].current.band} : {}),
++            ...(kind==='protect' && target ? {target_struck_this_round:(enc.log || []).some(r=>r.round===enc.round && (r.strikes || []).some(k=>k.target===target))} : {})} : null;
+         const messages=[{role:'system',content:'Decide for the named NPC alone whether to accept this specific tactical request. Return only {invitation,who,decision}, with decision accept or decline.'},
+             {role:'user',content:JSON.stringify({invitation:id,who,name:person.name,request:{kind,target,person:target?s.entities[target]?.name:null},role:person.sheet?.class,
+-                traits:person.descriptors,place:s.places[s.scene.at]?.name,priority:member.priority,formation:member.formation})}];
++                traits:person.descriptors,place:s.places[s.scene.at]?.name,priority:member.priority,formation:member.formation,...(situation?{situation}:{})})}];
+         const answer=await ask(messages); call=answer.call;
+         const d=readDecision(answer);
+         if (!d || d.invitation!==id || d.who!==who || !['accept','decline'].includes(d.decision) ||
+             Object.keys(d).some(k=>!['invitation','who','decision'].includes(k))) return result('Tactical decision unavailable.');
+         if (d.decision==='accept') memberEvent(who,member.mode,{...tacticalChange(kind,target),source:{actor:who,decision:'accept',request:id,quote:source,at:s.scene.at,turn:s.turn}});
+-        const answerLine=person.name+(d.decision==='accept'?' agreed: ':' declined: ')+option.label;
++        // .280 (Fable F15): the narrator's line in English from the tactic itself, never the German label of the choice
++        const answerLine=person.name+(d.decision==='accept'?' agreed to ':' declined to ')+told;
+         return {...result(answerLine),...(s.encounter ? {combatRequest:answerLine} : {})};
+     }
+     const a=s.party?.agreements[ref];
+diff --git a/avereth-engine/src/v4/pulse.js b/avereth-engine/src/v4/pulse.js
+index 5d60e999..f89dae54 100644
+--- a/avereth-engine/src/v4/pulse.js
++++ b/avereth-engine/src/v4/pulse.js
+@@ -31,7 +31,7 @@
+ import { hash32, normText, formatClock } from '../util.js';
+ import { lineage, placeName, settlementOf, namesKind, sameKinds, kindOf as kindWords, PULSE_REGION } from './domain.js';
+ import { rulesetOf } from '../content.js';
+-import { dayPart, townExposure } from './settlement.js';
++import { dayPart, townExposure, headNoun } from './settlement.js';
+ import { trueDungeonOf } from './dungeon.js';
+ import { livingOf, floorAt, wanderSlot, companiesHere, encounterRoster, slotSay } from './living.js';
+ import { sceneHandle } from './scene_handles.js';
+@@ -183,8 +183,9 @@ function roofed(s, content, at) {
+     const R = content.rules.pulse.pause || {};
+     const exact = new Set(R.roofed_words || []);
+     const suffix = R.roofed_suffixes || [];
+-    return normText(p.name || '').split(/[^a-z]+/).filter(Boolean).map((w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w))
+-        .some((w) => exact.has(w) || suffix.some((x) => w.length > x.length && w.endsWith(x)));
++    // .280 (Fable F6, W8): by the name's head noun (settlement.js headNoun): "Old Mill ruins" are ruins, no roof
++    const w0 = headNoun(p.name), w = w0.length > 3 && w0.endsWith('s') ? w0.slice(0, -1) : w0;
++    return !!w && (exact.has(w) || suffix.some((x) => w.length > x.length && w.endsWith(x)));
+ }
+ 
+ /** Before the handlers. Returns the turn's PULSE context (ctx.pulse), or null where PULSE does not run. */
+@@ -521,8 +522,10 @@ export const eventCue = d => {
+     const cues = CUES[d.kind];
+     if (!cues) return '';
+     const cue = cues[Math.round(d.roll * 100) % cues.length].toLowerCase();
+-    // a passing event of a leg is noticed on the way and passed by; only a halt asks for a decision there
+-    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident. It is passed on the way: tell it in passing, then carry the journey on; what he makes of it later is his choice.`;
++    // a passing event of a leg is noticed on the way and passed by (THE ROAD says how: once); .280 (Fable V5) a halt's
++    // obstacle blocks the way on: the choice is his, never an arrival past it
++    if (d.exposure === 'travel' && d.passing) return `Consider ${cue}. Avoid repeating a recent incident.`;
++    if (d.exposure === 'travel' && d.halt) return `Consider ${cue}. Avoid repeating a recent incident. The way on is blocked here: give the player a concrete choice (a detour, another way, turning back) without reaching the target in this reply.`;
+     return `Consider ${cue}. Avoid repeating a recent incident. Give the player a concrete choice and allow ignoring a clue when the route is clear.`;
+ };
+ const FRAME_TEXT = { wild: 'out in the land', street: 'in the street', inside: 'indoors' };
+diff --git a/avereth-engine/src/v4/runtime.js b/avereth-engine/src/v4/runtime.js
+index 39f05f4c..1e843461 100644
+--- a/avereth-engine/src/v4/runtime.js
++++ b/avereth-engine/src/v4/runtime.js
+@@ -34,7 +34,7 @@ import { negotiationReaction, playerTurn } from '../engine.js';
+ import { travelTargetLines } from './movement.js';
+ import { recordLine, loreKeys } from '../context.js';
+ import { extractReport } from '../delta.js';
+-import { renderHud, boardView, targetChoices } from '../hud.js';
++import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
+ import { worldPanel } from '../display.js';
+ import { applyEvent } from '../state.js';
+ import { hash32, clone, swapWords, stripTrackerBlocks } from '../util.js';
+@@ -460,7 +460,8 @@ async function plannedTurn(chat, content, { u, before, ir, inputHash, llm, previ
+         const local=await partyControl(before,content,{act:recruitment?'invite':pc.act==='leave'?'remove':pc.act,ref:pc.who,source:msg.mes,revision:actionPrefix(chat,u),quote:pc.quote,
+             // .279 (K2.2): the ordinary equal share with one partner ("split fifty-fifty and we can team up") is the
+             // ordinary invitation, no special term; GPT-279-01: judged on his own quote of the step first
+-            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc) && !ordinaryEqualSplit(before,msg.mes,pc.who,pc.quote)) ? pc : null},
++            // .280 (Fable R7): fifty-fifty planned as an offer is the ordinary invitation too (no special terms to book)
++            proposal:recruitment && (pc.act==='offer' || hasPartyTerms(msg.mes,content,pc)) && !ordinaryEqualSplit(before,msg.mes,pc.who,pc.quote) ? pc : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         const receipt={v:RECORD_V4,input_hash:inputHash,route:'v4',ir:irRecord(ir),plan,interp,...local};
+         if (!rest.length) return receipt;
+@@ -585,7 +586,7 @@ async function executeMappedTurn(chat,content,{u,before,m,guarded={dropped:[]},i
+         if (!isCurrent()) return actionRefused(inputHash,'Die Eingabe wurde geändert.');
+         const {state,command} = step.value;
+         const receipt = await partyControl(state,content,{act:'invite',ref:command.who,source:msg.mes,quote:command.quote,
+-            revision:actionPrefix(chat,u),proposal:command.act==='offer' || hasPartyTerms(msg.mes,content,command) && !ordinaryEqualSplit(state,msg.mes,command.who,command.quote) ? command : null},
++            revision:actionPrefix(chat,u),proposal:(command.act==='offer' || hasPartyTerms(msg.mes,content,command)) && !ordinaryEqualSplit(state,msg.mes,command.who,command.quote) ? command : null},
+             messages=>ask(llm,messages,'party_decision',{maxTokens:200,temperature:0.3}));
+         if (receipt.party_call) calls.push(receipt.party_call);
+         step = sequence.next(receipt);
+@@ -1021,7 +1022,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
+         setRec(msg, r);
+         const updateHud = r.events.some(e => ['stat.assigned','item.equipped','resource.changed','time.advanced','party.member','party.agreement'].includes(e.t));
+         return { action: 'panels', panels: r.command.panels, index: u, dirty: true,
+-            ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,settings.hud,{showFreePoints:true})} : {}) };
++            ...(r.target_question?.length ? {hud:targetChoices(foldChat(chat).state,content,r.target_question,u)} : updateHud ? {hud:renderHud(foldChat(chat).state,content,hudMode(settings),{showFreePoints:true})} : {}) };
+     }
+     const { state, errors, failures, context } = turnBlock(chat, u, content, settings);
+     // .127: a reused record (swipe, regenerate, continue) is narrated only from a whole state as well
+diff --git a/avereth-engine/src/v4/settlement.js b/avereth-engine/src/v4/settlement.js
+index a4210483..dfcfaa37 100644
+--- a/avereth-engine/src/v4/settlement.js
++++ b/avereth-engine/src/v4/settlement.js
+@@ -30,6 +30,18 @@ export function dayPart(state) {
+ const atLeast = (content, size, min) => cfg(content).sizes.indexOf(size) >= cfg(content).sizes.indexOf(min);
+ const wordsRe = (spec) => new RegExp(`\\b(?:${spec})\\b`, 'i');
+ 
++/**
++ * .280 (Fable F6, W8): the word a place's name is about, its head noun: the last word before a preposition ("Temple
++ * Square" is a square, "the weapon shop on the market square" a shop, "the alley behind the tavern" an alley). A word
++ * elsewhere in the name ("Chapel Street", "Bishop's Square") or inside a word decides nothing. Shared by the town's
++ * exposure here and the shelter of a place out in the land (pulse.js roofed).
++ */
++const PREPOSITION = /\s(?:on|of|by|at|in|near|behind|beside|under|above|below|over|across|past|along|outside|inside|off|before|beyond|upon|within|from|to|with)\s/;
++export function headNoun(name) {
++    const head = ` ${normText(String(name || '')).replace(/['’]s\b/g, ' ')} `.split(PREPOSITION)[0];
++    return head.split(/[^\p{L}\p{N}-]+/u).filter(Boolean).at(-1) || '';
++}
++
+ const ownWords = (words) => (words?.length ? new RegExp(`\\b(?:${words.join('|')})s?\\b`, 'i') : null);
+ // a building word at the end of a compound name is a building too (millhouse, gatehouse, boathouse, storeroom, workshop)
+ const ownEndings = (words) => (words?.length ? new RegExp(`[a-z](?:${words.join('|')})s?\\b`, 'i') : null);
+@@ -54,9 +66,10 @@ export function townExposure(state, content, at = state.scene?.at) {
+     if ((state.services || []).some((x) => x.service === 'lodging' && x.at === at && (state.clock?.minute ?? 0) - (x.minute ?? 0) <= 1440)) return 'inside';
+     if (p.open === true) return 'open';
+     if (p.open === false) return 'inside';
+-    const name = normText(p.name || '');
+-    if (ownWords(c.building_words)?.test(name) || ownEndings(c.building_endings)?.test(name)) return 'inside';
+-    if (ownWords(c.open_words)?.test(name)) return 'open';
++    // .280 (Fable F6): last, the name's head noun (a building's word wins only as what the place is)
++    const name = normText(p.name || ''), head = headNoun(p.name);
++    if (ownWords(c.building_words)?.test(head) || ownEndings(c.building_endings)?.test(head)) return 'inside';
++    if (ownWords(c.open_words)?.test(head) || (c.open_words || []).some((w) => w.includes(' ') && ` ${name} `.includes(` ${w} `))) return 'open';
+     return null;
+ }
+ 
+diff --git a/avereth-engine/src/v4/world.js b/avereth-engine/src/v4/world.js
+index 8cb9fa38..246ac5de 100644
+--- a/avereth-engine/src/v4/world.js
++++ b/avereth-engine/src/v4/world.js
+@@ -33,9 +33,8 @@ import { travelManaEvent } from './commands.js';
+ import { deriveCharacter } from '../derived.js';
+ import { reportToEvents, makeResolver, isGroup, GROUP_WORDS } from '../delta.js';
+ import { sceneHandle } from './scene_handles.js';
+-import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading } from '../knowledge.js';
+-// .279 (K1.2): the predicates of a name
+-const NAME_PREDICATE = /^(?:name|named|known[ _]?name|true[ _]?name|full[ _]?name|given[ _]?(?:full[ _]?)?name|surname|family[ _]?name|last[ _]?name)$/i;
++// .279 (K1.2): the predicates of a name (.280 W4: one list, knowledge.js NAME_PREDICATE)
++import { truth, entityLabel, setFactEvents, statusOf, normPredicate, knows, anchorPredicate, sharedBefore, pcNamePart, pcNamesKnown, heldDocument, spokeBeforeLeaving, documentReading, NAME_PREDICATE, writtenAsName } from '../knowledge.js';
+ import { perceiveAll, selfIntro, episode, openCommitted, materialise } from '../engine.js';
+ import { firewall, pcWound, pcActIn, contractFactNote } from './firewall.js';
+ import { stripOwned, wrongClaim, ownershipViolation, stateRegions, effectViolation } from './ownership.js';
+@@ -181,6 +180,19 @@ const EXPERIENCE = /\b(?:has|have|had)\s+(?:been|done|seen|fought|survived|lost|
+ // a doing: what the person is at now (an -ing at the start that goes on to its object, "carrying crates to the wharf";
+ // "a travelling merchant" is a role) or a time of the moment
+ const DOING = /^(?:currently |now |just )?\w+ing\s+(?:\w+\s+)?(?:the|a|an|his|her|their|to|at|on|in|for|with|across|over|through|from|into|by)\b|\b(?:today|tonight|right now|at the moment|this (?:morning|evening|week)|for now|for the day|on (?:this|tonight's) (?:job|watch|shift))\b/i;
++/**
++ * .280 (Fable F11): the lasting role in a mixed description, the part that is neither experience nor the activity of the
++ * moment: "blacksmith, once a soldier" → blacksmith; "Guild clerk on the night desk tonight" → Guild clerk; "ferryman who
++ * has worked the weir for twenty years" → ferryman; none in "selling charms at the market" or "retired ferryman".
++ */
++export function rolePart(text) {
++    for (const part of String(text || '').split(/\s*[,;]\s*|\s+(?:who|which|that)\s+/i).map((x) => x.trim()).filter(Boolean)) {
++        if ((EXPERIENCE.test(part) && !ROLE_CHANGE.test(part)) || /^(?:currently |now |just )?\w+ing\b/i.test(part)) continue;
++        const head = part.split(/\s+(?:on|at|in|for|during|this|tonight|today|right now)\b/i)[0].trim();
++        if (head && head.split(/\s+/).length <= 5) return head;
++    }
++    return null;
++}
+ export function roleReading(text) {
+     const t = String(text || '').trim();
+     if (!t || ROLE_CHANGE.test(t)) return 'occupation';
+@@ -294,46 +306,6 @@ function noRoleWords(answer) {
+     return { ...answer, deltas: answer.deltas.map((d) => (roleless(d) ? { ...d, role: null } : d)) };
+ }
+ 
+-// .279 (GPT-278-02): the reply's own order of a journey with a newcomer in it. On the way: the sentence that first names
+-// the newcomer tells the road ("a drover falls in beside him on the road"), or the reply told him on the way before it
+-// (setting out, the road, the miles) and has not told him arrive in between. Words in direct speech count for neither.
+-const ON_THE_WAY = /\b(?:roads?|roadside|trail|track|highway|wayside|crossroads|on the way|along the way|sets? (?:out|off)|setting (?:out|off)|walks? on|walked on|rides? on|rode on|(?:a|the|another) mile|miles|journey|out (?:of|through) the (?:gate|town|city|village|hall|door)|(?:he|alaric) (?:leaves|left))\b/i;
+-const ARRIVING = /\b(?:reach(?:es|ed)|arriv(?:es|ed)|walks? into|comes? in sight of|at the (?:gates?|mouth|edge|door) of)\b/i;
+-const NEWCOMER_SKIP = new Set(['with', 'from', 'that', 'this', 'into', 'over', 'their', 'there', 'about', 'young', 'older', 'little', 'large', 'small', 'person', 'people', 'someone', 'alaric', 'stranger']);
+-/**
+- * .279 (GPT-278-02, GPT-279-05): where the reply's order puts a newcomer with no place of its own, read from the sentence
+- * that first names it: whether that sentence tells the road, whether the reply told him on the way before it or tells it
+- * after it, and whether it had him arrive before it. The newcomer's own words ("a road guard") are no cue.
+- */
+-function newcomerChronology(prose, d) {
+-    const text = String(prose || '').replace(/["“”«»][^"“”«»]*["“”«»]/g, (m) => ' '.repeat(m.length));
+-    const phrases = [d.name, d.role, d.species, ...(Array.isArray(d.desc) ? d.desc : []), typeof d.ref === 'string' ? d.ref : null].filter((x) => typeof x === 'string' && x.trim());
+-    // it is found by its own words that are no word of the way ("guard" of "road guard"; "road" is the road's)
+-    const words = [...new Set(phrases.flatMap((x) => normText(x).split(/[^\p{L}\p{N}]+/u)).filter((w) => w.length >= 4 && !NEWCOMER_SKIP.has(w) && !ON_THE_WAY.test(w) && !ARRIVING.test(w)))];
+-    if (!words.length) return null;
+-    const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+-    const own = new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.map(esc).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+-    const first = text.search(own);
+-    if (first < 0) return null;
+-    // its whole phrases and its own words are no cue ("a road guard greets him": no road told)
+-    const phrase = new RegExp(`(?<![\\p{L}\\p{N}])(?:${phrases.map((x) => esc(normText(x).replace(/\s+/g, ' ').trim()).replace(/ /g, '\\s+')).join('|')})(?![\\p{L}\\p{N}])`, 'giu');
+-    const plain = text.replace(phrase, (m) => ' '.repeat(m.length)).replace(own, (m) => ' '.repeat(m.length));
+-    const from = Math.max(...['.', '!', '?', '…', '\n'].map((c) => text.lastIndexOf(c, first))) + 1;
+-    const stop = /[.!?…\n]/.exec(text.slice(first));
+-    const to = stop ? first + stop.index + 1 : text.length;
+-    const road = (a, b) => ON_THE_WAY.test(plain.slice(a, b));
+-    return { inSentence: road(from, to), before: road(0, from), after: road(to, text.length), arrivedBefore: ARRIVING.test(plain.slice(0, first)) };
+-}
+-/** On the way: the sentence naming it tells the road, or the reply had him on the way before it and not yet arrived. */
+-function toldOnTheWay(prose, d) {
+-    const c = newcomerChronology(prose, d);
+-    return !!c && !c.arrivedBefore && (c.inSentence || c.before);
+-}
+-/** At the start: named before the reply has him set out (the road comes only after it). */
+-const toldBeforeSettingOut = (prose, d) => { const c = newcomerChronology(prose, d); return !!c && !c.inSentence && !c.before && c.after; };
+-/** At the end of the way: named only after the reply has him arrive. */
+-const toldAfterArrival = (prose, d) => !!newcomerChronology(prose, d)?.arrivedBefore;
+-
+ export function applyWorld(state, content, answer, { msg = null, prose = '', chronicle = null, invalid = [] } = {}) {
+     answer = noRoleWords(newPlaceScope(answer, state, invalid, content));
+     // .269 (User19 M12): a free fact about a Guild contract becomes a note of that contract (firewall.js contractFactNote)
+@@ -429,21 +401,6 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     };
+     const expected = answer.expected || {};
+     const steps = sceneSteps(answer.deltas, s.scene.at, s, content, explicitTravel);
+-    // .279 (GPT-279-05): a newcomer with no place the reply names only after it has him arrive ("Alaric reaches Blackgate.
+-    // A road guard greets him at the gate") is met where he arrived, whatever order the report lists it in: its step
+-    // follows that arrival (as sceneSteps orders one told at the arrival's place)
+-    if (cPath && explicitTravel) {
+-        const moved = new Set();
+-        for (let i = 0; i < steps.length; i++) {
+-            const d = steps[i].d;
+-            if (moved.has(d) || !['person.new', 'creature.new'].includes(d.type) || d.present === false || (d.type === 'person.new' && d.at != null) || (d.scene != null && d.scene !== 'here')) continue;
+-            const j = steps.findIndex((x, k) => k > i && x.d.type === 'arrive');
+-            if (j < 0 || !toldAfterArrival(prose, d)) continue;
+-            moved.add(d);
+-            steps.splice(j, 0, steps.splice(i, 1)[0]);
+-            i -= 1;
+-        }
+-    }
+     const finalArrival = steps.findLast(x => x.d.type === 'arrive')?.d.seq ?? -Infinity;
+     const sceneOf = d => cPath && rulesetOf(s) >= 2
+         ? (d?.type === 'person.new' ? d.at : null) ?? d?.scene ?? (!explicitTravel || d?.seq >= finalArrival ? answer.scene : null) : null;
+@@ -1231,16 +1188,24 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     // no goal, delivery or turn-in at the stop (transit). A closed window, a scene or pause window, no authorized GO, a
+     // fight, a reported arrive or a start on the realm's road itself keep .180's handling.
+     // A pause on a local leg remains at its last confirmed place; a local lane never becomes the realm road.
+-    const firstLeg = (auth.gos || []).length ? stepsOf(s, auth.gos)[0] : null;
+-    const inside = dungeonOf(s, startAt);
+-    const outsideLeg = firstLeg && !['local', 'within'].includes(firstLeg.mode) && !(inside && inside === firstLeg.enter?.dungeon);
++    // .280 (Fable F3, V4): the window belongs to its own leg: the step PULSE halted (go.halt), else the first step of the
++    // message out on the land; it begins where the step before it ended (a local step into the Guild hall first, then
++    // the leg). Window, start, stop and the point on the way are all read from that one leg
++    const goSteps = (auth.gos || []).length ? stepsOf(s, auth.gos) : [];
++    const startOf = (i) => (i > 0 && typeof auth.gos[i - 1]?.to === 'string' && s.places[auth.gos[i - 1].to] ? auth.gos[i - 1].to : startAt);
++    const outOnLand = (g, i) => !['local', 'within'].includes(g.mode) && !(dungeonOf(s, startOf(i)) && dungeonOf(s, startOf(i)) === g.enter?.dungeon);
++    const legAt = goSteps.findIndex((g) => g.halt === 'road') >= 0 ? goSteps.findIndex((g) => g.halt === 'road') : goSteps.findIndex(outOnLand);
++    const legStart = legAt >= 0 ? startOf(legAt) : startAt;
++    const outsideLeg = legAt >= 0 && outOnLand(goSteps[legAt], legAt);
++    // an arrival the reply reports at the leg's start, by a step before the leg, is not the leg's arrival
++    const legBefore = (seq) => legAt > 0 && (answer.deltas || []).some((x) => x?.type === 'arrive' && (x.seq ?? 0) === seq && typeof x.at === 'string' && samePlace(s, x.at, legStart, content));
+     // .278 B1 (1A, U1, ENT-57/134, GPT-B-01/02): the window of the leg is a HALT (pulse.halt: a real danger or a blocking
+     // obstacle) or a PASSING event (pulse.passing). A halt stops him on the road however the reply goes on: an arrival
+     // beyond it is refused ('road_halt', as a trap's stop, D9). A passing event happens at a point on the way, booked
+     // before the first step the reply tells there, and the arrival at the target stays his to make in the same reply. A
+     // record from before .278 (no halt field) keeps .181: every open travel window is a stop when no arrival is reported.
+-    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, startAt) : null;
+-    const usableRoad = !!roadWindow && roadWindow !== startAt && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
++    const roadWindow = outsideLeg && explicitTravel && pulse?.exposure === 'travel' && pulse.open === true && (auth.gos || []).length ? realmOf(s, legStart) : null;
++    const usableRoad = !!roadWindow && roadWindow !== legStart && s.places[roadWindow]?.kind === 'realm' && !auth.gos.some((g) => g.to === roadWindow);
+     const haltNew = !!roadWindow && pulse.halt === true;
+     const stopRoad = roadWindow && (haltNew || (pulse.halt === undefined && !invalid.some(x => x.delta?.type === 'arrive') && !(answer.deltas || []).some((d) => d?.type === 'arrive') && !arrivesAnyway)) ? roadWindow : null;
+     let roadStop = !!stopRoad && usableRoad;
+@@ -1248,7 +1213,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     let passBooked = null; // the point on the way the passing event of this reply happened at
+     let stopBooked = null; // the place the halt stopped him at
+     const presentAtStart = new Set(s.scene.present);
+-    const atStart = (d) => { const at = d.scene ?? answer.scene; return at != null && at !== 'here' && samePlace(s, at, startAt, content); };
++    const atStart = (d) => { const at = (d.type === 'person.new' ? d.at : null) ?? d.scene ?? answer.scene; return at != null && at !== 'here' && (samePlace(s, at, startAt, content) || samePlace(s, at, legStart, content)); };
+     // .270 (G2, main: recherche/AVERETH_G2G3_SZENENAUTORITAET_ENTSCHEIDUNG.md): the stop the engine reserved for an open
+     // travel PULSE window (.181) is the place the first local step of the reply off the start names for it, when that
+     // place is out on the land of the road: a known place the movement proof (.190 allowedArrival) lets this step end at
+@@ -1258,7 +1223,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const stopPlaceFor = (ref, destination) => {
+         if (!cPath || ref == null || ref === 'here') return roadWindow;
+         const dest = destination.to || null;
+-        const open = (id) => id && id !== dest && id !== startAt && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
++        const open = (id) => id && id !== dest && id !== startAt && id !== legStart && !isRoom(s, id) && !dungeonOf(s, id) && !settlementOf(s, id) && realmOf(s, id) === roadWindow;
+         let id = null;
+         if (typeof ref === 'string') {
+             id = s.places[ref] && open(ref) && !allowedArrival(s, stepsOf(s, auth.gos), ref) ? ref : null;
+@@ -1283,7 +1248,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     };
+     const bookRoadStop = (ref = null) => {
+         roadStop = false;
+-        if (s.encounter || s.scene.at !== startAt) return;
++        if (s.encounter || s.scene.at !== legStart) return;
+         const previousStep = step;
+         step = { kind: 'engine' };
+         const destination = auth.gos.at(-1);
+@@ -1305,16 +1270,17 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         const at = sceneOf(d);
+         // .279 (GPT-278-02): a step told at his target is there, not on the way
+         if (at != null && at !== 'here') return !(typeof at === 'string' && auth.gos.at(-1)?.to && samePlace(s, at, auth.gos.at(-1).to, content));
+-        // .279 (GPT-278-02): a newcomer with no place of its own is on the way only where the reply tells it there: after
+-        // the reply has him on the way and before it has him arrive (a clerk he meets at the hall before he sets out stays
+-        // at the hall); no word of the way, or no word of the newcomer, moves nobody
+-        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref))) && toldOnTheWay(prose, d);
++        // .280 (Fable F5, ENT-309): a newcomer is placed by the report, not by words of the way: its own place (at,
++        // scene: the start, the target, the road; above) decides; with none it is the window's, met on the way while he
++        // has not arrived (its step comes before the leg's arrival: a step told after it is at the target). A clerk he
++        // meets at the hall before he sets out is reported there (extractor rule 44)
++        if (['person.new', 'creature.new'].includes(d.type)) return d.present !== false && !(d.type === 'person.new' && d.ref && presentAtStart.has(idOf(d.ref)));
+         if (d.type === 'enter') { const id = idOf(d.who); return !!id && !presentAtStart.has(id); }
+         return false;
+     };
+     const bookPassingPoint = (ref = null) => {
+         passPoint = null;
+-        if (s.encounter || s.scene.at !== startAt) return;
++        if (s.encounter || s.scene.at !== legStart) return;
+         const previousStep = step;
+         step = { kind: 'engine' };
+         const destination = auth.gos.at(-1);
+@@ -1352,10 +1318,9 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+         const nextScene = d.scene ?? answer.scene;
+         // .270 (G2): only someone met there or the reply's own setting names the stop's place (a rumour, a fact or a
+         // sighting told with another place names none)
+-        // .279 (GPT-279-05): a newcomer the reply names before it has him set out is still at the start, halt or not
+-        const before = ['person.new', 'creature.new'].includes(d.type) && (sceneOf(d) == null || sceneOf(d) === 'here') && toldBeforeSettingOut(prose, d);
+-        if (roadStop && localSceneDelta(d) && !atStart(d) && !before) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
+-        else if (passPoint && s.scene.at === startAt && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
++        // .280 (Fable F5): whom the report places at the start (at, scene) is met there before he left, halt or not
++        if (roadStop && localSceneDelta(d) && !atStart(d)) bookRoadStop(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene ? sceneOf(d) : null);
++        else if (passPoint && s.scene.at === legStart && passingEvidence(d)) bookPassingPoint(['person.new', 'creature.new'].includes(d.type) || sceneOf(d) === answer.scene || (sceneOf(d) != null && sceneOf(d) !== 'here') ? sceneOf(d) : null);
+         if (implicitArrivals.length && d.type !== 'arrive' && nextScene != null && nextScene !== 'here') {
+             const next = implicitArrivals[0];
+             const ref = next?.e.at || (auth.gos || []).find(g => String(g.seq) === String(next?.k))?.to;
+@@ -1495,12 +1460,15 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 const reachedBefore = haltedGo && (auth.gos || []).some((g) => (g.seq ?? 0) < (haltedGo.seq ?? 0) && g.to && typeof d.at === 'string' && samePlace(s, d.at, g.to, content));
+                 // the road he already stands on is no step beyond the halt
+                 const staying = typeof d.at === 'string' && samePlace(s, d.at, s.scene.at, content);
+-                const halted = (haltNew && usableRoad) || (!!haltedGo && !staying);
++                // .280 (Fable F1): the halt's own report: the road of the window, or the point on it the halt booked, is
++                // where the halt stopped him (the extractor's rule: "report that actual stop"), no arrival beyond it
++                const onTheStop = (id) => typeof id === 'string' && !!roadWindow && (samePlace(s, id, roadWindow, content) || (!!stopBooked && samePlace(s, id, stopBooked, content)));
++                const halted = ((haltNew && usableRoad) || !!haltedGo) && !staying;
++                // the stop already booked (someone met there first), reported again: he is there
++                if ((haltNew || haltedGo) && staying && stopBooked && onTheStop(d.at) && !String(d.forced_by || '').trim()) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+                 if (halted && !reachedBefore && !String(d.forced_by || '').trim()) {
+-                    if (roadStop) {
+-                        bookRoadStop(d.at);
+-                        if (stopBooked && stopBooked !== roadWindow) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+-                    }
++                    if (roadStop) bookRoadStop(d.at);
++                    if (stopBooked && (stopBooked !== roadWindow || onTheStop(d.at))) { travel.push({ seq: d.seq ?? 0, ok: true }); break; }
+                     const dest = auth.gos.at(-1);
+                     reject(d, 'road_halt', `the engine's halt on the road (PULSE) stopped him short of ${dest?.name || 'his target'}: no arrival beyond it in this reply`);
+                     const fix = `Alaric did not reach ${dest?.name || 'his target'} in the last reply: what met him on the road stopped him there (the engine's PULSE halt). He is on the road (${placeName(s, s.scene.at)}); what he does next is his decision.`;
+@@ -1912,7 +1880,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 // now or have been through is kept as that (doing, experience), never as a change of their work. A change of
+                 // work the story shows ("now works the ferry") replaces it as before; no rule of length decides it
+                 const role = explicitTravel && s.entities[subject]?.kind === 'npc' && named === 'occupation' && typeof object === 'string' ? roleReading(object) : null;
+-                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : {}) }] }, d);
++                // .280 (Fable F11): what he is doing now lives with this scene, not for days; a mixed description keeps its
++                // role part as the person's occupation when they have none yet (no change of work by length or words)
++                const lasting = role && role !== 'occupation' && !anchorP && !truth(s, subject, 'occupation').length
++                    ? rolePart(object) || (role === 'experience' ? object : null) : null;
++                const momentScope = role === 'doing' && !anchorP ? { scope: { doing: { at: s.scene.at, minute: s.clock.minute } } } : null;
++                v3({ facts: [{ s: subject, p: anchorP || (role && role !== 'occupation' ? role : d.p), o: object, ...(scoped ? { scope: { fight: enc.id } } : hurt ? { scope: hurt } : momentScope || {}) },
++                    ...(lasting ? [{ s: subject, p: 'occupation', o: lasting }] : [])] }, d);
+                 break;
+             }
+             case 'learn': {
+@@ -1937,7 +1911,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 // (read: how witnessed); whether this reply shows the telling or the reading is the source model's
+                 // (knowledge.js pcNameSourceCheck, for his names)
+                 // a name of his the learner already knows needs no source again (nothing is booked twice)
+-                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' ? pcNamePart(s, d.o) : null;
++                const part = subject === 'pc' && NAME_PREDICATE.test(String(d.p || '').trim()) && typeof d.o === 'string' && writtenAsName(d.o) ? pcNamePart(s, d.o) : null;
+                 if (part && s.entities[who] && pcNamesKnown(s, who)[part]) break;
+                 const document = from && from !== 'pc' && !s.entities[from] ? heldDocument(s, d.from) : null;
+                 if (from && !document && (from===who || (from!=='pc' && s.entities[from]?.kind!=='npc') || statusOf(s,from)==='dead' || d.how!=='told' || !s.scene.present.includes(from) || !s.scene.present.includes(who))) {
+@@ -2034,7 +2008,7 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+                 // .279 (User22 M54, K5.2): a speaker here at the start of the reply who goes in it keeps what the reply
+                 // has them say before going, whatever order the report lists it in; nothing they say after it, and no
+                 // later presence is assumed
+-                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text);
++                const wentAfterSpeaking = reporter && state.scene.present.includes(reporter) && !s.scene.present.includes(reporter) && spokeBeforeLeaving(state, reporter, prose, state.scene.present, text.text, d.said);
+                 if (reporter && (s.entities[reporter]?.kind!=='npc' || (!s.scene.present.includes(reporter) && !wentAfterSpeaking))) {
+                     reject(d,'thread_source','The named speaker must be present for this report.'); break;
+                 }
+@@ -2331,7 +2305,16 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     if (roadStop) bookRoadStop();
+     // .278 B1 (1A, GPT-B-01): a passing event and no arrival reported: he set off and is on the way, not back at the
+     // place he left (never at his target: no arrival is made up)
+-    if (passPoint && s.scene.at === startAt && !travel.some((t) => t.ok)) bookPassingPoint();
++    if (passPoint && s.scene.at === legStart && !travel.some((t) => t.ok && t.seq !== undefined && !legBefore(t.seq))) bookPassingPoint();
++    // .280 (Fable F2): a passing event and he is still on the way at the end of the reply: the leg's known target stays
++    // his goal, to take up again or to leave for anything else (a halt sets it where its window is decided)
++    const legTo = legAt >= 0 ? auth.gos[legAt]?.to : null;
++    if (passBooked && s.scene.at === passBooked && !auth.journey && typeof legTo === 'string' && s.places[legTo] && s.places[legTo].kind !== 'realm') {
++        const previousStep = step;
++        step = { kind: 'engine' };
++        setIntentEvents(s, { goal: `reach ${placeName(s, legTo)}`, place: legTo, quote: auth.gos[legAt].quote || null, why: 'he set off for it' }).events.forEach(emit);
++        step = previousStep;
++    }
+ 
+     // Resolve delayed acquisition before checking this reply's delivery claims.
+     while (implicitArrivals.length) applyExpected();
+@@ -2612,6 +2595,13 @@ export function applyWorld(state, content, answer, { msg = null, prose = '', chr
+     const opened = openCommitted(s, content, dice, emit, { hold: false, c: cPath });
+     if (opened) opened.from = fightFrom;
+     if (cPath && !opened) openEquipmentStock(s, content, emit);
++    // .280 (Fable F4, ENT-312): the window's unseen lasts as long as the reply that tells it: a group that came on the
++    // camp unseen and did not attack in it (no fight began or waits) is no longer hidden from him afterwards. Concealment
++    // that is not the window's (his stealth, a check) is untouched; a later ambush needs its own cause
++    if (unseenGroup?.ambush && !s.encounter && !(s.pending_combat || []).some((p) => unseenGroup.ids.includes(p.by))) {
++        const still = (s.scene.concealed || []).filter((id) => !unseenGroup.ids.includes(id));
++        if (still.length !== (s.scene.concealed || []).length) emit({ t: 'scene.concealed', d: { ids: still } });
++    }
+     // PULSE package A (plan §6 A5): what this reply did with the turn's window, separate from the engine's decision.
+     // `narrated` is a booking-signal heuristic, not evidence of narrative quality or PULSE causality. Package B:
+     // also for a Dungeon's window (its own foe rule governs there, so governs is false, yet the turn drew)

@@ -1,0 +1,962 @@
+diff --git a/avereth-engine/tests/replay/accepted_r280.json b/avereth-engine/tests/replay/accepted_r280.json
+new file mode 100644
+index 00000000..b9988edc
+--- /dev/null
++++ b/avereth-engine/tests/replay/accepted_r280.json
+@@ -0,0 +1,73 @@
++{
++ "inherits": "accepted_r279.json",
++ "engine": "4.3.0-c.6.6.280",
++ "purpose": ".280 (consolidated technical corrections after the GPT and Fable reviews, R1–R4): records of the ten replay runs that differ from their .279 output, each classified by the exact kind of its difference and checked with that difference removed. Only the new nullable thread field said (delta-1.19) shows: in the recorded item of eleven refused thread reports. R1–R4 change no other record of these runs.",
++ "cases": {
++  "b17-mage#204": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:9bae8d0e83015befa2545e6909981cfdc15e09a5009aabf05d230fa3d88a8d09",
++   "previous": "sha256:c3c5417efdc7cf0c2728593a60aaef7a8ddeee45288c80a737122146b7872310"
++  },
++  "b17-rogue#84": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:9c4e307ca14f12fef271eaa7d2c02c5edc9a7c9f31c694e146a6cb737bf7df5b",
++   "previous": "sha256:b293c2926f7b18bb6e61365bdc0786230a6bf84cddba2b83afde0b2f783b9fa5"
++  },
++  "b17-rogue#278": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:de8aaac413035cbd47a336998777229e4487dbfb39a689d6223b12bbf1e3115b",
++   "previous": "sha256:7af37f7629bdaa070604abdc1fc21c85f13e4c8b129c356c5a5920b03d0bb45d"
++  },
++  "b17-warrior#42": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:aaebd92aafd140f3f5e924b3f28681ea4d5b639e3613b8855118ed686f7eca2e",
++   "previous": "sha256:7cb3b8ba210d7a94afc4490e98b82793030505c7a82955de3083c3097bc493f7"
++  },
++  "b17-warrior#192": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:0abbc75a0ed7087ade3343f07ad0ec4a6d6eb7c92a0e510b93d7fa92be9d7510",
++   "previous": "sha256:7ebed77d42aee6730920195e45f8adaf97664032e305ab2c5464d76a904c9791"
++  },
++  "b18-rogue#90": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:f6a94d974b9d62cef5b4c01db558749a15fd590ee0ad3c1be28e70c510be2476",
++   "previous": "sha256:673347c1aa350c9d19c18bb8b661eca58f9b9ea41a96ced26a531287ec1bca85"
++  },
++  "b18-warrior#30": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:58efaac45aa7b17327c1d5ac51368272383f8f25b56aba0655c56a0afff01a0c",
++   "previous": "sha256:414639ee70b3dd58d2f71ae3d04541326dbb0298241a495f153ee3b485a11f5f"
++  },
++  "b18-warrior#220": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:1b2403ded06d6da3086eb385c310428283143b60fc86e5a04d07e707166870db",
++   "previous": "sha256:106f2fb0bccede1ba2d1cfccbb421bcedbc6bc6e000632c6b9f5165159da2e67"
++  },
++  "b19-warrior#294": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:fe3529aa0cf56ae835e21c908cb9cb0ff53dfd34292ec2badecded25e00f9c90",
++   "previous": "sha256:d544da4f054529dccc08c9fe49e0c9cf59b6fde01a3814814b749fccf1bb8d4f"
++  },
++  "b19-warrior#314": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:7545a4b2e00b6cea5371f055a698333b92d77c243a0e3eb8c1fabb2f8098466d",
++   "previous": "sha256:61076b4f450b884ac22727ff1a1b4846e8e8544852c57584025a9c3f820b89da"
++  },
++  "b19-warrior#316": {
++   "category": "protocol",
++   "reason": ".280 thread.said (delta-1.19): the new nullable field of a thread report, the reporter's own words, stands as said: null in the recorded item of a refused thread; no rule, refusal or other event changes (checked with the field removed: the .279 record exactly)",
++   "fingerprint": "sha256:d9f86430875288e4ce13617aa1bad5ab9458bf671b0cfdb8b6e220c52128638d",
++   "previous": "sha256:d730dcfcca6145bb528263c010f6e91d40e46d2a11e61559e9cb89678f9dbe90"
++  }
++ }
++}
+diff --git a/avereth-engine/tests/replay/replay.test.js b/avereth-engine/tests/replay/replay.test.js
+index 2a36fe95..179960c5 100644
+--- a/avereth-engine/tests/replay/replay.test.js
++++ b/avereth-engine/tests/replay/replay.test.js
+@@ -75,9 +75,11 @@ const ACCEPTED = JSON.parse(fs.readFileSync(new URL('./accepted_stat195_vs_126.j
+ // .278 (B1 Fachplan B package 1, C-0 Fachplan C stage C-0): the records of the quick runs these change, each reasoned
+ // and fingerprinted against its .277 output (accepted_r278.json inherits accepted_r277.json)
+ // .279 (User22 and GPT-278 corrections): accepted_r279.json inherits accepted_r278.json
+-const CURRENT = readAccepted(new URL('./accepted_r279.json', import.meta.url).pathname);
++// .280 (technical corrections after the GPT and Fable reviews): accepted_r280.json inherits accepted_r279.json
++const CURRENT = readAccepted(new URL('./accepted_r280.json', import.meta.url).pathname);
+ const R278 = JSON.parse(fs.readFileSync(new URL('./accepted_r278.json', import.meta.url), 'utf8'));
+ const R279 = JSON.parse(fs.readFileSync(new URL('./accepted_r279.json', import.meta.url), 'utf8'));
++const R280 = JSON.parse(fs.readFileSync(new URL('./accepted_r280.json', import.meta.url), 'utf8'));
+ const F144 = ['finance 144 payment card', 'finance 144 contract fields', 'finance 144 acceptance hint', 'finance 144 price open', 'finance 144 unit limit', 'finance 144 acceptance', 'finance 144 own coin'];
+ const SUB = { ...baseline, runs: Object.fromEntries(QUICK.map((l) => [l, baseline.runs[l]])) };
+ let quick = null; // the four quick runs, replayed once for this file
+@@ -567,7 +569,7 @@ test('.277 R2-05/R2-06: the accepted list names every record First Strike and th
+         assert.match(c.reason, /^(?:R2-05 \(\.277, user decision: no First Strike|delta-1\.16 \(\.277 R2-06, creature\.new bands\))/, id);
+         // .278: a record the .278 list accepts anew (B1, C-0) names this acceptance as its previous one
+         const later = R278.cases[id];
+-        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
++        assert.equal(later ? later.previous : R279.cases[id] ? R279.cases[id].previous : R280.cases[id] ? R280.cases[id].previous : CURRENT.cases[id].fingerprint, c.fingerprint, id);
+         if (later) assert.match(later.reason, /^(?:\.278 (?:B1|C-0) |delta-1\.17 \(\.278 B1\))/, id);
+     }
+     assert.ok(!Object.hasOwn(list.cases, 'b19-warrior#354'), 'K1.2 keeps the Guild clerk\'s reading of the plate as accepted at .270');
+@@ -609,3 +611,15 @@ test('.279: the accepted list names every record of the ten runs that differs fr
+         else assert.equal(c.previous, undefined, id);
+     }
+ });
++
++test('.280: the accepted list names every record of the ten runs that differs from .279: only the new thread field said, each with its exact output', () => {
++    assert.equal(R280.inherits, 'accepted_r279.json');
++    const prior = readAccepted(new URL('./accepted_r279.json', import.meta.url).pathname);
++    assert.equal(Object.keys(R280.cases).length, 11);
++    for (const [id, c] of Object.entries(R280.cases)) {
++        assert.equal(c.category, 'protocol', id);
++        assert.match(c.reason, /^\.280 thread\.said \(delta-1\.19\)/, id);
++        assert.match(c.fingerprint, /^sha256:[0-9a-f]{64}$/, id);
++        assert.equal(c.previous, prior.cases[id]?.fingerprint, id);
++    }
++});
+diff --git a/avereth-engine/tests/v4/fix144_finance.test.js b/avereth-engine/tests/v4/fix144_finance.test.js
+index a89ba981..9e93e1e7 100644
+--- a/avereth-engine/tests/v4/fix144_finance.test.js
++++ b/avereth-engine/tests/v4/fix144_finance.test.js
+@@ -178,7 +178,7 @@ test('.144 S2: agreeing without the sum binds nothing; agreeing with the sum sai
+ 
+ test('.144 S2 extractor contract delta-1.14: pricing is a total or unknown; an old unit price of one unit is its total, else unknown without a repair', async () => {
+     const { parseExtraction, worldVocab } = await import('../../src/v4/extract.js');
+-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); pricing unchanged');
++    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19'].includes(content.deltaVocab.version), 'delta-1.14, delta-1.15 (.186: creature.new armed), delta-1.16 (.277 R2-06: creature.new bands) or delta-1.17 (.278 B1: arrive.open, unseen); pricing unchanged');
+     const s = PLATES.state;
+     const ids = { places: Object.keys(s.places), quests: Object.keys(s.quests || {}), objects: Object.keys(s.objects || {}) };
+     const bid = { ...clone(PLATES.raw.deltas.find((d) => d.type === 'bid')), lines: [{ object: ENC40, qty: 14 }], price_cp: 56, phase: 'firm', condition: null, said: 'Four copper the plate', pricing: UNIT('Four copper') };
+diff --git a/avereth-engine/tests/v4/fix183_e3_v1.test.js b/avereth-engine/tests/v4/fix183_e3_v1.test.js
+index 12272fa6..87f21412 100644
+--- a/avereth-engine/tests/v4/fix183_e3_v1.test.js
++++ b/avereth-engine/tests/v4/fix183_e3_v1.test.js
+@@ -46,7 +46,7 @@ test('.183 E3-V-1 contract: the fact description names the 80-character limit an
+     assert.match(fact.summary, /never this moment's mood, never Alaric's view of them/, 'the earlier rules stay');
+     const system = extractorSystem(content.deltaVocab);
+     assert.match(system, /at most 80 characters/);
+-    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen)');
++    assert.ok(['delta-1.14', 'delta-1.15', 'delta-1.16', 'delta-1.17', 'delta-1.18', 'delta-1.19'].includes(content.deltaVocab.version), 'a precision of the text, no new contract version (delta-1.15 is .186: creature.new armed; delta-1.16 is .277 R2-06: creature.new bands; delta-1.17 is .278 B1: arrive.open, unseen)');
+ });
+ 
+ // ------------------------------------------------------------------------------------------------ the mark
+diff --git a/avereth-engine/tests/v4/fixes_4_1_5.test.js b/avereth-engine/tests/v4/fixes_4_1_5.test.js
+index 7d4df512..55e7bf4b 100644
+--- a/avereth-engine/tests/v4/fixes_4_1_5.test.js
++++ b/avereth-engine/tests/v4/fixes_4_1_5.test.js
+@@ -213,7 +213,7 @@ test('the trophies in hand match their proof by what it names and the unit\'s fi
+ test('the narrator contract carries its revision; the extractor is told about stronger individuals and engine-owned notes', () => {
+     const contract = fs.readFileSync(path.join(ROOT, 'content/narrator/Avereth_Narrator_Contract_v4.txt'), 'utf8').replace(/\r\n/g, '\n');
+     assert.equal(contract.split('\n')[1], NARRATOR_CONTRACT_REVISION, 'the line the engine looks for on the card');
+-    assert.equal(EXTRACTOR_VERSION, 'extract-5.29'); // .146: bounded repair for missing merchant presence/identity; .186: creature.new armed; .277: name learning (User21 R2-02); .278 B1: arrive.open, creature.new/person.new unseen (delta-1.17); .279 K1: name sources (rule 11), a new person's echoed who and a name learned without p read as meant
++    assert.equal(EXTRACTOR_VERSION, 'extract-5.30'); // .280: rule 44 a newcomer's place on a GO, thread.said (delta-1.19); .146: bounded repair for missing merchant presence/identity; .186: creature.new armed; .277: name learning (User21 R2-02); .278 B1: arrive.open, creature.new/person.new unseen (delta-1.17); .279 K1: name sources (rule 11), a new person's echoed who and a name learned without p read as meant
+     // 4.1.5 introduced delta-0.15; later rounds raise it (c.6.3+). The pin is "this vocabulary or a later one", not the old number
+     assert.ok(Number(content.deltaVocab.version.replace('delta-', '')) >= 0.15, content.deltaVocab.version);
+     assert.deepEqual(content.deltaVocab.deltas.find((d) => d.type === 'creature.new').fields.stronger, { type: 'boolean', nullable: true });
+diff --git a/avereth-engine/tests/v4/k279_gpt278.test.js b/avereth-engine/tests/v4/k279_gpt278.test.js
+index 2bb3ec76..a562fba4 100644
+--- a/avereth-engine/tests/v4/k279_gpt278.test.js
++++ b/avereth-engine/tests/v4/k279_gpt278.test.js
+@@ -110,16 +110,19 @@ async function fromHall(kind = 'meeting') {
+     return g;
+ }
+ 
++// .280 (Fable F5, ENT-309): where a newcomer was met is the report's place (person.new at, creature.new scene; extractor
++// rule 44), no longer the reply's words of the way; a newcomer with no place is the window's own, met on the way while
++// he has not arrived
+ test('GPT-278-02: a new clerk who speaks to him at the hall before he sets out stays at the hall; the peddler met on the road is on the road; the arrival is his', async () => {
+     const g = await fromHall();
+-    const r = await g.reply('At the counter a young clerk with ink-stained fingers calls him over and asks him to bring back word of the Warrens. Then Alaric sets out. On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...CLERK }, { seq: 2, ...PEDDLER }, { seq: 3, ...ARRIVE(WARRENS) }] });
++    const r = await g.reply('At the counter a young clerk with ink-stained fingers calls him over and asks him to bring back word of the Warrens. Then Alaric sets out. On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...PEDDLER }, { seq: 3, ...ARRIVE(WARRENS) }] });
+     const [clerk, peddler] = newNpc(r);
+     assert.equal(whereIs(g, clerk), AHALL, 'until .278: moved onto the road (a newcomer was evidence by itself)');
+     assert.equal(whereIs(g, peddler), DUSK);
+     assert.equal(g.state().scene.at, WARRENS);
+ });
+ 
+-test('GPT-278-02: a newcomer told on the way is on the road; one at his target is at the target; one with no place and no word of the way stays where the reply began', async () => {
++test('GPT-278-02: a newcomer told on the way is on the road; one at his target is at the target; one reported at the start stays there, one with no place is the window\'s', async () => {
+     // on the way (only the newcomer, no explicit place): the point on the way is his
+     const a = await fromHall();
+     const ra = await a.reply('On the road a peddler with a handcart falls in beside him for a mile; later he reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER }, { seq: 2, ...ARRIVE(WARRENS) }] });
+@@ -133,12 +136,17 @@ test('GPT-278-02: a newcomer told on the way is on the road; one at his target i
+     const c = await fromHall('trace');
+     const rc = await c.reply('Fresh tracks cross the road; he walks on and reaches the Warrens, where a trapper in a moss-green hood waits by the mouth.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...ARRIVE(WARRENS) }, { seq: 2, ...SCOUT }] });
+     assert.equal(whereIs(c, newNpc(rc)[0]), WARRENS);
+-    // no place and the reply never tells the newcomer on the way: the newcomer stays where the reply began (that he
+-    // himself is on the way at the end of a reply with no arrival is .278's rule, GPT-B-01, unchanged)
++    // reported at the place he set out from: there (that he himself is on the way at the end of a reply with no arrival
++    // is .278's rule, GPT-B-01, unchanged)
+     const d = await fromHall();
+-    const rd = await d.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK }] });
++    const rd = await d.reply('A young clerk with ink-stained fingers calls his name from the stairs as the door swings shut.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }] });
+     assert.equal(whereIs(d, newNpc(rd)[0]), AHALL, 'until .278: on the road');
+     assert.equal(d.state().scene.at, DUSK);
++    // .280 (Fable F5): with no place in a passing window, before any arrival: the window's own, on the way (no word of the
++    // way is read: "Halfway there, a peddler hails him" was at the hall in .279)
++    const e = await fromHall();
++    const re = await e.reply('The morning is cold and bright. Halfway there, a peddler with a handcart hails him.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...PEDDLER }] });
++    assert.equal(whereIs(e, newNpc(re)[0]), DUSK, 'in .279: at the hall');
+ });
+ 
+ // ------------------------------------------------------------------------------------------------ GPT-278-03
+diff --git a/avereth-engine/tests/v4/k279_gpt279.test.js b/avereth-engine/tests/v4/k279_gpt279.test.js
+index c55bff4d..995e25c8 100644
+--- a/avereth-engine/tests/v4/k279_gpt279.test.js
++++ b/avereth-engine/tests/v4/k279_gpt279.test.js
+@@ -147,7 +147,8 @@ const ARRIVE = { type: 'arrive', at: BG, with: null, forced_by: null };
+ 
+ test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stays there, though PULSE halts him on the road; the riders who bar his way are on the road', async () => {
+     const g = await toBlackgate('danger');
+-    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK }, { seq: 2, ...RIDER }] });
++    // .280 (Fable F5): the clerk's place is the report's (extractor rule 44), not read from the reply's words
++    const r = await g.reply('At the counter a young clerk with ink-stained fingers asks him to carry a letter. Then Alaric sets out. On the road two armed riders bar his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, ...CLERK, at: AHALL }, { seq: 2, ...RIDER }] });
+     const [clerk, rider] = newNpcs(r);
+     assert.equal(whereIs(g, clerk), AHALL, 'until fd1772a7: on the road (the halt took any newcomer as its own)');
+     assert.equal(whereIs(g, rider), DUSK);
+@@ -156,7 +157,8 @@ test('GPT-279-05 (1): a new clerk who speaks at the hall before he sets out stay
+ 
+ test('GPT-279-05 (2): "Alaric reaches Blackgate. A road guard greets him at the gate." is met at Blackgate in either order of the report', async () => {
+     const prose = 'Fresh tracks cross the road; he walks on. Alaric reaches Blackgate. A road guard in a dented helm greets him at the gate.';
+-    for (const deltas of [[{ seq: 1, ...GUARD }, { seq: 2, ...ARRIVE }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD }]]) {
++    // .280 (Fable F5): reported at Blackgate (extractor rule 44) in either order; with no place, after the arrival
++    for (const deltas of [[{ seq: 1, ...GUARD, at: BG }, { seq: 2, ...ARRIVE }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD, at: BG }], [{ seq: 1, ...ARRIVE }, { seq: 2, ...GUARD }]]) {
+         const g = await toBlackgate('trace');
+         const r = await g.reply(prose, { expected: { 1: { arrived: true, at: BG, with: null } }, deltas });
+         assert.equal(g.state().scene.at, BG);
+diff --git a/avereth-engine/tests/v4/k279_line.test.js b/avereth-engine/tests/v4/k279_line.test.js
+index be15b1c6..98b753f1 100644
+--- a/avereth-engine/tests/v4/k279_line.test.js
++++ b/avereth-engine/tests/v4/k279_line.test.js
+@@ -83,12 +83,14 @@ test('K4.2 "Taktik anfragen" in the draft: the party tab\'s options and command;
+     assert.deepEqual(ask.options.map((o) => o.value), own, 'the same requests as the party tab');
+     assert.equal(ask.summary, 'Taktik an Dole …');
+     assert.equal(ask.button, 'Statt der Aktion fragen');
+-    assert.match(ask.note, /^Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt\. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht\.$/);
++    assert.match(ask.note, /^Fragen ist Alarics Zug: Er wartet ab, die gewählte Aktion wird nicht ausgeführt\. Ob Dole zustimmt, entscheidet Dole selbst; es gilt erst die Antwort im Kampfbericht\.( „Person schützen“: .*)?$/);
+     assert.equal(tacticAsk(s, content, { draft: false }).button, 'Fragen und Zug abwarten');
+     assert.doesNotMatch(JSON.stringify(ask), /agreed|zugestimmt|stimmt zu\b|folgt/i);
+     // protecting a person is going for who struck them, never stepping into the blows
+     const protect = ask.options.find((o) => o.value === `${DOLE} protect pc`);
+-    assert.equal(protect.label, 'Person schützen · Alaric (greift an, wer diese Person trifft; fängt keine Angriffe ab)');
++    // .280 (Fable §6.2): the explanation once in the note under the choice, the option itself short
++    assert.equal(protect.label, 'Person schützen · Alaric');
++    assert.match(ask.note, /„Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab\./);
+     assert.doesNotMatch(ask.options.map((o) => o.label).join('\n'), /abfangen\b(?!.*kein)|interc/i);
+     // only at his turn, only for a companion who follows; none without one
+     const wait = at(44); wait.encounter.current = CHIEF;
+diff --git a/avereth-engine/tests/v4/native_actions_212.test.js b/avereth-engine/tests/v4/native_actions_212.test.js
+index fa5d732c..8501e22d 100644
+--- a/avereth-engine/tests/v4/native_actions_212.test.js
++++ b/avereth-engine/tests/v4/native_actions_212.test.js
+@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
+ import { campaign, lastUser, say, walk } from './patch8_lib.js';
+ import { loadProductContent } from '../helpers.js';
+ import { setRec } from '../../src/host.js';
++import { renderHud, hudMode } from '../../src/hud.js';
+ 
+ test('native rest books the existing pause once with zero model calls when PULSE is closed', async () => {
+     const content = await loadProductContent();
+@@ -14,7 +15,11 @@ test('native rest books the existing pause once with zero model calls when PULSE
+     assert.equal(result.action,'panels');
+     assert.equal(game.state().clock.minute - before,120);
+     assert.equal(lastUser(game).events.filter(e => e.t === 'pulse.rolled').length,1);
+-    assert.match(result.hud, /Free Stat Points 0/);
++    // .280 (Fable U1): without "Altes Charakter- und Party-HUD" the old character panel is not built (the World panel is);
++    // with it, the same panel and its free points as before
++    assert.match(result.hud, /World — Day 1/);
++    assert.doesNotMatch(result.hud, /Free Stat Points/);
++    assert.match(renderHud(game.state(), content, hudMode({ hud: 'closed', legacyHud: true }), { showFreePoints: true }), /Free Stat Points 0/);
+ });
+ 
+ test('native rest routes an open, interrupting PULSE to narration with partial time booked', async () => {
+diff --git a/avereth-engine/tests/v4/r280_evidence.test.js b/avereth-engine/tests/v4/r280_evidence.test.js
+new file mode 100644
+index 00000000..00f8643b
+--- /dev/null
++++ b/avereth-engine/tests/v4/r280_evidence.test.js
+@@ -0,0 +1,136 @@
++// .280 R2 – one reading of the reply's evidence and NPC continuity (Fable code review .279 F8–F11, the GPT probes after
++// GPT-279-02–04; ENT-309, ENT-314). His own name is learned only from an introduction he speaks to a legitimate
++// listener (one reading for the engine and the learn path, F8); only a fact that carries a name, written as a name,
++// teaches it (F9); a document is read by the one whose clause has it, and a denied reading is none; a tag names its
++// speaker by a verb of speech, a relative clause by the person it hangs on; the reported statement must say what the
++// quote says (or the report's own verbatim copy names the quote); memories keep his full name as one placeholder (F10);
++// what someone does now lives with the scene, and a mixed description keeps its role (F11).
++// Fixture: the User22 originals (tests/v4/fixtures). "until .279" marks a case red on eddeb001.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat } from '../../src/host.js';
++import { applyEvent } from '../../src/state.js';
++import { reportToEvents } from '../../src/delta.js';
++import * as W from '../../src/v4/world.js';
++const { applyWorld } = W;
++const rolePart = W.rolePart || (() => 'not in this build');
++import { pcNameSourceCheck, spokeBeforeLeaving, pcNameEvents, pcNamesKnown, memoryText, truth, factLive, PC_SURNAME_FACT, knows } from '../../src/knowledge.js';
++
++const content = await loadProductContent();
++const chat = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
++const MAREN = 'npc.maren', DOLE = 'npc.dole', L = 'npc.r280_listener';
++/** The Guild hall at User22 M54 with a listener who knows no name of his; Maren and Dole know his given name. */
++function hall(input = '') {
++    const s = structuredClone(foldChat(chat, 54).state);
++    s.entities[L] = { ...structuredClone(s.entities[MAREN]), id: L, name: 'Tobin', known_name: undefined };
++    s.scene.present.push(L);
++    for (const k of Object.keys(s.knowledge?.[L] || {})) delete s.knowledge[L][k];
++    for (const who of [MAREN, DOLE]) for (const e of pcNameEvents(s, who, 'given', 'told:pc', { turn: s.turn, minute: s.clock.minute })) applyEvent(s, e);
++    s.last = { ...s.last, input };
++    return s;
++}
++const src = (s, who, from, prose, input = '') => pcNameSourceCheck(s, who, 'given', { from, prose, input, present: s.scene.present });
++
++// ------------------------------------------------------------------------------------------------ F8
++test('F8: a third-person line, a thought or a refusal is no introduction of his name', () => {
++    for (const input of ['Alaric waits by the counter and says nothing.', '*I keep quiet. Nobody here needs to know I am Alaric.* I wait by the counter.', 'I refuse to tell you my name is Alaric.']) {
++        const s = hall(input);
++        assert.ok(src(s, L, null, 'He waits.', input).why, `until .279: told:pc (${input})`);
++        assert.ok(src(s, L, 'pc', 'He waits.', input).why, `until .279: told:pc with from pc (${input})`);
++    }
++});
++test('F8: an introduction he speaks is heard by those here (protection); hidden, a stranger does not hear it', () => {
++    for (const input of ['"My name is Alaric," I say.', 'I tell him that my name is Alaric.', 'Hello, I\'m Alaric.']) assert.equal(src(hall(input), L, 'pc', '', input).source, 'told:pc', input);
++    const hidden = hall('My name is Alaric.');
++    hidden.scene.concealed = ['pc'];
++    assert.ok(src(hidden, L, 'pc', '', 'My name is Alaric.').why, 'until .279: a stranger learned it from the learn path while he was hidden');
++});
++
++// ------------------------------------------------------------------------------------------------ F9
++test('F9: the colour "red" of his scarf is no surname "Red"; only a fact that carries a name, written as a name', () => {
++    const s = hall('I pull my red scarf tighter and wait by the counter.');
++    for (const e of reportToEvents({ learn: [{ who: L, s: 'Alaric', p: 'scarf_colour', o: 'red', how: 'witnessed' }] }, s, content, { msg: 109, prose: 'Tobin glances at the red scarf at his throat.' }).events) applyEvent(s, e);
++    assert.equal(pcNamesKnown(s, L).surname, false, 'until .279: knows him as "Alaric Red"');
++    // protection: what he was registered under, with a source this turn (his own introduction), is his name
++    const r = hall('My name is Alaric Red.');
++    for (const e of reportToEvents({ learn: [{ who: L, s: 'Alaric', p: 'registered_name', o: 'Alaric Red', how: 'witnessed' }] }, r, content, { msg: 109, prose: 'Tobin writes it down.' }).events) applyEvent(r, e);
++    assert.equal(pcNamesKnown(r, L).full, true);
++});
++
++// ------------------------------------------------------------------------------------------------ documents (GPT probes)
++test('a document is read by the one whose clause has it; taking it without reading it reads nothing', () => {
++    const s = hall();
++    // the listener stands in for Maren (who already knows the name): the same sentences, for one who does not
++    assert.ok(src(s, L, 'obj.guild_plate', 'Tobin takes the Guild plate without reading it.').why, 'until .279: read:obj.guild_plate');
++    assert.ok(src(s, L, 'obj.guild_plate', 'Tobin looks at Dole as he reads the Guild plate.').why, 'until .279: Tobin read it (Dole did)');
++    assert.ok(src(s, L, 'obj.guild_plate', 'Tobin looks at Dole, who reads the Guild plate.').why);
++    // protection
++    assert.equal(src(s, L, 'obj.guild_plate', 'Tobin reads the Guild plate.').source, 'read:obj.guild_plate');
++    assert.equal(src(s, L, 'obj.guild_plate', 'Dole hands it over. Tobin turns the Guild plate in his fingers and reads it.').source, 'read:obj.guild_plate');
++    assert.equal(src(s, L, 'obj.guild_plate', 'Dole looks away as Tobin reads the Guild plate.').source, 'read:obj.guild_plate');
++});
++test('the general learn path takes a document only from the one who reads it', () => {
++    const s = hall();
++    const learn = (prose) => applyWorld(structuredClone(s), content, { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'learn', who: L, s: 'pc', p: 'rank', o: 'Novice', how: 'witnessed', from: 'Guild plate' }] }, { msg: 109, prose });
++    assert.ok(learn('Tobin looks at Dole as he reads the Guild plate.').rejected.some((r) => r.rule === 'knowledge_source'), 'until .279: booked');
++    assert.ok(!learn('Tobin reads the Guild plate.').rejected.length);
++});
++
++// ------------------------------------------------------------------------------------------------ speaker (GPT probes)
++test('a beat after a quote is no tag; a relative clause names the person it hangs on', () => {
++    const s = hall();
++    assert.ok(src(s, L, DOLE, '"Alaric," Dole looked startled.').why, 'until .279: told:npc.dole');
++    assert.ok(src(s, L, DOLE, 'Dole looked at Maren, who whispered, "Alaric."').why, 'until .279: told:npc.dole');
++    assert.equal(src(s, L, MAREN, 'Dole looked at Maren, who whispered, "Alaric."').source, `told:${MAREN}`);
++    // protection: tags with a verb of speech, a coordinated tag, reading aloud
++    assert.equal(src(s, L, DOLE, '"Alaric," Dole said.').source, 'told:npc.dole');
++    assert.equal(src(s, L, DOLE, '"That is Alaric!" Dole whispered.').source, 'told:npc.dole');
++    assert.equal(src(s, L, DOLE, 'Dole turned to Maren and said, "Alaric."').source, 'told:npc.dole');
++    assert.equal(src(s, L, DOLE, '"Alaric," Dole reads out.').source, 'told:npc.dole');
++});
++
++// ------------------------------------------------------------------------------------------------ departure (GPT probe)
++test('the statement before leaving must say what the quote says: "I will not join tomorrow" is no promise to join', () => {
++    const s = hall();
++    const went = (prose, statement, said = null) => spokeBeforeLeaving(s, DOLE, prose, s.scene.present, statement, said);
++    assert.equal(went('"I will not join tomorrow," Dole said. Dole walked out.', 'Dole will join Alaric tomorrow'), false, 'until .279: true');
++    assert.equal(went('"I will join tomorrow," Dole said. Dole walked out.', 'Dole will join Alaric tomorrow'), true);
++    assert.equal(went('"I will not join tomorrow," Dole said. Dole walked out.', 'Dole will not join Alaric tomorrow'), true, 'the refusal itself, reported');
++    // the report's own verbatim copy names the quote (FV5: a typed field, the engine checks speaker and time)
++    assert.equal(went('"Count me in tomorrow, at first light," Dole said. Dole walked out.', 'Dole agrees to come along', 'Count me in tomorrow'), true);
++    assert.equal(went('Dole walked out. "Count me in tomorrow," Dole said.', 'Dole agrees to come along', 'Count me in tomorrow'), false, 'said after leaving');
++});
++
++// ------------------------------------------------------------------------------------------------ F10
++test('F10: a memory keeps his full name as one placeholder; who knows only "Alaric" never reads "Red", a stranger never "the stranger Red"', () => {
++    const s = hall();
++    const r = reportToEvents({ memory: [{ text: 'Alaric Red argued loudly with the clerk about the mud on the counter', who: ['pc'], witnesses: [L, MAREN], imp: 6 }] }, s, content, { msg: 109, prose: 'Alaric Red argued loudly with the clerk.' });
++    for (const e of r.events) applyEvent(s, e);
++    const m = s.memories.at(-1);
++    assert.equal(m.text, '{pc} argued loudly with the clerk about the mud on the counter', 'until .279: "{pc} Red argued …"');
++    assert.match(memoryText(s, m, MAREN), /^Alaric argued/);
++    assert.match(memoryText(s, m, L), /^the stranger argued/);
++    // a text stored before .280 reads the same
++    assert.match(memoryText(s, { ...m, text: '{pc} Red argued loudly' }, MAREN), /^Alaric argued loudly$/);
++});
++
++// ------------------------------------------------------------------------------------------------ F11
++test('F11: what someone is doing now lives with the scene (one at a time); a mixed description keeps its role', () => {
++    const s = hall();
++    const fact = (o) => { const r = applyWorld(s, content, { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'fact', s: L, p: 'occupation', o }] }, { msg: 109, prose: `Tobin is ${o}.` }); for (const e of r.events) applyEvent(s, e); return r; };
++    for (const o of ['carrying crates to the wharf', 'sweeping the hall floor']) fact(o);
++    assert.deepEqual(truth(s, L, 'doing').map((f) => f.o), ['sweeping the hall floor'], 'until .279: both, for days');
++    s.clock.minute += 5 * 24 * 60;
++    assert.deepEqual(truth(s, L, 'doing'), [], 'until .279: five days later still sweeping');
++    // a mixed description of someone without a role: the role part is the occupation
++    const t = hall();
++    const r = applyWorld(t, content, { scene: t.scene.at, expected: {}, deltas: [{ seq: 1, type: 'fact', s: L, p: 'occupation', o: 'Guild clerk on the night desk tonight' }] }, { msg: 109, prose: '' });
++    for (const e of r.events) applyEvent(t, e);
++    assert.deepEqual(truth(t, L, 'occupation').map((f) => f.o), ['Guild clerk'], 'until .279: no occupation, only "doing"');
++    assert.deepEqual([rolePart('blacksmith, once a soldier'), rolePart('former soldier, innkeeper of the Two Stools'), rolePart('ferryman who has worked the weir for twenty years'), rolePart('selling charms at the market'), rolePart('retired ferryman')],
++        ['blacksmith', 'innkeeper of the Two Stools', 'ferryman', null, null]);
++    assert.equal(factLive(t, { scope: { doing: { at: 'elsewhere', minute: t.clock.minute } } }), false);
++});
+diff --git a/avereth-engine/tests/v4/r280_party.test.js b/avereth-engine/tests/v4/r280_party.test.js
+new file mode 100644
+index 00000000..5e6e0219
+--- /dev/null
++++ b/avereth-engine/tests/v4/r280_party.test.js
+@@ -0,0 +1,164 @@
++// .280 R3 – party shares, what is earned on leaving, the agreed tactical lead and the opening of a fight (Fable code
++// review .279 F14, F15, F17–F19, V3, R7; FV1, FV2, FV4; ENT-305/306/308/315). A share is read only where the clause
++// speaks of it, and a proposal naming both an equal and another share stays talk (F14); fifty-fifty planned as an offer
++// is the ordinary invitation (R7); a narrated leave and the HUD's "remove" book the same claims, and one who left before
++// the contract was ready keeps the ordinary share of the work done, never the special pay of a condition not met
++// (F18/F19); within an agreed tactical lead an instruction holds at once, no model call and no turn; a request outside it
++// is the companion's decision with the fight as it stands, and its narrator line is English (V3, F15); a foe he chose
++// stays his target when it moves first, a band he chose stays his band, and the preview names who may act before him (F17).
++// Fixtures: the User21 and User22 originals. "until .279" marks a case red on eddeb001.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat, rec } from '../../src/host.js';
++import { applyEvent } from '../../src/state.js';
++import { prepareGenerationAsync } from '../../src/v4/runtime.js';
++import { unsupportedShare, invitationShare, partyDecision } from '../../src/party.js';
++import { completeContract, contractReady } from '../../src/v4/guild.js';
++import { partyControl } from '../../src/v4/party_actions.js';
++import { tacticAsk } from '../../src/ui/model/tactic_ask.js';
++import { validateActionSelection } from '../../src/action_input.js';
++
++const content = await loadProductContent();
++const gz = (name) => gunzipSync(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
++const u21 = gz('user21_276.jsonl.gz'), u22 = gz('user22_277.jsonl.gz');
++const DOLE = 'npc.dole', DORAN = 'npc.doran', Q21 = 'quest.clear_glimmerdeep_grotto_level_1';
++
++// ------------------------------------------------------------------------------------------------ F14, R7
++test('F14: "100 percent with you", "a quarter of an hour", "odds are 3:1", "around 6:30" are no share; the share in its clause is', () => {
++    for (const words of ["I'm 100 percent with you. Half the pay and I fight with you", 'Give me a quarter of an hour to fetch my gear, then half the pay and I fight with you',
++        'Ten copper and I fight with you; odds are 3:1 against us', 'Meet me around 6:30 at the gate', 'A quarter of the Warrens is flooded. Ten copper and I fight with you'])
++        assert.equal(unsupportedShare(words), null, `until .279: a share (${words})`);
++    // protection: a share the engine cannot book stays one
++    for (const [words, odd] of [['Sixty-forty and we team up', 'Sixty-forty'], ['60:40 and we team up', '60:40'], ['I take 70 percent of the reward', '70 percent'], ['A third of the loot for me', 'A third of'], ['two-thirds for me', 'two-thirds']])
++        assert.equal(unsupportedShare(words)?.toLowerCase(), odd.toLowerCase(), words);
++});
++test('F14: a proposal naming both the equal share and another is open talk, never the ordinary invitation without terms', () => {
++    assert.deepEqual(invitationShare('Fifty-fifty, or sixty-forty if I carry the gear, and we team up', null), { odd: 'sixty-forty', mixed: true }, 'until .279: null (an ordinary invitation)');
++    assert.deepEqual(invitationShare('Fifty-fifty and we team up', 'Sixty-forty? No. Fifty-fifty and we team up'), { equal: true }, 'his quote decides');
++});
++
++/** User22 M17 with his words and the planner's step; the partner accepts. */
++async function invite(words, command) {
++    const copy = u22.slice(0, 18).map((m) => structuredClone(m));
++    delete copy[17].extra.avereth;
++    copy[17].mes = `*i step back with dole and look at him* ${words}`;
++    const calls = [];
++    await prepareGenerationAsync(copy, content, { type: 'normal', settings: {}, llm: async ({ purpose, messages }) => {
++        calls.push(purpose);
++        if (purpose.startsWith('plan')) return JSON.stringify({ commands: [{ seq: 1, type: 'party', who: DOLE, loot: null, goods: null, claim: null, due: null, priority: null, target: null, agreement: null, quest: null, combat: null, share: null, amount: null, money: null, quote: words, ...command }] });
++        const { invitation, who } = JSON.parse(messages.at(-1).content);
++        return JSON.stringify({ invitation, who, decision: 'accept' });
++    } });
++    const s = foldChat(copy, 18).state;
++    return { calls, member: s.party?.members?.[DOLE] };
++}
++test('R7: fifty-fifty planned as an offer is the ordinary invitation the partner decides', async () => {
++    const r = await invite('Fifty-fifty and we team up', { act: 'offer', combat: true });
++    assert.equal(r.member?.mode, 'follow', 'until .279: refused ("The work and compensation must match the quoted terms")');
++    assert.ok(r.calls.includes('party_decision'));
++});
++
++// ------------------------------------------------------------------------------------------------ F18, F19
++const base21 = foldChat(u21, 43).state;
++function feeState({ current = true, terms = { half: true } } = {}) {
++    const s = structuredClone(base21);
++    const a = Object.values(s.party.agreements).find((x) => x.who === DORAN);
++    Object.assign(a.terms, terms);
++    if (!current) {
++        const other = { ...structuredClone(a), id: 'party.npc.doran.later', terms: { quest: null, combat: true, text: 'fight together' }, revision: 1 };
++        s.party.agreements[other.id] = other;
++        s.party.members[DORAN].quest_agreements = { [Q21]: a.id };
++        s.party.members[DORAN].agreement = other.id;
++    }
++    return s;
++}
++const doranClaims = (s) => Object.values(s.party.claims || {}).filter((r) => r.source === Q21 && r.who === DORAN).map((r) => r.amount);
++test('F19: a narrated leave books what the HUD\'s "remove" books, also when the fee agreement is not the current one', async () => {
++    for (const current of [true, false]) {
++        const hud = await partyControl(feeState({ current }), content, { act: 'remove', ref: DORAN, source: `#party remove ${DORAN}`, revision: 'x' }, async () => ({}));
++        const s = feeState({ current });
++        const src = 'I part ways with Doran.';
++        partyDecision(s, content, { type: 'party', act: 'leave', who: DORAN, quote: src, seq: 1 }, src, 'pc', (e) => applyEvent(s, e), contractReady);
++        assert.deepEqual(doranClaims(s), hud.events.filter((e) => e.t === 'party.claim' && e.d.who === DORAN).map((e) => e.d.amount), `until .279: none on the narrated leave (current ${current})`);
++        assert.deepEqual(doranClaims(s), [25]);
++    }
++});
++test('F18: one who left before the contract was ready keeps the ordinary share of the work, whatever the agreement; no special pay for a condition not met', () => {
++    const turnIn = (edit) => {
++        const s = structuredClone(base21); edit(s);
++        completeContract(s, content, s.quests[Q21], (e) => applyEvent(s, e), { c: true });
++        return doranClaims(s);
++    };
++    const leave = (s) => { s.party.members[DORAN].mode = 'left'; s.scene.present = s.scene.present.filter((id) => id !== DORAN); };
++    const terms = (t) => (s) => Object.assign(Object.values(s.party.agreements).find((x) => x.who === DORAN).terms, t);
++    assert.deepEqual(turnIn(leave), [10], 'ordinary: his share stays owed');
++    assert.deepEqual(turnIn((s) => { terms({ half: true })(s); leave(s); }), [10], 'until .279: nothing (half agreement)');
++    assert.deepEqual(turnIn((s) => { terms({ cp: 10 })(s); leave(s); }), [10], 'until .279: nothing (fixed fee)');
++    // protection: present, the half is his; dead, his share is owed and never paid (canon)
++    assert.deepEqual(turnIn(terms({ half: true })), [25]);
++    const dead = structuredClone(base21); dead.entities[DORAN].status = 'dead';
++    completeContract(dead, content, dead.quests[Q21], (e) => applyEvent(dead, e), { c: true });
++    assert.equal(Object.values(dead.party.claims).filter((r) => r.who === DORAN && r.source === Q21).reduce((n, r) => n + r.paid, 0), 0);
++});
++
++// ------------------------------------------------------------------------------------------------ V3, F15, FV2
++test('V3/FV2: within the agreed tactical lead an instruction holds at once: no model call, no turn; the draft offers it as an instruction', async () => {
++    const s = structuredClone(foldChat(u22, 44).state);
++    s.party.agreements[s.party.members[DOLE].agreement].terms.tactics = true;
++    let asked = 0;
++    const r = await partyControl(s, content, { act: 'tactic', ref: `${DOLE} protect pc`, source: `#party tactic ${DOLE} protect pc`, revision: 'r' }, async () => { asked += 1; return {}; });
++    assert.equal(asked, 0, 'until .279: the helper model was asked');
++    assert.equal(r.combatRequest, undefined, 'until .279: his turn (hold)');
++    assert.match(r.line || JSON.stringify(r), /Dole follows Alaric's lead: protect Alaric/);
++    const after = foldChat(u22, 44).state; for (const e of r.events) applyEvent(after, e);
++    assert.deepEqual(after.party.members[DOLE].priority, { kind: 'protect', target: 'pc' });
++    const ask = tacticAsk(s, content, { draft: true });
++    assert.equal(ask.lead, true);
++    assert.equal(ask.button, 'Anweisen');
++    assert.match(ask.note, /kostet keinen Zug; die gewählte Aktion bleibt/);
++});
++test('V3/F15: a request outside the lead is the companion\'s decision, with the fight as it stands; the narrator\'s line is English', async () => {
++    const s = structuredClone(foldChat(u22, 44).state);
++    let payload = null;
++    const r = await partyControl(s, content, { act: 'tactic', ref: `${DOLE} protect pc`, source: `#party tactic ${DOLE} protect pc`, revision: 'r' }, async (messages) => {
++        payload = JSON.parse(messages.at(-1).content);
++        return { content: JSON.stringify({ invitation: payload.invitation, who: payload.who, decision: 'accept' }), call: {} };
++    });
++    assert.ok(payload.situation?.hp, 'until .279: no situation');
++    assert.equal(typeof payload.situation.target_struck_this_round, 'boolean');
++    assert.equal(r.combatRequest, 'Dole agreed to protect Alaric (strike whoever attacks them; no intercepting blows)', 'until .279: "Dole agreed: Person schützen · Alaric (greift an …)"');
++    assert.doesNotMatch(r.combatRequest, /Person schützen|greift/);
++});
++test('§6.2: the draft\'s tactic request only in a fight; the protection note once, not in every option', () => {
++    const fight = structuredClone(foldChat(u22, 44).state);
++    const ask = tacticAsk(fight, content, { draft: true });
++    assert.ok(ask.options.every((o) => !/greift an/.test(o.label)), 'until .279: in every protect option');
++    assert.match(ask.note, /„Person schützen“: greift an, wer diese Person trifft; fängt keine Angriffe ab\./);
++    assert.equal(tacticAsk(structuredClone(foldChat(u22, 41).state), content), null, 'until .279: shown outside a fight');
++});
++
++// ------------------------------------------------------------------------------------------------ F17
++const full21 = gz('user21_276_full.jsonl.gz');
++const GHOUL = 'mon.creaturegrave_ghoul_1';
++async function wave(aim) {
++    const s0 = foldChat(full21, 57).state;
++    const sel = { id: 'p1', kind: 'phase', steps: [{ id: 'p1', kind: 'attack', skill: 'mage.arcane_wave', approach: false, target: GHOUL, band: 'MEDIUM', ...(aim ? { aim } : {}) }, { kind: 'move', id: 'p2', dir: 'away', target: null }] };
++    const v = validateActionSelection(sel, s0, content);
++    const c = structuredClone(full21.slice(0, 58));
++    delete c[57].extra.avereth;
++    c[57].extra.avereth_action_input.selection = sel;
++    await prepareGenerationAsync(c, content, { type: 'normal', llm: async () => { throw new Error('no model'); } }).catch(() => null);
++    const o = (rec(c[57])?.events || []).findLast((e) => e.t === 'outcome.recorded')?.d.outcome;
++    return { v, o };
++}
++test('F17: a foe he chose for his wave stays his target when it closes in before his turn; a band he chose stays his band; the preview says who may act first', async () => {
++    const foe = await wave('target');
++    assert.ok(!foe.o?.illegal, `until .279: refused (${foe.o?.illegal})`);
++    assert.ok(foe.o.records.some((r) => r.actor === 'pc' && r.kind === 'attack' && (r.strikes || []).some((k) => k.target === GHOUL)), 'the wave hits the ghoul where it now stands');
++    const band = await wave('band');
++    assert.match(band.o?.illegal || '', /Angriffsband ist vor dem eigenen Zug nicht mehr erreichbar/, 'his band choice is not turned to another band');
++    assert.deepEqual(foe.v.preview.ahead, [GHOUL], 'until .279: no hint');
++});
+diff --git a/avereth-engine/tests/v4/r280_small.test.js b/avereth-engine/tests/v4/r280_small.test.js
+new file mode 100644
+index 00000000..1dc05682
+--- /dev/null
++++ b/avereth-engine/tests/v4/r280_small.test.js
+@@ -0,0 +1,64 @@
++// .280 R4 – small technical corrections (Fable code review .279 F13, F16, U1; F15 and §6.2 are in r280_party). The first
++// report of a place he did not know is booked once (F13); the combat line's "before" is the first booked position of the
++// window, read from the record's positions, never a point passed on the way (F16); the old character panel is built only
++// when "Altes Charakter- und Party-HUD" is on, stored replies untouched (U1). "until .279" marks a case red on eddeb001.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import { gunzipSync } from 'node:zlib';
++import { loadProductContent } from '../helpers.js';
++import { foldChat } from '../../src/host.js';
++import { applyEvent } from '../../src/state.js';
++import { applyWorld } from '../../src/v4/world.js';
++import { combatLine } from '../../src/ui/model/combat_line.js';
++import * as H from '../../src/hud.js';
++
++const content = await loadProductContent();
++const u22 = gunzipSync(fs.readFileSync(new URL('./fixtures/user22_277.jsonl.gz', import.meta.url))).toString().split('\n').filter(Boolean).slice(1).map((l) => JSON.parse(l));
++
++test('F13: the first report of a place he did not know is booked once; a later report adds its source', () => {
++    const s = structuredClone(foldChat(u22, 54).state);
++    const target = Object.values(s.places).find((p) => p.known === 'unknown' && p.kind === 'settlement');
++    const report = (where) => {
++        const r = applyWorld(s, content, { scene: s.scene.at, expected: {}, deltas: [{ seq: 1, type: 'place.reported', place: target.id, by: null, how: 'told', where, false: null }] }, { msg: 109, prose: `"${target.name}," Maren says.` });
++        for (const e of r.events) applyEvent(s, e);
++        return r.events.filter((e) => e.t === 'place.updated' && e.d.id === target.id).length;
++    };
++    assert.equal(report('three days north'), 1, 'until .279: two events, two equal sources');
++    assert.equal(s.places[target.id].known, 'reported');
++    assert.equal(s.places[target.id].reports.length, 1);
++    assert.equal(report('past the old ford'), 1, 'a later report');
++    assert.equal(s.places[target.id].reports.length, 2);
++});
++
++const c = (id, side) => ({ id, side, current: { hp: 10 }, fixed: { max_hp: 10 } });
++const lineOf = (log, x = { pc: 0, 'mon.a': 2 }) => ({ encounter: { line: { lo: -3, hi: 3, x }, combatants: { pc: c('pc', 'ally'), 'mon.a': c('mon.a', 'hostile') }, log } });
++test('F16: closing in, striking and falling back to where he began leaves no "before" mark; the first booked position counts', () => {
++    // as attackAction records it since .280: no net move, the step back with its positions
++    const now = combatLine(lineOf([{ round: 1, actor: 'pc', kind: 'attack', strikes: [{ target: 'mon.a' }], after_move: { dir: 'away', from: 1, to: 0, change: '1 → 0' } }]), (id) => id);
++    assert.equal(now.figures.find((f) => f.id === 'pc').before, null, 'until .279: a mark at x=1 (SHORT)');
++    // an older record (text only) reads the same
++    const old = combatLine(lineOf([{ round: 1, actor: 'pc', kind: 'attack', strikes: [{ target: 'mon.a' }], after_move: { dir: 'away', change: '1 → 0' } }]), (id) => id);
++    assert.equal(old.figures.find((f) => f.id === 'pc').before, null, 'until .279: a mark at x=1');
++    // protection: a net move is where he began; two steps in one window: the first position
++    const net = combatLine(lineOf([{ round: 1, actor: 'pc', kind: 'attack', strikes: [{ target: 'mon.a' }], move: { from: 0, to: 1, bands: 1 } }], { pc: 1, 'mon.a': 2 }), (id) => id);
++    assert.equal(net.figures.find((f) => f.id === 'pc').before, 0);
++    const two = combatLine(lineOf([{ round: 1, actor: 'mon.a', kind: 'move', from: 3, to: 2 }, { round: 1, actor: 'mon.a', kind: 'move', from: 2, to: 1 }, { round: 2, actor: 'pc', kind: 'hold' }], { pc: 0, 'mon.a': 1 }), (id) => id);
++    assert.equal(two.figures.find((f) => f.id === 'mon.a').before, null, 'his last action began after their steps');
++});
++
++test('U1: without the old HUD setting the character panel and party line are not built; the World panel stays; on, both are there', () => {
++    const s = foldChat(u22, 41).state;
++    assert.equal(typeof H.hudMode, 'function', 'until .279: no such mode');
++    const off = H.renderHud(s, content, H.hudMode({ hud: 'closed', legacyHud: false }));
++    const on = H.renderHud(s, content, H.hudMode({ hud: 'closed', legacyHud: true }));
++    assert.equal((off.match(/<details class="avereth-hud/g) || []).length, 1);
++    assert.match(off, /World/);
++    assert.doesNotMatch(off, /avereth-party|L\d+ \w+ · HP/);
++    assert.equal((on.match(/<details class="avereth-hud/g) || []).length, 2);
++    assert.ok(off.length < on.length / 2, `${off.length} vs ${on.length}`);
++    // a fight's panel is the same either way
++    const fight = foldChat(u22, 44).state;
++    assert.equal(H.renderHud(fight, content, H.hudMode({ hud: 'closed' })).includes('avereth-combat-hud'), true);
++    assert.equal(H.renderHud(s, content, H.hudMode({ hud: 'off' })), '');
++});
+diff --git a/avereth-engine/tests/v4/r280_travel.test.js b/avereth-engine/tests/v4/r280_travel.test.js
+new file mode 100644
+index 00000000..212138c9
+--- /dev/null
++++ b/avereth-engine/tests/v4/r280_travel.test.js
+@@ -0,0 +1,219 @@
++// .280 R1 – travel, PULSE and who travels with him (Fable code review .279 F1–F7, V4/V5; ENT-311–313, ENT-309).
++// One leg decides its window: the step PULSE halted (go.halt) or the first step out on the land, from where the step
++// before it ended. The halt's own report is the halt (F1); a stopped or interrupted leg stays a journey he may take up
++// (F2); a local step before the leg moves nothing of the window (F3); the window's "unseen" lasts the reply (F4); a
++// newcomer's place is the report's (F5); a place is what its name's head noun says (F6); who follows him and is here
++// goes with him on every step, unless he goes alone (F7); the cue at a halt asks for no arrival past it (V5).
++// Each case was red on eddeb001 (.279) where marked "until .279"; the rest are protection cases.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { loadProductContent } from '../helpers.js';
++import { campaign, say, walk, inject, outcomeOf } from './patch8_lib.js';
++import { resolveCommands } from '../../src/v4/commands.js';
++import { applyEvent } from '../../src/state.js';
++import { applyWorld } from '../../src/v4/world.js';
++import { clone } from '../../src/util.js';
++import { Dice } from '../../src/rng.js';
++import { townExposure } from '../../src/v4/settlement.js';
++import { pauseSafety, eventCue } from '../../src/v4/pulse.js';
++
++const content = await loadProductContent();
++const ASH = 'SYSTEM INITIALIZATION COMPLETE\n`Location: Public roadside verge outside Ashbridge, Duskreach`';
++const DUSK = 'realm.duskreach', AHALL = 'loc.ashbridge.guild_hall', WARRENS = 'loc.mossback_warrens';
++async function withForce(force, fn) { const was = content.rules.pulse.force; content.rules.pulse.force = force; try { return await fn(); } finally { content.rules.pulse.force = was; } }
++const OPEN = (kind) => ({ open: true, kind });
++const rejected = (r) => r.record.events.filter((e) => e.t === 'delta.rejected').map((e) => e.d.rule);
++const created = (r, kind = 'npc') => r.record.events.filter((e) => e.t === 'entity.created' && e.d.entity.kind === kind).map((e) => e.d.entity.id);
++const active = (g) => Object.values(g.state().intents || {}).filter((i) => i.status === 'active').map((i) => i.place);
++const LEADER = { type: 'person.new', ref: 'leader', name: null, role: 'bandit leader', desc: ['armed man with a notched axe'], present: true, relevant: true, threat: true, at: null, band: 'SHORT' };
++const PEDDLER = { type: 'person.new', ref: 'peddler', name: null, role: 'peddler', desc: ['peddler with a handcart'], present: true, relevant: true, threat: false, at: null, band: 'SHORT' };
++async function fromHall(kind) {
++    const g = await campaign(content, { greeting: ASH });
++    await walk(g, AHALL, { text: '*I go into the Guild hall*' });
++    await withForce(OPEN(kind), () => say(g, '*I set out for the Mossback Warrens*', { type: 'go', to: WARRENS, quote: 'I set out for the Mossback Warrens' }));
++    return g;
++}
++
++// ------------------------------------------------------------------------------------------------ F1
++test('F1: the halt reported as arrive on the road is the halt: no road_halt, the group stays, no false correction (either order)', async () => {
++    for (const order of ['arrive first', 'person first']) {
++        const g = await fromHall('danger');
++        const deltas = order === 'arrive first' ? [{ seq: 1, type: 'arrive', at: DUSK, with: null, forced_by: null }, { seq: 2, ...LEADER }] : [{ seq: 1, ...LEADER }, { seq: 2, type: 'arrive', at: DUSK, with: null, forced_by: null }];
++        const r = await g.reply('On the road an armed man with a notched axe bars his way.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas });
++        assert.deepEqual(rejected(r), [], `until .279: road_halt${order === 'arrive first' ? ' and scene_context' : ''} (${order})`);
++        assert.deepEqual(r.record.corrections || [], [], 'until .279: "Alaric did not reach Mossback Warrens …"');
++        assert.equal(g.state().scene.at, DUSK);
++        assert.ok(g.state().scene.present.includes(created(r)[0]), 'the group that stopped him is with him');
++        assert.equal(r.record.events.filter((e) => e.t === 'scene.moved' && e.d.at !== undefined).length, 1, 'one stop');
++    }
++});
++
++test('F1 protection: an arrival at the target past the halt is still refused, with its correction', async () => {
++    const g = await fromHall('danger');
++    const r = await g.reply('On the road an armed man bars his way; later Alaric reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...LEADER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
++    assert.ok(rejected(r).includes('road_halt'));
++    assert.equal(g.state().scene.at, DUSK);
++});
++
++// ------------------------------------------------------------------------------------------------ F2
++test('F2: after a halt, and after a passing event with no arrival, "I continue" takes the leg up again', async () => {
++    for (const kind of ['danger', 'trace']) {
++        const g = await fromHall(kind);
++        await g.reply('On the road something happens.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
++        assert.deepEqual(active(g), [WARRENS], `until .279: no goal (${kind})`);
++        await withForce({ open: false }, () => say(g, '*I continue on my way*', { type: 'journey.continue', quote: 'I continue on my way' }));
++        assert.equal(outcomeOf(g).resolutions[0].status, 'authorized', `until .279: NOTHING TO DEPART ON (${kind})`);
++    }
++});
++
++test('F2 protection: a passing event with the arrival in the same reply leaves no goal open; another choice is his', async () => {
++    const g = await fromHall('trace');
++    await g.reply('Fresh tracks cross the road; he walks on and reaches the Warrens.', { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
++    assert.deepEqual(active(g), []);
++    const h = await fromHall('danger');
++    await h.reply('On the road something happens.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'time', minutes: 60 }] });
++    await withForce({ open: false }, () => say(h, '*I go back to Ashbridge*', { type: 'go', to: AHALL, quote: 'I go back to Ashbridge' }));
++    assert.equal(outcomeOf(h).resolutions[0].status, 'authorized', 'the open goal binds him to nothing');
++});
++
++// ------------------------------------------------------------------------------------------------ F3
++async function localThenLeg(kind, third = null) {
++    const g = await campaign(content, { greeting: ASH });
++    await withForce(OPEN(kind), () => say(g, '*I step into the Guild hall, then set out for the Mossback Warrens*',
++        { type: 'go', to: AHALL, quote: 'I step into the Guild hall' }, { type: 'go', to: WARRENS, quote: 'set out for the Mossback Warrens' }));
++    const deltas = [{ seq: 1, type: 'arrive', at: AHALL, with: null, forced_by: null }, { seq: 2, ...LEADER, threat: kind === 'danger' }, ...(third ? [third] : [])];
++    const r = await g.reply('He looks into the hall, then sets out. On the road an armed man with a notched axe bars his way.', { expected: { 1: { arrived: true, at: AHALL, with: null }, 2: { arrived: !!third, at: third ? WARRENS : null, with: null } }, deltas });
++    return { g, r };
++}
++test('F3: a local step before the leg: the halt is out on the road with the bandit, not in the Guild hall', async () => {
++    const { g, r } = await localThenLeg('danger');
++    assert.equal(g.state().scene.at, DUSK, 'until .279: in the Guild hall');
++    assert.ok(g.state().scene.present.includes(created(r)[0]));
++    assert.equal(r.record.events.find((e) => e.t === 'pulse.outcome')?.d.stop, DUSK, 'until .279: no stop');
++});
++test('F3: a passing event after a local step happens on the way; the arrival is his', async () => {
++    const { g, r } = await localThenLeg('meeting', { seq: 3, type: 'arrive', at: WARRENS, with: null, forced_by: null });
++    assert.equal(g.state().scene.at, WARRENS);
++    assert.equal(g.state().entities[created(r)[0]].at, DUSK, 'until .279: met in the Guild hall');
++});
++
++// ------------------------------------------------------------------------------------------------ F4
++const REALM = 'realm.valedorn_crown';
++function turn(s, commands, input) {
++    const emit = (e) => applyEvent(s, e);
++    emit({ t: 'turn.begun', d: { turn: s.turn + 1, input_hash: `r280.${s.turn}`, input } });
++    const ctx = resolveCommands(s, content, commands.map((c, i) => ({ seq: i + 1, ...c })), emit, { c: true, msg: 1, dice: Dice.from(s) });
++    s.last.outcome = { c: true, kind: 'v4', actions: ctx.actions, extra: ctx.extra, resolutions: ctx.resolutions, auth: ctx.auth, expected_keys: ctx.expectedKeys };
++    return ctx;
++}
++function reply(s, deltas, prose, expected = {}) {
++    const r = applyWorld(s, content, { scene: 'here', expected, deltas: deltas.map((d, i) => ({ seq: i + 1, ...d })) }, { msg: s.turn * 2 + 1, prose });
++    for (const e of r.events) applyEvent(s, e);
++    return r;
++}
++async function camp() {
++    const s = clone((await campaign(content)).state());
++    s.places['loc.camp'] = { id: 'loc.camp', name: 'Birch clearing by the stream', kind: 'wilderness', parent: REALM, realm: REALM, tags: [], by: 'reply' };
++    s.scene.at = 'loc.camp'; s.scene.present = ['pc'];
++    s.clock.minute = Math.floor(s.clock.minute / 1440) * 1440 + 22 * 60;
++    return s;
++}
++const WOLVES = { type: 'creature.new', ref: 'wolves', species: 'grey wolf', anchor: 'wolf', desc: ['lean grey wolf'], count: 2, present: true, band: 'MEDIUM', cluster: null, stronger: null, threat: true, more: true, population: 'independent', life_stage: 'adult', unseen: true };
++test('F4: wolves unseen in the window that cut his sleep short, not attacking in that reply, are no longer hidden afterwards; a later attack is no ambush', async () => {
++    const s = await camp();
++    const t1 = await withForce(OPEN('danger'), () => turn(s, [{ type: 'activity', kind: 'sleep', what: null, minutes: 120, until: null, quote: 'I sleep' }], 'I sleep'));
++    const r1 = reply(s, [WOLVES], 'A twig snaps. Alaric wakes: two grey wolves are creeping in among the birches.', { 1: { done: false, minutes: t1.auth.pulse.interrupt.after_min } });
++    const ids = r1.events.filter((e) => e.t === 'entity.created').map((e) => e.d.entity.id);
++    assert.deepEqual(s.scene.concealed, [], 'until .279: concealed for every later turn');
++    await withForce({ open: false }, () => turn(s, [{ type: 'other', what: 'shout at the wolves', quote: 'I shout at the wolves' }], 'I shout at the wolves'));
++    reply(s, [{ type: 'hostile', by: ids, scope: 'all', evidence: 'rush the camp' }], 'Two grey wolves rush the camp.', {});
++    assert.equal(s.encounter?.ambush, false, 'until .279: an Ambush four turns later');
++});
++test('F4 protection: the unseen group that attacks in the same reply is an ambush (also b278_camp U6)', async () => {
++    const s = await camp();
++    const t1 = await withForce(OPEN('danger'), () => turn(s, [{ type: 'activity', kind: 'sleep', what: null, minutes: 120, until: null, quote: 'I sleep' }], 'I sleep'));
++    reply(s, [{ ...WOLVES, band: 'SHORT' }, { type: 'hostile', by: ['wolves'], scope: 'all', evidence: 'rush the camp' }], 'Two grey wolves creep out of the birches and rush the camp.', { 1: { done: false, minutes: t1.auth.pulse.interrupt.after_min } });
++    assert.equal(s.encounter?.ambush, true);
++});
++
++// ------------------------------------------------------------------------------------------------ F5
++test('F5: a newcomer is placed by the report, not by words of the way: "Halfway there …" and "he reaches for his waterskin" are on the road', async () => {
++    for (const prose of ['The morning is cold and bright. Halfway there, a peddler with a handcart hails him; later he reaches the Warrens.',
++        'Alaric sets out. Before the first mile is done he reaches for his waterskin. A peddler with a handcart hails him; later he reaches the Warrens.']) {
++        const g = await fromHall('meeting');
++        const r = await g.reply(prose, { expected: { 1: { arrived: true, at: WARRENS, with: null } }, deltas: [{ seq: 1, ...PEDDLER }, { seq: 2, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
++        assert.equal(g.state().entities[created(r)[0]].at, DUSK, `until .279: ${prose.startsWith('The') ? 'in the Guild hall' : 'at the Warrens'}`);
++        assert.equal(g.state().scene.at, WARRENS);
++    }
++});
++test('F5: reported at the start (a person\'s own at, until .279 not read as the start: on the road), at the target or on the way: there', async () => {
++    const g = await fromHall('meeting');
++    const r = await g.reply('A clerk calls to him at the door; on the road a peddler hails him; at the Warrens a trapper waits.', { expected: { 1: { arrived: true, at: WARRENS, with: null } },
++        deltas: [{ seq: 1, ...PEDDLER, ref: 'clerk', role: 'clerk', desc: ['young clerk'], at: AHALL }, { seq: 2, ...PEDDLER }, { seq: 3, ...PEDDLER, ref: 'trapper', role: 'trapper', desc: ['trapper in a moss-green hood'], at: WARRENS }, { seq: 4, type: 'arrive', at: WARRENS, with: null, forced_by: null }] });
++    const [clerk, peddler, trapper] = created(r);
++    assert.deepEqual([g.state().entities[clerk].at, g.state().entities[peddler].at, g.state().entities[trapper]?.at ?? (g.state().scene.present.includes(trapper) ? g.state().scene.at : null)], [AHALL, DUSK, WARRENS]);
++});
++
++// ------------------------------------------------------------------------------------------------ F6
++test('F6: a street, square, lane or yard is open ground by its head noun, never a safe building for a word in its name', async () => {
++    const base = (await campaign(content, { greeting: ASH })).state();
++    const at = (name, extra = {}) => {
++        const s = clone(base);
++        s.places['loc.f6'] = { id: 'loc.f6', name, kind: 'site', parent: 'loc.ashbridge', realm: DUSK, tags: [], by: 'story', ...extra };
++        return townExposure(s, content, 'loc.f6');
++    };
++    for (const name of ['Temple Square', 'Chapel Street', 'Mill Lane', 'Keep Gate', 'Stable Yard', 'the Tannery Rows', "Bishop's Square", 'Mushroom Green', "Marshall's Yard"]) assert.equal(at(name), 'open', `until .279: inside (${name})`);
++    assert.equal(at('the alley behind the tavern'), null, 'until .279: inside');
++    // protection: a building is a building; the story's own mark and the record's kind come first
++    for (const name of ['the weapon shop on the market square', "Maren's millhouse", 'the Gilded Carp inn']) assert.equal(at(name), 'inside', name);
++    assert.equal(at('Temple Square', { open: false }), 'inside');
++    assert.equal(at('the tannery', { open: true }), 'open');
++});
++test('F6: out in the land, ruins are no roof; a farmhouse or a mill still is', async () => {
++    const base = (await campaign(content)).state();
++    const safety = (name) => {
++        const s = clone(base);
++        s.places['loc.f6w'] = { id: 'loc.f6w', name, kind: 'wilderness', parent: REALM, realm: REALM, tags: [], by: 'story' };
++        s.scene.at = 'loc.f6w';
++        return pauseSafety(s, content, 'loc.f6w');
++    };
++    assert.notEqual(safety('Old Mill ruins'), 'safe', 'until .279: safe (the word "mill")');
++    assert.equal(safety('the old mill'), 'safe');
++});
++
++// ------------------------------------------------------------------------------------------------ F7
++async function withBren(force, quote, extra = {}) {
++    const g = await campaign(content, { greeting: ASH });
++    await walk(g, AHALL, { text: '*I go into the Guild hall*' });
++    inject(g, [
++        { t: 'place.created', d: { place: { id: 'loc.r280_ford', name: 'Greywater ford', kind: 'wilderness', parent: DUSK, realm: DUSK, tags: [], by: 'story' } } },
++        { t: 'entity.created', d: { entity: { id: 'npc.bren', kind: 'npc', name: 'Bren', descriptors: ['porter with a pack frame'], traits: '', status: 'alive', at: AHALL, created: { turn: 1, minute: 0 }, card: {} } } },
++        { t: 'scene.entered', d: { id: 'npc.bren', band: 'SHORT' } },
++        { t: 'party.member', d: { who: 'npc.bren', mode: 'follow', standard: true, combat: false, watch: false, at: AHALL, previous: 0, ...extra } }]);
++    await withForce(force, () => say(g, `*${quote}*`, { type: 'go', to: 'loc.r280_ford', quote }));
++    return g;
++}
++test('F7: a following companion goes with him on a leg out of town, quiet, passing or halted, with no "with" in the report', async () => {
++    for (const [force, arrived] of [[{ open: false }, true], [OPEN('trace'), false], [OPEN('danger'), false]]) {
++        const g = await withBren(force, 'I set out for the Greywater ford');
++        await g.reply(arrived ? 'They walk out to the ford.' : 'On the road something happens.', { expected: { 1: { arrived, at: arrived ? 'loc.r280_ford' : null, with: null } }, deltas: arrived ? [{ seq: 1, type: 'arrive', at: 'loc.r280_ford', with: null, forced_by: null }] : [{ seq: 1, type: 'time', minutes: 60 }] });
++        assert.ok(g.state().scene.present.includes('npc.bren'), `until .279: left at the Guild hall (${force.open ? force.kind : 'quiet'})`);
++    }
++});
++test('F7 protection: he goes alone, or the companion waits: the companion stays', async () => {
++    const alone = await withBren({ open: false }, 'I set out alone for the Greywater ford');
++    await alone.reply('He walks out to the ford alone.', { expected: { 1: { arrived: true, at: 'loc.r280_ford', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.r280_ford', with: null, forced_by: null }] });
++    assert.ok(!alone.state().scene.present.includes('npc.bren'));
++    const waits = await withBren({ open: false }, 'I set out for the Greywater ford', { mode: 'wait' });
++    await waits.reply('He walks out to the ford.', { expected: { 1: { arrived: true, at: 'loc.r280_ford', with: null } }, deltas: [{ seq: 1, type: 'arrive', at: 'loc.r280_ford', with: null, forced_by: null }] });
++    assert.ok(!waits.state().scene.present.includes('npc.bren'));
++});
++
++// ------------------------------------------------------------------------------------------------ V5
++test('V5: the cue of a blocking obstacle on a leg asks for a choice, never an arrival past it; a passing cue does not repeat THE ROAD', () => {
++    const halt = eventCue({ open: true, kind: 'obstacle', exposure: 'travel', halt: true, passing: false, roll: 0 });
++    assert.doesNotMatch(halt, /allow ignoring a clue when the route is clear/, 'until .279');
++    assert.match(halt, /without reaching the target in this reply/);
++    assert.doesNotMatch(eventCue({ open: true, kind: 'trace', exposure: 'travel', halt: false, passing: true, roll: 0 }), /carry the journey on/);
++    assert.match(eventCue({ open: true, kind: 'trace', exposure: 'scene', roll: 0 }), /allow ignoring a clue when the route is clear/, 'a scene keeps its cue');
++});
+diff --git a/avereth-engine/tools/st_live/line279_smoke.mjs b/avereth-engine/tools/st_live/line279_smoke.mjs
+index d33f4f94..0a55f574 100644
+--- a/avereth-engine/tools/st_live/line279_smoke.mjs
++++ b/avereth-engine/tools/st_live/line279_smoke.mjs
+@@ -13,6 +13,7 @@
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { gunzipSync } from 'node:zlib';
++import { actionPrefix } from '../../src/action_input.js';
+ 
+ const CHIEF = 'mon.mossback_warrens_c1_l1_e3', DOLE = 'npc.dole';
+ let replies = null;
+@@ -31,10 +32,16 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
+     }
+     // the fight as this build plays it: the chat to M42, then his HUD action of M43 (Flame Lance on the Chief, then a
+     // step back) without its old record, played now (no planner: a HUD action), narrated and extracted by the mock
+-    async function playM43() {
++    async function playM43({ lead = false } = {}) {
+         const own = structuredClone(chat[43]);
+         delete own.extra.avereth;
+-        await seed([...chat.slice(0, 43), own]);
++        // .280 (FV2): Dole's accepted agreement (M19) giving Alaric the tactical lead ("follow your lead": terms.tactics)
++        const before = chat.slice(0, 43).map((m, i) => (lead && i === 19 ? (() => { const x = structuredClone(m);
++            for (const e of x.extra?.avereth?.events || []) if (e.t === 'party.agreement' && e.d?.who === DOLE) e.d.terms = { ...e.d.terms, tactics: true };
++            return x; })() : m));
++        // the changed record is a changed world for the stored HUD action: its base revision follows it
++        if (lead && own.extra?.avereth_action_input) own.extra.avereth_action_input.base_revision = actionPrefix([...before, own], 43);
++        await seed([...before, own]);
+         replies = { narrator: chat[44].mes, extract: '{"scene":"here","expected":{},"deltas":[]}' };
+         const from = calls.length;
+         await page.evaluate(async () => { await SillyTavern.getContext().generate('normal'); });
+@@ -136,7 +143,7 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
+         // K4.2: the dialog in the draft, his turn instead of the drafted attack
+         v = await look();
+         checks.askShown = !!v.ask && !v.ask.hidden && v.ask.inPanel && v.ask.summary === 'Taktik an Dole …' && v.ask.button === 'Statt der Aktion fragen'
+-            && /die gewählte Aktion wird nicht ausgeführt/.test(v.ask.note) && v.ask.options.some(([val, text]) => val === 'npc.dole protect pc' && /fängt keine Angriffe ab/.test(text));
++            && /die gewählte Aktion wird nicht ausgeführt/.test(v.ask.note) && v.ask.options.some(([val]) => val === 'npc.dole protect pc') && /fängt keine Angriffe ab/.test(v.ask.note);
+         checks.noClaimBefore = !/agreed|zugestimmt/i.test(v.status + (v.ask?.note || ''));
+         replies = { party_decision: (req) => { const { invitation, who } = JSON.parse(req.messages.at(-1).content); return JSON.stringify({ invitation, who, decision: 'accept' }); },
+             narrator: 'Dole shifts half a step to keep the Chief\'s spear off Alaric\'s side, axe ready.', extract: '{"scene":"here","expected":{},"deltas":[]}' };
+@@ -168,6 +175,37 @@ export async function line279Smoke({ page, idle, calls, out, onReload }) {
+         const loaded = await snap();
+         v = await look();
+         checks.reload = loaded.errors === 0 && loaded.failures === 0 && loaded.length === declined.length && v.cells === 7;
++        // .280 (FV2, ENT-306): with the tactical lead agreed, the draft's request is an instruction: it holds at once, no
++        // party_decision and no turn of his; the drafted attack stays for his own send
++        await playM43({ lead: true });
++        await panel().locator(`[class*="avereth-combat-table"] [data-avereth-select-target="${CHIEF}"]`).click();
++        await panel().locator('[data-avereth-select-skill="mage.flame_lance"]').click();
++        await page.waitForTimeout(200);
++        v = await look();
++        const roundBefore = (await snap()).round, c2 = calls.length;
++        notes.lead = { ask: v.ask, sendRow: v.sendRow };
++        checks.leadOffered = !!v.ask && !v.ask.hidden && v.ask.summary === 'Anweisung an Dole …' && v.ask.button === 'Anweisen' && /kostet keinen Zug/.test(v.ask.note) && v.sendRow;
++        await page.locator('#avereth-tactic-ask > summary').click();
++        await page.locator('#avereth-tactic-ask select').selectOption('npc.dole protect pc');
++        await page.locator('#avereth-tactic-send').click();
++        await idle();
++        const led = await snap();
++        v = await look();
++        notes.lead.after = { purposes: calls.slice(c2).map((c) => c.purpose), member: led.member, lastUser: led.lastUser, round: led.round, roundBefore, sendRow: v.sendRow };
++        checks.leadNoCallNoTurn = led.lastUser === '#party tactic npc.dole protect pc' && !calls.slice(c2).some((c) => c.purpose === 'party_decision')
++            && led.member?.priority?.kind === 'protect' && led.member.priority.target === 'pc' && led.round === roundBefore && !(led.outcome?.records || []).some((r) => r.actor === 'pc');
++        checks.leadKeepsDraft = v.sendRow && !/Die Welt hat sich geändert/.test(v.status);
++        notes.lead.status = v.status;
++        // the drafted attack is then his own turn, carried out with Dole's new priority (narrated and read by the mock)
++        replies = { narrator: 'Alaric looses the lance at the Chief while Dole keeps the spear off him.', extract: '{"scene":"here","expected":{},"deltas":[]}' };
++        const c3 = calls.length;
++        await page.locator('#avereth-action-send').click();
++        await idle();
++        const sent = await snap();
++        notes.lead.sent = { purposes: calls.slice(c3).map((c) => c.purpose), records: sent.outcome?.records, member: sent.member?.priority };
++        checks.leadThenOwnAction = (sent.outcome?.records || []).some((r) => r.actor === 'pc' && r.kind === 'attack') && sent.member?.priority?.kind === 'protect' && !calls.slice(c3).some((c) => c.purpose === 'party_decision');
++        // nothing of it left in the composer for the campaign that follows
++        if (!(await page.locator('#avereth-action-send-row').isHidden())) await page.locator('#avereth-action-clear').click().catch(() => {});
+     } catch (error) {
+         checks.error = String(error?.stack || error).slice(0, 600);
+     } finally {

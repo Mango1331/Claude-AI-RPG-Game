@@ -1,0 +1,15 @@
+shelter: "gear"   | I pitch my tent and sleep till dawn
+shelter: "gear"   | I sleep under the stars; the tent stays in my pack
+shelter: "gear"   | I sleep in the open, my tent still rolled up
+shelter: null     | I sleep beside the fire and keep the tent packed
+shelter: null     | Ich schlage mein Zelt auf und schlafe
+pc watches: true   | I keep watch over the camp
+pc watches: true   | I wait for Doran to take the watch
+pc watches: false  | I wait until the town guard has passed
+pc watches: false  | I wait and watch the road
+pc watches: false  | I sit by the fire and stay awake, listening
+pauseSafety: sheltered  | Sleepy Hollow farm
+pauseSafety: exposed    | Bluffside pasture
+pauseSafety: exposed    | Old Mill ruins
+pauseSafety: exposed    | Burnt-out watchtower
+pauseSafety: sheltered  | Hollow oak clearing

@@ -1,0 +1,9 @@
+ready: true pc name Alaric doran Doran
+--- fee agreement is the CURRENT agreement
+ panel remove: claim events [ [ 'npc.doran', 25 ] ]
+ narrated leave: resolved  | claim events [ [ 'npc.doran', 25 ] ] | mode left
+   after turn-in: Doran claims [ '25/25' ] pc keeps 7
+--- fee agreement kept in quest_agreements (a later agreement is current)
+ panel remove: claim events [ [ 'npc.doran', 25 ] ]
+ narrated leave: resolved  | claim events [ [ 'npc.doran', 25 ] ] | mode left
+   after turn-in: Doran claims [ '25/25' ] pc keeps 7

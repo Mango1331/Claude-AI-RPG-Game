@@ -1,0 +1,6 @@
+witnessed colour fact => {"f.pc.name":"told:pc","f.pc.surname":null,"f.pc.given_full_name":null} | identity {"level":"name","label":"Alaric"} | 
+   accepted: 
+      toward Alaric: knows him by name
+same, input without the word => {"f.pc.name":"told:pc","f.pc.surname":null,"f.pc.given_full_name":null} | identity {"level":"name","label":"Alaric"} | 
+   accepted: 
+      toward Alaric: knows him by name

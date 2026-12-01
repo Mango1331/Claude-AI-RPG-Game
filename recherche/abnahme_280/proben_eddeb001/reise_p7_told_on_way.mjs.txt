@@ -1,0 +1,6 @@
+peddler.at=realm.duskreach moves=realm.duskreach -> loc.mossback_warrens rejected=[]
+   "On the road a peddler with a handcart falls in beside him for a mile; then Alaric walks on..."
+peddler.at=undefined moves=loc.mossback_warrens rejected=[]
+   "Alaric sets out. Before the first mile is done he reaches for his waterskin. A peddler wit..."
+peddler.at=loc.ashbridge.guild_hall moves=loc.mossback_warrens rejected=[]
+   "The morning is cold and bright. Halfway there, a peddler with a handcart hails him and tel..."

@@ -1,0 +1,6 @@
+
+== halt (danger): scene.at=realm.duskreach; active intents=[]
+journey.continue -> refused/no established journey | 1. NOTHING TO DEPART ON — no stored journey/departure is ready to continue here.
+
+== passing (trace), no arrival: scene.at=realm.duskreach; active intents=[]
+journey.continue -> refused/no established journey | 1. NOTHING TO DEPART ON — no stored journey/departure is ready to continue here.

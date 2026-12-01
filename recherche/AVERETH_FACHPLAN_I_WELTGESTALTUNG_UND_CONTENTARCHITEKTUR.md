@@ -1,6 +1,6 @@
 # Avereth – Fachplan I: Weltgestaltung, Geografie, Kulturen und nachhaltige Contentarchitektur
 
-**30.11.2026 · technischer Fach- und Implementierungsplan auf Grundlage von Forschung I und den bestätigten Nutzerentscheidungen ENT-195–ENT-227 (I), ENT-228–ENT-254 (J) und ENT-256–ENT-272 (F).** Keine Produktimplementierung, keine Kanon- oder Registeränderung, keine Providerrequests, keine neuen Remote-Branches. Fachplan F entsteht parallel; Fachplan I berücksichtigt dessen bestätigte Leitplanken und entwickelt keine eigene Kontextarchitektur.
+**30.11.2026 · technischer Fach- und Implementierungsplan auf Grundlage von Forschung I und den bestätigten Nutzerentscheidungen ENT-195–ENT-227 (I), ENT-228–ENT-254 (J) und ENT-256–ENT-272 (F).** Keine Produktimplementierung, keine Änderung des Design-Kanons, keine Providerrequests, keine neuen Remote-Branches. **Nach GPT-Fachgegenreview am 01.12.2026: Nutzerentscheidungen und Registerübernahme bestätigt (§14/15). Die bestätigten Präzisierungen haben Vorrang vor früheren technischen Vorschlägen in Hauptbericht und Belegen.** Fachplan F entsteht parallel; Fachplan I berücksichtigt dessen bestätigte Leitplanken und entwickelt keine eigene Kontextarchitektur.
 
 **Verifizierte Basis:**
 - **Dokumentation:** `main` [`3b1d7f12`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/3b1d7f1277750395fde5c2256dd0b4f735511022) bei Arbeitsbeginn; unmittelbar vor der Veröffentlichung erneut geprüft (§17).
@@ -255,7 +255,7 @@ Ausführlich: [Beleg 05](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTU
 | **Wegart** | `road`, `track`, `path`, `river`, `pass`, `none` |
 | **Bekannte Wegmarken** | `via` (0–3 Texte), keine Orte |
 | **Belegte Abweichungen** | gebuchte Ursachen im Zug (PULSE-Hindernis oder -Halt, Rast, Kampf, Umweg mit Beleg) erlauben längere Reisen; Übergänge sind gewöhnliche Stätten mit Merkmalen |
-| **Wissensstatus** | Inhaltskante bekannt, wenn beide Endpunkte bekannt sind (`via` erst nach Begehung oder Wegbericht); organische Kante mit der Begehung |
+| **Wissensstatus** | Inhaltskante bekannt erst aus legitimer Wegquelle, bei bekannten Endpunkten allein noch nicht (`via` erst nach Begehung oder Wegbericht); organische Kante mit der Begehung |
 | **Richtungsabhängige Ursachen** | nur `stage_dir` bei Flusswegen; zu Fuß eine Stufe für beide Richtungen |
 | **Entstehung** | Inhaltskanten als reine Funktion des Inhalts; organische Kanten als **Fold-Projektion** der ersten direkten Reise (Abfahrt und Ankunft in derselben Nachricht) aus `scene.moved` + `time.advanced {why: 'travel'}`; Revision entfernt sie mit ihrem Zug |
 | **Natürliche Grenzen, Übergänge, Regionsbeziehungen** | Grenzen als Text in Region und Wegmarken; Übergänge als gewöhnliche Stätten mit vorhandenen Merkmalen, per `crossing` referenziert; Beziehungen zwischen Regionen nur über Kanten und Reich, kein Nachbarschaftsfeld (Beleg 05 §4.7) |
@@ -266,7 +266,7 @@ Ausführlich: [Beleg 05](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTU
 |---|---|
 | Gewöhnliche Szenenbewegung (W0) | unverändert, keine zusätzliche Zeit (ENT-199) |
 | Reise auf bekannter Kante | Untergrenze der toleranten Spanne (≈ ⅔ des Richtwerts) ersetzt die 60 Minuten; die Engine hebt still an, ohne Rückfrage oder Bestätigungsrunde |
-| Längere Reise | frei bis zum Doppelten der Spanne; darüber Kappung mit Diagnose, außer bei gebuchter Ursache |
+| Längere Reise | Spanne als Richtwert und Diagnose; belegte schnellere/langsamere Reise möglich, keine starre Kappung je Strecke (GPT-FI-04); bestehende allgemeine Antwortkappe bleibt |
 | Tatsächlich gewählte Reiseart | keine neue Angabe nötig; die tolerante Untergrenze deckt Reittier und Wagen; Flussweg über `stage_dir` |
 | Teilreise, Unterbrechung | Untergrenze erst bei Ankunft, abzüglich der auf derselben Reise gebuchten Minuten; Halt bucht wie heute die tatsächlich vergangene Zeit |
 | PULSE | unverändert ein Fenster je Nachricht; keine zusätzlichen Fenster je Stufe (ENT-220) |
@@ -283,7 +283,7 @@ Ausführlich: [Beleg 05](AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTU
 | Schicht | Region | Kante |
 |---|---|---|
 | Weltbestand | alle Inhaltsregionen `unknown` im Startbaum | alle Inhaltskanten |
-| Spielerwissen | nach Bericht, Brett, erster Etappe | bei bekannten Endpunkten bzw. nach Begehung |
+| Spielerwissen | nach Bericht, Brett, erster Etappe mit Quellenbeleg | nach legitimer Wegquelle bzw. Begehung, nicht allein durch bekannte Endpunkte |
 | Narratorwissen | LANDSCAPE nur bei bekannter Region | KNOWN WAY nur auf bekannter Kante |
 | Erreichbarkeit | unverändert | **Kanten beschränken Reisen nie** |
 
@@ -605,14 +605,14 @@ I-P0 (§3.2), I-P3 (§5.4), I-P4 und I-P5 (§6.7) sind oben vollständig beschri
 
 ## 13. Testumfang und Abnahme
 
-- **Je Paket:** Rot/Grün an den genannten Schutzfällen; reguläre Node-Suite; neue Mock-Kampagne mit Speichern, Neuladen, Fortsetzen und Revision (Kanon §0); gezielte Host-Smokes nur bei Host- oder Vertragsänderung; unabhängiger Diffreview.
+- **Risikoangemessen je Paket (GPT-FI-10):** gezielte Schema-, Identitäts- und Schutzprüfungen; Rot/Grün bei Verhaltenskorrekturen; reguläre Node-Suite für zusammenhängende Produktpakete. Neue Mock-Kampagne mit Speichern, Neuladen, Fortsetzen und Revision bei entsprechendem Risiko, nicht für jedes kleine Lorepaket; gezielte Host-Smokes bei relevanter Host- oder Vertragsänderung; unabhängiger Diffreview.
 - **Kontext:** `lorebook_audit.mjs` (Lorebook-Pakete), `kontext_verdraengung.mjs`/`katalog_wachstum.mjs` (Pakete mit Narratorzeilen bzw. Ortsbaum), Präfixvergleich (statische Prompts).
 - **Inhalt:** Node-Inhaltstest (Beleg 09 §4), Probe P1 als Regressionstest, Bitgleichheit der Einstiegsdungeons.
 - **Natürliche Bewährung:** in persönlichen Läufen beobachten: Motivwiederkehr (I-P0), Wiedererkennbarkeit der Startstädte (I-P3), Reisezeiten hin/zurück (I-P5), Legendennennungen (S1), Verhandlungsversuche mit Kreaturen (Bedarf M-S1/M-S2). Theoretische Designentscheidungen dürfen aufgrund natürlicher Belege begründet geändert werden.
 
 ---
 
-## 14. Offene Nutzerentscheidungen
+## 14. Nutzerentscheidungen
 
 | Nr. | Frage | Varianten | Empfehlung |
 |---|---|---|---|
@@ -637,9 +637,50 @@ I-P0 (§3.2), I-P3 (§5.4), I-P4 und I-P5 (§6.7) sind oben vollständig beschri
 
 ---
 
-## 15. Register- und Kanonbezug (nicht angewendet)
+<a name="bestaetigte-nutzerentscheidungen-fachplan-i"></a>
 
-Keine Register- oder Kanonänderung durch diesen Auftrag. Für die spätere Pflege nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister) vorgemerkt:
+### Bestätigte Nutzerentscheidungen Fachplan I (01.12.2026)
+
+I-N1 und I-N18 mit B, I-N2 bis I-N17 mit A bestätigt; I-N12 A bestätigt die vorgeschlagenen Gewässernamen. GPT-FI-01–10 ausdrücklich übernommen. Die ursprünglichen Optionen bleiben als Beleg erhalten. Die nachfolgenden bestätigten Präzisierungen gelten auch dann vorrangig, wenn ein älterer Abschnitt oder Beleg eine abweichende technische Variante beschreibt. Keine Produktimplementierungsfreigabe; konkrete nicht bestätigte Contentdetails und Spannen bleiben Entwürfe.
+
+| Kennung | Bestätigter Inhalt | Register |
+|---|---|---|
+| I-N1 | B – Anführer- und Gesellschaftsnamen als größere reichsgebundene Pools ausarbeiten; eigener kleiner Schritt nach I-P0, Auswahländerung und Fixture-/Replayfolgen prüfen. Keine laufende neue Namensgenerator-Architektur. | [ENT-277](../ideenregister/REGISTER.md#ent-277) |
+| I-N2 | A – Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün; dunkle Stahlplakette mit Name, Halle, Registernummer und Kerben je Gildenrang über Novice. Kein Machtrang auf der Plakette. | [ENT-278](../ideenregister/REGISTER.md#ent-278) |
+| I-N3 | A – Hearthday, Ploughday, Millday, Forgeday, Marketday, Lampday, Restday; Wochentag als reine Funktion des Spieltags. Keine automatische Schließung von Händlern an anderen Tagen und kein neues Pflichtkalendersystem. | [ENT-279](../ideenregister/REGISTER.md#ent-279) |
+| I-N4 | A – Regionen als Elternorte im Ortsbaum neuer Kampagnen, bestehende Ortsidentitäten und Mechanik erhalten; Wissensgrenzen und Erreichbarkeit auch in indirekten Elternpfaden schützen. | [ENT-280](../ideenregister/REGISTER.md#ent-280) |
+| I-N5 | A – Bestehende 7-Tage-Antwortkappe auch bei W5 beibehalten; längere Reisen können mehrere Nachrichten benötigen, je vorhandenes zulässiges PULSE-Fenster, keine künstlichen Pflichtzüge oder zusätzlichen Fenster allein aus Wegstufe. | [ENT-281](../ideenregister/REGISTER.md#ent-281) |
+| I-N6 | A – Kurzer Reichszusatz (Planungswert ca. 110 Tokens), enge Schlüssel für Teilkulturen; tatsächliche World-Info- und Gesamtkontextkosten prüfen. Kultur als Tendenz, nicht Szenenpflicht. | [ENT-282](../ideenregister/REGISTER.md#ent-282) |
+| I-N7 | A – Bei erster bestätigter Etappe ins Freie innerhalb der Region oder legitimer Quelle (Bericht, Brett, Karte) bekanntmachen; Quellenbeleg erforderlich, kein zusätzlich erzwungener Zug, kein automatisches Wissen beim Stadtbesuch. | [ENT-283](../ideenregister/REGISTER.md#ent-283) |
+| I-N8 | A – Neue Dungeons mit E2-Spans, gemischten Slots und Gefolge nutzen gemischte deterministische Ziehungen; bestehende Einstiegsdungeons bleiben bitgleich. Kalibrierung verwendet den tatsächlichen Produktpfad, keine globalen Hash-/RNG-Änderungen. | [ENT-284](../ideenregister/REGISTER.md#ent-284) |
+| I-N9 | A mit GPT-FI-06 – M-S1/M-S2 bei tatsächlichem Bedarf; bisherige Kampfmechanik der Einstiegsdungeons erhalten, Sapienz nicht durch einen falschen Weltfakt verneinen. Sapienz, Körperplan und Kampfverhalten getrennt; spätere Mechanikänderung gesondert entscheiden. | [ENT-285](../ideenregister/REGISTER.md#ent-285) |
+| I-N10 | A – Stadttext mit „travellers from other realms in their own dress“ präzisieren; sapiente Monster über passende Grenzmarkt-Karten, nicht automatisch in jeder Stadt. | [ENT-286](../ideenregister/REGISTER.md#ent-286) |
+| I-N11 | A – Derzeit im Produkt unerreichbare Lieferbeispiele schon mit I-P0 neutralisieren, bevor D2a sie erneut erreichbar macht. Format- und Schutzvertrag erhalten. | [ENT-287](../ideenregister/REGISTER.md#ent-287) |
+| I-N12 | A – the Greywater bei Ashbridge, the Alder bei Alderwatch, the Glassmere als See bestätigen. Kontinentales Gewässersystem bleibt offen. | [ENT-288](../ideenregister/REGISTER.md#ent-288) |
+| I-N13 | A – Ashbridge March, Thornfell, Alder Vale, Westmoor, Glassmere Lakelands und Spring Hills samt sechs Inhaltskanten aus §6.6 als Inhaltsbasis für I-P4/I-P5 übernehmen; konkrete Geometrie, offene Ränder und weitere Regionen nicht festschreiben. | [ENT-289](../ideenregister/REGISTER.md#ent-289) |
+| I-N14 | A – Beleg 04 §4 als Basis für I-P3/G-K2 übernehmen, zuerst die drei Startstädte. Stabile Eigenart und veränderliche Lage trennen; keine zweite Datenbank, automatische NPC- oder Warenanlage. | [ENT-290](../ideenregister/REGISTER.md#ent-290) |
+| I-N15 | A – L1 Die Asche der Brücke und L2 Die Kompanie vom Grauen Furt früh als Überlieferungen; L0 Der Hohle König und L3 Die Schule ohne Dach mit I-P6. Wahrheit und einzigartige Belohnungen erst über legitime D/G-Anker. | [ENT-291](../ideenregister/REGISTER.md#ent-291) |
+| I-N16 | A – Organische Kanten zunächst aus eindeutig belegten direkten Reisen ohne Halt in einem erzählten Zug projizieren; Rast, Kampf, Umweg und Dungeonzeit nicht als Wegmaß übernehmen. Mehrzügige Ableitung erst bei natürlichem Bedarf. | [ENT-292](../ideenregister/REGISTER.md#ent-292) |
+| I-N17 | A mit GPT-FI-07 – I-M4 Stufe 1 mit I-P1/I-P0 vorbereiten: gewöhnliche Artenjagden auf anerkannte Völker verhindern; keine pauschale Speziesimmunität oder breite Wortfilter. Spätere Tataufträge nach Tat, Zuständigkeit und wirksamem Schutz gemäß ENT-212. | [ENT-293](../ideenregister/REGISTER.md#ent-293) |
+| I-N18 | B – Untergrenze zwischen verschiedenen Wildnisorten zusammen mit I-P5 korrigieren; tatsächliche Ortsbeziehung, Wegstufe und Reiseursache berücksichtigen. Keine isolierte Zeitregel oder zusätzliche Pflichtzüge. | [ENT-294](../ideenregister/REGISTER.md#ent-294) |
+| GPT-FI-01 | Neue deterministische Contentziehungen nutzen eine gemeinsame gemischte Auswahlfunktion. Keine globale Änderung von hash32, RNG oder bestehenden Revisionsprüfungen. | [ENT-295](../ideenregister/REGISTER.md#ent-295) |
+| GPT-FI-02 | Regionen als Elternorte dürfen weder unbekannte Namen offenlegen noch bestehende Erreichbarkeit, Ortsidentität oder Reiseautorität verändern. Auch Elternpfade, Dungeonausgänge und Kataloge prüfen. | [ENT-296](../ideenregister/REGISTER.md#ent-296) |
+| GPT-FI-03 | Bekannte Endpunkte allein beweisen nicht, dass der Spieler die konkrete Verbindung kennt. Wegwissen benötigt eine legitime Quelle; keine unbekannten Wege oder Wegmarken durch Katalog oder Karte offenlegen. | [ENT-297](../ideenregister/REGISTER.md#ent-297) |
+| GPT-FI-04 | Wegstufen bleiben Größenordnungen. Organische Kanten nur aus geeigneten Reisezeiten ableiten; keine zusätzlichen Pflichtzüge, keine starren Zeitkappen je Strecke und keine zusätzliche PULSE-Lotterie. Bestehende 7-Tage-Antwortkappe bleibt. | [ENT-298](../ideenregister/REGISTER.md#ent-298) |
+| GPT-FI-05 | Lorebook-Kulturkarten sind Tendenzen, keine verbindlichen Verhaltensvorschriften. Keine künstlich erzwungenen Kulturmerkmale oder Gegenbeispiele in jeder Szene. | [ENT-299](../ideenregister/REGISTER.md#ent-299) |
+| GPT-FI-06 | Sapienz, Körperplan und Kampfverhalten getrennt behandeln. Starterdungeons mechanisch unverändert lassen, ohne sapienten Bewohnern ihre Intelligenz abzusprechen. | [ENT-300](../ideenregister/REGISTER.md#ent-300) |
+| GPT-FI-07 | Früher Board-Schutz verhindert gewöhnliche Artenjagden auf anerkannte Völker. Keine pauschale Speziesimmunität oder breite Wortfilter; spätere Tataufträge folgen ENT-212. | [ENT-301](../ideenregister/REGISTER.md#ent-301) |
+| GPT-FI-08 | Kontextkosten einschließlich World Info messen. Auch außerhalb des Enginebudgets liegende Lore kann relevante Informationen verdrängen oder Modellkosten erhöhen. F5 und bestätigte F-Abnahmeregeln berücksichtigen. | [ENT-302](../ideenregister/REGISTER.md#ent-302) |
+| GPT-FI-09 | Besondere Fundstätten und einzigartige Belohnungen benötigen D/G-Anker. Gewöhnliche organische Orte und legitime gewöhnliche Funde bleiben möglich. | [ENT-303](../ideenregister/REGISTER.md#ent-303) |
+| GPT-FI-10 | Contentänderungen erhalten gezielte Schema-, Identitäts- und Schutzprüfungen. Keine vollständige neue Mock-Kampagne für jedes kleine Lorepaket ohne entsprechenden Bedarf. Gesamtpakete und sicherheitskritische Änderungen weiterhin angemessen prüfen. | [ENT-304](../ideenregister/REGISTER.md#ent-304) |
+
+**Verbindliche Abgrenzung für die spätere Fachumsetzung:** Wegwissen nicht allein aus bekannten Endpunkten ableiten; keine starren Zeitkappen je Strecke neben der bestehenden Antwortkappe. Starterdungeons mechanisch erhalten, keine falsche Sapienzkennzeichnung. Frühen Board-Schutz auf gewöhnliche Artenjagden anerkannter Völker begrenzen, keine allgemeine Artimmunität. Kein erzwungenes Kulturgegenbeispiel je Szene. Kontextabnahme einschließlich World Info und risikogerechte Tests. Die vorgeschlagenen Paketfolgen sind keine Produktaufträge; die endgültige Reihenfolge mit Fachplan F und dem aktuellen Produktstand abgleichen.
+
+---
+
+## 15. Register- und Kanonbezug (übernommen)
+
+Nach [01](../01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister) übernommen. Bestehende Sachideen wurden mit Beobachtungen und Querverweisen ergänzt; keine neue Sachidee erforderlich, keine Änderung des Produktstatus oder Design-Kanons. Die ursprüngliche Zuordnung folgt:
 
 | Eintrag | Vorschlag |
 |---|---|
@@ -651,7 +692,7 @@ Keine Register- oder Kanonänderung durch diesen Auftrag. Für die spätere Pfle
 | TECH-18 | Beobachtung: `% 2^k` koppelt Felder (P1) und alterniert (P1b) |
 | PROG-11 | Beobachtung: Zyklusalternation als E2-Kalibrierfaktor (P1b) |
 | TECH-05/TECH-24 | Nebenbefunde Gildeneintrag über Lore Bridge, `branch_register` |
-| ENT-195–ENT-227 | Entscheidungen I-N1–I-N18 nach Nutzerbestätigung als neue ENT-Nummern |
+| ENT-195–ENT-227 | Forschungsentscheidungen bleiben gültig; Fachplanentscheidungen und GPT-FI-Präzisierungen unter ENT-277–ENT-304 |
 
 ---
 

@@ -3038,7 +3038,11 @@
     "ENT-210",
     "ENT-211",
     "ENT-212",
-    "ENT-222"
+    "ENT-222",
+    "ENT-285",
+    "ENT-293",
+    "ENT-300",
+    "ENT-301"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3080,10 +3084,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": "K3, MON C1–C4",
-   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1)."
+   "beobachtung": "Forschung G: sapiente Monstergesellschaften als Begegnung (G-41) mittelfristig Narratorführung; Populationsbesonderheit als MON-07 vorgeschlagen. Forschung I: Lücke am .277-Code bestätigt (envelope.js sapient = kind !== 'creature'; surrender.js nur npc). Sapienzstufen S0–S5 als Lore, M-S1/M-S2 entsprechen C1/C4 der Monsteranalyse; zuerst Narratorführung, dann kleines Enginepaket bei natürlichem Bedarf (I-M1). Fachplan I §9/Beleg 08: konkrete Pfadmatrix für spätere Sapienz, Verhandlung, Wissen und Handel; kein sofortiger Umbau, Tat-/Zuständigkeitsprüfung gemäß ENT-212."
   },
   {
    "id": "WELT-09",
@@ -3789,7 +3797,8 @@
     "WELT-13",
     "WELT-25",
     "ENT-155",
-    "ENT-208"
+    "ENT-208",
+    "ENT-279"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3818,10 +3827,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen."
+   "beobachtung": "Forschung G: G03: reisende Händler als reine Fahrplanfunktion (deterministisch, ohne Zustand) möglich; Fest in einer Tagessitzung 2–7 % sichtbar, Händler-Wiedersehen nach 10–30 Spieltagen; Siedlungseigenart (WELT-25) zuerst empfohlen. Fachplan I §4.5: Wochentage Hearthday bis Restday als reine Funktion des Spieltags; keine automatische Händler-Schließung."
   },
   {
    "id": "WELT-22",
@@ -3951,7 +3964,7 @@
    },
    "besitzstand": "",
    "rest": "Stabile, nicht beliebig neu erzeugbare Weltidentitäten tragen seltene Fundstätten und Besonderheiten, unabhängig von angenommenem Gildenauftrag; gemeinsame D-Ankergrundlage, keine zweite Datenbank. Inhalt bei Entstehung fest aus geschlossenem Gebietsrang-Katalog (Ausrüstung, Material, Trank, Wissen, Lehrquelle, später echter Dungeon). Hinweise durch Gerüchte, Karten, Spuren und NPCs; sichtbare Funde direkt, verborgene mit belegter Erkundung/Suche; einmalig. Langfristig wenige feste Legendenanker.",
-   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker.",
+   "beobachtung": "G01: 17 persönliche Läufe ohne Fundstätte, ohne im Spiel entdeckten Dungeon, nur F-Funde. G02: weltverankerte Besonderheiten Farmhebel 0,13–0,17 gegenüber 4,5–5,1 bei Fensterspielarten mit Wert. Forschung I: Katalog von Fundstätten- und Schauplatztypen mit Abgrenzung echter Dungeon/Fundstätte/gewöhnlicher Ort/Habitat; Legenden L0–L6 mit Überresten als Weltanker. Fachplan I: gewöhnliche organische Orte und Funde bleiben möglich; besondere Fundstätten und einzigartige Belohnungen über D/G-Anker.",
    "bedingung": "Nach .277 (K3) und Fachplan D D1a (Anker Weltbestand/Spielerwissen/Begegnung, searchFinds-Erweiterung); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Kein zweiter PULSE-Wurf, kein Fund ohne tatsächlichen Weltvorgang, keine unnötigen Suchwürfe für offen zugängliche Beute, keine neue Chance allein durch Ortsumbenennung/Erfindung, keine Spoiler, keine Pflichtfolge, keine PC-Skalierung; Revision entfernt Fund, Bindung, Wissen und Tat.",
    "einwaende": [],
@@ -3979,7 +3992,8 @@
     "ENT-149",
     "ENT-159",
     "ENT-223",
-    "ENT-224"
+    "ENT-224",
+    "ENT-303"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4012,6 +4026,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": ""
@@ -4028,7 +4046,7 @@
    },
    "besitzstand": "",
    "rest": "Jede Siedlung erhält bei Entstehung eine feste Eigenart (Spezialgewerbe, Brauch, örtliche Besonderheit, Wahrzeichen), beim ersten Besuch sichtbar. Inhaltssiedlungen handgeschrieben, im Spiel entstandene aus kleinem Katalog per Seed.",
-   "beobachtung": "Forschung I: G-K2-Vorschläge für alle acht Inhaltssiedlungen und ein 16×16×16-Katalog für organische Siedlungen (O-G12-A).",
+   "beobachtung": "Forschung I: G-K2-Vorschläge für alle acht Inhaltssiedlungen und ein 16×16×16-Katalog für organische Siedlungen (O-G12-A). Fachplan I §5: acht Siedlungskarten als G-K2-Basis, Startstädte zuerst; gemischte deterministische Katalogwahl, stabile und veränderliche Merkmale getrennt.",
    "bedingung": "Vor dem begrenzten Kalender (WELT-21), weil sie bei jedem ersten Besuch wirkt (G03); Nutzerentscheidung bestätigt; fachliche Ausarbeitung und Freigabe ausstehend.",
    "leitplanke": "Keine automatisch gebuchten NPCs, Waren, Preise oder Aufträge; Eigenart ist Weltlage und Angebotsrahmen, Buchung nur durch tatsächlichen Vorgang (U8-Grundsatz).",
    "einwaende": [],
@@ -4045,7 +4063,9 @@
     "ENT-200",
     "ENT-201",
     "ENT-202",
-    "ENT-221"
+    "ENT-221",
+    "ENT-290",
+    "ENT-295"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4070,6 +4090,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": ""
@@ -7752,7 +7776,11 @@
     "ENT-213",
     "ENT-214",
     "ENT-215",
-    "ENT-225"
+    "ENT-225",
+    "ENT-284",
+    "ENT-285",
+    "ENT-295",
+    "ENT-300"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -7797,10 +7825,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte."
+   "beobachtung": "Rollenfenster reichen bis ca. 60 % des Rangbands. Empfohlene obere Etage mit genau einem optionalen Gefolgsmann nicht direkt getestet. Forschung I: ausgearbeitete Vorschläge neuer oberer F-Dungeons nach E2-Checkliste (Hauptbericht §8.4), Spannen nur als V2-Ausgangswerte. Fachplan I §8/P1b: Zyklusalternation ist ein E2-Kalibrierfaktor. Gemischte Lesart für neue Dungeons beschlossen; Startermechanik unverändert."
   },
   {
    "id": "PROG-12",
@@ -11420,7 +11452,10 @@
     "TECH-24",
     "ENT-261",
     "ENT-266",
-    "ENT-267"
+    "ENT-267",
+    "ENT-282",
+    "ENT-287",
+    "ENT-302"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11474,10 +11509,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": "T7, AIR §4.4, Arch. 126 Z. 171",
-   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen."
+   "beobachtung": "Forschung I I-P0: konkrete Promptbeispiele wiederholen sich als Weltinhalt; GPT-I-09 bestätigt gezielte Neutralisierung ohne Vertragsverlust, eigener Produktauftrag. GPT-I-08: Kontextkosten gegen F prüfen. Forschung F: gemessene Katalog- und Kontextverdrängung; F5 situationsabhängiges Budget, feste Anweisungen separat; .278/.279 nachmessen. Fachplan I: tatsächliches Reed-Flats-Board-Echo, Lieferbeispiele derzeit unerreichbar; I-P0 neutralisiert gezielt. Lore Bridge und branch_register als technische Beobachtung für spätere Kontextpflege."
   },
   {
    "id": "TECH-06",
@@ -12040,7 +12079,7 @@
    },
    "besitzstand": "",
    "rest": "Neue seltene Ziehungen (1–5 %) aus hash32 per Modulo (wie PULSE) oder mit festem Suffix hinter der variablen Schlüsselstelle lesen; billiger Gleichverteilungs-Regressionstest.",
-   "beobachtung": "Hohe Bits von FNV-1a korrelieren bei Schlüsseln mit variablem Ende (mittlerer Nachbarabstand 0,04 statt 0,33); PULSE und Bossloot nicht betroffen.",
+   "beobachtung": "Hohe Bits von FNV-1a korrelieren bei Schlüsseln mit variablem Ende (mittlerer Nachbarabstand 0,04 statt 0,33); PULSE und Bossloot nicht betroffen. Fachplan I P1/P1b: FNV-1a % 2^k kann Felder koppeln; 24/24 getestete Dungeonanzahl-Folgen alternieren. Gemeinsame gemischte Lesart nur für neue Contentziehungen, keine globale Hashänderung.",
    "bedingung": "Bei Umsetzung von WELT-24, MON-07, QUEST-04-Merkmalen.",
    "leitplanke": "Keine Änderung bestehender Ziehungen (Replay-/Fingerprintstabilität).",
    "einwaende": [],
@@ -12054,7 +12093,10 @@
     "WELT-24",
     "MON-07",
     "QUEST-04",
-    "ENT-160"
+    "ENT-160",
+    "ENT-277",
+    "ENT-284",
+    "ENT-295"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12071,6 +12113,10 @@
     [
      "Nutzerentscheidung und GPT-Gegenreview",
      "recherche/AVERETH_276_FORSCHUNG_G_NUTZERENTSCHEIDUNGEN_GPT_GEGENREVIEW.md#g13"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ],
    "quellen_d": ""
@@ -12269,7 +12315,7 @@
    },
    "besitzstand": "",
    "rest": "Wenige kanonische Landschaften (Ortsart region, im Startbaum unknown) je Reich; feste Wegkanten mit Wegstufe W0–W5 statt Kilometern für Hauptwege; organische Orte hängen sich mit near an Landschaft/Siedlung; organische Wegkanten entstehen beim ersten gereisten Abschnitt und gelten für Hin- und Rückweg.",
-   "beobachtung": "Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest.",
+   "beobachtung": "Forschung I: .277-Ortsbaum ist flach (Reich → Siedlung/Dungeon), Ortsart region ungenutzt, Board-Habitate direkt unter dem Reich, Reisezeit nur erzählt (Untergrenze 15/60 Min.). Kein Fachplan B–E legt Entfernungen fest. Fachplan I §6: echte Regionseltern, Inhaltskanten und geeignete direkte Reiseprojektion; Wegwissen aus legitimer Quelle, nicht allein bekannten Endpunkten. Startgerüst und Gewässernamen bestätigt. Flexible Wegstufen, bisherige Antwortkappe; Wildnis-Untergrenze mit I-P5.",
    "bedingung": "Nach G-M0/D1a und .278; Detailfachplanung, Reise-/PULSE-Grenzen prüfen.",
    "leitplanke": "Keine Kilometer, kein Pathfinding, keine automatische Reise oder Schnellreise (ENT-16), keine Spoiler unbekannter Orte (ENT-69), keine Änderung bestehender Inhaltsorte und Einstiegsdungeons, kein neuer PULSE-Wurf.",
    "einwaende": [],
@@ -12296,7 +12342,17 @@
     "ENT-198",
     "ENT-199",
     "ENT-219",
-    "ENT-220"
+    "ENT-220",
+    "ENT-280",
+    "ENT-281",
+    "ENT-283",
+    "ENT-288",
+    "ENT-289",
+    "ENT-292",
+    "ENT-294",
+    "ENT-296",
+    "ENT-297",
+    "ENT-298"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12313,6 +12369,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -12328,7 +12388,7 @@
    },
    "besitzstand": "",
    "rest": "Je Reich eine gewählte Gestaltungsrichtung mit Teilkulturen (Hauptstadt, Provinz, Grenze, Berufsgruppen) als schlüsselwortgetriggerte Lorebook-Einträge; Kulturkarte (Werte, Tabus, Anrede, Dienstleistung, Haltung zu Rang/Gilde/Monstern, Namen, Baustoffe, Spannungen) ohne Enginefunktion.",
-   "beobachtung": "",
+   "beobachtung": "Fachplan I §4: kurze Reichszusätze, enge Teilkultur-Schlüssel; Lore Bridge macht Reichseinträge faktisch häufig/konstant, tatsächliche Gesamtkontextkosten prüfen. Einheitliche Gildensymbole, größere reichsbezogene Namenspools, Stadttext bestätigt.",
    "bedingung": "Konkrete Kulturkarten und Tokenmessung am Host; Wappen/Plakette und Kalendernamen ausarbeiten.",
    "leitplanke": "Keine Monokultur und kein Einzelklischee je Reich; keine Ruf- oder Haltungszahl (ENT-09, ENT-20); keine politische Hintergrundsimulation (ENT-08, ENT-66).",
    "einwaende": [],
@@ -12348,7 +12408,13 @@
     "ENT-206",
     "ENT-207",
     "ENT-208",
-    "ENT-226"
+    "ENT-226",
+    "ENT-277",
+    "ENT-278",
+    "ENT-282",
+    "ENT-286",
+    "ENT-299",
+    "ENT-302"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12361,6 +12427,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -12376,7 +12446,7 @@
    },
    "besitzstand": "",
    "rest": "Konkrete Legenden (z. B. L0–L6) zunächst nur als Überlieferungen mit Trägern im Lorebook; Weltwahrheit erst mit G-L2/D3 als geheimer Fakt; Überreste als Weltanker (G-M1).",
-   "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant.",
+   "beobachtung": "Forschung I: Es gibt heute keine einzige konkrete Legende im Bestand; Architektur G-L2/D3/B 3A ist geplant. Fachplan I §7: drei Stufen Überlieferung, Überreste und Legendenanker über D/G. L1/L2 früh, L0/L3 mit I-P6; keine automatische Hauptquest.",
    "bedingung": "Überlieferung zuerst L0–L3; tatsächliche Weltwahrheiten und einmalige Funde erst über D/G-Anker.",
    "leitplanke": "Keine automatisch ausgelöste Hauptquest (ENT-02), keine Pflichtkette (ENT-159), keine Engine-Verfälschung (ENT-20), unauflösbare Legenden erlaubt.",
    "einwaende": [],
@@ -12392,7 +12462,9 @@
     "ENT-216",
     "ENT-217",
     "ENT-223",
-    "ENT-224"
+    "ENT-224",
+    "ENT-291",
+    "ENT-303"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12405,6 +12477,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_I_WELTGESTALTUNG_UND_CONTENTVIELFALT.md#bestaetigte-nutzerentscheidungen-forschung-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -12420,7 +12496,7 @@
    },
    "besitzstand": "",
    "rest": "Für wiederkehrende Arten eine Lore-Karte (Körperplan, Sapienzstufe S0–S5, Sozialform, Habitat, Bedarf, Zeichen, Verhältnis zu Menschen, Gründe gegen Kampf, Rangtendenz); keine Werte, keine Datenbank, kein Event.",
-   "beobachtung": "",
+   "beobachtung": "Fachplan I §9: mechanische Sapienz bei Bedarf, getrennt von Kampfverhalten und Körperplan; Starterdungeons mechanisch unverändert. Enger Board-Schutz als Vorstufe, keine Speziesimmunität.",
    "bedingung": "Lore zuerst bei wiederkehrenden Arten; mechanische M-S1/M-S2 bei natürlichem Bedarf und gesondertem Auftrag.",
    "leitplanke": "Kein Bestiarium als Inhaltsdatenbank, keine Ökosimulation, keine Moral-/Temperamentzahl (ENT-22); Bestiarium bleibt Spielerwissen (UI-I4).",
    "einwaende": [],
@@ -12440,7 +12516,11 @@
     "ENT-211",
     "ENT-212",
     "ENT-222",
-    "ENT-253"
+    "ENT-253",
+    "ENT-285",
+    "ENT-293",
+    "ENT-300",
+    "ENT-301"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12457,6 +12537,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -12831,7 +12915,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -12842,7 +12926,8 @@
     "TECH-16",
     "TECH-14",
     "ENT-269",
-    "ENT-270"
+    "ENT-270",
+    "ENT-304"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12855,6 +12940,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -12870,7 +12959,7 @@
    },
    "besitzstand": "",
    "rest": "Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.",
-   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen.",
+   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen.",
    "bedingung": "Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.",
    "leitplanke": "Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.",
    "einwaende": [],
@@ -12885,7 +12974,11 @@
     "ENT-261",
     "ENT-266",
     "ENT-267",
-    "ENT-270"
+    "ENT-270",
+    "ENT-282",
+    "ENT-296",
+    "ENT-302",
+    "ENT-304"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12898,6 +12991,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   },
@@ -20218,6 +20315,657 @@
     [
      "User22 Gegenreview §2",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-277",
+   "titel": "Größere reichsbezogene Namenspools",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N1: B – Anführer- und Gesellschaftsnamen als größere reichsgebundene Pools ausarbeiten; eigener kleiner Schritt nach I-P0, Auswahländerung und Fixture-/Replayfolgen prüfen. Keine laufende neue Namensgenerator-Architektur. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "TECH-18"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-278",
+   "titel": "Einheitliches Gildenwappen und Plakette",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N2: A – Schwert und Stab gekreuzt hinter rundem Schild, Bronze auf Dunkelgrün; dunkle Stahlplakette mit Name, Halle, Registernummer und Kerben je Gildenrang über Novice. Kein Machtrang auf der Plakette. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "ENT-207"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-279",
+   "titel": "Eigene Wochentage mit Engine-Zeile",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N3: A – Hearthday, Ploughday, Millday, Forgeday, Marketday, Lampday, Restday; Wochentag als reine Funktion des Spieltags. Keine automatische Schließung von Händlern an anderen Tagen und kein neues Pflichtkalendersystem. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-21",
+    "ENT-208"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-280",
+   "titel": "Regionen als echte Elternorte",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N4: A – Regionen als Elternorte im Ortsbaum neuer Kampagnen, bestehende Ortsidentitäten und Mechanik erhalten; Wissensgrenzen und Erreichbarkeit auch in indirekten Elternpfaden schützen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "ENT-195",
+    "ENT-219"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-281",
+   "titel": "Bestehende Sieben-Tage-Kappe",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N5: A – Bestehende 7-Tage-Antwortkappe auch bei W5 beibehalten; längere Reisen können mehrere Nachrichten benötigen, je vorhandenes zulässiges PULSE-Fenster, keine künstlichen Pflichtzüge oder zusätzlichen Fenster allein aus Wegstufe. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17",
+    "ENT-199",
+    "ENT-220"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-282",
+   "titel": "Kurze Reichskultur und gezielte Teilkulturen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N6: A – Kurzer Reichszusatz (Planungswert ca. 110 Tokens), enge Schlüssel für Teilkulturen; tatsächliche World-Info- und Gesamtkontextkosten prüfen. Kultur als Tendenz, nicht Szenenpflicht. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "TECH-24",
+    "ENT-203",
+    "ENT-204"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-283",
+   "titel": "Region beim natürlichen Anlass kennenlernen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N7: A – Bei erster bestätigter Etappe ins Freie innerhalb der Region oder legitimer Quelle (Bericht, Brett, Karte) bekanntmachen; Quellenbeleg erforderlich, kein zusätzlich erzwungener Zug, kein automatisches Wissen beim Stadtbesuch. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "ENT-196",
+    "ENT-219"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-284",
+   "titel": "Gemischte deterministische Auswahl neuer Dungeoninhalte",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N8: A – Neue Dungeons mit E2-Spans, gemischten Slots und Gefolge nutzen gemischte deterministische Ziehungen; bestehende Einstiegsdungeons bleiben bitgleich. Kalibrierung verwendet den tatsächlichen Produktpfad, keine globalen Hash-/RNG-Änderungen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "PROG-11",
+    "TECH-18",
+    "ENT-194",
+    "ENT-225"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-285",
+   "titel": "Starterdungeons mechanisch unverändert bei späterer Sapienzarbeit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N9: A mit GPT-FI-06 – M-S1/M-S2 bei tatsächlichem Bedarf; bisherige Kampfmechanik der Einstiegsdungeons erhalten, Sapienz nicht durch einen falschen Weltfakt verneinen. Sapienz, Körperplan und Kampfverhalten getrennt; spätere Mechanikänderung gesondert entscheiden. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08",
+    "PROG-11",
+    "ENT-215",
+    "ENT-222"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-286",
+   "titel": "Stadttext anderer Völker",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N10: A – Stadttext mit „travellers from other realms in their own dress“ präzisieren; sapiente Monster über passende Grenzmarkt-Karten, nicht automatisch in jeder Stadt. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "MON-09",
+    "ENT-206"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-287",
+   "titel": "Alte Lieferbeispiele gemeinsam mit I-P0 bereinigen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N11: A – Derzeit im Produkt unerreichbare Lieferbeispiele schon mit I-P0 neutralisieren, bevor D2a sie erneut erreichbar macht. Format- und Schutzvertrag erhalten. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-05",
+    "ENT-227"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-288",
+   "titel": "Gewässernamen der Startregionen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N12: A – the Greywater bei Ashbridge, the Alder bei Alderwatch, the Glassmere als See bestätigen. Kontinentales Gewässersystem bleibt offen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "ENT-198"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-289",
+   "titel": "Startregionen und sechs Inhaltskanten als Grundlage",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N13: A – Ashbridge March, Thornfell, Alder Vale, Westmoor, Glassmere Lakelands und Spring Hills samt sechs Inhaltskanten aus §6.6 als Inhaltsbasis für I-P4/I-P5 übernehmen; konkrete Geometrie, offene Ränder und weitere Regionen nicht festschreiben. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "ENT-197",
+    "ENT-199"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-290",
+   "titel": "Acht Siedlungsentwürfe als G-K2-Grundlage",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N14: A – Beleg 04 §4 als Basis für I-P3/G-K2 übernehmen, zuerst die drei Startstädte. Stabile Eigenart und veränderliche Lage trennen; keine zweite Datenbank, automatische NPC- oder Warenanlage. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-25",
+    "ENT-200",
+    "ENT-201",
+    "ENT-202",
+    "ENT-221"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-291",
+   "titel": "Legenden L1/L2 zuerst als Überlieferung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N15: A – L1 Die Asche der Brücke und L2 Die Kompanie vom Grauen Furt früh als Überlieferungen; L0 Der Hohle König und L3 Die Schule ohne Dach mit I-P6. Wahrheit und einzigartige Belohnungen erst über legitime D/G-Anker. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-30",
+    "WELT-24",
+    "ENT-216",
+    "ENT-217",
+    "ENT-224"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-292",
+   "titel": "Organische Wegkanten zunächst aus direkten Reisen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N16: A – Organische Kanten zunächst aus eindeutig belegten direkten Reisen ohne Halt in einem erzählten Zug projizieren; Rast, Kampf, Umweg und Dungeonzeit nicht als Wegmaß übernehmen. Mehrzügige Ableitung erst bei natürlichem Bedarf. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17",
+    "ENT-199"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-293",
+   "titel": "Eng begrenzter vorläufiger Board-Schutz",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N17: A mit GPT-FI-07 – I-M4 Stufe 1 mit I-P1/I-P0 vorbereiten: gewöhnliche Artenjagden auf anerkannte Völker verhindern; keine pauschale Speziesimmunität oder breite Wortfilter. Spätere Tataufträge nach Tat, Zuständigkeit und wirksamem Schutz gemäß ENT-212. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08",
+    "QUEST-01",
+    "ENT-212"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-294",
+   "titel": "Wildnis-Reiseuntergrenze mit Wegnetz klären",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "I-N18: B – Untergrenze zwischen verschiedenen Wildnisorten zusammen mit I-P5 korrigieren; tatsächliche Ortsbeziehung, Wegstufe und Reiseursache berücksichtigen. Keine isolierte Zeitregel oder zusätzliche Pflichtzüge. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17",
+    "ENT-199"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-295",
+   "titel": "Gemeinsame gemischte Contentauswahl",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-01: Neue deterministische Contentziehungen nutzen eine gemeinsame gemischte Auswahlfunktion. Keine globale Änderung von hash32, RNG oder bestehenden Revisionsprüfungen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-18",
+    "PROG-11",
+    "WELT-25"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-296",
+   "titel": "Regionshierarchie wahrt Wissen und Erreichbarkeit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-02: Regionen als Elternorte dürfen weder unbekannte Namen offenlegen noch bestehende Erreichbarkeit, Ortsidentität oder Reiseautorität verändern. Auch Elternpfade, Dungeonausgänge und Kataloge prüfen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "TECH-24",
+    "ENT-219"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-297",
+   "titel": "Wegwissen braucht legitime Quelle",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-03: Bekannte Endpunkte allein beweisen nicht, dass der Spieler die konkrete Verbindung kennt. Wegwissen benötigt eine legitime Quelle; keine unbekannten Wege oder Wegmarken durch Katalog oder Karte offenlegen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "ENT-219"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-298",
+   "titel": "Flexible Wegstufen ohne Pflichtzüge",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-04: Wegstufen bleiben Größenordnungen. Organische Kanten nur aus geeigneten Reisezeiten ableiten; keine zusätzlichen Pflichtzüge, keine starren Zeitkappen je Strecke und keine zusätzliche PULSE-Lotterie. Bestehende 7-Tage-Antwortkappe bleibt. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-28",
+    "WELT-17",
+    "ENT-220"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-299",
+   "titel": "Kulturkarten als Tendenzen",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-05: Lorebook-Kulturkarten sind Tendenzen, keine verbindlichen Verhaltensvorschriften. Keine künstlich erzwungenen Kulturmerkmale oder Gegenbeispiele in jeder Szene. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-29",
+    "ENT-203"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-300",
+   "titel": "Sapienz und Kampfverhalten getrennt",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-06: Sapienz, Körperplan und Kampfverhalten getrennt behandeln. Starterdungeons mechanisch unverändert lassen, ohne sapienten Bewohnern ihre Intelligenz abzusprechen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08",
+    "PROG-11",
+    "ENT-222"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-301",
+   "titel": "Board-Schutz ohne Speziesimmunität",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-07: Früher Board-Schutz verhindert gewöhnliche Artenjagden auf anerkannte Völker. Keine pauschale Speziesimmunität oder breite Wortfilter; spätere Tataufträge folgen ENT-212. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "MON-09",
+    "WELT-08",
+    "QUEST-01",
+    "ENT-212"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-302",
+   "titel": "Kontextkosten einschließlich World Info",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-08: Kontextkosten einschließlich World Info messen. Auch außerhalb des Enginebudgets liegende Lore kann relevante Informationen verdrängen oder Modellkosten erhöhen. F5 und bestätigte F-Abnahmeregeln berücksichtigen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-05",
+    "TECH-24",
+    "WELT-29",
+    "ENT-226",
+    "ENT-270"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-303",
+   "titel": "Besondere Anker und gewöhnliche Funde unterscheiden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-09: Besondere Fundstätten und einzigartige Belohnungen benötigen D/G-Anker. Gewöhnliche organische Orte und legitime gewöhnliche Funde bleiben möglich. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-24",
+    "WELT-30",
+    "ENT-224"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-304",
+   "titel": "Risikoangemessene Contentabnahme",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fachplan I, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FI-10: Contentänderungen erhalten gezielte Schema-, Identitäts- und Schutzprüfungen. Keine vollständige neue Mock-Kampagne für jedes kleine Lorepaket ohne entsprechenden Bedarf. Gesamtpakete und sicherheitskritische Änderungen weiterhin angemessen prüfen. Beschlossene Planungsrichtung, keine Produktimplementierungsfreigabe.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fachplan I)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-23",
+    "TECH-24",
+    "ENT-270"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
+     "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
     ]
    ]
   }

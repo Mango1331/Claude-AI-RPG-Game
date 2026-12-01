@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 276 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 304 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -525,6 +525,34 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-274](ideenregister/REGISTER.md#ent-274) | Nicht buchbare Partyanteile bleiben Gespräch; keine Prozentvergütungsarchitektur | festgelegt | Nutzer (.279-Auftrag K2, 30.11.2026) | gilt |
 | [ENT-275](ideenregister/REGISTER.md#ent-275) | Kampflinie im HUD (B breit, D schmal, C Markierung) und Taktik im Aktionsentwurf | festgelegt | Nutzer (.279-Auftrag K4, U4, 30.11.2026) | gilt |
 | [ENT-276](ideenregister/REGISTER.md#ent-276) | Namenswissen aus einem Quellenmodell ohne Stellvertreterbelege | festgelegt | Nutzer (.279-Auftrag K1, 30.11.2026) | gilt |
+| [ENT-277](ideenregister/REGISTER.md#ent-277) | Größere reichsbezogene Namenspools | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-278](ideenregister/REGISTER.md#ent-278) | Einheitliches Gildenwappen und Plakette | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-279](ideenregister/REGISTER.md#ent-279) | Eigene Wochentage mit Engine-Zeile | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-280](ideenregister/REGISTER.md#ent-280) | Regionen als echte Elternorte | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-281](ideenregister/REGISTER.md#ent-281) | Bestehende Sieben-Tage-Kappe | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-282](ideenregister/REGISTER.md#ent-282) | Kurze Reichskultur und gezielte Teilkulturen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-283](ideenregister/REGISTER.md#ent-283) | Region beim natürlichen Anlass kennenlernen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-284](ideenregister/REGISTER.md#ent-284) | Gemischte deterministische Auswahl neuer Dungeoninhalte | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-285](ideenregister/REGISTER.md#ent-285) | Starterdungeons mechanisch unverändert bei späterer Sapienzarbeit | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-286](ideenregister/REGISTER.md#ent-286) | Stadttext anderer Völker | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-287](ideenregister/REGISTER.md#ent-287) | Alte Lieferbeispiele gemeinsam mit I-P0 bereinigen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-288](ideenregister/REGISTER.md#ent-288) | Gewässernamen der Startregionen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-289](ideenregister/REGISTER.md#ent-289) | Startregionen und sechs Inhaltskanten als Grundlage | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-290](ideenregister/REGISTER.md#ent-290) | Acht Siedlungsentwürfe als G-K2-Grundlage | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-291](ideenregister/REGISTER.md#ent-291) | Legenden L1/L2 zuerst als Überlieferung | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-292](ideenregister/REGISTER.md#ent-292) | Organische Wegkanten zunächst aus direkten Reisen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-293](ideenregister/REGISTER.md#ent-293) | Eng begrenzter vorläufiger Board-Schutz | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-294](ideenregister/REGISTER.md#ent-294) | Wildnis-Reiseuntergrenze mit Wegnetz klären | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-295](ideenregister/REGISTER.md#ent-295) | Gemeinsame gemischte Contentauswahl | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-296](ideenregister/REGISTER.md#ent-296) | Regionshierarchie wahrt Wissen und Erreichbarkeit | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-297](ideenregister/REGISTER.md#ent-297) | Wegwissen braucht legitime Quelle | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-298](ideenregister/REGISTER.md#ent-298) | Flexible Wegstufen ohne Pflichtzüge | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-299](ideenregister/REGISTER.md#ent-299) | Kulturkarten als Tendenzen | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-300](ideenregister/REGISTER.md#ent-300) | Sapienz und Kampfverhalten getrennt | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-301](ideenregister/REGISTER.md#ent-301) | Board-Schutz ohne Speziesimmunität | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-302](ideenregister/REGISTER.md#ent-302) | Kontextkosten einschließlich World Info | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-303](ideenregister/REGISTER.md#ent-303) | Besondere Anker und gewöhnliche Funde unterscheiden | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-304](ideenregister/REGISTER.md#ent-304) | Risikoangemessene Contentabnahme | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
 
 ## Historische Quellen
 

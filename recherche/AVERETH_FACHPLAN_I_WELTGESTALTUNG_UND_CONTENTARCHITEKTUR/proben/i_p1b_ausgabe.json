@@ -1,0 +1,30 @@
+{
+ "folgen_c1_bis_c12": {
+  "1|loc.mossback_warrens scouts": "212121212212",
+  "1|loc.mossback_warrens pack": "212121212212",
+  "1|loc.mossback_warrens g1": "121212121121",
+  "1|loc.howling_cleft scouts": "121212121121",
+  "1|loc.howling_cleft pack": "121212121121",
+  "1|loc.howling_cleft g1": "212121212212",
+  "77|loc.mossback_warrens scouts": "121212121121",
+  "77|loc.mossback_warrens pack": "121212121121",
+  "77|loc.mossback_warrens g1": "212121212212",
+  "77|loc.howling_cleft scouts": "212121212212",
+  "77|loc.howling_cleft pack": "212121212212",
+  "77|loc.howling_cleft g1": "121212121121",
+  "4242|loc.mossback_warrens scouts": "121212121121",
+  "4242|loc.mossback_warrens pack": "121212121121",
+  "4242|loc.mossback_warrens g1": "212121212212",
+  "4242|loc.howling_cleft scouts": "212121212212",
+  "4242|loc.howling_cleft pack": "212121212212",
+  "4242|loc.howling_cleft g1": "121212121121",
+  "987654321|loc.mossback_warrens scouts": "212121212212",
+  "987654321|loc.mossback_warrens pack": "212121212212",
+  "987654321|loc.mossback_warrens g1": "121212121121",
+  "987654321|loc.howling_cleft scouts": "121212121121",
+  "987654321|loc.howling_cleft pack": "121212121121",
+  "987654321|loc.howling_cleft g1": "212121212212"
+ },
+ "strikt_alternierend_c1_c9": "24/24",
+ "erwartung_bei_zufall": "≈ 0,8 %"
+}

@@ -1,0 +1,19 @@
+Q4 Szenenbewegungen innerhalb desselben Wurzelorts: 94 von 157 | Minuten min/median/max: 15 15 95
+    davon > 45 min (würde W0 sprengen): 2
+
+Q1–Q3 Strecken zwischen Wurzelorten (nur Paare mit ≥ 2 Buchungen):
+  loc.glassmere ↔ loc.glimmerdeep_grotto: n=6 Läufe=3 Minuten=[90, 120, 120, 130, 150, 180]
+      kanonisch W2; Erstreise-Bucket je Lauf ['W2', 'W1', 'W1'] → 2 abweichend; außerhalb toleranter Spanne 120–420: [90]
+  loc.ashbridge ↔ loc.mossback_warrens: n=6 Läufe=4 Minuten=[60, 120, 150, 185, 240, 330]
+      kanonisch W2; Erstreise-Bucket je Lauf ['W1', 'W3', 'W2', 'W2'] → 2 abweichend; außerhalb toleranter Spanne 120–420: [60]
+  loc.alderwatch ↔ loc.old_crown_catacombs: n=5 Läufe=5 Minuten=[60, 60, 65, 70, 80]
+      kanonisch W1; Erstreise-Bucket je Lauf ['W1', 'W1', 'W1', 'W1', 'W1'] → 0 abweichend; außerhalb toleranter Spanne 45–210: []
+  loc.ashbridge ↔ realm.duskreach.old_quarry_track_east_of_ashbridge: n=2 Läufe=2 Minuten=[180, 210]
+      Erstreise-Bucket je Lauf ['W2', 'W2']; Spannweite 1.2×
+  loc.alderwatch ↔ realm.valedorn_crown.crowans_mill_millpond_and_sluice_two_miles_east_of_alderwatch: n=2 Läufe=1 Minuten=[60, 60]
+      Erstreise-Bucket je Lauf ['W1']; Spannweite 1.0×
+  loc.glassmere ↔ realm.caelreth.the_old_barrow_field_on_the_heath_east_of_glassmere: n=2 Läufe=1 Minuten=[60, 110]
+      Erstreise-Bucket je Lauf ['W1']; Spannweite 1.8×
+
+Q2 Erstreise setzt Stufe: 4/12 Läufe widersprächen der kanonischen Stufe
+Q3 Korrekturzeile bei toleranter Spanne: 2/17 Buchungen außerhalb

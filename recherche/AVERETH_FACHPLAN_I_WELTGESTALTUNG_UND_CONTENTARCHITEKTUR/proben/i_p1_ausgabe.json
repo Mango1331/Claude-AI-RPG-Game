@@ -1,0 +1,261 @@
+{
+  "probe": "I-P1 Siedlungskatalog O-G12-A",
+  "katalog_groesse_je_feld": 16,
+  "F3_gleichverteilung_ids": {
+    "A_variabel_am_ende": {
+      "chi2": 0.3,
+      "min": 1244,
+      "max": 1258
+    },
+    "B_festes_suffix": {
+      "chi2": 0.3,
+      "min": 1244,
+      "max": 1258
+    },
+    "C_fmix": {
+      "chi2": 19.2,
+      "min": 1177,
+      "max": 1333
+    },
+    "kritisch_chi2_df15_p001": 30.6
+  },
+  "F3_gleichverteilung_seeds": {
+    "A_variabel_am_ende": {
+      "chi2": 0.3,
+      "min": 1244,
+      "max": 1258
+    },
+    "B_festes_suffix": {
+      "chi2": 0.3,
+      "min": 1244,
+      "max": 1258
+    },
+    "C_fmix": {
+      "chi2": 10.3,
+      "min": 1210,
+      "max": 1304
+    }
+  },
+  "F1_F2_ungewichtet": [
+    {
+      "k": 3,
+      "weighted": false,
+      "paare_mit_mind_einem_gleichen_feld": "0 %",
+      "paare_mit_zwei_gleichen_feldern": "0 %",
+      "kampagnen_mit_mind_einer_dublette": "0 %",
+      "je_feld_gleich": {
+        "specialty": "0 %",
+        "custom": "0 %",
+        "landmark": "0 %"
+      }
+    },
+    {
+      "k": 6,
+      "weighted": false,
+      "paare_mit_mind_einem_gleichen_feld": "0 %",
+      "paare_mit_zwei_gleichen_feldern": "0 %",
+      "kampagnen_mit_mind_einer_dublette": "0 %",
+      "je_feld_gleich": {
+        "specialty": "0 %",
+        "custom": "0 %",
+        "landmark": "0 %"
+      }
+    },
+    {
+      "k": 10,
+      "weighted": false,
+      "paare_mit_mind_einem_gleichen_feld": "0 %",
+      "paare_mit_zwei_gleichen_feldern": "0 %",
+      "kampagnen_mit_mind_einer_dublette": "0 %",
+      "je_feld_gleich": {
+        "specialty": "0 %",
+        "custom": "0 %",
+        "landmark": "0 %"
+      }
+    },
+    {
+      "k": 15,
+      "weighted": false,
+      "paare_mit_mind_einem_gleichen_feld": "3.7 %",
+      "paare_mit_zwei_gleichen_feldern": "3.72 %",
+      "kampagnen_mit_mind_einer_dublette": "100 %",
+      "je_feld_gleich": {
+        "specialty": "3.7 %",
+        "custom": "3.7 %",
+        "landmark": "3.7 %"
+      }
+    }
+  ],
+  "F1_F2_varianten": {
+    "A_variabel_am_ende": [
+      {
+        "k": 6,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 10,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 15,
+        "paare_mind_ein_feld": "3.7 %",
+        "paare_zwei_felder": "3.72 %",
+        "kampagnen_mit_dublette": "100 %",
+        "P_custom_gleich_wenn_specialty_gleich": "100 %"
+      }
+    ],
+    "B_festes_suffix": [
+      {
+        "k": 6,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 10,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 15,
+        "paare_mind_ein_feld": "3.7 %",
+        "paare_zwei_felder": "3.72 %",
+        "kampagnen_mit_dublette": "100 %",
+        "P_custom_gleich_wenn_specialty_gleich": "100 %"
+      }
+    ],
+    "C_fmix": [
+      {
+        "k": 6,
+        "paare_mind_ein_feld": "17.4 %",
+        "paare_zwei_felder": "1.1 %",
+        "kampagnen_mit_dublette": "15.3 %",
+        "P_custom_gleich_wenn_specialty_gleich": "6.1 %"
+      },
+      {
+        "k": 10,
+        "paare_mind_ein_feld": "17.5 %",
+        "paare_zwei_felder": "1.12 %",
+        "kampagnen_mit_dublette": "39.9 %",
+        "P_custom_gleich_wenn_specialty_gleich": "6.2 %"
+      },
+      {
+        "k": 15,
+        "paare_mind_ein_feld": "17.6 %",
+        "paare_zwei_felder": "1.11 %",
+        "kampagnen_mit_dublette": "70.3 %",
+        "P_custom_gleich_wenn_specialty_gleich": "6.1 %"
+      }
+    ],
+    "D_feldpraefix": [
+      {
+        "k": 6,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 10,
+        "paare_mind_ein_feld": "0 %",
+        "paare_zwei_felder": "0 %",
+        "kampagnen_mit_dublette": "0 %",
+        "P_custom_gleich_wenn_specialty_gleich": "n/a"
+      },
+      {
+        "k": 15,
+        "paare_mind_ein_feld": "10.2 %",
+        "paare_zwei_felder": "0.84 %",
+        "kampagnen_mit_dublette": "25.6 %",
+        "P_custom_gleich_wenn_specialty_gleich": "0 %"
+      }
+    ],
+    "E_17_eintraege": [
+      {
+        "k": 6,
+        "paare_mind_ein_feld": "17.5 %",
+        "paare_zwei_felder": "0.6 %",
+        "kampagnen_mit_dublette": "8.6 %",
+        "P_custom_gleich_wenn_specialty_gleich": "2.4 %"
+      },
+      {
+        "k": 10,
+        "paare_mind_ein_feld": "18 %",
+        "paare_zwei_felder": "0.87 %",
+        "kampagnen_mit_dublette": "32 %",
+        "P_custom_gleich_wenn_specialty_gleich": "3.2 %"
+      },
+      {
+        "k": 15,
+        "paare_mind_ein_feld": "17.4 %",
+        "paare_zwei_felder": "0.91 %",
+        "kampagnen_mit_dublette": "61.7 %",
+        "P_custom_gleich_wenn_specialty_gleich": "4.5 %"
+      }
+    ],
+    "erwartung_unabhaengig_16": {
+      "paare_mind_ein_feld": "17.6 %",
+      "paare_zwei_felder": "1.1 %",
+      "P_custom_gleich_wenn_specialty_gleich": "6.3 %"
+    }
+  },
+  "F4_gewichtet_6_von_16_doppelt": [
+    {
+      "k": 3,
+      "weighted": true,
+      "paare_mit_mind_einem_gleichen_feld": "17.5 %",
+      "paare_mit_zwei_gleichen_feldern": "0.78 %",
+      "kampagnen_mit_mind_einer_dublette": "2.4 %",
+      "je_feld_gleich": {
+        "specialty": "6.5 %",
+        "custom": "6 %",
+        "landmark": "5.8 %"
+      }
+    },
+    {
+      "k": 6,
+      "weighted": true,
+      "paare_mit_mind_einem_gleichen_feld": "18.5 %",
+      "paare_mit_zwei_gleichen_feldern": "1.26 %",
+      "kampagnen_mit_mind_einer_dublette": "17.2 %",
+      "je_feld_gleich": {
+        "specialty": "6.5 %",
+        "custom": "7 %",
+        "landmark": "6.3 %"
+      }
+    },
+    {
+      "k": 10,
+      "weighted": true,
+      "paare_mit_mind_einem_gleichen_feld": "19.7 %",
+      "paare_mit_zwei_gleichen_feldern": "1.38 %",
+      "kampagnen_mit_mind_einer_dublette": "44.1 %",
+      "je_feld_gleich": {
+        "specialty": "7 %",
+        "custom": "7.2 %",
+        "landmark": "6.9 %"
+      }
+    },
+    {
+      "k": 15,
+      "weighted": true,
+      "paare_mit_mind_einem_gleichen_feld": "19.4 %",
+      "paare_mit_zwei_gleichen_feldern": "1.44 %",
+      "kampagnen_mit_mind_einer_dublette": "77 %",
+      "je_feld_gleich": {
+        "specialty": "7 %",
+        "custom": "7 %",
+        "landmark": "6.9 %"
+      }
+    }
+  ]
+}

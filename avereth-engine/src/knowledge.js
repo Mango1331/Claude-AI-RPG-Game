@@ -678,14 +678,16 @@ export function sharedHistory(state, id, { viewer = id } = {}) {
     const wounds = currentFacts(state, (f) => f.s === id && ['injury', 'wound'].includes(f.p) && f.visibility !== 'secret').map((f) => String(f.o));
     const turningPoints = mems.filter((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat');
     const personal = mems.filter((m) => personalMoment(m, id));
-    const agreements = Object.values(state.threads || {}).filter((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id));
+    // .281 Etappe 8 (F5a Teil B, Fable .279 W14): the fields nobody read are gone: viewer (the parameter stays), the
+    // last fight's minute and the open agreements (a search through every thread on each call; the card and the person
+    // view read agreementsWith). ownFled stays: the person's own knowledge of their flight (GPT-278-03), asserted by
+    // tests/v4/k279_gpt278.test.js
     return {
-        viewer,
         met: meeting ? { minute: meeting.minute, place: firstPart(meeting.place) } : null,
         party: member ? { now: member.mode !== 'left' ? member.mode : null, spans: spansOf(member) } : null,
         fights: fights.length ? { count: fights.length, places: [...new Set(fights.map((m) => firstPart(m.place)).filter(Boolean))], boss: fights.some((m) => (m.fight.bosses || []).some((b) => saw(m, b))),
-            lastMinute: fights.at(-1).minute, fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
-        contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null, agreements,
+            fell: [...fell], fled: [...fled], ownFled: ownFates.includes('fled'), nearDeath: fights.some((m) => (m.fight.near_death || []).includes(id)) } : null,
+        contracts, wounds, turningPoints, lastPersonal: personal.at(-1) || null,
     };
 }
 
@@ -732,15 +734,55 @@ export function historyText(state, id, h = sharedHistory(state, id), { form = 'c
  * score, nothing shown, never a reason for a hint): 4 a companion now, 3 important (once in his party, a turning point,
  * an open agreement), 2 known (his name for them, an anchor, a personal moment), 1 met, 0 background.
  */
-export function salience(state, id) {
+export function salience(state, id, index = null) {
     const member = state.party?.members?.[id];
     if (member && member.mode !== 'left' && statusOf(state, id) !== 'dead') return 4;
-    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
-    if (member || mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat')
-        || Object.values(state.threads || {}).some((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id))) return 3;
+    // .281 Etappe 8 (F5a Teil B, Fable V6): the person selection reads the same features from one pass for everyone
+    // (personIndex); alone, they are read for this person as before
+    const f = index ? index.of(id) : salienceFeatures(state, id);
+    if (member || f.turning || f.agreement) return 3;
     const e = state.entities[id];
-    if ((e?.known_name ?? e?.name) || ['voice', 'manner', 'interest'].some((p) => truth(state, id, p).length) || mems.some((m) => personalMoment(m, id))) return 2;
-    return mems.length ? 1 : 0;
+    if ((e?.known_name ?? e?.name) || ['voice', 'manner', 'interest'].some((p) => truth(state, id, p).length) || f.personal) return 2;
+    return f.met ? 1 : 0;
+}
+/** The memory and thread features of salience for one person (their shared memories with Alaric, an open agreement). */
+function salienceFeatures(state, id) {
+    const mems = (state.memories || []).filter((m) => both(m, id, 'pc'));
+    return {
+        met: mems.length > 0,
+        turning: mems.some((m) => (m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat'),
+        personal: mems.some((m) => personalMoment(m, id)),
+        agreement: Object.values(state.threads || {}).some((t) => ['promise', 'debt'].includes(t.kind) && t.status === 'open' && (t.who || []).includes('pc') && (t.who || []).includes(id)),
+    };
+}
+
+/**
+ * .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4 "erst bewerten, dann Text bauen", Fable .279 V6): the cheap features of
+ * every person from ONE pass over the memories and one over the threads: their history as Alaric witnessed it (what
+ * KNOWN PEOPLE reads: the memories he witnessed that name them) and the features of salience. Nothing is rendered.
+ */
+export function personIndex(state) {
+    const history = new Map(), feats = new Map();
+    const feat = (id) => feats.get(id) || feats.set(id, { met: false, turning: false, personal: false, agreement: false }).get(id);
+    for (const m of state.memories || []) {
+        if ((m.witnesses || m.seen || m.who || []).includes('pc')) {
+            for (const id of new Set([...(m.who || []), ...(m.about || []), ...(m.witnesses || [])])) (history.get(id) || history.set(id, []).get(id)).push(m);
+        }
+        const all = new Set([...(m.who || []), ...(m.witnesses || [])]);
+        if (!all.has('pc')) continue;
+        for (const id of all) {
+            const f = feat(id);
+            f.met = true;
+            if ((m.importance ?? 5) >= 8 && (m.who || []).includes(id) && m.kind !== 'combat') f.turning = true;
+            if (personalMoment(m, id)) f.personal = true;
+        }
+    }
+    for (const t of Object.values(state.threads || {})) {
+        if (!['promise', 'debt'].includes(t.kind) || t.status !== 'open' || !(t.who || []).includes('pc')) continue;
+        for (const id of t.who) feat(id).agreement = true;
+    }
+    const none = Object.freeze({ met: false, turning: false, personal: false, agreement: false });
+    return { history: (id) => history.get(id) || [], of: (id) => feats.get(id) || none };
 }
 
 /**
@@ -847,48 +889,168 @@ export function propText(state, prop, content = null, label = id => anyLabel(sta
     return `${s} ${String(prop.p).replace(/_/g, ' ')} ${o}`.trim();
 }
 
-/** Bounded narrator/extractor recall, not NPC knowledge or an assertion of current presence. */
-export function npcContinuity(state, scan = '') {
-    const words = text => new Set(normText(text || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4));
+// ------------------------------------------------------------------------------------------------ .281 person selection
+/** A name or word of one as a whole word of a normalised text (the context builder's NOT HERE/AWAY/NAMED match). */
+export function mentioned(label, text) {
+    const l = normText(label);
+    return l.length > 2 && new RegExp(`(^|[^a-z0-9])${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(text);
+}
+/** His own words for his party ("the others", "my group"): an absent companion of it is spoken of. */
+export const PARTY_WORDS = /\b(?:party|companions?|comrades?|friends|the others|my (?:group|team|crew|people))\b/i;
+/** The name Alaric knows a person by (Fachplan F §3.5: the narrator gets player knowledge for names): '' none yet. */
+export const knownLabel = (e) => e?.known_name ?? e?.name ?? '';
+const continuityWords = (text) => new Set(normText(text || '').split(/[^a-z0-9]+/).filter((w) => w.length >= 4));
+const nameWordsOf = (text) => normText(text).match(/[\p{L}\p{N}]+/gu) || [];
+const properWordsOf = (text) => new Set((String(text || '').match(/[\p{L}\p{N}]+/gu) || []).filter((w) => /^\p{Lu}/u.test(w)).map(normText));
+
+/**
+ * .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6): who of the people Alaric knows by name and who are not
+ * here is a continuity candidate, and how strongly: named in full (3), by a call name only one of them has and he heard
+ * used (2), a history at this place (1). Scored from the person index alone; no history, card or text is built here.
+ * @returns {Array<{id, score, salience}>} the candidates in rank order (score, then salience; ties in entity order)
+ */
+export function continuityCandidates(state, scan = '', index = personIndex(state)) {
     const places = new Set();
     for (let id = state.scene.at, seen = new Set(); id && !seen.has(id); id = state.places?.[id]?.parent) {
         seen.add(id);
         const p = state.places?.[id];
-        if (p && !['realm', 'region', 'settlement'].includes(p.kind)) for (const w of words(p.name)) places.add(w);
+        if (p && !['realm', 'region', 'settlement'].includes(p.kind)) for (const w of continuityWords(p.name)) places.add(w);
     }
     // Compare complete words, including before punctuation and possessives. A partial personal name
     // is useful for recall only when a single known identity owns it. Recall never grants presence.
-    const nameWords = text => normText(text).match(/[\p{L}\p{N}]+/gu) || [];
-    const query = ` ${nameWords(scan).join(' ')} `;
-    const properWords = text => new Set((String(text || '').match(/[\p{L}\p{N}]+/gu) || [])
-        .filter(w => /^\p{Lu}/u.test(w)).map(normText));
-    const called = properWords(scan);
-    const people = Object.values(state.entities).filter(e => e.kind === 'npc' && e.name);
+    const query = ` ${nameWordsOf(scan).join(' ')} `;
+    const called = properWordsOf(scan);
+    const people = Object.values(state.entities).filter((e) => e.kind === 'npc' && e.name);
     const frequency = new Map();
     for (const e of [...people, state.entities.pc].filter(Boolean)) {
-        for (const word of new Set(nameWords(e.known_name ?? e.name))) frequency.set(word, (frequency.get(word) || 0) + 1);
+        for (const word of new Set(nameWordsOf(knownLabel(e)))) frequency.set(word, (frequency.get(word) || 0) + 1);
     }
-    return people.filter(e => e.known_name !== '' && !state.scene.present.includes(e.id))
-        .map(e => {
-            const label = e.known_name ?? e.name;
-            const name = nameWords(label);
-            const history = state.memories.filter(m => (m.witnesses || m.seen || m.who || []).includes('pc')
-                && [...(m.who || []), ...(m.about || []), ...(m.witnesses || [])].includes(e.id));
-            const full = name.length && query.includes(` ${name.join(' ')} `);
-            // A word of a name could be a title (Mother, Captain) or a surname shared by a family.
-            // Prefer a call name the PC has already heard used independently of the full name.
-            const short = name.length > 1 && name.some(w => w.length >= 3 && frequency.get(w) === 1 && called.has(w)
-                && history.some(m => properWords(String(m.text || '').split(label).join(' ')).has(w)));
-            const local = history.some(m => [...words(m.place)].some(w => places.has(w)));
-            const last = history.at(-1);
-            const facts = currentFacts(state, f => f.s === e.id && f.visibility !== 'secret'
-                && ['status', 'bindings', 'plans', 'residence'].includes(f.p)).slice(-4);
-            // .278 C-0 (Fachplan C §4.2, C10-B): their own short history with him and their latest personal moment, in place
-            // of the last report of a fight (the history counts the fights)
-            const h = sharedHistory(state, e.id);
-            const together = historyText(state, e.id, h, { form: 'short' });
-            const moment = h.lastPersonal || history.filter((m) => isMeaningful(m) && (m.kind !== 'combat' || !together)).at(-1);
-            return { id: e.id, score: full ? 3 : short ? 2 : local ? 1 : 0, salience: salience(state, e.id),
-                text: `${label} [${e.id}] — NOT PRESENT; last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}. ${facts.map(f => `${f.p}: ${f.o}`).join('; ')}${together ? `; shared with Alaric: ${together}` : ''}${moment ? `; remembers: ${memoryText(state, moment, e.id)}` : ''}` };
-        }).filter(x => x.score).sort((a, b) => b.score - a.score || b.salience - a.salience).slice(0, 3);
+    const localOf = new Map(); // a memory's place is read once, however many people it names
+    const local = (m) => (localOf.has(m) ? localOf.get(m) : localOf.set(m, [...continuityWords(m.place)].some((w) => places.has(w))).get(m));
+    const out = [];
+    for (const e of people) {
+        if (e.known_name === '' || state.scene.present.includes(e.id)) continue;
+        const label = knownLabel(e);
+        const name = nameWordsOf(label);
+        const history = index.history(e.id);
+        const full = name.length && query.includes(` ${name.join(' ')} `);
+        // A word of a name could be a title (Mother, Captain) or a surname shared by a family.
+        // Prefer a call name the PC has already heard used independently of the full name.
+        const short = !full && name.length > 1 && name.some((w) => w.length >= 3 && frequency.get(w) === 1 && called.has(w)
+            && history.some((m) => properWordsOf(String(m.text || '').split(label).join(' ')).has(w)));
+        const score = full ? 3 : short ? 2 : history.some(local) ? 1 : 0;
+        if (score) out.push({ id: e.id, score, salience: salience(state, e.id, index) });
+    }
+    return out.sort((a, b) => b.score - a.score || b.salience - a.salience);
+}
+
+/**
+ * The KNOWN PEOPLE line of one person (narrator continuity, Alaric's names; the memory as this person remembers it):
+ * where Alaric last witnessed them, their status, bindings, plans and residence, their short history with him and
+ * their latest personal moment. Built only for a selected person.
+ */
+export function continuityLine(state, id, index = personIndex(state)) {
+    const w = witnessed(state, id, index);
+    // .278 C-0 (Fachplan C §4.2, C10-B): their own short history with him and their latest personal moment, in place
+    // of the last report of a fight (the history counts the fights)
+    const h = sharedHistory(state, id);
+    const together = historyText(state, id, h, { form: 'short' });
+    const moment = h.lastPersonal || w.history.filter((m) => isMeaningful(m) && (m.kind !== 'combat' || !together)).at(-1);
+    return `${knownLabel(state.entities[id])} [${id}] — NOT PRESENT; ${w.place}. ${w.facts}${together ? `; shared with Alaric: ${together}` : ''}${moment ? `; remembers: ${memoryText(state, moment, id)}` : ''}`;
+}
+/**
+ * Where Alaric last witnessed a person (the latest memory of their history as he witnessed it) and their current status,
+ * bindings, plans and residence (never a secret one): the part of the KNOWN PEOPLE line a NAMED card carries in v2.
+ */
+export function witnessed(state, id, index = personIndex(state)) {
+    const history = index.history(id);
+    const last = history.at(-1) || null;
+    const facts = currentFacts(state, (f) => f.s === id && f.visibility !== 'secret' && ['status', 'bindings', 'plans', 'residence'].includes(f.p)).slice(-4);
+    return { history, last, place: `last witnessed at ${last?.place || 'unknown place'}${last ? ` (minute ${last.minute}, historical)` : ''}`, facts: facts.map((f) => `${f.p}: ${f.o}`).join('; ') };
+}
+
+/**
+ * Bounded narrator/extractor recall, not NPC knowledge or an assertion of current presence (KNOWN PEOPLE, the
+ * extractor's KNOWN PERSON CONTINUITY). .281 Etappe 8 (F5a Teil B, Fable .279 V6): first rank every person by the cheap
+ * features (continuityCandidates), then build the line for the few kept; until .280 the history, shared history and
+ * text of every named absent person were built and all but three thrown away. The same people and lines as before.
+ * opts: limit (3), exclude (ids that have a representation of their own in the selection)
+ */
+export function npcContinuity(state, scan = '', { limit = 3, exclude = null, index = personIndex(state) } = {}) {
+    return continuityCandidates(state, scan, index).filter((x) => !exclude?.has(x.id)).slice(0, limit)
+        .map((x) => ({ ...x, text: continuityLine(state, x.id, index) }));
+}
+
+/**
+ * .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, §3.5, §3.8; Fable .279 V6, W14; ENT-324, ENT-331, ENT-352): the ONE
+ * person selection of the narrator's block ("Kontextplan v2") in place of the six channels for people who are not here
+ * (NOT HERE, NAMED NOT PRESENT, KNOWN PEOPLE, AWAY, arrival cards, KNOWN AT) and of the scene order of the present.
+ *
+ * First the perspective (§3.5, before any ranking): of the people not here only those Alaric knows by a name
+ * (known_name not ''), matched by that name; never one he has not met by name, never a name he does not know. Then
+ * the cheap features of everyone at once (personIndex: one pass over memories and threads): addressed or acting here
+ * (focus: the interlocutor score of context.js), companion, arrival (known_at of an authorized GO), named in his words
+ * or the last reply, a history at this place, salience. Only then the few texts (continuity lines) are built.
+ *
+ * Each person has ONE level of representation:
+ *   compact  the card of an addressed or acting person here (npc_compact) or of an arrival (npc_arrival)
+ *   card     the full card of another person here (present; HERE NOW names them too) or of one named while elsewhere
+ *            (named)
+ *   short    a companion's line (companions: here, or AWAY when his words or the last reply speak of them) or a known
+ *            person's continuity line (npc_continuity, KNOWN PEOPLE)
+ *   name     the NOT HERE line (where, mandatory): a person he speaks of by a word of their name who is elsewhere
+ * NOT HERE is the mandatory guard of location (class P): a person named while elsewhere keeps it beside their card;
+ * a companion has the AWAY line instead and an arrival their card (both never displaced).
+ * @param {object} state
+ * @param {{input?: string, lastReply?: string, focus?: string[], arrival?: string[], members?: string[], scored?: Array<{id}>, limit?: number}} turn
+ * @returns {{people: Array<{id, level, source, why: string[], notHere?: true}>, order: string[], away: string[], named: string[], known: Array<{id, score, salience, text}>, notHere: string[]}}
+ */
+export function selectPeople(state, { input = '', lastReply = '', focus = [], arrival = [], members = [], scored = [], limit = 3 } = {}) {
+    const index = personIndex(state);
+    const scan = `${input} ${lastReply}`;
+    const words = normText(scan);
+    const people = [];
+    const put = (id, level, source, why) => people.push({ id, level, source, why });
+    // here: the addressed and acting first, then by the interlocutor score's order (salience, latest moment), the rest in
+    // scene order (a packer that keeps the first cards of a long scene keeps the most relevant ones)
+    const here = state.scene.present.filter((id) => id !== 'pc' && state.entities[id]);
+    const rank = new Map(scored.map((x, i) => [x.id, i]));
+    const order = [...here].sort((a, b) => (focus.includes(b) - focus.includes(a)) || ((rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity)) || here.indexOf(a) - here.indexOf(b));
+    for (const id of order) {
+        if (focus.includes(id)) put(id, 'compact', 'npc_compact', ['addressed or acting']);
+        else if (members.includes(id)) put(id, 'short', 'companions', ['companion here']);
+        else put(id, 'card', 'present', rank.has(id) ? ['present', 'interlocutor score'] : ['present']);
+    }
+    const taken = new Set(here);
+    for (const id of arrival) { put(id, 'compact', 'npc_arrival', ['known at the destination of his GO']); taken.add(id); }
+    // his party elsewhere: one AWAY line when his words or the last reply speak of them or of his party (as until .280),
+    // or his message names them by a word of their name (the NOT HERE rule, which they no longer get besides)
+    const party = PARTY_WORDS.test(scan);
+    const inInput = ` ${normText(input || '').replace(/[^a-z0-9' ]+/g, ' ')} `;
+    const wordIn = (label) => normText(label).split(' ').filter((w) => w.length >= 4).some((w) => inInput.includes(` ${w} `));
+    const away = [];
+    for (const m of Object.values(state.party?.members || {})) {
+        if (m.mode === 'left' || taken.has(m.who) || !state.entities[m.who]) continue;
+        taken.add(m.who); // an active companion has no other representation (C-0, ENT-140)
+        if (statusOf(state, m.who) === 'dead') continue;
+        const label = knownLabel(state.entities[m.who]);
+        const calls = [label, label.split(' ')[0]].some((n) => mentioned(n, words));
+        if (!party && !calls && !(label && wordIn(label))) continue;
+        away.push(m.who);
+        put(m.who, 'short', 'companions', [party && !calls ? 'his party spoken of' : 'named while away']);
+    }
+    // perspective first: the people he knows by a name, matched by that name
+    const known = Object.values(state.entities).filter((e) => e.kind === 'npc' && e.name && e.known_name !== '' && !taken.has(e.id));
+    const named = known.filter((e) => mentioned(knownLabel(e), words)).slice(0, 3).map((e) => e.id);
+    for (const id of named) { put(id, 'card', 'named', ['named while elsewhere']); taken.add(id); }
+    const continuity = npcContinuity(state, scan, { limit, exclude: taken, index });
+    for (const x of continuity) { put(x.id, 'short', 'npc_continuity', [['', 'history here', 'call name', 'named in full'][x.score]]); taken.add(x.id); }
+    // NOT HERE (mandatory): a person he speaks of by a word of the name he knows who is elsewhere and alive
+    const notHere = known.filter((e) => e.status !== 'dead' && !arrival.includes(e.id) && wordIn(knownLabel(e))).slice(0, 3).map((e) => e.id);
+    for (const id of notHere) {
+        const p = people.find((x) => x.id === id);
+        if (p) p.notHere = true;
+        else put(id, 'name', 'where', ['spoken of while elsewhere']);
+    }
+    return { people, order, away, named, known: continuity, notHere, index };
 }

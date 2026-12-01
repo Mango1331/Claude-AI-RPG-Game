@@ -35,7 +35,10 @@ export function cards(ctx) {
     }
     return result;
 }
-export const render = x => buildContext(x.state, content, { outcome: x.state.last.outcome, budget: 1400, ...x.opts });
+// .281 Etappe 8 (F5a, ENT-322): the captures of .199 are blocks of the old packing (text, section sizes, drops), so these
+// cases render with "Kontextplan v2" off. v2 packs by its source register on purpose and builds the same cards
+// (tests/v4/r281_context_register.test.js: the cards are the same in both packings)
+export const render = x => buildContext(x.state, content, { outcome: x.state.last.outcome, budget: 1400, contextPlan: false, ...x.opts });
 const hash = x => createHash('sha256').update(x).digest('hex');
 export function measure(x, ctx = render(x)) {
     const cs = cards(ctx);

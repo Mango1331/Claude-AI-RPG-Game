@@ -18,7 +18,7 @@ import { className, classText, classOffer } from './v4/class_growth.js';
 import {
     knowledgeOf, memoriesOf, memoryText, entityLabel, anyLabel, propText, currentFacts, statusOf, pcIdentityFor, truth, lookOf, companionsHere,
     isMeaningful, PC_FULL_NAME_FACT, PC_NAME_FACT, PC_LOOK_FACT, PC_SURNAME_FACT, npcContinuity, FUNCTIONAL,
-    sharedHistory, historyText, salience, personalMoment, normPredicate,
+    sharedHistory, historyText, salience, personalMoment, normPredicate, mentioned, PARTY_WORDS, knownLabel, selectPeople, witnessed,
 } from './knowledge.js';
 import { rank, pack, Bm25 } from './retrieval.js';
 import { threadCurrent } from './threads.js';
@@ -33,13 +33,15 @@ import { estimateTokens, formatClock, itemLabel, joinList, normText, tokenize } 
 import { objectiveText, proofText as guildProofText, defeatTally, tallyText, readyText, proofMemory } from './v4/guild.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
-import { paidLodging } from './v4/trade.js';
+import { paidLodging, ammoStacks, offerLocationWhy, purchaseQuantityLimit, linePrice } from './v4/trade.js';
 import { settlementLife, tradeVenueRe } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
+import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 
 export const DEFAULT_BUDGET = 1400;
 export const DEFAULT_RULES_BUDGET = 800;
 export const DEFAULT_RECENT_TURNS = 4; // turns still visible in the chat history are not retrieved again
+export { DEFAULT_FLEX_BUDGET };
 const IDENTITY_FACTS = new Set([PC_NAME_FACT, PC_LOOK_FACT, PC_FULL_NAME_FACT, PC_SURNAME_FACT]);
 const RECORD_PREDICATES = new Set(['occupation', 'appearance', 'voice', 'manner', 'interest', 'agenda']);
 // NPC E2-A (R5): a person's own account (docs/NPC_E2A_INTEGRITY.md)
@@ -121,9 +123,13 @@ export function pcLine(state, content, { combat = !!state.encounter, items = tru
     const skillList = Object.entries(s.skills).map(([id, v]) => `${skillOf(content, id, state)?.name || id} P${v.prof}`);
     const weapon = weaponAttackOf(s, content, rulesetOf(state)); // Patch 9A: his weapon's own attack, no learned Skill
     if (weapon) skillList.push(`${weapon.skill.name} (attack of his ${weapon.weapon.name}, no learned Skill)`);
-    const arrows = s.inventory.standard_arrow;
+    // .281 Etappe 8 (F5a Teil B; Wirtschaftsreview B6, ENT-362, the ammunition reference): his arrows as he carries them,
+    // the sheet's units and his stacks of arrow objects, each unit once (trade.js heldAmmo); until .280 only the sheet's
+    // units, while a stack of them stood among the things he carries
+    const arrowStacks = ammoStacks(state, content, 'pc').filter((x) => x.item === 'standard_arrow');
+    const arrows = arrowStacks.length ? (s.inventory.standard_arrow || 0) + arrowStacks.reduce((n, x) => n + x.units, 0) : s.inventory.standard_arrow;
     // Patch 9C-2b: a Skill Stone or a manual says what it holds or teaches (learning from it is the engine's)
-    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow').map(([k, q]) => { const src = sourceText(profileOf(content, state.objects?.[k])); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
+    const inv = Object.entries(s.inventory).filter(([k]) => k !== 'standard_arrow' && !arrowStacks.some((x) => x.id === k)).map(([k, q]) => { const src = sourceText(profileOf(content, state.objects?.[k])); return `${itemLabel(state, content, k)}${q > 1 ? ` ×${q}` : ''}${src ? ` (${src})` : ''}`; });
     const equip = Object.values(s.equipment).map((r) => (typeof r === 'string' ? content.items.get(r)?.name || r : r.name));
     const lines = [
         `${e.name} — Level ${s.level} ${cls}, Power Rank ${dv.rank}${guild ? `, Guild ${guild}` : ''} | HP ${s.hp}/${dv.maxHp} (${conditionLabel(s.hp, dv.maxHp)}) MP ${s.mp}/${dv.maxMp} STA ${s.sta}/${dv.maxSta}${s.free_points ? ` | Free Stat Points ${s.free_points}` : ''}${e.status === 'dead' ? ' | DEAD' : ''}`,
@@ -299,9 +305,12 @@ function npcCard(state, content, id, focusWords, { absent = false, compact = fal
     return lines.join('\n');
 }
 
-const PARTY_WORDS = /\b(?:party|companions?|comrades?|friends|the others|my (?:group|team|crew|people))\b/i;
-/** .278 C-0: the companion block (see buildContext): its text and what of each person it carries (diagnosis). */
-function companionLines(state, content, memberIds, focusNpcIds, scan) {
+/**
+ * .278 C-0: the companion block (see buildContext): its text and what of each person it carries (diagnosis).
+ * .281 Etappe 8 (F5a Teil B): awayIds, the companions elsewhere the shared person selection names (knowledge.js
+ * selectPeople, "Kontextplan v2"); without it, the block's own rule as until .280.
+ */
+function companionLines(state, content, memberIds, focusNpcIds, scan, awayIds = null) {
     const fields = {};
     const lines = memberIds.map((id) => {
         const e = state.entities[id], m = state.party.members[id];
@@ -329,7 +338,7 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
         return parts.join(' · ');
     });
     const words = normText(scan);
-    const away = Object.values(state.party?.members || {}).filter((m) => m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
+    const away = Object.values(state.party?.members || {}).filter((m) => awayIds ? awayIds.includes(m.who) : m.mode !== 'left' && !state.scene.present.includes(m.who) && state.entities[m.who]
         // .279 (K5.3): his own word for them is enough ("where did Dole go" for Dole Merrow)
         && statusOf(state, m.who) !== 'dead' && (PARTY_WORDS.test(scan) || [state.entities[m.who].known_name ?? state.entities[m.who].name ?? ''].flatMap((n) => [n, n.split(' ')[0]]).some((n) => mentioned(n, words))))
         .map((m) => {
@@ -344,6 +353,16 @@ function companionLines(state, content, memberIds, focusNpcIds, scan) {
 const socialRows = (text) => [['ENGINE STANCE', 'stance'], ['shared with Alaric:', 'history'], ['last personal:', 'last_personal'], ['last meaningful:', 'last_meaningful'], ['between you:', 'agreement'], ['knows:', 'knows'], ['also remembers:', 'also_remembers']]
     .filter(([k]) => String(text).includes(k)).map(([, v]) => v);
 const playerSafeName = (state, id) => state.entities[id]?.known_name ?? state.entities[id]?.name ?? entityLabel(state, id);
+
+/**
+ * .281 Etappe 8 (F5a Teil B): the row of a NAMED card in v2 with what the person's KNOWN PEOPLE line would have added
+ * (they have this card and no line besides): where Alaric last witnessed them, their status, bindings, plans, residence.
+ */
+function witnessedRow(state, id, index) {
+    const w = witnessed(state, id, index);
+    const row = [w.last ? w.place : '', w.facts].filter(Boolean).join('; ');
+    return row ? `\n  ${row}` : '';
+}
 
 /** Known people named in the player's message or the last reply who are not in the scene (continuity, at most 3). */
 function namedAbsent(state, scan) {
@@ -611,11 +630,6 @@ function isLocationId(state, content, id) {
     return content.locations.has(id) || state.entities[id]?.kind === 'location';
 }
 
-function mentioned(label, text) {
-    const l = normText(label);
-    return l.length > 2 && new RegExp(`(^|[^a-z0-9])${l.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(text);
-}
-
 function retrievalItems(state, content, pinnedIds, recentTurns) {
     const items = [];
     for (const m of state.memories) {
@@ -842,11 +856,79 @@ function dungeonWork(state, quests) {
 }
 
 /**
+ * .281 Etappe 8 (F5a Teil B; Wirtschaftsreview U6/B16, ENT-360): what is left of an offered position and its price, or
+ * null when nothing of it is left on offer (a lot bought up, the thing shown gone). Until .280 RECORDED GOODS named the
+ * lot as first offered also after part of it was bought (BUILD_281_ETAPPEN Etappe 5, Offen).
+ */
+function leftText(state, o, l, noPrice = 'no price named') {
+    const limit = purchaseQuantityLimit(state, o, l);
+    if (limit <= 0) return null;
+    const lot = l.qty ?? 1;
+    const left = o.stock === 'manuals' ? lot : limit;
+    if (!Number.isInteger(l.price_cp)) return left === lot ? (noPrice === null ? `${lot} for ? cp` : noPrice) : `${left} left${noPrice === null ? ', ? cp' : `, ${noPrice}`}`;
+    if (left === lot) return `${lot} for ${l.price_cp} cp`;
+    const p = linePrice(l, left);
+    return p.error ? `${left} left of a lot of ${lot} for ${l.price_cp} cp` : `${left} left, ${p.cp} cp for them`;
+}
+
+/**
+ * .281 Etappe 8 (F5a Teil B; Fachplan F Ergänzung 01.12.2026 Wirtschaft: B1, B15, U4, U5, U6; ENT-354, ENT-360,
+ * ENT-361, ENT-316): the trade that can happen here now, as the engine holds it, for the protected trade data of
+ * "Kontextplan v2" (class P, never displaced). Positions: every open position of an offer that can be taken here now
+ * (trade.js offerLocationWhy: its counter, its seller here; the gate's fee is the gate's line), with what is left of its
+ * lot (purchaseQuantityLimit: a part bought before, the thing shown) and the price of that, its counterparty, what a
+ * manual or stone teaches (the learning source) and whether the thing shown is the one sold (possession); a bid for his
+ * things as one package with its total; his open purchase and sale decisions here with the limit his own words set.
+ * What was bought up, sold, declined, expired or priced anew is no current position and is not shown (the record keeps
+ * it). No price, limit or possession is made up: a position without a price says so.
+ */
+function tradeHere(state, content) {
+    const who = (id) => (state.entities[id] ? `${sceneHandle(state, content, id)} [${id}]` : anyLabel(state, content, id));
+    const terms = (l) => ((l.terms ?? 'firm') !== 'firm' ? ' (price not binding yet)' : '');
+    const goods = [], services = [], bids = [], decisions = [];
+    for (const o of Object.values(state.offers || {})) {
+        if (o.status !== 'open' || o.gate || offerLocationWhy(state, o)) continue;
+        if (o.bid) {
+            bids.push(`${(o.lines || []).map((l) => `${l.qty > 1 ? `${l.qty} ` : ''}${l.what}`).join(', ')} (his) · ${Number.isInteger(o.price_cp) ? `${o.price_cp} cp for all of it, one package` : 'no price named'}${(o.terms ?? 'firm') !== 'firm' ? ' (not binding yet)' : ''} — bid by ${who(o.seller)}`);
+            continue;
+        }
+        const rows = [];
+        for (const l of o.lines || []) {
+            const price = leftText(state, o, l);
+            if (!price) continue; // nothing of it is left on offer here
+            const kind = l.kind === 'service' ? '' : `: ${gearText(l.profile) || sourceText(l.profile) || 'ordinary merchandise'}`;
+            const shown = l.object && state.objects?.[l.object] ? ', the one shown here' : '';
+            rows.push([l.kind === 'service' ? services : goods, `${l.what}${kind} · ${price}${o.stock === 'manuals' ? ' (Guild stock)' : ''}${shown}${terms(l)}`]);
+        }
+        for (const list of [goods, services]) {
+            const mine = rows.filter(([x]) => x === list).map(([, t]) => t);
+            if (mine.length) list.push(`${mine.join('; ')} — offered by ${who(o.seller)}`);
+        }
+    }
+    for (const d of state.decisions || []) {
+        if (!['purchase', 'sale'].includes(d.kind) || (d.at && d.at !== state.scene.at)) continue;
+        if (d.kind === 'purchase') decisions.push(`to buy ${d.qty ? `${d.qty} ` : ''}${d.what}${d.seller ? ` from ${who(d.seller)}` : ''} · ${d.any_price ? 'at any price (his own words)' : Number.isInteger(d.max_cp) ? `at most ${d.max_cp} cp (his own words)` : 'no price agreed'}`);
+        else decisions.push(`to sell ${d.qty > 1 ? `${d.qty} ` : ''}${d.what}${d.object ? ` [${d.object}]` : ''}${d.seller ? ` to ${who(d.seller)}` : ''} · ${Number.isInteger(d.min_cp) ? `at least ${d.min_cp} cp (his own words)` : 'no price agreed'}`);
+    }
+    return [
+        ...goods.map((t) => `RECORDED GOODS: ${t}`),
+        ...services.map((t) => `SERVICES OFFERED: ${t}`),
+        ...bids.map((t) => `BID FOR HIS THINGS: ${t}`),
+        ...(decisions.length ? [`HIS OPEN TRADE DECISIONS HERE (nothing changed hands yet): ${decisions.join(' | ')}`] : []),
+    ];
+}
+
+/**
  * Build the per-turn engine block.
- * opts: {input, outcome, corrections: string[], budget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope}
+ * opts: {input, outcome, corrections: string[], budget, rulesBudget, recentTurns, situations: string[], weights, lastReply, systemQuery, lore, envelope, contextPlan}
+ * .281 Etappe 8 (F5a, Fachplan F §3.3): contextPlan (default on) packs a V4 campaign's block by the source register
+ * (src/context_sources.js): mandatory fields never displaced, rule texts in the rules allowance, scene core and
+ * continuity in the flexible budget (budget; default 2.400 = F-P4 A+ first candidate) by the turn's situation profile.
+ * contextPlan === false (and every V3 campaign) keeps the old packing byte for byte (budget default 1.400).
  */
 export function buildContext(state, content, opts = {}) {
-    const budget = opts.budget ?? DEFAULT_BUDGET;
+    const plan2 = opts.contextPlan !== false && state.meta?.runtime === 'v4';
+    const budget = opts.budget ?? (plan2 ? DEFAULT_FLEX_BUDGET : DEFAULT_BUDGET);
     const input = opts.input || '';
     const lastReply = proseOnly(opts.lastReply).slice(-1500);
     const sceneNode = state.meta?.runtime === 'v4' && state.scene.at ? state.scene.at : state.scene.location;
@@ -857,12 +939,20 @@ export function buildContext(state, content, opts = {}) {
     const v4 = state.meta?.runtime === 'v4';
     const placeSuffix = !v4 ? (state.scene.place ? ` — ${state.scene.place}` : '') : state.scene.place && normText(state.scene.place) !== normText(loc?.name || '') ? ` — ${state.scene.place}` : '';
     const sections = [];
-    const add = (name, text, priority, own = false) => text && sections.push({ name, text, priority, own, tokens: estimateTokens(text) });
+    // extra (v2): the register source when it differs from the section name, and a list source's head and entries (the
+    // packer may keep the first entries of a list); the text is the same in both packings
+    const add = (name, text, priority, own = false, extra = null) => text && sections.push({ name, text, priority, own, tokens: estimateTokens(text), source: extra?.source || name, ...(extra?.entries ? { head: extra.head ?? '', headSep: extra.headSep ?? extra.sep ?? '\n', sep: extra.sep ?? '\n', entries: extra.entries, ...(extra.entryIds ? { entryIds: extra.entryIds } : {}) } : {}) });
 
     // Reserve room for the visible identities when people participate in a fight.
     const groupResolution=!!state.encounter?.line || !!opts.outcome?.ended?.xp_shares;
     const npcFight=groupResolution || Object.values(state.encounter?.combatants || {}).some(c=>state.entities[c.id]?.kind==='npc');
-    if (!npcFight && !privateQuestsOf(state)) add('help', 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money. Already recorded handovers: ' + ((state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.cp} cp (${x.gift.why})`).join('; ') || 'none'), 0);
+    if (!npcFight && !privateQuestsOf(state)) {
+        const helpRule = 'FREE HELP — only Guild contracts are formal quests. NPCs may request help, offer paid work, make promises and react freely. Preserve requests, deeds, relationships and outcomes as ordinary world continuity; no private Quest acceptance, objectives, READY, turn-in, work certificate, automatic reward or Quest XP. A present NPC may voluntarily hand over a credible gift or payment now; promises/recounts are not new money.';
+        const handovers = (state.credits || []).filter(x => x.gift && (x.turn === state.turn || state.scene.present.includes(x.gift.from))).slice(-4).map(x => `${x.gift.from}: ${x.cp} cp (${x.gift.why})`);
+        // .281 F5a (§3.3.2): the rule text once in the rules allowance, the engine's recorded handovers as mandatory data
+        if (plan2) { add('help', helpRule, 0); add('help_gifts', `RECORDED HANDOVERS (engine): ${handovers.join('; ') || 'none'}`, 0); }
+        else add('help', helpRule + ' Already recorded handovers: ' + (handovers.join('; ') || 'none'), 0);
+    }
     const memberIds = (state.scene.present || []).filter(id => {
         const member = state.party?.members[id];
         return member && member.mode !== 'left' && state.entities[id]?.sheet;
@@ -904,6 +994,11 @@ export function buildContext(state, content, opts = {}) {
     }
     // The signed line and its resolved actions already identify the party. Reserve social dossiers for dialogue.
     if (groupResolution) focusNpcIds = [];
+    // .281 Etappe 8 (F5a Teil B; Fachplan F §3.3.4, Fable .279 V6/W14): "Kontextplan v2" takes every person from ONE
+    // selection (knowledge.js selectPeople): perspective first, cheap features for everyone, one level of representation
+    // each (no person in two of NOT HERE, NAMED, KNOWN PEOPLE, AWAY and the arrival cards), texts only for the selected.
+    // The old packing (switch off) keeps its channels as they were
+    const people = plan2 && state.mode !== 'creation' ? selectPeople(state, { input, lastReply, focus: focusNpcIds, arrival: arrivalIds, members: memberIds, scored }) : null;
     const compactCards = new Map(focusNpcIds.map((id) => [id, compactNpcCard(state, content, id, focusWords)]));
     const knownNames = ids => ids.map(id => state.entities[id]?.known_name ?? state.entities[id]?.name).filter(Boolean).join(', ') || 'none';
     if (focusNpcIds.length) add('npc_compact', `CURRENT INTERLOCUTORS — names Alaric knows: ${knownNames(focusNpcIds)}. Preserve recognition/experience; invitations alone authorize no movement or purchases:\n` + focusNpcIds.map((id) => compactCards.get(id)).join('\n'), 0);
@@ -913,7 +1008,7 @@ export function buildContext(state, content, opts = {}) {
     // history with him (≤ 80 characters: an anchor, a turning point, the fights and the contract they shared). It replaces
     // the header's companions and their roster entries. A companion who waits elsewhere is named only when his words or
     // the last reply speak of them or of his party: where he last saw them, NOT PRESENT
-    const companionBlock = v4 ? companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`) : null;
+    const companionBlock = v4 ? companionLines(state, content, memberIds, focusNpcIds, `${input} ${lastReply}`, people?.away) : null;
     if (companionBlock) add('companions', companionBlock.text, 0);
     if (v4 && others.length && !state.encounter) {
         const roster=others.filter(id => !memberIds.includes(id)).map(id => {
@@ -923,20 +1018,27 @@ export function buildContext(state, content, opts = {}) {
         });
         if (roster.length) add('roster','HERE NOW — '+roster.join(' · '),0);
     }
-    const details = others.map(id => {
+    // v2: the cards of the scene in the selection's order (the addressed and acting, then by relevance): a long scene
+    // keeps its most relevant cards
+    const detailOf = (people ? people.order : others).map(id => {
         const card = npcCard(state, content, id, focusWords);
-        if (!focusNpcIds.includes(id)) return card;
+        if (!focusNpcIds.includes(id)) return [id, card];
         const rows = card.split('\n').filter(row => /agenda:|keeps secret:|believes\/suspects:|established ties:/.test(row) ||
             (/^ {2}(?:open|settled) between you:/.test(row) && !compactCards.get(id).includes('; between you: ')));
-        return rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : '';
-    }).filter(Boolean);
-    if (details.length) add('present', [presentHead, ...details].join('\n'), 1);
+        return [id, rows.length ? `• [${id}] additional recall:\n${rows.join('\n')}` : ''];
+    }).filter(([, card]) => card);
+    const details = detailOf.map(([, card]) => card);
+    if (details.length) add('present', [presentHead, ...details].join('\n'), 1, false, { head: presentHead, entries: details, entryIds: detailOf.map(([id]) => id) });
     else if (!others.length && state.mode !== 'creation' && !focusNpcIds.length) add('present', v4 ? 'ACTIVE SCENE: nobody besides Alaric.' : 'PRESENT: nobody besides Alaric.', 1);
     // .278 C-0: KNOWN PEOPLE is packed below with its own social share (C-F2-B)
-    const continuity = v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
+    const continuity = people ? people.known : v4 && state.mode !== 'creation' ? npcContinuity(state, queryText) : [];
     // a companion away from him has his short line in the companion block, not a full card here
-    const absent = state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(v4 && state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
-    if (absent.length) add('named', `NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):\n${absent.map((id) => npcCard(state, content, id, focusWords, { absent: true })).join('\n')}`, 2);
+    const absent = people ? people.named : state.mode === 'creation' ? [] : namedAbsent(state, normText(queryText)).filter((id) => !(v4 && state.party?.members?.[id] && state.party.members[id].mode !== 'left'));
+    const namedHead = 'NAMED, NOT PRESENT (continuity only; they are elsewhere unless the story brings them in):';
+    // v2: a person named while elsewhere has this card and no KNOWN PEOPLE line besides; the card carries what that line
+    // added (where Alaric last witnessed them, their status, bindings, plans and residence)
+    const namedCards = absent.map((id) => npcCard(state, content, id, focusWords, { absent: true }) + (people ? witnessedRow(state, id, people.index) : ''));
+    if (absent.length) add('named', `${namedHead}\n${namedCards.join('\n')}`, 2, false, { head: namedHead, entries: namedCards, entryIds: absent });
     add('combat', combatBlock(state, content, opts), 0);
     if (state.party) add('party','PARTY AGREEMENTS (engine)\n'+partySummary(state).join('\n'),1);
     if (v4 && !npcFight && (opts.outcome?.c || opts.outcome?.auth?.c)) {
@@ -947,7 +1049,15 @@ export function buildContext(state, content, opts = {}) {
         const official = [...known.filter(q => q.status === 'active' || (listedToday(state, q) && q.source?.branch === branch)),
             ...known.filter(q => ['completed','expired','abandoned'].includes(q.status) && (hallOf(state, state.scene.at) || mentioned(q.title, normText(input)))).slice(-3)];
         if (hallOf(state,state.scene.at) || QUEST_RE.test(input) || known.some(q => mentioned(q.title,normText(input))) ||
-            opts.outcome?.resolutions?.some(r => /^(?:quest|guild|board)\./.test(r.type))) add('guild_authority', `OFFICIAL GUILD OFFERS — ENGINE AUTHORITY: Only [listed] contracts are selectable. Active, completed and expired offers are unavailable. Any [listed] contract stays available when an NPC takes the paper copy. With no listings invite a board reading; invent none. Private NPC jobs and rumours remain possible, clearly separate from official listings. A [listed] contract becomes Alaric's only by an ACCEPTS line of the engine; until then nobody stamps, logs or hands it to him, and nobody calls it his or active, also when he asks whether it is. Novice and Floor One are rank/depth labels, not promises of solo safety; describe only established risks, otherwise uncertainty.\n${official.map(q => `- ${q.id}: ${q.title} [${q.status}]`).join('\n') || '- No official listings established.'}`, 0);
+            opts.outcome?.resolutions?.some(r => /^(?:quest|guild|board)\./.test(r.type))) {
+            const guildRule = "OFFICIAL GUILD OFFERS — ENGINE AUTHORITY: Only [listed] contracts are selectable. Active, completed and expired offers are unavailable. Any [listed] contract stays available when an NPC takes the paper copy. With no listings invite a board reading; invent none. Private NPC jobs and rumours remain possible, clearly separate from official listings. A [listed] contract becomes Alaric's only by an ACCEPTS line of the engine; until then nobody stamps, logs or hands it to him, and nobody calls it his or active, also when he asks whether it is. Novice and Floor One are rank/depth labels, not promises of solo safety; describe only established risks, otherwise uncertainty.";
+            const listing = official.map(q => `- ${q.id}: ${q.title} [${q.status}]`);
+            // .281 F5a (§3.3.2): the rule text in the rules allowance; the listing (mandatory) keeps its authority sentence
+            if (plan2) {
+                add('guild_rules', guildRule, 0);
+                add('guild_authority', `OFFICIAL GUILD OFFERS (engine listing; only [listed] contracts are selectable, and one becomes Alaric's only by an ACCEPTS line of the engine):\n${listing.join('\n') || '- No official listings established.'}`, 0);
+            } else add('guild_authority', `${guildRule}\n${listing.join('\n') || '- No official listings established.'}`, 0);
+        }
     }
 
     // Build .144 (finance simplification S2, plan §6/§10.2): the one price contract of the story – the extractor reads a
@@ -997,11 +1107,24 @@ export function buildContext(state, content, opts = {}) {
     const shopPlace = gearWords && venueRe && [state.scene.at, ...(opts.outcome?.auth?.gos || []).map((g) => g.to)].filter(Boolean)
         .some((id) => venueRe.test(normText(state.places?.[id]?.name || '')));
     const tradeTurn = gearWords && (opts.outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept'].includes(r.type));
-    if (v4 && rulesetOf(state) >= 2 && !state.encounter && (opts.outcome?.auth?.c || opts.outcome?.c)
-        && (gearOfferHere || sellerHere || shopPlace || tradeTurn)) {
+    const gearTurn = v4 && rulesetOf(state) >= 2 && !state.encounter && !!(opts.outcome?.auth?.c || opts.outcome?.c)
+        && (gearOfferHere || sellerHere || shopPlace || tradeTurn);
+    if (gearTurn) {
         const offers = Object.values(state.offers || {}).filter(o => o.status === 'open' && !o.bid && state.scene.present.includes(o.seller))
-            .flatMap(o => o.lines.filter(l => l.kind === 'goods').map(l => `${l.what}: ${gearText(l.profile) || 'ordinary merchandise'} · ${l.qty ?? 1} for ${l.price_cp ?? '?'} cp`)).slice(0, 8);
-        add('gear_market', `${gearMarketText(content, true)}${offers.length ? `\nRECORDED GOODS: ${offers.join('; ')}` : ''}`, 0);
+            // .281 Teil B (U6/B16): what is left of a lot, never a lot bought up (the old packing's RECORDED GOODS)
+            .flatMap(o => o.lines.filter(l => l.kind === 'goods').map(l => [l, leftText(state, o, l, null)]).filter(([, t]) => t).map(([l, t]) => `${l.what}: ${gearText(l.profile) || 'ordinary merchandise'} · ${t}`)).slice(0, 8);
+        // .281 F5a (§3.3.2): the market's rules in the rules allowance; the goods recorded here are the protected trade
+        // data below (Teil B)
+        if (plan2) add('gear_market', gearMarketText(content, true), 0);
+        else add('gear_market', `${gearMarketText(content, true)}${offers.length ? `\nRECORDED GOODS: ${offers.join('; ')}` : ''}`, 0);
+    }
+    // .281 Etappe 8 (F5a Teil B; ENT-354, ENT-360, ENT-361; Fachplan F Ergänzung Wirtschaft): in a trade (the turn's
+    // trade, an open offer or his open decision here, or the gear market's own turn) the trade here now is mandatory
+    // data of "Kontextplan v2": the positions with what is left and their price, the counterparty, a bid as one package,
+    // his limits; closed offers and bought-up positions are none of it. The old packing keeps RECORDED GOODS above
+    if (plan2 && (trading || gearTurn) && !npcFight && state.mode !== 'creation') {
+        const lines = tradeHere(state, content);
+        if (lines.length) add('trade_open', `TRADE HERE NOW (the engine's record; only these can be bought or sold here now: what was bought up, sold or closed is not on offer; a price not shown is not set):\n${lines.join('\n')}`, 0);
     }
 
     if (v4 && /\b(?:skill stones?|passive stones?|primers?)\b/i.test(input || '')) {
@@ -1024,15 +1147,25 @@ export function buildContext(state, content, opts = {}) {
     const aside = detour ? activeQuests.filter((q) => (q.dungeon || q.clear?.dungeon) === detour) : [];
     if (aside.length) add('quests_aside', `ACTIVE QUEST, NOT PURSUED IN THIS SCENE — ${aside.map((q) => `${q.title} (at ${placeName(state, detour)}, not reached)`).join('; ')}. Keep it as background only; nothing of this scene belongs to it unless the engine establishes a connection.`, 0);
     if (npcFight && activeQuests.length) add('quests', 'ACTIVE QUESTS — ' + activeQuests.map(q => q.title).join(', '), 1);
-    else if (activeQuests.length > aside.length) add('quests', `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}\n${activeQuests.filter((q) => !aside.includes(q)).map((q) => {
-        const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
-        const req = q.kind === 'guild_contract'
-            ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_cp ?? 0} cp (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
-            : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''}${rulesetOf(state) >= 2 ? ` | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.cp} cp already paid` : `${q.payout_cp ?? 'unagreed'} cp not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.` : ''}`;
-        const destination=state.places[q.clear?.dungeon || q.dungeon];
-        const route=destination?.where && (opts.outcome?.booked?.accepted?.includes(q.id) || opts.outcome?.resolutions?.some(r=>r.type==='quest.accept') || mentioned(destination.name,scan) || opts.outcome?.auth?.gos?.some(g=>g.to===destination.id)) ? ` | known destination: ${destination.name} — ${destination.where} (existing geography; do not replace with an invented direction)` : '';
-        return `- ${q.title}${req}${route}`;
-    }).join('\n')}\nQUEST PLAY: only when the current scene/action is actually pursuing a nontrivial active Quest, let that Quest develop at least one causal, meaningful complication or active situation before ordinary resolution. Do not inject Quest complications into unrelated scenes merely because a Quest is active. Combat is not required.${dungeonWork(state, activeQuests)} Once the desired outcome is genuinely achieved, let the extractor store quest.ready; do not manufacture extra bureaucracy merely to satisfy a generated proof phrase.`, 0);
+    else if (activeQuests.length > aside.length) {
+        const questHead = `ACTIVE QUEST MEMORY — use this to preserve continuity, not as a word-for-word checklist. For Guild contracts only payout, active/completed status, Quest XP/credit and Guild rank mechanics are hard engine state; ${rulesetOf(state) >= 2 ? 'objectives, witnesses and verification allow credible story alternatives except physical delivery: in ruleset 2 its actual cargo transfer to the agreed recipient/place is checked by the engine; neither a signed receipt nor dropping cargo elsewhere establishes delivery. Never explain a failed transfer by inventing a container-return duty or changing recipient:' : 'objectives, witnesses and verification are story guidance and may be satisfied by credible alternatives:'}`;
+        const questLines = activeQuests.filter((q) => !aside.includes(q)).map((q) => {
+            const progress = (q.progress || []).slice(-4).map((p) => `${p.objective}: ${p.status}`).join('; ');
+            const req = q.kind === 'guild_contract'
+                ? ` | desired outcome: ${q.desired_end_state || objectiveText(q)} | remembered work: ${objectiveText(q)}${progress ? ` | progress: ${progress}` : ''}${q.status === 'active' && defeatTally(state, content, q).length ? ` | defeated (engine count): ${tallyText(defeatTally(state, content, q))}` : ''}${readyText(state, content, q, { c: cTurn }) ? ` | ${readyText(state, content, q, { c: cTurn })}` : ''} | ${cTurn ? proofMemory(state, content, q) : `verification examples: ${guildProofText(q) || 'none listed'}`} | payout: ${q.payout_cp ?? 0} cp (paid only by the Guild on explicit accepted turn-in)${cTurn ? ' | these are its whole terms: no clause the story adds binds it' : ''}`
+                : `${q.objectives?.length ? ` | remembered work: ${objectiveText(q)}` : ''}${rulesetOf(state) >= 2 ? ` | ${q.status}; actual job action: ${q.work?.quote || 'none recorded'}; wages: ${q.payment ? `${q.payment.cp} cp already paid` : `${q.payout_cp ?? 'unagreed'} cp not paid`}. Mere acceptance performs no work/travel. Judge only work the player actually chose and accomplished; no invented completion or wages.` : ''}`;
+            const destination=state.places[q.clear?.dungeon || q.dungeon];
+            const route=destination?.where && (opts.outcome?.booked?.accepted?.includes(q.id) || opts.outcome?.resolutions?.some(r=>r.type==='quest.accept') || mentioned(destination.name,scan) || opts.outcome?.auth?.gos?.some(g=>g.to===destination.id)) ? ` | known destination: ${destination.name} — ${destination.where} (existing geography; do not replace with an invented direction)` : '';
+            return `- ${q.title}${req}${route}`;
+        });
+        const questPlay = `QUEST PLAY: only when the current scene/action is actually pursuing a nontrivial active Quest, let that Quest develop at least one causal, meaningful complication or active situation before ordinary resolution. Do not inject Quest complications into unrelated scenes merely because a Quest is active. Combat is not required.${dungeonWork(state, activeQuests)} Once the desired outcome is genuinely achieved, let the extractor store quest.ready; do not manufacture extra bureaucracy merely to satisfy a generated proof phrase.`;
+        // .281 F5a (§3.3.2): the memory's rule texts (how to use it, QUEST PLAY) once in the rules allowance; the
+        // contracts themselves (status, payout, READY, memory) are mandatory data
+        if (plan2) {
+            add('quests', `ACTIVE QUEST MEMORY (engine):\n${questLines.join('\n')}`, 0);
+            add('quest_rules', `${questHead.replace(/:$/, '.')}\n${questPlay}`, 0);
+        } else add('quests', `${questHead}\n${questLines.join('\n')}\n${questPlay}`, 0);
+    }
 
     // Patch 2: Alaric's own goals (src/v4/intents.js): a few short lines, so the story knows where he is headed
     const goals = v4 ? goalLines(state) : [];
@@ -1074,7 +1207,7 @@ export function buildContext(state, content, opts = {}) {
     const town = v4 && !dun ? settlementOf(state, state.scene.at) : null;
     const near = town ? nearDungeons(state, town, realmOf(state, town), { guild: true }) : [];
     if (near.length && (hallOf(state, state.scene.at) || /\bdungeons?\b/.test(scan) || near.some((id) => scan.includes(normText(state.places[id].name))))) {
-        add('dungeon', `KNOWN DUNGEONS NEAR ${state.places[town].name.toUpperCase()} (common knowledge here; the Guild keeps records of them; the same places in every telling): ${near.map((id) => `${state.places[id].name} — ${dungeonText(state, id, { guild: true }).replace(/^a Dungeon: /, '')}${state.places[id].where ? `; ${state.places[id].where}` : ''}${state.places[id].known === 'unknown' ? ' (Alaric has not heard of it yet: someone may tell him)' : ''}`).join(' · ')}`, 2);
+        add('dungeon', `KNOWN DUNGEONS NEAR ${state.places[town].name.toUpperCase()} (common knowledge here; the Guild keeps records of them; the same places in every telling): ${near.map((id) => `${state.places[id].name} — ${dungeonText(state, id, { guild: true }).replace(/^a Dungeon: /, '')}${state.places[id].where ? `; ${state.places[id].where}` : ''}${state.places[id].known === 'unknown' ? ' (Alaric has not heard of it yet: someone may tell him)' : ''}`).join(' · ')}`, 2, false, { source: 'dungeons_near' });
     }
     const namedDungeons = v4 ? Object.keys(state.dungeons || {}).filter(id => state.places[id]?.name && normText(input).includes(normText(state.places[id].name))) : [];
     const dungeonQuestion = /\b(?:dungeons?|deeper|lower|floors?|levels?|guardians?|seals?)\b/i.test(input);
@@ -1082,11 +1215,12 @@ export function buildContext(state, content, opts = {}) {
     const access = v4 && accessRoot ? guardianAccessLines(state, accessRoot, { floor: dun ? Math.max(1, livingFloorAt(state, state.scene.at)) : null }) : [];
     // relevant memories / facts / quests / threads
     const rel = retrieveRelevant(state, content, { input, lastReply, budget, pinnedIds: new Set(pinned.map((f) => f.id)), recentTurns: opts.recentTurns ?? DEFAULT_RECENT_TURNS, weights: opts.weights });
-    if (rel.items.length) add('relevant', `RELEVANT (retrieved from the campaign record):\n${rel.items.map((s) => `- ${s.item.label}`).join('\n')}`, 2);
+    const relHead = 'RELEVANT (retrieved from the campaign record):', relLines = rel.items.map((s) => `- ${s.item.label}`);
+    if (rel.items.length) add('relevant', `${relHead}\n${relLines.join('\n')}`, 2, false, { head: relHead, entries: relLines });
     // lore: the current realm entry + entries whose key phrases occur in this turn's text. Off when the descriptive
     // world lore comes from the narrator card's SillyTavern lorebook (docs/LOREBOOK.md): one copy, not two
     const lorePicked = opts.lore === false ? [] : pickLore(content, realmId, scan, Math.max(100, Math.floor(budget * 0.2)));
-    if (lorePicked.length) add('lore', `LORE:\n${lorePicked.join('\n---\n')}`, 3);
+    if (lorePicked.length) add('lore', `LORE:\n${lorePicked.join('\n---\n')}`, 3, false, { head: 'LORE:', headSep: '\n', sep: '\n---\n', entries: lorePicked });
     // situational rules text (own allowance so they never crowd out scene state)
     const rulesIds = [...new Set((opts.situations || []).filter((s) => SITUATIONS.includes(s)))];
     let rulesUsed = 0;
@@ -1113,7 +1247,7 @@ export function buildContext(state, content, opts = {}) {
     if (v4) add('chronicle', chronicleLine(opts.chronicle), 0, true);
     // .190 (N1): where he is, which travel this turn has and who he speaks of that is not here, at the head of the block;
     // the location sentences of the corrections it replaces are not repeated at their end
-    const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content) : null;
+    const where = v4 && state.scene?.at && state.mode !== 'creation' ? whereLines(state, input, opts, content, people?.notHere) : null;
     if (where) add('where', where, 0, true);
     const located = /^(?:Alaric is still (?:in|at)\b|Alaric is at\b|Alaric remains at\b|Alaric did not voluntarily travel\b)/;
     const fixes = (opts.corrections || []).filter((c) => !where || !located.test(String(c)));
@@ -1129,6 +1263,23 @@ export function buildContext(state, content, opts = {}) {
         add('resolved', opts.outcome ? `RESOLVED THIS TURN (binding):\n${outcomeBlock(state, content, opts.outcome, {hudSpeech:opts.hudSpeech})}` : '', 0);
         add('report', reportInstruction(content, reportKeys(state, content, { outcome: opts.outcome, scan: `${input} ${lastReply}` })), 0, true);
     }
+
+    // .281 F5a (§3.3.3): the situation profile from the booked turn alone (outcome, the engine's situations and offers, the
+    // state, the interlocutor score >= 400 of an addressed or acting person); a Guild command makes it a Guild turn, the
+    // hall alone only when nobody is addressed
+    if (plan2) return packV2(state, content, sections, {
+        budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, people,
+        profile: situationProfile({
+            systemQuery: !!opts.systemQuery,
+            combat: !!state.encounter,
+            trading: trading || (opts.outcome?.resolutions || []).some((r) => ['buy', 'sell', 'offer.accept', 'offer.decline'].includes(r.type) && r.status !== 'refused'),
+            travel: (opts.outcome?.auth?.gos || []).length > 0 || arrivalIds.length > 0,
+            guild: (opts.outcome?.resolutions || []).some((r) => /^(?:quest|guild|board)\./.test(r.type)) || (!scored.some((x) => x.score >= 400) && !!hallOf(state, state.scene.at)),
+            talk: scored.some((x) => x.score >= 400),
+            explore: !!dun || !!opts.outcome?.auth?.roam,
+            rest: !!opts.outcome?.auth?.rest,
+        }),
+    });
 
     // pack by priority under budget (priority 0 always kept; sections with their own allowance don't count)
     let used = sections.filter((s) => s.priority === 0 && !s.own).reduce((a, s) => a + s.tokens, 0);
@@ -1149,7 +1300,7 @@ export function buildContext(state, content, opts = {}) {
         const recall = sections.find((x) => x.name === 'private_recall')?.tokens || 0;
         const scene = sections.filter((x) => x.priority === 1).reduce((n, x) => n + x.tokens, 0);
         social.allowance = state.encounter || opts.systemQuery ? 0 : Math.max(0, Math.min(conversation ? Math.round(base * 1.5) : base, budget - used - recall - scene));
-        const head = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
+        const head = KNOWN_PEOPLE_HEAD;
         let t = estimateTokens(head);
         const kept = [];
         for (const x of continuity) {
@@ -1163,9 +1314,9 @@ export function buildContext(state, content, opts = {}) {
     for (const s of sections.filter((x) => x.priority > 0).sort((a, b) => a.priority - b.priority)) {
         if (used + s.tokens <= budget) { kept.add(s); used += s.tokens; }
     }
-    // .281 F0 (Fachplan F §10.3, ENT-340): the local register line (branch_register) was packed and counted, never written
-    const order = ['header', 'where', 'pc', 'creation', 'npc_compact', 'companions', 'roster', 'npc_arrival', 'present', 'settlement', 'world_area', 'world_populations', 'gear_market', 'price_contract', 'learning_sources', 'paid_here', 'settled_reward', 'npc_continuity', 'named', 'combat', 'party', 'branch_register', 'guild_authority', 'help', 'facts', 'features', 'dungeon', 'quests_aside', 'quests', 'goals', 'private_recall', 'relevant', 'lore', 'rules', 'envelope', 'corrections', 'chronicle', 'resolved', 'report'];
-    const final = order.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
+    // .281 F0 (Fachplan F §10.3, ENT-340): the local register line (branch_register) was packed and counted, never written.
+    // .281 F5a (§3.3.1): the order is the source register's (src/context_sources.js LEGACY_ORDER), not a second list
+    const final = LEGACY_ORDER.map((n) => sections.find((s) => s.name === n && kept.has(s))).filter(Boolean);
     const text = final.map((s) => s.text).join('\n\n');
     const describe = section => ({ name: section.name, tokens: section.tokens, own: section.own,
         npcIds: Object.values(state.entities).filter(e => e.kind === 'npc' && section.text.includes(e.id)).map(e => e.id) });
@@ -1177,6 +1328,54 @@ export function buildContext(state, content, opts = {}) {
             // companion block's), the social share of KNOWN PEOPLE and who of it did not fit
             ...(v4 ? { social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, text]) => [id, socialRows(text)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) } } : {}),
             delivered: final.map(describe), dropped: sections.filter(x => !kept.has(x)).map(describe) } };
+}
+
+const KNOWN_PEOPLE_HEAD = 'KNOWN PEOPLE — narrator continuity, not local presence or shared NPC knowledge. Preserve established history; a new predicament needs a new cause, never replay an old rescue. Use existing identities; fuller names do not create new people:';
+
+/**
+ * .281 Etappe 8 (F5a, Fachplan F §3.3): Kontextplan v2. The sections of the turn, packed by the source register
+ * (src/context_sources.js packPlan) for the turn's situation profile. What the old packing gave its own social share
+ * (KNOWN PEOPLE, his private recall) is an ordinary continuity source here: the profile's quota protects it from
+ * starvation (§3.8: the social share gives way to the quotas). Every section or entry left out is named with its reason.
+ */
+function packV2(state, content, sections, { budget, rulesCap, opts, continuity, compactCards, companionBlock, focusNpcIds, arrivalIds, people, profile }) {
+    const add = (name, text, priority, extra = null) => text && sections.push({ name, text, priority, own: false, tokens: estimateTokens(text), source: name, ...(extra || {}) });
+    if (state.mode !== 'creation' && !state.encounter && !opts.systemQuery) add('private_recall', privateRecall(state, opts.outcome, Math.min(215, Math.floor(budget * 0.16))), 0.5);
+    // .281 Teil B: the shared selection gave KNOWN PEOPLE only people with no other representation (a companion away has
+    // his AWAY line, C-0/ENT-140; an arrival its card; one named while elsewhere the NAMED card), in rank order
+    if (continuity.length) {
+        const entries = continuity.map((x) => x.text);
+        add('npc_continuity', `${KNOWN_PEOPLE_HEAD}\n${entries.join('\n')}`, 1, { head: KNOWN_PEOPLE_HEAD, headSep: '\n', sep: '\n', entries, entryIds: continuity.map((x) => x.id) });
+    }
+    const packed = packPlan(sections, { profile, budget, rulesBudget: rulesCap, estimate: estimateTokens });
+    const at = (s) => REGISTER.get(s.source)?.index ?? REGISTER.get('resolved').index - 0.5; // unregistered: kept, diagnosed
+    const final = [...packed.kept.keys()].sort((a, b) => at(a) - at(b));
+    const text = final.map((s) => packed.kept.get(s).text).join('\n\n');
+    const klasse = (s) => packed.classOf.get(s);
+    const describe = (s, tokens = s.tokens, t = s.text) => ({ name: s.source, tokens, own: ['P', 'R'].includes(klasse(s)), klasse: klasse(s),
+        npcIds: Object.values(state.entities).filter(e => e.kind === 'npc' && t.includes(e.id)).map(e => e.id) });
+    const whole = packed.dropped.filter((d) => !d.partial);
+    const kp = sections.find((s) => s.source === 'npc_continuity');
+    const kpKept = kp ? packed.kept.get(kp)?.count ?? (packed.kept.has(kp) ? continuity.length : 0) : 0;
+    const social = { allowance: kp && !whole.some((d) => d.section === kp && d.reason === 'profile') ? packed.diag.continuity.quota : 0, used: kp && packed.kept.has(kp) ? packed.kept.get(kp).tokens : 0,
+        entries: continuity.slice(0, kpKept).map((x) => x.id), dropped: continuity.slice(kpKept).map((x) => x.id) };
+    // .281 Teil B (Kanon C-F2-B, ENT-137): the social share stays the orientation inside the new budget: none in a fight
+    // or a #system answer, 180 tokens or 13 % of the flexible budget, half again in a personal conversation. A guide
+    // (the quota above packs), named in the diagnosis with what KNOWN PEOPLE used beyond it; nothing is cut by it
+    const orientation = state.encounter || opts.systemQuery ? 0 : Math.round(Math.min(180, Math.floor(budget * 0.13)) * (profile === 'talk' ? 1.5 : 1));
+    Object.assign(social, { orientation, over: social.used > orientation });
+    const tokens = estimateTokens(text);
+    return { text, sections: final.map((s) => ({ name: s.source, tokens: packed.kept.get(s).tokens })), dropped: whole.map((d) => d.section.source), tokens,
+        diagnostics: { v: 2, plan: 'v2', profile, budget, rulesBudget: rulesCap, tokens, budgetedTokens: packed.diag.flexible,
+            overflow: Math.max(0, packed.diag.flexible - budget), separateTokens: packed.diag.mandatory.tokens + packed.diag.rules.tokens,
+            mandatory: packed.diag.mandatory, rules: packed.diag.rules, scene: packed.diag.scene, continuity: packed.diag.continuity,
+            provider: PROVIDER, ...(packed.diag.overCap.length ? { overCap: packed.diag.overCap } : {}), ...(packed.diag.unregistered.length ? { unregistered: packed.diag.unregistered } : {}),
+            focusNpcIds, ...(arrivalIds.length ? { arrivalNpcIds: arrivalIds } : {}),
+            // .281 Teil B (Fachplan F §3.3.4): the one person selection: each person's level and source, and why (ids only)
+            ...(people ? { people: people.people } : {}),
+            social: { ...social, cards: Object.fromEntries([...compactCards].map(([id, t]) => [id, socialRows(t)])), ...(companionBlock ? { companions: companionBlock.fields } : {}) },
+            delivered: final.map((s) => describe(s, packed.kept.get(s).tokens, packed.kept.get(s).text)),
+            dropped: packed.dropped.map((d) => ({ ...describe(d.section), reason: d.reason, ...(d.partial ? { partial: true, entries: d.entries } : {}) })) } };
 }
 
 /**
@@ -1327,7 +1526,7 @@ function journeyLine(state, here) {
     return `JOURNEY — his journey to ${name} stopped${stop ? ` at ${stop}` : ''} and ${name} is not reached. ${here.charAt(0).toUpperCase() + here.slice(1)} is a side way he chose himself; what happens here is this side matter, not ${name}. No way from here into ${name} is established. Going on to ${name} later is his choice.`;
 }
 
-function whereLines(state, input, opts, content) {
+function whereLines(state, input, opts, content, notHere = null) {
     const here = placeName(state, state.scene.at);
     const town = state.scene.location && state.places?.[state.scene.location]?.name;
     const said = (to) => (typeof to === 'string' ? (state.places?.[to] ? placeName(state, to) : null) : to?.name || null);
@@ -1336,8 +1535,12 @@ function whereLines(state, input, opts, content) {
     const roster = threshold && encounterRoster(state,threshold);
     const steps = (opts.outcome?.actions || []).map((a) => String(a).replace(/^\d+\.\s*/, '')).filter((a) => /^(?:GOES|CONTINUES|RETURNS|DEPARTS)\b/.test(a)).map((a) => a.split(' (')[0]);
     const words = ` ${normText(input || '').replace(/[^a-z0-9' ]+/g, ' ')} `;
-    const absent = Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.name && e.status !== 'dead' && !state.scene.present.includes(e.id)
-        && normText(e.name).split(' ').filter((w) => w.length >= 4).some((w) => words.includes(` ${w} `))).slice(0, 3);
+    // .281 Etappe 8 (F5a Teil B, Fachplan F §3.5): in v2 the shared person selection names them (notHere): only people
+    // Alaric knows by a name, by that name, never a companion (his AWAY line) or an arrival (its card); until .280 (and
+    // with the switch off) the true name of anyone a word of whose true name his message holds
+    const absent = notHere ? notHere.map((id) => ({ ...state.entities[id], name: knownLabel(state.entities[id]) }))
+        : Object.values(state.entities || {}).filter((e) => e.kind === 'npc' && e.name && e.status !== 'dead' && !state.scene.present.includes(e.id)
+            && normText(e.name).split(' ').filter((w) => w.length >= 4).some((w) => words.includes(` ${w} `))).slice(0, 3);
     const frame = opts.outcome?.auth?.continuation;
     const ordinary = ordinaryChoice(state,input,frame);
     const unbooked = opts.outcome?.auth?.approach ? `approach ${opts.outcome.auth.approach.focus} from ${here}; a viewpoint stays local, an actual arrival at the chosen nearby site changes the scene`

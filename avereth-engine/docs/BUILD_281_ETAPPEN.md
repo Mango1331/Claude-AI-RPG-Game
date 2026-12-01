@@ -17,9 +17,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 | 4 | Evidenz, Party, Kampfauswahl | abgeschlossen | `a98e8fcc` |
 | 5 | Handel, Besitz, Benutzen | abgeschlossen | `ddd544fd` |
 | 6 | Ausrüstungsprofil, E1 | abgeschlossen | `a0982660` |
-| 7 | Lernen, Attributverteilung | abgeschlossen | dieser Commit |
-| 8 | F5a Kontextarchitektur | offen (nächste) | |
-| 9 | F5b Auflösung, gestufte Verzeichnisse | offen | |
+| 7 | Lernen, Attributverteilung | abgeschlossen | `e2de7f9d` |
+| 8 | F5a Kontextarchitektur | abgeschlossen | dieser Commit |
+| 9 | F5b Auflösung, gestufte Verzeichnisse | offen (nächste) | |
 | GR1 | Gegenreview 1 | offen | |
 | 10 | B Paket 2, Hinweisplatz | offen | |
 | 11 | C-1, C-2, C-3 (3.1–3.3) | offen | |
@@ -43,7 +43,7 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 
 | Schalter | Etappe | Standard | Wirkung |
 |---|---|---|---|
-| – | | | |
+| Kontextplan v2 (`contextPlan`) | 8 | an | F5a-Packverfahren (Register, Pflichtfelder, Regelkontingent `rulesBudget` 800, flexibles Budget `contextBudget` 2.400); aus = Packverfahren .280 (Budget 1.400) ohne Verlust mechanisch notwendiger Angaben |
 
 ## Reviewtore
 
@@ -690,4 +690,86 @@ Engine-Shop, Preisdeckel, neue Währungseinheit, Preise und Sortimente: kein Cod
 
 **Schnittpunkt nach Etappe 7 (Auftrag §1):** Mit diesem Commit liegt der reine Stabilisierungsstand vor (Etappen 0–7). Er ist eine Sicherung, keine installierbare Freigabe; die reguläre Node-Suite und die Replay-Abnahmeliste laufen erst in Etappe 14. Bekannt: `tests/replay/replay.test.js` zeigt am Stand nach Etappe 6 zwei abweichende Fälle (Fingerabdrücke geänderter Mechanik), Einordnung in `accepted_r281.json` in Etappe 14.
 
-**Nächste offene Etappe:** 8.
+---
+
+## Etappe 8 – F5a Kontextarchitektur des Erzählerblocks
+
+**Umfang (Teile A–C).**
+- **Teil A:** Kontextquellen-Register `src/context_sources.js` mit 45 Quellen (Rolle, Klasse P/R/S/K, Perspektive, Kappe, Wachstum, Situationen). Die Ausgabereihenfolge folgt dem Register. „Kontextplan v2“ (`packPlan`) packt so:
+  - P wird nie verdrängt; der Richtwert 900 ist nur Diagnose (ENT-331).
+  - R steht einmal je Zug im Regelkontingent 800.
+  - S und K teilen das flexible Budget, mit Mindestanteil und Quote je Situationsprofil.
+  - Die acht Profile plus `scene` ergeben sich deterministisch aus dem gebuchten Zug.
+  - Regeltexte sind von Daten getrennt. Jede Verwerfung steht mit Grund in `diagnostics.dropped`.
+- **Teil B:** gemeinsame Personenauswahl (`personIndex`, `continuityCandidates`, `selectPeople`): erst bewerten, dann Text bauen; Perspektive vor der Auswahl; eine Darstellung je Person. Außerdem:
+  - W14;
+  - geschützte situative Pflichtangaben: ENCOUNTER STANDING HERE, LEVEL-Zyklus, TRADE HERE NOW mit Rest, Preis, Gegenpartei, Paket und Preisgrenze, Lernquelle, Pfeile;
+  - Kanon C-F2-B als Diagnose.
+- **Teil C:**
+  - Prüfmaße M-P und M-Sem als Test.
+  - Kleine Offline-A/B-Messung auf denselben 1.070 Zügen wie Etappe 0. Werkzeug ist `tools/context_measure.mjs`, minimal ergänzt um Einstellungen je Seite, die Kennzahlen M-T/S/K/E/P und `--timing` für M-L.
+  - M-L und M-WI.
+  - Korrektur des Diagnosegrunds in `packPlan`.
+  - Ergebnisse in `build281/e8_kontext/` mit `MESSBLATT_F5A.md`.
+
+**Bestätigte Befunde und Wirkung (Messung, 1.070 Züge; alt 1.400 an 502b4c76 → v2 2.400):**
+
+| Kennzahl | alt 1.400 | v2 2.400 |
+|---|---|---|
+| F-K1 Überlaufzüge | 237 | 0 |
+| F-K3/M-K KNOWN PEOPLE außerhalb von Kämpfen | 100/183 (54,6 %) | 148/148 (100 %) |
+| F-K4/M-E RELEVANT | 216/1.046 | 1.046/1.046 |
+| M-S | 378/378 | 378/378 |
+| M-T Tokens Median / p95 / max | 1.524 / 2.034 / 3.043 | 2.260 / 3.054 / 4.278 |
+| M-Sem (22 Lagen, 86 Fakten) | 75/86 an 502b4c76 | 86/86 |
+
+- **F-K1:** Der P-Richtwert ist in 352 Zügen überschritten; das ist nur Diagnose.
+- **M-K:** Kampfzüge haben nach Kanon keinen Sozialanteil.
+- **M-P:** 298 Pflichtfelder bei flexiblem Budget 0 und Regelkontingent 0: keins verdrängt oder gekürzt.
+- **F-K2, F-K5:** behoben bzw. strukturell ausgeschlossen.
+- **K6 und Perspektive NOT HERE:** behoben.
+- **GPT-DQ-07/ENT-352, Handel B1/B15/U4/U5/U6, ENT-356/362:** behoben.
+- **V6/W14:** behoben. M-L:
+  - npcContinuity auf den längsten vorhandenen Chats (401 Nachrichten): 0,13–0,22 ms gegen 0,54–0,94 ms.
+  - Skalenprobe in 5.000er-Größe (417 Personen, 4.034 Erinnerungen): 6,2–8,1 ms gegen 442–460 ms; Ausgabe gleich.
+  - Die Kosten sind linear statt Personen × Erinnerungen. Das Ziel ≤ 50 ms ist ohne 5.000er-Lauf über Skalenprobe und Komplexität belegt.
+- **M-WI:** `lorebook_audit` byte-gleich.
+- **Neu (Teil A):** Ein abwesender Begleiter erschien doppelt in KNOWN PEOPLE; behoben.
+- **Neu (Teil C):** Kontinuitätskürzungen im Kampf trugen den Grund „flexible_budget“. Richtig ist `continuity_cap`; dazu kommt der neue Grund `source_cap`. Nur die Diagnose ist korrigiert, das Packverhalten nicht.
+
+**Gewähltes Budget: 2.400** (Standard von `contextBudget`).
+- Ab v2 1.400 sind M-K, M-E, M-S und M-Sem schon vollständig, und es gibt keine Überläufe.
+- 1.400 verdrängt außerhalb von Kämpfen aber noch Szene und Kontinuität: present 4, party 7, Siedlung/Dungeons 3, goals 3, relevant 14, lore 20.
+- 2.400 verdrängt keine S-Quelle; außerhalb von Kämpfen bleiben 3 Quellkappen-Kürzungen und 1 Lore-Kürzung.
+- 3.200 liefert nur diese 4 Kürzungen zusätzlich, bei +206 Tokens im Mittel. Ein belegter Zusatzbedarf nach F-P4 A+ fehlt.
+- Gesamter Narratorinput ≈ 12.200 Tokens im Mittel, unter dem unverifizierten Richtwert 24.000. Es gab keine Provider- und keine /v1/plan-Anfrage.
+
+**Rot/Grün:**
+- `r281_context_register`: Teil A; in Teil C um den Diagnosegrund ergänzt. Mit der alten Regel rot, jetzt grün.
+- `r281_context_people`: Personenauswahl, Perspektive, V6 und Pflichtangaben; an base280 rot, jetzt grün.
+- `r281_context_semantic`: an base280 0/2 (M-Sem 15/22 Lagen; M-P ohne Register), jetzt 2/2.
+- Bestandstests mit Begründungskommentar angepasst, keiner abgeschwächt: `c278_npc`, `continuity211_absent_recall`, `fix158_continuity`, `npc_e3_compact_lib`, `retrieval_p1`.
+- Ausgeführt:
+  - 82 Kontext-/Narratorblock-Testdateien samt `r281_invariants`/`r281_mutations`: 1.089/1.089;
+  - alle `r281_*`: 100/100;
+  - Zusatztreffer: 20/20.
+
+**Neue Tests:** `tests/v4/r281_context_register.test.js` (12), `r281_context_people.test.js` (9), `r281_context_semantic.test.js` (2).
+
+**Schalter:** „Kontextplan v2“, Standard an (`contextPlan: true`, `contextBudget: 2400`, `rulesBudget: 800`). Aus: altes Packverfahren mit 1.400, byte-gleich. Ausnahme sind die mechanisch notwendigen Angaben in beiden Verfahren: ENCOUNTER STANDING HERE, LEVEL-Zyklus, Pfeile, Restbestand.
+
+**Vertragsversionen:** unverändert (extract-5.30, delta-1.20, cmd-1.10, board-5.5, plan-c0.3). Narratorvertrag, ENGINE_VERSION, Manifest und package.json sind unverändert.
+
+**Entscheidungsbedarf:**
+1. **Regelkontingent 800 gegen GEAR MARKET** (≈ 786 Tokens): Bei allen 193 Regelentfällen ist er im Zug geliefert; in 7 Zügen liegt das Kontingent darüber. Offen: so belassen, oder als Daten bzw. mit eigenem Kontingent führen.
+2. **Kanon C-F2-B in v2:** Die Orientierung 180/270 wird in 60 von 148 Zügen überschritten (max 341). Gebaut ist sie als Diagnose nach F §3.8. Offen: so belassen (Kanontext anpassen), oder als Kappe übernehmen.
+
+**Offen:**
+- 5.000er-Lauf, M-W/M-R/M-N, Host- und Gesamtpromptmessung je Rolle, Providerlimit, natürlicher Spieltest.
+- Der P-Richtwert ist in 33 % der Züge überschritten (Diagnose).
+- F5b-Punkte (Etappe 9).
+- ownFled; LEVEL-Zyklus einer zurückgestellten Ebene nur statisch geprüft.
+- Beobachtung b16-rogue-sale#71: Kaufen und Lesen im selben Zug mit alter Planner-Antwort ergibt NOT LEARNING; außerhalb F5a, nicht untersucht.
+- `npm test` und Replay laufen in Etappe 14.
+
+**Nächste offene Etappe:** 9.

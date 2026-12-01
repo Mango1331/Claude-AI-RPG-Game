@@ -298,7 +298,11 @@ export function turnBlock(chat, u, content, settings = {}) {
         notReached: prev && !prev.system_answer ? (prev.rejected || []).filter((x) => x.type === 'arrive' && NOT_ARRIVED_RULES.has(x.rule)).map((x) => x.to).filter(Boolean) : [],
         lastReply: p >= 0 ? chat[p].mes : '',
         chronicle: state.meta?.runtime === 'v4' && (state.encounter || state.last?.outcome?.kind === 'combat') ? combatChronicle(chat.slice(0, u + 1), messageEvents) : null,
-        budget: settings.budget,
+        // .281 Etappe 8 (F5a): "Kontextplan v2" (settings.contextPlan, on unless false) packs with its own flexible budget
+        // (settings.contextBudget, F-P4 A+ candidate 2.400; without it the given budget); off, the old packing keeps
+        // settings.budget (1.400) byte for byte
+        contextPlan: settings.contextPlan !== false,
+        budget: settings.contextPlan === false ? settings.budget : settings.contextBudget ?? settings.budget,
         rulesBudget: settings.rulesBudget,
         recentTurns: settings.recentTurns,
         systemQuery: r?.command?.llm ? r.command.llm.question || 'help' : null,

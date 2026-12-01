@@ -17,12 +17,14 @@ const content = await loadContent();
 const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/v4/live_1018_weald.json'), 'utf8'));
 
 /** The engine block the narrator got before player message #n, and its RELEVANT lines. */
-function at(n) {
+// .281 Etappe 8 (F5a): the allowance checks below are the old packing's (a quarter of its 1.400 budget, everything in
+// it), so they read the block with "Kontextplan v2" off; the lines must reach the narrator in both packings
+function at(n, opts = { contextPlan: false }) {
     const { state, errors } = foldChat(fx.messages, n);
     assert.deepEqual(errors, []);
     const input = fx.messages[n].mes;
     const lastReply = fx.messages[n - 1].mes;
-    const ctx = buildContext(state, product, { input, lastReply, lore: false, envelope: false });
+    const ctx = buildContext(state, product, { input, lastReply, lore: false, envelope: false, ...opts });
     const section = ctx.sections.find((s) => s.name === 'relevant');
     const lines = (ctx.text.split('RELEVANT (retrieved from the campaign record):\n')[1] || '').split('\n\n')[0].split('\n').filter(Boolean);
     return { state, input, lastReply, ctx, section, lines };
@@ -40,6 +42,10 @@ test('A: #45 "continue my travels towards the dungeon territory": the map, the D
     for (const re of [MAP_MEMORY, DUNGEON_LOCATION, DUNGEON_THREAD]) assert.ok(lines.some((l) => re.test(l)), `${re} in RELEVANT:\n${lines.join('\n')}`);
     // within the unchanged allowance of the section (a quarter of the default budget)
     assert.ok(section.tokens <= Math.floor(DEFAULT_BUDGET * 0.25) + 30, `${section.tokens} tokens`);
+    // v2: the same lines, the section within a quarter of its flexible budget (2.400)
+    const v2 = at(45, {});
+    for (const re of [MAP_MEMORY, DUNGEON_LOCATION, DUNGEON_THREAD]) assert.ok(v2.lines.some((l) => re.test(l)), `v2: ${re}`);
+    assert.ok(v2.section.tokens <= Math.floor(v2.ctx.diagnostics.budget * 0.25) + 30 && v2.ctx.diagnostics.budgetedTokens <= v2.ctx.diagnostics.budget, `v2: ${v2.section.tokens} tokens`);
 });
 
 test('B: #63 "towards the Dungeon location from the map i saw": the map and the Dungeon lead the record, not the last fights', () => {
@@ -53,6 +59,10 @@ test('B: #63 "towards the Dungeon location from the map i saw": the map and the 
     assert.ok(lines.filter((l) => /\] Fight at /.test(l)).length <= 1, lines.join('\n'));
     assert.equal(new Set(lines).size, lines.length);
     assert.ok(section.tokens <= Math.floor(DEFAULT_BUDGET * 0.25) + 30 && ctx.sections.filter((s) => !s.own).reduce((a, s) => a + s.tokens, 0) <= DEFAULT_BUDGET);
+    const v2 = at(63, {});
+    for (const re of [MAP_MEMORY, DUNGEON_LOCATION, MAP_MARKS, DUNGEON_THREAD]) assert.ok(v2.lines.some((l) => re.test(l)), `v2: ${re}`);
+    assert.ok(v2.lines.filter((l) => /\] Fight at /.test(l)).length <= 1 && new Set(v2.lines).size === v2.lines.length, v2.lines.join('\n'));
+    assert.ok(v2.section.tokens <= Math.floor(v2.ctx.diagnostics.budget * 0.25) + 30 && v2.ctx.diagnostics.budgetedTokens <= v2.ctx.diagnostics.budget);
 });
 
 test('B: a long last reply adds its names, not its prose: the narration of #62 alone does not outrank what the player named', () => {

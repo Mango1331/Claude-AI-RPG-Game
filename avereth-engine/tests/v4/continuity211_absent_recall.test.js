@@ -24,9 +24,19 @@ test('B17: N169 and X170 present absent Birta’s memory from what she can ident
     assert.match(stored.text, /told \{pc\} flatly/);
     const expected = original.sent[0].line.replace('told Alaric flatly','told the stranger flatly');
     assert.equal(card(s), expected);
-    const narrator = turnContext(s,content,{input:original.input,lastReply:original.prior,budget:1400}).text;
+    // .281 Etappe 8 (F5a Teil B, Fachplan F §3.3.4): the old packing (switch off) gives her the KNOWN PEOPLE line as
+    // before. With "Kontextplan v2" one person has one representation: his words name her, so she has her NAMED card,
+    // which carries the same memory as she can identify it and where Alaric last witnessed her, and no second line
+    const narrator = turnContext(s,content,{input:original.input,lastReply:original.prior,budget:1400,contextPlan:false}).text;
     const extractor = extractorCatalog(s,content,{c:true,input:original.input+'\n'+original.prose}).text;
     for(const projection of [narrator,extractor]) assert.ok(projection.includes(expected));
+    const v2 = turnContext(s,content,{input:original.input,lastReply:original.prior,budget:1400});
+    const named = (v2.text.split('NAMED, NOT PRESENT')[1] || '').split('\n\n')[0];
+    assert.match(named, /told the stranger flatly that he had killed him/);
+    assert.doesNotMatch(named, /told Alaric flatly/, 'she never learned his name');
+    assert.ok(named.includes(expected.match(/last witnessed at [^.]+\)/)[0]), 'where Alaric last witnessed her');
+    assert.ok(!v2.text.includes(expected), 'no second representation of her');
+    assert.deepEqual(v2.diagnostics.people.filter(p => p.id === original.id).map(p => [p.level, p.source]), [['card', 'named']]);
     assert.deepEqual(s,original.state);
 });
 

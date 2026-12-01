@@ -139,8 +139,13 @@ test('158 unlabeled downward arrival cannot leave a phantom room before passage 
 });
 test('158 compact NPC and critical Dungeon information both survive a constrained budget',()=>{
  const s=before(43);s.scene.present.push('npc.test');s.entities['npc.test']={id:'npc.test',kind:'npc',name:'Brenna',status:'alive',descriptors:['clerk'],at:s.scene.at};
- const r=buildContext(s,content,{input:'Brenna, what is this place?',budget:300});
+ const r=buildContext(s,content,{input:'Brenna, what is this place?',budget:300,contextPlan:false});
  assert.ok(r.diagnostics.delivered.some(x=>x.name==='dungeon'));assert.ok(r.diagnostics.delivered.some(x=>x.name==='npc_compact'));assert.ok(r.diagnostics.overflow>0);
+ // .281 F5a (Kontextplan v2, ENT-352): the Dungeon block is a mandatory field outside the flexible budget and the card of
+ // the person he speaks to is the scene's core: both stay with a budget this small, the first counted as mandatory
+ const v2=buildContext(s,content,{input:'Brenna, what is this place?',budget:300});
+ assert.ok(v2.diagnostics.delivered.some(x=>x.name==='dungeon'&&x.klasse==='P'));assert.ok(v2.diagnostics.delivered.some(x=>x.name==='npc_compact'));
+ assert.ok(v2.diagnostics.mandatory.tokens>0&&!v2.dropped.includes('dungeon')&&!v2.dropped.includes('npc_compact'));
 });
 
 test('158 a rechecked negative arrival stays put and records the limit',async()=>{

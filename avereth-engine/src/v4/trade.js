@@ -623,7 +623,8 @@ export function heldUnits(s, ref) {
  * ammunition template (src/v4/items.js gearOf: a content item of slot ammo, by its id or its exact name; a thing with a
  * profile of its own is no plain ammunition), in id order. Bought, given or picked-up arrows are such objects.
  */
-function ammoStacks(s, content, holder) {
+/** .281 Etappe 5 (B6): a holder's stacks of ammunition objects (world objects of an ammunition template), by id. */
+export function ammoStacks(s, content, holder) {
     const out = [];
     for (const o of Object.values(s.objects || {})) {
         if (o.holder?.entity !== holder || !((o.qty ?? 1) > 0) || o.profile?.kind) continue;

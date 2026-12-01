@@ -281,18 +281,24 @@ test('C-0 X-03: the person lines use the history with its real side: a foe of a 
     assert.ok(out);
 });
 
+// .281 Etappe 8 (F5a, Fachplan F §3.8, ENT-322): "Kontextplan v2" replaces the social share by the profile's continuity
+// quota. The share's own numbers (180/270) are the old packing's and are checked with the plan off (legacy); the same
+// situations with the plan on: none in a fight, the quota of the situation, what did not fit named
+const legacyCtxOf = (s, input, budget = 2600) => turnContext(structuredClone(s), content, { input, lastReply: '', budget, contextPlan: false });
 test('C-0 T-04 (C-F2-B, ENT-137): the social share is the situation\'s and the diagnosis names it: none in a fight, the orientation alone, half again in a conversation; what did not fit is named', () => {
     const fight = at(58);
     assert.ok(fight.encounter, 'M57 opened a fight that M59 ends');
-    const f = ctxOf(fight, 'Hm.', 6000).diagnostics.social;
-    assert.equal(f.allowance, 0);
-    assert.deepEqual(f.entries, []);
-    assert.ok(f.dropped.length, 'the people not here who did not fit are named');
+    for (const of of [legacyCtxOf, ctxOf]) {
+        const f = of(fight, 'Hm.', 6000).diagnostics.social;
+        assert.equal(f.allowance, 0);
+        assert.deepEqual(f.entries, []);
+        assert.ok(f.dropped.length, 'the people not here who did not fit are named');
+    }
     // at the Guild hall after the second turn-in: the people of the Glimmerdeep party are known, not here; the clerk is
     const hall = at(78);
     hall.entities[CLERK].name = 'Hesk'; // a name for the clerk, so that his message can speak to her by it
-    const calm = ctxOf(hall, 'Hm.', 6000).diagnostics.social;
-    const talk = ctxOf(hall, 'Hesk, any new work on the board?', 6000).diagnostics.social;
+    const calm = legacyCtxOf(hall, 'Hm.', 6000).diagnostics.social;
+    const talk = legacyCtxOf(hall, 'Hesk, any new work on the board?', 6000).diagnostics.social;
     assert.equal(calm.allowance, 180);
     assert.equal(talk.allowance, 270);
     for (const d of [calm, talk]) {
@@ -300,16 +306,33 @@ test('C-0 T-04 (C-F2-B, ENT-137): the social share is the situation\'s and the d
         assert.ok(['allowance', 'used', 'entries', 'dropped', 'cards'].every((k) => k in d));
     }
     assert.ok(talk.entries.length >= calm.entries.length, 'the larger share keeps at least as many of them');
-    const ctx = ctxOf(IN_DUNGEON, 'Doran, what do you think?', 6000);
-    assert.ok(ctx.diagnostics.social.cards[DORAN].includes('history'));
-    assert.ok(!ctx.dropped.includes('resolved') && !ctx.dropped.includes('report'), 'no mechanical must-have gives way');
+    // v2: the continuity quota of the situation (a share of the flexible budget), at least as many entries as the share kept
+    const calm2 = ctxOf(hall, 'Hm.', 6000).diagnostics, talk2 = ctxOf(hall, 'Hesk, any new work on the board?', 6000).diagnostics;
+    for (const d of [calm2, talk2]) {
+        assert.ok(d.social.allowance > 0 && d.social.allowance === d.continuity.quota);
+        assert.ok(['allowance', 'used', 'entries', 'dropped', 'cards'].every((k) => k in d.social));
+        assert.deepEqual([...d.social.entries, ...d.social.dropped].sort(), [...new Set([...d.social.entries, ...d.social.dropped])].sort());
+    }
+    assert.ok(calm2.social.entries.length >= calm.entries.length && talk2.social.entries.length >= talk.entries.length);
+    for (const of of [legacyCtxOf, ctxOf]) {
+        const ctx = of(IN_DUNGEON, 'Doran, what do you think?', 6000);
+        assert.ok(ctx.diagnostics.social.cards[DORAN].includes('history'));
+        assert.ok(!ctx.dropped.includes('resolved') && !ctx.dropped.includes('report'), 'no mechanical must-have gives way');
+    }
 });
 
 test('C-0 T-01: at the product budget the social share takes no room from the scene: KNOWN PEOPLE never displaces ACTIVE SCENE', () => {
     // replay corpus b17-mage #177 (budget 1400): at .277 KNOWN PEOPLE did not fit and ACTIVE SCENE stayed; a share packed
     // before the scene's own sections would have taken its room (measured with tools/context_measure.mjs)
     const chat = loadRun('b17-mage').chat;
-    const { context } = turnBlock(chat, 177, content, { budget: 1400, rulesBudget: 800 });
+    const { context } = turnBlock(chat, 177, content, { budget: 1400, rulesBudget: 800, contextPlan: false });
     assert.ok(context.sections.some((x) => x.name === 'present'), 'ACTIVE SCENE kept');
     assert.ok(context.diagnostics.social.allowance <= 1400 - context.diagnostics.budgetedTokens + context.diagnostics.social.used);
+    // .281 F5a (v2, at the comparison budget 1400 and the first candidate 2400): the scene (S) is packed before continuity
+    // (K) beyond the continuity quota, so KNOWN PEOPLE never takes ACTIVE SCENE's place
+    for (const contextBudget of [1400, 2400]) {
+        const v2 = turnBlock(chat, 177, content, { contextBudget, rulesBudget: 800 }).context;
+        assert.ok(v2.sections.some((x) => x.name === 'present'), `${contextBudget}: ACTIVE SCENE kept`);
+        assert.ok(!v2.diagnostics.dropped.some((x) => x.name === 'present' && !x.partial), contextBudget);
+    }
 });

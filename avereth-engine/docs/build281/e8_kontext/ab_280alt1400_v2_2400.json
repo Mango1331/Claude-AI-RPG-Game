@@ -1,0 +1,563 @@
+{
+ "old": "4.3.0-c.6.6.280",
+ "now": "4.3.0-c.6.6.280",
+ "budget": 1400,
+ "turns": 1070,
+ "errors": 0,
+ "all": {
+  "n": 1070,
+  "oldMean": 1567,
+  "nowMean": 2318,
+  "deltaMean": 751.7,
+  "deltaMedian": 763,
+  "deltaP90": 1150,
+  "deltaMin": 0,
+  "deltaMax": 2271
+ },
+ "byKind": {
+  "fight": {
+   "n": 101,
+   "oldMean": 1535,
+   "nowMean": 1865,
+   "deltaMean": 330.1,
+   "deltaMedian": 348,
+   "deltaP90": 510,
+   "deltaMin": 0,
+   "deltaMax": 653
+  },
+  "conversation": {
+   "n": 46,
+   "oldMean": 1631,
+   "nowMean": 2512,
+   "deltaMean": 880.7,
+   "deltaMedian": 817,
+   "deltaP90": 1163,
+   "deltaMin": 278,
+   "deltaMax": 1580
+  },
+  "companions": {
+   "n": 11,
+   "oldMean": 1978,
+   "nowMean": 3662,
+   "deltaMean": 1684.4,
+   "deltaMedian": 1802,
+   "deltaP90": 2190,
+   "deltaMin": 905,
+   "deltaMax": 2271
+  },
+  "other": {
+   "n": 912,
+   "oldMean": 1562,
+   "nowMean": 2342,
+   "deltaMean": 780.6,
+   "deltaMedian": 788,
+   "deltaP90": 1149,
+   "deltaMin": 7,
+   "deltaMax": 1769
+  }
+ },
+ "sectionsAdded": {
+  "guild_rules": 294,
+  "help_gifts": 1065,
+  "lore": 746,
+  "dungeons_near": 186,
+  "settlement": 201,
+  "quest_rules": 855,
+  "relevant": 830,
+  "goals": 109,
+  "private_recall": 39,
+  "present": 186,
+  "trade_open": 72,
+  "named": 33,
+  "npc_continuity": 68,
+  "features": 11,
+  "branch_register": 11,
+  "party": 14,
+  "quests": 3
+ },
+ "sectionsRemoved": {
+  "dungeon": 61,
+  "lore": 19,
+  "help": 107,
+  "npc_continuity": 20,
+  "goals": 9,
+  "party": 1
+ },
+ "droppedOld": {
+  "lore": 828,
+  "settlement": 201,
+  "dungeon": 125,
+  "relevant": 830,
+  "goals": 111,
+  "present": 186,
+  "learning_sources": 2,
+  "named": 33,
+  "features": 11,
+  "party": 14,
+  "quests": 3
+ },
+ "droppedNow": {
+  "lore": 101,
+  "guild_rules": 33,
+  "help": 107,
+  "learning_sources": 2,
+  "quest_rules": 51,
+  "npc_continuity": 21,
+  "goals": 11,
+  "party": 1
+ },
+ "newlyDropped": {
+  "lore": 19,
+  "guild_rules": 33,
+  "help": 107,
+  "quest_rules": 51,
+  "npc_continuity": 21,
+  "goals": 9,
+  "party": 1
+ },
+ "mustDropped": [],
+ "social": {
+  "turns": 1070,
+  "inFight": 0,
+  "allowance": {
+   "conversation": 0,
+   "other": 0
+  },
+  "usedMax": 341,
+  "withEntries": 148,
+  "withDropped": 21,
+  "cardsMean": 0.4,
+  "companionTurns": 11
+ },
+ "extractorSystem": {
+  "old": 12977,
+  "now": 12977,
+  "delta": 0
+ },
+ "measures": {
+  "old": {
+   "settings": {
+    "budget": 1400,
+    "rulesBudget": 800,
+    "contextPlan": false
+   },
+   "plan": [
+    "old"
+   ],
+   "tokens": {
+    "median": 1524,
+    "p95": 2034,
+    "max": 3043,
+    "mean": 1567
+   },
+   "overflowTurns": 237,
+   "overflowWithoutWarning": 237,
+   "mandatoryWarnings": 0,
+   "rulesOver": 0,
+   "mandatoryDropped": 0,
+   "scene": {
+    "turns": 378,
+    "complete": 378,
+    "pct": 100
+   },
+   "continuity": {
+    "turns": 204,
+    "delivered": 100,
+    "pct": 49,
+    "outsideFight": {
+     "turns": 183,
+     "delivered": 100,
+     "pct": 54.6,
+     "entries": 114,
+     "candidates": 356
+    }
+   },
+   "memory": {
+    "turns": 1046,
+    "delivered": 216,
+    "pct": 20.7
+   },
+   "loreTurns": 242,
+   "droppedBySource": {
+    "relevant": {
+     "whole": 830,
+     "partial": 0,
+     "reasons": {
+      "budget": 830
+     }
+    },
+    "lore": {
+     "whole": 828,
+     "partial": 0,
+     "reasons": {
+      "budget": 828
+     }
+    },
+    "settlement": {
+     "whole": 201,
+     "partial": 0,
+     "reasons": {
+      "budget": 201
+     }
+    },
+    "present": {
+     "whole": 186,
+     "partial": 0,
+     "reasons": {
+      "budget": 186
+     }
+    },
+    "dungeon": {
+     "whole": 125,
+     "partial": 0,
+     "reasons": {
+      "budget": 125
+     }
+    },
+    "goals": {
+     "whole": 111,
+     "partial": 0,
+     "reasons": {
+      "budget": 111
+     }
+    },
+    "named": {
+     "whole": 33,
+     "partial": 0,
+     "reasons": {
+      "budget": 33
+     }
+    },
+    "party": {
+     "whole": 14,
+     "partial": 0,
+     "reasons": {
+      "budget": 14
+     }
+    },
+    "features": {
+     "whole": 11,
+     "partial": 0,
+     "reasons": {
+      "budget": 11
+     }
+    },
+    "quests": {
+     "whole": 3,
+     "partial": 0,
+     "reasons": {
+      "budget": 3
+     }
+    },
+    "learning_sources": {
+     "whole": 2,
+     "partial": 0,
+     "reasons": {
+      "budget": 2
+     }
+    }
+   }
+  },
+  "now": {
+   "settings": {
+    "budget": 2400,
+    "rulesBudget": 800,
+    "contextPlan": true,
+    "contextBudget": 2400
+   },
+   "plan": [
+    "v2"
+   ],
+   "tokens": {
+    "median": 2260,
+    "p95": 3054,
+    "max": 4278,
+    "mean": 2318
+   },
+   "overflowTurns": 0,
+   "overflowWithoutWarning": 0,
+   "mandatoryWarnings": 352,
+   "rulesOver": 7,
+   "mandatoryDropped": 0,
+   "scene": {
+    "turns": 378,
+    "complete": 378,
+    "pct": 100
+   },
+   "continuity": {
+    "turns": 169,
+    "delivered": 148,
+    "pct": 87.6,
+    "outsideFight": {
+     "turns": 148,
+     "delivered": 148,
+     "pct": 100,
+     "entries": 293,
+     "candidates": 293
+    }
+   },
+   "memory": {
+    "turns": 1046,
+    "delivered": 1046,
+    "pct": 100
+   },
+   "loreTurns": 969,
+   "droppedBySource": {
+    "help": {
+     "whole": 107,
+     "partial": 0,
+     "reasons": {
+      "rules_allowance": 107
+     }
+    },
+    "relevant": {
+     "whole": 0,
+     "partial": 104,
+     "reasons": {
+      "continuity_cap": 101,
+      "source_cap": 3
+     }
+    },
+    "lore": {
+     "whole": 101,
+     "partial": 1,
+     "reasons": {
+      "continuity_cap": 101,
+      "flexible_budget": 1
+     }
+    },
+    "quest_rules": {
+     "whole": 51,
+     "partial": 0,
+     "reasons": {
+      "rules_allowance": 51
+     }
+    },
+    "guild_rules": {
+     "whole": 33,
+     "partial": 0,
+     "reasons": {
+      "rules_allowance": 33
+     }
+    },
+    "npc_continuity": {
+     "whole": 21,
+     "partial": 0,
+     "reasons": {
+      "profile": 21
+     }
+    },
+    "goals": {
+     "whole": 11,
+     "partial": 0,
+     "reasons": {
+      "continuity_cap": 11
+     }
+    },
+    "learning_sources": {
+     "whole": 2,
+     "partial": 0,
+     "reasons": {
+      "rules_allowance": 2
+     }
+    },
+    "party": {
+     "whole": 1,
+     "partial": 0,
+     "reasons": {
+      "continuity_cap": 1
+     }
+    }
+   }
+  }
+ },
+ "timing": [
+  {
+   "source": "b16-rogue-sale",
+   "messages": 82,
+   "old": {
+    "people": 2,
+    "memories": 32,
+    "npcContinuity": 0,
+    "withName": 0
+   },
+   "now": {
+    "people": 2,
+    "memories": 32,
+    "npcContinuity": 0.04,
+    "withName": 0.05,
+    "selectPeople": 0.04
+   }
+  },
+  {
+   "source": "b17-mage",
+   "messages": 213,
+   "old": {
+    "people": 9,
+    "memories": 95,
+    "npcContinuity": 0.17,
+    "withName": 0.1
+   },
+   "now": {
+    "people": 9,
+    "memories": 95,
+    "npcContinuity": 0.11,
+    "withName": 0.12,
+    "selectPeople": 0.14
+   }
+  },
+  {
+   "source": "b17-rogue",
+   "messages": 282,
+   "old": {
+    "people": 10,
+    "memories": 125,
+    "npcContinuity": 0.45,
+    "withName": 0.5
+   },
+   "now": {
+    "people": 10,
+    "memories": 125,
+    "npcContinuity": 0.18,
+    "withName": 0.2,
+    "selectPeople": 0.2
+   }
+  },
+  {
+   "source": "b17-warrior",
+   "messages": 337,
+   "old": {
+    "people": 23,
+    "memories": 151,
+    "npcContinuity": 0.73,
+    "withName": 0.7
+   },
+   "now": {
+    "people": 23,
+    "memories": 151,
+    "npcContinuity": 0.3,
+    "withName": 0.29,
+    "selectPeople": 0.29
+   }
+  },
+  {
+   "source": "b18-mage",
+   "messages": 45,
+   "old": {
+    "people": 2,
+    "memories": 17,
+    "npcContinuity": 0.01,
+    "withName": 0.01
+   },
+   "now": {
+    "people": 2,
+    "memories": 17,
+    "npcContinuity": 0.01,
+    "withName": 0.01,
+    "selectPeople": 0.02
+   }
+  },
+  {
+   "source": "b18-rogue",
+   "messages": 401,
+   "old": {
+    "people": 20,
+    "memories": 185,
+    "npcContinuity": 0.94,
+    "withName": 0.78
+   },
+   "now": {
+    "people": 20,
+    "memories": 185,
+    "npcContinuity": 0.18,
+    "withName": 0.22,
+    "selectPeople": 0.2
+   }
+  },
+  {
+   "source": "b18-warrior",
+   "messages": 401,
+   "old": {
+    "people": 9,
+    "memories": 131,
+    "npcContinuity": 0.62,
+    "withName": 0.38
+   },
+   "now": {
+    "people": 9,
+    "memories": 131,
+    "npcContinuity": 0.22,
+    "withName": 0.19,
+    "selectPeople": 0.26
+   }
+  },
+  {
+   "source": "b19-mage",
+   "messages": 189,
+   "old": {
+    "people": 15,
+    "memories": 87,
+    "npcContinuity": 0.26,
+    "withName": 0.24
+   },
+   "now": {
+    "people": 15,
+    "memories": 87,
+    "npcContinuity": 0.07,
+    "withName": 0.08,
+    "selectPeople": 0.09
+   }
+  },
+  {
+   "source": "b19-rogue",
+   "messages": 65,
+   "old": {
+    "people": 5,
+    "memories": 32,
+    "npcContinuity": 0.04,
+    "withName": 0.05
+   },
+   "now": {
+    "people": 5,
+    "memories": 32,
+    "npcContinuity": 0.03,
+    "withName": 0.03,
+    "selectPeople": 0.04
+   }
+  },
+  {
+   "source": "b19-warrior",
+   "messages": 401,
+   "old": {
+    "people": 17,
+    "memories": 162,
+    "npcContinuity": 0.54,
+    "withName": 0.65
+   },
+   "now": {
+    "people": 17,
+    "memories": 162,
+    "npcContinuity": 0.13,
+    "withName": 0.15,
+    "selectPeople": 0.14
+   }
+  },
+  {
+   "source": "user21",
+   "messages": 79,
+   "old": {
+    "people": 6,
+    "memories": 35,
+    "npcContinuity": 0.13,
+    "withName": 0.12
+   },
+   "now": {
+    "people": 6,
+    "memories": 35,
+    "npcContinuity": 0.1,
+    "withName": 0.15,
+    "selectPeople": 0.11
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 **30.11.2026 · Prüfgegenstand: Produkt [`fd1772a7`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/fd1772a7dabb2306cfef8a54289b01ce8c55943a) (.279) am Branch-Kopf [`646f13ad`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/646f13adcafbf5def13910b7bd7e919457953be3) von `experiment/211-openrouter-helper-single-runner` · Vergleichsbasis: .275 (`588de253`), der Stand des [früheren Fable-Reviews](AVERETH_275_FABLE_UNABHAENGIGER_MASTERPLAN_GEGENREVIEW.md).**
 
-Auftrag: unabhängiger technischer Code-Review der Produktentwicklung seit .275. Schwerpunkt ist die Implementierungsqualität. Keine Produktänderung, keine Register- oder Kanonänderung, kein neuer Branch. Forschung F und I und der frühere Architekturaudit werden nicht wiederholt. [Belege und Proben](AVERETH_279_FABLE_CODE_REVIEW/README.md).
+Auftrag: unabhängiger technischer Code-Review der Produktentwicklung seit .275. Schwerpunkt ist die Implementierungsqualität. Keine Produktänderung, keine Kanonänderung, kein neuer Branch im ursprünglichen Review. **Nach GPT-Gegenreview am 01.12.2026: Nutzerentscheidungen und Registerübernahme bestätigt (§9).** Forschung F und I und der frühere Architekturaudit werden nicht wiederholt. [Belege und Proben](AVERETH_279_FABLE_CODE_REVIEW/README.md).
 
 Einordnung jedes Befunds:
 
@@ -392,6 +392,67 @@ Der Klickschutz hat in der Prüfung weder einen hängenden Zustand noch ein List
 9. F19 und W3–W13 jeweils dort, wo ohnehin gearbeitet wird.
 
 **Nicht empfohlen:** weitere Wortlisten, um einzelne Sätze aus §3 zu treffen.
+
+---
+
+## 9. GPT-Gegenreview und bestätigte Nutzerentscheidungen (01.12.2026)
+
+<a name="bestaetigte-nutzerentscheidungen-fable-code-review"></a>
+
+### Bestätigte Nutzerentscheidungen Fable-Code-Review
+
+FV1–FV5 jeweils C, FV6 B; GPT-FABLE-01–08 vollständig bestätigt. Die historische Fable-Bewertung bleibt als Beleg erhalten. Die nachfolgenden bestätigten Präzisierungen haben Vorrang vor abweichenden Vorschlägen. Insbesondere wird ENT-275 nur hinsichtlich Darstellung und vereinbarter taktischer Führung präzisiert, nicht hinsichtlich Initiative, autonomer neuer Anfragen oder Kampfmechanik. Keine Produktimplementierung durch GPT, keine Budget- oder Spielfreigabe.
+
+| Kennung | Bestätigter Inhalt | Register |
+|---|---|---|
+| FV1 | C – Tatsächlich erworbene Ansprüche bleiben bei gewöhnlicher Gleichteilung, halber Auszahlung, fester Gebühr und Rate auch nach Austritt erhalten. Maßgeblich sind geleistete auftragsbezogene Arbeit und die angenommene Abrede einschließlich ihrer Erfüllungsbedingungen. Kein automatischer voller Sonderanspruch bei nicht erfüllter Bedingung, keine doppelte Zahlung; Abwesenheit lässt Auszahlung offen, Tod sperrt Auszahlung gemäß bisherigem Kanon. Erzählter Abschied und Entfernen im HUD führen zu derselben Anspruchsbehandlung. | [ENT-305](../ideenregister/REGISTER.md#ent-305) |
+| FV2 | C – Innerhalb einer wirksam angenommenen taktischen Führungsabrede gewöhnliche taktische Anweisungen ohne erneute Zustimmung und ohne zusätzlichen eigenen Turn zusammen mit der eigenen Kampfhandlung erlauben. Die tatsächliche Aktion des Begleiters bleibt in seiner Initiative und Aktionsökonomie. Neue Verpflichtungen oder Anfragen außerhalb der Abrede benötigen weiterhin dessen autonome Entscheidung; eigenständige Anfrage im Kampf bleibt nach ENT-275 ein eigener Zug. Keine zusätzliche Attacke, kein Abfangen oder Zwang außerhalb der Abrede. Konkrete Umsetzung des HUD-Pfads gesondert beauftragen. | [ENT-306](../ideenregister/REGISTER.md#ent-306) |
+| FV3 | C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. | [ENT-307](../ideenregister/REGISTER.md#ent-307) |
+| FV4 | C – Ein ausdrücklich gewählter Gegner als Ziel eines Flächenangriffs darf bei geänderter Lage vor der eigenen Initiative weiterhin als Ziel gelten, sofern die Handlung dann legal ist. Ein ausdrücklich gewähltes räumliches Band bleibt die Wahl des Spielers und wird nicht still auf ein anderes Band umgelenkt. Vorschau weist auf voraussichtlich früher handelnde Gegner hin; keine Garantie bei unbekannter Initiative, keine Wiederbelebung von First Strike, kein stiller Zielersatz. | [ENT-308](../ideenregister/REGISTER.md#ent-308) |
+| FV5 | C – Typisierte Meldungen aus vorhandenem Planner/Extractor mit konkreter Quelle und deterministischer Prüfung von Identität, Autorität, Legalität und Chronologie bevorzugen. Wörtliches Zitat allein beweist weder Sprecher noch Zustimmung. Bestehende sinnvolle Schutzprüfungen erhalten; keine pauschale semantische Freigabe und keine zusätzlichen regulären Modellaufrufe. Keine flächendeckende Neuarchitektur, sondern dort konsolidieren, wo konkrete Fehler belegt sind. | [ENT-309](../ideenregister/REGISTER.md#ent-309) |
+| FV6 | B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. | [ENT-310](../ideenregister/REGISTER.md#ent-310) |
+| GPT-FABLE-01 | Reisehalt, Haltepunkt und Fortsetzung aus derselben autoritativen Etappe ableiten. Vorherige lokale Schritte, echter Halt/Unterwegs-Ereignis, Gefahrengruppe, ursprüngliches Ziel und Folgeaktionen konsistent behandeln; kein Ziel hinter dem Halt buchen, keine Zusatzfenster oder Pflichtzüge. | [ENT-311](../ideenregister/REGISTER.md#ent-311) |
+| GPT-FABLE-02 | Temporäre PULSE-Verborgenheit von tatsächlich fortbestehender Verborgenheit unterscheiden. Nur die vom konkreten Fenster verliehene Eigenschaft darf nicht unbegrenzt fortwirken; echte weiterhin verborgene Gegner und legitime Hinterhalte bleiben möglich. Wach-Gegenwert und bisherige Balance bleiben Beobachtungspunkte. | [ENT-312](../ideenregister/REGISTER.md#ent-312) |
+| GPT-FABLE-03 | Mitreise, Begleiterstatus und Eintrittsgruppe aus einem konsistenten Modell ableiten; ausdrückliches Alleingehen, Warten und echte Abwesenheit bleiben möglich. Ein tatsächlich folgender anwesender Begleiter wird nicht durch fehlendes Extractor-with zurückgelassen. Keine neue Begleiterverpflichtung. | [ENT-313](../ideenregister/REGISTER.md#ent-313) |
+| GPT-FABLE-04 | Gemeinsames Namens- und Sprecherevidenzmodell; ein vorhandenes Zitat allein beweist keine Sprecherautorität. Gesprochene Selbstvorstellung, legitime Zuhörer, tatsächlich passende gelesene Dokumente, Namensprädikate, konkrete Aussage vor Abschied und perspektivische Erinnerungen zusammenhängend absichern. Keine neue Wortlistenarchitektur. | [ENT-314](../ideenregister/REGISTER.md#ent-314) |
+| GPT-FABLE-05 | Questarbeit, erworbene Ansprüche und tatsächliche Auszahlung unabhängig vom Austrittspfad konsistent behandeln. Tatsächliche Bedingungen, idempotente Vestierung, gleiche Regel für gewöhnlichen und Sonderanteil, bestehende Zahlungen und Abwesenheit/Tod berücksichtigen. | [ENT-315](../ideenregister/REGISTER.md#ent-315) |
+| GPT-FABLE-06 | Bestehende gute Produktpfade erhalten; keine flächendeckenden Refactorings ohne konkreten Nutzen. Insbesondere deterministische Event-/Fold-Wahrheit, tatsächliche Angriffslegalität, eine Linienberechnung, gemeinsame Geschichte als Projektion, Klickschutz und Modell-/Ansichtstrennung beibehalten. | [ENT-316](../ideenregister/REGISTER.md#ent-316) |
+| GPT-FABLE-07 | Solo- und Gruppengeometrie erst nach fachlicher Klärung vereinheitlichen; UI-Projektion unabhängig davon. Keine erfundene absolute Geometrie aus relativen Solobändern. | [ENT-317](../ideenregister/REGISTER.md#ent-317) |
+| GPT-FABLE-08 | Bestätigte strukturelle Fehler vor weiteren Content-Erweiterungen beheben; reine Wartungsarbeiten mit passenden Paketen bündeln. Laufendes GPT-279-01–06-Korrekturpaket zuerst abgleichen, nur verbleibende Befunde beauftragen. Risikoangemessene Prüfungen statt Wiederholung aller Serien; kein Budget oder persönlicher Test durch Registerpflege freigegeben. | [ENT-318](../ideenregister/REGISTER.md#ent-318) |
+
+### Abgleich mit laufendem GPT-Korrekturpaket .279
+
+Verifizierter Remote-Stand vor dieser Dokumentationspflege: main `f9232a75`, Entwicklungsbranch `646f13ad`, Produkt `fd1772a7`. Das beauftragte Korrekturpaket GPT-279-01–06 war noch nicht remote veröffentlicht. Die Tabelle kennzeichnet **Auftragsabdeckung**, keine bestätigte Behebung. Der Restauftrag muss bei Start den tatsächlichen Korrekturcommit, Diff und Abnahmebericht prüfen; bereits behobene Fälle nicht erneut implementieren.
+
+| Fable-Befund | Bisherige Abdeckung | Empfohlener Restpfad |
+|---|---|---|
+| F1 | neu | R1: Straßen-/Haltepunktankunft akzeptieren, Gefahrengruppe und Diagnose korrekt |
+| F2 | neu | R1: ursprüngliche Reiseabsicht für fortsetzbare gehaltene/unvollendete Etappe |
+| F3 | teilweise GPT-279-05 | R1: Fenster an tatsächlichen GO samt Startpunkt binden |
+| F4 | neu | R1: nur temporäre PULSE-Verborgenheit zeitlich begrenzen |
+| F5 | GPT-279-05 | R1: tatsächliche Etappenchronologie; keine neue Reisewortliste |
+| F6 | neu | R1: echte Ortsmerkmale bevorzugen, gemeinsamer enger Fallback |
+| F7 | neu | R1: anwesende Folgende konsistent mitnehmen, explizit allein schützen |
+| F8–F10 | neu, gleiche Ursache wie GPT-279-02/03 | R2: Selbstvorstellung, Namensprädikat/Farbwort, Erinnerungsperspektive; vorhandenes Quellenmodell konsolidieren |
+| F11 | neu | R2: momentanes Tun nicht dauerhaft als Identität; stabile Rolle bewahren |
+| F12 | neu | C1/C2: belegte Treffpunktänderung, typisierte Meldung; nicht im Restpaket |
+| F13 | neu | R4: erste Ortsmeldung idempotent |
+| F14/R7 | teilweise GPT-279-01 | R3: beide Untertypen, falsche Ablehnung und legitime Gleichteilung absichern |
+| F15 | neu | R4: englische Narratorzeile von deutschem UI-Etikett trennen |
+| F16 | teilweise GPT-279-06 | R4: erste tatsächliche Position im Fenster statt Zwischenposition |
+| F17 | neu | R3: Zielart und Initiative gemäß FV4 |
+| F18/F19 | neu | R3: Anspruch bei Austritt und gemeinsame Abgangsbuchung gemäß FV1 |
+| V3 | neu, Entscheidung FV2 | R3 soweit eng integrierbar: direkte vereinbarte Führung; neue Anfrage autonom; Lagekontext falls bestehender Aufruf nötig |
+| U1 / §6.2 | neu | R4: unnötiges verborgenes HUD nur bei nachgewiesen sicherer Rekonstruktion/Anzeige vermeiden; Taktikanfrage im Entwurf nur Kampf |
+| V6 / W14 | Fachplan F5 | später mit Kontextarchitektur |
+| U2–U6 / V7 / W8–W13 | Wartung oder Beobachtung | nur unmittelbare Wiederverwendung im Restpaket, sonst spätere passende Arbeit |
+| R1–R6 | Beobachtungen | nach gezielten Korrekturen natürliche Bewährung, keine neue Balance- oder Identitätsarchitektur |
+
+**GPT-Gegenprüfung:** Produktpfade zu Anspruch/Vestierung (`party_rewards.js`), Reiseabsicht (`intents.js`), temporärer Verborgenheit (`state.js`), erster Ortsmeldung (`known.js`), Selbstvorstellung (`engine.js`), Taktik (`party.js`, `party_actions.js`, `runtime.js`, `planner.js`), Angriffsband (`action_input.js`, `combat.js`) und Ortsklassifikation (`settlement.js`) statisch geprüft. Fables 35 Proben nicht erneut vollständig ausgeführt. Fable F1–F19 sind am Ausgangscommit reproduzierte Befunde laut Originalreview; aktuelle Behebung noch unbewiesen. Die sechs GPT-279-Befunde bleiben ebenfalls im Korrekturabgleich. Keine neuen Modellaufrufe oder flächendeckende Wortlisten-/Schemaänderung als Selbstzweck.
+
+**Reihenfolge:** laufendes Korrekturpaket abschließen → kurzer Diff-/Befundabgleich → ein gemeinsamer Restauftrag mit Reise/PULSE, Evidenz, Vergütung/Initiative und kleinen UI-/Kontinuitätskorrekturen → gezielte Regressionen und einmal Node-Gesamtprüfung → unabhängiger Diffreview → gesondert budgetierte natürliche OpenRouter-Läufe. FV3 (gemeinsame Geometrie), F12 (Treffpunkt), allgemeine F5-Performance und Wartung bleiben spätere Arbeit. FV2 nur als eng begrenzter bestehender Führungsfall, keine freie zusätzliche Kampfaktion. Die Planung ist keine Freigabe für weitere Contentarbeit oder den persönlichen User23-Test.
+
+Register: ENT-305–ENT-318; vorhandene Sachideen um Belege/Querverweise ergänzt. Keine neue konkurrierende Sachideenliste, keine Produktstatuswechsel; historische Kennungen unverändert.
 
 ---
 

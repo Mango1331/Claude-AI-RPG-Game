@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 304 Entscheidungen.
+**Stand 2026-11-30:** 181 Einträge (33 umgesetzt, 44 teilweise, 103 nicht umgesetzt, 1 ungeklärt) · 318 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -553,6 +553,20 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-302](ideenregister/REGISTER.md#ent-302) | Kontextkosten einschließlich World Info | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
 | [ENT-303](ideenregister/REGISTER.md#ent-303) | Besondere Anker und gewöhnliche Funde unterscheiden | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
 | [ENT-304](ideenregister/REGISTER.md#ent-304) | Risikoangemessene Contentabnahme | festgelegt | Nutzer (Fachplan I, 01.12.2026) | gilt |
+| [ENT-305](ideenregister/REGISTER.md#ent-305) | Erworbene Questvergütung unabhängig vom Austritt erhalten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-306](ideenregister/REGISTER.md#ent-306) | Vereinbarte taktische Führung mit eigener Kampfhandlung kombinierbar | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-307](ideenregister/REGISTER.md#ent-307) | Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-308](ideenregister/REGISTER.md#ent-308) | Flächenangriff: Gegnerziel und räumliches Band unterscheiden | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-309](ideenregister/REGISTER.md#ent-309) | Typisierte Bedeutung und belegte Autorität statt wachsender Wortlisten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-310](ideenregister/REGISTER.md#ent-310) | Kompakte passive Kampfpositionsübersicht | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-311](ideenregister/REGISTER.md#ent-311) | Ein autoritativer Reiseschritt für Halt und Fortsetzung | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-312](ideenregister/REGISTER.md#ent-312) | Temporäre PULSE-Verborgenheit getrennt von tatsächlicher Verborgenheit | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-313](ideenregister/REGISTER.md#ent-313) | Konsistente Mitreise und Eintrittsgruppe | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-314](ideenregister/REGISTER.md#ent-314) | Gemeinsames Namens- und Sprecherevidenzmodell | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-315](ideenregister/REGISTER.md#ent-315) | Questarbeit, Anspruch und Auszahlung austrittspfadunabhängig | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-316](ideenregister/REGISTER.md#ent-316) | Gute Produktpfade erhalten | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-317](ideenregister/REGISTER.md#ent-317) | Geometrieentscheidung getrennt von UI-Projektion | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
+| [ENT-318](ideenregister/REGISTER.md#ent-318) | Strukturelle Fehler vor Content-Ausbau, Wartung gebündelt | festgelegt | Nutzer (Fable-Code-Review, 01.12.2026) | gilt |
 
 ## Historische Quellen
 

@@ -2553,7 +2553,9 @@
    ],
    "siehe": [
     "WELT-15",
-    "ENT-47"
+    "ENT-47",
+    "ENT-311",
+    "ENT-312"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2582,10 +2584,14 @@
     [
      "Bericht D §3 (WELT-01)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#31-welt-pulse-orte"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "W5, 6a, 141#44–56, PULSE A/B/C/D, U08/U12/U19",
-   "beobachtung": ""
+   "beobachtung": "Fable F4 und V5: temporäre unseen-Verborgenheit kann über Fenster hinaus wirken; Halt- und Unterwegs-Anweisungen konsolidieren."
   },
   {
    "id": "WELT-02",
@@ -2612,7 +2618,9 @@
    "siehe": [
     "ENT-14",
     "ENT-57",
-    "ENT-58"
+    "ENT-58",
+    "ENT-311",
+    "ENT-309"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2647,10 +2655,14 @@
     [
      "Abnahme .279 (GPT-278-01/02)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k6"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "W6, K12",
-   "beobachtung": ""
+   "beobachtung": "Fable .279 F1/F2/F3/F5, V4/V5: korrekt gemeldeter Halt kann Gefahrengruppe verlieren, Fortsetzung fehlt, lokaler Vorschritt verschiebt Halteort, Wegwortprüfung irrt. Gemeinsame autoritative Etappe; mit GPT-279-05 abgleichen, Restbehebung offen."
   },
   {
    "id": "WELT-03",
@@ -2677,7 +2689,9 @@
    "siehe": [
     "WELT-11",
     "ENT-63",
-    "WELT-13"
+    "WELT-13",
+    "ENT-311",
+    "ENT-309"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -2703,10 +2717,14 @@
     [
      "Abnahme .278",
      "recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "W7, 6a, U02/U04/U08",
-   "beobachtung": ""
+   "beobachtung": "Fable F6: offene Ortsnamen ohne explizites open können als Gebäude gelten. Schutz/Sicherheit aus echten Ortsmerkmalen, gemeinsamer Fallback mit Ortsklassifikation."
   },
   {
    "id": "WELT-04",
@@ -3113,7 +3131,9 @@
    "codebelege": [],
    "siehe": [
     "WELT-23",
-    "ENT-69"
+    "ENT-69",
+    "ENT-311",
+    "ENT-313"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -3154,10 +3174,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K10, U05C–U20, O1/O2",
-   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund"
+   "beobachtung": "Strengeempfinden bei .270 in User21 beobachten; Resolver-Konsolidierung (Review .190) nur bei Befund Fable F2/F3/F7, W12: Reiseabsicht und Mitreisende nicht in allen Pfaden konsistent; bekannte unterbrochene Etappe fortsetzbar, kein unfreiwilliges Zurücklassen. Explizites Alleingehen bleibt."
   },
   {
    "id": "WELT-10",
@@ -3228,7 +3252,9 @@
    "siehe": [
     "WELT-03",
     "ENT-39",
-    "ENT-62"
+    "ENT-62",
+    "ENT-312",
+    "ENT-309"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3255,10 +3281,14 @@
     [
      "Abnahme .278",
      "recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "AIR Z. 64",
-   "beobachtung": "watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens."
+   "beobachtung": "watch kostet auf .276 Regeneration, PULSE berücksichtigt es nicht. Dachwortschutz ist bestehender Rastbestand, keine Abnahme des neuen Verhaltens. Fable F4/F6 und V1/W8: temporäres unseen von echter Verborgenheit trennen, Ortsmerkmale statt Namensunterstrings; falsche Wach-/Schutzdeutung als Befund, typisierte Evidenz später gezielt. Wach-Gegenwert unverändert."
   },
   {
    "id": "WELT-12",
@@ -3910,7 +3940,8 @@
     "ENT-69",
     "ENT-74",
     "ENT-85",
-    "QUEST-09"
+    "QUEST-09",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -3947,10 +3978,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "",
-   "beobachtung": "Auf .276 zeigt Weiter weg bereits Asterhall und Glimmerdeep, obwohl die Begrüßung nur Glassmere und Caelreth nennt."
+   "beobachtung": "Auf .276 zeigt Weiter weg bereits Asterhall und Glimmerdeep, obwohl die Begrüßung nur Glassmere und Caelreth nennt. Fable F13: Erstmeldung eines unbekannten Orts doppelt gebucht (reportPlace); kleiner Idempotenzfix offen."
   },
   {
    "id": "WELT-24",
@@ -4198,7 +4233,9 @@
     "NPC-11",
     "ENT-90",
     "NPC-14",
-    "ENT-276"
+    "ENT-276",
+    "ENT-309",
+    "ENT-314"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -4260,10 +4297,14 @@
     [
      "User22 Gegenreview §2",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "W3-Kern, K09, U16, U79",
-   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort."
+   "beobachtung": "User21: Doran kennt plausibel Red, keine Namensbuchung; Disband löscht nichts. GPT korrigiert memoryText()-Verbraucher mit; keine neutrale Verdeckung der Identitätszeile. C setzt korrektes Namensetikett und Quelle aus R2-02 voraus. Kein konkurrierender Namenspatch. Extractor-Namensregel (Quelle, „from“ beim Lesen) in User22 natürlich beobachten. User22 M8/M10/M12/M24/M52 mit den Originalantworten nachgespielt. Nachspiel-Artefakt M12 (zweite Person neben dem namenlosen Schreiber) ist eine Folge der älteren Antwort. Fable F8–F10, V2, W1/W4–W6 und GPT-279-02–04: Gedanken/Negation/Farbwort als Namensquelle, Nachname in Erinnerungen, Sprecher-/Leserfehler. Gemeinsame Evidenz und perspektivische Darstellung, keine weitere separate Wortliste. R6 Namensvetter beobachten."
   },
   {
    "id": "NPC-03",
@@ -4901,7 +4942,7 @@
    },
    "besitzstand": ".278 C-0 (C1-B, C3-A, C5-B, C7-A, C10-B): keine leere Haltung, Engine-Haltung ab ±20 nach dem Namenswissen; last personal vor Kampfbericht, Kreaturtod nur bei Fokuswort; Begleiterblock je anwesendem Mitglied; Gleichstand nach Salienz und persönlichem Moment; Rollenschutz (experience/doing, Berufswechsel ersetzt); Request-Erhalt (Update als report)",
    "rest": "",
-   "beobachtung": "User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“).",
+   "beobachtung": "User21 (.276, rekonstruiert): 26/41 Begleiterplätze ohne Karte, 12/20 Kompaktkarten mit Kampfbericht und Monster-Todeszeilen, „no established attitude“ 20-mal im Prompt; Korpus: 44/237 Berufswerte situativ; 3 von 5 ersetzten persönlichen Thread-Texten verloren Ort/Zeit (User18 „Two Stools by evening“, GPT .266 R9–R16 „Treffpunktsemantik“). Fable F11/F12: doing-Fakten bleiben dauerhaft, gemischte Berufsangaben falsch gelesen; Treffpunktänderung durch Wortliste fehlerhaft. Tätigkeitsspeicherung gezielt korrigieren, typisierte Änderung mit C1/C2 planen.",
    "bedingung": "C Stufe 0 nach .277-Abnahme und User22; gemeinsamer späterer Fachplan mit NPC-14. Keine feste Buildnummer oder Zahl zusätzlicher Usertests beschlossen.",
    "leitplanke": "D2/D3/D13, Wissensgrenzen, tatsächliche Namensetiketten und sichtbarer Spielerbesitzstand wahren. Keine neuen Modellaufrufe, keine zweite Datenbank, keine pauschale Budgeterhöhung; +79/+94 Tokens im Prototyp sind Schätzung, tatsächliche Gesamtpromptkosten und verdrängte Felder messen. Mechanisch notwendige Abschnitte nicht verdrängen.",
    "einwaende": [],
@@ -4926,7 +4967,10 @@
     "ENT-93",
     "ENT-96",
     "NPC-03",
-    "NPC-16"
+    "NPC-16",
+    "ENT-309",
+    "ENT-314",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -4983,6 +5027,10 @@
     [
      "Abnahme .278",
      "recherche/AVERETH_278_B1_C0_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -4998,7 +5046,7 @@
    },
    "besitzstand": ".277 (R2-07, Minimalfix): Personenkarte und #npc zeigen bezeugte Vertragsabgaben (witnessed-Kenntnis des completed_contract) neben geteilten Erinnerungen; keine erfundene Erinnerung, Gehörtes zählt nicht.; .278 C-0 (C4-B, C10-B, ENT-138/147): sharedHistory/historyText – perspektivgebundene Geschichte aus Kennenlernen, Partyspannen, Kampfdatensatz (Seiten, Gefallene, Boss nach Profil), Verträgen mit eigenem Anteil; Narratorkarte, Begleiterblock, KNOWN PEOPLE, #npc und Personenkarte (Alarics Sicht) .279 (GPT-278-03): Kampfdatensatz mit Teilnahmespannen (fate_at, when, joined_log); eine Person kennt je Kampf nur, was in ihre eigene Teilnahme fällt; gezeigter eigener Anteil ist stets Alarics persönliche Zahlung.",
    "rest": "",
-   "beobachtung": "Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags.",
+   "beobachtung": "Prototyp Experiment 03 (User21): Kompaktkarten etwa gleich groß, Begleiterzeilen +79/+94 Tokens; Spielwirkung nicht gemessen. User21-Fortsetzung (GPT R2-07): Schreiber kennt beide Abgaben, hat aber nur die Erstsichtung als gemeinsame Erinnerung; ein minimaler .277-Fix wäre Teilmenge dieses Eintrags. Fable G3 bestätigt reine Projektion; W14 ungenutzte Felder und V6 teure Auswahl mit F5 prüfen. Bestehende Perspektivregeln erhalten.",
    "bedingung": "C Stufe 0 nach .277-Abnahme und User22; vorhandenen R2-07-Fix berücksichtigen, nicht doppeln.",
    "leitplanke": "Teilnahme/Kampfseite explizit prüfen, Gegner nicht zu Mitstreitern machen, Boss/Überleben/Verletzung mechanisch belegen statt Namensregex; Zahlungen nur nach tatsächlicher Wahrnehmung, keine geheimen oder fremden Informationen. Identität/Namenswissen/seen und Revision schützen. Keine Gefühlsbehauptung, neue Bank oder Modellzusammenfassung.",
    "einwaende": [],
@@ -5021,7 +5069,8 @@
     "ENT-96",
     "ENT-98",
     "NPC-02",
-    "PARTY-01"
+    "PARTY-01",
+    "ENT-316"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5086,6 +5135,10 @@
     [
      "Abnahme .279 (GPT-278-03)",
      "recherche/AVERETH_279_USER22_278_KONSOLIDIERUNG_ABNAHME_UND_INSTALLATION.md#k6"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -5191,7 +5244,7 @@
    },
    "besitzstand": "",
    "rest": "Eigene konkret ausgesprochene Absicht mit belegtem Ort, gegebenenfalls Zeitfenster und Quelle; Gewohnheit und unverbindliche Möglichkeit separat behandeln, kein Terminversprechen erfinden. Absichtsänderung/Widerruf möglich, Ablauf nur Historie. Optional ein Initiative-Anlass aus Absprache, belegtem Wiedersehen, Dankbarkeit, Absicht oder tatsächlich eingetretener Lage; gemeinsamer Hinweisplatz mit WELT-06. Sperre an stabile Anlass-ID und tatsächliche soziale Begegnung statt scene.since oder Raumwechsel binden.",
-   "beobachtung": "Korpus: `agenda` 2-mal gebucht; 17 von 81 NPCs persönlicher Läufe mehrfach anwesend; Prototyp Experiment 05: 0–3 Hinweise je persönlicher Kampagne, 8/37 Züge im sozialen Langlauf; User18: Treffabsicht ging verloren.",
+   "beobachtung": "Korpus: `agenda` 2-mal gebucht; 17 von 81 NPCs persönlicher Läufe mehrfach anwesend; Prototyp Experiment 05: 0–3 Hinweise je persönlicher Kampagne, 8/37 Züge im sozialen Langlauf; User18: Treffabsicht ging verloren. Fable F12/V1: ausdrückliche belegte Änderung eines Treffpunkts statt CHANGE-Wortliste mit C-Paketen abstimmen.",
    "bedingung": "C Stufe 2 mit B2 (U4/U5/U12) und nach sinnvoller C0/C1-Grundlage; abgeleitete Weiterentwicklung erst mit WELT-22.",
    "leitplanke": "Keine automatische Anwesenheit, Teleport, Quote, Tick, Tagesplan oder neuer PULSE-Wurf. Kein Pflichtgespräch oder Spielerauftrag. Narrator frei, Hinweis zu ignorieren; anwesende NPCs dürfen unabhängig von PULSE natürlich reden/handeln. Keine Wortlisten als alleiniger Nachweis für Warnung oder Dankbarkeit; tatsächliche Wahrnehmung, Quelle, Zeit und Ort beachten.",
    "einwaende": [],
@@ -5207,7 +5260,9 @@
     "ENT-68",
     "ENT-91",
     "ENT-92",
-    "NPC-13"
+    "NPC-13",
+    "ENT-309",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5248,6 +5303,10 @@
     [
      "Forschung C Registerpflegevorschlag (Reviewer)",
      "recherche/AVERETH_276_FORSCHUNG_C_NPC_TIEFE_UND_BEZIEHUNGEN/REGISTERVORSCHLAG.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -5271,7 +5330,12 @@
    "codebelege": [],
    "siehe": [
     "ENT-70",
-    "ENT-274"
+    "ENT-274",
+    "ENT-305",
+    "ENT-306",
+    "ENT-309",
+    "ENT-313",
+    "ENT-315"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -5314,10 +5378,14 @@
     [
      "User22 Gegenreview §3",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "U14, U18",
-   "beobachtung": ""
+   "beobachtung": "Fable F7/F14/F18/F19, V3/R7 und GPT-279-01: beide Rekrutierungspfade, falsche Anteilsablehnungen und fifty-fifty-Untertyp, Vergütung nach Austritt, Abschied/HUD konsistent. FV1 und FV2 bestätigt; vereinbarte Führung direkt mit eigener Handlung, neue Anfrage weiterhin autonom; keine Prozentarchitektur. Umsetzung nach Restabgleich offen."
   },
   {
    "id": "PARTY-02",
@@ -5723,7 +5791,10 @@
    "spielerwunsch": "",
    "forschung": "–",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-306",
+    "ENT-308"
+   ],
    "klassifikation": "",
    "kennungen": [
     "33.K1"
@@ -5744,10 +5815,14 @@
     [
      "Bericht D §3 (KAMPF-01)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#33-kampf-monster-progression"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K1, .192-D, U06/U11",
-   "beobachtung": ""
+   "beobachtung": "Fable F17: Eröffnungsvorschau kann falsches Band versprechen; FV4 unterscheidet Gegnerziel und bewusstes räumliches Band. FV2 vereinbarte Führung kombinierbar, tatsächliche NPC-Aktion bleibt eigener Initiative zugeordnet."
   },
   {
    "id": "KAMPF-02",
@@ -5989,7 +6064,10 @@
     "src/skills.js (area, extra_band)"
    ],
    "siehe": [
-    "ENT-246"
+    "ENT-246",
+    "ENT-307",
+    "ENT-308",
+    "ENT-317"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6023,10 +6101,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K7, U01 Z4/Z14, U05B",
-   "beobachtung": "Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“"
+   "beobachtung": "Forschung J: Kandidaten Kettenschlag, Durchschlag, Zweibandwelle im geschlossenen area-Schema; weiterhin „bei konkretem Bedarf“ Fable W11: gemeinsame Geometrie später nach fachlicher Klärung; aktuell Solo und Gruppe mechanisch unverändert. FV4 explizites räumliches Band vs Gegnerziel."
   },
   {
    "id": "KAMPF-07",
@@ -6173,7 +6255,11 @@
     "PROG-11",
     "KAMPF-17",
     "ENT-116",
-    "ENT-273"
+    "ENT-273",
+    "ENT-307",
+    "ENT-308",
+    "ENT-316",
+    "ENT-317"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6233,10 +6319,14 @@
     [
      "User22 Gegenreview §4",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "U02 Z7, U04 Z3, U18_04 Z5",
-   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert."
+   "beobachtung": "E simuliert engage ohne First Strike und ohne echten Ambush; kein A/B-Nachweis gleicher Ergebnisse mit beiden Eröffnungsregeln. K4 im separaten User21-Auftrag; endgültige Balance am abgenommenen .277+-Stand prüfen. K3.4-Simulation (.279): Chief-Duo nur Bewegung 120→0, Angriffe auf den Begleiter 60→207, Mage 0 % LP-Verlust; mit Mage bei 10 MP Begleitertod 0→53 %. E-V2-Kandidatenetagen (F_party, 72 Zellen) unverändert. Fable G1/G2 bestätigt einheitliche Linienrechnung und Angriffs-Trockenlauf; R3 Begleiterlast und R4 Deckung nach Zielwechsel beobachten. Keine Sprint-/Bindungs-/Abfangänderung; FV3/FV4."
   },
   {
    "id": "KAMPF-10",
@@ -6370,7 +6460,9 @@
    "siehe": [
     "ENT-37",
     "ENT-229",
-    "ENT-238"
+    "ENT-238",
+    "ENT-307",
+    "ENT-317"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -6410,10 +6502,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_FORSCHUNG_J_LANGZEITPROGRESSION_D_BIS_S.md#bestaetigte-nutzerentscheidungen-forschung-j"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": ".192-A/B/C, Main/Minor-Plan Z. 174",
-   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis"
+   "beobachtung": "Forschung J: Lauern, Riposte und Parade als vorbereitete Reaktion (B-04) mit Hauptaktion als Preis Fable W11/F17: spätere gemeinsame Geometrie erst nach Bewegungsentscheidung; keine neue Begrenzung für Solokampf."
   },
   {
    "id": "KAMPF-13",
@@ -9841,7 +9937,10 @@
    "forschung": "F",
    "codebelege": [],
    "siehe": [
-    "ENT-263"
+    "ENT-263",
+    "ENT-309",
+    "ENT-314",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -9875,9 +9974,13 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
-   "beobachtung": "Forschung F: Messwerkzeuge geliefert; natürliche T2-Messung je Route bleibt offen."
+   "beobachtung": "Forschung F: Messwerkzeuge geliefert; natürliche T2-Messung je Route bleibt offen. Fable V1/W1–W6: typisierte Planner-/Extractor-Meldung plus Quellen- und Autoritätsprüfung statt wachsender paralleler Wortlisten; konkrete Schutzfälle erhalten. Keine globale Entkernung der Firewall."
   },
   {
    "id": "PLAN-06",
@@ -9899,7 +10002,9 @@
    "codebelege": [],
    "siehe": [
     "UI-09",
-    "UI-21"
+    "UI-21",
+    "ENT-309",
+    "ENT-314"
    ],
    "klassifikation": "INV „umgesetzt“ (Grundsatz), HIS „teilweise“ (Rest benannt). Entschieden: teilweise mit Besitzstand .252/.265.",
    "kennungen": [
@@ -9931,9 +10036,13 @@
     [
      "Bericht HIS §4 (IK-A05)",
      "recherche/AVERETH_276_FORSCHUNG_H_HISTORISCHE_IDEEN_UND_ENTSCHEIDUNGEN.md#4-kompakte-aktuelle-übersicht-offene-und-zurückgestellte-ideen"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
-   "beobachtung": ""
+   "beobachtung": "Fable V1/V2: Bedeutung vom zuständigen Modell, Engine prüft Identität, Beleg, Chronologie und Autorität; Zitat allein genügt nicht. Keine zusätzlichen Pflichtzüge."
   },
   {
    "id": "PLAN-07",
@@ -9994,7 +10103,9 @@
    "siehe": [
     "ENT-40",
     "ENT-72",
-    "ENT-275"
+    "ENT-275",
+    "ENT-310",
+    "ENT-317"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10055,10 +10166,14 @@
     [
      "User22 Gegenreview §8",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K05, Q5, 141#88–101, U01–U18",
-   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert."
+   "beobachtung": "Bronze-/Gold-Design und HP/MP/STA-Balken ausdrücklich gelobt; bleiben unverändert. Fable §6/F16/U1: passive kompakte Positionsübersicht statt zweiter Zielauswahl, keine HP-Dopplung; echte Vorposition. Solo nur relative Bänder. Verdecktes altes HUD nicht unnötig erzeugen, historische Darstellung erhalten."
   },
   {
    "id": "UI-02",
@@ -10284,7 +10399,10 @@
    "codebelege": [],
    "siehe": [
     "TECH-15",
-    "ENT-71"
+    "ENT-71",
+    "ENT-306",
+    "ENT-308",
+    "ENT-310"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -10331,10 +10449,14 @@
     [
      "Abnahme und Installation .277",
      "recherche/AVERETH_277_USER21_KORREKTUREN_ABNAHME_UND_INSTALLATION.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K20, .200-Zielbild §1",
-   "beobachtung": ""
+   "beobachtung": "Fable F15/F17, V3, §6.2: Taktik-UI von englischem Narratorinhalt trennen, im Entwurf nur Kampf; Initiativevorschau und explizite Zielsemantik, Führung vs neue Anfrage. UI-Modell erhalten."
   },
   {
    "id": "UI-08",
@@ -10575,7 +10697,9 @@
    "spielerwunsch": "",
    "forschung": "A",
    "codebelege": [],
-   "siehe": [],
+   "siehe": [
+    "ENT-318"
+   ],
    "klassifikation": "",
    "kennungen": [
     "R275GR.C",
@@ -10604,10 +10728,14 @@
     [
      "Bericht D §3 (UI-22)",
      "recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "K276 §6, G276, F275",
-   "beobachtung": ""
+   "beobachtung": "Fable U2–U6/W10/W13: Zugkarten-Details bei Neuzeichnung, Skilltext-Dopplung, Weltpanel, HUD-Einstellungen, Scrollverhalten; gezielt beobachten bzw. bei passender UI-Wartung beheben."
   },
   {
    "id": "UI-23",
@@ -11330,7 +11458,9 @@
    "forschung": "F",
    "codebelege": [],
    "siehe": [
-    "ENT-262"
+    "ENT-262",
+    "ENT-316",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [
@@ -11375,10 +11505,14 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ],
    "quellen_d": "T3, B2/E, B261",
-   "beobachtung": "Forschung F: Altpfad-Rückbau neu abwägbar, Nutzen primär Wartung, kein Rewrite."
+   "beobachtung": "Forschung F: Altpfad-Rückbau neu abwägbar, Nutzen primär Wartung, kein Rewrite. Fable V4/V7/W1–W14: gemeinsame Halte-/Evidenz-/Anteilspfade dort konsolidieren, wo konkrete Fehler vorliegen; tote First-Strike-/UI-Reste bei passender Arbeit, keine flächendeckende Refaktorierung."
   },
   {
    "id": "TECH-04",
@@ -12831,7 +12965,7 @@
    },
    "besitzstand": "",
    "rest": "Weniger Klone und Signaturen je Speicherung, effizienter Integritätsnachweis bei unverändertem Schutz; alte abgeleitete Anzeigen kompakt speichern und bei Bedarf rekonstruieren.",
-   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung.",
+   "beobachtung": "Ein verifizierter Save bei 5.000 Nachrichten in Offline-CPU-Modell ca. 10,5 s; ca. 35 s Hostaufwand je Zug als Schätzung, nicht End-to-End-Messung. Fable U1: verstecktes altes HUD wird weiterhin gerendert und im Record gespeichert (User21 ca. 96 kB); historische Rekonstruktion und spätere Aktivierung schützen, F2 berücksichtigen.",
    "bedingung": "F1/F2 gemeinsam planen; echte ST-Speicherrennen, Fehler und Reload/Swipe/Edit/Regenerate; Hostmessung bei 1.000/2.500/5.000 Nachrichten. Getrennte Ablage nur bei verbleibendem nachgewiesenem Bedarf und gesonderter Entscheidung.",
    "leitplanke": "Keine zweite Wahrheit, kein Verlust von Events, Prosa, Swipe-Records oder Belegen; Revisionsnummer/Dateigröße allein unzureichend.",
    "einwaende": [],
@@ -12847,7 +12981,9 @@
     "ENT-263",
     "ENT-264",
     "ENT-265",
-    "ENT-271"
+    "ENT-271",
+    "ENT-310",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12860,6 +12996,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
      "recherche/AVERETH_277_FORSCHUNG_F_LANGZEITSTABILITAET_UND_LLM_ARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-forschung-f"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -12915,7 +13055,7 @@
    },
    "besitzstand": "",
    "rest": "Prüfer in geeignete reguläre Regressionen und optionale Langzeit-/Auditwerkzeuge integrieren; Generator als modellbasierter Test, D/G-Anker- und Tatschlüssel ergänzen.",
-   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf.",
+   "beobachtung": "F-Prototyp: 5.000 Nachrichten, 252 Zustände, 4.960 Record-Prüfungen, 26 Fortsetzungen, 0 Verletzungen; synthetisch, kein vollständiger Hosttest. Fachplan I: risikogerechte Contentabnahme; keine vollständige Mock-Kampagne für jedes kleine Lorepaket ohne konkreten Bedarf. Fable 153 gezielte Tests grün trotz 19 reproduzierter Defekte: Schutzfälle über tatsächliche Pfadvarianten statt Wiederholung aller Serien; Restauftrag mit gezielten Rot/Grün-Fällen.",
    "bedingung": "Mutationstests und echte Revisionsschutzfälle ergänzen; schnelle Suite getrennt von vollständigen langen Läufen; keine Laufzeitabhängigkeit oder Langzeitprüfung pro Spielzug.",
    "leitplanke": "Evidenzklassen getrennt; echte Schutzfälle statt bloßer grüner Zähler.",
    "einwaende": [],
@@ -12927,7 +13067,8 @@
     "TECH-14",
     "ENT-269",
     "ENT-270",
-    "ENT-304"
+    "ENT-304",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12944,6 +13085,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -12959,7 +13104,7 @@
    },
    "besitzstand": "",
    "rest": "Relevanzauswahl PLACES/ANCESTRY/OBJECTS, feste Anweisungstexte getrennt vom dynamischen Budget, mechanische Pflichtangaben und relevante aktuelle Szene schützen; bekannte Referenzen aus Gesamtzustand auflösen.",
-   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen.",
+   "beobachtung": "Auf .277 in synthetischen Profilen bei kleiner Szene 67–80 % Begleiterblock-Verdrängung in den letzten 30 untersuchten Zügen; C-0 noch nicht langzeitgemessen. Fachplan I §10: Kontextabnahme umfasst auch World Info, nicht nur Enginebudget; Wissensgrenzen bei Elternpfaden und Routen berücksichtigen. Fable V6: npcContinuity baut teure Geschichte für alle abwesenden Personen vor Auswahl (synthetisch ca. 370 ms bei 300 Personen/4.000 Erinnerungen); erst Relevanz bewerten, dann benötigten Text bauen. W14 unnötige Felder; mit F5 prüfen.",
    "bedingung": "Aktuelle C-0/.279-Basis messen, Langläufe 1.000/2.500 Nachrichten und geeignete 5.000-Stichproben; F5-Ziel ≤10 % verworfener relevanter Begleiter-/Kontinuitätsabschnitte als Planungsprüfmaß, keine Pflichtangabe verdrängt.",
    "leitplanke": "Keine Wissenslecks, kein Verlust erreichbarer Ziele/Objekte, keine Pflichtzüge; situationsrelevante Quest-/Populationsdaten behalten.",
    "einwaende": [],
@@ -12978,7 +13123,9 @@
     "ENT-282",
     "ENT-296",
     "ENT-302",
-    "ENT-304"
+    "ENT-304",
+    "ENT-316",
+    "ENT-318"
    ],
    "klassifikation": "",
    "kennungen": [],
@@ -12995,6 +13142,10 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -20273,13 +20424,15 @@
    "art": "festgelegt",
    "entscheider": "Nutzer (.279-Auftrag K4, U4, 30.11.2026)",
    "gueltig": "gilt",
-   "grund": "User22 R4/R5 und Gegenreview §5/§8: Die Linie aus enc.line.x macht Lage, Stapel und Bewegung sichtbar, ohne zweite Geometrie (alle Bänder aus lineBand). Die Taktikanfrage des Party-Reiters erscheint dort, wo der Spieler handelt; sie ist im Kampf sein Zug, eine entworfene Attacke wird nicht ausgeführt, die Person entscheidet selbst, erst die gebuchte Antwort gilt. „Person schützen“ heißt angreifen, wer die Person trifft, kein Abfangen.",
+   "grund": "User22 R4/R5 und Gegenreview §5/§8: Die Linie aus enc.line.x macht Lage, Stapel und Bewegung sichtbar, ohne zweite Geometrie (alle Bänder aus lineBand). Die Taktikanfrage des Party-Reiters erscheint dort, wo der Spieler handelt; sie ist im Kampf sein Zug, eine entworfene Attacke wird nicht ausgeführt, die Person entscheidet selbst, erst die gebuchte Antwort gilt. „Person schützen“ heißt angreifen, wer die Person trifft, kein Abfangen. Präzisierung 01.12.2026: Die bisherige Darstellungsvariante ist historischer Produktstand; FV6 (ENT-310) ersetzt sie durch eine passive Übersicht als künftige Planungsrichtung. FV2 (ENT-306) unterscheidet vereinbarte Führung von einer neuen Anfrage. Eigener Zug und autonome Entscheidung bleiben für neue Anfragen außerhalb der Führung bestehen. Keine Produktänderung durch diese Festlegung.",
    "aliase": [],
    "seit": "30.11.2026 (.279)",
    "reaktivierung": "",
    "siehe": [
     "UI-01",
-    "KAMPF-09"
+    "KAMPF-09",
+    "ENT-306",
+    "ENT-310"
    ],
    "kennungen": [],
    "belege": [
@@ -20290,6 +20443,10 @@
     [
      "User22 Gegenreview §8",
      "testrun_10b/user-20261130-195255-277/CODEX_GEGENREVIEW.md"
+    ],
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   },
@@ -20966,6 +21123,338 @@
     [
      "Bestätigte Nutzerentscheidung nach GPT-Fachgegenreview",
      "recherche/AVERETH_FACHPLAN_I_WELTGESTALTUNG_UND_CONTENTARCHITEKTUR.md#bestaetigte-nutzerentscheidungen-fachplan-i"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-305",
+   "titel": "Erworbene Questvergütung unabhängig vom Austritt erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV1: C – Tatsächlich erworbene Ansprüche bleiben bei gewöhnlicher Gleichteilung, halber Auszahlung, fester Gebühr und Rate auch nach Austritt erhalten. Maßgeblich sind geleistete auftragsbezogene Arbeit und die angenommene Abrede einschließlich ihrer Erfüllungsbedingungen. Kein automatischer voller Sonderanspruch bei nicht erfüllter Bedingung, keine doppelte Zahlung; Abwesenheit lässt Auszahlung offen, Tod sperrt Auszahlung gemäß bisherigem Kanon. Erzählter Abschied und Entfernen im HUD führen zu derselben Anspruchsbehandlung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "ENT-274"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-306",
+   "titel": "Vereinbarte taktische Führung mit eigener Kampfhandlung kombinierbar",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV2: C – Innerhalb einer wirksam angenommenen taktischen Führungsabrede gewöhnliche taktische Anweisungen ohne erneute Zustimmung und ohne zusätzlichen eigenen Turn zusammen mit der eigenen Kampfhandlung erlauben. Die tatsächliche Aktion des Begleiters bleibt in seiner Initiative und Aktionsökonomie. Neue Verpflichtungen oder Anfragen außerhalb der Abrede benötigen weiterhin dessen autonome Entscheidung; eigenständige Anfrage im Kampf bleibt nach ENT-275 ein eigener Zug. Keine zusätzliche Attacke, kein Abfangen oder Zwang außerhalb der Abrede. Konkrete Umsetzung des HUD-Pfads gesondert beauftragen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "KAMPF-01",
+    "ENT-275"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-307",
+   "titel": "Gemeinsame Kampfgeometrie erst nach Klärung der Bewegungsregeln",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV3: C – Solo- und Gruppenkampfgeometrie später vereinheitlichen, erst nach fachlicher Klärung der Bewegung und Grenzen. Keine sofortige Übertragung der Partyliniengrenzen auf Solokämpfe, kein neuer Sprint, Bindung oder Abfangen. Eine passive Solo-Übersicht darf schon vorher relative Bänder zeigen, ohne unbekannte paarweise Positionen vorzutäuschen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-06",
+    "KAMPF-09",
+    "KAMPF-12",
+    "UI-01",
+    "ENT-273",
+    "ENT-275"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-308",
+   "titel": "Flächenangriff: Gegnerziel und räumliches Band unterscheiden",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV4: C – Ein ausdrücklich gewählter Gegner als Ziel eines Flächenangriffs darf bei geänderter Lage vor der eigenen Initiative weiterhin als Ziel gelten, sofern die Handlung dann legal ist. Ein ausdrücklich gewähltes räumliches Band bleibt die Wahl des Spielers und wird nicht still auf ein anderes Band umgelenkt. Vorschau weist auf voraussichtlich früher handelnde Gegner hin; keine Garantie bei unbekannter Initiative, keine Wiederbelebung von First Strike, kein stiller Zielersatz. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-01",
+    "KAMPF-06",
+    "KAMPF-09",
+    "UI-07",
+    "ENT-116"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-309",
+   "titel": "Typisierte Bedeutung und belegte Autorität statt wachsender Wortlisten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV5: C – Typisierte Meldungen aus vorhandenem Planner/Extractor mit konkreter Quelle und deterministischer Prüfung von Identität, Autorität, Legalität und Chronologie bevorzugen. Wörtliches Zitat allein beweist weder Sprecher noch Zustimmung. Bestehende sinnvolle Schutzprüfungen erhalten; keine pauschale semantische Freigabe und keine zusätzlichen regulären Modellaufrufe. Keine flächendeckende Neuarchitektur, sondern dort konsolidieren, wo konkrete Fehler belegt sind. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "PLAN-05",
+    "PLAN-06",
+    "TECH-14",
+    "NPC-02",
+    "ENT-276"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-310",
+   "titel": "Kompakte passive Kampfpositionsübersicht",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "FV6: B – Interaktive zweite Kampflinien-Bedienfläche durch kompakte passive Übersicht ersetzen. Keine zusätzlichen Zielbuttons, keine HP-Dopplung; bestehende Auswahl und Datenmodell erhalten, Zielmarkierung dezent. Bewegung nur bei belegter Positionsänderung; schmale Ansichten berücksichtigen. Keine mechanische Änderung der Geometrie, auch nicht im Solokampf. Ersetzt nur den Darstellungsanteil von ENT-275, mit FV2 gesonderter Präzisierung der Taktik. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "UI-01",
+    "UI-04",
+    "ENT-275"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-311",
+   "titel": "Ein autoritativer Reiseschritt für Halt und Fortsetzung",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-01: Reisehalt, Haltepunkt und Fortsetzung aus derselben autoritativen Etappe ableiten. Vorherige lokale Schritte, echter Halt/Unterwegs-Ereignis, Gefahrengruppe, ursprüngliches Ziel und Folgeaktionen konsistent behandeln; kein Ziel hinter dem Halt buchen, keine Zusatzfenster oder Pflichtzüge. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-02",
+    "WELT-09",
+    "PLAN-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-312",
+   "titel": "Temporäre PULSE-Verborgenheit getrennt von tatsächlicher Verborgenheit",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-02: Temporäre PULSE-Verborgenheit von tatsächlich fortbestehender Verborgenheit unterscheiden. Nur die vom konkreten Fenster verliehene Eigenschaft darf nicht unbegrenzt fortwirken; echte weiterhin verborgene Gegner und legitime Hinterhalte bleiben möglich. Wach-Gegenwert und bisherige Balance bleiben Beobachtungspunkte. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "WELT-01",
+    "WELT-11",
+    "KAMPF-08"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-313",
+   "titel": "Konsistente Mitreise und Eintrittsgruppe",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-03: Mitreise, Begleiterstatus und Eintrittsgruppe aus einem konsistenten Modell ableiten; ausdrückliches Alleingehen, Warten und echte Abwesenheit bleiben möglich. Ein tatsächlich folgender anwesender Begleiter wird nicht durch fehlendes Extractor-with zurückgelassen. Keine neue Begleiterverpflichtung. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "WELT-09",
+    "KAMPF-16"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-314",
+   "titel": "Gemeinsames Namens- und Sprecherevidenzmodell",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-04: Gemeinsames Namens- und Sprecherevidenzmodell; ein vorhandenes Zitat allein beweist keine Sprecherautorität. Gesprochene Selbstvorstellung, legitime Zuhörer, tatsächlich passende gelesene Dokumente, Namensprädikate, konkrete Aussage vor Abschied und perspektivische Erinnerungen zusammenhängend absichern. Keine neue Wortlistenarchitektur. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "NPC-02",
+    "NPC-13",
+    "PARTY-01",
+    "PLAN-06",
+    "ENT-276"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-315",
+   "titel": "Questarbeit, Anspruch und Auszahlung austrittspfadunabhängig",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-05: Questarbeit, erworbene Ansprüche und tatsächliche Auszahlung unabhängig vom Austrittspfad konsistent behandeln. Tatsächliche Bedingungen, idempotente Vestierung, gleiche Regel für gewöhnlichen und Sonderanteil, bestehende Zahlungen und Abwesenheit/Tod berücksichtigen. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "PARTY-01",
+    "ENT-274"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-316",
+   "titel": "Gute Produktpfade erhalten",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-06: Bestehende gute Produktpfade erhalten; keine flächendeckenden Refactorings ohne konkreten Nutzen. Insbesondere deterministische Event-/Fold-Wahrheit, tatsächliche Angriffslegalität, eine Linienberechnung, gemeinsame Geschichte als Projektion, Klickschutz und Modell-/Ansichtstrennung beibehalten. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-14",
+    "KAMPF-09",
+    "UI-07",
+    "NPC-14",
+    "ENT-273"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-317",
+   "titel": "Geometrieentscheidung getrennt von UI-Projektion",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-07: Solo- und Gruppengeometrie erst nach fachlicher Klärung vereinheitlichen; UI-Projektion unabhängig davon. Keine erfundene absolute Geometrie aus relativen Solobändern. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "KAMPF-06",
+    "KAMPF-12",
+    "UI-01"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
+    ]
+   ]
+  },
+  {
+   "id": "ENT-318",
+   "titel": "Strukturelle Fehler vor Content-Ausbau, Wartung gebündelt",
+   "art": "festgelegt",
+   "entscheider": "Nutzer (Fable-Code-Review, 01.12.2026)",
+   "gueltig": "gilt",
+   "grund": "GPT-FABLE-08: Bestätigte strukturelle Fehler vor weiteren Content-Erweiterungen beheben; reine Wartungsarbeiten mit passenden Paketen bündeln. Laufendes GPT-279-01–06-Korrekturpaket zuerst abgleichen, nur verbleibende Befunde beauftragen. Risikoangemessene Prüfungen statt Wiederholung aller Serien; kein Budget oder persönlicher Test durch Registerpflege freigegeben. Beschlossene Planungsrichtung, keine Produktimplementierungs- oder Budgetfreigabe durch diesen Dokumentationscommit.",
+   "aliase": [],
+   "seit": "01.12.2026 (Fable-Code-Review)",
+   "reaktivierung": "",
+   "siehe": [
+    "TECH-03",
+    "TECH-23",
+    "PLAN-05",
+    "ENT-304"
+   ],
+   "kennungen": [],
+   "belege": [
+    [
+     "Bestätigte Nutzerentscheidung nach GPT-Gegenreview",
+     "recherche/AVERETH_279_FABLE_CODE_REVIEW.md#bestaetigte-nutzerentscheidungen-fable-code-review"
     ]
    ]
   }

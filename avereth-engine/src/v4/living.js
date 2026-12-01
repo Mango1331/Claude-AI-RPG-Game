@@ -398,9 +398,11 @@ export const companiesHere = (s, root, floor) => (s.dungeons?.[root] ? companies
 export const slotSay = (sl) => `${sl.count > 1 ? `${sl.count} ${sl.species}${/s$/.test(sl.species) ? '' : 's'}` : sl.name ? `${titled(sl.name)} (${sl.species})` : `a ${sl.species}`}`;
 
 /** Once seen, the current cycle's individuals replace its design-time head count. */
-export function encounterRoster(s, slot) {
+export function encounterRoster(s, slot, only = null) {
     // .281 (ENT-347): an expired individual (its instance was renewed) is no part of a current roster
-    const ids = (slot.entities || []).filter((id) => !expiredOf(s, id));
+    // .282 K8 (GPT-281-E8-04): only = the individuals standing at this place (openEncountersAt ids): the dead and those
+    // standing elsewhere are no part of ENCOUNTER STANDING HERE
+    const ids = (slot.entities || []).filter((id) => !expiredOf(s, id) && (!only || only.includes(id)));
     if (!ids.length) return null;
     return ids.map(id => {
         const e = s.entities[id];
@@ -1316,7 +1318,7 @@ export function contextLines(s, content = null) {
         // the same individuals with their HP and status, never expired ones (openEncountersAt). Until .280 only the
         // extractor's catalog named them here; the narrator read "none established here yet"
         const standing = mine > 0 ? openEncountersAt(s, root, s.scene.at) : [];
-        if (standing.length) L.push(`ENCOUNTER STANDING HERE (the engine's) — ${standing.map((o) => encounterRoster(s, o.slot)).join(' | ')}: met before and not dealt with; they stand in this part, apart from him (not in the scene now). If the story brings them in, they are exactly these individuals with this HP and status. Only remaining opponents can appear. Do not add replacements.`);
+        if (standing.length) L.push(`ENCOUNTER STANDING HERE (the engine's) — ${standing.map((o) => encounterRoster(s, o.slot, o.ids)).join(' | ')}: met before and not dealt with; they stand in this part, apart from him (not in the scene now). If the story brings them in, they are exactly these individuals with this HP and status. Only remaining opponents can appear. Do not add replacements.`);
         if (f.cleared?.turn === s.turn && f.cleared.credit === 'pc') L.push(`LEVEL ${Math.max(1, mine)} CLEARED NOW — show it in the world: ${x.floors[Math.max(1, mine)].manifest}.`);
         const taken = f.slots.filter((sl) => sl.taken && !sl.told);
         if (taken.length) L.push(`SIGNS OF OTHERS — ${taken.map((sl) => `${sl.name ? titled(sl.name) : `the ${sl.species}s`} of this level ${sl.count > 1 ? 'were' : 'was'} already dealt with by ${(x.parties.find((p) => p.id === sl.taken.party) || {}).name || 'another company'} earlier`).join('; ')}: remains, scorch marks, tracks; nothing of it is his.`);

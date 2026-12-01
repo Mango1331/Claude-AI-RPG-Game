@@ -285,15 +285,31 @@ export function settlementVisited(state, town) {
  * Only a settlement with a content character. Booked facts only (the outcome and the state), never prose.
  * @returns {{town: string, first: boolean, why: 'arrival'|'start'} | null}
  */
+/**
+ * .282 K8 (GPT-281-E13-01/02): the steps of this turn he may reach, in their order: his GO and journey.continue steps the
+ * engine authorized, up to the first one refused, stopped (a trap's, a way's) or halted on the road (the leg PULSE
+ * decided): a refusal or a halt ends the chain where it stands, the steps before it stay. Booked facts only.
+ */
+export function arrivalChain(outcome) {
+    const gos = outcome?.auth?.gos || [];
+    const pulse = outcome?.auth?.pulse;
+    const out = [];
+    for (const r of (outcome?.resolutions || []).filter((x) => x.type === 'go' || x.type === 'journey.continue')) {
+        if (r.status !== 'authorized') break;
+        const step = gos.find((g) => g.seq === r.seq);
+        if (!step || step.stop || step.halt || (pulse?.halt && (pulse.leg == null || pulse.leg === step.seq))) break;
+        out.push(step);
+    }
+    return out;
+}
 export function characterOccasion(state, content, outcome) {
     const here = settlementOf(state, state.scene?.at);
-    const gos = outcome?.auth?.gos || [];
-    const last = (outcome?.resolutions || []).filter((r) => r.type === 'go').at(-1);
-    const step = last?.status === 'authorized' ? gos.find((g) => g.seq === last.seq) : null;
-    const to = step?.to && state.places?.[step.to] ? step.to : null;
+    // the place the chain ends at (a round trip back to where he is gives none; one line at most)
+    const step = arrivalChain(outcome).filter((g) => g.to && state.places?.[g.to]).at(-1) || null;
+    const to = step?.to || null;
     const dest = to ? settlementOf(state, to) : null;
     if (to && dest !== here) {
-        if (!dest || gos.some((g) => g.stop || g.halt) || outcome?.auth?.pulse?.halt || !settlementCharacter(content, dest)) return null;
+        if (!dest || !settlementCharacter(content, dest)) return null;
         return { town: dest, first: !settlementVisited(state, dest), why: 'arrival' };
     }
     const firstStory = state.creation?.turn != null && state.turn === state.creation.turn + 1;

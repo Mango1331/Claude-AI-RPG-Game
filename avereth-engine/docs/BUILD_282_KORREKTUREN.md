@@ -133,3 +133,23 @@
 **Angepasste Tests (S6/S7/E6-02, begründet).** `patch9a` (Bandit „short sword“ und Bauer „rusty knife“ nach der gemeinsamen Tabelle), `r281_e1` (gezeigte „fine longsword“ jetzt mit Profil F/fine; zusätzlich „a sword“ → E), `patch3` (aufgenommener Stab wird als Objekt getragen).
 
 **Grenzen.** Stärke neuer E-Abenteurer und F-Gegner mit Qualitätswaffen ist Beobachtungspunkt der natürlichen Abnahme (keine weitere Balanceänderung).
+
+---
+
+## K8 – Reisechronologie, Dungeon-Roster und Ankunftskette
+
+**Änderungen (`v4/world.js`, `v4/living.js`, `v4/settlement.js`, `context.js`).**
+- Haltgrenze: Eine Ankunft am Ziel eines früheren Schritts gilt nur vor dem gebuchten Halt (Rückkehr nach dem Halt ist ein Schritt darüber hinaus; E2-01). Eine erzwungene Verlagerung umgeht den Straßenhalt nur mit ihrem Beleg (`forcedRelocation`), nicht mit bloßem `forced_by`-Text (E2-02).
+- Etappenstart: Haltegruppe und Unterwegspunkt nur, wenn der Start der Etappe (Ziel des vorigen Schritts) in dieser Antwort als erreicht gilt (E2-03, Teil K8.2).
+- Mitreise: Eine Ankunft nimmt nur die Begleitung des Schritts mit, den sie beendet (bzw. der Etappe unterwegs), nie die aller Schritte der Nachricht (E2-04).
+- Reservierte Begegnung: Auch in einer vor der Erneuerung besuchten Sektion steht die für die stehende Instanz platzierte Begegnung da, wenn die Erzählung sie nicht bringt (E3-04).
+- ENCOUNTER STANDING HERE nennt nur die dort stehenden Individuen (`openEncountersAt`-IDs), nicht Tote oder anderswo Stehende (E8-04).
+- `settlement.js arrivalChain`: Siedlungszeile und Ankunftskarte lesen die geordnete Kette erreichbarer Schritte (GO und `journey.continue`); Verweigerung oder Halt beenden die Kette an ihrer Stelle; höchstens eine Zeile (E13-01/02).
+
+**Befunde erledigt:** GPT-281-E2-01/02, E2-03 (Rest), E2-04, E3-04, E8-04, E13-01/02. Teilweise: E2-05 (Zeit wird weiterhin nur an tatsächlich gebuchten Ankünften gebucht; ein eigener Rotfall wurde nicht gefunden).
+
+**Rot/Grün.** `tests/v4/r282_k8.test.js` (2 Tests): auf `8d49ec3a` 2/2 rot, jetzt grün; `k279_gpt278` um den unbelegten `forced_by`-Fall ergänzt (rot auf `8d49ec3a`). Schritt-/Mitreise-/Startkorrekturen ohne eigene Rotprobe, abgesichert durch 2.720 Reise-, Dungeon- und Siedlungstests (grün).
+
+**Angepasste Tests.** `k279_gpt278` „a forced move stands“: der erzwungene Weg trägt jetzt seinen Beleg aus der Antwort („march him … into“); ein bloß behaupteter bleibt am Halt.
+
+**Grenzen / zurückgestellt.** E3-03 (Dungeon-GO mit Begegnung am Endpunkt als Halt, `viaStop` nach erreichtem Halt) nicht klein reproduziert – als Beobachtungspunkt geführt, kein Umbau. Erzwungene Verlagerungen mit Verben außerhalb des bestehenden Belegleser-Vokabulars werden am Halt abgelehnt (Korrekturzeile; Beobachtungspunkt).

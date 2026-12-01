@@ -55,8 +55,14 @@ test('GPT-278-01: the halt is the interrupted step\'s: several steps, the later 
     // a move the story forces on him (the riders drive him off the road) is no arrival of his own
     const f = await onTheRoad();
     await withForce(OPEN('danger'), () => say(f, '*I continue my journey*', { type: 'journey.continue', quote: 'I continue my journey' }));
-    const rf = await f.reply('The riders drive him at spearpoint down the road and into Blackgate\'s lock-up yard.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: BG, with: null, forced_by: 'the riders drive him at spearpoint into Blackgate' }] });
+    // .282 K8 (GPT-281-E2-02): a move the story forces on him is one by its evidence (the reply's own words of it)
+    const rf = await f.reply('The riders march him at spearpoint down the road and into Blackgate\'s lock-up yard.', { expected: { 1: { arrived: false, at: null, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: BG, with: null, forced_by: "The riders march him at spearpoint down the road and into Blackgate's lock-up yard" }] });
     assert.ok(!rules(rf).includes('road_halt'), 'forced movement is not his journey');
+    // an unproven claim of force is no way past the halt (until .281 any forced_by text let the arrival through)
+    const u = await onTheRoad();
+    await withForce(OPEN('danger'), () => say(u, '*I continue my journey*', { type: 'journey.continue', quote: 'I continue my journey' }));
+    const rg = await u.reply('He walks on to Blackgate.', { expected: { 1: { arrived: true, at: BG, with: null } }, deltas: [{ seq: 1, type: 'arrive', at: BG, with: null, forced_by: 'the riders drive him at spearpoint into Blackgate' }] });
+    assert.ok(rules(rg).includes('road_halt'), 'until .281: an unproven forced_by passed the halt');
 });
 
 test('GPT-278-01: a place an earlier step of the message reached before the halted one stands; nothing beyond the halt', async () => {

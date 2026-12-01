@@ -37,7 +37,7 @@ import { isV2 } from './v4/contract_terms.js';
 import { envelopeBlock } from './v4/envelope.js';
 import { sceneHandle } from './v4/scene_handles.js';
 import { paidLodging, ammoStacks, offerLocationWhy, leftText } from './v4/trade.js';
-import { settlementLife, gearTradeTurn, characterOccasion, characterLine } from './v4/settlement.js';
+import { settlementLife, gearTradeTurn, characterOccasion, characterLine, arrivalChain } from './v4/settlement.js';
 import { profileOf, sourceText, gearText, gearMarketText } from './v4/items.js';
 import { DEFAULT_FLEX_BUDGET, LEGACY_ORDER, REGISTER, PROVIDER, packPlan, situationProfile } from './context_sources.js';
 
@@ -1523,11 +1523,12 @@ function interlocutorScores(state, input, lastReply, outcome) {
  */
 export function arrivalPeople(state, outcome, input = '') {
     if (outcome?.kind !== 'v4') return null;
-    const last = (outcome.resolutions || []).filter((r) => r.type === 'go').at(-1);
-    const gos = outcome.auth?.gos || [];
     // .278 B1 (K-4): no arrival card where a halt on the road stops him short (a passing event keeps it)
-    if (!last || last.status !== 'authorized' || gos.some((g) => g.stop || g.halt) || outcome.auth?.pulse?.halt) return null;
-    const step = gos.find((g) => g.seq === last.seq);
+    // .282 K8 (GPT-281-E13-02): the place the ordered chain of his reachable steps ends at (settlement.js arrivalChain: a
+    // halt or a refusal ends it where it stands), never the message's last GO alone
+    const step = arrivalChain(outcome).filter((g) => g.to).at(-1);
+    if (!step) return null;
+    const last = { seq: step.seq };
     const offered = outcome.known_at?.[String(last.seq)] || [];
     // .281 Etappe 11 (C-2, Fachplan C §4.6, §8.2; ENT-91): the people who said they would be at the destination now
     // (knowledge.js plansAt, at the clock of this turn: the reply books the time of the way): a plan prefers ONE of its

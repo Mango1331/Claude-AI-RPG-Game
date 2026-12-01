@@ -11,6 +11,8 @@ import { FUNCTIONAL } from './knowledge.js';
 import { skillOf } from './content.js';
 import { promotionPp } from './skills.js';
 import { passiveSlots } from './passives.js';
+import { BANDS, hash32 } from './util.js';
+import { placeLabel } from './v4/place_book.js';
 
 const AWARENESS = new Set(['unaware', 'suspicious', 'aware']);
 // V3: offered|active|completed|failed; Runtime V4 adds the listing states of a Guild board and giving up
@@ -180,8 +182,164 @@ export function validateState(state, content) {
             || !['killed', 'killed_or_fled'].includes(q.count_rule) || q.objectives?.length !== 1
             || q.objectives[0].verb !== 'DEFEAT' || !isInt(q.objectives[0].qty) || q.objectives[0].qty < 1)) p.push(`quest ${q.id} has invalid fixed count rule`);
     }
+    for (const check of Object.values(STATE_REGIONS)) check(state, content, p);
     if (!isInt(state.rng.n) || state.rng.n < 0) p.push(`rng counter ${state.rng.n}`);
     return p;
+}
+
+/**
+ * .281 F4a (Fachplan F §7.1 I8, §7.2 Stufe 1; Beleg 07 §3): the state checks the research prototype found missing, one
+ * entry per region of the state. Each reads only and reports what a whole fold must never hold. A later stage adds the
+ * checks of its own region here (dungeon roster and floor instance, expiry, credit, world anchors), so validateState
+ * stays the one list of what the engine guarantees after every fold.
+ */
+export const STATE_REGIONS = {
+    // S1: one place of a name in one parent: a place named again is that place, never a second one (.277 E1-B,
+    // src/v4/place_book.js resolvePlaceRef; the same comparison form of the name)
+    places(state, content, p) {
+        const seen = new Map();
+        for (const place of Object.values(state.places || {})) {
+            const name = placeLabel(place.name);
+            if (!name) continue;
+            const key = `${place.parent ?? ''}|${name}`;
+            if (seen.has(key)) p.push(`places ${seen.get(key)} and ${place.id} are both "${place.name}" in ${place.parent ?? 'no parent'}`);
+            else seen.set(key, place.id);
+        }
+    },
+    // S2 and the other side of the inventory mirror (Fachplan F supplement "F0/F4a – gezielter Integritätsschutz"; the
+    // object side is checked above): a thing that is still there is there at least once, whole, and has one holder; an
+    // object Alaric's sheet lists (objects are "obj.…", never a template id: src/v4/domain.js mirror) exists
+    objects(state, content, p) {
+        for (const o of Object.values(state.objects || {})) {
+            if (o.holder?.consumed) continue;
+            if (o.qty !== undefined && !(isInt(o.qty) && o.qty >= 1)) p.push(`object ${o.id} quantity ${o.qty}`);
+            if (o.holder?.entity && o.holder?.loc) p.push(`object ${o.id} has two holders`);
+        }
+        for (const id of Object.keys(state.entities.pc?.sheet?.inventory || {}))
+            if (id.startsWith('obj.') && !state.objects?.[id]) p.push(`inventory ${id} names no object`);
+    },
+    // S3 (identity; the separation itself is a hint, stateHints) and S4: a member of his party is a person of the world,
+    // never at two places at once (waiting elsewhere and present here); a party claim is paid at most what it is owed
+    party(state, content, p) {
+        for (const [who, m] of Object.entries(state.party?.members || {})) {
+            if (state.entities[who]?.kind !== 'npc') p.push(`party member ${who} is no person of the world`);
+            if (m.mode === 'wait' && m.at && m.at !== state.scene.at && state.scene.present.includes(who)) p.push(`party member ${who} waits at ${m.at} and is present at ${state.scene.at}`);
+        }
+        for (const [id, r] of Object.entries(state.party?.claims || {}))
+            if (!isInt(r.amount) || !isInt(r.paid) || r.paid < 0 || r.paid > r.amount) p.push(`party claim ${id}: paid ${r.paid} of ${r.amount} cp`);
+    },
+    // S6: a fighter's band is one of the bands; on a fight's line (.279 K4) every fighter has a whole position within its
+    // edges and every position belongs to a person or creature of the world (present bystanders stand on it too)
+    combat(state, content, p) {
+        const enc = state.encounter;
+        if (!enc) return;
+        for (const [id, c] of Object.entries(enc.combatants || {})) if (c.current?.band != null && !BANDS.includes(c.current.band)) p.push(`combatant ${id} band ${c.current.band}`);
+        const line = enc.line;
+        if (!line?.x) return;
+        for (const [id, x] of Object.entries(line.x)) {
+            if (!state.entities[id]) p.push(`combat line position of missing ${id}`);
+            if (!isInt(x) || x < line.lo || x > line.hi) p.push(`combat line position ${id} ${x} outside ${line.lo}..${line.hi}`);
+        }
+        for (const id of Object.keys(enc.combatants || {})) if (!Object.hasOwn(line.x, id)) p.push(`combatant ${id} has no place on the combat line`);
+    },
+    // S7: an offer's lines and a bid are whole, positive quantities at prices of zero or more (or no price yet)
+    offers(state, content, p) {
+        for (const o of Object.values(state.offers || {})) {
+            if (o.price_cp != null && !(isInt(o.price_cp) && o.price_cp >= 0)) p.push(`offer ${o.id} price ${o.price_cp}`);
+            for (const l of o.lines || []) {
+                if (l.qty != null && !(isInt(l.qty) && l.qty >= 1)) p.push(`offer ${o.id} line ${l.id} quantity ${l.qty}`);
+                if (l.price_cp != null && !(isInt(l.price_cp) && l.price_cp >= 0)) p.push(`offer ${o.id} line ${l.id} price ${l.price_cp}`);
+            }
+        }
+    },
+};
+
+/**
+ * .281 F4a: what a person should look at, but a legitimate history can hold (never an integrity problem, never counted
+ * on the status line): S3 a following member who is not with Alaric outside a fight (a real separation, .279 K5.3);
+ * a source of his career recorded again (src/v4/feats.js: counted once, the repetition noted).
+ */
+export function stateHints(state) {
+    const h = [];
+    if (!state.meta?.started) return h;
+    for (const [who, m] of Object.entries(state.party?.members || {}))
+        if (m.mode === 'follow' && state.entities[who] && state.entities[who].status !== 'dead' && !state.scene.present.includes(who) && !state.encounter)
+            h.push(`party member ${who} follows but is not with Alaric at ${state.scene.at}`);
+    for (const r of state.career?.repeated || []) h.push(`career source ${r.source} recorded again at turn ${r.turn} (counted once)`);
+    return h;
+}
+
+/**
+ * .281 F4a (Fachplan F §7.2 Stufe 1, §7.3; Beleg 07 §4–5): the linear scan of a campaign's log. The caller hands it the
+ * events of each active message (host.js messageEvents: the active message and its active swipe only; an identical
+ * record in another swipe's swipe_info is an alternative and never read). What is booked once is booked once in the
+ * whole log: the same key in two active messages is a second booking (and within one record too). Keys: a contract's
+ * creation, Guild payout and quest XP per person; an encounter's end; the loot of a body; a gift; an identity (person,
+ * object, place); a career source (src/v4/feats.js). Player turns count upwards and time never runs backwards (L1).
+ * Records without dice (gift, party) have only these keys; double dice are the RNG check of the replay Prüfer.
+ * A later stage adds its keys to LOG_KEYS (world anchors, deeds). Reads only; nothing here blocks a game.
+ */
+export const LOG_KEYS = {
+    'quest.created': (d) => d.quest?.id && [`quest:${d.quest.id}`, `contract ${d.quest.id} created twice`],
+    'transaction.completed': (d) => (d.from === 'guild' && d.quest ? [`payout:${d.quest}`, `Guild payout for ${d.quest} twice`]
+        : d.gift?.id ? [`gift:${d.gift.id}`, `gift ${d.gift.id} booked twice`] : null),
+    'xp.changed': (d) => d.quest && [`questxp:${d.quest}/${d.id}`, `quest XP for ${d.quest} to ${d.id} twice`],
+    'encounter.ended': (d) => d.id && [`ended:${d.id}`, `encounter ${d.id} ended twice`],
+    'entity.updated': (d) => d.set?.looted && [`looted:${d.id}`, `${d.id} looted twice`],
+    'entity.created': (d) => d.entity?.id && [`entity:${d.entity.id}`, `person ${d.entity.id} created twice`],
+    'object.created': (d) => d.object?.id && [`object:${d.object.id}`, `object ${d.object.id} created twice`],
+    'place.created': (d) => d.place?.id && [`place:${d.place.id}`, `place ${d.place.id} created twice`],
+    'career.recorded': (d) => d.source && [`career:${d.source}`, `career source ${d.source} recorded twice`],
+};
+
+export function createLogScan() {
+    const first = new Map();
+    const problems = [];
+    let turn = null;
+    return {
+        problems,
+        /** The events of one active message, as the fold reads them. */
+        events(events, where) {
+            for (const e of events || []) {
+                const d = e?.d || {};
+                const key = LOG_KEYS[e?.t]?.(d);
+                if (key) {
+                    if (first.has(key[0])) problems.push(`${where}: ${key[1]} (first at ${first.get(key[0])})`);
+                    else first.set(key[0], where);
+                }
+                if (e?.t === 'turn.begun') {
+                    if (turn !== null && !(d.turn > turn)) problems.push(`${where}: turn ${d.turn} after turn ${turn}`);
+                    turn = d.turn;
+                }
+                if (e?.t === 'time.advanced' && !(d.minutes >= 0)) problems.push(`${where}: time runs backwards (${d.minutes} minutes)`);
+                if (e?.t === 'party.claim' && !(isInt(d.paid) && isInt(d.amount) && d.paid >= 0 && d.paid <= d.amount)) problems.push(`${where}: party claim ${d.id} paid ${d.paid} of ${d.amount} cp`);
+            }
+        },
+        /**
+         * S8: a played player message whose record is still folded holds the text it was booked for. An edit made through
+         * the engine's handler leaves it unplayed (src/v4/runtime.js onEditedV4) and the fold no longer reads it; a text
+         * changed without the handler (the extension off) would keep an old booking under a new text.
+         */
+        input(msg, record, events, where) {
+            if (msg?.is_user && events?.length && typeof record?.input_hash === 'string' && record.input_hash !== hash32(msg.mes))
+                problems.push(`${where}: the player's text is no longer the one its record was booked for`);
+        },
+    };
+}
+
+/**
+ * The scan of a whole chat: eventsOf (host.js messageEvents) and recordOf (host.js rec) are the host's own readers, so this
+ * layer reads the active messages exactly as the fold does.
+ */
+export function scanChat(chat, { eventsOf, recordOf }, end = chat.length) {
+    const scan = createLogScan();
+    for (let i = 0; i < Math.min(end, chat.length); i++) {
+        const events = eventsOf(chat[i]);
+        if (!events.length) continue;
+        scan.input(chat[i], recordOf(chat[i]), events, `message ${i}`);
+        scan.events(events, `message ${i}`);
+    }
+    return scan.problems;
 }
 
 // ---------------------------------------------------------------------------------------------- JSON Schema subset

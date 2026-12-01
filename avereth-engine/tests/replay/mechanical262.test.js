@@ -1,17 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engineAt,loadCorpus} from '../../tools/replay/replay.mjs';
-import {checkEvents} from '../../tools/replay/mechanical_invariants.mjs';
+import {checkEvents,checkRecord} from '../../tools/replay/mechanical_invariants.mjs';
 import {ownershipViolation} from '../../src/v4/ownership.js';
 const E=await engineAt();
 test('original historical event transitions satisfy mechanical accounting',()=>{
     for(const run of loadCorpus()){
+        // .281 F4a: the same checks of each record against the state before it, applied to that state right after
+        // (checkRecord: "check, then apply", no copy of the state per record; Fachplan F §7.2)
         let s=E.state.emptyState();
-        for(const [i,m] of run.chat.entries()){
-            const events=E.host.messageEvents(m);
-            checkEvents(E,s,events,run.source.label+'#'+i);
-            for(const e of events)E.state.applyEvent(s,e);
-        }
+        for(const [i,m] of run.chat.entries()) checkRecord(E,s,E.host.messageEvents(m),run.source.label+'#'+i);
     }
 });
 test('corrupted receipts, ownership and revisions are detected',()=>{

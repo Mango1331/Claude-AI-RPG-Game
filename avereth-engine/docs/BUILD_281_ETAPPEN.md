@@ -10,9 +10,9 @@ Zielbuild: 4.3.0-c.6.6.281 (Version und Vertragsrevision erst in Etappe 14).
 
 | Etappe | Inhalt | Status | Commit |
 |---|---|---|---|
-| 0 | Übernahme, Befundmatrix, F-M0 (offline, Teil) | abgeschlossen | dieser Commit |
-| 1 | Integritätsbasis F0, F4a, T6 | offen (nächste) | |
-| 2 | Reise: eine autoritative Etappe | offen | |
+| 0 | Übernahme, Befundmatrix, F-M0 (offline, Teil) | abgeschlossen | `5f31ed8f` |
+| 1 | Integritätsbasis F0, F4a, T6 | abgeschlossen | dieser Commit |
+| 2 | Reise: eine autoritative Etappe | offen (nächste) | |
 | 3 | Dungeon-Lebenszyklus, Räumungsaufträge | offen | |
 | 4 | Evidenz, Party, Kampfauswahl | offen | |
 | 5 | Handel, Besitz, Benutzen | offen | |
@@ -120,4 +120,54 @@ Kurzproben der Analysen (nicht ins Produkt übernommen): Dungeon `p_flucht_reset
 
 **Neue Tests:** keine (keine Produktänderung). **Entscheidungsbedarf:** keiner neu.
 
-**Nächste offene Etappe:** 1.
+
+---
+
+## Etappe 1 – Integritätsbasis F0, F4a, T6
+
+**Umfang.** F0-Bestandskorrekturen (1)–(4), T6 (ENT-367) und F4a Prüfstufen 1 und 2 (Fachplan F §7, §10.3; ENT-269/328/340/341). Keine Vertragsversion angehoben, kein Schalter, Narratorvertrag unverändert, keine Balanceänderung, keine Save-Migration. Speicherform, Speichervorgänge und Revisionsdienst sind unverändert.
+
+**F0 (Teil A).**
+- (1) Verschachtelte Nullfelder im Extractor-Parser: Weglassen ist jetzt gleich explizitem null. Pflichtfelder bleiben Fehler.
+- (2) Eine doppelte Vertragsanlage `quest.created` wird nicht still überschrieben: Audit-Zeile am Vertrag, der Prüfer und der Logschlüssel lehnen sie ab, kein Fold-Stopp (ENT-340, begründete Abweichung von „Reducer wirft“).
+- (3) `branch_register` wird jetzt ausgegeben.
+- (4) `randomId` mit Fallback; ohne Web Locks erscheint ein ehrlicher Hinweis (ENT-330).
+
+**T6 (Teil A).** `coin.changed` und `xp.changed` werden im Fold gegen Vorwert plus Änderung geprüft (`host.js absoluteMismatch`). Ein gelöschter früherer Kauf sperrt den Fold vor dem nächsten Commit; `value` wird nie durch `delta` ersetzt.
+
+**F4a Stufe 1.**
+- Linearer Prüfer `checkRecord`/`checkChat` in `tools/replay/mechanical_invariants.mjs` nach „prüfen, dann anwenden“, ohne Klon je Record.
+- Logscan `createLogScan`/`scanChat` mit Schlüsseltabelle `LOG_KEYS` in `src/validate.js`: quest.created, Gildenauszahlung, Quest-XP, gift.id, Encounter-Ende, Beute je Entität, Identitäten, Karrierequelle; dazu L1 und party.claim bezahlt ≤ Anspruch.
+- S8: Spielertext gleich input_hash.
+- `validateState`-Regionen `STATE_REGIONS` (S1, S2, Inventarspiegel `obj.`, S3-Identität, S4, Anspruch, S6, S7), erweiterbar für Roster, Ablauf, Gutschrift und Anker. `stateHints` meldet S3-Trennungen und Karriere-Wiederholungen nur als Hinweis.
+- Ergebnis: 44 Chats (Replay-Korpus, moderner Korpus, User22) mit 3.835 Records und 2.082 Spielergrenzen ohne Verstoß in 1,1 s; der lineare Zustand ist gleich dem Produkt-Fold. `mechanical262` läuft linear in 0,22 s statt 2,35 s.
+- Präzisiert: Auf der Kampflinie stehen auch Anwesende (`startLine`), deshalb wird nur die Existenz geprüft. Band gleich Projektion ist keine Invariante. Inventarspiegel nur für `obj.`-Schlüssel.
+
+**Echter Fehler, gefunden von S1.** `guild.js habitatPlace` verglich `normText`: „the X“ ergab einen zweiten Jagdort neben „X“ (Fixture batch26). Fix: `placeLabel` des Ortsbuchs (E1-B). Korpusprobe über 117 Chats: nur batch26 betroffen. modern-Replay bytegleich zu base280.
+
+**career.recorded.** Zählt weiter einmal je source, notiert eine Wiederholung aber in `career.repeated` (sichtbar in Hinweisen und #audit); der Prüfer lehnt sie ab.
+
+**#audit (F-P10 A).** Zeigt validateState, Hinweise und Logscan, nur auf Befehl und lazy, reine Anzeige.
+
+**F4a Stufe 2.**
+- Alle Doppelbuchungsklassen werden erkannt, inklusive Geschenk nach 7 Gutschriften, Record-Kopie ohne Würfel und Edit ohne Handler.
+- M4′, M3′ und M5 über die echten Handler: gesperrt oder ganz und gültig; Wiederherstellung und Rückswipe bytegleich; Regenerate ohne Modellaufruf.
+- M6 auf User22: Am Ausgangsstand ließen 4 von 61 Löschpunkten einen ganzen Fold auf kaputtem Zustand zurück. Behoben nach T6-Prinzip: `encounter.updated` verlangt den laufenden Kampf, `stat.assigned` verlangt genug freie Punkte; 0 Treffer auf 117 gültigen Chats.
+- Offen und benannt (`OPEN_M6`): Abweichung des Kampfschnappschusses vom Bogen (M37). Das ist nur ein Zustandsbefund; eine Sperre darauf wurde erprobt und verworfen, weil sie einen gültigen Mechaniktest sperrte. Gehört zu F1/F12-3.
+
+**Rot/Grün.**
+- `tests/v4/r281_f0.test.js`, `tests/v4/r281_integrity.test.js` (Teil A): rot an 502b4c76, jetzt grün.
+- `tests/v4/r281_invariants.test.js` (6 Tests): an 502b4c76 alle rot, bei Stufe 1 und Logscan als fehlende neue Mechanik; jetzt grün.
+- `tests/v4/r281_mutations.test.js` (3 Tests): 2 rot, M4′/M3′/M5 auch am Ausgangsstand grün (Schutzgrenze); jetzt grün.
+- 236 betroffene Testdateien: 2.647/2.647 grün.
+- Angepasst mit Begründung: `fix153_gear_identity` (genau zwei historische S1-Paare), `patch9d` (`career.repeated`), `mechanical262` (`checkRecord`).
+- Mehrzeit in npm test ca. +1,8 s.
+
+**Offen (kein Entscheidungsbedarf).**
+- M6 allgemein, gehört zu F1/F12-3: Kurzprobe auf 8 Chats ergab 35 von 861 Löschpunkten ganz aber ungültig (HP/MP über Maximum, gelöschtes Ziel, S4, Fakten oder Objekte gelöschter Personen, Schnappschuss).
+- S6: Band gleich Linie nicht untersucht.
+- Historische S1-Doppelorte erscheinen in der Statuszeile (nur Anzeige).
+- T6-Grenze `guild.promoted`.
+- `replay:check` und die volle Suite laufen in Etappe 14.
+
+**Nächste offene Etappe:** 2.

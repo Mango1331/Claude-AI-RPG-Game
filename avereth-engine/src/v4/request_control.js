@@ -1,3 +1,4 @@
+import { randomId } from '../util.js';
 // Physical transport leases, not game state. A local abort never proves remote completion.
 export const capacityError = (message = 'Remote completion is unknown. No automatic retry was sent.') =>
     Object.assign(new Error(message), { code: 'LLM_CAPACITY_BLOCKED', retryable: false });
@@ -41,7 +42,7 @@ export function createRequestControl({ storage, locks, capacity = 4, changed = (
         const work = serial(key, async () => {
             if (signal?.aborted) throw Object.assign(new Error('Cancelled before dispatch'), { name: 'AbortError' });
             if (read(key).leases.length) throw capacityError();
-            const id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+            const id = randomId(); // .281 F0: the shared id with its fallback (src/util.js)
             const previousAttempt = (read(key).attempts || []).findLast(a => a.origin_chat === meta.origin_chat && a.input_id === meta.input_id && a.revision === meta.revision && a.phase === meta.phase);
             const lease = { ...meta, id, request_id:id, capacity_key:key, attempt:(previousAttempt?.attempt || 0)+1, weight, status: 'active' };
             write(key, { ...read(key), leases: [lease], attempts:[...(read(key).attempts || []).slice(-31),{...lease,started:Date.now()}] });

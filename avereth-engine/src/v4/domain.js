@@ -233,9 +233,18 @@ export function applyDomainEvent(state, e) {
             state.services = [...(state.services || []), { ...(d.id ? { id: d.id } : {}), ...(d.patient?{patient:d.patient}:{}), service: d.service, by: d.by ?? null, at: d.at ?? null, turn: d.turn ?? state.turn, minute: state.clock.minute, ...(sold || {}) }].slice(-10);
             break;
         }
-        case 'quest.created':
+        case 'quest.created': {
+            // .281 F0 (Fachplan F §10.3, ENT-340): a contract is created once. Both producers pick a free id before they
+            // book (Guild board: guild.js bookBoard; a private job: world.js questOffer). A repetition in a stored history
+            // is read as the fold always read it (no fold stop, the same state for every whole history), but no longer
+            // silently: the contract it replaced is named in the new one's audit, and the Prüfer
+            // (tools/replay/mechanical_invariants.mjs) refuses it.
+            const prior = state.quests[d.quest.id];
             state.quests[d.quest.id] = clone(d.quest);
+            if (prior) state.quests[d.quest.id].audit = [...(d.quest.audit || []),
+                `quest.created repeated at turn ${state.turn}: replaced the ${prior.status} contract of the same id`].slice(-5);
             break;
+        }
         case 'quest.status': {
             const q = state.quests[d.id];
             if (!q) throw new Error(`unknown quest ${d.id}`);

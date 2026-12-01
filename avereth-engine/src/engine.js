@@ -95,7 +95,7 @@ export function startCampaign(content, { seed = newSeed(), firstMessage = '', ru
  * Resolve the player's message. Deterministic for a given (state, input).
  * @returns {{events, outcome, command: null|{panels, llm}, intent, situations, state}}
  */
-export function playerTurn(state, content, input, { msg = null, intent: parsed = null, c = false } = {}) {
+export function playerTurn(state, content, input, { msg = null, intent: parsed = null, c = false, auditLog = null } = {}) {
     if (!state.meta.started) throw new Error('campaign not started');
     const s = clone(state);
     const dice = Dice.from(s);
@@ -112,7 +112,7 @@ export function playerTurn(state, content, input, { msg = null, intent: parsed =
         kind: 'no_target', skill: intent.skill, ref: entityLabel(s, intent.target), dead: s.entities[intent.target]?.status === 'dead',
     };
     if (intent.kind === 'command') {
-        const r = runCommands(s, content, text);
+        const r = runCommands(s, content, text, { auditLog });
         for (const e of r.events) emit(e);
         return { events, outcome: null, command: { panels: r.panels, llm: r.llm }, intent, situations: [], state: s };
     }

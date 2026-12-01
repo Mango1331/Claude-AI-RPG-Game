@@ -16,6 +16,7 @@ import { lifeStageOf } from './population.js';
 import { rankOf, rankIndex } from '../derived.js';
 import { slug, normText, hash32 } from '../util.js';
 import { itemProfile } from './items.js';
+import { placeLabel } from './place_book.js';
 import { hallOf, hallOfSettlement, settlementOf, realmOf, heldBy, membership, listingsOf, boardKey, today, contracts, supportedRanks, placeName, validEncounterLevels, namesKind, namesPeople, peopleNamed, sameKinds, namesYoung, sameSpecies } from './domain.js';
 
 export const REGISTRATION_OFFER = 'offer.registration';
@@ -641,7 +642,10 @@ function townSite(s, branch, where) {
 }
 function habitatPlace(s, need, where) {
     const realm = realmOf(s, need.branch);
-    return Object.values(s.places).filter(p => normText(p.name) === normText(where) && realmOf(s, p.id) === realm);
+    // .281 F4a (validateState S1, .277 E1-B): the hunt site of a later notice is the place of that name, compared as the
+    // place book compares names ("the Hollow Gorge cliff nests" is Hollow Gorge cliff nests); until .280 the article
+    // made a second place of the same name in the realm (fixture batch26_gear_alias, M5/M93 and M47/M147)
+    return Object.values(s.places).filter(p => placeLabel(p.name) === placeLabel(where) && realmOf(s, p.id) === realm);
 }
 const introAnchor = a => !!a && a.hp <= 35 && a.atk <= 10;
 const introAnchors = content => [...content.anchors.values()].filter(introAnchor).map(a => a.id);

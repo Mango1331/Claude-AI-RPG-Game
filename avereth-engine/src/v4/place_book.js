@@ -15,6 +15,8 @@ import { settlementOf } from './domain.js';
 import { isRoom, roomKnown, trueDungeonOf, dungeonOf } from './dungeon.js';
 
 const label = (t) => normText(t || '').replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(?:the|a|an) /, '');
+/** .281 F4a: the one comparison form of a place name (validateState S1 reads the same names the resolver reads). */
+export const placeLabel = label;
 const significant = (l) => l.split(' ').filter((w) => w.length > 2 && !['the', 'and', 'old'].includes(w));
 
 /** May a model name this place, may Alaric choose it: it exists and he knows it (a room only once he knows that room). */

@@ -9,6 +9,7 @@ import { actionInputHash, actionInputOf } from './action_input.js';
 // assistant record is only applied while its text_hash matches the message text (stale copies are ignored).
 import { paidCardFacts, payCommandId } from './v4/native_pay.js';
 import { applyEvent, emptyState } from './state.js';
+import { scanChat } from './validate.js';
 import { startCampaign, playerTurn, narratorReply, turnContext } from './engine.js';
 import { loreKeys, reportKeys } from './context.js';
 import { extractReport, tolerantJson } from './delta.js';
@@ -90,6 +91,41 @@ export function inputRecordError(msg, index) {
 }
 
 /**
+ * .281 T6 (ENT-367; Fachplan F supplement "F0/F4a – gezielter Integritätsschutz"): a booking of coin or XP stores the
+ * absolute purse or XP beside its change, and the reducer sets the absolute value. When an earlier booking is gone from
+ * the history (a message deleted in mid-chat has no revision link; a record that no longer applies), the later absolute
+ * value silently restored or spent what the deleted one had done, and the next turn booked on top of it. The fold checks
+ * the recorded value against the value before plus the change and reports a mismatch as an event that no longer applies
+ * (foldBlock): the value is never replaced by the change and no later action is reinterpreted. Records without both
+ * numbers (older forms) are read as before.
+ */
+export function absoluteMismatch(state, e) {
+    const d = e?.d;
+    // .281 F4a (Fachplan F Beleg 07 §4 M6, found by the revision metamorphoses of tests/v4/r281_mutations.test.js on
+    // User22): the full replacement of a running fight belongs to that fight; without it (its start deleted) the fold
+    // took a fight in story mode
+    if (e?.t === 'encounter.updated' && d?.encounter?.id && state.encounter?.id !== d.encounter.id)
+        return `fight ${d.encounter.id} is not running${state.encounter ? ` (${state.encounter.id} is)` : ''}: an earlier booking is missing`;
+    const sheet = d && typeof d.id === 'string' ? state.entities?.[d.id]?.sheet : null;
+    if (!sheet) return null;
+    // .281 F4a (M6, as above): an assignment spends points the sheet has (its level-up deleted, the points went negative)
+    if (e.t === 'stat.assigned' && Number.isInteger(d.amount) && Number.isInteger(sheet.free_points) && d.amount > sheet.free_points)
+        return `${d.amount} points assigned of ${sheet.free_points} free: an earlier booking is missing`;
+    if (e.t === 'coin.changed' && Number.isInteger(d.delta) && Number.isInteger(d.value) && Number.isInteger(sheet.coin_cp)
+        && sheet.coin_cp + d.delta !== d.value)
+        return `purse ${sheet.coin_cp} cp ${d.delta < 0 ? '-' : '+'} ${Math.abs(d.delta)} cp is not the recorded ${d.value} cp: an earlier booking is missing`;
+    if (e.t === 'xp.changed' && Number.isInteger(d.amount) && Number.isInteger(d.xp) && Number.isInteger(sheet.xp)
+        && sheet.xp + d.amount !== d.xp)
+        return `XP ${sheet.xp} + ${d.amount} is not the recorded ${d.xp}: an earlier booking is missing`;
+    return null;
+}
+function applyFolded(state, e) {
+    const mismatch = absoluteMismatch(state, e);
+    if (mismatch) throw new Error(mismatch);
+    applyEvent(state, e);
+}
+
+/**
  * Fold messages [0, end) into the campaign state. Events that no longer apply (e.g. after deletions) are skipped, so a
  * display can still show something; `failures` names each one (message index, event type). Architecture patch A
  * (.127): such a state is partial and never the basis of a new authoritative step (foldBlock below).
@@ -117,7 +153,7 @@ export function foldChat(chat, end = chat.length, start = null) {
             const staged = clone(state);
             let failed = false;
             for (const e of events) {
-                try { applyEvent(staged, e); }
+                try { applyFolded(staged, e); }
                 catch (err) {
                     const error = String(err.message).slice(0, 200);
                     errors.push(`message ${i}: ${e.t}: ${error}`);
@@ -132,7 +168,7 @@ export function foldChat(chat, end = chat.length, start = null) {
         }
         for (const e of events) {
             try {
-                applyEvent(state, e);
+                applyFolded(state, e);
             } catch (err) {
                 errors.push(`message ${i}: ${e.t}: ${err.message}`);
                 failures.push({ index: i, type: e.t, error: String(err.message).slice(0, 200) });
@@ -225,7 +261,7 @@ export function prepareGeneration(chat, content, { type = 'normal', settings = {
     let r = rec(msg);
     if (type !== 'continue' && (!r || r.input_hash !== hash32(msg.mes))) {
         const before = foldChat(chat, u);
-        const t = playerTurn(before.state, content, msg.mes, { msg: u });
+        const t = playerTurn(before.state, content, msg.mes, { msg: u, auditLog: () => scanChat(chat, { eventsOf: messageEvents, recordOf: rec }, u) });
         r = { v: RECORD_VERSION, input_hash: hash32(msg.mes), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
         setRec(msg, r);
         dirty = true;

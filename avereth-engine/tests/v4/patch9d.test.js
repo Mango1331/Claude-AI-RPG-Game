@@ -147,7 +147,10 @@ test('9D repeated events and identical farm contexts do not inflate rarity; two 
     const g=await classFixture(c);const {s}=ended(g);delete s.career;
     for(let i=0;i<12;i++) {const a=ended(g,{id:`enc.${i}`,foeLevel:4,count:5});for(const e of a.events)applyEvent(s,e);}
     assert.equal(Object.keys(s.career.feats).length,2);assert.equal(classQuality(s,c),'normal');
-    const first=ended(g,{id:'enc.0',count:5}).events;const before=structuredClone(s.career);first.forEach((e)=>applyEvent(s,e));assert.deepEqual(s.career,before);
+    // .281 F4a (Fachplan F §7.1 I5, ENT-340): the repeated source still counts once (all counts, feats and styles as
+    // before), but it is no longer silent: the repetition is noted (career.repeated), so compare without that note
+    const first=ended(g,{id:'enc.0',count:5}).events;const before=structuredClone(s.career);first.forEach((e)=>applyEvent(s,e));
+    const {repeated,...counted}=s.career;assert.deepEqual(counted,before);assert.deepEqual(repeated.map((r)=>r.source),['fight:enc.0']);
     const other=ended(g,{id:'enc.other',area:'loc.other',foeLevel:4,count:5});other.events.forEach((e)=>applyEvent(s,e));
     assert.equal(classQuality(s,c),'rare');assert.ok(s.career.feats[Object.keys(s.career.feats)[0]],'no dependence on a Passive offer');
 });

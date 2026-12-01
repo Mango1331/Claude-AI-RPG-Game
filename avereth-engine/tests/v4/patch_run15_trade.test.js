@@ -249,8 +249,10 @@ test('product host caches the purchase; reload and an alternative reply do not r
     const g = await campaign(content), s = g.state(), seller = clone(f.cases.duplicate.state.entities[pay.to]);
     seller.at = s.scene.at;
     const offer = clone(f.cases.duplicate.state.offers[purchase.offer]); offer.at = s.scene.at;
+    // .281 T6 (ENT-367): the fold checks a booked purse against the purse before plus its change; the fixture's purse of
+    // 614 cp is stated with the change that leads there from the new campaign's actual purse (not a fixed +584)
     inject(g, [{ t: 'entity.created', d: { entity: seller } }, { t: 'scene.entered', d: { id: seller.id } },
-        { t: 'coin.changed', d: { id: 'pc', value: 614, delta: 584 } }, { t: 'offer.created', d: { offer } }]);
+        { t: 'coin.changed', d: { id: 'pc', value: 614, delta: 614 - s.entities.pc.sheet.coin_cp } }, { t: 'offer.created', d: { offer } }]);
     const text = "I'll take the eight-silver pair. I hand over the coins for the pair.";
     await say(g, text, ...simple());
     const before = JSON.stringify(lastUser(g));

@@ -85,7 +85,14 @@ export function developmentFeats(s, content, events) {
 /** One stable source is counted once. Only compact facts and the best record of each category/context are kept. */
 export function applyCareerEvent(s, d) {
     const c = (s.career ||= { seen: {}, stats: {}, feats: {}, style: {}, since: { turn: s.turn, minute: s.clock.minute } });
-    if (c.seen[d.source]) return;
+    if (c.seen[d.source]) {
+        // .281 F4a (Fachplan F §7.1 I5, §7.4; ENT-340): every producer asks careerOf(s).seen before it records, so a
+        // second record of a source is a repeated booking. It still counts once (the fold reads every whole history as
+        // before, nothing stops), but no longer silently: the repetition is noted here (stateHints, #audit) and the log
+        // scan (src/validate.js LOG_KEYS, tools/replay/mechanical_invariants.mjs) refuses it.
+        c.repeated = [...(c.repeated || []), { source: d.source, turn: s.turn }].slice(-5);
+        return;
+    }
     c.seen[d.source] = true;
     for (const [k, n] of Object.entries(d.stats || {})) c.stats[k] = (c.stats[k] || 0) + n;
     for (const [k, n] of Object.entries(d.style || {})) c.style[k] = (c.style[k] || 0) + n;

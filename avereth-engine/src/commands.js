@@ -25,6 +25,7 @@ import { knownNote } from './v4/known.js';
 import { dungeonOf, mapText } from './v4/dungeon.js';
 import { nativePay } from './v4/native_pay.js';
 import { sceneHandle } from './v4/scene_handles.js';
+import { validateState, stateHints } from './validate.js';
 
 const HELP = [
     ['#status', 'full current status (alias #stats)'], ['#skills', 'all known Skills'], ['#skill <name>', 'full Skill definition with current values'],
@@ -36,7 +37,7 @@ const HELP = [
     ['#take <object id> [n]', 'take a free object from the ground here'], ['#drop <inventory id> [n]', 'put something from the bag down here'],
     ['#use <inventory id>', 'a healing item or food, outside a fight'], ['#rest <minutes>', 'choose a duration, e.g. #rest 30 or #rest 2h, or #rest until dawn / #rest until morning'],
     ['#assign <STAT> <n>', 'spend free Stat Points (state-changing)'], ['#pay <card id>', 'pay exactly that payment card (alone in the message)'], ['#npc <name>', 'what Alaric knows about someone'],
-    ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn'], ['#help', 'this list'],
+    ['#log [n]', "Alaric's recent memories"], ['#journal', 'goals, places known by report, open and settled threads'], ['#map', 'the rooms and ways of the dungeon you are in, as far as you know them'], ['#audit', 'rolls, rejected reports and corrections of the last turn; integrity of the campaign record'], ['#help', 'this list'],
 ];
 
 /** Split "#status #skill Power Shot" into commands (left to right, System #1). */
@@ -385,7 +386,24 @@ function log(state, content, arg) {
     return ['[SYSTEM // LOG]', ...mems.map((m) => `[${formatClock(m.minute).split(' (')[0]}] ${memoryText(state, m, 'pc')}`)].join('\n');
 }
 
-function audit(state, content) {
+/**
+ * .281 F4a (Fachplan F §7.2, ENT-328 F-P10 A; ENT-269): the integrity of the campaign record, only on the player's #audit and
+ * never per turn: validateState and its hints on the current state, and the log scan of the active messages before this
+ * command when the host hands it in (src/validate.js scanChat). A display: nothing is booked, blocked or changed.
+ */
+function integrityLines(state, content, log) {
+    const problems = validateState(state, content), hints = stateHints(state);
+    const found = typeof log === 'function' ? log() : null;
+    const L = [`Integrity (read only): state ${problems.length ? `${problems.length} problem${problems.length > 1 ? 's' : ''}` : 'whole'}`
+        + ` | log ${found ? (found.length ? `${found.length} problem${found.length > 1 ? 's' : ''}` : 'every once-only booking booked once') : 'not scanned here'}`];
+    const all = [...problems, ...(found || [])];
+    for (const p of all.slice(0, 8)) L.push(`- ${p}`);
+    if (all.length > 8) L.push(`- … ${all.length - 8} more`);
+    for (const h of hints.slice(0, 4)) L.push(`Note: ${h}`);
+    return L;
+}
+
+function audit(state, content, log = null) {
     const o = state.last.outcome;
     const lines = ['[SYSTEM // AUDIT] last resolved turn'];
     const name = (id) => o?.board?.labels?.[id] || playerLabel(state, id);
@@ -397,6 +415,7 @@ function audit(state, content) {
     if (state.last.extract_error) lines.push(`World report FAILED: ${state.last.extract_error} (world state not updated from the reply)`);
     for (const r of state.last.overreach || []) lines.push(`Narrator overreach [${r.kind}]: ${r.what} (not applied)`);
     if (lines.length === 1) lines.push('No rolls or recorded world-report problems in the last turn. This is normal.');
+    if (state.meta?.started) lines.push(...integrityLines(state, content, log));
     lines.push(`RNG: seed ${state.rng.seed} | draws ${state.rng.n} | Engine ${ENGINE_VERSION}`);
     return lines.join('\n');
 }
@@ -447,7 +466,7 @@ function journal(state, content) {
  * Run a '#' command line.
  * @returns {{panels: string[], events: object[], llm: null | {kind: 'system', question: string}}}
  */
-export function runCommands(state, content, text) {
+export function runCommands(state, content, text, { auditLog = null } = {}) {
     const panels = [];
     const events = [];
     let llm = null;
@@ -472,7 +491,7 @@ export function runCommands(state, content, text) {
             case 'log': panels.push(log(s, content, arg)); break;
             case 'journal': panels.push(journal(s, content)); break;
             case 'map': panels.push(dungeonMap(s)); break;
-            case 'audit': panels.push(audit(s, content)); break;
+            case 'audit': panels.push(audit(s, content, auditLog)); break;
             case 'help': panels.push(['[SYSTEM // HELP]', ...HELP.map(([c, d]) => `${c.padEnd(20)} — ${d}`)].join('\n')); break;
             case 'system': llm = { kind: 'system', question: arg }; break;
             case 'assign': {

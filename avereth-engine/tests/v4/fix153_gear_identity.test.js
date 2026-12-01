@@ -16,7 +16,16 @@ const f = JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL('./fixtures/batch26
 const OLD = 'obj.t143.fine_f_rank_chain_mail', ALIAS = `item.${OLD}`;
 const SELLER = 'npc.npcalderwatch_smith';
 const before = () => foldChat(structuredClone(f.prefix)).state;
-const assertValid = chat => { const f = foldChat(chat); assert.deepEqual(f.errors, []); assert.deepEqual(validateState(f.state, content), []); return f.state; };
+// .281 F4a: validateState now also checks S1 (one place of a name in one parent). The recorded prefix of this fixture
+// (Batch26, an earlier build) holds two Guild hunting sites the board created a second time because of an article
+// ("the Hollow Gorge cliff nests"; cause fixed in src/v4/guild.js habitatPlace). The stored history stays as it is (no
+// save migration), so exactly these two recorded pairs are excepted here; every other problem still fails the test.
+const HISTORIC_S1 = [
+    'places realm.valedorn_crown.hollow_gorge_cliff_nests and realm.valedorn_crown.the_hollow_gorge_cliff_nests are both "the Hollow Gorge cliff nests" in realm.valedorn_crown',
+    'places realm.valedorn_crown.greymire_turfcutting_tracks and realm.valedorn_crown.the_greymire_turfcutting_tracks are both "the Greymire turfcutting tracks" in realm.valedorn_crown',
+];
+const problems = (s) => validateState(s, content).filter((p) => !HISTORIC_S1.includes(p));
+const assertValid = chat => { const f = foldChat(chat); assert.deepEqual(f.errors, []); assert.deepEqual(problems(f.state), []); return f.state; };
 const coin = s => s.entities.pc.sheet.coin_cp;
 function commands(s, list) {
     const events = [];
@@ -25,6 +34,7 @@ function commands(s, list) {
 }
 async function start() {
     const chat = structuredClone(f.prefix); assert.equal(chat.length, 479); assertValid(chat);
+    assert.deepEqual(validateState(foldChat(chat).state, content).filter((p) => p.startsWith('places ')), HISTORIC_S1, 'the excepted historic pairs are exactly the recorded ones');
     assert.ok(buildCatalog(before(), content).objects.some(o => o.id === ALIAS), 'the original equipped alias must remain an accepted Planner reference');
     chat.push({ mes: f.player, is_user: true, extra: {} });
     const result = await prepareGenerationAsync(chat, content, { settings: { planner: true }, llm: async req => {
@@ -58,7 +68,7 @@ test('153 separate equip/alias give and equip/alias drop preserve the existing p
         const s = before(), profile = structuredClone(s.objects[OLD].profile);
         commands(s, [{ type: 'equip', object: 'obj.t251.superior_f_rank_chain_mail', slot: 'armor' }]);
         const r = commands(s, [{ type, object: ALIAS, qty: 1, to: SELLER }]);
-        assert.deepEqual(validateState(s, content), []);
+        assert.deepEqual(problems(s), []);
         assert.equal(r.events.some(e => e.t === 'object.created'), false);
         assert.deepEqual(s.objects[OLD].profile, profile);
         assert.deepEqual(s.objects[OLD].holder, type === 'give' ? { entity: SELLER } : { loc: s.scene.at });
@@ -68,7 +78,7 @@ test('153 separate equip/alias give and equip/alias drop preserve the existing p
     assert.ok(r.resolutions.every(r => r.status === 'resolved'));
     assert.deepEqual(s.objects[OLD].holder, { entity: SELLER });
     assert.equal(r.events.some(e => e.t === 'object.created'), false);
-    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(problems(s), []);
 });
 test('153 worn aliases grant no transferable units; intentional DROP still performs its existing unequip first', () => {
     const s = before();
@@ -81,7 +91,7 @@ test('153 worn aliases grant no transferable units; intentional DROP still perfo
     assert.equal(dropped.resolutions[0].status, 'resolved');
     assert.equal(s.entities.pc.sheet.equipment.armor, undefined);
     assert.deepEqual(s.objects[OLD].holder, { loc: s.scene.at });
-    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(problems(s), []);
 });
 test('153 missing and foreign physical aliases are not synthesized from sheet counters', () => {
     const s = before();
@@ -107,7 +117,7 @@ test('153 physical alias stack sales keep quantities/profile and reject alias+ra
     assert.equal(coin(s), cp + 4); assert.equal(s.objects[id].qty, 2);
     assert.equal(s.objects[`${id}_sold`].holder.entity, SELLER);
     assert.deepEqual(s.objects[`${id}_sold`].profile, o.profile);
-    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(problems(s), []);
     // Stored bids and current commands may use either spelling of the same physical ID.
     const offer = { id: 'offer.test.alias', seller: SELLER, at: s.scene.at, status: 'open', bid: true,
         price_cp: 8, lines: [{ id: 'l1', object: `item.${id}`, what: 'coats', qty: 2, price_cp: 8 }] };
@@ -117,7 +127,7 @@ test('153 physical alias stack sales keep quantities/profile and reject alias+ra
     assert.equal(coin(s), cp + 12);
     assert.equal(bookSale(s, emit, { ref: `item.${id}`, units: 2, buyer: SELLER, cp: 8, what: 'resale', offer }).ok, undefined);
     assert.equal(coin(s), cp + 12);
-    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(problems(s), []);
 });
 test('153 ordinary item templates still materialize only the explicitly transferred units', () => {
     const s = before(), template = 'arrows';
@@ -127,7 +137,7 @@ test('153 ordinary item templates still materialize only the explicitly transfer
     assert.equal(r.resolutions[0].status, 'resolved');
     assert.equal(r.events.filter(e => e.t === 'object.created').length, 1);
     assert.equal(s.entities.pc.sheet.inventory[template], qty - 2);
-    assert.deepEqual(validateState(s, content), []);
+    assert.deepEqual(problems(s), []);
 });
 test('153 source edits do not duplicate transfers on restore/regenerate or another reply text', async () => {
     const chat = await start(); const original = chat[479].mes, recorded = JSON.stringify(rec(chat[479]).events);

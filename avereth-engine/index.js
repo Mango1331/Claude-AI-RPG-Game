@@ -824,6 +824,12 @@ function exportLog() {
     a.click();
 }
 
+// .281 F0 (Fachplan F §4.8, F-P12; ENT-330): over http:// in a LAN the browser has no Web Locks. HUD ids still work
+// (src/util.js randomId) and saves keep their in-tab queue and checks, but nothing coordinates them across browser tabs:
+// the settings say so instead of implying the protection of a secure context.
+function secureContextNote() {
+    return globalThis.navigator?.locks ? '' : '<div class="avereth-row avereth-status">No secure context (HTTPS or localhost): saves are not coordinated across browser tabs. Play a campaign in one tab only.</div>';
+}
 function mountSettings() {
     const s = settings();
     const html = `
@@ -832,6 +838,7 @@ function mountSettings() {
     <div class="inline-drawer-toggle inline-drawer-header"><b>Avereth Engine</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
     <div class="inline-drawer-content">
       <label class="avereth-row"><input type="checkbox" id="avereth_enabled"> Engine active</label>
+      ${secureContextNote()}
       <label class="avereth-row" title="V4: the engine interprets the player's message, the narrator writes prose only, the engine reads the reply afterwards (needs the V4 narrator contract and preset). V3: the narrator writes an <avereth> fact report. Applies to campaigns started from now on; a running campaign keeps its runtime.">Runtime for new campaigns <select id="avereth_runtime">
         <option value="v4">V4 (interpreter + extractor, prose only)</option>
         <option value="v3">V3 (fact report in the reply)</option>

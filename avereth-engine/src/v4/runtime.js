@@ -37,6 +37,7 @@ import { extractReport } from '../delta.js';
 import { renderHud, boardView, targetChoices, hudMode } from '../hud.js';
 import { worldPanel } from '../display.js';
 import { applyEvent } from '../state.js';
+import { scanChat } from '../validate.js';
 import { hash32, clone, swapWords, stripTrackerBlocks } from '../util.js';
 import { playerTurnV4, storySequence, replyTurnV4 } from './turn.js';
 import { readTurn, irRecord, interpretedActs, IR_VERSION } from '../ir.js';
@@ -964,7 +965,7 @@ export async function prepareGenerationAsync(chat, content, { type = 'normal', s
             }
             dirty = true;
         } else if (ir.route === 'v3') {
-            const t = playerTurn(before, content, msg.mes, { msg: u, intent: ir.intent });
+            const t = playerTurn(before, content, msg.mes, { msg: u, intent: ir.intent, auditLog: () => scanChat(chat, { eventsOf: messageEvents, recordOf: rec }, u) });
             r = { v: RECORD_V4, input_hash: inputHash, route: 'v3', ir: irRecord(ir), events: t.events, command: t.command ? { panels: t.command.panels, llm: t.command.llm } : null };
         } else {
             if (typeof llm !== 'function') throw new Error('Runtime V4 needs an LLM call for the interpreter');

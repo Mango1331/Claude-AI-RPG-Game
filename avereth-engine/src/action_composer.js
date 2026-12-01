@@ -16,6 +16,7 @@ import {combatSlot} from './combat.js';
 import {installTradePanel} from './ui_trade.js';
 import {chatOrigin,originKey} from './v4/action_persistence.js';
 import {guardArea} from './ui/view/guard.js';
+import {randomId} from './util.js';
 import {tacticAsk} from './ui/model/tactic_ask.js';
 
 // A single typed draft and ST send path; the current combat panel is its input surface.
@@ -23,7 +24,7 @@ export function installActionComposer({context,state,content,enabled,settings,bl
     // UI masterplan §5.4 (E2): the revision stamp once per state from the projection; unchanged definition (actionPrefix)
     const stampNow=()=>revision ? revision() : actionPrefix(context().chat);
     const drafts=new Map();let capture=null,binding=null,armedUI=null,generating=false;
-    const uid=()=>crypto.randomUUID(),origin=()=>chatOrigin(context());
+    const uid=randomId,origin=()=>chatOrigin(context()); // .281 F0: also without a secure context (src/util.js)
     const key=()=>originKey(origin()),draft=()=>drafts.get(key());
     const textarea=()=>document.getElementById('send_textarea');
     const escape=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));

@@ -320,6 +320,40 @@ function softWords(w) {
     return out;
 }
 
+/**
+ * .281 F0 (Fachplan F §10.3 F0, F3 Beleg 06 §3; ENT-340): the |null fields nested inside a field may be left out like the
+ * ones on the delta itself (FORMAT_RULES[0]); left out they are null, never a lost delta or step. Only fields the schema
+ * already has as nullable: a new place's parent (one more level for a new parent), an offer line's service, and the
+ * "or null" fields of an expected answer. A field that needs a value stays an error for the existing repair.
+ */
+function softPlace(ref) {
+    const fresh = ref && typeof ref === 'object' && !Array.isArray(ref) ? ref.new : null;
+    if (!fresh || typeof fresh !== 'object' || Array.isArray(fresh)) return ref;
+    return { ...ref, new: { ...fresh, parent: fresh.parent === undefined ? null : softPlace(fresh.parent) } };
+}
+function softPlaceRefs(value, vocab) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+    const specs = new Map((vocab.deltas || []).map((d) => [d.type, d]));
+    const out = { ...value };
+    if (out.scene != null) out.scene = softPlace(out.scene);
+    if (Array.isArray(out.deltas)) out.deltas = out.deltas.map((d) => {
+        if (!d || typeof d !== 'object' || Array.isArray(d)) return d;
+        const spec = specs.get(d.type) || specs.get(`${d.type}.new`);
+        const x = { ...d };
+        for (const [k, f] of Object.entries(spec?.fields || {})) if (f.ref === 'place' && x[k] != null) x[k] = softPlace(x[k]);
+        if (x.scene != null) x.scene = softPlace(x.scene);
+        return x;
+    });
+    if (out.expected && typeof out.expected === 'object' && !Array.isArray(out.expected)) out.expected = Object.fromEntries(Object.entries(out.expected)
+        .map(([k, e]) => [k, e && typeof e === 'object' && !Array.isArray(e) && e.at != null ? { ...e, at: softPlace(e.at) } : e]));
+    return out;
+}
+const nullableSchema = (s) => !!s && (s.type === 'null' || (Array.isArray(s.type) && s.type.includes('null')) || (s.anyOf || []).some(nullableSchema));
+function softExpected(answer, type, supplied) {
+    const shape = answer && typeof answer === 'object' && !Array.isArray(answer) && EXPECTED_SHAPES[type]?.({ place: S() }, supplied);
+    for (const [f, s] of Object.entries(shape?.properties || {})) if (answer[f] === undefined && nullableSchema(s)) answer[f] = null;
+}
+
 function normalizeSoftFields(value, vocab) {
     if (!value || typeof value !== 'object') return value;
     const specs = new Map((vocab.deltas || []).map((d) => [d.type, d]));
@@ -360,7 +394,8 @@ function normalizeSoftFields(value, vocab) {
             return y;
         });
         // Patch 3: an offer line's words for its price may be left out like a |null field
-        if (d.type === 'offer' && Array.isArray(x.lines)) x.lines = x.lines.map((l) => (l && typeof l === 'object' ? { ...l, ...(l.said === undefined ? { said: null } : {}), ...(l.effect === undefined ? { effect: null } : {}), teaches: softTeaches(l.teaches), equipment: l.equipment ?? null, base:l.base ?? null, quality:l.quality ?? null } : l));
+        // .281 F0: so may its service (|null in offer_line); a goods line without it lost the whole offer
+        if (d.type === 'offer' && Array.isArray(x.lines)) x.lines = x.lines.map((l) => (l && typeof l === 'object' ? { ...l, ...(l.said === undefined ? { said: null } : {}), ...(l.effect === undefined ? { effect: null } : {}), ...(l.service === undefined ? { service: null } : {}), teaches: softTeaches(l.teaches), equipment: l.equipment ?? null, base:l.base ?? null, quality:l.quality ?? null } : l));
         // Patch 9C-2b: the fields of a teaches the reply does not state are null
         if (d.type === 'object.new') x.teaches = softTeaches(x.teaches);
         formOnly(x, spec);
@@ -609,7 +644,7 @@ function readAsMeant(value, state) {
 export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequired = false, startScene = null, state = null, content = null, explicitArrivals = sceneRequired, reply = null, previous = null } = {}) {
     const parsed = readDeltaEnvelope(answer, expectedKeys);
     const { error, raw } = parsed;
-    const resolved=flatNewPlaceRefs(resolveRepeatedScene(parsed.value,ids,expectedKeys),state);
+    const resolved=flatNewPlaceRefs(resolveRepeatedScene(softPlaceRefs(parsed.value,vocab),ids,expectedKeys),state);
     const value = state ? newPlaceScope(normalizeSoftFields(resolved, vocab), state, [], content) : normalizeSoftFields(resolved, vocab);
     const want = Object.keys(expectedKeys || {});
     if (!value) return { value: null, valid: false, complete: false, errors: [error || 'no JSON object'], missing: want, raw: false };
@@ -638,6 +673,8 @@ export function parseExtraction(answer, vocab, ids, expectedKeys, { sceneRequire
             const ref = exp[k]?.handled_by;
             exp[k] = {handled_by: typeof ref === 'string' ? ref : typeof ref?.who === 'string' ? ref.who : null};
         }
+        // .281 F0: an "or null" field of the step's answer left out (approach standpoint, sell price_cp) is null
+        softExpected(exp[k], t, exp[k]);
     }
     // A new dungeon section already has an engine ID in the authorized step. Its
     // name becomes a place reference in this report only alongside its reported arrival.

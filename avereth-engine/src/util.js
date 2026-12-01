@@ -20,6 +20,28 @@ export function bandName(index) {
     return BANDS[Math.max(0, Math.min(BANDS.length - 1, index))];
 }
 
+/**
+ * .281 F0 (Fachplan F §4.8, F-P12; ENT-330): an id for a HUD draft, a selection or a request lease. crypto.randomUUID
+ * exists only in a secure context (HTTPS or localhost); SillyTavern over http:// in a LAN has none, and the HUD input
+ * failed there. The fallback draws the same 122 random bits from crypto.getRandomValues (every context), else from time
+ * and Math.random (as src/v4/request_control.js did). An id only names a draft: it coordinates nothing across tabs (Web
+ * Locks need a secure context as well; the settings panel says so: index.js secureContextNote).
+ */
+export function randomId() {
+    const c = globalThis.crypto;
+    if (typeof c?.randomUUID === 'function') {
+        try { return c.randomUUID(); } catch { /* an insecure context can expose the name without the function */ }
+    }
+    if (typeof c?.getRandomValues === 'function') {
+        const b = c.getRandomValues(new Uint8Array(16));
+        b[6] = (b[6] & 0x0f) | 0x40;
+        b[8] = (b[8] & 0x3f) | 0x80;
+        const h = Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+        return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+    }
+    return `${Date.now()}-${Math.random()}`;
+}
+
 export function clone(value) {
     if (value === undefined) return undefined;
     return typeof structuredClone === 'function' ? structuredClone(value) : JSON.parse(JSON.stringify(value));

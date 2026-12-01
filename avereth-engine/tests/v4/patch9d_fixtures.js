@@ -21,7 +21,10 @@ export async function classFixture(content, { profile = 'normal', seed = 7, lega
     const g = await campaign(content, { cls: legacy ? 'Mage' : 'Warrior', skills: legacy ? 'Flame Lance + Blink' : 'Heavy Slash + Guard' });
     const amount = Array.from({ length: 13 }, (_, i) => (i + 1) * content.rules.progression.xp_to_next_per_level).reduce((a, b) => a + b, 0);
     inject(g, awardXp(g.state().entities.pc.sheet, amount, content, 'Explicit Patch 9D Level-14 fixture'));
-    inject(g, [{ t: 'xp.changed', d: { id: 'pc', xp: 14 * content.rules.progression.xp_to_next_per_level - 1, amount: 0, reason: 'Explicit fixture: one XP before Level 15' } }]);
+    // .281 T6 (ENT-367): the fold checks a booked XP total against the XP before plus its amount; the fixture states the
+    // amount that leads to one XP before Level 15 (not amount 0 beside a different total)
+    const xpTo15 = 14 * content.rules.progression.xp_to_next_per_level - 1;
+    inject(g, [{ t: 'xp.changed', d: { id: 'pc', xp: xpTo15, amount: xpTo15 - g.state().entities.pc.sheet.xp, reason: 'Explicit fixture: one XP before Level 15' } }]);
     if (!legacy) inject(g, [careerFixture(profile, seed)]);
     if (profile === 'hybrid' && !legacy) inject(g, [{ t: 'skill.learned', d: { id: 'pc', skill: 'mage.arcane_bolt', prof: 1, why: 'Explicit hybrid fixture' } }]);
     const sh = g.state().entities.pc.sheet, dv = deriveCharacter(sh, content);

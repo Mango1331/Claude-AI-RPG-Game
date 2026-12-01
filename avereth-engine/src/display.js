@@ -519,6 +519,8 @@ function recordLines(name, r) {
     if (r.kind === 'item' && r.restore) return [sys(`${who}: ${r.step ? `moves (${String(r.step).replace(/ -> /g, ' → ')}), then ` : ''}drinks ${String(r.item_name).replace(/[<>`]/g, '')} → ${r.restore.resource.toUpperCase()} ${r.restore.before} + ${r.restore.amount} = ${r.restore.after}${r.restore.amount < r.restore.of ? ` (max ${r.restore.max})` : ''}${ammo}`)];
     const change = String(r.change || '').replace(/ -> /g, ' → ');
     if (r.kind === 'move' || r.kind === 'flee') return [sys(`${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`}${change ? ` (${change})` : ''}${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`)];
+    // .282 K9 (S2): two steps, the whole turn
+    if (r.kind === 'sprint') return [sys(`${who}: sprints ${r.dir} (whole turn${change ? `: ${change}` : ''})${r.why ? ` — ${r.why}` : ''}`)];
     if (r.kind === 'cover') return [sys(`${who}: takes cover (${change})`)];
     if (r.kind === 'surrender') return [sys(`${who}: SURRENDERS`)];
     if (r.kind === 'hold') return [sys(`${who}: holds${r.why ? ` — ${r.why}` : ''}`)];

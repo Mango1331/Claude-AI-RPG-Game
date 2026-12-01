@@ -462,6 +462,8 @@ export function recordLine(state, r, name = (id) => fightLabel(state, id), conte
     // Patch 7.2: a restorative drunk as his main action of the Turn: exactly this much, nothing else
     if (r.kind === 'item' && r.restore) return `${who}: ${r.step ? `moves (${r.step}), then ` : ''}drinks ${r.item_name} (his main action this Turn; ${r.used_up || 'used up'}): ${r.restore.resource.toUpperCase()} ${r.restore.before}->${r.restore.after} (+${r.restore.amount}${r.restore.amount < r.restore.of ? `, the rest lost at his maximum ${r.restore.max}` : ''}); no other effect`;
     if (r.kind === 'move' || r.kind === 'flee') return `${who}: ${r.kind === 'flee' ? 'flees' : `moves ${r.dir}`} (${r.change || ''})${r.escaped ? ' — ESCAPED' : ''}${r.why ? ` — ${r.why}` : ''}`;
+    // .282 K9 (S2): a sprint is two steps and the whole turn (no attack, no flight)
+    if (r.kind === 'sprint') return `${who}: sprints ${r.dir}, two steps, the whole turn (${r.change || ''})${r.why ? ` — ${r.why}` : ''}`;
     if (r.kind === 'cover') return `${who}: takes cover (${r.change})${r.why ? ` — ${r.why}` : ''}`;
     if (r.kind === 'surrender_offer') return who + ': offers surrender (Major spent).';
     if (r.kind === 'surrender') return `${who}: SURRENDERS${r.pending_xp_added ? ` (Pending XP +${r.pending_xp_added})` : ''}`;

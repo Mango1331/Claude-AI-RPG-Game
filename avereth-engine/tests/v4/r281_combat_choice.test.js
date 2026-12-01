@@ -49,7 +49,7 @@ test('GPT-280-05: a band he chose binds his single wave without a minor action; 
     assert.equal(validateActionSelection(wave(), s0, content).mapped.intent.expected_band, 'MEDIUM');
     assert.equal(byFoe.mapped.intent.expected_band, undefined);
     assert.deepEqual(byBand.preview.ahead, [GHOUL]);
-    // the ghoul closes in to SHORT before his turn: the band is not turned to SHORT, nothing is booked for him
+    // the ghoul closes in before his turn (.282 K9: a sprint to ENGAGED): the band is not turned to where it stands, nothing is booked for him
     for (const aim of ['band', undefined]) {
         const r = await play(full21, 57, wave(aim));
         assert.match(r.illegal || '', LOST, `until .280: struck SHORT (${JSON.stringify(r.pc.map((x) => x.area_band))})`);
@@ -57,14 +57,15 @@ test('GPT-280-05: a band he chose binds his single wave without a minor action; 
     }
     const foe = await play(full21, 57, wave('target'));
     assert.ok(!foe.illegal, foe.illegal);
-    assert.deepEqual(foe.pc.map((x) => [x.area_band, x.strikes.map((k) => k.target)]), [['SHORT', [GHOUL]]], 'the chosen foe where it now stands');
+    // .282 K9 (S2): out of reach after one step, the ghoul sprints in to ENGAGED before his turn (until .282 one step, SHORT)
+    assert.deepEqual(foe.pc.map((x) => [x.area_band, x.strikes.map((k) => k.target)]), [['ENGAGED', [GHOUL]]], 'the chosen foe where it now stands');
     // the same in a planned turn (text and selection planned together): the planner names no band, the host keeps it
     const planned = (sel) => async () => JSON.stringify({ commands: hudCommands(sel), hud_binding: { id: sel.id, decision: 'use', seqs: [1] } });
     const free = await play(full21, 57, wave('band'), 'hud_free', planned(wave('band')));
     assert.equal(free.error, undefined, 'the band is no change of the planned action');
     assert.match(free.illegal || '', LOST, 'until .280: struck SHORT');
     const freeFoe = await play(full21, 57, wave('target'), 'hud_free', planned(wave('target')));
-    assert.deepEqual(freeFoe.pc.map((x) => x.area_band), ['SHORT']);
+    assert.deepEqual(freeFoe.pc.map((x) => x.area_band), ['ENGAGED']);
     // with a minor action the same rule as before (r280_party F17)
     const phase = (aim) => ({ id: 'w1', kind: 'phase', steps: [wave(aim), { kind: 'move', id: 'w2', dir: 'away', target: null }] });
     assert.match((await play(full21, 57, phase('band'))).illegal || '', LOST);

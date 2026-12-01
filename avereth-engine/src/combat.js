@@ -859,6 +859,65 @@ export function moveAction(ctx, actorId, dir, focusId) {
 }
 
 /**
+ * .282 K9 (S2, GPT-282-01, ENT-381): a sprint – two band steps as the actor's whole Turn: no attack, no other action, no
+ * flight. Both steps are checked before anything moves; an illegal one refuses the whole sprint (nothing booked). In
+ * each of the two existing geometries, none new: on the party line two steps of stepLine (projectedStep: the edge of
+ * the encounter refuses, flight leaves it); in the relative solo fight two shifts of the bands (Alaric: the foes he
+ * runs from or to, each step moving at least one of them; anyone else: never past LONG, which would be an escape).
+ * A step that would not move (the first one already reaches) is no sprint. It provokes nothing (S3) and is no flight (S4).
+ */
+const SPRINT_SHORT = 'One step already reaches: a sprint is two steps.';
+export function sprintAction(ctx, actorId, dir, focusId = null, { validateOnly = false } = {}) {
+    const { enc } = ctx;
+    const actor = enc.combatants[actorId];
+    if (!actor || !['closer', 'away'].includes(dir)) return { illegal: 'Ungültige Bewegungsrichtung' };
+    const record = { round: enc.round, actor: actorId, kind: 'sprint', dir };
+    if (enc.line) {
+        const first = projectedStep(enc, actorId, dir, focusId);
+        if (first.illegal) return { illegal: first.illegal };
+        if (first.from === first.to) return { illegal: dir === 'closer' ? SPRINT_SHORT : 'No step is possible.' };
+        const x = enc.line.x[actorId];
+        enc.line.x[actorId] = first.to;
+        const second = projectedStep(enc, actorId, dir, focusId);
+        enc.line.x[actorId] = x;
+        if (second.illegal) return { illegal: `Sprint: ${second.illegal}` };
+        if (second.from === second.to) return { illegal: SPRINT_SHORT };
+        if (validateOnly) return { legal: true, from: first.from, to: second.to };
+        enc.line.x[actorId] = second.to;
+        actor.current.cover = 'none';
+        projectBands(enc);
+        return { ...record, ...(focusId ? { focus: focusId } : {}), from: first.from, to: second.to, change: `${first.from} → ${first.to} → ${second.to}` };
+    }
+    const shift = dir === 'closer' ? -1 : 1;
+    if (actorId === 'pc') {
+        const moved = Object.values(enc.combatants).filter((c) => c.id !== 'pc' && alive(c) && (focusId ? c.id === focusId : c.side === 'hostile'));
+        if (!moved.length) return { illegal: 'No opponent to run from or to.' };
+        const bands = new Map(moved.map((c) => [c.id, bandIndex(c.current.band)]));
+        for (let step = 1; step <= 2; step++) {
+            let any = false;
+            for (const [id, b] of bands) { const n = Math.max(0, Math.min(3, b + shift)); if (n !== b) any = true; bands.set(id, n); }
+            if (!any) return { illegal: dir === 'closer' ? SPRINT_SHORT : `${step === 2 ? 'Sprint: ' : ''}The edge of the encounter is reached. Flee to leave it.` };
+        }
+        if (validateOnly) return { legal: true };
+        const changes = [];
+        for (const c of Object.values(enc.combatants)) {
+            if (c.id === 'pc' || !alive(c) || (focusId && c.id !== focusId)) continue;
+            const before = c.current.band;
+            c.current.band = bandName(bandIndex(before) + 2 * shift);
+            if (c.current.band !== before) changes.push(`${c.name} ${before} -> ${c.current.band}`);
+        }
+        return { ...record, ...(focusId ? { focus: focusId } : {}), change: changes.join('; ') };
+    }
+    const before = bandIndex(actor.current.band), after = before + 2 * shift;
+    if (after < 0) return { illegal: SPRINT_SHORT };
+    if (after > 3) return { illegal: 'A sprint does not leave the fight: only a flight does.' };
+    if (validateOnly) return { legal: true };
+    actor.current.band = bandName(after);
+    actor.current.cover = 'none';
+    return { ...record, change: `${bandName(before)} -> ${bandName(before + shift)} -> ${actor.current.band}` };
+}
+
+/**
  * Alaric's attack options against one opponent with the damage each would deal right now (the same Raw, Proficiency,
  * prepared-attack bonus, DEF, cover and defensive effects as resolveStrike; the range is the damage variance), so
  * the player can choose knowingly. Nothing is rolled. Attacks that cannot be used now (range after one move, cost,
@@ -1126,7 +1185,11 @@ function npcTurn(ctx, npcId) {
         // Ordinary fauna already have a disposition and a natural attack. Humanoid
         // equipment profiles and creatures without an established bias keep retaliation.
         const instinctive = !!traits && !traits.humanoid && !!me.fixed.temperament && me.fixed.attack?.damage_type === 'physical';
-        const target=lineTarget(ctx.enc,npcId,{instinctive,reaches:(id)=>reachesThisTurn(ctx,npcId,id)});
+        // .282 K9 (S1, GPT-282-02): tactically minded from what its profile already holds – a person with a character
+        // sheet, a humanoid body plan (goblins, ogres: the Goblin Chief of User22), a sapient one; never an instinctive animal
+        const tactical = !instinctive && (me.model === 'character' || !!traits?.humanoid || !!me.fixed.sapient);
+        const target=lineTarget(ctx.enc,npcId,{instinctive,reaches:(id)=>reachesThisTurn(ctx,npcId,id),
+            pursue:tactical ? (attacker,inReach)=>pursuesRanged(ctx,npcId,attacker,inReach) : null});
         if (npcId!=='pc' && ctx.enc.participation[npcId] && (ctx.enc.observe || me.current.withdrawing)) {
             // The call is shared. This actor's existing commitment and the person they
             // guard still matter when their own initiative slot actually arrives.
@@ -1189,7 +1252,7 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
     if (me.model === 'creature') {
         const r = attackAction(ctx, npcId, target, null, { move });
         if (r.illegal) {
-            if (move) return { ...moveAction(ctx, npcId, 'closer',target), why: 'closing distance' };
+            if (move) return closeIn(ctx, npcId, target, 'closing distance');
             return { round: enc.round, actor: npcId, kind: 'hold', why: r.illegal };
         }
         return r;
@@ -1204,13 +1267,43 @@ function npcAct(ctx, npcId, decided = null, target='pc') {
         }
     }
     let sid = npcAttackSkill(ctx, me,target);
-    if (!sid) return move ? { ...moveAction(ctx, npcId, 'closer',target), why: 'closing distance (no attack reaches)' } : { round: enc.round, actor: npcId, kind: 'hold', why: 'no usable attack' };
+    if (!sid) return move ? closeIn(ctx, npcId, target, 'closing distance (no attack reaches)') : { round: enc.round, actor: npcId, kind: 'hold', why: 'no usable attack' };
     const r = attackAction(ctx, npcId, target, sid, { move, autoNormalMove: true });
     if (r.illegal) {
-        if (move) return { ...moveAction(ctx, npcId, 'closer',target), why: 'closing distance' };
+        if (move) return closeIn(ctx, npcId, target, 'closing distance');
         return { round: enc.round, actor: npcId, kind: 'hold', why: r.illegal };
     }
     return r;
+}
+
+/**
+ * .282 K9 (S2, GPT-282-01): an actor going for a foe its attack does not reach after one step sprints (two steps, its
+ * whole Turn) where both steps are legal; else it takes its one step, as before. Opponents and companions alike, in
+ * either geometry; no flight, no attack, nothing provoked.
+ */
+function closeIn(ctx, npcId, target, why) {
+    if (!sprintAction(ctx, npcId, 'closer', target, { validateOnly: true }).illegal)
+        return { ...sprintAction(ctx, npcId, 'closer', target), why };
+    return { ...moveAction(ctx, npcId, 'closer', target), why };
+}
+
+/**
+ * .282 K9 (S1, GPT-282-02, ENT-382): may this tactically minded actor keep after the attacker who struck it from range,
+ * although another foe is in its reach? Only a dangerous one: that attacker's own last blow on it came from range (its
+ * attack reaches beyond ENGAGED), it has done it at least as much harm as any foe now in its reach, and the actor can
+ * still close in on it (a sprint or a step). Never a duty: where a foe in reach hurts it more, it fights that one.
+ */
+export function pursuesRanged(ctx, actorId, attacker, inReach) {
+    const { enc } = ctx;
+    const harm = (who) => enc.log.reduce((n, r) => n + (r.actor === who ? (r.strikes || []).filter((k) => k.target === actorId).reduce((m, k) => m + Math.max(0, (k.hp_before ?? 0) - (k.hp_after ?? 0)), 0) : 0), 0);
+    const last = enc.log.findLast((r) => r.actor === attacker && (r.strikes || []).some((k) => k.target === actorId));
+    const a = enc.combatants[attacker];
+    if (!last || !a) return false;
+    const reach = last.skill ? resolveSkill(ctx.content, last.skill, ctx.state)?.range?.band : a.model === 'creature' ? a.fixed.attack?.range : null;
+    if (!reach || reach === 'ENGAGED') return false;
+    const own = harm(attacker);
+    if (!own || inReach.some((id) => harm(id) > own)) return false;
+    return !sprintAction(ctx, actorId, 'closer', attacker, { validateOnly: true }).illegal || !projectedStep(enc, actorId, 'closer', attacker).illegal;
 }
 
 const GUARDS = { temp_def: 'physical', temp_mdef: 'magical', barrier: 'any', incoming_damage_reduction: 'any', damage_reduction_next: 'any' };
@@ -1433,7 +1526,8 @@ function sidestep(ctx, id) {
 }
 
 export function combatSlot(act, content, state) {
-    if (act.kind === 'flee') return 'whole';
+    // .282 K9 (S2): a sprint is the whole Turn, as a flight is
+    if (act.kind === 'flee' || act.kind === 'sprint') return 'whole';
     if (['sidestep','move'].includes(act.kind)) return 'minor';
     const skill = act.kind === 'skill' && resolveSkill(content,act.skill,state);
     if (skill && content.skills.has(skill.id) && skill.effects?.some(e=>e.kind==='reposition' && e.bands===1 && e.extra) &&
@@ -1458,6 +1552,7 @@ function singlePcAction(ctx, act) {
     else if (act.kind === 'sidestep') r = sidestep(ctx, 'pc');
     else if (act.kind === 'skill') r = skillAction(ctx, 'pc', act.skill, { dir: act.dir, target: act.target });
     else if (act.kind === 'move') r = ctx.c && !act.explicitBudget && act.dir === 'closer' && fleeing(enc, act.target) ? chase(ctx, act.target) : { ...moveAction(ctx, 'pc', act.dir, act.target), ...(act.explicitBudget ? {focus:act.target ?? null} : {}) };
+    else if (act.kind === 'sprint') r = sprintAction(ctx, 'pc', act.dir, act.target ?? null);
     else if (act.kind === 'ability_world') r = worldAction(ctx, 'pc', act);
     else if (act.kind === 'item') r = itemAction(ctx, 'pc', act);
     else if (act.kind === 'flee' && ctx.c) {
@@ -1480,20 +1575,20 @@ function singlePcAction(ctx, act) {
 // Stage only the acting player's phase. Earlier initiative and reactions already belong to the encounter.
 export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     if (!Array.isArray(phase) || phase.length < 1 || phase.length > 2 ||
-        phase.some(a => !['attack','skill','item','move','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
+        phase.some(a => !['attack','skill','item','move','sprint','sidestep','flee','ability_world','surrender'].includes(a?.kind) || a.move || a.phase))
         return {illegal:'Ungültige Kampffolge'};
     const slots = phase.map(act => combatSlot(act, ctx.content, ctx.state));
     if (slots.length === 2 && (new Set(slots).size !== 2 || slots.includes('whole')))
         return {illegal:'Ein Major und ein Minor pro Zug. Flucht verbraucht den ganzen Zug.'};
     for (const act of phase) {
-        if (actor !== 'pc' && !['move','skill','sidestep','attack'].includes(act.kind)) return {illegal:'Unsupported NPC action sequence.'};
+        if (actor !== 'pc' && !['move','sprint','skill','sidestep','attack'].includes(act.kind)) return {illegal:'Unsupported NPC action sequence.'};
         if (act.item) {
             const held = tradeObject(ctx.state, ctx.content, act.item);
             if (!held || held.holder?.entity !== 'pc' || held.qty === 0) return {illegal:'The selected item is not held'};
         }
         if (act.target && (!ctx.enc.combatants[act.target] || !alive(ctx.enc.combatants[act.target])))
             return {illegal:'Ungültiges Kampfziel'};
-        if (act.kind === 'move' && !['closer','away'].includes(act.dir)) return {illegal:'Ungültige Bewegungsrichtung'};
+        if (['move','sprint'].includes(act.kind) && !['closer','away'].includes(act.dir)) return {illegal:'Ungültige Bewegungsrichtung'};
         if (act.kind==='skill' && !resolveSkill(ctx.content,act.skill,ctx.state)) return {illegal:'Unbekannte Fähigkeit'};
     }
     const enc = clone(ctx.enc), origin = ctx.dice || Dice.from(ctx.state);
@@ -1502,6 +1597,7 @@ export function orderedPhase(ctx, phase, {preview = false,actor='pc'} = {}) {
     for (const act of phase) {
         const r = actor==='pc' ? singlePcAction(staged,{...act,explicitBudget:true})
             : act.kind==='move' ? moveAction(staged,actor,act.dir,act.target)
+            : act.kind==='sprint' ? sprintAction(staged,actor,act.dir,act.target ?? null)
             : act.kind==='attack' ? attackAction(staged,actor,act.target,act.skill)
             : act.kind==='sidestep' ? sidestep(staged,actor) : skillAction(staged,actor,act.skill,{dir:act.dir,target:act.target});
         if (r.illegal) return {illegal:r.illegal};

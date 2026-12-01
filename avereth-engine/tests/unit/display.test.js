@@ -129,10 +129,11 @@ test('an attack the reply reported is fixed and shown with it: Initiative, Turn 
         '`COMBAT START — Wolf A attacks Alaric`',
         '`Initiative: Wolf A 12 · Alaric 9 → Turn order: Wolf A › Alaric`',
         '`— Round 1 —`',
-        '`Wolf A: moves closer (MEDIUM → SHORT) — closing distance`',
-        '`COMBAT TARGETS — Wolf A [SHORT]`',
+        // .282 K9 (S2): one step does not bring it into reach: it sprints two (until .282 "moves closer (MEDIUM → SHORT)")
+        '`Wolf A: sprints closer (whole turn: MEDIUM → SHORT → ENGAGED) — closing distance`',
+        '`COMBAT TARGETS — Wolf A [ENGAGED]`',
         '`HP: Wolf A 23/23 · Alaric 80/80`',
-        '`Range: Wolf A SHORT`',
+        '`Range: Wolf A ENGAGED`',
         '`Alaric: MP 60/60 · STA 100/100 · Arrows 20`',
         '`Next: Alaric\'s Turn (Round 1)`',
         // every legal attack lands (Combat V3): the choice is shown as the damage each deals to the wolf (DEF 0, variance ±10%)

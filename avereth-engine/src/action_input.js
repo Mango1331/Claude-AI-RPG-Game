@@ -4,7 +4,7 @@ import {negotiators,checkTerms,counterConsentError,identifiesRecipient} from './
 import { hash32, clone, BANDS } from './util.js';
 import { actionsOf, deriveCharacter } from './derived.js';
 import { rulesetOf, skillOf, itemEffectOf } from './content.js';
-import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive } from './combat.js';
+import { attackAction, skillAction, itemAction, orderedPhase, combatSlot, initEncounter, addCombatant, alive, sprintAction } from './combat.js';
 import { attackTargetHere, tacticalHere, sideOf, sceneHandle } from './v4/scene_handles.js';
 import { tradeObject, heldUnits } from './v4/trade.js';
 import { statusOf } from './knowledge.js';
@@ -54,6 +54,7 @@ export function lowerActionSelection(selection,state,content) {
     if(s.kind==='attack')return {route:'v3',intent:{kind:'attack',skill:s.skill,target:s.target,target_how:'hud',move:s.approach?'closer':null,move_target:s.approach?s.target:null}};
     if(s.kind==='skill')return {route:'v3',intent:{kind:'skill',skill:s.skill,target:s.target || null,dir:s.dir || 'away'}};
     if(s.kind==='move')return {route:'v3',intent:{kind:'move',dir:s.dir,target:s.target}};
+    if(s.kind==='sprint')return {route:'v3',intent:{kind:'sprint',dir:s.dir,target:s.target ?? null}};
     const o=tradeObject(state,content,s.object),fx=o && itemEffectOf(content,o);
     if(fx?.attack)return {route:'v3',intent:{kind:'attack',skill:fx.id,item:o.id,target:s.target,target_how:'hud',move:null,move_target:null}};
     if(state.encounter && restoreOf(content,o))return {route:'v3',intent:{kind:'item',item:o.id}};
@@ -272,7 +273,7 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if (state.mode === 'creation' || state.entities.pc?.status === 'dead') return refusal('Der Charakter kann jetzt keine HUD-Aktion ausführen');
         return typed.check(selection, state, content);
     }
-    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim'],skill:['skill','target','dir'],move:['dir','target'],use:['object','target'],'quest.accept':['quest']};
+    const s=selection, fields={surrender:['target','terms','group'],negotiation_answer:['accept'],sidestep:[],flee:['together'],attack:['skill','target','approach','band','aim'],skill:['skill','target','dir'],move:['dir','target'],sprint:['dir','target'],use:['object','target'],'quest.accept':['quest']};
     if (s?.kind === 'trade.accept' || s?.kind === 'trade.ask') {
         if (typeof s.id !== 'string' || !s.id) return refusal('Auswahl-ID fehlt');
         const {id, ...choice} = s;
@@ -327,7 +328,14 @@ export function validateActionSelection(selection,state,content,{ordered = false
         if(!enc)return refusal('Für dieses Ziel fehlt noch ein Kampfprofil; Freitext verwenden');
         if(!alive(enc.combatants[s.target]))return refusal('Das Ziel ist nicht mehr kampffähig');
     }
-    if (['sidestep','flee'].includes(s.kind) && !state.encounter) return refusal('Diese Aktion benötigt einen Kampf');
+    if (['sidestep','flee','sprint'].includes(s.kind) && !state.encounter) return refusal('Diese Aktion benötigt einen Kampf');
+    // .282 K9 (S2): both steps of a sprint are checked on the fight as it stands; nothing is moved
+    if (s.kind==='sprint') {
+        if (!['closer','away'].includes(s.dir)) return refusal('Ungültige Bewegungsrichtung');
+        if (s.target!=null && !state.encounter.combatants[s.target]) return refusal('Das gewählte Ziel ist nicht aktiv anwesend');
+        const check=sprintAction({enc:clone(state.encounter),state,content,c:true},'pc',s.dir,s.target ?? null,{validateOnly:true});
+        if (check.illegal) return refusal(check.illegal);
+    }
     if(s.kind==='move') {
         if(enc?.line && !ordered) {
             const step=projectedStep(enc,'pc',s.dir,s.target);
@@ -403,6 +411,8 @@ export function availableActions(state,content) {
     if (state.encounter?.line) actions.push({key:'flee:group',kind:'flee',together:true,label:'Gemeinsamer Rückzug'});
     if (state.encounter) actions.push({key:'flee',kind:'flee',label:'Flucht (ganzer Zug)'});
     if(tactical) for(const dir of ['closer','away'])actions.push({key:`move:${dir}`,kind:'move',dir,label:dir==='closer'?'Näher gehen':'Zurückweichen',needsTarget:dir==='closer'});
+    // .282 K9 (S2): a sprint, two bands as the whole turn (no attack, no flight)
+    if(state.encounter) for(const dir of ['closer','away'])actions.push({key:`sprint:${dir}`,kind:'sprint',dir,label:dir==='closer'?'Sprint heran (ganzer Zug, zwei Bänder)':'Sprint weg (ganzer Zug, zwei Bänder)',needsTarget:dir==='closer'});
     const refs=[...Object.keys(state.objects || {}),...Object.keys(state.entities.pc.sheet.inventory || {}).map(id=>`item.${id}`)],seen=new Set();
     for(const ref of refs){
         const o=tradeObject(state,content,ref);
@@ -449,7 +459,7 @@ export function hudCommands(selection) {
     if (s.kind === 'sidestep' || s.kind === 'flee') return [{seq:1,type:s.kind}];
     if (s.kind === 'trade.ask' || s.kind === 'trade.accept') return tradeCommands(s);
     if (SELECTION_TYPES[s.kind]) return SELECTION_TYPES[s.kind].bound(s);
-    const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:{type:'use_skill',skill:s.skill,target:s.target || null};
+    const main=s.kind==='quest.accept'?{type:'quest.accept',quest:s.quest}:s.kind==='use'?{type:'use',object:s.object,qty:1,...(s.target?{target:s.target}:{})}:s.kind==='move'?{type:'move',dir:s.dir,target:s.target}:s.kind==='sprint'?{type:'move',dir:s.dir,target:s.target ?? null,sprint:true}:{type:'use_skill',skill:s.skill,target:s.target || null};
     return s.approach?[{seq:1,type:'move',dir:'closer',target:s.target},{seq:2,...main}]:[{seq:1,...main}];
 }
 export function reconcileHudPlan(input,commands,binding) {
@@ -473,7 +483,8 @@ export function reconcileHudPlan(input,commands,binding) {
     const ignored=SELECTION_TYPES[input.selection.kind]?.ignored || [];
     for(let i=0;i<expected.length;i++) {
         const {seq,...fields}=expected[i],c=bound[i];
-        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k)))return refusal('Unbekannte Felder in der Auswahlbindung');
+        // .282 K9 (plan-c0.4): a move's sprint null (or absent) is the ordinary step
+        if(Object.keys(c).some(k=>!['seq','quote','needs',...ignored,...Object.keys(fields)].includes(k) && !(k==='sprint' && c.type==='move' && c.sprint==null)))return refusal('Unbekannte Felder in der Auswahlbindung');
         if(c.needs!=null && (!Number.isInteger(c.needs) || c.needs>=c.seq || !commands.some(p=>p.seq===c.needs)))return refusal('Ungültige Bedingung');
         if(Object.entries(fields).some(([k,v])=>canonical(c[k]??null)!==canonical(v??null)) || c.targets?.length || c.item || c.area)
             return refusal('Der Plan hat Ziel, Fähigkeit oder Gegenstand der Auswahl verändert');

@@ -39,23 +39,31 @@ const turnOf = (enc, actor, round) => enc.log.filter((r) => r.actor === actor &&
 const struck = (records) => records.flatMap((r) => (r.strikes || []).map((k) => k.target));
 
 // ------------------------------------------------------------------------------------------- the User22 fights
-test('K3 User22 Kampf 3 (M43): the Chief at Dole\'s side strikes Dole in round 2 instead of walking after the mage he cannot reach', async () => {
+test('K3 User22 Kampf 3 (M43): the Chief never walks a step a round after the mage without ever striking; .282: hurt most by the lance, he sprints after him (S1/S2)', async () => {
     const enc = await rerun(43);
     const r2 = turnOf(enc, CHIEF, 2);
-    assert.deepEqual(struck(r2), [DOLE], 'until .278: "move closer 1 → 0", no attack');
-    assert.ok(!r2.some((r) => r.kind === 'move'), 'no step: Dole stands ENGAGED with him');
-    assert.equal(enc.line.x[CHIEF], 1);
+    // until .278: "move closer 1 → 0", no attack, every round; .279–.281: he struck Dole beside him; .282 K9 (S1, GPT-282-02):
+    // a tactically minded goblin may keep after the mage whose lance hurt him most (46 against Dole's 20), and his sprint
+    // (S2) brings him to the mage in one turn (r282_k9 has the case where Dole hurt him more: he keeps on Dole)
+    assert.deepEqual(r2.map((r) => [r.kind, r.dir]), [['sprint', 'closer']]);
+    assert.deepEqual(struck(r2), [], 'a sprint is the whole turn');
+    assert.equal(enc.line.x[CHIEF], enc.line.x.pc, 'ENGAGED with the mage: no endless walk');
 });
 
-test('K3 User22 Kampf 3 (M45, from the original fight): round 3 the same: Dole beside him, Alaric two bands back', async () => {
+test('K3 User22 Kampf 3 (M45, from the original fight): round 3 the same: Alaric two bands back, the Chief sprints to him', async () => {
     const enc = await rerun(45);
-    assert.deepEqual(struck(turnOf(enc, CHIEF, 3)), [DOLE], 'until .278: "move closer 0 → -1"');
-    assert.equal(enc.combatants.pc.current.hp, 76, 'Alaric is not struck');
+    // until .278: "move closer 0 → -1"; .279–.281: he struck Dole; .282 K9: two steps to the mage, nothing else this turn
+    assert.deepEqual(turnOf(enc, CHIEF, 3).map((r) => [r.kind, r.dir]), [['sprint', 'closer']]);
+    assert.equal(enc.line.x[CHIEF], enc.line.x.pc);
+    assert.equal(enc.combatants.pc.current.hp, 76, 'Alaric is not struck (a sprint provokes and strikes nothing)');
 });
 
-test('K3 User22 Kampf 1 (M25): Goblin B fighting Dole keeps on Dole in round 2 (no walk "through" Dole)', async () => {
+test('K3 User22 Kampf 1 (M25): Goblin B, hurt more by the mage\'s wave than by Dole, reaches the mage in round 2 (no walk "through" Dole a step a round)', async () => {
     const enc = await rerun(25);
-    assert.deepEqual(struck(turnOf(enc, B, 2)), [DOLE], 'until .278: "move closer 1 → 0", no attack');
+    // until .278: "move closer 1 → 0", no attack; .279–.281: he struck Dole; .282 K9 (S1/S2): the wave did 23, Dole 18
+    const r2 = turnOf(enc, B, 2);
+    assert.deepEqual(r2.map((r) => [r.kind, r.dir]), [['sprint', 'closer']]);
+    assert.equal(enc.line.x[B], enc.line.x.pc);
 });
 
 test('K3 protection (User22 M27, original fight): a foe that can reach its last attacker after one step still goes for him; a companion with no foe in reach closes in', async () => {
@@ -63,7 +71,7 @@ test('K3 protection (User22 M27, original fight): a foe that can reach its last 
     const r3 = turnOf(enc, B, 3);
     assert.deepEqual(r3.map((r) => r.kind), ['move', 'attack']);
     assert.deepEqual(struck(r3), ['pc'], 'retaliation in reach is kept');
-    assert.deepEqual(turnOf(enc, DOLE, 3).map((r) => r.kind), ['move'], 'nobody in reach: he closes in');
+    assert.deepEqual(turnOf(enc, DOLE, 3).map((r) => r.kind), ['sprint'], 'nobody in reach: he closes in (.282 K9: two steps)');
 });
 
 // ------------------------------------------------------------------------------- full Turns on changed positions
@@ -74,8 +82,9 @@ test('K3 protection (M45 variants): in reach he answers Alaric; out of everyone\
     // Dole three bands behind the Chief, Alaric two in front: nobody in reach, he goes after his last attacker
     const apart = await rerun(45, (enc) => { enc.line.x[DOLE] = 3; });
     const r3 = turnOf(apart, CHIEF, 3);
-    assert.deepEqual(r3.map((r) => [r.kind, r.dir]), [['move', 'closer']]);
-    assert.equal(apart.line.x[CHIEF], -1, 'towards Alaric');
+    // .282 K9 (S2): out of reach after one step, two steps (until .282: one, to -1)
+    assert.deepEqual(r3.map((r) => [r.kind, r.dir]), [['sprint', 'closer']]);
+    assert.equal(apart.line.x[CHIEF], -2, 'towards Alaric');
     // the story has him flee: he flees, Dole in reach or not
     const flight = await rerun(45, (enc) => { enc.intents[CHIEF] = 'flee'; });
     assert.ok(!struck(turnOf(flight, CHIEF, 3)).length);

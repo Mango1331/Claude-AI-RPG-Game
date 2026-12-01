@@ -113,7 +113,7 @@ test('"I Fire Lance Barkscorpion B": A books a silent Basic Attack; the planner 
     assert.equal(step.skill, 'mage.flame_lance');
     assert.equal(step.target, B);
     assert.equal(g.state().entities.pc.sheet.mp, mp - 16, 'the engine booked the cost');
-    assert.equal(g.last().plan.version, 'plan-c0.3'); // .281: plan-c0.3 (rule 8b, the camp's watch and shelter fields)
+    assert.equal(g.last().plan.version, 'plan-c0.4'); // .281: plan-c0.3 (rule 8b, the camp's watch and shelter fields); .282 K9: plan-c0.4 (move sprint)
 });
 
 test('the safety catch: a planner that writes skill:null (Basic Attack) for "Fire Lance" or a typo gets a question, never a silent Basic Attack', async () => {
@@ -451,7 +451,8 @@ test('c.6.2: in a fight, walking toward the beasts is move closer by the Range B
     const g = await fight('LONG');
     await g.say('i walk towards the next beasts as i try to gather them all around me for one big action', cmds({ type: 'move', dir: 'closer', target: null, quote: 'i walk towards the next beasts' }));
     assert.match(g.calls.at(-1).messages[0].content, /There is no go in a fight/);
-    assert.deepEqual(pcSteps(g.last()).map((r) => [r.kind, r.dir, r.change]), [['move', 'closer', 'Barkscorpion A MEDIUM -> SHORT; Barkscorpion B MEDIUM -> SHORT; Barkscorpion C MEDIUM -> SHORT']]);
+    // .282 K9 (S2): the quicker scorpions out of reach sprinted in first (LONG → SHORT; until .282 one step, to MEDIUM)
+    assert.deepEqual(pcSteps(g.last()).map((r) => [r.kind, r.dir, r.change]), [['move', 'closer', 'Barkscorpion A SHORT -> ENGAGED; Barkscorpion B SHORT -> ENGAGED; Barkscorpion C SHORT -> ENGAGED']]);
     assert.equal(outcomeOf(g.last()).plan_notes, undefined, 'nothing not taken');
     // a step in and an area attack: Arcane Burst on every engaged foe (unchanged)
     const h = await fight();

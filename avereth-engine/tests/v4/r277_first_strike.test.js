@@ -36,7 +36,9 @@ test('R2-05 User21 M57: the quicker Ghoul A moves first; his Flame Lance and the
     assert.deepEqual(calls, []);
     assert.ok(!enc.first_strike && !enc.ambush);
     assert.deepEqual(enc.order, [A, 'pc'], 'Initiative 12 against his 10');
-    assert.deepEqual(o.records.map(row), [[A, 1, 'move', false, false], ['pc', 1, 'attack', false, false], ['pc', 1, 'move', false, false], [A, 2, 'move', false, false]]);
+    // .282 K9 (S2): out of reach after one step, Ghoul A sprints in round 1 and strikes in round 2 (until .282 it stepped
+    // closer each round and his step back kept it out of reach: [A, 1, 'move'] … [A, 2, 'move'])
+    assert.deepEqual(o.records.map(row), [[A, 1, 'sprint', false, false], ['pc', 1, 'attack', false, false], ['pc', 1, 'move', false, false], [A, 2, 'attack', false, false]]);
     assert.deepEqual(o.records[1].strikes.map((k) => k.target), [A], 'the target he chose');
     assert.deepEqual([o.records[2].dir, o.records[2].phase_slot], ['away', 'minor'], 'the step back he chose with it, as its minor action');
     assert.match(o.records[2].change, /^Grave Ghoul A \w+ -> \w+$/);

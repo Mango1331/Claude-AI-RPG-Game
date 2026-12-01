@@ -357,6 +357,9 @@ function pcActionOf(s, content, intent, text) {
         case 'item': return s.encounter || (s.pending_combat || []).length ? { kind: 'item', item: intent.item, move: intent.move || null, move_target: intent.move_target ?? null } : { note: 'A potion is drunk outside a fight as a story command; nothing was used up here.', notice: 'Not in a fight (nothing used up)' };
         case 'sidestep': return {kind:'sidestep'};
         case 'move': return { kind: 'move', dir: intent.dir, target: intent.target };
+        // .282 K9 (S2): two steps as his whole turn, a fight's action only
+        case 'sprint': return s.encounter || (s.pending_combat || []).length ? { kind: 'sprint', dir: intent.dir, target: intent.target ?? null }
+            : { note: 'A sprint is a whole turn of a fight; outside one he simply runs as the story tells it. Nothing was booked.', notice: 'Kein Kampf: Sprint ist eine Kampfaktion' };
         case 'flee': return { kind: 'flee' };
         // prototype C (src/v4/planner.js): a declared wait in a fight (the same hold as A's HOLD_RE below), a known skill
         // used on a thing
@@ -758,6 +761,12 @@ function combatTurn(s, content, dice, emit, { trigger = null, pcAction: declared
     if (c && !res.illegal) {
         const act = pcAction || (trigger?.actor === 'pc' ? trigger : null);
         for (const mine of res.records.filter(r => r.actor === 'pc')) {
+            // .282 K9 (S2): his sprint is two such steps among those outside the fight too
+            if (mine.kind === 'sprint' && act) {
+                for (let n = 0; n < 2; n++) for (const x of approachedBy(s,{move:mine.dir,moveTarget:mine.focus ?? act.target ?? null}).filter(x=>!enc.combatants[x.id]))
+                    emit({t:'scene.position',d:{id:x.id,band:x.to,cover:s.scene.positions[x.id]?.cover || 'none'}});
+                continue;
+            }
             const step = !act ? null : mine.kind === 'move' ? {move:mine.dir,moveTarget:Object.hasOwn(mine,'focus') ? mine.focus : act.target ?? null}
                 : mine.reposition && mine.phase_slot ? {move:mine.dir,moveTarget:mine.focus}
                 : mine.move ? {move:'closer',moveTarget:mine.phase_slot ? mine.target : act.move_target ?? null}

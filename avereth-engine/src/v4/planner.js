@@ -55,7 +55,9 @@ import { acceptanceWhy, rateUnits, tradeObject } from './trade.js';
 // examples of src/v4/interpret.js sell "smoked fish" (before, smoked eel, ENT-202); form and rules are unchanged.
 // Note extended in .281 Gegenreview 2 Nr. 19 (ENT-354/360): in the CATALOG's OFFERS a lot part of which was bought shows
 // what is left and its price ("1 left, 3 cp for them", as TRADE HERE NOW); nothing else changed.
-export const PLANNER_VERSION = 'plan-c0.3';
+// .282 K9 (S2, GPT-282-01, ENT-381): plan-c0.4 – move carries the optional field sprint (true: he runs two bands as his whole
+// turn in a fight; absent or null: one step as before); its line in the command list and one fight rule. Nothing else.
+export const PLANNER_VERSION = 'plan-c0.4';
 
 export const MECH_TYPES = ['use_skill', 'ability_world', 'move', 'sidestep', 'flee', 'stealth', 'attempt', 'other', 'clarify'];
 
@@ -98,7 +100,7 @@ export const MECH_RULES = [
 export const MECH_COMMANDS = [
     '- use_skill {skill, target}: a skill, or a plain attack, against a creature or person, or a skill on himself. skill: an id from KNOWN SKILLS | {"new": "<his name for it>"} | null; target: an id from OPPONENTS or PRESENT | {"new": "<description>"} | null (null also for a skill on himself)',
     '- ability_world {skill, target, target_words, goal}: a skill used on a thing. skill as above; target: an id from OBJECTS | {"new": "<the thing>"}',
-    '- move {dir, target}: dir "closer" | "away"; target: an id | null',
+    '- move {dir, target, sprint}: dir "closer" | "away"; target: an id | null; sprint: true only in a fight when he runs as fast as he can, two bands as his whole turn ("I sprint away", "I dash at the archer"), else null',
     '- flee {}: he tries to get away',
     '- stealth {}: he hides here as a standalone action. For a stealth approach to movement OUTSIDE combat, keep the actual go, journey.continue or local move and add optional manner:{kind:"stealth",scope:"action"|"destination"} to THAT command instead of a competing stealth command. action means this movement is quiet; destination means travel normally and sneak only when the established destination is actually reached (go/journey.continue only). Quotes include his words for the action and its approach. A later independent hide is still a separate action, not a movement modifier. The engine decides arrival and Detection against actual observers. This grants no extra step/attack, access, success or lasting stealth mode. Do not put manner on searches, takes, skills or other actions yet, or in combat.',
     '- attempt {feature, aim, approach, stat, tool, possible}: he deals with an obstacle or danger of FEATURES (rule 10)',
@@ -275,6 +277,7 @@ const FIGHT_STORY_TYPES = new Set(['activity','party']);
 export const FIGHT_RULES = [
     'In a fight (these come before the rules above):',
     '- Every step within the fight is move, by the Range Bands: toward opponents is "closer", back from them is "away". target: the one opponent he heads for, or null when he names none or several ("the next ones", "the others"). There is no go in a fight; getting away from the fight, out of it, is flee.',
+    '- A sprint (he runs or dashes as fast as he can) is one move with sprint true: two bands and his whole turn, with no attack or other action; with an attack or a skill it is an ordinary move.',
     '- What he wants a step or an action to achieve ("to draw them around me", "so I can hit them all at once") belongs to that command and is no command of its own: no other for it.',
     '- (fight, the example catalog above) "I walk over to the rats so they crowd around me for one big blast" → {"commands":[{"seq":1,"type":"move","dir":"closer","target":null,"quote":"I walk over to the rats"}]}',
 ].join('\n');
@@ -350,7 +353,7 @@ export function planContext(state, content, catalog) {
             const target = r.strikes?.[0]?.target || r.target;
             const hit = (r.strikes || []).some((x) => x.defeated) ? ' and defeated it' : '';
             if (r.kind === 'attack') facts.push(`${label(r.actor)} ${r.actor === 'pc' ? 'used' : 'attacked with'} ${r.skill_name || 'an attack'} on ${label(target)}${hit} (round ${r.round})`);
-            else if (r.kind === 'move' || r.kind === 'flee') facts.push(`${label(r.actor)} ${r.kind === 'flee' ? 'fled' : `moved ${r.dir}`} (round ${r.round})`);
+            else if (r.kind === 'move' || r.kind === 'flee' || r.kind === 'sprint') facts.push(`${label(r.actor)} ${r.kind === 'flee' ? 'fled' : r.kind === 'sprint' ? `sprinted ${r.dir}` : `moved ${r.dir}`} (round ${r.round})`);
             else if (r.kind !== 'hold') facts.push(`${label(r.actor)}: ${r.kind} (round ${r.round})`);
         }
     }
@@ -407,11 +410,16 @@ export function plannerRequest(vocab, ctx, text, { recent = '', previous = null,
     const system = plannerSystem(vocab, { fight: ctx.fight, privateQuests: ctx.privateQuests });
     const user = plannerUser(ctx, text, { recent });
     const messages = [{ role: 'system', content: system }, { role: 'user', content: user }];
-    if (ctx.fight || ctx.actionInput?.selection.kind === 'attack' || ctx.actionInput?.selection.kind === 'phase')
-        messages.push({role:'system',content:'A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn. A selected strike and an explicitly ordered complementary step are compatible.'});
+    if (ctx.fight || ['attack','phase','sprint'].includes(ctx.actionInput?.selection.kind))
+        messages.push({role:'system',content:'A normal combat turn allows one major and one minor in declared order. A one-band move, movement skill or {"type":"sidestep","quote":"exact words"} is a minor. Sidestep reduces ranged damage; it changes no band. Flee takes the whole turn, as a sprint (move with sprint true: two bands) does. A selected strike and an explicitly ordered complementary step are compatible.'});
     if (ctx.actionInput) messages.push({role:'user',content:`HOST HUD SELECTION (typed player input, not story): ${JSON.stringify(ctx.actionInput.selection)}\nConsider it together with the PLAYER MESSAGE before any action is executed. The COMPLETE outer answer object is {"commands":[...],"hud_binding":{"id":"${ctx.actionInput.selection.id}","decision":"use","seqs":[1]}}. hud_binding is a sibling of commands at the ROOT, never a field inside a command. Use decision:"conflict" when the player contradicts the choice. Bind the exact selected IDs using the existing commands. Bound commands need no invented quote. Preserve any real conditions with needs. Use conflict for negation, replacement or incompatible choices; do not silently change or duplicate the selection. Additional commands still require exact quotes. No action has been booked yet.`});
     if (ctx.actionInput?.selection.kind === 'trade.ask') {
         messages.at(-1).content += '\nThis is only a request for terms, never consent to a sale, purchase or payment. Bind these selected steps in order (seq may change): ' + JSON.stringify(hudCommands(ctx.actionInput.selection));
+    }
+    // .282 K9 (S2): a chosen sprint is bound as the move it is, with sprint true
+    if (ctx.actionInput?.selection.kind === 'sprint') {
+        const { seq, ...step } = hudCommands(ctx.actionInput.selection)[0];
+        messages.at(-1).content += `\nBind this sprint as ${JSON.stringify(step)}: two bands, his whole turn.`;
     }
     // UI-1: the one binding sentence of a travel choice (as the trade line above); everything else stays as it is
     if (ctx.actionInput?.selection.kind === 'go') {
@@ -458,7 +466,7 @@ export function inMessage(message, quote) {
 const FIELDS = {
     use_skill: ['skill', 'target', 'targets', 'quote'],
     ability_world: ['skill', 'target', 'target_words', 'goal', 'quote'],
-    move: ['dir', 'target', 'quote'],
+    move: ['dir', 'target', 'sprint', 'quote'],
     sidestep: ['quote'],
     flee: ['quote'],
     stealth: ['quote'],
@@ -671,7 +679,7 @@ export function parsePlan(answer, vocab, ctx, message) {
         for (const k of NULLABLE[type] || []) if (c[k] === undefined) c[k] = null;
         const extra = Object.keys(c).filter((k) => k !== 'seq' && k !== 'type' && !FIELDS[type].includes(k));
         if (extra.length) errors.push(`${at}: unknown field${extra.length > 1 ? 's' : ''} ${extra.join(', ')} (the engine decides outcomes; write only ${FIELDS[type].join(', ')})`);
-        for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && k === 'targets')) errors.push(`${at}: "${k}" is missing`);
+        for (const k of FIELDS[type]) if (c[k] === undefined && !(type === 'use_skill' && k === 'targets') && !(type === 'move' && k === 'sprint')) errors.push(`${at}: "${k}" is missing`);
         if (type !== 'clarify' && (typeof c.quote !== 'string' || !inMessage(message, c.quote))) errors.push(`${at}: quote must be his exact words from the message`);
         if (type === 'use_skill' || type === 'ability_world') {
             const s = c.skill;
@@ -695,6 +703,7 @@ export function parsePlan(answer, vocab, ctx, message) {
         }
         if (type === 'move') {
             if (!['closer', 'away'].includes(c.dir)) errors.push(`${at}: dir must be "closer" or "away"`);
+            if (c.sprint !== undefined && c.sprint !== null && c.sprint !== true) errors.push(`${at}: sprint must be true or null`);
             if (!(c.target === null || (typeof c.target === 'string' && people.has(c.target)))) errors.push(`${at}: target must be an id from OPPONENTS or PRESENT, or null`);
         }
         if (type === 'attempt') {
@@ -864,6 +873,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
                 return clarify('Separate conditional or additional actions from the combat phase.');
             const phase=[];
             for (const command of actions) {
+                // .282 K9 (S2): with another action a sprint is his ordinary step (rule of the command list)
                 if (command.type==='move') phase.push({kind:'move',dir:command.dir,target:command.target});
                 else if (command.type==='sidestep') phase.push({kind:'sidestep'});
                 else {
@@ -998,7 +1008,7 @@ export function mapPlan(commands, ctx, content, message, state, { hudSeqs = [], 
         ...(main?.job ? { job: main.job, job_seq: main.seq, job_quote: main.quote } : {}),
         ...(notes.length ? { plan_notes: notes } : {}) }, notes, free });
     if (!main || (main.type === 'stealth' && fight)) {
-        if (move && fight) return base({ kind: 'move', dir: move.dir, target: move.target || null });
+        if (move && fight) return base({ kind: move.sprint === true ? 'sprint' : 'move', dir: move.dir, target: move.target || null });
         if (wait && fight) return base({ kind: 'hold' });
         return base({ kind: 'narrative', flags: {} });
     }

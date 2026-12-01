@@ -60,7 +60,7 @@ export function combatLine(state, label) {
         const t = (turns[key] ||= { actor: r.actor, moved: false, struck: false, other: false });
         if (movedBy(r)) t.moved = true;
         if ((r.strikes || []).length || r.kind === 'attack') t.struck = true;
-        if (!['move', 'attack'].includes(r.kind)) t.other = true;
+        if (!['move', 'sprint', 'attack'].includes(r.kind)) t.other = true; // .282 K9: a sprint is movement
     }
     const moveOnly = new Set(Object.values(turns).filter((t) => t.moved && !t.struck && !t.other && t.actor !== 'pc' && enc.combatants[t.actor]?.side === 'hostile').map((t) => t.actor));
     const figures = ids.map((id) => {

@@ -183,3 +183,26 @@
 **Gesamtlauf nach K5.** 4.258 Tests, 4.251 grün; offen nur die Replay-Abweichungen (A1/C, C-Review: Klassifikation in der Gesamtabnahme), der behobene Rattenfall, die drei Versionslisten (angepasst) und eine Laufzeitgrenze unter Parallellast (`r281_invariants`, einzeln grün).
 
 **Grenzen.** Flüstern per Pronomen bei mehreren Zuhörern erreicht niemanden (kein Pronomenauflöser; konservativ, Beobachtungspunkt). Sprecher ≤ 3 Buchstaben (Etappe 11, Tam-Fall E8-06) wird mit K11 behandelt. Replay `b18-rogue#366` wird in der Gesamtabnahme klassifiziert.
+
+---
+
+## K9 – Kampf: Zielwahl und Sprint (S1, S2, GPT-282-01/02; S3/S4 als Schutz)
+
+**Ursache.** Ein Kiting-Gegenmittel fehlte: Ein Nahkämpfer außer Reichweite kam pro Zug nur einen Bandschritt näher, ein zurückweichender Fernkämpfer hielt den Abstand dauerhaft. Die .279-Ausweichregel (unerreichbarer letzter Angreifer → erreichbares Ziel) galt für alle Akteure gleich; `fixed.sapient` erfasst keine Kreatur.
+
+**Änderungen.**
+- `combat.js sprintAction` (S2, GPT-282-01, ENT-381): zwei Bandschritte als ganzer Zug (`combatSlot` „whole“ wie die Flucht) in **beiden** vorhandenen Geometrien, ohne neue Geometrie. Partylinie: zweimal `projectedStep`, beide vor dem Commit geprüft; Kante → Ablehnung. Relativer Solokampf: Alaric verschiebt die Bänder der Gegner (oder des Fokus) zweimal, jeder Schritt muss mindestens einen Gegner bewegen; ein anderer Akteur nie über LONG hinaus (das wäre Flucht). Ein Schritt ohne Bewegung (der erste reicht schon) ist kein Sprint. Ablehnung bucht nichts (keine Teilbuchung), kein Angriff, keine weitere Aktion, keine Flucht, keine Reaktion (S3), kein Fluchtmalus (S4).
+- Spieler: `singlePcAction`/`orderedPhase` (Sprint nur allein), `engine.js pcActionOf` (nur im Kampf), HUD `action_input.js` (Aktionen „Sprint heran/weg (ganzer Zug, zwei Bänder)“, Prüfung auf dem stehenden Kampf, `hudCommands` → `move` mit `sprint: true`, HUD-Bindung), `action_composer.js` (im Kampfpanel), Planner **plan-c0.4** (`move.sprint` optional true|null; eine Zeile der Befehlsliste, eine Kampfregel, Bindungszeile für die HUD-Auswahl; mit einer weiteren Aktion bleibt es der gewöhnliche Schritt).
+- Gegner und Begleiter (`npcAct` → `closeIn`): Wo der Angriff nach einem Schritt nicht reicht, sprintet der Akteur, wenn beide Schritte legal sind; sonst wie bisher ein Schritt. Begleiter („Taktik“) über denselben Pfad.
+- `combat.js pursuesRanged` + `party_line.js lineTarget({pursue})` (S1, GPT-282-02, ENT-382): Taktisch denkend ist, wer laut vorhandenem Profil nicht instinktiv ist und einen Charakterbogen, einen humanoiden Körperbau (`monsters.json loot.anchors.*.humanoid`: Goblins, Oger – der Goblin Chief) oder `sapient` hat. Er darf einen gefährlichen Fernangreifer behalten, obwohl ein anderer erreichbar ist: dessen letzter Treffer kam aus Reichweite (Angriff reicht über ENGAGED hinaus), er hat ihm mindestens so viel Schaden zugefügt wie jeder erreichbare Gegner, und Annäherung ist möglich. Keine Pflicht: Wer in Reichweite mehr Schaden machte, bleibt Ziel. Instinktive Tiere behalten die Erreichbarkeitsregel; erklärte Ziele und Schutzziele haben Vorrang. Kein Aggrowert, keine Sapienz-/Loreänderung.
+- Anzeige: `display.js` („sprints closer (whole turn: MEDIUM → SHORT → ENGAGED)“), Erzählerkontext `context.js`, Planner-Fakten, `ui/model/combat_line.js` (Sprint ist Bewegung), Außenstehende rücken bei Alarics Sprint zweimal (`engine.js approachedBy`).
+
+**Befunde erledigt:** S1, S2 (User22 U2/U3, KAMPF-09/10), GPT-282-01, GPT-282-02. Schutz: S3, S4, First Strike bleibt abgeschafft, Legalität/Deckung, GPT-280-05/06.
+
+**Rot/Grün.** `tests/v4/r282_k9.test.js` (8 Tests): auf `8d49ec3a` 7/7 rot (vor dem Planner-Integrationsfall), jetzt alle grün. Abgedeckt: Sprint Partylinie (zwei Schritte, Ganzzug, Kante ohne Teilbuchung), HUD/Planner, Solo (zwei Bänder, LONG-Kante, Gegner nie hinaus), Kiting-Probe über drei Runden (Ghul erreicht den Magier; bisher nie), Goblin Chief (verfolgt den Magier nach 46 vs. 20 Schaden, Dole sprintet nach), keine Pflicht (Dole mit mehr Schaden bleibt Ziel; Nahkampfschlag kein Fernangriff), Wolf (instinktiv: der Erreichbare).
+
+**Gesamtlauf nach K9.** 4.265 Tests, 4.261 grün; offen die Replay-Abweichungen (Klassifikation in der Gesamtabnahme), die Laufzeitgrenze `r281_invariants` unter Parallellast (einzeln grün) und `scenarios/host` (Eber sprintet; angepasst).
+
+**Angepasste Tests (beabsichtigte Verhaltensänderung, begründet).** `scenarios/host` (Eber ENGAGED statt SHORT), `k279_reach` (Chief und Goblin B verfolgen den Magier mit Sprint statt Dole zu schlagen; ohne Endlosgehen; Dole sprintet), `unit/display` (Wolf sprintet MEDIUM → ENGAGED), `planner_c` (Skorpione sprinten vor seinem Schritt; Planner-Version), `r277_first_strike` (Ghul A sprintet und schlägt in Runde 2 zu), `r281_combat_choice` (Ghul steht ENGAGED statt SHORT), `r281_share_watch` (Planner-Version).
+
+**Grenzen / Beobachtung.** Gegner erreichen zurückweichende Fernkämpfer jetzt deutlich früher (beabsichtigtes Kiting-Gegenmittel). Fern-NPC-Charaktere (Bogenschützen) nutzen Sprint nur, wenn ihr Angriff nach einem Schritt nicht reicht. Bewertung der Kampfdauer/Schwierigkeit ist Beobachtungspunkt der natürlichen Abnahme. Banditenführer-Fall läuft über `model === 'character'` (taktisch) ohne eigenen Fixturelauf.

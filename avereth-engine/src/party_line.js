@@ -58,8 +58,9 @@ export function stepLine(enc,actor,dir,target) {
  * relation). A last attacker it cannot reach this Turn gives way to one it can, the latest of its other attackers first,
  * else the nearest; only when none is in reach does it go after its last attacker (Kampf 3: the Chief left Dole at his
  * side every round to walk after the mage and never struck). A declared target or charge is kept as declared.
+ * .282 K9 (S1): pursue(attacker, inReach) lets a tactically minded actor keep a dangerous attacker from range.
  */
-export function lineTarget(enc,actor,{instinctive=false,reaches=null}={}) {
+export function lineTarget(enc,actor,{instinctive=false,reaches=null,pursue=null}={}) {
     const c=enc.combatants[actor], p=c.current.priority;
     const targets=enc.order.filter(id=>canFight(enc,actor,id) && enc.combatants[id].current.cover!=='full');
     const harm=who=>enc.log?.findLast(r=>targets.includes(r.actor) && r.strikes?.some(k=>k.target===who))?.actor;
@@ -72,7 +73,9 @@ export function lineTarget(enc,actor,{instinctive=false,reaches=null}={}) {
     }
     if (attacker && reaches && !reaches(attacker)) {
         const inReach=targets.filter(id=>id!==attacker && reaches(id));
-        if (inReach.length) {
+        // .282 K9 (S1, GPT-282-02, ENT-382): a tactically minded actor may keep after a dangerous attacker from range
+        // (combat.js pursuesRanged); an instinctive one, and any other case, takes the foe in reach as since .279
+        if (inReach.length && !(pursue && pursue(attacker,inReach))) {
             const struck=id=>enc.log.findLastIndex(r=>r.actor===id && r.strikes?.some(k=>k.target===actor));
             const near=id=>Math.abs(enc.line.x[id]-enc.line.x[actor]);
             return inReach.sort((a,b)=>struck(b)-struck(a) || near(a)-near(b))[0];

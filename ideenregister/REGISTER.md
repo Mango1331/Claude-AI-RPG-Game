@@ -1885,10 +1885,16 @@
 
 ### UI-19 · Hintergrundbilder je Ort
 
-- **Umsetzung:** umgesetzt · **Entscheidung:** beschlossen – Nutzer (E5) · **Forschung:** –
+- **Umsetzung:** teilweise · **Entscheidung:** beschlossen – Nutzer (E5 und Fachplan IMM, 02.12.2026) (IMM1–IMM12 nach bestätigtem Inhalt; O1-B/O2-B, GPT-IMM-01/02/05; Umsetzung der Erweiterung erst nach .282.) · **Forschung:** –
+- **Besitzstand:** E5: automatische Hintergrundprojektion des bestätigten Orts und der Tageszeit, feste Dungeonstämme, manuelle Zuordnungen, ST-Sperre und Handwahl (src/ui/model/background.js, src/ui/view/background_layer.js). Fachplan-IST-Prüfung: bisher höchstens 36/97 Bilder automatisch erreichbar.
+- **Offener Rest:** IMM M0–M6: gemeinsames rein lesendes Situationsmodell, feste Stadtfamilien über exakte Orts-IDs, stabile Hauptort-/Dungeonfallbacks, generische Rotation auch bei Wiederbesuch (O1-B), Dorf-/Kleinstadtpool (O2-B), poolbezogene revisionsstabile Fortschaltung und kleine kosmetische Kategorien (GPT-IMM-01/02), Installationsnachweis (GPT-IMM-05).
+- **Beobachtung:** 123 Dateien im Nutzer-IST: 97 Bilder, 15 Musik- und 11 Ambientdateien. 30 redundante Kopien lokal aus dem aktiven Bestand entfernt; Dateiliste/Bytezahlen geprüft, Medieninhalte und Prüfsummen nicht unabhängig verifiziert. Große Medien bleiben lokal außerhalb der Engine, nicht in Git.
+- **Bedingung:** Finalen .282-Stand abgleichen; separater Nutzerauftrag, keine konkurrierende Arbeit auf dem Entwicklungsbranch.
+- **Leitplanke:** Kein neues mechanisches Orts-, Wetter- oder Weltmodell, keine zusätzlichen Events, Würfe, Prompts oder Modellaufrufe. Bildwahl bleibt kosmetisch; feste Städte und Dungeons bleiben stabil, Tageszeit innerhalb derselben Motivfamilie.
 - **Quellenhinweise aus Bericht D:** ST-UI-Analyse
 - **Aliase:** `REG:UI-19`
-- **Belege:** [Bericht D §3 (UI-19)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung)
+- **Siehe:** [ENT-385](#ent-385), [ENT-386](#ent-386), [ENT-387](#ent-387), [ENT-389](#ent-389), [ENT-390](#ent-390), [ENT-393](#ent-393), [UI-I7](#ui-i7)
+- **Belege:** [Bericht D §3 (UI-19)](../recherche/AVERETH_276_FORSCHUNG_H_IDEENREGISTER_UND_KATALOGPFLEGE.md#35-bedienung) · [Bestätigte Nutzerentscheidungen O1–O4 und GPT-IMM-01–05 (02.12.2026)](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm)
 
 <a name="ui-21"></a>
 
@@ -2061,13 +2067,16 @@
 
 ### UI-I7 · Optionale Hintergrundmusik und Umgebungsgeräusche
 
-- **Umsetzung:** nicht umgesetzt · **Entscheidung:** vorgeschlagen – Nutzer (Ideenvorrat 30.11.) (Erweiterungsidee, kein Implementierungsauftrag) · **Forschung:** A
+- **Umsetzung:** nicht umgesetzt · **Entscheidung:** beschlossen – Nutzer (Fachplan IMM, 02.12.2026) (Bestätigte IMM1–IMM12 nach Inhalt, O3-A/O4-B und GPT-IMM-01–05; noch kein Implementierungsauftrag.) · **Forschung:** A
 - **Möglicher Nutzen / Leitplanke (wortgleich):** Atmosphärische, abschaltbare lokale Audiowiedergabe, ggf. nach bestätigter Szene oder Kampf; getrennt vom bereits implementierten Hintergrundbildsystem.
-- **Offener Rest:** lokale abschaltbare Audiowiedergabe
-- **Bedingung:** eigene Nutzerentscheidung; Sprachausgabe (TTS) ist verworfen
+- **Offener Rest:** Eigene lokale Musik- und Ambientkanäle, gemeinsame kosmetische Auswahl, Boss-/Kampfmusik, Überblendungen 2–3 s, unabhängige Lautstärken/Stumm/Sperre/Titelwahl, aufklappbare Leiste nach IMM10 (O3-A), Lagerfeuer/Regen nur bei Beleg (O4-B), asynchrone Gültigkeit und Dynamic-Audio-Konfliktschutz, lokale sichere Medieninstallation und technische Abnahme M0–M6.
+- **Beobachtung:** Planung auf .281/.282 K1–K4, aktuell noch keine Audiowiedergabe im Produkt; echtes Abspielen, Klang, Schleifen und Lizenzen nicht unabhängig geprüft.
+- **Bedingung:** Erst nach Abschluss von .282 und gesondertem Nutzerauftrag; Sprachausgabe (TTS) bleibt verworfen.
+- **Leitplanke:** Zwei unabhängige Kanäle, optionale lokal gespeicherte Einstellungen. Kampf ändert grundsätzlich nur die Musik. Kein Spielzug wartet auf Medien, keine Modellrequests oder Prompt-Tokens. Keine fremden ST-Einstellungen ändern, keine Mediendateien in Git.
 - **Aliase:** `INV:H-A12`
 - **Historische Kennungen:** `UI-I7`
-- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [ST-UI-Analyse §2](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md)
+- **Siehe:** [ENT-385](#ent-385), [ENT-387](#ent-387), [ENT-388](#ent-388), [ENT-391](#ent-391), [ENT-392](#ent-392), [ENT-393](#ent-393), [UI-19](#ui-19)
+- **Belege:** [04 UI-Ideenvorrat (vor Umstellung)](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/b60b07c/04_IDEENKATALOG_REVIEWS_UND_PATCHPLAN.md#ui-ideenvorrat-nach-275-30112026) · [ST-UI-Analyse §2](../recherche/ST_UI_HUD_REISEN_ANALYSE_20261129.md) · [Bestätigte Nutzerentscheidungen O1–O4 und GPT-IMM-01–05 (02.12.2026)](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm)
 
 <a name="ui-i8"></a>
 
@@ -5968,3 +5977,84 @@
 - **Inhalt/Grund:** GPT-282-04: S14-B verlangt einen tatsächlich geeigneten Anfängerauftrag auf dem ersten Brett einer neuen Kampagne, nicht bloß die Ablehnung eines ungeeigneten Bretts. Fehlendes oder ungültiges Einsteigerangebot über gültige vorhandene Ersatzmöglichkeiten bzw. einen eng begrenzten, regelkonformen Ersatzpfad absichern; auch wenn Generatorantwort und fallback_hunt keinen geeigneten Anfängerauftrag enthalten. Bestehende Habitat-, Konflikt-, Brett- und Wissensprüfung erhalten, keine zusätzlichen regulären Modellaufrufe und keine Änderung späterer Bretter. Kann die Garantie mit dem vorhandenen Rahmen nicht erfüllt werden, die konkrete Grenze statt fingierter Erfüllung offenlegen und vor größerer Architekturänderung gesondert entscheiden. Verbindliche Präzisierung für .282; Umsetzung und technische Abnahme ausstehend. Die Dokumentationsentscheidung ist keine Spiel- oder Budgetfreigabe.
 - **Siehe:** [QUEST-05](#quest-05), [QUEST-08](#quest-08), [ENT-73](#ent-73), [ENT-117](#ent-117), [ENT-377](#ent-377)
 - **Belege:** [Bestätigte Nutzerentscheidung GPT-282-04](../recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#bestaetigte-nutzerentscheidungen-282) · [Ursprünglicher Restabgleich und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/aa6f262419f7b5e0e2b759e746b1cf06260190af/recherche/AVERETH_282_KONSOLIDIERTER_RESTABGLEICH_UND_PATCHPLAN.md#5-noch-erforderliche-nutzerentscheidungen)
+
+<a name="ent-385"></a>
+
+### ENT-385 · Generische Nebenorte auch bei erneuter Ankunft rotieren
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, O1-B)
+- **Inhalt/Grund:** O1-B: Generische Motive für Wege, Wälder, Dörfer, Tavernen, Läden und weitere Nebenorte dürfen auch beim Wiederbesuch desselben Ortes wechseln; Rotation nur bei tatsächlich bestätigter neuer Ankunft/Szene, nicht je Nachricht oder HUD-Aktualisierung. Tageszeitvariante derselben Motivfamilie, stabile individuelle Zuordnungen, feste Lore-Städte, stabile Fallbacks bekannter Hauptorte und feste bzw. wurzelgebundene Dungeonbilder bleiben erhalten. Keine neue Weltwahrheit. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-19](#ui-19), [UI-I7](#ui-i7), [ENT-386](#ent-386), [ENT-389](#ent-389), [ENT-390](#ent-390)
+- **Belege:** [Bestätigte Nutzerentscheidung O1-B](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-386"></a>
+
+### ENT-386 · Erzählte Siedlungen aus Dorf- und Kleinstadtmotiven darstellen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, O2-B)
+- **Inhalt/Grund:** O2-B: Erzählte Siedlungen nutzen gemeinsam die generischen village- und town-Pools (drei Familien im IST). Auswahl nach O1-B. Rein kosmetisch, keine Änderung der tatsächlichen Größe, Weltmechanik oder festen Lore-Städte; keine Ableitung einer mechanischen Siedlungsgröße aus dem Namen. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-19](#ui-19), [ENT-385](#ent-385)
+- **Belege:** [Bestätigte Nutzerentscheidung O2-B](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-387"></a>
+
+### ENT-387 · Kompakte aufklappbare schwarz-goldene Audioleiste unter der Statusleiste
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, O3-A)
+- **Inhalt/Grund:** O3-A: Eine eigenständige einzeilige, aufklappbare Leiste als Geschwister unter der Avereth-Statusleiste, nach Vorlage IMM10 und vorhandenen UI-Tokens. Ausgeklappt beide Kanäle mit unabhängigen Lautstärken, Stummschaltung, Sperren, Titelwahl/Titelwechsel und Automatik. Vollständig abschaltbar; keine Verdrängung der Eingabe oder neue TTS-Funktion. Persönliche Einstellungen lokal. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-I7](#ui-i7), [UI-19](#ui-19), [ENT-391](#ent-391)
+- **Belege:** [Bestätigte Nutzerentscheidung O3-A](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-388"></a>
+
+### ENT-388 · Lagerfeuer und Regen bei tatsächlich belegter Situation automatisch hören
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, O4-B)
+- **Inhalt/Grund:** O4-B: Automatik für Lagerfeuer und Regen nur aus sichtbarem, aktuellem und hinreichend belegtem Ortsmerkmal bzw. Wetterfakt; eine Rast allein, verborgenes/erloschenes Feuer oder negiertes/veraltetes Wetter genügen nicht. Eng begrenzte kosmetische Zuordnung vorhandener strukturierter Daten erlaubt, keine Suche in Erzählprosa, kein neues Wetter-/Lagersystem. Ohne Beleg normale Umgebung, manuelle Wahl bleibt. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-I7](#ui-i7)
+- **Belege:** [Bestätigte Nutzerentscheidung O4-B](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-389"></a>
+
+### ENT-389 · Revisionsstabile Motivrotation aus bestätigten Szenen und Reiseabschnitten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, GPT-IMM-01)
+- **Inhalt/Grund:** GPT-IMM-01: Rotation auf tatsächliche bestätigte neue Ankunft oder Reiseetappe gründen, auch bei gleicher Reichs-ID und gleicher Ortsbezeichnung, sofern der gebuchte Etappenwechsel unterscheidbar ist. Kein künstliches Zwischenbild bei vollständig in einem Zug abgeschlossener Reise. Fortschaltung je wirksamem Pool statt globaler Ortswechselzahl; mit mindestens zwei verfügbaren verschiedenen Motiven keine Wiederholung beim nächsten Auftreten desselben Pools, auch nach einer Zwischenkategorie. Tageszeit, Reload und Revisionen derselben Szene reproduzierbar; nur kosmetische Ableitung/Memo, keine neuen Events oder Zustandsdaten. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-19](#ui-19), [ENT-385](#ent-385)
+- **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-01](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-390"></a>
+
+### ENT-390 · Bücherladen-, Friedhofs- und Moormotive kosmetisch automatisch erschließen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, GPT-IMM-02)
+- **Inhalt/Grund:** GPT-IMM-02: Die vorhandenen Bildpools für Bücherläden, Friedhöfe und Moore bei hinreichend eindeutigem bestätigtem Ort automatisch erreichbar machen. Vorrang für vorhandene Ortsart, Tags, Gewerbe und Kopfnomen; nur eng begrenzte eindeutige kosmetische Namen/Begriffe ergänzen, nicht die Erzählprosa durchsuchen. Keine Änderung der Weltklassifikation, mechanischen Regeln oder PULSE; bei Mehrdeutigkeit bestehender Fallback/manuelle Zuordnung. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-19](#ui-19), [ENT-385](#ent-385)
+- **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-02](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-391"></a>
+
+### ENT-391 · Veraltete Medienladevorgänge und Audiowechsel sicher entwerten
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, GPT-IMM-03)
+- **Inhalt/Grund:** GPT-IMM-03: Asynchrone Medienoperationen pro aktiver Kampagne, Chat, Auswahl und Audiokanal gegen aktuelle Gültigkeit absichern. Bei Chatwechsel, Swipe, Revision, neuer Auswahl, Sperre/Stumm oder Abschalten veraltete Ladevorgänge, play()-Fortsetzungen, Timer und Überblendungen wirksam entwerten. Kein verspäteter Titel im falschen Chat, keine Reaktivierung abgeschalteter Kanäle und keine Beeinträchtigung aktueller Wiedergabe durch alte Operationen. Fehler bleiben kosmetisch. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-I7](#ui-i7), [ENT-387](#ent-387), [ENT-392](#ent-392)
+- **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-03](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-392"></a>
+
+### ENT-392 · Dynamic-Audio-Konflikte auch während laufender Wiedergabe erkennen
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, GPT-IMM-04)
+- **Inhalt/Grund:** GPT-IMM-04: SillyTavern Dynamic Audio nicht nur beim Start, Chatwechsel oder Titelwechsel, sondern auch bei Aktivierung/Deaktivierung während laufender eigener Wiedergabe erkennen; vorhandene Ereignisse nutzen, sonst schlanke lokale Prüfung ohne zusätzliche Modell-/Netzanfragen. Eigene Wiedergabe bei erkanntem Konflikt pausieren und veraltete Startoperationen entwerten; nach Ende des Konflikts aktuelle Automatik/Benutzereinstellungen beachten. Fremde Erweiterungseinstellungen nicht ändern. Kein Nachweis absoluter Nullüberlappung allein durch statische Planung. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-I7](#ui-i7), [ENT-391](#ent-391)
+- **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-04](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)
+
+<a name="ent-393"></a>
+
+### ENT-393 · Lokale Medieninstallation und Entfernung mit Besitznachweis absichern
+
+- **Art:** festgelegt · **Entscheider:** Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) · **Gültigkeit:** gilt · **Seit:** 02.12.2026 (IMM, GPT-IMM-05)
+- **Inhalt/Grund:** GPT-IMM-05: Installer kopiert lokale Medien außerhalb des ersetzten Engine-Ordners und führt einen lokalen Installationsnachweis mit tatsächlichem Zielpfad und SHA256 der von ihm angelegten bzw. ausdrücklich ersetzten Dateien, einschließlich OGG-Kopien. Bereits vorhandene identische Dateien werden nicht als eigene Installation vereinnahmt. Bei Konflikten standardmäßig nicht überschreiben; ausdrücklicher Ersatz nur mit Schutz der vorherigen Datei. Entfernen nur nach Vorschau/Bestätigung bei nachweislich eigener unveränderter Datei im richtigen Benutzerordner. Bei geänderten Dateien, fehlendem Nachweis oder unklarem Pfad nichts löschen. Kein Medienupload, keine persönlichen Berichte in Git. Bestätigte Planungsrichtung für IMM nach .282; keine Produktimplementierung, technische Abnahme oder Spiel-/Budgetfreigabe durch diesen Dokumentationsstand.
+- **Siehe:** [UI-19](#ui-19), [UI-I7](#ui-i7)
+- **Belege:** [Bestätigte Nutzerentscheidung GPT-IMM-05](../recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#bestaetigte-nutzerentscheidungen-imm) · [Ursprünglicher Fachplan und Entscheidungsvorlage](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md#12-offene-nutzerentscheidungen)

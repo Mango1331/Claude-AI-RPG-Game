@@ -1,10 +1,12 @@
 # Avereth – Fachplan IMM: automatische Hintergründe, Musik und Umgebungsgeräusche
 
-**Stand 01.12.2026 · Planungsauftrag, keine Produktimplementierung, keine Änderung am Entwicklungsbranch, keine Providerrequests.**
+**Stand 02.12.2026 · ursprünglicher Fachplan 01.12.2026, bestätigt und präzisiert 02.12.2026 · keine Produktimplementierung, keine Änderung am Entwicklungsbranch, keine Providerrequests.**
 
 **Lesebasis:** Produkt .281 [`8d49ec3a`](https://github.com/Mango1331/Claude-AI-RPG-Game/commit/8d49ec3a641b91af00cadb2067ab9e6faa7044df). Gegengeprüft wurde auf dem Kopf `9d196a55` (.282 K1–K4) von `experiment/211-openrouter-helper-single-runner`, der während der Arbeit erreicht wurde. Zwischen beiden Ständen hat .282 keine vom Plan gelesene UI-, Einstellungs-, Siedlungs-, PULSE-, Kampf- oder Dungeondatei geändert. Geändert wurden nur `host.js` und `state.js` (Fold-Prüfungen, Ordnungsmarken) sowie `world.js`, `living.js`, `knowledge.js`, `party.js` und `threads.js`; der Plan verwendet daraus nur Funktionsnamen. Zeilenangaben gelten für `9d196a55`.
 
-**Vor der Implementierung** wird der Plan auf den finalen .282-Stand abgeglichen (Etappe M0, §10.2). Der Korrekturpatch .282 hat Vorrang. Dieser Plan beauftragt nichts und ändert weder Kanon noch Register.
+**Vor der Implementierung** wird der Plan auf den finalen .282-Stand abgeglichen (Etappe M0, §10.2). Der Korrekturpatch .282 hat Vorrang. Dieser Plan allein beauftragt keine Produktimplementierung. Das zentrale Register wurde am 02.12.2026 um ENT-385–393 ergänzt; der Designkanon bleibt unverändert.
+
+**Verbindliche Fortschreibung:** O1-B, O2-B, O3-A, O4-B und GPT-IMM-01 bis GPT-IMM-05 sind ausdrücklich bestätigt. [§14](#bestaetigte-nutzerentscheidungen-imm) dokumentiert die Entscheidungen und hat Vorrang vor abweichenden ursprünglichen Varianten. Die ursprüngliche Fassung ist in [a4134364](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) unverändert erhalten. M0 gleicht die gelesenen Produktpfade mit dem finalen .282-Stand ab; kein Eingriff in die laufende Implementierung.
 
 [Belege: Planungspaket, Assetkatalog, Inventarlisten, Prüfwerkzeuge, Proben](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE/README.md) · [Register UI-19](../ideenregister/REGISTER.md#ui-19) · [Register UI-I7](../ideenregister/REGISTER.md#ui-i7) · [UI-Masterplan §6.7 (E5)](AVERETH_UI_MASTERPLAN_UND_IMPLEMENTIERUNGSETAPPEN.md#67-ui-4--automatische-hintergrundbilder) · [Entscheidungsvorlage F7](AVERETH_UI_ENTSCHEIDUNGSVORLAGE_OFFENE_FRAGEN.md#f7--hintergründe)
 
@@ -16,7 +18,7 @@
 | **[E]** | bestätigte Nutzervorgabe (IMM1–IMM12 laut Auftrag, Projektregeln) |
 | **[V]** | technischer Vorschlag dieses Plans, nicht beschlossen |
 | **[G]** | in diesem Plan tatsächlich geprüfter Befund (Werkzeug und Ausgabe im Belegordner) |
-| **[O]** | noch offene Nutzerentscheidung (§12) |
+| **[O]** | ursprüngliche Entscheidungsvorlage (§12); inzwischen durch §14 geklärt |
 
 ---
 
@@ -33,7 +35,7 @@ Die Erweiterung ist eine **reine Projektion**. Sie schreibt keinen Spielzustand,
    - In neun archivierten Testchats (79 Aufenthalte) zeigte E5 nur **9 verschiedene Bilder**. Der Startplatz vor Ashbridge und Alderwatch zeigte das allgemeine Straßenbild, das Gasthaus „The Copper Kettle“ ebenfalls.
 2. **Ortsdaten [B].** Orte besitzen kein Feld für Gelände, Biom, Wetter oder Gebäudetyp. Brauchbar sind nur `kind` (geschlossene Liste), `tags`, Linie, Ortsname und Anwesende.
    - Der Content enthält aber bereits Wortlisten, über die die Engine Orte einordnet: `rules.settlements.building_words`/`open_words`, `rules.pulse.place_motifs`, `rules.pulse.pause.roofed_words` und die Gewerbewörter.
-   - Die Medienauswahl kommt deshalb **ohne neue Prosa-Wortliste** aus. Einzige Ausnahme sind die optionalen Kleinstlisten für Lagerfeuer und Regen (O4).
+   - Die Medienauswahl kommt **ohne neue Prosa-Wortliste** aus. Erlaubt sind eng begrenzte rein kosmetische Zuordnungen bestätigter Ortsbezeichnungen für Bücherladen, Friedhof und Moor (GPT-IMM-02) sowie vorhandener strukturierter Lagerfeuer-/Wettermerkmale (O4-B).
 3. **Siedlungsgrößen [B].** Lore-Siedlungen sind immer `city`, erzählte Siedlungen immer `village` (`settlement.js:20-25`). Die Größe `town` kommt praktisch nie vor.
 4. **Kein Szenenzähler [B].** Der Zustand führt keinen Zähler für Szenenwechsel. Ein stabiler Szenenschlüssel lässt sich aber ohne neuen Zustand aus den gebuchten `scene.moved`-Events der aktiven Nachrichten ableiten (§4.7).
 5. **Kämpfe und Bosse [B].**
@@ -54,11 +56,7 @@ Die Erweiterung ist eine **reine Projektion**. Sie schreibt keinen Spielzustand,
 - **Installation.** Ein Windows-Installationsskript mit Vorschau, Prüfung und optionalen OGG-Kopien (§9).
 - **Etappen.** M0–M6 mit gezielten Tests (§10, §11).
 
-**Offen sind vier Entscheidungen** (§12):
-- O1: Wiederbesuch eines benannten Nebenorts.
-- O2: Bilder erzählter Siedlungen.
-- O3: Platz der Audioleiste.
-- O4: Lagerfeuer und Regen automatisch oder nur manuell.
+**Alle vier ursprünglichen Entscheidungen sind getroffen:** O1-B (Rotation auch beim Wiederbesuch), O2-B (Dorf und Kleinstadt), O3-A (aufklappbare Leiste), O4-B (Feuer und Regen bei Beleg). GPT-IMM-01–05 sind ebenfalls bestätigt. Register ENT-385–393, siehe §14. Die ursprünglichen Varianten bleiben als Entscheidungshistorie in §12.
 
 ---
 
@@ -286,7 +284,7 @@ Der Plan behandelt jedes Paar als **einen Motivschlüssel**: §5.7, §7.
 
 ## 3. Zuordnung der bestätigten IMM-Vorgaben
 
-Der Auftrag nennt die Nutzerentscheidungen IMM1–IMM12 mit C, C, B, B, B, B, B, B, B, B, B, B und fasst ihren Inhalt verbindlich zusammen. Die Fragetexte von IMM1–IMM9, IMM11 und IMM12 liegen im Repository nicht vor; IMM10 ist durch die Vorlage belegt („B: Einstellungen plus kompakte Audioleiste mit Lautstärke, Stummschaltung, Sperren und Titelwechsel“). Die Zuordnung erfolgt deshalb **nach dem verbindlichen Inhalt**, nicht nach Nummern.
+Der Auftrag nennt die Nutzerentscheidungen IMM1–IMM12 mit C, C, B, B, B, B, B, B, B, B, B, B und fasst ihren Inhalt verbindlich zusammen. Die Fragetexte von IMM1–IMM9, IMM11 und IMM12 liegen im Repository nicht vor; IMM10 ist durch die Vorlage belegt („B: Einstellungen plus kompakte Audioleiste mit Lautstärke, Stummschaltung, Sperren und Titelwechsel“). Die Zuordnung erfolgt deshalb **nach dem verbindlichen Inhalt**, nicht nach Nummern. O1-B/O2-B/O3-A/O4-B und GPT-IMM-01–05 wurden anschließend ausdrücklich bestätigt (§14).
 
 | Verbindliche Vorgabe [E] | Umsetzung |
 |---|---|
@@ -294,7 +292,7 @@ Der Auftrag nennt die Nutzerentscheidungen IMM1–IMM12 mit C, C, B, B, B, B, B,
 | Zwei unabhängige, gleichzeitig nutzbare Kanäle | Musik und Umgebung mit getrennter Auswahl, Lautstärke, Stummschaltung und Sperre (§6, §8) |
 | Automatik nach Ort, Umgebung, Spielzeit, Kampf | gemeinsames Situationsmodell aus dem bestätigten Zustand (§4) |
 | Individuelle Identität fester Städte und Hauptorte | feste Familien über die exakte Orts-ID; stabile Ersatzfamilie für Hauptorte ohne eigenes Bild (§5.2, §5.3) |
-| Rotierende generische Motive für Nebenorte | Pools mit Rotation nur bei bestätigtem Orts- oder Szenenwechsel (§5.5, O1) |
+| Rotierende generische Motive für Nebenorte | Pools mit Rotation bei tatsächlicher neuer Ankunft/Szene, auch am selben Nebenort (O1-B, GPT-IMM-01; §5.5) |
 | Tag-, Abend- und Nachtvarianten | Tageszeitvariante innerhalb derselben Familie; Abend ohne Bild wird zu Tag (§5.6) |
 | Kampf ändert die Musik, nicht Bild oder Umgebung | Kampf nur in der Musikvorrangtabelle (§6.2, §6.5) |
 | Bossmusik nur bei belegtem Boss | Gegnertyp `boss` eines nicht besiegten feindlichen Teilnehmers (§6.3) |
@@ -313,7 +311,7 @@ Der Auftrag nennt die Nutzerentscheidungen IMM1–IMM12 mit C, C, B, B, B, B, B,
 Eine reine Funktion `atmosphereSituation(state, content, { chat, campaign })` im neuen Modul `src/ui/model/atmosphere.js` beschreibt die Lage des bestätigten aktiven Zustands. Bild, Musik und Umgebung lesen ausschließlich diese Beschreibung.
 
 - **Rein lesend.** Kein Schreiben und kein verborgenes Wissen: keine ungetroffenen Slots, keine verborgenen Merkmale. Sie importiert nur Lesefunktionen und besteht die Lesegrenze von `projection.test.js`.
-- **Klassifikation.** Sie verwendet ausschließlich die vorhandenen Einordnungen der Engine (`sceneFrame`, `townExposure`, `placeTrade`, `headNoun`, `dayPart`, `settlementOf`, `lineage`, `trueDungeonOf`, `dungeonOf`, `featuresAt`, `truth`) und vorhandene Content-Wortlisten. Sie bildet keine zweite Klassifikation.
+- **Klassifikation.** Sie nutzt die vorhandenen Einordnungen der Engine (`sceneFrame`, `townExposure`, `placeTrade`, `headNoun`, `dayPart`, `settlementOf`, `lineage`, `trueDungeonOf`, `dungeonOf`, `featuresAt`, `truth`) und vorhandene Content-Wortlisten. GPT-IMM-02 erlaubt ausschließlich die kleine kosmetische Ergänzung für Bücherladen, Friedhof und Moor aus bestätigten Ortsdaten; keine zweite mechanische Ortsklassifikation und keine Prosa-Wortliste.
 - **Nichts gespeichert.** Das Ergebnis lebt nur im Speicher der Oberfläche.
 
 ### 4.2 Felder
@@ -326,12 +324,12 @@ Eine reine Funktion `atmosphereSituation(state, content, { chat, campaign })` im
 | `town`, `size`, `story` | Siedlung, `city`/`village`, erzählt ja/nein | `settlementOf`, `settlementSize`, `by` |
 | `fixed` | Orts-ID einer festen Stadt (Katalog) oder `null` | Linie |
 | `stable` | Orts-ID eines bekannten Hauptorts ohne eigenes Bild | Linie |
-| `fn` | `guild_hall` · `guest_room` · Gewerbe (`smith`, `inn`, `market`, `apothecary`, `arcane`, `general`) · `temple` · `library` · `cottage` · `null` | §4.4 |
-| `motif` | `forest` · `hill` · `water` · `harbour` · `market` · `ruin` · `null` | §4.5 |
+| `fn` | `guild_hall` · `guest_room` · Gewerbe (`smith`, `inn`, `market`, `apothecary`, `arcane`, `general`) · `temple` · `library` · `bookshop` · `cottage` · `null` | §4.4 |
+| `motif` | `forest` · `hill` · `water` · `harbour` · `market` · `ruin` · `graveyard` · `moor` · `null` | §4.5 |
 | `dungeon` | Wurzel-ID, `fixedDungeon` ja/nein | `trueDungeonOf` |
 | `combat` | `null` · `fight` · `boss`, dazu `fightKey` | §4.6 |
-| `camp`, `rain` | ja/nein (nur bei O4-B) | §6.6 |
-| `sceneKey`, `ordinal` | Szenenschlüssel und Ankunftszähler | §4.7 |
+| `camp`, `rain` | ja/nein (O4-B bestätigt; aktueller Beleg nötig) | §6.6 |
+| `sceneKey`, poolbezogener Rotationsschlüssel/-fortschritt | bestätigte Szene/Ankunft und Ableitung je wirksamem generischem Pool | §4.7, §5.5 |
 
 ### 4.3 Rahmen
 
@@ -355,7 +353,7 @@ Beide Änderungen erhalten Tests (§11, T2).
 
 ### 4.4 Funktion eines Innenraums
 
-Bei `frame` `inside` gelten alle Zeilen. Bei `frame` `street` gilt nur Zeile 3 mit dem Gewerbe `market` (Marktbezirk, Marktplatz). Erste zutreffende Zeile gilt. Wörter kommen nur aus **vorhandenen** Listen; der Plan führt keine neuen Gebäudewörter ein.
+Bei `frame` `inside` gelten alle Zeilen. Bei `frame` `street` gilt nur Zeile 3 mit dem Gewerbe `market` (Marktbezirk, Marktplatz). Erste zutreffende Zeile gilt. Vorhandene Listen und bestätigte Ortsart/Tags haben Vorrang. GPT-IMM-02 erlaubt zusätzlich nur die eng begrenzte kosmetische Buchladen-Zuordnung (z. B. eindeutiges Kopfnomen `bookshop`/`bookstore` oder `book shop` als Bezeichnung des Orts selbst), nicht beliebige Wörter in der Erzählung.
 
 | # | Bedingung | `fn` |
 |---|---|---|
@@ -367,13 +365,13 @@ Bei `frame` `inside` gelten alle Zeilen. Bei `frame` `street` gilt nur Zeile 3 m
 | 6 | Kopfnomen `cottage`, `cabin`, `hut`, `homestead`, `farmstead`, `croft` (`building_words`, `roofed_words`) | `cottage` |
 | 7 | sonst | `null` (allgemeiner Innenraum) |
 
-**Folge der Entscheidung gegen neue Wörter:** `leather`, `stables` und `monster_parts` haben kein Bild und fallen auf den allgemeinen Innenraum zurück. Bücherladen, Friedhof und Moor haben in den vorhandenen Listen keine Wörter. Ihre Bilder sind nur über die eigene Zuordnung „Bild für diesen Ort“ erreichbar, nicht automatisch.
+**Kosmetische Ergänzung (GPT-IMM-02):** Ein eindeutig als Bücherladen belegter Innenraum bzw. Laden kann den vorhandenen Pool `bookshop` verwenden; enge Namenszuordnung vor einem allgemeinen Gewerbefallback, sofern keine spezifischere bestätigte Funktion widerspricht. `leather`, `stables` und `monster_parts` bleiben ohne eigenes Bild im allgemeinen Innenraum. Keine mechanische Änderung von `placeTrade`, PULSE oder Ortsart.
 
 ### 4.5 Geländemotiv
 
 Die Funktion liest dieselbe Tabelle wie `placeMotif` (`rules.pulse.place_motifs`) über `headNoun` der Linie ohne Reich. Sie ruft `placeMotif` selbst nicht auf, weil es ein PULSE-Entscheidungsobjekt braucht und in .282 K12b geändert wird.
 
-Treffer: `forest`, `hill`, `water`, `harbour`, `market`, `ruin`. Das Motiv `village` ist größenbasiert und ergibt sich bereits aus `size`. Nach .282 ist zu prüfen, ob ein statischer Leser exportiert wurde; dann wird dieser verwendet (M0).
+Treffer: `forest`, `hill`, `water`, `harbour`, `market`, `ruin`. Das Motiv `village` ist größenbasiert und ergibt sich bereits aus `size`. GPT-IMM-02 ergänzt `graveyard` und `moor` nur für bestätigte passende Außenorte: eindeutiger Friedhof (z. B. `graveyard`/`cemetery`) bzw. Moor (`moor`/`moorland`), nicht aus einem zufälligen Bestandteil eines fremden Ortsnamens oder der Erzählung. Bei mehrdeutigem Namen, fehlender Ortsgrundlage oder widersprechender spezifischer Funktion gilt der bestehende Fallback. Diese Zuordnung ist rein kosmetisch; insbesondere verändert ein Moorbild keine Wasser-/Wetter- oder Kampfregeln. Nach .282 ist zu prüfen, ob ein statischer Leser exportiert wurde; dann wird dieser verwendet (M0).
 
 ### 4.6 Kampfsituation
 
@@ -390,25 +388,15 @@ Treffer: `forest`, `hill`, `water`, `harbour`, `market`, `ruin`. Das Motiv `vill
 
 **`fightKey`** ist die Encounter-ID (`enc.t<turn>`). Daran hängt die stabile Titelwahl je Kampf.
 
-### 4.7 Szenenschlüssel und Ankunftszähler (ohne neuen Zustand)
+### 4.7 Szenenschlüssel und poolbezogene Fortschaltung (ohne neuen Zustand)
 
-Der Zustand führt keinen Szenenzähler (`scene.history` ist auf 16 gekappt, `turn` ändert sich je Zug).
+O1-B und GPT-IMM-01 ersetzen die ursprüngliche globale Ordinalrotation. Der Zustand führt weiterhin keinen neuen Szenenzähler. Nutze die bestehenden bestätigten Events der aktiven, gültigen Nachrichten und die vorhandene Projektionsgrenze; M0 prüft nach .282 insbesondere die gebuchten Reise-/Halteschritte.
 
-**Ableitung.**
-- `ordinal` ist die Anzahl der `scene.moved`-Events mit geänderter `at`- oder `place`-Angabe über alle aktiven Nachrichten (`messageEvents`).
-- `arrivalTurn` ist die Zugnummer (`turn.begun`) der Nachricht mit dem letzten solchen Event.
-- Beides wird aus denselben Nachrichten abgeleitet, die die Projektion faltet, und je Projektionsstand einmal berechnet (Memo über den Kopf der Projektion).
-
-**Schlüssel.**
-- Szene: `sceneKey = <Kampagnen-Seed>|<scene.at>|<arrivalTurn>`.
-- Ortsbindung (O1-A): `placeKey = <Kampagnen-Seed>|<scene.at>`.
-- Bekannte Orte ohne Seed: `<scene.at>`, damit sie in jeder Kampagne gleich sind.
-
-**Eigenschaften:**
-- Eine abgelehnte Bewegung, ein Entwurf, eine HUD-Auffrischung, eine Nachricht ohne Ortswechsel und eine Zeitbuchung (Rast) verändern weder `ordinal` noch `sceneKey`.
-- Swipe und Regenerate derselben Ankunft ergeben dieselbe Zugnummer und damit dasselbe Motiv.
-- Ein Swipe auf eine Antwort mit anderem Ziel ergibt dessen Motiv. Zurück auf die erste Fassung ergibt wieder das erste Motiv.
-- Löschen früherer Nachrichten verschiebt Zugnummern nicht, wohl aber `ordinal`. Das kann ein rotierendes Wegmotiv einmalig ändern; das ist erlaubt.
+- Eine neue Auswahlgelegenheit ist eine bestätigte neue Ankunft oder tatsächlich gebuchte neue Reiseteilszene. Ein Wechsel von `scene.at` oder der maßgeblichen Ortsangabe ist ein möglicher Beleg, aber nicht der einzige: zwei unterschiedliche gebuchte Reiseetappen auf demselben Reichsknoten mit gleicher Anzeige müssen unterscheidbar bleiben. Ein abgelehnter Schritt, Entwurf, ein reiner Text-/Uhrzeitwechsel oder eine Wiederholung desselben Events ist keine neue Gelegenheit.
+- Identität aus der aktiven Kampagne, konkretem bestätigtem Ankunfts-/Etappenbeleg und Orts-ID ableiten; bei mehreren Ankünften im selben Turn die tatsächliche Eventreihenfolge unterscheiden, nicht nur die Turnnummer. Keine neuen Events oder künstlichen Zwischenbilder. Bei einer vollständig in einem Zug abgeschlossenen Reise genügt der letzte bestätigte Aufenthalt; die UI animiert nicht rückwirkend alle durchlaufenen Schritte.
+- Der kosmetische Rotationsfortschritt ist **je wirksamem generischem Pool** aus bestätigten Szenen abzuleiten, nicht aus allen Ortswechseln gemeinsam. Dasselbe Poolmotiv darf bei dessen nächstem Auftreten nicht allein wegen einer dazwischenliegenden anderen Kategorie wiederkehren, wenn ein anderes tatsächlich verfügbares Motiv existiert (§5.5). Eine Uhrzeitänderung wechselt nur die Variante.
+- Reload, Swipe A→B→A, Regenerate, Edit, Löschen und Chatwechsel folgen der aktiven gültigen Historie. Aus derselben bestätigten Historie, demselben Assetbestand und demselben Seed folgt dieselbe Auswahl; keine unspielte oder gescheiterte Buchung zählt. Eine geänderte gültige Historie darf den daraus abgeleiteten Rotationsfortschritt ändern.
+- Nur kosmetische Ableitung/Memo je Projektionsrevision; keine zweite Weltwahrheit, kein dauerhaft gespeicherter RPG-Zähler, keine erneute vollständige Chatfaltung bei jeder HUD-Auffrischung. Relevante Historie bei neuem/invalidiertem Projektionsstand nachvollziehbar rekonstruieren, Laufzeit T10 messen. Feste Stadt-, Hauptort- und Dungeonfamilien und manuelle Zuordnungen verwenden weiterhin ihre eigenen stabilen Schlüssel.
 
 ---
 
@@ -425,10 +413,10 @@ Die Kette erweitert F7 und behält Reihenfolge und Vorrang. Jede Stufe liefert *
 | 2a | anderer echter Dungeon innen | Pool `dungeon_inside`, **stabil je Dungeonwurzel** |
 | 2b | anderer Dungeon am Tor | kein Torbild im Bestand → weiter mit Stufe 7 (draußen) |
 | 3 | eigenes Bild eines Elternorts (nur außerhalb von Dungeons, unverändert) | Datei des Spielers |
-| 4 | Funktion (`fn`, §4.4): Gildenhalle, Gästezimmer, Gewerbe einschließlich Markt im Freien, Tempel, Bibliothek, Hütte | Pool der Funktion |
+| 4 | Funktion (`fn`, §4.4): Gildenhalle, Gästezimmer, Gewerbe einschließlich Markt im Freien, Tempel, Bibliothek, Bücherladen, Hütte; bestätigter Friedhof oder Moor als eigener passender Außenort (GPT-IMM-02) | Pool der Funktion bzw. des eindeutigen Ortsmotivs |
 | 5 | **feste Stadt** (`fixed`): Stadt selbst oder Außenstelle ohne Funktion (Straße, Tor, Platz, Startplatz) | feste Stadtfamilie Tag/Abend/Nacht |
 | 6 | **bekannter Hauptort ohne eigenes Bild** (`stable`): Ort selbst oder Außenstelle ohne Funktion | stabile Ersatzfamilie (§5.3) |
-| 7 | Rahmen ohne feste Identität | `inside` → Pool `interior`; `street` (Außenstelle) → Motiv `market` → Pool `market`, sonst Pool `street`; Siedlung selbst → Größenpool (§5.5, O2); `road` → Pool `road`; `wild` und Tor eines anderen Dungeons → Motiv `forest` → `forest`, `hill` → `mountain`, sonst gemischter Pool „draußen“ (`road` ∪ `forest`, entdoppelt) |
+| 7 | Rahmen ohne feste Identität | `inside` → Pool `interior`; `street` (Außenstelle) → Motiv `market` → Pool `market`, sonst Pool `street`; Siedlung selbst → gemeinsamer Dorf-/Kleinstadtpool (§5.5, O2-B); `road` → Pool `road`; `wild` und Tor eines anderen Dungeons → Motiv `forest` → `forest`, `hill` → `mountain`, sonst gemischter Pool „draußen“ (`road` ∪ `forest`, entdoppelt) |
 | 8 | Altlast: `avereth_default` des Spielers, falls vorhanden | Datei des Spielers |
 | 9 | nichts vorhanden | Ebene aus, ST-Hintergrund bleibt (wie heute) |
 
@@ -464,31 +452,29 @@ Die Kette erweitert F7 und behält Reihenfolge und Vorrang. Jede Stufe liefert *
 - **Tor eines anderen Dungeons:** Es gibt kein allgemeines Torbild im Bestand; es gilt Stufe 7 mit dem Rahmen draußen.
 - **Keine Boss-Vorschau.** Kein besonderes Bild für Wächter- oder Bossabschnitte. Das wäre aus verborgenen Slotdaten abgeleitet.
 
-### 5.5 Generische Pools und Rotation
+### 5.5 Generische Pools und Rotation (O1-B, O2-B, GPT-IMM-01/02)
 
 | Pool | Familien (IST) | Bindung |
 |---|---|---|
-| `street` | 3 | Ortsbindung (O1-A) |
-| `market` | 2 | Ortsbindung |
-| `interior` | 2 | Ortsbindung |
-| `inn`, `smith` | je 3 | Ortsbindung |
-| `guest_room`, `temple` | je 2 | Ortsbindung |
-| `guild_hall`, `apothecary`, `arcane`, `general`, `library`, `cottage` | je 1 | fest |
-| Größenpool erzählter Siedlungen | `village` (1) oder `village` ∪ `town` (3) nach O2 | Ortsbindung |
-| `road` | 3 | **je Szene** |
-| `forest`, `mountain` | 3 bzw. 1 | **je Szene** |
-| „draußen“ (`road` ∪ `forest`, entdoppelt) | 5 Motive | **je Szene** |
-| `city` | 2 | nur §5.3 (stabil je Ort) |
+| `street` | 3 | je bestätigter neuer Ankunft/Szene |
+| `market` | 2 | je bestätigter neuer Ankunft/Szene |
+| `interior` | 2 | je bestätigter neuer Ankunft/Szene |
+| `inn`, `smith` | je 3 | je bestätigter neuer Ankunft/Szene |
+| `guest_room`, `temple` | je 2 | je bestätigter neuer Ankunft/Szene |
+| `guild_hall`, `apothecary`, `arcane`, `general`, `library`, `cottage`, `bookshop`, `graveyard`, `moor` | je 1 | ein vorhandenes Motiv |
+| erzählte Siedlung | `village` ∪ `town` (3) | je bestätigter neuer Ankunft/Szene |
+| `road` | 3 | je bestätigter Reiseetappe/Szene |
+| `forest`, `mountain` | 3 bzw. 1 | je bestätigter neuer Ankunft/Szene |
+| „draußen“ (`road` ∪ `forest`, entdoppelt) | 5 vermutete unterschiedliche Motive | je bestätigter neuer Ankunft/Szene |
+| `city` | 2 | nur §5.3 (stabil je bekanntem Hauptort) |
 
-**Ortsbindung (Empfehlung O1-A).** Die Familie ist `mixedIndex(<Seed>|<Pool>|<Orts-ID>, n)`.
-- Ein benannter Nebenort behält bei jedem Besuch sein Motiv; verschiedene Orte erhalten verschiedene Motive. Das ist die „Rotation“ über die Orte hinweg.
-- „The Copper Kettle“ sieht beim zweiten Besuch aus wie beim ersten.
+**O1-B.** Auch derselbe benannte Nebenort (Taverne, Laden, Straße, Dorf usw.) kann bei erneut bestätigter Ankunft eine andere Familie erhalten. Anders als in der ursprünglichen Variante A ist seine generische Familie nicht dauerhaft an seine Orts-ID gebunden. Feste Lore-Städte, bekannte Hauptorte ohne eigenes Bild, Dungeonfamilien und manuelle Ortszuordnungen sind ausdrücklich ausgenommen.
 
-**Je Szene.** Draußen gibt es keine stabile Ortsidentität; der Reichshalt ist für alle Etappen derselbe Knoten. Die Familie ist `(mixedIndex(<Seed>|<Pool>, n) + ordinal) mod n`.
-- Zwei aufeinanderfolgende Szenen desselben Pools erhalten bei mindestens zwei Familien **nie dasselbe Motiv**.
-- Jede Etappe einer Reise erhält ein neues Wegmotiv.
+**O2-B.** Erzählte Siedlungen nutzen beide Größenpools gemeinsam, ohne ihrer mechanischen Größe oder der Lore etwas hinzuzufügen.
 
-**Keine Rotation** bei Nachricht, HUD-Auffrischung, Entwurf, Eingabeplanung, abgelehnter Bewegung oder einer Zeitbuchung am selben Ort (§4.7).
+**GPT-IMM-01.** Eine deterministische, aus Seed und bestätigten Gelegenheiten abgeleitete Reihenfolge je Pool verwenden. Bei einer neuen Gelegenheit aus diesem Pool weitergehen, nicht bei jedem globalen Ortswechsel; zuletzt wirksames Motiv desselben Pools berücksichtigen, auch wenn zwischenzeitlich eine andere Kategorie lief. Bei mindestens zwei tatsächlich verfügbaren verschiedenen Motiven das zuletzt verwendete desselben Pools nicht erneut auswählen. Deduplizierung nach Motivschlüssel und Verfügbarkeit, keine zusätzliche Chance durch Alias. Ein Pool mit nur einem Motiv darf selbstverständlich dasselbe zeigen. §4.7 gilt auch für aufeinanderfolgende belegte Reiseetappen mit gleicher Reichs-ID/Anzeige.
+
+**Keine Rotation** bei Nachricht, HUD-Auffrischung, Entwurf, Eingabeplanung, abgelehnter Bewegung oder bloßer Zeitbuchung am selben Ort. Bei einem erstmals eindeutig belegten Wechsel der tatsächlichen Umgebungsfunktion darf die passende Kategorie gewählt werden; bloße neue Beschreibung oder Ankunft einer beliebigen Person ist kein neuer Rotationsanlass. Während derselben bestätigten Szene bleibt die Motivfamilie stabil, Tageszeit verändert nur die Variante (§5.6).
 
 ### 5.6 Tageszeit innerhalb derselben Familie
 
@@ -509,9 +495,9 @@ Abendbilder besitzen im IST nur die drei festen Städte. In allen Pools zeigt de
   - Liegt ein Alias doch in ST, verweist er auf dieselbe Familie und wird nur gezeigt, wenn der kanonische Name fehlt.
   - `avereth_wilderness` verweist auf `forest_01`.
 - **Dateiendung.** Der Stammabgleich ist ohne Endung (`png`, `jpg`, `webp`). Ein vom Spieler nach WebP konvertiertes Bild zählt als dieselbe Familie, nicht als zweite.
-- **Motivschlüssel.** Die sechs gleich großen Paare (§1.2) erhalten im Laufzeitkatalog denselben `motif`-Schlüssel:
+- **Motivschlüssel.** Die sechs gleich großen Paare (§1.2) erhalten im Laufzeitkatalog vorläufig denselben `motif`-Schlüssel; dies ist eine kosmetische Entdoppelungsannahme, kein Hashnachweis und keine Löschgrundlage:
   - Gemischte Pools werden nach Motiv entdoppelt („draußen“: `road_01` = `forest_03` zählt einmal).
-  - Bei „je Szene“ wird ein Motiv übersprungen, das der unmittelbar vorherigen Szene gleicht, sofern der Pool eine Alternative hat.
+  - Bei Rotation wird das zuletzt wirksame Motiv desselben Pools übersprungen, sofern eine tatsächlich verfügbare andere Familie existiert; Zwischenkategorien setzen die Regel nicht zurück (GPT-IMM-01).
   - Liefert eine spätere lokale Prüfsumme Verschiedenheit, entfällt nur der gemeinsame Schlüssel; die Auswahl bleibt sonst gleich.
 
 ### 5.8 Fehlende Dateien und Fallbacks
@@ -542,9 +528,9 @@ Abendbilder besitzen im IST nur die drei festen Städte. In allen Pools zeigt de
 | Lage | Bild |
 |---|---|
 | Startplatz vor Ashbridge, 09:00 | `avereth_ashbridge.png` |
-| Ashbridge, Marktbezirk, 20:30 | Pool `market`, Familie des Orts, Tagesbild (kein Abendbild) |
+| Ashbridge, Marktbezirk, 20:30 | Pool `market`, Familie der bestätigten Ankunft, Tagesbild (kein Abendbild) |
 | Ashbridge, Straße, 23:00 | `avereth_ashbridge_night.png` |
-| „The Copper Kettle“ in Ashbridge | Pool `interior`, Ortsbindung (heute: Straße) |
+| „The Copper Kettle“ in Ashbridge | Pool `interior`, je bestätigter Ankunft rotierend, auch beim Wiederbesuch (heute: Straße) |
 | Schankraum mit Wirt (Tätigkeit `innkeeper`) | Pool `inn` |
 | „Room 3“ im Gasthaus | Pool `guest_room` |
 | Gildenhalle Alderwatch, Nacht | `avereth_guild_hall_night.png` |
@@ -664,9 +650,9 @@ Erste zutreffende Zeile gilt. **Kampf kommt in der Tabelle nicht vor.**
 |---|---|---|
 | Fluss, Wasser | Motiv `water`/`harbour` aus dem Ortsnamen (vorhandene Liste `place_motifs`) | manuell |
 | Lagerfeuer | **O4-B:** sichtbares Merkmal am Ort (`featuresAt`, nicht verborgen, nicht `gone`) mit Kopfnomen `campfire`, `fire` oder `bonfire`; nur außerhalb von Siedlungen | manuell |
-| Regen | **O4-B:** aktueller Fakt `weather` des Szenenorts (`truth(state, scene.location, 'weather')`), dessen Wert `rain`, `raining`, `rainy`, `drizzle` oder `downpour` enthält; nur draußen | manuell |
+| Regen | **O4-B:** aktueller belegter Fakt `weather` des Szenenorts (`truth(state, scene.at, 'weather')`), dessen Wert eindeutig Regen bezeichnet (z. B. `rain`, `raining`, `rainy`, `drizzle`, `downpour`), nicht bloß ein Teilstring in einem negierten oder vergangenen Wetterbericht; nur draußen | manuell |
 
-Die Medienwahl erzeugt nie einen Weltfakt, liest keine Erzählprosa und keine PULSE-Hinweise. Eine Rast draußen allein belegt kein Feuer.
+Die Medienwahl erzeugt nie einen Weltfakt, liest keine Erzählprosa und keine PULSE-Hinweise. O4-B ist bestätigt: Eine Rast draußen allein belegt kein Feuer; ein erloschenes, verschwundenes oder verborgenes Feuer ist keine aktive Geräuschquelle. Ein veralteter, negierter oder sonst nicht als aktuell belegter Wetterfakt genügt nicht. Bei fehlender eindeutiger aktueller Grundlage normale Umgebung und manuelle Wahl erhalten.
 
 ### 6.7 Wiedergabetechnik
 
@@ -677,7 +663,7 @@ Die Medienwahl erzeugt nie einen Weltfakt, liest keine Erzählprosa und keine PU
 - Hintergrund: Auf iOS lässt sich `volume` per Skript nicht setzen; das HUD ist dort zwar nicht optimiert, soll aber nicht schlechter werden.
 - Lautstärkekurve: Anzeige 0–100 %, Gain = (Wert/100)².
 
-**Überblendung.** Musik 2,5 s, Umgebung 3 s, Kampfbeginn 2 s. Eine neue Überblendung bricht eine laufende ab und startet vom aktuellen Pegel.
+**Überblendung.** Musik 2,5 s, Umgebung 3 s, Kampfbeginn 2 s. Eine neue Überblendung bricht eine laufende ab und startet vom aktuellen Pegel. **GPT-IMM-03:** Jede asynchrone Operation trägt die Gültigkeit der aktuellen Instanz, Kampagne/Chat, Auswahl und des betroffenen Kanals. Vor und nach `play()`, bei Lade-/Metadaten-/Fehler-/Ended-Callbacks, Autoplay-Fortsetzung und Fade-/Loop-Timern erneut prüfen. Chatwechsel, ungültige Revision, neue Auswahl, Sperr-/Stummänderung und Aus entwerten alte Operationen; alte Timer/Listener und nicht mehr gültige Elemente stoppen bzw. entfernen. Eine verspätete Fortsetzung darf weder einen alten Titel starten noch ein inzwischen für die aktuelle Auswahl genutztes Element abschalten. Keine doppelte laufende Instanz und kein Wiederanlaufen nach Aus; gleichbleibende gültige Kategorie weiterhin nicht neu starten.
 
 **Schleifen.**
 - Musik: kein `loop`-Attribut; Titelende nach §6.4.
@@ -725,8 +711,8 @@ Die Medienwahl erzeugt nie einen Weltfakt, liest keine Erzählprosa und keine PU
 
 - **Dynamic Audio.** Ist `Extension-Audio` installiert, nicht deaktiviert und `extension_settings.audio.enabled === true`, pausiert Avereth beide eigenen Kanäle. Die Leiste zeigt dann „Dynamic Audio ist aktiv – Avereth-Atmosphäre pausiert“.
   - Abschalten kann der Spieler Dynamic Audio im ST-Erweiterungsmenü. Avereth verändert dessen Einstellungen nie und pausiert dessen Elemente nicht, weil dessen Sekundentakt sie wieder starten würde.
-  - Die Prüfung läuft beim Start, beim Chatwechsel und vor jedem Start eines eigenen Titels.
-  - **Doppelte Wiedergabe ist damit ausgeschlossen.**
+  - Die Prüfung läuft beim Start, beim Chatwechsel, vor jedem Start eines eigenen Titels **und während laufender eigener Wiedergabe** (GPT-IMM-04). Bestehende Änderungsereignisse/Integration nutzen; falls es kein geeignetes Ereignis gibt, eine schlanke lokale Prüfung nur solange nötig, ohne zusätzliche Netz-/Modellanfragen. Bei erkanntem Wechsel beide eigenen Kanäle pausieren und ausstehende Starts entwerten; nach Deaktivierung aktuelle Lage, Sperren, Stumm und Autoplay respektieren. Überwachung beim Abbau der Instanz beenden.
+  - Konfliktwechsel während eines langen Titels ausdrücklich im Host prüfen. Eine absolute Nullüberlappung ist nicht allein durch statischen Entwurf oder Polling nachgewiesen; keine solche Behauptung ohne tatsächliche Wiedergabeprobe.
 - **Weitere Quellen.** Nachrichtenton, Audioanhänge und TTS bleiben unangetastet; ihre Wiedergabe ist kurz bzw. vom Spieler ausgelöst. Leiseres Abspielen der Musik während einer TTS-Ausgabe über die ST-Ereignisse ist eine spätere Option (nicht Teil von M1–M6).
 - **Hintergrund.** Dynamic Audio liest den ST-Hintergrund `#bg1`, nicht die Avereth-Ebene; dort entsteht keine Wechselwirkung.
 
@@ -775,9 +761,11 @@ Der [Entwurf des Laufzeitkatalogs](AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAER
 **Zusätze gegenüber Katalog v3 [V]:**
 - `motif`-Schlüssel der sechs gleich großen Paare;
 - `stable_places` für die beiden Monsterreich-Sitze;
-- `building_categories` und `motif_categories` (nur vorhandene Wörter);
+- `building_categories` und `motif_categories` (vorhandene Wörter plus eng begrenzte rein kosmetische Zuordnungen für `bookshop`, `graveyard`, `moor` gemäß GPT-IMM-02);
 - `mixed_pools`;
-- bei O4-B `camp_feature_nouns` und `rain_weather_words`.
+- O4-B: `camp_feature_nouns` und `rain_weather_words` nur für aktuell belegte strukturierte Ortsdaten.
+
+Der ursprüngliche JSON-Entwurf im Belegordner bleibt als historische Entwurfsquelle erhalten. M1 übernimmt ihn nicht blind, sondern richtet die endgültige Laufzeitfassung an O1-B/O2-B und §14 aus.
 
 Die Bezeichner der Titel und Familien bleiben die des Katalogs v3.
 
@@ -794,7 +782,7 @@ Die Bezeichner der Titel und Familien bleiben die des Katalogs v3.
 
 ### 8.1 Platzierung (O3)
 
-Empfehlung O3-A: eine **einzeilige, aufklappbare Leiste** direkt unter der Statusleiste in der Avereth-Box.
+Bestätigt O3-A: eine **einzeilige, aufklappbare Leiste** direkt unter der Statusleiste in der Avereth-Box.
 - **Technik.** Ein eigenes Element `#avereth-atmosphere` wird in `installHub` als Geschwister nach `#avereth-statusbar` eingefügt (`bar.after(…)`). Es liegt nicht darin, denn die Statusleiste wird per `innerHTML` neu geschrieben. Das Element bleibt beim Auffrischen bestehen und verschwindet mit der Box, wenn die Engine aus ist.
 - **Sichtbarkeit.** Ist die Atmosphäre in den Einstellungen aus oder „Leiste anzeigen“ abgewählt, gibt es keine Leiste. Für diese Spieler bleibt das HUD unverändert.
 
@@ -920,11 +908,11 @@ Neuer Abschnitt „Atmosphäre (Musik und Umgebung)“ im vorhandenen Drawer, un
 2. **Ziel prüfen.**
    - `data\<Benutzer>` muss existieren; `assets\bgm` und `assets\ambient` werden bei Bedarf angelegt.
    - Eine vorhandene gleiche Datei (Bytezahl und SHA256) wird übersprungen.
-   - Eine vorhandene abweichende Datei wird **nicht überschrieben**: Meldung, Abbruch dieser Datei, Hinweis auf `-Ersetzen`.
+   - Eine vorhandene abweichende Datei wird standardmäßig **nicht überschrieben**: Meldung, Abbruch dieser Datei; ausdrücklich angeforderter Ersatz nur mit Sicherung der vorherigen Datei außerhalb des überschriebenen Ziels und dokumentiertem Nachweis.
 3. **Kopieren** (nur mit `-Ausfuehren`). Das Skript kopiert und verschiebt nie, legt keine Sicherungsordner in SillyTavern an und löscht nichts.
-4. **Bericht.** Das Skript zählt je Ziel vorhanden/fehlt und schreibt `Avereth_Media_Installbericht.txt` neben das Skript in den Quellordner, mit SHA256 der installierten Dateien. Der Bericht bleibt lokal und gelangt nicht ins Repository.
+4. **Bericht.** Das Skript zählt je Ziel vorhanden/fehlt und schreibt `Avereth_Media_Installbericht.txt` neben das Skript in den Quellordner, mit SHA256 der installierten Dateien. Der Bericht bleibt lokal und gelangt nicht ins Repository. Zusätzlich einen dauerhaften lokalen maschinenlesbaren Installationsnachweis getrennt vom ersetzten Engine-Ordner und den Medienlisten führen; eindeutigen ST-Benutzer und Zielpfad, Installationsaktion sowie tatsächlich geschriebenen SHA256 (auch erzeugte OGG) festhalten. Nur nach erfolgreicher Kopie/Prüfung aktualisieren; nie bereits vorhandene identische Dateien als selbst angelegt markieren. Zielpfade auf die vorgesehenen Benutzerordner beschränken.
 5. **`-NurPruefen`:** nur Schritt 2 und Bericht, z. B. nach einem ST-Update.
-6. **`-Entfernen`:** entfernt nach Rückfrage ausschließlich die Manifestdateien aus den drei Zielordnern; eigene Dateien des Spielers bleiben.
+6. **`-Entfernen` (GPT-IMM-05):** Vorschau und ausdrückliche Bestätigung; ausschließlich nachweislich vom Installer angelegte bzw. ausdrücklich ersetzte, noch unveränderte Zieldateien anhand des lokalen Installationsnachweises mit eindeutigem Zielpfad und SHA256 entfernen. Das gilt auch für erzeugte OGG-Kopien. Vorhandene identische, lediglich übersprungene Dateien gehören nicht dem Installer; fremde, geänderte oder nicht belegte Dateien bleiben unangetastet. Bei fehlendem Nachweis kein Rückfall auf Löschen anhand des Namens. Ein ausdrücklich erlaubter Ersatz schützt die vorige Datei und dokumentiert die Sicherung; keine stille Vernichtung oder automatische Wiederherstellung fremder Daten.
 
 **Danach** in ST den Chat neu öffnen oder die Seite neu laden; „Mediendateien prüfen“ zeigt den Stand.
 
@@ -932,7 +920,7 @@ Neuer Abschnitt „Atmosphäre (Musik und Umgebung)“ im vorhandenen Drawer, un
 
 - **Ohne Konvertierung lauffähig.** Die Originale (WAV, FLAC, MP3, OGG) werden **unverändert** installiert und spielen in Chrome, Edge und Firefox (§2.9).
 - **`-OggKopien` (optional).** Voraussetzung ist `ffmpeg` im Pfad; das Skript prüft das vorher und bricht sonst nur diese Option ab.
-  - Für die sechs Dateien über 30 MiB (Exploration, Sunset Plains, Harvest Season, Bavarian Forest, Rain, River & Wind) erzeugt das Skript eine OGG-Vorbis-Kopie (`-c:a libvorbis -q:a 6`) **im Zielordner** neben dem Original, mit dem Namen aus `suggested_ogg` des Katalogs.
+  - Für die sechs Dateien über 30 MiB (Exploration, Sunset Plains, Harvest Season, Bavarian Forest, Rain, River & Wind) erzeugt das Skript eine OGG-Vorbis-Kopie (`-c:a libvorbis -q:a 6`) **im Zielordner** neben dem Original, mit dem Namen aus `suggested_ogg` des Katalogs. Dieselben Konflikt-, Hash- und Nachweisregeln gelten auch für diese Kopien (GPT-IMM-05).
   - Die Quelldateien bleiben unberührt.
   - Der Player bevorzugt die Kopie und fällt auf das Original zurück, auch in Safari vor 18.4.
   - Wer Platz sparen will, kann das Original im Zielordner später selbst entfernen; die Quelle behält es.
@@ -984,10 +972,10 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 | Etappe | Inhalt | Ergebnis | Größe |
 |---|---|---|---|
 | **M0** | Abgleich mit dem finalen .282: Signaturen und Semantik der gelesenen Funktionen, Ereignisliste, Hub-Einhängepunkt, statischer Motivleser aus K12b; dieser Plan wird ggf. per Nachtrag präzisiert | Abgleichsnotiz | XS |
-| **M1** | Laufzeitkatalog, Manifest, Installationsskript; Katalogtest T1 | Medien installierbar und prüfbar; Spiel unverändert | S |
-| **M2** | `atmosphere.js` und neue Hintergrundkette; T2–T4, T8; E5-Tests nach §4.3 und §5.1 angepasst (bewusste Änderungen begründet) | volle Bildauswahl | M |
+| **M1** | Laufzeitkatalog, Manifest, Installationsskript einschließlich Installationsnachweis GPT-IMM-05; Katalog- und Installationsprüfung T1/T11 | Medien installierbar und prüfbar; Spiel unverändert | S |
+| **M2** | `atmosphere.js` und neue Hintergrundkette; O1-B/O2-B/GPT-IMM-01/02, T2–T4, T8; E5-Tests nach §4.3 und §5.1 angepasst (bewusste Änderungen begründet) | volle Bildauswahl | M |
 | **M3** | `audio_select.js`; T5, T6 | Audiolage prüfbar, noch ohne Ton | S |
-| **M4** | `audio_engine.js`, Verdrahtung in `index.js`, Dynamic-Audio-Erkennung, Einstellungsabschnitt; T7 | Ton | M |
+| **M4** | `audio_engine.js`, Verdrahtung in `index.js`, Dynamic-Audio-Erkennung, Einstellungsabschnitt; GPT-IMM-03/04 und T7 | Ton | M |
 | **M5** | Leiste, CSS, Hub-Einhängepunkt; T9 | Bedienung | M |
 | **M6** | Node-Suite, Host-Smoke, manuelle Abnahme (§11.3), Patchnote | Abnahmebericht | S |
 
@@ -1000,7 +988,7 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
   - Gegenmittel: Die E5-Tests werden mit Begründung angepasst, nicht abgeschwächt. Lesegrenze und Reinheitstests bleiben.
 - **Ableitung des Szenenzählers aus Nachrichten.**
   - Gefahr: Laufzeit bei langen Chats.
-  - Gegenmittel: Memo je Projektionskopf und Messung T10 (Ziel < 5 ms bei 5.000 Nachrichten).
+  - Gegenmittel: Memo je Projektionskopf und Messung T10 (Ziel < 5 ms je Auffrischung bei 5.000 Nachrichten; auch die Rekonstruktion nach Revision getrennt messen und berichten).
 - **Große WAV-Dateien über langsame Verbindung** (ST im LAN, Mobilgerät).
   - Gegenmittel: Streaming, `-OggKopien`, Stillezustand statt Hänger.
 - **Autoplay-Sperren und iOS:** siehe §6.7.
@@ -1015,15 +1003,17 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 | # | Test | Prüft |
 |---|---|---|
 | T1 | Katalog | eindeutige Dateinamen; jede Familie und jeder Titel im Manifest; 97/15/11; Pools ohne Aliase; Motivschlüssel der sechs Paare; `stable_places`/`fixed_*` nur Lore-IDs aus `lore.json` |
-| T2 | Bildkette (Archivchats und gezielte Zustände) | Startplatz Ashbridge, Alderwatch, Glassmere → feste Familie; Straße/Tor einer festen Stadt → feste Familie; Gildenhalle, Markt, Gasthaus mit Wirt, „Room 3“, Tempel → Funktionspool; „The Copper Kettle“ → `interior`; Crownheart → stabile `city`-Familie, gleich in zwei Kampagnen; Thornheart/Cinder Throne → `forest`/`mountain`; Reichshalt → `road`; Wildnis mit Wald- bzw. Hügelwort → `forest`/`mountain`; Lore-Dungeon Tor/innen; erzählter Dungeon innen → `dungeon_inside` stabil je Wurzel; Raum eines Gebäudes mit Raumstruktur → `interior`; eigene Zuordnung zuerst; fehlende Familie → nächste Familie, dann nächste Stufe; keine Datei → `null` |
+| T2 | Bildkette (Archivchats und gezielte Zustände) | Startplatz Ashbridge, Alderwatch, Glassmere → feste Familie; Straße/Tor einer festen Stadt → feste Familie; Gildenhalle, Markt, Gasthaus mit Wirt, „Room 3“, Tempel, eindeutig belegter Bücherladen, Friedhof, Moor → passender Funktions-/Motivpool; mehrdeutige Namen → Fallback, keine Änderung mechanischer Ortsklassifikation; „The Copper Kettle“ → `interior`; Crownheart → stabile `city`-Familie, gleich in zwei Kampagnen; Thornheart/Cinder Throne → `forest`/`mountain`; Reichshalt → `road`; Wildnis mit Wald- bzw. Hügelwort → `forest`/`mountain`; Lore-Dungeon Tor/innen; erzählter Dungeon innen → `dungeon_inside` stabil je Wurzel; Raum eines Gebäudes mit Raumstruktur → `interior`; eigene Zuordnung zuerst; fehlende Familie → nächste Familie, dann nächste Stufe; keine Datei → `null` |
 | T3 | Tageszeit | Abend → Tagesbild derselben Familie (Pools), Abendbild (feste Städte); Nacht → Nachtbild; Wechsel der Uhr ohne Ortswechsel ändert nur die Variante; unter Tage keine Variante |
-| T4 | Rotation und Revision | gleicher Stand → gleiche Wahl; neue Projektion (Reload) → gleich; Swipe A→B→A → A; Regenerate derselben Ankunft → gleich; anderer Seed → Wahl aus dem Seed; drei Etappen → drei Familien; keine Änderung bei Entwurf, abgelehnter Bewegung, Rast, HUD-Auffrischung; Ortsbindung nach O1 |
+| T4 | Rotation und Revision | gleicher Stand → gleiche Wahl; neue Projektion (Reload) → gleich; Swipe A→B→A → A; Regenerate derselben Ankunft → gleich; anderer Seed → Wahl aus dem Seed; drei gültige Etappen im Drei-Motive-Pool → drei Familien; auch zwei bestätigte Etappen mit gleicher Orts-ID/Anzeige; A→andere Kategorie→A ohne Motivwiederholung, wenn Alternativen verfügbar; Rückkehr in denselben Nebenort rotiert, feste Hauptorte/Dungeons und manuelle Zuordnungen nicht; keine Änderung bei Entwurf, abgelehnter Bewegung, Rast, HUD-Auffrischung |
 | T5 | Musiklage | jede Zeile von §6.2 einschließlich Nacht- und Abendfälle; laufender Kampf; `pending_combat`; Boss (Typ `boss`); Wächter (`elite`) → `combat`; Ein-Nachricht-Kampf (`user21_276` Nachricht 37) → `boss` für diese Antwort, danach Rückkehr; besiegter Boss im laufenden Kampf → `combat`; Sperre schlägt Kampf |
-| T6 | Umgebungslage | jede Zeile von §6.5; Kampf ändert die Umgebung nicht; Wasser nur mit Motiv; Lagerfeuer und Regen nur mit Beleg (O4-B) bzw. nie automatisch (O4-A) |
-| T7 | Audiokern (Attrappen für `Audio`/`AudioContext`) | gleiche Kategorie → kein Neustart; Überblendung 2–3 s; Titelende → nächster Titel; ein Titel → Neustart mit Überblendung; `NotAllowedError` → „wartet“, Start beim nächsten Klick; Ladefehler → nächste Datei bzw. nächster Titel bzw. Stille; nur gelistete Dateien; Stumm pausiert; Aus leert alles; Chatwechsel blendet aus; Dynamic Audio aktiv → pausiert; Rückkehr nach Kampf an der Merkstelle; keine Ausnahme nach außen |
+| T6 | Umgebungslage | jede Zeile von §6.5; Kampf ändert die Umgebung nicht; Wasser nur mit Motiv; Lagerfeuer und Regen nur mit aktuellem Beleg (O4-B); keine bloße Rast, kein erloschenes/verborgenes Feuer, kein negiertes/veraltetes Wetter |
+| T7 | Audiokern (Attrappen für `Audio`/`AudioContext`) | gleiche Kategorie → kein Neustart; Überblendung 2–3 s; Titelende → nächster Titel; ein Titel → Neustart mit Überblendung; `NotAllowedError` → „wartet“, Start beim nächsten Klick; Ladefehler → nächste Datei bzw. nächster Titel bzw. Stille; nur gelistete Dateien; Stumm pausiert; Aus leert alles; Chatwechsel blendet aus; Dynamic Audio auch während laufendem Titel an/aus → eigene Pause bzw. gültige Wiederaufnahme; schnelle Chat-/Auswahl-/Aus-/Stumm-/Sperrwechsel mit kontrolliert verzögerter Lade- und play()-Auflösung → keine veralteten Starts oder Stopps der aktuellen Auswahl, keine alten Fade-/Loop-Timer; Rückkehr nach Kampf an der Merkstelle; keine Ausnahme nach außen |
 | T8 | Reinheit und Lesegrenze | Zustand vor und nach jedem Modellaufruf byte-gleich; neue `src/ui/**`-Module bestehen `projection.test.js:170-187`; keine verborgenen Slots oder Merkmale; Kontext-, Planner- und Extractor-Ausgabe für einen Archivchat byte-gleich mit Atmosphäre an/aus; außer `/api/backgrounds/all`, `/api/assets/get` und Mediendateien keine Anfragen |
 | T9 | Leiste | `barHtml` für eingeklappt, ausgeklappt, blockiert, fehlt, Stille, Dynamic Audio, gesperrt; `aria`-Attribute; CSS-Regeln für 620 und 460 px vorhanden (Muster `r277_ui.test.js`) |
-| T10 | Laufzeit | Situation und Zähler auf einem langen Archivchat: Median je Auffrischung gemessen und berichtet, Ziel < 5 ms |
+| T10 | Laufzeit | Situation und poolbezogene Ableitung auf langem Archivchat: Median je Auffrischung, Rekonstruktion nach Revision separat messen und berichten; Ziel < 5 ms je Auffrischung |
+
+| T11 | Lokaler Installationsschutz | isolierte Testordner: Vorschau ohne Kopie/Löschung, 123 Manifestdateien prüfbar, vorhandene identische Datei nicht vereinnahmen, abweichende Datei ohne ausdrücklichen Ersatz erhalten, erzeugte OGG und tatsächlich installierte Dateien im Nachweis; unveränderte eigene Datei nach Bestätigung entfernbar, geänderte/vorhandene fremde Datei oder fehlender Nachweis bleibt; falscher Benutzer/Pfad verweigert; Quellmedien unverändert. PowerShell-Ausführung nur als tatsächlich geprüft berichten, sonst ausdrücklich offen. |
 
 **Weiter grün bleiben müssen:** die vollständige Node-Suite und die Replays mit unveränderten Fingerabdrücken.
 
@@ -1035,7 +1025,7 @@ Ohne Skript die drei Ordner per Explorer kopieren: `backgrounds\*` nach `data\<u
 - Kampfwechsel und Rückkehr;
 - Autoplay-Zustand vor dem ersten Klick;
 - fehlende Datei;
-- Dynamic-Audio-Simulation (Einstellungsobjekt);
+- Dynamic-Audio-Simulation (Einstellungsobjekt) einschließlich Wechsel während eines laufenden Titels; asynchronen Start-/Abbruchschutz bei Chatwechsel/Aus;
 - Chatwechsel.
 
 Ohne verfügbaren Browser wird er als **nicht ausgeführt** berichtet, nicht als PASS. Persönliche Daten werden nie berührt.
@@ -1047,21 +1037,21 @@ Ohne verfügbaren Browser wird er als **nicht ausgeführt** berichtet, nicht als
 | A1 | Installation: Vorschau, dann `-Ausfuehren`; „Mediendateien prüfen“ | 97/15/11 vorhanden; Hauptorte ohne eigenes Bild ehrlich genannt |
 | A2 | Neue Kampagne in Ashbridge, 09:00; Rast bis 20:00 und bis 23:00 | Ashbridge-Tag, -Abend, -Nacht; Musik Stadt, nachts Nacht; Umgebung Siedlung, nachts Grillen |
 | A3 | Gasthaus, Schankraum, Zimmer, Schmiede, Gildenhalle | Taverne mit Gemurmel; Zimmer still; Schmiede-Geräusch; Gilde-Musik |
-| A4 | Reise nach Mossback mit Etappen | wechselnde Wegbilder je Etappe, Reisemusik, abends „Sunset Plains“, nachts Nacht; Tor- und Innenbild; Dungeonmusik und -umgebung |
+| A4 | Reise nach Mossback mit Etappen, Wiederbesuch eines Nebenorts | wechselnde Wegbilder bei bestätigten Etappen, auch bei gleicher Reichs-ID; generische Motive beim Wiederbesuch, feste Stadt-/Dungeonfamilien unverändert; Reisemusik, abends „Sunset Plains“, nachts Nacht; Tor-/Innenbild und Dungeonklang |
 | A5 | Gewöhnlicher Kampf, dann der Moss Shaman | Kampfmusik, Bossmusik nur beim Boss; Bild und Umgebung unverändert; danach Rückkehr zur vorherigen Musik |
 | A6 | Swipe, Regenerate, Edit, Reload, Chatwechsel, zweite neue Kampagne | Verhalten nach §5.9 und §6.8; kein Neustart bei gleicher Lage |
 | A7 | Erster Start nach Reload ohne Klick | „▶ Atmosphäre starten“, ein Klick startet |
 | A8 | Regler, Stumm, ⏭, Titelliste mit Sperre, Automatik, Aus; Reload | Bedienung wie §8.3, Werte nach Reload erhalten |
-| A9 | Dynamic Audio aktivieren, danach deaktivieren | erst Pause mit Hinweis, dann Avereth-Wiedergabe; nie doppelt |
+| A9 | Dynamic Audio während laufender Musik aktivieren, danach deaktivieren | eigene Wiedergabe pausiert bei erkanntem Konflikt; gültige Wiederaufnahme nach Ende; keine fortgesetzte doppelte Wiedergabe oder veralteter Start, tatsächliche Übergangsgrenze berichten |
 | A10 | Eine Musikdatei umbenennen | Titel übersprungen, Spiel unbeeinflusst, Hinweis nur in der Leiste |
 | A11 | Fenster schmal (≤ 760 px) | Leiste einzeilig, Eingabe und Reiter unverändert bedienbar |
 | A12 | Debug „letzter Engine-Block“ und Netzwerkanzeige, Atmosphäre an/aus | Block identisch; keine zusätzlichen Modellanfragen |
 
 ---
 
-## 12. Offene Nutzerentscheidungen
+## 12. Ursprüngliche Entscheidungsvorlage (inzwischen entschieden)
 
-Bestätigte Vorgaben (§3) stehen nicht erneut zur Wahl. Offen sind nur Punkte, deren Antwort Verhalten oder Aufbau der Implementierung ändert.
+Historische Varianten und damalige Empfehlungen bleiben zur Nachvollziehbarkeit erhalten. Verbindlich sind O1-B/O2-B/O3-A/O4-B und GPT-IMM-01–05 in §14. Insbesondere wurde die ursprüngliche Empfehlung O1-A nicht gewählt; die operative Rotation richtet sich nach O1-B. Keine erneute Abstimmung dieser Punkte.
 
 ### O1 – Wiederbesuch eines benannten Nebenorts (Gasthaus, Laden, Straße, Dorf)
 
@@ -1100,7 +1090,7 @@ Bestätigte Vorgaben (§3) stehen nicht erneut zur Wahl. Offen sind nur Punkte, 
 - Die Taverne behält nachts ihre Musik.
 - Standardpegel: Musik 45 %, Umgebung 35 %.
 - Audio ist nach der Installation an, mit Start erst nach Nutzerinteraktion.
-- Bilder für Bücherladen, Friedhof und Moor sind nur über die eigene Zuordnung erreichbar.
+- Die ursprüngliche Beschränkung für Bücherladen, Friedhof und Moor auf manuelle Zuordnung ist durch GPT-IMM-02 ersetzt; siehe §§4–5 und §14.
 
 ---
 
@@ -1113,3 +1103,29 @@ Bestätigte Vorgaben (§3) stehen nicht erneut zur Wahl. Offen sind nur Punkte, 
 | **Nicht geprüft** | Medieninhalte, Bildmotive, Laufzeiten, Lautheit, Schleifen, Codecs im Detail, Lizenzen, SHA256 der Bereinigung, tatsächliche Wiedergabe in ST und Browsern, Verhalten auf iOS/Android, Wetterfakten in V4-Kampagnen |
 | **Nicht ausgeführt** | keine Produktänderung, kein Node-Suite-Lauf (keine Produktänderung), kein ST-Smoke, keine Providerrequests |
 | **Abhängigkeit** | finaler .282-Stand (M0) |
+
+---
+
+<a name="bestaetigte-nutzerentscheidungen-imm"></a>
+
+## 14. Bestätigte Nutzerentscheidungen und GPT-Gegenreview-Präzisierungen
+
+**02.12.2026 · ausdrückliche Nutzerentscheidung:** „Meine Entscheidungen zum Fachplan IMM: O1-B, O2-B, O3-A, O4-B. GPT-IMM-01 bis GPT-IMM-05 übernehmen. Aktualisiere den Fachplan und das zentrale Register auf main. Erstelle den Implementierungsauftrag für die Zeit nach .282. Noch keine Produktimplementierung.“
+
+Diese Fortschreibung konkretisiert die bereits bestätigten IMM1–IMM12 nach dem im ursprünglichen Auftrag überlieferten Inhalt. Die nicht im Repository vorliegenden ursprünglichen Fragetexte werden nicht rekonstruiert. Die ursprüngliche Empfehlung O1-A ist ausdrücklich **nicht** die gewählte Variante. Alle neun Entscheidungen sind verbindlich für den später gesondert beauftragten IMM-Umfang; sie sind keine Produkt- oder Abnahmefreigabe. Die ursprüngliche Fassung ist in [a4134364](https://github.com/Mango1331/Claude-AI-RPG-Game/blob/a4134364e176664670a3f7067dd0b35b0adedb54/recherche/AVERETH_FACHPLAN_IMM_AUDIOVISUELLE_ATMOSPHAERE.md) nachvollziehbar erhalten.
+
+| Kennung | Register | Verbindliche Ausgestaltung |
+|---|---|---|
+| O1-B | [ENT-385](../ideenregister/REGISTER.md#ent-385) | Generische Bilder rotieren auch bei tatsächlichem Wiederbesuch desselben Nebenorts. Wege/Wildnis ebenfalls je bestätigter Szene/Etappe. Feste Lore-Städte, Hauptortfallbacks, Dungeonfamilien und manuelle Zuordnungen bleiben stabil; keine Rotation je Nachricht, Uhrwechsel oder unbestätigter Bewegung. |
+| O2-B | [ENT-386](../ideenregister/REGISTER.md#ent-386) | Erzählte Siedlungen verwenden den gemeinsamen Pool aus Dorf und Kleinstadt (drei Familien), gemäß O1-B. Keine Änderung der mechanischen Siedlungsgröße. |
+| O3-A | [ENT-387](../ideenregister/REGISTER.md#ent-387) | Schwarz-goldene, einzeilige, aufklappbare Audioleiste als eigenständiges Element unter der Statusleiste. Zwei gleichzeitig nutzbare unabhängige Kanäle mit Reglern, Stumm, Sperre, Titelwahl/Wechsel und Automatik; vollständig abschaltbar. |
+| O4-B | [ENT-388](../ideenregister/REGISTER.md#ent-388) | Lagerfeuer und Regen automatisch nur mit aktuell hinreichend belegter sichtbarer Quelle bzw. Wetterfakt. Keine neue Wetter-/Lagermechanik, keine Prosa-Suche und kein erfundenes Geräuschereignis. Ohne Beleg Fallback; manuelle Wahl bleibt. |
+| GPT-IMM-01 | [ENT-389](../ideenregister/REGISTER.md#ent-389) | Tatsächliche neue Ankunft/Reiseetappe als Auswahlgelegenheit, auch bei gleicher Reichs-ID/Anzeige. Poolbezogene Fortschaltung verhindert Wiederholung desselben zuletzt verwendeten Motivs eines Pools trotz Zwischenkategorie, sofern ein anderes verfügbar ist. Revisionsstabil, keine zusätzlichen mechanischen Events oder künstlich animierten Zwischenorte. |
+| GPT-IMM-02 | [ENT-390](../ideenregister/REGISTER.md#ent-390) | Bücherladen-, Friedhofs- und Moormotive automatisch erreichbar machen: kleine rein kosmetische Zuordnung aus bestätigter Ortsart, Tags, Funktion und eindeutigem Ortsnamen/Kopfnomen, keine neue allgemeine Ortsmechanik oder Prosa-Wortliste. Unsicherer Ort → Fallback/manuelle Zuordnung. |
+| GPT-IMM-03 | [ENT-391](../ideenregister/REGISTER.md#ent-391) | Asynchrone Medienlade-, play-, Fade- und Loopoperationen an aktuelle Instanz, Chat/Kampagne, Auswahl und Kanalzustand binden. Veraltete Operationen bei Chat-/Szenen-/Bedienwechsel entwerten; keine verspätete Wiedergabe oder Wiederaktivierung ausgeschalteter Kanäle. |
+| GPT-IMM-04 | [ENT-392](../ideenregister/REGISTER.md#ent-392) | Dynamic Audio auch während laufender eigener Wiedergabe erkennen und bei erkanntem Konflikt eigene Kanäle pausieren. Ereignisbasierte bzw. schlanke lokale Überwachung, keine Änderung fremder Einstellungen; Übergangsgrenzen tatsächlich testen. |
+| GPT-IMM-05 | [ENT-393](../ideenregister/REGISTER.md#ent-393) | Dauerhafter lokaler Installationsnachweis (Zielpfad/Benutzer, Aktion, SHA256), einschließlich erzeugter OGG-Kopien. Übersprungene vorhandene Dateien nicht vereinnahmen. Konflikt standardmäßig nicht überschreiben. Deinstallation nur bestätigte, nachweislich selbst installierte, unveränderte Dateien; bei fehlendem Nachweis, abweichendem Hash oder unklarem Pfad nichts löschen. |
+
+**Umsetzungsschwerpunkte nach Etappen:** M0 finalen .282-Stand einschließlich der tatsächlichen Reise-/Projektionspfade abgleichen; M1 Katalog und sicherer lokaler Installer (GPT-IMM-05); M2 Bildwahl O1-B/O2-B und GPT-IMM-01/02; M3 beide Audio-Auswahllogiken einschließlich O4-B; M4 Wiedergabe-/Konflikt-/Abbruchschutz GPT-IMM-03/04; M5 kompakte Leiste O3-A; M6 gezielte technische Abnahme. T11 ergänzt den Installationsschutz. Alle bisherigen Tests/Schutzfälle gelten, soweit sie nicht bewusst durch die bestätigten Varianten präzisiert wurden; ursprüngliche O1-A-Erwartungen nicht als verbindlichen Besitzstand behandeln.
+
+**Prüf- und Freigabegrenze:** Der GPT-Gegenreview war statisch anhand der veröffentlichten Planfassung, des IST-Inventars und ausgewählter Produkt-Lesefunktionen. Keine neue Medien-, Audio-, Browser- oder Produktprüfung; keine unabhängige Bestätigung der tatsächlichen Datei-Hashes, Bild-/Klanginhalte oder Lizenzen. Der historische Entwurf des Laufzeitkatalogs und alle Belege bleiben unverändert, M1 richtet die finale Laufzeitfassung nach diesem Stand aus. Der laufende .282-Korrekturpatch hat Vorrang. Kein Produktcode, keine Engineversion, kein Designkanon und kein Entwicklungsbranch werden mit diesem Nachtrag geändert. Die spätere Implementierung erfordert einen gesonderten Nutzerauftrag; bis dahin nur Planung.

@@ -4,7 +4,7 @@
 
 Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Auswahl künftiger Arbeit: [07](07_ROADMAP_NACH_10B_ENTWURF.md) · verbindliche Regeln: [02](02_DESIGN_KANON.md) · Projektstand: [03](03_AKTUELLER_PROJEKTSTAND.md) · Einzelheiten, Belege und Einwände: [Register](ideenregister/REGISTER.md) · historische Kennungen: [Zuordnung](ideenregister/ZUORDNUNG.md) · Pflege: [Arbeitsweise](01_ARBEITSWEISE_GPT_CODEX.md#ideen-und-entscheidungsregister).
 
-**Stand 2026-12-01:** 181 Einträge (39 umgesetzt, 54 teilweise, 87 nicht umgesetzt, 1 ungeklärt) · 384 Entscheidungen.
+**Stand 2026-12-02:** 181 Einträge (38 umgesetzt, 55 teilweise, 87 nicht umgesetzt, 1 ungeklärt) · 393 Entscheidungen.
 
 **Lesart:** *Umsetzung* beschreibt den Produktstand; *Entscheidung* sagt, wer was entschieden oder nur vorgeschlagen hat. Nutzer und Kanon sind verbindlich; Reviewer (GPT, Claude, Codex, Sol, Fable), Fachpläne und Kataloge machen Vorschläge. Historische Kennungen werden außerhalb ihres Ursprungsdokuments mit Quelle zitiert (z. B. „33er-Liste W8“ → WELT-04).
 
@@ -162,6 +162,7 @@ Unpriorisierte Übersicht, **keine Implementierungsfreigabe**. Strategische Ausw
 | [UI-08](ideenregister/REGISTER.md#ui-08) | Rast, Warten und Reise als Systemweg | teilweise | beschlossen · Nutzer | allgemeiner #wait, modellfreier Rückweg, Rast am Reisehalt; kein #wait-Befehl, keine modellfreie Schnellreise, Rast am Reisehalt ungeklärt |
 | [UI-09](ideenregister/REGISTER.md#ui-09) | Vorschlagskarte „So übernehmen / Bearbeiten / Verwerfen“ statt Repairrunden; nachträgliches Ortswahlfeld | nicht umgesetzt | vorgeschlagen · Reviewer (Analyse .200) | Auswahlkarte nur bei echtem Konflikt; seit .200 nicht weiterverfolgt, Reparaturlast durch Claim+State .252 gesenkt; nur bei wieder belegter Reparaturlast |
 | [UI-18](ideenregister/REGISTER.md#ui-18) | E11 grafische Charaktererstellung | nicht umgesetzt | zurückgestellt · Nutzer | Auswahlkarten senden die gewöhnliche Erstellungsnachricht; optional, unbeauftragt |
+| [UI-19](ideenregister/REGISTER.md#ui-19) | Hintergrundbilder je Ort | teilweise | beschlossen · Nutzer (E5 und Fachplan IMM, 02.12.2026) | IMM M0–M6: gemeinsames rein lesendes Situationsmodell, feste Stadtfamilien über exakte Orts-IDs, stabile Hauptort-/Dungeonfallbacks, generische Rotation auch bei Wiederbesuch (O1-B), Dorf-/Kleinstadtpool (O2-B), poolbezogene revisionsstabile Fortschaltung und kleine kosmetische Kategorien (GPT-IMM-01/02), Installationsnachweis (GPT-IMM-05).; Finalen .282-Stand abgleichen; separater Nutzerauftrag, keine konkurrierende Arbeit auf dem Entwicklungsbranch. |
 | [UI-21](ideenregister/REGISTER.md#ui-21) | Welt-Swipe-Semantik: „letzte Antwort ersetzen“ vs. „anders erzählen“, sichtbarer Rücksprung | nicht umgesetzt | zur Entscheidung · Nutzer | – |
 | [UI-22](ideenregister/REGISTER.md#ui-22) | .275/.276-Restpunkte (R3 C2–C14, R4 N1–N22, GPT-01–05, T6, Bildschirmleser/Zoom) | nicht umgesetzt | zurückgestellt · Nutzer | R3/R4-Befunde, Zwischenfortschritt in Zugkarte, Mengenwahl bei Stapeln, Touch/Screenreader/Zoom; Auswertung User21; Forschung A nur zielgerichtet |
 | [UI-23](ideenregister/REGISTER.md#ui-23) | Aktionsverzeichnis als Grundlage für UI-I1–I8; Turn-Inspector / Debug-Ansicht | teilweise | vorgeschlagen · Reviewer (Gegenreview .275 §9) | Architekturvereinfachungen ohne Auftrag |
@@ -231,7 +232,7 @@ Vollständig umgesetzte historische Ideen (Einzelheiten im Register):
 - **PROG:** [PROG-03](ideenregister/REGISTER.md#prog-03) Rang-/Qualitätskalibrierung der Ausrüstung (F/E) · [PROG-04](ideenregister/REGISTER.md#prog-04) Organische Skills, Klassen, Passive und Evolution
 - **QUEST:** [QUEST-07](ideenregister/REGISTER.md#quest-07) Dungeon-Cull-Credit mit Ortsbezug · [QUEST-08](ideenregister/REGISTER.md#quest-08) Gildenboard-Grundsystem (Erfüllbarkeit, Fortschritt, READY/Abgabe, keine Trophäen, Tagesboard) · [QUEST-11](ideenregister/REGISTER.md#quest-11) Living-Dungeon-Grundstruktur (System-Dungeon, Gate, Ebenen, Rangwarnung, sichere Rückwege) · [QUEST-13](ideenregister/REGISTER.md#quest-13) Vordefinierter Teilerfolg, Fehlschlag und Gildenbeförderung
 - **PLAN:** [PLAN-04](ideenregister/REGISTER.md#plan-04) Agency-Regel in der tatsächlich verwendeten Character Description
-- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen · [UI-19](ideenregister/REGISTER.md#ui-19) Hintergrundbilder je Ort
+- **UI:** [UI-01](ideenregister/REGISTER.md#ui-01) Lesbares HUD, Kampf- und Skillanzeige, aktive Aufträge, Designsystem · [UI-02](ideenregister/REGISTER.md#ui-02) Weltabgleich-/Speicherstatus mit Vortippen · [UI-04](ideenregister/REGISTER.md#ui-04) Ziel- und Fokuszeile · [UI-06](ideenregister/REGISTER.md#ui-06) Schematische Dungeonkarte · [UI-07](ideenregister/REGISTER.md#ui-07) Aktionsbereich, Entwürfe, typisierte Züge, Systemaktionen
 - **TECH:** [TECH-04](ideenregister/REGISTER.md#tech-04) Explorative Architekturvergleiche (Gen4, Resolver, Craft, dynamischer GM) · [TECH-07](ideenregister/REGISTER.md#tech-07) Provider-Caching A/B · [TECH-14](ideenregister/REGISTER.md#tech-14) Architektur- und Gerüstgrundsätze (bindender Zustand, Endzustände, Fakten vs. Behauptungen, Spielerwissen) · [TECH-18](ideenregister/REGISTER.md#tech-18) Lesart seltener Hashziehungen absichern
 - **PROZ:** [PROZ-02](ideenregister/REGISTER.md#proz-02) QS-Praxis (Golden-/Replaytests, Regressionen, Livetests)
 
@@ -627,6 +628,15 @@ Verworfene, ersetzte und festgelegte Ansätze. Sie werden nicht still wiederbele
 | [ENT-382](ideenregister/REGISTER.md#ent-382) | Taktisch intelligente Kreaturen in der Zielwahl berücksichtigen | festgelegt | Nutzer (Gegenreview des .282-Patchplans, 01.12.2026) | gilt |
 | [ENT-383](ideenregister/REGISTER.md#ent-383) | Persönlichkeitsentwicklung von Händlerbegegnung trennen | festgelegt | Nutzer (Gegenreview des .282-Patchplans, 01.12.2026) | gilt |
 | [ENT-384](ideenregister/REGISTER.md#ent-384) | Startbrettgarantie durch tatsächlich gültigen Ersatzpfad absichern | festgelegt | Nutzer (Gegenreview des .282-Patchplans, 01.12.2026) | gilt |
+| [ENT-385](ideenregister/REGISTER.md#ent-385) | Generische Nebenorte auch bei erneuter Ankunft rotieren | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-386](ideenregister/REGISTER.md#ent-386) | Erzählte Siedlungen aus Dorf- und Kleinstadtmotiven darstellen | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-387](ideenregister/REGISTER.md#ent-387) | Kompakte aufklappbare schwarz-goldene Audioleiste unter der Statusleiste | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-388](ideenregister/REGISTER.md#ent-388) | Lagerfeuer und Regen bei tatsächlich belegter Situation automatisch hören | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-389](ideenregister/REGISTER.md#ent-389) | Revisionsstabile Motivrotation aus bestätigten Szenen und Reiseabschnitten | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-390](ideenregister/REGISTER.md#ent-390) | Bücherladen-, Friedhofs- und Moormotive kosmetisch automatisch erschließen | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-391](ideenregister/REGISTER.md#ent-391) | Veraltete Medienladevorgänge und Audiowechsel sicher entwerten | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-392](ideenregister/REGISTER.md#ent-392) | Dynamic-Audio-Konflikte auch während laufender Wiedergabe erkennen | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
+| [ENT-393](ideenregister/REGISTER.md#ent-393) | Lokale Medieninstallation und Entfernung mit Besitznachweis absichern | festgelegt | Nutzer (Gegenreview des Fachplans IMM, 02.12.2026) | gilt |
 
 ## Historische Quellen
 
